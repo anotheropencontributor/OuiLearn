@@ -14,7 +14,6 @@ package app.ouilearn.core
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.export.AnkiExporter
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -28,7 +27,7 @@ class AnkiExporterTest {
         // Anki reads a field that starts with " as quoted, up to the next ", across lines and tabs.
         val own = Entry("user-1", EntryType.Expression, Level.A2, "« Santé ! »", listOf("\"Cheers!", "to your health"))
         val chat = Entry("lx-chat", EntryType.Word, Level.A1, "chat", listOf("cat"))
-        val lines = notes(AnkiExporter.export(listOf(own, chat), Region.France))
+        val lines = notes(AnkiExporter.export(listOf(own, chat)))
         assertEquals(2, lines.size)
         assertTrue(lines.all { line -> line.split('\t').none { it.startsWith("\"") } }, lines.toString())
         assertEquals(4, lines[0].split('\t').size)

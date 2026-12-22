@@ -34,7 +34,7 @@ internal object Interchangeable {
         listOf("tant pis", "ce n'est pas grave"),
         listOf("ce n'est pas la mer à boire", "ce n'est pas grave", "c'est du gâteau"),
         listOf("tant mieux", "trop bien"),
-        listOf("trop bien", "c'est trop bien", "c'est ouf", "c'est malade"),
+        listOf("trop bien", "c'est trop bien", "c'est malade"),
         listOf("c'est dommage", "tant pis", "pas de chance !"),
         listOf("tant pis", "c'est la vie"),
         // Feelings
@@ -51,7 +51,7 @@ internal object Interchangeable {
         listOf("être sur le gros nerf", "avoir le trac"),
         // States
         listOf("avoir faim / avoir soif", "avoir une faim de loup", "avoir la dalle", "avoir un petit creux", "avoir l'estomac dans les talons"),
-        listOf("être à bout", "être en PLS", "être brûlé", "être crevé", "être au bout du rouleau"),
+        listOf("être à bout", "être en PLS", "être brûlé", "être au bout du rouleau"),
         listOf("dormir comme un loir", "dormir sur ses deux oreilles"),
         listOf("passer une nuit blanche", "ne pas fermer l'œil (de la nuit)"),
         listOf("être débordé(e)", "avoir du pain sur la planche", "être sous l'eau", "avoir de la broue dans le toupet"),
@@ -101,7 +101,7 @@ internal object Interchangeable {
         listOf("il y a belle lurette", "ça fait longtemps"),
         listOf("contre vents et marées", "coûte que coûte"),
         listOf("bon gré mal gré", "à contrecœur", "à son corps défendant"),
-        listOf("tout à l'heure", "plus tard", "tantôt"),
+        listOf("tout à l'heure", "plus tard"),
         listOf("sur le coup", "au début (de)"),
         listOf("à coup sûr", "sans doute"),
         listOf("sans mentir", "à la vérité"),

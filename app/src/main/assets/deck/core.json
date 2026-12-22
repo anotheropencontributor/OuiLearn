@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 38,
+ "version": 39,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -975,18 +975,14 @@
     {
      "fr": "J'ai du mal à me concentrer.",
      "en": "I'm having trouble concentrating."
-    },
-    {
-     "fr": "J'ai de la misère à me concentrer.",
-     "en": "I'm having a hard time concentrating.",
-     "region": "qc"
     }
    ],
    "variants": [
     {
      "term": "avoir de la misère à + infinitif",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "tp-avoir-de-la-misere"
     }
    ],
    "synonyms": [
@@ -2052,6 +2048,10 @@
     {
      "fr": "Le dimanche soir, j'ai souvent le cafard.",
      "en": "I often feel down on Sunday evenings."
+    },
+    {
+     "fr": "Depuis que son copain est parti, elle a le cafard.",
+     "en": "Since her boyfriend left, she's been down in the dumps."
     }
    ],
    "synonyms": [
@@ -2152,18 +2152,14 @@
     {
      "term": "tomber en amour (avec qqn)",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "tomber-en-amour"
     }
    ],
    "examples": [
     {
      "fr": "Ils sont tombés amoureux à Paris.",
      "en": "They fell in love in Paris."
-    },
-    {
-     "fr": "Je suis tombée en amour avec Montréal.",
-     "en": "I fell in love with Montréal.",
-     "region": "qc"
     }
    ],
    "synonyms": [
@@ -2181,6 +2177,30 @@
     }
    ],
    "notes": "Tomber en amour is everyday Québec French; in France it sounds like a calque from English."
+  },
+  {
+   "id": "tomber-en-amour",
+   "type": "expression",
+   "level": "B1",
+   "term": "tomber en amour (avec qqn)",
+   "en": [
+    "to fall in love (with someone)"
+   ],
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Je suis tombée en amour avec Montréal.",
+     "en": "I fell in love with Montréal.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "tomber amoureux (de qqn)",
+     "card": "tomber-amoureux"
+    }
+   ],
+   "notes": "Everyday French in Québec. In France it sounds like a calque from English."
   },
   {
    "id": "mettre-les-pieds-dans-le-plat",
@@ -2252,17 +2272,13 @@
      "fr": "J'ai la flemme de faire la vaisselle.",
      "en": "I can't be bothered to do the dishes.",
      "region": "fr"
-    },
-    {
-     "fr": "Je n'ai pas le goût de faire la vaisselle.",
-     "en": "I don't feel like doing the dishes.",
-     "region": "qc"
     }
    ],
    "variants": [
     {
      "term": "ne pas avoir le goût de + infinitif",
-     "region": "qc"
+     "region": "qc",
+     "card": "avoir-le-gout-de"
     }
    ],
    "synonyms": [
@@ -2278,6 +2294,35 @@
    ],
    "uses": [
     "indifference"
+   ]
+  },
+  {
+   "id": "avoir-le-gout-de",
+   "type": "construction",
+   "level": "B1",
+   "term": "avoir le goût de + infinitif",
+   "en": [
+    "to feel like (doing something)"
+   ],
+   "region": "qc",
+   "pos": "loc. verbale",
+   "examples": [
+    {
+     "fr": "J'ai le goût d'aller au cinéma.",
+     "en": "I feel like going to the cinema.",
+     "region": "qc"
+    },
+    {
+     "fr": "Je n'ai pas le goût de faire la vaisselle.",
+     "en": "I don't feel like doing the dishes.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir envie de",
+     "card": "avoir-envie-de"
+    }
    ]
   },
   {
@@ -3367,27 +3412,25 @@
      "fr": "C'est plate que tu puisses pas venir.",
      "en": "Too bad you can't come.",
      "region": "qc"
-    },
-    {
-     "fr": "Encore une réunion ce soir ? C'est barbant.",
-     "en": "Another meeting tonight? What a drag.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "c'est ennuyeux",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-ennuyeux-adj"
     },
     {
      "term": "c'est barbant",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-barbant-adj"
     },
     {
      "term": "c'est dommage",
      "register": "courant",
-     "note": "For the 'too bad' sense."
+     "note": "For the 'too bad' sense.",
+     "card": "c-est-dommage"
     }
    ],
    "notes": "Plate is pronounced like « platte » and has the same form in the masculine and feminine: un film plate, une soirée plate.",
@@ -3411,18 +3454,14 @@
      "fr": "Je suis tannée de l'hiver.",
      "en": "I'm sick of winter.",
      "region": "qc"
-    },
-    {
-     "fr": "J'en ai assez de l'hiver.",
-     "en": "I'm sick of winter.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "en avoir marre",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "en-avoir-marre"
     },
     {
      "term": "en avoir assez",
@@ -3431,7 +3470,8 @@
     {
      "term": "en avoir ras le bol",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "en-avoir-ras-le-bol"
     }
    ],
    "uses": [
@@ -3454,18 +3494,14 @@
      "fr": "J'ai mon voyage ! Il a encore oublié.",
      "en": "I've had it! He's forgotten again.",
      "region": "qc"
-    },
-    {
-     "fr": "J'en ai marre ! Il a encore oublié.",
-     "en": "I've had it! He's forgotten again.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "en avoir marre",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "en-avoir-marre"
     },
     {
      "term": "en avoir assez",
@@ -3493,11 +3529,6 @@
      "fr": "Il a payé deux mille piasses pour ce char-là ? Il s'est fait passer un sapin.",
      "en": "He paid two grand for that car? He got taken for a ride.",
      "region": "qc"
-    },
-    {
-     "fr": "Il a payé deux mille euros pour cette voiture ? Il s'est fait rouler.",
-     "en": "He paid two thousand euros for that car? He's been had.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -3512,7 +3543,43 @@
     {
      "term": "se faire rouler",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "se-faire-rouler"
+    }
+   ]
+  },
+  {
+   "id": "se-faire-rouler",
+   "type": "expression",
+   "level": "B2",
+   "term": "se faire rouler",
+   "en": [
+    "to be had",
+    "to get ripped off"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Il a payé deux mille euros pour cette voiture ? Il s'est fait rouler.",
+     "en": "He paid two thousand euros for that car? He's been had."
+    }
+   ],
+   "variants": [
+    {
+     "term": "se faire passer un sapin",
+     "register": "familier",
+     "region": "qc",
+     "card": "se-faire-passer-un-sapin"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "se faire avoir",
+     "register": "familier"
+    },
+    {
+     "term": "se faire arnaquer",
+     "register": "familier"
     }
    ]
   },
@@ -3578,7 +3645,8 @@
     },
     {
      "term": "bon courage !",
-     "register": "courant"
+     "register": "courant",
+     "card": "bon-courage"
     }
    ],
    "uses": [
@@ -3600,22 +3668,19 @@
      "fr": "On a fait du pouce jusqu'à Rimouski.",
      "en": "We hitchhiked to Rimouski.",
      "region": "qc"
-    },
-    {
-     "fr": "On a fait de l'auto-stop jusqu'à Marseille.",
-     "en": "We hitchhiked to Marseille.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "faire du stop",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "tp-faire-du-stop"
     },
     {
      "term": "faire de l'auto-stop",
-     "register": "courant"
+     "register": "courant",
+     "card": "tp-faire-du-stop"
     }
    ]
   },
@@ -3647,17 +3712,20 @@
    "variants": [
     {
      "term": "plaisanter",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-plaisanter-verb"
     },
     {
      "term": "déconner",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-deconner-verb"
     },
     {
      "term": "rigoler",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-rigoler-verb"
     }
    ],
    "notes": "Niaiser qqn means to tease or mess with someone; un niaiseux is a fool."
@@ -3683,21 +3751,25 @@
    "variants": [
     {
      "term": "bavarder",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-bavarder-verb"
     },
     {
      "term": "papoter",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-papoter-verb"
     },
     {
      "term": "discuter",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-discuter-verb"
     },
     {
      "term": "tchatcher",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-tchatcher-verb"
     }
    ],
    "notes": "In France, jaser means to gossip."
@@ -3725,17 +3797,53 @@
     {
      "term": "faire les magasins",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "faire-les-magasins"
     },
     {
      "term": "faire du shopping",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-shopping-noun"
     },
     {
      "term": "faire les boutiques",
      "register": "courant",
      "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "faire-les-magasins",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire les magasins",
+   "en": [
+    "to go shopping",
+    "to go round the shops"
+   ],
+   "examples": [
+    {
+     "fr": "On va faire les magasins samedi ?",
+     "en": "Shall we go shopping on Saturday?"
+    }
+   ],
+   "variants": [
+    {
+     "term": "magasiner",
+     "region": "qc",
+     "card": "magasiner"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire les boutiques"
+    },
+    {
+     "term": "faire du shopping",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-shopping-noun"
     }
    ]
   },
@@ -3760,7 +3868,8 @@
    "variants": [
     {
      "term": "pas du tout",
-     "register": "courant"
+     "register": "courant",
+     "card": "pas-du-tout"
     },
     {
      "term": "pas le moins du monde",
@@ -3793,7 +3902,8 @@
    "variants": [
     {
      "term": "être aux anges",
-     "register": "courant"
+     "register": "courant",
+     "card": "etre-aux-anges"
     },
     {
      "term": "être ravi",
@@ -3821,32 +3931,31 @@
      "fr": "Mon père était en beau fusil quand il a vu l'auto.",
      "en": "My dad was furious when he saw the car.",
      "region": "qc"
-    },
-    {
-     "fr": "Mon père était furax quand il a vu la voiture.",
-     "en": "My dad was furious when he saw the car.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "être furieux",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-furieux-adj"
     },
     {
      "term": "être furax",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-furax-adj"
     },
     {
      "term": "être en rogne",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-rogne-noun"
     },
     {
      "term": "être en pétard",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-petard-noun"
     }
    ],
    "uses": [
@@ -3881,16 +3990,19 @@
     {
      "term": "halluciner",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-halluciner-verb"
     },
     {
      "term": "flipper",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-flipper-verb"
     },
     {
      "term": "paniquer",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-paniquer-verb"
     }
    ],
    "notes": "Positive or negative depending on context. In France, capoter means for a deal to fall through.",
@@ -3916,11 +4028,6 @@
      "fr": "Inquiète-toi pas, on a du temps en masse.",
      "en": "Don't worry, we've got loads of time.",
      "region": "qc"
-    },
-    {
-     "fr": "T'inquiète, on a un max de temps.",
-     "en": "Don't worry, we've got loads of time.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -3930,7 +4037,8 @@
     },
     {
      "term": "beaucoup",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-beaucoup-adv"
     },
     {
      "term": "des tonnes de",
@@ -3939,7 +4047,45 @@
     {
      "term": "un max de",
      "register": "familier",
+     "region": "fr",
+     "card": "un-max-de"
+    }
+   ]
+  },
+  {
+   "id": "un-max-de",
+   "type": "expression",
+   "level": "B1",
+   "term": "un max de",
+   "en": [
+    "loads of",
+    "a lot of"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "T'inquiète, on a un max de temps.",
+     "en": "Don't worry, we've got loads of time.",
      "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "en masse",
+     "register": "familier",
+     "region": "qc",
+     "card": "en-masse"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "plein de",
+     "register": "familier"
+    },
+    {
+     "term": "des tonnes de",
+     "register": "familier"
     }
    ]
   },
@@ -3959,11 +4105,6 @@
      "fr": "Après quarante ans au bureau, il accroche ses patins.",
      "en": "After forty years at the office, he's hanging up his skates.",
      "region": "qc"
-    },
-    {
-     "fr": "Après vingt ans de carrière, il raccroche les crampons.",
-     "en": "After a twenty-year career, he's hanging up his boots.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -3974,7 +4115,35 @@
     {
      "term": "raccrocher les crampons",
      "register": "familier",
+     "region": "fr",
+     "card": "raccrocher-les-crampons"
+    }
+   ]
+  },
+  {
+   "id": "raccrocher-les-crampons",
+   "type": "expression",
+   "level": "B2",
+   "term": "raccrocher les crampons",
+   "en": [
+    "to hang up one's boots",
+    "to retire (from sport)"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
+    {
+     "fr": "Après vingt ans de carrière, il raccroche les crampons.",
+     "en": "After a twenty-year career, he's hanging up his boots.",
      "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "accrocher ses patins",
+     "register": "familier",
+     "region": "qc",
+     "card": "accrocher-ses-patins"
     }
    ]
   },
@@ -4062,11 +4231,13 @@
    "variants": [
     {
      "term": "de rien",
-     "register": "courant"
+     "register": "courant",
+     "card": "de-rien"
     },
     {
      "term": "je vous en prie",
-     "register": "soutenu"
+     "register": "soutenu",
+     "card": "je-vous-en-prie"
     },
     {
      "term": "il n'y a pas de quoi",
@@ -4104,16 +4275,19 @@
    "variants": [
     {
      "term": "embêter",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-embeter-verb"
     },
     {
      "term": "déranger",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-deranger-verb"
     },
     {
      "term": "enquiquiner",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-enquiquiner-verb"
     }
    ],
    "uses": [
@@ -4142,7 +4316,8 @@
    "variants": [
     {
      "term": "actuellement",
-     "register": "courant"
+     "register": "courant",
+     "card": "actuellement"
     },
     {
      "term": "en ce moment",
@@ -4174,18 +4349,21 @@
     {
      "term": "voiture",
      "gender": "f",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-voiture-noun"
     },
     {
      "term": "auto",
      "gender": "f",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-auto-noun"
     },
     {
      "term": "bagnole",
      "gender": "f",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-bagnole-noun"
     },
     {
      "term": "caisse",
@@ -4225,25 +4403,29 @@
      "term": "copain",
      "gender": "m",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "tp-copain-copine"
     },
     {
      "term": "petit ami",
      "gender": "m",
-     "register": "courant"
+     "register": "courant",
+     "card": "tp-petit-ami"
     },
     {
      "term": "mec",
      "gender": "m",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-mec-noun"
     },
     {
      "term": "pote",
      "gender": "m",
      "register": "familier",
      "region": "fr",
-     "note": "For the friend sense."
+     "note": "For the friend sense.",
+     "card": "lx-pote-noun"
     }
    ]
   },
@@ -4271,18 +4453,21 @@
      "term": "copine",
      "gender": "f",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "tp-copain-copine"
     },
     {
      "term": "petite amie",
      "gender": "f",
-     "register": "courant"
+     "register": "courant",
+     "card": "tp-petit-ami"
     },
     {
      "term": "meuf",
      "gender": "f",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-meuf-noun"
     }
    ],
    "notes": "Has nothing to do with hair colour."
@@ -4311,12 +4496,14 @@
      "term": "supérette",
      "gender": "f",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-superette-noun"
     },
     {
      "term": "épicerie (de quartier)",
      "gender": "f",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-epicerie-noun"
     }
    ],
    "notes": "Often shortened to dép. In France, un dépanneur is a repairman or breakdown truck."
@@ -4344,10 +4531,38 @@
      "term": "week-end",
      "gender": "m",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "week-end"
     }
    ],
    "notes": "In France, « en fin de semaine » usually means late in the week, around Thursday or Friday; Saturday and Sunday are « le week-end »."
+  },
+  {
+   "id": "week-end",
+   "type": "word",
+   "level": "A1",
+   "term": "week-end",
+   "en": [
+    "weekend"
+   ],
+   "region": "fr",
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Qu'est-ce que tu fais ce week-end ?",
+     "en": "What are you doing this weekend?",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "fin de semaine",
+     "gender": "f",
+     "region": "qc",
+     "card": "fin-de-semaine"
+    }
+   ]
   },
   {
    "id": "courriel",
@@ -4370,13 +4585,15 @@
      "term": "mail",
      "gender": "m",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-mail-noun"
     },
     {
      "term": "e-mail",
      "gender": "m",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-e-mail-noun"
     },
     {
      "term": "message électronique",
@@ -4416,12 +4633,14 @@
      "term": "portable",
      "gender": "m",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-portable-adj"
     },
     {
      "term": "téléphone",
      "gender": "m",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-telephone-noun"
     }
    ]
   },
@@ -4448,7 +4667,8 @@
      "term": "parking",
      "gender": "m",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-parking-noun"
     }
    ],
    "notes": "Used in both regions for the act of parking; for the place, France says « un parking »."
@@ -4478,7 +4698,8 @@
      "term": "bonnet",
      "gender": "m",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-bonnet-noun"
     }
    ]
   },
@@ -4505,7 +4726,8 @@
      "term": "moufle",
      "gender": "f",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-moufle-noun"
     }
    ],
    "notes": "In France, une mitaine is a fingerless glove."
@@ -4535,7 +4757,8 @@
      "term": "dollar",
      "gender": "m",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "lx-dollar-noun"
     },
     {
      "term": "balle",
@@ -4639,7 +4862,8 @@
      "term": "déjeuner",
      "gender": "m",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "lx-dejeuner-noun"
     }
    ],
    "examples": [
@@ -4673,19 +4897,14 @@
      "term": "gaz",
      "gender": "m",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "lx-gaz-noun"
     }
    ],
    "examples": [
     {
      "fr": "Il faut mettre de l'essence.",
-     "en": "We need to get some petrol.",
-     "region": "fr"
-    },
-    {
-     "fr": "Faut mettre du gaz.",
-     "en": "We need to get gas.",
-     "region": "qc"
+     "en": "We need to get some petrol."
     }
    ]
   },
@@ -4705,7 +4924,8 @@
      "term": "chewing-gum",
      "gender": "m",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-chewing-gum-noun"
     }
    ],
    "examples": [
@@ -7459,27 +7679,25 @@
      "fr": "Ton vol est annulé ? C'est poche.",
      "en": "Your flight's cancelled? That sucks.",
      "region": "qc"
-    },
-    {
-     "fr": "Ton vol est annulé ? C'est nul.",
-     "en": "Your flight's cancelled? That sucks.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "c'est nul",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-nul-adj"
     },
     {
      "term": "c'est dommage",
-     "register": "courant"
+     "register": "courant",
+     "card": "c-est-dommage"
     },
     {
      "term": "ça craint",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-craindre-verb"
     }
    ],
    "uses": [
@@ -7500,13 +7718,18 @@
     {
      "fr": "J'en ai marre de ce temps pourri.",
      "en": "I'm fed up with this awful weather."
+    },
+    {
+     "fr": "J'en ai marre ! Il a encore oublié.",
+     "en": "I've had it! He's forgotten again."
     }
    ],
    "variants": [
     {
      "term": "être tanné",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "etre-tanne"
     }
    ],
    "synonyms": [
@@ -7516,7 +7739,8 @@
     },
     {
      "term": "en avoir ras le bol",
-     "register": "familier"
+     "register": "familier",
+     "card": "en-avoir-ras-le-bol"
     },
     {
      "term": "en avoir plein le dos",
@@ -7530,6 +7754,50 @@
     {
      "term": "être excédé",
      "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "annoyance"
+   ]
+  },
+  {
+   "id": "en-avoir-ras-le-bol",
+   "type": "expression",
+   "level": "B2",
+   "term": "en avoir ras le bol (de)",
+   "en": [
+    "to be fed up (with)",
+    "to have had enough"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "J'en ai ras le bol de ses retards.",
+     "en": "I've had enough of his lateness."
+    }
+   ],
+   "variants": [
+    {
+     "term": "en avoir plein le casque",
+     "register": "familier",
+     "region": "qc",
+     "card": "en-avoir-plein-le-casque"
+    },
+    {
+     "term": "être tanné",
+     "register": "familier",
+     "region": "qc",
+     "card": "etre-tanne"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "en avoir marre",
+     "register": "familier",
+     "card": "en-avoir-marre"
+    },
+    {
+     "term": "en avoir assez"
     }
    ],
    "uses": [
@@ -8521,7 +8789,8 @@
     {
      "term": "être aux oiseaux",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "etre-aux-oiseaux"
     }
    ],
    "synonyms": [
@@ -9406,7 +9675,8 @@
     {
      "term": "la facture, s'il vous plaît",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "la-facture"
     }
    ],
    "synonyms": [
@@ -9415,6 +9685,34 @@
      "register": "familier"
     }
    ],
+   "uses": [
+    "order"
+   ]
+  },
+  {
+   "id": "la-facture",
+   "type": "expression",
+   "level": "A1",
+   "term": "la facture, s'il vous plaît",
+   "en": [
+    "the bill, please",
+    "the check, please"
+   ],
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Excusez-moi, la facture, s'il vous plaît.",
+     "en": "Excuse me, could we have the bill, please?",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "l'addition, s'il vous plaît",
+     "card": "l-addition"
+    }
+   ],
+   "notes": "L'addition is understood and said in Québec too.",
    "uses": [
     "order"
    ]
@@ -9735,7 +10033,8 @@
     {
      "term": "policier",
      "gender": "m",
-     "region": "all"
+     "region": "all",
+     "card": "lx-policier-noun"
     }
    ],
    "examples": [
@@ -9761,7 +10060,8 @@
     {
      "term": "fête",
      "gender": "f",
-     "region": "all"
+     "region": "all",
+     "card": "lx-fete-noun"
     }
    ],
    "examples": [
@@ -9785,7 +10085,8 @@
    "variants": [
     {
      "term": "génial",
-     "region": "all"
+     "region": "all",
+     "card": "lx-genial-adj"
     }
    ],
    "examples": [
@@ -9809,7 +10110,8 @@
    "variants": [
     {
      "term": "bizarre",
-     "region": "all"
+     "region": "all",
+     "card": "lx-bizarre-adj"
     }
    ],
    "examples": [
@@ -9835,7 +10137,8 @@
     {
      "term": "frère",
      "gender": "m",
-     "region": "all"
+     "region": "all",
+     "card": "lx-frere-noun"
     }
    ],
    "examples": [
@@ -9861,7 +10164,8 @@
     {
      "term": "mère",
      "gender": "f",
-     "region": "all"
+     "region": "all",
+     "card": "lx-mere-noun"
     }
    ],
    "examples": [
@@ -9887,7 +10191,8 @@
     {
      "term": "père",
      "gender": "m",
-     "region": "all"
+     "region": "all",
+     "card": "lx-pere-noun"
     }
    ],
    "examples": [
@@ -9911,7 +10216,8 @@
    "variants": [
     {
      "term": "merci",
-     "region": "all"
+     "region": "all",
+     "card": "merci"
     }
    ],
    "examples": [
@@ -9935,7 +10241,8 @@
    "variants": [
     {
      "term": "avoir du mal",
-     "region": "all"
+     "region": "all",
+     "card": "avoir-du-mal-a"
     }
    ],
    "examples": [
@@ -9961,7 +10268,8 @@
     {
      "term": "travail",
      "gender": "m",
-     "region": "all"
+     "region": "all",
+     "card": "lx-travail-noun"
     }
    ],
    "examples": [
@@ -9987,7 +10295,8 @@
     {
      "term": "parents",
      "gender": "mpl",
-     "region": "all"
+     "region": "all",
+     "card": "lx-parent-noun"
     }
    ],
    "examples": [
@@ -10013,7 +10322,8 @@
     {
      "term": "nom",
      "gender": "m",
-     "region": "all"
+     "region": "all",
+     "card": "lx-nom-noun"
     }
    ],
    "examples": [
@@ -10130,7 +10440,8 @@
    "variants": [
     {
      "term": "laisser tomber",
-     "region": "all"
+     "region": "all",
+     "card": "laisser-tomber"
     }
    ],
    "examples": [
@@ -10196,7 +10507,8 @@
     {
      "term": "boisson",
      "gender": "f",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-boisson-noun"
     }
    ],
    "examples": [
@@ -10221,13 +10533,40 @@
     {
      "term": "fontaine à eau",
      "gender": "f",
-     "region": "fr"
+     "region": "fr",
+     "card": "fontaine-a-eau"
     }
    ],
    "examples": [
     {
      "fr": "Il y a un abreuvoir au bout du couloir.",
      "en": "There's a water fountain at the end of the hall."
+    }
+   ]
+  },
+  {
+   "id": "fontaine-a-eau",
+   "type": "word",
+   "level": "B1",
+   "term": "fontaine à eau",
+   "en": [
+    "drinking fountain, water fountain",
+    "water dispenser"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Il y a une fontaine à eau au bout du couloir.",
+     "en": "There's a water fountain at the end of the hallway."
+    }
+   ],
+   "variants": [
+    {
+     "term": "abreuvoir",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-abreuvoir"
     }
    ]
   },
@@ -10246,7 +10585,8 @@
     {
      "term": "pull",
      "gender": "m",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-pull-noun"
     }
    ],
    "examples": [
@@ -10271,7 +10611,8 @@
     {
      "term": "baskets",
      "gender": "fpl",
-     "region": "fr"
+     "region": "fr",
+     "card": "tp-baskets"
     }
    ],
    "examples": [
@@ -10297,7 +10638,8 @@
     {
      "term": "tongs",
      "gender": "fpl",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-tong-noun"
     }
    ],
    "examples": [
@@ -10322,7 +10664,8 @@
     {
      "term": "gant de toilette",
      "gender": "m",
-     "region": "fr"
+     "region": "fr",
+     "card": "gant-de-toilette"
     }
    ],
    "examples": [
@@ -10331,6 +10674,34 @@
      "en": "The towels and washcloths are in the cupboard."
     }
    ]
+  },
+  {
+   "id": "gant-de-toilette",
+   "type": "word",
+   "level": "B1",
+   "term": "gant de toilette",
+   "en": [
+    "face flannel, washcloth"
+   ],
+   "region": "fr",
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Les serviettes et les gants de toilette sont dans l'armoire.",
+     "en": "The towels and flannels are in the cupboard.",
+     "region": "fr"
+    }
+   ],
+   "variants": [
+    {
+     "term": "débarbouillette",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-debarbouillette"
+    }
+   ],
+   "notes": "A small bag of towelling that fits over the hand."
   },
   {
    "id": "qc-balayeuse",
@@ -10347,7 +10718,8 @@
     {
      "term": "aspirateur",
      "gender": "m",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-aspirateur-noun"
     }
    ],
    "examples": [
@@ -10372,7 +10744,8 @@
     {
      "term": "myrtille",
      "gender": "f",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-myrtille-noun"
     }
    ],
    "examples": [
@@ -10397,7 +10770,8 @@
     {
      "term": "maïs",
      "gender": "m",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-mais-noun"
     }
    ],
    "examples": [
@@ -10422,7 +10796,8 @@
     {
      "term": "glace",
      "gender": "f",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-glace-noun"
     }
    ],
    "examples": [
@@ -10443,14 +10818,6 @@
    "en": [
     "poutine (fries, cheese curds and gravy)"
    ],
-   "variants": [
-    {
-     "term": "poutine",
-     "gender": "f",
-     "region": "fr",
-     "note": "Same word in France, for the Québec dish."
-    }
-   ],
    "examples": [
     {
      "fr": "Tu dois goûter à une vraie poutine à Montréal.",
@@ -10468,14 +10835,6 @@
    "region": "qc",
    "en": [
     "sugar shack (maple syrup cabin visited in spring)"
-   ],
-   "variants": [
-    {
-     "term": "cabane à sucre",
-     "gender": "f",
-     "region": "fr",
-     "note": "France has no equivalent and uses the Québec name."
-    }
    ],
    "examples": [
     {
@@ -10525,13 +10884,38 @@
     {
      "term": "ça caille",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "ca-caille"
     }
    ],
    "examples": [
     {
      "fr": "Il fait vraiment frette ce matin !",
      "en": "It's really freezing this morning!"
+    }
+   ]
+  },
+  {
+   "id": "ca-caille",
+   "type": "expression",
+   "level": "B1",
+   "term": "ça caille",
+   "en": [
+    "it's freezing"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ça caille ce matin, mets un bonnet !",
+     "en": "It's freezing this morning, put a hat on!"
+    }
+   ],
+   "variants": [
+    {
+     "term": "il fait frette",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-frette"
     }
    ]
   },
@@ -10549,7 +10933,8 @@
    "variants": [
     {
      "term": "embêtant(e)",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-embetant-adj"
     }
    ],
    "examples": [
@@ -10574,7 +10959,8 @@
    "variants": [
     {
      "term": "génial(e)",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-genial-adj"
     }
    ],
    "examples": [
@@ -10619,7 +11005,8 @@
    "variants": [
     {
      "term": "faire une promenade",
-     "region": "fr"
+     "region": "fr",
+     "card": "faire-une-promenade"
     }
    ],
    "examples": [
@@ -10627,11 +11014,28 @@
      "fr": "On va prendre une marche au parc après le dîner.",
      "en": "We're going for a walk in the park after lunch.",
      "region": "qc"
-    },
+    }
+   ]
+  },
+  {
+   "id": "faire-une-promenade",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire une promenade",
+   "en": [
+    "to go for a walk"
+   ],
+   "examples": [
     {
-     "fr": "On va faire une promenade au parc après le déjeuner.",
-     "en": "We're going for a walk in the park after lunch.",
-     "region": "fr"
+     "fr": "On va faire une promenade au parc cet après-midi.",
+     "en": "We're going for a walk in the park this afternoon."
+    }
+   ],
+   "variants": [
+    {
+     "term": "prendre une marche",
+     "region": "qc",
+     "card": "qc-prendre-une-marche"
     }
    ]
   },
@@ -10647,7 +11051,8 @@
    "variants": [
     {
      "term": "faire les courses",
-     "region": "fr"
+     "region": "fr",
+     "card": "tp-faire-les-courses"
     }
    ],
    "examples": [
@@ -10655,11 +11060,6 @@
      "fr": "Je dois faire l'épicerie avant de rentrer.",
      "en": "I have to do the grocery shopping before going home.",
      "region": "qc"
-    },
-    {
-     "fr": "Je dois faire les courses avant de rentrer.",
-     "en": "I have to do the grocery shopping before going home.",
-     "region": "fr"
     }
    ]
   },
@@ -10675,7 +11075,8 @@
    "variants": [
     {
      "term": "fermer la porte à clé",
-     "region": "fr"
+     "region": "fr",
+     "card": "fermer-la-porte-a-cle"
     }
    ],
    "examples": [
@@ -10683,11 +11084,33 @@
      "fr": "N'oublie pas de barrer la porte en partant.",
      "en": "Don't forget to lock the door when leaving.",
      "region": "qc"
-    },
+    }
+   ]
+  },
+  {
+   "id": "fermer-la-porte-a-cle",
+   "type": "expression",
+   "level": "B1",
+   "term": "fermer la porte à clé",
+   "en": [
+    "to lock the door"
+   ],
+   "examples": [
     {
      "fr": "N'oublie pas de fermer la porte à clé en partant.",
-     "en": "Don't forget to lock the door when leaving.",
-     "region": "fr"
+     "en": "Don't forget to lock the door when leaving."
+    }
+   ],
+   "variants": [
+    {
+     "term": "barrer la porte",
+     "region": "qc",
+     "card": "qc-barrer-la-porte"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "verrouiller la porte"
     }
    ]
   },
@@ -10705,7 +11128,8 @@
    "variants": [
     {
      "term": "se disputer",
-     "region": "all"
+     "region": "all",
+     "card": "lx-disputer-verb"
     }
    ],
    "examples": [
@@ -10729,7 +11153,8 @@
    "variants": [
     {
      "term": "papoter",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-papoter-verb"
     }
    ],
    "examples": [
@@ -10752,7 +11177,8 @@
    "variants": [
     {
      "term": "mais enfin !",
-     "region": "fr"
+     "region": "fr",
+     "card": "mais-enfin"
     }
    ],
    "examples": [
@@ -10760,14 +11186,32 @@
      "fr": "Ben voyons, tu peux pas être sérieux !",
      "en": "Come on, you can't be serious!",
      "region": "qc"
-    },
-    {
-     "fr": "Mais enfin, tu ne peux pas être sérieux !",
-     "en": "Come on, you can't be serious!",
-     "region": "fr"
     }
    ],
    "notes": "In Québec it can also be a warm \"of course!\": « Ben voyons, ça me fait plaisir ! »"
+  },
+  {
+   "id": "mais-enfin",
+   "type": "expression",
+   "level": "B1",
+   "term": "mais enfin !",
+   "en": [
+    "come on!, for heaven's sake!"
+   ],
+   "examples": [
+    {
+     "fr": "Mais enfin, tu ne peux pas être sérieux !",
+     "en": "Come on, you can't be serious!"
+    }
+   ],
+   "variants": [
+    {
+     "term": "ben voyons !",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-ben-voyons"
+    }
+   ]
   },
   {
    "id": "qc-en-arriere",
@@ -10781,7 +11225,8 @@
    "variants": [
     {
      "term": "derrière",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-derriere-adv"
     }
    ],
    "examples": [
@@ -10803,7 +11248,8 @@
    "variants": [
     {
      "term": "être en avance",
-     "region": "fr"
+     "region": "fr",
+     "card": "etre-en-avance"
     }
    ],
    "examples": [
@@ -10811,11 +11257,28 @@
      "fr": "Tu es de bonne heure aujourd'hui !",
      "en": "You're early today!",
      "region": "qc"
-    },
+    }
+   ]
+  },
+  {
+   "id": "etre-en-avance",
+   "type": "expression",
+   "level": "A2",
+   "term": "être en avance",
+   "en": [
+    "to be early"
+   ],
+   "examples": [
     {
      "fr": "Tu es en avance aujourd'hui !",
-     "en": "You're early today!",
-     "region": "fr"
+     "en": "You're early today!"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être de bonne heure",
+     "region": "qc",
+     "card": "qc-etre-de-bonne-heure"
     }
    ]
   },
@@ -12454,7 +12917,30 @@
      "fr": "Avant mon entrevue, j'avais des papillons dans l'estomac.",
      "en": "Before my interview, I had butterflies in my stomach.",
      "region": "qc"
-    },
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir des papillons dans le ventre",
+     "region": "fr",
+     "card": "papillons-dans-le-ventre"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "animal idioms"
+   ]
+  },
+  {
+   "id": "papillons-dans-le-ventre",
+   "type": "expression",
+   "level": "B1",
+   "term": "avoir des papillons dans le ventre",
+   "en": [
+    "to have butterflies in one's stomach"
+   ],
+   "region": "fr",
+   "examples": [
     {
      "fr": "Avant mon entretien, j'avais des papillons dans le ventre.",
      "en": "Before my interview, I had butterflies in my stomach.",
@@ -12463,13 +12949,14 @@
    ],
    "variants": [
     {
-     "term": "avoir des papillons dans le ventre",
-     "region": "fr"
+     "term": "avoir des papillons dans l'estomac",
+     "register": "familier",
+     "region": "qc",
+     "card": "papillons-dans-l-estomac"
     }
    ],
-   "region": "qc",
-   "tags": [
-    "animal idioms"
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -12487,23 +12974,49 @@
      "fr": "Arrête de niaiser avec la puck et décide-toi !",
      "en": "Stop dithering and make up your mind!",
      "region": "qc"
-    },
-    {
-     "fr": "Arrête de te tâter et décide-toi !",
-     "en": "Stop dithering and make up your mind!",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "se tâter",
      "region": "fr",
-     "register": "familier"
+     "register": "familier",
+     "card": "se-tater"
     }
    ],
    "region": "qc",
    "tags": [
     "everyday idioms"
+   ]
+  },
+  {
+   "id": "se-tater",
+   "type": "expression",
+   "level": "C1",
+   "term": "se tâter",
+   "en": [
+    "to be in two minds",
+    "to dither"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Arrête de te tâter et décide-toi !",
+     "en": "Stop dithering and make up your mind!"
+    }
+   ],
+   "variants": [
+    {
+     "term": "niaiser avec la puck",
+     "register": "familier",
+     "region": "qc",
+     "card": "niaiser-avec-la-puck"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "hésiter"
+    }
    ]
   },
   {
@@ -13979,6 +14492,10 @@
     {
      "fr": "Avec tous ces papiers à remplir, on n'est pas sortis de l'auberge.",
      "en": "With all these forms to fill in, we're not out of the woods yet."
+    },
+    {
+     "fr": "Il reste trois examens, on n'est pas sortis de l'auberge.",
+     "en": "There are three exams left, we're not out of the woods yet."
     }
    ],
    "tags": [
@@ -14038,12 +14555,37 @@
    "variants": [
     {
      "term": "faire la file",
-     "region": "qc"
+     "region": "qc",
+     "card": "faire-la-file"
     }
    ],
    "tags": [
     "everyday idioms"
    ]
+  },
+  {
+   "id": "faire-la-file",
+   "type": "expression",
+   "level": "A2",
+   "term": "faire la file",
+   "en": [
+    "to queue, to wait in line"
+   ],
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "On a fait la file une heure pour entrer.",
+     "en": "We queued for an hour to get in.",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "faire la queue",
+     "card": "faire-la-queue"
+    }
+   ],
+   "notes": "Also said in Belgium and Switzerland."
   },
   {
    "id": "tirer-son-epingle-du-jeu",
@@ -16198,6 +16740,13 @@
    ],
    "uses": [
     "feelings"
+   ],
+   "variants": [
+    {
+     "term": "avoir le goût de + infinitif",
+     "region": "qc",
+     "card": "avoir-le-gout-de"
+    }
    ]
   },
   {
@@ -19288,7 +19837,8 @@
    "variants": [
     {
      "term": "tantôt",
-     "region": "qc"
+     "region": "qc",
+     "card": "lx-tantot-adv"
     }
    ],
    "notes": "The tense tells you which: later today with the future or present, earlier today with the past. À tout à l'heure means see you later. In Québec, tantôt is used the same way."
@@ -19892,7 +20442,8 @@
     },
     {
      "term": "alors",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-alors-adv"
     }
    ],
    "notes": "Short for « ça fait que ». Very common in casual Québec speech; in writing, use « donc » or « alors »."
@@ -19919,7 +20470,8 @@
    "variants": [
     {
      "term": "oui",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-oui-adv"
     },
     {
      "term": "ouais",
@@ -20903,6 +21455,10 @@
     {
      "fr": "Au moment de lui dire au revoir, j'avais la gorge serrée.",
      "en": "When it came to saying goodbye, I had a lump in my throat."
+    },
+    {
+     "fr": "À la fin du spectacle, j'avais la gorge serrée.",
+     "en": "At the end of the show, I had a lump in my throat."
     }
    ],
    "tags": [
@@ -21003,22 +21559,19 @@
      "fr": "Pourquoi tu fais la baboune ? T'as perdu ta partie ?",
      "en": "Why are you sulking? Did you lose your game?",
      "region": "qc"
-    },
-    {
-     "fr": "Pourquoi tu fais la tête ? Tu as perdu ta partie ?",
-     "en": "Why are you sulking? Did you lose your game?",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "faire la tête",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "faire-la-tete"
     },
     {
      "term": "bouder",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-bouder-verb"
     }
    ],
    "notes": "A baboune is a pout, the face of someone who sulks.",
@@ -21042,7 +21595,38 @@
      "fr": "Demande pas à Luc de monter la tente, il a les deux pieds dans la même bottine.",
      "en": "Don't ask Luc to put up the tent, he's hopeless.",
      "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "avoir les deux pieds dans le même sabot",
+     "register": "familier",
+     "region": "fr",
+     "card": "deux-pieds-dans-le-meme-sabot"
     },
+    {
+     "term": "être maladroit",
+     "register": "courant",
+     "card": "lx-maladroit-adj"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "body idioms"
+   ]
+  },
+  {
+   "id": "deux-pieds-dans-le-meme-sabot",
+   "type": "expression",
+   "level": "C1",
+   "term": "avoir les deux pieds dans le même sabot",
+   "en": [
+    "to be clumsy and helpless",
+    "not to be very resourceful"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
     {
      "fr": "Ne demande pas à Luc de monter la tente, il a les deux pieds dans le même sabot.",
      "en": "Don't ask Luc to put up the tent, he's hopeless.",
@@ -21051,18 +21635,11 @@
    ],
    "variants": [
     {
-     "term": "avoir les deux pieds dans le même sabot",
+     "term": "avoir les deux pieds dans la même bottine",
      "register": "familier",
-     "region": "fr"
-    },
-    {
-     "term": "être maladroit",
-     "register": "courant"
+     "region": "qc",
+     "card": "deux-pieds-dans-la-meme-bottine"
     }
-   ],
-   "region": "qc",
-   "tags": [
-    "body idioms"
    ]
   },
   {
@@ -21306,17 +21883,13 @@
      "fr": "Prends ton parapluie, il mouille.",
      "en": "Take your umbrella, it's raining.",
      "region": "qc"
-    },
-    {
-     "fr": "Prends ton parapluie, il pleut.",
-     "en": "Take your umbrella, it's raining.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "il pleut",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-pleuvoir-verb"
     }
    ],
    "notes": "In France, mouiller only means to make wet.",
@@ -21401,6 +21974,11 @@
     {
      "fr": "Il a réparé le vélo en deux temps, trois mouvements.",
      "en": "He fixed the bike in no time."
+    },
+    {
+     "fr": "Ma mère a préparé le dîner en deux temps, trois mouvements.",
+     "en": "My mother made supper in no time.",
+     "region": "fr"
     }
    ],
    "tags": [
@@ -21597,6 +22175,10 @@
     {
      "fr": "Avec le bruit des voisins, j'ai fini par péter les plombs.",
      "en": "With the neighbours' noise, I ended up losing it."
+    },
+    {
+     "fr": "Quand il a vu la facture, il a pété les plombs.",
+     "en": "When he saw the bill, he blew a fuse."
     }
    ],
    "synonyms": [
@@ -22069,17 +22651,13 @@
      "fr": "Tu peux pas venir ? C'est de valeur.",
      "en": "You can't come? That's a shame.",
      "region": "qc"
-    },
-    {
-     "fr": "Tu ne peux pas venir ? C'est dommage.",
-     "en": "You can't come? That's a shame.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "c'est dommage",
-     "register": "courant"
+     "register": "courant",
+     "card": "c-est-dommage"
     }
    ],
    "notes": "With que, the subjunctive follows: c'est de valeur qu'il pleuve.",
@@ -22106,11 +22684,6 @@
      "fr": "Payer vingt piasses pour un café ? Ça a pas d'allure !",
      "en": "Pay twenty bucks for a coffee? That's ridiculous!",
      "region": "qc"
-    },
-    {
-     "fr": "Payer vingt euros pour un café ? C'est n'importe quoi !",
-     "en": "Pay twenty euros for a coffee? That's ridiculous!",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -22120,7 +22693,8 @@
     },
     {
      "term": "c'est n'importe quoi",
-     "register": "familier"
+     "register": "familier",
+     "card": "c-est-n-importe-quoi"
     }
    ],
    "notes": "Said without ne. Avoir de l'allure is to make sense: ça a de l'allure, that's reasonable.",
@@ -22147,11 +22721,6 @@
      "fr": "T'es en retard ? C'est correct, on commence à peine.",
      "en": "You're late? That's OK, we're only just starting.",
      "region": "qc"
-    },
-    {
-     "fr": "Tu es en retard ? C'est bon, on commence à peine.",
-     "en": "You're late? That's OK, we're only just starting.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -22186,18 +22755,14 @@
      "fr": "Il reste trois examens, on n'est pas sortis du bois.",
      "en": "There are three exams left, we're not out of the woods yet.",
      "region": "qc"
-    },
-    {
-     "fr": "Il reste trois examens, on n'est pas sortis de l'auberge.",
-     "en": "There are three exams left, we're not out of the woods yet.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "ne pas être sorti de l'auberge",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "ne-pas-etre-sorti-de-l-auberge"
     }
    ],
    "region": "qc",
@@ -22219,27 +22784,54 @@
      "fr": "Pendant le film, mon père cognait des clous sur le divan.",
      "en": "During the film, my father was nodding off on the sofa.",
      "region": "qc"
-    },
-    {
-     "fr": "Pendant le film, mon père piquait du nez sur le canapé.",
-     "en": "During the film, my father was nodding off on the sofa.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "piquer du nez",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "piquer-du-nez"
     },
     {
      "term": "somnoler",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-somnoler-verb"
     }
    ],
    "region": "qc",
    "tags": [
     "everyday idioms"
+   ]
+  },
+  {
+   "id": "piquer-du-nez",
+   "type": "expression",
+   "level": "B2",
+   "term": "piquer du nez",
+   "en": [
+    "to nod off"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Pendant le film, mon père piquait du nez sur le canapé.",
+     "en": "During the film, my father was nodding off on the sofa."
+    }
+   ],
+   "variants": [
+    {
+     "term": "cogner des clous",
+     "register": "familier",
+     "region": "qc",
+     "card": "cogner-des-clous"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "somnoler",
+     "card": "lx-somnoler-verb"
+    }
    ]
   },
   {
@@ -22256,17 +22848,13 @@
      "fr": "À la fin du spectacle, j'avais le motton.",
      "en": "At the end of the show, I had a lump in my throat.",
      "region": "qc"
-    },
-    {
-     "fr": "À la fin du spectacle, j'avais la gorge serrée.",
-     "en": "At the end of the show, I had a lump in my throat.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "avoir la gorge serrée",
-     "register": "courant"
+     "register": "courant",
+     "card": "la-gorge-serree"
     }
    ],
    "notes": "Avoir le motton can also mean to be rolling in money, and faire le motton is to make a lot of money.",
@@ -22293,22 +22881,19 @@
      "fr": "Fâche-toi pas, je te tire la pipe !",
      "en": "Don't get mad, I'm pulling your leg!",
      "region": "qc"
-    },
-    {
-     "fr": "Ne te fâche pas, je te charrie !",
-     "en": "Don't get mad, I'm pulling your leg!",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "charrier (qqn)",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-charrier-verb"
     },
     {
      "term": "taquiner (qqn)",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-taquiner-verb"
     }
    ],
    "region": "qc",
@@ -22331,11 +22916,6 @@
      "fr": "Avant son audition, Julie était sur le gros nerf.",
      "en": "Before her audition, Julie was really on edge.",
      "region": "qc"
-    },
-    {
-     "fr": "Avant son audition, Julie était sur les nerfs.",
-     "en": "Before her audition, Julie was really on edge.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -22364,27 +22944,49 @@
      "fr": "Le vendredi soir, il aime lâcher son fou au karaoké.",
      "en": "On Friday nights, he likes to let loose at karaoke.",
      "region": "qc"
-    },
-    {
-     "fr": "Le vendredi soir, il aime s'éclater au karaoké.",
-     "en": "On Friday nights, he likes to let loose at karaoke.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "s'éclater",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "s-eclater"
     },
     {
      "term": "se défouler",
-     "register": "courant"
+     "register": "courant",
+     "card": "lx-defouler-verb"
     }
    ],
    "region": "qc",
    "tags": [
     "everyday idioms"
+   ]
+  },
+  {
+   "id": "s-eclater",
+   "type": "expression",
+   "level": "B2",
+   "term": "s'éclater",
+   "en": [
+    "to have a great time",
+    "to have a blast"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Le vendredi soir, il aime s'éclater au karaoké.",
+     "en": "On Friday nights, he likes to have a blast at karaoke."
+    }
+   ],
+   "variants": [
+    {
+     "term": "lâcher son fou",
+     "register": "familier",
+     "region": "qc",
+     "card": "lacher-son-fou"
+    }
    ]
   },
   {
@@ -22402,11 +23004,6 @@
      "fr": "J'en ai plein le casque de ses retards.",
      "en": "I've had enough of his lateness.",
      "region": "qc"
-    },
-    {
-     "fr": "J'en ai ras le bol de ses retards.",
-     "en": "I've had enough of his lateness.",
-     "region": "fr"
     }
    ],
    "synonyms": [
@@ -22419,7 +23016,8 @@
     {
      "term": "en avoir ras le bol",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "en-avoir-ras-le-bol"
     },
     {
      "term": "en avoir assez",
@@ -22448,11 +23046,6 @@
      "fr": "Quand il a vu la facture, il a pété une coche.",
      "en": "When he saw the bill, he blew a fuse.",
      "region": "qc"
-    },
-    {
-     "fr": "Quand il a vu la facture, il a pété les plombs.",
-     "en": "When he saw the bill, he blew a fuse.",
-     "region": "fr"
     }
    ],
    "synonyms": [
@@ -22465,7 +23058,8 @@
     {
      "term": "péter les plombs",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "peter-les-plombs"
     },
     {
      "term": "s'emporter",
@@ -22495,18 +23089,14 @@
      "fr": "Ils ont pris une brosse le soir de la Saint-Jean.",
      "en": "They got drunk on Saint-Jean night.",
      "region": "qc"
-    },
-    {
-     "fr": "Ils ont pris une cuite le soir de la fête de la Musique.",
-     "en": "They got drunk on the night of the Fête de la Musique.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "prendre une cuite",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-cuite-noun"
     }
    ],
    "notes": "Also virer une brosse. Être sur la brosse is to be on a bender.",
@@ -22529,11 +23119,6 @@
      "fr": "L'entrepreneur a tourné les coins ronds et le toit coule déjà.",
      "en": "The builder cut corners and the roof is already leaking.",
      "region": "qc"
-    },
-    {
-     "fr": "L'entrepreneur a bâclé le travail et le toit fuit déjà.",
-     "en": "The builder cut corners and the roof is already leaking.",
-     "region": "fr"
     }
    ],
    "synonyms": [
@@ -22546,7 +23131,8 @@
     {
      "term": "bâcler (qqch)",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-bacler-verb"
     },
     {
      "term": "faire les choses à moitié",
@@ -22573,11 +23159,6 @@
      "fr": "Ma grand-mère a quatre-vingt-dix ans et elle est vite sur ses patins.",
      "en": "My grandmother is ninety and she's quick on the uptake.",
      "region": "qc"
-    },
-    {
-     "fr": "Ma grand-mère a quatre-vingt-dix ans et elle a l'esprit vif.",
-     "en": "My grandmother is ninety and she's quick on the uptake.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -22605,22 +23186,19 @@
      "fr": "Ma mère a fait le souper en criant ciseau.",
      "en": "My mother made supper in no time.",
      "region": "qc"
-    },
-    {
-     "fr": "Ma mère a préparé le dîner en deux temps, trois mouvements.",
-     "en": "My mother made supper in no time.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "en deux temps, trois mouvements",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "deux-temps-trois-mouvements"
     },
     {
      "term": "en un clin d'œil",
-     "register": "courant"
+     "register": "courant",
+     "card": "en-un-clin-d-oeil"
     }
    ],
    "region": "qc",
@@ -22642,18 +23220,14 @@
      "fr": "Il m'a demandé de payer son billet ? Il a du front tout le tour de la tête !",
      "en": "He asked me to pay for his ticket? He's got a nerve!",
      "region": "qc"
-    },
-    {
-     "fr": "Il m'a demandé de payer son billet ? Il a du culot !",
-     "en": "He asked me to pay for his ticket? He's got a nerve!",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "avoir du culot",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-culot-noun"
     },
     {
      "term": "avoir de l'audace",
@@ -22680,18 +23254,14 @@
      "fr": "Toute la soirée, il lui a chanté la pomme.",
      "en": "All evening, he was sweet-talking her.",
      "region": "qc"
-    },
-    {
-     "fr": "Toute la soirée, il l'a draguée.",
-     "en": "All evening, he was sweet-talking her.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "draguer (qqn)",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-draguer-verb"
     },
     {
      "term": "faire du charme (à qqn)",
@@ -22717,11 +23287,6 @@
      "fr": "Mon grand-père disait qu'on était nés pour un petit pain, mais ses enfants sont allés à l'université.",
      "en": "My grandfather used to say we were born to a modest lot, but his children went to university.",
      "region": "qc"
-    },
-    {
-     "fr": "Mon grand-père disait qu'il fallait se contenter de peu, mais ses enfants sont allés à l'université.",
-     "en": "My grandfather used to say we were born to a modest lot, but his children went to university.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -22751,7 +23316,38 @@
      "fr": "Désolée, j'ai de la broue dans le toupet cette semaine.",
      "en": "Sorry, I'm swamped this week.",
      "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "être sous l'eau",
+     "register": "familier",
+     "region": "fr",
+     "card": "etre-sous-l-eau"
     },
+    {
+     "term": "être débordé",
+     "register": "courant",
+     "card": "tp-etre-debordee"
+    }
+   ],
+   "region": "qc",
+   "tags": [
+    "everyday idioms"
+   ]
+  },
+  {
+   "id": "etre-sous-l-eau",
+   "type": "expression",
+   "level": "B2",
+   "term": "être sous l'eau",
+   "en": [
+    "to be swamped",
+    "to be up to one's neck in work"
+   ],
+   "register": "familier",
+   "region": "fr",
+   "examples": [
     {
      "fr": "Désolée, je suis sous l'eau cette semaine.",
      "en": "Sorry, I'm swamped this week.",
@@ -22760,18 +23356,17 @@
    ],
    "variants": [
     {
-     "term": "être sous l'eau",
+     "term": "avoir de la broue dans le toupet",
      "register": "familier",
-     "region": "fr"
-    },
-    {
-     "term": "être débordé",
-     "register": "courant"
+     "region": "qc",
+     "card": "de-la-broue-dans-le-toupet"
     }
    ],
-   "region": "qc",
-   "tags": [
-    "everyday idioms"
+   "synonyms": [
+    {
+     "term": "être débordé",
+     "card": "tp-etre-debordee"
+    }
    ]
   },
   {
@@ -22788,18 +23383,14 @@
      "fr": "Depuis que son chum est parti, elle a la falle basse.",
      "en": "Since her boyfriend left, she's been down in the dumps.",
      "region": "qc"
-    },
-    {
-     "fr": "Depuis que son copain est parti, elle a le cafard.",
-     "en": "Since her boyfriend left, she's been down in the dumps.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "avoir le cafard",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "avoir-le-cafard"
     },
     {
      "term": "avoir le moral à zéro",
@@ -22828,11 +23419,6 @@
      "fr": "Il a du talent, mais il a des croûtes à manger.",
      "en": "He's talented, but he still has a lot to learn.",
      "region": "qc"
-    },
-    {
-     "fr": "Il a du talent, mais il a encore beaucoup à apprendre.",
-     "en": "He's talented, but he still has a lot to learn.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -22861,27 +23447,55 @@
      "fr": "Arrête de t'enfarger dans les fleurs du tapis, ton texte est très bon.",
      "en": "Stop getting hung up on details, your text is very good.",
      "region": "qc"
-    },
-    {
-     "fr": "Arrête de couper les cheveux en quatre, ton texte est très bon.",
-     "en": "Stop getting hung up on details, your text is very good.",
-     "region": "fr"
     }
    ],
    "variants": [
     {
      "term": "couper les cheveux en quatre",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "couper-les-cheveux-en-quatre"
     },
     {
      "term": "chercher la petite bête",
-     "register": "familier"
+     "register": "familier",
+     "card": "chercher-la-petite-bete"
     }
    ],
    "region": "qc",
    "tags": [
     "everyday idioms"
+   ]
+  },
+  {
+   "id": "couper-les-cheveux-en-quatre",
+   "type": "expression",
+   "level": "C1",
+   "term": "couper les cheveux en quatre",
+   "en": [
+    "to split hairs",
+    "to get hung up on details"
+   ],
+   "examples": [
+    {
+     "fr": "Arrête de couper les cheveux en quatre, ton texte est très bon.",
+     "en": "Stop splitting hairs, your text is very good."
+    }
+   ],
+   "variants": [
+    {
+     "term": "s'enfarger dans les fleurs du tapis",
+     "register": "familier",
+     "region": "qc",
+     "card": "s-enfarger-dans-les-fleurs-du-tapis"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "chercher la petite bête",
+     "register": "familier",
+     "card": "chercher-la-petite-bete"
+    }
    ]
   },
   {
@@ -23807,17 +24421,13 @@
     {
      "fr": "Joyeux anniversaire, Léa ! Tu as quel âge maintenant ?",
      "en": "Happy birthday, Léa! How old are you now?"
-    },
-    {
-     "fr": "Bonne fête, ma belle ! Tu as quel âge maintenant ?",
-     "en": "Happy birthday, sweetheart! How old are you now?",
-     "region": "qc"
     }
    ],
    "variants": [
     {
      "term": "bonne fête !",
-     "region": "qc"
+     "region": "qc",
+     "card": "bonne-fete"
     }
    ],
    "synonyms": [
@@ -23826,6 +24436,30 @@
     }
    ],
    "notes": "In Québec, bonne fête is the usual way to say happy birthday, though joyeux anniversaire is said too. In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères)."
+  },
+  {
+   "id": "bonne-fete",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonne fête !",
+   "en": [
+    "happy birthday!"
+   ],
+   "region": "qc",
+   "examples": [
+    {
+     "fr": "Bonne fête, ma belle ! Tu as quel âge maintenant ?",
+     "en": "Happy birthday, sweetheart! How old are you now?",
+     "region": "qc"
+    }
+   ],
+   "variants": [
+    {
+     "term": "joyeux anniversaire !",
+     "card": "joyeux-anniversaire"
+    }
+   ],
+   "notes": "In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères)."
   },
   {
    "id": "a-tout-a-l-heure",
@@ -23840,20 +24474,43 @@
     {
      "fr": "Je descends acheter du pain. À tout à l'heure !",
      "en": "I'm popping down to buy some bread. See you in a bit!"
-    },
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à tantôt",
+     "region": "qc",
+     "card": "a-tantot"
+    }
+   ],
+   "notes": "For later the same day. À plus tard is vaguer.",
+   "uses": [
+    "goodbye"
+   ]
+  },
+  {
+   "id": "a-tantot",
+   "type": "expression",
+   "level": "A2",
+   "term": "à tantôt",
+   "en": [
+    "see you later (today)",
+    "see you in a bit"
+   ],
+   "region": "qc",
+   "examples": [
     {
      "fr": "Je descends acheter du pain. À tantôt !",
      "en": "I'm popping down to buy some bread. See you in a bit!",
      "region": "qc"
     }
    ],
-   "synonyms": [
+   "variants": [
     {
-     "term": "à tantôt",
-     "region": "qc"
+     "term": "à tout à l'heure",
+     "card": "a-tout-a-l-heure"
     }
    ],
-   "notes": "For later the same day. À plus tard is vaguer.",
    "uses": [
     "goodbye"
    ]
@@ -23977,6 +24634,11 @@
     {
      "fr": "Payer pour respirer de l'air pur ? C'est n'importe quoi !",
      "en": "Paying to breathe clean air? That's ridiculous!"
+    },
+    {
+     "fr": "Payer vingt euros pour un café ? C'est n'importe quoi !",
+     "en": "Pay twenty euros for a coffee? That's ridiculous!",
+     "region": "fr"
     }
    ],
    "notes": "N'importe quoi on its own is anything at all: tu peux dire n'importe quoi.",
@@ -24036,7 +24698,8 @@
      "term": "lycée",
      "gender": "m",
      "region": "fr",
-     "note": "The nearest French equivalent. A cégep comes after five years of secondary school and gives two years of study before university, or a three-year technical diploma."
+     "note": "The nearest French equivalent. A cégep comes after five years of secondary school and gives two years of study before university, or a three-year technical diploma.",
+     "card": "lx-lycee-noun"
     }
    ],
    "examples": [
@@ -24044,11 +24707,6 @@
      "fr": "Mon frère étudie en musique au cégep.",
      "en": "My brother studies music at CEGEP.",
      "region": "qc"
-    },
-    {
-     "fr": "Mon frère étudie la musique au lycée.",
-     "en": "My brother studies music at sixth-form college.",
-     "region": "fr"
     }
    ],
    "notes": "Short for collège d'enseignement général et professionnel."
@@ -24066,7 +24724,8 @@
    "variants": [
     {
      "term": "cher",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-cher-adj"
     }
    ],
    "examples": [
@@ -24074,11 +24733,6 @@
      "fr": "Les restaurants du centre-ville sont dispendieux.",
      "en": "Restaurants downtown are expensive.",
      "region": "qc"
-    },
-    {
-     "fr": "Les restaurants du centre-ville sont chers.",
-     "en": "Restaurants in the town centre are expensive.",
-     "region": "fr"
     }
    ],
    "notes": "In France the word sounds old-fashioned or formal, and cher is the everyday word.",
@@ -24101,7 +24755,8 @@
     {
      "term": "moustique",
      "gender": "m",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-moustique-noun"
     }
    ],
    "examples": [
@@ -24109,11 +24764,6 @@
      "fr": "Le soir, au lac, il y a plein de maringouins.",
      "en": "In the evening, at the lake, there are loads of mosquitoes.",
      "region": "qc"
-    },
-    {
-     "fr": "Le soir, au lac, il y a plein de moustiques.",
-     "en": "In the evening, at the lake, there are loads of mosquitoes.",
-     "region": "fr"
     }
    ]
   },
@@ -24133,7 +24783,8 @@
     {
      "term": "chanson",
      "gender": "f",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-chanson-noun"
     }
    ],
    "examples": [
@@ -24141,11 +24792,6 @@
      "fr": "C'est ma toune préférée, monte le volume !",
      "en": "It's my favourite song, turn it up!",
      "region": "qc"
-    },
-    {
-     "fr": "C'est ma chanson préférée, monte le son !",
-     "en": "It's my favourite song, turn it up!",
-     "region": "fr"
     }
    ]
   },
@@ -24166,11 +24812,13 @@
     {
      "term": "jouet",
      "gender": "m",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-jouet-noun"
     },
     {
      "term": "babiole",
-     "gender": "f"
+     "gender": "f",
+     "card": "lx-babiole-noun"
     }
    ],
    "examples": [
@@ -24178,11 +24826,6 @@
      "fr": "Range tes bébelles avant le souper.",
      "en": "Put your toys away before supper.",
      "region": "qc"
-    },
-    {
-     "fr": "Range tes jouets avant le dîner.",
-     "en": "Put your toys away before dinner.",
-     "region": "fr"
     }
    ]
   },
@@ -24201,7 +24844,8 @@
     {
      "term": "pain au chocolat",
      "gender": "m",
-     "region": "fr"
+     "region": "fr",
+     "card": "pain-au-chocolat"
     }
    ],
    "examples": [
@@ -24209,14 +24853,35 @@
      "fr": "Je prendrais un café et une chocolatine, s'il vous plaît.",
      "en": "I'd like a coffee and a pain au chocolat, please.",
      "region": "qc"
-    },
-    {
-     "fr": "Je prendrais un café et un pain au chocolat, s'il vous plaît.",
-     "en": "I'd like a coffee and a pain au chocolat, please.",
-     "region": "fr"
     }
    ],
    "notes": "In the south-west of France people say chocolatine too, and which word is right is a running joke."
+  },
+  {
+   "id": "pain-au-chocolat",
+   "type": "word",
+   "level": "A2",
+   "term": "pain au chocolat",
+   "en": [
+    "pain au chocolat (chocolate pastry)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Je prendrais un café et un pain au chocolat, s'il vous plaît.",
+     "en": "I'd like a coffee and a pain au chocolat, please."
+    }
+   ],
+   "variants": [
+    {
+     "term": "chocolatine",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-chocolatine"
+    }
+   ],
+   "notes": "In the south-west of France, people say chocolatine too."
   },
   {
    "id": "qc-banc-de-neige",
@@ -24233,7 +24898,8 @@
     {
      "term": "congère",
      "gender": "f",
-     "region": "fr"
+     "region": "fr",
+     "card": "congere"
     }
    ],
    "examples": [
@@ -24241,14 +24907,36 @@
      "fr": "La déneigeuse a laissé un énorme banc de neige devant l'entrée.",
      "en": "The snowplough left a huge snowbank in front of the driveway.",
      "region": "qc"
-    },
+    }
+   ],
+   "notes": "A congère is piled up by the wind. In Québec, a banc de neige is also the heap that ploughs leave along the street."
+  },
+  {
+   "id": "congere",
+   "type": "word",
+   "level": "B2",
+   "term": "congère",
+   "en": [
+    "snowdrift"
+   ],
+   "region": "fr",
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
     {
      "fr": "Le vent a formé une énorme congère devant l'entrée.",
      "en": "The wind piled up a huge snowdrift in front of the driveway.",
      "region": "fr"
     }
    ],
-   "notes": "A congère is piled up by the wind. In Québec, a banc de neige is also the heap that ploughs leave along the street."
+   "variants": [
+    {
+     "term": "banc de neige",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-banc-de-neige"
+    }
+   ]
   },
   {
    "id": "qc-sloche",
@@ -24266,12 +24954,14 @@
     {
      "term": "neige fondue",
      "gender": "f",
-     "region": "fr"
+     "region": "fr",
+     "card": "neige-fondue"
     },
     {
      "term": "gadoue",
      "gender": "f",
-     "register": "familier"
+     "register": "familier",
+     "card": "lx-gadoue-noun"
     }
    ],
    "examples": [
@@ -24279,14 +24969,44 @@
      "fr": "Mets tes bottes, il y a de la sloche partout.",
      "en": "Put your boots on, there's slush everywhere.",
      "region": "qc"
-    },
-    {
-     "fr": "Mets tes bottes, il y a de la neige fondue partout.",
-     "en": "Put your boots on, there's slush everywhere.",
-     "region": "fr"
     }
    ],
    "notes": "Also written slush. In careful writing, Québec style guides prefer gadoue or neige fondue."
+  },
+  {
+   "id": "neige-fondue",
+   "type": "word",
+   "level": "B2",
+   "term": "neige fondue",
+   "en": [
+    "slush",
+    "sleet"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Mets tes bottes, il y a de la neige fondue partout.",
+     "en": "Put your boots on, there's slush everywhere."
+    }
+   ],
+   "variants": [
+    {
+     "term": "sloche",
+     "gender": "f",
+     "register": "familier",
+     "region": "qc",
+     "card": "qc-sloche"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "gadoue",
+     "gender": "f",
+     "register": "familier",
+     "card": "lx-gadoue-noun"
+    }
+   ]
   },
   {
    "id": "qc-pate-chinois",
@@ -24304,7 +25024,8 @@
      "term": "hachis parmentier",
      "gender": "m",
      "region": "fr",
-     "note": "The French dish has no layer of corn."
+     "note": "The French dish has no layer of corn.",
+     "card": "hachis-parmentier"
     }
    ],
    "examples": [
@@ -24312,11 +25033,32 @@
      "fr": "Le lundi, chez nous, c'est pâté chinois.",
      "en": "On Mondays, at our place, it's shepherd's pie.",
      "region": "qc"
-    },
+    }
+   ]
+  },
+  {
+   "id": "hachis-parmentier",
+   "type": "word",
+   "level": "B1",
+   "term": "hachis parmentier",
+   "en": [
+    "cottage pie, shepherd's pie"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
     {
      "fr": "Le lundi, chez nous, c'est hachis parmentier.",
-     "en": "On Mondays, at our place, it's shepherd's pie.",
-     "region": "fr"
+     "en": "On Mondays, at our place, it's shepherd's pie."
+    }
+   ],
+   "variants": [
+    {
+     "term": "pâté chinois",
+     "gender": "m",
+     "region": "qc",
+     "note": "The Québec dish adds a layer of corn.",
+     "card": "qc-pate-chinois"
     }
    ]
   },
@@ -24343,11 +25085,6 @@
      "fr": "À Noël, ma tante fait toujours une tourtière.",
      "en": "At Christmas, my aunt always makes a meat pie.",
      "region": "qc"
-    },
-    {
-     "fr": "À Noël, ma tante fait toujours une tourte à la viande.",
-     "en": "At Christmas, my aunt always makes a meat pie.",
-     "region": "fr"
     }
    ],
    "notes": "In France, a tourtière is the dish a pie is baked in."
@@ -24367,7 +25104,8 @@
     {
      "term": "rillettes",
      "gender": "fpl",
-     "region": "fr"
+     "region": "fr",
+     "card": "rillettes"
     }
    ],
    "examples": [
@@ -24375,11 +25113,31 @@
      "fr": "Le matin, il mange des rôties aux cretons.",
      "en": "In the morning, he eats toast with cretons.",
      "region": "qc"
-    },
+    }
+   ]
+  },
+  {
+   "id": "rillettes",
+   "type": "word",
+   "level": "B2",
+   "term": "rillettes",
+   "en": [
+    "rillettes (potted shredded pork)"
+   ],
+   "gender": "fpl",
+   "pos": "nom",
+   "examples": [
     {
      "fr": "Le matin, il mange des tartines de rillettes.",
-     "en": "In the morning, he eats bread with rillettes.",
-     "region": "fr"
+     "en": "In the morning, he eats bread with rillettes."
+    }
+   ],
+   "variants": [
+    {
+     "term": "cretons",
+     "gender": "mpl",
+     "region": "qc",
+     "card": "qc-cretons"
     }
    ]
   },
@@ -24510,11 +25268,6 @@
      "fr": "Dimanche, on passe à l'heure avancée.",
      "en": "On Sunday the clocks go forward.",
      "region": "qc"
-    },
-    {
-     "fr": "Dimanche, on passe à l'heure d'été.",
-     "en": "On Sunday the clocks go forward.",
-     "region": "fr"
     }
    ],
    "variants": [
@@ -24522,10 +25275,37 @@
      "term": "heure d'été",
      "gender": "f",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "heure-d-ete"
     }
    ],
    "notes": "Québec also says « l'heure d'été », less often. Winter time is « l'heure normale » or « l'heure d'hiver » in Québec, and « l'heure d'hiver » in France. « À une heure avancée de la nuit » means late at night, everywhere."
+  },
+  {
+   "id": "heure-d-ete",
+   "type": "word",
+   "level": "A2",
+   "term": "heure d'été",
+   "en": [
+    "daylight saving time",
+    "summer time"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "Dimanche, on passe à l'heure d'été.",
+     "en": "On Sunday the clocks go forward."
+    }
+   ],
+   "variants": [
+    {
+     "term": "heure avancée",
+     "gender": "f",
+     "region": "qc",
+     "card": "heure-avancee"
+    }
+   ]
   }
  ]
 }

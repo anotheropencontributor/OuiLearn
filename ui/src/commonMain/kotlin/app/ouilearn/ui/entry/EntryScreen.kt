@@ -443,9 +443,12 @@ private fun EntryPage(
                     SelectableText {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs)
-                            EntryDetails(entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false)
+                            EntryDetails(
+                                entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false,
+                                onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
+                            )
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
-                            val headTerm = entry.termFor(state.settings.region)
+                            val headTerm = entry.term
                             val conjugation = remember(headTerm, entry.pos) {
                                 app.ouilearn.core.text.FrenchConjugator.conjugate(headTerm, entry.pos)
                             }

@@ -120,7 +120,7 @@ internal class SetupViewModel(private val data: DataServices, private val speake
                     data.study.grade(first.card, rating, first.settings, durationMs = now - shownAt, now = now)
                 }
                 answered = true
-                onSaved(first.entry.termFor(first.settings.region), first.intervals.getValue(rating))
+                onSaved(first.entry.term, first.intervals.getValue(rating))
             } finally {
                 _saving.value = false
             }

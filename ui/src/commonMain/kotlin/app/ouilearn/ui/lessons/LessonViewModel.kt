@@ -56,7 +56,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 
 enum class LessonStage { Learn, Practise, Finished }
 
-/** A word the lesson uses, as the learner's region writes it. */
+/** A word the lesson uses, as its card shows it. */
 data class LessonWord(val id: String, val term: String, val started: Boolean, val known: Boolean, val touched: Boolean)
 
 data class LessonUi(
@@ -152,13 +152,12 @@ class LessonViewModel(
 
     private suspend fun loadWords(lesson: Lesson) {
         deckReady.first { it }
-        val region = settingsRepo.current().region
         val entries = deck.getAll(lesson.words)
         startedWords = deck.startedAmong(library.flatMapTo(HashSet()) { it.words })
         val known = deck.knownAmong(lesson.words)
         val touched = study.touchedAmong(lesson.words)
         val words = lesson.words.mapNotNull { wid ->
-            entries[wid]?.let { LessonWord(wid, it.shownTerm(region), wid in startedWords, wid in known, wid in touched) }
+            entries[wid]?.let { LessonWord(wid, it.shownTerm(), wid in startedWords, wid in known, wid in touched) }
         }
         _state.update { it.copy(words = words) }
         // A page brought back after Android closed the app has no next lesson yet.

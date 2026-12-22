@@ -140,13 +140,12 @@ class PractiseViewModel(
         // A different situation each time, when there is more than one.
         val previous = _state.value?.situation
         val (situation, entries) = pool.entries.filter { it.key != previous }.randomOrNull() ?: pool.entries.randomOrNull() ?: return
-        val region = settings.region
-        val registers = entries.map { it.registerFor(region) }.distinct()
+        val registers = entries.map { it.register }.distinct()
         val register = registers.random()
         _state.value = Drill(
             situation = situation,
             register = register,
-            answers = entries.sortedWith(compareBy<Entry>({ it.registerFor(region) != register }, { it.registerRank(region) })),
+            answers = entries.sortedWith(compareBy<Entry>({ it.register != register }, { it.registerRank() })),
             revealed = false,
             settings = settings,
         )
@@ -225,13 +224,13 @@ fun PractiseScreen(onBack: () -> Unit) {
                     }
                 } else {
                     d.answers.forEach { entry ->
-                        val phrase = entry.termFor(d.settings.region)
+                        val phrase = entry.term
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     FrenchText(fr(phrase), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
-                                    RegisterTag(entry.registerFor(d.settings.region))
-                                    RegionTag(entry.regionFor(d.settings.region))
+                                    RegisterTag(entry.register)
+                                    RegionTag(entry.region)
                                 }
                                 Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }

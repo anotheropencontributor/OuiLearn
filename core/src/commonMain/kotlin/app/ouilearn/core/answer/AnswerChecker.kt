@@ -60,15 +60,15 @@ class AnswerChecker(
         if (typed.isEmpty()) return AnswerResult(Verdict.Wrong, null)
         if (entry.type == EntryType.Sentence) return checkSentence(typed, entry, region)
 
-        val expected = entry.termFor(region)
+        val expected = entry.term
         val primary = buildList {
-            add(expected to if (expected == entry.term) entry.genderOf(expected) else entry.genderFor(region))
-            add(entry.term to entry.genderOf(entry.term))
+            add(expected to entry.genderOf(expected))
             entry.feminine.forEach { add(it to entry.genderOf(it)) }
-            entry.variants.filter { it.region == Region.All || it.region == region }.forEach { add(it.term to it.gender) }
+            // A variant with a card of its own is another expression: right, but not the one this card teaches.
+            entry.variants.filter { it.card == null && (it.region == Region.All || it.region == region) }.forEach { add(it.term to it.gender) }
             if (entry.pos == ADJECTIVE) BEFORE_A_VOWEL[entry.term]?.let { add(it to null) }
         }.distinctBy { it.first }
-        asShown(typed, entry, region, primary.map { it.first })?.let { return it }
+        asShown(typed, entry, primary.map { it.first })?.let { return it }
         val others = listOf(
             Verdict.Close to mixedUp,
             Verdict.Alternative to (entry.variants + entry.synonyms).map { it.term },
@@ -108,7 +108,7 @@ class AnswerChecker(
                     return AnswerResult(Verdict.WrongGender, candidate)
                 }
                 // l', les and de l' don't show the gender, so they count as no article.
-                if (requireArticle && match.verdict != Verdict.Wrong && Articles.hasGender(entry, region) && typedArticle !in GENDERED_ARTICLES) {
+                if (requireArticle && match.verdict != Verdict.Wrong && Articles.hasGender(entry) && typedArticle !in GENDERED_ARTICLES) {
                     return AnswerResult(Verdict.MissingArticle, candidate)
                 }
                 return AnswerResult(match.verdict, candidate, accentsOnly = match.verdict == Verdict.Wrong)
@@ -135,15 +135,15 @@ class AnswerChecker(
      * and in a dictation « ami, amie » or « casser les pieds à quelqu'un ». Null when [typed] is
      * anything else.
      */
-    private fun asShown(typed: String, entry: Entry, region: Region, terms: List<String>): AnswerResult? {
-        val withArticle = Articles.withArticle(entry, region)
+    private fun asShown(typed: String, entry: Entry, terms: List<String>): AnswerResult? {
+        val withArticle = Articles.withArticle(entry)
         val strict = shownKey(typed, accents = true)
         val loose = shownKey(typed, accents = false)
-        for (text in (listOfNotNull(withArticle, entry.shownTerm(region)) + terms).distinct()) {
+        for (text in (listOfNotNull(withArticle, entry.shownTerm()) + terms).distinct()) {
             for (form in listOf(text, Punctuation.spoken(text)).distinct()) {
                 if (shownKey(form, accents = false) != loose) continue
                 val verdict = verdict(strict, shownKey(form, accents = true))
-                val bare = text != withArticle && requireArticle && Articles.hasGender(entry, region)
+                val bare = text != withArticle && requireArticle && Articles.hasGender(entry)
                 return AnswerResult(if (bare && verdict != Verdict.Wrong) Verdict.MissingArticle else verdict, text, accentsOnly = verdict == Verdict.Wrong)
             }
         }
@@ -166,8 +166,8 @@ class AnswerChecker(
         val body = splitArticle(tidy(input)).second
         fun among(words: List<String>) = words.any { normalize(it, accents = true) == normalize(body, accents = true) }
         return when {
-            among(soundsLike) -> AnswerResult(Verdict.SameSound, entry.termFor(region))
-            among(ruledOut) -> AnswerResult(Verdict.Close, entry.termFor(region))
+            among(soundsLike) -> AnswerResult(Verdict.SameSound, entry.term)
+            among(ruledOut) -> AnswerResult(Verdict.Close, entry.term)
             else -> result
         }
     }
@@ -178,8 +178,8 @@ class AnswerChecker(
      * fully right. Unlike a single word, a sentence keeps its first word, even when it's an article.
      */
     private fun checkSentence(typed: String, entry: Entry, region: Region): AnswerResult {
-        val expected = entry.termFor(region)
-        val candidates = (listOf(expected, entry.term) + entry.synonyms.filter { it.region == Region.All || it.region == region }.map { it.term })
+        val expected = entry.term
+        val candidates = (listOf(expected) + entry.synonyms.filter { it.region == Region.All || it.region == region }.map { it.term })
             .distinct()
         val strict = sentenceWords(typed, accents = true)
         val loose = sentenceWords(typed, accents = false)

@@ -55,9 +55,13 @@ interface EntryDao {
     @Query("SELECT id, term, gloss, level, region, json FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'")
     suspend fun markWords(): List<MarkRow>
 
-    /** Entries with variants or a feminine: the only ones whose term can change with the learner's region or be shown longer. */
-    @Query("SELECT * FROM entries WHERE json LIKE '%\"variants\"%' OR json LIKE '%\"feminine\"%'")
-    suspend fun withVariants(): List<EntryEntity>
+    /** Entries with a feminine: the only ones shown with more than their term. */
+    @Query("SELECT * FROM entries WHERE json LIKE '%\"feminine\"%'")
+    suspend fun withFeminine(): List<EntryEntity>
+
+    /** Entries that name another entry as the card of one of their alternatives. */
+    @Query("SELECT * FROM entries WHERE json LIKE '%\"card\":\"%'")
+    suspend fun withLinks(): List<EntryEntity>
 
     /** Entries tagged with communicative situations (Say it). */
     @Query("SELECT * FROM entries WHERE json LIKE '%\"uses\"%'")

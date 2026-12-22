@@ -102,7 +102,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -118,12 +117,12 @@ import org.jetbrains.compose.resources.stringResource
 data class NoteLine(val id: String, val title: String, val text: String, val changed: Long, val entryId: String? = null, val french: Boolean = false, val created: Long? = null)
 
 /** The notes of all kinds, the last changed first. */
-fun DataServices.noteLines() = combine(deck.notes.observeFree(), deck.notes.observeOnWords(), settings.settings.map { it.region }.distinctUntilChanged()) { free, onWords, region ->
+fun DataServices.noteLines() = combine(deck.notes.observeFree(), deck.notes.observeOnWords()) { free, onWords ->
     deckReady.first { it }
     val entries = deck.getAll(onWords.map { it.entryId })
     val lines = free.filter { it.title.isNotBlank() || it.text.isNotBlank() }.map { NoteLine(it.id, it.title, it.text, it.updatedAt, french = it.kind == NoteKind.Kept.name, created = it.createdAt) } +
         onWords.mapNotNull { note ->
-            entries[note.entryId]?.let { NoteLine(it.id, Articles.withArticle(it, region) ?: it.shownTerm(region), note.text, note.updatedAt, entryId = it.id, french = true) }
+            entries[note.entryId]?.let { NoteLine(it.id, Articles.withArticle(it) ?: it.shownTerm(), note.text, note.updatedAt, entryId = it.id, french = true) }
         }
     lines.sortedByDescending { it.changed }
 }

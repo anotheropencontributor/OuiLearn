@@ -317,8 +317,8 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 ) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         state.answer?.let {
-                            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry, settings.region) else it.matched
-                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.termFor(settings.region).takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
+                            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry) else it.matched
+                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.term.takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
                         }
                         if (card.direction == Direction.Production) {
                             Headword(entry, settings, vm::speak)
@@ -557,9 +557,9 @@ private fun ProductionPrompt(entry: Entry, settings: Settings) {
             )
             // Says whether "patient" wants the noun or the adjective.
             entry.pos?.let { PosTag(it) }
-            val register = entry.registerFor(settings.region)
+            val register = entry.register
             if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
-            RegionTag(entry.regionFor(settings.region))
+            RegionTag(entry.region)
         }
         Text(
             stringResource(Res.string.study_in_french),

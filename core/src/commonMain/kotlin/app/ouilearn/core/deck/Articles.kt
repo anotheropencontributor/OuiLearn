@@ -23,9 +23,9 @@ object Articles {
      * (m. book, f. pound) are [Gender.Both]. Nouns that take the definite article, such as « Sénat »,
      * or none, such as « août », are left out: typing one bare or with an article of its gender is right.
      */
-    fun hasGender(entry: Entry, region: Region): Boolean =
-        isNoun(entry) && !takesDefinite(entry, region) && !takesNone(entry) &&
-            entry.genderFor(region).let { it == Gender.Masculine || it == Gender.Feminine }
+    fun hasGender(entry: Entry): Boolean =
+        isNoun(entry) && !takesDefinite(entry) && !takesNone(entry) &&
+            entry.gender.let { it == Gender.Masculine || it == Gender.Feminine }
 
     /**
      * The headword with its indefinite article, or null when it isn't a noun, has no single gender, or
@@ -34,19 +34,19 @@ object Articles {
      * A noun that [takesDefinite] gets le, la, l' or les instead: there is one Sénat and one 49.3, so
      * French says « le Sénat », « l'Assemblée nationale » and « le 49.3 », never « un Sénat ».
      */
-    fun withArticle(entry: Entry, region: Region): String? {
+    fun withArticle(entry: Entry): String? {
         if (!isNoun(entry) || takesNone(entry)) return null
-        val term = entry.termFor(region)
-        if (entry.feminine.isNotEmpty() && term == entry.term) {
+        val term = entry.term
+        if (entry.feminine.isNotEmpty()) {
             // « un ami / une amie », « le président de la République / la présidente de la République »
-            val definite = takesDefinite(entry, region)
+            val definite = takesDefinite(entry)
             fun form(word: String, gender: Gender) =
                 if (definite) withDefiniteArticle(word, gender) ?: word else (if (gender == Gender.Masculine) "un " else "une ") + word
             return form(term, Gender.Masculine) + " / " + form(entry.feminine.first(), Gender.Feminine) +
                 entry.feminine.drop(1).joinToString("") { " ($it)" }
         }
-        if (takesDefinite(entry, region)) return withDefiniteArticle(term, entry.genderFor(region))
-        val article = when (entry.genderFor(region)) {
+        if (takesDefinite(entry)) return withDefiniteArticle(term, entry.gender)
+        val article = when (entry.gender) {
             Gender.Masculine -> "un"
             Gender.Feminine -> "une"
             Gender.MasculinePlural, Gender.FemininePlural -> "des"
@@ -62,8 +62,8 @@ object Articles {
      * and a noun whose card teaches it only in a phrase with le, la or les: « battre la chamade »,
      * « rentrer au bercail », « à l'insu de ».
      */
-    fun takesDefinite(entry: Entry, region: Region): Boolean =
-        isNoun(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.termFor(region)) || entry.id in DEFINITE_ONLY)
+    fun takesDefinite(entry: Entry): Boolean =
+        isNoun(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.term) || entry.id in DEFINITE_ONLY)
 
     /**
      * A noun French uses with no article: « en août », « il est minuit », « virer à tribord », « jouer à
@@ -73,8 +73,8 @@ object Articles {
     fun takesNone(entry: Entry): Boolean = entry.id in NO_ARTICLE
 
     /** Whether the noun's own article is l', which doesn't show the gender: « l'est », « l'anglais ». */
-    fun hidesGender(entry: Entry, region: Region): Boolean =
-        takesDefinite(entry, region) && withArticle(entry, region)?.startsWith("l'") == true
+    fun hidesGender(entry: Entry): Boolean =
+        takesDefinite(entry) && withArticle(entry)?.startsWith("l'") == true
 
     // « un Noël en famille », « un joyeux Noël »: a capital, but un like any other noun.
     private val COMMON_WITH_A_CAPITAL = setOf("lx-noel-noun")

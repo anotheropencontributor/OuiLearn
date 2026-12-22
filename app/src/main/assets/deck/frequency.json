@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 48,
+ "version": 49,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -12818,8 +12818,12 @@
    "register": "familier",
    "examples": [
     {
-     "fr": "C’est sympa d'avoir pensé à moi.",
+     "fr": "C'est sympa d'avoir pensé à moi.",
      "en": "It's nice that you thought of me."
+    },
+    {
+     "fr": "C'était sympa, on remet ça la semaine prochaine.",
+     "en": "That was nice, let's do it again next week."
     }
    ],
    "tags": [
@@ -13140,6 +13144,12 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "C'est ma chanson préférée, monte le son !",
+     "en": "It's my favourite song, turn it up!"
+    }
    ]
   },
   {
@@ -19573,6 +19583,13 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Mon frère étudie la musique au lycée.",
+     "en": "My brother studies music at sixth-form college.",
+     "region": "fr"
+    }
    ]
   },
   {
@@ -30407,6 +30424,13 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Faut mettre du gaz.",
+     "en": "We need to get gas.",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -38736,6 +38760,13 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Range tes jouets avant le dîner.",
+     "en": "Put your toys away before dinner.",
+     "region": "fr"
+    }
    ]
   },
   {
@@ -48342,6 +48373,12 @@
    ],
    "accept": [
     "to flirt"
+   ],
+   "examples": [
+    {
+     "fr": "Toute la soirée, il l'a draguée.",
+     "en": "He flirted with her all evening."
+    }
    ]
   },
   {
@@ -51570,6 +51607,12 @@
    "notes": "Also the grammar word « nul »: no, not one.",
    "feminine": [
     "nulle"
+   ],
+   "examples": [
+    {
+     "fr": "Ton vol est annulé ? C'est nul.",
+     "en": "Your flight's cancelled? That's rubbish."
+    }
    ]
   },
   {
@@ -78201,6 +78244,12 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Il m'a demandé de payer son billet ? Il a du culot !",
+     "en": "He asked me to pay for his ticket? He's got a nerve!"
+    }
    ]
   },
   {
@@ -100630,6 +100679,12 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Le soir, au lac, il y a plein de moustiques.",
+     "en": "In the evening, at the lake, there are loads of mosquitoes."
+    }
    ]
   },
   {
@@ -116800,6 +116855,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Mon père était furax quand il a vu la voiture.",
+     "en": "My dad was furious when he saw the car."
+    }
    ]
   },
   {
@@ -132958,6 +133019,12 @@
     "to carry",
     "to transport",
     "to rib"
+   ],
+   "examples": [
+    {
+     "fr": "Ne te fâche pas, je te charrie !",
+     "en": "Don't get mad, I'm pulling your leg!"
+    }
    ]
   },
   {
@@ -135631,6 +135698,10 @@
    "pos": "adjectif",
    "rank": 7394,
    "examples": [
+    {
+     "fr": "Après cette semaine, je suis crevé.",
+     "en": "I'm exhausted after this week."
+    },
     {
      "fr": "un pneu crevé",
      "en": "a flat tyre"
@@ -148940,6 +149011,12 @@
    "rank": 8153,
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "L'entrepreneur a bâclé le travail et le toit fuit déjà.",
+     "en": "The builder botched the work and the roof is already leaking."
+    }
    ]
   },
   {
@@ -152738,8 +152815,8 @@
    "register": "familier",
    "examples": [
     {
-     "fr": "C'est vrai que c'est barbant la rhéologie.",
-     "en": "It's true, rheology is boring."
+     "fr": "Encore une réunion ce soir ? C'est barbant.",
+     "en": "Another meeting tonight? How boring."
     }
    ],
    "tags": [
@@ -200393,7 +200470,13 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ils ont pris une cuite le soir de la fête de la Musique.",
+     "en": "They went on a bender on the night of the Fête de la Musique."
+    }
+   ]
   },
   {
    "id": "lx-dorsal-adj",

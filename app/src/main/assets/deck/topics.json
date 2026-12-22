@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 29,
+ "version": 30,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1169,7 +1169,33 @@
     {
      "term": "congé de maladie",
      "gender": "m",
-     "region": "qc"
+     "region": "qc",
+     "card": "tp-conge-de-maladie"
+    }
+   ]
+  },
+  {
+   "id": "tp-conge-de-maladie",
+   "type": "word",
+   "level": "B1",
+   "term": "congé de maladie",
+   "en": [
+    "sick leave"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est en congé de maladie jusqu'à lundi.",
+     "en": "She's on sick leave until Monday."
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "variants": [
+    {
+     "term": "arrêt maladie",
+     "gender": "m",
+     "region": "fr",
+     "card": "tp-arret-maladie"
     }
    ]
   },
@@ -1194,7 +1220,33 @@
     {
      "term": "médecin de famille",
      "gender": "mf",
-     "region": "qc"
+     "region": "qc",
+     "card": "tp-medecin-de-famille"
+    }
+   ]
+  },
+  {
+   "id": "tp-medecin-de-famille",
+   "type": "word",
+   "level": "B1",
+   "term": "médecin de famille",
+   "en": [
+    "a family doctor",
+    "a GP"
+   ],
+   "examples": [
+    {
+     "fr": "Mon médecin de famille me suit depuis dix ans.",
+     "en": "My family doctor has been seeing me for ten years."
+    }
+   ],
+   "gender": "mf",
+   "pos": "nom",
+   "variants": [
+    {
+     "term": "médecin généraliste",
+     "gender": "m",
+     "card": "tp-generaliste"
     }
    ]
   },
@@ -1220,9 +1272,37 @@
      "term": "carte d'assurance maladie",
      "gender": "f",
      "region": "qc",
-     "note": "Often called « la carte soleil »."
+     "card": "tp-carte-d-assurance-maladie"
     }
    ]
+  },
+  {
+   "id": "tp-carte-d-assurance-maladie",
+   "type": "word",
+   "level": "B1",
+   "term": "carte d'assurance maladie",
+   "en": [
+    "health insurance card"
+   ],
+   "examples": [
+    {
+     "fr": "Avez-vous votre carte d'assurance maladie ?",
+     "en": "Do you have your health insurance card?",
+     "region": "qc"
+    }
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "carte Vitale",
+     "gender": "f",
+     "region": "fr",
+     "card": "tp-carte-vitale"
+    }
+   ],
+   "notes": "Often called « la carte soleil »."
   },
   {
    "id": "tp-attraper-froid",
@@ -1563,7 +1643,8 @@
     {
      "term": "faire du pouce",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "faire-du-pouce"
     }
    ]
   },
@@ -1789,7 +1870,8 @@
    "variants": [
     {
      "term": "faire l'épicerie",
-     "region": "qc"
+     "region": "qc",
+     "card": "qc-faire-l-epicerie"
     }
    ]
   },
@@ -1855,11 +1937,6 @@
      "fr": "C'est sur place ou à emporter ?",
      "en": "Is it to eat in or to take away?",
      "region": "fr"
-    },
-    {
-     "fr": "Pour ici ou pour emporter ?",
-     "en": "For here or to go?",
-     "region": "qc"
     }
    ],
    "antonyms": [
@@ -1870,7 +1947,40 @@
    "variants": [
     {
      "term": "pour emporter",
+     "region": "qc",
+     "card": "tp-pour-emporter"
+    }
+   ],
+   "uses": [
+    "order"
+   ]
+  },
+  {
+   "id": "tp-pour-emporter",
+   "type": "expression",
+   "level": "A2",
+   "term": "pour emporter",
+   "en": [
+    "to take away",
+    "to go"
+   ],
+   "examples": [
+    {
+     "fr": "Pour ici ou pour emporter ?",
+     "en": "For here or to go?",
      "region": "qc"
+    }
+   ],
+   "region": "qc",
+   "antonyms": [
+    {
+     "term": "pour ici"
+    }
+   ],
+   "variants": [
+    {
+     "term": "à emporter",
+     "card": "tp-a-emporter"
     }
    ],
    "uses": [
@@ -2182,13 +2292,42 @@
    "region": "fr",
    "variants": [
     {
-     "term": "4 et demie",
+     "term": "quatre et demie",
      "gender": "m",
      "region": "qc",
-     "note": "In Québec, flats are counted in rooms plus « et demie » for the bathroom."
+     "note": "A flat with a living room and two bedrooms, like a trois-pièces.",
+     "card": "tp-quatre-et-demie"
     }
    ],
    "notes": "France counts the main rooms, not bedrooms: a T3 or trois-pièces has a living room and two bedrooms."
+  },
+  {
+   "id": "tp-quatre-et-demie",
+   "type": "word",
+   "level": "B1",
+   "term": "quatre et demie",
+   "en": [
+    "a two-bedroom flat"
+   ],
+   "examples": [
+    {
+     "fr": "Ils louent un quatre et demie à Rosemont.",
+     "en": "They rent a two-bedroom flat in Rosemont.",
+     "region": "qc"
+    }
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "trois-pièces",
+     "gender": "m",
+     "region": "fr",
+     "card": "tp-trois-pieces"
+    }
+   ],
+   "notes": "Also written « 4 1/2 ». Québec counts every room, the kitchen included, plus « et demie » for the bathroom."
   },
   {
    "id": "tp-faire-le-menage",
@@ -2397,7 +2536,8 @@
     {
      "term": "hypothèque",
      "gender": "f",
-     "region": "qc"
+     "region": "qc",
+     "card": "lx-hypotheque-noun"
     }
    ]
   },
@@ -2462,8 +2602,7 @@
    "variants": [
     {
      "term": "pièce de vingt-cinq cents",
-     "gender": "f",
-     "region": "fr"
+     "gender": "f"
     }
    ],
    "notes": "Also written « trente sous ». It doesn't change in the plural: deux trente-sous. The name dates from when 25 English cents were worth 30 French sous."
@@ -3449,7 +3588,8 @@
      "term": "Assemblée nationale",
      "gender": "f",
      "region": "fr",
-     "note": "The nearest French equivalent: the elected lower house."
+     "note": "The nearest French equivalent: the elected lower house.",
+     "card": "tp-assemblee-nationale"
     }
    ],
    "notes": "The elected house of Canada's federal Parliament in Ottawa. Its members are also called députés."
@@ -3787,7 +3927,8 @@
      "term": "maire",
      "gender": "f",
      "region": "fr",
-     "note": "« La maire » in France."
+     "note": "« La maire » in France.",
+     "card": "lx-maire-noun"
     }
    ],
    "notes": "Standard in Québec. In France « la mairesse » was once the mayor's wife, so « la maire » is used instead."
@@ -3924,11 +4065,6 @@
      "fr": "Je te présente ma blonde, Julie.",
      "en": "This is my girlfriend, Julie.",
      "region": "qc"
-    },
-    {
-     "fr": "Je te présente ma copine, Julie.",
-     "en": "This is my girlfriend, Julie.",
-     "region": "fr"
     }
    ],
    "region": "qc",
@@ -3937,15 +4073,47 @@
     {
      "term": "mon copain / ma copine",
      "register": "courant",
-     "region": "fr"
+     "region": "fr",
+     "card": "tp-copain-copine"
     },
     {
-     "term": "mon mec / ma meuf",
+     "term": "mon mec",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-mec-noun"
+    },
+    {
+     "term": "ma meuf",
+     "register": "familier",
+     "region": "fr",
+     "card": "lx-meuf-noun"
     }
    ],
    "notes": "In Québec « un chum » can also mean a male friend; context makes it clear."
+  },
+  {
+   "id": "tp-copain-copine",
+   "type": "expression",
+   "level": "A2",
+   "term": "mon copain / ma copine",
+   "en": [
+    "my boyfriend / my girlfriend"
+   ],
+   "examples": [
+    {
+     "fr": "Je te présente ma copine, Julie.",
+     "en": "This is my girlfriend, Julie."
+    }
+   ],
+   "variants": [
+    {
+     "term": "mon chum / ma blonde",
+     "register": "familier",
+     "region": "qc",
+     "card": "tp-chum-blonde"
+    }
+   ],
+   "notes": "« Un copain » or « une copine », without mon or ma, is usually just a friend."
   },
   {
    "id": "tp-petit-ami",
@@ -4084,7 +4252,34 @@
     {
      "term": "foxer un cours",
      "register": "familier",
+     "region": "qc",
+     "card": "tp-foxer-un-cours"
+    }
+   ]
+  },
+  {
+   "id": "tp-foxer-un-cours",
+   "type": "expression",
+   "level": "B1",
+   "term": "foxer un cours",
+   "en": [
+    "to skip a class",
+    "to bunk off"
+   ],
+   "examples": [
+    {
+     "fr": "Il a foxé son cours de maths.",
+     "en": "He skipped his maths class.",
      "region": "qc"
+    }
+   ],
+   "register": "familier",
+   "region": "qc",
+   "variants": [
+    {
+     "term": "sécher un cours",
+     "register": "familier",
+     "card": "tp-secher-un-cours"
     }
    ]
   },
@@ -4754,23 +4949,20 @@
      "fr": "Le show était malade !",
      "en": "The show was amazing!",
      "region": "qc"
-    },
-    {
-     "fr": "Tu as vu ce but ? C'est ouf !",
-     "en": "Did you see that goal? That's amazing!",
-     "region": "fr"
     }
    ],
    "register": "familier",
    "region": "qc",
    "variants": [
     {
-     "term": "c'est génial"
+     "term": "c'est génial",
+     "card": "lx-genial-adj"
     },
     {
      "term": "c'est ouf",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "tp-ouf"
     }
    ],
    "notes": "Typical of Québec. In France, « t'es malade ! » usually means 'are you crazy?'."
@@ -4801,12 +4993,14 @@
    "region": "qc",
    "variants": [
     {
-     "term": "très"
+     "term": "très",
+     "card": "lx-tres-adv"
     },
     {
      "term": "trop",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-trop-adv"
     }
    ],
    "notes": "An English loan used all the time in casual Québec speech; rarely heard in France."
@@ -4824,11 +5018,6 @@
      "fr": "C'était le fun, on se refait ça la semaine prochaine.",
      "en": "That was fun, let's do it again next week.",
      "region": "qc"
-    },
-    {
-     "fr": "C'était sympa, on remet ça la semaine prochaine.",
-     "en": "That was fun, let's do it again next week.",
-     "region": "fr"
     }
    ],
    "register": "familier",
@@ -4837,10 +5026,12 @@
     {
      "term": "c'est sympa",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-sympa-adj"
     },
     {
-     "term": "c'est amusant"
+     "term": "c'est amusant",
+     "card": "lx-amusant-adj"
     }
    ],
    "notes": "In Québec « le fun » is masculine and very everyday. « Pas le fun » means 'not nice, a drag'."
@@ -4864,7 +5055,8 @@
    "region": "qc",
    "variants": [
     {
-     "term": "avoir du mal à"
+     "term": "avoir du mal à",
+     "card": "avoir-du-mal-a"
     }
    ]
   },
@@ -4881,23 +5073,20 @@
      "fr": "Après ma semaine, je suis brûlé.",
      "en": "I'm exhausted after the week I've had.",
      "region": "qc"
-    },
-    {
-     "fr": "Après cette semaine, je suis crevé.",
-     "en": "I'm exhausted after this week.",
-     "region": "fr"
     }
    ],
    "register": "familier",
    "region": "qc",
    "variants": [
     {
-     "term": "être épuisé"
+     "term": "être épuisé",
+     "card": "lx-epuise-adj"
     },
     {
      "term": "être crevé",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-creve-adj"
     }
    ]
   },
@@ -4921,10 +5110,12 @@
    "region": "qc",
    "variants": [
     {
-     "term": "regarder"
+     "term": "regarder",
+     "card": "lx-regarder-verb"
     },
     {
-     "term": "vérifier"
+     "term": "vérifier",
+     "card": "lx-verifier-verb"
     }
    ],
    "notes": "Also heard in France, especially at work, but far more common in Québec."
@@ -4955,12 +5146,14 @@
    "region": "qc",
    "variants": [
     {
-     "term": "attraper"
+     "term": "attraper",
+     "card": "lx-attraper-verb"
     },
     {
      "term": "choper",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-choper-verb"
     }
    ]
   },
@@ -4984,12 +5177,14 @@
    "region": "qc",
    "variants": [
     {
-     "term": "parfait"
+     "term": "parfait",
+     "card": "lx-parfait-adj"
     },
     {
      "term": "nickel",
      "register": "familier",
-     "region": "fr"
+     "region": "fr",
+     "card": "lx-nickel-adj"
     }
    ],
    "notes": "Playful and a bit old-fashioned; people often say it with a smile."
@@ -5437,13 +5632,15 @@
      "term": "téléphone intelligent",
      "gender": "m",
      "register": "courant",
-     "region": "qc"
+     "region": "qc",
+     "card": "tp-telephone-intelligent"
     },
     {
      "term": "cell",
      "gender": "m",
      "register": "familier",
-     "region": "qc"
+     "region": "qc",
+     "card": "cellulaire"
     }
    ],
    "synonyms": [
@@ -5452,6 +5649,32 @@
      "gender": "m",
      "register": "courant",
      "region": "fr"
+    }
+   ]
+  },
+  {
+   "id": "tp-telephone-intelligent",
+   "type": "word",
+   "level": "A2",
+   "term": "téléphone intelligent",
+   "en": [
+    "smartphone"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'ai échappé mon téléphone intelligent dans la neige.",
+     "en": "I dropped my smartphone in the snow.",
+     "region": "qc"
+    }
+   ],
+   "region": "qc",
+   "variants": [
+    {
+     "term": "smartphone",
+     "gender": "m",
+     "card": "tp-smartphone"
     }
    ]
   },
@@ -5639,10 +5862,37 @@
      "term": "balado",
      "gender": "m",
      "register": "courant",
+     "region": "qc",
+     "card": "tp-balado"
+    }
+   ]
+  },
+  {
+   "id": "tp-balado",
+   "type": "word",
+   "level": "B1",
+   "term": "balado",
+   "en": [
+    "podcast"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "J'écoute un balado sur l'histoire du Québec.",
+     "en": "I'm listening to a podcast on the history of Québec.",
      "region": "qc"
     }
    ],
-   "notes": "In Québec, « balado » is the usual word in the media."
+   "region": "qc",
+   "variants": [
+    {
+     "term": "podcast",
+     "gender": "m",
+     "card": "tp-podcast"
+    }
+   ],
+   "notes": "Short for « baladodiffusion »."
   },
   {
    "id": "tp-selfie",
@@ -6792,6 +7042,7 @@
     "lx-minute-noun",
     "lx-semaine-noun",
     "fin-de-semaine",
+    "week-end",
     "lx-lundi-noun",
     "lx-mardi-noun",
     "lx-mercredi-noun",
@@ -6955,7 +7206,8 @@
     "lx-tiers-noun",
     "lx-mille-noun",
     "jour-ferie",
-    "heure-avancee"
+    "heure-avancee",
+    "heure-d-ete"
    ],
    "title_fr": "Dates, nombres et mesures",
    "summary_fr": "Mois, années, nombres, quantités, poids et tailles."
@@ -7125,6 +7377,8 @@
     "lx-coiffeur-noun",
     "lx-reparation-noun",
     "tp-faire-les-courses",
+    "magasiner",
+    "faire-les-magasins",
     "lx-jean-noun",
     "lx-tee-shirt-noun",
     "lx-costume-noun",
@@ -7237,6 +7491,12 @@
     "lx-mauvais-adj",
     "tp-canicule",
     "pleuvoir-des-cordes",
+    "neige-fondue",
+    "qc-sloche",
+    "congere",
+    "qc-banc-de-neige",
+    "ca-caille",
+    "qc-frette",
     "tp-grele",
     "tp-verglas",
     "tp-impermeable",
@@ -7741,8 +8001,11 @@
     "tp-avoir-mal-a",
     "tp-se-sentir-mal",
     "tp-arret-maladie",
+    "tp-conge-de-maladie",
     "tp-generaliste",
+    "tp-medecin-de-famille",
     "tp-carte-vitale",
+    "tp-carte-d-assurance-maladie",
     "tp-attraper-froid",
     "tp-se-faire-vacciner",
     "tp-prise-de-sang",
@@ -7904,6 +8167,8 @@
     "lx-poele-noun",
     "lx-addition-noun",
     "lx-pourboire-noun",
+    "l-addition",
+    "la-facture",
     "depanneur",
     "bon-appetit",
     "dejeuner-diner-souper",
@@ -7916,6 +8181,11 @@
     "lx-pain-noun",
     "lx-baguette-noun",
     "lx-croissant-noun",
+    "pain-au-chocolat",
+    "qc-chocolatine",
+    "rillettes",
+    "hachis-parmentier",
+    "qc-pate-chinois",
     "lx-beurre-noun",
     "lx-lait-noun",
     "lx-yaourt-noun",
@@ -8118,6 +8388,7 @@
     "tp-avoir-un-petit-creux",
     "tp-faire-revenir",
     "tp-a-emporter",
+    "tp-pour-emporter",
     "tp-se-regaler",
     "tp-carte-menu",
     "tp-saucisson",
@@ -8258,6 +8529,7 @@
     "tp-colocation",
     "tp-etat-des-lieux",
     "tp-trois-pieces",
+    "tp-quatre-et-demie",
     "tp-faire-le-menage",
     "tp-se-sentir-chez-soi",
     "tp-etagere",
@@ -8779,7 +9051,9 @@
     "avoir-le-cafard",
     "avoir-le-trac",
     "en-avoir-marre",
+    "en-avoir-ras-le-bol",
     "tomber-amoureux",
+    "tomber-en-amour",
     "poser-un-lapin",
     "lx-amour-noun",
     "lx-copain-noun",
@@ -8823,6 +9097,7 @@
     "tp-se-faire-du-souci",
     "tp-se-reconcilier",
     "tp-chum-blonde",
+    "tp-copain-copine",
     "tp-petit-ami",
     "tp-belle-soeur",
     "tp-grand-maman"
@@ -8929,6 +9204,7 @@
     "tp-devoirs",
     "tp-passer-un-examen",
     "tp-secher-un-cours",
+    "tp-foxer-un-cours",
     "tp-prendre-des-notes",
     "tp-bachoter",
     "tp-avoir-la-moyenne",
@@ -8967,6 +9243,7 @@
     "c-est-plate",
     "c-est-poche",
     "en-masse",
+    "un-max-de",
     "etre-en-beau-fusil",
     "avoir-son-voyage",
     "tp-verlan",
@@ -9035,6 +9312,7 @@
     "tp-a-plus",
     "tp-appli",
     "tp-smartphone",
+    "tp-telephone-intelligent",
     "tp-ia",
     "tp-liker",
     "tp-scroller",
@@ -9043,6 +9321,7 @@
     "tp-mp",
     "tp-hashtag",
     "tp-podcast",
+    "tp-balado",
     "tp-selfie",
     "tp-spoiler"
    ],

@@ -314,7 +314,7 @@ class StudyViewModel(
             )
             val result = when (card.direction) {
                 Direction.Production -> checker.checkFrench(
-                    s.typed, entry, s.settings.region, deck.answers.sameMeaning(entry), deck.answers.mixedUp(entry, s.settings.region),
+                    s.typed, entry, s.settings.region, deck.answers.sameMeaning(entry), deck.answers.mixedUp(entry),
                 )
                 // Typing a listening card is dictation: what was heard, not another word that means the
                 // same. A word that sounds the same was heard right.
@@ -328,7 +328,7 @@ class StudyViewModel(
                 Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
                 else -> false
             } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
-            val typedWord = if (another) deck.answers.typedWord(s.typed, entry, s.settings.region) else null
+            val typedWord = if (another) deck.answers.typedWord(s.typed, entry) else null
             if (_state.value.card != card || _state.value.revealed) return@launch
             _state.update { it.copy(answer = result, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)
@@ -551,7 +551,7 @@ class StudyViewModel(
     /** The words [entry] could be taken for by ear: with its article, « un marché », only other nouns. */
     private fun soundsLike(entry: Entry, settings: Settings): SoundsLike? {
         val sounds = homophones?.of(entry.id) ?: return null
-        val articleHeard = settings.showArticles && Articles.withArticle(entry, settings.region) != null
+        val articleHeard = settings.showArticles && Articles.withArticle(entry) != null
         return if (articleHeard) sounds.afterArticle() else sounds
     }
 

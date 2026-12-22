@@ -19,7 +19,6 @@ import app.ouilearn.core.backup.BackupFile
 import app.ouilearn.core.backup.BackupNote
 import app.ouilearn.core.backup.BackupNoteDate
 import app.ouilearn.core.deck.EntryType
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.export.AnkiExporter
 import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.notes.LearnerNotes
@@ -244,8 +243,7 @@ class BackupManager<F>(
         val started = db.cards().all().filter { it.state != CardState.New }.map { it.entryId }.toSet()
         // A lesson's sentences are cards only once the lesson is passed, so only those go out.
         val entries = deck.allEntries().filter { (!onlyStarted && it.type != EntryType.Sentence) || it.id in started }
-        val region = if (current.region == Region.Quebec) Region.Quebec else Region.France
-        val text = AnkiExporter.export(entries, region)
+        val text = AnkiExporter.export(entries)
         files.write(target, text.encodeToByteArray())
     }
 

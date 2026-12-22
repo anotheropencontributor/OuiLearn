@@ -61,7 +61,6 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.deck.Region
 import app.ouilearn.core.gender.EndingRule
 import app.ouilearn.core.gender.GenderFile
 import app.ouilearn.core.gender.GenderQuestion
@@ -186,14 +185,14 @@ internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRul
 
 /** The cards for the lesson's own words: the exceptions, and the words that change meaning with their gender. */
 @Composable
-internal fun lessonNounCards(file: GenderFile?, region: Region?, inQueue: Set<String>): Map<Pair<String, NounGender>, String> {
+internal fun lessonNounCards(file: GenderFile?, inQueue: Set<String>): Map<Pair<String, NounGender>, String> {
     val container = appContainer()
     // Read again as cards join the queue: a word added from here has a card from then on.
-    val cards by produceState(emptyMap<Pair<String, NounGender>, String>(), file, region, inQueue) {
-        if (file == null || region == null) return@produceState
+    val cards by produceState(emptyMap<Pair<String, NounGender>, String>(), file, inQueue) {
+        if (file == null) return@produceState
         container.deckReady.first { it }
         val terms = file.endings.flatMap { rule -> rule.exceptions.map { it.term } } + file.doubles.map { it.term }
-        value = container.deck.trainers.nounCards(terms, region)
+        value = container.deck.trainers.nounCards(terms)
     }
     return cards
 }
@@ -237,7 +236,7 @@ fun GenderScreen(
         container.deckReady.first { it }
         value = container.deck.trainers.allGenderWords(s)
     }
-    val nounCards = lessonNounCards(bundled, settings?.region, inQueue)
+    val nounCards = lessonNounCards(bundled, inQueue)
     val chosen by container.genderSetup.practice.collectAsStateWithLifecycle()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
     val practised = chosen != null || totals.genderRight > 0

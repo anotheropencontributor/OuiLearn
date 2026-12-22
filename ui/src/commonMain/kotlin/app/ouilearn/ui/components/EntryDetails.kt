@@ -11,6 +11,9 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -19,6 +22,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -37,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
@@ -55,6 +60,7 @@ import app.ouilearn.core.text.Inflection
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.forms_also_written
 import app.ouilearn.ui.res.forms_before_vowel
 import app.ouilearn.ui.res.forms_feminine
@@ -124,8 +130,8 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
 
 /** The headword as shown and spoken, with its feminine: a noun with un or une when [Settings.showArticles] is on. */
 fun Entry.headwordFor(settings: Settings): String {
-    val term = shownTerm(settings.region)
-    return if (settings.showArticles) Articles.withArticle(this, settings.region) ?: term else term
+    val term = shownTerm()
+    return if (settings.showArticles) Articles.withArticle(this) ?: term else term
 }
 
 private val SPEAK_BUTTON = 48.dp
@@ -141,11 +147,11 @@ fun EntryTags(entry: Entry, settings: Settings, centered: Boolean = false, modif
         horizontalArrangement = Arrangement.spacedBy(6.dp, if (centered) Alignment.CenterHorizontally else Alignment.Start),
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        val register = entry.registerFor(settings.region)
-        entry.genderFor(settings.region)?.let { GenderTag(it) }
+        val register = entry.register
+        entry.gender?.let { GenderTag(it) }
         entry.pos?.let { PosTag(it) }
         if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
-        RegionTag(entry.regionFor(settings.region))
+        RegionTag(entry.region)
         Tag(entry.level.name, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
         if (own) Tag(stringResource(Res.string.word_my_card), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -166,6 +172,11 @@ fun EntryDetails(
     differences: Boolean = true,
     /** Whether to show the forms that can't be guessed, which go with the meaning. */
     forms: Boolean = true,
+    /**
+     * Opens the card of another word named here, from the word's own page, which also names the regional
+     * words that point to it. Null on a study card: opening a page there would leave the session.
+     */
+    onOpenEntry: ((id: String, term: String) -> Unit)? = null,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (forms || meanings.isNotEmpty()) EntryMeaning(entry, settings, Modifier.fillMaxWidth(), meanings, centred)
@@ -180,34 +191,27 @@ fun EntryDetails(
             Text(it, style = MaterialTheme.typography.bodyLarge, fontStyle = FontStyle.Italic)
         }
 
-        val headTerm = entry.termFor(settings.region)
-        val regional = entry.variants.filter { it.region != Region.All }
-            .filter { settings.showOtherRegion || it.region == settings.region }
-            .filter { it.term != headTerm }
-        // When a word from the other region is shown as its everyday form (char -> voiture), that form
-        // is the headword and isn't repeated below.
-        val others = (
-            entry.variants.filter { it.region == Region.All } +
-                entry.synonyms.filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
-            ).filter { it.term != headTerm }
-        val headIsVariant = headTerm != entry.term
+        fun shown(alt: Alternative) = settings.showOtherRegion || alt.region == Region.All || alt.region == settings.region
+        val named = entry.variants + entry.synonyms
+        val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { link -> shown(link) && named.none { it.card == link.card } }
+        // A synonym that only names the word gives way to the line that opens its card.
+        val besideTerms = beside.mapTo(HashSet()) { it.term }
+        val regional = entry.variants.filter { it.region != Region.All && shown(it) && it.term !in besideTerms } + beside
+        val others = (entry.variants.filter { it.region == Region.All } + entry.synonyms).filter { shown(it) && it.term !in besideTerms }
 
-        if (regional.isNotEmpty() || headIsVariant) {
+        if (regional.isNotEmpty()) {
             Section(stringResource(Res.string.section_regional)) {
-                if (headIsVariant) {
-                    AlternativeLine(Alternative(entry.term, entry.register, entry.region, gender = entry.gender), settings, onSpeak)
-                }
-                regional.forEach { AlternativeLine(it, settings, onSpeak) }
+                regional.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
             }
         }
         if (others.isNotEmpty()) {
             Section(stringResource(Res.string.section_other_ways)) {
-                others.forEach { AlternativeLine(it, settings, onSpeak) }
+                others.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
             }
         }
         if (entry.antonyms.isNotEmpty()) {
             Section(stringResource(Res.string.section_opposites)) {
-                entry.antonyms.forEach { AlternativeLine(it, settings, onSpeak) }
+                entry.antonyms.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
             }
         }
 
@@ -282,6 +286,14 @@ fun EntryMeaning(entry: Entry, settings: Settings, modifier: Modifier = Modifier
     }
 }
 
+/** The regional words that have this one for the other region: « un char » on « une voiture ». */
+@Composable
+private fun regionalWords(entry: Entry): List<Alternative> {
+    val deck = appContainer().deck
+    val words by produceState(emptyList<Alternative>(), entry.id) { value = deck.taughtBeside(entry.id) }
+    return words
+}
+
 /** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». */
 @Composable
 private fun DifferencesSection(entry: Entry) {
@@ -301,7 +313,7 @@ private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign) {
     val deck = appContainer().deck
     val inflection by produceState<Inflection?>(null, entry.id) { value = deck.answers.inflection(entry) }
     // The word as the 1990 spelling reform writes it, or as it was written before: « weekend », « boite ».
-    val otherSpelling = remember(entry.id, settings.region) { entry.otherSpelling(settings.region) }
+    val otherSpelling = remember(entry.id) { entry.otherSpelling() }
     val forms = inflection
     val parts = buildList {
         if (forms != null) {
@@ -337,8 +349,16 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (String) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (String) -> Unit, onOpenEntry: ((id: String, term: String) -> Unit)?) {
+    val card = alt.card
+    val presses = remember { MutableInteractionSource() }
+    val open = if (card == null || onOpenEntry == null) {
+        Modifier
+    } else {
+        Modifier.heightIn(min = 48.dp)
+            .clickable(presses, LocalIndication.current, onClickLabel = stringResource(Res.string.action_open_entry), role = Role.Button) { onOpenEntry(card, alt.term) }
+    }
+    Row(open, verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -360,6 +380,7 @@ private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (Stri
                 Text(fr(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
+        if (open != Modifier) Chevron(Modifier.padding(start = 8.dp), presses = presses)
         Spacer(Modifier.width(4.dp))
         IconButton(onClick = { onSpeak(alt.term) }) {
             Icon(

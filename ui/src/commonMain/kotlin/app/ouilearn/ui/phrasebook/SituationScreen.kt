@@ -123,7 +123,7 @@ val REGISTER_ORDER = listOf(
     Register.Informal, Register.Slang, Register.Vulgar,
 )
 
-fun Entry.registerRank(region: Region = Region.All) = REGISTER_ORDER.indexOf(registerFor(region))
+fun Entry.registerRank() = REGISTER_ORDER.indexOf(register)
 
 data class SituationUi(
     val situation: Situation,
@@ -179,7 +179,7 @@ class SituationViewModel(
             combine(settingsRepo.settings, visits) { settings, _ -> settings }.collect { settings ->
                 val entries = all
                     .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
-                    .sortedWith(compareBy<Entry>({ it.registerRank(settings.region) }, { it.level }))
+                    .sortedWith(compareBy<Entry>({ it.registerRank() }, { it.level }))
                 val touched = study.touchedAmong(entries.map { it.id })
                 _state.update { prev ->
                     SituationUi(
@@ -283,15 +283,15 @@ private fun SituationPage(
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     // Tags describe the word shown, which may be the learner's regional variant.
-                                    Text(fr(entry.termFor(s.settings.region)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                                    Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                                     if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
                                         Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
                                     }
-                                    RegisterTag(entry.registerFor(s.settings.region))
-                                    RegionTag(entry.regionFor(s.settings.region))
+                                    RegisterTag(entry.register)
+                                    RegionTag(entry.region)
                                 }
                                 Tip(stringResource(Res.string.action_listen)) {
-                                    IconButton(onClick = { vm.speak(entry.termFor(s.settings.region)) }) {
+                                    IconButton(onClick = { vm.speak(entry.term) }) {
                                         Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
                                     }
                                 }
@@ -379,5 +379,5 @@ private fun SituationOverview(s: SituationUi, french: Boolean, onLearnAll: () ->
 fun alternatives(entry: Entry, settings: Settings): List<Alternative> =
     (entry.variants + entry.synonyms)
         .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
-        .filter { it.term != entry.termFor(settings.region) }
+        .filter { it.term != entry.term }
         .sortedBy { REGISTER_ORDER.indexOf(it.register ?: Register.Neutral) }

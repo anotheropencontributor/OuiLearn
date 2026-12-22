@@ -67,11 +67,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
-import app.ouilearn.core.deck.Region
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
-import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.WordCounts
@@ -133,7 +131,6 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -160,10 +157,10 @@ fun wordsStart(route: WordsRoute, settings: Settings?): BrowseFilter? {
 /** A word the learner keeps forgetting, written with its article. */
 data class SlippingWord(val id: String, val term: String, val meaning: String)
 
-/** [hard] as the learner in [region] knows the words. Today lists them the same way. */
-internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository, region: Region): List<SlippingWord> {
+/** [hard] as their cards show them. Today lists them the same way. */
+internal suspend fun slippingWords(hard: List<HardWord>, deck: DeckRepository): List<SlippingWord> {
     val entries = deck.getAll(hard.map { it.id })
-    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it, region) ?: it.termFor(region) } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
+    return hard.map { w -> SlippingWord(w.id, entries[w.id]?.let { Articles.withArticle(it) ?: it.term } ?: w.term, EnglishChoice.gloss(w.id, w.gloss)) }
 }
 
 data class BrowseUi(val counts: WordCounts, val slipping: List<SlippingWord>, val topics: Int)
@@ -173,15 +170,13 @@ class BrowseHomeViewModel(
     private val deck: DeckRepository,
     private val content: ContentRepository,
     private val deckReady: StateFlow<Boolean>,
-    settings: SettingsRepository,
 ) : ViewModel() {
     val state: StateFlow<BrowseUi?> = combine(
         stats.wordCounts(),
         stats.hardWords(SLIPPING),
-        settings.settings.map { it.region }.distinctUntilChanged(),
-    ) { counts, hard, region ->
+    ) { counts, hard ->
         deckReady.first { it }
-        BrowseUi(counts, slippingWords(hard, deck, region), content.topics().size)
+        BrowseUi(counts, slippingWords(hard, deck), content.topics().size)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     private companion object {
@@ -203,7 +198,7 @@ fun BrowseScreen(
     onOpenEntry: (String) -> Unit,
     search: @Composable (query: String) -> Unit,
 ) {
-    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady, it.settings) }
+    val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady) }
     val ui by vm.state.collectAsStateWithLifecycle()
     var typed by rememberSaveable { mutableStateOf("") }
     val hint = stringResource(Res.string.browse_home_search)

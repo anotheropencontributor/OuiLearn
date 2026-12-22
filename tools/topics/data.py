@@ -1,9 +1,10 @@
 # Topic lists for tools/build_topics.py.
 # "words" name entries that already exist in the core or frequency decks (term, or term:pos).
 # "entries" are new cards that only live in the topics deck.
+# "card" on an alternative is the id of the card that teaches that word.
 
 
-def A(term, register=None, region=None, note=None, gender=None):
+def A(term, register=None, region=None, note=None, gender=None, card=None):
     d = {"term": term}
     if gender:
         d["gender"] = gender
@@ -13,6 +14,8 @@ def A(term, register=None, region=None, note=None, gender=None):
         d["region"] = region
     if note:
         d["note"] = note
+    if card:
+        d["card"] = card
     return d
 
 
@@ -77,7 +80,7 @@ TOPICS = [
         "summary": "The time of day, the week, getting up, chores and habits.",
         "title_fr": "Vie quotidienne",
         "summary_fr": "Moments de la journée, semaine, lever, tâches ménagères et habitudes.",
-        "words": """journée matin matinée midi après-midi soir soirée nuit heure minute semaine #fin-de-semaine lundi mardi mercredi jeudi vendredi samedi dimanche
+        "words": """journée matin matinée midi après-midi soir soirée nuit heure minute semaine #fin-de-semaine #week-end lundi mardi mercredi jeudi vendredi samedi dimanche
             réveil réveiller lever:verbe laver brosser habiller doucher coucher:verbe dormir endormir douche bain brosse dentifrice savon serviette
             habitude routine quotidien ménage course vaisselle cuisiner préparer rentrer sortir:verbe partir commencer finir
             parfois rarement tôt tard pressé retard calendrier date aujourd'hui demain hier
@@ -102,7 +105,7 @@ TOPICS = [
             quinzaine vingtaine trentaine quarantaine cinquantaine centaine millier million milliard billion dixième virgule pourcentage kilo
             kilogramme gramme litre mètre centimètre millimètre kilomètre tonne poids longueur largeur hauteur profondeur
             distance vitesse calcul multiplication soustraction calculette compter mesurer peser jour premier:adjectif
-            deuxième tiers mille:nom #jour-ferie #heure-avancee""",
+            deuxième tiers mille:nom #jour-ferie #heure-avancee #heure-d-ete""",
         "entries": [],
     },
     {
@@ -142,7 +145,7 @@ TOPICS = [
         "words": """magasin boutique commerce centre vendeur client caisse caissier prix étiquette taille pointure essayer cabine
             acheter payer rembourser remboursement échanger réduction ticket reçu:nom sac panier chariot livraison livrer commander commande
             vêtement chemise pantalon jupe robe chaussure botte manteau pull veste chaussette cravate ceinture chapeau gant écharpe
-            lettre colis timbre enveloppe facteur coiffeur réparation #tp-faire-les-courses
+            lettre colis timbre enveloppe facteur coiffeur réparation #tp-faire-les-courses #magasiner #faire-les-magasins
             jean tee-shirt costume poche culotte maillot pyjama gilet casquette short soutien-gorge blouson foulard
             chemisier pantoufle sweat bermuda anorak tong slip sous-vêtement collier bracelet bague bijou montre tenue
             chandail espadrilles bonnet capuche lacet minijupe survêtement cuir laine coton tissu fringue habit uniforme
@@ -175,7 +178,7 @@ TOPICS = [
         "summary_fr": "Prévisions, pluie et soleil, chaleur et froid, et les quatre saisons.",
         "words": """temps météo soleil pluie pleuvoir neige neiger vent nuage orage tempête brouillard éclair tonnerre chaud:adjectif froid:adjectif frais:adjectif doux
             humide sec température degré saison printemps été automne hiver ciel climat glace chaleur gel geler
-            parapluie beau:adjectif mauvais #tp-canicule #pleuvoir-des-cordes""",
+            parapluie beau:adjectif mauvais #tp-canicule #pleuvoir-des-cordes #neige-fondue #qc-sloche #congere #qc-banc-de-neige #ca-caille #qc-frette""",
         "entries": [
             W("grele", "grêle", "B1", ["hail"], "f", "nom",
               [X("La grêle a abîmé les vignes.", "The hail damaged the vines.")], notes="Il grêle: it's hailing."),
@@ -366,15 +369,28 @@ TOPICS = [
             E("arret-maladie", "un arrêt maladie", "B1", ["sick leave", "a sick note"],
               [X("Le médecin m'a mis en arrêt maladie pour une semaine.", "The doctor signed me off sick for a week.")],
               type="word", gender="m", pos="nom",
-              variants=[A("un congé de maladie", region="qc", gender="m")]),
+              variants=[A("un congé de maladie", region="qc", gender="m", card="tp-conge-de-maladie")]),
+            E("conge-de-maladie", "un congé de maladie", "B1", ["sick leave"],
+              [X("Elle est en congé de maladie jusqu'à lundi.", "She's on sick leave until Monday.")],
+              type="word", gender="m", pos="nom",
+              variants=[A("un arrêt maladie", region="fr", gender="m", card="tp-arret-maladie")]),
             E("generaliste", "un médecin généraliste", "B1", ["a GP", "a family doctor"],
               [X("Il faut d'abord voir votre généraliste.", "You need to see your GP first.")],
               type="word", gender="m", pos="nom",
-              variants=[A("un médecin de famille", region="qc", gender="mf")]),
+              variants=[A("un médecin de famille", region="qc", gender="mf", card="tp-medecin-de-famille")]),
+            E("medecin-de-famille", "un médecin de famille", "B1", ["a family doctor", "a GP"],
+              [X("Mon médecin de famille me suit depuis dix ans.", "My family doctor has been seeing me for ten years.")],
+              type="word", gender="mf", pos="nom",
+              variants=[A("un médecin généraliste", gender="m", card="tp-generaliste")]),
             E("carte-vitale", "la carte Vitale", "B1", ["health insurance card"],
               [X("Vous avez votre carte Vitale ?", "Do you have your health card?")],
               type="word", gender="f", pos="nom", region="fr",
-              variants=[A("la carte d'assurance maladie", region="qc", gender="f", note="Often called « la carte soleil ».")]),
+              variants=[A("la carte d'assurance maladie", region="qc", gender="f", card="tp-carte-d-assurance-maladie")]),
+            E("carte-d-assurance-maladie", "la carte d'assurance maladie", "B1", ["health insurance card"],
+              [X("Avez-vous votre carte d'assurance maladie ?", "Do you have your health insurance card?", "qc")],
+              type="word", gender="f", pos="nom", region="qc",
+              variants=[A("la carte Vitale", region="fr", gender="f", card="tp-carte-vitale")],
+              notes="Often called « la carte soleil »."),
             E("attraper-froid", "attraper froid", "A2", ["to catch a cold", "to catch a chill"],
               [X("Mets un manteau, tu vas attraper froid.", "Put a coat on, you'll catch a cold.")],
               synonyms=[A("prendre froid")]),
@@ -443,7 +459,7 @@ TOPICS = [
               [X("Il faut enregistrer les bagages une heure avant le vol.", "Luggage must be checked in an hour before the flight.")]),
             E("faire-du-stop", "faire du stop", "B1", ["to hitchhike"],
               [X("Ils ont traversé la France en faisant du stop.", "They hitchhiked across France.")],
-              register="familier", variants=[A("faire de l'auto-stop", "courant"), A("faire du pouce", "familier", "qc")]),
+              register="familier", variants=[A("faire de l'auto-stop", "courant"), A("faire du pouce", "familier", "qc", card="faire-du-pouce")]),
             E("c-est-par-ou", "c'est par où ?", "A1", ["which way is it?"],
               [X("Excusez-moi, la gare, c'est par où ?", "Excuse me, which way is the station?")],
               register="familier", synonyms=[A("pourriez-vous m'indiquer… ?", "soutenu")], uses=["help"]),
@@ -472,8 +488,8 @@ TOPICS = [
         "title_fr": "Cuisine et alimentation",
         "summary_fr": "Repas, courses, recettes et restaurants.",
         "words": """repas petit-déjeuner déjeuner dîner cuisine recette plat entrée dessert boulangerie épicerie
-            légume viande poisson fromage goût cuire four casserole poêle addition pourboire #depanneur #bon-appetit #dejeuner-diner-souper
-            nourriture souper goûter:nom cuisinier ingrédient menu pain baguette croissant beurre lait yaourt œuf bœuf porc poulet
+            légume viande poisson fromage goût cuire four casserole poêle addition pourboire #l-addition #la-facture #depanneur #bon-appetit #dejeuner-diner-souper
+            nourriture souper goûter:nom cuisinier ingrédient menu pain baguette croissant #pain-au-chocolat #qc-chocolatine #rillettes #hachis-parmentier #qc-pate-chinois beurre lait yaourt œuf bœuf porc poulet
             agneau jambon saumon thon fruit pomme poire banane orange citron fraise cerise raisin ananas carotte tomate salade
             oignon ail haricot riz farine sucre sel poivre huile vinaigre moutarde sauce soupe gâteau tarte chocolat bonbon
             confiture miel café thé jus vin bière boisson bouillir frire griller rôtir mélanger éplucher verser assiette verre tasse
@@ -500,7 +516,7 @@ TOPICS = [
               notes="From least to most cooked: bleu, saignant, à point, bien cuit.", uses=["order"]),
             E("faire-les-courses", "faire les courses", "A1", ["to do the shopping", "to go grocery shopping"],
               [X("Je fais les courses le samedi matin.", "I do the shopping on Saturday mornings.")],
-              variants=[A("faire l'épicerie", region="qc")]),
+              variants=[A("faire l'épicerie", region="qc", card="qc-faire-l-epicerie")]),
             E("avoir-un-petit-creux", "avoir un petit creux", "B1", ["to feel a bit peckish"],
               [X("J'ai un petit creux, il reste du pain ?", "I'm a bit peckish, is there any bread left?")],
               register="familier", synonyms=[A("avoir faim"), A("avoir la dalle", "familier", "fr", note="Very hungry.")]),
@@ -508,9 +524,11 @@ TOPICS = [
               [X("Faites revenir les oignons dans un peu de beurre.", "Brown the onions in a little butter.")],
               synonyms=[A("faire dorer")]),
             E("a-emporter", "à emporter", "A2", ["to take away", "to go"],
-              [X("C'est sur place ou à emporter ?", "Is it to eat in or to take away?", "fr"),
-               X("Pour ici ou pour emporter ?", "For here or to go?", "qc")],
-              antonyms=[A("sur place")], variants=[A("pour emporter", region="qc")], uses=["order"]),
+              [X("C'est sur place ou à emporter ?", "Is it to eat in or to take away?", "fr")],
+              antonyms=[A("sur place")], variants=[A("pour emporter", region="qc", card="tp-pour-emporter")], uses=["order"]),
+            E("pour-emporter", "pour emporter", "A2", ["to take away", "to go"],
+              [X("Pour ici ou pour emporter ?", "For here or to go?", "qc")], region="qc",
+              antonyms=[A("pour ici")], variants=[A("à emporter", card="tp-a-emporter")], uses=["order"]),
             E("se-regaler", "se régaler", "B1", ["to really enjoy one's food", "to have a feast"],
               [X("Merci pour le dîner, on s'est régalés !", "Thanks for dinner, it was delicious!")],
               uses=["thank"]),
@@ -572,8 +590,13 @@ TOPICS = [
             E("trois-pieces", "un trois-pièces", "B1", ["a two-bedroom flat (three main rooms)"],
               [X("Ils louent un trois-pièces en centre-ville.", "They rent a two-bedroom flat in the town centre.")],
               type="word", gender="m", pos="nom", region="fr",
-              variants=[A("un 4 et demie", region="qc", gender="m", note="In Québec, flats are counted in rooms plus « et demie » for the bathroom.")],
+              variants=[A("un quatre et demie", region="qc", gender="m", note="A flat with a living room and two bedrooms, like a trois-pièces.", card="tp-quatre-et-demie")],
               notes="France counts the main rooms, not bedrooms: a T3 or trois-pièces has a living room and two bedrooms."),
+            E("quatre-et-demie", "un quatre et demie", "B1", ["a two-bedroom flat"],
+              [X("Ils louent un quatre et demie à Rosemont.", "They rent a two-bedroom flat in Rosemont.", "qc")],
+              type="word", gender="m", pos="nom", region="qc",
+              variants=[A("un trois-pièces", region="fr", gender="m", card="tp-trois-pieces")],
+              notes="Also written « 4 1/2 ». Québec counts every room, the kitchen included, plus « et demie » for the bathroom."),
             E("faire-le-menage", "faire le ménage", "A2", ["to do the cleaning", "to clean the house"],
               [X("On fait le ménage tous les samedis.", "We clean the house every Saturday.")]),
             E("se-sentir-chez-soi", "se sentir chez soi", "B1", ["to feel at home"],
@@ -613,7 +636,7 @@ TOPICS = [
               synonyms=[A("mettre de l'argent de côté")]),
             E("pret-immobilier", "un prêt immobilier", "B2", ["a mortgage"],
               [X("Ils ont fait un prêt immobilier sur vingt-cinq ans.", "They took out a 25-year mortgage.")],
-              type="word", gender="m", pos="nom", variants=[A("une hypothèque", region="qc", gender="f")]),
+              type="word", gender="m", pos="nom", variants=[A("une hypothèque", region="qc", gender="f", card="lx-hypotheque-noun")]),
             E("decouvert", "être à découvert", "B2", ["to be overdrawn"],
               [X("Attention, ton compte est à découvert.", "Careful, your account is overdrawn.")],
               synonyms=[A("être dans le rouge", "familier")]),
@@ -623,7 +646,7 @@ TOPICS = [
               notes="Relevé d'identité bancaire. In Québec you'd give « un spécimen de chèque » or your « numéro de compte »."),
             W("trente-sous", "trente-sous", "B1", ["quarter (25-cent coin)"], "m", "nom",
               [X("As-tu un trente-sous pour le parcomètre ?", "Have you got a quarter for the parking meter?", "qc")], region="qc",
-              variants=[A("pièce de vingt-cinq cents", region="fr", gender="f")],
+              variants=[A("pièce de vingt-cinq cents", gender="f")],
               notes="Also written « trente sous ». It doesn't change in the plural: deux trente-sous. The name dates from when 25 English "
                     "cents were worth 30 French sous."),
         ],
@@ -836,7 +859,7 @@ TOPICS = [
             W("chambre-des-communes", "Chambre des communes", "B2", ["House of Commons (Canada)"], "f", "nom",
               [X("Le budget fédéral a été présenté à la Chambre des communes.", "The federal budget was presented in the House of Commons.", "qc")],
               region="qc",
-              variants=[A("Assemblée nationale", gender="f", region="fr", note="The nearest French equivalent: the elected lower house.")],
+              variants=[A("Assemblée nationale", gender="f", region="fr", note="The nearest French equivalent: the elected lower house.", card="tp-assemblee-nationale")],
               notes="The elected house of Canada's federal Parliament in Ottawa. Its members are also called députés."),
             W("circonscription", "circonscription", "B2", ["constituency", "riding (Canada)", "electoral district"], "f", "nom",
               [X("Chaque circonscription élit un député.", "Each constituency elects one member.")],
@@ -889,7 +912,7 @@ TOPICS = [
               notes="The main divide in Québec politics since the 1960s, with referendums in 1980 and 1995. Also a noun: un ou une souverainiste."),
             W("mairesse", "mairesse", "B1", ["mayor (woman)"], "f", "nom",
               [X("La mairesse de Montréal a fait une annonce ce matin.", "The mayor of Montréal made an announcement this morning.", "qc")],
-              region="qc", variants=[A("maire", region="fr", gender="f", note="« La maire » in France.")],
+              region="qc", variants=[A("maire", region="fr", gender="f", note="« La maire » in France.", card="lx-maire-noun")],
               notes="Standard in Québec. In France « la mairesse » was once the mayor's wife, so « la maire » is used instead."),
         ],
     },
@@ -900,7 +923,7 @@ TOPICS = [
         "title_fr": "Sentiments et relations",
         "summary_fr": "Humeurs, émotions, amitié, amour et conflits.",
         "words": """heureux triste fâché inquiet fier jaloux déçu gêné colère peur honte fierté confiance ami couple
-            dispute rupture amitié #avoir-le-cafard #avoir-le-trac #en-avoir-marre #tomber-amoureux #poser-un-lapin
+            dispute rupture amitié #avoir-le-cafard #avoir-le-trac #en-avoir-marre #en-avoir-ras-le-bol #tomber-amoureux #tomber-en-amour #poser-un-lapin
             amour copain mari femme époux mariage divorce famille parent père mère frère sœur enfant fils fille cousin oncle tante
             grand-père grand-mère content timide nerveux calme:adjectif surpris aimer adorer détester haïr embrasser disputer
             pardonner rire:verbe pleurer sourire:verbe""",
@@ -920,11 +943,15 @@ TOPICS = [
               [X("Ils se sont disputés, puis réconciliés le lendemain.", "They argued, then made up the next day.")],
               synonyms=[A("faire la paix")]),
             E("chum-blonde", "mon chum / ma blonde", "B1", ["my boyfriend / my girlfriend"],
-              [X("Je te présente ma blonde, Julie.", "This is my girlfriend, Julie.", "qc"),
-               X("Je te présente ma copine, Julie.", "This is my girlfriend, Julie.", "fr")],
+              [X("Je te présente ma blonde, Julie.", "This is my girlfriend, Julie.", "qc")],
               region="qc", register="familier",
-              variants=[A("mon copain / ma copine", "courant", "fr"), A("mon mec / ma meuf", "familier", "fr")],
+              variants=[A("mon copain / ma copine", "courant", "fr", card="tp-copain-copine"),
+                        A("mon mec", "familier", "fr", card="lx-mec-noun"), A("ma meuf", "familier", "fr", card="lx-meuf-noun")],
               notes="In Québec « un chum » can also mean a male friend; context makes it clear."),
+            E("copain-copine", "mon copain / ma copine", "A2", ["my boyfriend / my girlfriend"],
+              [X("Je te présente ma copine, Julie.", "This is my girlfriend, Julie.")],
+              variants=[A("mon chum / ma blonde", "familier", "qc", card="tp-chum-blonde")],
+              notes="« Un copain » or « une copine », without mon or ma, is usually just a friend."),
             W("petit-ami", "petit ami", "A2", ["boyfriend"], "m", "nom",
               [X("Elle nous a présenté son petit ami.", "She introduced us to her boyfriend.")],
               notes="Feminine: petite amie. In Québec, people say mon chum and ma blonde."),
@@ -962,7 +989,10 @@ TOPICS = [
               antonyms=[A("rater un examen", "familier"), A("échouer à un examen")]),
             E("secher-un-cours", "sécher un cours", "B1", ["to skip a class", "to bunk off"],
               [X("Il a séché le cours de maths.", "He skipped maths.")],
-              register="familier", variants=[A("foxer un cours", "familier", "qc")]),
+              register="familier", variants=[A("foxer un cours", "familier", "qc", card="tp-foxer-un-cours")]),
+            E("foxer-un-cours", "foxer un cours", "B1", ["to skip a class", "to bunk off"],
+              [X("Il a foxé son cours de maths.", "He skipped his maths class.", "qc")],
+              register="familier", region="qc", variants=[A("sécher un cours", "familier", card="tp-secher-un-cours")]),
             E("prendre-des-notes", "prendre des notes", "A2", ["to take notes"],
               [X("Je prends toujours des notes à la main.", "I always take notes by hand.")]),
             E("bachoter", "bachoter", "C1", ["to cram (for an exam)"],
@@ -989,7 +1019,7 @@ TOPICS = [
         "title_fr": "Argot et expressions actuelles",
         "summary_fr": "Le français familier d’aujourd’hui entre amis, en France et au Québec, avec une note sur le registre de chaque mot.",
         "words": """kiffer pote mec bosser fric thune pognon bouffer bagnole sympa marrant nickel crevé dingue:adjectif
-            #du-coup #avoir-la-flemme #pantoute #capoter #niaiser #c-est-plate #c-est-poche #en-masse
+            #du-coup #avoir-la-flemme #pantoute #capoter #niaiser #c-est-plate #c-est-poche #en-masse #un-max-de
             #etre-en-beau-fusil #avoir-son-voyage""",
         "entries": [
             W("verlan", "verlan", "B2", ["back slang (French slang that swaps syllables)"], "m", "nom",
@@ -1078,45 +1108,42 @@ TOPICS = [
               notes="From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, "
                     "but you will hear it."),
             E("c-est-malade", "c'est malade", "B1", ["it's sick, it's amazing"],
-              [X("Le show était malade !", "The show was amazing!", "qc"),
-               X("Tu as vu ce but ? C'est ouf !", "Did you see that goal? That's amazing!", "fr")],
+              [X("Le show était malade !", "The show was amazing!", "qc")],
               register="familier", region="qc",
-              variants=[A("c'est génial"), A("c'est ouf", "familier", "fr")],
+              variants=[A("c'est génial", card="lx-genial-adj"), A("c'est ouf", "familier", "fr", card="tp-ouf")],
               notes="Typical of Québec. In France, « t'es malade ! » usually means 'are you crazy?'."),
             E("full", "full (« très, beaucoup »)", "B1", ["really, very", "loads of"],
               [X("C'est full bon, ton gâteau.", "Your cake is really good.", "qc"),
                X("Il y avait full de monde.", "There were loads of people.", "qc")],
               type="word", pos="adverbe", register="familier", region="qc",
-              variants=[A("très"), A("trop", "familier", "fr")],
+              variants=[A("très", card="lx-tres-adv"), A("trop", "familier", "fr", card="lx-trop-adv")],
               notes="An English loan used all the time in casual Québec speech; rarely heard in France."),
             E("c-est-le-fun", "c'est le fun", "B1", ["it's fun"],
-              [X("C'était le fun, on se refait ça la semaine prochaine.", "That was fun, let's do it again next week.", "qc"),
-               X("C'était sympa, on remet ça la semaine prochaine.", "That was fun, let's do it again next week.", "fr")],
+              [X("C'était le fun, on se refait ça la semaine prochaine.", "That was fun, let's do it again next week.", "qc")],
               register="familier", region="qc",
-              variants=[A("c'est sympa", "familier", "fr"), A("c'est amusant")],
+              variants=[A("c'est sympa", "familier", "fr", card="lx-sympa-adj"), A("c'est amusant", card="lx-amusant-adj")],
               notes="In Québec « le fun » is masculine and very everyday. « Pas le fun » means 'not nice, a drag'."),
             E("avoir-de-la-misere", "avoir de la misère à", "B1", ["to have trouble (doing something)"],
               [X("J'ai de la misère à dormir ces temps-ci.", "I'm having trouble sleeping these days.", "qc")],
-              register="familier", region="qc", variants=[A("avoir du mal à")]),
+              register="familier", region="qc", variants=[A("avoir du mal à", card="avoir-du-mal-a")]),
             E("etre-brule", "être brûlé", "B1", ["to be exhausted, burned out"],
-              [X("Après ma semaine, je suis brûlé.", "I'm exhausted after the week I've had.", "qc"),
-               X("Après cette semaine, je suis crevé.", "I'm exhausted after this week.", "fr")],
+              [X("Après ma semaine, je suis brûlé.", "I'm exhausted after the week I've had.", "qc")],
               register="familier", region="qc",
-              variants=[A("être épuisé"), A("être crevé", "familier", "fr")]),
+              variants=[A("être épuisé", card="lx-epuise-adj"), A("être crevé", "familier", "fr", card="lx-creve-adj")]),
             W("checker", "checker", "B1", ["to check, to have a look at"], pos="verbe",
               ex=[X("Checke ça, c'est vraiment beau.", "Look at that, it's really nice.", "qc")],
               register="familier", region="qc",
-              variants=[A("regarder"), A("vérifier")],
+              variants=[A("regarder", card="lx-regarder-verb"), A("vérifier", card="lx-verifier-verb")],
               notes="Also heard in France, especially at work, but far more common in Québec."),
             W("pogner", "pogner", "B2", ["to grab, to catch", "(ça pogne) to be a hit"], pos="verbe",
               ex=[X("J'ai pogné un rhume.", "I caught a cold.", "qc"),
                   X("Cette chanson-là pogne en ce moment.", "That song is a hit right now.", "qc")],
               register="familier", region="qc",
-              variants=[A("attraper"), A("choper", "familier", "fr")]),
+              variants=[A("attraper", card="lx-attraper-verb"), A("choper", "familier", "fr", card="lx-choper-verb")]),
             W("tiguidou", "tiguidou", "B2", ["perfect, all good"], pos="adjectif",
               ex=[X("— On se voit à huit heures ? — Tiguidou !", "'See you at eight?' 'Perfect!'", "qc")],
               register="familier", region="qc",
-              variants=[A("parfait"), A("nickel", "familier", "fr")],
+              variants=[A("parfait", card="lx-parfait-adj"), A("nickel", "familier", "fr", card="lx-nickel-adj")],
               notes="Playful and a bit old-fashioned; people often say it with a smile."),
         ],
     },
@@ -1197,8 +1224,11 @@ TOPICS = [
               register="familier", synonyms=[A("application")]),
             W("smartphone", "smartphone", "A2", ["smartphone"], "m", "nom",
               ex=[X("J'ai changé de smartphone le mois dernier.", "I got a new smartphone last month.")],
-              variants=[A("téléphone intelligent", "courant", "qc", gender="m"), A("cell", "familier", "qc", gender="m")],
+              variants=[A("téléphone intelligent", "courant", "qc", gender="m", card="tp-telephone-intelligent"), A("cell", "familier", "qc", gender="m", card="cellulaire")],
               synonyms=[A("portable", "courant", "fr", gender="m")]),
+            W("telephone-intelligent", "téléphone intelligent", "A2", ["smartphone"], "m", "nom",
+              ex=[X("J'ai échappé mon téléphone intelligent dans la neige.", "I dropped my smartphone in the snow.", "qc")], region="qc",
+              variants=[A("smartphone", gender="m", card="tp-smartphone")]),
             W("ia", "IA", "B1", ["AI, artificial intelligence"], "f", "abréviation", definition="intelligence artificielle",
               ex=[X("Mon téléphone trie mes photos grâce à l'IA.", "My phone sorts my photos using AI.")]),
             W("liker", "liker", "B1", ["to like (a post)"], pos="verbe",
@@ -1222,8 +1252,11 @@ TOPICS = [
                         A("mot-clic", "courant", "qc", gender="m", note="Official term in Québec.")]),
             W("podcast", "podcast", "B1", ["podcast"], "m", "nom",
               ex=[X("J'écoute des podcasts en français pour progresser.", "I listen to French podcasts to improve.")],
-              variants=[A("balado", "courant", "qc", gender="m")],
-              notes="In Québec, « balado » is the usual word in the media."),
+              variants=[A("balado", "courant", "qc", gender="m", card="tp-balado")]),
+            W("balado", "balado", "B1", ["podcast"], "m", "nom",
+              ex=[X("J'écoute un balado sur l'histoire du Québec.", "I'm listening to a podcast on the history of Québec.", "qc")], region="qc",
+              variants=[A("podcast", gender="m", card="tp-podcast")],
+              notes="Short for « baladodiffusion »."),
             W("selfie", "selfie", "A2", ["selfie"], "m", "nom",
               ex=[X("On prend un selfie devant la tour ?", "Shall we take a selfie in front of the tower?")],
               synonyms=[A("égoportrait", "courant", "qc", gender="m", note="Official term in Québec.")]),

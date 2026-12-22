@@ -99,6 +99,7 @@ import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
 import app.ouilearn.ui.components.PageBesideList
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SearchField
 import app.ouilearn.ui.components.SearchInBar
@@ -115,6 +116,7 @@ import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.typeLabel
@@ -562,6 +564,8 @@ fun WordListScreen(
                                                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                                                                 Text(fr(row.term), style = frenchRowStyle, modifier = Modifier.weight(1f, fill = false))
                                                                 row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
+                                                                // « fin de semaine » and « week-end » have the same meaning beside them.
+                                                                row.regional()?.let { RegionTag(it) }
                                                             }
                                                         },
                                                         supportingContent = {

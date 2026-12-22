@@ -171,9 +171,8 @@ private fun rememberAboutNote(id: String, except: NotePage?): About {
     val words by produceState(emptyList<Pair<String, String>>(), id) {
         data.deck.notes.observeWords(id).collect { ids ->
             val entries = data.deck.getAll(ids)
-            val region = data.settings.current().region
             // A card of the learner's own can have been deleted since.
-            value = ids.mapNotNull { word -> entries[word]?.let { word to (Articles.withArticle(it, region) ?: it.shownTerm(region)) } }
+            value = ids.mapNotNull { word -> entries[word]?.let { word to (Articles.withArticle(it) ?: it.shownTerm()) } }
         }
     }
     val names = rememberPageNames(pages - setOfNotNull(except)).orEmpty()

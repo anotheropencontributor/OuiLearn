@@ -162,9 +162,9 @@ class PickWordsViewModel(
     private suspend fun load() {
         deckReady.first { it }
         val settings = settingsRepo.current()
-        // Shown as the card shows them: a learner in Québec sees « gaz », not « essence ».
-        val terms = deck.regionalTerms(settings.region)
-        val words = study.untriagedWords(settings).map { w -> terms[w.id]?.let { w.copy(term = it.term) } ?: w }
+        // Shown as the card shows them, « ami / amie » with its feminine.
+        val terms = deck.shownTerms()
+        val words = study.untriagedWords(settings).map { w -> terms[w.id]?.let { w.copy(term = it) } ?: w }
         val wordIds = words.mapTo(HashSet(words.size)) { it.id }
         _state.update { it.copy(loading = false, words = words, selected = it.selected.filterTo(HashSet()) { id -> id in wordIds }) }
     }

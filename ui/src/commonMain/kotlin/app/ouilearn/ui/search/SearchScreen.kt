@@ -73,6 +73,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.notes.NoteSearch
@@ -113,6 +114,8 @@ import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.tenseHelp
@@ -162,7 +165,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** A word the search found: one of the deck's or the learner's own, or a grammar word, which has a page but no card. */
-data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String)
+data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String, val region: Region? = null)
 
 /** A verb typed whole, which Conjugation can ask about, with its first forms in the present. */
 data class VerbHit(val infinitive: String, val forms: String)
@@ -222,8 +225,8 @@ class SearchViewModel(
             when (item) {
                 is BrowseItem.Entry -> {
                     val row = item.browseRow.row
-                    val written = entries[row.id]?.let { Articles.withArticle(it, settings.region) }
-                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, EnglishChoice.gloss(row.id, row.gloss))
+                    val written = entries[row.id]?.let { Articles.withArticle(it) }
+                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, EnglishChoice.gloss(row.id, row.gloss), row.regional())
                 }
                 is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
                 is BrowseItem.VerbForm -> WordHit(item.entryId, item.form, null, item.gloss)
@@ -439,7 +442,7 @@ private fun Results(
                         PlaceRow(
                             Icons.Outlined.Style,
                             fr(word.term),
-                            listOfNotNull(word.gender?.let { genderLabel(it) }, en(word.meaning)).joinToString(" · "),
+                            listOfNotNull(word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
                             { onWord(word) },
                             french = true,
                             open = word.id != null && open == "$WORD:${word.id}",

@@ -31,10 +31,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -165,10 +163,10 @@ class NoteEditor(val draft: NoteDraft, private val data: DataServices, scope: Co
                 return@collectLatest
             }
             val entry = data.deck.get(found.word.id)
-            combine(data.study.observeCards(found.word.id), data.settings.settings.map { it.region }.distinctUntilChanged(), ::Pair).collect { (cards, region) ->
+            data.study.observeCards(found.word.id).collect { cards ->
                 word = FoundWord(
                     found, written,
-                    entry?.let { Articles.withArticle(it, region) ?: it.shownTerm(region) } ?: found.word.term,
+                    entry?.let { Articles.withArticle(it) ?: it.shownTerm() } ?: found.word.term,
                     entry?.tapMeanings?.joinToString("; ") ?: found.word.gloss,
                     WordTools.statusOf(cards),
                 )

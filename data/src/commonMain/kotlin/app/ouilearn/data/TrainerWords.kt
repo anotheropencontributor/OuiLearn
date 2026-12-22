@@ -50,7 +50,7 @@ class TrainerWords internal constructor(
     private val situationEntries = kept.list<List<Entry>>()
 
     /**
-     * Masculine and feminine nouns at the learner's levels, in the form their region uses, most
+     * Masculine and feminine nouns at the learner's levels, without the other region's words, most
      * frequent first, as far as [GenderTrainer.asks] lets them in.
      */
     suspend fun genderWords(settings: Settings): List<GenderQuestion> {
@@ -61,8 +61,8 @@ class TrainerWords internal constructor(
             db.entries().gendered(levels).mapNotNull { row ->
                 val entry = decodeEntry(row.json)
                 if (!GenderTrainer.asks(entry, settings.region, variableAdjectives)) return@mapNotNull null
-                val gender = if (entry.genderFor(settings.region) == Gender.Masculine) NounGender.Masculine else NounGender.Feminine
-                GenderQuestion(entry.id, entry.termFor(settings.region), gender, entry.en.firstOrNull().orEmpty(), level = entry.level)
+                val gender = if (entry.gender == Gender.Masculine) NounGender.Masculine else NounGender.Feminine
+                GenderQuestion(entry.id, entry.term, gender, entry.en.firstOrNull().orEmpty(), level = entry.level)
             }
         }
     }
@@ -72,11 +72,11 @@ class TrainerWords internal constructor(
         genderWords(settings.copy(levels = Level.entries.toSet()))
 
     /**
-     * The card for each of [terms] as a noun of one gender, for a learner in [region]. « Le moule »
+     * The card for each of [terms] as a noun of one gender. « Le moule »
      * and « la moule » are two words, and the decks may teach only one. A card that teaches both, like
      * tour (a turn, a tower), stands for either. The learner's own cards count after the decks' ones.
      */
-    suspend fun nounCards(terms: Collection<String>, region: Region): Map<Pair<String, NounGender>, String> =
+    suspend fun nounCards(terms: Collection<String>): Map<Pair<String, NounGender>, String> =
         withContext(Dispatchers.Default) {
             val cards = terms.distinct().chunked(QUERY_CHUNK)
                 .flatMap { db.entries().withTerms(it) }
@@ -85,7 +85,7 @@ class TrainerWords internal constructor(
                 .filter { it.type == EntryType.Word && !it.unlisted }
             buildMap {
                 for (card in cards) {
-                    val gender = when (card.genderFor(region)) {
+                    val gender = when (card.gender) {
                         Gender.Masculine -> NounGender.Masculine
                         Gender.Feminine -> NounGender.Feminine
                         else -> continue
@@ -94,7 +94,7 @@ class TrainerWords internal constructor(
                     if (noun !in this) put(noun, card.id)
                 }
                 for (card in cards) {
-                    if (card.genderFor(region) != Gender.Both) continue
+                    if (card.gender != Gender.Both) continue
                     for (gender in NounGender.entries) {
                         val noun = card.term to gender
                         if (noun !in this) put(noun, card.id)
@@ -107,7 +107,7 @@ class TrainerWords internal constructor(
 
     /**
      * Verbs for Conjugation practice at the learner's levels, or at every level with [allLevels], most
-     * frequent first, in the form their region uses. Slang and vulgar verbs are left out, like unlisted
+     * frequent first, without the other region's verbs. Slang and vulgar verbs are left out, like unlisted
      * ones, as in Le or la. Common verbs first needs être and avoir even for a learner who only studies B1.
      */
     suspend fun conjugationVerbs(settings: Settings, allLevels: Boolean = false): List<ConjugationVerb> {
@@ -124,9 +124,9 @@ class TrainerWords internal constructor(
         val wordings = ArrayList<VerbWording>()
         val askable = db.entries().verbs(Level.entries.map { it.name }).mapNotNull { row ->
             val entry = decodeEntry(row.json)
-            if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return@mapNotNull null
-            if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
-            val infinitive = entry.termFor(region)
+            if (entry.region != Region.All && entry.region != region) return@mapNotNull null
+            if (entry.register in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
+            val infinitive = entry.term
             wordings += VerbSenses.wordings(entry.en, infinitive, region)
             val gloss = ConjugationVerb.glossFor(entry.en, infinitive, region) ?: return@mapNotNull null
             ConjugationVerb(entry.id, infinitive, gloss, entry.level)

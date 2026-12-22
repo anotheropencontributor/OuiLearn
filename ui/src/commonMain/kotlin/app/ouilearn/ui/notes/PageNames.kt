@@ -121,7 +121,7 @@ private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean):
         PageName(page, it.title, it.verbatim, Icons.Outlined.ErrorOutline, Res.string.note_kind_mistake, MistakeRoute(it.id))
     }
     NoteLinkKind.Entry -> data.deck.get(page.id)?.let {
-        PageName(page, it.shownTerm(data.settings.current().region), false, Icons.Outlined.Style, Res.string.note_kind_word, EntryRoute(it.id))
+        PageName(page, it.shownTerm(), false, Icons.Outlined.Style, Res.string.note_kind_word, EntryRoute(it.id))
     }
     NoteLinkKind.Tense -> tense(page)?.let {
         PageName(page, "", false, Icons.Outlined.Translate, Res.string.conj_title, ConjugationRoute(tenses = Practice.tenseKey(listOf(it))))

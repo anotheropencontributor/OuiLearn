@@ -189,35 +189,35 @@ class DeckRepositoryTest {
         try {
             DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
             val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
-            assertEquals(listOf("temps"), repo.answers.mixedUp(fois, Region.France))
-            assertEquals(listOf("savoir"), repo.answers.mixedUp(know, Region.France))
+            assertEquals(listOf("temps"), repo.answers.mixedUp(fois))
+            assertEquals(listOf("savoir"), repo.answers.mixedUp(know))
             // « prêter » is no near miss for "to borrow", though the line that tells them apart shows.
-            assertEquals(emptyList<String>(), repo.answers.mixedUp(borrow, Region.France))
-            assertTrue(repo.answers.typedWord("prêter", borrow, Region.France)!!.difference!!.contains("to lend"))
-            val time = repo.answers.typedWord("le temps", fois, Region.France)!!
+            assertEquals(emptyList<String>(), repo.answers.mixedUp(borrow))
+            assertTrue(repo.answers.typedWord("prêter", borrow)!!.difference!!.contains("to lend"))
+            val time = repo.answers.typedWord("le temps", fois)!!
             assertEquals("temps" to listOf("time", "weather"), time.term to time.meanings)
             assertTrue(time.difference!!.contains("trois fois"))
             // Both « bien » are good; the one learners mix up with « bon » is the adverb.
-            assertEquals(listOf("well"), repo.answers.typedWord("bien", bon, Region.France)!!.meanings)
+            assertEquals(listOf("well"), repo.answers.typedWord("bien", bon)!!.meanings)
             // « se rappeler » is right for « se souvenir », though « rappeler » is to call back.
-            assertTrue("se rappeler" in repo.answers.sameMeaning(remember) && "rappeler" !in repo.answers.mixedUp(remember, Region.France))
-            assertTrue(repo.answers.typedWord("se rappeler", remember, Region.France)!!.difference!!.contains("call back"))
+            assertTrue("se rappeler" in repo.answers.sameMeaning(remember) && "rappeler" !in repo.answers.mixedUp(remember))
+            assertTrue(repo.answers.typedWord("se rappeler", remember)!!.difference!!.contains("call back"))
             // The feminine of a word in a line counts as the word does.
-            assertEquals(listOf("étudiant", "étudiante"), repo.answers.mixedUp(pupil, Region.France))
+            assertEquals(listOf("étudiant", "étudiante"), repo.answers.mixedUp(pupil))
             // Another card's own word is no typo, so « emporter » for « apporter » is wrong.
             suspend fun check(typed: String, card: Entry) =
-                AnswerChecker(formsOf = repo.answers.readingsOf(typed)).checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card), repo.answers.mixedUp(card, Region.France)).verdict
+                AnswerChecker(formsOf = repo.answers.readingsOf(typed)).checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card), repo.answers.mixedUp(card)).verdict
             assertEquals(Verdict.Close, check("une étudiante", pupil))
             assertEquals(Verdict.Wrong, check("emporter", bring))
             assertEquals(Verdict.Close, check("aporter", bring))
-            assertEquals("cœur", repo.answers.typedWord("le coeur", bon, Region.France)!!.term)
-            val fish = repo.answers.typedWord("les poissons", bon, Region.France)!!
+            assertEquals("cœur", repo.answers.typedWord("le coeur", bon)!!.term)
+            val fish = repo.answers.typedWord("les poissons", bon)!!
             assertEquals("poisson", fish.term)
             assertEquals(null, fish.difference)
-            assertEquals("être", repo.answers.typedWord("étions", bon, Region.France)!!.term)
-            assertEquals(null, repo.answers.typedWord("bonne", bon, Region.France))
-            assertEquals(null, repo.answers.typedWord("la situation", bon, Region.France))
-            assertEquals(null, repo.answers.typedWord("bonx", bon, Region.France))
+            assertEquals("être", repo.answers.typedWord("étions", bon)!!.term)
+            assertEquals(null, repo.answers.typedWord("bonne", bon))
+            assertEquals(null, repo.answers.typedWord("la situation", bon))
+            assertEquals(null, repo.answers.typedWord("bonx", bon))
         } finally {
             fresh.close()
         }
@@ -239,24 +239,34 @@ class DeckRepositoryTest {
     }
 
     @Test
-    fun aRegionalWordInAListHasItsOwnGender() = runBlocking {
-        val job = Entry(
-            id = "une-job", type = EntryType.Word, level = Level.B1, term = "job", en = listOf("job"), pos = "nom",
-            gender = Gender.Both, register = Register.Informal,
-            variants = listOf(Alternative("boulot", Register.Informal, Region.France, gender = Gender.Masculine)),
-        )
+    fun aListShowsAPersonNounWithItsFeminine() = runBlocking {
         val friend = Entry(
             id = "ami", type = EntryType.Word, level = Level.A1, term = "ami", en = listOf("friend"), pos = "nom",
             gender = Gender.Both, feminine = listOf("amie"),
         )
-        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(job, friend)))
-        val rows = deck.observeBrowseRows().first().associateBy { it.id }
-        val france = deck.regionalTerms(Region.France)
-        // In France the card shows « boulot », which is masculine; « job » is either only in Québec.
-        rows.getValue("une-job").shownAs(france["une-job"]).let { assertEquals("boulot" to Gender.Masculine.name, it.term to it.gender) }
-        rows.getValue("ami").shownAs(france["ami"]).let { assertEquals("ami / amie" to Gender.Both.name, it.term to it.gender) }
-        rows.getValue("maison").let { assertSame(it, it.shownAs(france["maison"])) }
-        assertEquals(null, deck.regionalTerms(Region.Quebec)["une-job"])
+        val car = Entry(
+            id = "char", type = EntryType.Word, level = Level.B1, term = "char", en = listOf("car"), pos = "nom", region = Region.Quebec,
+            gender = Gender.Masculine, variants = listOf(Alternative("voiture", region = Region.France)),
+        )
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = listOf(friend, car)))
+        assertEquals("a word is itself whatever the region", mapOf("ami" to "ami / amie"), deck.shownTerms())
+    }
+
+    @Test
+    fun aWordKnowsTheRegionalOnesThatNameItsCard() = runBlocking {
+        fun word(id: String, region: Region = Region.All, unlisted: Boolean = false, vararg links: String) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = "$id word", en = listOf(id), pos = "nom", gender = Gender.Masculine,
+            region = region, register = Register.Informal, unlisted = unlisted, variants = links.map { Alternative("$it word", card = it) },
+        )
+        val entries = listOf(
+            word("voiture"), word("char", Region.Quebec, links = arrayOf("voiture")), word("caisse", Region.France, links = arrayOf("voiture")),
+            word("auto", links = arrayOf("voiture")), word("crude", Region.France, unlisted = true, links = arrayOf("voiture")),
+        )
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        val beside = deck.taughtBeside("voiture")
+        assertEquals(setOf("char", "caisse"), beside.map { it.card }.toSet())
+        assertEquals(Alternative("char word", Register.Informal, Region.Quebec, gender = Gender.Masculine, card = "char"), beside.single { it.card == "char" })
+        assertEquals(emptyList<Alternative>(), deck.taughtBeside("char"))
     }
 
     @Test
@@ -272,7 +282,7 @@ class DeckRepositoryTest {
         val own = deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "moule", en = listOf("mussel"), pos = "nom", gender = Gender.Feminine))
         deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "voile", en = listOf("sail"), pos = "nom", gender = Gender.Feminine))
 
-        val cards = deck.trainers.nounCards(listOf("tour", "moule", "voile", "foutoir", "maison"), Region.France)
+        val cards = deck.trainers.nounCards(listOf("tour", "moule", "voile", "foutoir", "maison"))
         assertEquals("tour", cards["tour" to NounGender.Masculine])
         assertEquals("tour", cards["tour" to NounGender.Feminine])
         assertEquals("moule", cards["moule" to NounGender.Masculine])

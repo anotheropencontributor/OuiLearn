@@ -23,22 +23,22 @@ import app.ouilearn.core.text.Punctuation
  */
 object AnkiExporter {
 
-    fun export(entries: List<Entry>, region: Region): String = buildString {
+    fun export(entries: List<Entry>): String = buildString {
         appendLine("#separator:tab")
         appendLine("#html:true")
         appendLine("#columns:French\tEnglish\tDetails\tTags")
         appendLine("#tags column:4")
         for (entry in entries) {
-            append(clean(front(entry, region))).append('\t')
+            append(clean(front(entry))).append('\t')
             append(clean(escape(entry.en.joinToString("; ")))).append('\t')
             append(clean(details(entry))).append('\t')
             appendLine(clean(tags(entry)))
         }
     }
 
-    private fun front(entry: Entry, region: Region): String {
-        val term = Punctuation.slashes(entry.shownTerm(region))
-        val gender = when (entry.genderFor(region)) {
+    private fun front(entry: Entry): String {
+        val term = Punctuation.slashes(entry.shownTerm())
+        val gender = when (entry.gender) {
             Gender.Masculine -> " <i>(m.)</i>"
             Gender.Feminine -> " <i>(f.)</i>"
             Gender.Both -> " <i>(m./f.)</i>"

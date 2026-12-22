@@ -11,9 +11,11 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.deck.Register
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.OuiDatabase
@@ -23,12 +25,6 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-
-/** A word as one region's learners see it where that isn't the headword, with the gender name [EntryRow] keeps. */
-class RegionalWord(val term: String, val gender: String?)
-
-/** The row as the learner's region shows it. */
-fun EntryRow.shownAs(word: RegionalWord?): EntryRow = if (word == null) this else copy(term = word.term, gender = word.gender)
 
 /**
  * The words: the bundled decks once installed in the database, the learner's own cards and their
@@ -42,7 +38,8 @@ class DeckRepository(
 ) {
     private val installer = DeckInstaller(db)
     private val kept = KeptLists()
-    private val regionalTerms = kept.list<Map<String, RegionalWord>>()
+    private val shownTerms = kept.list<Map<String, String>>()
+    private val taughtBeside = kept.list<Map<String, List<Alternative>>>()
 
     val finder = WordFinder(db, content, kept)
     val answers = AnswerWords(db, content, kept)
@@ -67,17 +64,28 @@ class DeckRepository(
     fun observeBrowseRows(): Flow<List<EntryRow>> = db.entries().observeRows()
 
     /**
-     * The term a learner in [region] sees, for each entry where it isn't the headword (*gaz* rather
-     * than *essence* in Québec, *ami / amie* with its feminine), with the gender of that term: *gaz*
-     * is masculine and *essence* feminine. Lists that come straight from the database use it to show
-     * the same word as the card.
+     * What a card shows, for each entry where that isn't the headword alone: *ami / amie*, with its
+     * feminine. Lists that come straight from the database use it to show the same as the card.
      */
-    suspend fun regionalTerms(region: Region): Map<String, RegionalWord> = regionalTerms.get(region) {
-        db.entries().withVariants().mapNotNull { row ->
-            val entry = DeckParser.decodeEntry(row.json) // Only the French is used.
-            entry.shownTerm(region).takeIf { it != entry.term }?.let { entry.id to RegionalWord(it, entry.genderFor(region)?.name) }
-        }.toMap()
+    suspend fun shownTerms(): Map<String, String> = shownTerms.get {
+        db.entries().withFeminine().associate { row ->
+            row.id to DeckParser.decodeEntry(row.json).shownTerm() // Only the French is used.
+        }
     }
+
+    /**
+     * The regional words whose cards name [id]'s word as what the other region says: « avoir de la
+     * broue dans le toupet » for « être débordé ». A card lists what its own word has beside it, and
+     * its page adds these, so the way back is there without every everyday word listing its regional ones.
+     */
+    suspend fun taughtBeside(id: String): List<Alternative> = taughtBeside.get {
+        db.entries().withLinks().map { DeckParser.decodeEntry(it.json) }.filter { it.region != Region.All && !it.unlisted }
+            .flatMap { entry ->
+                val link = Alternative(entry.term, entry.register.takeIf { it != Register.Neutral }, entry.region, gender = entry.gender, card = entry.id)
+                entry.variants.mapNotNull { it.card }.distinct().map { it to link }
+            }
+            .groupBy({ it.first }, { it.second })
+    }[id].orEmpty()
 
     fun observeNote(id: String): Flow<String?> = db.notes().observe(id)
 

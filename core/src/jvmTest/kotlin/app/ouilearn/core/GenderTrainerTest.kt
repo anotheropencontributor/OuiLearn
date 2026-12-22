@@ -97,8 +97,8 @@ class GenderTrainerTest {
         val variable = variableAdjectives()
         for (region in listOf(Region.France, Region.Quebec)) {
             val byRule = entries.filter { !it.unlisted && GenderTrainer.asks(it, region, variable) }.mapNotNull { e ->
-                val g = if (e.genderFor(region) == Gender.Masculine) m else f
-                GenderTrainer.hint(file, e.termFor(region), g)?.let { it.rule.ending to it.follows }
+                val g = if (e.gender == Gender.Masculine) m else f
+                GenderTrainer.hint(file, e.term, g)?.let { it.rule.ending to it.follows }
             }.groupBy({ it.first }, { it.second })
             for (rule in file.endings.filter { it.ending != "eur" }) {
                 val follows = byRule[rule.ending].orEmpty()

@@ -146,7 +146,7 @@ object GenderTrainer {
 
     /**
      * Whether Le or la asks [entry] as one of the everyday nouns, for a learner in [region]. Left
-     * out: slang and vulgar words, nouns whose note accepts the other gender too (interview), and
+     * out: the other region's words, slang and vulgar words, nouns whose note accepts the other gender too (interview), and
      * nouns that change with the person they describe (un ouvrier, une ouvrière), which have no
      * single answer. Those are the masculine nouns spelled like an adjective with its own feminine,
      * listed in [variableAdjectives], apart from the ones that name a thing (le plan, le feu). A
@@ -157,11 +157,11 @@ object GenderTrainer {
      */
     fun asks(entry: Entry, region: Region, variableAdjectives: Set<String>): Boolean {
         if (entry.type != EntryType.Word) return false
-        if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return false
-        if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return false
+        if (entry.region != Region.All && entry.region != region) return false
+        if (entry.register in setOf(Register.Slang, Register.Vulgar)) return false
         if (entry.notes?.contains("also accepted", ignoreCase = true) == true) return false
-        if (entry.term in SKIPPED_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry, region)) return false
-        return when (entry.genderFor(region)) {
+        if (entry.term in SKIPPED_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry)) return false
+        return when (entry.gender) {
             Gender.Masculine -> entry.term !in variableAdjectives || entry.term in THING_NOUNS
             Gender.Feminine -> true
             else -> false

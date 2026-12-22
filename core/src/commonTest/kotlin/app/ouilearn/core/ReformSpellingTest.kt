@@ -13,11 +13,9 @@ package app.ouilearn.core
 
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.otherSpelling
-import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.deck.Region
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -93,18 +91,13 @@ class ReformSpellingTest {
     }
 
     @Test
-    fun aCardShowsItsOtherSpellingForTheLearnersRegion() {
+    fun aCardShowsItsOtherSpelling() {
         fun word(term: String, type: EntryType = EntryType.Word) = Entry(id = term, type = type, level = Level.A1, term = term, en = listOf("x"))
-        assertEquals("boite", word("boîte").otherSpelling(Region.France))
-        assertEquals("s'il vous plait", word("s'il vous plaît", EntryType.Expression).otherSpelling(Region.France))
-        assertNull(word("maison").otherSpelling(Region.France))
-        assertNull(word("Je connais cette île.", EntryType.Sentence).otherSpelling(Region.France))
-        // « fin de semaine » is « week-end » to a learner of France's French.
-        val weekend = word("fin de semaine").copy(
-            region = Region.Quebec, variants = listOf(Alternative("week-end", region = Region.France)),
-        )
-        assertEquals("weekend", weekend.otherSpelling(Region.France))
-        assertNull(weekend.otherSpelling(Region.Quebec))
+        assertEquals("boite", word("boîte").otherSpelling())
+        assertEquals("s'il vous plait", word("s'il vous plaît", EntryType.Expression).otherSpelling())
+        assertNull(word("maison").otherSpelling())
+        assertNull(word("Je connais cette île.", EntryType.Sentence).otherSpelling())
+        assertEquals("weekend", word("week-end").otherSpelling())
     }
 
     @Test

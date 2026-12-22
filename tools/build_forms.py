@@ -368,8 +368,7 @@ def current_ids(forms, known):
 def regional_variants(core, headwords):
     """The other region's word on a regional card, where no card has that word as its own.
 
-    « week-end » is how France says the Québec card « fin de semaine », and the app shows that card as
-    « week-end » to a learner of France's French, so a tap on the word opens it.
+    « cell » is only a line on the Québec card « cellulaire », so a tap on the word opens that card.
     """
     found = {}
     for e in core:

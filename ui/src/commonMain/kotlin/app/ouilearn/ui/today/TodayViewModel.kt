@@ -198,19 +198,19 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     }.shared()
 
     /** The words that trip the learner up, as Browse and Progress list them. */
-    val slipping: StateFlow<List<SlippingWord>> = combine(data.stats.hardWords(SLIPPING), settings.map { it.region }.distinctUntilChanged()) { hard, region ->
+    val slipping: StateFlow<List<SlippingWord>> = data.stats.hardWords(SLIPPING).map { hard ->
         data.deckReady.first { it }
-        slippingWords(hard, data.deck, region)
+        slippingWords(hard, data.deck)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     /** The words learned last, for the page of the first days from the second day on. */
     val words: StateFlow<List<SlippingWord>> = firstDays.flatMapLatest { before ->
         if (before == null || before == 0) return@flatMapLatest flowOf(emptyList())
         day.flatMapLatest { data.stats.learned(LocalDate.fromEpochDays(it - YEAR), LocalDate.fromEpochDays(it)) }
-            .combine(settings.map { it.region }.distinctUntilChanged()) { learned, region ->
+            .map { learned ->
                 val last = learned.takeLast(WORDS).map { it.id }
                 val entries = data.deck.getAll(last)
-                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.withArticle(it, region) ?: it.termFor(region), it.en.firstOrNull().orEmpty()) } }
+                last.mapNotNull { id -> entries[id]?.let { SlippingWord(id, Articles.withArticle(it) ?: it.term, it.en.firstOrNull().orEmpty()) } }
             }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 

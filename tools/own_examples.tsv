@@ -94,7 +94,9 @@ lx-aveu-noun	Il a fait des aveux complets.	He made a full confession.
 lx-avoir-verb	J'ai deux frères.	I have two brothers.
 lx-avoir-verb	Elle a une maison à la campagne.	She has a house in the country.
 lx-avouer-verb	J'avoue que j'ai eu peur.	I admit I was scared.
+lx-bacler-verb	L'entrepreneur a bâclé le travail et le toit fuit déjà.	The builder botched the work and the roof is already leaking.
 lx-baisse-noun	une baisse des prix	a drop in prices
+lx-barbant-adj	Encore une réunion ce soir ? C'est barbant.	Another meeting tonight? How boring.
 lx-bataillon-noun	un bataillon de soldats	a battalion of soldiers
 lx-batiment-noun	Ce bâtiment est très ancien.	This building is very old.
 lx-battement-noun	des battements de cœur	heartbeats
@@ -170,8 +172,10 @@ lx-champignon-noun	une omelette aux champignons	a mushroom omelette
 lx-chance-noun	Bonne chance !	Good luck!
 lx-chance-noun	Tu as de la chance !	You're lucky!
 lx-change-noun	un bureau de change	a currency exchange
+lx-chanson-noun	C'est ma chanson préférée, monte le son !	It's my favourite song, turn it up!
 lx-chapitre-noun	J'ai lu le premier chapitre.	I've read the first chapter.
 lx-charge-noun	Cette charge est trop lourde.	This load is too heavy.
+lx-charrier-verb	Ne te fâche pas, je te charrie !	Don't get mad, I'm pulling your leg!
 lx-chasser-verb	Le chat chasse les souris.	The cat hunts mice.
 lx-chauffage-noun	Tu peux allumer le chauffage ?	Can you turn on the heating?
 lx-chauffer-verb	Le four chauffe.	The oven is heating up.
@@ -284,6 +288,8 @@ lx-cout-noun	le coût de la vie	the cost of living
 lx-couter-verb	Ça coûte combien ?	How much does it cost?
 lx-couter-verb	Il coûte dix-huit euros.	It costs eighteen euros.
 lx-crampe-noun	J'ai une crampe au mollet.	I have a cramp in my calf.
+lx-creve-adj	Après cette semaine, je suis crevé.	I'm exhausted after this week.
+lx-creve-adj	un pneu crevé	a flat tyre
 lx-crime-noun	C'est un crime puni par la loi.	It's a crime punished by law.
 lx-crochet-noun	Il a accroché son manteau au crochet.	He hung his coat on the hook.
 lx-crochet-noun	On a fait un crochet par Lyon.	We made a detour via Lyon.
@@ -296,7 +302,9 @@ lx-cuisine-noun	Papa est dans la cuisine.	Dad is in the kitchen.
 lx-cuisine-noun	J'adore la cuisine italienne.	I love Italian cooking.
 lx-cuisiner-verb	J'adore cuisiner pour mes amis.	I love cooking for my friends.
 lx-cuisiner-verb	Tu cuisines souvent ?	Do you cook often?
+lx-cuite-noun	Ils ont pris une cuite le soir de la fête de la Musique.	They went on a bender on the night of the Fête de la Musique.
 lx-cuivre-noun	une casserole en cuivre	a copper saucepan
+lx-culot-noun	Il m'a demandé de payer son billet ? Il a du culot !	He asked me to pay for his ticket? He's got a nerve!
 lx-culture-noun	Je m'intéresse à la culture française.	I'm interested in French culture.
 lx-culture-noun	la culture du riz	rice growing
 lx-curieux-adj	Les enfants sont curieux.	Children are curious.
@@ -387,6 +395,7 @@ lx-doubler-verb	Le prix a doublé.	The price has doubled.
 lx-doute-noun	Il n'y a aucun doute.	There's no doubt.
 lx-douter-verb	J'en doute.	I doubt it.
 lx-douter-verb	Je doute qu'il vienne.	I doubt he'll come.
+lx-draguer-verb	Toute la soirée, il l'a draguée.	He flirted with her all evening.
 lx-drole-adj	C'est très drôle !	That's very funny!
 lx-drole-adj	Elle est vraiment drôle.	She's really funny.
 lx-durer-verb	Un match de football dure 90 minutes.	A football match lasts 90 minutes.
@@ -554,6 +563,7 @@ lx-frapper-verb	On frappe à la porte.	Someone is knocking at the door.
 lx-frapper-verb	Il a frappé la balle très fort.	He hit the ball very hard.
 lx-frere-noun	J'ai un frère et une sœur.	I have a brother and a sister.
 lx-frere-noun	Mon frère n'a rien fait.	My brother didn't do anything.
+lx-furax-adj	Mon père était furax quand il a vu la voiture.	My dad was furious when he saw the car.
 lx-futur-noun	On ne peut pas prédire le futur.	You can't predict the future.
 lx-gachis-noun	Quel gâchis !	What a waste!
 lx-gamme-noun	Ils ont une large gamme de produits.	They have a wide range of products.
@@ -562,6 +572,7 @@ lx-garder-verb	Tu peux garder le livre.	You can keep the book.
 lx-garder-verb	Elle garde toutes ses vieilles lettres.	She keeps all her old letters.
 lx-gauche-noun	C'est à gauche.	It's on the left.
 lx-gauche-noun	à votre gauche	to your left
+lx-gaz-noun	Faut mettre du gaz.	We need to get gas.	qc
 lx-gens-noun	Il y a beaucoup de gens dans la rue.	There are a lot of people in the street.
 lx-gens-noun	Ces gens sont très gentils.	Those people are very kind.
 lx-gentil-adj	Elle est très gentille.	She is very kind.
@@ -652,6 +663,7 @@ lx-joindre-verb	Je joins le contrat à ce message.	I'm attaching the contract to
 lx-joindre-verb	L'Yonne se joint à la Seine à Montereau.	The Yonne joins the Seine at Montereau.
 lx-jouer-verb	Les enfants jouent dans le jardin.	The children are playing in the garden.
 lx-jouer-verb	Tu veux jouer avec moi ?	Do you want to play with me?
+lx-jouet-noun	Range tes jouets avant le dîner.	Put your toys away before dinner.	fr
 lx-jouir-verb	Elle jouit d'une bonne santé.	She enjoys good health.
 lx-jour-noun	Il y a sept jours dans une semaine.	There are seven days in a week.
 lx-judiciaire-adj	le système judiciaire	the judicial system
@@ -693,6 +705,7 @@ lx-lointain-adj	un pays lointain	a distant country
 lx-loup-noun	Le loup vit dans la forêt.	The wolf lives in the forest.
 lx-lourd-adj	Cette valise est trop lourde.	This suitcase is too heavy.
 lx-lutte-noun	la lutte contre la pauvreté	the fight against poverty
+lx-lycee-noun	Mon frère étudie la musique au lycée.	My brother studies music at sixth-form college.	fr
 lx-madame-noun	Madame Martin habite ici.	Mrs Martin lives here.
 lx-magasin-noun	Le magasin ferme à sept heures.	The shop closes at seven.
 lx-magasin-noun	Il travaille dans un magasin de chaussures.	He works in a shoe shop.
@@ -753,6 +766,7 @@ lx-montagne-noun	Cette montagne est très haute.	That mountain is very high.
 lx-moteur-noun	Le moteur ne démarre pas.	The engine won't start.
 lx-moteur-noun	moteur de recherche	search engine
 lx-motif-noun	Quel était le motif du crime ?	What was the motive for the crime?
+lx-moustique-noun	Le soir, au lac, il y a plein de moustiques.	In the evening, at the lake, there are loads of mosquitoes.
 lx-moyen-adj	Il est de taille moyenne.	He is of average height.
 lx-moyen-adj	la température moyenne	the average temperature
 lx-muet-adj	un film muet	a silent film
@@ -779,6 +793,7 @@ lx-norme-noun	les normes de sécurité	safety standards
 lx-notice-noun	Tu as lu la notice ?	Have you read the instructions?
 lx-noyer-verb	Il a failli se noyer.	He nearly drowned.
 lx-nu-adj	Le bébé est tout nu.	The baby is completely naked.
+lx-nul-adj	Ton vol est annulé ? C'est nul.	Your flight's cancelled? That's rubbish.
 lx-numerique-adj	un appareil photo numérique	a digital camera
 lx-obeir-verb	Le chien obéit à son maître.	The dog obeys its master.
 lx-obliger-verb	Rien ne t'oblige à accepter.	Nothing forces you to accept.
@@ -1204,6 +1219,8 @@ lx-supplice-noun	le supplice de la goutte d'eau	Chinese water torture
 lx-surlendemain-noun	Il est reparti le surlendemain.	He left again two days later.
 lx-susceptible-adj	Évite de le critiquer, il est très susceptible.	Avoid criticising him, he's very touchy.
 lx-susceptible-adj	Le programme est susceptible de changer.	The programme is liable to change.
+lx-sympa-adj	C'est sympa d'avoir pensé à moi.	It's nice that you thought of me.
+lx-sympa-adj	C'était sympa, on remet ça la semaine prochaine.	That was nice, let's do it again next week.
 lx-symptome-noun	Quels sont vos symptômes ?	What are your symptoms?
 lx-systeme-noun	le système scolaire	the school system
 lx-tabac-noun	un paquet de tabac	a packet of tobacco

@@ -594,15 +594,16 @@ class WordMarkerTest {
     }
 
     @Test
-    fun theOtherRegionsWordOpensItsRegionalCard() {
+    fun eachRegionsWordOpensItsOwnCard() {
         val marker = bundledMarker()
         fun id(text: String, word: String): String? =
             marker.tappable(text).firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) }?.word?.id
-        assertEquals("fin-de-semaine", id("Bon week-end !", "week-end"))
+        assertEquals("week-end", id("Bon week-end !", "week-end"))
+        assertEquals("fin-de-semaine", id("Bonne fin de semaine !", "fin de semaine"))
         assertEquals("cellulaire", id("J'ai oublié mon cell à la maison.", "cell"))
         // The 1990 reform's spelling, with no hyphen.
-        assertEquals("fin-de-semaine", id("Bon weekend !", "weekend"))
-        assertEquals("fin-de-semaine", id("Les weekends sont courts.", "weekends"))
+        assertEquals("week-end", id("Bon weekend !", "weekend"))
+        assertEquals("week-end", id("Les weekends sont courts.", "weekends"))
         assertEquals("lx-pique-nique-noun", id("On fait un piquenique dimanche.", "piquenique"))
         assertEquals("lx-connaitre-verb", id("Je voudrais connaitre la réponse.", "connaitre"))
         assertEquals("lx-oignon-noun", id("Une soupe aux ognons.", "ognons"))

@@ -101,7 +101,7 @@ Code: `core/lessons/GrammarPoints.kt`.
 
 - `GrammarPoints.of` gives the point of a lesson, or null for the lessons that have none.
 - `forMistake` and `forTense` go from a common mistake or a tense to its points, and `byGroup` gives them all in the order to list them.
-- `search` finds a point by its names in either language, with `BrowseSearch`. It leaves out the plural "s", so « pronom COD » finds « pronoms COD », and a match inside a word doesn't count.
+- `search` finds a point by its names in either language, with `BrowseSearch`. It leaves out the plural "s", so « pronom COD » finds « pronoms COD », and a match inside a word doesn't count. When no name holds the words as typed, it finds the points that have each of them, in any order: « plus que parfait » finds « plus-que-parfait ».
 - The name is in the interface language, with the other one beside it. A tense or a mood has only its French name, with a short English hint.
 
 ### Reading

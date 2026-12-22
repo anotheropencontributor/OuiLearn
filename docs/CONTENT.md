@@ -258,9 +258,9 @@ The file has `groups` (an `id`, a `title`, and a `title_fr`), in the order to li
 - an `id`, which is stable like a lesson's, its `group`, and a `level`. The script gives it the lowest level of its lessons.
 - a `name` in French, in lower case, and a `name_en`. Tenses and moods have no `name_en`, since the app names them in French, and neither has a name that is the same word in both languages. Both have 32 characters at most, to fit on one line of a small phone.
 - a `hint`: a few English words for someone who doesn't know the name
-- `search`: other names people look it up by, in either language, never shown. They include those of Québec schools (« déterminant » for an article, « complément direct » for the COD) and the ones in English grammar books. Accents, capitals, a plural "s", and English spellings needn't be repeated.
-- `lessons`: the lessons that teach it, the one to open first at the front
-- `also`: lessons that touch on it on the way to something else
+- `search`: other names people look it up by, in either language, never shown. They include those of Québec schools (« déterminant » for an article, « complément direct » for the COD) and the ones in English grammar books. Accents, capitals, a plural "s", English spellings, and the same words in another order needn't be repeated. A misspelling an English speaker is likely to type, such as "subjonctive", can go here.
+- `lessons`: the lessons that teach it, in the order of the library, so the first is the one to open first
+- `also`: lessons that touch on it on the way to something else. The script puts them in the order of the library.
 - `mistakes`: common mistakes about it
 - `tenses`: what Conjugation can ask for it, by the names in `VerbTense`
 - `texts`: reading texts that show it, the easiest first. Each has a text's `id`, a `quote`, and the number of its `paragraph`, counted from 0 over the whole text. You write the first two, and the script finds the paragraph.
@@ -268,7 +268,7 @@ The file has `groups` (an `id`, a `title`, and a `title_fr`), in the order to li
 Fields with nothing in them are left out. The rules the script checks:
 
 - Every lesson is either in the `lessons` of one point or in `NO_POINT`, the list of lessons that teach words, phrases, or a situation and no grammar of their own. A new lesson goes in one or the other. Don't stretch a point to fit a lesson: a lesson without one is fine.
-- Every lesson, mistake, and tense named exists.
+- Every lesson, mistake, and tense named exists, and `lessons` is in the order of the library.
 - Every quote is in its text word for word, and in one paragraph only.
 
 Choose a quote that shows the point as the lesson explains it. A real sentence can break the lesson's rule (« il semble que » with the indicative, in a poem), and that one belongs elsewhere.

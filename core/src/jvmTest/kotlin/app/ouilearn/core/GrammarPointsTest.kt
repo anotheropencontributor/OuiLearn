@@ -66,6 +66,14 @@ class GrammarPointsTest {
     }
 
     @Test
+    fun theFirstLessonIsTheOneToOpenFirst() {
+        val library = lessons.map { it.id }
+        points.points.forEach { p ->
+            for (ids in listOf(p.lessons, p.also)) assertEquals(ids.sortedBy(library::indexOf), ids, "${p.id}: not in the order of the library")
+        }
+    }
+
+    @Test
     fun aMistakeAndATenseLeadToTheirPoints() {
         assertEquals(listOf("comparatif", "quantite"), points.forMistake("plus-de").map { it.id }.sorted())
         assertEquals(emptyList(), points.forMistake("no-such-mistake"))
@@ -99,14 +107,29 @@ class GrammarPointsTest {
             "pronom COD" to "cod",
             "article contracté" to "articles-contractes",
             "PASSÉ COMPOSÉ VS IMPARFAIT" to "imparfait-passe-compose",
+            "passé antérieur" to "passe-simple",
+            "subjonctive" to "subjonctif-present",
+            "si" to "hypothese-si",
+            "some" to "articles",
+            "il est" to "cest-il-est",
+            "pourquoi" to "interrogation",
+            "celui-ci" to "pronoms-possessifs",
         )
         first.forEach { (query, id) -> assertEquals(id, found(query).firstOrNull(), "for $query: ${found(query)}") }
         assertEquals(listOf("cod", "coi", "ordre-pronoms"), found("object pronouns"))
     }
 
     @Test
+    fun wordsInAnotherOrderFindThePoint() {
+        assertEquals("plus-que-parfait", found("plus que parfait").firstOrNull())
+        assertEquals(listOf("ordre-pronoms"), found("pronoms ordre"))
+        assertEquals(listOf("tu-vous"), found("tu vous"))
+        assertEquals(listOf("possessifs"), found("his her"))
+    }
+
+    @Test
     fun aSearchThatNamesNothingFindsNothing() {
-        for (query in listOf("", "  ", "xyz", "ubjonct")) assertEquals(emptyList(), found(query), "for « $query »")
+        for (query in listOf("", "  ", "?", "xyz", "ubjonct", "chat noir", "le chat")) assertEquals(emptyList(), found(query), "for « $query »")
     }
 
     @Test

@@ -40,7 +40,7 @@ data class GrammarPoint(
     val hint: String,
     /** Other names it is looked up by, in either language, for [GrammarPoints.search]. */
     val search: List<String> = emptyList(),
-    /** The lessons that teach it, the one to open first at the front. */
+    /** The lessons that teach it, in the order of the library, so the first is the one to open first. */
     val lessons: List<String>,
     /** Lessons that touch on it on the way to something else. */
     val also: List<String> = emptyList(),
@@ -87,6 +87,9 @@ class GrammarPoints(file: GrammarPointFile) {
         }
     }
 
+    /** The words of each name in [searchTexts]. */
+    private val searchWords by lazy { searchTexts.map { text -> text.split(" | ").map(::words) } }
+
     fun point(id: String): GrammarPoint? = byId[id]
 
     /** The point the lesson teaches, or null for a lesson with no grammar of its own. */
@@ -106,6 +109,9 @@ class GrammarPoints(file: GrammarPointFile) {
      * The points [query] names, the closest first, then in the order they are listed. Either language
      * will do, singular or plural, in any English spelling, with or without accents. Letters inside a
      * word don't count, so « our » doesn't find « four ». Nothing typed finds nothing.
+     *
+     * When no name holds the words as typed, the points whose names hold each of them, in any order:
+     * « plus que parfait », « order pronouns ».
      */
     fun search(query: String): List<GrammarPoint> {
         val search = BrowseSearch(singular(query))
@@ -116,16 +122,35 @@ class GrammarPoints(file: GrammarPointFile) {
             .filter { (_, rank) -> rank < INSIDE_A_WORD }
             .sortedBy { (_, rank) -> rank }
             .map { (point, _) -> point }
+            .ifEmpty { byWords(query) }
+    }
+
+    /** The points that have a word for each word of [query], those with all of them in one name first. */
+    private fun byWords(query: String): List<GrammarPoint> {
+        val typed = words(singular(BrowseSearch.normalize(query, strictAccents = false)))
+        if (typed.isEmpty()) return emptyList()
+        fun holds(words: List<String>) = typed.all { t -> words.any { startsOrIs(t, it) } }
+        return points.indices
+            .filter { holds(searchWords[it].flatten()) }
+            .sortedBy { i -> if (searchWords[i].any(::holds)) 0 else 1 }
+            .map { points[it] }
     }
 
     companion object {
         /** The [BrowseSearch.rank] of a query found only inside a word. */
         private const val INSIDE_A_WORD = 5
 
+        private val NOT_A_WORD = Regex("[^\\p{L}\\p{N}]+")
+
         private val PLURAL = Regex("(\\p{L}{3})s(?!\\p{L})", RegexOption.IGNORE_CASE)
 
         /** Without the "s" of a plural, so « pronom COD » finds « pronoms COD ». Only to compare: « temps » loses it too. */
         private fun singular(text: String): String = text.replace(PLURAL, "$1")
+
+        private fun words(text: String): List<String> = text.split(NOT_A_WORD).filter { it.isNotEmpty() }
+
+        /** « condition » is the start of « conditionnel », but a short word such as « en » has to be the whole one. */
+        private fun startsOrIs(typed: String, word: String): Boolean = typed == word || (typed.length > 3 && word.startsWith(typed))
 
         private val json = Json { ignoreUnknownKeys = true }
 

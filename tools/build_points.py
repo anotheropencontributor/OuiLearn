@@ -11,9 +11,10 @@
 """Build app/src/main/assets/deck/points.json from the grammar points in tools/lessons/points.py.
 
 It checks every lesson, mistake, and tense a point names, and that each lesson has one point or is
-listed as having none. A point's level is the lowest of its lessons' levels. Each quote must be in
-its reading text word for word, and in one paragraph only, whose place in the text goes in the file
-so the app can open the text there. Run it after build_lessons.py and build_reading.py.
+listed as having none. A point's level is the lowest of its lessons' levels, and the lessons that
+touch on it go in the order of the library. Each quote must be in its reading text word for word, and
+in one paragraph only, whose place in the text goes in the file so the app can open the text there.
+Run it after build_lessons.py and build_reading.py.
 
     python3 tools/build_points.py VERSION
 """
@@ -43,6 +44,7 @@ def quoted(text, quote):
 
 def main(version):
     lessons = {x["id"]: x["level"] for x in load("lessons.json")["lessons"]}
+    library = list(lessons)
     mistakes = {x["id"] for x in load("mistakes.json")["mistakes"]}
     texts = {x["id"]: x for x in load("reading.json")["texts"]}
     problems, points, taught = [], [], {}
@@ -60,6 +62,9 @@ def main(version):
                 problems.append(f"{pid}: no hint")
             if not p["lessons"]:
                 problems.append(f"{pid}: no lesson teaches it")
+            places = [library.index(i) for i in p["lessons"] if i in lessons]
+            if places != sorted(places):
+                problems.append(f"{pid}: the lesson that comes first in the library goes first")
             for kind, ids, known in (("lesson", p["lessons"] + p["also"], lessons), ("mistake", p["mistakes"], mistakes), ("tense", p["tenses"], TENSES)):
                 problems += [f"{pid}: unknown {kind} '{i}'" for i in ids if i not in known]
                 problems += [f"{pid}: {kind} '{i}' twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
@@ -67,6 +72,7 @@ def main(version):
                 if lid in taught:
                     problems.append(f"{lid}: the lesson of two points, {taught[lid]} and {pid}")
                 taught[lid] = pid
+            also = sorted((i for i in p["also"] if i in lessons), key=library.index)
             quotes = []
             for tid, quote in p["texts"]:
                 found = quoted(texts[tid], quote) if tid in texts else []
@@ -78,7 +84,7 @@ def main(version):
             if levels != sorted(levels):
                 problems.append(f"{pid}: the easiest text goes first")
             level = min((lessons[i] for i in p["lessons"] if i in lessons), key=LEVELS.index, default=None)
-            out = {"id": pid, "group": group["id"], "level": level, **p, "texts": quotes}
+            out = {"id": pid, "group": group["id"], "level": level, **p, "also": also, "texts": quotes}
             points.append({k: v for k, v in out.items() if v})
     for lid in lessons:
         if (lid in taught) == (lid in NO_POINT):

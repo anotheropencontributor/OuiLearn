@@ -58,7 +58,19 @@
     "être",
     "avoir",
     "aller",
-    "faire"
+    "faire",
+    "present continuous",
+    "present progressive",
+    "modal verbs",
+    "can",
+    "want to",
+    "en train de",
+    "pouvoir",
+    "vouloir",
+    "irregular verbs",
+    "verbes irréguliers",
+    "conjugation",
+    "conjugaison"
    ],
    "lessons": [
     "a1-verbs"
@@ -95,7 +107,8 @@
     "going to",
     "aller + infinitif",
     "venir de",
-    "just done"
+    "just done",
+    "futur périphrastique"
    ],
    "lessons": [
     "a2-plans"
@@ -117,6 +130,11 @@
      "id": "carte-postale-bretagne",
      "quote": "Demain, on va prendre le bateau pour une petite île.",
      "paragraph": 3
+    },
+    {
+     "id": "universite-laval",
+     "quote": "l'université catholique de Washington, qui vient d'admettre des femmes",
+     "paragraph": 7
     }
    ]
   },
@@ -138,12 +156,13 @@
     "a2-weekend"
    ],
    "also": [
-    "b1-interview",
-    "a2-negation"
+    "a2-negation",
+    "b1-interview"
    ],
    "mistakes": [
     "finir",
-    "er-e"
+    "er-e",
+    "etre-avoir"
    ],
    "tenses": [
     "PasseCompose"
@@ -185,7 +204,6 @@
    ],
    "mistakes": [
     "etre-avoir",
-    "entrer-dans",
     "rentrer-retourner"
    ],
    "tenses": [
@@ -217,6 +235,8 @@
    "hint": "how things were, or what used to happen",
    "search": [
     "imperfect",
+    "imparfect",
+    "imparfet",
     "past tense",
     "used to",
     "was doing",
@@ -266,8 +286,8 @@
     "b1-story"
    ],
    "also": [
-    "b2-anecdote",
-    "b1-childhood"
+    "b1-childhood",
+    "b2-anecdote"
    ],
    "tenses": [
     "Imparfait",
@@ -384,7 +404,8 @@
     "historic present",
     "historical present",
     "présent historique",
-    "telling a story"
+    "telling a story",
+    "présent narratif"
    ],
    "lessons": [
     "b2-anecdote"
@@ -445,7 +466,9 @@
     "past historic",
     "literary past",
     "literary tenses",
-    "temps littéraires"
+    "temps littéraires",
+    "passé antérieur",
+    "past anterior"
    ],
    "lessons": [
     "c1-passe-simple"
@@ -522,6 +545,7 @@
    "search": [
     "conditionnel présent",
     "conditional",
+    "conditionel",
     "polite requests",
     "politeness",
     "politesse",
@@ -533,8 +557,12 @@
    ],
    "also": [
     "a1-cafe",
+    "a2-plans",
+    "a2-restaurant",
     "b1-complain",
     "b1-if",
+    "b1-email",
+    "b1-travel-trouble",
     "b2-hedge",
     "c1-feedback"
    ],
@@ -569,7 +597,9 @@
     "if clauses",
     "condition",
     "subordonnée de condition",
-    "à condition que"
+    "à condition que",
+    "if",
+    "si"
    ],
    "lessons": [
     "b1-if",
@@ -652,7 +682,8 @@
     "news",
     "reportedly",
     "allegedly",
-    "rumours"
+    "rumours",
+    "conditionnel de la rumeur"
    ],
    "lessons": [
     "b2-news"
@@ -672,6 +703,7 @@
     "subjunctive",
     "present subjunctive",
     "subjonctif",
+    "subjonctive",
     "il faut que",
     "pour que",
     "avant que",
@@ -684,10 +716,12 @@
     "b1-feelings"
    ],
    "also": [
+    "b1-advice",
     "b2-doubt",
-    "b2-purpose",
     "b2-concession",
-    "b1-advice"
+    "b2-negotiate",
+    "b2-news",
+    "b2-purpose"
    ],
    "mistakes": [
     "subjonctif",
@@ -708,9 +742,9 @@
      "paragraph": 3
     },
     {
-     "id": "roseau-pensant",
-     "quote": "Il ne faut pas que l'univers entier s'arme pour l'écraser.",
-     "paragraph": 0
+     "id": "la-parure",
+     "quote": "Que veux-tu que je fasse de cela ?",
+     "paragraph": 11
     }
    ]
   },
@@ -729,11 +763,13 @@
     "certainty",
     "certitude",
     "opinion",
-    "je ne pense pas que"
+    "je ne pense pas que",
+    "wishes",
+    "souhaits"
    ],
    "lessons": [
-    "b2-doubt",
-    "b1-opinion"
+    "b1-opinion",
+    "b2-doubt"
    ],
    "also": [
     "b1-subjunctive",
@@ -807,7 +843,9 @@
     "c1-subjunctive"
    ],
    "also": [
-    "a2-compare"
+    "a2-compare",
+    "c1-connectors",
+    "c2-nuance"
    ],
    "mistakes": [
     "quel-que",
@@ -922,7 +960,7 @@
    "id": "participiales",
    "group": "moods",
    "level": "C1",
-   "name": "propositions participiales",
+   "name": "constructions participiales",
    "name_en": "participle clauses",
    "hint": "ayant fini, une fois arrivée: having done",
    "search": [
@@ -933,7 +971,9 @@
     "subordonnée participiale",
     "adjectif verbal",
     "verbal adjective",
-    "having done"
+    "having done",
+    "propositions participiales",
+    "participe passé détaché"
    ],
    "lessons": [
     "c1-participles"
@@ -1059,7 +1099,7 @@
    "level": "A1",
    "name": "tournures impersonnelles",
    "name_en": "impersonal il",
-   "hint": "il pleut, il convient de: il that means no one",
+   "hint": "il pleut, il est temps de: il means it, not he",
    "search": [
     "verbes impersonnels",
     "impersonal verbs",
@@ -1069,15 +1109,17 @@
     "il pleut",
     "il s'agit de",
     "il est + adjectif",
-    "force est de"
+    "force est de",
+    "constructions impersonnelles",
+    "forme impersonnelle"
    ],
    "lessons": [
     "a1-weather",
     "c1-persuade"
    ],
    "also": [
-    "a2-obligation",
     "b1-cest-il-est",
+    "a2-obligation",
     "b1-recommend",
     "c1-feedback"
    ],
@@ -1146,7 +1188,8 @@
     "se laver",
     "se lever",
     "pronoms réfléchis",
-    "reflexive pronouns"
+    "reflexive pronouns",
+    "réflexif"
    ],
    "lessons": [
     "a2-routine"
@@ -1202,8 +1245,8 @@
     "a2-obligation"
    ],
    "also": [
-    "b1-advice",
-    "a1-verbs"
+    "a1-verbs",
+    "b1-advice"
    ],
    "mistakes": [
     "ne-pas-devoir"
@@ -1314,7 +1357,7 @@
    "level": "B2",
    "name": "accord du participe passé",
    "name_en": "past participle agreement",
-   "hint": "les photos que j'ai prises",
+   "hint": "when to add -e or -s: les photos que j'ai prises",
    "search": [
     "accord avec avoir",
     "accord avec le COD",
@@ -1350,9 +1393,9 @@
      "paragraph": 0
     },
     {
-     "id": "micromegas-simple",
-     "quote": "Ils sont arrivés sur la Terre, qu'ils ont trouvée bien petite.",
-     "paragraph": 2
+     "id": "la-parure",
+     "quote": "cette rivière de diamants que tu m'as prêtée",
+     "paragraph": 118
     }
    ]
   },
@@ -1377,22 +1420,30 @@
     "genre des noms",
     "un une des",
     "le la les",
-    "du de la des"
+    "du de la des",
+    "some",
+    "any",
+    "des",
+    "masculine and feminine",
+    "masculin et féminin",
+    "élision",
+    "apostrophe"
    ],
    "lessons": [
     "a1-articles",
     "a1-likes"
    ],
    "also": [
-    "a1-market",
     "a1-introduce",
+    "a1-market",
     "a2-work-studies"
    ],
    "mistakes": [
     "aimer-le",
     "job-no-article",
     "elision",
-    "de-adjectif"
+    "de-adjectif",
+    "pas-de"
    ],
    "texts": [
     {
@@ -1429,8 +1480,8 @@
     "pourcentages"
    ],
    "lessons": [
-    "a1-numbers",
     "a1-counting",
+    "a1-numbers",
     "b1-numbers"
    ],
    "mistakes": [
@@ -1438,14 +1489,19 @@
    ],
    "texts": [
     {
-     "id": "petites-annonces",
-     "quote": "Prix : 80 euros.",
-     "paragraph": 0
+     "id": "texto-de-montreal",
+     "quote": "il fait moins vingt-cinq aujourd'hui",
+     "paragraph": 1
     },
     {
      "id": "tour-du-monde-simple",
      "quote": "Fogg a parié vingt mille livres qu'il pouvait faire le tour du monde en quatre-vingts jours.",
      "paragraph": 1
+    },
+    {
+     "id": "chat-botte-simple",
+     "quote": "le moulin au premier, l'âne au deuxième",
+     "paragraph": 0
     }
    ]
   },
@@ -1503,7 +1559,8 @@
     "trop de",
     "how much",
     "how many",
-    "partitif"
+    "partitif",
+    "déterminants quantitatifs"
    ],
    "lessons": [
     "a1-market"
@@ -1548,7 +1605,9 @@
     "plural",
     "colours",
     "couleurs",
-    "bel nouvel vieil"
+    "bel nouvel vieil",
+    "masculin",
+    "masculine"
    ],
    "lessons": [
     "a1-adjectives"
@@ -1599,18 +1658,19 @@
     "son sa ses",
     "leur leurs",
     "ce cet cette ces",
-    "possession"
+    "possession",
+    "à moi"
    ],
    "lessons": [
     "a2-possessives"
    ],
    "also": [
-    "a1-family",
-    "a1-market"
+    "a1-family"
    ],
    "mistakes": [
     "son-sa",
-    "ces-ses"
+    "ces-ses",
+    "leur-invariable"
    ],
    "texts": [
     {
@@ -1647,7 +1707,11 @@
     "mieux",
     "better",
     "best",
-    "the most"
+    "the most",
+    "comparison",
+    "bon ou bien",
+    "more than",
+    "less than"
    ],
    "lessons": [
     "a2-compare"
@@ -1730,7 +1794,8 @@
     "tutoyer",
     "vouvoyer",
     "you",
-    "formal and informal"
+    "formal and informal",
+    "formal you"
    ],
    "lessons": [
     "a1-greetings"
@@ -1766,7 +1831,8 @@
     "it is",
     "présentatif",
     "c'est un",
-    "il est + profession"
+    "il est + profession",
+    "il est"
    ],
    "lessons": [
     "b1-cest-il-est"
@@ -1809,15 +1875,17 @@
     "pronoms compléments",
     "object pronouns",
     "le la les",
-    "me te nous vous"
+    "me te nous vous",
+    "personal pronouns",
+    "pronoms personnels"
    ],
    "lessons": [
     "a2-object-pronouns"
    ],
    "also": [
     "b1-pronoun-order",
-    "b2-agreement",
-    "c1-emphasis"
+    "c1-emphasis",
+    "b2-agreement"
    ],
    "mistakes": [
     "no-preposition"
@@ -1849,7 +1917,9 @@
     "pronoms compléments",
     "object pronouns",
     "lui leur",
-    "verbs with à"
+    "verbs with à",
+    "personal pronouns",
+    "pronoms personnels"
    ],
    "lessons": [
     "a2-phone"
@@ -1892,7 +1962,8 @@
     "ce que",
     "who",
     "which",
-    "that"
+    "that",
+    "whom"
    ],
    "lessons": [
     "a2-relatives"
@@ -1940,8 +2011,8 @@
     "b1-y-en"
    ],
    "also": [
-    "b1-pronoun-order",
-    "b1-opinion"
+    "b1-opinion",
+    "b1-pronoun-order"
    ],
    "mistakes": [
     "en-y",
@@ -1979,7 +2050,9 @@
     "two pronouns",
     "place des pronoms",
     "je le lui",
-    "object pronouns"
+    "object pronouns",
+    "double pronouns",
+    "order of pronouns"
    ],
    "lessons": [
     "b1-pronoun-order"
@@ -2062,10 +2135,15 @@
     "celui de",
     "celle de",
     "pronoms démonstratifs",
-    "demonstrative pronouns"
+    "demonstrative pronouns",
+    "celui-ci",
+    "celle-là"
    ],
    "lessons": [
     "c1-possessive-pronouns"
+   ],
+   "also": [
+    "a1-market"
    ],
    "texts": [
     {
@@ -2096,13 +2174,25 @@
     "qu'est-ce que",
     "quel",
     "phrase interrogative",
-    "inversion"
+    "inversion",
+    "who",
+    "what",
+    "when",
+    "where",
+    "why",
+    "how",
+    "qui",
+    "quoi",
+    "quand",
+    "pourquoi",
+    "comment"
    ],
    "lessons": [
     "a1-questions"
    ],
    "also": [
-    "b2-casual"
+    "b2-casual",
+    "c1-register"
    ],
    "texts": [
     {
@@ -2139,7 +2229,9 @@
     "restriction",
     "negative sentences",
     "phrase négative",
-    "only"
+    "only",
+    "pas de",
+    "négatif"
    ],
    "lessons": [
     "a2-negation"
@@ -2147,7 +2239,9 @@
    "also": [
     "a1-likes",
     "a1-home",
+    "a1-free-time",
     "a2-weekend",
+    "b1-agree",
     "b2-casual"
    ],
    "mistakes": [
@@ -2224,7 +2318,9 @@
     "sequence of tenses",
     "reporting verbs",
     "verbes introducteurs",
-    "he said"
+    "he said",
+    "direct speech",
+    "discours direct"
    ],
    "lessons": [
     "b2-reported",
@@ -2271,7 +2367,8 @@
     "dislocation",
     "c'est qui",
     "c'est que",
-    "ce qui c'est"
+    "ce qui c'est",
+    "mise en évidence"
    ],
    "lessons": [
     "c1-emphasis"
@@ -2303,7 +2400,7 @@
    "level": "B2",
    "name": "particule interrogative -tu",
    "name_en": "Québec questions with -tu",
-   "hint": "tu viens-tu, in casual speech",
+   "hint": "tu viens-tu: are you coming, in casual speech",
    "search": [
     "tu interrogatif",
     "tu viens-tu",
@@ -2325,7 +2422,7 @@
    "level": "C2",
    "name": "inversion du sujet",
    "name_en": "subject after the verb",
-   "hint": "peut-être viendra-t-il",
+   "hint": "peut-être viendra-t-il: perhaps he will come",
    "search": [
     "inversion",
     "stylistic inversion",
@@ -2363,7 +2460,7 @@
    "level": "C2",
    "name": "ne seul et ne explétif",
    "name_en": "ne without pas",
-   "hint": "je ne saurais dire, avant qu'il ne parte",
+   "hint": "a formal ne that means not, or adds nothing",
    "search": [
     "ne explétif",
     "expletive ne",
@@ -2379,8 +2476,8 @@
     "c2-literary-ne"
    ],
    "also": [
-    "c1-subjunctive",
-    "c1-register"
+    "c1-register",
+    "c1-subjunctive"
    ],
    "texts": [
     {
@@ -2400,7 +2497,7 @@
    "group": "time-place",
    "level": "A1",
    "name": "prépositions devant les pays",
-   "name_en": "in and to with countries",
+   "name_en": "in or to a country",
    "hint": "en France, au Canada, à Paris",
    "search": [
     "prepositions",
@@ -2439,7 +2536,7 @@
    "level": "A1",
    "name": "l'heure",
    "name_en": "telling the time",
-   "hint": "et quart, et demie, moins le quart",
+   "hint": "half past, quarter to: et demie, moins le quart",
    "search": [
     "quelle heure est-il",
     "what time is it",
@@ -2454,6 +2551,9 @@
    "lessons": [
     "a1-time",
     "a2-times-dates"
+   ],
+   "also": [
+    "a1-messages"
    ],
    "mistakes": [
     "il-est-heure",
@@ -2495,6 +2595,7 @@
     "a1-days"
    ],
    "also": [
+    "a1-free-time",
     "a2-times-dates",
     "b1-numbers"
    ],
@@ -2540,10 +2641,13 @@
     "a1-directions"
    ],
    "also": [
-    "a1-home"
+    "a1-home",
+    "a2-work-studies"
    ],
    "mistakes": [
-    "chez"
+    "chez",
+    "entrer-dans",
+    "dans-le-bus"
    ],
    "texts": [
     {
@@ -2668,7 +2772,9 @@
     "d'ailleurs",
     "cependant",
     "however",
-    "argument"
+    "argument",
+    "conjunctions",
+    "conjonctions"
    ],
    "lessons": [
     "b2-debate",
@@ -2677,8 +2783,8 @@
    "also": [
     "a2-routine",
     "b1-story",
-    "c1-essay",
-    "c1-presentation"
+    "c1-presentation",
+    "c1-essay"
    ],
    "texts": [
     {

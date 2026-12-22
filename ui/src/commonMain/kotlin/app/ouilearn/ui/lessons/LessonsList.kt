@@ -74,8 +74,12 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.LessonProgress
+import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.components.OfferRow
+import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
@@ -176,16 +180,18 @@ class LessonsViewModel(
     private val deckReady: StateFlow<Boolean>,
     private val lessonProgress: LessonProgress,
     private val settingsRepo: SettingsRepository,
+    study: StudyRepository,
 ) : ViewModel() {
     private val library = LessonLibrary(content, deck, deckReady, lessonProgress, settingsRepo, viewModelScope)
 
     val state: StateFlow<LessonsUi?> = library.state.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    init {
-        refresh()
-    }
+    val offers = Offers(deckReady, settingsRepo, study, viewModelScope)
 
-    fun refresh() = library.refresh()
+    fun refresh() {
+        library.refresh()
+        offers.refresh()
+    }
 
     fun setRewards(on: Boolean) = viewModelScope.launch { settingsRepo.update { it.copy(lessonRewards = on) } }
 
@@ -204,7 +210,8 @@ class LessonsViewModel(
 /** The lesson library: lessons picked for the learner, then every lesson of one level. */
 @Composable
 fun LessonsList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
-    val vm = appViewModel { LessonsViewModel(it.content, it.deck, it.deckReady, it.lessonProgress, it.settings) }
+    val vm = appViewModel { LessonsViewModel(it.content, it.deck, it.deckReady, it.lessonProgress, it.settings, it.study) }
+    val offer by vm.offers.current.collectAsStateWithLifecycle()
     val ui by vm.state.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
     val data = ui ?: return
@@ -243,6 +250,8 @@ fun LessonsList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+            // Only the level matters here; what to do about easier words is Today's.
+            (offer as? Offer.HigherLevel)?.let { item(span = FullLine) { OfferRow(it, vm.offers, onShowWords = {}) } }
             if (rewards) item(span = FullLine) { RewardsSummary(data) }
             if (suggested.isNotEmpty()) {
                 item(span = FullLine) {

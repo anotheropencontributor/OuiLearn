@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -325,7 +326,155 @@ class StudyRepositoryTest {
         assertEquals(session.cards.filter { it.entryId.startsWith("w") }.map { it.entryId }.toSet(), session.easier)
     }
 
+    /** [n] words of [level] in the frequency deck, « [prefix]1 » the commonest. */
+    private fun words(prefix: String, level: Level, n: Int) =
+        (1..n).map { Entry(id = "$prefix$it", type = EntryType.Word, level = level, term = "$prefix$it", en = listOf("$prefix $it"), rank = it) }
+
+    private suspend fun installFrequency(entries: List<Entry>) =
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = entries))
+
+    @Test
+    fun easierWordsStartJustBelowTheLearnersLevelWithTheRarest() = runBlocking {
+        installFrequency(words("a", Level.A1, 5) + words("b", Level.B1, 5) + words("c", Level.B2, 5))
+        val b2 = settings.copy(startLevel = Level.B2, mixEasierWords = true)
+        assertEquals(listOf("b5", "b4", "b3"), repo.untriaged(b2, limit = 3))
+        assertEquals("A2 comes after all of B1", "w", repo.untriaged(b2, limit = 6).last().take(1))
+    }
+
+    @Test
+    fun anEasierWordNotKnownFollowsInTheOtherDirection() = runBlocking {
+        installFrequency(words("b", Level.B1, 5))
+        val b1 = settings.copy(startLevel = Level.B1)
+        val (_, undo) = repo.grade(card("w1", Direction.Recognition), Rating.Again, b1, 1_000, now = noon)
+        assertEquals(1, card("w1", Direction.Production).priority)
+        assertTrue(repo.undo(undo))
+        assertEquals(0, card("w1", Direction.Production).priority)
+        assertEquals(0, card("w1", Direction.Recognition).priority)
+
+        // Known words, and words at the learner's own level, go on as before.
+        repo.grade(card("w2", Direction.Recognition), Rating.Good, b1, 1_000, now = noon)
+        repo.grade(card("b1", Direction.Recognition), Rating.Again, b1, 1_000, now = noon)
+        assertEquals(0, card("w2", Direction.Production).priority)
+        assertEquals(0, card("b1", Direction.Production).priority)
+    }
+
+    @Test
+    fun tenEasierWordsKnownAtOnceOfferToMarkTheRest() = runBlocking {
+        installFrequency(words("a", Level.A2, 20) + words("b", Level.B1, 5))
+        val b1 = settings.copy(startLevel = Level.B1)
+        (1..9).forEach { repo.grade(card("a$it", Direction.Recognition), Rating.Easy, b1, 1_000, now = noon + it) }
+        assertNull(repo.knownLevel(b1))
+        // One tap on « I know it » counts too.
+        repo.setFlag("a10", Flag.Mastered, b1)
+        assertEquals(KnownLevel(Level.A2, 30), repo.knownLevel(b1))
+        assertEquals(Offer.KnownWords(KnownLevel(Level.A2, 30)), repo.offer(b1))
+        assertNull(repo.offer(b1.copy(declinedOffers = setOf("known-A2"))))
+
+        repo.grade(card("a11", Direction.Recognition), Rating.Good, b1, 1_000, now = System.currentTimeMillis() + day)
+        assertNull("the run is broken", repo.knownLevel(b1))
+    }
+
+    @Test
+    fun theNextLevelIsOfferedOnceMostWordsAreStarted() = runBlocking {
+        installFrequency(words("b", Level.B1, 5) + words("c", Level.B2, 5))
+        val a2 = settings.copy(startLevel = Level.A2)
+        (1..15).forEach { makeReview("w$it", Direction.Recognition, noon) }
+        assertNull(repo.nextLevel(a2))
+        makeReview("w16", Direction.Recognition, noon)
+        assertEquals(NextLevel(Level.A2, Level.B1, percent = 80), repo.nextLevel(a2))
+        // A learner far past their setting is offered the level that fits, not each one in between.
+        (1..5).forEach { makeReview("b$it", Direction.Recognition, noon) }
+        val next = NextLevel(Level.A2, Level.B2, percent = 80)
+        assertEquals(next, repo.nextLevel(a2))
+        assertEquals(Offer.HigherLevel(next), repo.offer(a2))
+        // Turned down once, it doesn't come back.
+        assertNull(repo.offer(a2.copy(declinedOffers = setOf("level-B2"))))
+    }
+
+    @Test
+    fun newWordsAndOtherDirectionsShareTheDay() = runBlocking {
+        suspend fun fresh(perDay: Int, now: Long = noon + day) = repo.buildQueue(settings.copy(newPerDay = perDay), now = now)
+            .filter { it.state == CardState.New }.groupingBy { it.direction }.eachCount()
+        (1..8).forEach {
+            db.cards().upsert(card("w$it", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
+        }
+        assertEquals(mapOf(Direction.Production to 3, Direction.Recognition to 3), fresh(6))
+        val oneADay = listOf(fresh(1), fresh(1, noon + 2 * day))
+        assertEquals("one a day goes to each in turn", setOf(mapOf(Direction.Production to 1), mapOf(Direction.Recognition to 1)), oneADay.toSet())
+        // With few words to come back, the day fills up with new ones.
+        assertEquals(mapOf(Direction.Production to 8, Direction.Recognition to 12), fresh(20))
+    }
+
+    @Test
+    fun aWordAskedForKeepsItsOtherDirectionWhileOthersWait() = runBlocking {
+        suspend fun fresh(settings: Settings) = repo.buildQueue(settings, now = noon + day).filter { it.state == CardState.New }.map { it.entryId to it.direction }
+        installFrequency(words("f", Level.A2, 20))
+        // A long list ticked on the easier words page, of which two were met yesterday.
+        repo.prioritiseAll((1..20).map { "f$it" })
+        startYesterday("f1")
+        startYesterday("f2")
+        val six = fresh(settings.copy(newPerDay = 6))
+        assertEquals(setOf("f1", "f2"), six.filter { it.second == Direction.Production }.map { it.first }.toSet())
+        assertEquals("new words keep coming", 4, six.count { it.second == Direction.Recognition })
+
+        // Topics to start with don't push it back either.
+        val health = (1..10).map { Entry(id = "h$it", type = EntryType.Word, level = Level.A2, term = "sante$it", en = listOf("health $it")) }
+        DeckInstaller(db).install(
+            Deck(
+                id = "topics", version = 1, name = "Topics", license = "CC BY-SA 4.0", entries = health,
+                topics = listOf(Topic(id = "health", title = "Health", summary = "", entries = health.map { it.id })),
+            ),
+        )
+        (3..20).forEach { repo.unprioritise("f$it") }
+        val topics = fresh(settings.copy(newPerDay = 6, topics = setOf("health"), firstTopics = setOf("health")))
+        assertEquals(setOf("f1", "f2"), topics.filter { it.second == Direction.Production }.map { it.first }.toSet())
+        assertEquals(4, topics.count { it.first.startsWith("h") })
+    }
+
+    @Test
+    fun aWordMetFarDownALongListComesBackToo() = runBlocking {
+        installFrequency(words("f", Level.A2, 60))
+        repo.prioritiseAll((1..60).map { "f$it" })
+        startYesterday("f58")
+        startYesterday("f59")
+        for (order in NewCardOrder.entries) {
+            val queue = repo.buildQueue(settings.copy(newPerDay = 6, newCardOrder = order), now = noon + day).filter { it.state == CardState.New }
+            assertEquals("$order", setOf("f58", "f59"), queue.filter { it.direction == Direction.Production }.map { it.entryId }.toSet())
+            assertEquals("$order", 4, queue.count { it.direction == Direction.Recognition })
+        }
+    }
+
+    @Test
+    fun wordsComingBackAfterMovingUpGoBetweenTheNewOnes() = runBlocking {
+        installFrequency(words("b", Level.B1, 20))
+        (1..20).forEach { startYesterday("w$it") }
+        repo.levelChanged(Level.A2, Level.B1)
+        val b1 = settings.copy(startLevel = Level.B1, newPerDay = 6, mixEasierWords = false)
+        val (met, unmet) = Direction.Production to Direction.Recognition
+        assertEquals(listOf(met, unmet, met, unmet, met, unmet), repo.buildQueue(b1, now = noon + day).filter { it.state == CardState.New }.map { it.direction })
+        val oneADay = listOf(1, 2).map { repo.buildQueue(b1.copy(newPerDay = 1), now = noon + it * day).single { card -> card.state == CardState.New }.direction }
+        assertEquals(setOf(met, unmet), oneADay.toSet())
+    }
+
+    @Test
+    fun wordsStartedBeforeMovingUpKeepTheirOtherDirection() = runBlocking {
+        installFrequency(words("b", Level.B1, 20))
+        db.cards().upsert(card("w1", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
+        repo.levelChanged(Level.A2, Level.B1)
+        val b1 = settings.copy(startLevel = Level.B1, levels = setOf(Level.A2, Level.B1), mixEasierWords = false)
+        val queue = repo.buildQueue(b1, now = noon + day).filter { it.state == CardState.New }
+        assertEquals("w1" to Direction.Production, queue.first().let { it.entryId to it.direction })
+        assertTrue("the rest are the new level's words", queue.drop(1).all { it.entryId.startsWith("b") })
+
+        repo.levelChanged(Level.B1, Level.A2)
+        assertEquals("moving down changes nothing", 0, card("w2", Direction.Production).priority)
+    }
+
     private suspend fun card(id: String, direction: Direction) = db.cards().forEntry(id).first { it.direction == direction }
+
+    /** Met on the day before `noon + day`, and not due again for a while. */
+    private suspend fun startYesterday(id: String) =
+        db.cards().upsert(card(id, Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
 
     private suspend fun makeReview(id: String, direction: Direction, due: Long, state: CardState = CardState.Review) =
         db.cards().upsert(card(id, direction).copy(state = state, stability = 5.0, difficulty = 5.0, due = due, lastReview = due - 86_400_000L, reps = 3, introducedAt = 1L))

@@ -62,7 +62,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.KnownLevel
+import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.Sort
@@ -96,6 +99,7 @@ import app.ouilearn.ui.res.pick_done_learn
 import app.ouilearn.ui.res.pick_empty
 import app.ouilearn.ui.res.pick_hide
 import app.ouilearn.ui.res.pick_intro
+import app.ouilearn.ui.res.pick_intro_known
 import app.ouilearn.ui.res.pick_known
 import app.ouilearn.ui.res.pick_learn
 import app.ouilearn.ui.res.pick_none_found
@@ -124,8 +128,11 @@ data class PickUi(
     val selected: Set<String> = emptySet(),
 )
 
-/** What was done to the last batch of words, so it can be undone from the snackbar. */
-data class PickBatch(val ids: List<String>, val sort: Sort)
+/**
+ * What was done to the last batch of words, so it can be undone from the snackbar. With [answered], it
+ * was the batch that answered the offer the list was opened from.
+ */
+data class PickBatch(val ids: List<String>, val sort: Sort, val answered: Boolean = false)
 
 class PickWordsViewModel(
     private val deck: DeckRepository,
@@ -133,12 +140,18 @@ class PickWordsViewModel(
     private val settingsRepo: SettingsRepository,
     private val study: StudyRepository,
     private val triageHistory: TriageHistory,
+    private val known: String? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(PickUi())
     val state: StateFlow<PickUi> = _state.asStateFlow()
 
+    private val offerKey = known?.let { Offer.KnownWords(KnownLevel(Level.valueOf(it), left = 0)).key }
+
     init {
-        viewModelScope.launch { load() }
+        viewModelScope.launch {
+            load()
+            if (known != null) select(_state.value.words.filter { it.level == known }.map { it.id })
+        }
     }
 
     /** Loads the list again, for when a word's page was opened and the word started or sorted there. */
@@ -193,8 +206,17 @@ class PickWordsViewModel(
         }
         triageHistory.pushAll(ids, sort)
         val done = ids.toSet()
+        val answered = sort == Sort.Familiar && offerKey != null && offerKey !in settings.declinedOffers &&
+            _state.value.words.any { it.level == known && it.id in done }
+        if (answered) offerAnswered(true)
         _state.update { s -> s.copy(words = s.words.filter { it.id !in done }, selected = s.selected - done) }
-        return PickBatch(ids, sort)
+        return PickBatch(ids, sort, answered)
+    }
+
+    /** The words left unticked are the ones to learn, so the offer that opened this list isn't made again for them. */
+    private suspend fun offerAnswered(answered: Boolean) {
+        val key = offerKey ?: return
+        settingsRepo.update { it.copy(declinedOffers = if (answered) it.declinedOffers + key else it.declinedOffers - key) }
     }
 
     /** Puts a batch back to new, skipping any word studied since. */
@@ -205,7 +227,10 @@ class PickWordsViewModel(
             try {
                 withContext(NonCancellable) {
                     val undoneIds = study.undoSort(batch.ids, batch.sort)
-                    if (undoneIds.isNotEmpty()) triageHistory.remove(undoneIds, batch.sort)
+                    if (undoneIds.isNotEmpty()) {
+                        triageHistory.remove(undoneIds, batch.sort)
+                        if (batch.answered) offerAnswered(false)
+                    }
                 }
                 load()
             } finally {
@@ -215,10 +240,13 @@ class PickWordsViewModel(
     }
 }
 
-/** Every easier word in one list, to tick the ones to learn, mark as known or hide. */
+/**
+ * Every easier word in one list, to tick the ones to learn, mark as known or hide. With [known], it
+ * opens on that level with all its words ticked, for a learner who seems to know them.
+ */
 @Composable
-fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
-    val vm = appViewModel { PickWordsViewModel(it.deck, it.deckReady, it.settings, it.study, it.triageHistory) }
+fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, known: String? = null) {
+    val vm = appViewModel { PickWordsViewModel(it.deck, it.deckReady, it.settings, it.study, it.triageHistory, known) }
     val ui by vm.state.collectAsStateWithLifecycle()
     // Back from a word's page, the list drops words that were added or sorted there.
     var opened by rememberSaveable { mutableStateOf(false) }
@@ -230,7 +258,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
         onPauseOrDispose { }
     }
     var query by rememberSaveable { mutableStateOf("") }
-    var level by rememberSaveable { mutableStateOf("") }
+    var level by rememberSaveable { mutableStateOf(known.orEmpty()) }
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -287,31 +315,10 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
                         TextButton(onClick = vm::clear) { Text(stringResource(Res.string.pick_clear)) }
                     }
                     EqualButtons(Modifier.fillMaxWidth()) {
-                        val pad = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
-                        Button(
-                            onClick = { act(Sort.Learn) },
-                            shapes = pressShapes(),
-                            contentPadding = pad,
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(Res.string.pick_learn), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                        }
-                        OutlinedButton(
-                            onClick = { act(Sort.Familiar) },
-                            shapes = pressShapes(),
-                            contentPadding = pad,
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(Res.string.pick_known), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                        }
-                        OutlinedButton(
-                            onClick = { act(Sort.Ignore) },
-                            shapes = pressShapes(),
-                            contentPadding = pad,
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) {
-                            Text(stringResource(Res.string.pick_hide), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                        }
+                        // Opened with a level's words ticked as known, that is the answer expected.
+                        SortButton(stringResource(Res.string.pick_learn), filled = known == null) { act(Sort.Learn) }
+                        SortButton(stringResource(Res.string.pick_known), filled = known != null) { act(Sort.Familiar) }
+                        SortButton(stringResource(Res.string.pick_hide), filled = false) { act(Sort.Ignore) }
                     }
                 }
             }
@@ -327,7 +334,8 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}) {
                 LazyColumn(Modifier.fillMaxSize(), state = cueList, contentPadding = PaddingValues(bottom = 24.dp)) {
                     item {
                         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(stringResource(Res.string.pick_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            val intro = if (known != null && level == known) stringResource(Res.string.pick_intro_known, known) else stringResource(Res.string.pick_intro)
+                            Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             OutlinedTextField(
                                 value = query,
                                 onValueChange = { query = it },
@@ -389,5 +397,17 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
         Spacer(Modifier.width(8.dp))
         Text(word.level, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
         }
+    }
+}
+
+@Composable
+private fun SortButton(text: String, filled: Boolean, onClick: () -> Unit) {
+    val pad = PaddingValues(horizontal = 8.dp, vertical = 8.dp)
+    val size = Modifier.heightIn(min = 48.dp)
+    val label = @Composable { Text(text, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+    if (filled) {
+        Button(onClick, shapes = pressShapes(), modifier = size, contentPadding = pad) { label() }
+    } else {
+        OutlinedButton(onClick, shapes = pressShapes(), modifier = size, contentPadding = pad) { label() }
     }
 }

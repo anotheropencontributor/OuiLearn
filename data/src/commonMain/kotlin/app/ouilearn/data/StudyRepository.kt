@@ -20,6 +20,7 @@ import app.ouilearn.core.srs.Scheduled
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.LevelCount
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.PART_ALL
 import app.ouilearn.data.db.PART_PHRASES
@@ -55,6 +56,26 @@ data class Extra(val reviews: Int = 0, val fresh: Int = 0) {
 
 /** Cards in their learning steps today whose step isn't over yet, and when the next one is. */
 data class StepsWaiting(val count: Int = 0, val nextAt: Long? = null)
+
+/** The level to offer next, with the share of the words of [from] that the learner has started. */
+data class NextLevel(val from: Level, val to: Level, val percent: Int)
+
+/** An easier level the learner seems to know, with how many of its words are still to check. */
+data class KnownLevel(val level: Level, val left: Int)
+
+/** Something the app suggests once, when the learner's progress calls for it. */
+sealed interface Offer {
+    /** Kept in [Settings.declinedOffers] when the learner says no, or has marked the words they know. Stored, so never change how one is written. */
+    val key: String
+
+    data class HigherLevel(val next: NextLevel) : Offer {
+        override val key get() = "level-${next.to.name}"
+    }
+
+    data class KnownWords(val known: KnownLevel) : Offer {
+        override val key get() = "known-${known.level.name}"
+    }
+}
 
 class StudyRepository(private val db: OuiDatabase) {
 
@@ -152,11 +173,18 @@ class StudyRepository(private val db: OuiDatabase) {
         val easierIds = easier.map { it.entryId }.toSet()
         val freshLeft = newLeft - easier.size
         val random = settings.newCardOrder == NewCardOrder.Random
+        // Yesterday's words come back in the other direction ahead of every word not met yet, so on
+        // their own they would leave some days with hardly a new word. Each direction gets its turn.
+        val takesTurns = settings.staggerDirections && settings.directions == StudyDirections.Both
+        // With fewer new cards than directions, a word not met yet opens some of the days instead, or the
+        // hundreds of words that come back after moving up a level would take every one of them.
+        val unmetOpens = freshLeft < directions.size && day.dayNumber(now) % directions.size == 0L
+        val turnsForMet = if (unmetOpens) freshLeft - 1 else (freshLeft * (directions.size - 1) + directions.size - 1) / directions.size
         var started: Map<String, Started>? = null
         suspend fun freshPart(only: String?, part: Int): List<CardEntity> {
             val limit = freshLeft * 2 + easierIds.size * 2 + busy.size
-            suspend fun read(sentences: Boolean) = db.cards().fresh(
-                directions = directions,
+            suspend fun read(sentences: Boolean, among: List<String> = directions) = db.cards().fresh(
+                directions = among,
                 levels = settings.levels.map { it.name },
                 types = settings.types.map { it.name },
                 regions = regions,
@@ -179,7 +207,15 @@ class StudyRepository(private val db: OuiDatabase) {
             // the same order.
             val crowded = settings.lessonCards && only == null && part != PART_PHRASES && rows.size >= limit && rows.any { it.priority > 0 }
             val words = if (crowded) read(sentences = false) else emptyList()
-            return (rows + words).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
+            // Turning listening cards on makes hundreds of cards of words already met, which could fill
+            // the query in the same way.
+            val allMet = takesTurns && rows.size >= limit && rows.count { it.direction == Direction.Recognition } < freshLeft
+            val unmet = if (allMet) read(settings.lessonCards, listOf(Direction.Recognition.name)) else emptyList()
+            // The other way round, words already met can sit far behind a long list of words asked for, and
+            // anywhere in a random order.
+            val metShort = takesTurns && rows.size >= limit && rows.count { it.direction != Direction.Recognition } < turnsForMet
+            val met = if (metShort) read(sentences = false, directions - Direction.Recognition.name) else emptyList()
+            return (rows + words + unmet + met).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
         }
         // In random order each level is shuffled as a whole. Otherwise the frequency words and the
         // expressions and idioms are read apart, each in its own order, and mixed level by level.
@@ -197,9 +233,19 @@ class StudyRepository(private val db: OuiDatabase) {
                     (if (level < startLevel) 10 else 0) + level
             }
             val counts = started ?: startedByLevel().also { started = it }
-            return mixPhrases(words, phrases, settings.phraseEvery, ::group) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
+            // A beginner's first cards are « bonjour » and « merci », not « être » and « pas ».
+            val firstCards = if (settings.startLevel == Level.A1) ORDINARY_CARDS + Level.A1.ordinal else null
+            return mixPhrases(
+                words, phrases, settings.phraseEvery, ::group,
+                opening = { if (it == firstCards) OPENING_PHRASES else 0 },
+            ) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
         }
-        val usual = if (freshLeft == 0) emptyList() else freshCards(topic)
+        fun inTurns(cards: List<CardEntity>): List<CardEntity> {
+            if (!takesTurns) return cards
+            val (unmet, met) = cards.partition { it.direction == Direction.Recognition }
+            return takeTurns(unmet, met, metForEach = directions.size - 1, unmetOpens)
+        }
+        val usual = if (freshLeft == 0) emptyList() else inTurns(freshCards(topic))
         // Words the learner added on purpose come first, as the sheet that adds them says, ahead of
         // the topics they chose to start with. Those fill the rest of today's new cards before
         // anything else, taking turns so each gets a share. Once all their words have been started,
@@ -212,18 +258,26 @@ class StudyRepository(private val db: OuiDatabase) {
                 .chunked(QUERY_CHUNK).flatMap { db.entries().sentencesAmong(it) }.toSet()
         val sentenceShare = maxOf(1, freshLeft / SENTENCE_SHARE)
         var sentencesTaken = 0
-        val asked = if (topic != null) emptyList() else usual.filter { it.priority > 0 }.distinctBy { it.entryId }
+        // A word asked for comes back in its other direction in turn with new ones, like any other. Moving
+        // up a level asks for hundreds of these at once, so they get their turns and no more.
+        var metTaken = 0
+        val asked = if (topic != null) emptyList() else usual
+            .filter { it.priority > 0 }
+            .distinctBy { it.entryId }
+            .filter { !takesTurns || it.direction == Direction.Recognition || it.entryId in sentenceIds || metTaken++ < turnsForMet }
             .filter { it.entryId !in sentenceIds || sentencesTaken++ < sentenceShare }
             .take(freshLeft)
         val askedIds = asked.map { it.entryId }.toSet()
         val first = if (topic != null || freshLeft - asked.size <= 0) emptyList() else {
-            takeTurns(settings.firstTopics.filter { it in settings.topics }.sorted().map { freshCards(it) })
+            takeTurns(settings.firstTopics.filter { it in settings.topics }.sorted().map { inTurns(freshCards(it)) })
                 .filter { it.entryId !in askedIds }
                 .distinctBy { it.entryId }
                 .take(freshLeft - asked.size)
         }
         val held = sentenceIds - askedIds
-        val fresh = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }.take(freshLeft)
+        val chosen = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }.take(freshLeft)
+        // Those that come back go between the others, so a learner who stops halfway meets new words too.
+        val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
 
         return Session(learning + interleave(reviews, interleave(fresh, easier)), easierIds)
     }
@@ -320,6 +374,23 @@ class StudyRepository(private val db: OuiDatabase) {
     private fun <T> takeTurns(lists: List<List<T>>): List<T> =
         (0 until (lists.maxOfOrNull { it.size } ?: 0)).flatMap { i -> lists.mapNotNull { it.getOrNull(i) } }
 
+    /**
+     * [metForEach] of [met], then one of [unmet], and so on; when one list runs out, the rest of the
+     * other. Words already met open, unless [unmetOpens].
+     */
+    private fun takeTurns(unmet: List<CardEntity>, met: List<CardEntity>, metForEach: Int, unmetOpens: Boolean): List<CardEntity> {
+        if (unmet.isEmpty() || met.isEmpty()) return unmet + met
+        if (unmetOpens) return unmet.take(1) + takeTurns(unmet.drop(1), met, metForEach, unmetOpens = false)
+        val out = ArrayList<CardEntity>(unmet.size + met.size)
+        var m = 0
+        for (card in unmet) {
+            repeat(metForEach) { if (m < met.size) out += met[m++] }
+            out += card
+        }
+        while (m < met.size) out += met[m++]
+        return out
+    }
+
     private fun interleave(reviews: List<CardEntity>, fresh: List<CardEntity>): List<CardEntity> {
         if (fresh.isEmpty()) return reviews
         if (reviews.isEmpty()) return fresh
@@ -378,11 +449,17 @@ class StudyRepository(private val db: OuiDatabase) {
         if (updated.flag == Flag.Mastered && rating == Rating.Again) {
             updated = updated.copy(flag = Flag.None)
         }
+        // An easier word the learner didn't know after all is learned like any other: its other
+        // direction, which would come after every harder word, follows in the next days.
+        val gap = rating == Rating.Again && card.state == CardState.New && card.direction == Direction.Recognition && card.priority == 0 &&
+            db.entries().levelOf(card.entryId).orEmpty().let { it.isNotEmpty() && it < settings.startLevel.name }
+        if (gap) updated = updated.copy(priority = 1)
         var reviewId = 0L
         // Progress writes finish even when the screen that asked for them closes: grading the last
         // card and leaving at once would otherwise roll the review back.
         withContext(NonCancellable) {
             db.writeTransaction {
+                if (gap) db.cards().setPriority(card.entryId, 1)
                 db.cards().upsert(updated)
                 reviewId = db.reviews().insert(
                     ReviewEntity(
@@ -408,6 +485,7 @@ class StudyRepository(private val db: OuiDatabase) {
         db.writeTransaction {
             val current = db.cards().forEntry(undo.after.entryId).firstOrNull { it.direction == undo.after.direction }
             if (current != undo.after) return@writeTransaction false
+            if (undo.after.priority != undo.before.priority) db.cards().setPriority(undo.before.entryId, undo.before.priority)
             db.cards().upsert(undo.before)
             db.reviews().delete(undo.reviewId)
             true
@@ -520,6 +598,44 @@ class StudyRepository(private val db: OuiDatabase) {
     fun observeUntriaged(settings: Settings): Flow<Int> =
         db.cards().observeUntriaged(settings.startLevel.name, settings.decksToStudy, settings.topics.toList(), settings.regionsToStudy.map { it.name })
 
+    /**
+     * The level to offer a learner who has started most of the words of theirs, or null. It is the first
+     * one with plenty left, so a learner who never changed the setting is asked once, not level by level.
+     */
+    suspend fun nextLevel(settings: Settings): NextLevel? {
+        suspend fun count(level: Level) = db.cards().levelProgress(level.name, settings.regionsToStudy.map { it.name })
+        fun mostlyStarted(count: LevelCount) = count.total > 0 && count.started >= count.total * MOST_OF_A_LEVEL
+        val now = count(settings.startLevel)
+        if (!mostlyStarted(now)) return null
+        val to = Level.entries.firstOrNull { it > settings.startLevel && !mostlyStarted(count(it)) } ?: return null
+        return NextLevel(settings.startLevel, to, percent = 100 * now.started / now.total)
+    }
+
+    /**
+     * An easier level the learner seems to know: they knew each of the last [KNOWN_RUN] words of it at
+     * once, and many are still to check. The highest such level, or null.
+     */
+    suspend fun knownLevel(settings: Settings): KnownLevel? {
+        val left = untriagedWords(settings).groupingBy { it.level }.eachCount()
+        return Level.entries.filter { it < settings.startLevel }.asReversed()
+            .map { KnownLevel(it, left[it.name] ?: 0) }
+            .firstOrNull { it.left >= WORTH_MARKING && db.cards().knownAmongLatest(it.level.name, KNOWN_RUN) == KNOWN_RUN }
+    }
+
+    /** What to suggest now, or null. A higher level comes before easier words to mark as known. */
+    suspend fun offer(settings: Settings): Offer? {
+        fun Offer.open() = takeIf { it.key !in settings.declinedOffers }
+        return nextLevel(settings)?.let { Offer.HigherLevel(it).open() } ?: knownLevel(settings)?.let { Offer.KnownWords(it).open() }
+    }
+
+    /**
+     * To call when the learner's level goes from [from] to [to], by an offer or in Settings. Words they
+     * have started keep coming back in the other direction.
+     */
+    suspend fun levelChanged(from: Level, to: Level) {
+        if (to > from) withContext(NonCancellable) { db.cards().keepOtherDirections(from.name, to.name) }
+    }
+
     suspend fun reset(entryId: String) {
         withContext(NonCancellable) {
             db.cards().upsertAll(db.cards().forEntry(entryId).map { CardEntity(entryId = it.entryId, direction = it.direction) })
@@ -558,6 +674,21 @@ class StudyRepository(private val db: OuiDatabase) {
         const val MASTERED_STABILITY = 180.0
         const val TOPIC_SESSION_NEW = 10
         const val PRACTICE_WORDS = 20
+
+        /** The share of a level's words to have started before the next level is offered. */
+        const val MOST_OF_A_LEVEL = 0.8
+
+        /** How many easier words in a row the learner has to know before the app offers to mark the rest. */
+        const val KNOWN_RUN = 10
+
+        /** Fewer words than this left in a level aren't worth an offer. */
+        const val WORTH_MARKING = 20
+
+        /** How many of the core deck's cards, phrases and numbers in turn, a new beginner meets before the first frequency word. */
+        const val OPENING_PHRASES = 8
+
+        /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
+        private const val ORDINARY_CARDS = 1100
 
         /** How many new cards past the day's allowance one "more" adds, and how many held-back reviews. */
         const val MORE_NEW = 5

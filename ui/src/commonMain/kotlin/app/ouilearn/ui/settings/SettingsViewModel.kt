@@ -14,6 +14,7 @@ package app.ouilearn.ui.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.backup.BackupException
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.BackupManager
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
@@ -62,6 +63,8 @@ class SettingsViewModel(
     private val addPassedLessonSentences: suspend () -> Unit = {},
     /** Gives every word a listening card, for when listening cards are turned on. */
     private val addListeningCards: suspend () -> Unit = {},
+    /** Keeps the words already started going when the learner's level changes. */
+    private val levelChanged: suspend (from: Level, to: Level) -> Unit = { _, _ -> },
 ) : ViewModel() {
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -86,7 +89,12 @@ class SettingsViewModel(
         exportPassword = password
     }
 
-    fun update(transform: (Settings) -> Settings) = viewModelScope.launch { settingsRepo.update(transform) }
+    fun update(transform: (Settings) -> Settings) = viewModelScope.launch {
+        val before = settingsRepo.current().startLevel
+        settingsRepo.update(transform)
+        val now = settingsRepo.current().startLevel
+        if (now != before) levelChanged(before, now)
+    }
 
     fun setLessonCards(on: Boolean) = viewModelScope.launch {
         settingsRepo.update { it.copy(lessonCards = on) }

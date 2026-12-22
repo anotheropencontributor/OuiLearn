@@ -88,6 +88,7 @@ import app.ouilearn.ui.res.info_situations_body
 import app.ouilearn.ui.res.info_situations_title
 import app.ouilearn.ui.res.info_topics_body
 import app.ouilearn.ui.res.info_topics_title
+import app.ouilearn.ui.res.lesson_practise_step
 import app.ouilearn.ui.res.links_conjugation_tenses
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
@@ -198,6 +199,17 @@ fun practiceLinks(practice: Practice, topics: List<Topic>, french: Boolean): Lis
     }
     topics.forEach { links += AppLink(LinkKind.Topic, it.id, it.title(french)) }
     return links
+}
+
+/**
+ * The first trainer a passed lesson leads to, labelled as a button, or null when it has none. Topics
+ * stay links: a topic's words aren't practice of what the lesson taught.
+ */
+@Composable
+fun practiceStep(practice: Practice): AppLink? {
+    val link = practiceLinks(practice, emptyList(), french = false).firstOrNull() ?: return null
+    val tenses = practice.verbTenses.map { tenseLabel(it) }
+    return link.copy(label = stringResource(Res.string.lesson_practise_step, if (tenses.isEmpty()) link.label else tenses.joinToString(", ")))
 }
 
 /** A boolean setting that can be toggled right from a feature's info sheet. */

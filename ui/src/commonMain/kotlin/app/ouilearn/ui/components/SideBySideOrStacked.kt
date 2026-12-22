@@ -59,7 +59,8 @@ fun SideBySideOrStacked(
 /**
  * Puts buttons side by side in equal shares of the width, each as tall as the tallest. The height is
  * worked out at the exact width the buttons get: a row of weights rounds that width by a pixel, and a
- * label that only just fitted then broke into a second line with no room for it.
+ * label that only just fitted then broke into a second line with no room for it. With large text, where
+ * a share is narrower than a label's longest word, they go one under the other.
  */
 @Composable
 fun EqualButtons(
@@ -70,6 +71,13 @@ fun EqualButtons(
     Layout(content, modifier) { measurables, constraints ->
         val gap = spacing.roundToPx()
         val share = ((constraints.maxWidth - gap * (measurables.size - 1)) / measurables.size.coerceAtLeast(1)).coerceAtLeast(0)
+        if (measurables.any { it.minIntrinsicWidth(Constraints.Infinity) > share }) {
+            val rows = measurables.map { it.measure(Constraints(minWidth = constraints.maxWidth, maxWidth = constraints.maxWidth)) }
+            return@Layout layout(constraints.maxWidth, rows.sumOf { it.height } + gap * (rows.size - 1)) {
+                var y = 0
+                rows.forEach { it.placeRelative(0, y); y += it.height + gap }
+            }
+        }
         val height = measurables.maxOfOrNull { it.minIntrinsicHeight(share) } ?: 0
         val placeables = measurables.map { it.measure(Constraints(minWidth = share, maxWidth = share, minHeight = height)) }
         val rowHeight = placeables.maxOfOrNull { it.height } ?: 0

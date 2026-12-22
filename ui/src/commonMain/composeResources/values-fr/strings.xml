@@ -222,7 +222,9 @@
     <string name="verdict_gender">Bon mot, mauvais genre</string>
     <string name="verdict_article">Bon mot. Retenez-le avec un ou une : %1$s</string>
     <string name="verdict_alternative">Ça marche aussi. La carte attendait : %1$s</string>
+    <string name="verdict_same_english">Même traduction anglaise, autre mot. Cette carte est : %1$s</string>
     <string name="verdict_same_sound">Même son, autre mot. Cette carte est : %1$s</string>
+    <string name="verdict_typed_means">« %1$s » en anglais : %2$s</string>
     <string name="verdict_close">Presque : %1$s</string>
     <string name="verdict_wrong">Pas tout à fait</string>
     <string name="verdict_wrong_accents">Pas tout à fait, à cause des accents : %1$s</string>
@@ -235,6 +237,7 @@
     <string name="section_other_ways">Synonymes</string>
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>
+    <string name="section_mixed_up">À ne pas confondre</string>
     <string name="section_notes">Remarques d’usage</string>
     <string name="section_conjugations">Conjugaison</string>
     <string name="entry_also_verb_form">Aussi une forme verbale de %1$s</string>
@@ -835,7 +838,7 @@
     <string name="study_done_met">Nouveau dans cette séance</string>
     <string name="study_easier_label">Mot plus facile</string>
     <string name="study_easier_title">Un mot plus facile</string>
-    <string name="study_easier_body">Ce mot est sous votre niveau. Quelques-uns sont mêlés chaque jour à vos nouvelles cartes, pour vérifier que vous les connaissez. Vous pouvez arrêter ici, depuis le menu pendant la révision ou dans les réglages.</string>
+    <string name="study_easier_body">Ce mot est sous votre niveau. Quelques-uns sont mêlés chaque jour à vos nouvelles cartes, pour vérifier que vous les connaissez. « Je connais » le marque tout de suite comme connu. Vous pouvez arrêter les mots plus faciles ici, depuis le menu pendant la révision ou dans les réglages.</string>
     <string name="study_easier_stop">Arrêter les mots plus faciles</string>
     <string name="study_easier_keep">Les garder</string>
     <string name="settings_easier_per_day">Mots plus faciles par jour</string>
@@ -1115,6 +1118,7 @@
         <item quantity="other">%1$d phrases de cette leçon rejoignent vos nouvelles cartes et reviennent en révision comme vos mots.</item>
     </plurals>
     <string name="lesson_next">Ensuite : %1$s</string>
+    <string name="lesson_practise_step">S’entraîner : %1$s</string>
     <string name="lesson_back_to_list">Retour aux leçons</string>
     <string name="lesson_review">Relire la leçon</string>
     <string name="settings_lesson_rewards">Étoiles et points</string>
@@ -1133,6 +1137,7 @@
     <string name="today_easier_pick">Choisir dans la liste</string>
     <string name="pick_title">Choisir des mots plus faciles</string>
     <string name="pick_intro">Tous les mots sous votre niveau que vous n’avez pas encore triés. Cochez ceux que vous voulez, puis choisissez quoi en faire.</string>
+    <string name="pick_intro_known">Les mots du niveau %1$s que vous n’avez pas encore triés. Décochez ceux que vous voulez apprendre, puis choisissez « Je les connais ».</string>
     <string name="pick_search">Chercher un mot</string>
     <string name="pick_all_levels">Tous</string>
     <string name="pick_select_all">Tout sélectionner</string>
@@ -1620,4 +1625,16 @@
     <string name="siri_study">Réviser avec %1$s</string>
     <string name="siri_lookup">Rechercher un mot dans %1$s</string>
     <string name="settings_app_icon_help_told">L’icône sur l’écran d’accueil. iOS affiche un message chaque fois qu’elle change.</string>
+
+    <!-- What the app suggests once, on Today and in Lessons. -->
+    <string name="offer_level_title">Passer au niveau %1$s ?</string>
+    <string name="offer_level_body">Vous avez commencé %1$s des mots du niveau %2$s.</string>
+    <string name="offer_level_dialog">Les nouvelles cartes, les leçons, les textes et les exercices partiront du niveau %1$s. Votre progression ne change pas, et les mots du niveau %2$s que vous n’avez pas encore vus continueront à venir. Vous pouvez changer de niveau à tout moment dans les réglages.</string>
+    <string name="offer_level_move">Passer au niveau %1$s</string>
+    <string name="offer_level_stay">Rester au niveau %1$s</string>
+    <string name="offer_known_title">Vous semblez connaître les mots du niveau %1$s</string>
+    <string name="offer_known_body">Vous connaissiez déjà les dix derniers. Marquer les autres comme connus ?</string>
+    <string name="offer_known_dialog">La page suivante montre les %1$s mots qui restent, tous cochés. Décochez ceux que vous voulez apprendre, puis choisissez « Je les connais ». Les mots connus reviennent quand même tous les quelques mois.</string>
+    <string name="offer_known_show">Voir les mots</string>
+    <string name="offer_known_keep">Continuer à les vérifier</string>
 </resources>

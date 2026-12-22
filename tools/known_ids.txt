@@ -634,6 +634,12 @@ entry ls-a1-cafe-l-addition-s-il-vous-plait
 entry ls-a1-cafe-pour-moi-un-the-au-citron
 entry ls-a1-cafe-une-carafe-d-eau-s-il
 entry ls-a1-cafe-vous-avez-des-croissants
+entry ls-a1-counting-deux-cafes-et-une-baguette-s
+entry ls-a1-counting-il-y-a-trente-deux-eleves
+entry ls-a1-counting-j-ai-vingt-et-un-ans
+entry ls-a1-counting-j-habite-au-numero-quarante-cinq
+entry ls-a1-counting-le-bus-arrive-dans-dix-minutes
+entry ls-a1-counting-soixante-secondes-ca-fait-une-minute
 entry ls-a1-days-a-la-semaine-prochaine
 entry ls-a1-days-aujourd-hui-c-est-mardi
 entry ls-a1-days-je-travaille-le-samedi
@@ -22307,6 +22313,7 @@ lesson a1-adjectives
 lesson a1-articles
 lesson a1-au-du
 lesson a1-cafe
+lesson a1-counting
 lesson a1-days
 lesson a1-directions
 lesson a1-family

@@ -109,6 +109,7 @@ import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.practiceLinks
+import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordMarks
@@ -440,16 +441,17 @@ private fun LearnPage(
 private fun hasLinks(ui: LessonUi): Boolean =
     ui.situations.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.readings.isNotEmpty() || (ui.lesson != null && ui.lesson.practice != Practice())
 
-/** Where else the lesson leads: what goes with it to read, and the trainers for its grammar and words. */
+/** Where else the lesson leads: what goes with it to read, and the trainers for its grammar and words, but [without] the one its own button opens. */
 @Composable
-private fun LessonLinks(ui: LessonUi, french: Boolean, onOpenLink: (AppLink) -> Unit, modifier: Modifier = Modifier) {
+private fun LessonLinks(ui: LessonUi, french: Boolean, onOpenLink: (AppLink) -> Unit, modifier: Modifier = Modifier, without: AppLink? = null) {
     val further = ui.situations.map { AppLink(LinkKind.Situation, it.id, it.title(french)) } +
         ui.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.title, asWritten = it.verbatim) } +
         ui.readings.map { AppLink(LinkKind.Reading, it.id, it.title) }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         RelatedLinks(stringResource(Res.string.links_go_further), further, onOpenLink)
         ui.lesson?.practice?.takeIf { it != Practice() }?.let {
-            RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(it, ui.topics, french), onOpenLink)
+            val links = practiceLinks(it, ui.topics, french).filterNot { link -> link.kind == without?.kind }
+            RelatedLinks(stringResource(Res.string.links_practise), links, onOpenLink)
         }
     }
 }
@@ -592,8 +594,8 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
 
 /**
  * How the round went, the sentences missed with the reason for each, and what to do next. That is
- * another round while the lesson isn't done, and the next lesson, with where else this one leads,
- * once it is.
+ * another round while the lesson isn't done. Once it is, it is practice of the same point and the
+ * lesson to do next, with where else this one leads.
  */
 @Composable
 private fun FinishedPage(
@@ -610,16 +612,27 @@ private fun FinishedPage(
     val rewards = ui.settings.lessonRewards
     val passed = score.stars >= Lessons.DONE_STARS
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+    val step = ui.lesson?.practice?.takeIf { passed }?.let { practiceStep(it) }
     Box(Modifier.fillMaxSize()) {
         EndPage(
             foot = {
                 val next = ui.next
-                if (passed && next != null) {
-                    Button(onClick = onNext, shapes = pressShapes(), modifier = big) {
-                        Text(stringResource(Res.string.lesson_next, fr(next.title(french))), textAlign = TextAlign.Center)
+                if (passed && (step != null || next != null)) {
+                    val text = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                    if (step != null) {
+                        Button(onClick = { onOpenLink(step) }, shapes = pressShapes(), modifier = big) { Text(step.label, textAlign = TextAlign.Center) }
                     }
-                    OutlinedButton(onClick = onAgain, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.lesson_more), textAlign = TextAlign.Center) }
-                    TextButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.lesson_review)) }
+                    if (next != null) {
+                        val label = stringResource(Res.string.lesson_next, fr(next.title(french)))
+                        if (step == null) {
+                            Button(onClick = onNext, shapes = pressShapes(), modifier = big) { Text(label, textAlign = TextAlign.Center) }
+                        } else {
+                            OutlinedButton(onClick = onNext, shapes = pressShapes(), modifier = big) { Text(label, textAlign = TextAlign.Center) }
+                        }
+                    }
+                    TextButton(onClick = onAgain, modifier = text) { Text(stringResource(Res.string.lesson_more), textAlign = TextAlign.Center) }
+                    // With practice to do as well, the page would run past a phone's screen.
+                    if (step == null) TextButton(onClick = onReview, modifier = text) { Text(stringResource(Res.string.lesson_review)) }
                 } else {
                     Button(onClick = onAgain, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.lesson_more), textAlign = TextAlign.Center) }
                     OutlinedButton(onClick = onReview, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.lesson_review)) }
@@ -661,7 +674,7 @@ private fun FinishedPage(
             }
             ReviewList(stringResource(Res.string.gender_to_review), ui.round.missed.map { missedItem(it) }, Modifier.padding(top = 8.dp))
             if (ui.words.isNotEmpty()) WordsButton(ui, onLearnWords)
-            if (passed && hasLinks(ui)) LessonLinks(ui, french, onOpenLink, Modifier.padding(top = 8.dp))
+            if (passed && hasLinks(ui)) LessonLinks(ui, french, onOpenLink, Modifier.padding(top = 8.dp), step)
         }
         if (rewards && ui.settings.celebrations) Confetti(trigger = ui.roundId, modifier = Modifier.fillMaxSize())
     }

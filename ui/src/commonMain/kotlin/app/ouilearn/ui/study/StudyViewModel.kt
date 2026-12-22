@@ -30,6 +30,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.TypedWord
 import app.ouilearn.data.Undo
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
@@ -59,6 +60,8 @@ data class StudyUiState(
     val revealed: Boolean = false,
     val typed: String = "",
     val answer: AnswerResult? = null,
+    /** What was typed, when it is another card's word. */
+    val typedWord: TypedWord? = null,
     val intervals: Map<Rating, Duration> = emptyMap(),
     val remaining: Int = 0,
     val reviewed: Int = 0,
@@ -261,10 +264,12 @@ class StudyViewModel(
                 strictAccents = s.settings.strictAccents,
                 // Dictation asks for the article only when it was heard.
                 requireArticle = s.settings.genderWhenTyping && (card.direction != Direction.Listening || s.settings.showArticles),
-                formsOf = deck.formsOf(),
+                formsOf = deck.readingsOf(s.typed),
             )
             val result = when (card.direction) {
-                Direction.Production -> checker.checkFrench(s.typed, entry, s.settings.region, deck.sameMeaning(entry))
+                Direction.Production -> checker.checkFrench(
+                    s.typed, entry, s.settings.region, deck.sameMeaning(entry), deck.mixedUp(entry, s.settings.region),
+                )
                 // Typing a listening card is dictation: what was heard, not another word that means the
                 // same. A word that sounds the same was heard right.
                 Direction.Listening -> checker.checkHeard(
@@ -273,8 +278,13 @@ class StudyViewModel(
                 )
                 Direction.Recognition -> checker.checkEnglish(s.typed, entry)
             }
+            val another = when (result.verdict) {
+                Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
+                else -> false
+            } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
+            val typedWord = if (another) deck.typedWord(s.typed, entry, s.settings.region) else null
             if (_state.value.card != card || _state.value.revealed) return@launch
-            _state.update { it.copy(answer = result) }
+            _state.update { it.copy(answer = result, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)
             reveal()
         }
@@ -522,6 +532,7 @@ class StudyViewModel(
                 revealed = false,
                 typed = "",
                 answer = null,
+                typedWord = null,
                 intervals = if (practice) emptyMap() else repo.preview(card, settings).mapValues { (_, v) -> v.interval },
                 remaining = queue.size + learning.size + 1,
                 canUndo = canUndo(),
@@ -608,6 +619,7 @@ class StudyViewModel(
                 entry = entry,
                 note = note,
                 answer = if (entry != it.entry) null else it.answer,
+                typedWord = if (entry != it.entry) null else it.typedWord,
                 intervals = if (latest == shown || practice) it.intervals else repo.preview(latest, settings).mapValues { (_, v) -> v.interval },
                 canUndo = canUndo(),
             )
@@ -638,4 +650,4 @@ private data class PracticeStep(val card: CardEntity, val requeued: Boolean)
 
 /** The verdicts shown in green: the answer is right, maybe with a slip in the accents or as another word with the same meaning. */
 internal fun Verdict.countsAsRight(): Boolean =
-    this == Verdict.Correct || this == Verdict.CorrectWithAccentSlip || this == Verdict.Alternative || this == Verdict.SameSound
+    this == Verdict.Correct || this == Verdict.CorrectWithAccentSlip || this == Verdict.Alternative || this == Verdict.SameEnglish || this == Verdict.SameSound

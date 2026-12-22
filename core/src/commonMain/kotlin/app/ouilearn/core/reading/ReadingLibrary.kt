@@ -92,6 +92,20 @@ object ReadingLibrary {
     }
 
     /**
+     * The short texts Today picks from, one for each study day: those at [level] not yet in [read],
+     * then those of the next level that has some. With nothing higher left, all of the level's come
+     * round again. A text with pages is a longer sit-down read, which the library offers instead.
+     */
+    fun daily(texts: List<ReadingText>, level: Level, read: Set<String>): List<ReadingText> {
+        val short = texts.filter { !it.paged }
+        val unread = short.filter { it.level >= level && it.id !in read }
+        val nearest = unread.minOfOrNull { it.level }
+        return unread.filter { it.level == nearest }
+            .ifEmpty { short.filter { it.level == level } }
+            .ifEmpty { short.filter { it.level == Level.C1 } }
+    }
+
+    /**
      * Lower case, no accents, apostrophes and dashes as spaces, so « l’Étranger » finds « letranger » too.
      * Any apostrophe or space a keyboard types counts ([plainCharacters]).
      */

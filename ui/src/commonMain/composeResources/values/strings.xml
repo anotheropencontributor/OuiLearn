@@ -197,7 +197,9 @@
     <string name="verdict_gender">Right word, wrong gender</string>
     <string name="verdict_article">Right word. Learn it with un or une: %1$s</string>
     <string name="verdict_alternative">That works too. The card was looking for: %1$s</string>
+    <string name="verdict_same_english">Same English, another word. This card is: %1$s</string>
     <string name="verdict_same_sound">Same sound, another word. This card is: %1$s</string>
+    <string name="verdict_typed_means">« %1$s » means “%2$s”.</string>
     <string name="verdict_close">Almost: %1$s</string>
     <string name="verdict_wrong">Not quite</string>
     <string name="verdict_wrong_accents">Not quite, because of the accents: %1$s</string>
@@ -210,6 +212,7 @@
     <string name="section_other_ways">Synonyms</string>
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>
+    <string name="section_mixed_up">Easily mixed up</string>
     <string name="section_notes">Usage notes</string>
     <string name="section_conjugations">Conjugations</string>
     <string name="entry_also_verb_form">Also a verb form of %1$s</string>
@@ -891,7 +894,7 @@
     <string name="study_done_met">New in this session</string>
     <string name="study_easier_label">Easier word</string>
     <string name="study_easier_title">An easier word</string>
-    <string name="study_easier_body">This word is below your level. A few are mixed into your new cards each day, so you can check you know them. You can stop that here, from the menu during review, or in Settings.</string>
+    <string name="study_easier_body">This word is below your level. A few are mixed into your new cards each day, so you can check you know them. “I know it” marks it as known straight away. You can stop easier words here, from the menu during review, or in Settings.</string>
     <string name="study_easier_stop">Stop easier words</string>
     <string name="study_easier_keep">Keep them</string>
     <string name="settings_easier_per_day">Easier words per day</string>
@@ -1161,6 +1164,7 @@
         <item quantity="other">%1$d sentences from this lesson join your new cards and come back for review like your words.</item>
     </plurals>
     <string name="lesson_next">Next: %1$s</string>
+    <string name="lesson_practise_step">Practise: %1$s</string>
     <string name="lesson_back_to_list">Back to lessons</string>
     <string name="lesson_review">Read the lesson again</string>
     <string name="settings_lesson_rewards">Stars and points</string>
@@ -1179,6 +1183,7 @@
     <string name="today_easier_pick">Pick from a list</string>
     <string name="pick_title">Pick easier words</string>
     <string name="pick_intro">Every word below your level that you haven’t sorted yet. Tick the ones you want, then choose what to do with them.</string>
+    <string name="pick_intro_known">The %1$s words you haven’t sorted yet. Untick any you want to learn, then choose “I know them”.</string>
     <string name="pick_search">Find a word</string>
     <string name="pick_all_levels">All</string>
     <string name="pick_select_all">Select all</string>
@@ -1653,4 +1658,16 @@
     <string name="siri_study">Study with %1$s</string>
     <string name="siri_lookup">Look up a word in %1$s</string>
     <string name="settings_app_icon_help_told">The icon on your Home Screen. iOS shows a message each time it changes.</string>
+
+    <!-- What the app suggests once, on Today and in Lessons. -->
+    <string name="offer_level_title">Ready for %1$s?</string>
+    <string name="offer_level_body">You’ve started %1$s of the %2$s words.</string>
+    <string name="offer_level_dialog">New cards, lessons, texts, and practice will start at %1$s. Your progress stays as it is, and the %2$s words you haven’t met yet still come up. You can change your level in Settings at any time.</string>
+    <string name="offer_level_move">Move up to %1$s</string>
+    <string name="offer_level_stay">Stay at %1$s</string>
+    <string name="offer_known_title">You seem to know the %1$s words</string>
+    <string name="offer_known_body">You knew the last ten straight away. Mark the rest as known?</string>
+    <string name="offer_known_dialog">The next page lists the %1$s words left, all ticked. Untick any you want to learn, then choose “I know them”. Known words still come back every few months.</string>
+    <string name="offer_known_show">Show the words</string>
+    <string name="offer_known_keep">Keep checking them</string>
 </resources>

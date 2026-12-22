@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.answer.WordDifferences
 import app.ouilearn.core.deck.DeckFile
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Situation
@@ -78,6 +79,14 @@ class ContentRepository(private val assets: AssetLoader) {
         Mistakes.parse(englishAsset(MISTAKES_ASSET, MISTAKE_KEYS)).also { mistakeCache = it }
     }
 
+    @Volatile
+    private var differenceCache: WordDifferences? = null
+
+    /** What tells easily mixed up words apart. */
+    suspend fun wordDifferences(): WordDifferences = differenceCache ?: withContext(Dispatchers.IO) {
+        WordDifferences.parse(englishAsset(DIFFERENCES_ASSET, DIFFERENCE_KEYS)).also { differenceCache = it }
+    }
+
     /** The words of Check your vocabulary in setup. Read each time: it is used once. */
     suspend fun vocabularyCheck(): VocabularyCheckFile = withContext(Dispatchers.IO) {
         VocabularyCheck.parse(assets.read(VOCABULARY_CHECK_ASSET))
@@ -134,6 +143,7 @@ class ContentRepository(private val assets: AssetLoader) {
     fun spellingChanged() {
         situationCache = null
         mistakeCache = null
+        differenceCache = null
         lessonCache = null
         readingCache = null
         genderCache = null
@@ -145,6 +155,7 @@ class ContentRepository(private val assets: AssetLoader) {
         const val SITUATIONS_ASSET = "deck/situations.json"
         const val TOPICS_ASSET = "deck/topics.json"
         const val MISTAKES_ASSET = "deck/mistakes.json"
+        const val DIFFERENCES_ASSET = "deck/differences.json"
         const val GENDER_ASSET = "deck/gender.json"
         const val LESSONS_ASSET = "deck/lessons.json"
         const val READING_ASSET = "deck/reading.json"
@@ -160,6 +171,7 @@ class ContentRepository(private val assets: AssetLoader) {
         private val READING_KEYS = setOf("title_en", "note", "en")
         private val SITUATION_KEYS = setOf("title", "prompt")
         private val MISTAKE_KEYS = setOf("title", "summary", "explanation", "en", "why")
+        private val DIFFERENCE_KEYS = setOf("text")
         private val GENDER_KEYS = setOf("en")
         private val GRAMMAR_KEYS = setOf("en", "note")
         private val TOPIC_KEYS = setOf("en", "notes", "note", "title", "summary")

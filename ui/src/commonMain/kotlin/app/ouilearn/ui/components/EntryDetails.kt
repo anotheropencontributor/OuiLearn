@@ -60,6 +60,7 @@ import app.ouilearn.ui.res.forms_feminine
 import app.ouilearn.ui.res.forms_past
 import app.ouilearn.ui.res.forms_plural
 import app.ouilearn.ui.res.section_examples
+import app.ouilearn.ui.res.section_mixed_up
 import app.ouilearn.ui.res.section_my_note
 import app.ouilearn.ui.res.section_notes
 import app.ouilearn.ui.res.section_opposites
@@ -158,6 +159,8 @@ fun EntryDetails(
     meanings: List<String> = entry.en,
     /** Under a word in the middle of the page, as on a study card, what it means is in the middle too. */
     centred: Boolean = false,
+    /** Whether to say what tells the word apart from ones often mixed up with it. */
+    differences: Boolean = true,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Column(
@@ -256,6 +259,21 @@ fun EntryDetails(
             Section(stringResource(Res.string.section_notes)) {
                 Text(fr(it), style = MaterialTheme.typography.bodyMedium)
             }
+        }
+
+        if (differences) DifferencesSection(entry)
+    }
+}
+
+/** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». */
+@Composable
+private fun DifferencesSection(entry: Entry) {
+    val deck = appContainer().deck
+    val lines by produceState(emptyList<String>(), entry.id) { value = deck.differences(entry) }
+    if (lines.isEmpty()) return
+    Section(stringResource(Res.string.section_mixed_up)) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            lines.forEach { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
         }
     }
 }

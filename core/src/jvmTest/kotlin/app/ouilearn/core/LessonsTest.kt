@@ -221,9 +221,34 @@ class LessonsTest {
     }
 
     @Test
+    fun suggestionsCarryOnPastTheLearnersLevel() {
+        val lessons = data.lessons
+        fun after(level: Level, done: (Level) -> Boolean) =
+            Lessons.suggest(lessons, level, lessons.filter { done(it.level) }.map { it.id }.toSet(), { 0f }).map { it.level }.distinct()
+        // The nearest higher level first, then what is left below.
+        assertEquals(listOf(Level.B1), after(Level.A1) { it <= Level.A2 })
+        assertEquals(listOf(Level.B2), after(Level.A1) { it <= Level.B1 })
+        assertEquals(listOf(Level.B1), after(Level.C1) { it != Level.A1 && it != Level.B1 })
+        assertEquals(emptyList<Level>(), after(Level.A1) { true })
+    }
+
+    @Test
     fun nextSkipsDoneLessons() {
         val lessons = data.lessons
         assertEquals(lessons[2], Lessons.next(lessons, lessons[0].id, setOf(lessons[1].id)))
+    }
+
+    @Test
+    fun aLessonLeadsToTheOneThatFitsBest() {
+        val lessons = data.lessons
+        fun first(level: Level) = lessons.first { it.level == level }
+        val greetings = first(Level.A1)
+        val done = setOf(greetings.id)
+        assertEquals(Lessons.suggest(lessons, Level.A1, done, { 0f }).first(), Lessons.follow(lessons, greetings, Level.A1, done, { 0f }))
+        // A beginner who opened a B2 lesson goes on from there.
+        val b2 = first(Level.B2)
+        assertEquals(lessons[lessons.indexOf(b2) + 1], Lessons.follow(lessons, b2, Level.A1, done + b2.id, { 0f }))
+        assertEquals(null, Lessons.follow(lessons, greetings, Level.A1, lessons.map { it.id }.toSet(), { 0f }))
     }
 
     @Test

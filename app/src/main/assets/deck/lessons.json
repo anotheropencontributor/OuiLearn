@@ -463,11 +463,481 @@
     "cest-il-est",
     "job-no-article"
    ],
+   "after": [
+    "a1-greetings"
+   ],
    "practice": {
     "topics": [
      "people"
     ]
    }
+  },
+  {
+   "id": "a1-counting",
+   "level": "A1",
+   "title": "Count to sixty",
+   "title_fr": "Compter jusqu'à soixante",
+   "goal": "Count to sixty and say how many there are.",
+   "goal_fr": "Compter jusqu'à soixante et dire combien il y en a.",
+   "tip": "Up to sixteen, each number has its own word. After that French adds up: « dix-sept » is ten-seven, « vingt-deux » twenty-two. Only « un » needs care: it joins the tens with « et » (« vingt et un »), and it becomes « une » with a feminine noun: « un café », « une baguette ».",
+   "words": [
+    "lx-zero-noun",
+    "deux",
+    "cinq",
+    "dix",
+    "onze",
+    "seize",
+    "dix-sept",
+    "vingt",
+    "trente",
+    "quarante",
+    "cinquante",
+    "soixante"
+   ],
+   "phrases": [
+    {
+     "fr": "Deux cafés et une baguette, s'il vous plaît.",
+     "en": "Two coffees and a baguette, please."
+    },
+    {
+     "fr": "J'ai vingt et un ans.",
+     "en": "I'm twenty-one.",
+     "note": "French gives an age with « avoir », to have: « j'ai… ans »."
+    },
+    {
+     "fr": "Il y a trente-deux élèves dans la classe.",
+     "en": "There are thirty-two pupils in the class."
+    },
+    {
+     "fr": "Le bus arrive dans dix minutes.",
+     "en": "The bus comes in ten minutes."
+    },
+    {
+     "fr": "J'habite au numéro quarante-cinq.",
+     "en": "I live at number forty-five."
+    },
+    {
+     "fr": "Soixante secondes, ça fait une minute.",
+     "en": "Sixty seconds make a minute."
+    }
+   ],
+   "sections": [
+    {
+     "title": "From one to sixty",
+     "title_fr": "De un à soixante",
+     "text": "First un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix. Then onze, douze, treize, quatorze, quinze, seize, and from there dix-sept, dix-huit, dix-neuf. The tens are vingt, trente, quarante, cinquante and soixante. Add two to nine to them with a hyphen. You'll see both « vingt et un » and « vingt-et-un »: either is correct.",
+     "examples": [
+      {
+       "fr": "vingt-deux",
+       "en": "twenty-two"
+      },
+      {
+       "fr": "trente et un",
+       "en": "thirty-one"
+      },
+      {
+       "fr": "quarante-sept",
+       "en": "forty-seven"
+      },
+      {
+       "fr": "cinquante-neuf",
+       "en": "fifty-nine"
+      }
+     ]
+    },
+    {
+     "title": "Endings that come and go",
+     "title_fr": "Des fins qui changent",
+     "text": "On their own, « six » and « dix » end with an s sound. It drops before a consonant and turns into a z before a vowel. « Huit » loses its t before a consonant. The t of « vingt » is silent, except before a vowel and from 21 to 29.",
+     "examples": [
+      {
+       "fr": "six cafés",
+       "en": "six coffees",
+       "note": "The x is silent."
+      },
+      {
+       "fr": "six enfants",
+       "en": "six children",
+       "note": "The x sounds like a z."
+      },
+      {
+       "fr": "huit jours",
+       "en": "eight days",
+       "note": "The t is silent. « Huit jours » is also a common way to say a week."
+      },
+      {
+       "fr": "vingt-six",
+       "en": "twenty-six",
+       "note": "You hear the t of « vingt »."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Léa",
+     "fr": "On est combien ce soir ?",
+     "en": "How many of us are there tonight?"
+    },
+    {
+     "speaker": "Hugo",
+     "fr": "On est onze. Non, douze avec toi !",
+     "en": "There are eleven of us. No, twelve with you!"
+    },
+    {
+     "speaker": "Léa",
+     "fr": "Et on a combien de chaises ?",
+     "en": "And how many chairs have we got?"
+    },
+    {
+     "speaker": "Hugo",
+     "fr": "Dix. Il faut deux chaises de plus.",
+     "en": "Ten. We need two more chairs."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Quinze plus un, ça fait ___.",
+     "en": "Fifteen plus one makes sixteen.",
+     "choices": [
+      "seize",
+      "treize",
+      "soixante"
+     ],
+     "answer": "seize",
+     "why": "16 is « seize ». « Treize » is 13, and « soixante » is 60."
+    },
+    {
+     "type": "gap",
+     "fr": "J'ai vingt ___ un ans.",
+     "en": "I'm twenty-one.",
+     "choices": [
+      "et",
+      "plus",
+      "avec"
+     ],
+     "answer": "et",
+     "why": "21, 31, 41, 51 and 61 all take « et » before « un »."
+    },
+    {
+     "type": "reply",
+     "line": "Vous êtes combien ?",
+     "line_en": "How many of you are there?",
+     "choices": [
+      "On est quatre.",
+      "J'ai quatre ans.",
+      "Dans quatre minutes."
+     ],
+     "answer": "On est quatre.",
+     "en": "There are four of us.",
+     "why": "« Combien » asks how many. « J'ai quatre ans » gives an age, and « dans quatre minutes » says when."
+    },
+    {
+     "type": "build",
+     "en": "Two coffees and a baguette, please.",
+     "answer": "Deux cafés et une baguette, s'il vous plaît.",
+     "extra": [
+      "un"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "The bus comes in ten minutes.",
+     "answer": "Le bus arrive dans dix minutes.",
+     "extra": [
+      "deux"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "There are twelve of us.",
+     "answer": "On est douze.",
+     "accept": [
+      "Nous sommes douze.",
+      "On est 12.",
+      "Nous sommes 12."
+     ],
+     "why": "French says « on est » and the number."
+    },
+    {
+     "type": "gap",
+     "fr": "Il y a ___ minutes dans une heure.",
+     "en": "There are sixty minutes in an hour.",
+     "choices": [
+      "soixante",
+      "cinquante",
+      "seize"
+     ],
+     "answer": "soixante",
+     "why": "60 is « soixante ». « Seize » is 16, and « cinquante » is 50."
+    },
+    {
+     "type": "gap",
+     "fr": "Je voudrais ___ baguette et deux croissants.",
+     "en": "I'd like one baguette and two croissants.",
+     "choices": [
+      "une",
+      "un",
+      "deux"
+     ],
+     "answer": "une",
+     "why": "« Baguette » is feminine, so « un » becomes « une ». « Deux », « trois » and the rest stay the same."
+    },
+    {
+     "type": "translate",
+     "en": "I'm thirty.",
+     "answer": "J'ai trente ans.",
+     "accept": [
+      "J'ai 30 ans."
+     ],
+     "why": "Age takes « avoir », and « ans » can't be left out."
+    }
+   ],
+   "mistakes": [
+    "age"
+   ],
+   "after": [
+    "a1-greetings"
+   ],
+   "practice": {
+    "topics": [
+     "dates"
+    ]
+   }
+  },
+  {
+   "id": "a1-articles",
+   "level": "A1",
+   "title": "A, the and some",
+   "title_fr": "Un, le, du : les articles",
+   "goal": "Choose between un, le and du in front of a noun.",
+   "goal_fr": "Choisir entre un, le et du devant un nom.",
+   "tip": "Every French noun has a gender, and the article shows it: « un, le » for masculine, « une, la » for feminine, « des, les » for plural. « Le, la, les » mean the, and also go with things you like or dislike in general: « j'aime le café ». For an amount of something you don't count, use « du, de la, de l' »: « je bois du café ». Learn each noun with its article.",
+   "words": [
+    "lx-pain-noun",
+    "lx-eau-noun",
+    "lx-fromage-noun",
+    "lx-viande-noun",
+    "lx-lait-noun",
+    "lx-sucre-noun",
+    "lx-cafe-noun",
+    "lx-the-noun",
+    "lx-oeuf-noun",
+    "lx-confiture-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Je voudrais un café et une pomme.",
+     "en": "I'd like a coffee and an apple."
+    },
+    {
+     "fr": "J'aime le fromage, mais je n'aime pas la viande.",
+     "en": "I like cheese, but I don't like meat.",
+     "note": "With aimer, adorer, détester and préférer, use le, la or les: you mean the thing in general."
+    },
+    {
+     "fr": "Tu veux du pain ?",
+     "en": "Do you want some bread?"
+    },
+    {
+     "fr": "Je bois de l'eau.",
+     "en": "I drink water.",
+     "note": "Before a vowel or a silent h, du and de la become de l'."
+    },
+    {
+     "fr": "Il y a des pommes sur la table.",
+     "en": "There are apples on the table."
+    },
+    {
+     "fr": "Je ne mange pas de viande.",
+     "en": "I don't eat meat.",
+     "note": "After a negative, un, une, du, de la and des become de (d' before a vowel)."
+    }
+   ],
+   "sections": [
+    {
+     "title": "A or the?",
+     "title_fr": "Un ou le ?",
+     "text": "« Un, une » bring in something new, or one of many; « le, la » point to something you both know. After « être », a job has no article: « elle est médecin ».",
+     "examples": [
+      {
+       "fr": "J'ai un chat. Le chat s'appelle Max.",
+       "en": "I have a cat. The cat is called Max."
+      },
+      {
+       "fr": "Tu as la clé ?",
+       "en": "Have you got the key?"
+      },
+      {
+       "fr": "Elle est médecin.",
+       "en": "She's a doctor.",
+       "note": "With an adjective, the article comes back: « c'est un bon médecin »."
+      }
+     ]
+    },
+    {
+     "title": "Some, any or nothing",
+     "title_fr": "Du, de la, des",
+     "text": "Where English says some or any, or nothing at all, French needs « du, de la, de l' » or « des ». After a word of quantity, just « de »: « beaucoup de sucre », « un kilo de pommes ».",
+     "examples": [
+      {
+       "fr": "Je prends du sucre dans mon café.",
+       "en": "I take sugar in my coffee."
+      },
+      {
+       "fr": "Elle achète de la farine et des œufs.",
+       "en": "She's buying flour and eggs."
+      },
+      {
+       "fr": "Il boit beaucoup de lait.",
+       "en": "He drinks a lot of milk."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Paul",
+     "fr": "Tu veux du café ou du thé ?",
+     "en": "Do you want coffee or tea?"
+    },
+    {
+     "speaker": "Inès",
+     "fr": "Du thé, s'il te plaît. Je n'aime pas le café.",
+     "en": "Tea, please. I don't like coffee."
+    },
+    {
+     "speaker": "Paul",
+     "fr": "Il y a du pain et de la confiture.",
+     "en": "There's bread and jam."
+    },
+    {
+     "speaker": "Inès",
+     "fr": "Super. Et tu as des œufs ?",
+     "en": "Great. And have you got any eggs?"
+    },
+    {
+     "speaker": "Paul",
+     "fr": "Non, désolé, je n'ai pas d'œufs.",
+     "en": "No, sorry, I haven't got any eggs."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Tu veux ___ pain ?",
+     "en": "Do you want some bread?",
+     "choices": [
+      "du",
+      "le",
+      "des"
+     ],
+     "answer": "du",
+     "why": "You mean an amount of bread, so « du ». « Le pain » would be bread in general."
+    },
+    {
+     "type": "gap",
+     "fr": "J'adore ___ chocolat.",
+     "en": "I love chocolate.",
+     "choices": [
+      "le",
+      "du",
+      "un"
+     ],
+     "answer": "le",
+     "why": "After adorer, aimer and détester you talk about the thing in general, so « le »."
+    },
+    {
+     "type": "gap",
+     "fr": "Je ne mange pas ___ viande.",
+     "en": "I don't eat meat.",
+     "choices": [
+      "de",
+      "de la",
+      "la"
+     ],
+     "answer": "de",
+     "why": "After a negative, « de la » becomes « de »."
+    },
+    {
+     "type": "gap",
+     "fr": "Il y a ___ pommes dans le panier.",
+     "en": "There are apples in the basket.",
+     "choices": [
+      "des",
+      "les",
+      "de la"
+     ],
+     "answer": "des",
+     "why": "Several apples not mentioned before: « des »."
+    },
+    {
+     "type": "reply",
+     "line": "Tu veux du café ?",
+     "line_en": "Do you want some coffee?",
+     "choices": [
+      "Non merci, je n'aime pas le café.",
+      "Non merci, je n'aime pas du café.",
+      "Non merci, je n'aime pas de café."
+     ],
+     "answer": "Non merci, je n'aime pas le café.",
+     "en": "No thanks, I don't like coffee.",
+     "why": "Aimer is about coffee in general, so it keeps « le », even after a negative."
+    },
+    {
+     "type": "build",
+     "en": "I'd like a baguette and some cheese.",
+     "answer": "Je voudrais une baguette et du fromage.",
+     "extra": [
+      "le"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "There isn't any milk.",
+     "answer": "Il n'y a pas de lait.",
+     "extra": [
+      "du"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "I don't eat meat.",
+     "answer": "Je ne mange pas de viande."
+    },
+    {
+     "type": "translate",
+     "en": "I like cheese.",
+     "answer": "J'aime le fromage.",
+     "accept": [
+      "J'aime bien le fromage."
+     ]
+    }
+   ],
+   "situations": [
+    "order"
+   ],
+   "mistakes": [
+    "pas-de",
+    "aimer-le",
+    "au-du"
+   ],
+   "after": [
+    "a1-introduce"
+   ],
+   "practice": {
+    "gender": true
+   },
+   "teaches": [
+    "le",
+    "la",
+    "l'",
+    "les",
+    "un",
+    "une",
+    "des"
+   ]
   },
   {
    "id": "a1-family",
@@ -683,6 +1153,9 @@
     "age",
     "cest-il-est",
     "son-sa"
+   ],
+   "after": [
+    "a1-articles"
    ],
    "practice": {
     "topics": [
@@ -906,7 +1379,16 @@
    ],
    "mistakes": [
     "age"
-   ]
+   ],
+   "after": [
+    "a1-counting"
+   ],
+   "practice": {
+    "topics": [
+     "dates",
+     "money"
+    ]
+   }
   },
   {
    "id": "a1-cafe",
@@ -1119,6 +1601,9 @@
    ],
    "mistakes": [
     "no-preposition"
+   ],
+   "after": [
+    "a1-articles"
    ],
    "practice": {
     "topics": [
@@ -1345,7 +1830,16 @@
    "mistakes": [
     "bon-bien",
     "aimer-le"
-   ]
+   ],
+   "after": [
+    "a1-articles"
+   ],
+   "practice": {
+    "topics": [
+     "leisure",
+     "food"
+    ]
+   }
   },
   {
    "id": "a1-time",
@@ -1658,6 +2152,9 @@
    "mistakes": [
     "il-est-heure",
     "demi-heure"
+   ],
+   "after": [
+    "a1-counting"
    ],
    "practice": {
     "expressions": [
@@ -1978,12 +2475,232 @@
     "date-numbers",
     "days-months-small"
    ],
+   "after": [
+    "a1-counting"
+   ],
    "practice": {
     "topics": [
      "daily",
      "dates"
     ]
    }
+  },
+  {
+   "id": "a1-au-du",
+   "level": "A1",
+   "title": "Au, du, aux",
+   "title_fr": "Au, du, aux : à et de avec l'article",
+   "goal": "Join à and de with le and les: au cinéma, du bureau, aux États-Unis.",
+   "goal_fr": "Contracter à et de avec le et les : au cinéma, du bureau, aux États-Unis.",
+   "tip": "À and de never stand in front of the articles le or les: they merge with them. À + le is au, à + les is aux, de + le is du and de + les is des. With la and l', nothing changes: à la gare, à l'hôpital, de la plage, de l'école. You need them every time you say where you're going or where you've come from.",
+   "words": [
+    "lx-cinema-noun",
+    "lx-gare-noun",
+    "lx-plage-noun",
+    "lx-ecole-noun",
+    "lx-bureau-noun",
+    "lx-hopital-noun",
+    "lx-marche-noun",
+    "lx-coin-noun",
+    "lx-voisin-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Je vais au cinéma ce soir.",
+     "en": "I'm going to the cinema tonight."
+    },
+    {
+     "fr": "On se retrouve à la gare ?",
+     "en": "Shall we meet at the station?"
+    },
+    {
+     "fr": "Elle travaille à l'hôpital.",
+     "en": "She works at the hospital."
+    },
+    {
+     "fr": "Je rentre du bureau à six heures.",
+     "en": "I get back from the office at six."
+    },
+    {
+     "fr": "Ils habitent aux États-Unis.",
+     "en": "They live in the United States."
+    },
+    {
+     "fr": "Le café du coin est sympa.",
+     "en": "The café on the corner is nice."
+    }
+   ],
+   "sections": [
+    {
+     "title": "De: from and of",
+     "title_fr": "De : d'où l'on vient, à qui c'est",
+     "text": "De says where you've come from and who something belongs to. De + le becomes du and de + les becomes des: la voiture du voisin (the neighbour's car), la chambre des enfants (the children's room).",
+     "examples": [
+      {
+       "fr": "C'est le vélo du voisin.",
+       "en": "It's the neighbour's bike."
+      },
+      {
+       "fr": "Je reviens du marché.",
+       "en": "I'm on my way back from the market."
+      },
+      {
+       "fr": "La chambre des enfants est en haut.",
+       "en": "The children's room is upstairs."
+      },
+      {
+       "fr": "Elle sort de la piscine.",
+       "en": "She's getting out of the pool."
+      }
+     ]
+    },
+    {
+     "title": "Games and music",
+     "title_fr": "Les jeux et la musique",
+     "text": "Jouer à is for games and sports, jouer de for instruments, so the same merging happens: jouer au foot, jouer aux cartes, jouer du piano, jouer de la guitare.",
+     "examples": [
+      {
+       "fr": "Le samedi, je joue au foot.",
+       "en": "On Saturdays I play football."
+      },
+      {
+       "fr": "Ils jouent aux cartes.",
+       "en": "They're playing cards."
+      },
+      {
+       "fr": "Mon fils joue du piano.",
+       "en": "My son plays the piano."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Inès",
+     "fr": "Tu vas où ?",
+     "en": "Where are you going?"
+    },
+    {
+     "speaker": "Paul",
+     "fr": "Au marché, puis à la boulangerie.",
+     "en": "To the market, then to the bakery."
+    },
+    {
+     "speaker": "Inès",
+     "fr": "Tu passes à la pharmacie aussi ?",
+     "en": "Are you stopping at the chemist's too?"
+    },
+    {
+     "speaker": "Paul",
+     "fr": "Non, après, je vais au bureau.",
+     "en": "No, after that I'm going to the office."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Je vais ___ cinéma.",
+     "en": "I'm going to the cinema.",
+     "choices": [
+      "au",
+      "à le",
+      "à la"
+     ],
+     "answer": "au",
+     "why": "« Cinéma » is masculine, and à + le always becomes au."
+    },
+    {
+     "type": "gap",
+     "fr": "Nous allons ___ plage.",
+     "en": "We're going to the beach.",
+     "choices": [
+      "à la",
+      "au",
+      "à le"
+     ],
+     "answer": "à la",
+     "why": "« Plage » is feminine, and à la never changes. Only à + le and à + les merge."
+    },
+    {
+     "type": "gap",
+     "fr": "C'est la voiture ___ voisin.",
+     "en": "It's the neighbour's car.",
+     "choices": [
+      "du",
+      "de le",
+      "des"
+     ],
+     "answer": "du",
+     "why": "De + le becomes du. « Des » would mean several neighbours."
+    },
+    {
+     "type": "gap",
+     "fr": "Nous habitons ___ États-Unis.",
+     "en": "We live in the United States.",
+     "choices": [
+      "aux",
+      "au",
+      "à les"
+     ],
+     "answer": "aux",
+     "why": "« États-Unis » is plural, and à + les becomes aux."
+    },
+    {
+     "type": "reply",
+     "line": "Tu viens d'où, comme ça ?",
+     "line_en": "Where have you just come from?",
+     "choices": [
+      "Du supermarché.",
+      "De le supermarché.",
+      "Au supermarché."
+     ],
+     "answer": "Du supermarché.",
+     "en": "From the supermarket.",
+     "why": "De + le becomes du. « Au supermarché » would say where you're going, not where you've been."
+    },
+    {
+     "type": "build",
+     "en": "I get back from the office at six.",
+     "answer": "Je rentre du bureau à six heures.",
+     "extra": [
+      "au"
+     ]
+    },
+    {
+     "type": "build",
+     "en": "They're playing cards.",
+     "answer": "Ils jouent aux cartes.",
+     "extra": [
+      "les"
+     ]
+    },
+    {
+     "type": "translate",
+     "en": "I'm going to the market.",
+     "answer": "Je vais au marché.",
+     "why": "« Marché » is masculine: à + le becomes au."
+    }
+   ],
+   "mistakes": [
+    "places",
+    "au-du",
+    "chez"
+   ],
+   "after": [
+    "a1-articles"
+   ],
+   "practice": {
+    "gender": true,
+    "topics": [
+     "town"
+    ]
+   },
+   "teaches": [
+    "au",
+    "aux",
+    "du",
+    "des"
+   ]
   },
   {
    "id": "a1-directions",
@@ -2195,6 +2912,9 @@
    ],
    "mistakes": [
     "places"
+   ],
+   "after": [
+    "a1-au-du"
    ],
    "practice": {
     "topics": [
@@ -2414,6 +3134,9 @@
    ],
    "mistakes": [
     "il-y-a"
+   ],
+   "after": [
+    "a1-articles"
    ],
    "practice": {
     "topics": [
@@ -2855,6 +3578,10 @@
     "pas-de",
     "monnaie"
    ],
+   "after": [
+    "a1-articles",
+    "a1-numbers"
+   ],
    "practice": {
     "topics": [
      "shopping",
@@ -3072,6 +3799,9 @@
     "etre-avoir",
     "age",
     "elision"
+   ],
+   "after": [
+    "a1-introduce"
    ],
    "practice": {
     "tenses": [
@@ -3711,6 +4441,10 @@
     "jouer-a-de",
     "lundi-le-lundi"
    ],
+   "after": [
+    "a1-likes",
+    "a1-au-du"
+   ],
    "practice": {
     "topics": [
      "leisure"
@@ -3919,241 +4653,15 @@
     "ou-ou",
     "punctuation-spacing"
    ],
+   "after": [
+    "a1-days",
+    "a1-verbs"
+   ],
    "practice": {
     "topics": [
      "texting"
     ]
    }
-  },
-  {
-   "id": "a1-articles",
-   "level": "A1",
-   "title": "A, the and some",
-   "title_fr": "Un, le, du : les articles",
-   "goal": "Choose between un, le and du in front of a noun.",
-   "goal_fr": "Choisir entre un, le et du devant un nom.",
-   "tip": "Every French noun has a gender, and the article shows it: « un, le » for masculine, « une, la » for feminine, « des, les » for plural. « Le, la, les » mean the, and also go with things you like or dislike in general: « j'aime le café ». For an amount of something you don't count, use « du, de la, de l' »: « je bois du café ». Learn each noun with its article.",
-   "words": [
-    "lx-pain-noun",
-    "lx-eau-noun",
-    "lx-fromage-noun",
-    "lx-viande-noun",
-    "lx-lait-noun",
-    "lx-sucre-noun",
-    "lx-cafe-noun",
-    "lx-the-noun",
-    "lx-oeuf-noun",
-    "lx-confiture-noun"
-   ],
-   "phrases": [
-    {
-     "fr": "Je voudrais un café et une pomme.",
-     "en": "I'd like a coffee and an apple."
-    },
-    {
-     "fr": "J'aime le fromage, mais je n'aime pas la viande.",
-     "en": "I like cheese, but I don't like meat.",
-     "note": "With aimer, adorer, détester and préférer, use le, la or les: you mean the thing in general."
-    },
-    {
-     "fr": "Tu veux du pain ?",
-     "en": "Do you want some bread?"
-    },
-    {
-     "fr": "Je bois de l'eau.",
-     "en": "I drink water.",
-     "note": "Before a vowel or a silent h, du and de la become de l'."
-    },
-    {
-     "fr": "Il y a des pommes sur la table.",
-     "en": "There are apples on the table."
-    },
-    {
-     "fr": "Je ne mange pas de viande.",
-     "en": "I don't eat meat.",
-     "note": "After a negative, un, une, du, de la and des become de (d' before a vowel)."
-    }
-   ],
-   "sections": [
-    {
-     "title": "A or the?",
-     "title_fr": "Un ou le ?",
-     "text": "« Un, une » bring in something new, or one of many; « le, la » point to something you both know. After « être », a job has no article: « elle est médecin ».",
-     "examples": [
-      {
-       "fr": "J'ai un chat. Le chat s'appelle Max.",
-       "en": "I have a cat. The cat is called Max."
-      },
-      {
-       "fr": "Tu as la clé ?",
-       "en": "Have you got the key?"
-      },
-      {
-       "fr": "Elle est médecin.",
-       "en": "She's a doctor.",
-       "note": "With an adjective, the article comes back: « c'est un bon médecin »."
-      }
-     ]
-    },
-    {
-     "title": "Some, any or nothing",
-     "title_fr": "Du, de la, des",
-     "text": "Where English says some or any, or nothing at all, French needs « du, de la, de l' » or « des ». After a word of quantity, just « de »: « beaucoup de sucre », « un kilo de pommes ».",
-     "examples": [
-      {
-       "fr": "Je prends du sucre dans mon café.",
-       "en": "I take sugar in my coffee."
-      },
-      {
-       "fr": "Elle achète de la farine et des œufs.",
-       "en": "She's buying flour and eggs."
-      },
-      {
-       "fr": "Il boit beaucoup de lait.",
-       "en": "He drinks a lot of milk."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Paul",
-     "fr": "Tu veux du café ou du thé ?",
-     "en": "Do you want coffee or tea?"
-    },
-    {
-     "speaker": "Inès",
-     "fr": "Du thé, s'il te plaît. Je n'aime pas le café.",
-     "en": "Tea, please. I don't like coffee."
-    },
-    {
-     "speaker": "Paul",
-     "fr": "Il y a du pain et de la confiture.",
-     "en": "There's bread and jam."
-    },
-    {
-     "speaker": "Inès",
-     "fr": "Super. Et tu as des œufs ?",
-     "en": "Great. And have you got any eggs?"
-    },
-    {
-     "speaker": "Paul",
-     "fr": "Non, désolé, je n'ai pas d'œufs.",
-     "en": "No, sorry, I haven't got any eggs."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Tu veux ___ pain ?",
-     "en": "Do you want some bread?",
-     "choices": [
-      "du",
-      "le",
-      "des"
-     ],
-     "answer": "du",
-     "why": "You mean an amount of bread, so « du ». « Le pain » would be bread in general."
-    },
-    {
-     "type": "gap",
-     "fr": "J'adore ___ chocolat.",
-     "en": "I love chocolate.",
-     "choices": [
-      "le",
-      "du",
-      "un"
-     ],
-     "answer": "le",
-     "why": "After adorer, aimer and détester you talk about the thing in general, so « le »."
-    },
-    {
-     "type": "gap",
-     "fr": "Je ne mange pas ___ viande.",
-     "en": "I don't eat meat.",
-     "choices": [
-      "de",
-      "de la",
-      "la"
-     ],
-     "answer": "de",
-     "why": "After a negative, « de la » becomes « de »."
-    },
-    {
-     "type": "gap",
-     "fr": "Il y a ___ pommes dans le panier.",
-     "en": "There are apples in the basket.",
-     "choices": [
-      "des",
-      "les",
-      "de la"
-     ],
-     "answer": "des",
-     "why": "Several apples not mentioned before: « des »."
-    },
-    {
-     "type": "reply",
-     "line": "Tu veux du café ?",
-     "line_en": "Do you want some coffee?",
-     "choices": [
-      "Non merci, je n'aime pas le café.",
-      "Non merci, je n'aime pas du café.",
-      "Non merci, je n'aime pas de café."
-     ],
-     "answer": "Non merci, je n'aime pas le café.",
-     "en": "No thanks, I don't like coffee.",
-     "why": "Aimer is about coffee in general, so it keeps « le », even after a negative."
-    },
-    {
-     "type": "build",
-     "en": "I'd like a baguette and some cheese.",
-     "answer": "Je voudrais une baguette et du fromage.",
-     "extra": [
-      "le"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "There isn't any milk.",
-     "answer": "Il n'y a pas de lait.",
-     "extra": [
-      "du"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "I don't eat meat.",
-     "answer": "Je ne mange pas de viande."
-    },
-    {
-     "type": "translate",
-     "en": "I like cheese.",
-     "answer": "J'aime le fromage.",
-     "accept": [
-      "J'aime bien le fromage."
-     ]
-    }
-   ],
-   "situations": [
-    "order"
-   ],
-   "mistakes": [
-    "pas-de",
-    "aimer-le",
-    "au-du"
-   ],
-   "practice": {
-    "gender": true
-   },
-   "teaches": [
-    "le",
-    "la",
-    "l'",
-    "les",
-    "un",
-    "une",
-    "des"
-   ]
   },
   {
    "id": "a1-questions",
@@ -4363,6 +4871,20 @@
    "situations": [
     "help"
    ],
+   "after": [
+    "a1-introduce"
+   ],
+   "practice": {
+    "expressions": [
+     "comment-ca-va",
+     "ou-est",
+     "combien-ca-coute",
+     "a-quelle-heure",
+     "comment-dit-on",
+     "parlez-vous-anglais",
+     "quoi-de-neuf"
+    ]
+   },
    "teaches": [
     "est-ce que",
     "qu'est-ce que",
@@ -4600,6 +5122,9 @@
    "situations": [
     "help"
    ],
+   "after": [
+    "a1-verbs"
+   ],
    "practice": {
     "tenses": [
      "Imperatif"
@@ -4817,6 +5342,9 @@
    "mistakes": [
     "adjective-agreement"
    ],
+   "after": [
+    "a1-articles"
+   ],
    "practice": {
     "gender": true
    }
@@ -5030,6 +5558,12 @@
     "leur-invariable",
     "ces-ses"
    ],
+   "after": [
+    "a1-family"
+   ],
+   "practice": {
+    "gender": true
+   },
    "teaches": [
     "mon",
     "ma",
@@ -5046,214 +5580,6 @@
     "vos",
     "leur",
     "leurs"
-   ]
-  },
-  {
-   "id": "a1-au-du",
-   "level": "A1",
-   "title": "Au, du, aux",
-   "title_fr": "Au, du, aux : à et de avec l'article",
-   "goal": "Join à and de with le and les: au cinéma, du bureau, aux États-Unis.",
-   "goal_fr": "Contracter à et de avec le et les : au cinéma, du bureau, aux États-Unis.",
-   "tip": "À and de never stand in front of the articles le or les: they merge with them. À + le is au, à + les is aux, de + le is du and de + les is des. With la and l', nothing changes: à la gare, à l'hôpital, de la plage, de l'école. You need them every time you say where you're going or where you've come from.",
-   "words": [
-    "lx-cinema-noun",
-    "lx-gare-noun",
-    "lx-plage-noun",
-    "lx-ecole-noun",
-    "lx-bureau-noun",
-    "lx-hopital-noun",
-    "lx-marche-noun",
-    "lx-coin-noun",
-    "lx-voisin-noun"
-   ],
-   "phrases": [
-    {
-     "fr": "Je vais au cinéma ce soir.",
-     "en": "I'm going to the cinema tonight."
-    },
-    {
-     "fr": "On se retrouve à la gare ?",
-     "en": "Shall we meet at the station?"
-    },
-    {
-     "fr": "Elle travaille à l'hôpital.",
-     "en": "She works at the hospital."
-    },
-    {
-     "fr": "Je rentre du bureau à six heures.",
-     "en": "I get back from the office at six."
-    },
-    {
-     "fr": "Ils habitent aux États-Unis.",
-     "en": "They live in the United States."
-    },
-    {
-     "fr": "Le café du coin est sympa.",
-     "en": "The café on the corner is nice."
-    }
-   ],
-   "sections": [
-    {
-     "title": "De: from and of",
-     "title_fr": "De : d'où l'on vient, à qui c'est",
-     "text": "De says where you've come from and who something belongs to. De + le becomes du and de + les becomes des: la voiture du voisin (the neighbour's car), la chambre des enfants (the children's room).",
-     "examples": [
-      {
-       "fr": "C'est le vélo du voisin.",
-       "en": "It's the neighbour's bike."
-      },
-      {
-       "fr": "Je reviens du marché.",
-       "en": "I'm on my way back from the market."
-      },
-      {
-       "fr": "La chambre des enfants est en haut.",
-       "en": "The children's room is upstairs."
-      },
-      {
-       "fr": "Elle sort de la piscine.",
-       "en": "She's getting out of the pool."
-      }
-     ]
-    },
-    {
-     "title": "Games and music",
-     "title_fr": "Les jeux et la musique",
-     "text": "Jouer à is for games and sports, jouer de for instruments, so the same merging happens: jouer au foot, jouer aux cartes, jouer du piano, jouer de la guitare.",
-     "examples": [
-      {
-       "fr": "Le samedi, je joue au foot.",
-       "en": "On Saturdays I play football."
-      },
-      {
-       "fr": "Ils jouent aux cartes.",
-       "en": "They're playing cards."
-      },
-      {
-       "fr": "Mon fils joue du piano.",
-       "en": "My son plays the piano."
-      }
-     ]
-    }
-   ],
-   "dialogue": [
-    {
-     "speaker": "Inès",
-     "fr": "Tu vas où ?",
-     "en": "Where are you going?"
-    },
-    {
-     "speaker": "Paul",
-     "fr": "Au marché, puis à la boulangerie.",
-     "en": "To the market, then to the bakery."
-    },
-    {
-     "speaker": "Inès",
-     "fr": "Tu passes à la pharmacie aussi ?",
-     "en": "Are you stopping at the chemist's too?"
-    },
-    {
-     "speaker": "Paul",
-     "fr": "Non, après, je vais au bureau.",
-     "en": "No, after that I'm going to the office."
-    }
-   ],
-   "exercises": [
-    {
-     "type": "gap",
-     "fr": "Je vais ___ cinéma.",
-     "en": "I'm going to the cinema.",
-     "choices": [
-      "au",
-      "à le",
-      "à la"
-     ],
-     "answer": "au",
-     "why": "« Cinéma » is masculine, and à + le always becomes au."
-    },
-    {
-     "type": "gap",
-     "fr": "Nous allons ___ plage.",
-     "en": "We're going to the beach.",
-     "choices": [
-      "à la",
-      "au",
-      "à le"
-     ],
-     "answer": "à la",
-     "why": "« Plage » is feminine, and à la never changes. Only à + le and à + les merge."
-    },
-    {
-     "type": "gap",
-     "fr": "C'est la voiture ___ voisin.",
-     "en": "It's the neighbour's car.",
-     "choices": [
-      "du",
-      "de le",
-      "des"
-     ],
-     "answer": "du",
-     "why": "De + le becomes du. « Des » would mean several neighbours."
-    },
-    {
-     "type": "gap",
-     "fr": "Nous habitons ___ États-Unis.",
-     "en": "We live in the United States.",
-     "choices": [
-      "aux",
-      "au",
-      "à les"
-     ],
-     "answer": "aux",
-     "why": "« États-Unis » is plural, and à + les becomes aux."
-    },
-    {
-     "type": "reply",
-     "line": "Tu viens d'où, comme ça ?",
-     "line_en": "Where have you just come from?",
-     "choices": [
-      "Du supermarché.",
-      "De le supermarché.",
-      "Au supermarché."
-     ],
-     "answer": "Du supermarché.",
-     "en": "From the supermarket.",
-     "why": "De + le becomes du. « Au supermarché » would say where you're going, not where you've been."
-    },
-    {
-     "type": "build",
-     "en": "I get back from the office at six.",
-     "answer": "Je rentre du bureau à six heures.",
-     "extra": [
-      "au"
-     ]
-    },
-    {
-     "type": "build",
-     "en": "They're playing cards.",
-     "answer": "Ils jouent aux cartes.",
-     "extra": [
-      "les"
-     ]
-    },
-    {
-     "type": "translate",
-     "en": "I'm going to the market.",
-     "answer": "Je vais au marché.",
-     "why": "« Marché » is masculine: à + le becomes au."
-    }
-   ],
-   "mistakes": [
-    "places",
-    "au-du",
-    "chez"
-   ],
-   "teaches": [
-    "au",
-    "aux",
-    "du",
-    "des"
    ]
   },
   {
@@ -7155,7 +7481,17 @@
    "mistakes": [
     "chez",
     "amener-apporter"
-   ]
+   ],
+   "practice": {
+    "expressions": [
+     "ca-te-dit",
+     "bien-sur",
+     "ca-marche",
+     "avoir-hate-de",
+     "la-prochaine-fois",
+     "je-suis-desole"
+    ]
+   }
   },
   {
    "id": "a2-clothes",
@@ -9006,7 +9342,17 @@
     "good-news",
     "thank",
     "welcome"
-   ]
+   ],
+   "practice": {
+    "expressions": [
+     "joyeux-anniversaire",
+     "felicitations",
+     "bonne-chance",
+     "bon-courage",
+     "bon-voyage",
+     "bon-appetit"
+    ]
+   }
   },
   {
    "id": "a2-object-pronouns",
@@ -10083,7 +10429,15 @@
    ],
    "mistakes": [
     "ne-pas-devoir"
-   ]
+   ],
+   "practice": {
+    "constructions": [
+     "avoir-besoin-de",
+     "tu-devrais",
+     "avoir-a-infinitif",
+     "ce-n-est-pas-la-peine"
+    ]
+   }
   },
   {
    "id": "a2-how-long",
@@ -10296,6 +10650,11 @@
     "pendant-pour",
     "dans-en"
    ],
+   "practice": {
+    "topics": [
+     "dates"
+    ]
+   },
    "teaches": [
     "depuis",
     "pendant",
@@ -10729,7 +11088,16 @@
     "sens",
     "penser-a-de",
     "dependre-de"
-   ]
+   ],
+   "practice": {
+    "expressions": [
+     "a-mon-avis",
+     "je-suis-d-accord",
+     "ca-depend",
+     "pas-forcement",
+     "tout-a-fait"
+    ]
+   }
   },
   {
    "id": "b1-agree",
@@ -11554,7 +11922,16 @@
    ],
    "mistakes": [
     "supporter"
-   ]
+   ],
+   "practice": {
+    "expressions": [
+     "ca-me-gonfle",
+     "en-avoir-marre",
+     "c-est-dommage",
+     "c-est-pas-grave",
+     "c-est-n-importe-quoi"
+    ]
+   }
   },
   {
    "id": "b1-interview",
@@ -12865,6 +13242,15 @@
    "after": [
     "a2-phone"
    ],
+   "practice": {
+    "constructions": [
+     "avoir-besoin-de",
+     "avoir-envie-de",
+     "avoir-peur-de",
+     "tenir-a",
+     "s-habituer-a"
+    ]
+   },
    "teaches": [
     "y",
     "en"
@@ -13267,7 +13653,14 @@
    "mistakes": [
     "assister",
     "demander"
-   ]
+   ],
+   "practice": {
+    "expressions": [
+     "merci-infiniment",
+     "je-vous-en-prie",
+     "je-vous-tiendrai-au-courant"
+    ]
+   }
   },
   {
    "id": "b1-coup",
@@ -17154,7 +17547,15 @@
    ],
    "mistakes": [
     "moi-qui-ai"
-   ]
+   ],
+   "practice": {
+    "constructions": [
+     "c-est-qui-c-est-que",
+     "ce-qui-ce-que",
+     "ce-n-est-que",
+     "il-n-y-a-que"
+    ]
+   }
   },
   {
    "id": "b2-casual",
@@ -17547,7 +17948,21 @@
    ],
    "after": [
     "b1-story"
-   ]
+   ],
+   "practice": {
+    "tenses": [
+     "PasseCompose",
+     "Imparfait",
+     "PlusQueParfait"
+    ],
+    "linking": [
+     "d-abord-ensuite",
+     "au-moment-ou",
+     "pendant-ce-temps",
+     "du-coup",
+     "bref"
+    ]
+   }
   },
   {
    "id": "c1-passe-simple",
@@ -18862,7 +19277,16 @@
       "En cas d'incendie, évacuez le bâtiment."
      ]
     }
-   ]
+   ],
+   "practice": {
+    "linking": [
+     "en-cas-de",
+     "en-raison-de",
+     "dans-le-but-de",
+     "en-vue-de",
+     "en-depit-de"
+    ]
+   }
   },
   {
    "id": "b2-formal-letter",
@@ -19491,6 +19915,15 @@
    "after": [
     "a2-relatives"
    ],
+   "practice": {
+    "constructions": [
+     "avoir-besoin-de",
+     "avoir-envie-de",
+     "avoir-peur-de",
+     "tenir-a",
+     "tenir-compte-de"
+    ]
+   },
    "teaches": [
     "dont",
     "lequel"
@@ -19705,6 +20138,9 @@
    "after": [
     "a2-possessives"
    ],
+   "practice": {
+    "gender": true
+   },
    "teaches": [
     "mien",
     "tien",
@@ -20338,7 +20774,14 @@
      "en": "I had my hair cut.",
      "answer": "Je me suis fait couper les cheveux."
     }
-   ]
+   ],
+   "practice": {
+    "constructions": [
+     "faire-infinitif",
+     "laisser-infinitif",
+     "se-faire-infinitif"
+    ]
+   }
   },
   {
    "id": "b2-subjunctive-past",
@@ -20741,7 +21184,13 @@
    "after": [
     "a2-object-pronouns",
     "a2-relatives"
-   ]
+   ],
+   "practice": {
+    "tenses": [
+     "PasseCompose",
+     "PlusQueParfait"
+    ]
+   }
   },
   {
    "id": "b2-purpose",
@@ -21176,7 +21625,12 @@
    ],
    "after": [
     "b2-casual"
-   ]
+   ],
+   "practice": {
+    "topics": [
+     "slang"
+    ]
+   }
   },
   {
    "id": "c1-persuade",
@@ -21378,7 +21832,16 @@
     "opinion",
     "add",
     "consequence"
-   ]
+   ],
+   "practice": {
+    "linking": [
+     "force-est-de-constater",
+     "non-seulement-mais",
+     "d-autant-plus-que",
+     "qui-plus-est",
+     "certes"
+    ]
+   }
   },
   {
    "id": "c1-presentation",
@@ -21770,7 +22233,15 @@
     "reproach",
     "encourage",
     "concede"
-   ]
+   ],
+   "practice": {
+    "constructions": [
+     "tu-aurais-pu",
+     "avoir-interet-a",
+     "il-vaut-mieux",
+     "il-me-semble"
+    ]
+   }
   },
   {
    "id": "c1-irony",
@@ -21968,7 +22439,16 @@
    "situations": [
     "indifference",
     "annoyance"
-   ]
+   ],
+   "practice": {
+    "expressions": [
+     "ca-me-fait-une-belle-jambe",
+     "pas-la-mer-a-boire",
+     "pas-de-la-tarte",
+     "trois-pattes-a-un-canard",
+     "ne-pas-avoir-froid-aux-yeux"
+    ]
+   }
   },
   {
    "id": "c1-connectors",

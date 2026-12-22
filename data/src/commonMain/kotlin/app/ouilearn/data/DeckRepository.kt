@@ -66,6 +66,12 @@ import kotlinx.serialization.json.Json
 /** A word as one region's learners see it where that isn't the headword, with the gender name [EntryRow] keeps. */
 class RegionalWord(val term: String, val gender: String?)
 
+/**
+ * Another card's word, typed for the one asked for: its first [meanings], and what tells the two
+ * apart when learners often mix them up.
+ */
+data class TypedWord(val term: String, val meanings: List<String>, val difference: String?)
+
 /** The row as the learner's region shows it. */
 fun EntryRow.shownAs(word: RegionalWord?): EntryRow = if (word == null) this else copy(term = word.term, gender = word.gender)
 
@@ -96,18 +102,81 @@ class DeckRepository(
             }.also { meanings = it }
         }
         val kind = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
-        // A label with a comma, "(Québec, informal) window", leaves "(Québec", which would match every card with that label.
-        return entry.en.flatMap { it.split(',', ';') }.map(::meaningKey).filter { it.length >= 3 && !it.startsWith("(") }
+        return meaningKeys(entry)
             .flatMap { index[it].orEmpty() }.filter { kind == null || it.kind == null || it.kind == kind }
-            .map { it.term }.distinct().filter { it != entry.term }
+            .map { it.term }.plus(content.wordDifferences().eitherFor(entry.id)).distinct().filter { it != entry.term }
     }
 
+    /** A label with a comma, "(Québec, informal) window", leaves "(Québec", which would match every card with that label. */
+    private fun meaningKeys(entry: Entry): List<String> =
+        entry.en.flatMap { it.split(',', ';') }.map(::meaningKey).filter { it.length >= 3 && !it.startsWith("(") }
+
     private class Meaning(val term: String, val kind: WordKind?)
+
+    /**
+     * The words easily mistaken for [entry]'s that would pass for right: they share its English or are
+     * listed as its synonyms. As their cards write them, feminine too: « étudiante » for « élève ».
+     * The others, « prêter » for « emprunter », are wrong.
+     */
+    suspend fun mixedUp(entry: Entry, region: Region): List<String> {
+        val differences = content.wordDifferences()
+        val others = db.entries().getAll(differences.mixedUpWith(entry.id).toList()).map { decode(it.json) }
+        if (others.isEmpty()) return emptyList()
+        // A comma in a bracket doesn't end a meaning here: "to know (a person, a place)" is "to know".
+        fun meanings(of: Entry) = meaningKeys(of.copy(en = of.en.map { it.replace(BRACKETED, "") })).toSet()
+        val own = meanings(entry)
+        val right = entry.synonyms.map { it.term } + sameMeaning(entry)
+        return others.filter { other -> other.term in right || meanings(other).any { it in own } }
+            .flatMap { listOf(it.termFor(region)) + it.feminine } - differences.eitherFor(entry.id).toSet()
+    }
+
+    /** What tells [entry] apart from the words easily mistaken for it. */
+    suspend fun differences(entry: Entry): List<String> = content.wordDifferences().about(entry.id).map { it.text }
+
+    /**
+     * What a learner typed for [card], when it is another card's word or one of its forms, so the
+     * answer can say what it means. A word easily mixed up with [card] comes first, then a word of
+     * the same kind: « bien » for « bon » is well, not property.
+     */
+    suspend fun typedWord(typed: String, card: Entry, region: Region): TypedWord? {
+        val word = AnswerChecker.bareWord(typed)
+        // forms.json leaves out a spelling that is only its own headword.
+        val spellings = listOf(word, word.replace("oe", "œ"), word.removePrefix("se ").removePrefix("s'")).distinct()
+        val ids = (formsOf()(word) + db.entries().withTerms(spellings).map { it.id }).distinct()
+        if (card.id in ids) return null
+        val differences = content.wordDifferences()
+        val kind = WordKind.of(card)
+        val entry = db.entries().getAll(ids).map { decode(it.json) }.filter { !it.unlisted && it.en.isNotEmpty() }
+            .sortedWith(
+                compareBy(
+                    { differences.between(card.id, it.id) == null },
+                    { AnswerChecker.normalize(it.termFor(region), accents = true) != word },
+                    { WordKind.of(it) != kind },
+                    { ids.indexOf(it.id) },
+                ),
+            ).firstOrNull() ?: return null
+        val term = entry.termFor(region)
+        // « situation » is situation: saying so tells the learner nothing.
+        val meanings = entry.en.take(TYPED_MEANINGS).filter { meaningKey(it) != meaningKey(term) }
+        val difference = differences.between(card.id, entry.id)
+        return TypedWord(term, meanings, difference).takeIf { meanings.isNotEmpty() || difference != null }
+    }
 
     /** The entries a French word can be a form of (forms.json), empty when it isn't in the decks. */
     suspend fun formsOf(): (String) -> List<String> {
         val forms = content.wordForms().forms
         return { word -> forms[word].orEmpty().filter { it != WordForms.GRAMMAR } }
+    }
+
+    /**
+     * [formsOf] for checking the answer [typed], with the cards whose headword it is. forms.json leaves
+     * those out, and without them « poison » for « poisson » would pass for a typo.
+     */
+    suspend fun readingsOf(typed: String): (String) -> List<String> {
+        val answer = AnswerChecker.bareWord(typed)
+        val forms = formsOf()
+        val readings = (forms(answer) + db.entries().withTerms(listOf(answer, answer.replace("oe", "œ")).distinct()).map { it.id }).distinct()
+        return { word -> if (word == answer) readings else forms(word) }
     }
 
     /** Words that sound like other words (homophones.json), for listening cards. */
@@ -601,6 +670,9 @@ class DeckRepository(
         /** A card made from an ending rule, including those made before they had the tag and a fixed id. */
         fun isEndingRule(custom: Boolean, term: String) = custom && term.startsWith("-")
         private const val QUERY_CHUNK = 500
+
+        /** Meanings shown for a word typed by mistake: enough to know it, short enough to read at a glance. */
+        private const val TYPED_MEANINGS = 2
         private val BRACKETED = Regex("\\(.*?\\)")
 
         private fun meaningKey(gloss: String) =

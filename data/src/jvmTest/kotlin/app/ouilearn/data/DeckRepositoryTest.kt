@@ -11,6 +11,8 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.DeckParser
@@ -142,6 +144,71 @@ class DeckRepositoryTest {
             assertEquals(emptySet<String>(), alsoRight("chassis"))
             // The learner's own card doesn't say what kind of word it is, so it takes and gives any.
             assertEquals(setOf("boisson", "breuvage", "boire"), alsoRight("user-1"))
+        } finally {
+            fresh.close()
+        }
+    }
+
+    @Test
+    fun aWordTypedForAnotherSaysWhatItMeans() = runBlocking {
+        fun word(id: String, term: String, vararg en: String, pos: String = "nom", gender: Gender? = null) =
+            Entry(id = id, type = EntryType.Word, level = Level.A1, term = term, en = en.toList(), pos = pos, gender = gender)
+        val fois = word("lx-fois-noun", "fois", "time (occasion)", gender = Gender.Feminine)
+        val bon = word("lx-bon-adj", "bon", "good", pos = "adjectif")
+        val remember = word("lx-souvenir-verb", "se souvenir", "to remember", pos = "verbe")
+        val borrow = word("lx-emprunter-verb", "emprunter", "to borrow", pos = "verbe")
+        val know = word("lx-connaitre-verb", "connaître", "to know (a person, a place)", pos = "verbe")
+        val pupil = word("lx-eleve-noun", "élève", "pupil, student", gender = Gender.Both)
+        val bring = word("lx-apporter-verb", "apporter", "to bring (something)", pos = "verbe")
+        val words = listOf(
+            fois, bon, remember, borrow, pupil, bring,
+            word("lx-etudiant-noun", "étudiant", "student", gender = Gender.Masculine).copy(feminine = listOf("étudiante")),
+            word("lx-emporter-verb", "emporter", "to take", pos = "verbe"),
+            word("lx-preter-verb", "prêter", "to lend", pos = "verbe"),
+            word("lx-savoir-verb", "savoir", "to know (a fact)", pos = "verbe"),
+            know,
+            word("lx-rappeler-verb", "rappeler", "to call back", pos = "verbe"),
+            word("lx-temps-noun", "temps", "time", "weather", "tense", gender = Gender.Masculine),
+            word("lx-bien-noun", "bien", "good", "property", gender = Gender.Masculine),
+            word("lx-bien-adv", "bien", "well", pos = "adverbe"),
+            word("lx-poisson-noun", "poisson", "fish", gender = Gender.Masculine),
+            word("lx-etre-verb", "être", "to be", pos = "verbe"),
+            word("lx-situation-noun", "situation", "situation", gender = Gender.Feminine),
+            word("lx-coeur-noun", "cœur", "heart", gender = Gender.Masculine),
+        )
+        val fresh = memoryDatabase()
+        try {
+            DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            assertEquals(listOf("temps"), repo.mixedUp(fois, Region.France))
+            assertEquals(listOf("savoir"), repo.mixedUp(know, Region.France))
+            // « prêter » is no near miss for "to borrow", though the line that tells them apart shows.
+            assertEquals(emptyList<String>(), repo.mixedUp(borrow, Region.France))
+            assertTrue(repo.typedWord("prêter", borrow, Region.France)!!.difference!!.contains("to lend"))
+            val time = repo.typedWord("le temps", fois, Region.France)!!
+            assertEquals("temps" to listOf("time", "weather"), time.term to time.meanings)
+            assertTrue(time.difference!!.contains("trois fois"))
+            // Both « bien » are good; the one learners mix up with « bon » is the adverb.
+            assertEquals(listOf("well"), repo.typedWord("bien", bon, Region.France)!!.meanings)
+            // « se rappeler » is right for « se souvenir », though « rappeler » is to call back.
+            assertTrue("se rappeler" in repo.sameMeaning(remember) && "rappeler" !in repo.mixedUp(remember, Region.France))
+            assertTrue(repo.typedWord("se rappeler", remember, Region.France)!!.difference!!.contains("call back"))
+            // The feminine of a word in a line counts as the word does.
+            assertEquals(listOf("étudiant", "étudiante"), repo.mixedUp(pupil, Region.France))
+            // Another card's own word is no typo, so « emporter » for « apporter » is wrong.
+            suspend fun check(typed: String, card: Entry) =
+                AnswerChecker(formsOf = repo.readingsOf(typed)).checkFrench(typed, card, Region.France, repo.sameMeaning(card), repo.mixedUp(card, Region.France)).verdict
+            assertEquals(Verdict.Close, check("une étudiante", pupil))
+            assertEquals(Verdict.Wrong, check("emporter", bring))
+            assertEquals(Verdict.Close, check("aporter", bring))
+            assertEquals("cœur", repo.typedWord("le coeur", bon, Region.France)!!.term)
+            val fish = repo.typedWord("les poissons", bon, Region.France)!!
+            assertEquals("poisson", fish.term)
+            assertEquals(null, fish.difference)
+            assertEquals("être", repo.typedWord("étions", bon, Region.France)!!.term)
+            assertEquals(null, repo.typedWord("bonne", bon, Region.France))
+            assertEquals(null, repo.typedWord("la situation", bon, Region.France))
+            assertEquals(null, repo.typedWord("bonx", bon, Region.France))
         } finally {
             fresh.close()
         }

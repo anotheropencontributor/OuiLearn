@@ -23,7 +23,7 @@ class PhraseMixTest {
     fun aPhraseComesAfterEveryFourWords() {
         assertEquals(
             listOf("w1", "w2", "w3", "w4", "p1", "w5", "w6", "w7", "w8", "p2", "w9", "w10", "w11", "w12", "p3"),
-            mixPhrases(words, phrases, 5, { 0 }, none),
+            mixPhrases(words, phrases, 5, { 0 }, started = none),
         )
     }
 
@@ -43,9 +43,23 @@ class PhraseMixTest {
     }
 
     @Test
+    fun aBeginnerOpensWithPhrasesAndMeetsWordsUntilTheMixCatchesUp() {
+        val more = (1..6).map { "p$it" }
+        fun mix(words: List<String>, phrases: List<String>, started: Started) = mixPhrases(words, phrases, 3, { 0 }, opening = { 3 }) { started }
+        assertEquals(
+            listOf("p1", "p2", "p3", "w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "p4", "w9", "w10", "p5"),
+            mix(words, more, Started(0, 0)).take(15),
+        )
+        // The session is built again after two of them.
+        assertEquals(listOf("p3", "w1", "w2"), mix(words, more.drop(2), Started(0, 2)).take(3))
+        // A learner who has words already keeps the usual mix.
+        assertEquals(listOf("w1", "w2", "p1"), mix(words, more, Started(6, 3)).take(3))
+    }
+
+    @Test
     fun levelsStayInOrder() {
         val level = mapOf("a1" to 0, "a2" to 0, "ap" to 0, "b1" to 1, "bp" to 1)
-        assertEquals(listOf("a1", "ap", "a2", "b1", "bp"), mixPhrases(listOf("a1", "a2", "b1"), listOf("ap", "bp"), 2, { level.getValue(it) }, none))
-        assertEquals(listOf("ap", "b1"), mixPhrases(listOf("b1"), listOf("ap"), 5, { level.getValue(it) }, none))
+        assertEquals(listOf("a1", "ap", "a2", "b1", "bp"), mixPhrases(listOf("a1", "a2", "b1"), listOf("ap", "bp"), 2, { level.getValue(it) }, started = none))
+        assertEquals(listOf("ap", "b1"), mixPhrases(listOf("b1"), listOf("ap"), 5, { level.getValue(it) }, started = none))
     }
 }

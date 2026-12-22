@@ -45,6 +45,7 @@ There is no dependency injection framework. `AppData` in `data` builds the repos
 | `grammar.json` | Meanings of the small grammar words, shown when one is tapped | by hand |
 | `forms.json` | Inflected forms of the deck words, so any word in a sentence can be tapped | `tools/build_forms.py` from Lexique |
 | `homophones.json` | Deck words that sound like other words, for listening cards | `tools/build_homophones.py` from Lexique |
+| `differences.json` | One line on what tells words with the same English apart | by hand |
 | `mistakes.json` | Common mistakes, their explanations and drills | by hand |
 | `gender.json` | Endings, exceptions, and words that change meaning, for Le or la | by hand |
 | `vocabulary_check.json` | The words of the vocabulary check in setup | `tools/build_vocabulary_check.py` |
@@ -124,8 +125,9 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 3. New cards, up to what is left of the daily allowance, spread evenly between the reviews.
    - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. With it on, there are no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`). A backlog then shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen still gets its new cards.
    - A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
+   - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. Neither waits behind a long list of the other, in either order of new cards. With one new card a day, each gets a day in turn.
    - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
-   - If **Mix easier words into new cards** is on, up to `easierPerDay` of those slots go to unsorted easier words. These come from the same pool as the sorting screen.
+   - If **Mix easier words into new cards** is on, up to `easierPerDay` of those slots go to unsorted easier words. These come from the same pool as the sorting screen, in the same order. One answered Again gets a priority, so its card in the other direction follows (Undo takes that back too).
 
 The day's counts run from the start of the study day to its end, not to the end of time. They cover cards introduced, reviews against the limit, and reviews towards the goal. A clock that was ahead for a while can leave reviews and cards dated later, and so can a backup from such a device. Those count on the day they are dated. They don't use up today's new cards and reviews, and they don't make today's goal look met.
 
@@ -139,7 +141,7 @@ New cards are sorted in this order:
 
 Within that, **New card order** (`Settings.newCardOrder`) decides.
 
-- **Common words, with expressions mixed in** (`ByLevel`) is the default. It reads the core deck's expressions and idioms apart from the other words (`CardDao.fresh` with `PART_PHRASES` and `PART_WORDS`). Then `mixPhrases` mixes them level by level, so one new card in `phraseEvery` is an expression or idiom. That's one in 5 by default, and the learner can set 2 to 10. Words come by frequency rank. The first phrases and the numbers have a rank of their own, in the order CONTENT.md gives. Entries without a rank come in a fixed shuffled order taken from their row number, not alphabetically. The mix counts the words and expressions the learner has already started at each level (`CardDao.startedByLevel`), so it carries on across sessions. A learner who is behind on expressions gets one at once and then the usual mix.
+- **Common words, with expressions mixed in** (`ByLevel`) is the default. It reads the core deck's expressions and idioms apart from the other words (`CardDao.fresh` with `PART_PHRASES` and `PART_WORDS`). Then `mixPhrases` mixes them level by level, so one new card in `phraseEvery` is an expression or idiom. That's one in 5 by default, and the learner can set 2 to 10. Words come by frequency rank. The first phrases and the numbers have a rank of their own, in the order CONTENT.md gives. Entries without a rank come in a fixed shuffled order taken from their row number, not alphabetically. The mix counts the words and expressions the learner has already started at each level (`CardDao.startedByLevel`), so it carries on across sessions. A learner who is behind on expressions gets one at once and then the usual mix. A learner at A1 who has started no words opens with eight cards of the core deck (`OPENING_PHRASES`), its first phrases and numbers in turn. They are lent from the mix, so the other words then come alone until it has caught up.
 - **Random within each level** (`Random`) shuffles each level's cards together.
 
 Cards from the topics deck only appear if their topic is focused.
@@ -205,7 +207,7 @@ The streak on Today reads only the reviews after the last day the goal was check
 
 The keyboard button in the top bar switches between flipping and typing (`settings.answerMode`), for this session and the next. On a narrow page, it and the report flag are lines of the bar's menu (⋮, or ⋯ on an iPhone), which leaves room for the session's progress.
 
-`StudyRepository.buildSession` returns the queue with the ids of the easier words it mixed in. A new card from that set carries an **Easier word** chip. Tapping the chip explains why the word is there and offers to stop. The same switch is in the menu (`StudyViewModel.setMixEasier`). Turning it off changes the setting, and the easier words still queued in the session leave it.
+`StudyRepository.buildSession` returns the queue with the ids of the easier words it mixed in. A new card from that set carries an **Easier word** chip. Tapping the chip explains why the word is there and offers to stop. **I know it** beside it marks the word as known and moves on. The same switch is in the menu (`StudyViewModel.setMixEasier`). Turning it off changes the setting, and the easier words still queued in the session leave it.
 
 Flags are applied in `StudyRepository.setFlag`:
 
@@ -217,7 +219,7 @@ Both spreads use the card's seed, so a long sorting session doesn't bring every 
 
 ## Sorting easier words
 
-`TriageScreen` pulls entries below the learner's level, 50 at a time. They are words that have never been touched: no reviews, no flag, and no priority. Each answer maps to an existing action:
+`TriageScreen` pulls entries below the learner's level, 50 at a time. They are words that have never been touched: no reviews, no flag, and no priority. The level just below comes first, starting with its rarest words, since those are the likeliest gaps (`CardDao.untriaged`). Each answer maps to an existing action:
 
 - Learn it gives the card priority 1.
 - Not sure marks it shaky.
@@ -231,6 +233,15 @@ Words are read aloud when shown, unless autoplay is off. The last 50 choices are
 The learner ticks words, or uses **Select all** to take every word the search and level chips leave. Then one action applies to all of them: **Learn**, **I know them**, or **Don't show again**. It is saved in one database transaction (`StudyRepository.prioritiseAll` or `setFlagAll`), like the other buttons that add many words at once. These go through the same `TriageHistory`, so the snackbar's Undo and the sorting screen's Undo both work.
 
 Tapping a word outside its box opens its page, as in Browse. The list loads again on return, since the word may have been started or sorted there. Back on the sorting screen, words sorted in the list meanwhile are taken out of its queue (`TriageViewModel.dropSorted`).
+
+## Offers
+
+`StudyRepository.offer` returns the one thing worth suggesting now, or null:
+
+- `Offer.HigherLevel`, once the learner has started 80 % of the words of their level (`MOST_OF_A_LEVEL`). It names the first level above with fewer started than that.
+- `Offer.KnownWords`, when they knew each of the last ten words of an easier level at once (`KNOWN_RUN`), by an Easy rating or by marking it as known, and at least 20 are left to check (`WORTH_MARKING`). It opens `PickWordsScreen` on that level with every word ticked.
+
+`Offers` (`ui/components/Offer.kt`) keeps it for a screen, and `OfferRow` shows it on Today. The Lessons tab shows only the level. An offer turned down is kept in `Settings.declinedOffers` (key `declined_offers`, in backups) and isn't made again. The list of known words adds its own once words of that level are marked there, since those left unticked are the ones to learn. Undo takes it out, unless an earlier batch had added it. Moving up changes `startLevel`, as Settings does. Either way `levelChanged` gives a priority to the other direction of the words already started, since cards below the learner's level otherwise wait for last.
 
 ## Other pieces
 
@@ -311,7 +322,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - `AppLink` and `RelatedLinks` are the chips that join lessons, situations, mistakes, reading, and topics. The nav host turns a link into a route in one place (`openLink`).
   - Lessons list their situations and mistakes (`tools/lessons/related.py`), and reading texts list their lessons and topics. The reverse links are worked out when a screen opens.
   - A word's page lists the texts that use the word, from `DeckRepository.textUses()`. A grammar word's page also lists the lessons, from `lessonUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
-  - A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`).
+  - A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). When a lesson is passed, its first trainer is the page's main button instead (`practiceStep`), and `Lessons.follow` gives the lesson after it.
   - A Conjugation link carries its tenses in `ConjugationRoute(tenses)`. It starts one session with them through `ConjugationViewModel.start(tenses)`, without saving them as the learner's choice.
   - A phrase trainer link carries its cards in `PhraseRoute(kind, focus)`. It starts one round with them asked first (`PhraseViewModel.startFocused`, `PhraseDrill.round(first = …)`), and adds them to the selection for that round, even at a level it leaves out.
   - Each screen does this once per visit (`rememberSaveable`), so going back to the setup shows the learner's own choices.

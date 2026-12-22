@@ -12,6 +12,7 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.WordDifferences
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.AlsoListedAs
@@ -461,6 +462,29 @@ class BundledDeckTest {
         // "The only person" is one person.
         val only = all.first { it.id == "ls-c1-subjunctive-tu-es-la-seule-personne-qui" }
         assertNotEquals(Verdict.Correct, checker.checkFrench("Vous êtes les seules personnes qui puissent m'aider.", only, Region.France).verdict)
+    }
+
+    @Test
+    fun wordDifferencesNameTheirWords() {
+        val differences = WordDifferences.parse(File(dir, "differences.json").readText()).differences
+        assertTrue(differences.size > 80)
+        val cards = all.associateBy { it.id }
+        differences.forEach { d ->
+            assertTrue(d.words.size > 1 && d.words.all { it in cards }, "$d")
+            assertEquals(d.text.count { it == '«' }, d.text.count { it == '»' }, d.text)
+            val quoted = AnswerChecker.normalize(d.text, accents = true).split(Regex("[^\\p{L}'-]+")).flatMap { listOf(it, it.substringAfter('\'')) }.toSet()
+            d.words.map { cards.getValue(it).term }.forEach { term ->
+                assertTrue(term.split(' ').all { it in quoted || it.substringAfter('\'') in quoted }, "« $term » isn't named in: ${d.text}")
+            }
+        }
+        differences.forEach { d ->
+            d.either.forEach { (id, others) ->
+                val terms = (d.words - id).map { cards.getValue(it).term }
+                assertTrue(id in d.words && others.all { it in terms || it.removePrefix("se ") in terms }, "$id: $others")
+            }
+        }
+        val pairs = differences.flatMap { d -> d.words.flatMapIndexed { i, a -> d.words.drop(i + 1).map { b -> setOf(a, b) } } }
+        assertEquals(emptyList(), pairs.groupingBy { it }.eachCount().filter { it.value > 1 }.keys.toList(), "told apart twice")
     }
 
     @Test

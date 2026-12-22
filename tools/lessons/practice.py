@@ -14,7 +14,7 @@ second queue or score, and nothing here changes what the learner picked in a tra
 
 TENSES: Conjugation opens one round with these tenses (names from VerbTense). The learner's own
     choice of tenses is left as it was for their next round.
-GENDER: Le or la opens a round of noun genders.
+GENDER: Le or la opens a round of noun genders. It fits any lesson whose words follow the noun's gender.
 PHRASES: cards of the Expressions, Constructions and Linking words trainers, by their exact term
     in core.json. The trainer asks them first. build_lessons.py sorts them by trainer and needs at
     least MIN_PHRASES for a trainer, so a link never opens a round about one card.
@@ -42,6 +42,8 @@ TENSES = {
     "b1-if": ["Imparfait", "Conditionnel"],
     "b1-subjunctive": ["Subjonctif"],
     "b1-plus-que-parfait": ["PlusQueParfait"],
+    "b2-anecdote": ["PasseCompose", "Imparfait", "PlusQueParfait"],
+    "b2-agreement": ["PasseCompose", "PlusQueParfait"],
     "b2-doubt": ["Subjonctif"],
     "b2-concession": ["Subjonctif"],
     "b2-regrets": ["ConditionnelPasse", "PlusQueParfait"],
@@ -54,15 +56,24 @@ TENSES = {
     "c1-subjunctive": ["Subjonctif"],
 }
 
-GENDER = ["a1-articles", "a1-adjectives"]
+GENDER = ["a1-articles", "a1-adjectives", "a1-au-du", "a2-possessives", "c1-possessive-pronouns"]
 
 PHRASES = {
     "a1-time": ["et quart", "et demie", "moins le quart", "à quelle heure ?", "être à l'heure"],
     "a1-greetings": ["bonjour", "salut", "bonsoir", "au revoir", "à bientôt", "bonne journée", "à demain"],
     "a1-understand": ["je ne comprends pas", "pouvez-vous répéter, s'il vous plaît ?", "d'accord"],
+    "a1-questions": ["comment ça va ?", "où est… ? / où sont… ?", "combien ça coûte ?", "à quelle heure ?", "comment dit-on… en français ?",
+                     "vous parlez anglais ?", "quoi de neuf ?"],
+    "a2-invite": ["ça te dit ?", "bien sûr", "ça marche", "avoir hâte (de)", "la prochaine fois", "je suis désolé(e)"],
+    "a2-celebrations": ["joyeux anniversaire !", "félicitations !", "bonne chance !", "bon courage !", "bon voyage !", "bon appétit !"],
+    "a2-obligation": ["avoir besoin de", "tu devrais + infinitif", "avoir à + infinitif", "ce n'est pas la peine de + infinitif"],
     "a2-negation": ["ne… jamais", "ne… rien", "ne… personne", "ne… pas encore"],
     "a2-compare": ["aussi… que", "autant de… que", "le plus / le moins + adjectif", "le même… que"],
     "b1-agree": ["je suis d'accord (avec toi)", "tout à fait", "ça dépend", "vous n'avez pas tort, mais…"],
+    "b1-opinion": ["à mon avis", "je suis d'accord (avec toi)", "ça dépend", "pas forcément", "tout à fait"],
+    "b1-complain": ["ça m'énerve", "en avoir marre (de)", "c'est dommage", "ce n'est pas grave", "c'est n'importe quoi"],
+    "b1-y-en": ["avoir besoin de", "avoir envie de", "avoir peur (de)", "tenir à + infinitif / nom", "s'habituer à"],
+    "b1-email": ["merci infiniment", "je vous en prie / je t'en prie", "je vous tiendrai au courant"],
     "b1-advice": ["tu devrais + infinitif", "à ta place, je + conditionnel", "il vaut mieux + infinitif / que + subjonctif"],
     "b1-if": ["si jamais", "au cas où + conditionnel", "à condition que + subjonctif"],
     "b1-subjunctive": ["il faut que + subjonctif", "il vaut mieux + infinitif / que + subjonctif", "il est temps de + infinitif / que + subjonctif",
@@ -70,6 +81,9 @@ PHRASES = {
     "b1-story": ["d'abord… ensuite… enfin", "pendant ce temps", "au moment où + indicatif", "du coup"],
     "b1-coup": ["donner un coup de main (à qqn)", "jeter un coup d'œil (à qqch)", "un coup de soleil", "sur un coup de tête",
                 "tout d'un coup", "boire un coup"],
+    "b2-anecdote": ["d'abord… ensuite… enfin", "au moment où + indicatif", "pendant ce temps", "du coup", "bref"],
+    "b2-faire-faire": ["faire + infinitif", "laisser + infinitif", "se faire + infinitif"],
+    "b2-dont-lequel": ["avoir besoin de", "avoir envie de", "avoir peur (de)", "tenir à + infinitif / nom", "tenir compte de"],
     "b2-debate": ["en revanche", "certes", "par conséquent", "de plus", "d'une part… d'autre part", "en somme", "en conclusion"],
     "b2-concession": ["bien que + subjonctif", "néanmoins", "pourtant", "malgré tout", "cela dit / ceci dit", "il n'empêche que / n'empêche que",
                       "avoir beau + infinitif", "quoi que + subjonctif", "(ne…) pas pour autant"],
@@ -85,6 +99,12 @@ PHRASES = {
                          "muet comme une carpe", "myope comme une taupe", "têtu comme une mule", "vendre la peau de l'ours (avant de l'avoir tué)"],
     "b2-sound-native": ["ce n'est pas ma tasse de thé", "broyer du noir", "ça me dit quelque chose", "ça te dit ?", "tomber à pic", "avoir la pêche",
                         "se creuser la tête"],
+    "c1-emphasis": ["c'est moi qui… / c'est ici que…", "ce qui / ce que", "ce n'est que", "il n'y a que"],
+    "c1-nominal": ["en cas de + nom", "en raison de", "dans le but de + infinitif", "en vue de", "en dépit de"],
+    "c1-persuade": ["force est de constater que", "non seulement… mais (aussi / encore)…", "d'autant plus que", "qui plus est", "certes"],
+    "c1-feedback": ["tu aurais pu + infinitif", "avoir intérêt à + infinitif", "il vaut mieux + infinitif / que + subjonctif", "il me semble que"],
+    "c1-irony": ["ça me fait une belle jambe", "ce n'est pas la mer à boire", "ce n'est pas de la tarte", "ça ne casse pas trois pattes à un canard",
+                 "ne pas avoir froid aux yeux"],
     "c1-idioms": ["coûter les yeux de la tête", "poser un lapin à qqn", "se lever du pied gauche", "avoir le cafard", "ne pas être sorti de l'auberge",
                   "tourner autour du pot", "raconter des salades"],
     "c1-connectors": ["or", "dès lors", "en effet", "d'ailleurs", "en raison de", "faute de + nom / infinitif", "au cas où + conditionnel"],
@@ -100,7 +120,11 @@ PHRASES = {
 
 TOPICS = {
     "a1-introduce": ["people"],
+    "a1-counting": ["dates"],
     "a1-family": ["people"],
+    "a1-numbers": ["dates", "money"],
+    "a1-likes": ["leisure", "food"],
+    "a1-au-du": ["town"],
     "a1-cafe": ["food"],
     "a1-time": ["daily"],
     "a1-days": ["daily", "dates"],
@@ -114,6 +138,7 @@ TOPICS = {
     "a2-restaurant": ["food"],
     "a2-doctor": ["health"],
     "a2-train": ["travel"],
+    "a2-how-long": ["dates"],
     "a2-times-dates": ["daily", "dates"],
     "a2-hotel": ["travel"],
     "a2-clothes": ["shopping"],
@@ -135,6 +160,7 @@ TOPICS = {
     "c1-reporting-verbs": ["news"],
     "c1-official-language": ["law", "politics"],
     "c1-slang": ["slang"],
+    "c1-register": ["slang"],
     "b2-casual": ["slang"],
     "c2-press": ["news", "politics"],
     "c2-legal": ["law"],

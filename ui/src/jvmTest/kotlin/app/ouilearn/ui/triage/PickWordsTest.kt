@@ -34,15 +34,17 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
 import java.nio.file.Files
+import java.util.concurrent.Executors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -58,11 +60,17 @@ class PickWordsTest {
         override fun read(path: String): String = File(root, path).readText()
     }
 
+    // One thread, as in the app. Otherwise the test sees a new list before the undo that made it has ended.
+    private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+
     @Before
-    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
+    fun setUp() = Dispatchers.setMain(main)
 
     @After
-    fun tearDown() = Dispatchers.resetMain()
+    fun tearDown() {
+        Dispatchers.resetMain()
+        main.close()
+    }
 
     @Test
     fun theWordsLeftUntickedDontBringTheOfferBack() = runBlocking {
@@ -84,18 +92,20 @@ class PickWordsTest {
         try {
             withTimeout(20_000) { vm.state.first { it.selected.size == 40 } }
             (11..40).forEach { vm.toggle("w$it") }
-            val batch = vm.apply(Sort.Familiar)!!
+            val batch = withContext(Dispatchers.Main) { vm.apply(Sort.Familiar)!! }
             assertEquals(10, batch.ids.size)
             assertEquals("still many to check", KnownLevel(Level.A2, 30), study.knownLevel(settings.current()))
             assertNull(study.offer(settings.current()))
 
             // Taking back a second batch leaves the first one's answer.
-            vm.select(listOf("w11", "w12"))
-            vm.undo(vm.apply(Sort.Familiar)!!)
+            withContext(Dispatchers.Main) {
+                vm.select(listOf("w11", "w12"))
+                vm.undo(vm.apply(Sort.Familiar)!!)
+            }
             withTimeout(20_000) { vm.state.first { it.words.size == 30 } }
             assertNull(study.offer(settings.current()))
 
-            vm.undo(batch)
+            withContext(Dispatchers.Main) { vm.undo(batch) }
             withTimeout(20_000) { vm.state.first { it.words.size == 40 } }
             assertEquals(Offer.KnownWords(KnownLevel(Level.A2, 40)), study.offer(settings.current()))
         } finally {

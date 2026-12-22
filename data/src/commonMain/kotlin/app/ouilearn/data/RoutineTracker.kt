@@ -59,9 +59,13 @@ data class RoutineToday(
     val goal: Int = 1,
     /** The lessons and texts the routine names that are done, today or before. */
     val done: Set<RoutineStep> = emptySet(),
+    val restDays: RestDays = RestDays(),
 ) {
     /** Today's reviews have reached the daily goal. */
     val goalMet: Boolean get() = reviewed >= goal
+
+    /** Whether the routine asks for something on [day], or did when it was that day. */
+    fun isRoutineDay(day: Long): Boolean = if (day < today) !restDays.isRest(day, routine) else routine.isRoutineDay(Routine.isoDayOf(day))
 }
 
 /**
@@ -113,10 +117,10 @@ class RoutineTracker(
         return combine(
             combine(db.reviews().observeCountSince(start, end), db.cards().observeIntroducedSince(start, end), fresh, ::Cards),
             activity.daily,
-            activity.routineDays,
+            combine(activity.routineDays, activity.restDays, ::Pair),
             namedDone(s.routine),
             topicWords(s.routine, start, end),
-        ) { cards, daily, doneDays, done, topics ->
+        ) { cards, daily, (doneDays, rest), done, topics ->
             val newLeft = (cards.introduced.toLong() + cards.fresh).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
             val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay, newLeft)
             val iso = Routine.isoDayOf(day)
@@ -125,10 +129,11 @@ class RoutineTracker(
             counts[RoutineStep(RoutineKind.NewWords)] = cards.introduced
             for ((step, words) in topics) counts[step] = (counts[step] ?: 0) + words
             RoutineToday(
-                routine, routine.status(counts, iso, done), day, iso, doneDays, routineStreak(doneDays, day, routine.days),
+                routine, routine.status(counts, iso, done), day, iso, doneDays, routineStreak(doneDays, day) { rest.isRest(it, routine) },
                 reviewed = cards.reviewed,
                 goal = s.dailyGoal.coerceAtLeast(1),
                 done = done,
+                restDays = rest,
             )
         }
     }
@@ -187,27 +192,28 @@ class RoutineTracker(
     }
 
     /**
-     * Records the days before today on which the daily goal was met and that the app hasn't
-     * recorded yet: the whole history the first time, then the days it wasn't running at their
-     * end. A restore calls it too, for a backup whose days have to be worked out from its reviews.
+     * Records the days before today on which the daily goal was met, and the routine's rest days,
+     * that the app hasn't recorded yet: the whole history the first time, then the days it wasn't
+     * running at their end. A restore calls it too, for a backup whose days have to be worked out.
      */
-    suspend fun catchUpGoalDays() {
+    suspend fun catchUpDays() {
         metAt = null
         val s = settings.current()
-        if (s.onboarded) catchUpGoalDays(StudyDay(s.dayStartHour).dayNumber(clock()), s)
+        if (s.onboarded) catchUpDays(StudyDay(s.dayStartHour).dayNumber(clock()), s)
     }
 
-    /** [catchUpGoalDays] for the routine's own flow, which a failure mustn't stop: it is tried again the next study day. */
+    /** [catchUpDays] for the routine's own flow, which a failure mustn't stop: it is tried again the next study day. */
     private suspend fun tryCatchUp(today: Long, s: Settings) {
         try {
-            catchUpGoalDays(today, s)
+            catchUpDays(today, s)
         } catch (e: Exception) {
             if (e is CancellationException) throw e
-            log("Could not work out the days the daily goal was met", e)
+            log("Could not work out the days the daily goal was met and the rest days", e)
         }
     }
 
-    private suspend fun catchUpGoalDays(today: Long, s: Settings) {
+    private suspend fun catchUpDays(today: Long, s: Settings) {
+        activity.catchUpRestDays(today, s.routine)
         val day = StudyDay(s.dayStartHour)
         val goal = s.dailyGoal.coerceAtLeast(1)
         activity.catchUpGoalDays(today) { after ->

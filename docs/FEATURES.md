@@ -187,7 +187,7 @@ The card at the top of Progress.
 - `ActivityProgress` counts each activity per study day (in `activity_counts`), and each tense on its own as well. Reviews and new words come from the database, and so do the words of a topic answered today. Free practice of a topic saves no review, so it adds its words to a count of their own.
 - `RoutineTracker` combines them in the app's scope. It records each study day on which the whole routine was done (kept in backups) and announces it once, so `RoutineCelebration` shows confetti over whatever screen is open. Changing the routine to one whose steps are done already records the day without the confetti.
 - Reminders list what is left of the day's steps. If the learner asks, they stay quiet on rest days. A routine of only named steps reminds on the routine's days until they are done, and then the reminders go by the cards.
-- The routine streak counts routine days in a row. Rest days don't break it.
+- The routine streak counts routine days in a row (`routineStreak`). Rest days don't break it. Each rest day is recorded in `rest_days` as it passes, so a routine changed later leaves the streak alone. `RoutineTracker.catchUpDays` does so at the first look at a study day: today, if the routine asks for nothing then, and the days since the last look, by the routine in use now. A day is a rest day if it began or ended as one, so trying another routine for a moment changes nothing. The first time, it goes back to the first day done and uses the current routine for all of it, as the streak did up to 1.2.0. A rest day on which the routine was done after all counts.
 
 ### Streak
 
@@ -196,7 +196,7 @@ Code: `StatsRepository`, `RoutineTracker`, `ActivityProgress`.
 A day counts for the streak when the reviews of that study day reached the daily goal as it was that day.
 
 - `RoutineTracker` records today in `goal_days` as soon as the reviews reach the goal. It takes the day off again if an undone review takes today back below the goal it was met at. A goal raised afterwards leaves it met.
-- At the start of each study day, and after a restore, `RoutineTracker.catchUpGoalDays` goes through the days since the last check (`goal_checked` in `activity_counts`), with the goal as it is then. The first time, that is the whole review history. Afterwards it is only the days the app was not running at their end.
+- At the start of each study day, and after a restore, `RoutineTracker.catchUpDays` goes through the days since the last check (`goal_checked` in `activity_counts`), with the goal as it is then. The first time, that is the whole review history. Afterwards it is only the days the app was not running at their end.
 - Checked days are never worked out again, so raising or lowering the goal leaves the past alone.
 - A last check later than yesterday goes back to yesterday, so today's reviews count. That happens with a clock that was ahead, or a backup from such a device. Recorded days stay, those after today included, since a clock that is behind now looks the same as one that was ahead.
 - `StatsRepository` takes the recorded days, and counts the days after the last check, today included, from the reviews. The best streak leaves out days after today.

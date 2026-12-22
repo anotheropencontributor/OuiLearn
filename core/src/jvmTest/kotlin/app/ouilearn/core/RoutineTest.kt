@@ -254,15 +254,18 @@ class RoutineTest {
 
     @Test
     fun restDaysNeitherCountNorBreakTheRun() {
-        val weekdays = setOf(1, 2, 3, 4, 5)
+        val weekend = { day: Long -> Routine.isoDayOf(day) > 5 }
         val mon = LocalDate.of(2026, 12, 7).toEpochDay()
         val done = setOf(mon - 3, mon) // the Friday before and Monday
-        assertEquals(2, routineStreak(done, today = mon, days = weekdays))
+        assertEquals(2, routineStreak(done, today = mon, isRest = weekend))
         // Tuesday, not done yet: the run up to Monday still counts.
-        assertEquals(2, routineStreak(done, today = mon + 1, days = weekdays))
+        assertEquals(2, routineStreak(done, today = mon + 1, isRest = weekend))
         // Wednesday: Tuesday was missed.
-        assertEquals(0, routineStreak(done, today = mon + 2, days = weekdays))
-        assertEquals(0, routineStreak(done, today = mon, days = emptySet()))
+        assertEquals(0, routineStreak(done, today = mon + 2, isRest = weekend))
+        assertEquals(0, routineStreak(done - mon, today = mon, isRest = { true }))
+        // Done today, and then the routine changed to one that rests today: the day still counts.
+        assertEquals(1, routineStreak(done, today = mon, isRest = { true }))
+        assertEquals(0, routineStreak(emptySet(), today = mon, isRest = weekend))
     }
 
     @Test

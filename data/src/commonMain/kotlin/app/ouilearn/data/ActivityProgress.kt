@@ -15,6 +15,7 @@ import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.ProgressMerge
+import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.VerbTense
@@ -78,6 +79,12 @@ data class DailyActivity(val day: Long = Long.MIN_VALUE, val counts: Map<Routine
     fun on(today: Long): Map<RoutineStep, Int> = if (day == today) counts else emptyMap()
 }
 
+/** The study days that asked for nothing of the routine, as they were at the time. [checked] is the last one looked at. */
+data class RestDays(val days: Set<Long> = emptySet(), val checked: Long = Long.MIN_VALUE) {
+    /** Whether [day] was a rest day. One not looked at yet goes by [routine], the one in use now. */
+    fun isRest(day: Long, routine: Routine): Boolean = day in days || (day > checked && !routine.isRoutineDay(Routine.isoDayOf(day)))
+}
+
 /**
  * Lightweight optional gamification counter across Reading, Le or la, Conjugation, the phrase
  * trainers, Common mistakes and Situations so every activity counts alongside FSRS reviews and lessons without touching FSRS
@@ -135,7 +142,8 @@ class ActivityProgress(
                 readToday = if (later.readTodayDay >= readTodayDay) later.readToday else readToday,
                 readTodayDay = maxOf(readTodayDay, later.readTodayDay),
                 goalDays = goalDays + later.goalDays,
-                restDays = restDays + later.restDays,
+                // A day done in one is done, whatever the routine of the other asked for.
+                restDays = (restDays - later.routineDays) + (later.restDays - routineDays),
             )
         }
     }
@@ -153,6 +161,10 @@ class ActivityProgress(
     /** Study days on which the whole routine was done. */
     val routineDays: StateFlow<Set<Long>> = _routineDays.asStateFlow()
 
+    private val _restDays = MutableStateFlow(RestDays())
+    /** Study days on which the routine asked for nothing, so changing the routine leaves its streak alone. */
+    val restDays: StateFlow<RestDays> = _restDays.asStateFlow()
+
     /** The last study day the routine's confetti was shown, so it shows once a day. */
     val celebratedDay: Long get() = locked(this) { state.celebratedDay }
 
@@ -166,7 +178,7 @@ class ActivityProgress(
 
     fun recordRoutineDone(day: Long): Unit = locked(this) {
         if (day in state.routineDays) return@locked
-        change { it.copy(routineDays = it.routineDays + day) }
+        change { it.copy(routineDays = it.routineDays + day, restDays = it.restDays - day) }
     }
 
     /** Today's daily goal is met: the day counts for the streak whatever the goal is changed to later. */
@@ -204,6 +216,44 @@ class ActivityProgress(
         val met = metSince(after).filterTo(HashSet()) { it < today && (after == null || it > after) }
         save(saved.copy(goalDays = saved.goalDays + met, goalChecked = today - 1))
         locked(this) { show(state.copy(goalDays = state.goalDays + met, goalChecked = maxOf(state.goalChecked, today - 1))) }
+    }
+
+    /**
+     * Records which days before [today] were rest days, for those not looked at yet, by the [routine]
+     * in use. The first time that is every day since the first one done, by the rule the streak had
+     * before these days were kept, so the update doesn't move it, and the last week, which the routine's
+     * card shows. See [catchUpGoalDays], which also says why a check past yesterday goes back to it.
+     *
+     * Today is a rest day if it begins as one, so a routine changed in the evening doesn't make a missed
+     * day of it. Changing the routine to one that rests today makes no rest day at once, or trying it
+     * and changing back would save a missed day. The next check sees which routine the day ended with.
+     */
+    suspend fun catchUpRestDays(today: Long, routine: Routine) = writer.exclusive {
+        val saved = read()
+        val after = saved.restChecked.takeIf { it != Long.MIN_VALUE }
+        if (after == today - 1) return@exclusive
+        // Before the first day done, the clock is wrong. Going by it would look at the whole history again.
+        if ((saved.routineDays.minOrNull() ?: today) > today) return@exclusive
+        fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day))
+        fun next(s: State): State {
+            var rest = s.restDays + when {
+                // The card shows up to six days before today.
+                after == null -> (minOf(s.routineDays.minOrNull() ?: today, today - 6).coerceAtLeast(today - MOST_REST_DAYS) until today).filter(::rests)
+                after < today - 1 -> (maxOf(after + 1, today - MOST_REST_DAYS) until today).filter { it !in s.routineDays && rests(it) }
+                else -> emptyList()
+            }
+            if (after == null || after < today - 1) {
+                // A clock that was ahead can have left a rest day here that isn't one any more.
+                if (today !in s.routineDays) rest = if (rests(today)) rest + today else rest - today
+            } else if (s.routineDays.none { it > today }) {
+                // The clock was ahead: the routine can change before those days come. With a day done
+                // after today, it is more likely behind now, and the days are real.
+                rest = rest.filterTo(HashSet()) { it <= today }
+            }
+            return s.copy(restDays = rest, restChecked = today - 1)
+        }
+        save(next(saved))
+        locked(this) { show(next(state)) }
     }
 
     /** A lesson was finished, however it went. Whether it is passed is [recordPassed]. */
@@ -394,6 +444,7 @@ class ActivityProgress(
         _totals.value = s.totals
         _daily.value = s.daily
         _routineDays.value = s.routineDays
+        _restDays.value = RestDays(s.restDays, s.restChecked)
     }
 
     private suspend fun save(s: State) = save(db, s)
@@ -415,6 +466,9 @@ class ActivityProgress(
         const val READ_TODAY_DAY = "read_today_day"
         const val CELEBRATED = "routine_celebrated"
         const val GOAL_CHECKED = "goal_checked"
+
+        /** The streak looks no further back. */
+        private const val MOST_REST_DAYS = 3_660L
         const val REST_CHECKED = "rest_checked"
 
         internal suspend fun save(db: OuiDatabase, s: State) {

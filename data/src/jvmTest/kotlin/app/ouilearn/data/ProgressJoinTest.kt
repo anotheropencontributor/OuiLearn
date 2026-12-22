@@ -110,12 +110,12 @@ class ProgressJoinTest {
         val before = ActivityProgress.State(
             totals = ActivityTotals(readingsDone = setOf("r1", "both", "undated"), readingDates = mapOf("r1" to 1, "both" to 2), genderRight = 40, linkingRight = 2),
             daily = DailyActivity(10, mapOf(RoutineStep(RoutineKind.LeOuLa) to 3)),
-            routineDays = setOf(9), goalDays = setOf(8, 9), goalChecked = 9, restDays = setOf(7, 10), restChecked = 9,
+            routineDays = setOf(9), goalDays = setOf(8, 9), goalChecked = 9, restDays = setOf(7, 10, 20), restChecked = 9,
         )
         val since = ActivityProgress.State(
             totals = ActivityTotals(readingsDone = setOf("r2", "both", "undated"), readingDates = mapOf("r2" to 7, "both" to 8, "undated" to 9), genderRight = 5, conjugationRight = 7),
             daily = DailyActivity(20, mapOf(RoutineStep(RoutineKind.Readings) to 1)),
-            routineDays = setOf(20), goalDays = setOf(20), goalChecked = 19, restDays = setOf(18), restChecked = 19, readToday = setOf("r2"), readTodayDay = 20,
+            routineDays = setOf(20), goalDays = setOf(20), goalChecked = 19, restDays = setOf(9, 18), restChecked = 19, readToday = setOf("r2"), readTodayDay = 20,
         )
         ActivityProgress.save(restored, before)
         ActivityProgress.save(later, since)

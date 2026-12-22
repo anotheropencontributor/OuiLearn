@@ -263,7 +263,7 @@ private fun WeekStrip(t: RoutineToday) {
             val iso = Routine.isoDayOf(day)
             val name = DayOfWeek(iso)
             val done = day in t.doneDays
-            val planned = t.routine.isRoutineDay(iso)
+            val planned = t.isRoutineDay(day)
             val isToday = day == t.today
             val description = stringResource(
                 when {

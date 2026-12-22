@@ -369,22 +369,16 @@ data class RoutineStatus(
 
 /**
  * Routine days done in a row, ending today or, while today's routine isn't done yet, yesterday.
- * Rest days (days not in the routine) neither count nor break the run.
+ * Rest days, which [isRest] tells, neither count nor break the run. Today counts once it is done, whatever the
+ * routine has been changed to since.
  */
-fun routineStreak(doneDays: Set<Long>, today: Long, days: Set<Int>): Int {
-    if (days.isEmpty()) return 0
-    var cursor = if (today in doneDays) today else today - 1
+fun routineStreak(doneDays: Set<Long>, today: Long, isRest: (Long) -> Boolean): Int {
+    val first = doneDays.minOrNull() ?: return 0
     var run = 0
-    var looked = 0
-    while (looked < 3_660) {
-        looked++
-        if (Routine.isoDayOf(cursor) !in days) {
-            cursor--
-            continue
-        }
-        if (cursor !in doneDays) break
+    for (day in (if (today in doneDays) today else today - 1) downTo maxOf(first, today - 3_660)) {
+        if (day != today && isRest(day)) continue
+        if (day !in doneDays) break
         run++
-        cursor--
     }
     return run
 }

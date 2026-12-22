@@ -151,7 +151,7 @@ class AppData(
         // A backup made before the days the goal was met were kept has them worked out from its reviews.
         // The backup is in by now, so a failure here only leaves that to the next start.
         try {
-            routine.catchUpGoalDays()
+            routine.catchUpDays()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not work out the days the daily goal was met", e)

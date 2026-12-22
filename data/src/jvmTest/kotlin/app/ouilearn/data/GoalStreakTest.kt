@@ -86,7 +86,7 @@ class GoalStreakTest {
     private suspend fun catchUp() {
         val once = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
-            RoutineTracker(db, settings, progress.activity, progress.lessons, once).catchUpGoalDays()
+            RoutineTracker(db, settings, progress.activity, progress.lessons, once).catchUpDays()
         } finally {
             once.coroutineContext.job.cancelAndJoin()
         }
@@ -154,7 +154,7 @@ class GoalStreakTest {
         // Caught up by a tracker that then stops: one left running could still see the goal of 2
         // when today's two reviews come in, and record today before the goal of 3 reaches it.
         val once = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-        RoutineTracker(db, settings, progress.activity, progress.lessons, once).catchUpGoalDays()
+        RoutineTracker(db, settings, progress.activity, progress.lessons, once).catchUpDays()
         progress.flush()
         once.cancel()
         settings.update { it.copy(dailyGoal = 3) }

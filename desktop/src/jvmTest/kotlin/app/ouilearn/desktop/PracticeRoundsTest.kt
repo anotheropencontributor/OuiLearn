@@ -337,4 +337,10 @@ class PracticeRoundsTest : RoundTests() {
         waitForIdle()
         assertTrue(shows("finir"), "${texts()}")
     }
+
+    /** « falloir » has one form in each of an A1 learner's three tenses, so the round has three questions, and not the same ones over again. */
+    @Test
+    fun aRoundWithOneVerbIsNoLongerThanTheVerbHasForms() = play({ ConjugationScreen(onBack = {}, verb = "falloir") }) {
+        waitUntil(timeoutMillis = 60_000) { shows("1 of 3") }
+    }
 }

@@ -729,4 +729,25 @@ class ConjugationDrillTest {
         assertEquals(4, session.asked)
         assertEquals(3, session.right)
     }
+
+    /** A round of as many questions as a verb has forms asks each of them once. */
+    @Test
+    fun aVerbsFormsAreCountedAsTheyAreAsked() {
+        val counts = mapOf(
+            "finir" to setOf(VerbTense.Present, VerbTense.Imperatif) to 9,
+            "falloir" to setOf(VerbTense.Present, VerbTense.Imparfait) to 2,
+            "falloir" to setOf(VerbTense.Imperatif) to 0,
+            "advenir" to setOf(VerbTense.Present, VerbTense.Imperatif) to 2,
+            "renaître" to setOf(VerbTense.Present, VerbTense.PasseCompose) to 6,
+            "frire" to setOf(VerbTense.Present) to 3,
+        )
+        for ((asked, forms) in counts) {
+            val (verb, tenses) = asked
+            val drill = ConjugationDrill(listOf(ConjugationVerb(verb, verb, "to do")), tenses, ConjugationMode.Conjugate)
+            assertEquals(forms, drill.forms(), verb)
+            val session = ConjugationSession(drill, Random(3), length = forms.coerceAtLeast(1))
+            val keys = generateSequence { session.next()?.also { session.record(it, correct = true) } }.map { it.question.key }.toList()
+            assertEquals(forms, keys.toSet().size, "$verb: $keys")
+        }
+    }
 }

@@ -188,8 +188,10 @@ class ConjugationViewModel(
         asks?.let(::begin)
     }
 
-    private fun begin(asks: Asks) {
-        val drill = drill(asks) ?: return
+    private fun begin(of: Asks) {
+        val drill = drill(of) ?: return
+        // One verb can have fewer forms than a round has questions: « il faut » is all of its present.
+        val asks = if (of.verb == null || of.length == ConjugationChoices.KEEP_GOING) of else of.copy(length = drill.forms().coerceIn(1, of.length))
         this.asks = asks
         session = ConjugationSession(drill, length = asks.length.takeIf { it != ConjugationChoices.KEEP_GOING })
         _end.value = null

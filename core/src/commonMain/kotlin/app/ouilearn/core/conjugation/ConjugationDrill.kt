@@ -134,17 +134,12 @@ class ConjugationDrill(
                 pool.remove(verb)
                 return@repeat
             }
-            // « advenir » and « résulter » have no je, tu, nous or vous, and no imperative.
-            val thirdOnly = FrenchConjugator.thirdPersonOnly(verb.infinitive)
-            // « je suis rené » is hardly used any more.
-            val noCompound = FrenchConjugator.compoundTensesUnused(verb.infinitive)
-            val available = tenses.filter {
-                !table.tenses[it].isNullOrEmpty() && !(thirdOnly && it == VerbTense.Imperatif) && !(noCompound && it in COMPOUND)
-            }
+            val available = tensesOf(verb, table)
             if (available.isEmpty()) return@repeat
             val tense = available[random.nextInt(available.size)]
             val lines = table.tenses.getValue(tense)
-            val person = if (thirdOnly && lines.size == 6) THIRD_PERSONS[random.nextInt(THIRD_PERSONS.size)] else random.nextInt(lines.size)
+            val persons = personsOf(verb, lines.size)
+            val person = persons[random.nextInt(persons.size)]
             // A person the verb doesn't have, such as « nous » of « frire ».
             if (lines[person].form.isBlank()) return@repeat
             val inEnglish = mode == ConjugationMode.Translate && when (direction) {
@@ -158,6 +153,30 @@ class ConjugationDrill(
         }
         return null
     }
+
+    /** How many different forms there are to ask about, for a drill with few verbs: one verb can have only one. */
+    fun forms(): Int = pool.sumOf { verb ->
+        val table = tables.getOrPut(verb.id) { FrenchConjugator.conjugate(verb.infinitive) } ?: return@sumOf 0
+        tensesOf(verb, table).sumOf { tense ->
+            val lines = table.tenses.getValue(tense)
+            personsOf(verb, lines.size).count { lines[it].form.isNotBlank() }
+        }
+    }
+
+    /** The tenses ticked that [verb] has. */
+    private fun tensesOf(verb: ConjugationVerb, table: VerbConjugation): List<VerbTense> {
+        // « advenir » and « résulter » have no je, tu, nous or vous, and no imperative.
+        val thirdOnly = FrenchConjugator.thirdPersonOnly(verb.infinitive)
+        // « je suis rené » is hardly used any more.
+        val noCompound = FrenchConjugator.compoundTensesUnused(verb.infinitive)
+        return tenses.filter {
+            !table.tenses[it].isNullOrEmpty() && !(thirdOnly && it == VerbTense.Imperatif) && !(noCompound && it in COMPOUND)
+        }
+    }
+
+    /** The lines of a tense with [size] of them that [verb] is asked in. */
+    private fun personsOf(verb: ConjugationVerb, size: Int): List<Int> =
+        if (size == 6 && FrenchConjugator.thirdPersonOnly(verb.infinitive)) THIRD_PERSONS else (0 until size).toList()
 
     /** The question kept as [saved] ([ConjugationQuestion.saved]), or null when its verb isn't among this drill's any more. */
     fun question(saved: String): ConjugationQuestion? {

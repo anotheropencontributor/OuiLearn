@@ -75,6 +75,8 @@ final class ScreensTests: XCTestCase {
             shoot("pushed")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
+        } else {
+            XCTFail("Today has no short text to open")
         }
         // A study session over the tabs, then closed with its close button.
         if tap(labelStartingWith: "Study") {
@@ -102,6 +104,8 @@ final class ScreensTests: XCTestCase {
             shoot("trainer")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
+        } else {
+            XCTFail("Today has no trainer to open")
         }
 
         for i in 1..<tabs.count {
@@ -129,7 +133,11 @@ final class ScreensTests: XCTestCase {
             }
             // A long text from Reading's library in the reader, and its second page.
             if i == 1 {
-                if tap(labelStartingWith: "Reading") { openReading("Parure", title: "La Parure") }
+                if tap(labelStartingWith: "Reading") {
+                    openReading("Parure", title: "La Parure")
+                } else {
+                    XCTFail("Learn has no Reading to open")
+                }
                 openNextLesson()
             }
         }
@@ -140,6 +148,8 @@ final class ScreensTests: XCTestCase {
             XCTAssertEqual(app.searchFields.firstMatch.placeholderValue, "Search my notes", "the search over the notes says what it searches")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
+        } else {
+            XCTFail("Browse doesn't list My notes")
         }
 
         // Browse is the last tab, and its word list a page of its own. A scroll that starts on a word
@@ -202,6 +212,15 @@ final class ScreensTests: XCTestCase {
         sleep(3)
         waitWhileLoading()
         shoot("link-lookup")
+        // Without a word, as under the app's icon: the search over that page, and back to it in one tap.
+        // [app.open] would start the app anew, with Today under the search, so the running app gets this one.
+        XCUIDevice.shared.system.open(URL(string: "ouilearn://lookup")!)
+        XCTAssertTrue(app.navigationBars["Search"].waitForExistence(timeout: 10), "the search link opens the search")
+        sleep(2)
+        XCTAssertTrue(hasCursor(app.searchFields.firstMatch), "the search from a link has the cursor in its field")
+        shoot("link-search")
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Look up"].waitForExistence(timeout: 5), "back from the search shows the page it opened over")
         app.open(URL(string: "ouilearn://study")!)
         sleep(3)
         shoot("link-study")
@@ -260,7 +279,7 @@ final class ScreensTests: XCTestCase {
         // The list's search opens the one search, whose field is in the bar.
         for _ in 0..<10 where listSearch == nil { sleep(1) }
         guard let search = listSearch else {
-            print("LAYOUTNOTE no search on the list of texts")
+            XCTFail("no search on the list of texts")
             return
         }
         search.tap()
@@ -268,11 +287,11 @@ final class ScreensTests: XCTestCase {
         defer { leaveSearch() }
         let field = app.searchFields.firstMatch
         guard field.waitForExistence(timeout: 5) else {
-            print("LAYOUTNOTE no search field for the texts")
+            XCTFail("no search field for the texts")
             return
         }
         // The search opens with the cursor in its field, so typing takes no second tap.
-        let ready = field.value(forKey: "hasKeyboardFocus") as? Bool ?? false
+        let ready = hasCursor(field)
         XCTAssertTrue(ready, "the search opens with the cursor in its field")
         if !ready {
             field.tap()
@@ -312,6 +331,11 @@ final class ScreensTests: XCTestCase {
         } else {
             print("LAYOUTNOTE no translation button")
         }
+    }
+
+    /** Whether typing goes to [field]. */
+    private func hasCursor(_ field: XCUIElement) -> Bool {
+        field.exists && (field.value(forKey: "hasKeyboardFocus") as? Bool ?? false)
     }
 
     /**

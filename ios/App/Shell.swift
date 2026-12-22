@@ -52,7 +52,8 @@ final class PageItem: ObservableObject, Hashable {
     /** The page has come on screen. A field takes the cursor only from then on. */
     func appeared() {
         onScreen = true
-        passSearchAsk()
+        // On the next turn, as in [init]: UIKit can say so while SwiftUI is still updating the page.
+        DispatchQueue.main.async { [weak self] in self?.passSearchAsk() }
     }
 
     private func passSearchAsk() {
@@ -295,6 +296,12 @@ final class Shell: NSObject, ObservableObject, PageHost {
 
     /** A tap on the tab already shown: back to its first page, or to the top of that page. */
     func reselect(_ i: Int) {
-        if paths[i].isEmpty { roots[i].page.reselect() } else { paths[i] = [] }
+        if paths[i].isEmpty {
+            roots[i].page.reselect()
+        } else {
+            // With the cursor in a search field, a stack may not show that its pages have gone.
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            paths[i] = []
+        }
     }
 }

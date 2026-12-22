@@ -11,7 +11,6 @@
 
 package app.ouilearn.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -34,7 +33,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -49,7 +47,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.ouilearn.ui.theme.LocalAccents
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 
@@ -57,14 +54,12 @@ import app.ouilearn.ui.theme.Spacing
  * A place to go: an [icon], its [name], and one [line] about it, such as how far the learner is, which
  * [spoken] says in full to a screen reader. [progress], from 0 to 1, draws that as a bar as well.
  * [chosen] is a short label for a tile the learner has picked out, which gets the colour of a choice.
- * [notes] puts the icon on the yellow of a [NotePanel], for the tile that opens the learner's notes.
  */
 @Immutable
 data class Tile(
     val icon: ImageVector,
     val name: String,
     val line: String? = null,
-    val notes: Boolean = false,
     val spoken: String? = line,
     val progress: Float? = null,
     val chosen: String? = null,
@@ -267,12 +262,11 @@ fun StartedBar(progress: Float?, modifier: Modifier = Modifier, chosen: Boolean 
 
 @Composable
 private fun TileIcon(tile: Tile) {
-    val ground = if (tile.notes) Modifier.clip(MaterialTheme.shapes.small).background(LocalAccents.current.note) else Modifier
-    Box(ground.size(TILE_ICON), contentAlignment = if (tile.notes) Alignment.Center else Alignment.CenterStart) {
+    Box(Modifier.size(TILE_ICON), contentAlignment = Alignment.CenterStart) {
         Icon(
             tile.icon,
             contentDescription = null,
-            tint = if (tile.notes) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+            tint = MaterialTheme.colorScheme.primary,
             modifier = Modifier.size(24.dp),
         )
     }

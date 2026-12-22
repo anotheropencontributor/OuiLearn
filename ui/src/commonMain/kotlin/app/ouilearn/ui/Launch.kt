@@ -35,6 +35,9 @@ sealed interface Launch {
 
     data object About : Launch
 
+    /** Text shared from another app that is too long to look up, for a note. */
+    data class Keep(val text: String) : Launch
+
     /** The list of keyboard shortcuts. */
     data object Shortcuts : Launch
 
@@ -53,6 +56,18 @@ sealed interface Launch {
             val cleaned = clean(text?.toString().orEmpty())
             return if (cleaned.isEmpty()) Search else LookUp(cleaned)
         }
+
+        /**
+         * What to open for [text] shared from another app: a short line is looked up, and anything longer
+         * can be kept as a note. An app that shares a text often puts its address under it, which goes.
+         */
+        fun shared(text: CharSequence?): Launch {
+            val whole = text?.toString().orEmpty().replace("\r\n", "\n").replace('\r', '\n').trim()
+            val kept = if (LINK.matches(whole.substringAfterLast('\n').trim())) whole.substringBeforeLast('\n', "").trim() else whole
+            return if ('\n' in kept || kept.length > MAX_LOOKUP) Keep(kept) else lookUp(kept)
+        }
+
+        private val LINK = Regex("\\S+://\\S+")
 
         /**
          * Trims a selection to something worth searching for: one line, no surrounding quotes or

@@ -11,6 +11,8 @@
 
 package app.ouilearn.ui.browse
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -23,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +33,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Check
@@ -43,11 +47,13 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -71,11 +77,13 @@ import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.WordCounts
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.GrammarRoute
+import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.SituationsRoute
 import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
@@ -96,6 +104,7 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_all_words
@@ -106,6 +115,7 @@ import app.ouilearn.ui.res.browse_grammar_line
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.browse_known
 import app.ouilearn.ui.res.browse_level_line
+import app.ouilearn.ui.res.browse_notes_line
 import app.ouilearn.ui.res.browse_own_cards
 import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.browse_slipping
@@ -113,6 +123,7 @@ import app.ouilearn.ui.res.browse_topics_line
 import app.ouilearn.ui.res.browse_your_words
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.nav_browse
+import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.status_learning
 import app.ouilearn.ui.res.status_shaky
@@ -274,6 +285,7 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
             }
         }
     }
+    NotesDoor { onOpen(NotesRoute) }
     if (ui.slipping.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             GroupHeading(stringResource(Res.string.browse_slipping))
@@ -300,6 +312,33 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
                     )
                 }
             }
+        }
+    }
+}
+
+/** The way to My notes. */
+@Composable
+private fun NotesDoor(onClick: () -> Unit) {
+    val presses = remember { MutableInteractionSource() }
+    Surface(
+        onClick = onClick,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.large,
+        border = panelOutline(),
+        interactionSource = presses,
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
+    ) {
+        Row(
+            Modifier.heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(Res.string.notes_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(Res.string.browse_notes_line), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Chevron(presses = presses)
         }
     }
 }

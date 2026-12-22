@@ -8,6 +8,8 @@
     <string name="study_done_reviews">Toutes les révisions sont terminées!</string>
     <string name="study_done_new">Nouvelles cartes terminées!</string>
     <string name="entry_reset_title">Réinitialiser cette carte?</string>
+    <string name="notes_take_title">Ajouter ces notes?</string>
+    <string name="keep_text_title">Garder ce texte dans Mes notes?</string>
     <string name="entry_delete_title">Supprimer cette carte?</string>
     <string name="edit_discard_title">Abandonner les modifications?</string>
     <string name="progress_rule">Quand un mot est-il connu?</string>

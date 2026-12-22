@@ -24,6 +24,9 @@ import androidx.compose.ui.unit.dp
 
 private val FRENCH_ACCENTS = listOf("é", "è", "ê", "à", "â", "ç", "ù", "û", "ô", "î", "ï", "ë", "œ")
 
+/** The keys under a note: the same letters with ü, and the quotation marks. */
+internal val NOTE_LETTERS = FRENCH_ACCENTS + listOf("ü", "«", "»")
+
 /** Inserts [accent] at the current selection/cursor of [value] and advances the cursor after it. */
 fun insertAccent(value: TextFieldValue, accent: String): TextFieldValue {
     val at = value.selection

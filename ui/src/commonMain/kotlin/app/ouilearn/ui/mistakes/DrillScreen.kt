@@ -34,7 +34,9 @@ import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.practice.Round
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
@@ -338,6 +340,7 @@ private fun missedSentence(mistake: Mistake, drill: Drill, given: String?, putRi
         reason = if (drill.answerInEnglish) en(drill.answer) + "\n" + why else why,
         answered = given?.let { show(it) },
         putRight = putRight,
+        page = NotePage(NoteLinkKind.Mistake, mistake.id),
     )
 }
 

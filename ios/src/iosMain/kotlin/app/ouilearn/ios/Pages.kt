@@ -59,6 +59,7 @@ import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LookUpRoute
 import app.ouilearn.ui.MovedRoute
 import app.ouilearn.ui.Navigator
+import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.OnboardingRoute
 import app.ouilearn.ui.PhrasebookRoute
 import app.ouilearn.ui.ProgressRoute
@@ -92,6 +93,8 @@ import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
 import app.ouilearn.ui.components.textSizePinch
 import app.ouilearn.ui.isTaskRoute
+import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.pageMaxWidth
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.LocalOpenedBackup
@@ -216,7 +219,7 @@ class Page internal constructor(internal val route: Any, private val pages: Page
         private set
 
     /** The page has a search field in its bar, which stays for as long as the page does. */
-    val hasSearch = route == BrowseRoute || route == SearchRoute || route is WordsRoute || route == SettingsRoute || route is LookUpRoute
+    val hasSearch = route == BrowseRoute || route == SearchRoute || route is WordsRoute || route == NotesRoute || route == SettingsRoute || route is LookUpRoute
 
     /** The placeholder of the page's search field in the bar. */
     var searchPrompt = ""
@@ -404,6 +407,9 @@ class Pages internal constructor(private val services: IosContainer) {
     internal var settingsResetTick by mutableIntStateOf(0)
     internal var settingsFolder by mutableStateOf<String?>(null)
     private var fresh by mutableIntStateOf(0)
+
+    /** One for all pages, so a note stays open beside them from page to page. */
+    private val openNotes = OpenNotes(services)
 
     /** The pages whose view controllers exist and haven't been let go. */
     internal val live = mutableSetOf<Page>()
@@ -721,6 +727,7 @@ class Pages internal constructor(private val services: IosContainer) {
                         LocalPageKeys provides pageKeys,
                         LocalShowShortcuts provides (hasHardwareKeyboard() && settings.keyHints),
                         LocalOpenedBackup provides openedBackup,
+                        LocalOpenNotes provides openNotes,
                     ) {
                         val width = pageMaxWidth(page.route, wide)
                         if (width == null) Route(page) else PageColumn(width) { Route(page) }

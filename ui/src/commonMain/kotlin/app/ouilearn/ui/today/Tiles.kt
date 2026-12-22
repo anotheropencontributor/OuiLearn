@@ -101,6 +101,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.notes.shortName
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_level
@@ -112,6 +113,7 @@ import app.ouilearn.ui.res.today_take_off
 import app.ouilearn.ui.res.today_tile_easier
 import app.ouilearn.ui.res.today_tile_expressions
 import app.ouilearn.ui.res.today_tile_gender
+import app.ouilearn.ui.res.today_tile_notes
 import app.ouilearn.ui.res.today_tile_tenses
 import app.ouilearn.ui.res.today_tile_topics
 import app.ouilearn.ui.res.triage_done_title
@@ -153,6 +155,7 @@ internal val TodayTile.place: SearchPlace
         TodayTile.Mistakes -> SearchPlace.Mistakes
         TodayTile.EasierWords -> SearchPlace.EasierWords
         TodayTile.Topics -> SearchPlace.Topics
+        TodayTile.Notes -> SearchPlace.Notes
     }
 
 /** Its name on the tile and wherever the tile is spoken of: the page's own title, shortened where a tile has no room for it. */
@@ -188,6 +191,7 @@ private fun TodayTile.line(ui: TilesUi): String = when (this) {
         val french = frenchUi()
         ui.topics.joinToString(", ") { it.title(french) }.ifEmpty { stringResource(Res.string.today_tile_topics) }
     }
+    TodayTile.Notes -> ui.note?.shortName() ?: stringResource(Res.string.today_tile_notes)
 }
 
 private const val NAMED_TENSES = 2

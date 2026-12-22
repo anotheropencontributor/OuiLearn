@@ -90,6 +90,7 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.Choices
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingLicence
 import app.ouilearn.core.reading.ReadingPage
@@ -98,6 +99,7 @@ import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.ReadingPositions
 import app.ouilearn.data.SettingsRepository
@@ -156,6 +158,8 @@ import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.NotesOnPage
+import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.hasHardwareKeyboard
@@ -304,8 +308,9 @@ fun ReadingScreen(
     onOpenReading: (String) -> Unit = {},
     paragraph: Int? = null,
     listen: Boolean = false,
+    onOpenNote: (Any) -> Unit = {},
 ) {
-    OverviewFrame(textWidth = READER_WIDTH) { beside -> ReadingPage(id, paragraph, listen, beside, onBack, onOpenEntry, onMakeOwn, onOpenLink, onOpenReading) }
+    OverviewFrame(textWidth = READER_WIDTH) { beside -> ReadingPage(id, paragraph, listen, beside, onBack, onOpenEntry, onMakeOwn, onOpenLink, onOpenReading, onOpenNote) }
 }
 
 /** The text, with its overview [beside] it on a page wide enough, where the text column leaves out what the overview shows. */
@@ -320,6 +325,7 @@ private fun ReadingPage(
     onMakeOwn: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit,
     onOpenReading: (String) -> Unit,
+    onOpenNote: (Any) -> Unit,
 ) {
     val container = app.ouilearn.ui.components.appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
@@ -407,6 +413,8 @@ private fun ReadingPage(
     PageScaffold(
         topBar = {
             BackBar(if (heard?.quiet == false && !beside && titleGone) ui.text?.let { fr(it.title) }.orEmpty() else "", onBack) {
+                // Beside the title of a text being read aloud there is no room for it.
+                if (heard?.quiet != false || beside) WriteNoteButton(NotePage(NoteLinkKind.Reading, id))
                 OverviewButton()
                 val englishLabel = stringResource(Res.string.reading_show_english)
                 BarButton(englishLabel, "translate", onClick = { english = !english }, on = english) {
@@ -774,6 +782,7 @@ private fun ReadingPage(
                                         onOpenReading = onOpenReading,
                                         onOpenLink = onOpenLink,
                                     )
+                                    item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Reading, text.id), onOpenNote, Modifier.padding(top = 8.dp)) }
                                 }
                             }
                         }

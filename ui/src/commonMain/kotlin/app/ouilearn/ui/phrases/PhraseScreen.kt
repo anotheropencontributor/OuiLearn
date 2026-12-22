@@ -47,6 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.phrases.LinkFunction
 import app.ouilearn.core.phrases.PhraseDrill
 import app.ouilearn.core.phrases.PhraseExample
@@ -58,6 +59,7 @@ import app.ouilearn.core.phrases.PhraseResult
 import app.ouilearn.core.practice.Round
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.PhraseChoices
 import app.ouilearn.data.PhraseSetup
 import app.ouilearn.data.Settings
@@ -120,6 +122,7 @@ import app.ouilearn.ui.entry.addGrammarWord
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.PinButton
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
@@ -755,6 +758,7 @@ private fun PhrasePanel(item: PhraseItem, settings: Settings) {
     NotePanel(
         french = { FrenchText(fr(item.term), MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), answered = true) },
         onListen = { container.speaker.speak("${item.term}. ${example.fr}", settings) },
+        pin = { PinButton(item.term, listOf(en(item.meaning), fr(example.fr), en(example.en)).joinToString("\n"), NotePage(NoteLinkKind.Entry, item.id)) },
     ) {
         Text(en(item.meaning), color = quiet)
         FrenchText(highlighted(example), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true, modifier = Modifier.padding(top = Spacing.s))

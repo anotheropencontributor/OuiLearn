@@ -38,6 +38,7 @@ class AccentsTest {
         for ((ink, color) in listOf("text" to scheme.onSurface, "small text" to scheme.onSurfaceVariant, "answer" to scheme.primary)) {
             assertTrue(contrast(color, accents.note) >= 4.5f, "$name: $ink ${contrast(color, accents.note)}")
         }
+        assertTrue(contrast(scheme.onSurface, accents.noteKey) >= 4.5f, "$name: letters ${contrast(scheme.onSurface, accents.noteKey)}")
     }
 
     @Test

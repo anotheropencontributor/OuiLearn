@@ -30,6 +30,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
@@ -76,6 +77,10 @@ import app.ouilearn.ui.res.nav_phrasebook
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today
+import app.ouilearn.ui.res.note_text_hint
+import app.ouilearn.ui.res.notes_new
+import app.ouilearn.ui.res.notes_search
+import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.practice_phrases
@@ -127,6 +132,7 @@ import app.ouilearn.ui.res.topics_practice_counts
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.res.trainer_start
+import app.ouilearn.ui.res.word_add
 import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
@@ -244,6 +250,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             step("study") { study() }
             step("browse") { browse() }
             step("learn") { learn() }
+            step("my notes") { notes() }
             step("progress") { progress() }
             step("routine") { click(Res.string.nav_progress); waitFor(Res.string.progress_rule); click(Res.string.routine_title); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
             step("conjugation") { conjugation() }
@@ -684,6 +691,22 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("mistake")
         back()
         back()
+    }
+
+    private fun notes() {
+        click(Res.string.nav_browse)
+        click(Res.string.notes_title)
+        waitFor(Res.string.notes_new)
+        capture("notes-none")
+        click(Res.string.notes_new)
+        waitFor(Res.string.note_text_hint)
+        compose.onAllNodes(hasSetTextAction()).onLast().performTextInput("Le passé composé\nune étagère")
+        // The line at the foot has the word at the cursor.
+        waitFor(Res.string.word_add)
+        capture("note")
+        backUntil(Res.string.notes_search)
+        waitFor(Res.string.notes_search)
+        capture("notes")
     }
 
     private fun settings() {

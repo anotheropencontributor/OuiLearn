@@ -112,6 +112,7 @@ import app.ouilearn.ui.res.today_edit
 import app.ouilearn.ui.res.today_minute
 import app.ouilearn.ui.res.today_next
 import app.ouilearn.ui.res.today_practice
+import app.ouilearn.ui.res.today_practice_notes
 import app.ouilearn.ui.res.today_see_all
 import app.ouilearn.ui.res.today_see_more
 import app.ouilearn.ui.res.today_taken_off
@@ -291,7 +292,7 @@ internal fun TodayScreen(
             val practice: @Composable (Modifier, columns: Int, width: Dp, count: Int) -> Unit = { modifier, columns, width, count ->
                 tiles?.let { ui ->
                     val saved = studying.settings.todayTiles
-                    val shown = TodayTiles.shown(saved, studying.settings.startLevel, count)
+                    val shown = TodayTiles.shown(saved, studying.settings.startLevel, count, notes = true)
                     PracticeSection(
                         shown, ui, board, columns, width, tileHeight, studying.settings.haptics,
                         fill = width == half,
@@ -443,7 +444,7 @@ private fun PracticeSection(
     onTakeOff: (TodayTile) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val heading = stringResource(Res.string.today_practice)
+    val heading = stringResource(if (TodayTile.Notes in shown) Res.string.today_practice_notes else Res.string.today_practice)
     val edit = stringResource(Res.string.today_edit)
     val all = stringResource(Res.string.today_see_all)
     // With large text the second button goes under the tiles rather than break a word.

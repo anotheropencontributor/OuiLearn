@@ -100,7 +100,7 @@ class TodayAndReadingTest {
             val left = app.container.lastActivity.leftLesson()
             assertTrue(left != null && left.id != finished.id)
 
-            for (tile in listOf("Topics", "Le or la?", "Conjugation")) {
+            for (tile in listOf("My notes", "Le or la?", "Conjugation")) {
                 click(tile)
                 click("Back")
                 waitFor("Not finished yet", "Something else")

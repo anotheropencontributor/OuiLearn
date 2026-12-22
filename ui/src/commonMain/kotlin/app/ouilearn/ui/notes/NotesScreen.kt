@@ -1,0 +1,336 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.notes
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.Articles
+import app.ouilearn.core.notes.NoteKind
+import app.ouilearn.core.notes.NoteSearch
+import app.ouilearn.core.notes.noteFirstLine
+import app.ouilearn.core.notes.noteStart
+import app.ouilearn.data.DataServices
+import app.ouilearn.data.StudyDay
+import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.NoteRoute
+import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.ListBesidePage
+import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.MenuItem
+import app.ouilearn.ui.components.MoreButton
+import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.SearchField
+import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.tabPageBottom
+import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.platform.nowMillis
+import app.ouilearn.ui.platform.rememberFullDay
+import app.ouilearn.ui.platform.weekStart
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.notes_earlier
+import app.ouilearn.ui.res.notes_empty
+import app.ouilearn.ui.res.notes_last_week
+import app.ouilearn.ui.res.notes_new
+import app.ouilearn.ui.res.notes_search
+import app.ouilearn.ui.res.notes_take
+import app.ouilearn.ui.res.notes_title
+import app.ouilearn.ui.res.progress_week
+import app.ouilearn.ui.res.search_none
+import app.ouilearn.ui.theme.ExampleStyle
+import app.ouilearn.ui.theme.LocalAccents
+import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** A line of My notes: a free note, or with [entryId] the note on that word, whose name is the word. */
+data class NoteLine(val id: String, val title: String, val text: String, val changed: Long, val entryId: String? = null, val french: Boolean = false, val created: Long? = null)
+
+/** The notes of all kinds, the last changed first. */
+fun DataServices.noteLines() = combine(deck.notes.observeFree(), deck.notes.observeOnWords(), settings.settings.map { it.region }.distinctUntilChanged()) { free, onWords, region ->
+    deckReady.first { it }
+    val entries = deck.getAll(onWords.map { it.entryId })
+    val lines = free.filter { it.title.isNotBlank() || it.text.isNotBlank() }.map { NoteLine(it.id, it.title, it.text, it.updatedAt, french = it.kind == NoteKind.Kept.name, created = it.createdAt) } +
+        onWords.mapNotNull { note ->
+            entries[note.entryId]?.let { NoteLine(it.id, Articles.withArticle(it, region) ?: it.shownTerm(region), note.text, note.updatedAt, entryId = it.id, french = true) }
+        }
+    lines.sortedByDescending { it.changed }
+}
+
+/** What to call a note in few words: its name, or its first line while its name is only the day it was made. */
+@Composable
+fun NoteLine.shortName(): String {
+    val name = rememberFullDay()
+    val hour = appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: 0
+    val unnamed = title.isBlank() || created?.let { isNameOfDay(title, name(StudyDay(hour).date(it))) } == true
+    return if (unnamed) noteFirstLine(text).ifEmpty { title } else if (french) fr(title) else title
+}
+
+data class NotesUi(val query: String, val lines: List<NoteLine>, val hasNotes: Boolean)
+
+class NotesViewModel(data: DataServices) : ViewModel() {
+    private val typed = MutableStateFlow("")
+    val query: StateFlow<String> = typed.asStateFlow()
+
+    /** What [found] was searched for, and the notes that search has found. */
+    private var searched = ""
+    private val found = HashSet<String>()
+
+    val state: StateFlow<NotesUi?> = combine(data.noteLines(), typed) { lines, query ->
+        val search = NoteSearch(query)
+        if (query != searched) {
+            searched = query
+            found.clear()
+        }
+        // A note stays in the results while it is written in, also once the words looked for have gone from it.
+        lines.filterTo(ArrayList()) { it.id in found || search.matches(it.title, it.text) }.let { results ->
+            if (!search.isEmpty) results.mapTo(found) { it.id }
+            NotesUi(query, if (search.isEmpty) lines else results, lines.isNotEmpty())
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun search(query: String) {
+        typed.value = query
+    }
+}
+
+/** My notes: all of them in one column, with the open one beside it on a wide window. [wordPane] is the page of a word there. */
+@Composable
+fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: (@Composable (String, () -> Unit) -> Unit)?) {
+    val vm = appViewModel { NotesViewModel(it) }
+    val ui by vm.state.collectAsStateWithLifecycle()
+    val query by vm.query.collectAsStateWithLifecycle()
+    val open = LocalOpenNotes.current
+    val scope = rememberCoroutineScope()
+    val name = rememberFullDay()
+    val taking = rememberTakeNotes()
+    var chosen by rememberSaveable { mutableStateOf<String?>(null) }
+    // A note just begun has no line in the list until something is written in it.
+    var newTitle by rememberSaveable { mutableStateOf<String?>(null) }
+    val lines = ui?.lines.orEmpty()
+    val shown = chosen?.takeIf { id -> newTitle != null || lines.any { it.id == id } } ?: lines.firstOrNull()?.id
+
+    ListBesidePage(
+        open = shown,
+        page = { id ->
+            val line = lines.firstOrNull { it.id == id }
+            if (line?.entryId != null && wordPane != null) {
+                wordPane(line.entryId) {}
+            } else {
+                NotePane(NoteStart(id, newTitle.takeIf { id == chosen }), write = newTitle != null && id == chosen, onOpen) {
+                    newTitle = null
+                    chosen = null
+                }
+            }
+        },
+    ) { beside ->
+        val add: () -> Unit = {
+            scope.launch {
+                val start = open?.new(name) ?: return@launch
+                if (beside) {
+                    newTitle = start.title
+                    chosen = start.id
+                } else {
+                    onOpen(NoteRoute(start.id, start.title, write = true))
+                }
+            }
+        }
+        PageScaffold(
+            topBar = {
+                BackBar(stringResource(Res.string.notes_title), onBack) {
+                    val label = stringResource(Res.string.notes_new)
+                    BarButton(label, "plus", onClick = add) {
+                        Tip(label) { IconButton(onClick = add) { Icon(Icons.Outlined.Add, contentDescription = label) } }
+                    }
+                    MoreButton(listOf(MenuItem(stringResource(Res.string.notes_take), "tray.and.arrow.down", taking::pick)))
+                }
+            },
+        ) { padding ->
+            val now = ui ?: return@PageScaffold
+            Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) {
+                TakenNotice(taking, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s))
+                if (!now.hasNotes) {
+                    NoNotes(add)
+                    return@Column
+                }
+                val hint = stringResource(Res.string.notes_search)
+                if (!SearchInBar(query, hint, vm::search)) {
+                    SearchField(query, vm::search, hint, Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.xs))
+                }
+                if (now.lines.isEmpty()) {
+                    Text(stringResource(Res.string.search_none, now.query.trim()), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(Spacing.l))
+                    return@Column
+                }
+                NoteList(now.lines, now.query, grouped = beside, open = shown.takeIf { beside }) { line ->
+                    if (beside) {
+                        newTitle = null
+                        chosen = line.id
+                    } else {
+                        onOpen(line.entryId?.let(::EntryRoute) ?: NoteRoute(line.id))
+                    }
+                }
+            }
+        }
+    }
+    TakeNotesDialogs(taking)
+}
+
+@Composable
+private fun NoteList(lines: List<NoteLine>, query: String, grouped: Boolean, open: String?, onOpen: (NoteLine) -> Unit) {
+    val list = rememberLazyListState()
+    val search = remember(query) { NoteSearch(query).takeUnless { it.isEmpty } }
+    val day = StudyDay(appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: 0)
+    val firstDay = weekStart()
+    val groups = if (grouped) lines.groupBy { weekOf(it.changed, day, firstDay) } else emptyMap()
+    LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
+        LazyColumn(
+            state = list,
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = tabPageBottom(Spacing.xl)),
+            verticalArrangement = Arrangement.spacedBy(if (grouped) Spacing.xs else Spacing.s),
+        ) {
+            if (!grouped) {
+                items(lines, key = { it.id }) { NoteCard(it, search, yellow = true) { onOpen(it) } }
+                return@LazyColumn
+            }
+            for ((week, notes) in groups) {
+                item(key = "week-$week") { GroupHeading(stringResource(week.label), Modifier.padding(top = Spacing.s, bottom = Spacing.xs)) }
+                items(notes, key = { it.id }) { NoteCard(it, search, yellow = it.id == open, chosen = it.id == open) { onOpen(it) } }
+            }
+        }
+    }
+}
+
+private enum class Week(val label: StringResource) {
+    This(Res.string.progress_week),
+    Last(Res.string.notes_last_week),
+    Earlier(Res.string.notes_earlier),
+}
+
+/** The calendar week [time] falls in, for a week that starts on [firstDay]. */
+private fun weekOf(time: Long, day: StudyDay, firstDay: DayOfWeek): Week {
+    val today = day.date(nowMillis())
+    val start = today.minus((today.dayOfWeek.isoDayNumber - firstDay.isoDayNumber + 7) % 7, DateTimeUnit.DAY)
+    val date = day.date(time)
+    return if (date >= start) Week.This else if (date >= start.minus(7, DateTimeUnit.DAY)) Week.Last else Week.Earlier
+}
+
+/** One note in the list, with the line that [search] found in it. Beside the open note, only its own line is [yellow]. */
+@Composable
+private fun NoteCard(line: NoteLine, search: NoteSearch?, yellow: Boolean, chosen: Boolean? = null, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        color = if (yellow) LocalAccents.current.note else Color.Transparent,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = MaterialTheme.shapes.large,
+        border = panelOutline().takeIf { yellow },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics {
+            role = Role.Button
+            if (chosen != null) selected = chosen
+        },
+    ) {
+        NoteCardText(line, search, small = chosen != null)
+    }
+}
+
+@Composable
+private fun NoteCardText(line: NoteLine, search: NoteSearch?, small: Boolean) {
+    Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        val start = search?.line(line.text) ?: noteStart(line.text, between = "\n")
+        val title = line.title.ifBlank { start }
+        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Text(
+                if (line.french) fr(title) else title,
+                style = if (small) MaterialTheme.typography.titleMedium else ExampleStyle.copy(fontFamily = LocalCardFont.current, fontWeight = FontWeight.SemiBold),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            Text(noteDay(line.changed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp))
+        }
+        if (line.title.isNotBlank() && start.isNotEmpty()) {
+            Text(start, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+    }
+}
+
+@Composable
+private fun NoNotes(onAdd: () -> Unit) {
+    Box(Modifier.fillMaxSize().padding(Spacing.xl), contentAlignment = Alignment.TopCenter) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+            Text(stringResource(Res.string.notes_empty), style = MaterialTheme.typography.bodyLarge)
+            Button(onClick = onAdd, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.notes_new)) }
+        }
+    }
+}

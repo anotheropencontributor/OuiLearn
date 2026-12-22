@@ -59,6 +59,7 @@ internal fun javaFormatter(style: DateStyle, locale: Locale): (LocalDate) -> Str
         DateStyle.DayMonth -> DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "MMMd"), locale)
         DateStyle.DayFullMonth -> DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "MMMMd"), locale)
         DateStyle.WeekdayDayMonth -> DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEMMMd"), locale)
+        DateStyle.FullDay -> DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEMMMMd"), locale)
         DateStyle.MonthYear -> DateTimeFormatter.ofPattern("LLLL yyyy", locale)
         DateStyle.Medium -> DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
     }

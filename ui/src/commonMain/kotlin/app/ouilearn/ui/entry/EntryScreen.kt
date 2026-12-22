@@ -32,6 +32,7 @@ import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +42,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -59,15 +62,21 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.notes.NoteLimits
+import app.ouilearn.core.notes.NoteLinkKind
+import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.NoteChange
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
@@ -95,17 +104,24 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.feedback.rememberFeedback
+import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.NoteRows
+import app.ouilearn.ui.notes.NoteTooLong
+import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_delete
+import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_edit
 import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.entry_also_verb_form
 import app.ouilearn.ui.res.entry_delete_body
 import app.ouilearn.ui.res.entry_delete_title
+import app.ouilearn.ui.res.entry_deleted
 import app.ouilearn.ui.res.entry_participle_adjective
 import app.ouilearn.ui.res.entry_participle_adjective_noun
 import app.ouilearn.ui.res.entry_participle_from_verb
@@ -113,7 +129,9 @@ import app.ouilearn.ui.res.entry_participle_noun
 import app.ouilearn.ui.res.entry_reset
 import app.ouilearn.ui.res.entry_reset_body
 import app.ouilearn.ui.res.entry_reset_title
+import app.ouilearn.ui.res.note_from_word
 import app.ouilearn.ui.res.note_hint
+import app.ouilearn.ui.res.notes_on_page
 import app.ouilearn.ui.res.report_title
 import app.ouilearn.ui.res.section_my_note
 import app.ouilearn.ui.res.stats_reviews
@@ -121,19 +139,27 @@ import app.ouilearn.ui.res.study_add_note
 import app.ouilearn.ui.res.study_edit_note
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 
 data class EntryLink(val kind: LinkKind, val id: String, val title: String, val titleFr: String?)
+
+/** The free notes that belong to a word: those it was added [from], and those written [beside] its page. */
+data class WordNotes(val from: List<FreeNoteEntity> = emptyList(), val beside: List<FreeNoteEntity> = emptyList()) {
+    val isEmpty: Boolean get() = from.isEmpty() && beside.isEmpty()
+}
 
 data class EntryUi(val entry: Entry?, val cards: List<CardEntity>, val settings: Settings, val note: String?)
 
@@ -229,16 +255,38 @@ class EntryViewModel(
 
     fun reset() = viewModelScope.launch { study.reset(id) }
 
-    /** Saved in the app's scope, so a note typed just before leaving the screen isn't lost. */
-    fun saveNote(text: String) {
+    /** The free notes the word was added from, then those written beside its page. */
+    val fromNotes: StateFlow<WordNotes> = combine(deck.notes.observeWithWord(id), deck.notes.observeOn(NotePage(NoteLinkKind.Entry, id))) { from, beside ->
+        WordNotes(from, beside.filter { note -> from.none { it.id == note.id } })
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WordNotes())
+
+    /** The learner's note while it waits to be saved, on this page or an earlier one; null once it is. */
+    val unsavedNote: StateFlow<String?> = deck.notes.unsavedOnWords.map { it[id] }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, deck.notes.unsavedOnWords.value[id])
+
+    /** The note as the page's field last gave it. The field can go before it has noted that itself. */
+    var givenNote: String? = null
+        private set
+
+    /**
+     * Saved in the app's scope, so a note typed just before leaving the screen isn't lost. [removed] is
+     * told how to bring back a note that was emptied.
+     */
+    fun saveNote(text: String, removed: (NoteChange) -> Unit = {}) {
         if (deleted) return
-        appScope.launch { deck.saveNote(id, text) }
+        givenNote = text
+        // At once, so that an app that is quitting waits for it.
+        appScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            val change = deck.saveNote(id, text)
+            if (text.isBlank() && change != null) removed(change)
+        }
     }
 
-    fun delete(then: () -> Unit) = viewModelScope.launch {
+    /** Deletes the learner's own card, and tells [then] how to bring it back with its note. */
+    fun delete(then: (undo: suspend () -> Unit) -> Unit) = viewModelScope.launch {
         deleted = true
-        deck.own.delete(id)
-        then()
+        val card = deck.own.delete(id)
+        then { deck.own.undelete(card) }
     }
 
     fun speak(text: String) = viewModelScope.launch {
@@ -257,14 +305,15 @@ fun EntryScreen(
     onEdit: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit = {},
     onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
+    onOpenNote: (Any) -> Unit = {},
     onNoteFocusChanged: (Boolean) -> Unit = {},
     inPane: Boolean = false,
 ) {
     if (inPane) {
         // Beside the Browse list the word has the pane to itself, in one column.
-        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onNoteFocusChanged, inPane = true)
+        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = true)
     } else {
-        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onNoteFocusChanged, inPane = false) }
+        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = false) }
     }
 }
 
@@ -277,6 +326,7 @@ private fun EntryPage(
     onEdit: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit,
     onOpenText: (id: String, paragraph: Int) -> Unit,
+    onOpenNote: (Any) -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     inPane: Boolean,
 ) {
@@ -289,12 +339,14 @@ private fun EntryPage(
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     var reportOpen by rememberSaveable { mutableStateOf(false) }
     val feedback = rememberFeedback()
+    val openNotes = LocalOpenNotes.current
 
     PageScaffold(
         topBar = {
             ScreenBar(
                 "",
                 actions = {
+                    WriteNoteButton(NotePage(NoteLinkKind.Entry, id))
                     OverviewButton()
                     if (!vm.custom) {
                         if (reportButtonsOn()) {
@@ -365,8 +417,19 @@ private fun EntryPage(
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })
                     EntryLeftOut(state, entry, onLearn = { vm.learn() }, onExclude = { vm.exclude() })
                     var writing by rememberSaveable { mutableStateOf(false) }
-                    val noted = !state.note.isNullOrBlank()
-                    if (narrow && noted && !writing) MyNote(state.note.orEmpty(), onEdit = { writing = true })
+                    // One that waits for room on the device shows as written, not as it was before.
+                    val unsaved by vm.unsavedNote.collectAsStateWithLifecycle()
+                    val note = unsaved ?: state.note.orEmpty()
+                    val noted = note.isNotBlank()
+                    val notes by vm.fromNotes.collectAsStateWithLifecycle()
+                    if (narrow && noted && !writing) {
+                        MyNote(note, notes, onOpenNote, onEdit = { writing = true })
+                    } else if (narrow && !notes.isEmpty) {
+                        NotePanel(
+                            french = { Text(stringResource(Res.string.notes_on_page), style = MaterialTheme.typography.titleMedium) },
+                            under = { WordNoteRows(notes, onOpenNote) },
+                        )
+                    }
                     places?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
                         // With a mouse, the text of the page can be selected and copied.
@@ -375,7 +438,7 @@ private fun EntryPage(
                         }
                     }
                     if (narrow) {
-                        EntryRows(state, vm, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
+                        EntryRows(state, vm, noted, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
                     }
                     SelectableText {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -401,7 +464,7 @@ private fun EntryPage(
                 }
             }
             Overview(beside, Modifier.imePadding(), readFirst = false) {
-                EntryOverview(state, vm, onNoteFocusChanged, onReset = { confirmReset = true })
+                EntryOverview(state, vm, onNoteFocusChanged, onOpenNote, onReset = { confirmReset = true })
             }
         }
     }
@@ -412,7 +475,13 @@ private fun EntryPage(
             text = stringResource(Res.string.entry_delete_body),
             confirm = stringResource(Res.string.action_delete),
             cancel = stringResource(Res.string.action_cancel),
-            onConfirm = { confirmDelete = false; vm.delete(onBack) },
+            onConfirm = {
+                confirmDelete = false
+                vm.delete { undo ->
+                    openNotes?.say(Res.string.entry_deleted, undo)
+                    onBack()
+                }
+            },
             onCancel = { confirmDelete = false },
             destructive = true,
         )
@@ -449,13 +518,13 @@ private fun EntryPage(
 private fun EntryRows(
     state: EntryUi,
     vm: EntryViewModel,
+    noted: Boolean,
     writing: Boolean,
     onWriting: (Boolean) -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     onReset: () -> Unit,
 ) {
     var reviews by rememberSaveable { mutableStateOf(false) }
-    val noted = !state.note.isNullOrBlank()
     Column {
         if (!noted || writing) {
             FoldRow(
@@ -463,7 +532,7 @@ private fun EntryRows(
                 stringResource(if (noted) Res.string.study_edit_note else Res.string.study_add_note),
                 open = writing,
                 onToggle = { onWriting(!writing) },
-            ) { EntryNote(state, vm, onNoteFocusChanged, onSaved = { onWriting(false) }) }
+            ) { WordNote(state, vm, onNoteFocusChanged, onSaved = { onWriting(false) }) }
             RowDivider()
         }
         val detail = lastReview(state.cards, state.settings.dayStartHour)
@@ -474,16 +543,27 @@ private fun EntryRows(
 }
 
 @Composable
-private fun EntryOverview(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (Boolean) -> Unit, onReset: () -> Unit) {
-    OverviewSection(stringResource(Res.string.section_my_note)) { EntryNote(state, vm, onNoteFocusChanged) }
+private fun EntryOverview(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (Boolean) -> Unit, onOpenNote: (Any) -> Unit, onReset: () -> Unit) {
+    val notes by vm.fromNotes.collectAsStateWithLifecycle()
+    OverviewSection(stringResource(Res.string.section_my_note)) {
+        WordNote(state, vm, onNoteFocusChanged)
+        if (!notes.isEmpty) WordNoteRows(notes, onOpenNote)
+    }
     OverviewSection(stringResource(Res.string.stats_reviews)) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) { EntryCards(state, onReset) }
     }
 }
 
-/** The learner's note, on the yellow of French worth keeping. */
+/** The [notes] a word was added from, then the others that belong to it. */
 @Composable
-private fun MyNote(note: String, onEdit: () -> Unit) {
+private fun WordNoteRows(notes: WordNotes, onOpenNote: (Any) -> Unit) {
+    val from = stringResource(Res.string.note_from_word)
+    NoteRows(notes.from + notes.beside, { note -> if (note in notes.from) from else noteFirstLine(note.text).ifEmpty { null } }, onOpenNote)
+}
+
+/** The learner's note, on the yellow of French worth keeping, with the other [notes] that belong to the word under it. */
+@Composable
+private fun MyNote(note: String, notes: WordNotes, onOpenNote: (Any) -> Unit, onEdit: () -> Unit) {
     NotePanel(
         french = {
             Text(stringResource(Res.string.section_my_note), style = MaterialTheme.typography.titleMedium)
@@ -495,6 +575,10 @@ private fun MyNote(note: String, onEdit: () -> Unit) {
                 IconButton(onClick = onEdit) { Icon(Icons.Outlined.Edit, contentDescription = label) }
             }
         },
+        under = if (notes.isEmpty) null else ({
+            HorizontalDivider(Modifier.padding(vertical = Spacing.xs), color = MaterialTheme.colorScheme.outlineVariant)
+            WordNoteRows(notes, onOpenNote)
+        }),
     )
 }
 
@@ -518,32 +602,90 @@ private fun VerbForms(verbs: List<app.ouilearn.core.text.MarkWord>) {
 }
 
 @Composable
-private fun EntryNote(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (Boolean) -> Unit, onSaved: () -> Unit = {}) {
-    var draft by rememberSaveable(state.note) { mutableStateOf(state.note.orEmpty()) }
-    val noteChanged = draft.trim() != state.note.orEmpty()
-    // Leaving with Back doesn't always take the focus away first, so unsaved text is saved here too.
-    val unsaved by rememberUpdatedState(draft.takeIf { noteChanged })
-    DisposableEffect(Unit) {
-        onDispose { unsaved?.let(vm::saveNote) }
+private fun WordNote(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (Boolean) -> Unit, onSaved: () -> Unit = {}) =
+    EntryNote(state.note.orEmpty(), vm.unsavedNote.value, vm.givenNote, vm::saveNote, onNoteFocusChanged, onSaved)
+
+/**
+ * The learner's note on the word as they write it. It is saved at each pause in the typing. [stored] is
+ * the note in the database, which can be a moment behind. When the field opens, [unsaved] is what still
+ * waits to be saved and [given] what the page gave last.
+ */
+@Composable
+fun EntryNote(
+    stored: String,
+    unsaved: String?,
+    given: String?,
+    onSave: (text: String, removed: (NoteChange) -> Unit) -> Unit,
+    onNoteFocusChanged: (Boolean) -> Unit,
+    onSaved: () -> Unit = {},
+) {
+    val open = LocalOpenNotes.current
+    val focus = LocalFocusManager.current
+    // What this page gave to be saved before the field was here, which may still wait for room.
+    val waiting = remember { unsaved }
+    var draft by rememberSaveable { mutableStateOf(waiting ?: stored) }
+    // The note as this field last gave or got it, and what was given that hasn't come back yet, after the note it follows.
+    var agreed by rememberSaveable { mutableStateOf(stored) }
+    val sent = remember {
+        (waiting ?: given?.takeIf { it == draft.trim() })?.let { agreed = it }
+        ArrayDeque(if (waiting == null) emptyList() else listOf(stored, waiting))
     }
-    OutlinedTextField(
-        value = draft,
-        onValueChange = { draft = it },
-        modifier = Modifier.fillMaxWidth().onFocusChanged {
-            onNoteFocusChanged(it.isFocused)
-            if (!it.isFocused && noteChanged) vm.saveNote(draft)
-        },
-        placeholder = { Text(stringResource(Res.string.note_hint)) },
-        minLines = 2,
-    )
-    if (noteChanged) {
-        TextButton(onClick = {
-            draft = draft.trim()
-            vm.saveNote(draft)
-            onSaved()
-        }) { Text(stringResource(Res.string.action_save)) }
+    var tooLong by remember { mutableStateOf(false) }
+    var focused by remember { mutableStateOf(false) }
+    LaunchedEffect(stored) {
+        if (stored == sent.lastOrNull()) {
+            sent.clear()
+        } else if (stored !in sent && draft.trim() == agreed) {
+            // It was changed elsewhere, as by an undo.
+            draft = stored
+            agreed = stored
+        }
+    }
+    val save = {
+        val text = draft.trim()
+        if (text != agreed) {
+            agreed = text
+            if (sent.isEmpty()) sent.addLast(stored)
+            sent.addLast(text)
+            onSave(text) { open?.sayDeleted(it) }
+        }
+    }
+    val latest by rememberUpdatedState(save)
+    LaunchedEffect(draft) {
+        delay(TYPING_PAUSE)
+        // An emptied note goes once the learner is done here: they may be about to write another.
+        if (draft.isNotBlank()) latest()
+    }
+    // Leaving with Back doesn't always take the focus away first.
+    DisposableEffect(Unit) { onDispose { latest() } }
+    // Done takes the focus from the field as it is pressed, and mustn't go before it is let go.
+    Column(Modifier.onFocusChanged { focused = it.hasFocus }) {
+        OutlinedTextField(
+            value = draft,
+            onValueChange = {
+                if (it == draft) return@OutlinedTextField
+                tooLong = it.length > NoteLimits.TEXT && it.length > draft.length
+                if (!tooLong) draft = it
+            },
+            modifier = Modifier.fillMaxWidth().tabLeavesField().onFocusChanged {
+                onNoteFocusChanged(it.isFocused)
+                if (!it.isFocused) save()
+            },
+            placeholder = { Text(stringResource(Res.string.note_hint)) },
+            supportingText = if (tooLong) ({ NoteTooLong() }) else null,
+            minLines = 2,
+        )
+        if (focused) {
+            TextButton(onClick = {
+                save()
+                focus.clearFocus()
+                onSaved()
+            }) { Text(stringResource(Res.string.action_done)) }
+        }
     }
 }
+
+private const val TYPING_PAUSE = 500L
 
 /**
  * « Adjective: fatigant. The present participle is fatiguant. » on a verb's page, or the verb on its

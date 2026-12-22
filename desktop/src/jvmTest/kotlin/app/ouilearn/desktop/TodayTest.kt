@@ -71,18 +71,18 @@ class TodayTest {
                 up()
             }
             waitUntil(timeoutMillis = 10_000) { tiles(app).isNotEmpty() }
-            assertEquals(listOf("Conjugation", "Expressions", "Gender", "Topics"), tiles(app))
+            assertEquals(listOf("Conjugation", "Expressions", "Gender", "Notes"), tiles(app))
             assertTrue(shows("Done"), "the tiles can still be moved")
 
             // The same without dragging, as a screen reader and a keyboard have it.
-            action("Topics", "Move Topics earlier")
+            action("My notes", "Move My notes earlier")
             waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "Gender" }
             click("Take Conjugation off Today")
             waitUntil(timeoutMillis = 10_000) { "Conjugation" !in tiles(app) }
             waitFor("Conjugation is off Today")
             click("Undo")
             waitUntil(timeoutMillis = 10_000) { "Conjugation" in tiles(app) }
-            assertEquals(listOf("Conjugation", "Expressions", "Topics", "Gender"), tiles(app))
+            assertEquals(listOf("Conjugation", "Expressions", "Notes", "Gender"), tiles(app))
 
             click("Add")
             click("Linking words")
@@ -111,9 +111,9 @@ class TodayTest {
             drag(place("Conjugation"), place("Topics"))
             assertEquals(emptyList(), tiles(app))
 
-            drag(handle("Le or la?"), handle("Topics"))
+            drag(handle("Le or la?"), handle("My notes"))
             waitUntil(timeoutMillis = 10_000) { tiles(app).isNotEmpty() }
-            assertEquals(listOf("Conjugation", "Expressions", "Topics", "Gender"), tiles(app).take(4))
+            assertEquals(listOf("Conjugation", "Expressions", "Notes", "Gender"), tiles(app).take(4))
             assertTrue(shows("Edit") && shows("Something else"), "the drop opens nothing")
         }
     }
@@ -129,7 +129,7 @@ class TodayTest {
             click("Add")
             click("Linking words")
             waitUntil(timeoutMillis = 10_000) { !shows("Undo") }
-            assertEquals(listOf("Gender", "Expressions", "Topics", "LinkingWords"), tiles(app))
+            assertEquals(listOf("Gender", "Expressions", "Notes", "LinkingWords"), tiles(app))
         }
     }
 
@@ -269,11 +269,11 @@ class TodayTest {
             runBlocking { app.container.settings.update { it.copy(uiTextScale = scale) } }
             runDesktopComposeUiTest(width = size.first, height = size.second) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-                waitFor("Topics")
+                waitFor("My notes")
                 val page = onAllNodes(scrolls).onFirst()
                 page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }
                 waitForIdle()
-                val last = onAllNodes(hasText("Topics") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                val last = onAllNodes(hasText("My notes") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
                 val tabs = onAllNodes(hasContentDescription("Browse")).fetchSemanticsNodes().map { it.boundsInRoot }.filter { it.top > size.second / 2 && size.first < 600 }
                 assertTrue(last.height > 0 && last.bottom <= (tabs.minOfOrNull { it.top } ?: size.second.toFloat()), "$size at $scale: $last, $tabs")
             }

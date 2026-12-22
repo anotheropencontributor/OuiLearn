@@ -31,6 +31,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -74,6 +75,7 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.notes.NoteSearch
 import app.ouilearn.core.search.ContentHits
 import app.ouilearn.core.search.ContentSearch
 import app.ouilearn.core.search.PracticeHit
@@ -118,12 +120,15 @@ import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammar.line
 import app.ouilearn.ui.grammar.title
+import app.ouilearn.ui.notes.NoteLine
+import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.browse_loading
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.links_conjugation_tenses
+import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -170,8 +175,9 @@ data class SearchUi(
     val verb: VerbHit?,
     val content: ContentHits,
     val points: GrammarPoints,
+    val notes: List<NoteLine> = emptyList(),
 ) {
-    val isEmpty: Boolean get() = words.isEmpty() && verb == null && content.isEmpty
+    val isEmpty: Boolean get() = words.isEmpty() && verb == null && content.isEmpty && notes.isEmpty()
 }
 
 /**
@@ -184,6 +190,7 @@ class SearchViewModel(
     private val content: ContentRepository,
     private val deck: DeckRepository,
     settings: SettingsRepository,
+    notes: Flow<List<NoteLine>>,
 ) : ViewModel() {
     private class Library(val search: ContentSearch, val points: GrammarPoints)
 
@@ -199,6 +206,10 @@ class SearchViewModel(
 
     val state: StateFlow<SearchUi?> = combine(found.filterNotNull(), library, settings.settings, ::Triple)
         .mapLatest { (results, library, settings) -> search(results, library, settings) }
+        .combine(notes) { found, notes ->
+            val search = NoteSearch(found.query)
+            if (search.isEmpty) found else found.copy(notes = notes.filter { search.matches(it.title, it.text) })
+        }
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -261,11 +272,12 @@ fun SearchScreen(
     wordPane: (@Composable (id: String, onClose: () -> Unit) -> Unit)?,
     pointPane: @Composable (String) -> Unit,
     situationPane: @Composable (String) -> Unit,
+    onOpenNote: (NoteLine) -> Unit,
 ) {
     var typed by rememberSaveable { mutableStateOf("") }
     val query = start.inBar ?: typed
     val words = appViewModel(key = "search-words") { BrowseViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, BrowseFilter(query = query)) }
-    val vm = appViewModel(key = "search") { SearchViewModel(words.results, it.content, it.deck, it.settings) }
+    val vm = appViewModel(key = "search") { SearchViewModel(words.results, it.content, it.deck, it.settings, it.noteLines()) }
     LaunchedEffect(query) { words.query(query) }
     val ui by vm.state.collectAsStateWithLifecycle()
     // What shows beside the results, as the kind and id of a link.
@@ -280,6 +292,7 @@ fun SearchScreen(
             onWord = { hit -> if (hit.id == null) onOpenGrammarWord(hit.term) else if (wordPane != null) show(WORD, hit.id, onOpenEntry) else onOpenEntry(hit.id) },
             onPoint = { show(POINT, it, onOpenPoint) },
             onSituation = { id -> show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) } },
+            onOpenNote = onOpenNote,
             onOpenLink = onOpenLink,
             onOpenVerb = onOpenVerb,
             onOpenPlace = onOpenPlace,
@@ -360,6 +373,7 @@ private fun Results(
     onWord: (WordHit) -> Unit,
     onPoint: (String) -> Unit,
     onSituation: (String) -> Unit,
+    onOpenNote: (NoteLine) -> Unit,
     onOpenLink: (AppLink) -> Unit,
     onOpenVerb: (String) -> Unit,
     onOpenPlace: (SearchPlace) -> Unit,
@@ -444,6 +458,22 @@ private fun Results(
                     if (size > SHOWN && name !in whole) {
                         item(key = "all-$name") { SeeAll(stringResource(Res.string.search_show_all, size)) { whole += name } }
                     }
+                }
+                if (found.notes.isNotEmpty()) {
+                    group(Res.string.notes_title)
+                    items(some(found.notes, "notes"), key = { "n:${it.id}" }) { note ->
+                        val start = remember(note.text, found.query) { NoteSearch(found.query).line(note.text) }
+                        val title = note.title.ifBlank { start }
+                        PlaceRow(
+                            Icons.AutoMirrored.Outlined.StickyNote2,
+                            if (note.french) fr(title) else title,
+                            start.takeIf { it.isNotEmpty() && note.title.isNotBlank() },
+                            { onOpenNote(note) },
+                            french = note.french,
+                            lines = 1,
+                        )
+                    }
+                    rest(found.notes.size, "notes")
                 }
                 if (hits.points.isNotEmpty()) {
                     group(Res.string.grammar_title)

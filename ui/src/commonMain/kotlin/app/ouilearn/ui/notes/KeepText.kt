@@ -1,0 +1,119 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.notes
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import app.ouilearn.core.notes.NoteLimits
+import app.ouilearn.core.notes.noteStart
+import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.followsTabs
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.platform.rememberFullDay
+import app.ouilearn.ui.platform.screenReaderOn
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.keep_text_confirm
+import app.ouilearn.ui.res.keep_text_title
+import app.ouilearn.ui.res.keep_text_too_long
+import app.ouilearn.ui.res.note_too_long
+import org.jetbrains.compose.resources.stringResource
+
+/** Asks whether to make a note of a text shared from another app, and opens it with its ID. */
+@Composable
+fun KeepTextDialog(notes: OpenNotes, onOpen: (String) -> Unit) {
+    val text = notes.shared ?: return
+    val name = rememberFullDay()
+    val close = { notes.shared = null }
+    if (text.length > NoteLimits.TEXT) {
+        AlertDialog(
+            onDismissRequest = close,
+            text = { Text(stringResource(Res.string.keep_text_too_long, grouped(text.length), grouped(NoteLimits.TEXT))) },
+            confirmButton = { TextButton(onClick = close) { Text(stringResource(Res.string.action_close)) } },
+        )
+        return
+    }
+    AlertDialog(
+        onDismissRequest = close,
+        title = { Text(stringResource(Res.string.keep_text_title)) },
+        text = { Text(noteStart(text, SHOWN, between = "\n")) },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    close()
+                    notes.keepText(text, name, onOpen)
+                },
+            ) { Text(stringResource(Res.string.keep_text_confirm)) }
+        },
+        dismissButton = { TextButton(onClick = close) { Text(stringResource(Res.string.action_cancel)) } },
+    )
+}
+
+private const val SHOWN = 240
+
+/** Under a field for the note on a word, when what was put in it didn't fit. */
+@Composable
+fun NoteTooLong() = Text(stringResource(Res.string.note_too_long, grouped(NoteLimits.TEXT)))
+
+/** [content], a page, with what [OpenNotes] has to say at its foot while it is the page in front. */
+@Composable
+fun NoteMessages(content: @Composable () -> Unit) {
+    val open = LocalOpenNotes.current
+    Box(Modifier.fillMaxSize()) {
+        content()
+        if (open == null) return@Box
+        val message by open.message.collectAsStateWithLifecycle()
+        val snackbar = remember { SnackbarHostState() }
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        val unhurried = screenReaderOn()
+        val text = message?.let { stringResource(it.text) }
+        val action = message?.let { stringResource(it.action) }
+        LaunchedEffect(message, lifecycle) {
+            val now = message ?: return@LaunchedEffect
+            lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                val answer = snackbar.showSnackbar(
+                    text.orEmpty(),
+                    action,
+                    withDismissAction = unhurried,
+                    duration = if (unhurried) SnackbarDuration.Indefinite else SnackbarDuration.Long,
+                )
+                if (answer == SnackbarResult.ActionPerformed) open.act(now)
+                open.said(now)
+            }
+        }
+        SnackbarHost(
+            snackbar,
+            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = LocalTabBarClearance.current).followsTabs(),
+        )
+    }
+}

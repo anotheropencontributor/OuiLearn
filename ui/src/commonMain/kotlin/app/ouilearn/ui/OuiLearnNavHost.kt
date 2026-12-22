@@ -105,6 +105,9 @@ import app.ouilearn.ui.components.sideStepIn
 import app.ouilearn.ui.components.sideStepOut
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.textSizePinch
+import app.ouilearn.ui.notes.KeepTextDialog
+import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.rememberOpenNotes
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberCloseApp
 import app.ouilearn.ui.platform.rememberSystemBack
@@ -186,6 +189,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // How often the search was asked for while it was open already, which puts the cursor back in its field.
     var searchTicks by remember { mutableIntStateOf(0) }
     val leaving = remember { LeaveQuestion() }
+    val openNotes = rememberOpenNotes()
     fun isOpen(tab: Tab) = runCatching { nav.getBackStackEntry(tab.route) }.isSuccess
     fun goToTab(tab: Tab) {
         settingsFolder = null
@@ -368,6 +372,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         app.ouilearn.ui.components.LocalSidebar provides sidebar,
         LocalKeyHandlers provides keyHandlers,
         LocalLeaveQuestion provides leaving,
+        LocalOpenNotes provides openNotes,
         LocalPageKeys provides pageKeys,
         LocalShowShortcuts provides (hasHardwareKeyboard() && layoutSettings?.keyHints != false),
     ) {
@@ -444,6 +449,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 composable<GrammarRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(GrammarRoute, back) } }
                 composable<SituationsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(SituationsRoute, back) } }
                 composable<TopicsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(TopicsRoute, back) } }
+                composable<NotesRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(NotesRoute, back) } }
+                screen<NoteRoute> { back -> page(back.toRoute<NoteRoute>(), back) }
                 screen<TopicRoute> { back -> page(back.toRoute<TopicRoute>(), back) }
                 screen<GrammarPointRoute> { back -> page(back.toRoute<GrammarPointRoute>(), back) }
                 screen<LookUpRoute>(fullWidth = wide) { back -> page(back.toRoute<LookUpRoute>(), back) }
@@ -539,6 +546,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
             val liveSettings by container.settingsState.collectAsStateWithLifecycle()
             val scope = androidx.compose.runtime.rememberCoroutineScope()
+            KeepTextDialog(openNotes) { nav.navigate(NoteRoute(it)) }
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
@@ -605,6 +613,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
                 Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
                 Launch.Shortcuts -> shortcutsOpen = true
+                is Launch.Keep -> openNotes.shared = request.text
             }
         }
         onLaunchHandled()

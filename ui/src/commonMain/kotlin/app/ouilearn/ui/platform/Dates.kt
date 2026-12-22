@@ -31,6 +31,9 @@ enum class DateStyle {
     /** "Sun, Dec 14": the calendar's selected day. */
     WeekdayDayMonth,
 
+    /** "Sunday 14 December" or "Sunday, December 14", with a capital letter: a note's name, read through [rememberFullDay]. */
+    FullDay,
+
     /** "December 2026", with a capital letter: the calendar's title. */
     MonthYear,
 
@@ -64,6 +67,21 @@ fun rememberDayAndMonth(): (LocalDate) -> String {
 }
 
 private val FIRST = Regex("^1\\s")
+
+/** Writes a weekday with its date in full, « Vendredi 1er janvier » for the first of a month in French. */
+@Composable
+fun rememberFullDay(): (LocalDate) -> String {
+    val write = rememberDateFormatter(DateStyle.FullDay)
+    val french = LocalLocale.current.language == "fr"
+    return remember(write, french) {
+        { date ->
+            val text = write(date).replaceFirstChar { it.uppercaseChar() }
+            if (french && date.day == 1) text.replaceFirst(FIRST_AFTER_WEEKDAY, " 1er ") else text
+        }
+    }
+}
+
+private val FIRST_AFTER_WEEKDAY = Regex("\\s1\\s")
 
 /** True when the device shows times on a 24-hour clock. */
 @Composable

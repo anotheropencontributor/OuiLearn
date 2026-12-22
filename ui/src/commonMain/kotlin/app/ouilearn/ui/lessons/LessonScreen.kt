@@ -84,8 +84,10 @@ import app.ouilearn.core.lessons.LessonLine
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ConjugationChoices
+import app.ouilearn.data.NotePage
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
@@ -103,10 +105,12 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.MissedSentence
 import app.ouilearn.ui.components.MissedSentences
+import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.NextForYou
 import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.Overview
@@ -150,6 +154,9 @@ import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.NotesOnPage
+import app.ouilearn.ui.notes.PinButton
+import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
@@ -217,6 +224,7 @@ fun LessonScreen(
     onOpenLink: (AppLink) -> Unit = {},
     onOpenEntry: (String) -> Unit = {},
     onMakeOwn: (String) -> Unit = {},
+    onOpenNote: (Any) -> Unit = {},
 ) {
     val vm = appViewModel(key = "lesson-$id") { LessonViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.lessonProgress, it.scope, it.settings, it.sounds, it.speaker, it.study, id) }
     val stage = vm.state.collectAsStateWithLifecycle().value.stage
@@ -226,11 +234,11 @@ fun LessonScreen(
     // A panel set aside stays aside for the visit, the questions included.
     val read = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     if (stage == LessonStage.Practise) {
-        CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(vm, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn) }
+        CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(vm, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote) }
     } else {
         read.SaveableStateProvider("read") {
             OverviewFrame(overview = stage == LessonStage.Learn) { beside ->
-                LessonPage(vm, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn)
+                LessonPage(vm, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote)
             }
         }
     }
@@ -245,6 +253,7 @@ private fun LessonPage(
     onOpenLink: (AppLink) -> Unit,
     onOpenEntry: (String) -> Unit,
     onMakeOwn: (String) -> Unit,
+    onOpenNote: (Any) -> Unit,
 ) {
     val ui by vm.state.collectAsStateWithLifecycle()
     val marks by vm.words.marks.collectAsStateWithLifecycle()
@@ -283,6 +292,7 @@ private fun LessonPage(
             val title = lesson?.let { fr(it.title(french)) }.orEmpty()
             if (ui.stage == LessonStage.Learn) {
                 BackBar(title, handleBack) {
+                    if (lesson != null) WriteNoteButton(NotePage(NoteLinkKind.Lesson, lesson.id))
                     OverviewButton()
                     if (lesson != null) {
                         val label = stringResource(if (ui.done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done)
@@ -298,8 +308,13 @@ private fun LessonPage(
                             }
                         }
                     }
-                    lesson?.let { ReportButton("Lesson", it.title(false), it.id, Res.string.report_title_lesson) }
-                    InfoButton(FeatureInfo.Lessons)
+                    if (LocalWideLayout.current) {
+                        lesson?.let { ReportButton("Lesson", it.title(false), it.id, Res.string.report_title_lesson) }
+                        InfoButton(FeatureInfo.Lessons)
+                    } else {
+                        // On a phone the lesson's name needs the room.
+                        MoreButton(listOfNotNull(lesson?.let { reportItem("Lesson", it.title(false), it.id, Res.string.report_title_lesson) }, infoItem(FeatureInfo.Lessons)))
+                    }
                 }
             } else {
                 val mark = MenuItem(stringResource(if (ui.done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done), if (ui.done) "checkmark.circle.fill" else "checkmark.circle") { vm.mark(!ui.done) }
@@ -325,7 +340,7 @@ private fun LessonPage(
                 LessonStage.Learn -> LearnPage(
                     lesson, ui, french, beside, vm::speak, onStart = vm::start, onLearnWords = vm::learnWords,
                     marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
-                    onPlayConversation = vm::playConversation,
+                    onPlayConversation = vm::playConversation, onOpenNote = onOpenNote,
                 )
                 LessonStage.Practise -> TapWords(vm.words) {
                     PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.round.index) }, onSpeak = vm::speak)
@@ -361,6 +376,7 @@ private fun LearnPage(
     onWordChip: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit,
     onPlayConversation: () -> Unit,
+    onOpenNote: (Any) -> Unit,
 ) {
     val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
     val parts = lessonParts(lesson, ui, french, beside)
@@ -502,6 +518,7 @@ private fun LearnPage(
                     }
                 }
             }
+            item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Lesson, lesson.id), onOpenNote, Modifier.padding(top = 8.dp)) }
         }
     }
     Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onLearnWords) }
@@ -746,8 +763,9 @@ private fun FinishedPage(
                     )
                 }
             }
-            MissedSentences(ui.round.missed.map { missedSentence(ui.exercises[it], ui.given[it], putRight = it in ui.round.putRight) }, onSpeak)
-            if (ui.joined.isNotEmpty() && perfect) Joined(ui.joined, onSpeak)
+            val page = ui.lesson?.let { NotePage(NoteLinkKind.Lesson, it.id) }
+            MissedSentences(ui.round.missed.map { missedSentence(ui.exercises[it], ui.given[it], putRight = it in ui.round.putRight, page) }, onSpeak)
+            if (ui.joined.isNotEmpty() && perfect) Joined(ui.joined, page, onSpeak)
             if (ui.words.isNotEmpty()) LessonWords(ui, onLearnWords)
             if (ui.joined.isNotEmpty() && !perfect) {
                 EndLine(pluralStringResource(Res.plurals.lesson_joined, ui.joined.size, ui.joined.size), pluralStringResource(Res.plurals.lesson_joined_line, ui.joined.size))
@@ -781,7 +799,7 @@ private const val JOINED_SHOWN = 2
 
 /** The [sentences] that just joined the learner's cards, on one yellow panel. */
 @Composable
-private fun Joined(sentences: List<LessonLine>, onSpeak: (String) -> Unit) {
+private fun Joined(sentences: List<LessonLine>, page: NotePage?, onSpeak: (String) -> Unit) {
     EndHeading(pluralStringResource(Res.plurals.lesson_joined, sentences.size, sentences.size), pluralStringResource(Res.plurals.lesson_joined_line, sentences.size))
     var all by rememberSaveable { mutableStateOf(false) }
     val shown = if (all) sentences else sentences.take(JOINED_SHOWN)
@@ -800,6 +818,7 @@ private fun Joined(sentences: List<LessonLine>, onSpeak: (String) -> Unit) {
                             Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen, tint = MaterialTheme.colorScheme.primary)
                         }
                     }
+                    if (page != null) Box(Modifier.offset(x = Spacing.m)) { PinButton(line.fr, en(line.en), page) }
                 }
             }
         }
@@ -835,10 +854,11 @@ private fun LessonWords(ui: LessonUi, onLearnWords: () -> Unit) {
 
 /** A missed exercise's finished sentence, with the reason for the answer or, without one, its meaning. */
 @Composable
-private fun missedSentence(exercise: Exercise, given: String?, putRight: Boolean): MissedSentence = MissedSentence(
+private fun missedSentence(exercise: Exercise, given: String?, putRight: Boolean, page: NotePage?): MissedSentence = MissedSentence(
     french = if (exercise.type == ExerciseType.Gap) filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer) else AnnotatedString(fr(exercise.sentence), answerStyle()),
     spoken = exercise.sentence,
     reason = exercise.why?.let { fr(it) } ?: en(exercise.en),
     answered = given?.let { fr(it) },
     putRight = putRight,
+    page = page,
 )

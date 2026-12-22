@@ -35,6 +35,7 @@ import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.UnsavedNotice
 import app.ouilearn.ui.components.appContainer
@@ -50,6 +51,10 @@ import app.ouilearn.ui.lessons.LessonScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.mistakes.MistakeScreen
 import app.ouilearn.ui.mistakes.MistakesScreen
+import app.ouilearn.ui.notes.NoteFrame
+import app.ouilearn.ui.notes.NoteMessages
+import app.ouilearn.ui.notes.NoteScreen
+import app.ouilearn.ui.notes.NotesScreen
 import app.ouilearn.ui.onboarding.OnboardingScreen
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.phrasebook.PhrasebookScreen
@@ -153,7 +158,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, ListenRoute, is LookUpRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
 
@@ -198,7 +203,17 @@ private fun Tappable(nav: Navigator, here: String? = null, page: @Composable () 
 fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = noSwipe) {
     val container = appContainer()
     val unsaved by container.unsaved.collectAsStateWithLifecycle()
-    UnsavedNotice(unsaved, container::retryUnsaved) { RoutePage(route, nav, tabs, swipe) }
+    val page = @Composable { RoutePage(route, nav, tabs, swipe) }
+    UnsavedNotice(unsaved, container::retryUnsaved) {
+        NoteMessages {
+            when (route) {
+                is LessonRoute, is ReadingRoute, is SituationRoute, is MistakeRoute, is EntryRoute -> NoteFrame(nav, content = page)
+                // A list keeps room for what is open beside it.
+                BrowseRoute, SearchRoute, is WordsRoute, SituationsRoute, is LookUpRoute -> NoteFrame(nav, least = TWO_PANE_WIDTH, content = page)
+                else -> page()
+            }
+        }
+    }
 }
 
 @Composable
@@ -231,6 +246,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onOpenLesson = { nav.open(LessonRoute(it)) },
             onMakeOwn = { nav.open(EditRoute(term = it)) },
+            onOpenNote = { nav.open(it) },
         )
     }
     val topicPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
@@ -255,6 +271,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onEdit = { nav.open(EditRoute(it)) },
                 onOpenLink = openLink,
                 onOpenText = openText,
+                onOpenNote = { nav.open(it) },
                 inPane = true,
             )
         }
@@ -342,6 +359,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     onPractise = { nav.open(DrillRoute(it)) },
                     onOpenLesson = { nav.open(LessonRoute(it)) },
                     onOpenLink = openLink,
+                    onOpenNote = { nav.open(it) },
                 )
             }
         }
@@ -369,6 +387,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     wordPane = wordPane,
                     pointPane = { pointPage(it, null) },
                     situationPane = { situationPage(it, null) },
+                    onOpenNote = { note -> nav.open(note.entryId?.let(::EntryRoute) ?: NoteRoute(note.id)) },
                 )
             }
             if (route == SearchRoute) {
@@ -436,6 +455,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpenLink = openLink,
                 onOpenEntry = { nav.open(EntryRoute(it)) },
                 onMakeOwn = { nav.open(EditRoute(term = it)) },
+                onOpenNote = { nav.open(it) },
             )
         }
         is PickWordsRoute -> swipe(true) { PickWordsScreen(known = route.known, onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }) }
@@ -457,6 +477,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     onOpenEntry = { nav.open(EntryRoute(it)) },
                     onMakeOwn = { nav.open(EditRoute(term = it)) },
                     onOpenLink = openLink,
+                    onOpenNote = { nav.open(it) },
                     // The next text replaces this one, so back still returns to the list.
                     onOpenReading = { nav.replace(ReadingRoute(it, listen = route.listen)) },
                 )
@@ -520,10 +541,16 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                         onEdit = { nav.open(EditRoute(it)) },
                         onOpenLink = openLink,
                         onOpenText = openText,
+                        onOpenNote = { nav.open(it) },
                         onNoteFocusChanged = { noteFocused = it },
                     )
                 }
             }
+        }
+        NotesRoute -> swipe(true) { NotesScreen(onBack = { nav.close() }, onOpen = { nav.open(it) }, wordPane = wordPane) }
+        is NoteRoute -> {
+            var writing by remember { mutableStateOf(false) }
+            swipe(!writing) { NoteScreen(route, onBack = { nav.close() }, onOpen = { nav.open(it) }, onFocus = { writing = it }) }
         }
         is GrammarWordRoute -> swipe(true) {
             GrammarWordScreen(

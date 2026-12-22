@@ -41,6 +41,25 @@ class LaunchTest {
         assertEquals(Launch.Search, Launch.from(intent))
     }
 
+    /** A short line is looked up as before. A longer text, or one of several lines, can go into a note, whole. */
+    @Test
+    fun aLongerSharedTextIsKept() {
+        fun shared(text: String) = Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, text))
+        assertEquals(Launch.Keep("Cours déplacé\nBonjour à tous,\n\nà jeudi !"), shared("Cours déplacé\r\nBonjour à tous,\r\n\r\nà jeudi !\n"))
+        val long = "Le cours de jeudi aura lieu à 14 h dans la salle 204, au deuxième étage du bâtiment des langues."
+        assertEquals(Launch.Keep(long), shared(long))
+        // A browser puts the page's address under the words that were shared.
+        assertEquals(Launch.LookUp("avoir beau"), shared("« avoir beau »\nhttps://example.org/article"))
+        // The links of a longer text are part of it.
+        val lesson = "À lire :\nhttps://example.org/un\nÀ écouter :\nhttps://example.org/deux\nÀ jeudi"
+        assertEquals(Launch.Keep(lesson), shared(lesson))
+        val huge = "mot ".repeat(20_000).trim()
+        assertEquals(Launch.Keep(huge), shared(huge))
+        // The text-selection menu says "look up", whatever is selected.
+        val selected = Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, "premier\nsecond")
+        assertEquals(Launch.LookUp("premier"), Launch.from(selected))
+    }
+
     @Test
     fun shortcutsAndPlainLaunches() {
         assertEquals(Launch.Study, Launch.from(Intent(Launch.ACTION_STUDY)))

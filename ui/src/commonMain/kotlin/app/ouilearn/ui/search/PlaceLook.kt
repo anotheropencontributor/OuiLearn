@@ -12,6 +12,7 @@
 package app.ouilearn.ui.search
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.StickyNote2
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
@@ -46,6 +47,7 @@ import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.GrammarRoute
 import app.ouilearn.ui.ListenRoute
 import app.ouilearn.ui.MistakesRoute
+import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.PractiseRoute
 import app.ouilearn.ui.ProgressPartRoute
@@ -66,6 +68,7 @@ import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.browse_all_words_line
 import app.ouilearn.ui.res.browse_grammar_line
+import app.ouilearn.ui.res.browse_notes_line
 import app.ouilearn.ui.res.browse_own_cards
 import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.conj_title
@@ -76,6 +79,7 @@ import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today
+import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
@@ -128,6 +132,7 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Situations -> PlaceLook(Icons.Outlined.QuestionAnswer, Res.string.sayit_tab_situations, Res.string.browse_situations_line, SituationsRoute)
         SearchPlace.Words -> PlaceLook(Icons.Outlined.SortByAlpha, Res.string.browse_all_words, Res.string.browse_all_words_line, WordsRoute())
         SearchPlace.MyCards -> PlaceLook(Icons.Outlined.EditNote, Res.string.browse_own_cards, null, WordsRoute(show = WordGroup.Own.name))
+        SearchPlace.Notes -> PlaceLook(Icons.AutoMirrored.Outlined.StickyNote2, Res.string.notes_title, Res.string.browse_notes_line, NotesRoute)
         SearchPlace.AddCard -> PlaceLook(Icons.Outlined.Add, Res.string.action_add_card, null, EditRoute())
         SearchPlace.EasierWords -> PlaceLook(Icons.Outlined.FilterList, Res.string.triage_title, null, TriageRoute)
         SearchPlace.Progress -> PlaceLook(Icons.Outlined.Insights, Res.string.nav_progress, null, TAB_PROGRESS)

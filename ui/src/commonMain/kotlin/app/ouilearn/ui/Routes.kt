@@ -64,7 +64,7 @@ import kotlinx.serialization.Serializable
 @Serializable object TriageRoute
 @Serializable data class SituationRoute(val id: String)
 
-/** [lookedAt] is a lesson opened from a question, for its rule: it isn't what Today offers to finish. */
+/** [lookedAt] is a lesson opened from a question or a note, for its rule: it isn't what Today offers to finish. */
 @Serializable data class LessonRoute(val id: String, val lookedAt: Boolean = false)
 
 /** Easier words to pick from a list; with [known], a level whose words all start out ticked. */
@@ -82,3 +82,13 @@ import kotlinx.serialization.Serializable
 @Serializable data class GrammarWordRoute(val term: String)
 @Serializable data class EditRoute(val id: String? = null, val term: String? = null)
 @Serializable data class LookUpRoute(val text: String)
+
+/** My notes. */
+@Serializable object NotesRoute
+
+/**
+ * The free note [id], or with a [title] a new one of that name. [pageKind] and [pageId] are the page it was
+ * opened from, a `NotePage`, and [write] puts the cursor in its text.
+ */
+@Serializable
+data class NoteRoute(val id: String, val title: String? = null, val pageKind: String? = null, val pageId: String? = null, val write: Boolean = false)

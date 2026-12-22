@@ -202,6 +202,8 @@
         <item quantity="other">Check %1$d words</item>
     </plurals>
     <string name="today_tile_topics">Pick what to learn</string>
+    <string name="today_practice_notes">Practice and notes</string>
+    <string name="today_tile_notes">Write your first one</string>
     <string name="today_minute">When you have a minute</string>
     <string name="today_see_more">See more</string>
     <string name="today_your_words">Your words so far</string>
@@ -571,6 +573,78 @@
     <string name="entry_reset">Reset progress</string>
     <string name="entry_reset_title">Reset this card?</string>
     <string name="entry_reset_body">Both directions go back to new. Your review history stays in your statistics.</string>
+    <string name="note_with">With %1$s</string>
+    <string name="note_saved">saved</string>
+    <string name="note_unsaved">not saved yet</string>
+    <string name="note_title_hint">Title</string>
+    <string name="note_text_hint">Write or paste anything</string>
+    <string name="note_word_hint">Put the cursor on a word to see what it means</string>
+    <string name="note_put_back">Put the text back</string>
+    <string name="note_too_long">That is too long for a note, so it wasn’t added. A note holds up to %1$s characters.</string>
+    <string name="note_title_too_long">A title has up to %1$s characters. The rest can go in the note.</string>
+    <string name="note_expand">Open on its own page</string>
+    <string name="note_all">All my notes</string>
+    <string name="note_delete">Delete note</string>
+    <string name="note_deleted">Note deleted</string>
+    <string name="note_emptied">Empty note removed</string>
+    <string name="note_kept">Kept in My notes</string>
+    <string name="notes_add_tile">Add to Today</string>
+    <string name="note_pin">Keep in My notes</string>
+    <string name="note_unpin">Take out of My notes</string>
+    <string name="note_let_go">Taken out of My notes</string>
+    <string name="note_written_with">Written with</string>
+    <string name="note_words">Words added from this note</string>
+    <string name="note_from_word">You added this word from here</string>
+    <string name="note_kind_mistake">Common mistake</string>
+    <string name="note_kind_situation">Situation</string>
+    <string name="note_kind_text">Text</string>
+    <string name="note_kind_word">Word</string>
+    <string name="note_beside_lesson">Open beside the lesson</string>
+    <string name="note_beside_text">Open beside the text</string>
+    <string name="note_beside_page">Open beside the page</string>
+    <string name="note_changed">Last changed %1$s</string>
+    <string name="note_changed_today">Last changed today at %1$s</string>
+    <string name="note_pasted">Pasted %1$s</string>
+    <string name="note_pasted_today">Pasted today</string>
+    <string name="notes_title">My notes</string>
+    <string name="notes_new">New note</string>
+    <string name="notes_search">Search my notes</string>
+    <string name="notes_empty">Write down what you want to keep: a rule from class, a sentence you heard, a word to look up later.</string>
+    <string name="notes_on_page">Your notes</string>
+    <string name="notes_last_week">Last week</string>
+    <string name="notes_earlier">Earlier</string>
+    <string name="notes_take">Take notes from a backup</string>
+    <string name="notes_take_help">Adds the notes in a backup to yours and changes nothing else</string>
+    <string name="notes_take_title">Add these notes?</string>
+    <string name="notes_take_only">Only the notes come from this backup. Your progress stays as it is.</string>
+    <plurals name="notes_take_added">
+        <item quantity="one">%1$d note to add</item>
+        <item quantity="other">%1$d notes to add</item>
+    </plurals>
+    <plurals name="notes_take_changed">
+        <item quantity="one">%1$d note to update</item>
+        <item quantity="other">%1$d notes to update</item>
+    </plurals>
+    <plurals name="notes_take_doubled">
+        <item quantity="one">%1$d note changed in both places, so you will have both versions</item>
+        <item quantity="other">%1$d notes changed in both places, so you will have both versions</item>
+    </plurals>
+    <plurals name="notes_take_deleted">
+        <item quantity="one">%1$d note you deleted here stays deleted</item>
+        <item quantity="other">%1$d notes you deleted here stay deleted</item>
+    </plurals>
+    <plurals name="notes_take_wordless">
+        <item quantity="one">%1$d note left out, as its word isn’t in the app</item>
+        <item quantity="other">%1$d notes left out, as their words aren’t in the app</item>
+    </plurals>
+    <string name="notes_take_confirm">Add</string>
+    <string name="notes_take_nothing">There are no notes to add from this backup</string>
+    <string name="notes_taken">Notes added</string>
+    <string name="notes_untaken">Your notes are as they were before</string>
+    <string name="keep_text_title">Keep this text in My notes?</string>
+    <string name="keep_text_confirm">Make a note</string>
+    <string name="keep_text_too_long">This text is too long for a note. It has %1$s characters, and a note holds up to %2$s. Share a shorter part of it.</string>
+    <string name="entry_deleted">Card deleted</string>
     <string name="entry_delete_title">Delete this card?</string>
     <string name="entry_delete_body">This removes your card and its progress.</string>
     <string name="direction_fr_en">French → English</string>
@@ -1449,6 +1523,7 @@
     <string name="browse_slipping">Still slipping</string>
     <string name="browse_find_by">Find by</string>
     <string name="browse_topics_line">Health, texting, travel, and %1$d more</string>
+    <string name="browse_notes_line">Your own notes, and the sentences you kept</string>
     <string name="browse_grammar_line">Imparfait, object pronouns, negation</string>
     <string name="browse_situations_line">What to say, from formal to casual</string>
     <string name="browse_level_line">A1 to C2, most common words first</string>

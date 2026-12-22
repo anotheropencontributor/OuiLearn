@@ -449,13 +449,29 @@ class StudyViewModel(
 
     fun speak(text: String) = speaker.speak(text, _state.value.settings)
 
-    /** Saves the learner's note on the word shown, the same note its page keeps. A blank note removes it. */
-    fun saveNote(text: String) {
+    /**
+     * Saves the learner's note on the word shown, the same note its page keeps. A blank note removes it,
+     * and [removed] is told how to bring it back.
+     */
+    fun saveNote(text: String, removed: (undo: suspend () -> Unit) -> Unit = {}) {
         val id = _state.value.entry?.id ?: return
         val kept = text.trim().ifEmpty { null }
-        if (kept != null) notes[id] = kept else notes.remove(id)
-        _state.update { if (it.entry?.id == id) it.copy(note = kept) else it }
-        viewModelScope.launch { deck.saveNote(id, text) }
+        val before = notes[id]
+        show(id, kept)
+        viewModelScope.launch {
+            val change = deck.saveNote(id, text)
+            if (kept == null && change != null) {
+                removed {
+                    deck.notes.undo(change)
+                    show(id, before)
+                }
+            }
+        }
+    }
+
+    private fun show(id: String, note: String?) {
+        if (note != null) notes[id] = note else notes.remove(id)
+        _state.update { if (it.entry?.id == id) it.copy(note = note) else it }
     }
 
     /** Shows the next card, or says when it is due if only cards in their learning steps are left. */

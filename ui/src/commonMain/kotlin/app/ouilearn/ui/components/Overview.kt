@@ -78,6 +78,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.RailSide
+import app.ouilearn.ui.notes.LocalNoteBeside
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.overview_show
 import app.ouilearn.ui.res.round_answered
@@ -125,7 +126,8 @@ private const val OPEN_THRESHOLD = 0.001f
 fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, page: @Composable (beside: Boolean) -> Unit) {
     var shown by rememberSaveable { mutableStateOf(true) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val beside = overview && LocalWideLayout.current && maxWidth >= OverviewPageWidth
+        // A note beside the page has the overview's room.
+        val beside = overview && !LocalNoteBeside.current && LocalWideLayout.current && maxWidth >= OverviewPageWidth
         val scale = readingScale()
         val text = textWidth * scale
         val panel = (maxWidth - text - OVERVIEW_EDGE - OVERVIEW_GAP).coerceIn(OVERVIEW_WIDTH, OVERVIEW_WIDTH * scale)

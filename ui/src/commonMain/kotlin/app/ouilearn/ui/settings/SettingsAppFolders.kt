@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.settings
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
 import app.ouilearn.data.AnimationSpeed
 import app.ouilearn.data.AutoBackupSchedule
@@ -29,6 +31,9 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.tabletScreen
+import app.ouilearn.ui.notes.TakeNotesDialogs
+import app.ouilearn.ui.notes.TakenNotice
+import app.ouilearn.ui.notes.rememberTakeNotes
 import app.ouilearn.ui.platform.Launcher
 import app.ouilearn.ui.platform.LauncherIcon
 import app.ouilearn.ui.platform.LauncherIcons
@@ -67,6 +72,8 @@ import app.ouilearn.ui.res.feedback_feature
 import app.ouilearn.ui.res.feedback_help
 import app.ouilearn.ui.res.font_sans
 import app.ouilearn.ui.res.font_serif
+import app.ouilearn.ui.res.notes_take
+import app.ouilearn.ui.res.notes_take_help
 import app.ouilearn.ui.res.rail_side_left
 import app.ouilearn.ui.res.rail_side_right
 import app.ouilearn.ui.res.reset_summary
@@ -112,6 +119,7 @@ import app.ouilearn.ui.res.settings_ui_text_size_pinch
 import app.ouilearn.ui.res.settings_wide_layout
 import app.ouilearn.ui.res.settings_wide_layout_help
 import app.ouilearn.ui.res.store_backup_note
+import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.dynamicColorScheme
 import app.ouilearn.ui.theme.paletteScheme
 import app.ouilearn.ui.tutorial.TOUR_PAGES
@@ -365,6 +373,10 @@ internal fun DataFolder(
     ActionRow(stringResource(Res.string.backup_import), stringResource(Res.string.backup_import_help)) {
         if (!importLauncher.launch(listOf("*/*"))) vm.showMessage(SettingsMessage.BackupFailed)
     }
+    val taking = rememberTakeNotes()
+    ActionRow(stringResource(Res.string.notes_take), stringResource(Res.string.notes_take_help), onClick = taking::pick)
+    TakenNotice(taking, Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s))
+    TakeNotesDialogs(taking)
     ActionRow(stringResource(Res.string.anki_export), stringResource(Res.string.anki_export_help)) {
         if (!ankiLauncher.launch("ouilearn-anki-${today()}.txt")) vm.showMessage(SettingsMessage.BackupFailed)
     }

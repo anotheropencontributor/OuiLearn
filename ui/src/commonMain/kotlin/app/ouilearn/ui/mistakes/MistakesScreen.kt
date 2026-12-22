@@ -56,6 +56,8 @@ import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.mistakes.MistakeFile
+import app.ouilearn.core.notes.NoteLinkKind
+import app.ouilearn.data.NotePage
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
@@ -86,6 +88,8 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.notes.NotesOnPage
+import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
@@ -211,12 +215,12 @@ private fun MistakeRow(m: Mistake, onClick: () -> Unit) {
 }
 
 @Composable
-fun MistakeScreen(id: String, onBack: () -> Unit, onPractise: (String) -> Unit, onOpenLesson: (String) -> Unit = {}, onOpenLink: (AppLink) -> Unit = {}) {
-    OverviewFrame { beside -> MistakePage(id, beside, onBack, onPractise, onOpenLesson, onOpenLink) }
+fun MistakeScreen(id: String, onBack: () -> Unit, onPractise: (String) -> Unit, onOpenLesson: (String) -> Unit = {}, onOpenLink: (AppLink) -> Unit = {}, onOpenNote: (Any) -> Unit = {}) {
+    OverviewFrame { beside -> MistakePage(id, beside, onBack, onPractise, onOpenLesson, onOpenLink, onOpenNote) }
 }
 
 @Composable
-private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPractise: (String) -> Unit, onOpenLesson: (String) -> Unit, onOpenLink: (AppLink) -> Unit) {
+private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPractise: (String) -> Unit, onOpenLesson: (String) -> Unit, onOpenLink: (AppLink) -> Unit, onOpenNote: (Any) -> Unit) {
     val file = mistakeFile()
     val m = file?.mistakes?.firstOrNull { it.id == id }
     val container = appContainer()
@@ -225,6 +229,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
     PageScaffold(
         topBar = {
             BackBar("", onBack) {
+                WriteNoteButton(NotePage(NoteLinkKind.Mistake, id))
                 OverviewButton()
                 m?.let { ReportButton("Common mistake", it.title, it.id, Res.string.report_title_mistake) }
             }
@@ -260,6 +265,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
                         Spacer(Modifier.height(4.dp))
                         MistakeNext(m, lessons, french, onPractise, onOpenLesson, onOpenLink, Modifier.padding(top = 8.dp))
                     }
+                    NotesOnPage(NotePage(NoteLinkKind.Mistake, id), onOpenNote, Modifier.padding(top = 8.dp))
                     Spacer(Modifier.height(24.dp))
                 }
             }

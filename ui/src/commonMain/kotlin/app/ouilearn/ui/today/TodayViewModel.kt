@@ -34,6 +34,8 @@ import app.ouilearn.ui.browse.slippingWords
 import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.lessons.LessonLibrary
 import app.ouilearn.ui.lessons.LessonsUi
+import app.ouilearn.ui.notes.NoteLine
+import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.platform.nowMillis
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -92,6 +94,8 @@ data class TilesUi(
     /** The levels each phrase trainer asks about. */
     val phraseLevels: Map<PhraseKind, Set<Level>>,
     val tenses: TileTenses,
+    /** The note changed last, or null before the first. */
+    val note: NoteLine? = null,
 )
 
 /** The study days that still count as the first ones. */
@@ -180,14 +184,15 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         },
         flow { emit(data.content.topics()) },
         combine(data.phraseSetup.choices, data.conjugationSetup.choices, ::Pair),
-        combine(settings, data.lessonProgress.finishedFlow(), ::Pair),
-    ) { untriaged, available, topics, (phrases, conjugation), (settings, finished) ->
+        combine(settings, data.lessonProgress.finishedFlow(), data.noteLines(), ::Triple),
+    ) { untriaged, available, topics, (phrases, conjugation), (settings, finished, notes) ->
         TilesUi(
             level = settings.startLevel,
             untriaged = untriaged,
             topics = topics.filter { it.id in settings.topics },
             phraseLevels = PhraseKind.entries.associateWith { phrases.getValue(it).levelsFor(settings.startLevel, available.getValue(it)) },
             tenses = TileTenses.of(settings.startLevel, conjugation, data.content.lessons().lessons, finished),
+            note = notes.firstOrNull(),
         )
     }.shared()
 

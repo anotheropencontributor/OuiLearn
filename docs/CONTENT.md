@@ -127,7 +127,7 @@ To add words without changing the ones learners already study, build with `--ext
 - A new word never takes an id that is shipped, retired, or renamed in `ids.json`, and never repeats a word in `core.json` or `topics.json`. New words keep the rank and level of this build.
 - Crude new words are left out, not unlisted. A word labelled vulgar or listed in `tools/profanity_terms.txt` is skipped, and so is a meaning whose English gloss is crude (*astiquer* keeps *to polish* only).
 - The deck's ids leave accents out, so of two words that differ only by an accent, the rarer one is skipped (*marche* beside *marché*, *côte* beside *côté*). Those worth having are written by hand in `core.json` under ids of their own (`marche-walk`, `cote-coast`).
-- A rebuild without `--extend` leaves out every word whose spelling is a term in `core.json`, whatever its part of speech, apart from the numbers (*neuf* is also new, *mille* a mile). The noun *bête* (`lx-bete-noun`) would go because of the hand-written adjective. `IdRegistryTest` fails when a shipped id disappears, and `--extend` never removes a word.
+- A rebuild without `--extend` leaves out every word whose spelling is a term in `core.json`, whatever its part of speech, apart from the numbers (*neuf* is also new, *mille* a mile), and every word that has a topic card. The noun *bête* (`lx-bete-noun`) would go because of the hand-written adjective. `IdRegistryTest` fails when a shipped id disappears, and `--extend` never removes a word.
 
 What the builder takes from Wiktionary:
 

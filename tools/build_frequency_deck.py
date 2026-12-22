@@ -2559,6 +2559,7 @@ def main():
             for e in json.loads((DECK_DIR / name).read_text(encoding="utf-8"))["entries"]:
                 other_words.add(e["term"].lower())
         other_words |= {e["term"].lower() for e in shipped}
+    topic_words = {(e["term"].lower(), e.get("pos")) for e in json.loads((DECK_DIR / "topics.json").read_text(encoding="utf-8"))["entries"]}
 
     candidates = [(l, c) for l, c in ranked if l not in core_terms][: args.limit * 2]
     wanted = {(l, POS[c][0]) for l, c in candidates}
@@ -2580,6 +2581,10 @@ def main():
             continue
         # Merged (ids.json "renamed") and retired cards stay gone; IdRegistryTest fails if one comes back.
         if not args.extend and entry["id"] in taken:
+            continue
+        # Nor does a word that a topic card teaches: build_topics.py refuses a second card for it.
+        word = entry["term"].lower()
+        if not args.extend and topic_words & {(word, entry["pos"]), (word, None)}:
             continue
         ids.add(entry["id"])
         grammar_note(entry, meanings)

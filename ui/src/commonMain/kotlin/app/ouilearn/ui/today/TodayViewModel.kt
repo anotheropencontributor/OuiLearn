@@ -219,12 +219,12 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         viewModelScope.launch { data.lastActivity.choose(step, day.first()) }
     }
 
-    /** Saves [tiles] as the learner's own, in that order. */
     /** Puts a step of [kind] at the end of the routine. */
     fun addStep(kind: RoutineKind) {
         viewModelScope.launch { data.settings.update { it.copy(routine = it.routine.plus(kind)) } }
     }
 
+    /** Saves [tiles] as the learner's own, in that order. */
     fun saveTiles(tiles: List<TodayTile>) = keepTiles { TodayTiles.saved(tiles, it) }
 
     /** Puts back the tiles as they were [saved]. */

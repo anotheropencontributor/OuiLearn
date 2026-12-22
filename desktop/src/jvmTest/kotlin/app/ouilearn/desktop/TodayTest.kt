@@ -77,6 +77,8 @@ class TodayTest {
             // The same without dragging, as a screen reader and a keyboard have it.
             action("My notes", "Move My notes earlier")
             waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "Gender" }
+            // Undo puts back what the page showed, so the page has to show the move first.
+            waitUntil(timeoutMillis = 10_000) { place("My notes").x < place("Le or la?").x }
             click("Take Conjugation off Today")
             waitUntil(timeoutMillis = 10_000) { "Conjugation" !in tiles(app) }
             waitFor("Conjugation is off Today")

@@ -652,7 +652,7 @@
     <string name="triage_learn">À apprendre</string>
     <string name="triage_unsure">À vérifier</string>
     <string name="triage_done_title">Tout est trié</string>
-    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, et ceux que vous connaissez tous les quelques mois. Ceux que vous avez choisi de ne plus afficher ne reviennent pas. Vous pouvez annuler même après avoir fermé cet écran.</string>
+    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, et ceux que vous connaissez reviennent tous les quelques mois. Ceux que vous avez choisi de ne plus afficher ne reviennent pas. Vous pouvez annuler même après avoir fermé cet écran.</string>
     <string name="settings_start_level">Votre niveau</string>
     <string name="settings_triage_summary">Trier les mots sous votre niveau : à apprendre, à vérifier, je connais ou ne plus afficher</string>
     <string name="settings_pure_black">Noir pur en mode sombre</string>
@@ -773,7 +773,7 @@
 
     <string name="report_title">Signaler un problème sur cette carte</string>
     <string name="report_comment">Que faudrait-il changer ? (facultatif)</string>
-    <string name="report_privacy">Cela ouvre un ticket prérempli sur GitHub dans votre navigateur. Rien n’est envoyé tant que vous ne le soumettez pas. Vous pouvez écrire en français ou en anglais.</string>
+    <string name="report_privacy">Cela ouvre un ticket prérempli sur GitHub dans votre navigateur. Rien n’est publié tant que vous ne le soumettez pas. Vous pouvez écrire en français ou en anglais.</string>
     <string name="report_github_account">Les signalements passent par GitHub : il vous faut un compte GitHub gratuit pour en envoyer un. GitHub vous demande de vous connecter ou de créer un compte avant de publier votre signalement.</string>
     <string name="report_send">Continuer sur GitHub</string>
     <string name="problem_translation">La traduction est fausse</string>

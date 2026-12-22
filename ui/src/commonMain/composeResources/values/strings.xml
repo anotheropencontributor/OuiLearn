@@ -832,7 +832,7 @@
 
     <string name="report_title">Report a problem with this card</string>
     <string name="report_comment">What should it say? (optional)</string>
-    <string name="report_privacy">This opens a pre-filled issue on GitHub in your browser. Nothing is sent until you submit it there.</string>
+    <string name="report_privacy">This opens a pre-filled issue on GitHub in your browser. Nothing is posted until you submit it there.</string>
     <string name="report_github_account">Reports go to GitHub, so you need a free GitHub account to send one. GitHub asks you to sign in or create an account before your report is posted.</string>
     <string name="report_send">Continue to GitHub</string>
     <string name="problem_translation">Translation is wrong</string>

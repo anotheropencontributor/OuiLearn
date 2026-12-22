@@ -125,8 +125,10 @@ final class LayoutTests: XCTestCase {
         return true
     }
 
+    /** Leaves a page. An iPad's bar has the sidebar's button before the one that goes back. */
     private func back() {
-        app.navigationBars.buttons.firstMatch.tap()
+        let back = app.navigationBars.buttons["BackButton"].firstMatch
+        (back.exists ? back : app.navigationBars.buttons.firstMatch).tap()
         sleep(2)
     }
 
@@ -150,13 +152,21 @@ final class LayoutTests: XCTestCase {
         all(.navigationBar).map { $0.identifier }.joined(separator: " | ")
     }
 
-    /** ⌘ and a number goes to a tab. A key pressed just after the start can be lost, so it is pressed until the page changes. */
+    /**
+     * ⌘ and a number goes to a tab. A key pressed just after the start can be lost, so it is pressed until
+     * the page changes, and an iPhone's tab is tapped if it never does. The tab bar has Browse (3) last.
+     */
     private func press(_ key: String) {
         let before = bars
-        for attempt in 1...3 {
+        var arrived = false
+        for attempt in 1...3 where !arrived {
             app.typeKey(key, modifierFlags: .command)
-            if changed(from: before) { break }
-            print("LAYOUTNOTE ⌘\(key) changed nothing, attempt \(attempt)")
+            arrived = changed(from: before)
+            if !arrived { print("LAYOUTNOTE ⌘\(key) changed nothing, attempt \(attempt)") }
+        }
+        if !arrived, let place = ["1": 0, "2": 1, "3": 4, "4": 2, "5": 3][key] {
+            let tab = app.tabBars.buttons.element(boundBy: place)
+            if tab.exists { tab.tap() }
         }
         sleep(2)
     }

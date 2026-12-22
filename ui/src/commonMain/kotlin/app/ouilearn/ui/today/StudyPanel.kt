@@ -701,7 +701,7 @@ internal fun SlippingPanel(words: List<SlippingWord>, columns: Boolean, onPracti
                 if (columns) PractiseButton(words, onPractise)
             }
             if (columns) {
-                SideBySide(words, onOpen)
+                SideBySide(words, onOpen, Modifier.padding(top = Spacing.s))
             } else {
                 WordRows(words, onOpen, Modifier.weight(1f).padding(top = Spacing.xs, bottom = Spacing.s), spread = true)
                 PractiseButton(words, onPractise, Modifier.fillMaxWidth())
@@ -714,17 +714,18 @@ internal fun SlippingPanel(words: List<SlippingWord>, columns: Boolean, onPracti
 @Composable
 internal fun FirstWordsPanel(words: List<SlippingWord>, columns: Boolean, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(Spacing.l)) {
+        // The rows have room of their own above and below their words.
+        Column(Modifier.padding(start = Spacing.l, top = Spacing.l, end = Spacing.l, bottom = Spacing.s)) {
             Text(stringResource(Res.string.today_your_words), style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
-            if (columns && words.size > 1) SideBySide(words, onOpen) else WordRows(words, onOpen, Modifier.padding(top = Spacing.xs))
+            if (columns && words.size > 1) SideBySide(words, onOpen) else WordRows(words, onOpen)
         }
     }
 }
 
 /** [words] in two columns, read across as the pairs of rows are. */
 @Composable
-private fun SideBySide(words: List<SlippingWord>, onOpen: (String) -> Unit) {
-    Row(Modifier.padding(top = Spacing.s), horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
+private fun SideBySide(words: List<SlippingWord>, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
         WordRows(words.filterIndexed { i, _ -> i % 2 == 0 }, onOpen, Modifier.weight(1f))
         WordRows(words.filterIndexed { i, _ -> i % 2 == 1 }, onOpen, Modifier.weight(1f))
     }

@@ -417,8 +417,16 @@ internal fun TodayScreen(
                                 val count = if (!phone) TodayTiles.ON_A_PHONE + 1 else if (!twoRows || largeText()) 2 else TodayTiles.ON_A_PHONE
                                 val shown = TodayTiles.own(saved).ifEmpty { TodayTiles.forFirstDays(count, first) }
                                 val open = text.takeIf { !phone && TodayTile.ShortText in shown }
-                                val beneath = words.takeIf { layout != TodayLayout.Side }.orEmpty()
                                 val alongside = layout == TodayLayout.Wide && open != null && shown.size > 1
+                                // What the panels above leave on a wide window. The list of words takes only the rows that fit whole.
+                                val below = high - ABOVE_THE_TILES
+                                val wordRows = ((below - LOWEST_TILE * 2 - WORDS_HEADING) / WORD_ROW).toInt().coerceIn(2, 4)
+                                val beneath = when (layout) {
+                                    TodayLayout.Side -> emptyList()
+                                    TodayLayout.Wide -> words.take(wordRows * 2)
+                                    else -> words
+                                }
+                                val left = below - (if (beneath.isEmpty()) 0.dp else WORDS_HEADING + WORD_ROW * ((beneath.size + 1) / 2))
                                 PracticeSection(shown, board, room, onAdd = { addTile(shown, it) }, first = true, modifier = Modifier.entrance(rememberEntrance(3))) {
                                     if (phone) tileBoard(shown, Modifier.fillMaxWidth(), 2, room, tileHeight, null)
                                     else FirstDays(
@@ -426,11 +434,8 @@ internal fun TodayScreen(
                                             { modifier ->
                                                 val lines = when (layout) {
                                                     // What the panels above and the words below leave of the window.
-                                                    TodayLayout.Wide -> linesIn(
-                                                        // Two rows of tiles beside it leave the text this much at least.
-                                                        maxOf(high - 420.dp - 49.dp * ((beneath.size + 1) / 2) - (if (beneath.isEmpty()) 0.dp else WORDS_HEADING), LOWEST_TILE * 2 - TEXT_HEADING),
-                                                    )
-                                                    TodayLayout.Tall -> linesIn(high - 780.dp - 49.dp * (beneath.size / 2f))
+                                                    TodayLayout.Wide -> linesIn(maxOf(left, LOWEST_TILE * 2) - TEXT_HEADING)
+                                                    TodayLayout.Tall -> linesIn(high - 780.dp - WORD_ROW * (beneath.size / 2f))
                                                     else -> 0
                                                 }
                                                 ShortTextTile(text, lines, board.moving, onOpen, { takeOff(shown, TodayTile.ShortText) }.takeIf { shown.size > 1 }, modifier)
@@ -444,7 +449,11 @@ internal fun TodayScreen(
                                         val apart = TodayTile.ShortText.takeIf { open != null }
                                         // Beside the text the tiles end where it does.
                                         if (alongside) tileBoard(shown, modifier.heightIn(max = highestTile * (shown.size / 2)).fillMaxHeight(), 2, half, LOWEST_TILE, apart)
-                                        else tileBoard(shown, modifier, 4, room, LOWEST_TILE, apart)
+                                        else {
+                                            val rows = (shown.size + 3) / 4
+                                            val height = if (layout == TodayLayout.Wide) minOf(left / rows, windowHeight / 4, HIGHEST_ON_A_COMPUTER) else LOWEST_TILE
+                                            tileBoard(shown, modifier, 4, room, maxOf(height, LOWEST_TILE), apart)
+                                        }
                                     }
                                 }
                             }
@@ -573,8 +582,12 @@ private val HIGHEST_TILE = 320.dp
 private val HIGHEST_ON_A_COMPUTER = 220.dp
 private val HEADING = 48.dp
 
-/** What the panel of the first words has around its rows. */
-private val WORDS_HEADING = 68.dp
+/** About what stands above the tiles in the first days on a wide window, without the routine. */
+private val ABOVE_THE_TILES = 346.dp
+
+/** What the panel of the first words has around its rows, and one of the rows. */
+private val WORDS_HEADING = 52.dp
+private val WORD_ROW = 49.dp
 
 /** What the panel of a text has around its lines, less the gap between two tiles. */
 private val TEXT_HEADING = 74.dp

@@ -24,14 +24,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
@@ -79,6 +76,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -86,6 +84,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.deck.Situation
+import app.ouilearn.core.lessons.Exercise
+import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.LessonLine
 import app.ouilearn.core.lessons.Lessons
@@ -97,6 +97,7 @@ import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.Confetti
+import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.InfoButton
@@ -105,14 +106,16 @@ import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
+import app.ouilearn.ui.components.ReviewItem
+import app.ouilearn.ui.components.ReviewList
 import app.ouilearn.ui.components.practiceLinks
-import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsScrollArrowOff
@@ -125,9 +128,9 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
+import app.ouilearn.ui.res.gender_to_review
 import app.ouilearn.ui.res.lesson_back_to_list
 import app.ouilearn.ui.res.lesson_dialogue
-import app.ouilearn.ui.res.lesson_finished_body
 import app.ouilearn.ui.res.lesson_more
 import app.ouilearn.ui.res.lesson_new_best
 import app.ouilearn.ui.res.lesson_next
@@ -270,6 +273,7 @@ private fun LessonPage(
                     onAgain = { vm.start(more = true) },
                     onReview = vm::review,
                     onLearnWords = vm::learnWords,
+                    onOpenLink = onOpenLink,
                     onDone = onBack,
                 )
             }
@@ -303,7 +307,8 @@ private fun LearnPage(
         ) {
             // Beside the overview, the goal and the way into the questions are there.
             if (!beside) item { LessonHead(lesson, ui, french) }
-            if (lesson.exercises.isNotEmpty() && !beside) {
+            // Someone back for more questions doesn't scroll past the lesson again.
+            if (startsAtTop(ui) && !beside) {
                 item {
                     Button(
                         onClick = { onStart(false) },
@@ -403,15 +408,6 @@ private fun LearnPage(
                     }
                 }
             }
-            val links = ui.situations.map { AppLink(LinkKind.Situation, it.id, it.title(french)) } +
-                ui.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.title, asWritten = it.verbatim) } +
-                ui.readings.map { AppLink(LinkKind.Reading, it.id, it.title) }
-            if (links.isNotEmpty()) {
-                item { RelatedLinks(stringResource(Res.string.links_go_further), links, onOpenLink, Modifier.padding(top = 8.dp)) }
-            }
-            if (lesson.practice != Practice()) {
-                item { RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(lesson.practice, ui.topics, french), onOpenLink, Modifier.padding(top = 8.dp)) }
-            }
             if (lesson.exercises.isNotEmpty()) {
                 item {
                     Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -435,9 +431,27 @@ private fun LearnPage(
                     }
                 }
             }
+            if (hasLinks(ui)) item { LessonLinks(ui, french, onOpenLink, Modifier.padding(top = 8.dp)) }
         }
     }
     Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onLearnWords) }
+}
+
+private fun hasLinks(ui: LessonUi): Boolean =
+    ui.situations.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.readings.isNotEmpty() || (ui.lesson != null && ui.lesson.practice != Practice())
+
+/** Where else the lesson leads: what goes with it to read, and the trainers for its grammar and words. */
+@Composable
+private fun LessonLinks(ui: LessonUi, french: Boolean, onOpenLink: (AppLink) -> Unit, modifier: Modifier = Modifier) {
+    val further = ui.situations.map { AppLink(LinkKind.Situation, it.id, it.title(french)) } +
+        ui.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.title, asWritten = it.verbatim) } +
+        ui.readings.map { AppLink(LinkKind.Reading, it.id, it.title) }
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        RelatedLinks(stringResource(Res.string.links_go_further), further, onOpenLink)
+        ui.lesson?.practice?.takeIf { it != Practice() }?.let {
+            RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(it, ui.topics, french), onOpenLink)
+        }
+    }
 }
 
 @Composable
@@ -453,6 +467,9 @@ private fun LessonHead(lesson: Lesson, ui: LessonUi, french: Boolean) {
     }
 }
 
+/** Whether the lesson's page has the way into its questions at the top too: once they have been practised. */
+private fun startsAtTop(ui: LessonUi): Boolean = ui.record != null && !ui.lesson?.exercises.isNullOrEmpty()
+
 /** A titled part of the lesson's page and the place of its title in the page's list. */
 private class LessonPart(val title: String, val item: Int)
 
@@ -460,7 +477,7 @@ private class LessonPart(val title: String, val item: Int)
 @Composable
 private fun lessonParts(lesson: Lesson, ui: LessonUi, french: Boolean, beside: Boolean): List<LessonPart> {
     val parts = mutableListOf<LessonPart>()
-    var item = if (beside) 0 else if (lesson.exercises.isNotEmpty()) 2 else 1
+    var item = if (beside) 0 else if (startsAtTop(ui)) 2 else 1
     parts += LessonPart(stringResource(Res.string.lesson_tip), item)
     item += 1
     parts += LessonPart(stringResource(Res.string.lesson_phrases), item)
@@ -573,6 +590,11 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
     }
 }
 
+/**
+ * How the round went, the sentences missed with the reason for each, and what to do next. That is
+ * another round while the lesson isn't done, and the next lesson, with where else this one leads,
+ * once it is.
+ */
 @Composable
 private fun FinishedPage(
     ui: LessonUi,
@@ -581,78 +603,73 @@ private fun FinishedPage(
     onAgain: () -> Unit,
     onReview: () -> Unit,
     onLearnWords: () -> Unit,
+    onOpenLink: (AppLink) -> Unit,
     onDone: () -> Unit,
 ) {
     val score = ui.round.score
-    val total = score.total
     val rewards = ui.settings.lessonRewards
+    val passed = score.stars >= Lessons.DONE_STARS
+    val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     Box(Modifier.fillMaxSize()) {
-        val cueScroll = rememberScrollState()
-        ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(cueScroll).padding(28.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                if (rewards) {
-                    val animate = LocalAnimations.current
-                    val pop = remember { Animatable(if (animate) 0.4f else 1f) }
-                    val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
-                    LaunchedEffect(ui.roundId) { if (animate) pop.animateTo(1f, bounce) }
-                    Stars(
-                        score.stars,
-                        size = 44.dp,
-                        modifier = Modifier.graphicsLayer {
-                            scaleX = pop.value
-                            scaleY = pop.value
-                        },
-                    )
-                }
-                Text(stringResource(Res.string.mistakes_score, score.correct, total), style = MaterialTheme.typography.headlineSmall)
-                if (rewards) {
-                    Text(
-                        "+" + pluralStringResource(Res.plurals.lessons_points, score.points, grouped(score.points)),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                    if (ui.newBest) Text(stringResource(Res.string.lesson_new_best), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                }
-                Text(
-                    stringResource(if (score.correct >= total) Res.string.mistakes_score_perfect else Res.string.lesson_finished_body),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                )
-                if (score.stars < Lessons.DONE_STARS && !ui.done) {
-                    Text(
-                        stringResource(Res.string.lesson_not_done_yet),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-                if (ui.sentencesAdded > 0) {
-                    Text(
-                        pluralStringResource(Res.plurals.lesson_sentences_added, ui.sentencesAdded, ui.sentencesAdded),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-                if (ui.words.isNotEmpty()) WordsButton(ui, onLearnWords)
-                Spacer(Modifier.height(8.dp))
-                ui.next?.let { next ->
-                    Button(onClick = onNext, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text(stringResource(Res.string.lesson_next, fr(next.title(french))))
+        EndPage(
+            foot = {
+                val next = ui.next
+                if (passed && next != null) {
+                    Button(onClick = onNext, shapes = pressShapes(), modifier = big) {
+                        Text(stringResource(Res.string.lesson_next, fr(next.title(french))), textAlign = TextAlign.Center)
                     }
+                    OutlinedButton(onClick = onAgain, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.lesson_more), textAlign = TextAlign.Center) }
+                    TextButton(onClick = onReview, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.lesson_review)) }
+                } else {
+                    Button(onClick = onAgain, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.lesson_more), textAlign = TextAlign.Center) }
+                    OutlinedButton(onClick = onReview, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.lesson_review)) }
                 }
-                OutlinedButton(onClick = onAgain, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Text(stringResource(Res.string.lesson_more))
-                }
-                TextButton(onClick = onReview, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.lesson_review)) }
-                TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(stringResource(Res.string.lesson_back_to_list)) }
+                TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.lesson_back_to_list)) }
+            },
+        ) {
+            if (rewards) {
+                val animate = LocalAnimations.current
+                val pop = remember { Animatable(if (animate) 0.4f else 1f) }
+                val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
+                LaunchedEffect(ui.roundId) { if (animate) pop.animateTo(1f, bounce) }
+                Stars(
+                    score.stars,
+                    size = 44.dp,
+                    modifier = Modifier.graphicsLayer {
+                        scaleX = pop.value
+                        scaleY = pop.value
+                    },
+                )
             }
+            Text(stringResource(Res.string.mistakes_score, score.correct, score.total), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            if (rewards) {
+                val points = "+" + pluralStringResource(Res.plurals.lessons_points, score.points, grouped(score.points))
+                Text(
+                    if (ui.newBest) points + " · " + stringResource(Res.string.lesson_new_best) else points,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            // What the round changed, in one paragraph.
+            val said = listOfNotNull(
+                if (score.correct >= score.total) stringResource(Res.string.mistakes_score_perfect) else null,
+                if (!passed && !ui.done) stringResource(Res.string.lesson_not_done_yet) else null,
+                if (ui.sentencesAdded > 0) pluralStringResource(Res.plurals.lesson_sentences_added, ui.sentencesAdded, ui.sentencesAdded) else null,
+            )
+            if (said.isNotEmpty()) {
+                Text(said.joinToString(" "), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            }
+            ReviewList(stringResource(Res.string.gender_to_review), ui.round.missed.map { missedItem(it) }, Modifier.padding(top = 8.dp))
+            if (ui.words.isNotEmpty()) WordsButton(ui, onLearnWords)
+            if (passed && hasLinks(ui)) LessonLinks(ui, french, onOpenLink, Modifier.padding(top = 8.dp))
         }
         if (rewards && ui.settings.celebrations) Confetti(trigger = ui.roundId, modifier = Modifier.fillMaxSize())
     }
+}
+
+/** A missed exercise's finished sentence, with the reason for the answer or, without one, its meaning. */
+@Composable
+private fun missedItem(exercise: Exercise): ReviewItem {
+    val sentence = if (exercise.type == ExerciseType.Gap) filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer) else AnnotatedString(fr(exercise.sentence))
+    return ReviewItem(sentence, exercise.why?.let { fr(it) } ?: en(exercise.en))
 }

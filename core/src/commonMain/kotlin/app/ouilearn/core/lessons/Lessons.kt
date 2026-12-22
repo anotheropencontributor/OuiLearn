@@ -160,6 +160,9 @@ data class LessonRound(
     val size: Int get() = items.size
     val score: LessonScore get() = LessonScore(correct, firstTries)
 
+    /** The exercises answered wrong the first time, in the order they were asked. */
+    val missed: List<Exercise> get() = repeats.map { items[it] }
+
     operator fun get(index: Int): Exercise? = items.getOrNull(index)
 
     fun isRepeat(index: Int): Boolean = index >= firstTries

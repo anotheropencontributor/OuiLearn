@@ -107,11 +107,11 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
@@ -126,10 +126,10 @@ import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.TabBarScroll
+import app.ouilearn.ui.components.VerdictTitle
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.WordTools
-import app.ouilearn.ui.components.answerColors
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
@@ -206,16 +206,12 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
         Text(fr(q.question), style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current))
         if (english) Text(en(q.questionEn), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         choices.forEachIndexed { index, choice ->
-            val shown = picked != null
-            OutlinedButton(
-                onClick = { pick(choice) },
-                shapes = pressShapes(),
-                colors = answerColors(right = shown && choice == q.answer, wrong = shown && choice != q.answer && choice == picked),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-            ) {
-                if (active) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
-                Text(fr(choice))
-            }
+            AnswerChoice(
+                fr(choice), index,
+                right = picked != null && choice == q.answer,
+                wrong = picked != null && choice != q.answer && choice == picked,
+                keys = active,
+            ) { pick(choice) }
         }
         picked?.let { answer ->
             val good = answer == q.answer
@@ -226,7 +222,7 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
                 modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(stringResource(if (good) Res.string.mistakes_correct else Res.string.mistakes_incorrect), style = MaterialTheme.typography.titleSmall)
+                    VerdictTitle(good, stringResource(if (good) Res.string.mistakes_correct else Res.string.mistakes_incorrect))
                     Text(fr(q.why), style = MaterialTheme.typography.bodyMedium)
                 }
             }

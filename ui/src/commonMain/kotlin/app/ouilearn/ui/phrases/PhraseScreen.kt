@@ -14,7 +14,6 @@ package app.ouilearn.ui.phrases
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,22 +26,17 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,26 +46,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInParent
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -95,36 +80,32 @@ import app.ouilearn.data.PhraseChoices
 import app.ouilearn.data.PhraseSetup
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.FeatureInfo
-import app.ouilearn.ui.components.FrenchAccentBar
 import app.ouilearn.ui.components.InfoButton
-import app.ouilearn.ui.components.Swipe
-import app.ouilearn.ui.components.answerField
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.sideSwipe
-import app.ouilearn.ui.theme.LocalAnimations
-import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.answerColors
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
-import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.insertAccent
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.AnswerKeys
+import app.ouilearn.ui.components.AnswerLink
+import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.CentredColumn
-import app.ouilearn.ui.components.ChoiceKeyHint
-import app.ouilearn.ui.components.NextKeyHint
+import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.QuestionPage
+import app.ouilearn.ui.components.ReviewItem
+import app.ouilearn.ui.components.ReviewList
+import app.ouilearn.ui.components.RoundLine
 import app.ouilearn.ui.components.RoundOverview
 import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.cornerOverview
-import app.ouilearn.ui.components.rememberArrival
+import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.feedback.CardProblem
@@ -142,6 +123,7 @@ import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_start
 import app.ouilearn.ui.res.conj_study_verb
 import app.ouilearn.ui.res.gender_in_fsrs
+import app.ouilearn.ui.res.gender_to_review
 import app.ouilearn.ui.res.link_addition
 import app.ouilearn.ui.res.link_cause
 import app.ouilearn.ui.res.link_choice
@@ -191,14 +173,12 @@ import app.ouilearn.ui.res.phrase_no_card
 import app.ouilearn.ui.res.phrase_not_enough
 import app.ouilearn.ui.res.phrase_other_choices
 import app.ouilearn.ui.res.phrase_practise_missed
-import app.ouilearn.ui.res.phrase_progress
 import app.ouilearn.ui.res.phrase_q_function
 import app.ouilearn.ui.res.phrase_q_gap
 import app.ouilearn.ui.res.phrase_q_gap_type
 import app.ouilearn.ui.res.phrase_q_in_french
 import app.ouilearn.ui.res.phrase_q_meaning
 import app.ouilearn.ui.res.phrase_results_all_right
-import app.ouilearn.ui.res.phrase_results_missed
 import app.ouilearn.ui.res.phrase_results_score
 import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.phrase_round_title
@@ -208,16 +188,14 @@ import app.ouilearn.ui.res.phrase_study
 import app.ouilearn.ui.res.phrase_study_all
 import app.ouilearn.ui.res.phrase_type_missing
 import app.ouilearn.ui.res.report_title_question
-import app.ouilearn.ui.res.study_check
+import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
-import kotlin.math.roundToInt
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
@@ -259,6 +237,9 @@ class PhraseViewModel(
     private val _position = MutableStateFlow(0)
     /** The question on screen is number [position] in its round. */
     val position: StateFlow<Int> = _position.asStateFlow()
+    private val _size = MutableStateFlow(0)
+    /** How many questions the round has, the missed ones that come back included. */
+    val size: StateFlow<Int> = _size.asStateFlow()
     private val _rounds = MutableStateFlow(0)
     /** Counts the rounds started, so each round's results are announced once. */
     val rounds: StateFlow<Int> = _rounds.asStateFlow()
@@ -351,6 +332,7 @@ class PhraseViewModel(
         val result = PhraseDrill.check(current.question, given, strictAccents)
         val right = result != PhraseResult.Wrong
         round?.record(current, right)
+        countSize()
         _answer.value = PhraseAnswer(result, right, given)
         if (right && current.firstTry) activityProgress.recordPhraseRight(kind)
     }
@@ -361,6 +343,7 @@ class PhraseViewModel(
         val previous = _answer.value ?: return
         if (previous.right) return
         round?.overrule(current)
+        countSize()
         _answer.value = previous.copy(right = true)
         if (current.firstTry) activityProgress.recordPhraseRight(kind)
     }
@@ -381,7 +364,13 @@ class PhraseViewModel(
         }
         _number.value = _number.value + 1
         _position.value = r.shown
+        countSize()
         _asked.value = question
+    }
+
+    /** A missed question joins the end of the round, and leaves it again if it is counted as right. */
+    private fun countSize() {
+        round?.let { _size.value = it.shown + it.pending }
     }
 
     /** True when the question on screen is the last one in the round. */
@@ -631,7 +620,8 @@ private val PAGE_PADDING = 20.dp
 @Composable
 private fun QuestionStatus(vm: PhraseViewModel) {
     val position by vm.position.collectAsStateWithLifecycle()
-    RoundOverview(stringResource(Res.string.phrase_progress, minOf(position, 999))) {
+    val size by vm.size.collectAsStateWithLifecycle()
+    RoundOverview(stringResource(Res.string.round_question_of, position, size), progress = (position - 1f) / size.coerceAtLeast(1)) {
         OutlinedButton(onClick = vm::stop, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(stringResource(Res.string.conj_change_setup))
         }
@@ -646,6 +636,7 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpenEntry: (Stri
     val answer by vm.answer.collectAsStateWithLifecycle()
     val number by vm.number.collectAsStateWithLifecycle()
     val position by vm.position.collectAsStateWithLifecycle()
+    val size by vm.size.collectAsStateWithLifecycle()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     val feedback = rememberHaptics(settings.haptics)
     val current = asked ?: return
@@ -663,143 +654,55 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpenEntry: (Stri
         if (a.right) container.sounds.play(Sound.Correct, settings)
     }
 
-    // On a wide page the corner panel has the question's number and the way back to the setup.
-    if (!cornerOverview()) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(Res.string.phrase_progress, minOf(position, 999)),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.weight(1f),
-            )
-            TextButton(onClick = vm::stop, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.conj_change_setup)) }
-        }
-        HorizontalDivider()
-    }
+    RoundLine(position, size, onSetup = vm::stop)
 
-    var field by rememberSaveable(number, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
-    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    fun submit(given: String) = vm.answer(given, settings.strictAccents)
 
-    fun submit(given: String) {
-        if (given.isBlank() || answer != null) return
-        keyboard?.hide()
-        vm.answer(given, settings.strictAccents)
-    }
-
-    // A typed answer lets go of the field once checked, so Space or Enter reach Next.
-    val focus = androidx.compose.ui.platform.LocalFocusManager.current
-    LaunchedEffect(answer != null) { if (answer != null && q.typed) focus.clearFocus() }
     AnswerKeys(
         count = if (q.typed) 0 else q.choices.size,
         choosing = answer == null,
         onChoose = { submit(q.choices[it]) },
         onNext = vm::next,
     )
-    val scroll = rememberScrollState()
-    // The verdict, the explanation and Next come in under the choices, often below the screen's edge.
-    // Once per answer the page moves down just enough to show them; when they are taller than the
-    // screen, the verdict goes to the top and the rest is a scroll away.
-    val animate = LocalAnimations.current
-    val scrollSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
-    val edge = with(LocalDensity.current) { PAGE_PADDING.roundToPx() }
-    var feedbackSpan by remember(number) { mutableStateOf<IntRange?>(null) }
-    var broughtUp by rememberSaveable(number) { mutableStateOf(false) }
-    LaunchedEffect(number, answer != null) {
-        if (answer == null || broughtUp) return@LaunchedEffect
-        val span = snapshotFlow { feedbackSpan }.filterNotNull().first()
-        broughtUp = true
-        val room = scroll.viewportSize
-        val target = (if (span.last - span.first > room) span.first else span.last - room).coerceIn(0, scroll.maxValue)
-        if (target > scroll.value) {
-            if (animate) scroll.animateScrollTo(target, scrollSpec) else scroll.scrollTo(target)
-        }
-    }
-    ScrollCueBox(
-        state = scroll,
-        fadeColor = MaterialTheme.colorScheme.background,
-        modifier = Modifier
-            .fillMaxSize()
-            // Once answered, a swipe to the left is the same as Next.
-            .sideSwipe(accepts = { it == Swipe.Next && answer != null }) { vm.next() },
-    ) {
-        Column(
-            Modifier.fillMaxSize().entrance(rememberArrival(number), rise = 16.dp).verticalScroll(scroll).padding(PAGE_PADDING),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Prompt(current, onSpeak = speak)
-
-            if (q.typed) {
-                OutlinedTextField(
-                    value = field,
-                    onValueChange = { if (answer == null) field = it },
-                    label = { Text(stringResource(Res.string.phrase_type_missing)) },
-                    singleLine = true,
-                    readOnly = answer != null,
-                    keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.None,
-                        autoCorrectEnabled = false,
-                        imeAction = ImeAction.Done,
-                        hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"),
+    QuestionPage(
+        key = number,
+        answered = answer != null,
+        onNext = vm::next,
+        feedback = {
+            answer?.let { a ->
+                val item = q.item
+                val queued = item.id in inQueue
+                Feedback(
+                    q, a,
+                    firstTry = current.firstTry,
+                    onListen = { speak(item.term) },
+                    links = listOfNotNull(
+                        if (!a.right && q.typed && a.given.isNotBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
+                        if (item.card) {
+                            AnswerLink(if (queued) stringResource(Res.string.gender_in_fsrs) else stringResource(Res.string.conj_study_verb, fr(item.term)), done = queued) { vm.study(item.id) }
+                        } else null,
+                        if (item.card) AnswerLink(stringResource(Res.string.action_open_entry)) { onOpenEntry(item.id) } else null,
                     ),
-                    keyboardActions = KeyboardActions(onDone = { submit(field.text) }),
-                    modifier = Modifier.fillMaxWidth().answerField(number, open = answer == null),
+                    next = stringResource(if (vm.isLast()) Res.string.phrase_see_results else Res.string.action_next),
+                    onNext = vm::next,
                 )
-                if (answer == null) {
-                    FrenchAccentBar(onInsert = { field = insertAccent(field, it) })
-                    Button(onClick = { submit(field.text) }, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text(stringResource(Res.string.study_check))
-                    }
-                    // Not knowing is an answer too: it counts as missed and shows the words.
-                    TextButton(onClick = { vm.answer(" ", settings.strictAccents) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(stringResource(Res.string.conj_show_answer))
-                    }
-                }
-            } else {
-                q.choices.forEachIndexed { index, choice ->
-                    val shown = answer != null
-                    val isRight = choice in q.right
-                    val colors = answerColors(right = shown && isRight, wrong = shown && !isRight && choice == answer?.given)
-                    OutlinedButton(
-                        onClick = { submit(choice) },
-                        shapes = pressShapes(),
-                        colors = colors,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                    ) {
-                        ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
-                        Text(choiceText(q, choice))
-                    }
+            }
+        },
+    ) {
+        Prompt(current, answered = answer != null, onSpeak = speak)
+
+        if (q.typed) {
+            TypedAnswer(number, stringResource(Res.string.phrase_type_missing), open = answer == null, onCheck = ::submit)
+            if (answer == null) {
+                // Not knowing is an answer too: it counts as missed and shows the words.
+                TextButton(onClick = { submit(" ") }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(stringResource(Res.string.conj_show_answer))
                 }
             }
-
-            answer?.let { a ->
-                Column(
-                    // Where this sits in the scrolled page, the page's own padding included below it.
-                    Modifier.onGloballyPositioned {
-                        val top = it.positionInParent().y.roundToInt() + edge
-                        feedbackSpan = top..top + it.size.height + edge
-                    },
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Feedback(q, a, firstTry = current.firstTry, onSpeak = speak, onOverrule = vm::overrule)
-                    val item = q.item
-                    if (item.card) {
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            val queued = item.id in inQueue
-                            FilledTonalButton(onClick = { vm.study(item.id) }, shapes = pressShapes(), enabled = !queued, modifier = Modifier.heightIn(min = 48.dp)) {
-                                Text(if (queued) stringResource(Res.string.gender_in_fsrs) else stringResource(Res.string.conj_study_verb, fr(item.term)))
-                            }
-                            OutlinedButton(onClick = { onOpenEntry(item.id) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
-                                Text(stringResource(Res.string.action_open_entry))
-                            }
-                        }
-                    } else {
-                        Text(stringResource(Res.string.phrase_no_card), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    Button(onClick = vm::next, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text(stringResource(if (vm.isLast()) Res.string.phrase_see_results else Res.string.action_next))
-                        NextKeyHint(Modifier.padding(start = 10.dp))
-                    }
-                }
+        } else {
+            q.choices.forEachIndexed { index, choice ->
+                val right = answer != null && choice in q.right
+                AnswerChoice(choiceText(q, choice), index, right = right, wrong = answer != null && !right && choice == answer?.given) { submit(choice) }
             }
         }
     }
@@ -813,7 +716,7 @@ private fun choiceText(q: PhraseQuestion, choice: String): String = when (q.exer
 }
 
 @Composable
-private fun Prompt(asked: RoundQuestion, onSpeak: (String) -> Unit) {
+private fun Prompt(asked: RoundQuestion, answered: Boolean, onSpeak: (String) -> Unit) {
     val q = asked.question
     val cardStyle = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current)
     val exampleStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
@@ -856,7 +759,8 @@ private fun Prompt(asked: RoundQuestion, onSpeak: (String) -> Unit) {
                     val blank = stringResource(Res.string.phrase_blank)
                     // Read aloud with a pause for the gap rather than the underscores.
                     val spoken = withBlank(example, " … ")
-                    Text(withBlank(example, blank), style = exampleStyle, modifier = Modifier.semantics { contentDescription = spoken })
+                    if (answered) Text(highlighted(example), style = exampleStyle)
+                    else Text(withBlank(example, blank), style = exampleStyle, modifier = Modifier.semantics { contentDescription = spoken })
                     Text(en(example.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
@@ -897,74 +801,83 @@ private fun ListenButton(onClick: () -> Unit) {
     }
 }
 
+/**
+ * The verdict, then the phrase, what it means and, for a linking word, what it does: the point of
+ * the question. After a wrong pick, it also says what that choice is. What the others are waits
+ * behind a link, for a learner who guessed and wants to see why they didn't fit.
+ */
 @Composable
-private fun Feedback(q: PhraseQuestion, answer: PhraseAnswer, firstTry: Boolean, onSpeak: (String) -> Unit, onOverrule: () -> Unit) {
+private fun Feedback(
+    q: PhraseQuestion,
+    answer: PhraseAnswer,
+    firstTry: Boolean,
+    onListen: () -> Unit,
+    links: List<AnswerLink>,
+    next: String,
+    onNext: () -> Unit,
+) {
     val good = answer.right
     val exampleStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
-    Surface(
-        color = if (good) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
-        contentColor = if (good) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer,
-        shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+    val others = q.choices.filter { it !in q.right && it in q.glosses }
+    val (picked, rest) = others.partition { it == answer.given }
+    var open by rememberSaveable { mutableStateOf(false) }
+    val showOthers = if (rest.isNotEmpty() && !open) AnswerLink(stringResource(Res.string.phrase_other_choices)) { open = true } else null
+    AnswerPanel(
+        good = good,
+        onNext = onNext,
+        title = stringResource(
+            when {
+                answer.result == PhraseResult.AccentSlip -> Res.string.mistakes_accent
+                answer.result == PhraseResult.AlsoRight -> Res.string.phrase_also_right
+                good -> Res.string.mistakes_correct
+                else -> Res.string.mistakes_incorrect
+            },
+        ),
+        next = next,
+        onListen = onListen,
+        links = listOfNotNull(showOthers) + links,
     ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(
-                stringResource(
-                    when {
-                        answer.result == PhraseResult.AccentSlip -> Res.string.mistakes_accent
-                        answer.result == PhraseResult.AlsoRight -> Res.string.phrase_also_right
-                        good -> Res.string.mistakes_correct
-                        else -> Res.string.mistakes_incorrect
-                    },
-                ),
-                style = MaterialTheme.typography.titleSmall,
-            )
-            if (!good && answer.given.isNotBlank()) {
-                Text(stringResource(Res.string.mistakes_you_answered, choiceText(q, answer.given)), style = MaterialTheme.typography.bodySmall)
-            }
-            if (q.typed && answer.result == PhraseResult.AlsoRight) {
-                Text(stringResource(Res.string.phrase_sentence_used, fr(q.example?.missing.orEmpty())), style = MaterialTheme.typography.bodySmall)
-            } else if (q.typed && answer.result != PhraseResult.Correct) {
-                Text(fr(q.example?.missing.orEmpty()), style = exampleStyle)
-            }
-            // The phrase, what it means and, for a linking word, what it does: the point of the question.
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(fr(q.item.term), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(1f))
-                ListenButton { onSpeak(q.item.term) }
-            }
+        if (!good && q.typed && answer.given.isNotBlank()) {
+            Text(stringResource(Res.string.mistakes_you_answered, fr(answer.given)), style = MaterialTheme.typography.bodySmall)
+        }
+        if (q.typed && answer.result == PhraseResult.AlsoRight) {
+            Text(stringResource(Res.string.phrase_sentence_used, fr(q.example?.missing.orEmpty())), style = MaterialTheme.typography.bodySmall)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(fr(q.item.term), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
             Text(en(q.item.meaning), style = MaterialTheme.typography.bodyMedium)
             if (q.item.functions.isNotEmpty()) {
                 Text(q.item.functions.sortedBy { it.ordinal }.map { functionLabel(it.name) }.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
             }
-            q.item.note?.let { Text(fr(it), style = MaterialTheme.typography.bodySmall) }
-            // What the other choices are, right answer or not, so a learner who guessed sees why they didn't fit.
-            val others = q.choices.filter { it !in q.right && it in q.glosses }
-            if (others.isNotEmpty()) {
-                Text(stringResource(Res.string.phrase_other_choices), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 4.dp))
-                others.forEach { choice ->
-                    val gloss = q.glosses.getValue(choice)
-                    val line = when (q.exercise) {
-                        PhraseExercise.Meaning -> stringResource(Res.string.phrase_choice_gloss, fr(gloss), en(choice))
-                        PhraseExercise.Function -> stringResource(Res.string.phrase_choice_gloss, functionLabel(choice), fr(gloss))
-                        else -> stringResource(Res.string.phrase_choice_gloss, fr(choice), en(gloss))
-                    }
-                    Text(line, style = MaterialTheme.typography.bodySmall)
-                }
-            }
-            q.example?.let { ex ->
+        }
+        picked.forEach { ChoiceGloss(q, it) }
+        q.item.note?.let { Text(fr(it), style = MaterialTheme.typography.bodySmall) }
+        // A gap's sentence is whole again in the question above.
+        q.example?.takeIf { q.exercise != PhraseExercise.Gap }?.let { ex ->
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(highlighted(ex), style = exampleStyle)
-                if (q.exercise != PhraseExercise.Gap) Text(en(ex.en), style = MaterialTheme.typography.bodySmall)
-            }
-            if (!good && firstTry) {
-                Text(stringResource(Res.string.phrase_comes_back), style = MaterialTheme.typography.bodySmall)
-            }
-            if (!good && q.typed && answer.given.isNotBlank()) {
-                TextButton(onClick = onOverrule, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(Res.string.conj_count_right))
-                }
+                Text(en(ex.en), style = MaterialTheme.typography.bodySmall)
             }
         }
+        if (open) {
+            Text(stringResource(Res.string.phrase_other_choices), style = MaterialTheme.typography.labelLarge)
+            rest.forEach { ChoiceGloss(q, it) }
+        }
+        if (!q.item.card) Text(stringResource(Res.string.phrase_no_card), style = MaterialTheme.typography.bodySmall)
+        if (!good && firstTry) Text(stringResource(Res.string.phrase_comes_back), style = MaterialTheme.typography.bodySmall)
     }
+}
+
+/** What a wrong [choice] is: the phrase it means, or what it means itself. */
+@Composable
+private fun ChoiceGloss(q: PhraseQuestion, choice: String) {
+    val gloss = q.glosses.getValue(choice)
+    val line = when (q.exercise) {
+        PhraseExercise.Meaning -> stringResource(Res.string.phrase_choice_gloss, fr(gloss), en(choice))
+        PhraseExercise.Function -> stringResource(Res.string.phrase_choice_gloss, functionLabel(choice), fr(gloss))
+        else -> stringResource(Res.string.phrase_choice_gloss, fr(choice), en(gloss))
+    }
+    Text(line, style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
@@ -978,65 +891,51 @@ private fun Results(vm: PhraseViewModel, results: PhraseResults, settings: Setti
         announced = true
         container.sounds.play(Sound.Done, settings)
     }
-    val scroll = rememberScrollState()
-    ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-        Column(
-            Modifier.fillMaxSize().verticalScroll(scroll).padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(
-                stringResource(Res.string.phrase_results_score, results.right, results.total),
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = Modifier.semantics { heading() },
-            )
+    val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+    EndPage(
+        foot = {
             if (results.missed.isEmpty()) {
-                Text(stringResource(Res.string.phrase_results_all_right), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Button(onClick = vm::again, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.phrase_another_round)) }
             } else {
-                SectionTitle(stringResource(Res.string.phrase_results_missed))
-                Panel(Modifier.fillMaxWidth()) {
-                    results.missed.forEachIndexed { index, item ->
-                        if (index > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-                        MissedRow(item, queued = item.id in inQueue, onStudy = { vm.study(item.id) }, onOpen = { onOpenEntry(item.id) })
-                    }
-                }
-                val cards = results.missed.filter { it.card && it.id !in inQueue }
-                if (cards.isNotEmpty()) {
-                    FilledTonalButton(onClick = { vm.studyAll(cards.map { it.id }) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Text(stringResource(Res.string.phrase_study_all))
-                    }
-                }
-                Button(onClick = vm::practiseMissed, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Text(stringResource(Res.string.phrase_practise_missed))
-                }
-            }
-            val anotherRound: @Composable () -> Unit = { Text(stringResource(Res.string.phrase_another_round)) }
-            if (results.missed.isEmpty()) {
-                Button(onClick = vm::again, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { anotherRound() }
-            } else {
-                OutlinedButton(onClick = vm::again, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { anotherRound() }
+                Button(onClick = vm::practiseMissed, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.phrase_practise_missed)) }
+                OutlinedButton(onClick = vm::again, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.phrase_another_round)) }
             }
             TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.action_done)) }
-            Spacer(Modifier.height(56.dp))
+        },
+    ) {
+        Text(
+            stringResource(Res.string.phrase_results_score, results.right, results.total),
+            style = MaterialTheme.typography.headlineSmall,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { heading() },
+        )
+        if (results.missed.isEmpty()) {
+            Text(stringResource(Res.string.phrase_results_all_right), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        ReviewList(
+            stringResource(Res.string.gender_to_review),
+            results.missed.map { item ->
+                val queued = item.id in inQueue
+                ReviewItem(
+                    AnnotatedString(fr(item.term)), en(item.meaning),
+                    onOpen = if (item.card) { { onOpenEntry(item.id) } } else null,
+                    end = if (item.card) { { StudyButton(queued) { vm.study(item.id) } } } else null,
+                )
+            },
+        )
+        val cards = results.missed.filter { it.card && it.id !in inQueue }
+        if (cards.size > 1) {
+            FilledTonalButton(onClick = { vm.studyAll(cards.map { it.id }) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.phrase_study_all))
+            }
         }
     }
 }
 
+/** Puts a missed phrase in the study queue, or says that it is there. */
 @Composable
-private fun MissedRow(item: PhraseItem, queued: Boolean, onStudy: () -> Unit, onOpen: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(fr(item.term), style = MaterialTheme.typography.titleSmall.copy(fontFamily = LocalCardFont.current))
-            Text(en(item.meaning), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        if (item.card) {
-            TextButton(onClick = onOpen, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.action_open_entry)) }
-            FilledTonalButton(onClick = onStudy, shapes = pressShapes(), enabled = !queued, modifier = Modifier.heightIn(min = 48.dp).widthIn(max = 160.dp)) {
-                Text(stringResource(if (queued) Res.string.gender_in_fsrs else Res.string.phrase_study))
-            }
-        }
+private fun StudyButton(queued: Boolean, onStudy: () -> Unit) {
+    FilledTonalButton(onClick = onStudy, shapes = pressShapes(), enabled = !queued, modifier = Modifier.heightIn(min = 48.dp).widthIn(max = 160.dp)) {
+        Text(stringResource(if (queued) Res.string.gender_in_fsrs else Res.string.phrase_study), textAlign = TextAlign.Center)
     }
 }

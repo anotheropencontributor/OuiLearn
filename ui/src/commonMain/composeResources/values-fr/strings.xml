@@ -661,6 +661,7 @@
     <string name="settings_rail_side_help">Quand l’affichage large place les onglets sur le côté, ils se mettent de ce côté de l’écran. Choisissez le côté que votre main atteint le plus facilement.</string>
     <string name="overview_show">Afficher la vue d’ensemble</string>
     <string name="round_question_of">Question %1$d sur %2$d</string>
+    <string name="round_place">%1$d sur %2$d</string>
     <string name="round_right">Justes : %1$d</string>
     <string name="round_answered">Réponses : %1$d</string>
     <string name="study_overview_fold">N’afficher que l’objectif quotidien</string>
@@ -712,7 +713,6 @@
     <string name="mistakes_also">Aussi correct : %1$s</string>
     <string name="mistakes_score">%1$d sur %2$d</string>
     <string name="mistakes_score_perfect">Tout est juste.</string>
-    <string name="mistakes_score_body">Relisez les explications de celles que vous avez manquées, puis refaites une série.</string>
     <string name="mistakes_again">Une autre série</string>
     <string name="phrasebook_practise_short">Trouver la bonne expression au bon moment</string>
     <string name="topics_title">Thèmes</string>
@@ -835,8 +835,6 @@
     <string name="study_easier_keep">Les garder</string>
     <string name="settings_easier_per_day">Mots plus faciles par jour</string>
     <string name="mistakes_you_answered">Votre réponse : %1$s</string>
-    <string name="mistakes_why_right">Pourquoi</string>
-    <string name="mistakes_why_wrong">Pourquoi c’est celle-ci</string>
     <string name="phrasebook_other">Autres situations</string>
     <string name="folder_expanded">Ouvert</string>
     <string name="folder_collapsed">Fermé</string>
@@ -999,6 +997,7 @@
     <string name="gender_elision_hint">Retenez-le avec un ou une (%1$s) : le ou la deviendrait l’ et cacherait le genre.</string>
     <string name="gender_comes_back">Ce nom reviendra plus tard dans la série.</string>
     <string name="gender_to_review">À revoir</string>
+    <string name="review_show_more">En voir %1$d de plus</string>
     <string name="gender_empty">Aucun nom ne correspond encore à vos niveaux. Ajoutez-en dans les réglages.</string>
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
     <string name="lookup_title">Rechercher</string>
@@ -1105,7 +1104,6 @@
     <string name="lesson_build_tap">Touchez les mots ci-dessous pour construire la phrase.</string>
     <string name="lesson_build_clear">Recommencer</string>
     <string name="lesson_new_best">Nouveau record</string>
-    <string name="lesson_finished_body">Relisez les exemples pour les réponses manquées, puis entraînez-vous encore avec d’autres phrases.</string>
     <string name="lesson_not_done_yet">La leçon compte comme faite dès que vous trouvez quatre bonnes réponses sur cinq.</string>
     <plurals name="lesson_sentences_added">
         <item quantity="one">%1$d phrase de cette leçon rejoint vos nouvelles cartes et revient en révision comme vos mots.</item>
@@ -1501,7 +1499,6 @@
         <item quantity="many">%1$d questions</item>
         <item quantity="other">%1$d questions</item>
     </plurals>
-    <string name="phrase_progress">Question %1$d</string>
     <string name="phrase_type_missing">Les mots manquants</string>
     <string name="phrase_q_meaning">Qu’est-ce que ça veut dire ?</string>
     <string name="phrase_q_in_french">Comment le dit-on en français ?</string>
@@ -1512,12 +1509,11 @@
     <string name="phrase_also_right">Également juste</string>
     <string name="phrase_sentence_used">La phrase disait : %1$s</string>
     <string name="phrase_other_choices">Les autres choix</string>
-    <string name="phrase_choice_gloss">%1$s : %2$s</string>
+    <string name="phrase_choice_gloss">%1$s · %2$s</string>
     <string name="phrase_no_card">Ce petit mot s’apprend dans les leçons plutôt que sur une carte.</string>
     <string name="phrase_see_results">Voir le résultat</string>
     <string name="phrase_results_score">%1$d sur %2$d du premier coup</string>
     <string name="phrase_results_all_right">Tout juste du premier coup.</string>
-    <string name="phrase_results_missed">À revoir</string>
     <string name="phrase_study_all">Tout étudier</string>
     <string name="phrase_practise_missed">Revoir celles-ci</string>
     <string name="phrase_another_round">Une autre série</string>

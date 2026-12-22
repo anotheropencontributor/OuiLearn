@@ -723,6 +723,7 @@
     <string name="settings_rail_side_help">When the wide layout puts the tabs down the side, they go on this side of the screen. Pick the side your hand reaches most easily.</string>
     <string name="overview_show">Show the overview</string>
     <string name="round_question_of">Question %1$d of %2$d</string>
+    <string name="round_place">%1$d of %2$d</string>
     <string name="round_right">Right: %1$d</string>
     <string name="round_answered">Answered: %1$d</string>
     <string name="study_overview_fold">Show only the daily goal</string>
@@ -772,7 +773,6 @@
     <string name="mistakes_also">Also correct: %1$s</string>
     <string name="mistakes_score">%1$d out of %2$d</string>
     <string name="mistakes_score_perfect">All correct.</string>
-    <string name="mistakes_score_body">Read the explanations again for the ones you missed, then try another round.</string>
     <string name="mistakes_again">Another round</string>
     <string name="phrasebook_practise_short">Find the right expression for the moment</string>
     <string name="topics_title">Topics</string>
@@ -891,8 +891,6 @@
     <string name="study_easier_keep">Keep them</string>
     <string name="settings_easier_per_day">Easier words per day</string>
     <string name="mistakes_you_answered">You answered: %1$s</string>
-    <string name="mistakes_why_right">Why</string>
-    <string name="mistakes_why_wrong">Why it’s this one</string>
     <string name="phrasebook_other">Other situations</string>
     <string name="folder_expanded">Open</string>
     <string name="folder_collapsed">Closed</string>
@@ -1048,6 +1046,7 @@
     <string name="gender_elision_hint">Learn it with un or une (%1$s): le or la would become l’ and hide the gender.</string>
     <string name="gender_comes_back">This one will come back later in the round.</string>
     <string name="gender_to_review">To look at again</string>
+    <string name="review_show_more">Show %1$d more</string>
     <string name="gender_empty">No nouns match your levels yet. Add levels in Settings.</string>
     <string name="gender_pick_m" translatable="false">le · un</string>
     <string name="gender_pick_f" translatable="false">la · une</string>
@@ -1151,7 +1150,6 @@
     <string name="lesson_build_tap">Tap the words below to build the sentence.</string>
     <string name="lesson_build_clear">Start again</string>
     <string name="lesson_new_best">New best</string>
-    <string name="lesson_finished_body">Look over the examples again for the ones you missed, then practise once more with new sentences.</string>
     <string name="lesson_not_done_yet">The lesson counts as done once you get four answers in five right.</string>
     <plurals name="lesson_sentences_added">
         <item quantity="one">%1$d sentence from this lesson joins your new cards and comes back for review like your words.</item>
@@ -1529,7 +1527,6 @@
         <item quantity="one">%1$d question</item>
         <item quantity="other">%1$d questions</item>
     </plurals>
-    <string name="phrase_progress">Question %1$d</string>
     <string name="phrase_type_missing">The missing words</string>
     <string name="phrase_q_meaning">What does it mean?</string>
     <string name="phrase_q_in_french">How do you say it in French?</string>
@@ -1540,12 +1537,11 @@
     <string name="phrase_also_right">Also right</string>
     <string name="phrase_sentence_used">The sentence used: %1$s</string>
     <string name="phrase_other_choices">The other choices</string>
-    <string name="phrase_choice_gloss">%1$s: %2$s</string>
+    <string name="phrase_choice_gloss">%1$s · %2$s</string>
     <string name="phrase_no_card">This small word is taught in lessons rather than as a card.</string>
     <string name="phrase_see_results">See results</string>
     <string name="phrase_results_score">%1$d of %2$d right first time</string>
     <string name="phrase_results_all_right">Every one right first time.</string>
-    <string name="phrase_results_missed">To go over again</string>
     <string name="phrase_study_all">Study them all</string>
     <string name="phrase_practise_missed">Practise these again</string>
     <string name="phrase_another_round">Another round</string>

@@ -883,6 +883,10 @@ interface NoteDao {
     @Query("SELECT * FROM notes")
     suspend fun all(): List<NoteEntity>
 
+    /** Every note on a word, the last changed first. */
+    @Query("SELECT * FROM notes ORDER BY updatedAt DESC, entryId")
+    fun observeAll(): Flow<List<NoteEntity>>
+
     @Upsert
     suspend fun upsert(notes: List<NoteEntity>)
 

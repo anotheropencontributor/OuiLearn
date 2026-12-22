@@ -26,6 +26,9 @@ interface DataServices {
     val settingsState: StateFlow<Settings?>
     val content: ContentRepository
     val deck: DeckRepository
+
+    /** The notes open in an editor, saved as they are typed. */
+    val drafts: NoteDrafts
     val study: StudyRepository
     val stats: StatsRepository
     val activityProgress: ActivityProgress

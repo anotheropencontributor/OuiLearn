@@ -146,6 +146,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     StoredSetting(longPreferencesKey("after_break"), String::toLongOrNull, { afterBreak }) { copy(afterBreak = it) },
     StoredSetting(longPreferencesKey("new_words_back"), String::toLongOrNull, { newWordsBack }) { copy(newWordsBack = it) },
     StoredSetting(longPreferencesKey("new_words_later"), String::toLongOrNull, { newWordsLater }) { copy(newWordsLater = it) },
+    flag("notes_tile_offered", { notesTileOffered }) { copy(notesTileOffered = it) },
 )
 
 /** What belongs to this device rather than to the learner, so a backup leaves it out and a restore keeps it. */

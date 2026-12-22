@@ -84,7 +84,7 @@ class DeckRepository(
     suspend fun notesFor(ids: Collection<String>): Map<String, String> =
         ids.chunked(QUERY_CHUNK).flatMap { db.notes().forEntries(it) }.associate { it.entryId to it.text }
 
-    suspend fun saveNote(id: String, text: String) = notes.saveOnWord(id, text)
+    suspend fun saveNote(id: String, text: String): NoteChange? = notes.saveOnWord(id, text)
 
     /**
      * Every word the learner has started or marked as known, kept up to date, so a word marked as

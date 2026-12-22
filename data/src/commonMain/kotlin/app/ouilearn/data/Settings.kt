@@ -149,6 +149,8 @@ data class Settings(
      * app, or made the backup it was restored from, before 2.0.0.
      */
     val movedSeen: Boolean = true,
+    /** The learner, whose tiles on Today are their own, has been offered one for My notes. It is offered once. */
+    val notesTileOffered: Boolean = false,
     /** On a wide screen, the overview beside a study card is folded down to the day's goal. Set by the arrow on it; Settings has no row for it. */
     val studyOverviewFolded: Boolean = false,
     /** A dashed underline under words at or above the learner's level, in lessons, reading and situations. */

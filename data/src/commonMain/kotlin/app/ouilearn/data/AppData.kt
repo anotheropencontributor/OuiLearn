@@ -65,6 +65,7 @@ class AppData(
     override val settings = SettingsRepository(settingsStore, writer)
     override val content = ContentRepository(assets)
     override val deck = DeckRepository(database, settings, content, writer)
+    override val drafts = NoteDrafts(deck.notes, scope)
     override val study = StudyRepository(database, writer)
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))
@@ -220,7 +221,9 @@ class AppData(
      */
     suspend fun finish() {
         withTimeoutOrNull(FINISH_WAIT_MILLIS) {
+            // First, as it tries again what waited for room. Until that is saved, a note would wait in vain.
             progress.flush()
+            if (!unsaved.value) drafts.flush()
             try {
                 database.copyLog()
             } catch (e: Exception) {

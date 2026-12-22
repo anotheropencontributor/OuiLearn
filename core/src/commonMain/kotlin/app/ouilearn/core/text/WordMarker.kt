@@ -50,6 +50,9 @@ class WordMarker(
     /** The deck word with this [id], or null if the decks have none. */
     fun word(id: String): MarkWord? = words.byId[id]
 
+    /** Every deck word there is, for what reads their meanings. */
+    internal val deckWords: Collection<MarkWord> get() = words.byId.values
+
     /** Every distinct grammar word known to the marker (e.g. « à », « de », « le », « ne... que »). */
     fun allGrammarWords(): List<MarkWord> =
         words.grammar.values.distinctBy { it.id }

@@ -22,6 +22,9 @@ enum class NoteKind {
 
     /** A sentence or a verb the learner kept: the French is the title, and what explains it the text. */
     Kept,
+
+    /** A text the learner pasted or shared, from a course say. It is theirs to change like any other. */
+    Pasted,
 }
 
 /** What a free note can be linked to. Stored by name, so never rename one. A target is a content ID, or a `VerbTense` by name. */
@@ -42,6 +45,17 @@ object NoteLimits {
 
 /** Every free note's id starts with this, and no entry's does. */
 const val FREE_NOTE_PREFIX = "note-"
+
+/**
+ * The id of the note that keeps [french] from the page [targetId]. It is always the same one, so that a
+ * sentence kept on two devices is one note once their backups meet. Its letters come from a hash
+ * (FNV-1a), which every platform works out alike.
+ */
+fun keptNoteId(kind: NoteLinkKind, targetId: String, french: String): String {
+    val bytes = "${kind.name}\n$targetId\n${french.trim()}".encodeToByteArray()
+    fun hash(start: ULong) = bytes.fold(start) { hash, byte -> (hash xor (byte.toULong() and 0xffuL)) * 0x100000001b3uL }
+    return FREE_NOTE_PREFIX + "kept-" + listOf(0xcbf29ce484222325uL, 0x9ae16a3b2f90404fuL).joinToString("") { hash(it).toString(16).padStart(16, '0') }
+}
 
 /**
  * One text of a note, the time it was last changed, which tells it from the note's other texts, and
@@ -84,6 +98,8 @@ fun IdChanges.linkTarget(kind: String, id: String): String = when (kind) {
     NoteLinkKind.Entry.name -> entries.current(id)
     NoteLinkKind.Lesson.name -> lessons.current(id)
     NoteLinkKind.Reading.name -> readings.current(id)
+    NoteLinkKind.Situation.name -> situations.current(id)
+    NoteLinkKind.Mistake.name -> mistakes.current(id)
     else -> id
 }
 

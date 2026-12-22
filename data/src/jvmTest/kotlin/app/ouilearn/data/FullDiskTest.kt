@@ -38,6 +38,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -94,6 +95,22 @@ class FullDiskTest {
         withTimeout(5_000) { data.unsaved.first { it } }
         assertFalse(result.isCompleted)
         return result
+    }
+
+    /** Room was made just before the app closes: a note that waits doesn't keep the rest from being tried again. */
+    @Test
+    fun quittingTriesWhatWaitsBeforeItWaitsForTheNotes() = runBlocking {
+        val id = word("parler")
+        disk.full = true
+        val answer = stuck { data.study.grade(card(id), Rating.Good, settings, durationMs = 900, now = 5_000) }
+        val draft = data.drafts.new("Cours")
+        draft.write("Cours", "un accord")
+        delay(200)
+        disk.full = false
+        data.finish()
+        assertTrue(answer.isCompleted)
+        assertEquals(1, db.reviews().all().size)
+        assertEquals("un accord", db.freeNotes().all().single().text)
     }
 
     /** The answer is counted once, when there is room, with the time it was given. */

@@ -146,6 +146,7 @@ class SettingsRepositoryTest {
             trainerResults = mapOf(Trainer.Conjugation to TrainerResult(8, 10, 20444)),
             todayTiles = listOf("Topics", "Gender"),
             firstDays = false,
+            movedSeen = false,
             keyHints = false,
             tabsFollowTextSize = false,
             studyOverviewFolded = true,
@@ -219,6 +220,8 @@ class SettingsRepositoryTest {
         // A backup from before the setting is from someone who studied without it.
         assertEquals(false, read.genderWhenTyping)
         assertEquals(false, read.firstDays)
+        // And from someone who hasn't been told what moved since.
+        assertEquals(false, read.movedSeen)
         settings.reset()
     }
 

@@ -248,7 +248,12 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
     }
 
     /** Every word the learner knows, as Progress counts them. */
-    suspend fun wordsKnown(): Int = db.cards().observeLevelProgress(StudyScope(settings.current())).first().sumOf { it.known }
+    suspend fun wordsKnown(): Int = levels().sumOf { it.known }
+
+    /** Every word they have started or marked as known or not sure, which is what Progress counted before 2.0.0. */
+    suspend fun wordsStarted(): Int = levels().sumOf { it.known + it.learning + it.unsure }
+
+    private suspend fun levels() = db.cards().observeLevelProgress(StudyScope(settings.current())).first()
 
     /** The known words reviewed on the study days [from] to [to], both included, and not missed then. */
     suspend fun keptWords(from: LocalDate, to: LocalDate): List<String> {

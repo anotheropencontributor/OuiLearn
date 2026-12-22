@@ -129,6 +129,11 @@ data class Settings(
      * before that page existed, whatever they have done since.
      */
     val firstDays: Boolean = true,
+    /**
+     * Whether the page about what moved in 2.0.0 has been shown. False only for someone who used the
+     * app, or made the backup it was restored from, before 2.0.0.
+     */
+    val movedSeen: Boolean = true,
     /** On a wide screen, the overview beside a study card is folded down to the day's goal. Set by the arrow on it; Settings has no row for it. */
     val studyOverviewFolded: Boolean = false,
     /** A dashed underline under words at or above the learner's level, in lessons, reading and situations. */

@@ -139,6 +139,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     // As one text, since a set of names has no order.
     text("today_tiles", { todayTiles.joinToString(",") }) { copy(todayTiles = it.split(',')) },
     flag("first_days", { firstDays }) { copy(firstDays = it) },
+    flag("moved_seen", { movedSeen }) { copy(movedSeen = it) },
 )
 
 /** What belongs to this device rather than to the learner, so a backup leaves it out and a restore keeps it. */

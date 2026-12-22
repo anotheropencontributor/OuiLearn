@@ -169,7 +169,7 @@ fun GenderDrillScreen(
     val pool by produceState<List<GenderQuestion>?>(null, settings?.levels, settings?.region) {
         val current = settings ?: return@produceState
         container.deckReady.first { it }
-        value = container.deck.genderWords(current)
+        value = container.deck.trainers.genderWords(current)
     }
     val nounCards = lessonNounCards(bundled, settings?.region, inQueue)
     // The screen can be in French; a card made from a question keeps its meaning in English.

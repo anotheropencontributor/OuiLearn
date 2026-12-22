@@ -159,7 +159,7 @@ internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRul
         notes = listOfNotNull(rule.note?.en, exceptions).joinToString(" ").ifEmpty { null },
     )
     return withContext(NonCancellable) {
-        container.deck.saveCustom(entry).also { container.study.prioritise(it) }
+        container.deck.own.save(entry).also { container.study.prioritise(it) }
     }
 }
 
@@ -172,7 +172,7 @@ internal fun lessonNounCards(file: GenderFile?, region: Region?, inQueue: Set<St
         if (file == null || region == null) return@produceState
         container.deckReady.first { it }
         val terms = file.endings.flatMap { rule -> rule.exceptions.map { it.term } } + file.doubles.map { it.term }
-        value = container.deck.nounCards(terms, region)
+        value = container.deck.trainers.nounCards(terms, region)
     }
     return cards
 }
@@ -189,7 +189,7 @@ internal suspend fun addExceptionToFsrs(container: AppServices, term: String, ge
         pos = "nom",
     )
     return withContext(NonCancellable) {
-        container.deck.saveCustom(entry).also { container.study.prioritise(it) }
+        container.deck.own.save(entry).also { container.study.prioritise(it) }
     }
 }
 
@@ -211,7 +211,7 @@ fun GenderScreen(
     val allNouns by produceState<List<GenderQuestion>>(emptyList(), settings?.region) {
         val s = settings ?: return@produceState
         container.deckReady.first { it }
-        value = container.deck.allGenderWords(s)
+        value = container.deck.trainers.allGenderWords(s)
     }
     val nounCards = lessonNounCards(bundled, settings?.region, inQueue)
     var mode by rememberSaveable { mutableStateOf(GenderPracticeMode.Infinite) }

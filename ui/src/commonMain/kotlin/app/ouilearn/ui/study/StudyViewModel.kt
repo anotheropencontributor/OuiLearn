@@ -194,9 +194,9 @@ class StudyViewModel(
         }
         val fresh = added.filter { it.state == CardState.New }.map { it.entryId }.toSet()
         if (fresh.isNotEmpty()) newWords += fresh - deck.knownAmong(fresh)
-        if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.homophones()
+        if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.answers.homophones()
         val heard = added.filter { it.direction == Direction.Listening }.mapNotNull { entries[it.entryId] }
-        if (heard.isNotEmpty()) spelledLikeAnother += deck.spelledLikeAnother(heard)
+        if (heard.isNotEmpty()) spelledLikeAnother += deck.answers.spelledLikeAnother(heard)
         val shown = added.filter { it.entryId in entries }
         shown.forEach { card ->
             val stepping = card.state == CardState.Learning || card.state == CardState.Relearning
@@ -267,11 +267,11 @@ class StudyViewModel(
                 strictAccents = s.settings.strictAccents,
                 // Dictation asks for the article only when it was heard.
                 requireArticle = s.settings.genderWhenTyping && (card.direction != Direction.Listening || s.settings.showArticles),
-                formsOf = deck.readingsOf(s.typed),
+                formsOf = deck.answers.readingsOf(s.typed),
             )
             val result = when (card.direction) {
                 Direction.Production -> checker.checkFrench(
-                    s.typed, entry, s.settings.region, deck.sameMeaning(entry), deck.mixedUp(entry, s.settings.region),
+                    s.typed, entry, s.settings.region, deck.answers.sameMeaning(entry), deck.answers.mixedUp(entry, s.settings.region),
                 )
                 // Typing a listening card is dictation: what was heard, not another word that means the
                 // same. A word that sounds the same was heard right.
@@ -285,7 +285,7 @@ class StudyViewModel(
                 Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
                 else -> false
             } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
-            val typedWord = if (another) deck.typedWord(s.typed, entry, s.settings.region) else null
+            val typedWord = if (another) deck.answers.typedWord(s.typed, entry, s.settings.region) else null
             if (_state.value.card != card || _state.value.revealed) return@launch
             _state.update { it.copy(answer = result, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)

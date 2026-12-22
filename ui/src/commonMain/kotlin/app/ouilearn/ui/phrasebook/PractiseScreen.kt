@@ -125,7 +125,7 @@ class PractiseViewModel(
         viewModelScope.launch {
             deckReady.first { it }
             settings = settingsRepo.current()
-            val entries = deck.situationEntries()
+            val entries = deck.trainers.situationEntries()
                 .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
             pool = content.situations()
                 .associateWith { s -> entries.filter { s.id in it.uses } }

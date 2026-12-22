@@ -170,7 +170,7 @@ class SituationViewModel(
         viewModelScope.launch {
             deckReady.first { it }
             val situation = content.situations().firstOrNull { it.id == id } ?: return@launch
-            val all = deck.situationEntries().filter { id in it.uses }
+            val all = deck.trainers.situationEntries().filter { id in it.uses }
             val lessons = content.lessons().lessons.filter { id in it.situations }
             combine(settingsRepo.settings, visits) { settings, _ -> settings }.collect { settings ->
                 val entries = all

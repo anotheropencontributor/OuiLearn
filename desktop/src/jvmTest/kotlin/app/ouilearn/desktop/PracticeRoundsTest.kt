@@ -130,7 +130,7 @@ class PracticeRoundsTest {
     fun aMissedNounComesBackAfterThreeOthersAndTheEndPageListsIt() {
         val genders = runBlocking {
             val file = container.content.genderFile()
-            val questions = container.deck.genderWords(container.settings.current()) + GenderTrainer.specials(file, english = true)
+            val questions = container.deck.trainers.genderWords(container.settings.current()) + GenderTrainer.specials(file, english = true)
             questions.groupBy({ plain(it.term) }, { it })
         }
         play({ GenderDrillScreen(onBack = {}, infinite = false) }) {
@@ -289,7 +289,7 @@ class PracticeRoundsTest {
         val kind = PhraseKind.Expressions
         val items = runBlocking {
             container.phraseSetup.update(kind) { it.copy(exercises = setOf(PhraseExercise.Meaning), exercisesPicked = true) }
-            container.deck.phraseItems(kind, container.settings.current().region)
+            container.deck.trainers.phraseItems(kind, container.settings.current().region)
         }
         play({ PhraseScreen(kind, onBack = {}) }) {
             waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start practising") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }

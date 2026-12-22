@@ -391,7 +391,7 @@ class WordTools(
     init {
         scope.launch {
             deckReady.first { it }
-            val marker = deck.wordMarker()
+            val marker = deck.finder.wordMarker()
             val relevantSettings = settingsRepo.settings
                 .map { it.startLevel to it.markHardWords }
                 .distinctUntilChanged()
@@ -432,7 +432,7 @@ class WordTools(
         sheetJob = scope.launch {
             // The words were found as the text opened, so a card made from one since isn't among them.
             // Offering to add the word again would make a second card of it.
-            when (val own = deck.customIdForTerm(word.term)) {
+            when (val own = deck.own.idForTerm(word.term)) {
                 null -> _sheet.value = sheet
                 else -> showEntry(own, word.surface, textNote = word.gloss)
             }
@@ -504,7 +504,7 @@ class WordTools(
                     )
                     // The card and its place in the new cards are saved together, even if the text closes meanwhile.
                     val savedId = kotlinx.coroutines.withContext(kotlinx.coroutines.NonCancellable) {
-                        deck.saveCustom(entry).also { study.prioritise(it) }
+                        deck.own.save(entry).also { study.prioritise(it) }
                     }
                     _sheet.update {
                         if (it?.id == null && it?.term == current.term) {

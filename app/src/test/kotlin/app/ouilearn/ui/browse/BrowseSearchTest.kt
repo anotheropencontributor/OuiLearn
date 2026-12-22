@@ -14,7 +14,7 @@ package app.ouilearn.ui.browse
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
-import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.SearchTexts
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -22,7 +22,7 @@ import org.junit.Test
 
 class BrowseSearchTest {
     private fun text(term: String, vararg en: String) =
-        DeckRepository.searchText(Entry(id = term, type = EntryType.Word, level = Level.A1, term = term, en = en.toList()))
+        SearchTexts.of(Entry(id = term, type = EntryType.Word, level = Level.A1, term = term, en = en.toList()))
 
     private val maison = text("maison", "house", "home")
     private val maisonnette = text("maisonnette", "cottage")

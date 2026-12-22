@@ -251,7 +251,7 @@ class BrowseViewModel(
 
     private val wordMarker = flow {
         deckReady.first { it }
-        emit(deck.wordMarker())
+        emit(deck.finder.wordMarker())
     }
 
     init {
@@ -259,7 +259,7 @@ class BrowseViewModel(
         // typing, rather than at the first letter.
         viewModelScope.launch(Dispatchers.Default) {
             deckReady.first { it }
-            deck.wordMarker().prepareLookup()
+            deck.finder.wordMarker().prepareLookup()
         }
     }
 
@@ -280,7 +280,7 @@ class BrowseViewModel(
                     .distinctUntilChanged { a, b -> a.size == b.size && a.indices.all { a[it].id == b[it].id && a[it].term == b[it].term } }
                     .map { candidates ->
                         // Only verbs: « premier » conjugated as if it were one would list « premions ».
-                        val verbIds = deck.verbIds()
+                        val verbIds = deck.trainers.verbIds()
                         buildVerbForms(candidates.filter { it.id in verbIds })
                     }
             }
@@ -341,12 +341,12 @@ class BrowseViewModel(
     ) { strict, _ -> strict }
         .transformLatest { strict ->
             if (!strict) {
-                deck.dropAccentedSearchTexts()
+                deck.search.dropAccented()
                 emit(Accents(false, null))
             } else {
-                deck.cachedAccentedSearchTexts()?.let { emit(Accents(true, it)) } ?: run {
+                deck.search.accentedIfRead()?.let { emit(Accents(true, it)) } ?: run {
                     emit(Accents(true, null))
-                    emit(Accents(true, deck.accentedSearchTexts()))
+                    emit(Accents(true, deck.search.accented()))
                 }
             }
         }

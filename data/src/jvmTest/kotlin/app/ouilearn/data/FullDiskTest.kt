@@ -84,7 +84,7 @@ class FullDiskTest {
     }
 
     private suspend fun word(term: String, en: String = "to $term"): String =
-        data.deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = term, en = listOf(en)))
+        data.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = term, en = listOf(en)))
 
     private suspend fun card(id: String) = db.cards().forEntry(id).first { it.direction == Direction.Recognition }
 
@@ -179,7 +179,7 @@ class FullDiskTest {
         val id = word("parler")
         val before = card(id)
         disk.full = true
-        val deleted = stuck { data.deck.deleteCustom(id) }
+        val deleted = stuck { data.deck.own.delete(id) }
         val answer = async(start = CoroutineStart.UNDISPATCHED) { data.study.grade(before, Rating.Good, settings, durationMs = 900) }
         disk.full = false
         assertTrue(data.retryUnsaved())
@@ -194,12 +194,12 @@ class FullDiskTest {
         val kept = word("causer", "to chat")
         val id = word("papoter", "to chat")
         val entry = data.deck.getAll(listOf(kept)).getValue(kept)
-        assertEquals(listOf("papoter"), data.deck.sameMeaning(entry))
+        assertEquals(listOf("papoter"), data.deck.answers.sameMeaning(entry))
         disk.full = true
-        stuck { data.deck.deleteCustom(id) }.cancelAndJoin()
+        stuck { data.deck.own.delete(id) }.cancelAndJoin()
         disk.full = false
         assertTrue(data.retryUnsaved())
-        assertEquals(emptyList<String>(), data.deck.sameMeaning(entry))
+        assertEquals(emptyList<String>(), data.deck.answers.sameMeaning(entry))
     }
 
     /** The next thing the learner does saves what was waiting, with no need to ask. */

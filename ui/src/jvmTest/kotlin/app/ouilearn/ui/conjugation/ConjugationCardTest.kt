@@ -99,10 +99,10 @@ class ConjugationCardTest {
         assertEquals("v-parler", question.verbId)
         vm.makeCard(question, "")
         val made = withTimeout(10_000) {
-            var found = deck.customEntries()
+            var found = deck.own.all()
             while (found.isEmpty()) {
                 delay(20)
-                found = deck.customEntries()
+                found = deck.own.all()
             }
             found.single()
         }

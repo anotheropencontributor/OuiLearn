@@ -65,7 +65,7 @@ class BackupManager<F>(
                     appVersion = appVersion,
                     cards = db.cards().touched().map { it.toBackup() },
                     reviews = db.reviews().all().map { it.toBackup() },
-                    customEntries = deck.customEntries(),
+                    customEntries = deck.own.all(),
                     settings = exportedSettings,
                     notes = db.notes().all().associate { it.entryId to it.text },
                     lessons = exportedLessons,
@@ -122,7 +122,7 @@ class BackupManager<F>(
                 db.notes().deleteAll()
                 db.entries().deleteCustom()
                 db.cards().deleteAll()
-                deck.restoreCustom(backup.customEntries)
+                deck.own.restore(backup.customEntries)
                 freshCardsForEveryEntry()
                 // Cards whose entry this version doesn't ship are kept too: they stay out of study until
                 // an update brings the entry back, and they are exported again with the next backup.

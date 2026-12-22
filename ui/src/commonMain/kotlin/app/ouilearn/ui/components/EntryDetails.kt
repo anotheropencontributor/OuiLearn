@@ -269,7 +269,7 @@ fun EntryDetails(
 @Composable
 private fun DifferencesSection(entry: Entry) {
     val deck = appContainer().deck
-    val lines by produceState(emptyList<String>(), entry.id) { value = deck.differences(entry) }
+    val lines by produceState(emptyList<String>(), entry.id) { value = deck.answers.differences(entry) }
     if (lines.isEmpty()) return
     Section(stringResource(Res.string.section_mixed_up)) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -282,7 +282,7 @@ private fun DifferencesSection(entry: Entry) {
 @Composable
 private fun FormsLine(entry: Entry, settings: Settings, align: TextAlign) {
     val deck = appContainer().deck
-    val inflection by produceState<Inflection?>(null, entry.id) { value = deck.inflection(entry) }
+    val inflection by produceState<Inflection?>(null, entry.id) { value = deck.answers.inflection(entry) }
     // The word as the 1990 spelling reform writes it, or as it was written before: « weekend », « boite ».
     val otherSpelling = remember(entry.id, settings.region) { entry.otherSpelling(settings.region) }
     val forms = inflection

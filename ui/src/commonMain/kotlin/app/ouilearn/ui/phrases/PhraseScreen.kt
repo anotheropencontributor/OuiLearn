@@ -268,7 +268,7 @@ class PhraseViewModel(
         itemsRegion = settings.region
         viewModelScope.launch {
             deckReady.first { it }
-            _items.value = deck.phraseItems(kind, settings.region)
+            _items.value = deck.trainers.phraseItems(kind, settings.region)
             ownCards.withLock { readOwn() }
         }
     }
@@ -276,7 +276,7 @@ class PhraseViewModel(
     private suspend fun readOwn() {
         val small = _items.value.orEmpty().filterNot { it.card }
         if (small.isEmpty()) return
-        val terms = deck.termsWithOwnCard(small.map { it.term })
+        val terms = deck.own.termsWithCard(small.map { it.term })
         _own.value = small.filter { it.term in terms }.map { it.id }.toSet()
     }
 
@@ -397,10 +397,10 @@ class PhraseViewModel(
             if (small.isEmpty()) return@launch
             ownCards.withLock {
                 readOwn()
-                val words = deck.wordMarker().allGrammarWords().associateBy { it.id }
+                val words = deck.finder.wordMarker().allGrammarWords().associateBy { it.id }
                 for (item in small) {
                     if (item.id in _own.value) continue
-                    val ignored = deck.customIdForTerm(item.term)
+                    val ignored = deck.own.idForTerm(item.term)
                     if (ignored != null) study.prioritise(ignored) else addGrammarWord(words[item.id] ?: continue, deck, study)
                     _own.update { it + item.id }
                 }

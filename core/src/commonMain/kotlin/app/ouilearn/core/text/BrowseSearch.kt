@@ -24,7 +24,7 @@ import app.ouilearn.core.english.EnglishVariant
  * the 1990 reform spells another way is found either way: « weekend » finds « week-end », « ognon » finds « oignon ».
  *
  * Accents are left out on both sides, unless [strictAccents]: then the query keeps them, and the search
- * text it is matched against must keep them too (`DeckRepository.searchText` with accents).
+ * text it is matched against must keep them too (`SearchTexts.of` with accents).
  */
 class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     private val full = elided(normalize(query, strictAccents))

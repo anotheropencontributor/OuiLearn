@@ -142,7 +142,7 @@ class AppDataTest {
     /** A card saved by an earlier version keeps the search text that version wrote. */
     @Test
     fun startBringsTheSearchTextOfOwnCardsUpToDate() = runBlocking {
-        val id = data.deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "of\uFB01cine", en = listOf("dispensary")))
+        val id = data.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "of\uFB01cine", en = listOf("dispensary")))
         val saved = data.database.entries().get(id)!!
         // As 1.1.0 stored it, with the ligature copied from a PDF still in one piece.
         data.database.entries().upsert(listOf(saved.copy(searchText = "of\uFB01cine | dispensary")))

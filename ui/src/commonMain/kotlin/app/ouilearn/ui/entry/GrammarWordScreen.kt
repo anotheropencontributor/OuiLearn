@@ -117,7 +117,7 @@ internal suspend fun addGrammarWord(word: MarkWord, deck: DeckRepository, study:
     )
     // The card and its place in the new cards are saved together, even if the page closes meanwhile.
     return withContext(NonCancellable) {
-        deck.saveCustom(entry).also { study.prioritise(it) }
+        deck.own.save(entry).also { study.prioritise(it) }
     }
 }
 
@@ -141,14 +141,14 @@ class GrammarWordViewModel(
     init {
         viewModelScope.launch {
             deckReady.first { it }
-            val marker = deck.wordMarker()
+            val marker = deck.finder.wordMarker()
             val word = marker.allGrammarWords().firstOrNull { it.term == term } ?: return@launch
-            _state.value = GrammarWordUi(word, ownCardId = deck.customIdForTerm(term))
+            _state.value = GrammarWordUi(word, ownCardId = deck.own.idForTerm(term))
             val lessons = content.lessons().lessons
             val reading = content.reading().texts
             val taught = lessons.filter { term in it.teaches }
-            val usedInLessons = deck.lessonUses().of(word.id).toSet()
-            val usedInTexts = deck.textUses().of(word.id).toSet()
+            val usedInLessons = deck.finder.lessonUses().of(word.id).toSet()
+            val usedInTexts = deck.finder.textUses().of(word.id).toSet()
             val inLessons = lessons.filter { it !in taught && it.id in usedInLessons }
             val inTexts = reading.filter { it.id in usedInTexts }
             val links = inLessons.take(6).map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
@@ -160,7 +160,7 @@ class GrammarWordViewModel(
     /** Read again each time the page shows: its card can be deleted on the card's own page. */
     fun refreshOwnCard() = viewModelScope.launch {
         if (_state.value == null) return@launch
-        val id = deck.customIdForTerm(term)
+        val id = deck.own.idForTerm(term)
         _state.update { it?.copy(ownCardId = id) }
     }
 

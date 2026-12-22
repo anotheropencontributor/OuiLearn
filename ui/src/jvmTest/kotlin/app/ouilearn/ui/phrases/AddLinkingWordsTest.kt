@@ -94,19 +94,19 @@ class AddLinkingWordsTest {
             vm.add(words.take(1))
             vm.add(words)
             own(words.size)
-            val cards = deck.customEntries()
+            val cards = deck.own.all()
             assertEquals(words.map { it.term }.sorted(), cards.map { it.term }.sorted())
             assertTrue(cards.all { card -> study.cards(card.id).all { it.priority == 1 } })
 
             val (ignored, deleted) = cards
             study.setFlag(ignored.id, Flag.Ignored, settings.current())
-            deck.deleteCustom(deleted.id)
+            deck.own.delete(deleted.id)
             vm.load(settings.current())
             own(words.size - 2)
 
             vm.add(words)
             own(words.size)
-            assertEquals(words.size, deck.customEntries().size)
+            assertEquals(words.size, deck.own.all().size)
             assertTrue(study.cards(ignored.id).all { it.flag == Flag.None && it.priority == 1 })
         } finally {
             vm.viewModelScope.cancel()

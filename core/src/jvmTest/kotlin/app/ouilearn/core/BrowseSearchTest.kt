@@ -43,7 +43,7 @@ class BrowseSearchTest {
         assertEquals(listOf("abeille", "nager", "(ne…) pas pour autant", "neige"), sorted)
     }
 
-    // Search texts as DeckRepository.searchText writes them: term, feminine, meanings, variants,
+    // Search texts as SearchTexts.of writes them: term, feminine, meanings, variants,
     // synonyms and tags, each without accents or capitals.
     private val pate = "pate | (les pates) pasta, noodles | dough, pastry, batter | paste"
     private val pastis = "pastis | pastis (aniseed drink) | (regional, informal) mess | jaune | pastaga | imbroglio"
@@ -160,7 +160,7 @@ class BrowseSearchTest {
             assertTrue(BrowseSearch(q).matches(ecole), "for « $q »")
             assertTrue(BrowseSearch(q).rank(ecole) <= 1, "rank for « $q »")
         }
-        // With strict accents the search texts keep theirs (DeckRepository.accentedSearchText).
+        // With strict accents the search texts keep theirs (SearchTexts.accentedOf).
         val accented = "école | school"
         for (q in listOf("e\u0301cole", "l' école", "lʼe\u0301cole")) assertTrue(BrowseSearch(q, strictAccents = true).matches(accented), "strict, for « $q »")
         assertFalse(BrowseSearch("ecole", strictAccents = true).matches(accented))

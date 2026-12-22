@@ -178,7 +178,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
                         // A new card goes to the front of the learner's next session, also when the
                         // page closes while it is being saved.
                         val savedId = withContext(NonCancellable) {
-                            container.deck.saveCustom(entry).also { if (original == null) container.study.prioritise(it) }
+                            container.deck.own.save(entry).also { if (original == null) container.study.prioritise(it) }
                         }
                         onDone(savedId)
                     } finally {

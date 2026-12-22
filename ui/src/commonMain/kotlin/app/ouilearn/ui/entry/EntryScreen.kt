@@ -213,7 +213,7 @@ class EntryViewModel(
             val entry = deck.get(id) ?: return@launch
             val lessons = content.lessons().lessons.filter { id in it.words }
             val situations = content.situations().filter { it.id in entry.uses }
-            val marker = deck.wordMarker()
+            val marker = deck.finder.wordMarker()
             val reading = content.reading().texts
             val isVerb = entry.pos.orEmpty().lowercase().startsWith("verb")
             val homographs = if (!isVerb && ' ' !in entry.term.trim()) {
@@ -228,7 +228,7 @@ class EntryViewModel(
             }
             _verbHomographs.value = homographs
             _participleLink.value = participleLink(entry)
-            val used = deck.textUses().of(id).toSet()
+            val used = deck.finder.textUses().of(id).toSet()
             val texts = reading.filter { it.id in used }
             _links.value = lessons.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
                 situations.map { EntryLink(LinkKind.Situation, it.id, it.title, it.titleFr) } +
@@ -273,7 +273,7 @@ class EntryViewModel(
 
     fun delete(then: () -> Unit) = viewModelScope.launch {
         deleted = true
-        deck.deleteCustom(id)
+        deck.own.delete(id)
         then()
     }
 

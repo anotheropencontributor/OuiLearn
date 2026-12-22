@@ -269,7 +269,7 @@ class WordMarksTest {
     }
 
     private companion object {
-        /** The decks the app reads words from, as `DeckRepository.wordMarker` does. */
+        /** The decks the app reads words from, as `WordFinder.wordMarker` does. */
         val DECKS = listOf("core.json", "frequency.json", "topics.json")
     }
 }

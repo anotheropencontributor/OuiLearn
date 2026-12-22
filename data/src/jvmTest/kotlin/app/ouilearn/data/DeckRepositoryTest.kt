@@ -134,7 +134,7 @@ class DeckRepositoryTest {
         try {
             DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
             val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
-            suspend fun alsoRight(id: String): Set<String> = repo.sameMeaning(words.first { it.id == id }).toSet()
+            suspend fun alsoRight(id: String): Set<String> = repo.answers.sameMeaning(words.first { it.id == id }).toSet()
             // "drink" the noun and "to drink" the verb are not each other's answer.
             assertEquals(setOf("breuvage", "bibine"), alsoRight("boisson"))
             assertEquals(setOf("bibine"), alsoRight("boire"))
@@ -189,35 +189,35 @@ class DeckRepositoryTest {
         try {
             DeckInstaller(fresh).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = words))
             val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
-            assertEquals(listOf("temps"), repo.mixedUp(fois, Region.France))
-            assertEquals(listOf("savoir"), repo.mixedUp(know, Region.France))
+            assertEquals(listOf("temps"), repo.answers.mixedUp(fois, Region.France))
+            assertEquals(listOf("savoir"), repo.answers.mixedUp(know, Region.France))
             // « prêter » is no near miss for "to borrow", though the line that tells them apart shows.
-            assertEquals(emptyList<String>(), repo.mixedUp(borrow, Region.France))
-            assertTrue(repo.typedWord("prêter", borrow, Region.France)!!.difference!!.contains("to lend"))
-            val time = repo.typedWord("le temps", fois, Region.France)!!
+            assertEquals(emptyList<String>(), repo.answers.mixedUp(borrow, Region.France))
+            assertTrue(repo.answers.typedWord("prêter", borrow, Region.France)!!.difference!!.contains("to lend"))
+            val time = repo.answers.typedWord("le temps", fois, Region.France)!!
             assertEquals("temps" to listOf("time", "weather"), time.term to time.meanings)
             assertTrue(time.difference!!.contains("trois fois"))
             // Both « bien » are good; the one learners mix up with « bon » is the adverb.
-            assertEquals(listOf("well"), repo.typedWord("bien", bon, Region.France)!!.meanings)
+            assertEquals(listOf("well"), repo.answers.typedWord("bien", bon, Region.France)!!.meanings)
             // « se rappeler » is right for « se souvenir », though « rappeler » is to call back.
-            assertTrue("se rappeler" in repo.sameMeaning(remember) && "rappeler" !in repo.mixedUp(remember, Region.France))
-            assertTrue(repo.typedWord("se rappeler", remember, Region.France)!!.difference!!.contains("call back"))
+            assertTrue("se rappeler" in repo.answers.sameMeaning(remember) && "rappeler" !in repo.answers.mixedUp(remember, Region.France))
+            assertTrue(repo.answers.typedWord("se rappeler", remember, Region.France)!!.difference!!.contains("call back"))
             // The feminine of a word in a line counts as the word does.
-            assertEquals(listOf("étudiant", "étudiante"), repo.mixedUp(pupil, Region.France))
+            assertEquals(listOf("étudiant", "étudiante"), repo.answers.mixedUp(pupil, Region.France))
             // Another card's own word is no typo, so « emporter » for « apporter » is wrong.
             suspend fun check(typed: String, card: Entry) =
-                AnswerChecker(formsOf = repo.readingsOf(typed)).checkFrench(typed, card, Region.France, repo.sameMeaning(card), repo.mixedUp(card, Region.France)).verdict
+                AnswerChecker(formsOf = repo.answers.readingsOf(typed)).checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card), repo.answers.mixedUp(card, Region.France)).verdict
             assertEquals(Verdict.Close, check("une étudiante", pupil))
             assertEquals(Verdict.Wrong, check("emporter", bring))
             assertEquals(Verdict.Close, check("aporter", bring))
-            assertEquals("cœur", repo.typedWord("le coeur", bon, Region.France)!!.term)
-            val fish = repo.typedWord("les poissons", bon, Region.France)!!
+            assertEquals("cœur", repo.answers.typedWord("le coeur", bon, Region.France)!!.term)
+            val fish = repo.answers.typedWord("les poissons", bon, Region.France)!!
             assertEquals("poisson", fish.term)
             assertEquals(null, fish.difference)
-            assertEquals("être", repo.typedWord("étions", bon, Region.France)!!.term)
-            assertEquals(null, repo.typedWord("bonne", bon, Region.France))
-            assertEquals(null, repo.typedWord("la situation", bon, Region.France))
-            assertEquals(null, repo.typedWord("bonx", bon, Region.France))
+            assertEquals("être", repo.answers.typedWord("étions", bon, Region.France)!!.term)
+            assertEquals(null, repo.answers.typedWord("bonne", bon, Region.France))
+            assertEquals(null, repo.answers.typedWord("la situation", bon, Region.France))
+            assertEquals(null, repo.answers.typedWord("bonx", bon, Region.France))
         } finally {
             fresh.close()
         }
@@ -234,8 +234,8 @@ class DeckRepositoryTest {
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = words))
         val maison = deck.get("maison")!!
         // « bitte » has one listed card, so that card is alone; the unlisted one is spelled like it.
-        assertEquals(setOf("avoir-verb", "avoir-noun", "bitte-other"), deck.spelledLikeAnother(words + maison))
-        assertEquals(emptySet<String>(), deck.spelledLikeAnother(emptyList()))
+        assertEquals(setOf("avoir-verb", "avoir-noun", "bitte-other"), deck.answers.spelledLikeAnother(words + maison))
+        assertEquals(emptySet<String>(), deck.answers.spelledLikeAnother(emptyList()))
     }
 
     @Test
@@ -269,10 +269,10 @@ class DeckRepositoryTest {
             Entry(id = "foutoir", type = EntryType.Word, level = Level.C1, term = "foutoir", en = listOf("mess"), pos = "nom", gender = Gender.Masculine, unlisted = true),
         )
         DeckInstaller(db).install(Deck(id = "extra", version = 1, name = "Extra", license = "CC BY-SA 4.0", entries = nouns))
-        val own = deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "moule", en = listOf("mussel"), pos = "nom", gender = Gender.Feminine))
-        deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "voile", en = listOf("sail"), pos = "nom", gender = Gender.Feminine))
+        val own = deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "moule", en = listOf("mussel"), pos = "nom", gender = Gender.Feminine))
+        deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "voile", en = listOf("sail"), pos = "nom", gender = Gender.Feminine))
 
-        val cards = deck.nounCards(listOf("tour", "moule", "voile", "foutoir", "maison"), Region.France)
+        val cards = deck.trainers.nounCards(listOf("tour", "moule", "voile", "foutoir", "maison"), Region.France)
         assertEquals("tour", cards["tour" to NounGender.Masculine])
         assertEquals("tour", cards["tour" to NounGender.Feminine])
         assertEquals("moule", cards["moule" to NounGender.Masculine])
@@ -298,19 +298,19 @@ class DeckRepositoryTest {
 
     @Test
     fun conjugationVerbsAreKeptUntilTheDecksChange() = runBlocking {
-        val first = deck.conjugationVerbs(settings)
+        val first = deck.trainers.conjugationVerbs(settings)
         assertEquals(setOf("parler", "finir"), first.map { it.infinitive }.toSet())
         // The verbs are decoded once; each call only picks the levels.
-        assertSame(first.first(), deck.conjugationVerbs(settings).first())
+        assertSame(first.first(), deck.trainers.conjugationVerbs(settings).first())
 
-        val a1 = deck.conjugationVerbs(settings.copy(levels = setOf(Level.A1)))
+        val a1 = deck.trainers.conjugationVerbs(settings.copy(levels = setOf(Level.A1)))
         assertEquals(listOf("parler"), a1.map { it.infinitive })
         assertSame(first.first { it.infinitive == "parler" }, a1.single())
-        val every = deck.conjugationVerbs(settings.copy(levels = setOf(Level.C1)), allLevels = true)
+        val every = deck.trainers.conjugationVerbs(settings.copy(levels = setOf(Level.C1)), allLevels = true)
         assertEquals(setOf("parler", "finir"), every.map { it.infinitive }.toSet())
 
         deck.invalidateCaches()
-        val again = deck.conjugationVerbs(settings)
+        val again = deck.trainers.conjugationVerbs(settings)
         assertNotSame(first.first(), again.first())
         assertEquals(first, again)
     }
@@ -318,28 +318,28 @@ class DeckRepositoryTest {
     @Test
     fun conjugationVerbsMeanWhatTheLearnersRegionMeans() = runBlocking {
         val meal = listOf("to have lunch (France), to have breakfast (Québec)")
-        deck.saveCustom(Entry(id = "", type = EntryType.Word, term = "déjeuner", en = meal, level = Level.A1, pos = "verbe"))
-        deck.saveCustom(Entry(id = "", type = EntryType.Word, term = "luncher", en = listOf("to have lunch"), level = Level.A1, pos = "verbe"))
+        deck.own.save(Entry(id = "", type = EntryType.Word, term = "déjeuner", en = meal, level = Level.A1, pos = "verbe"))
+        deck.own.save(Entry(id = "", type = EntryType.Word, term = "luncher", en = listOf("to have lunch"), level = Level.A1, pos = "verbe"))
         val france = settings.copy(region = Region.France)
         val quebec = settings.copy(region = Region.Quebec)
-        suspend fun gloss(s: Settings) = deck.conjugationVerbs(s).first { it.infinitive == "déjeuner" }.gloss
+        suspend fun gloss(s: Settings) = deck.trainers.conjugationVerbs(s).first { it.infinitive == "déjeuner" }.gloss
         assertEquals("to have lunch (France)", gloss(france))
         assertEquals("to have breakfast (Québec)", gloss(quebec))
-        assertEquals(listOf("déjeuner"), deck.verbMeanings(france).sharing("to have lunch", "luncher"))
-        assertEquals(emptyList<String>(), deck.verbMeanings(quebec).sharing("to have lunch", "luncher"))
+        assertEquals(listOf("déjeuner"), deck.trainers.verbMeanings(france).sharing("to have lunch", "luncher"))
+        assertEquals(emptyList<String>(), deck.trainers.verbMeanings(quebec).sharing("to have lunch", "luncher"))
     }
 
     @Test
     fun wordFinderIsBuiltOnceForScreensOpenedTogether() = runBlocking {
-        val markers = (1..4).map { async(Dispatchers.Default) { deck.wordMarker() } }.awaitAll()
+        val markers = (1..4).map { async(Dispatchers.Default) { deck.finder.wordMarker() } }.awaitAll()
         markers.forEach { assertSame(markers.first(), it) }
         assertTrue(markers.first().lookup("parler").entries.any { it.id == "parler" })
     }
 
     @Test
     fun aWordsPageFindsTheTextsAndLessonsThatUseIt() = runBlocking {
-        val marker = deck.wordMarker()
-        val texts = deck.textUses()
+        val marker = deck.finder.wordMarker()
+        val texts = deck.finder.textUses()
         val reading = deck.content.reading().texts
         val lessons = deck.content.lessons().lessons
         val inTexts = reading.filter { t -> t.paragraphs.any { p -> marker.marks(p.fr).any { it.word.id == "maison" } } }.map { it.id }
@@ -347,49 +347,49 @@ class DeckRepositoryTest {
         assertTrue(inTexts.isNotEmpty() && inLessons.isNotEmpty())
         assertEquals(inTexts, texts.of("maison"))
         // A word card's page reads only the texts: the lessons are read once a grammar word's page asks.
-        val lessonsRead = async(start = CoroutineStart.UNDISPATCHED) { deck.lessonUses() }
+        val lessonsRead = async(start = CoroutineStart.UNDISPATCHED) { deck.finder.lessonUses() }
         assertTrue(!lessonsRead.isCompleted)
         val inLessonUses = lessonsRead.await()
         assertEquals(inLessons, inLessonUses.of("maison"))
         // A grammar word's page lists them too.
         val de = marker.allGrammarWords().first { it.term == "de" }
         assertTrue(texts.of(de.id).isNotEmpty() && inLessonUses.of(de.id).isNotEmpty())
-        assertSame(texts, deck.textUses())
-        assertSame(inLessonUses, deck.lessonUses())
-        deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
-        assertNotSame(texts, deck.textUses())
-        assertNotSame(inLessonUses, deck.lessonUses())
+        assertSame(texts, deck.finder.textUses())
+        assertSame(inLessonUses, deck.finder.lessonUses())
+        deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
+        assertNotSame(texts, deck.finder.textUses())
+        assertNotSame(inLessonUses, deck.finder.lessonUses())
     }
 
     @Test
     fun aWordsPageClosedWhileItsTextsAreReadStillKeepsThem() = runBlocking {
-        deck.wordMarker()
+        deck.finder.wordMarker()
         deck.content.reading()
-        val closed = launch(Dispatchers.Default) { deck.textUses() }
+        val closed = launch(Dispatchers.Default) { deck.finder.textUses() }
         // Reading every text takes a few hundred milliseconds; the page closes partway through.
         Thread.sleep(100)
         closed.cancel()
         closed.join()
         // The next page finds them kept, without waiting for the texts to be read again.
-        val next = launch(start = CoroutineStart.UNDISPATCHED) { deck.textUses() }
+        val next = launch(start = CoroutineStart.UNDISPATCHED) { deck.finder.textUses() }
         assertTrue(next.isCompleted)
     }
 
     @Test
     fun smallWordsWithACardOfTheLearnersOwnAreKnown() = runBlocking {
         val words = listOf("parce que", "où", "mais")
-        assertEquals(emptySet<String>(), deck.termsWithOwnCard(words))
-        deck.saveCustom(Entry(id = "", type = EntryType.Expression, level = Level.A1, term = "Parce que", en = listOf("because")))
+        assertEquals(emptySet<String>(), deck.own.termsWithCard(words))
+        deck.own.save(Entry(id = "", type = EntryType.Expression, level = Level.A1, term = "Parce que", en = listOf("because")))
         // The accent apart from its letter, as pasted from a PDF on a Mac.
-        deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "ou\u0300", en = listOf("where")))
-        assertEquals(setOf("parce que", "où"), deck.termsWithOwnCard(words))
+        deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "ou\u0300", en = listOf("where")))
+        assertEquals(setOf("parce que", "où"), deck.own.termsWithCard(words))
     }
 
     @Test
     fun aNewCardIsFoundByTheNextWordFinder() = runBlocking {
-        val before = deck.wordMarker()
-        val id = deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
-        val after = deck.wordMarker()
+        val before = deck.finder.wordMarker()
+        val id = deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
+        val after = deck.finder.wordMarker()
         assertNotSame(before, after)
         assertTrue(after.lookup("zorglub").entries.any { it.id == id })
         assertTrue(after.lookup("parler").entries.any { it.id == "parler" })
@@ -398,12 +398,12 @@ class DeckRepositoryTest {
     /** The page of a deleted card can still be saving the note typed on it. */
     @Test
     fun aNoteSavedAfterItsCardWasDeletedIsNotKept() = runBlocking {
-        val id = deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
+        val id = deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
         deck.saveNote(id, "from a comic")
         deck.saveNote("maison", "chez moi")
         assertEquals(mapOf(id to "from a comic", "maison" to "chez moi"), deck.notesFor(listOf(id, "maison")))
 
-        deck.deleteCustom(id)
+        deck.own.delete(id)
         deck.saveNote(id, "from a comic strip")
         assertEquals(listOf("maison"), db.notes().all().map { it.entryId })
     }
@@ -419,7 +419,7 @@ class DeckRepositoryTest {
         for (file in content.bundledDecks()) {
             for (entry in DeckParser.parse(SourceAssets().read("deck/${file.file}")).entries) {
                 val json = DeckParser.encodeEntry(entry)
-                assertEquals(entry.id, DeckRepository.searchText(entry, accents = true), DeckRepository.accentedSearchText(json))
+                assertEquals(entry.id, SearchTexts.of(entry, accents = true), SearchTexts.accentedOf(json))
                 checked++
             }
         }
@@ -433,23 +433,23 @@ class DeckRepositoryTest {
     @Test
     fun theAccentedTextOfAChangedCardIsNotKept() = runBlocking {
         val first = Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglûb", en = listOf("what is it…?"))
-        val id = deck.saveCustom(first)
-        val before = deck.accentedSearchTexts()
+        val id = deck.own.save(first)
+        val before = deck.search.accented()
         val stored = deck.observeBrowseRows().first().first { it.id == id }.searchText
-        assertEquals(DeckRepository.searchText(first, accents = true), before.of(id, stored))
-        assertEquals(DeckRepository.searchText(deck.get("maison")!!, accents = true), before.of("maison", "anything"))
+        assertEquals(SearchTexts.of(first, accents = true), before.of(id, stored))
+        assertEquals(SearchTexts.of(deck.get("maison")!!, accents = true), before.of("maison", "anything"))
 
         val second = first.copy(id = id, en = listOf("gizmo"))
-        deck.saveCustom(second)
+        deck.own.save(second)
         val changed = deck.observeBrowseRows().first().first { it.id == id }.searchText
         assertNull(before.of(id, changed))
-        assertEquals(DeckRepository.searchText(second, accents = true), deck.accentedSearchTexts().of(id, changed))
+        assertEquals(SearchTexts.of(second, accents = true), deck.search.accented().of(id, changed))
     }
 
     /** Text pasted from a PDF on a Mac has its accents apart from their letters. */
     @Test
     fun anOwnCardIsSavedWithItsAccentsJoined() = runBlocking {
-        val id = deck.saveCustom(
+        val id = deck.own.save(
             Entry(
                 id = "", type = EntryType.Word, level = Level.B1, term = "e\u0301cureuil", en = listOf("squirrel"),
                 examples = listOf(Example("L'e\u0301cureuil grimpe.", "The squirrel climbs.")), notes = "Vu a\u0300 Montre\u0301al",
@@ -459,9 +459,9 @@ class DeckRepositoryTest {
         assertEquals("écureuil", saved.term)
         assertEquals("L'écureuil grimpe.", saved.examples.single().fr)
         assertEquals("Vu à Montréal", saved.notes)
-        assertEquals(id, deck.customIdForTerm("écureuil"))
-        assertEquals(id, deck.customIdForTerm("E\u0301cureuil "))
-        assertTrue(deck.wordMarker().lookup("écureuil").entries.any { it.id == id })
+        assertEquals(id, deck.own.idForTerm("écureuil"))
+        assertEquals(id, deck.own.idForTerm("E\u0301cureuil "))
+        assertTrue(deck.finder.wordMarker().lookup("écureuil").entries.any { it.id == id })
     }
 
     /**
@@ -481,13 +481,13 @@ class DeckRepositoryTest {
         val finish = Entry(id = "finir", type = EntryType.Word, level = Level.A2, term = "finir", en = listOf("to finish"), pos = "verbe")
         DeckInstaller(slow).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(finish)))
 
-        val card = async(Dispatchers.IO) { decks.sameMeaning(finish) }
+        val card = async(Dispatchers.IO) { decks.answers.sameMeaning(finish) }
         assertTrue(withContext(Dispatchers.IO) { read.await(10, TimeUnit.SECONDS) })
-        decks.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorgler", en = listOf("to finish")))
+        decks.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorgler", en = listOf("to finish")))
         saved.countDown()
         card.await()
 
-        assertEquals(listOf("zorgler"), decks.sameMeaning(finish))
+        assertEquals(listOf("zorgler"), decks.answers.sameMeaning(finish))
         slow.close()
     }
 

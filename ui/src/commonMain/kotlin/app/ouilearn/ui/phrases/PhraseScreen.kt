@@ -232,7 +232,8 @@ class PhraseViewModel(
     private val _own = MutableStateFlow<Set<String>>(emptySet())
     /** The small words, by id, that the learner has made a card for. The decks have none for them. */
     val own: StateFlow<Set<String>> = _own.asStateFlow()
-    private val adding = Mutex()
+    /** Held while such cards are read or made: a second tap finds the first one's card, and a slow read can't hide it. */
+    private val ownCards = Mutex()
 
     private val _level = MutableStateFlow(Level.A1)
     val level: StateFlow<Level> = _level.asStateFlow()
@@ -264,14 +265,14 @@ class PhraseViewModel(
         _level.value = settings.startLevel
         if (itemsRegion == settings.region) {
             // Such a card can be made or deleted on the word's own page.
-            viewModelScope.launch { readOwn() }
+            viewModelScope.launch { ownCards.withLock { readOwn() } }
             return
         }
         itemsRegion = settings.region
         viewModelScope.launch {
             deckReady.first { it }
             _items.value = deck.phraseItems(kind, settings.region)
-            readOwn()
+            ownCards.withLock { readOwn() }
         }
     }
 
@@ -398,19 +399,22 @@ class PhraseViewModel(
     /** True when the question on screen is the last one in the round. */
     fun isLast(): Boolean = (round?.pending ?: 0) == 0
 
-    /** Puts the phrases first among the new cards. A small word gets a card of its own, since the decks have none. */
+    /**
+     * Puts the phrases first among the new cards. A small word gets a card of its own, since the decks
+     * have none, or its card back if the learner had ignored it.
+     */
     fun add(items: Collection<PhraseItem>) {
         appScope.launch {
             study.prioritiseAll(items.filter { it.card }.map { it.id })
             val small = items.filterNot { it.card }
             if (small.isEmpty()) return@launch
-            // One at a time, so a second tap finds the first one's card.
-            adding.withLock {
+            ownCards.withLock {
                 readOwn()
                 val words = deck.wordMarker().allGrammarWords().associateBy { it.id }
                 for (item in small) {
                     if (item.id in _own.value) continue
-                    addGrammarWord(words[item.id] ?: continue, deck, study)
+                    val ignored = deck.customIdForTerm(item.term)
+                    if (ignored != null) study.prioritise(ignored) else addGrammarWord(words[item.id] ?: continue, deck, study)
                     _own.update { it + item.id }
                 }
             }

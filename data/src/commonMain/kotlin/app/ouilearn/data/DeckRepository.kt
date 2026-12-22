@@ -43,6 +43,7 @@ import app.ouilearn.core.text.WordMarker
 import app.ouilearn.core.text.composeAccents
 import app.ouilearn.data.db.EntryEntity
 import app.ouilearn.data.db.EntryRow
+import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.TopicCount
@@ -559,10 +560,13 @@ class DeckRepository(
         return db.entries().custom().firstOrNull { composeAccents(it.term).equals(wanted, ignoreCase = true) }?.id
     }
 
-    /** Those of [terms] that the learner has a card of their own for. */
+    /** Those of [terms] that the learner has a card of their own for. One they ignore doesn't count, so it can be asked for again. */
     suspend fun termsWithOwnCard(terms: Collection<String>): Set<String> {
         fun key(term: String) = composeAccents(term.trim()).lowercase()
-        val own = db.entries().custom().map { key(it.term) }.toSet()
+        val wanted = terms.map(::key).toSet()
+        val own = db.entries().custom()
+            .filter { key(it.term) in wanted && db.cards().forEntry(it.id).none { card -> card.flag == Flag.Ignored } }
+            .map { key(it.term) }.toSet()
         return terms.filter { key(it) in own }.toSet()
     }
 

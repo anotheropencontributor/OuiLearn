@@ -11,7 +11,7 @@ Choisissez selon votre appareil :
 | Votre appareil | À installer |
 | --- | --- |
 | Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-vX.Y.Z.apk` (voir [Android](#android)) |
-| Windows 10 ou 11 | Le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommandé car il met OuiLearn à jour tout seul (voir [Depuis le Microsoft Store](#depuis-le-microsoft-store)) |
+| Windows 10 ou 11 | Le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommandé, car il met OuiLearn à jour automatiquement (voir [Depuis le Microsoft Store](#depuis-le-microsoft-store)) |
 | Windows 10 ou 11, sans le Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` pour l’installer, ou `OuiLearn-Windows-portable-vX.Y.Z.zip` pour l’utiliser sans installation (voir [Depuis le fichier téléchargé](#depuis-le-fichier-téléchargé)) |
 | Mac avec puce Apple (M1 ou plus récent) | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (voir [macOS](#macos)) |
 | Linux, toute distribution avec Flatpak | `OuiLearn-Linux-vX.Y.Z.flatpak` |
@@ -159,9 +159,9 @@ Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transport
 
 1. Sur l’ancien appareil, choisissez **Réglages**, **Sauvegardes et données**, **Exporter une sauvegarde**.
 2. Copiez le fichier sur le nouvel appareil.
-3. Si OuiLearn y est tout neuf, choisissez **J’ai une sauvegarde** sur sa première page. Sinon, choisissez **Réglages**, **Sauvegardes et données**, **Restaurer une sauvegarde**.
+3. Si vous venez d’y installer OuiLearn, choisissez **J’ai une sauvegarde** sur sa première page. Sinon, choisissez **Réglages**, **Sauvegardes et données**, **Restaurer une sauvegarde**.
 
-Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. Il faut sur le nouvel appareil la même version de OuiLearn ou une version plus récente. La restauration remplace la progression de l’appareil sur lequel vous restaurez et garde les notes qui ne sont que là. Pour ne transférer que vos notes, choisissez plutôt **Récupérer les notes d’une sauvegarde**.
+Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. Il faut sur le nouvel appareil la même version de OuiLearn ou une version plus récente. La restauration remplace la progression de l’appareil sur lequel vous restaurez et garde les notes que la sauvegarde ne contient pas. Pour ne transférer que vos notes, choisissez plutôt **Récupérer les notes d’une sauvegarde**.
 
 ## Après une mise à jour
 
@@ -170,8 +170,6 @@ La version 2.0.0 a changé certaines choses de place. Si vous utilisiez déjà O
 Une ancienne version de OuiLearn ne peut pas ouvrir une progression enregistrée par une version plus récente. Si vous pensez revenir en arrière, exportez une sauvegarde avant la mise à jour.
 
 Si une page indique qu’il n’y a plus de place sur votre appareil ou que votre disque est plein, il manque à OuiLearn les 20 Mo environ dont il a besoin pour ouvrir votre progression. Rien n’est perdu. Libérez de l’espace et choisissez **Réessayer**, mais ne désinstallez pas l’application et n’effacez pas ses données, car cela peut supprimer votre progression.
-
-Le reste de l’application de bureau, comme ses raccourcis clavier et son icône dans la zone de notification, est décrit dans [DESKTOP.md](DESKTOP.md) (en anglais).
 
 ## Vérifier le téléchargement (facultatif)
 
@@ -184,3 +182,7 @@ Chaque fichier a un fichier `.sha256` qui contient sa somme de contrôle. Télé
 - Windows, dans PowerShell, depuis le dossier de téléchargement : `(Get-FileHash .\OuiLearn-Windows-vX.Y.Z.msi).Hash -eq (Get-Content .\OuiLearn-Windows-vX.Y.Z.msi.sha256).Split(' ')[0]`, avec le nom de votre fichier, affiche `True`.
 
 Si la vérification échoue, téléchargez à nouveau le fichier. La somme de contrôle vient de la même page que le fichier : elle repère un téléchargement abîmé ou incomplet.
+
+## En savoir plus sur l’application de bureau
+
+Ses raccourcis clavier, son icône dans la zone de notification et le reste sont décrits dans [DESKTOP.md](DESKTOP.md) (en anglais).

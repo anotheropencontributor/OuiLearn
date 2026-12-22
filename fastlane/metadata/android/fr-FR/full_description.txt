@@ -27,7 +27,7 @@
 <li>Prévoyez des cartes, un temps verbal, un thème, une leçon ou un texte pour les jours de votre choix</li>
 <li>Gardez plusieurs routines, ou envoyez-en une à quelqu’un par message. Son contenu s’affiche avant qu’on l’utilise</li>
 <li>Voyez les mots connus à chaque niveau, et revoyez ceux qui restent fragiles</li>
-<li>Partagez une image de votre semaine, mois ou année en français</li>
+<li>Partagez votre semaine, votre mois ou votre année en image</li>
 </ul>
 
 <p><b>Vos données</b></p>

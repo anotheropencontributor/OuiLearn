@@ -171,8 +171,6 @@ An older version of OuiLearn can’t open progress that a newer one has saved. I
 
 If a page says that your device or your disk is full, OuiLearn doesn’t have the 20 MB or so it needs to open your progress. Nothing is lost. Free up some space and choose **Try again**, but don’t uninstall the app or clear its data, since that can delete your progress.
 
-More on the desktop app, such as its keyboard shortcuts and tray icon, is in [DESKTOP.md](DESKTOP.md).
-
 ## Checking the download (optional)
 
 You don’t need this step to install OuiLearn. It confirms that a file arrived whole, which helps when an install fails or a file seems broken. You type one command in a terminal.
@@ -184,3 +182,7 @@ Each file has a `.sha256` file holding its checksum. Download both into the same
 - Windows, in PowerShell in the download folder: `(Get-FileHash .\OuiLearn-Windows-vX.Y.Z.msi).Hash -eq (Get-Content .\OuiLearn-Windows-vX.Y.Z.msi.sha256).Split(' ')[0]`, with your file’s name, prints `True`.
 
 If the check fails, download the file again. The checksum comes from the same release page, so it catches a broken or incomplete download.
+
+## More about the desktop app
+
+Its keyboard shortcuts, its tray icon, and the rest are in [DESKTOP.md](DESKTOP.md).

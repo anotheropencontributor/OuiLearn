@@ -27,6 +27,8 @@ Everything is saved on your computer, in the system's usual place for app data:
 | Windows, Microsoft Store | `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, which Windows deletes when the app is uninstalled |
 | macOS | `~/Library/Application Support/OuiLearn` |
 
+A beta uses the same folder with `-beta` at the end of its name, such as `~/.local/share/ouilearn-beta`, or `data-beta` for the portable version ([Betas](../MAINTAINING.md#betas)).
+
 The files inside have the same names and formats as on Android (see [DATA.md](DATA.md#desktop)). To bring your progress over from a phone, use **Settings → Backups and data → Export backup** there and copy the file to the computer. Then choose **Restore backup** in the desktop app. It works the other way too. There is no syncing between devices.
 
 The Microsoft Store copy keeps its progress apart from an installed `.msi` copy. Its launcher sets `ouilearn.package` to `msix`, and the app then uses a folder named `OuiLearn-Store`, which Windows keeps inside the package. Windows deletes that folder when the Store copy is uninstalled, and it lets no app run anything at that moment. So once setup is done, the Store copy offers daily automatic backups, once, and **Settings → Backups and data** says that uninstalling deletes its progress.
@@ -87,7 +89,7 @@ Each package carries its own Java runtime, with only the modules listed in `runt
 
 The version is the Android app's. The desktop build reads `versionName` and `versionCode` from `app/build.gradle.kts`, and the About screen shows the same version. Each system has its own rules for version numbers:
 
-- The Windows installer only takes numbers. 1.0.0's release candidates installed there as 0.9 plus the candidate's number (1.0.0-rc.18 was 0.9.18). From 1.0.0 on, each version installs as its own, higher number, so it replaces the one before.
+- The Windows installer only takes numbers. 1.0.0's release candidates installed there as 0.9 plus the candidate's number (1.0.0-rc.18 was 0.9.18). From 1.0.0 on, each version installs as its own, higher number, so it replaces the one before. A beta of X.0.0 takes 99 of the major version before, so 2.0.0-beta.1 installs as 1.99.1 and 2.0.0 replaces it.
 - macOS doesn't accept a version starting with 0. A Mac app is updated by dragging the new one over it, which compares no versions. So on a Mac the version drops any suffix, and the build number is the Android `versionCode`: 1.0.0 shows as 1.0.0 (22), and 1.0.0-rc.18 showed as 1.0.0 (21).
 - The Linux packages keep the full version and write a pre-release's suffix after a tilde (1.0.0~rc.18), which sorts it before the release itself.
 - The Microsoft Store takes four numbers, the first not 0 and the last 0, so its package keeps the version's first two numbers and carries the `versionCode` in the third: 1.1.0 is 1.1.24.0, and 1.2.0 is 1.2.25.0.

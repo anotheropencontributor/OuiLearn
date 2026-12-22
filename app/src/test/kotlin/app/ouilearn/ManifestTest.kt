@@ -15,6 +15,7 @@ import android.Manifest
 import android.app.Application
 import android.content.pm.ComponentInfo
 import android.content.pm.PackageManager
+import app.ouilearn.data.isBeta
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Test
@@ -53,6 +54,21 @@ class ManifestTest {
             "${context.packageName}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
         )
         assertEquals(expected, info.requestedPermissions.orEmpty().toSet())
+    }
+
+    /**
+     * Android keeps each app's data under its ID. A beta has another one, so it installs beside the
+     * normal app and can't open or replace the progress there. Every other version has the ID that
+     * the installed copies have, or it wouldn't update them. The debug build adds its own suffix.
+     */
+    @Test
+    fun onlyABetaIsAnotherApp() {
+        val beta = isBeta(info.versionName.orEmpty())
+        val id = "io.github.anotheropencontributor.ouilearn" + if (beta) ".beta" else ""
+        assertEquals("$id.debug", context.packageName)
+        assertEquals(if (beta) "OuiLearn beta" else "OuiLearn", context.applicationInfo.loadLabel(context.packageManager).toString())
+        // Two apps can't install side by side if they offer a provider under the same name.
+        assertEquals(emptyList<String>(), info.providers.orEmpty().map { it.authority }.filterNot { it.startsWith("$id.debug.") })
     }
 
     @Test

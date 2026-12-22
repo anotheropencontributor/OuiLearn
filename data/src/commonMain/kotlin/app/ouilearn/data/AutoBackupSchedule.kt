@@ -20,18 +20,23 @@ object AutoBackupSchedule {
     /** How many daily backups the folder keeps; older ones are deleted. */
     const val KEEP = 7
 
-    private const val PREFIX = "ouilearn-auto-"
     private const val EXTENSION = ".ouilearn"
 
-    /** The name of the automatic backup made on [day]: `ouilearn-auto-2026-12-16.ouilearn`. */
-    fun fileName(day: LocalDate): String = "$PREFIX$day$EXTENSION"
+    /** How the names of the automatic backups start, those of a [beta] apart from the normal app's. */
+    fun prefix(beta: Boolean): String = "${backupPrefix(beta)}auto-"
 
-    /** Whether a file in the folder is one of the automatic backups, going by its name. */
-    fun isBackup(name: String): Boolean = name.startsWith(PREFIX) && name.endsWith(EXTENSION)
+    /** The name of the automatic backup made on [day]: `ouilearn-auto-2026-12-16.ouilearn`, or `ouilearn-beta-auto-…` in a [beta]. */
+    fun fileName(day: LocalDate, beta: Boolean = false): String = "${prefix(beta)}$day$EXTENSION"
+
+    /** Whether a file in the folder is one of the automatic backups, going by its name. A beta and the normal app each see only their own. */
+    fun isBackup(name: String, beta: Boolean = false): Boolean = name.startsWith(prefix(beta)) && name.endsWith(EXTENSION)
 
     /** The automatic backups in a folder listing beyond the newest [KEEP], oldest first; other files are never touched. */
-    fun outdated(names: List<String>, today: LocalDate = LocalDate.fromEpochDays(todayEpochDay())): List<String> =
-        outdated(names, today) { it }
+    fun outdated(
+        names: List<String>,
+        today: LocalDate = LocalDate.fromEpochDays(todayEpochDay()),
+        beta: Boolean = false,
+    ): List<String> = outdated(names, today, beta) { it }
 
     /**
      * The same for [files] that each have a [name]. One dated after tomorrow was made while the clock
@@ -39,10 +44,10 @@ object AutoBackupSchedule {
      * rest: seven of them would otherwise push out each new backup as soon as it was written. One
      * dated tomorrow can come from a time zone further east.
      */
-    fun <T> outdated(files: List<T>, today: LocalDate, name: (T) -> String): List<T> {
+    fun <T> outdated(files: List<T>, today: LocalDate, beta: Boolean = false, name: (T) -> String): List<T> {
         val tomorrow = today.plus(1, DateTimeUnit.DAY).toString()
-        fun ahead(file: T) = name(file).removePrefix(PREFIX).take(tomorrow.length) > tomorrow
-        return files.filter { isBackup(name(it)) }
+        fun ahead(file: T) = name(file).removePrefix(prefix(beta)).take(tomorrow.length) > tomorrow
+        return files.filter { isBackup(name(it), beta) }
             .sortedWith(compareBy<T> { !ahead(it) }.thenBy { name(it) })
             .dropLast(KEEP)
     }

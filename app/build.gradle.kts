@@ -38,6 +38,11 @@ android {
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
         versionCode = 25
         versionName = "1.2.0"
+        // A beta installs beside the normal app, under a name of its own, so that it can never open
+        // or replace the progress there. DataFolder does the same for the desktop.
+        val beta = "-beta" in versionName.orEmpty()
+        if (beta) applicationIdSuffix = ".beta"
+        manifestPlaceholders["appName"] = if (beta) "OuiLearn beta" else "@string/app_name"
     }
 
     signingConfigs {

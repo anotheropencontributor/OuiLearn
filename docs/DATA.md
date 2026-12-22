@@ -91,6 +91,8 @@ To move your progress, export a backup. If you copy it by hand instead, quit the
 
 The `ouilearn.data` system property points it elsewhere. The portable Windows version sets it to a `data` folder beside `OuiLearn.exe`, and the tests set it to a temporary folder. The Microsoft Store copy uses `%APPDATA%\OuiLearn-Store` instead, which Windows keeps inside the package and deletes with it.
 
+A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it elsewhere, so it never opens the progress of the version it replaced. Only the Microsoft Store copy keeps its one folder ([Betas](../MAINTAINING.md#betas)).
+
 | What | File |
 | --- | --- |
 | The database, with the same tables and migrations as on Android | `ouilearn.db` |
@@ -255,7 +257,7 @@ Settings go into backups under their DataStore keys (`new_per_day`, `region`, `l
 
 ## The backup file
 
-**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups write `ouilearn-auto-<date>.ouilearn`.
+**Export backup** writes `ouilearn-<date>.ouilearn`, and automatic backups write `ouilearn-auto-<date>.ouilearn`. A beta writes `ouilearn-beta-<date>.ouilearn` and `ouilearn-beta-auto-<date>.ouilearn`. Automatic backups delete and replace only files that start the way their own do.
 
 - Without a password, the file is UTF-8 JSON, gzipped (`BackupFile.isGzipped`: the bytes `1F 8B` first). That is about an eighth of the size for a long history. With a password, the JSON is compressed and encrypted, as described below.
 - Readers from 1.1.0 take the JSON both gzipped and plain. Versions before 1.1.0 refuse a gzipped file, either as not a backup or as one made by a newer version.

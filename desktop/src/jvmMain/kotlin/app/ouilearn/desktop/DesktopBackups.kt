@@ -53,9 +53,9 @@ class DesktopBackups(private val container: DesktopContainer) {
             val folder = File(container.settings.current().autoBackupFolder.ifEmpty { return@withDataLock false })
             try {
                 if (!folder.isDirectory) return@withDataLock false
-                val kept = folder.list()?.toList().orEmpty().any { AutoBackupSchedule.isBackup(it) }
+                val kept = folder.list()?.toList().orEmpty().any { AutoBackupSchedule.isBackup(it, container.beta) }
                 if (kept && !container.backups.hasProgress()) return@withDataLock true
-                val name = fileName(LocalDate.now())
+                val name = fileName(LocalDate.now(), container.beta)
                 // Written under another name first, so a failed run never costs today's earlier backup.
                 val partial = File(folder, "$name.partial")
                 try {
@@ -65,7 +65,7 @@ class DesktopBackups(private val container: DesktopContainer) {
                     // On a full disk each day's attempt would otherwise leave a file of its own.
                     partial.delete()
                 }
-                outdated(folder.list()?.toList().orEmpty()).forEach { File(folder, it).delete() }
+                AutoBackupSchedule.outdated(folder.list()?.toList().orEmpty(), beta = container.beta).forEach { File(folder, it).delete() }
                 container.settings.record { it.copy(lastAutoBackup = System.currentTimeMillis()) }
                 true
             } catch (e: Exception) {
@@ -79,7 +79,8 @@ class DesktopBackups(private val container: DesktopContainer) {
         last > 0 && java.time.Instant.ofEpochMilli(last).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == LocalDate.now()
 
     companion object {
-        fun fileName(day: LocalDate): String = AutoBackupSchedule.fileName(kotlinx.datetime.LocalDate(day.year, day.monthValue, day.dayOfMonth))
+        fun fileName(day: LocalDate, beta: Boolean = false): String =
+            AutoBackupSchedule.fileName(kotlinx.datetime.LocalDate(day.year, day.monthValue, day.dayOfMonth), beta)
 
         /** The automatic backups in a folder listing beyond the newest few, oldest first; other files are never touched. */
         fun outdated(names: List<String>): List<String> = AutoBackupSchedule.outdated(names)

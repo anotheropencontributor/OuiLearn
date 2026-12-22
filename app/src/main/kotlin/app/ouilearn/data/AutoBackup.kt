@@ -41,7 +41,6 @@ import kotlinx.datetime.toKotlinLocalDate
  */
 object AutoBackup {
     private const val WORK_NAME = "auto-backup"
-    private const val PREFIX = "ouilearn-auto-"
     private const val EXTENSION = ".ouilearn"
     private const val PARTIAL = ".partial"
     const val KEEP = AutoBackupSchedule.KEEP
@@ -76,15 +75,18 @@ object AutoBackup {
                 val tree = Uri.parse(settings.autoBackupFolder)
                 try {
                     val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
-                    val today = "$PREFIX${LocalDate.now()}"
-                    val name = "$today$EXTENSION"
+                    val beta = container.beta
+                    val name = AutoBackupSchedule.fileName(LocalDate.now().toKotlinLocalDate(), beta)
+                    val today = name.removeSuffix(EXTENSION)
                     // An app with nothing studied, just reset or installed again, leaves a folder that
                     // already has backups as it is: its empty backup would replace today's and push the
                     // oldest one out.
-                    val kept = children(resolver, tree).any { it.second.startsWith(PREFIX) && it.second.endsWith(EXTENSION) }
+                    val kept = children(resolver, tree).any { AutoBackupSchedule.isBackup(it.second, beta) }
                     if (kept && !container.backups.hasProgress()) return@withContext true
                     // Written under a temporary name first, so a failed run never costs today's earlier backup.
-                    children(resolver, tree).filter { it.second.endsWith(PARTIAL) }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
+                    children(resolver, tree)
+                        .filter { it.second.startsWith(AutoBackupSchedule.prefix(beta)) && it.second.endsWith(PARTIAL) }
+                        .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
                     val partial = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name + PARTIAL)
                         ?: return@withContext false
                     container.backups.export(partial.toString(), null)
@@ -118,7 +120,7 @@ object AutoBackup {
                         DocumentsContract.deleteDocument(resolver, partial)
                     }
                     earlier.filter { it.first != finalUri }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
-                    AutoBackupSchedule.outdated(children(resolver, tree), LocalDate.now().toKotlinLocalDate()) { it.second }
+                    AutoBackupSchedule.outdated(children(resolver, tree), LocalDate.now().toKotlinLocalDate(), beta) { it.second }
                         .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
                     container.settings.record { it.copy(lastAutoBackup = System.currentTimeMillis()) }
                     true

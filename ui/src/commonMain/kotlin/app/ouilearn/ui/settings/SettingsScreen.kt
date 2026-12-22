@@ -26,6 +26,7 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Settings
+import app.ouilearn.data.backupPrefix
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.LocalWideLayout
@@ -254,7 +255,8 @@ fun SettingsScreen(
     val feedback = rememberFeedback()
     val languageState = remember { mutableStateOf(languages.language()) }
     val englishState = remember { mutableStateOf(languages.english()) }
-    val deck = appContainer().deck
+    val container = appContainer()
+    val deck = container.deck
 
     LaunchedEffect(resetDone) {
         if (resetDone) {
@@ -573,7 +575,7 @@ fun SettingsScreen(
                 exportDialog = false
                 exportExpectEncrypted = password != null
                 vm.setExportPassword(password)
-                if (!exportLauncher.launch("ouilearn-${today()}.ouilearn")) {
+                if (!exportLauncher.launch("${backupPrefix(container.beta)}${today()}.ouilearn")) {
                     exportExpectEncrypted = false
                     vm.setExportPassword(null)
                     vm.showMessage(SettingsMessage.BackupFailed)

@@ -54,6 +54,7 @@ class AppData(
     private val log: (message: String, error: Throwable) -> Unit,
     beforeLoad: suspend () -> Unit = {},
 ) : DataServices {
+    override val beta = isBeta(versionName)
     override val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     // Counts for the routine go by study day, which starts at the hour chosen in Settings.

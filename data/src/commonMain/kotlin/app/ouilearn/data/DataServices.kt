@@ -20,6 +20,8 @@ import kotlinx.coroutines.flow.StateFlow
  * lets a platform's container hand it on as part of the screens' services.
  */
 interface DataServices {
+    /** True in a beta, whose backup files have names of their own (see [isBeta]). */
+    val beta: Boolean
     val settings: SettingsRepository
 
     /** The latest settings, kept warm so a recreated screen has them from its first frame. */

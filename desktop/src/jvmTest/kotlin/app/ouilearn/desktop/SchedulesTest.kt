@@ -103,6 +103,18 @@ class SchedulesTest {
         )
     }
 
+    /** 1.2.0 goes by "ouilearn-auto-" too, so it leaves a beta's backups alone as well. */
+    @Test
+    fun aBetaAndTheNormalAppDeleteOnlyTheirOwnBackups() {
+        val today = kotlinx.datetime.LocalDate(2026, 12, 21)
+        val normal = (1..9).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it)) }
+        val beta = (1..9).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it), beta = true) }
+        assertEquals("ouilearn-beta-auto-2026-12-01.ouilearn", beta.first())
+        assertEquals(normal.take(2), AutoBackupSchedule.outdated((normal + beta).shuffled(), today))
+        assertEquals(beta.take(2), AutoBackupSchedule.outdated((normal + beta).shuffled(), today, beta = true))
+        assertFalse(beta.any { it.startsWith("ouilearn-auto-") })
+    }
+
     /** Seven backups dated a year ahead must not push out each new one as soon as it is written. */
     @Test
     fun backupsMadeWithTheClockSetAheadGoFirst() {

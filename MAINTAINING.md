@@ -33,6 +33,24 @@ Checklists for each release and for regular upkeep: dependencies every few month
 8. Install the release APK over the previous one on a real phone and check your progress is still there. To try the minified build before tagging, take CI's `ouilearn-release-unsigned` artifact and sign it with a throwaway key, or install it with `adb install` on an emulator.
 9. Desktop packages: the Release workflow builds and attaches them, with their version taken from `app/build.gradle.kts`. Before a release, run **Desktop packages** from the Actions tab on the release's branch, install one of its packages over the previous one, and check your progress is still there. The release notes link [docs/INSTALL.md](docs/INSTALL.md) on their own. When an installer, a system's warning, or a data folder changes, update `docs/INSTALL.md` and `docs/INSTALL.fr.md` together.
 
+### Betas
+
+A beta, such as 2.0.0-beta.1, is for changes that the last finished version can't undo, such as a new database version. Anyone can try one and go back, because a version with `-beta` in its name never opens the progress of the normal app:
+
+| Where | What a beta uses | The rule | Its test |
+| --- | --- | --- | --- |
+| Android | An ID ending in `.beta` and the name **OuiLearn beta**, so it installs beside the normal app | `app/build.gradle.kts` | `ManifestTest` |
+| Desktop | A data folder ending in `-beta`, the portable Windows version's too | `DataFolder` | `DataFolderTest` |
+| Backup files | Names starting with `ouilearn-beta-`, so both can save to one folder | `backupPrefix` | `DesktopBackupsTest`, `SchedulesTest` |
+| Windows installer | A number between the last version and the next: 2.0.0-beta.1 installs as 1.99.1 | `desktop/build.gradle.kts` | `InstallerVersionTest` |
+
+- On a computer a beta takes the program's place and leaves its data folder alone. Only the Microsoft Store copy has the same folder in every version, and the Store gets no betas.
+- The version without a suffix is the normal app again. It updates the last finished version, and a backup brings over what was done in the beta.
+- Only a beta of a new major version (X.0.0) has an installer number of its own. `InstallerVersionTest` fails for any other pre-release, whose number would be the finished version's.
+- The Store copy and an installed beta have the same name on Windows, and uninstalling the Store copy deletes its progress. So the steps in the changelog send people with the Store copy to the portable version.
+- Each beta has a higher `versionCode` than the one before, and so does the release that follows. A fix release of the older version made in between needs a higher one too.
+- The changelog entry of a beta says how to try it and how to go back. The entries of all the betas become one for the finished version.
+
 ### Signing keys
 
 - The keystore and its passwords live only in the repository secrets (`RELEASE_KEYSTORE_BASE64`, `RELEASE_STORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`) and in your own offline backup.

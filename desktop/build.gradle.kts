@@ -35,8 +35,10 @@ val appVersionCode = Regex("versionCode = (\\d+)").find(androidBuild)!!.groupVal
 
 // The Windows installer takes only numbers, and an update must count as newer: the release
 // candidates of 1.0.0 installed as 0.9.N (1.0.0-rc.18 was 0.9.18), so 1.0.0 and every version after
-// it, which install as their own number, replace them.
+// it, which install as their own number, replace them. A beta of X.0.0 takes 99 of the major version
+// before: 2.0.0-beta.1 installs as 1.99.1, above every 1.x and below 2.0.0.
 val installerVersion = Regex("""1\.0\.0-rc\.(\d+)""").matchEntire(appVersion)?.let { "0.9.${it.groupValues[1]}" }
+    ?: Regex("""(\d+)\.0\.0-beta\.(\d+)""").matchEntire(appVersion)?.let { "${it.groupValues[1].toInt() - 1}.99.${it.groupValues[2]}" }
     ?: appVersion.substringBefore('-').also {
         if (it != appVersion) logger.warn("Prerelease $appVersion installs as $it on Windows, the same as the release.")
     }
@@ -126,6 +128,8 @@ tasks.withType<Test>().configureEach {
     maxHeapSize = testHeap
     forkEvery = testClassesPerJvm.toLong()
     jvmArgs(macGestureTests)
+    systemProperty("ouilearn.test.version", appVersion)
+    systemProperty("ouilearn.test.installerVersion", installerVersion)
     // CI's log is the only place a failure can be read, so it gets the whole cause chain.
     testLogging {
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

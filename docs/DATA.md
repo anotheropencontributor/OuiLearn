@@ -68,6 +68,16 @@ What is waiting is lost if the app is closed before it can be saved, so the noti
 
 A failure of any other kind is a fault in the app. It isn't kept, and it shows as one.
 
+### When there is no room to open the database
+
+Opening the database needs some free space: about 32 KB for the file SQLite shares its log through, and about 200 KB when an update has to change the tables. The update from a version before 1.1.0 needs about 20 MB, because it copies the table of the words. `AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openUnlessFull` tells a full device from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
+
+`DeviceFullPage` then takes the place of the app. An update that couldn't finish has changed nothing, so the page can say that nothing is lost. It tries again when the learner presses **Try again** and each time they come back to it. The same files then open, and the start goes on as usual, with the word, link, or shortcut the app was opened for. The 20 MB the page asks for (`SPACE_NEEDED_MB`) also leaves room for an update of the decks, which takes up to about 10 MB while it runs.
+
+- On Android, `OuiLearnApp.opened` is null until the data is open. Reminders, automatic backups, and the widget call `openAgain`, which tries once more, and leave their turn to the next one when there is still no room. WorkManager keeps a database of its own, and would stop the app when that can't open, so `OuiLearnApp` gives it a configuration that lets a full device pass. It can also delete that database. The reminders and the backup are scheduled again as soon as the data opens.
+- On computers, SQLite's library is unpacked into the temporary folder first. Java never tries that again after a failure, so `DesktopStart` checks that there is room for it. It opens the data once, however often it is asked: a click on **Try again** that also brings the window to the front asks twice. The page warns against uninstalling only in the Microsoft Store copy, where Windows deletes the progress with the app.
+- On iOS, `OuiLearnApp.whenOpen` holds back what needs the data, and `fullDevicePage` is the page.
+
 ## Desktop
 
 The desktop app (see [DESKTOP.md](DESKTOP.md)) keeps the same data in one folder:
@@ -351,6 +361,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `DeviceBackupTest` (app) | A database too large for Android's backup goes packed and comes back the same, with its indexes, also when the first try to unpack it fails. A damaged or left-over copy never replaces the learner's database, and a late restore keeps what was studied before it |
 | `ProgressJoinTest` (data) | Two histories become one, and adding one twice changes nothing |
 | `FullDiskTest`, `ProgressWriterTest` (data) | On a full disk, answers, marks, notes, own cards, and settings wait and are saved once, in order, and a restore that fails loses nothing |
+| `DeviceFullTest` (data and app), `DeviceFullPageTest` (desktop) | A start with no room says so, loses nothing, and opens the same files once there is some. Reminders, backups, and the widget wait for that too |
 | `StudyFlowTest` (ui), `UnsavedNoticeTest` (desktop) | A study session waits for its answer to be saved, and the notice says what happened until it is |
 | `ProgressMoveTest` (app) | Lesson scores, missed genders, and practice counts from the preferences files arrive whole in the database, once |
 | `StoredNamesTest` (core and data) | The stored names above |

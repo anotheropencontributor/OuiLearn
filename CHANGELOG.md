@@ -55,9 +55,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - **Higher contrast** now outlines panels and answers, and labels for feminine nouns are amber in every colour set.
 - On a computer, the scroll bar shows while you scroll or when the mouse is near it, and the round arrow at the foot of a page is gone.
 
-### Backups
+### Backups and saved data
 
 - Restoring a backup keeps the notes that aren't in it, and says how many. Before, it deleted every note first. If a note was changed on two devices, the newer text stays, or both.
+- When your device has no room left to open your progress, OuiLearn says so, tells you what to do, and opens once there is space. Before, it closed each time it started.
 
 ## 1.2.0 (versionCode 25)
 

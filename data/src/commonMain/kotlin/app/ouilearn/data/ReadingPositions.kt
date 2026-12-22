@@ -32,6 +32,9 @@ class ReadingPositions(private val prefs: KeyValueStore, private val today: () -
     /** The day each text was last left, as an epoch day. Every text in [current] has one. */
     private var days = readDays()
 
+    /** The texts read since the app started, the last one first, for telling apart those of one day. */
+    private var latest = emptyList<String>()
+
     fun of(id: String): ReadingPosition? = _current.value[id]
 
     /** Saves where the learner is; the start of a text is the same as no position. */
@@ -39,6 +42,7 @@ class ReadingPositions(private val prefs: KeyValueStore, private val today: () -
         if (id.isBlank() || id.any { it.isWhitespace() }) return
         val clean = ReadingPosition(position.page.coerceAtLeast(0), position.paragraph.coerceAtLeast(0))
         if (clean == ReadingPosition(0, 0)) return forget(id)
+        if (latest.firstOrNull() != id) latest = listOf(id) + (latest - id)
         val day = today()
         // Opening the text at the same place on another day is reading it again.
         if (_current.value[id] == clean && days[id] == day) return
@@ -57,7 +61,8 @@ class ReadingPositions(private val prefs: KeyValueStore, private val today: () -
      */
     fun unfinished(read: Set<String>): List<String> {
         val now = today()
-        return _current.value.keys.filter { it !in read && now - dayOf(it, now) < UNFINISHED_DAYS }.sortedWith(compareByDescending<String> { dayOf(it, now) }.thenBy { it })
+        return _current.value.keys.filter { it !in read && now - dayOf(it, now) < UNFINISHED_DAYS }
+            .sortedWith(compareByDescending<String> { dayOf(it, now) }.thenBy { latest.indexOf(it).let { at -> if (at < 0) latest.size else at } }.thenBy { it })
     }
 
     /** A clock that was ahead can leave a day still to come, which would keep the text on offer until then. */

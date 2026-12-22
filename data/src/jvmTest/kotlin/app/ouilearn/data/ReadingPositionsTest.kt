@@ -95,6 +95,16 @@ class ReadingPositionsTest {
         assertEquals(emptyList<String>(), open().unfinished(emptySet()))
     }
 
+    @Test
+    fun ofTheTextsReadTodayTheLastOneComesFirst() {
+        val positions = open()
+        positions.save("candide", ReadingPosition(1, 0))
+        positions.save("la-parure", ReadingPosition(0, 4))
+        assertEquals(listOf("la-parure", "candide"), positions.unfinished(emptySet()))
+        positions.save("candide", ReadingPosition(1, 0))
+        assertEquals(listOf("candide", "la-parure"), positions.unfinished(emptySet()))
+    }
+
     /** 1.2.0 saved no days, and it keeps the positions without them when someone goes back to it. */
     @Test
     fun aPlaceWithoutADayGetsTheOneItIsFirstSeenOn() {

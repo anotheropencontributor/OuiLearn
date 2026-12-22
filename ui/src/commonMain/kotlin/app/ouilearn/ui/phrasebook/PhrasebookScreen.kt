@@ -112,7 +112,7 @@ fun PhrasebookScreen(
             stateHolder.SaveableStateProvider("learn-$shown") {
             when (LearnSection.entries[shown]) {
                 LearnSection.Lessons -> LessonsList(onSearch, onOpen = onOpenLesson, contentPadding = listPadding(), modifier = Modifier.fillMaxSize())
-                LearnSection.Reading -> ReadingList(onOpen = onOpenReading, contentPadding = listPadding(), modifier = Modifier.fillMaxSize())
+                LearnSection.Reading -> ReadingList(onSearch, onOpen = onOpenReading, contentPadding = listPadding(), modifier = Modifier.fillMaxSize())
                 LearnSection.Practice -> PracticeList(onOpen, onOpenLink, contentPadding = listPadding())
             }
             }

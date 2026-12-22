@@ -495,6 +495,7 @@ fun OverviewPlace(
     count: Int? = null,
     enabled: Boolean = true,
     role: Role = Role.Tab,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -509,7 +510,7 @@ fun OverviewPlace(
         color = ground,
         contentColor = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
         shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth().semantics { this.role = role },
+        modifier = modifier.fillMaxWidth().semantics { this.role = role },
     ) {
         // The padding is what a name that wraps keeps from the edges; one line is 48 dp tall either way.
         Row(

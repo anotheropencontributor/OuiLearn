@@ -25,12 +25,14 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -75,9 +77,12 @@ fun SearchField(query: String, onQuery: (String) -> Unit, hint: String, modifier
     )
 }
 
-/** What looks like a [SearchField] and opens the search page, where the typing is done. */
+/**
+ * What looks like a [SearchField] and opens the search page, where the typing is done. [oneLine]
+ * keeps a short [hint] whole where other buttons share the line, a little smaller if it has to be.
+ */
 @Composable
-fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier, oneLine: Boolean = false) {
     Surface(
         onClick = onClick,
         shape = MaterialTheme.shapes.medium,
@@ -92,7 +97,11 @@ fun SearchDoor(hint: String, onClick: () -> Unit, modifier: Modifier = Modifier)
         ) {
             val colors = MaterialTheme.colorScheme
             Icon(Icons.Outlined.Search, contentDescription = null, tint = colors.onSurfaceVariant)
-            Text(hint, style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
+            if (oneLine) {
+                CompositionLocalProvider(LocalContentColor provides colors.onSurfaceVariant) { SearchHint(hint) }
+            } else {
+                Text(hint, style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
+            }
         }
     }
 }

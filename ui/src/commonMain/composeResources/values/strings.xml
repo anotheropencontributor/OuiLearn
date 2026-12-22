@@ -1628,15 +1628,12 @@
     <string name="info_topics_title">Topics</string>
     <string name="info_topics_body">Word lists by theme. Focus on a topic to add its words to your new cards, first or mixed in, or practise it on its own. Stories in Reading link to Arts and culture.</string>
     <string name="sayit_tab_reading">Reading</string>
-    <string name="reading_intro">Stories, poems, speeches, and laws by level, from simple retellings to the originals. Pick a level, search or filter, and tap a word to see what it means.</string>
     <string name="reading_card_retold">After %1$s, %2$d · %3$d min</string>
     <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
     <string name="reading_show_english">Show the English</string>
     <string name="reading_read">Finished reading</string>
     <string name="reading_mark_read">Mark as read</string>
     <string name="reading_mark_unread">Mark as not read</string>
-    <string name="reading_mark_read_named">Mark %1$s as read</string>
-    <string name="reading_mark_unread_named">Mark %1$s as not read</string>
     <string name="reading_byline_retold">Retold in simple French, after %1$s (%2$d)</string>
     <string name="reading_byline_original">Original text: %1$s, %2$s (%3$d)</string>
     <string name="reading_tap_hint">Tap a word for its meaning. Tap the speaker to hear a paragraph.</string>
@@ -1655,8 +1652,6 @@
     <string name="reading_next_up">Next at your level</string>
     <string name="reading_page_of">Page %1$d of %2$d</string>
     <string name="reading_long_meta">%1$d pages · about %2$d min in all</string>
-    <string name="reading_search_every_level">Every level</string>
-    <string name="reading_search">Search titles and authors</string>
     <string name="reading_filters">Filters</string>
     <string name="reading_filters_clear">Clear filters</string>
     <string name="reading_no_match">No text at this level matches. Try another level, or clear the filters.</string>
@@ -1689,7 +1684,6 @@
     <string name="reading_from_quebec">Québec and Canada</string>
     <string name="reading_length_short">Short</string>
     <string name="reading_length_long">Long read</string>
-    <string name="reading_sort">Sort: %1$s</string>
     <string name="reading_sort_suggested">Suggested order</string>
     <string name="reading_sort_shortest">Shortest first</string>
     <string name="reading_sort_author">By author</string>
@@ -1709,6 +1703,14 @@
     <plurals name="reading_matches">
         <item quantity="one">%1$d text</item>
         <item quantity="other">%1$d texts</item>
+    </plurals>
+    <string name="reading_read_it">Read it</string>
+    <string name="reading_order">Order</string>
+    <string name="reading_level_shown">Level: %1$s</string>
+    <string name="reading_paragraph_of">Paragraph %1$d of %2$d</string>
+    <plurals name="reading_more_unfinished">
+        <item quantity="one">Show %1$d more</item>
+        <item quantity="other">Show %1$d more</item>
     </plurals>
     <string name="conj_title">Conjugation</string>
     <string name="conj_mode_title">What to practise</string>
@@ -1987,7 +1989,6 @@
     <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practise it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Click any word for its meaning, gender, and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
-    <string name="reading_intro_click">Stories, poems, speeches, and laws by level, from simple retellings to the originals. Pick a level, search or filter, and click a word to see what it means.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
     <string name="settings_reminder_help_open">Only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>
     <string name="shortcuts_title">Keyboard shortcuts</string>

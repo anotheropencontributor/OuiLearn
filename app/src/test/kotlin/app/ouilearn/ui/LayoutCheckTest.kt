@@ -86,7 +86,8 @@ import app.ouilearn.ui.res.progress_lessons_reading
 import app.ouilearn.ui.res.progress_rule
 import app.ouilearn.ui.res.rate_easy
 import app.ouilearn.ui.res.rate_good
-import app.ouilearn.ui.res.reading_intro
+import app.ouilearn.ui.res.reading_level_shown
+import app.ouilearn.ui.res.reading_read_it
 import app.ouilearn.ui.res.reading_show_english
 import app.ouilearn.ui.res.routine_edit
 import app.ouilearn.ui.res.routine_title
@@ -593,16 +594,17 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
     private fun learn() {
         click(Res.string.nav_phrasebook)
         click(Res.string.sayit_tab_reading)
-        waitFor(Res.string.reading_intro)
+        waitFor(Res.string.reading_read_it)
         capture("reading")
         openText("Le corbeau et le renard")
         capture("reading-text")
         scrollCapture("reading-text", 2)
         back()
-        // A long read opens on its first page, with the page controls.
-        // The search looks through every level.
-        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasSetTextAction())
-        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Parure")
+        // A long read opens on its first page, with the page controls. The first ones are at higher levels.
+        val level = s(Res.string.reading_level_shown).substringBefore("%")
+        compose.onAllNodes(hasContentDescription(level, substring = true)).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        compose.onAllNodes(hasText("C1", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
         openText("La Parure")
         capture("reading-long")

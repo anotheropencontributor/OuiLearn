@@ -15,6 +15,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,10 +29,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
@@ -48,31 +51,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.foundation.selection.selectableGroup
-import app.ouilearn.ui.components.Overview
-import app.ouilearn.ui.components.TabScrollRoom
-import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.panelOutline
-import app.ouilearn.ui.components.roomToEnd
-import app.ouilearn.ui.components.OverviewBox
-import app.ouilearn.ui.components.OverviewButton
-import app.ouilearn.ui.components.OverviewFrame
-import app.ouilearn.ui.components.OverviewGroup
-import app.ouilearn.ui.components.OverviewPlace
-import app.ouilearn.ui.components.OverviewProgress
-import app.ouilearn.ui.components.OverviewSection
-import app.ouilearn.ui.components.overviewRoom
-import app.ouilearn.ui.components.overviewShown
-import app.ouilearn.ui.components.readingScale
-import app.ouilearn.ui.components.verdictContainer
-import app.ouilearn.ui.components.verdictInk
-import app.ouilearn.ui.res.reading_about
-import app.ouilearn.ui.res.reading_contents
-import app.ouilearn.ui.res.reading_page_numbered
-import app.ouilearn.ui.res.reading_progress
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -80,9 +62,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -122,6 +106,14 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.MarkedText
+import app.ouilearn.ui.components.Overview
+import app.ouilearn.ui.components.OverviewBox
+import app.ouilearn.ui.components.OverviewButton
+import app.ouilearn.ui.components.OverviewFrame
+import app.ouilearn.ui.components.OverviewGroup
+import app.ouilearn.ui.components.OverviewPlace
+import app.ouilearn.ui.components.OverviewProgress
+import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageMove
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
@@ -129,6 +121,8 @@ import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.TabBarScroll
+import app.ouilearn.ui.components.TabScrollRoom
+import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.VerdictTitle
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordSheetHost
@@ -138,12 +132,19 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.overviewRoom
+import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.pageMove
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberArrival
+import app.ouilearn.ui.components.roomToEnd
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
+import app.ouilearn.ui.components.verdictContainer
+import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
@@ -157,15 +158,19 @@ import app.ouilearn.ui.res.lesson_next
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
+import app.ouilearn.ui.res.reading_about
 import app.ouilearn.ui.res.reading_byline_original
 import app.ouilearn.ui.res.reading_byline_retold
 import app.ouilearn.ui.res.reading_byline_written
+import app.ouilearn.ui.res.reading_contents
 import app.ouilearn.ui.res.reading_edition
 import app.ouilearn.ui.res.reading_glossary
 import app.ouilearn.ui.res.reading_long_meta
 import app.ouilearn.ui.res.reading_mark_read
 import app.ouilearn.ui.res.reading_mark_unread
+import app.ouilearn.ui.res.reading_page_numbered
 import app.ouilearn.ui.res.reading_page_of
+import app.ouilearn.ui.res.reading_progress
 import app.ouilearn.ui.res.reading_questions
 import app.ouilearn.ui.res.reading_questions_help
 import app.ouilearn.ui.res.reading_read
@@ -327,14 +332,18 @@ private fun ReadingPage(
     // Opened at a sentence, a text is only looked at: it keeps the place the learner was reading at
     // and isn't marked read, until they turn a page, or read on from its start with no place kept.
     var reading by rememberSaveable(id) { mutableStateOf(paragraph == null) }
-    // Read to its end on this visit: looking back up in it doesn't make it unfinished again.
-    var ended by rememberSaveable(id) { mutableStateOf(false) }
     // Where the learner stopped last time, read once as the text opens.
     val saved = remember(id) { positions.of(id) }
     var page by rememberSaveable(id) { mutableStateOf(saved?.page ?: 0) }
     var restore by remember(id) { mutableStateOf(saved) }
     // The page Page Up turns back to, to open at its end.
     var openAtEnd by remember(id) { mutableStateOf<Int?>(null) }
+
+    // Read to its end on this visit, a text is finished, also when the learner looks back up it.
+    var finished by rememberSaveable(id) { mutableStateOf(false) }
+    fun keepPlace(at: ReadingPosition) {
+        if (reading && !finished && id !in container.activityProgress.totals.value.readingsDone) positions.save(id, at)
+    }
 
     // How many of the text's paragraphs have come into view, for the overview's bar.
     var reached by remember(id) { mutableStateOf(0) }
@@ -385,7 +394,7 @@ private fun ReadingPage(
             openAtEnd = if (atEnd) to else null
             page = to
             reading = true
-            if (paged) positions.save(id, ReadingPosition(to))
+            keepPlace(ReadingPosition(to))
         }
         // The list of the page in view, for Page Down and Page Up.
         val pageLists = remember(id) { mutableMapOf<Int, LazyListState>() }
@@ -478,7 +487,7 @@ private fun ReadingPage(
                     }
                         .filterNotNull()
                         .distinctUntilChanged()
-                        .collect { if (reading && !ended && id !in container.activityProgress.totals.value.readingsDone) positions.save(id, ReadingPosition(at, it)) }
+                        .collect { keepPlace(ReadingPosition(at, it)) }
                 }
                 androidx.compose.runtime.LaunchedEffect(cueList, at) {
                     snapshotFlow {
@@ -503,7 +512,7 @@ private fun ReadingPage(
                 }
                 androidx.compose.runtime.LaunchedEffect(atEnd, last, reading, settings?.autoMarkReadings) {
                     if (!last || !atEnd || !reading) return@LaunchedEffect
-                    ended = true
+                    finished = true
                     positions.forget(id)
                     if (settings?.autoMarkReadings == true && !unmarkedHere) container.activityProgress.markReading(id, true)
                 }
@@ -672,10 +681,22 @@ private fun TextOverview(text: ReadingText, pages: List<ReadingPage>, page: Int,
     }
     if (paged) {
         OverviewSection(stringResource(Res.string.reading_contents)) {
+            val view = remember { BringIntoViewRequester() }
+            var height by remember { mutableIntStateOf(0) }
+            // The open page comes into view with the pages on either side of it.
+            androidx.compose.runtime.LaunchedEffect(page, height > 0) {
+                if (height > 0) view.bringIntoView(Rect(0f, -height.toFloat(), 1f, 2f * height))
+            }
             Column(Modifier.selectableGroup()) {
                 pages.forEach { p ->
                     val label = p.title?.let { "${p.index + 1}. ${fr(it)}" } ?: stringResource(Res.string.reading_page_numbered, p.index + 1)
-                    OverviewPlace(label, open = p.index == page, onClick = { onPage(p.index) })
+                    val open = p.index == page
+                    OverviewPlace(
+                        label,
+                        open = open,
+                        modifier = if (open) Modifier.bringIntoViewRequester(view).onSizeChanged { height = it.height } else Modifier,
+                        onClick = { onPage(p.index) },
+                    )
                 }
             }
         }

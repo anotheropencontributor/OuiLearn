@@ -104,7 +104,7 @@ Code: `ui/phrasebook`.
 Three sections, **Lessons**, **Reading**, and **Practice**, in that order.
 
 - The sections are `LearnSection`. They are a connected button group under the title (`ConnectedChoices`, see [Buttons and rows](#buttons-and-rows)), with an icon on each while the names fit at their full size and on the chosen one only when they don't. A link to a section names it (`showLearn` in `RouteScreen`), so the order can change.
-- Practice (`PracticeList`) has the trainers in two groups, grammar and phrases. Above them is one suggestion: the trainer that goes with the lesson finished last (`NextStep.practice`). The rows are the trainers of `SearchPlace`, with the look the search gives them (`ui/search/PlaceLook.kt`).
+- Practice (`PracticeList`) has the trainers in two groups, grammar and phrases, with **Listen to a text** between them. Above them is one suggestion: the trainer that goes with the lesson finished last (`NextStep.practice`). The rows are the trainers of `SearchPlace`, with the look the search gives them (`ui/search/PlaceLook.kt`).
 
 ### Lessons
 
@@ -139,32 +139,44 @@ Code: `ui/grammar`, `core/lessons/GrammarPoints.kt`.
 
 Code: `ui/reading`, `core/reading`.
 
-The library, long reads, the text page, and what counts as read.
+The library, long reads, the text page, listening to a text, and what counts as read.
 
-- The library (`ReadingList`) opens with **Continue reading** for long reads the learner has started, and **Next at your level** (`ReadingLibrary.next`).
-- Then come a search on titles and authors across every level (its results tag each card with its level), the level chips, **Filters** (kind, form, theme, France or Québec, and length), **Unread only**, and the sort.
+- The library (`ReadingList`) starts with one row: the way into the search, the level, and **Filters** (unread only, kind, form, theme, France or Québec, length, and the order). At desktop widths the filters stay open beside the list instead.
+- Under it is one text to go on with, in a panel: the unfinished text read last, or **Next at your level** (`ReadingLibrary.next`) with none. Up to two more unfinished texts follow, with a button for the rest (`ReadingLibrary.unfinished`). A short text is dropped 14 days after it was left, as on Today, and a long read stays. What stands above isn't in the list again. With a filter on, only the list shows.
 - `ReadingLibrary.apply` does the filtering and sorting. The suggested order is the order `reading.json` ships in, and the sort by author goes by last name (`authorKey`).
-- The choices survive rotation and the app being closed in the background. At desktop widths the filters stay open beside the list.
-- Each level has a header with how many of its texts are read. Each card shows its two titles, and under them, on one line: the form, a Québec tag, the page count of a long read, the author with the year (after the author, for a retelling), and the reading time. Once the text is started, a ring shows the page reached.
-- A long read (`ReadingText.pages`, from the paragraphs that carry a `page`) is shown a page at a time. `PageBar` floats over the foot of the page with the page before, the page number (which lists the pages to jump to), and the next page. It hides on scroll like the tabs. Each page ends with its own questions and a button naming the next page. The left and right arrows turn pages, and Page Down and Page Up turn them once a page is read to its end or its top.
-- `ReadingPositions` (in `data`) keeps the page and the first paragraph in view for each long read started, so it opens there again. It also keeps the day the text was last left. `unfinished` lists the texts left less than 14 days ago that aren't marked as read, for a page that offers to finish one. A place saved before 2.0.0 gets the day it is first seen on.
+- The choices survive rotation and the app being closed in the background.
+- The level's heading says how many of its texts are read. Each card shows its two titles, and under them, on one line: the form, a Québec tag, the page count of a long read, the author with the year (after the author, for a retelling), and the reading time. A read text has a tick, one left halfway has a ring for how far it got, and an unread one has nothing.
+- A long read (`ReadingText.pages`, from the paragraphs that carry a `page`) is shown a page at a time. `PageBar` floats over the foot of the page with the page before, the page number (which lists the pages to jump to), and the next page. It hides on scroll like the tabs. Each page ends with its own questions and a button naming the next page. On a wide window the contents in the overview scroll to the page that is open. The left and right arrows turn pages, and Page Down and Page Up turn them once a page is read to its end or its top.
+- `ReadingPositions` (in `data`) keeps the page and the first paragraph in view for each text started, so it opens there again. Once the learner has reached the end of a text, looking back up its last page keeps no place. Turning to another page or listening again does. It also keeps the day the text was last left. `unfinished` lists the texts left less than 14 days ago that aren't marked as read, the one read last first, for a page that offers to finish one. A place saved before 2.0.0 gets the day it is first seen on.
 - A text page shows each paragraph as `MarkedText` with a listen button, the English on demand, the note, the glossary, links, and the source line.
 - `WordTools` matches the glossary before the decks, so *ramage* means birdsong, not whatever the deck says.
 - A glossary word can be the deck word the sentence reads, in one of its meanings, like *corbeau* glossed "crow" or *pousse* glossed "grows (pousser)". It still opens that word's card, with the text's meaning under it as **In this text**. This goes through `WordMarks.find` and `GlossaryCards`, which compare every meaning of the card, read once per text with `DeckRepository.getAll`.
 - A card named in the glossary item's `card` opens as it is. *Point* glossed "not at all" keeps the text's meaning, since the card is the noun.
 - A text counts for the day's routine once its end is in view, on the last page for a long read (`ActivityProgress.countReading`).
-- It is marked read (`markReading`, `readingsDone`) when the learner scrolls to the bottom while `Settings.autoMarkReadings` is on. The check mark on the text or its card marks it by hand, and also unmarks it. A text unmarked on its page isn't marked again on reaching the bottom until the page is opened again.
+- It is marked read (`markReading`, `readingsDone`) when the learner scrolls to the bottom while `Settings.autoMarkReadings` is on. The check mark on the text marks it by hand, and also unmarks it. A text unmarked on its page isn't marked again on reaching the bottom until the page is opened again.
+- **Listen** reads the text aloud (`Listening`, `ListeningPanel`). It is under the title and at the top of each later page, and at the foot of the overview on a wide window, where it starts from the first paragraph on screen.
+  - The paragraph being read is highlighted and kept in view, and the page turns by itself. Turning the page takes the voice along. A tap on a paragraph reads from there, so words can't be tapped until the panel is closed.
+  - The L key starts it, pauses it, and goes on. Tab reaches the button only after every word of the page.
+  - The panel has pause, back, forward, and **Slow** (0.7 times the learner's own speed, never under 0.5, until the text is closed). A pause goes on from the start of the paragraph. The screen stays on while the voice plays.
+  - The paragraph being read is the place kept. A text heard to its end counts like one read to its end, and the panel closes on the questions. Until then, having the end in view marks nothing.
+  - It pauses when the page closes, the app goes to the background, or another sound starts, and plays on when an Android phone turns (`rememberIsRecreated`).
+  - « […] », where a passage is left out, isn't read.
+  - Without a French voice, the panel says how to add one, and the text stays open to read.
+  - **Listen to a text** in Practice (`ListenRoute`) is the same library, and a text opened from it starts to play (`ReadingRoute.listen`).
 - A text can end with **Did you understand?**: multiple-choice `ReadingQuestion`s, each answered on its own card. The card then shows the right choice and points to the line that gives it (`why`). The questions count for nothing. They are there to check understanding.
 
 ### Topics
 
 Code: `ui/topics`.
 
-Lists topics with progress from `entry_topics`, and starts a study session for one topic.
+The topics with their progress from `entry_topics`, and a page for each.
 
-- `Settings.topicPracticeCounts` (key `topic_practice_counts`) is on by default. While it is off, a topic's session is free practice. `StudyRepository.practiceSession` reads up to 20 of the topic's words in any state, and `SessionCards` grades them in memory without writing cards or reviews, so the goal and the streak are untouched. A routine step for that topic still counts the words. Again puts the card back three cards later, and undo works on that queue.
+- `TopicsScreen` shows them as tiles with how many of their words are started, or as rows beside the open topic on a wide window. Topics in focus come first, in the order set as the page opens, so a tile doesn't move away when its focus changes.
+- `TopicScreen` has the topic's words, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus.
+- The bar and its numbers count words started. Known and Learning beside a word follow the same rule as Progress.
+- `Settings.topicPracticeCounts` (key `topic_practice_counts`, the **Count as reviews** switch on a topic's page) is on by default. While it is off, a topic's session is free practice. `StudyRepository.practiceSession` reads up to 20 of the topic's words in any state, and `SessionCards` grades them in memory without writing cards or reviews, so the goal and the streak are untouched. A routine step for that topic still counts the words. Again puts the card back three cards later, and undo works on that queue.
 - Marks from the ⋮ menu (`StudyViewModel.flag`) and notes (`saveNote`) still save, as they do anywhere else, since the learner asks for them.
-- Focusing a topic asks how its words should come in. Mixed in (`Settings.topics`) puts its topic-deck words in the pool, a little earlier within each level. First puts the topic in `Settings.firstTopics` as well.
+- Putting a topic in focus asks how its words should come in. Mixed in (`Settings.topics`) puts its topic-deck words in the pool, a little earlier within each level. First puts the topic in `Settings.firstTopics` as well.
 - `StudyRepository.buildQueue` fills the day's new cards from the first topics before anything except words the learner added on purpose, one topic after another in turn. Once they run out it tops up from the usual query, so a topic whose words have all been started stops taking places on its own.
 
 ### Tapping words
@@ -367,7 +379,7 @@ Code: `ui/theme`, `ui/components/Motion.kt`.
 - The app's own motion reads `MaterialTheme.motionScheme` for small things. Whole screens, panels, and section heights use `screenSpring`, which is critically damped.
 - `LocalAccents` (`accentsFor`) holds the colours Material has no role for: the amber of a feminine label, and the yellow of `NotePanel`. Both are stronger in the three warm sets (`WARM_HUES`). `AccentsTest` checks the text on them at 4.5:1 or more in every set, light and dark.
 - `panelOutline()` is the outline a panel has with **Higher contrast** on. Every panel uses it.
-- `ChoiceChip` is the chip for one choice among several, with its outline and tick. `Tile` and `TileGrid` lay out an icon, a name, and a line in columns, with the names of a row level, and become rows when a name would need a second line.
+- `ChoiceChip` is the chip for one choice among several, with its outline and tick. `Tile` and `TileGrid` lay out an icon, a name, and a line in columns, with the names of a row level, and become rows when a name would need a second line. With `nameLines = 2`, as in Topics, a name can take two, and the grid tries slightly smaller text before it gives up on columns.
 - `tools/make_palettes.py` generates the palettes other than Classic into `ui/theme/Palettes.kt`. Each starts from one seed colour and takes Material 3's tone for every colour role. The hue is kept and the colourfulness reduced until it fits on screen. The script checks every text colour against its background at 4.5:1 or more.
 - `Motion.kt` holds the shared pieces:
   - `rememberEntrance`: blocks settle in from top to bottom on a spring the first time a screen shows, not on every return to a tab
@@ -431,7 +443,7 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
   - Every page uses `PageScaffold` in place of Material's Scaffold. The page takes the whole width, so the top bar runs across it. `PageScaffold` centres the content, the bottom bar, and the snackbar at the width in `LocalPageColumn`. `Readable` centres a part of a page, as setup's card.
   - The routes that ask one thing at a time take the whole width (`screen<T>(fullWidth = true)`) and centre a column of 640 dp (`FocusWidth`) themselves: study, the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words. `pageMaxWidth` returns null for them, which the iOS pages follow.
   - Today skips that. `TodayLayout` picks one of four forms: a phone's, one for a phone on its side (two columns from 560 dp, in a window lower than 480 dp), one column of at most 688 dp, and from 840 dp two columns up to 1180 dp wide, unless the window is higher than it is wide. Then it stays one column, of at most 920 dp. On the wide ones the height of the tiles follows the window's, within limits.
-  - Browse skips `PageColumn` too, and so do the search, the word list, Grammar, and Situations. From 840 dp these four show the list at 400 dp and the page opened from it beside it (`ListBesidePage`). Each page shown there gets its own `ViewModelStoreOwner`, cleared when the next one replaces it. Grammar and Situations open on their first item. Look up does the same with its results.
+  - Browse skips `PageColumn` too, and so do the search, the word list, Grammar, Situations, and Topics. From 840 dp these five show the list at 400 dp and the page opened from it beside it (`ListBesidePage`). Each page shown there gets its own `ViewModelStoreOwner`, cleared when the next one replaces it. Grammar, Situations, and Topics open on their first item. Look up does the same with its results.
 - The overview panel on the pages that are read:
   - These pages (`ReadingRoute`, `LessonRoute`, `SituationRoute`, `MistakeRoute`, and `EntryRoute`) take the whole width too (`screen<T>(fullWidth = true)`). `pageMaxWidth` returns null for them, which the iOS pages follow. They wrap themselves in `OverviewFrame` (`ui/components/Overview.kt`).
   - From 940 dp of page width (`OverviewPageWidth`) on a wide layout, `OverviewFrame` tells the page to leave out of its column what the overview shows. The page gives its text `Modifier.overviewRoom`, and puts it and an `Overview` panel (328 dp) in an `OverviewBox`.
@@ -468,7 +480,7 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
 
 ### Wide layouts
 
-While `LocalWideLayout` is true, Topics and Lessons are grids of columns at least 300 dp wide. Phones keep the single column.
+While `LocalWideLayout` is true, Lessons and Reading are grids of columns at least 300 dp wide. Phones keep the single column.
 
 - From 840 dp, Settings shows its folders beside the open one. Back returns to the first folder, then leaves Settings.
 - From 840 dp, Progress puts its sections in two columns. Both screens are up to 1200 dp wide.
@@ -548,6 +560,9 @@ Builds pre-filled GitHub issue URLs. The app itself sends nothing.
 Code: `ui/platform/Speaker.kt`, `speech/Speaker.kt` in the app.
 
 The screens use the `Speaker` interface. The app's `AndroidSpeaker` is Android text-to-speech with a fr-FR or fr-CA voice, picked from the learner's region unless overridden.
+
+- `speak` reads a word or a line, and the same one again stops it.
+- `read` reads several paragraphs one after the other, as they are written, and says how that ended (`SpeechEnd`): finished, stopped, no French voice, or failed. It holds other apps' audio back for the whole of it. On Android and iOS a call or headphones pulled out ends it.
 
 ### Reminders
 

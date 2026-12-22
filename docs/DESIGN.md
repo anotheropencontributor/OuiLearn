@@ -81,12 +81,14 @@ The page fits on a phone of regular size without scrolling. On a small phone or 
 
 ### Topic focus
 
-Focused topics feed the daily new cards, in one of two ways the learner picks when focusing:
+Focused topics feed the daily new cards, in one of two ways the learner picks when putting a topic in focus:
 
 - **Mix it in** is the default. Within each level, the topic's words come before others, so focusing on *Health* does not push C1 medical terms ahead of everyday A2 words.
 - **This topic first** is for someone who needs that vocabulary now, for a new job or a hospital stay. The day's new cards come from the topic, easiest first, after any words the learner added on purpose. This goes on until all the topic's words at the learner's levels have been started. Then everything else carries on, without the learner having to switch anything back. Several first topics take turns.
 
-A topic can also be practised on its own. Such a session gets up to 10 new cards even if the daily allowance is used up, because the learner asked for it explicitly. Turning off **Topic practice counts as reviews** (in Settings, or right in the topic's word list) makes topic practice a free run instead. It takes up to 20 of the topic's words in any state and grades them in memory only, with Again bringing a card back a few cards later. The learner can then drill a topic before a trip without changing when anything comes up.
+A topic can also be practised on its own. Such a session gets up to 10 new cards even if the daily allowance is used up, because the learner asked for it explicitly. Turning off **Topic practice counts as reviews** (in Settings, or on the topic's page) makes topic practice a free run instead. It takes up to 20 of the topic's words in any state and grades them in memory only, with Again bringing a card back a few cards later. The learner can then drill a topic before a trip without changing when anything comes up.
+
+The topics are tiles, two to a row on a phone, because a learner looks for a theme by its picture and name and not by reading a list. Each shows how many of its words are started. What can be done with a topic is on its own page, so the list has one thing to tap.
 
 ### Common mistakes
 
@@ -114,7 +116,7 @@ Idioms are filed with expressions. The decks couldn't keep a clear line between 
 
 ### Lessons
 
-Learn has three sections: **Lessons**, **Reading**, and **Practice**, which holds the trainers. Lessons comes first because it says what to do next: one lesson, picked for the learner, stands above the rest with the page's only filled button. Today suggests the same one, unless a text was left half read. Finished lessons fold away, so a level gets shorter as the learner goes through it.
+Learn has three sections: **Lessons**, **Reading**, and **Practice**, which holds the trainers and a way to listen to texts. Lessons comes first because it says what to do next: one lesson, picked for the learner, stands above the rest with the page's only filled button. Today suggests the same one, unless a text was left half read. Finished lessons fold away, so a level gets shorter as the learner goes through it.
 
 Lessons are sorted by level. Each one is built around something the learner wants to be able to say, such as ordering at a café, telling a story in the past, or pushing back politely in a meeting, rather than around a grammar heading. Grammar appears inside the lesson that needs it, with examples first. A few points that no situation covers well get a lesson of their own at the end of their level, still built from examples rather than tables: articles, object and relative pronouns, the passive, and the futur antérieur, for example. Each lesson has key phrases, a few sections of examples, a short conversation, and exercises of four kinds, so the learner reads, recognises, builds, and finally produces the sentence. Every answer comes with an explanation, as in Common mistakes.
 
@@ -140,9 +142,11 @@ Authentic texts are preferred, even though that puts most of them at the higher 
 
 Each text has a short note on why it matters and what was argued about it. Where an author's record includes antisemitism or something similar, the note ends with one plain sentence after `Author controversy:`. The sentence is the same on each of their texts and gives no verdict, so the learner meets these texts as they are known in France and Québec. Texts with explicit content are left out.
 
-Long texts, such as a whole short story by Maupassant, are read a page at a time, with questions after each page and the place kept, because a learner reads in short sittings. The library starts with what the learner can read next and anything they left half read. Below that, the learner can search, pick a level, and filter, since a list of a hundred texts is only useful if the right one is easy to find. Within a level, the suggested order starts with the texts written or retold for learners, then the originals, each shortest first, and the long reads last. Today offers one text at the learner's level each day.
+Long texts, such as a whole short story by Maupassant, are read a page at a time, with questions after each page and the place kept, because a learner reads in short sittings. The library starts with one text to go on with: the one the learner left half read last, or the next at their level. The search, the level, and the filters share one row above it, so the first text shows without scrolling, and the right one of a hundred is still easy to find. A tick marks a read text and a ring one left halfway. An unread text carries no mark, since a grey tick looks like something is missing. Within a level, the suggested order starts with the texts written or retold for learners, then the originals, each shortest first, and the long reads last. Today offers one text at the learner's level each day.
 
 Originals are copied word for word from a named printed edition (as transcribed on Wikisource). A tapped word goes into the same FSRS queue as everything else. A short text ends with two or three comprehension questions, each with the line that answers it, so reading is checked as well as done. The questions keep no score.
+
+Any text can be listened to. The voice reads one paragraph at a time and the page follows it, so a learner can read along, look away, or go back to a sentence they missed. The controls stay under the text and leave the words alone: while they are open, a tap picks the paragraph to hear, and closing them brings back the meanings. Slow is one button, because a voice that is right for a word is often too fast for a page. Hearing a text to its end counts as reading it.
 
 ### Tapping a word, and the underline
 

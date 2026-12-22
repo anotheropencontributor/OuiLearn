@@ -170,7 +170,7 @@ private fun HistoryCharts(o: Overview) {
 
 /** What is done at each level, out of all there is. The panel opens the list. */
 @Composable
-private fun SharesPanel(title: String, shares: List<LevelShare>, onOpen: () -> Unit, modifier: Modifier = Modifier) {
+internal fun SharesPanel(title: String, shares: List<LevelShare>, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     if (shares.isEmpty()) return
     val growth = rememberGrowth(durationMs = 800)
     Panel(onClick = onOpen, modifier = modifier.fillMaxWidth()) {

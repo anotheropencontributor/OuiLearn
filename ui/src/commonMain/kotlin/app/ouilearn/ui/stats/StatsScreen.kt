@@ -91,6 +91,7 @@ import app.ouilearn.ui.res.progress_texts_read
 import app.ouilearn.ui.res.routine_setup_action
 import app.ouilearn.ui.res.routine_setup_title
 import app.ouilearn.ui.res.share_title
+import app.ouilearn.ui.res.stats_lessons
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -233,6 +234,10 @@ fun StatsScreen(
             val words = slipping.orEmpty()
             if (words.isNotEmpty()) {
                 SlippingPanel(words, s, onOpenEntry, onPractise = { onPractise(words.map { it.id }) }, Modifier.entrance(rememberEntrance(2)))
+            }
+            // Here it fills the column to about the height of the one on the left.
+            if (twoColumns) {
+                SharesPanel(stringResource(Res.string.stats_lessons), lessons, onOpen = { onOpenStep(RoutineStep(RoutineKind.Lessons)) }, Modifier.entrance(rememberEntrance(3)))
             }
             // A phone has these one tap down; a larger page has the room.
             if (LocalWideLayout.current && !twoColumns) {

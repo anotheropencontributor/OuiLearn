@@ -18,10 +18,12 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
@@ -202,6 +204,9 @@ class ProgressTest {
             val routine = onNodeWithText("Mes soirs").fetchSemanticsNode().boundsInRoot
             assertTrue(routine.left > known.right)
             assertTrue(routine.top < known.bottom)
+            // The step and the panel with each level's lessons, which only a wide window has.
+            onAllNodes(hasText("Lessons") and hasClickAction()).assertCountEquals(2).onLast().performSemanticsAction(SemanticsActions.OnClick)
+            waitFor("Next lesson")
         }
     }
 

@@ -155,6 +155,39 @@ class TodayTest {
         }
     }
 
+    /** From the welcome back to the end of the first batch, with the question that someone who updates gets. */
+    @Test
+    fun afterABreakTodayOffersTheGoalAndAsksOnce() = withApp({ it.copy(firstDays = false, dailyGoal = 2, newPerDay = 10, newWaitAfterBreak = null) }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            val longAgo = System.currentTimeMillis() - 60 * 86_400_000L
+            app.container.study.buildQueue(settings, now = longAgo).take(6).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Good to see you again")
+            assertTrue(shows("Study all 16") && shows("10 of the 16 cards are new."))
+            click("Yes, wait")
+            waitUntil(timeoutMillis = 10_000) { !shows("Should new words wait?") }
+            assertEquals(true, runBlocking { app.container.settings.current().newWaitAfterBreak })
+            assertTrue(shows("Study all 6") && shows("New words come back when 2 or fewer are left."))
+
+            click("Start with 2")
+            repeat(2) {
+                click("Show answer")
+                waitFor("Easy", substring = true)
+                onAllNodes(named("Easy", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitForIdle()
+            }
+            waitFor("2 cards done")
+            waitFor("The other 4 can wait.")
+            assertTrue(shows("Study 2 more"))
+            click("Done")
+            waitFor("4 cards are left")
+            assertTrue(shows("You’ve done 2 today."))
+        }
+    }
+
     @Test
     fun aTextJustFinishedLeavesTodayAtOnce() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
         val text = runBlocking { app.container.content.reading().texts.first { it.level == Level.A2 && !it.paged } }
@@ -230,7 +263,7 @@ class TodayTest {
     private fun DesktopComposeUiTest.shows(text: String, substring: Boolean = false) =
         onAllNodes(named(text, substring)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitFor(vararg texts: String) = waitUntil(timeoutMillis = 60_000) { texts.any { shows(it) } }
+    private fun DesktopComposeUiTest.waitFor(vararg texts: String, substring: Boolean = false) = waitUntil(timeoutMillis = 60_000) { texts.any { shows(it, substring) } }
 
     private fun DesktopComposeUiTest.click(text: String) {
         waitFor(text)

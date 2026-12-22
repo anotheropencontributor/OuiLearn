@@ -169,6 +169,7 @@ internal fun TodayScreen(
     val undoFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
     val actions = StudyActions(
         study = { onOpen(StudyRoute()) },
+        studyAll = { onOpen(StudyRoute(whole = true)) },
         more = { onOpen(StudyRoute(mode = StudyMode.All.name, more = true)) },
         practise = { onOpen(StudyRoute(words = it.joinToString(","))) },
         changeLimits = { onSettings(SettingsFolder.Study) },
@@ -214,7 +215,7 @@ internal fun TodayScreen(
                 else -> TodayLayout.Tall
             }
             val beside = layout == TodayLayout.Wide || layout == TodayLayout.Side
-            val limit = if (beside) PAGE_WIDTH else if (maxWidth >= TWO_COLUMNS) LARGE_COLUMN_WIDTH else ONE_COLUMN_WIDTH
+            val limit = if (beside) PAGE_WIDTH else COLUMN_WIDTH
             val high = maxHeight
             val room = minOf(maxWidth - Spacing.l * 2, if (wide) limit else maxWidth)
             val gap = if (wide && layout != TodayLayout.Side) SECTION_GAP else PHONE_SECTION_GAP
@@ -222,7 +223,7 @@ internal fun TodayScreen(
             val columnGap = if (layout == TodayLayout.Side) Spacing.m else COLUMN_GAP
             val half = (room - columnGap) / 2
 
-            val chosen = steps?.let { todaySteps(it, wide = layout == TodayLayout.Wide || layout == TodayLayout.Tall) }
+            val chosen = steps?.let { todaySteps(it, wide = layout == TodayLayout.Wide || layout == TodayLayout.Tall, back = studying.today.back) }
             val early = studying.firstDays != null
             // The words that slip have a panel of their own where there is room, at any hour of the day.
             val listed = if (!early && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)) slipping else emptyList()
@@ -240,10 +241,19 @@ internal fun TodayScreen(
                     else ((maxHeight - 480.dp) / 2).coerceIn(98.dp, 168.dp)
             }
 
+            // The first lines of a text fill the panel beside the study panel, or what a high window leaves.
+            val opening = when {
+                layout == TodayLayout.Wide -> Opening.Fill
+                layout == TodayLayout.Tall && !early ->
+                    Opening.Lines(linesIn(high - 680.dp - tileHeight * 2 - (if (chosen?.resume != null) 170.dp else 0.dp) - (if (listed.isNotEmpty()) 190.dp else 0.dp)))
+                else -> null
+            }
+
             val studyPanel: @Composable (Modifier) -> Unit = { modifier ->
                 StudyPanel(
                     studying, studyState(studying), slipping.take(SLIPPING_WITH_DONE).takeIf { listed.isEmpty() }.orEmpty(), actions,
                     modifier.entrance(rememberEntrance(0)), spread = beside, inset = inset,
+                    pairIn = if (layout == TodayLayout.Wide) half - inset * 2 else if (layout == TodayLayout.Tall) room - inset * 2 else 0.dp,
                 )
             }
             val nextPanel: @Composable (Modifier) -> Unit = { modifier ->
@@ -258,6 +268,7 @@ internal fun TodayScreen(
                         modifier = modifier.entrance(rememberEntrance(1)),
                         inset = inset,
                         narrow = maxWidth < NARROW,
+                        opening = opening,
                     )
                 }
             }
@@ -534,11 +545,8 @@ private val NARROW = 380.dp
 /** The widest Today gets with two columns. */
 private val PAGE_WIDTH = 1180.dp
 
-/** One column on the wide layout keeps to this width, so lines stay readable. */
-private val ONE_COLUMN_WIDTH = 688.dp
-
-/** The same on a large tablet held upright, where it would leave wide margins. */
-private val LARGE_COLUMN_WIDTH = 920.dp
+/** The widest it gets with one. A tablet held upright is narrower, so the panels start under the title. */
+private val COLUMN_WIDTH = 920.dp
 
 /** Before a part of the page. Its heading adds room of its own. */
 private val SECTION_GAP = 12.dp

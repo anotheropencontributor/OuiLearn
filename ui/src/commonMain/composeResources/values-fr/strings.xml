@@ -231,6 +231,76 @@
     <string name="today_minute">Quand vous avez une minute</string>
     <string name="today_see_more">Voir plus</string>
     <string name="today_your_words">Vos mots jusqu’ici</string>
+    <string name="today_back_title">Quel plaisir de vous revoir</string>
+    <plurals name="today_back_line">
+        <item quantity="one">%1$d carte vous attend.</item>
+        <item quantity="many">%1$d cartes vous attendent. Commencez par celles dont vous avez le plus de chances de vous souvenir.</item>
+        <item quantity="other">%1$d cartes vous attendent. Commencez par celles dont vous avez le plus de chances de vous souvenir.</item>
+    </plurals>
+    <plurals name="today_back_left">
+        <item quantity="one">Il reste %1$d carte</item>
+        <item quantity="many">Il reste %1$d cartes</item>
+        <item quantity="other">Il reste %1$d cartes</item>
+    </plurals>
+    <plurals name="today_back_today">
+        <item quantity="one">Vous en avez fait %1$d aujourd’hui.</item>
+        <item quantity="many">Vous en avez fait %1$d aujourd’hui.</item>
+        <item quantity="other">Vous en avez fait %1$d aujourd’hui.</item>
+    </plurals>
+    <plurals name="today_back_yesterday">
+        <item quantity="one">Vous en avez fait %1$d hier.</item>
+        <item quantity="many">Vous en avez fait %1$d hier.</item>
+        <item quantity="other">Vous en avez fait %1$d hier.</item>
+    </plurals>
+    <plurals name="today_back_last">
+        <item quantity="one">Vous en avez fait %1$d la dernière fois.</item>
+        <item quantity="many">Vous en avez fait %1$d la dernière fois.</item>
+        <item quantity="other">Vous en avez fait %1$d la dernière fois.</item>
+    </plurals>
+    <plurals name="today_back_start">
+        <item quantity="one">Commencer par %1$d carte</item>
+        <item quantity="many">Commencer par %1$d cartes</item>
+        <item quantity="other">Commencer par %1$d cartes</item>
+    </plurals>
+    <plurals name="today_back_study">
+        <item quantity="one">Étudier %1$d carte</item>
+        <item quantity="many">Étudier %1$d cartes</item>
+        <item quantity="other">Étudier %1$d cartes</item>
+    </plurals>
+    <plurals name="today_back_more">
+        <item quantity="one">Étudier %1$d carte de plus</item>
+        <item quantity="many">Étudier %1$d cartes de plus</item>
+        <item quantity="other">Étudier %1$d cartes de plus</item>
+    </plurals>
+    <plurals name="today_back_all">
+        <item quantity="one">Étudier %1$d carte</item>
+        <item quantity="many">Étudier les %1$d cartes</item>
+        <item quantity="other">Étudier les %1$d cartes</item>
+    </plurals>
+    <plurals name="today_back_new_wait">
+        <item quantity="one">Les nouveaux mots reviendront quand il restera %1$d carte ou moins.</item>
+        <item quantity="many">Les nouveaux mots reviendront quand il restera %1$d cartes ou moins.</item>
+        <item quantity="other">Les nouveaux mots reviendront quand il restera %1$d cartes ou moins.</item>
+    </plurals>
+    <plurals name="today_back_new">
+        <item quantity="one">%1$d des %2$d cartes est nouvelle.</item>
+        <item quantity="many">%1$d des %2$d cartes sont nouvelles.</item>
+        <item quantity="other">%1$d des %2$d cartes sont nouvelles.</item>
+    </plurals>
+    <plurals name="today_back_max">
+        <item quantity="one">Votre maximum quotidien est de %1$d carte.</item>
+        <item quantity="many">Votre maximum quotidien est de %1$d cartes.</item>
+        <item quantity="other">Votre maximum quotidien est de %1$d cartes.</item>
+    </plurals>
+    <string name="today_ask_new_title">Faire attendre les nouveaux mots ?</string>
+    <plurals name="today_ask_new_line">
+        <item quantity="one">S’ils attendent, ils reviendront quand il restera %1$d carte ou moins. Vous pouvez changer cela dans les réglages.</item>
+        <item quantity="many">S’ils attendent, ils reviendront quand il restera %1$d cartes ou moins. Vous pouvez changer cela dans les réglages.</item>
+        <item quantity="other">S’ils attendent, ils reviendront quand il restera %1$d cartes ou moins. Vous pouvez changer cela dans les réglages.</item>
+    </plurals>
+    <string name="today_ask_new_yes">Oui, attendre</string>
+    <string name="today_ask_new_no">Non, les garder</string>
+    <string name="today_back_text">Un texte court pour vous remettre au français.</string>
 
     <plurals name="cards_left">
         <item quantity="one">%1$d restante</item>
@@ -293,6 +363,16 @@
         <item quantity="one">Vous avez révisé %1$d carte pendant cette séance.</item>
         <item quantity="many">Vous avez révisé %1$d cartes pendant cette séance.</item>
         <item quantity="other">Vous avez révisé %1$d cartes pendant cette séance.</item>
+    </plurals>
+    <plurals name="study_batch_done">
+        <item quantity="one">%1$d carte faite</item>
+        <item quantity="many">%1$d cartes faites</item>
+        <item quantity="other">%1$d cartes faites</item>
+    </plurals>
+    <plurals name="study_batch_rest">
+        <item quantity="one">%1$d autre peut attendre.</item>
+        <item quantity="many">Les %1$d autres peuvent attendre.</item>
+        <item quantity="other">Les %1$d autres peuvent attendre.</item>
     </plurals>
 
     <string name="rate_again">À revoir</string>
@@ -725,6 +805,9 @@
     <string name="settings_study_days_help">Une révision hier soir et une autre ce matin comptent comme un jour d’écart. Quand c’est désactivé, ce sont les heures exactes qui comptent, et les cartes étudiées tard le soir reviennent un peu plus tôt.</string>
     <string name="settings_pause_new">Suspendre les nouvelles cartes quand des révisions attendent</string>
     <string name="settings_pause_new_help">Quand il y a plus de révisions à faire que votre maximum quotidien, les nouvelles cartes attendent que vous ayez rattrapé votre retard, pour que la pile arrête de grossir. Les thèmes pratiqués à part gardent leurs nouvelles cartes.</string>
+    <string name="settings_new_wait">Faire attendre les nouveaux mots après une pause</string>
+    <string name="settings_new_wait_help">Quand vous revenez après une semaine ou plus et que beaucoup de révisions vous attendent, les nouveaux mots attendent qu’il n’en reste pas plus que votre objectif quotidien.</string>
+    <string name="settings_new_wait_off">« Suspendre les nouvelles cartes quand des révisions attendent » est désactivé : les nouveaux mots n’attendent jamais.</string>
     <string name="settings_order">Ordre des nouvelles cartes</string>
     <string name="order_level">Mots courants, avec des expressions</string>
     <string name="order_random">Au hasard dans chaque niveau</string>

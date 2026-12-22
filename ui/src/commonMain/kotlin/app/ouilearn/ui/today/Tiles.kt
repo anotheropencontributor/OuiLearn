@@ -227,9 +227,14 @@ internal class TileBoardState {
     }
 }
 
-/** The cells of the board, all the same size. */
-internal data class Grid(val columns: Int = 1, val width: Int = 0, val height: Int = 0, val gap: Int = 0) {
-    fun place(index: Int) = IntOffset((index % columns) * (width + gap), (index / columns) * (height + gap))
+/**
+ * The cells of the board, all the same size. Each of the first [spare] gaps is a pixel wider, so the
+ * last tile of a row ends where the panels do.
+ */
+internal data class Grid(val columns: Int = 1, val width: Int = 0, val height: Int = 0, val gap: Int = 0, val spare: Int = 0) {
+    fun place(index: Int) = (index % columns).let { column ->
+        IntOffset(column * (width + gap) + minOf(column, spare), (index / columns) * (height + gap))
+    }
 
     /** The cell under [point], or null between cells. */
     fun cellAt(point: Offset, count: Int): Int? = (0 until count).firstOrNull { i ->
@@ -412,7 +417,7 @@ internal fun TileBoard(
         val spread = if (rows == 0) 0 else (constraints.minHeight - gap * (rows - 1)) / rows
         val height = maxOf(natural, spread, if (inColumns) tileHeight.roundToPx() else 0)
         val placeables = measurables.map { it.measure(Constraints.fixed(cell, height)) }
-        val grid = Grid(inRow, cell, height, gap)
+        val grid = Grid(inRow, cell, height, gap, spare = (across - gap * (inRow - 1)) % inRow)
         layout(across, (height * rows + gap * (rows - 1)).coerceAtLeast(0)) {
             state.grid = grid
             placeables.forEachIndexed { i, tile -> tile.place(grid.place(i)) }

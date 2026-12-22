@@ -88,6 +88,11 @@ class Offers(
         settingsRepo.update { it.copy(declinedOffers = it.declinedOffers + offer.key) }
     }
 
+    /** Whether new words wait after a break, for a learner who hadn't said ([app.ouilearn.data.Settings.newWaitAfterBreak]). */
+    fun answerNewWait(wait: Boolean) = change {
+        settingsRepo.update { it.copy(newWaitAfterBreak = wait) }
+    }
+
     private fun change(block: suspend () -> Unit) {
         scope.launch {
             withContext(NonCancellable) { block() }

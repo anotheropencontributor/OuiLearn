@@ -164,9 +164,11 @@ fun StudyScreen(
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
     /** Words to practise freely, joined by commas, instead of the day's cards. */
     words: String? = null,
+    /** After a break, all of the day's cards rather than as many as the daily goal at a time. */
+    whole: Boolean = false,
 ) {
-    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}") {
-        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty())
+    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}-$whole") {
+        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty(), whole = whole)
     }
     val state by vm.state.collectAsStateWithLifecycle()
     // A card has the session's overview beside it. The end of a session and the wait for a
@@ -193,7 +195,7 @@ private fun StudyPage(
     var reportOpen by rememberSaveable { mutableStateOf(false) }
     val feedback = rememberFeedback()
     KeepScreenOn(state.settings.keepScreenOn)
-    // With a keyboard, Ctrl Z takes back the last grade, like the undo button above.
+    // With a keyboard, Ctrl Z takes back the last answer or mark, like the undo button above.
     KeyHandler { event ->
         if (event.isCommandPress() && event.key == Key.Z && state.canUndo) {
             vm.undo()
@@ -212,7 +214,7 @@ private fun StudyPage(
     // it moved the card and its buttons.
     var switchSeen by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(both) { if (both) switchSeen = true }
-    val switchShown = topic == null && !state.practice && !state.finished && !state.loading && state.waitingUntil == null &&
+    val switchShown = topic == null && !state.practice && !state.batch && !state.finished && !state.loading && state.waitingUntil == null &&
         counts != null && (both || switchSeen || mode != app.ouilearn.data.StudyMode.All)
     var finishes by rememberSaveable { mutableIntStateOf(0) }
     // Folded, the overview keeps the day's goal only. Free practice doesn't count towards the goal
@@ -419,7 +421,7 @@ private fun StudyPage(
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
                 // the day's limits. Topic sessions and chosen words end as they are.
                 val plain = vm.ofTheDay
-                val onward = if (plain && today != null) onwardFrom(mode, today, state.noMore) else Onward()
+                val onward = if (plain && today != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal) else Onward()
                 val onMore: () -> Unit = {
                     val elsewhere = onward.extraIn
                     if (elsewhere != null) onStudyMode(elsewhere, true) else vm.more()
@@ -433,6 +435,7 @@ private fun StudyPage(
                         LaunchedEffect(Unit) { finishes++ }
                         Finished(
                             state.reviewed,
+                            state.cardsDone,
                             mode,
                             state.practice,
                             dayQueue = plain,

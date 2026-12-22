@@ -504,8 +504,9 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onClose = { nav.close() },
                 onOpenEntry = { nav.open(EntryRoute(it)) },
                 // The next session takes this one's place, so Close still goes back where it started.
-                onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more)) },
+                onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = true)) },
                 words = route.words,
+                whole = route.whole,
             )
         }
         is EntryRoute -> {

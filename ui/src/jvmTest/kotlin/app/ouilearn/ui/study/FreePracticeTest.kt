@@ -212,6 +212,20 @@ class FreePracticeTest {
     }
 
     @Test
+    fun aMarkCanBeTakenBack() = runBlocking {
+        val shown = vm.state.value
+        vm.flag(Flag.Ignored)
+        settle()
+        assertEquals(shown.remaining - 1, vm.state.value.remaining)
+        vm.undo()
+        settle()
+        assertEquals(shown.card, vm.state.value.card)
+        assertEquals(shown.remaining, vm.state.value.remaining)
+        assertEquals(emptyList<Any>(), db.cards().touched())
+        assertFalse(vm.state.value.canUndo)
+    }
+
+    @Test
     fun masteredWordsArePractisedEvenWhenTheyArentReviewed() = runBlocking {
         settings.update { it.copy(reviewMastered = false) }
         StudyRepository(db).setFlagAll((1..6).map { "w$it" }, Flag.Mastered, settings.current())

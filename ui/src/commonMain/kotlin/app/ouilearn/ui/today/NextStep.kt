@@ -13,12 +13,14 @@ package app.ouilearn.ui.today
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -44,11 +46,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.IntrinsicMeasurable
+import androidx.compose.ui.layout.IntrinsicMeasureScope
+import androidx.compose.ui.layout.LayoutModifier
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.lessons.Lesson
@@ -62,6 +73,7 @@ import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Offer
 import app.ouilearn.data.ReadingPosition
@@ -76,6 +88,7 @@ import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tenseLabel
@@ -91,6 +104,11 @@ import app.ouilearn.ui.res.offer_known_show
 import app.ouilearn.ui.res.offer_known_title
 import app.ouilearn.ui.res.offer_level_move
 import app.ouilearn.ui.res.offer_level_title
+import app.ouilearn.ui.res.today_ask_new_line
+import app.ouilearn.ui.res.today_ask_new_no
+import app.ouilearn.ui.res.today_ask_new_title
+import app.ouilearn.ui.res.today_ask_new_yes
+import app.ouilearn.ui.res.today_back_text
 import app.ouilearn.ui.res.today_else
 import app.ouilearn.ui.res.today_keep_lesson
 import app.ouilearn.ui.res.today_keep_reading
@@ -118,10 +136,13 @@ sealed interface Step {
     /** Something the app suggests once: a higher level, or marking easier words as known. */
     data class Offered(val offer: Offer) : Step
 
+    /** Whether new words should wait after a break, asked once of someone who studied before they could. */
+    data object NewWait : Step
+
     data class ToLesson(val lesson: Lesson, val unfinished: Boolean = false) : Step
 
-    /** [at] is where the learner stopped in a text they haven't finished. */
-    data class ToText(val text: ReadingText, val at: ReadingPosition? = null) : Step
+    /** [at] is where the learner stopped in a text they haven't finished. A [short] one is to get back into French after a break. */
+    data class ToText(val text: ReadingText, val at: ReadingPosition? = null, val short: Boolean = false) : Step
 
     data class ToDrill(val drill: Drill) : Step
 }
@@ -160,11 +181,12 @@ data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(),
 data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>)
 
 /**
- * Picks the steps: an offer first, then what the learner chose today, then something unfinished, then
- * the lesson or the text that fits. On a [wide] window what is unfinished stands under Continue, so it
+ * Picks the steps: the question about new words after a break, then an offer, then what the learner
+ * chose today, then something unfinished, then on the first day [back] a very short text, then the
+ * lesson or the text that fits. On a [wide] window what is unfinished stands under Continue, so it
  * is not the next step as well. Nothing done or read is ever unfinished, and nothing is named twice.
  */
-fun todaySteps(ui: StepsUi, wide: Boolean): TodaySteps {
+fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySteps {
     val lessons = ui.lessons
     val read = ui.totals.readingsDone
     val level = lessons.settings.startLevel
@@ -186,7 +208,10 @@ fun todaySteps(ui: StepsUi, wide: Boolean): TodaySteps {
 
     val byTurns = listOfNotNull(nextLesson?.let { Step.ToLesson(it) }, text()?.let { Step.ToText(it) })
         .let { if (NextStep.textDay(level, ui.day)) it.asReversed() else it }
-    val suggestion = byTurns.firstOrNull() ?: Step.ToDrill(drill)
+    val short = daily.takeIf { back?.firstDay == true }.orEmpty()
+        .filter { it.level == level && it.minutes <= SHORT_MINUTES && it.id !in read }
+        .let { texts -> texts.getOrNull(ui.day.mod(texts.size.coerceAtLeast(1))) }
+    val suggestion = short?.let { Step.ToText(it, short = true) } ?: byTurns.firstOrNull() ?: Step.ToDrill(drill)
 
     val chosen = ui.chosen?.let { choice ->
         when (choice.kind) {
@@ -200,7 +225,7 @@ fun todaySteps(ui: StepsUi, wide: Boolean): TodaySteps {
         }
     }
 
-    val next = ui.offer?.let { Step.Offered(it) } ?: chosen ?: unfinished.firstOrNull().takeIf { !wide } ?: suggestion
+    val next = Step.NewWait.takeIf { back?.askNewWait == true } ?: ui.offer?.let { Step.Offered(it) } ?: chosen ?: unfinished.firstOrNull().takeIf { !wide } ?: suggestion
     val resume = unfinished.firstOrNull { it.key != next.key }.takeIf { wide }
     val shown = setOf(next.key, resume?.key)
     // What is unfinished comes first here too, so picking something else on a phone doesn't lose it for the day.
@@ -214,6 +239,9 @@ fun todaySteps(ui: StepsUi, wide: Boolean): TodaySteps {
     return TodaySteps(named, resume, others)
 }
 
+/** The longest a text to get back into French takes. */
+private const val SHORT_MINUTES = 2
+
 private fun otherDrill(drill: Drill): Drill =
     if (drill.kind == RoutineKind.LeOuLa) Drill(RoutineKind.Conjugation) else Drill(RoutineKind.LeOuLa)
 
@@ -221,6 +249,7 @@ private fun otherDrill(drill: Drill): Drill =
 private val Step.key: Any
     get() = when (this) {
         is Step.Offered -> offer.key
+        Step.NewWait -> "new words"
         is Step.ToLesson -> "lesson ${lesson.id}"
         is Step.ToText -> "text ${text.id}"
         is Step.ToDrill -> "drill ${drill.kind}"
@@ -229,7 +258,7 @@ private val Step.key: Any
 /** How the choice of this step is kept for the day, or null for an offer. */
 internal val Step.activity: LastActivity?
     get() = when (this) {
-        is Step.Offered -> null
+        is Step.Offered, Step.NewWait -> null
         is Step.ToLesson -> LastActivity(ActivityKind.Lesson, lesson.id)
         is Step.ToText -> LastActivity(ActivityKind.Reading, text.id)
         is Step.ToDrill -> drill.activity
@@ -237,7 +266,7 @@ internal val Step.activity: LastActivity?
 
 internal val Step.route: Any?
     get() = when (this) {
-        is Step.Offered -> null
+        is Step.Offered, Step.NewWait -> null
         is Step.ToLesson -> LessonRoute(lesson.id)
         is Step.ToText -> ReadingRoute(text.id)
         is Step.ToDrill -> drill.route
@@ -250,6 +279,10 @@ private class StepText(val icon: ImageVector, val meta: String, val title: Strin
 private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false): StepText {
     val french = frenchUi()
     return when (step) {
+        Step.NewWait -> {
+            val goal = ui.lessons.settings.dailyGoal
+            StepText(Icons.Outlined.School, "", stringResource(Res.string.today_ask_new_title), pluralStringResource(Res.plurals.today_ask_new_line, goal, grouped(goal)))
+        }
         is Step.Offered -> when (val offer = step.offer) {
             is Offer.HigherLevel -> StepText(
                 Icons.Outlined.School,
@@ -283,6 +316,12 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false): StepText 
             val text = step.text
             val form = levelAndForm(text)
             val minutes = readingTime(text, brief)
+            if (step.short) return StepText(
+                Icons.Outlined.AutoStories,
+                listOf(stringResource(Res.string.today_text), form, pluralStringResource(Res.plurals.interval_spoken_minutes, text.minutes, text.minutes)).joinToString(" · "),
+                fr(text.title),
+                stringResource(Res.string.today_back_text),
+            )
             StepText(
                 Icons.Outlined.AutoStories,
                 if (step.at != null) "${stringResource(Res.string.today_unfinished)} · $form"
@@ -317,10 +356,18 @@ private fun drillLine(drill: Drill): String? = when {
 internal fun levelAndForm(text: ReadingText): String =
     stringResource(Res.string.today_level_form, text.level.name, stringResource(text.form.label).lowercase())
 
+/** How much of a text **Next for you** shows. */
+internal sealed interface Opening {
+    /** As many lines as the height of the panel leaves room for. */
+    data object Fill : Opening
+
+    data class Lines(val count: Int) : Opening
+}
+
 /**
  * The next step in its panel. [headed] puts **Next for you** in its small line, on a wide window where
  * the panel stands beside the study panel with no heading of its own; it then spreads over the height
- * it is given.
+ * it is given, with its buttons at the foot. [opening] adds the first lines of a text.
  */
 @Composable
 internal fun NextPanel(
@@ -335,6 +382,7 @@ internal fun NextPanel(
     modifier: Modifier = Modifier,
     inset: Dp = Spacing.l,
     narrow: Boolean = false,
+    opening: Opening? = null,
 ) {
     val large = largeText()
     val text = stepText(step, ui, brief = narrow || large)
@@ -343,14 +391,25 @@ internal fun NextPanel(
         // In a scrolling page a weight would leave no height at all, so only the panel beside another spreads.
         val spread = if (headed) Modifier.weight(1f) else Modifier
         Column(spread.padding(inset)) {
-            val space = if (headed) Modifier.weight(1f) else Modifier
             if (meta.isNotEmpty()) {
                 Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(space.heightIn(min = Spacing.s))
+                Spacer(Modifier.height(Spacing.s))
             }
             Text(text.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             text.line?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-            Spacer(space.heightIn(min = Spacing.m))
+            val reading = (step as? Step.ToText)?.text
+            if (reading != null && opening is Opening.Lines) {
+                BoxWithConstraints(Modifier.padding(top = Spacing.m)) {
+                    Quote(wholeWords(quoteFrom(reading, opening.count), opening.count, maxWidth), opening.count)
+                }
+            }
+            if (headed && reading != null && opening == Opening.Fill) {
+                BoxWithConstraints(Modifier.weight(1f).noHeightOfItsOwn().padding(top = Spacing.m)) {
+                    val lines = with(LocalDensity.current) { (maxHeight / ExampleStyle.lineHeight.toDp()).toInt() }
+                    if (lines > 0) Quote(wholeWords(quoteFrom(reading, lines, whole = lines > 1), lines, maxWidth), lines)
+                }
+            } else if (headed) Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(Spacing.m))
             // On a narrow phone both buttons still go on one line, with less room inside and between them.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(if (narrow) Spacing.xs else Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 val offer = (step as? Step.Offered)?.offer
@@ -360,6 +419,7 @@ internal fun NextPanel(
                             is Offer.HigherLevel -> stringResource(Res.string.offer_level_move, made.next.to.name)
                             is Offer.KnownWords -> stringResource(Res.string.offer_known_show)
                         }
+                        Step.NewWait -> stringResource(Res.string.today_ask_new_yes)
                         is Step.ToLesson -> stringResource(if (step.unfinished) Res.string.today_keep_lesson else Res.string.lessons_start_next)
                         is Step.ToText -> stringResource(if (step.at != null) Res.string.today_keep_reading else Res.string.today_read)
                         is Step.ToDrill -> stringResource(Res.string.today_practise)
@@ -369,12 +429,24 @@ internal fun NextPanel(
                     when (offer) {
                         is Offer.HigherLevel -> offers.moveUp(offer.next)
                         is Offer.KnownWords -> onKnownWords(offer.known.level.name)
-                        null -> step.route?.let(onOpen)
+                        null -> if (step == Step.NewWait) offers.answerNewWait(true) else step.route?.let(onOpen)
                     }
                 }
-                if (offer != null) {
-                    TextButton(onClick = { offers.decline(offer) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(stringResource(if (offer is Offer.HigherLevel) Res.string.today_not_yet else Res.string.offer_known_keep))
+                if (offer != null || step == Step.NewWait) {
+                    TextButton(
+                        onClick = { if (offer != null) offers.decline(offer) else offers.answerNewWait(false) },
+                        shapes = pressShapes(),
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text(
+                            stringResource(
+                                when (offer) {
+                                    is Offer.HigherLevel -> Res.string.today_not_yet
+                                    is Offer.KnownWords -> Res.string.offer_known_keep
+                                    null -> Res.string.today_ask_new_no
+                                },
+                            ),
+                        )
                     }
                 } else if (others.isNotEmpty()) {
                     // Large text puts it under the other button, where their labels line up.
@@ -434,8 +506,7 @@ internal fun ResumePanel(step: Step, ui: StepsUi, onOpen: (Any) -> Unit, modifie
 @Composable
 internal fun ShortTextPanel(text: ReadingText, onOpen: (Any) -> Unit, modifier: Modifier = Modifier, lines: Int = 0) {
     val meta = "${levelAndForm(text)} · ${readingTime(text, brief = largeText())}"
-    val quote = if (lines > QUOTE_LINES) text.paragraphs.joinToString("\n") { it.fr } else oneLine(text)
-    TextPanel(Icons.Outlined.AutoStories, fr(text.title), meta, quote, { onOpen(ReadingRoute(text.id)) }, modifier, maxOf(lines, QUOTE_LINES))
+    TextPanel(Icons.Outlined.AutoStories, fr(text.title), meta, quoteFrom(text, lines), { onOpen(ReadingRoute(text.id)) }, modifier, maxOf(lines, QUOTE_LINES))
 }
 
 private const val QUOTE_LINES = 2
@@ -460,17 +531,62 @@ private fun TextPanel(icon: ImageVector, title: String, meta: String, quote: Str
                 Spacer(Modifier.width(Spacing.s))
                 Chevron()
             }
-            if (quote != null) {
-                Text(
-                    fr(quote),
-                    style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
-                    maxLines = lines,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.drawBehind { drawRect(bar, size = Size(2.dp.toPx(), size.height)) }.padding(start = Spacing.m),
-                )
-            }
+            if (quote != null) Quote(quote, lines)
         }
     }
+}
+
+/** French from a text, with a bar beside it. */
+@Composable
+private fun Quote(quote: String, lines: Int, modifier: Modifier = Modifier) {
+    val bar = MaterialTheme.colorScheme.primary
+    Text(
+        fr(quote),
+        style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
+        maxLines = lines,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier.drawBehind { drawRect(bar, size = Size(2.dp.toPx(), size.height)) }.padding(start = Spacing.m),
+    )
+}
+
+/** The start of [text] where [lines] of it show: the [whole] of it to cut off, or one good line where there is little room. */
+private fun quoteFrom(text: ReadingText, lines: Int, whole: Boolean = lines > QUOTE_LINES): String =
+    if (whole) text.paragraphs.joinToString("\n") { it.fr } else oneLine(text)
+
+/** The part of [quote] that fits on [lines] in a [Quote] of this [width], ending on a whole word. The system cuts inside one. */
+@Composable
+private fun wholeWords(quote: String, lines: Int, width: Dp): String {
+    val measurer = rememberTextMeasurer()
+    val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
+    val room = with(LocalDensity.current) { Constraints(maxWidth = (width - Spacing.m).roundToPx().coerceAtLeast(0)) }
+    return remember(quote, lines, style, room, measurer) {
+        fun layout(text: String) = measurer.measure(text, style, maxLines = lines, constraints = room)
+        val all = layout(quote)
+        if (!all.hasVisualOverflow) return@remember quote
+        // The last line breaks after a whole word. Words go from there until the dots fit too.
+        var end = all.getLineEnd(all.lineCount - 1, visibleEnd = true)
+        while (end > 0) {
+            val kept = quote.substring(0, end).trimEnd(' ', '\n', ',', ';', ':', '\u00a0')
+            val cut = if (kept.lastOrNull() in SENTENCE_ENDS) kept else "$kept…"
+            if (!layout(cut).hasVisualOverflow) return@remember cut
+            end = quote.lastIndexOfAny(charArrayOf(' ', '\n'), end - 1)
+        }
+        quote
+    }
+}
+
+private val SENTENCE_ENDS = listOf('.', '!', '?', '…')
+
+/** Asks for no height, so the panel beside it decides how high the two are, and this takes what that leaves. */
+private fun Modifier.noHeightOfItsOwn(): Modifier = this then object : LayoutModifier {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int) = 0
+
+    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int) = 0
 }
 
 /** The very short text of the first days: one of the shortest the learner hasn't started, another each day. */

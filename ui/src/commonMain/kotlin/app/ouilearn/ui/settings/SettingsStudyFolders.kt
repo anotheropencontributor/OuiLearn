@@ -94,6 +94,9 @@ import app.ouilearn.ui.res.settings_max_reviews
 import app.ouilearn.ui.res.settings_mix_easier
 import app.ouilearn.ui.res.settings_mix_easier_help
 import app.ouilearn.ui.res.settings_new_per_day
+import app.ouilearn.ui.res.settings_new_wait
+import app.ouilearn.ui.res.settings_new_wait_help
+import app.ouilearn.ui.res.settings_new_wait_off
 import app.ouilearn.ui.res.settings_order
 import app.ouilearn.ui.res.settings_order_help
 import app.ouilearn.ui.res.settings_pause_new
@@ -344,6 +347,14 @@ internal fun StudyFolder(
         s.pauseNewWhenBehind,
         { v -> vm.update { it.copy(pauseNewWhenBehind = v) } },
         stringResource(Res.string.settings_pause_new_help),
+    )
+    // Off for someone who hasn't been asked yet, since new words come as they did for them. Turning it on is an answer.
+    SwitchRow(
+        stringResource(Res.string.settings_new_wait),
+        s.pauseNewWhenBehind && s.newWaitAfterBreak == true,
+        { v -> vm.update { it.copy(newWaitAfterBreak = v) } },
+        stringResource(if (s.pauseNewWhenBehind) Res.string.settings_new_wait_help else Res.string.settings_new_wait_off),
+        enabled = s.pauseNewWhenBehind,
     )
     val time = rememberTimeFormatter(is24HourClock())
     SliderRow(

@@ -78,6 +78,8 @@ import app.ouilearn.ui.res.celebrate_goal
 import app.ouilearn.ui.res.celebrate_more
 import app.ouilearn.ui.res.celebrate_record
 import app.ouilearn.ui.res.celebrate_streak
+import app.ouilearn.ui.res.study_batch_done
+import app.ouilearn.ui.res.study_batch_rest
 import app.ouilearn.ui.res.study_done_body
 import app.ouilearn.ui.res.study_done_met
 import app.ouilearn.ui.res.study_done_new
@@ -100,6 +102,7 @@ import app.ouilearn.ui.res.study_wait_body
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
 import app.ouilearn.ui.res.study_wait_title
+import app.ouilearn.ui.res.today_back_more
 import app.ouilearn.ui.res.today_goal_left
 import app.ouilearn.ui.res.today_goal_met
 import app.ouilearn.ui.res.today_goal_progress
@@ -151,11 +154,20 @@ internal fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit,
 /**
  * What an end screen offers besides stopping: the rest of the day's cards when the session took
  * only a part ([next]), or cards past the day's limits ([extra]). Those join this session, unless
- * they belong in another one ([extraIn]).
+ * they belong in another one ([extraIn]). After a break it is the next [batch] instead.
  */
-internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null)
+internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null, val batch: Batch? = null)
 
-internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean): Onward {
+/** The next [cards] of a learner back from a break, and how many of the day's are [left] in all. */
+internal data class Batch(val cards: Int, val left: Int)
+
+/** [inBatches] is for a session that began after a break. It goes on with all that is left once the break is over. */
+internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, inBatches: Boolean = false, dailyGoal: Int = 1): Onward {
+    val ready = today.dueReady + today.newAvailable
+    if (inBatches && ready > 0 && !noMore) {
+        val back = today.back != null
+        return Onward(batch = Batch(if (back) minOf(ready, dailyGoal.coerceAtLeast(1)) else ready, left = if (back) today.dueNow + today.reviewsHeld + today.newAvailable else ready))
+    }
     val next = when (mode) {
         // The whole queue rather than new cards only, so the cards in their steps come back in it.
         StudyMode.ReviewsOnly -> today.newAvailable.takeIf { it > 0 }?.let { StudyMode.All to it }
@@ -220,6 +232,7 @@ private fun onwardLinks(onward: Onward, onNext: (StudyMode) -> Unit, onMore: () 
         val label = pluralStringResource(if (nextMode == StudyMode.ReviewsOnly) Res.plurals.study_next_reviews else Res.plurals.study_next_new, count, count)
         add(label to { onNext(nextMode) })
     }
+    onward.batch?.let { add(pluralStringResource(Res.plurals.today_back_more, it.cards, grouped(it.cards)) to onMore) }
     val extra = onward.extra
     if (!extra.none) {
         val reviews = extra.reviews > 0
@@ -305,6 +318,8 @@ internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
 @Composable
 internal fun Finished(
     reviewed: Int,
+    /** The cards behind [reviewed], some of which were asked more than once. */
+    cardsDone: Int,
     mode: app.ouilearn.data.StudyMode,
     practice: Boolean,
     /** The session was the day's own queue, not a topic's or free practice. */
@@ -336,6 +351,8 @@ internal fun Finished(
         }
         played = true
     }
+    // Cards of the day are still waiting, so what is done is this batch.
+    val batch = onward.batch?.takeIf { !practice }
     val titleRes = when {
         reviewed == 0 -> Res.string.study_done_title
         mode == app.ouilearn.data.StudyMode.ReviewsOnly -> Res.string.study_done_reviews
@@ -359,8 +376,9 @@ internal fun Finished(
         ) {
             Box(Modifier.entrance(rememberEntrance(0))) {
                 EndTitle(
-                    stringResource(titleRes),
+                    if (batch != null && cardsDone > 0) pluralStringResource(Res.plurals.study_batch_done, cardsDone, grouped(cardsDone)) else stringResource(titleRes),
                     when {
+                        batch != null -> pluralStringResource(Res.plurals.study_batch_rest, batch.left, grouped(batch.left))
                         practice && reviewed == 0 -> stringResource(Res.string.study_practice_empty)
                         practice -> pluralStringResource(Res.plurals.study_practice_done_body, reviewed, reviewed)
                         reviewed == 0 -> stringResource(Res.string.study_nothing_due)

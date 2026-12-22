@@ -201,10 +201,10 @@ class TodayTest {
         runBlocking {
             val study = app.container.study
             val settings = app.container.settings.current()
-            val cards = study.buildQueue(settings.copy(newPerDay = 14), now = longAgo).take(14)
+            val cards = study.buildQueue(settings.copy(newPerDay = 16), now = longAgo).take(16)
             cards.forEach { study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
-            // Back for two weeks, with one card done then and another yesterday.
-            for ((i, daysAgo) in listOf(14, 1).withIndex()) study.grade(cards[i], Rating.Easy, settings, 5_000, System.currentTimeMillis() - daysAgo * day)
+            // Back for two weeks, a card at a time. A week without one would be a break of its own, which the app notes.
+            for ((i, daysAgo) in listOf(14, 9, 4, 1).withIndex()) study.grade(cards[i], Rating.Easy, settings, 5_000, System.currentTimeMillis() - daysAgo * day)
             app.container.settings.update { it.copy(afterBreak = longAgo) }
         }
         runDesktopComposeUiTest(width = 412, height = 867) {

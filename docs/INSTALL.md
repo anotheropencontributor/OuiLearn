@@ -10,10 +10,10 @@ Pick the one for your device:
 
 | Your device | What to install |
 | --- | --- |
-| Android phone or tablet (Android 8.0 or later) | `OuiLearn-Android-vX.Y.Z.apk` |
-| Windows 10 or 11 | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5) is the easiest way (see [Windows](#windows) for more details) |
-| Windows 10 or 11, without Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` for direct installation, or `OuiLearn-Windows-portable-vX.Y.Z.zip` to run OuiLearn without installing |
-| Mac with Apple silicon (M1 or later) | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` |
+| Android phone or tablet (Android 8.0 or later) | `OuiLearn-Android-vX.Y.Z.apk` (see [Android](#android)) |
+| Windows 10 or 11 | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommended because it updates OuiLearn by itself (see [From the Microsoft Store](#from-the-microsoft-store)) |
+| Windows 10 or 11, without the Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` to install it, or `OuiLearn-Windows-portable-vX.Y.Z.zip` to run it without installing (see [From the downloaded file](#from-the-downloaded-file)) |
+| Mac with Apple silicon (M1 or later) | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (see [macOS](#macos)) |
 | Linux, any distribution with Flatpak | `OuiLearn-Linux-vX.Y.Z.flatpak` |
 | Debian 13, Ubuntu 24.04, Linux Mint 22 or later | `OuiLearn-Linux-vX.Y.Z-amd64.deb` |
 | Fedora | `OuiLearn-Linux-vX.Y.Z-x86_64.rpm` |
@@ -42,7 +42,7 @@ GitHub Actions builds every file from the public source code in the [Release wor
 3. The first time, Android says the browser or Files app isn’t allowed to install unknown apps. Tap **Settings**, turn on **Allow from this source**, and go back.
 4. Tap **Install**. If Google Play Protect offers to scan the app, you can let it.
 
-OuiLearn then opens on setup, which asks for your language and your level, teaches you a first word, and asks how much to study each day.
+OuiLearn then opens on setup, which asks for your language and your level, teaches you a first word, and asks how much to study each day. To carry on from another device, choose **I have a backup** on the first page ([Moving your progress](#moving-your-progress)).
 
 <img src="images/install/android-first-run.png" width="300" alt="OuiLearn’s first screen on a phone: Bienvenue, with the interface language, the French to learn, and Continue">
 
@@ -82,7 +82,7 @@ Uninstalling: right-click OuiLearn in the Start menu and choose **Uninstall**, o
 2. Open the file. Windows shows a blue window titled “Windows protected your PC”. Choose **More info**, then **Run anyway**.
 3. The installer shows the licence and asks where to install. OuiLearn installs for your account only, without administrator rights. It adds a Start menu entry and a desktop shortcut.
 
-When OuiLearn opens for the first time it starts setup:
+When OuiLearn opens for the first time, it starts setup. **I have a backup** brings your progress over from another device or another copy.
 
 ![OuiLearn’s first window on a computer: setup, with the interface language and the French to learn](images/install/desktop-first-run.png)
 
@@ -155,7 +155,21 @@ Uninstalling: `sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your pro
 
 ## Moving your progress
 
-OuiLearn doesn’t sync between devices, but a backup moves your progress, your history, your notes, your own cards, and your settings. A few small things stay on the old device, such as the app’s language and your place in long texts. On the old device, choose **Settings**, **Backups and data**, **Export backup**. Copy the file to the new device and choose **Restore backup** there. This works between phones and computers in both directions. Restoring replaces the progress on the device you restore to.
+OuiLearn doesn’t sync between devices, but a backup moves your progress, your history, your notes, your own cards, and your settings. A few small things stay on the old device, such as the app’s language and your place in the texts you are reading.
+
+1. On the old device, choose **Settings**, **Backups and data**, **Export backup**.
+2. Copy the file to the new device.
+3. If OuiLearn is new there, choose **I have a backup** on its first page. Otherwise choose **Settings**, **Backups and data**, **Restore backup**.
+
+This works between phones and computers in both directions. The new device needs the same version of OuiLearn or a later one. Restoring replaces the progress on the device you restore to, and keeps notes that are only there. To bring over your notes and nothing else, choose **Take notes from a backup** instead.
+
+## After an update
+
+Version 2.0.0 moved some things around. If you used OuiLearn before it, a page called **A few things have moved** opens once and says where to find them. You can read it again in **Settings**, **Help and about**.
+
+An older version of OuiLearn can’t open progress that a newer one has saved. If you think you may want to go back, export a backup before you update.
+
+If a page says that your device or your disk is full, OuiLearn doesn’t have the 20 MB or so it needs to open your progress. Nothing is lost. Free up some space and choose **Try again**, but don’t uninstall the app or clear its data, since that can delete your progress.
 
 More on the desktop app, such as its keyboard shortcuts and tray icon, is in [DESKTOP.md](DESKTOP.md).
 

@@ -10,10 +10,10 @@ Choisissez selon votre appareil :
 
 | Votre appareil | À installer |
 | --- | --- |
-| Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-vX.Y.Z.apk` |
-| Windows 10 ou 11 | Le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5) est le plus simple (voir la rubrique [Windows](#windows) pour plus de détails) |
-| Windows 10 ou 11, sans le Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` pour une installation directe, ou `OuiLearn-Windows-portable-vX.Y.Z.zip` pour utiliser OuiLearn sans l’installer |
-| Mac avec puce Apple (M1 ou plus récent) | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` |
+| Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-vX.Y.Z.apk` (voir [Android](#android)) |
+| Windows 10 ou 11 | Le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommandé car il met OuiLearn à jour tout seul (voir [Depuis le Microsoft Store](#depuis-le-microsoft-store)) |
+| Windows 10 ou 11, sans le Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` pour l’installer, ou `OuiLearn-Windows-portable-vX.Y.Z.zip` pour l’utiliser sans installation (voir [Depuis le fichier téléchargé](#depuis-le-fichier-téléchargé)) |
+| Mac avec puce Apple (M1 ou plus récent) | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (voir [macOS](#macos)) |
 | Linux, toute distribution avec Flatpak | `OuiLearn-Linux-vX.Y.Z.flatpak` |
 | Debian 13, Ubuntu 24.04, Linux Mint 22 ou plus récent | `OuiLearn-Linux-vX.Y.Z-amd64.deb` |
 | Fedora | `OuiLearn-Linux-vX.Y.Z-x86_64.rpm` |
@@ -42,7 +42,7 @@ Chaque fichier est construit à partir du code source public par GitHub Actions,
 3. La première fois, Android indique que le navigateur ou l’application Fichiers n’a pas le droit d’installer des applications inconnues. Touchez **Paramètres**, activez **Autoriser cette source**, puis revenez en arrière.
 4. Touchez **Installer**. Si Google Play Protect propose d’analyser l’application, vous pouvez accepter.
 
-OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue et votre niveau, vous apprend un premier mot, puis vous demande combien étudier chaque jour.
+OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue et votre niveau, vous apprend un premier mot, puis vous demande combien étudier chaque jour. Pour reprendre votre progression d’un autre appareil, choisissez **J’ai une sauvegarde** sur la première page ([Transférer votre progression](#transférer-votre-progression)).
 
 <img src="images/install/android-first-run.png" width="300" alt="Premier écran de OuiLearn sur un téléphone : Bienvenue, avec la langue de l’interface, le français à apprendre et le bouton Continuer">
 
@@ -82,7 +82,7 @@ Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et cho
 2. Ouvrez le fichier. Windows affiche une fenêtre bleue de Microsoft Defender SmartScreen indiquant que Windows a protégé votre ordinateur. Choisissez **Informations complémentaires** (ou **Plus d’infos**, selon la version de Windows), puis **Exécuter quand même**.
 3. Le programme d’installation affiche la licence et demande où installer. OuiLearn s’installe pour votre compte seulement, sans droits d’administrateur, et ajoute une entrée au menu Démarrer et un raccourci sur le bureau.
 
-À la première ouverture, OuiLearn commence par la configuration :
+À la première ouverture, OuiLearn commence par la configuration. **J’ai une sauvegarde** y reprend la progression d’un autre appareil ou d’une autre copie.
 
 ![Première fenêtre de OuiLearn sur un ordinateur : la configuration, avec la langue de l’interface et le français à apprendre](images/install/desktop-first-run.png)
 
@@ -155,7 +155,21 @@ Désinstaller : `sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre
 
 ## Transférer votre progression
 
-Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transporte votre progression, votre historique, vos notes, vos propres cartes et vos réglages. Quelques petites choses restent sur l’ancien appareil, comme la langue de l’application et l’endroit où vous en étiez dans les longs textes. Sur l’ancien appareil, choisissez **Réglages**, **Sauvegardes et données**, **Exporter une sauvegarde**, copiez le fichier sur le nouvel appareil et choisissez **Restaurer une sauvegarde**. Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. La restauration remplace la progression de l’appareil sur lequel vous restaurez.
+Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transporte votre progression, votre historique, vos notes, vos propres cartes et vos réglages. Quelques petites choses restent sur l’ancien appareil, comme la langue de l’application et l’endroit où vous en êtes dans vos lectures.
+
+1. Sur l’ancien appareil, choisissez **Réglages**, **Sauvegardes et données**, **Exporter une sauvegarde**.
+2. Copiez le fichier sur le nouvel appareil.
+3. Si OuiLearn y est tout neuf, choisissez **J’ai une sauvegarde** sur sa première page. Sinon, choisissez **Réglages**, **Sauvegardes et données**, **Restaurer une sauvegarde**.
+
+Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. Il faut sur le nouvel appareil la même version de OuiLearn ou une version plus récente. La restauration remplace la progression de l’appareil sur lequel vous restaurez et garde les notes qui ne sont que là. Pour ne transférer que vos notes, choisissez plutôt **Récupérer les notes d’une sauvegarde**.
+
+## Après une mise à jour
+
+La version 2.0.0 a changé certaines choses de place. Si vous utilisiez déjà OuiLearn, une page intitulée **Ce qui a changé de place** s’ouvre une fois et indique où les trouver. Vous pouvez la relire dans **Réglages**, **Aide et à propos**.
+
+Une ancienne version de OuiLearn ne peut pas ouvrir une progression enregistrée par une version plus récente. Si vous pensez revenir en arrière, exportez une sauvegarde avant la mise à jour.
+
+Si une page indique qu’il n’y a plus de place sur votre appareil ou que votre disque est plein, il manque à OuiLearn les 20 Mo environ dont il a besoin pour ouvrir votre progression. Rien n’est perdu. Libérez de l’espace et choisissez **Réessayer**, mais ne désinstallez pas l’application et n’effacez pas ses données, car cela peut supprimer votre progression.
 
 Le reste de l’application de bureau, comme ses raccourcis clavier et son icône dans la zone de notification, est décrit dans [DESKTOP.md](DESKTOP.md) (en anglais).
 

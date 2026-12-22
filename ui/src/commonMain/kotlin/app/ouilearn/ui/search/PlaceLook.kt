@@ -14,6 +14,7 @@ package app.ouilearn.ui.search
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -28,6 +29,7 @@ import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.SortByAlpha
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.SwapHoriz
@@ -44,7 +46,9 @@ import app.ouilearn.ui.GrammarRoute
 import app.ouilearn.ui.MistakesRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.PractiseRoute
+import app.ouilearn.ui.ProgressPartRoute
 import app.ouilearn.ui.RoutineRoute
+import app.ouilearn.ui.ShareProgressRoute
 import app.ouilearn.ui.SituationsRoute
 import app.ouilearn.ui.TAB_PROGRESS
 import app.ouilearn.ui.TAB_SETTINGS
@@ -80,13 +84,16 @@ import app.ouilearn.ui.res.practice_linking_line
 import app.ouilearn.ui.res.practice_mistakes_line
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practice_situations_line
+import app.ouilearn.ui.res.progress_history
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
 import app.ouilearn.ui.res.sayit_tab_situations
+import app.ouilearn.ui.res.share_title
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.triage_title
+import app.ouilearn.ui.stats.ProgressPart
 import org.jetbrains.compose.resources.StringResource
 
 /**
@@ -119,6 +126,9 @@ val SearchPlace.look: PlaceLook
         SearchPlace.AddCard -> PlaceLook(Icons.Outlined.Add, Res.string.action_add_card, null, EditRoute())
         SearchPlace.EasierWords -> PlaceLook(Icons.Outlined.FilterList, Res.string.triage_title, null, TriageRoute)
         SearchPlace.Progress -> PlaceLook(Icons.Outlined.Insights, Res.string.nav_progress, null, TAB_PROGRESS)
+        SearchPlace.Calendar ->
+            PlaceLook(Icons.Outlined.CalendarMonth, Res.string.progress_history, null, ProgressPartRoute(ProgressPart.History.name))
+        SearchPlace.Share -> PlaceLook(Icons.Outlined.Share, Res.string.share_title, null, ShareProgressRoute)
         SearchPlace.Routine -> PlaceLook(Icons.Outlined.Repeat, Res.string.routine_screen_title, null, RoutineRoute)
         SearchPlace.Settings -> PlaceLook(Icons.Outlined.Settings, Res.string.nav_settings, null, TAB_SETTINGS)
         SearchPlace.About -> PlaceLook(Icons.Outlined.Info, Res.string.about_title, null, AboutRoute)

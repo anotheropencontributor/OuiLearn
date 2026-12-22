@@ -43,6 +43,8 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     AddCard(false, "Ajouter une carte", "Add a card", "new card", "nouvelle carte"),
     EasierWords(false, "Mots plus faciles", "Easier words", "sort words", "trier les mots"),
     Progress(false, "Progrès", "Progress", "statistics", "statistiques", "streak", "série"),
+    Calendar(false, "Calendrier et révisions", "Calendar and reviews", "calendrier de révision", "study calendar", "history"),
+    Share(false, "Partager mes progrès", "Share my progress"),
     Routine(false, "Routine", "daily routine", "reminders", "rappels", "habit"),
     Settings(false, "Réglages", "Settings", "paramètres", "preferences", "options"),
     About(false, "À propos de OuiLearn", "About OuiLearn", "licence", "privacy", "confidentialité"),

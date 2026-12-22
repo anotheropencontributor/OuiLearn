@@ -79,9 +79,16 @@ data class EntryPlaces(val meetings: WordMeetings, val situations: List<EntryLin
  * Sentences from lessons and texts the learner can already read, each with a way there, and a link to
  * everything else that uses the word. [onAddSentence] is for a word of the learner's own that is in
  * none of them and has no sentence yet; any other word that comes up nowhere shows nothing.
+ * [onOpenText] opens a text at the paragraph the sentence is in.
  */
 @Composable
-internal fun EntryMeetings(places: EntryPlaces, settings: Settings, onOpenLink: (AppLink) -> Unit, onAddSentence: (() -> Unit)?) {
+internal fun EntryMeetings(
+    places: EntryPlaces,
+    settings: Settings,
+    onOpenLink: (AppLink) -> Unit,
+    onOpenText: (id: String, paragraph: Int) -> Unit,
+    onAddSentence: (() -> Unit)?,
+) {
     val french = frenchUi()
     val (meetings, situations) = places
     val links = meetings.sources.map { it.link(french) } + situations.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) }
@@ -90,7 +97,12 @@ internal fun EntryMeetings(places: EntryPlaces, settings: Settings, onOpenLink: 
     Column(Modifier.padding(top = Spacing.s)) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Text(stringResource(Res.string.links_where_used), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-            meetings.sentences.forEach { Sentence(it, settings) { onOpenLink(it.source.link(french)) } }
+            meetings.sentences.forEach {
+                Sentence(it, settings) {
+                    val paragraph = it.paragraph
+                    if (paragraph == null) onOpenLink(it.source.link(french)) else onOpenText(it.source.id, paragraph)
+                }
+            }
             if (links.isEmpty()) {
                 Text(stringResource(Res.string.word_meet_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 FilledTonalButton(onClick = { onAddSentence?.invoke() }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {

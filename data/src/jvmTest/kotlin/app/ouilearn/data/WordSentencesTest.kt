@@ -56,6 +56,17 @@ class WordSentencesTest {
     }
 
     @Test
+    fun aSentenceOfATextSaysWhichParagraphItIsIn() = runBlocking {
+        val texts = ContentRepository(SourceAssets()).reading().texts.associateBy { it.id }
+        val sentences = listOf("aller" to "verbe", "femme" to "nom", "temps" to "nom").flatMap { (term, pos) -> meetings(term, pos, Level.B1).sentences }
+        assertTrue(sentences.any { (it.paragraph ?: 0) > 0 })
+        for (s in sentences) {
+            if (s.source.lesson) assertEquals(null, s.paragraph)
+            else assertTrue(s.fr, s.fr in texts.getValue(s.source.id).paragraphs[s.paragraph!!].fr)
+        }
+    }
+
+    @Test
     fun aWordOfTheLearnersOwnHasNone() = runBlocking {
         val id = DeckRepository.CUSTOM_PREFIX + "covoit"
         deck.own.save(Entry(id = id, type = EntryType.Word, level = Level.A1, term = "covoit", en = listOf("ride share")))

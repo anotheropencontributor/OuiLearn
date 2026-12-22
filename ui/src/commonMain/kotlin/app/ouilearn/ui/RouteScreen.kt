@@ -238,13 +238,14 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             container.lastActivity.record(opened.kind, opened.targetId)
         }
     }
+    val openText = { text: String, paragraph: Int -> nav.open(ReadingRoute(text, paragraph)) }
     // The pages a wide window also shows beside their list, without a way back there.
     val pointPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
         GrammarPointScreen(
             id,
             onBack = onBack,
             onOpenLink = openLink,
-            onOpenText = { text, paragraph -> nav.open(ReadingRoute(text, paragraph)) },
+            onOpenText = openText,
         )
     }
     val situationPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
@@ -269,6 +270,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onBack = onClose,
                 onEdit = { nav.open(EditRoute(it)) },
                 onOpenLink = openLink,
+                onOpenText = openText,
                 inPane = true,
             )
         }
@@ -522,6 +524,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                         onBack = { nav.close() },
                         onEdit = { nav.open(EditRoute(it)) },
                         onOpenLink = openLink,
+                        onOpenText = openText,
                         onNoteFocusChanged = { noteFocused = it },
                     )
                 }

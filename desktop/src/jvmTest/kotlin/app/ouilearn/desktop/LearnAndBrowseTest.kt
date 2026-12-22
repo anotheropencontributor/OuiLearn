@@ -71,6 +71,14 @@ class LearnAndBrowseTest {
             click("Routine")
             click("Back")
             waitFor("Pages")
+
+            search("share")
+            click("Share my progress")
+            click("Back")
+            search("calendar")
+            click("Calendar and reviews")
+            click("Back")
+            waitFor("Pages")
         }
     }
 

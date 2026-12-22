@@ -21,8 +21,11 @@ import kotlinx.coroutines.withContext
 /** A lesson or a text a sentence comes from. A text's title is French in both languages. */
 data class SentenceSource(val lesson: Boolean, val id: String, val title: String, val titleFr: String?, val level: Level)
 
-/** A sentence that uses a word, with the word from [start] until [end] (exclusive) in [fr]. */
-data class WordSentence(val fr: String, val en: String, val start: Int, val end: Int, val source: SentenceSource)
+/**
+ * A sentence that uses a word, with the word from [start] until [end] (exclusive) in [fr]. In a text
+ * it is in [paragraph], counted from 0; a lesson's examples have none.
+ */
+data class WordSentence(val fr: String, val en: String, val start: Int, val end: Int, val source: SentenceSource, val paragraph: Int? = null)
 
 /**
  * Where a learner meets a word: a few [sentences] from lessons and texts at their level, and every
@@ -45,10 +48,12 @@ class WordSentences internal constructor(private val finder: WordFinder, private
         val texts = content.reading().texts.filter { it.id in textIds }
 
         val fromLessons = lessons.map { l ->
-            Place(SentenceSource(true, l.id, l.title, l.titleFr, l.level)) { l.examples.asSequence().map { SentencePairs.Pair(it.fr, it.en) } }
+            Place(SentenceSource(true, l.id, l.title, l.titleFr, l.level)) { l.examples.asSequence().map { Found(SentencePairs.Pair(it.fr, it.en)) } }
         }
         val fromTexts = texts.map { t ->
-            Place(SentenceSource(false, t.id, t.title, null, t.level)) { t.paragraphs.asSequence().flatMap { SentencePairs.of(it.fr, it.en) } }
+            Place(SentenceSource(false, t.id, t.title, null, t.level)) {
+                t.paragraphs.asSequence().flatMapIndexed { i, p -> SentencePairs.of(p.fr, p.en).map { Found(it, i) } }
+            }
         }
         val places = takingTurns(fromLessons.nearest(level), fromTexts.nearest(level))
         val sentences = ArrayList<WordSentence>(SENTENCES)
@@ -73,17 +78,21 @@ class WordSentences internal constructor(private val finder: WordFinder, private
         }
     }
 
-    private class Place(val source: SentenceSource, val pairs: () -> Sequence<SentencePairs.Pair>) {
+    /** A sentence of a lesson or a text, with the text's [paragraph] it is in. */
+    private class Found(val pair: SentencePairs.Pair, val paragraph: Int? = null)
+
+    private class Place(val source: SentenceSource, val found: () -> Sequence<Found>) {
         /**
          * The sentence here that shows the word best, close to [GOOD_LENGTH] letters: long enough to
          * say something, short enough to read at a glance. One where the word could be read as
          * another word as well is left out.
          */
-        fun sentence(wordId: String, marker: WordMarker, known: List<String>): WordSentence? = pairs()
-            .filter { it.fr.length in MIN_LENGTH..MAX_LENGTH && it.fr !in known }
-            .mapNotNull { pair ->
+        fun sentence(wordId: String, marker: WordMarker, known: List<String>): WordSentence? = found()
+            .filter { it.pair.fr.length in MIN_LENGTH..MAX_LENGTH && it.pair.fr !in known }
+            .mapNotNull { found ->
+                val pair = found.pair
                 val word = marker.tappable(pair.fr).firstOrNull { it.word?.id == wordId && it.other == null } ?: return@mapNotNull null
-                WordSentence(pair.fr, pair.en, word.start, word.end, source)
+                WordSentence(pair.fr, pair.en, word.start, word.end, source, found.paragraph)
             }
             .minByOrNull { abs(it.fr.length - GOOD_LENGTH) }
     }

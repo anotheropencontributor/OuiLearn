@@ -256,14 +256,15 @@ fun EntryScreen(
     onBack: () -> Unit,
     onEdit: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit = {},
+    onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
     onNoteFocusChanged: (Boolean) -> Unit = {},
     inPane: Boolean = false,
 ) {
     if (inPane) {
         // Beside the Browse list the word has the pane to itself, in one column.
-        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onNoteFocusChanged, inPane = true)
+        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onNoteFocusChanged, inPane = true)
     } else {
-        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onNoteFocusChanged, inPane = false) }
+        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onNoteFocusChanged, inPane = false) }
     }
 }
 
@@ -275,6 +276,7 @@ private fun EntryPage(
     onBack: () -> Unit,
     onEdit: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit,
+    onOpenText: (id: String, paragraph: Int) -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     inPane: Boolean,
 ) {
@@ -368,7 +370,9 @@ private fun EntryPage(
                     places?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
                         // With a mouse, the text of the page can be selected and copied.
-                        SelectableText { EntryMeetings(it, state.settings, onOpenLink, onAddSentence = if (bare) ({ onEdit(id) }) else null) }
+                        SelectableText {
+                            EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(id) }) else null)
+                        }
                     }
                     if (narrow) {
                         EntryRows(state, vm, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })

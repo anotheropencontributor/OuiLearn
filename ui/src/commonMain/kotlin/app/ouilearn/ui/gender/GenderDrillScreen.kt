@@ -402,18 +402,18 @@ private fun EndingsFlashcardScreen(
                         if (!infinite && index >= rules.size) container.sounds.play(Sound.Done, s)
                     }
                 }
-                AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = ::next)
+                AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = { next() })
                 QuestionPage(
                     key = key,
                     answered = picked != null,
-                    onNext = ::next,
+                    onNext = { next() },
                     feedback = {
                         picked?.let { p ->
                             val link = AnswerLink(stringResource(if (ruleAdded) Res.string.gender_in_fsrs else Res.string.gender_add_rule_to_fsrs), done = ruleAdded) {
                                 addedEndings = (addedSet + rule.ending).joinToString(",")
                                 onAddRule(rule)
                             }
-                            AnswerPanel(good = p == rule.gender, onNext = ::next, links = listOf(link)) { RuleReason(rule) }
+                            AnswerPanel(good = p == rule.gender, onNext = { next() }, links = listOf(link)) { RuleReason(rule) }
                         }
                     },
                 ) {
@@ -430,7 +430,7 @@ private fun EndingsFlashcardScreen(
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                     )
                     Spacer(Modifier.height(8.dp))
-                    GenderChoiceRow(picked = picked, correct = rule.gender, onPick = ::answer)
+                    GenderChoiceRow(picked = picked, correct = rule.gender, onPick = { answer(it) })
                 }
             }
         }
@@ -584,7 +584,7 @@ private fun Question(
             )
         }
         Spacer(Modifier.height(8.dp))
-        GenderChoiceRow(picked = picked, correct = question.gender, onPick = ::answer)
+        GenderChoiceRow(picked = picked, correct = question.gender, onPick = { answer(it) })
     }
 }
 

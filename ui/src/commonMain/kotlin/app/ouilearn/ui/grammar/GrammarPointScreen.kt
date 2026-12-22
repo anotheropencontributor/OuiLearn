@@ -212,7 +212,7 @@ private fun Quote(quote: GrammarQuote, text: ReadingText, onOpen: () -> Unit) {
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(fr(quote.shown(text.paragraphs[quote.paragraph].fr)), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(
-                listOf(text.level.name, fr(text.title), text.author).filter { it.isNotBlank() }.joinToString(" · "),
+                listOf(text.level.name, fr(text.title), fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

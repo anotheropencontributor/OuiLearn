@@ -509,7 +509,7 @@ private fun Results(
                         PlaceRow(
                             Icons.Outlined.AutoStories,
                             fr(text.title),
-                            listOf(text.level.name, text.author).filter { it.isNotBlank() }.joinToString(" · "),
+                            listOf(text.level.name, fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "),
                             { onOpenLink(AppLink(LinkKind.Reading, text.id, text.title)) },
                         )
                     }

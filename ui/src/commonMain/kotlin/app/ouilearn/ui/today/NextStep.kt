@@ -286,7 +286,7 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false): StepText 
             StepText(
                 Icons.Outlined.AutoStories,
                 if (step.at != null) "${stringResource(Res.string.today_unfinished)} · $form"
-                else listOfNotNull(stringResource(Res.string.today_text), form, text.author.takeIf { text.kind != ReadingKind.Written }).joinToString(" · "),
+                else listOfNotNull(stringResource(Res.string.today_text), form, fr(text.author).takeIf { text.kind != ReadingKind.Written }).joinToString(" · "),
                 fr(text.title),
                 // The title in English says most about a text. In a French app it is French already.
                 listOfNotNull(text.titleEn.takeIf { !french && it != text.title }, minutes).joinToString(" · "),

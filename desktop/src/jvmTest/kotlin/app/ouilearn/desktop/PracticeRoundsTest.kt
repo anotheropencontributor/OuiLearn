@@ -32,6 +32,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.mistakes.Drill
@@ -101,9 +105,10 @@ class PracticeRoundsTest {
         test()
     }
 
-    private fun DesktopComposeUiTest.leaveAndComeBack() {
+    private fun DesktopComposeUiTest.leaveAndComeBack(meanwhile: suspend () -> Unit = {}) {
         open = false
         waitForIdle()
+        runBlocking { meanwhile() }
         open = true
         waitForIdle()
     }
@@ -318,6 +323,36 @@ class PracticeRoundsTest {
             assertEquals(size, asked.take(size).toSet().size)
             assertTrue(shows("${size - 2} of $size right first time"))
             assertTrue(missed.all { plain(it) in texts() })
+        }
+    }
+
+    @Test
+    fun aNounRoundIsTheSameAfterANewCardAndStartsAgainAtOtherLevels() {
+        val terms = runBlocking {
+            val file = container.content.genderFile()
+            (container.deck.trainers.genderWords(container.settings.current()) + GenderTrainer.specials(file, english = true)).map { plain(it.term) }.toSet()
+        }
+        play({ GenderDrillScreen(onBack = {}, infinite = false) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 20") }
+            press("Masculine")
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+            val noun = texts().first { it in terms }
+            press("Masculine")
+            waitForIdle()
+            leaveAndComeBack {
+                container.deck.own.save(
+                    Entry(id = "", type = EntryType.Word, term = "ornithorynque", en = listOf("platypus"), level = Level.A1, gender = Gender.Masculine, pos = "nom"),
+                )
+            }
+            waitUntil(timeoutMillis = 30_000) { shows("Next") }
+            assertEquals(noun, texts().first { it in terms })
+            // Most of the round's nouns aren't asked at this level, so what is left is a round of its own.
+            leaveAndComeBack { container.settings.update { it.copy(levels = setOf(Level.C2)) } }
+            waitUntil(timeoutMillis = 30_000) { shows("Masculine") }
+            assertTrue(texts().any { Regex("1 of \\d+").matches(it) }, "${texts()}")
+            assertTrue(!shows("Next"), "${texts()}")
         }
     }
 }

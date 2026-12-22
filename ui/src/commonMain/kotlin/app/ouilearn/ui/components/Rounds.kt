@@ -27,10 +27,13 @@ import app.ouilearn.core.practice.Round
 @Composable
 internal fun rememberRound(key: Any, size: Int, comeBackAfter: Int? = null): MutableState<Round> {
     val saver = remember(size, comeBackAfter) {
-        listSaver<Round, List<Int>>(
-            save = { listOf(listOf(it.size, it.index, it.right), it.order, it.missed) },
-            restore = { (at, order, missed) -> if (at[0] == size) Round(size, comeBackAfter, order, at[1], at[2], missed) else null },
+        // For the state itself: a stateSaver that drops a value leaves null in the state instead of a new one.
+        listSaver<MutableState<Round>, List<Int>>(
+            save = { state -> state.value.let { listOf(listOf(it.size, it.index, it.right), it.order, it.missed) } },
+            restore = { (at, order, missed) ->
+                if (at[0] == size) mutableStateOf(Round(size, comeBackAfter, order, at[1], at[2], missed)) else null
+            },
         )
     }
-    return rememberSaveable(key, size, stateSaver = saver) { mutableStateOf(Round(size, comeBackAfter)) }
+    return rememberSaveable(key, size, saver = saver) { mutableStateOf(Round(size, comeBackAfter)) }
 }

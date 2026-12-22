@@ -30,6 +30,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -179,15 +180,17 @@ fun GenderDrillScreen(
         onDispose { container.speaker.stop() }
     }
     var round by rememberSaveable { mutableIntStateOf(0) }
-    val seed by rememberSaveable(round) { mutableIntStateOf(Random.nextInt()) }
-    // The missed words are read once per round and saved with it: answering changes them, so reading
-    // them again after a rotation would build a different round under the saved order and index.
-    val missedBefore by rememberSaveable(round) { mutableStateOf(container.genderHistory.missed().joinToString("\n")) }
     // Nouns up to one level above the learner's own come up as well as the most frequent ones.
     val upTo = settings?.startLevel?.let { Level.entries[minOf(it.ordinal + 1, Level.entries.lastIndex)] }
-    val first = remember(file, pool, seed, missedBefore, english, upTo) {
-        if (file == null || pool == null) null
-        else GenderTrainer.round(file, pool.orEmpty(), missedBefore.split("\n").filter { it.isNotEmpty() }.toSet(), ROUND_SIZE, Random(seed), english, upTo)
+    val first = pool?.let { words ->
+        if (file == null) return@let null
+        val all = remember(file, words, english) { (GenderTrainer.specials(file, english) + words).associateBy { it.id } }
+        // Picked once and kept by id: the missed words change with every answer, and the nouns with a
+        // new card or another level, so picking again after a rotation would give other questions.
+        val ids = rememberSaveable(round) {
+            GenderTrainer.round(file, words, container.genderHistory.missed(), ROUND_SIZE, Random.Default, english, upTo).joinToString("\n") { it.id }
+        }
+        remember(ids, all) { ids.split("\n").mapNotNull(all::get) }
     }
     val held = first?.takeIf { it.isNotEmpty() }?.let { rememberRound(round, it.size, COME_BACK_AFTER) }
     var totalAnswered by rememberSaveable { mutableIntStateOf(0) }
@@ -237,7 +240,7 @@ fun GenderDrillScreen(
                     onAgain = { round++ },
                     onDone = onBack,
                 )
-            } else {
+            } else key(turns.size) {
                 val index = turns.index
                 val question = questions[current]
                 if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, totalCorrect, totalAnswered)) else RoundLine(index + 1, turns.length)

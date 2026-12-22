@@ -1664,4 +1664,8 @@
     <string name="offer_known_dialog">The next page lists the %1$s words left, all ticked. Untick any you want to learn, then choose “I know them”. Known words still come back every few months.</string>
     <string name="offer_known_show">Show the words</string>
     <string name="offer_known_keep">Keep checking them</string>
+    <string name="unsaved_body">Not saved yet. Your device may be out of space. Keep OuiLearn open.</string>
+    <string name="unsaved_still">Still not saved. Free up some space on your device, and keep OuiLearn open meanwhile.</string>
+    <string name="unsaved_retry">Try again</string>
+    <string name="unsaved_saved">Saved</string>
 </resources>

@@ -80,7 +80,9 @@ import app.ouilearn.ui.res.edit_notes
 import app.ouilearn.ui.res.edit_register
 import app.ouilearn.ui.res.edit_title
 import app.ouilearn.ui.res.edit_type
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -173,9 +175,11 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
                             notes = notes.trim().ifEmpty { null },
                             tags = (base.tags + "custom").distinct(),
                         )
-                        val savedId = container.deck.saveCustom(entry)
-                        // Put brand-new custom cards at the front of the learner's next session.
-                        if (original == null) container.study.prioritise(savedId)
+                        // A new card goes to the front of the learner's next session, also when the
+                        // page closes while it is being saved.
+                        val savedId = withContext(NonCancellable) {
+                            container.deck.saveCustom(entry).also { if (original == null) container.study.prioritise(it) }
+                        }
                         onDone(savedId)
                     } finally {
                         saving = false

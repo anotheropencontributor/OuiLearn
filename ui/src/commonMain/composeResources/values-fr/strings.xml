@@ -1631,4 +1631,8 @@
     <string name="offer_known_dialog">La page suivante montre les %1$s mots qui restent, tous cochés. Décochez ceux que vous voulez apprendre, puis choisissez « Je les connais ». Les mots connus reviennent quand même tous les quelques mois.</string>
     <string name="offer_known_show">Voir les mots</string>
     <string name="offer_known_keep">Continuer à les vérifier</string>
+    <string name="unsaved_body">Pas encore enregistré. Votre appareil manque peut-être d’espace. Gardez OuiLearn ouvert.</string>
+    <string name="unsaved_still">Toujours pas enregistré. Libérez de l’espace sur votre appareil et, en attendant, gardez OuiLearn ouvert.</string>
+    <string name="unsaved_retry">Réessayer</string>
+    <string name="unsaved_saved">Enregistré</string>
 </resources>

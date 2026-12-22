@@ -429,6 +429,12 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     private suspend fun behind(settings: Settings, now: Long) = observeBehind(settings, now).first()
 
+    /**
+     * Waits until the answers given so far are saved. A session made before that would hold the same
+     * cards again as they were, and count a second answer to each.
+     */
+    suspend fun settle() = saver.save { }
+
     suspend fun grade(
         card: CardEntity,
         rating: Rating,

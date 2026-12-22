@@ -87,6 +87,8 @@ data class StudyUiState(
     val metWords: List<Entry> = emptyList(),
     /** And the ones already known that were answered Again. */
     val slippedWords: List<Entry> = emptyList(),
+    /** An answer or a mark is taking long to save, on a full disk say, so another can't be given yet. */
+    val saving: Boolean = false,
 ) {
     val typing get() = settings.answerMode == AnswerMode.Type
 
@@ -156,6 +158,7 @@ class StudyViewModel(
     init {
         viewModelScope.launch {
             deckReady.first { it }
+            repo.settle()
             val today = stats.today().first()
             goalPending = !today.streak.goalMetToday
             reviewedBefore = today.reviewedToday
@@ -427,10 +430,16 @@ class StudyViewModel(
         waitJob?.cancel()
         watchJob?.cancel()
         viewModelScope.launch {
+            val slow = launch {
+                delay(SLOW_SAVE_MILLIS)
+                _state.update { it.copy(saving = true) }
+            }
             try {
                 block()
             } finally {
+                slow.cancel()
                 saving = false
+                _state.update { it.copy(saving = false) }
             }
         }
     }
@@ -633,6 +642,9 @@ class StudyViewModel(
     companion object {
         private const val MAX_UNDO = 20
         private const val WAIT_STEP_MS = 2_000L
+
+        /** A save that takes longer than this shows: the rating buttons turn grey. */
+        private const val SLOW_SAVE_MILLIS = 500L
 
         /** A practice card answered Again comes back after this many others, or at the end. */
         private const val PRACTICE_AGAIN_GAP = 3

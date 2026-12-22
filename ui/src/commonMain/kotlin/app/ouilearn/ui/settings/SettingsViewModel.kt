@@ -22,6 +22,7 @@ import app.ouilearn.ui.platform.AutoBackupResult
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +30,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 sealed interface BackupPrompt {
     data class ImportPassword(val uri: String, val wrong: Boolean = false) : BackupPrompt
@@ -89,22 +91,29 @@ class SettingsViewModel(
         exportPassword = password
     }
 
+    /** A setting and the cards it changes are saved together, even if Settings closes meanwhile. */
     fun update(transform: (Settings) -> Settings) = viewModelScope.launch {
-        val before = settingsRepo.current().startLevel
-        settingsRepo.update(transform)
-        val now = settingsRepo.current().startLevel
-        if (now != before) levelChanged(before, now)
+        withContext(NonCancellable) {
+            val before = settingsRepo.current().startLevel
+            settingsRepo.update(transform)
+            val now = settingsRepo.current().startLevel
+            if (now != before) levelChanged(before, now)
+        }
     }
 
     fun setLessonCards(on: Boolean) = viewModelScope.launch {
-        settingsRepo.update { it.copy(lessonCards = on) }
-        if (on) addPassedLessonSentences()
+        withContext(NonCancellable) {
+            settingsRepo.update { it.copy(lessonCards = on) }
+            if (on) addPassedLessonSentences()
+        }
     }
 
     fun setListeningCards(on: Boolean) = viewModelScope.launch {
-        // The cards first, so a session started right after already finds them.
-        if (on) addListeningCards()
-        settingsRepo.update { it.copy(listeningCards = on) }
+        withContext(NonCancellable) {
+            // The cards first, so a session started right after already finds them.
+            if (on) addListeningCards()
+            settingsRepo.update { it.copy(listeningCards = on) }
+        }
     }
 
     fun showMessage(message: SettingsMessage) {

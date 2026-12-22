@@ -78,6 +78,21 @@ class ManifestTest {
         assertEquals(emptyList<String>(), open)
     }
 
+    /**
+     * Android keeps the icon a learner picked, and the place of the app on the home screen, by these names.
+     * If one goes, an update takes the app off the home screen or brings back the default icon.
+     */
+    @Test
+    fun homeScreenIconsKeepTheirNames() {
+        val icons = info.activities.orEmpty().filter { it.targetActivity != null }.associate { it.name to (it.enabled to it.iconResource) }
+        val expected = mapOf(
+            "app.ouilearn.MainActivity" to (true to R.mipmap.ic_launcher),
+            "app.ouilearn.IconOriginal" to (false to R.mipmap.ic_launcher_original),
+            "app.ouilearn.IconWallpaper" to (false to R.mipmap.ic_launcher_wallpaper),
+        )
+        assertEquals(expected, icons)
+    }
+
     private fun permission(component: ComponentInfo): String? = when (component) {
         is android.content.pm.ActivityInfo -> component.permission
         is android.content.pm.ServiceInfo -> component.permission

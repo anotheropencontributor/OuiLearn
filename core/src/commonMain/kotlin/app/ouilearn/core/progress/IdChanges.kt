@@ -18,8 +18,8 @@ import kotlinx.serialization.json.Json
  * What became of content IDs that are no longer in the app, read from `deck/ids.json`.
  *
  * Progress points at content by ID: cards, reviews, notes and missed genders at entries, lesson
- * scores at lessons, focused topics at topics, chosen decks at decks and finished readings at
- * reading texts. So once an ID has shipped,
+ * scores at lessons, focused topics at topics, chosen decks at decks, finished readings at
+ * reading texts, and the links of notes at all of these, situations and mistakes. So once an ID has shipped,
  * it keeps its meaning for good. When content changes, each ID that leaves is either
  * [renamed][IdTable.renamed] to the ID that replaces it, and the app moves the learner's progress
  * there, or [retired][IdTable.retired]: the learner keeps what they studied, and the ID is never
@@ -36,6 +36,9 @@ data class IdChanges(
     val readings: IdTable = IdTable(),
     /** Nothing is saved under a grammar point, but the address of its page holds its ID. */
     val points: IdTable = IdTable(),
+    /** What Today offers to continue and the learner's notes point at these two. */
+    val situations: IdTable = IdTable(),
+    val mistakes: IdTable = IdTable(),
 ) {
     companion object {
         const val FORMAT = 1

@@ -92,6 +92,8 @@ class LastActivityStore(private val prefs: KeyValueStore, private val today: () 
             ActivityKind.Lesson -> changes.lessons
             ActivityKind.Reading -> changes.readings
             ActivityKind.Topic -> changes.topics
+            ActivityKind.Situation -> changes.situations
+            ActivityKind.Mistake -> changes.mistakes
             else -> return null
         }
         return table.current(target).takeIf { it != target }?.let { copy(targetId = it) }

@@ -14,6 +14,7 @@ package app.ouilearn.core
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.mistakes.Mistakes
 import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
@@ -50,6 +51,8 @@ class IdRegistryTest {
             "lesson" to Lessons.parse(File(deckDir, "lessons.json").readText()).lessons.map { it.id }.toSet(),
             "point" to GrammarPoints.parse(File(deckDir, "points.json").readText()).points.map { it.id }.toSet(),
             "reading" to Reading.parse(File(deckDir, "reading.json").readText()).texts.map { it.id }.toSet(),
+            "situation" to DeckParser.parseSituations(File(deckDir, "situations.json").readText()).map { it.id }.toSet(),
+            "mistake" to Mistakes.parse(File(deckDir, "mistakes.json").readText()).mistakes.map { it.id }.toSet(),
         )
     }
 
@@ -60,13 +63,15 @@ class IdRegistryTest {
         "topic" -> changes.topics
         "point" -> changes.points
         "reading" -> changes.readings
+        "situation" -> changes.situations
+        "mistake" -> changes.mistakes
         else -> error("Unknown kind $kind in known_ids.txt")
     }
 
     @Test
     fun theFileIsOneWeCanRead() {
         assertEquals(IdChanges.FORMAT, changes.format)
-        assertEquals(setOf("deck", "entry", "lesson", "point", "reading", "topic"), known.keys)
+        assertEquals(setOf("deck", "entry", "lesson", "mistake", "point", "reading", "situation", "topic"), known.keys)
     }
 
     @Test

@@ -193,6 +193,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         /** From this many lines on, a text that ends in an ellipsis is the start of a longer one. */
         private const val EXCERPT_LINES = 3
 
+        /** What the code of a shared routine begins with. */
+        private const val CODE_START = "OuiLearn-routine:"
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} font {1} {2} dark {3}")
         fun params(): List<Array<Any>> = listOf(
@@ -946,9 +949,11 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             // is judged from the screenshots; ellipses and words broken across lines are reliable.
             // The start of a text on Today fills the room there is, so its end is cut on purpose.
             if (r.lineCount < EXCERPT_LINES && (0 until r.lineCount).any { r.isLineEllipsized(it) }) problems += "ellipsized"
+            // The code of a shared routine has no spaces to break at.
+            val code = text.indexOf(CODE_START).let { if (it < 0) text.length else it }
             for (line in 0 until r.lineCount - 1) {
                 val end = r.getLineEnd(line)
-                if (end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()) {
+                if (end in 1 until code && text[end - 1].isLetter() && text[end].isLetter()) {
                     problems += "word broken at «${text.substring(maxOf(0, end - 8), minOf(text.length, end + 8))}»"
                 }
             }

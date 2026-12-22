@@ -872,8 +872,8 @@ private fun LearnSection(
         if (lesson != null && reading != null) RowDivider()
         if (reading != null) {
             val meta = when (reading.kind) {
-                ReadingKind.Retold -> stringResource(Res.string.today_reading_meta_retold, reading.author, reading.minutes)
-                ReadingKind.Original -> stringResource(Res.string.today_reading_meta, reading.author, reading.minutes)
+                ReadingKind.Retold -> stringResource(Res.string.today_reading_meta_retold, fr(reading.author), reading.minutes)
+                ReadingKind.Original -> stringResource(Res.string.today_reading_meta, fr(reading.author), reading.minutes)
                 ReadingKind.Written -> stringResource(Res.string.today_reading_meta_written, stringResource(reading.form.label), reading.minutes)
             }
             TodayRow(

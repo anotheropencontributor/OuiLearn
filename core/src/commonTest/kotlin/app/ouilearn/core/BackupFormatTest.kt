@@ -155,6 +155,22 @@ class BackupFormatTest {
         assertEquals(listOf(20805L, 20806L, 20807L), assertNotNull(backup.activity).goalDays)
     }
 
+    /** 1.2.0 adds Strict accents in search, Rarer gender exceptions (C1–C2), and the offers answered with no, and number and time cards. */
+    @Test
+    fun backupsFrom120HoldTheNewSettingsAndCards() {
+        val bytes = bytes("1.2.0.ouilearn")
+        assertTrue(BackupFile.isGzipped(bytes) && !codec.isEncrypted(bytes))
+        val backup = read("1.2.0.ouilearn")
+        checkCommonParts(backup, laterCards = 6)
+        assertEquals("1.2.0", backup.appVersion)
+        assertEquals("true", backup.settings["strict_accents_search"])
+        assertEquals("true", backup.settings["gender_advanced_exceptions"])
+        assertEquals("known-A2", backup.settings["declined_offers"])
+        assertEquals("Review", backup.cards.first { it.entryId == "deux" }.state)
+        assertEquals("et-quart", backup.reviews.last().entryId)
+        assertEquals(listOf(20805L, 20806L, 20807L), assertNotNull(backup.activity).goalDays)
+    }
+
     @Test
     fun backupsBefore101HaveNoGoalDays() {
         listOf("1.0.0-rc.11.ouilearn", "1.0.0-rc.12.ouilearn", "1.0.0-rc.17.ouilearn").forEach {

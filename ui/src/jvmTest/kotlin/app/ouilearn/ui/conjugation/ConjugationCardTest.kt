@@ -47,7 +47,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 
-/** A card made from a Conjugation question is filed at its verb's level. */
+/** What Conjugation keeps of a question: a card at its verb's level, and its place in the score. */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ConjugationCardTest {
     private lateinit var db: OuiDatabase
@@ -108,5 +108,26 @@ class ConjugationCardTest {
         }
         assertEquals(question.french, made.term)
         assertEquals(Level.A2, made.level)
+    }
+
+    @Test
+    fun aQuestionThatComesBackIsNotCountedAgain() {
+        vm.start()
+        vm.selfGrade(false)
+        assertEquals(0 to 1, vm.score.value)
+        vm.next()
+        var first = 1
+        while (vm.asked.value!!.firstTry) {
+            vm.selfGrade(true)
+            assertEquals(first to first + 1, vm.score.value)
+            first++
+            vm.next()
+        }
+        val before = vm.score.value
+        vm.selfGrade(true)
+        assertEquals(before, vm.score.value)
+        vm.next()
+        vm.selfGrade(true)
+        assertEquals(before.first + 1 to before.second + 1, vm.score.value)
     }
 }

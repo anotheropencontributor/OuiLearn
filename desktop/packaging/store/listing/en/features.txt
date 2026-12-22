@@ -2,6 +2,7 @@ Spaced-repetition flashcards (FSRS), from beginner to advanced (A1–C2)
 About 20,000 words, most common first, with English translations, examples, and formality labels
 130+ texts to read, from everyday messages to Molière, Hugo, and Proust, with questions
 100+ lessons with key phrases, a conversation, and exercises
+A list of what you missed, with the right answers, at the end of each round
 100+ common mistakes English speakers make, explained and drilled
 Click any word in a lesson or text to look it up and add it to your cards
 France and Québec French, with your region’s words first

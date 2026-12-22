@@ -589,8 +589,8 @@ internal fun ReadingCard(
 /** « Verlaine, 1866 · 2 min », « After La Fontaine, 1668 · 3 min » for a retelling, or the minutes alone. */
 @Composable
 internal fun cardMeta(text: ReadingText): String = when (text.kind) {
-    ReadingKind.Retold -> stringResource(Res.string.reading_card_retold, text.author, text.year, text.minutes)
-    ReadingKind.Original -> stringResource(Res.string.reading_card_original, text.author, text.year, text.minutes)
+    ReadingKind.Retold -> stringResource(Res.string.reading_card_retold, fr(text.author), text.year, text.minutes)
+    ReadingKind.Original -> stringResource(Res.string.reading_card_original, fr(text.author), text.year, text.minutes)
     ReadingKind.Written -> stringResource(Res.string.reading_card_written, text.minutes)
 }
 

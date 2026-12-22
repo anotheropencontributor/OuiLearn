@@ -1,15 +1,15 @@
-<p>OuiLearn est un cours de français, de débutant à avancé (niveaux A1 à C2 du CECRL). Chaque mot appris devient une carte qui revient au moment où vous risqueriez de l’oublier (répétition espacée, avec le même algorithme FSRS qu’Anki). Vous y trouverez aussi des textes à lire à tous les niveaux, des leçons et des expressions de tous les jours. Touchez un mot inconnu pour voir son sens et l’ajouter à vos cartes.</p>
+<p>OuiLearn est un cours de français, de débutant à avancé (niveaux A1 à C2 du CECRL). Chaque mot appris devient une carte qui revient au moment où vous risqueriez de l’oublier (répétition espacée, avec le même algorithme FSRS qu’Anki). Vous y trouverez aussi des textes, des leçons et des expressions à tous les niveaux. Touchez un mot inconnu pour voir son sens et l’ajouter à vos cartes.</p>
 
-<p>La configuration demande votre niveau, votre région et votre rythme. Les cartes sont traduites en anglais. Les débutants commencent par de courtes leçons et des contes connus racontés simplement. Avec des bases, un test de vocabulaire situe votre niveau, puis vous triez les mots plus faciles un par un ou dans une liste.</p>
+<p>La configuration demande votre niveau, votre région et votre rythme. Les cartes sont traduites en anglais. Les débutants commencent par de courtes leçons et des contes connus racontés simplement. Avec des bases, un test de vocabulaire situe votre niveau, puis vous triez les mots plus faciles un par un ou dans une liste. Quand vous avancez, l’appli propose le niveau suivant.</p>
 
 <p><b>Lecture, leçons et situations</b></p>
 <ul>
 <li>Plus de 130 textes et leurs questions : textes du quotidien, histoires simples, originaux dès le B2 (Molière, Hugo, Sand, Colette…), philosophie et droit de France, du Québec et du Canada. Longs récits lus page par page</li>
-<li>Plus de 100 leçons de A1 à C2 sur ce qu’on veut dire et la grammaire, avec phrases clés, exemples, conversation et exercices, choisies selon votre niveau. Étoiles et points en option</li>
+<li>Plus de 100 leçons de A1 à C2 sur ce qu’on veut dire et la grammaire, avec phrases clés, exemples, conversation et exercices, choisies selon votre niveau. À la fin, vous voyez la liste de vos erreurs</li>
 <li>Remercier, exprimer un désaccord ou changer de sujet, du soutenu au familier, avec un exercice sur le registre</li>
 <li>Plus de 100 erreurs fréquentes des anglophones (<i>je suis 20 ans</i>, <i>actuellement</i>…), et « Le ou la ? », pour deviner le genre d’un nom à sa terminaison</li>
-<li>Conjugaison dans les temps choisis, aussi longtemps que vous le souhaitez, et entraînement aux expressions, constructions et mots de liaison</li>
-<li>Cherchez un mot depuis toute appli en le sélectionnant ou le partageant</li>
+<li>Conjugaison dans les temps choisis, sans limite, et entraînement aux expressions, constructions et mots de liaison</li>
+<li>Cherchez un mot d’une autre appli en le sélectionnant ou en le partageant</li>
 </ul>
 
 <p><b>Cartes</b></p>
@@ -36,4 +36,4 @@
 
 <p>Aussi : une routine du jour avec objectifs, séries et rappels, widget, calendrier d’étude et mots difficiles. Orthographe anglaise (É.-U., Canada, R.-U.), affichage large, trois icônes, couleurs du fond d’écran ou neuf palettes en clair, sombre ou noir pur. Contraste, taille du texte, police, animations, vibrations, sons et balayages réglables.</p>
 
-<p>Les cartes, leçons, traductions et adaptations en français simple sont sous CC BY-SA 4.0. Les textes originaux de Lecture sont dans le domaine public, sauf la Constitution (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. La liste de mots est adaptée de Lexique 4.15 et du Wiktionary anglais (via Kaikki.org), les formes des mots de Lexique. Signalez une erreur dans l’appli (« Signaler un problème sur cette carte »). OuiLearn est un logiciel libre (GPL v3). Relectures et suggestions bienvenues sur GitHub.</p>
+<p>Les cartes, leçons, traductions et adaptations en français simple sont sous CC BY-SA 4.0. Les textes originaux de Lecture sont dans le domaine public, sauf la Constitution (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. La liste de mots est adaptée de Lexique 4.15 et du Wiktionary anglais (via Kaikki.org), les formes des mots de Lexique. Signalez une erreur dans l’appli (« Signaler un problème sur cette carte »). OuiLearn est un logiciel libre (GPL v3). Suggestions et contributions bienvenues sur GitHub.</p>

@@ -245,6 +245,23 @@ class StudyFlowTest {
     }
 
     @Test
+    fun aWordMarkedNotSureStaysInTheListAndAKnownOneLeavesIt() = runBlocking {
+        val vm = open()
+        vm.learnTheDaysCards()
+        vm.studyAhead()
+        val unsure = vm.settled { it.card != null }.card!!
+        vm.flag(Flag.Shaky)
+        val known = vm.settled { it.card != null && it.card.entryId != unsure.entryId }.card!!
+        // Marked on its own page, as from the menu's Open the word.
+        StudyRepository(db).setFlag(known.entryId, Flag.Mastered, settings.current())
+        vm.settled { it.card?.entryId != known.entryId }
+        while (vm.state.value.card != null) vm.answer(Rating.Easy)
+        val met = vm.state.value.metWords.map { it.id }
+        assertTrue(unsure.entryId in met)
+        assertFalse(known.entryId in met)
+    }
+
+    @Test
     fun moreSaysSoWhenNothingIsLeft() = runBlocking {
         settings.update { it.copy(newPerDay = 12) }
         val vm = open()

@@ -314,16 +314,30 @@ final class ScreensTests: XCTestCase {
         shoot("lessons")
         guard tap(labelStartingWith: title) else { return }
         shoot("lesson")
+        scrollToPractice()
         if tap(labelStartingWith: "Practice (") {
             shoot("lesson-practice")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
             shoot("lesson-after-back")
-            let practice = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Practice (")).firstMatch
-            XCTAssertTrue(practice.exists, "back from a lesson's practice returns to its text")
+            XCTAssertTrue(scrollToPractice(), "back from a lesson's practice returns to its text")
         }
         app.navigationBars.buttons.firstMatch.tap()
         sleep(2)
+    }
+
+    /**
+     * Scrolls a lesson down to the button that starts its practice, and says whether it is there. A
+     * lesson not practised yet has the button after its text only, and the page lays out what is on screen.
+     */
+    @discardableResult
+    private func scrollToPractice() -> Bool {
+        let practice = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Practice (")).firstMatch
+        for _ in 0..<20 {
+            if practice.exists && practice.isHittable { return true }
+            app.swipeUp()
+        }
+        return practice.exists
     }
 
     private func button(_ label: String) -> XCUIElement {

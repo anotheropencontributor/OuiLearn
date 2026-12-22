@@ -234,7 +234,8 @@ fun AnswerPanel(
     val container = when {
         good -> colors.secondaryContainer
         // The dark themes' red is made for a button. A whole panel of it glares at someone who only got a word wrong.
-        colors.surface.luminance() < 0.5f -> lerp(colors.errorContainer, colors.surfaceContainer, 0.5f)
+        // With the system's high contrast its text is the dark one of the two, and needs the red as it is.
+        colors.errorContainer.luminance() < colors.onErrorContainer.luminance() -> lerp(colors.errorContainer, colors.surfaceContainer, 0.5f)
         else -> colors.errorContainer
     }
     // Level with the corner panel's edge on a wide page.

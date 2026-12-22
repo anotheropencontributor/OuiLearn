@@ -1339,12 +1339,10 @@ private fun CardLead(state: StudyUiState, scroll: ScrollState, least: Dp) {
     val page = with(LocalDensity.current) { scroll.viewportSize.toDp() }
     val target = if (state.revealed || state.asksTyping) least else maxOf(least, minOf(page * CARD_LEAD, CARD_LEAD_MOST))
     val spec: AnimationSpec<Dp> = if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, Dp.VisibilityThreshold) else snap()
-    // Only a card being turned over moves. The next one comes in at its place.
+    // The next card comes in at its place. One on screen moves as it is turned over, and as the panel beside it folds.
     val lead = remember(state.cardToken) { Animatable(target, Dp.VectorConverter) }
-    var turned by remember(state.cardToken) { mutableStateOf(state.revealed) }
     LaunchedEffect(target) {
-        if (state.revealed && !turned) lead.animateTo(target, spec) else lead.snapTo(target)
-        turned = state.revealed
+        if (state.revealed || state.asksTyping) lead.animateTo(target, spec) else lead.snapTo(target)
     }
     Spacer(Modifier.height(lead.value))
 }

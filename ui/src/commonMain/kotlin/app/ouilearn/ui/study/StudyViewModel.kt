@@ -344,6 +344,11 @@ class StudyViewModel(
         if (at >= 0) answers.removeAt(at)
     }
 
+    /** Marked as known, put away, or deleted, a word isn't one to look at again at the end. One marked Not sure is. */
+    private fun leaveOut(id: String) {
+        answers.removeAll { it.id == id }
+    }
+
     /** What the session was about, for the page it ends or waits on. */
     private fun StudyUiState.withWords(): StudyUiState {
         val met = answers.map { it.id }.filterTo(LinkedHashSet()) { it in newWords }
@@ -399,8 +404,7 @@ class StudyViewModel(
             practiceSteps.removeAll { it.card.entryId == card.entryId }
             queue.removeAll { it.entryId == card.entryId }
             learning.removeAll { it.entryId == card.entryId }
-            // Marked as known or put away, it isn't one to look at again.
-            answers.removeAll { it.id == card.entryId }
+            if (flag != Flag.Shaky) leaveOut(card.entryId)
             showNext()
         }
     }
@@ -573,6 +577,7 @@ class StudyViewModel(
         if (latest == null || entry == null || flaggedOut || latest.flag == Flag.Ignored || notReviewed) {
             queue.removeAll { it.entryId == id }
             learning.removeAll { it.entryId == id }
+            if (latest == null || entry == null || latest.flag != Flag.Shaky) leaveOut(id)
             showNext()
             return
         }

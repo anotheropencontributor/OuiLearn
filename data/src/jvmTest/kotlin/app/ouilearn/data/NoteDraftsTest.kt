@@ -115,11 +115,15 @@ class NoteDraftsTest {
         val id = notes.add("Cours", "un")
         val beside = drafts.open(id)
         beside.saved()
+        // Its page closes and another opens it while the last change still waits to be saved.
+        full = true
         beside.write("Cours", "un deux")
-        // Its page closes and another opens it at once.
+        withTimeout(5_000) { writer.unsaved.first { it } }
         drafts.close(beside)
         val page = drafts.open(id)
         assertSame(beside, page)
+        full = false
+        assertTrue(writer.retry())
         page.write("Cours", "un deux trois")
         page.saved()
         delay(100)

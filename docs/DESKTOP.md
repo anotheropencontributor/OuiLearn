@@ -4,7 +4,7 @@ OuiLearn also runs on Linux, Windows, and macOS. The desktop app is the same app
 
 ## Installing
 
-Each release on GitHub has the desktop packages next to the Android APK. They are named after the system and the release (`OuiLearn-Windows-v1.0.0.msi`, `OuiLearn-Linux-v1.0.0.flatpak`, and so on), and each comes with a `.sha256` file to check the download:
+Each release on GitHub has the desktop packages next to the Android APK. They are named after the system and the release (`OuiLearn-Windows-vX.Y.Z.msi`, `OuiLearn-Linux-vX.Y.Z.flatpak`, and so on), and each comes with a `.sha256` file to check the download:
 
 - a Flatpak for any Linux distribution
 - a `.deb` and an `.rpm` for 64-bit PCs

@@ -16,9 +16,9 @@ Checklists for each release and for regular upkeep: dependencies every few month
    - A database change has its migration and committed schema, and `MigrationTest` covers it.
    - A new backup field has a default, and a backup made by this version is in `core/src/jvmTest/resources/backups` with a test that reads it.
    - No stored name, setting key, or backup field was renamed (`StoredNamesTest` and `BackupFormatTest` fail if one was).
-3. Bump the version in `app/build.gradle.kts`. `versionCode` goes up by one, and `versionName` follows [semantic versioning](https://semver.org/). After 1.0.0, a release of fixes only raises the last number (1.0.1), and one with new features raises the middle one (1.1.0). A version with a suffix, such as the release candidates up to 1.0.0-rc.18, is published as a pre-release. The desktop packages take both from this file.
+3. Bump the version in `app/build.gradle.kts`. `versionCode` goes up by one, and `versionName` follows [semantic versioning](https://semver.org/). A release of fixes only raises the last number (1.0.1), and one with new features or content raises the middle one (1.1.0). A version with a suffix, such as 1.0.0-rc.1, is published as a pre-release. The desktop packages take both from this file.
 4. Write the changelog: the full list in `CHANGELOG.md`, and a short version in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` and `fr-FR/changelogs/<versionCode>.txt` (plain sentences, under 500 characters, since F-Droid shows it to users). `python3 tools/check_store_text.py`, which CI also runs, checks this limit, the limits of the titles and descriptions, the Microsoft Store listing in `desktop/packaging/store/listing/`, and the no-break spaces of the French text.
-5. Update the store text in `fastlane/metadata/android/en-US/` and `fr-FR/` if features changed, and write the `fr-FR` changelog too.
+5. Update the store text in `fastlane/metadata/android/en-US/` and `fr-FR/` if features changed. The Microsoft Store listing is in `desktop/packaging/store/listing/`.
 6. Release from the Actions tab. Open Actions › Release › Run workflow, keep `main` as the branch, type the version from `app/build.gradle.kts` (such as `1.0.1`), and run it. Pushing a tag `v<version>` runs the same workflow on the tagged commit. Publishing the draft makes its tag, which starts the workflow once more. That run sees the release is out and ends after its first job, without building anything.
    - It checks that the version matches `versionName` and has a `CHANGELOG.md` entry, and that `versionCode` is above the last published release's, if there is one. It also checks that no release under the tag `v<version>` is published, and that an existing tag of that name is on the commit it builds.
    - Then it waits for CI to pass on that commit, so it can be started as soon as the pull request is merged. It stops if CI fails there, has no run on it after five minutes, or is still running after an hour.
@@ -91,7 +91,7 @@ After updating, read the deprecation warnings in the CI log as well as the resul
 Google Play requires a recent `targetSdk`, and F-Droid users expect it too.
 
 1. Check the [Android release notes](https://developer.android.com/about/versions) for the new API level and behaviour changes (for this app, usually notifications, background work, storage, and permissions).
-2. Update `androidCompileSdk`, `androidCompileSdkMinor`, and `androidTargetSdk` in `gradle/libs.versions.toml`, which `app`, `data`, and `ui` all read, and the `sdkmanager` line in `.github/actions/android/action.yml` (`platforms;android-XX` and `build-tools`), which both workflows share.
+2. Update `androidCompileSdk`, `androidCompileSdkMinor`, and `androidTargetSdk` in `gradle/libs.versions.toml`, which `app`, `data`, and `ui` all read, and the `sdkmanager` line in `.github/actions/android/action.yml` (`platforms;android-XX` and `build-tools`), which every workflow that builds Android code uses.
 3. Run the app on an emulator with the new version: first launch, a study session, reminders, and backup and restore.
 4. Keep `androidMinSdk` at 26 unless a library forces a change; raising it drops users.
 
@@ -191,7 +191,7 @@ The learning content stays in English: card meanings, lesson explanations, commo
 `python3 tools/make_icon.py` writes three things:
 
 - the adaptive icon's background, foreground, and monochrome layers in `app/src/main/res/drawable/`
-- one adaptive icon per choice under **Settings → Appearance → App icon**, in `app/src/main/res/mipmap-anydpi/`: `ic_launcher` is the default, `ic_launcher_original` is the icon up to 1.0.0-rc.15, and `ic_launcher_wallpaper` is the one in the wallpaper's colours
+- one adaptive icon per choice under **Settings → Appearance → App icon**, in `app/src/main/res/mipmap-anydpi/`: `ic_launcher` is the default, `ic_launcher_original` is the app's first icon, and `ic_launcher_wallpaper` is the one in the wallpaper's colours
 - `fastlane/metadata/android/en-US/images/icon.svg`
 
 Render the SVG to a 512×512 `icon.png` beside it (any browser or `rsvg-convert -w 512 icon.svg > icon.png`) and commit both. Keep every shape inside the 66 dp safe circle so no launcher mask cuts it.

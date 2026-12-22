@@ -1,5 +1,5 @@
 name: Card correction
-description: A translation, example, gender or register label is wrong or incomplete
+description: A translation, example, gender, or register label is wrong or incomplete
 labels: [content]
 body:
   - type: input

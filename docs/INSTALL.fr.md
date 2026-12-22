@@ -72,7 +72,7 @@ La première fois, winget vous demande d’accepter les conditions du Microsoft 
 
 La copie du Store a sa propre progression, distincte de celle d’une copie installée avec le `.msi` ou de la version portable en `.zip` : les deux ne partagent ni cartes ni historique. Pour passer de l’une à l’autre, exportez une sauvegarde dans la copie que vous utilisiez et restaurez-la dans l’autre ([Transférer votre progression](#transférer-votre-progression)).
 
-Sa progression se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration et le tutoriel, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
+Sa progression se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration et la visite guidée, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
 
 Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et choisissez **Désinstaller**, ou passez par **Paramètres**, **Applications**, **Applications installées**.
 

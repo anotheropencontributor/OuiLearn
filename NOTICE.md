@@ -27,9 +27,9 @@ The files in `ui/src/commonMain/composeResources/font/` are built by `tools/buil
 
 The bundled libraries are under the Apache License 2.0:
 
-- Kotlin standard library, kotlinx.coroutines, kotlinx.serialization and kotlinx-datetime, by JetBrains
+- Kotlin standard library, kotlinx.coroutines, kotlinx.serialization, and kotlinx-datetime, by JetBrains
 - Compose Multiplatform resources, which hold the interface strings and fonts, by JetBrains
-- AndroidX: Activity, Core, Compose (UI, Foundation, Material 3), Material Icons, Lifecycle, Navigation, Room, DataStore, WorkManager, by the Android Open Source Project
+- AndroidX: Activity, Core, Compose (UI, Foundation, Material 3), Material Icons, Lifecycle, Navigation, Room, DataStore, and WorkManager, by the Android Open Source Project
 - Okio, which DataStore reads and writes its file with, by Square
 
 except for one:
@@ -48,7 +48,7 @@ The desktop app (`desktop/`) also bundles:
 
 Each desktop package carries the GNU GPL v3 (`LICENSE`) and this file in its app folder, under `resources`, and the Java runtime's own licences in the runtime's `legal` folder.
 
-The iPhone and iPad app (`ios/`) has Compose Multiplatform, Skiko, Skia and the same SQLite compiled into it, under the licences above, with the Kotlin/Native runtime, by JetBrains, under the Apache License 2.0. Its About screen credits them.
+The iPhone and iPad app (`ios/`) has Compose Multiplatform, Skiko, Skia, and the same SQLite compiled into it, under the licences above, with the Kotlin/Native runtime, by JetBrains, under the Apache License 2.0. Its About screen credits them.
 
 The Flatpak also brings, built from source by `desktop/packaging/flatpak`:
 
@@ -57,7 +57,7 @@ The Flatpak also brings, built from source by `desktop/packaging/flatpak`:
 
 ## Reading texts
 
-`reading.json` (built by `tools/build_reading.py` from `tools/reading/`) holds originals, retellings and texts written for OuiLearn. Each text names its author, work, year and licence, and the app shows them under it.
+`reading.json` (built by `tools/build_reading.py` from `tools/reading/`) holds originals, retellings, and texts written for OuiLearn. Each text names its author, work, year, and licence, and the app shows them under it.
 
 - Originals, reproduced word for word from the printed edition named after each one, as transcribed on French Wikisource (fr.wikisource.org), keeping that edition's spelling and punctuation. A cut is marked « […] »; where a declaration or a law is given as a choice of its numbered articles, its entry below names them. All of them are in the public domain: every author died more than 70 years ago, none was declared « mort pour la France » (which extends French copyright), and all were published before 1931, so they are also in the public domain in the United States. Traditional songs have no known author; the songbook they were taken from is named. The English translations beside them were written for OuiLearn and are licensed CC BY-SA 4.0.
   - Louise Labé, *Je vis, je meurs*, Euvres, sonnet VIII (1555). Text: Œuvres de Louise Labé, éd. Charles Boy, Lemerre, 1887. Public domain.
@@ -139,7 +139,7 @@ The Flatpak also brings, built from source by `desktop/packaging/flatpak`:
   - Fadette (Henriette Dessaulles), *Hiver blanc*, Lettres de Fadette, première série (1914). Text: Lettres de Fadette, première série, Imprimerie Populaire, Montréal, 1914. Public domain.
   - Colette, *Sido revient de Paris*, Sido (1930). Text: Sido, Hachette, Le Livre de Poche, 1961. Public domain.
 - République française, *La Constitution de la Ve République*, Constitution du 4 octobre 1958, articles 1 à 3 (1958): Constitution du 4 octobre 1958 as amended on 23 July 2008, the official text published on Légifrance. A French official text, reused under Etalab's Licence Ouverte 2.0 (<https://www.etalab.gouv.fr/licence-ouverte-open-licence/>), which lets anyone copy and adapt it provided the source and the date of its version are named. The English translation was written for OuiLearn and is licensed CC BY-SA 4.0.
-- The Canadian Charter of Rights and Freedoms, sections 1, 2, 7, 15 (1) and 16 (1), part I of the Constitution Act, 1982, in French and English as published on the Justice Laws Website (laws-lois.justice.gc.ca). Both languages are the law's official wording, so the English is not a OuiLearn translation. Reproduced under Canada's Reproduction of Federal Law Order (SI/97-5), which lets anyone reproduce federal laws without charge or permission, provided the copy is accurate and is not presented as an official version. This copy is not an official version, and it is not covered by OuiLearn's CC BY-SA licence.
+- The Canadian Charter of Rights and Freedoms, sections 1, 2, 7, 15 (1), and 16 (1), part I of the Constitution Act, 1982, in French and English as published on the Justice Laws Website (laws-lois.justice.gc.ca). Both languages are the law's official wording, so the English is not a OuiLearn translation. Reproduced under Canada's Reproduction of Federal Law Order (SI/97-5), which lets anyone reproduce federal laws without charge or permission, provided the copy is accurate and is not presented as an official version. This copy is not an official version, and it is not covered by OuiLearn's CC BY-SA licence.
 - Retellings in simple French, written for OuiLearn (CC BY-SA 4.0, with their English translations). The stories they follow are in the public domain:
   - *Le corbeau et le renard*, after Jean de La Fontaine, Fables, livre I, fable 2 (1668).
   - *La cigale et la fourmi*, after Jean de La Fontaine, Fables, livre I, fable 1 (1668).
@@ -199,13 +199,13 @@ Everything in `app/src/main/assets/deck/` is licensed under CC BY-SA 4.0 (see th
 
 - `core.json`, `situations.json`, `mistakes.json`, `gender.json`, `lessons.json`, `grammar.json`, `differences.json` and the topic-only cards in `topics.json` were written for OuiLearn.
 - `frequency.json` is generated by `tools/build_frequency_deck.py` from:
-  - Lexique 4.15: word frequencies, lemmas and genders. Boris New, Christophe Pallier, Gauvain Schalchli, Jessica Bourgin, Manuel Gimenes and contributors. <http://www.lexique.org>. Licensed CC BY-SA 4.0. New, B., Pallier, C., Schalchli, G., Bourgin, J. & Gimenes, M. (2026). *Lexique 4: a major upgrade of the « Lexique » French Lexical Database.* Behavior Research Methods.
-  - English Wiktionary: glosses, example sentences, synonyms and antonyms, by Wiktionary contributors, licensed CC BY-SA 4.0 and GFDL (used here under CC BY-SA 4.0). Extracted by **Kaikki.org** using wiktextract: Tatu Ylonen (2022), *Wiktextract: Wiktionary as Machine-Readable Structured Data*, Proceedings of LREC 2022. <https://kaikki.org/dictionary/French/>
+  - Lexique 4.15: word frequencies, lemmas, and genders. Boris New, Christophe Pallier, Gauvain Schalchli, Jessica Bourgin, Manuel Gimenes, and contributors. <http://www.lexique.org>. Licensed CC BY-SA 4.0. New, B., Pallier, C., Schalchli, G., Bourgin, J. & Gimenes, M. (2026). *Lexique 4: a major upgrade of the « Lexique » French Lexical Database.* Behavior Research Methods.
+  - English Wiktionary: glosses, example sentences, synonyms, and antonyms, by Wiktionary contributors, licensed CC BY-SA 4.0 and GFDL (used here under CC BY-SA 4.0). Extracted by **Kaikki.org** using wiktextract: Tatu Ylonen (2022), *Wiktextract: Wiktionary as Machine-Readable Structured Data*, Proceedings of LREC 2022. <https://kaikki.org/dictionary/French/>
 
-  Changes made: entries were selected and ranked by Lexique frequency, senses tagged obsolete, archaic, rare or offensive were dropped, glosses were shortened to at most three per word (a few replaced by hand where the first sense was not the useful one, listed in `tools/frequency_fixes.tsv`), noun genders were taken from Wiktionary headword lines where Lexique does not tell homographs apart, and register and region labels were mapped to OuiLearn's labels.
-- `forms.json` is generated by `tools/build_forms.py` from **Lexique 4.15** (above): inflected word forms, their lemmas, parts of speech and frequencies.
+  Changes made: entries were selected and ranked by Lexique frequency, senses tagged obsolete, archaic, rare, or offensive were dropped, glosses were shortened to at most three per word, or replaced by hand with up to four where the first senses were not the useful ones (listed in `tools/frequency_fixes.tsv`), noun genders were taken from Wiktionary headword lines where Lexique does not tell homographs apart, and register and region labels were mapped to OuiLearn's labels.
+- `forms.json` is generated by `tools/build_forms.py` from **Lexique 4.15** (above): inflected word forms, their lemmas, parts of speech, and frequencies.
 
-  Changes made: only forms of words in the decks were kept, each pointing to the deck entries it can belong to, ordered by Lexique's frequency for each reading, with the order of some forms set by hand (`tools/forms_kept.tsv` and the tables in the script); readings Lexique files under a word they are no form of were taken out; readings as articles, pronouns, prepositions, conjunctions and other small grammar words point to `grammar.json` instead.
+  Changes made: only forms of words in the decks were kept, each pointing to the deck entries it can belong to, ordered by Lexique's frequency for each reading, with the order of some forms set by hand (`tools/forms_kept.tsv` and the tables in the script); readings Lexique files under a word they are no form of were taken out; readings as articles, pronouns, prepositions, conjunctions, and other small grammar words point to `grammar.json` instead.
 - `homophones.json` is generated by `tools/build_homophones.py` from **Lexique 4.15** (above): the pronunciations of its word forms. Changes made: for each single word of `frequency.json`, the other words and forms Lexique gives the same pronunciation were kept, leaving out forms of the same word and rare spellings (under 0.05 occurrences per million words for a form of a deck word, under one per million for any other spelling) and spellings that are mostly said another way; a few pronunciations were corrected by hand (`SAID` in the script).
 - `vocabulary_check.json` is generated by `tools/build_vocabulary_check.py`: a selection of words from `frequency.json` (above).
 - `tools/forms_kept.tsv` is not shipped in the app: it lists the reviewed order of the readings of some forms in `forms.json` (above). It is under the same licence, CC BY-SA 4.0.

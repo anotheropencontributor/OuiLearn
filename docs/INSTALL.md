@@ -72,7 +72,7 @@ The first time, winget asks you to accept the Microsoft Store’s terms.
 
 The Store copy keeps its progress apart from a copy installed from the `.msi` or the portable `.zip`: the two don’t share cards or history. To carry your progress over, export a backup in the copy you used and restore it in the other ([Moving your progress](#moving-your-progress)).
 
-Its progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup and the tutorial, the Store copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
+Its progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup and the tour, the Store copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
 
 Uninstalling: right-click OuiLearn in the Start menu and choose **Uninstall**, or go to **Settings**, **Apps**, **Installed apps**.
 

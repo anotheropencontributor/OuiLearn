@@ -20,6 +20,8 @@ import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingParagraph
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
@@ -67,8 +69,9 @@ class TodayStepsTest {
         textIsLater: Boolean = false,
         chosen: LastActivity? = null,
         offer: Offer? = null,
+        routine: Routine = Routine(),
     ) = StepsUi(
-        lessons = LessonsUi(lessons, emptyMap(), Settings(startLevel = Level.A1), GrammarPoints(GrammarPointFile(1, emptyList(), emptyList())), emptyMap(), emptyMap(), done.associateWith { true }),
+        lessons = LessonsUi(lessons, emptyMap(), Settings(startLevel = Level.A1, routine = routine), GrammarPoints(GrammarPointFile(1, emptyList(), emptyList())), emptyMap(), emptyMap(), done.associateWith { true }),
         finished = done.associateWith { 1L },
         texts = texts,
         totals = ActivityTotals(readingsDone = read),
@@ -166,6 +169,21 @@ class TodayStepsTest {
         assertEquals("tale", text.text.id)
         assertEquals(ReadingPosition(0, 2), text.at)
         assertEquals("tale", assertIs<Step.ToText>(todaySteps(ui(unfinished = listOf("tale"), chosen = text.activity), wide = false).next).text.id)
+    }
+
+    @Test
+    fun aTextTheRoutineHasForALaterDayIsLeftForIt() {
+        fun later(day: Long, id: String) = Routine(items = listOf(RoutineItem(RoutineKind.NamedText, of = id, from = day + 2)))
+        for (day in TEXT_DAY..TEXT_DAY + 6) for (id in listOf("tale", "note", "letter")) {
+            val ui = ui(day = day, routine = later(day, id))
+            val steps = todaySteps(ui, wide = false)
+            val offered = (listOf(steps.next) + steps.others).filterIsInstance<Step.ToText>().map { it.text.id }
+            assertTrue(offered.isNotEmpty() && id !in offered, "day $day offers $offered")
+            assertNotEquals(id, shortText(texts, ui, steps.next)?.id)
+        }
+        // Its day has come, or the learner has started it already.
+        assertTrue((0L..2L).any { assertIs<Step.ToText>(todaySteps(ui(day = TEXT_DAY + it * 3, routine = Routine(items = listOf(RoutineItem(RoutineKind.NamedText, of = "tale", from = TEXT_DAY)))), wide = false).next).text.id == "tale" })
+        assertEquals("tale", assertIs<Step.ToText>(todaySteps(ui(unfinished = listOf("tale"), routine = later(LESSON_DAY, "tale")), wide = false).next).text.id)
     }
 
     @Test

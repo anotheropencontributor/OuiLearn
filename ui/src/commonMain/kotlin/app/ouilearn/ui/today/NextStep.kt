@@ -212,8 +212,9 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
     val started = unfinishedTexts.mapTo(HashSet()) { it.text.id }
     // Once every short text is read they come round again, but not the one just finished.
     val studyDay = StudyDay(lessons.settings.dayStartHour)
+    val later = ui.textsForLater
     val daily = ReadingLibrary.daily(ui.texts, level, read)
-        .filter { it.id !in started && ui.totals.readingDates[it.id]?.let(studyDay::dayNumber) != ui.day }
+        .filter { it.id !in started && it.id !in later && ui.totals.readingDates[it.id]?.let(studyDay::dayNumber) != ui.day }
     fun text(after: Int = 0) = daily.getOrNull((ui.day + after).mod(daily.size.coerceAtLeast(1)))
     val drill = NextStep.practice(lessons.lessons, ui.finished)?.let { Drill.of(it.practice) } ?: Drill(RoutineKind.LeOuLa)
 
@@ -636,11 +637,16 @@ private fun Modifier.noHeightOfItsOwn(): Modifier = this then object : LayoutMod
 internal fun shortTextTile(text: ReadingText, onOpen: (Any) -> Unit): Tile =
     Tile(Icons.Outlined.AutoStories, stringResource(Res.string.today_short_text), fr(text.title)) { onOpen(ReadingRoute(text.id)) }
 
+/** The texts the routine asks for on a later day, which are left for that day. */
+private val StepsUi.textsForLater: Set<String>
+    get() = lessons.settings.routine.items.filter { it.kind == RoutineKind.NamedText && it.waits(day) }.mapNotNullTo(HashSet()) { it.of }
+
 /** The very short text of the first days: one of the shortest the learner hasn't started, another each day. */
 internal fun shortText(texts: List<ReadingText>, ui: StepsUi, shown: Step?): ReadingText? {
     val taken = (shown as? Step.ToText)?.text?.id
+    val later = ui.textsForLater
     return ReadingLibrary.daily(texts, ui.lessons.settings.startLevel, ui.totals.readingsDone)
-        .filter { it.id != taken && it.id !in ui.unfinished }.sortedBy { it.wordCount }.take(SHORTEST)
+        .filter { it.id != taken && it.id !in ui.unfinished && it.id !in later }.sortedBy { it.wordCount }.take(SHORTEST)
         .let { it.getOrNull(ui.day.mod(it.size.coerceAtLeast(1))) }
 }
 

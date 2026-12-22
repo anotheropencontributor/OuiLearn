@@ -77,7 +77,7 @@ The level doesn't have to be right for good. Once the learner has started most o
 
 Today answers three questions in order: what to study, what to do after that, and what else there is. Cards come first, because reviews that wait are the ones that get lost. The panel that starts them is the only coloured one and has the page's only filled button. It says how many cards are ready, about how long they take, and how far the goal is. The time comes from the learner's own answers, so there is none until three days have some.
 
-**Next for you** names one thing, not a list, so nobody has to choose before they start. An unfinished text or lesson comes first, then the lesson or text that fits. **Something else** offers three others, and the one picked stays until the study day ends. Something that has been read or done leaves the page at once.
+**Next for you** names one thing, not a list, so nobody has to choose before they start. An unfinished text or lesson comes first, then the lesson or text that fits. **Something else** offers three others, and the one picked stays until the study day ends. Something that has been read or done leaves the page at once. A text that the routine has waiting for a later day isn't offered before it.
 
 **Your routine** stands right under the cards, for everyone, since a plan nobody sees isn't followed. Until it has steps of its own, one line says that it is only flashcards, with **Add** beside it. Steps left today take the place of **Next for you**: the learner has already chosen what comes next. Only a question the app has to ask goes before them.
 

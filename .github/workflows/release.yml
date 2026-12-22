@@ -283,10 +283,10 @@ jobs:
 
           | Device | What to install |
           | --- | --- |
-          | Android phone or tablet | [OuiLearn-Android-$TAG.apk]($get/OuiLearn-Android-$TAG.apk) |
-          | Windows 10 or 11 | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), which installs it without a warning and keeps it up to date |
-          | Windows 10 or 11, without the Microsoft Store | [OuiLearn-Windows-$TAG.msi]($get/OuiLearn-Windows-$TAG.msi) |
-          | Mac with Apple silicon | [OuiLearn-macOS-$TAG-arm64.dmg]($get/OuiLearn-macOS-$TAG-arm64.dmg) |
+          | Android phone or tablet | [OuiLearn-Android-$TAG.apk]($get/OuiLearn-Android-$TAG.apk), see further instructions in the install guide |
+          | Windows 10 or 11 | [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommended and auto-updates |
+          | Windows 10 or 11, without the Microsoft Store | [OuiLearn-Windows-$TAG.msi]($get/OuiLearn-Windows-$TAG.msi), see further instructions in the install guide |
+          | Mac with Apple silicon | [OuiLearn-macOS-$TAG-arm64.dmg]($get/OuiLearn-macOS-$TAG-arm64.dmg), see further instructions in the install guide |
           | Linux, any distribution | [OuiLearn-Linux-$TAG.flatpak]($get/OuiLearn-Linux-$TAG.flatpak) |
           | Debian 13, Ubuntu 24.04 or later | [OuiLearn-Linux-$TAG-amd64.deb]($get/OuiLearn-Linux-$TAG-amd64.deb) |
           | Fedora | [OuiLearn-Linux-$TAG-x86_64.rpm]($get/OuiLearn-Linux-$TAG-x86_64.rpm) |

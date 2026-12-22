@@ -11,8 +11,10 @@
 
 package app.ouilearn.ios
 
+import androidx.datastore.core.DataStore
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
@@ -48,7 +50,7 @@ import platform.UIKit.UIApplicationWillEnterForegroundNotification
  * Application Support is in the device's iCloud or computer backup, like Android's app data.
  */
 class IosContainer private constructor(val data: AppData) : AppServices, DataServices by data {
-    constructor() : this(openData())
+    constructor(settingsStore: DataStore<Preferences>) : this(openData(settingsStore))
 
     override val speaker = IosSpeaker()
     override val sounds = IosSounds()
@@ -103,16 +105,19 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
     /** Keeps a backup from reading the database while a restore or reset replaces it. */
     suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
 
-    private companion object {
-        fun openData() = AppData(
+    companion object {
+        /** The learner's settings. Make it once: only one can be open on the same file. */
+        fun settingsStore(): DataStore<Preferences> = PreferenceDataStoreFactory.createWithPath(
+            corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
+            produceFile = { "$appFolder/settings.preferences_pb".toPath() },
+        )
+
+        private fun openData(settingsStore: DataStore<Preferences>) = AppData(
             database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>("$appFolder/${OuiDatabase.NAME}"))
                 .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
                 .setQueryCoroutineContext(Dispatchers.IO)
                 .build(),
-            settingsStore = PreferenceDataStoreFactory.createWithPath(
-                corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
-                produceFile = { "$appFolder/settings.preferences_pb".toPath() },
-            ),
+            settingsStore = settingsStore,
             assets = BundleAssets,
             files = IosDocumentFiles,
             versionName = appVersionName(),

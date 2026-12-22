@@ -155,7 +155,7 @@ Uninstalling: `sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your pro
 
 ## Moving your progress
 
-OuiLearn doesn’t sync between devices, but a backup moves everything: your progress, your history, your own cards, and your settings. On the old device, choose **Settings**, **Backups and data**, **Export backup**. Copy the file to the new device and choose **Restore backup** there. This works between phones and computers in both directions. Restoring replaces the progress on the device you restore to.
+OuiLearn doesn’t sync between devices, but a backup moves your progress, your history, your notes, your own cards, and your settings. A few small things stay on the old device, such as the app’s language and your place in long texts. On the old device, choose **Settings**, **Backups and data**, **Export backup**. Copy the file to the new device and choose **Restore backup** there. This works between phones and computers in both directions. Restoring replaces the progress on the device you restore to.
 
 More on the desktop app, such as its keyboard shortcuts and tray icon, is in [DESKTOP.md](DESKTOP.md).
 

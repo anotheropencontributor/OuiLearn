@@ -413,7 +413,7 @@ Words that sound like another deck word, for listening cards. A learner who type
 
 Each entry has:
 
-- `like`: the deck words that sound the same, which the card may name (*vert*, *verre*, *vers*, *ver*)
+- `like`: the deck words that sound the same, which the card may name (*vert*, *verre*, *vers*, *ver*), up to four, the most frequent first
 - `forms`: other spellings of the same sound (*verts*), which count as heard right
 - `bare`, for a noun: those of the above that are never nouns (*marcher* for *marché*). Listening cards say a noun with its article unless the learner turned articles off, and none of these can follow one. So with the article they are a near miss, and the card doesn't mention them.
 

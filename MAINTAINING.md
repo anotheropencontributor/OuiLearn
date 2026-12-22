@@ -191,7 +191,7 @@ The learning content stays in English: card meanings, lesson explanations, commo
 `python3 tools/make_icon.py` writes three things:
 
 - the adaptive icon's background, foreground, and monochrome layers in `app/src/main/res/drawable/`
-- one adaptive icon per choice under **Settings → Appearance → App icon**, in `app/src/main/res/mipmap-anydpi/`: `ic_launcher` is the default, `ic_launcher_original` is the app's first icon, and `ic_launcher_wallpaper` is the one in the wallpaper's colours
+- one adaptive icon per choice under **Settings → Appearance → App icon**, in `app/src/main/res/mipmap-anydpi/`: `ic_launcher` is the default, `ic_launcher_original` is the original red one, and `ic_launcher_wallpaper` is the one in the wallpaper's colours
 - `fastlane/metadata/android/en-US/images/icon.svg`
 
 Render the SVG to a 512×512 `icon.png` beside it (any browser or `rsvg-convert -w 512 icon.svg > icon.png`) and commit both. Keep every shape inside the 66 dp safe circle so no launcher mask cuts it.

@@ -155,7 +155,7 @@ Désinstaller : `sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre
 
 ## Transférer votre progression
 
-Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transporte tout : progression, historique, vos propres cartes et vos réglages. Sur l’ancien appareil, choisissez **Réglages**, **Sauvegardes et données**, **Exporter une sauvegarde**, copiez le fichier sur le nouvel appareil et choisissez **Restaurer une sauvegarde**. Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. La restauration remplace la progression de l’appareil sur lequel vous restaurez.
+Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transporte votre progression, votre historique, vos notes, vos propres cartes et vos réglages. Quelques petites choses restent sur l’ancien appareil, comme la langue de l’application et l’endroit où vous en étiez dans les longs textes. Sur l’ancien appareil, choisissez **Réglages**, **Sauvegardes et données**, **Exporter une sauvegarde**, copiez le fichier sur le nouvel appareil et choisissez **Restaurer une sauvegarde**. Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. La restauration remplace la progression de l’appareil sur lequel vous restaurez.
 
 Le reste de l’application de bureau, comme ses raccourcis clavier et son icône dans la zone de notification, est décrit dans [DESKTOP.md](DESKTOP.md) (en anglais).
 

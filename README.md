@@ -21,7 +21,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 - Privacy and backups. OuiLearn has no internet permission. Updates never reset your progress. Export a backup, with an optional password (AES-256-GCM), or have one saved daily to a folder you choose. Cards can be exported to Anki.
 - Appearance. There are light, dark, and pure black themes, in your wallpaper's colours (on Android) or one of nine colour sets. You can change the text size, font, and contrast, and slow down or turn off animations. English meanings can use US, Canadian, or UK spelling.
 - Large screens. Tablets and desktop windows get wide layouts, with an overview beside texts, lessons, and word pages, and a small panel in the corner while you study or practise. You can pinch, or hold Ctrl (⌘ on a Mac) and scroll, to change the text size from any page.
-- Accessibility. The app works with TalkBack, VoiceOver, and Windows screen readers. With a keyboard, every answer has its own key.
+- Accessibility. The app works with TalkBack, VoiceOver, and Windows screen readers (through the Java Access Bridge), but not with Linux ones. With a keyboard, every answer has its own key. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
 
 [docs/DESIGN.md](docs/DESIGN.md) describes each of these in full.
 

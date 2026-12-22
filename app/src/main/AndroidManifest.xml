@@ -36,10 +36,12 @@
             android:value="true" />
 
         <!-- A new interface language is applied in place (OuiLearnActivity.onConfigurationChanged),
-             so the screens change their words where they are instead of starting again. -->
+             so the screens change their words where they are instead of starting again. The first
+             change away from the device's language also clears a flag in Android's screen layout,
+             so that is here too. -->
         <activity
             android:name=".OuiLearnActivity"
-            android:configChanges="locale|layoutDirection"
+            android:configChanges="locale|layoutDirection|screenLayout"
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">

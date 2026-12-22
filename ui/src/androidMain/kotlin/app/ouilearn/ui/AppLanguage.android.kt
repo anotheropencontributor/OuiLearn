@@ -31,7 +31,7 @@ import app.ouilearn.ui.platform.PhoneCountry
 import java.util.Locale
 
 // On Android 13+ the system stores the interface language (it also appears under the app's language
-// in system settings) and restarts the activity. Older versions keep it in a small preferences file
+// in system settings) and tells the activity. Older versions keep it in a small preferences file
 // read before the first screen is created, because DataStore is asynchronous. The English spelling
 // is kept in the same file.
 

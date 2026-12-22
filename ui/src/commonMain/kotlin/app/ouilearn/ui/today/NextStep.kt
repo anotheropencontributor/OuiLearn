@@ -473,11 +473,11 @@ private fun TextPanel(icon: ImageVector, title: String, meta: String, quote: Str
     }
 }
 
-/** The very short text of the first days: one of the shortest the learner hasn't read, another each day. */
+/** The very short text of the first days: one of the shortest the learner hasn't started, another each day. */
 internal fun shortText(texts: List<ReadingText>, ui: StepsUi, shown: Step?): ReadingText? {
     val taken = (shown as? Step.ToText)?.text?.id
     return ReadingLibrary.daily(texts, ui.lessons.settings.startLevel, ui.totals.readingsDone)
-        .filter { it.id != taken }.sortedBy { it.wordCount }.take(SHORTEST)
+        .filter { it.id != taken && it.id !in ui.unfinished }.sortedBy { it.wordCount }.take(SHORTEST)
         .let { it.getOrNull(ui.day.mod(it.size.coerceAtLeast(1))) }
 }
 

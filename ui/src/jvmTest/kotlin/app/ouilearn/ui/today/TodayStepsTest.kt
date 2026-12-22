@@ -244,6 +244,16 @@ class TodayStepsTest {
         assertEquals("Salut Léa !", quoted("Salut Léa !", "À ce soir !"))
     }
 
+    @Test
+    fun theShortTextOfTheFirstDaysIsNeverTheOneUnderContinue() {
+        for (day in LESSON_DAY..TEXT_DAY) {
+            val ui = ui(day = day, unfinished = listOf("tale"))
+            val steps = todaySteps(ui, wide = true)
+            assertEquals("tale", assertIs<Step.ToText>(steps.resume).text.id)
+            assertTrue(shortText(texts, ui, steps.next)?.id in setOf("note", "letter"), "day $day")
+        }
+    }
+
     private companion object {
         const val LESSON_DAY = 1L
         const val TEXT_DAY = 3L

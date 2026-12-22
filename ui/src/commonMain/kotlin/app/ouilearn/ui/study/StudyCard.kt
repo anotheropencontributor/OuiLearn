@@ -91,6 +91,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.answer.CardPrompt
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
@@ -293,7 +294,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 }
                 when (card.direction) {
                     Direction.Recognition -> Headword(entry, settings, vm::speak)
-                    Direction.Production -> ProductionPrompt(entry, settings)
+                    Direction.Production -> ProductionPrompt(entry, settings, state.revealed)
                     Direction.Listening -> ListeningPrompt(
                         key = "${card.entryId}/${state.cardToken}",
                         revealed = state.revealed,
@@ -531,13 +532,14 @@ private fun ListeningPrompt(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ProductionPrompt(entry: Entry, settings: Settings) {
+private fun ProductionPrompt(entry: Entry, settings: Settings, revealed: Boolean) {
     val style = MaterialTheme.typography.headlineMedium
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         // The first meanings only: a list that runs to a watering can's nozzle makes a guessing game.
         // The rest are on the back with the answer.
+        val asked = if (revealed) entry.en.take(PROMPT_GLOSSES) else CardPrompt.meanings(entry, PROMPT_GLOSSES)
         Text(
-            entry.en.take(PROMPT_GLOSSES).joinToString("; ") { en(it) },
+            asked.joinToString("; ") { en(it) },
             style = style.copy(
                 fontSize = style.fontSize * settings.cardTextScale,
                 lineHeight = style.lineHeight * settings.cardTextScale,

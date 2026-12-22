@@ -319,12 +319,15 @@ internal fun EffectsFolder(
     s: Settings,
     vm: SettingsViewModel,
 ) {
-    SwitchRow(
-        stringResource(Res.string.settings_haptics),
-        s.haptics,
-        { v -> vm.update { it.copy(haptics = v) } },
-        stringResource(Res.string.settings_haptics_help),
-    )
+    // A computer has nothing to vibrate.
+    if (!pointsWithMouse()) {
+        SwitchRow(
+            stringResource(Res.string.settings_haptics),
+            s.haptics,
+            { v -> vm.update { it.copy(haptics = v) } },
+            stringResource(Res.string.settings_haptics_help),
+        )
+    }
     SwitchRow(
         stringResource(Res.string.settings_animations),
         s.animations,

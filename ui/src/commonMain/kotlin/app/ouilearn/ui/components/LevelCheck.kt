@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -221,7 +222,8 @@ private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit =
             ) {
                 Text(stringResource(Res.string.selfcheck_start_here))
             }
-            Button(
+            // Not a filled button: in the setup that is the page's own Next.
+            FilledTonalButton(
                 onClick = {
                     if (index < levelSamples.lastIndex) {
                         index++

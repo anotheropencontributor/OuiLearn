@@ -13,31 +13,16 @@ package app.ouilearn.ui.gender
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedIconButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -51,9 +36,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -72,28 +56,28 @@ import app.ouilearn.core.gender.Strength
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.answerColors
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.AnswerKeys
+import app.ouilearn.ui.components.AnswerLink
+import app.ouilearn.ui.components.AnswerMark
+import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ChoiceKeyHint
-import app.ouilearn.ui.components.NextKeyHint
+import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.QuestionPage
+import app.ouilearn.ui.components.ReviewItem
+import app.ouilearn.ui.components.ReviewList
+import app.ouilearn.ui.components.RoundLine
 import app.ouilearn.ui.components.RoundOverview
-import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.cornerOverview
-import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.rightAnswer
 import app.ouilearn.ui.components.roundScore
-import app.ouilearn.ui.components.sideSwipe
-import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
@@ -101,8 +85,6 @@ import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
-import app.ouilearn.ui.res.action_listen
-import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.gender_add_rule_to_fsrs
 import app.ouilearn.ui.res.gender_add_word_to_fsrs
@@ -136,8 +118,6 @@ import app.ouilearn.ui.res.gender_to_review
 import app.ouilearn.ui.res.gender_verb_compound
 import app.ouilearn.ui.res.gender_verb_compound_exception
 import app.ouilearn.ui.res.mistakes_again
-import app.ouilearn.ui.res.mistakes_correct
-import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_score
 import app.ouilearn.ui.res.mistakes_score_perfect
 import app.ouilearn.ui.res.report_title_question
@@ -145,7 +125,6 @@ import app.ouilearn.ui.res.report_title_rule
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
-import app.ouilearn.ui.theme.Spacing
 import kotlin.random.Random
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -252,21 +231,20 @@ fun GenderDrillScreen(
             padding,
             overview = if (done) null else { { RoundStatus(infinite, totalCorrect, totalAnswered, index, ids.size) } },
         ) {
-            // On a wide page the corner panel has the round.
-            if (!cornerOverview()) {
-                if (infinite) {
-                    EndlessStatus(totalCorrect, totalAnswered)
-                } else {
-                    LinearProgressIndicator(
-                        progress = springProgress(index.toFloat() / ids.size.coerceAtLeast(1)),
-                        modifier = Modifier.fillMaxWidth(),
-                        drawStopIndicator = {},
-                    )
-                }
+            if (!done) {
+                if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, totalCorrect, totalAnswered)) else RoundLine(index + 1, ids.size)
             }
             if (done) {
                 androidx.compose.runtime.SideEffect { shown = null }
-                Finished(score, questions.size, missed.mapNotNull { byId[it] }, onAgain = { round++ }, onDone = onBack)
+                Finished(
+                    score, questions.size,
+                    missed.mapNotNull { byId[it] }.map { q ->
+                        val id = if (q.kind == GenderQuestion.Kind.Word) q.id else nounCards[q.term to q.gender]
+                        ReviewItem(AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)), en(q.meaning).ifBlank { null }, onOpen = id?.let { { onOpenEntry(it) } })
+                    },
+                    onAgain = { round++ },
+                    onDone = onBack,
+                )
             } else {
                 val safeIndex = index.coerceIn(0, (ids.size - 1).coerceAtLeast(0))
                 val question = byId.getValue(ids[safeIndex])
@@ -347,6 +325,7 @@ private fun EndingsFlashcardScreen(
     var index by rememberSaveable(round) { mutableIntStateOf(0) }
     var answered by rememberSaveable { mutableIntStateOf(0) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
+    var missedEndings by rememberSaveable(round) { mutableStateOf("") }
     var addedEndings by rememberSaveable { mutableStateOf("") }
     val addedSet = remember(addedEndings) { addedEndings.split(',').filter { it.isNotEmpty() }.toSet() }
 
@@ -376,35 +355,18 @@ private fun EndingsFlashcardScreen(
             padding,
             overview = if (done) null else { { RoundStatus(infinite, correctCount, answered, index, rules.size) } },
         ) {
-            // On a wide page the corner panel has the round.
-            if (!cornerOverview()) {
-                if (infinite) {
-                    EndlessStatus(correctCount, answered)
-                } else {
-                    LinearProgressIndicator(
-                        progress = springProgress(index.toFloat() / rules.size.coerceAtLeast(1)),
-                        modifier = Modifier.fillMaxWidth(),
-                        drawStopIndicator = {},
-                    )
-                }
+            if (!done) {
+                if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, correctCount, answered)) else RoundLine(index + 1, rules.size)
             }
             if (done) {
-                Column(
-                    Modifier.fillMaxSize().padding(32.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(stringResource(Res.string.mistakes_score, correctCount, answered), style = MaterialTheme.typography.headlineSmall)
-                    if (correctCount == answered) {
-                        Text(stringResource(Res.string.mistakes_score_perfect), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-                    }
-                    Button(onClick = { round++; index = 0; answered = 0; correctCount = 0 }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text(stringResource(Res.string.mistakes_again))
-                    }
-                    OutlinedButton(onClick = onBack, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Text(stringResource(Res.string.action_done))
-                    }
-                }
+                Finished(
+                    correctCount, answered,
+                    missedEndings.split(',').mapNotNull { ending -> rules.firstOrNull { it.ending == ending } }.map { rule ->
+                        ReviewItem(AnnotatedString("-${rule.ending}"), rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) })
+                    },
+                    onAgain = { round++; index = 0; answered = 0; correctCount = 0 },
+                    onDone = onBack,
+                )
             } else {
                 val safeIndex = index.coerceIn(0, rules.lastIndex)
                 val rule = rules[safeIndex]
@@ -422,6 +384,8 @@ private fun EndingsFlashcardScreen(
                         correctCount++
                         container.activityProgress.recordGenderRight()
                         container.sounds.play(Sound.Correct, s)
+                    } else {
+                        missedEndings = listOf(missedEndings, rule.ending).filter { it.isNotEmpty() }.joinToString(",")
                     }
                     haptics.answer(right)
                 }
@@ -436,93 +400,65 @@ private fun EndingsFlashcardScreen(
                     }
                 }
                 AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = ::next)
-                val cueScroll = rememberScrollState()
-                ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().sideSwipe(accepts = { it == Swipe.Next && picked != null }) {
-                    next()
-                }) {
-                    Column(
-                        Modifier.fillMaxSize().entrance(rememberArrival(key), rise = 16.dp).verticalScroll(cueScroll).padding(20.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Spacer(Modifier.height(12.dp))
-                        Text(
-                            "-${rule.ending}",
-                            style = MaterialTheme.typography.displayMedium.copy(fontFamily = LocalCardFont.current),
-                            modifier = Modifier.align(Alignment.CenterHorizontally),
-                        )
-                        Text(
-                            stringResource(Res.string.gender_ending_prompt),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.align(Alignment.CenterHorizontally),
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        GenderChoiceRow(picked = picked, correct = rule.gender, onPick = ::answer)
+                QuestionPage(
+                    key = key,
+                    answered = picked != null,
+                    onNext = ::next,
+                    feedback = {
                         picked?.let { p ->
-                            val right = p == rule.gender
-                            Surface(
-                                color = if (right) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
-                                contentColor = if (right) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer,
-                                shape = MaterialTheme.shapes.medium,
-                                modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
-                            ) {
-                                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                    Text(stringResource(if (right) Res.string.mistakes_correct else Res.string.mistakes_incorrect), style = MaterialTheme.typography.titleSmall)
-                                    Text(
-                                        stringResource(
-                                            when {
-                                                rule.gender == NounGender.Masculine && rule.strength == Strength.Always -> Res.string.gender_rule_always_m
-                                                rule.gender == NounGender.Masculine -> Res.string.gender_rule_usually_m
-                                                rule.strength == Strength.Always -> Res.string.gender_rule_always_f
-                                                else -> Res.string.gender_rule_usually_f
-                                            },
-                                            rule.ending,
-                                        ),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                    )
-                                    Text(
-                                        rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) },
-                                        style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
-                                    )
-                                    rule.note?.let { note ->
-                                        Text(fr(if (frenchUi()) note.fr else note.en), style = MaterialTheme.typography.bodyMedium)
-                                    }
-                                    if (rule.exceptions.isNotEmpty()) {
-                                        Text(
-                                            stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
-                                            style = MaterialTheme.typography.bodySmall,
-                                        )
-                                    }
-                                }
+                            val link = AnswerLink(stringResource(if (ruleAdded) Res.string.gender_added_to_fsrs else Res.string.gender_add_rule_to_fsrs), done = ruleAdded) {
+                                addedEndings = (addedSet + rule.ending).joinToString(",")
+                                onAddRule(rule)
                             }
-                            OutlinedButton(
-                                onClick = {
-                                    if (!ruleAdded) {
-                                        addedEndings = (addedSet + rule.ending).joinToString(",")
-                                        onAddRule(rule)
-                                    }
-                                },
-                                shapes = pressShapes(),
-                                enabled = !ruleAdded,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Icon(if (ruleAdded) Icons.Outlined.Check else Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text(stringResource(if (ruleAdded) Res.string.gender_added_to_fsrs else Res.string.gender_add_rule_to_fsrs))
-                            }
-                            Button(
-                                onClick = ::next,
-                                shapes = pressShapes(),
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                            ) {
-                                Text(stringResource(Res.string.action_next))
-                                NextKeyHint(Modifier.padding(start = 10.dp))
-                            }
+                            AnswerPanel(good = p == rule.gender, onNext = ::next, links = listOf(link)) { RuleReason(rule) }
                         }
-                    }
+                    },
+                ) {
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "-${rule.ending}",
+                        style = MaterialTheme.typography.displayMedium.copy(fontFamily = LocalCardFont.current),
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                    Text(
+                        stringResource(Res.string.gender_ending_prompt),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.align(Alignment.CenterHorizontally),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    GenderChoiceRow(picked = picked, correct = rule.gender, onPick = ::answer)
                 }
             }
         }
+    }
+}
+
+/** What an ending says about a noun's gender, with its examples and exceptions. */
+@Composable
+private fun RuleReason(rule: EndingRule) {
+    Text(
+        stringResource(
+            when {
+                rule.gender == NounGender.Masculine && rule.strength == Strength.Always -> Res.string.gender_rule_always_m
+                rule.gender == NounGender.Masculine -> Res.string.gender_rule_usually_m
+                rule.strength == Strength.Always -> Res.string.gender_rule_always_f
+                else -> Res.string.gender_rule_usually_f
+            },
+            rule.ending,
+        ),
+        style = MaterialTheme.typography.bodyMedium,
+    )
+    Text(
+        rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) },
+        style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
+    )
+    rule.note?.let { Text(fr(if (frenchUi()) it.fr else it.en), style = MaterialTheme.typography.bodyMedium) }
+    if (rule.exceptions.isNotEmpty()) {
+        Text(
+            stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
+            style = MaterialTheme.typography.bodySmall,
+        )
     }
 }
 
@@ -532,18 +468,20 @@ private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (N
         NounGender.entries.forEachIndexed { index, gender ->
             val label = stringResource(if (gender == NounGender.Masculine) Res.string.gender_pick_m else Res.string.gender_pick_f)
             val name = stringResource(if (gender == NounGender.Masculine) Res.string.gender_masculine else Res.string.gender_feminine)
-            val colors = answerColors(right = picked != null && gender == correct, wrong = picked == gender && gender != correct)
+            val right = picked != null && gender == correct
+            val wrong = picked == gender && gender != correct
             OutlinedButton(
                 onClick = { onPick(gender) },
                 shapes = pressShapes(),
-                colors = colors,
-                modifier = Modifier.weight(1f).heightIn(min = 72.dp).semantics { contentDescription = "$name, $label" },
+                colors = answerColors(right, wrong),
+                modifier = Modifier.weight(1f).heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "$name, $label" },
             ) {
                 ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(label, style = MaterialTheme.typography.titleLarge)
                     Text(name, style = MaterialTheme.typography.labelMedium)
                 }
+                AnswerMark(right, wrong)
             }
         }
     }
@@ -578,136 +516,90 @@ private fun Question(
 
     // 1 is le and 2 is la, as the buttons are laid out; then Space or Enter is Next.
     AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = onNext)
-    val cueScroll = rememberScrollState()
-    ScrollCueBox(
-        state = cueScroll,
-        fadeColor = MaterialTheme.colorScheme.background,
-        modifier = Modifier
-            .fillMaxSize()
-            // Once answered, a swipe to the left is the same as Next.
-            .sideSwipe(accepts = { it == Swipe.Next && picked != null }) { onNext() },
+    QuestionPage(
+        key = key,
+        answered = picked != null,
+        onNext = onNext,
+        feedback = {
+            picked?.let { p ->
+                val add = AnswerLink(stringResource(if (inFsrs) Res.string.gender_in_fsrs else Res.string.gender_add_word_to_fsrs), done = inFsrs, onClick = onAddToFsrs)
+                // The word's own page, with its meanings and examples; the question waits here.
+                val open = onOpenWord?.let { AnswerLink(stringResource(Res.string.action_open_entry), onClick = it) }
+                Feedback(
+                    file, question,
+                    right = p == question.gender,
+                    cameBack = cameBack,
+                    // Heard again on demand, also when sound doesn't play by itself.
+                    onListen = { container.speaker.speak(GenderTrainer.withArticle(question.term, question.gender), settings) },
+                    links = listOfNotNull(add, open),
+                    onNext = onNext,
+                )
+            }
+        },
     ) {
-        Column(
-            Modifier.fillMaxSize().entrance(rememberArrival(key), rise = 16.dp).verticalScroll(cueScroll).padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(12.dp))
+        Text(
+            fr(question.term),
+            style = MaterialTheme.typography.displaySmall.copy(fontFamily = LocalCardFont.current),
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+        )
+        if (question.kind == GenderQuestion.Kind.Double) {
             Text(
-                fr(question.term),
-                style = MaterialTheme.typography.displaySmall.copy(fontFamily = LocalCardFont.current),
+                stringResource(Res.string.gender_double_question),
+                style = MaterialTheme.typography.labelLarge,
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )
-            if (question.kind == GenderQuestion.Kind.Double) {
-                Text(
-                    stringResource(Res.string.gender_double_question),
-                    style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                )
-            }
-            if (question.meaning.isNotBlank()) {
-                // For a word that changes meaning with its gender, the meaning is what decides the
-                // answer, so it stands out.
-                val double = question.kind == GenderQuestion.Kind.Double
-                Text(
-                    en(question.meaning),
-                    style = if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
-                    color = if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.align(Alignment.CenterHorizontally),
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-            GenderChoiceRow(picked = picked, correct = question.gender, onPick = ::answer)
-            picked?.let { p ->
-                Feedback(file, question, right = p == question.gender, cameBack = cameBack)
-                // Heard again on demand, also when sound doesn't play by itself. Listen is an icon
-                // beside Add, so the answer isn't followed by a stack of outlined buttons before Next.
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    val listen = stringResource(Res.string.action_listen)
-                    Tip(listen) {
-                        OutlinedIconButton(
-                            onClick = { container.speaker.speak(GenderTrainer.withArticle(question.term, question.gender), settings) },
-                            modifier = Modifier.size(48.dp),
-                            // The outlined buttons' own border, so the pair reads as one row.
-                            border = ButtonDefaults.outlinedButtonBorder(enabled = true),
-                        ) {
-                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen)
-                        }
-                    }
-                    OutlinedButton(
-                        onClick = onAddToFsrs,
-                        shapes = pressShapes(),
-                        enabled = !inFsrs,
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    ) {
-                        Icon(
-                            if (inFsrs) Icons.Outlined.Check else Icons.Outlined.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            stringResource(if (inFsrs) Res.string.gender_in_fsrs else Res.string.gender_add_word_to_fsrs),
-                            textAlign = TextAlign.Center,
-                        )
-                    }
-                }
-                // The word's own page, with its meanings and examples; the question waits here.
-                onOpenWord?.let { open ->
-                    TextButton(onClick = open, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                        Text(stringResource(Res.string.action_open_entry))
-                    }
-                }
-                Button(onClick = onNext, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Text(stringResource(Res.string.action_next))
-                    NextKeyHint(Modifier.padding(start = 10.dp))
-                }
-            }
         }
+        if (question.meaning.isNotBlank()) {
+            // For a word that changes meaning with its gender, the meaning is what decides the
+            // answer, so it stands out.
+            val double = question.kind == GenderQuestion.Kind.Double
+            Text(
+                en(question.meaning),
+                style = if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
+                color = if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            )
+        }
+        Spacer(Modifier.height(8.dp))
+        GenderChoiceRow(picked = picked, correct = question.gender, onPick = ::answer)
     }
 }
 
 @Composable
-private fun Feedback(file: GenderFile, question: GenderQuestion, right: Boolean, cameBack: Boolean) {
+private fun Feedback(
+    file: GenderFile,
+    question: GenderQuestion,
+    right: Boolean,
+    cameBack: Boolean,
+    onListen: () -> Unit,
+    links: List<AnswerLink>,
+    onNext: () -> Unit,
+) {
     val french = frenchUi()
     val hint = remember(file, question) { GenderTrainer.hint(file, question.term, question.gender) }
     val isException = question.kind == GenderQuestion.Kind.Exception || (hint != null && !hint.follows) ||
         (GenderTrainer.isVerbCompound(question.term) && question.gender == NounGender.Feminine)
     // Tagged the same way as an exception: le tour and la tour are different words.
     val isDouble = question.kind == GenderQuestion.Kind.Double || file.doubles.any { it.term == question.term }
-    Surface(
-        color = if (right) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.errorContainer,
-        contentColor = if (right) MaterialTheme.colorScheme.onSecondaryContainer else MaterialTheme.colorScheme.onErrorContainer,
-        shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+    AnswerPanel(
+        good = right,
+        onNext = onNext,
+        onListen = onListen,
+        links = links,
+        tags = {
+            if (isException) Tag(stringResource(Res.string.gender_exception_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+            if (isDouble) Tag(stringResource(Res.string.gender_double_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
+        },
     ) {
-        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            // Wraps at large text sizes, where the result and both tags don't fit on one line.
-            FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(if (right) Res.string.mistakes_correct else Res.string.mistakes_incorrect), style = MaterialTheme.typography.titleSmall)
-                if (isException) {
-                    Tag(
-                        stringResource(Res.string.gender_exception_badge),
-                        MaterialTheme.colorScheme.tertiaryContainer,
-                        MaterialTheme.colorScheme.onTertiaryContainer,
-                    )
-                }
-                if (isDouble) {
-                    Tag(
-                        stringResource(Res.string.gender_double_badge),
-                        MaterialTheme.colorScheme.tertiaryContainer,
-                        MaterialTheme.colorScheme.onTertiaryContainer,
-                    )
-                }
-            }
-            Text(GenderTrainer.withArticle(question.term, question.gender), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
-            Text(reason(file, question, french), style = MaterialTheme.typography.bodyMedium)
-            // h is left out: before an aspirated h (le héros) the article stays whole.
-            if (GenderTrainer.elides(question.term) && !question.term.trim().startsWith('h', ignoreCase = true)) {
-                Text(stringResource(Res.string.gender_elision_hint, GenderTrainer.withArticle(question.term, question.gender)), style = MaterialTheme.typography.bodyMedium)
-            }
-            if (!right && !cameBack) Text(stringResource(Res.string.gender_comes_back), style = MaterialTheme.typography.bodySmall)
+        Text(GenderTrainer.withArticle(question.term, question.gender), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+        Text(reason(file, question, french), style = MaterialTheme.typography.bodyMedium)
+        // h is left out: before an aspirated h (le héros) the article stays whole.
+        if (GenderTrainer.elides(question.term) && !question.term.trim().startsWith('h', ignoreCase = true)) {
+            Text(stringResource(Res.string.gender_elision_hint, GenderTrainer.withArticle(question.term, question.gender)), style = MaterialTheme.typography.bodyMedium)
         }
+        if (!right && !cameBack) Text(stringResource(Res.string.gender_comes_back), style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -760,35 +652,19 @@ private fun ruleReason(file: GenderFile, question: GenderQuestion, french: Boole
 }
 
 @Composable
-private fun Finished(score: Int, total: Int, missed: List<GenderQuestion>, onAgain: () -> Unit, onDone: () -> Unit) {
-    val cueScroll = rememberScrollState()
-    ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-        Column(
-            Modifier.fillMaxSize().verticalScroll(cueScroll).padding(32.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Text(stringResource(Res.string.mistakes_score, score, total), style = MaterialTheme.typography.headlineSmall)
-            if (missed.isEmpty()) {
-                Text(stringResource(Res.string.mistakes_score_perfect), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
-            } else {
-                Text(stringResource(Res.string.gender_to_review), style = MaterialTheme.typography.titleMedium)
-                missed.forEach { q ->
-                    Text(
-                        GenderTrainer.withArticle(q.term, q.gender) + if (q.meaning.isNotBlank()) " · ${en(q.meaning)}" else "",
-                        style = MaterialTheme.typography.bodyLarge,
-                        textAlign = TextAlign.Center,
-                    )
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-            Button(onClick = onAgain, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(Res.string.mistakes_again))
-            }
-            OutlinedButton(onClick = onDone, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Text(stringResource(Res.string.action_done))
-            }
+private fun Finished(score: Int, total: Int, missed: List<ReviewItem>, onAgain: () -> Unit, onDone: () -> Unit) {
+    val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+    EndPage(
+        foot = {
+            Button(onClick = onAgain, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.mistakes_again)) }
+            OutlinedButton(onClick = onDone, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.action_done)) }
+        },
+    ) {
+        Text(stringResource(Res.string.mistakes_score, score, total), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+        if (missed.isEmpty()) {
+            Text(stringResource(Res.string.mistakes_score_perfect), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
+        ReviewList(stringResource(Res.string.gender_to_review), missed)
     }
 }
 
@@ -804,31 +680,4 @@ private fun RoundStatus(infinite: Boolean, correct: Int, answered: Int, index: I
         val total = size.coerceAtLeast(1)
         RoundOverview(stringResource(Res.string.round_question_of, minOf(index + 1, total), total), progress = index.toFloat() / total)
     }
-}
-
-/**
- * Right answers out of those given so far in an endless run, with the mode's name at the other end,
- * or under it when large text leaves no room beside it.
- */
-@Composable
-private fun EndlessStatus(correct: Int, answered: Int) {
-    FlowRow(
-        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-        itemVerticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            stringResource(Res.string.gender_infinite_status, correct, answered),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(end = Spacing.l),
-        )
-        Text(
-            stringResource(Res.string.gender_mode_infinite),
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
-    HorizontalDivider()
 }

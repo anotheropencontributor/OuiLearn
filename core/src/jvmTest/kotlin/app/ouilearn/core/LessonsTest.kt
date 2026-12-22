@@ -260,6 +260,7 @@ class LessonsTest {
         round = round.answer(3, right = true).answer(4, right = false)
         assertEquals(5, round.size)
         assertEquals(LessonScore(1, 3), round.score)
+        assertEquals(listOf(ex[1], ex[2]), round.missed)
     }
 
     @Test
@@ -268,6 +269,7 @@ class LessonsTest {
         val round = LessonRound(ex).answer(0, right = false).answer(1, right = false).overrule(0)
         assertEquals(listOf(ex[0], ex[1], ex[2], ex[1]), round.items)
         assertEquals(LessonScore(1, 3), round.score)
+        assertEquals(listOf(ex[1]), round.missed)
         // Overruling twice, or overruling a repeat, changes nothing.
         assertEquals(round, round.overrule(0))
         assertEquals(round, round.overrule(3))

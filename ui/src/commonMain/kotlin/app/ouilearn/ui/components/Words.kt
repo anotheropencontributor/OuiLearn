@@ -675,16 +675,11 @@ fun WordSheet(
                         RegionTag(entry.regionFor(region))
                     }
                 }
+                // What it means here comes before what it can mean elsewhere.
+                ui.textNote?.let { Text(stringResource(Res.string.word_in_this_text, en(it)), style = MaterialTheme.typography.titleMedium) }
                 if (ui.gloss.isNotBlank()) Text(en(ui.gloss), style = MaterialTheme.typography.bodyLarge)
                 // A note is English with French in it, so it is spaced as French is.
                 ui.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                ui.textNote?.let {
-                    Text(
-                        stringResource(Res.string.word_in_this_text, en(it)),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
                 entry?.definition?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 entry?.examplesFor(region, includeOther = false)?.firstOrNull()?.let { ex ->
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {

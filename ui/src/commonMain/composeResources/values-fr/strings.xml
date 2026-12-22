@@ -227,8 +227,8 @@
     <string name="verdict_wrong">Pas tout à fait</string>
     <string name="verdict_wrong_accents">Pas tout à fait, à cause des accents : %1$s</string>
 
-    <string name="flag_mastered_action">Marquer comme maîtrisé</string>
-    <string name="flag_shaky_action">Je le connais, mais pas bien</string>
+    <string name="flag_mastered_action">Je connais</string>
+    <string name="flag_shaky_action">À vérifier</string>
     <string name="flag_ignored_action">Ne plus afficher</string>
 
     <string name="section_regional">En France et au Québec</string>
@@ -330,14 +330,14 @@
     <string name="status_new">Nouvelle</string>
     <string name="status_learning">En cours</string>
     <string name="status_known">Connue</string>
-    <string name="status_shaky">Fragile</string>
-    <string name="status_mastered">Maîtrisée</string>
+    <string name="status_shaky">À vérifier</string>
+    <string name="status_mastered">Je connais</string>
     <string name="status_ignored">Ignorée</string>
     <string name="maturity_young">Connue (récente)</string>
     <string name="maturity_mature">Connue (ancrée)</string>
 
     <string name="entry_your_progress">Votre progression</string>
-    <string name="entry_flags_help">« Fragile » fait revenir la carte souvent jusqu’à ce qu’elle soit ancrée. « Maîtrisée » la repousse de plusieurs mois. « Ignorée » la retire des révisions.</string>
+    <string name="entry_flags_help">« Je connais » (avant : Maîtrisée) fait revenir la carte tous les quelques mois. « À vérifier » (avant : Fragile) la fait revenir d’ici trois jours, puis souvent jusqu’à ce qu’elle soit ancrée. « Ignorée » la retire des révisions.</string>
     <string name="entry_reset">Réinitialiser la progression</string>
     <string name="entry_reset_title">Réinitialiser cette carte ?</string>
     <string name="entry_reset_body">Les deux sens redeviennent nouveaux. Votre historique reste dans vos statistiques.</string>
@@ -441,8 +441,8 @@
     <string name="settings_decks">Jeux de cartes</string>
     <string name="deck_core">Expressions et tournures</string>
     <string name="deck_frequency">Les 20\u00a0000 mots les plus fréquents</string>
-    <string name="settings_review_mastered">Revoir les cartes maîtrisées</string>
-    <string name="settings_review_mastered_help">Les revoir tous les quelques mois, y compris les mots plus faciles marqués Plutôt connu</string>
+    <string name="settings_review_mastered">Revoir les cartes marquées « Je connais »</string>
+    <string name="settings_review_mastered_help">Les revoir tous les quelques mois. Cette marque s’appelait Maîtrisée avant</string>
     <string name="settings_day_start">La journée commence à</string>
     <string name="settings_cards">Cartes et leçons</string>
     <string name="settings_show_examples">Afficher les exemples</string>
@@ -487,7 +487,9 @@
     <string name="settings_general">Général</string>
     <string name="settings_folder_general">Langue, votre français, rappels et gestes</string>
     <string name="settings_effects">Mouvement et vibrations</string>
+    <string name="settings_motion">Animations</string>
     <string name="settings_folder_effects">Vibrations, animations et célébrations</string>
+    <string name="settings_folder_motion">Animations et célébrations</string>
 
     <string name="backup_export">Exporter une sauvegarde</string>
     <string name="backup_export_help">Progression, historique, vos propres cartes et réglages</string>
@@ -630,7 +632,7 @@
     <string name="tour_learn_title">Lecture, leçons et situations</string>
     <string name="tour_learn_body">Des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, des leçons de A1 à C2 et des expressions pour des situations réelles.\n\nTouchez un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_title">Parcourir et marquer</string>
-    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
+    <string name="tour_states_body">Cherchez n’importe quel mot en français ou en anglais, ou touchez + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nJe connais : revient rarement.\nÀ vérifier : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_progress_title">Progrès et votre routine</string>
     <string name="tour_progress_body">Prévoyez une routine pour les jours de votre choix, ajoutez des objectifs à long terme, et voyez vos séries et vos mots les plus difficiles.</string>
     <string name="tour_settings_title">À votre façon</string>
@@ -645,11 +647,11 @@
 
     <string name="triage_title">Mots plus faciles</string>
     <string name="triage_learn">À apprendre</string>
-    <string name="triage_unsure">Pas sûr</string>
+    <string name="triage_unsure">À vérifier</string>
     <string name="triage_done_title">Tout est trié</string>
-    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Les incertains reviennent d’ici trois jours pour une vérification rapide, les connus tous les quelques mois, et les ignorés jamais. Vous pouvez annuler même après avoir fermé cet écran.</string>
+    <string name="triage_done_body">Les mots à apprendre passent en premier dans vos nouvelles cartes. Ceux à vérifier reviennent d’ici trois jours, ceux que vous connaissez tous les quelques mois, et ceux à ne plus afficher jamais. Vous pouvez annuler même après avoir fermé cet écran.</string>
     <string name="settings_start_level">Votre niveau</string>
-    <string name="settings_triage_summary">Trier les mots sous votre niveau : à apprendre, pas sûr, connu ou ignoré</string>
+    <string name="settings_triage_summary">Trier les mots sous votre niveau : à apprendre, à vérifier, je connais ou ne plus afficher</string>
     <string name="settings_pure_black">Noir pur en mode sombre</string>
     <string name="settings_pure_black_help">Économise la batterie sur les écrans OLED</string>
     <string name="settings_high_contrast">Contraste renforcé</string>
@@ -661,6 +663,7 @@
     <string name="settings_rail_side_help">Quand l’affichage large place les onglets sur le côté, ils se mettent de ce côté de l’écran. Choisissez le côté que votre main atteint le plus facilement.</string>
     <string name="overview_show">Afficher la vue d’ensemble</string>
     <string name="round_question_of">Question %1$d sur %2$d</string>
+    <string name="round_place">%1$d sur %2$d</string>
     <string name="round_right">Justes : %1$d</string>
     <string name="round_answered">Réponses : %1$d</string>
     <string name="study_overview_fold">N’afficher que l’objectif quotidien</string>
@@ -712,7 +715,6 @@
     <string name="mistakes_also">Aussi correct : %1$s</string>
     <string name="mistakes_score">%1$d sur %2$d</string>
     <string name="mistakes_score_perfect">Tout est juste.</string>
-    <string name="mistakes_score_body">Relisez les explications de celles que vous avez manquées, puis refaites une série.</string>
     <string name="mistakes_again">Une autre série</string>
     <string name="phrasebook_practise_short">Trouver la bonne expression au bon moment</string>
     <string name="topics_title">Thèmes</string>
@@ -749,8 +751,8 @@
     <string name="settings_topic_practice_counts_help">Désactivée, la pratique d’un thème est libre : vos réponses ne changent ni le retour des mots, ni votre objectif du jour, ni votre série. Ce que vous marquez depuis le menu ⋮ et vos notes sont bien enregistrés.</string>
     <string name="settings_gender_advanced">Exceptions de genre plus rares (C1–C2)</string>
     <string name="settings_gender_advanced_help">Ajoute à la leçon et aux exercices « Le ou la ? » les exceptions plus rares aux terminaisons, comme le trampoline et la brebis, et montre les noms C1 et C2 sous chaque terminaison. Activé à partir du niveau C1, sauf si vous le changez.</string>
-    <string name="today_triage_title">Combler les lacunes</string>
-    <string name="today_triage_body">Des mots plus faciles, sous votre niveau, que vous n’avez pas encore triés.</string>
+    <string name="today_triage_title">Mots plus faciles</string>
+    <string name="today_triage_body">Des mots sous votre niveau que vous n’avez pas encore triés.</string>
 
     <string name="phrasebook_intro">Choisissez une situation pour voir les expressions qui conviennent, du soutenu au familier.</string>
     <string name="phrasebook_practise">S’entraîner aux situations</string>
@@ -820,14 +822,17 @@
     <string name="study_wait_later">Arrêter pour l’instant</string>
     <string name="triage_mix">En glisser aussi quelques-uns dans mes nouvelles cartes</string>
     <string name="triage_learn_help">Me l’apprendre</string>
-    <string name="triage_unsure_help">Vérifier dans 1 à 3 jours</string>
-    <string name="triage_familiar">Plutôt connu</string>
+    <string name="triage_unsure_help">Le revoir dans 1 à 3 jours</string>
+    <string name="triage_familiar">Je connais</string>
     <string name="triage_familiar_help">Le revoir de temps en temps</string>
-    <string name="triage_ignore">Ignorer</string>
-    <string name="triage_ignore_help">Ne plus le montrer</string>
+    <string name="triage_ignore">Ne plus afficher</string>
+    <string name="triage_ignore_help">Le retirer des révisions</string>
     <string name="settings_mix_easier">Mêler des mots plus faciles aux nouvelles cartes</string>
     <string name="settings_mix_easier_help">Quelques mots plus faciles, pas encore triés, prennent une partie des nouvelles cartes du jour</string>
     <string name="study_type_answers">Taper les réponses</string>
+    <string name="study_new_word">Nouveau mot</string>
+    <string name="study_new_other">Nouveau</string>
+    <string name="study_done_met">Nouveau dans cette séance</string>
     <string name="study_easier_label">Mot plus facile</string>
     <string name="study_easier_title">Un mot plus facile</string>
     <string name="study_easier_body">Ce mot est sous votre niveau. Quelques-uns sont mêlés chaque jour à vos nouvelles cartes, pour vérifier que vous les connaissez. Vous pouvez arrêter ici, depuis le menu pendant la révision ou dans les réglages.</string>
@@ -835,8 +840,6 @@
     <string name="study_easier_keep">Les garder</string>
     <string name="settings_easier_per_day">Mots plus faciles par jour</string>
     <string name="mistakes_you_answered">Votre réponse : %1$s</string>
-    <string name="mistakes_why_right">Pourquoi</string>
-    <string name="mistakes_why_wrong">Pourquoi c’est celle-ci</string>
     <string name="phrasebook_other">Autres situations</string>
     <string name="folder_expanded">Ouvert</string>
     <string name="folder_collapsed">Fermé</string>
@@ -999,6 +1002,7 @@
     <string name="gender_elision_hint">Retenez-le avec un ou une (%1$s) : le ou la deviendrait l’ et cacherait le genre.</string>
     <string name="gender_comes_back">Ce nom reviendra plus tard dans la série.</string>
     <string name="gender_to_review">À revoir</string>
+    <string name="review_show_more">En voir %1$d de plus</string>
     <string name="gender_empty">Aucun nom ne correspond encore à vos niveaux. Ajoutez-en dans les réglages.</string>
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
     <string name="lookup_title">Rechercher</string>
@@ -1013,10 +1017,10 @@
     <string name="browse_sort_status">Progression</string>
     <string name="browse_sort_best">Pertinence</string>
     <string name="browse_sort_best_help">Les plus proches de la recherche d’abord, puis les mots plus faciles et plus courants</string>
-    <string name="browse_sort_status_help">Nouvelles d’abord, puis en cours, connues, fragiles, maîtrisées et ignorées</string>
+    <string name="browse_sort_status_help">Nouvelles d’abord, puis en cours, connues, à vérifier, « Je connais » et ignorées</string>
     <string name="browse_sort_order">Tri : %1$s</string>
     <string name="browse_filter_status">Votre progression</string>
-    <string name="browse_filter_status_help">Où en est chaque carte dans votre apprentissage : pas commencée, en cours ou connue, ou marquée par vous comme fragile, maîtrisée ou ignorée.</string>
+    <string name="browse_filter_status_help">Où en est chaque carte dans votre apprentissage : pas commencée, en cours, ou connue d’après vos révisions. « Je connais », « À vérifier » et « Ignorée » sont celles que vous avez marquées vous-même.</string>
     <string name="browse_filter_level">Niveau</string>
     <string name="browse_filter_type">Catégorie</string>
     <string name="browse_filter_type_help">Les expressions sont des tournures toutes faites, expressions idiomatiques comprises (tout de suite ; poser un lapin, ne pas venir au rendez-vous). Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant). Choisissez-en plusieurs pour les voir ensemble.</string>
@@ -1105,7 +1109,6 @@
     <string name="lesson_build_tap">Touchez les mots ci-dessous pour construire la phrase.</string>
     <string name="lesson_build_clear">Recommencer</string>
     <string name="lesson_new_best">Nouveau record</string>
-    <string name="lesson_finished_body">Relisez les exemples pour les réponses manquées, puis entraînez-vous encore avec d’autres phrases.</string>
     <string name="lesson_not_done_yet">La leçon compte comme faite dès que vous trouvez quatre bonnes réponses sur cinq.</string>
     <plurals name="lesson_sentences_added">
         <item quantity="one">%1$d phrase de cette leçon rejoint vos nouvelles cartes et revient en révision comme vos mots.</item>
@@ -1136,7 +1139,7 @@
     <string name="pick_clear">Effacer</string>
     <string name="pick_learn">Apprendre</string>
     <string name="pick_known">Je les connais</string>
-    <string name="pick_hide">Masquer</string>
+    <string name="pick_hide">Ne plus afficher</string>
     <string name="pick_empty">Plus rien à trier sous votre niveau.</string>
     <string name="pick_none_found">Aucun mot ne correspond.</string>
     <plurals name="lesson_start">
@@ -1180,14 +1183,14 @@
         <item quantity="other">%1$d mots placés en tête de vos nouvelles cartes</item>
     </plurals>
     <plurals name="pick_done_known">
-        <item quantity="one">%1$d mot marqué comme connu</item>
-        <item quantity="many">%1$d mots marqués comme connus</item>
-        <item quantity="other">%1$d mots marqués comme connus</item>
+        <item quantity="one">%1$d mot marqué « Je connais »</item>
+        <item quantity="many">%1$d mots marqués « Je connais »</item>
+        <item quantity="other">%1$d mots marqués « Je connais »</item>
     </plurals>
     <plurals name="pick_done_hide">
-        <item quantity="one">%1$d mot masqué</item>
-        <item quantity="many">%1$d mots masqués</item>
-        <item quantity="other">%1$d mots masqués</item>
+        <item quantity="one">%1$d mot ne s’affichera plus</item>
+        <item quantity="many">%1$d mots ne s’afficheront plus</item>
+        <item quantity="other">%1$d mots ne s’afficheront plus</item>
     </plurals>
     <plurals name="lessons_known_words">
         <item quantity="one">Vous connaissez %1$d mot sur %2$d</item>
@@ -1229,8 +1232,8 @@
     <string name="entry_unlisted_paused">Ce mot est désormais exclu de vos niveaux et de vos thèmes, donc ses révisions sont en pause. Votre progression est conservée.</string>
     <string name="entry_unlisted_keep">Continuer à le réviser</string>
     <string name="word_status_learning">Déjà dans vos révisions.</string>
-    <string name="word_status_mastered">Vous l’avez marqué comme connu.</string>
-    <string name="word_status_ignored">Vous avez masqué ce mot. Ouvrez-le pour le retrouver.</string>
+    <string name="word_status_mastered">Vous l’avez marqué « Je connais ».</string>
+    <string name="word_status_ignored">Vous avez choisi de ne plus afficher ce mot. Ouvrez-le pour le retrouver.</string>
     <string name="word_not_in_deck">Ce mot n’est pas dans les cartes. Vous pouvez en faire votre propre carte.</string>
     <string name="word_in_this_text">Dans ce texte : %1$s</string>
     <string name="word_open">Ouvrir le mot</string>
@@ -1501,7 +1504,6 @@
         <item quantity="many">%1$d questions</item>
         <item quantity="other">%1$d questions</item>
     </plurals>
-    <string name="phrase_progress">Question %1$d</string>
     <string name="phrase_type_missing">Les mots manquants</string>
     <string name="phrase_q_meaning">Qu’est-ce que ça veut dire ?</string>
     <string name="phrase_q_in_french">Comment le dit-on en français ?</string>
@@ -1512,12 +1514,11 @@
     <string name="phrase_also_right">Également juste</string>
     <string name="phrase_sentence_used">La phrase disait : %1$s</string>
     <string name="phrase_other_choices">Les autres choix</string>
-    <string name="phrase_choice_gloss">%1$s : %2$s</string>
+    <string name="phrase_choice_gloss">%1$s · %2$s</string>
     <string name="phrase_no_card">Ce petit mot s’apprend dans les leçons plutôt que sur une carte.</string>
     <string name="phrase_see_results">Voir le résultat</string>
     <string name="phrase_results_score">%1$d sur %2$d du premier coup</string>
     <string name="phrase_results_all_right">Tout juste du premier coup.</string>
-    <string name="phrase_results_missed">À revoir</string>
     <string name="phrase_study_all">Tout étudier</string>
     <string name="phrase_practise_missed">Revoir celles-ci</string>
     <string name="phrase_another_round">Une autre série</string>
@@ -1565,7 +1566,7 @@
     <string name="reminder_times_hint_click">Cliquez sur une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="tour_grading_body_click">Retrouvez la réponse, cliquez sur Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>
     <string name="tour_learn_body_click">Des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, des leçons de A1 à C2 et des expressions pour des situations réelles.\n\nCliquez sur un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
-    <string name="tour_states_body_click">Cherchez n’importe quel mot en français ou en anglais, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nMaîtrisée : revient rarement.\nFragile : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
+    <string name="tour_states_body_click">Cherchez n’importe quel mot en français ou en anglais, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nJe connais : revient rarement.\nÀ vérifier : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_settings_body_click">Changez votre niveau, votre rythme, les couleurs, les sons et les rappels, sauvegardez votre progression ou revoyez cette visite.\n\nLe menu Aller et ses raccourcis permettent de changer de page.</string>
     <string name="stats_hard_help_click">Oubliés au moins deux fois ces 30 derniers jours. Cliquez sur l’un d’eux pour le revoir.</string>
     <string name="lesson_tap_hint_click">Cliquez sur un mot français pour voir ce qu’il veut dire.</string>

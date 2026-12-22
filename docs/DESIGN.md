@@ -12,7 +12,7 @@ The links go both ways. Lessons are suggested from the words the learner already
 
 Requirements that shape everything else:
 
-- Spaced repetition, with cards that can be marked Mastered, Shaky (known, but not well), or Ignored.
+- Spaced repetition, with cards that can be marked **I know it**, **Not sure**, or **Ignored**.
 - France and Québec French together, with the learner's region first and the other visible.
 - Rich cards: translations, examples, synonyms, opposites, and register (soutenu, courant, familier…).
 - Both directions (French → English and English → French), and a choice between flipping and typing.
@@ -33,9 +33,9 @@ New cards a day and the maximum of reviews keep the workload steady. Every new c
 
 A session never ends on a bare countdown. When the only cards left are in a learning step of a few minutes, the screen says so. It offers to go through them now, to take a few more cards while they wait, or to stop. Today's button counts the cards that can be answered at once.
 
-### Mastered and shaky cards
+### Cards marked I know it or Not sure
 
-Marking a card mastered sets its stability to at least 180 days, so it comes back rarely but still comes back (this can be turned off in Settings). Marking it shaky sets stability to 3 days and makes it due in one to three days, so sorting a hundred words doesn't bring a hundred back the next morning. Mastered intervals are fuzzed for the same reason. The shaky flag clears itself once the card's stability passes 21 days. The mastered flag clears itself when the card is forgotten (rated Again), since a forgotten word isn't mastered and shouldn't be hidden when mastered words are switched off. The flags change the memory model instead of hiding cards.
+The app stores the mark **I know it** as mastered and **Not sure** as shaky, the words used here. Marking a card mastered sets its stability to at least 180 days, so it comes back rarely but still comes back (this can be turned off in Settings). Marking it shaky sets stability to 3 days and makes it due in one to three days, so sorting a hundred words doesn't bring a hundred back the next morning. Mastered intervals are fuzzed for the same reason. The shaky flag clears itself once the card's stability passes 21 days. The mastered flag clears itself when the card is forgotten (rated Again), since a forgotten word isn't mastered and shouldn't be hidden when mastered words are switched off. The flags change the memory model instead of hiding cards.
 
 ### Card directions
 
@@ -57,7 +57,7 @@ Lexique marks words like *poêle* or *poste* as epicene because it does not sepa
 
 ### Levels
 
-The setup asks for a level, but all levels stay enabled. The level decides the order of new cards: cards at or above the learner's level come first, easier ones later. Within a level, the most frequent words come first, with an expression or idiom from the core deck after every four words. A beginner meets « bonjour » and « merci » early, without a long run of idioms. The learner can change how often expressions come, or shuffle each level instead. Above A1, the learner can sort the easier words quickly (know it / not sure / learn it). "Know it" marks the card mastered, and "not sure" marks it shaky so it gets checked within a few days. "Learn it" moves it to the front of the new-card queue. A B2 learner can still have gaps in A2 vocabulary, and hiding easier cards would leave those gaps open.
+The setup asks for a level, but all levels stay enabled. The level decides the order of new cards: cards at or above the learner's level come first, easier ones later. Within a level, the most frequent words come first, with an expression or idiom from the core deck after every four words. A beginner meets « bonjour » and « merci » early, without a long run of idioms. The learner can change how often expressions come, or shuffle each level instead. Above A1, the learner can sort the easier words quickly (learn it / not sure / I know it / don't show again). "I know it" marks the card mastered, and "not sure" marks it shaky so it gets checked within a few days. "Learn it" moves it to the front of the new-card queue. A B2 learner can still have gaps in A2 vocabulary, and hiding easier cards would leave those gaps open.
 
 ### Topic focus
 
@@ -117,7 +117,7 @@ Features that have settings or need a sentence of explanation get a small (i) ne
 
 ### Picking easier words from a list
 
-Sorting easier words one by one works well for a few dozen, but a B2 learner can have hundreds below their level. **Pick from a list** shows them all at once, with search and level filters, so the learner can tick the ones they know (or want) and act on them together. Today has one row for them, **Fill in the gaps**, which opens the one-by-one sorting. The list is a button at the top of that screen, and both share one Undo.
+Sorting easier words one by one works well for a few dozen, but a B2 learner can have hundreds below their level. **Pick from a list** shows them all at once, with search and level filters, so the learner can tick the ones they know (or want) and act on them together. Today has one row for them, **Easier words**, which opens the one-by-one sorting. The list is a button at the top of that screen, and both share one Undo.
 
 ### Appearance
 
@@ -141,7 +141,11 @@ A page that is read (a text, a lesson, a situation, a common mistake, or a word'
 
 Studying keeps its card in the middle of the page, where a flashcard is expected, and uses the room beside it. Once the page has room for a panel at the card's side, the session's overview stands in the bottom right corner. It holds the cards left, the choice between all the day's cards, its reviews, and its new cards, and the daily goal with the streak. An arrow at the panel's top folds it down to the goal's bar, level with the answer buttons, and the app remembers the fold. The top bar has no button for this panel, and runs the whole width of the page, so Close is at its edge. The answer buttons stand on the page under the card, with the same margin above them as below, and a card longer than the page fades out before it reaches them. Opening and folding the panel, and the switch and the title that change places with it, move on the theme's springs.
 
+On a phone the card has one line above it, with how far the session is, Undo, and the ⋮ menu. The choice between all cards, reviews, and new cards is made once a session at most, so it is in the menu with the other things a learner seldom changes. Until the answer opens, the word stands down the page, where the eyes rest, and it moves up to make room. A word never studied before is labelled, since a learner answers a new word differently from one they should know. The page a session ends on lists the new words and the ones that slipped, because those are what the learner can still do something about.
+
 A trainer, a drill, and a lesson's questions follow the same plan, since each shows one question at a time. The question keeps to the middle of the page, and the corner panel holds the round. For a round with an end, that is the question's number and a bar. For one without, it is the running score and the way back to the setup. A narrow page says the same in a line under its top bar.
+
+The answer comes in one place too. A panel at the foot of the page says right or not quite, with a tick or a cross, and gives the right answer and the reason. **Next** is the last thing on it, so it stays under the thumb from question to question. When the text is long it scrolls, and **Next** stays. A few links at most stand above it, and the rest are in the panel's ⋮ menu. A round ends on the list of what was missed, since a score alone doesn't say what to look at again.
 
 On a wide layout every page's top bar runs the whole width of the page. Back, Close, and the page's buttons stand at its edges, as they do in a desktop window, and what is under the bar keeps to a column in the middle. The empty page at the column's sides scrolls the page too, and with a mouse the scrollbar stands at the page's far edge, not at the column's. A bar of actions at the foot of such a page, as for the words ticked in Pick easier words, is a rounded panel at the foot of the column.
 

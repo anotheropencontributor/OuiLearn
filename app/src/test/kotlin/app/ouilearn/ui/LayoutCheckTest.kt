@@ -93,6 +93,7 @@ import app.ouilearn.ui.res.settings_general
 import app.ouilearn.ui.res.settings_study
 import app.ouilearn.ui.res.settings_theme
 import app.ouilearn.ui.res.stats_streak
+import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
@@ -348,6 +349,15 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         click(Res.string.mistakes_practise_mix)
         waitFor(Res.string.mistakes_mix_title)
         capture("mistake-drill")
+        // The mix also has typed questions.
+        if (exists(Res.string.study_check)) return
+        // Whichever choice this is, the panel at the foot says so, with its reason and Next.
+        val choice = hasClickAction() and SemanticsMatcher("a choice") { node ->
+            node.config.getOrNull(SemanticsProperties.Role) == Role.Button && node.config.getOrNull(SemanticsProperties.Text)?.joinToString("")?.isNotBlank() == true
+        }
+        compose.onAllNodes(choice).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        capture("mistake-answer")
     }
 
     private fun study() {
@@ -470,11 +480,13 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         waitFor(Res.string.lesson_phrases)
         capture("lesson")
         scrollCapture("lesson", 6)
-        // A long lesson at a large font scale can still be mid-page after the captures, where
-        // neither Practise button is composed, so go back to the one at the top.
-        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
-        idle()
+        // A lesson not practised yet has its Practise button at the end on a phone, and beside the
+        // page on a wide window. A long lesson can still be mid-page after the captures.
         val start = hasText(runBlocking { getPluralString(Res.plurals.lesson_start, 9, 9) }.substringBefore("("), substring = true) and hasClickAction()
+        if (compose.onAllNodes(start).fetchSemanticsNodes().isEmpty()) {
+            compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(start)
+            idle()
+        }
         compose.onAllNodes(start).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
         waitFor(Res.string.lesson_gap_prompt)

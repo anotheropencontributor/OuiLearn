@@ -124,7 +124,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 3. New cards, up to what is left of the daily allowance, spread evenly between the reviews.
    - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. With it on, there are no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`). A backlog then shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen still gets its new cards.
    - A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
-   - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or Mostly familiar was never introduced, so its later reviews don't use up new cards.
+   - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
    - If **Mix easier words into new cards** is on, up to `easierPerDay` of those slots go to unsorted easier words. These come from the same pool as the sorting screen.
 
 The day's counts run from the start of the study day to its end, not to the end of time. They cover cards introduced, reviews against the limit, and reviews towards the goal. A clock that was ahead for a while can leave reviews and cards dated later, and so can a backup from such a device. Those count on the day they are dated. They don't use up today's new cards and reviews, and they don't make today's goal look met.
@@ -179,7 +179,7 @@ In a session, sentences take at most a third of the day's new cards (`StudyRepos
 
 The scheduler comes from `StudyRepository.scheduler`. **Count time in study days** (`studyDayIntervals`) is on by default. With it on, the time since a card's last review is counted in study days, as Anki does. A review at 10 p.m. and the next one at 8 a.m. are then a day apart. By the clock they are ten hours apart, and the second would count as a same-day review. With the setting off, the exact time counts. Either way, a card given three days comes back on the third study day after its review, at the same time of day (`StudyDay.after`). A night when the clocks change has 23 or 25 hours, so that time moves by up to an hour to keep the card on its day. FSRS adds some fuzz to each interval. It is seeded from the card's id, direction, and review count (`StudyRepository.seed`), so the interval under each button is the one the card then gets. The three passing buttons share one draw, which keeps Hard no longer than Good and Good no longer than Easy.
 
-`StudyViewModel` drives the screen. It shows a card and checks typed answers with `AnswerChecker`. It previews the next interval for each rating, writes the review and the new card state, and keeps an undo stack. Undo passes over an answer whose card has changed since, for example one marked as mastered on its word's page.
+`StudyViewModel` drives the screen. It shows a card and checks typed answers with `AnswerChecker`. It previews the next interval for each rating, writes the review and the new card state, and keeps an undo stack. Undo passes over an answer whose card has changed since, for example one marked on its word's page. It keeps the session's answers in order too, and works out from them the new words and the ones answered Again (`metWords`, `slippedWords`) for the page the session ends or waits on.
 
 - `AnswerChecker` counts 1990 reform spellings as right through `ReformSpelling`, like the conjugation, trainer, and Common mistakes checks.
 - A typed English answer is checked against the card's meanings and its `accept` answers, which the card doesn't show. `AnswerChecker.checkEnglish` names the meaning that matched, and the card's first meaning when an `accept` answer did.
@@ -203,7 +203,7 @@ The streak on Today reads only the reviews after the last day the goal was check
 
 `TodayProgress.dueNow` counts every card to review today. `waiting` counts those of them in a learning step that isn't over (`StudyRepository.observeStepsWaiting`, which emits again as each step ends). Today's button counts only the cards a session shows at once (`dueReady`), so it doesn't open onto a countdown. The widget, the reminder, and the tablet's **To review** square keep the full count.
 
-The keyboard button in the top bar switches between flipping and typing (`settings.answerMode`), for this session and the next. On an iPhone, it and the report flag are lines of the bar's ⋯ menu. The bar iOS draws there is too narrow for four buttons and the count of cards left.
+The keyboard button in the top bar switches between flipping and typing (`settings.answerMode`), for this session and the next. On a narrow page, it and the report flag are lines of the bar's menu (⋮, or ⋯ on an iPhone), which leaves room for the session's progress.
 
 `StudyRepository.buildSession` returns the queue with the ids of the easier words it mixed in. A new card from that set carries an **Easier word** chip. Tapping the chip explains why the word is there and offers to stop. The same switch is in the menu (`StudyViewModel.setMixEasier`). Turning it off changes the setting, and the easier words still queued in the session leave it.
 
@@ -221,14 +221,14 @@ Both spreads use the card's seed, so a long sorting session doesn't bring every 
 
 - Learn it gives the card priority 1.
 - Not sure marks it shaky.
-- Mostly familiar marks it mastered, so it comes back every few months.
-- Ignore marks it ignored.
+- I know it marks it mastered, so it comes back every few months.
+- Don't show again marks it ignored.
 
 Words are read aloud when shown, unless autoplay is off. The last 50 choices are kept in `TriageHistory`, a small preferences file, so Undo still works after the screen is closed and reopened. Undo puts the cards back to new and skips a word that has been studied since. The screen also offers the mix-into-new-cards switch.
 
 `PickWordsScreen` shows the same untouched easier words as a scrollable list. It opens from the list icon in the sorting screen's top bar, or from **Pick from a list** on Today. `CardDao.untriagedWords` gives one row per entry with its term, gloss, and level. The term is swapped for the learner's regional form from `DeckRepository.regionalTerms`, which Browse and a topic's word list also use, there with that form's own gender (`EntryRow.shownAs`). A search field and level chips filter the list.
 
-The learner ticks words, or uses **Select all** to take every word the search and level chips leave. Then one action applies to all of them: **Learn**, **I know them**, or **Hide**. It is saved in one database transaction (`StudyRepository.prioritiseAll` or `setFlagAll`), like the other buttons that add many words at once. These go through the same `TriageHistory`, so the snackbar's Undo and the sorting screen's Undo both work.
+The learner ticks words, or uses **Select all** to take every word the search and level chips leave. Then one action applies to all of them: **Learn**, **I know them**, or **Don't show again**. It is saved in one database transaction (`StudyRepository.prioritiseAll` or `setFlagAll`), like the other buttons that add many words at once. These go through the same `TriageHistory`, so the snackbar's Undo and the sorting screen's Undo both work.
 
 Tapping a word outside its box opens its page, as in Browse. The list loads again on return, since the word may have been started or sorted there. Back on the sorting screen, words sorted in the list meanwhile are taken out of its queue (`TriageViewModel.dropSorted`).
 
@@ -266,7 +266,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - A typed gap also takes, as **Also right**, a synonym or variant from the card that can be typed as it is, and shows the words the sentence used. It leaves out those marked for the other region (`PhraseItem.elsewhere`) and those that don't fit one sentence (`PhraseDrill.SYNONYM_MISFITS`: *il existe* for *il y a deux jours*).
   - Where the gap holds an adverb of the sentence's own (*vaut vraiment le coup*), the phrase typed without it is right too. Where the sentence elides the phrase (*Pour peu qu'il fasse beau*), the phrase typed in full is right too (`PhraseDrill.unelided`), and a space follows the blank.
   - What it does shows the word's example, with the word in bold, when the word has one job.
-  - Feedback: after every answer it shows the card's note (`PhraseItem.note`, left out for the other region's stand-in) and what each other choice is in the other language (`PhraseQuestion.glosses`). For What it does, it shows the two easiest words that do only each other job.
+  - Feedback: after every answer it shows the card's note (`PhraseItem.note`, left out for the other region's stand-in) and, after a wrong pick, what that choice is in the other language (`PhraseQuestion.glosses`). **The other choices** shows the rest. For What it does, it shows the two easiest words that do only each other job.
   - `PhraseRound` brings a missed question back once at the end and counts first tries only. It lives in memory, so there is no second queue.
   - Points: a right answer on the first try, or one counted as right, goes to `ActivityProgress.recordPhraseRight`. That counts it for the points and stars (two points each and a star for every 20) and for the trainer's routine item (`PhraseKind.routineKind`).
   - The results list the missed phrases with **Study**, **Study them all**, and **Practise these again**.
@@ -402,7 +402,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - A last check later than yesterday goes back to yesterday, so today's reviews count. That happens with a clock that was ahead, or a backup from such a device. Recorded days stay, those after today included, since a clock that is behind now looks the same as one that was ahead.
   - `StatsRepository` takes the recorded days, and counts the days after the last check, today included, from the reviews. The best streak leaves out days after today.
 - Progress (`ui/stats`): `StatsRepository.overview` adds a study calendar and the hard words, each word opening its page.
-  - The calendar shows whole weeks for the last 18, starting on the locale's first day of the week. Each day is shaded by how close it came to the goal.
+  - The calendar shows whole weeks for the last 18, starting on the locale's first day of the week. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
   - The hard words are those answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words.
 - Backups (`data/BackupManager.kt`, `core/backup`): settings, cards, reviews, the learner's own cards, notes, lesson scores, missed genders, and practice counts, as JSON. The file is gzipped unless **Compress backups** is off, or encrypted.
   - `BackupFile` in core reads and writes the JSON and defines the encrypted layout. `BackupCodec` (one for the JVM, one for iOS) does the compression and the encryption. `data/BackupRecords.kt` converts between database rows and backup records.
@@ -467,12 +467,13 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
     - `StudyRoute` takes the whole width as well and wraps itself in `CentredOverviewFrame`. The card's column (`FocusWidth`) stays in the middle of the page under a top bar that runs the whole width.
     - The panel shows once the window leaves room for a 240 dp panel on each side of the column. It stands in the bottom corner at the end of the page (`OverviewSwitch.corner`) and takes the margin beside the column, up to 328 dp. The top bar has no `OverviewButton` for it.
     - The panel's arrow folds it down to the daily goal. The fold is a stored setting with no row in Settings (`Settings.studyOverviewFolded`, key `study_overview_folded`, off by default, kept in backups). Free practice doesn't count towards the goal, so its panel has no arrow.
-    - While the panel is whole it holds the cards left and the session's switch, and the top bar names the page. Folded, the switch is back under the top bar and the bar counts the cards left, as on a phone.
+    - While the panel is whole it holds the cards left and the session's switch, and the top bar names the page. Folded, the switch is back under the top bar and the bar counts the cards left. A narrow page has no switch: the three choices are at the top of the ⋮ menu, and the bar's title is the session's progress and the cards left (`SessionLine`).
     - `Overview(level = …)` raises a panel shorter than the room at the page's foot until its middle is level with the buttons under the card.
     - On a page wider than the column, the buttons stand on the page with `FOOT_MARGIN` above and below them instead of on the shaded bar. A phone and a 7-inch tablet held upright keep the bar. The hairline progress bar under the top bar is left out while the panel shows. Without the panel it runs across the whole page, under a top bar that does too. On a screen shorter than a tablet's with no room for the panel, such as a phone on its side, the margin is the bar's own 12 dp (`FOOT_MARGIN_SHORT`), so the card keeps its height.
   - The trainers' corner panel:
     - `Centred` in `RouteScreen.kt` wraps the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, Practise situations, and sorting easier words in `CentredOverviewFrame`. `LessonScreen` does the same for a lesson's exercises.
     - `CentredColumn` puts the page's column in the middle (`Modifier.centredPage`, at the width in `LocalCentredColumn`) and an `Overview` in the corner. `RoundOverview` is the panel's content for a round: its place, a bar where the round has an end, a note, and an action such as **Change setup**.
+    - `QuestionPage` lays out one question of a trainer, drill, or lesson, with `AnswerChoice` for a choice and `TypedAnswer` for a typed one. Once it is answered, `AnswerPanel` stands at the foot with the verdict, the answer, up to two links (more go in its menu), and Next. `RoundLine` is the line at the top. `EndPage` and `ReviewList` make the page a round, a lesson, or a study session ends on.
     - `cornerOverview()` is true while the frame has room for the panel. The page then leaves out the status line or the hairline progress bar that a phone shows under the top bar.
     - Sorting easier words and Practise situations centre their column and show no panel.
   - Scrolling beside a column (`ui/components/PageScroll.kt`):
@@ -497,7 +498,7 @@ Tapping a word outside its box opens its page, as in Browse. The list loads agai
   - The screens that ask a question with choices use `AnswerKeys` (`ui/components/AnswerKeys.kt`). While the question is open, 1 to 9 pick a choice. Once it is answered, Enter or Space call Next. `ChoiceKeyHint` and `NextKeyHint` draw the key on the button, only while `LocalShowShortcuts` is true.
   - A screen with a typed answer clears the focus once the answer is checked, so the text field lets Enter through.
   - Icon-only buttons sit in `Tip` (`ui/components/Tip.kt`), Material's plain tooltip on hover or a long press.
-- Mouse (`ui/components/PointerInput.kt`, with `android` and `jvm` versions): `RightClickMenu`, `SelectableText`, and `Scrollbar` leave the content as it is on Android. On the desktop they use Compose's menus, selection, and scrollbars. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words: open the word, add it to new cards, mark it as mastered, stop or start showing it, or copy the French.
+- Mouse (`ui/components/PointerInput.kt`, with `android` and `jvm` versions): `RightClickMenu`, `SelectableText`, and `Scrollbar` leave the content as it is on Android. On the desktop they use Compose's menus, selection, and scrollbars. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words: open the word, add it to new cards, mark it **I know it**, stop or start showing it, or copy the French.
 - Wide layouts: while `LocalWideLayout` is true, Topics and Lessons are grids of columns at least 300 dp wide. Phones keep the single column.
   - From 840 dp, Settings shows its folders beside the open one. Back returns to the first folder, then leaves Settings.
   - From 840 dp, Progress puts its sections in two columns. Both screens are up to 1200 dp wide.

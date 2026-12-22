@@ -23,7 +23,7 @@
 <p><b>Reviews</b></p>
 <ul>
 <li>French to English, English to French, or both, plus optional listening cards. Flip the card or type your answer, with gender and accents checked</li>
-<li>Mark any card Mastered, Shaky, or Ignored</li>
+<li>Mark any card as known, unsure, or ignored</li>
 </ul>
 
 <p><b>Your data</b></p>

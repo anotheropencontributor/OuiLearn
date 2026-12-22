@@ -11,7 +11,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - More taps in lessons, situations, and texts open the right card. A participle used as an adjective opens the adjective (« je suis partant », « Désolée, je suis en retard »), and expressions with a comma, such as « l'addition, s'il vous plaît », open as one card.
 - On a verb's page, the English under each form is a meaning of the verb as it is written: « j'assieds » reads "I seat", not "I sit down". Conjugation can now ask reflexive verbs such as « se cabrer ».
 - New word cards for « meilleur » (better), « info », and « diapo ».
-- New word cards for the numbers: « un » to « vingt », the tens up to « quatre-vingt-dix », « cent », and « mille », with notes on how they are said and written. They are in the Dates, numbers and measures topic and the Numbers and prices lesson, and a typed English answer can use digits, such as 2 for « deux ». Listening cards say which numbers sound like other words, such as « vingt » and « vin ». If you had already added a number as a card of your own, that card and its progress stay, and the new card is separate. You can delete yours, or mark the new one **Mastered**.
+- New word cards for the numbers: « un » to « vingt », the tens up to « quatre-vingt-dix », « cent », and « mille », with notes on how they are said and written. They are in the Dates, numbers and measures topic and the Numbers and prices lesson, and a typed English answer can use digits, such as 2 for « deux ». Listening cards say which numbers sound like other words, such as « vingt » and « vin ». If you had already added a number as a card of your own, that card and its progress stay, and the new card is separate. You can delete yours, or mark the new one **I know it**.
 - A new A1 learner meets the first phrases and the numbers in turn: « bonjour », « un », « merci », « deux ». The numbers come in counting order.
 - A new B1 lesson, Talk about amounts and figures, covers big numbers, rough amounts such as « une vingtaine », fractions, percentages, and ordinals, and how France and Québec write them. A new card and a common mistake explain that the English billion is « un milliard », and « trente-sous » (a quarter) joins the Québec money words. Words for rough amounts, « virgule », « tiers », and « pourcentage » now come at more sensible levels.
 - The lessons Ask the time and Days and plans teach more: minutes past and to, « midi et demi », the 24-hour clock in speech, saying the date (« le lundi 21 décembre », « le premier mai »), and years.
@@ -35,6 +35,18 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Many A1 to B2 word cards have clearer meanings. The most common one comes first, repeated ones are merged, and a meaning that only the reflexive verb has is marked, such as « (se plaindre) to complain ». Their synonyms and opposites no longer include words that mean something else.
 - Typed answers in lessons and Common mistakes accept more ways to say the same thing, such as « À quelle heure ouvre le magasin ? » for « Quand est-ce que le magasin ouvre ? ».
 - Fixed some inaccuracies in word cards and their examples, phrase and topic cards, lessons, Common mistakes, and reading texts, including some exercises that marked a correct answer wrong. Examples that only fit one region now show for that region only.
+
+### Studying and practice
+
+- Every drill, lesson, and trainer now answers in the same place: a panel at the foot of the page with a tick or a cross, the right answer, the reason, and **Next**, which no longer moves. The right choice is ticked and a wrong one crossed, so nothing depends on colour. The line at the top shows how far the round is in the same way everywhere.
+- The end of a lesson, a drill, or a round lists what you missed, with the right answer. Lessons and Common mistakes give the reason too. After a weak lesson, **Practise again** comes first. After a good one, the next lesson does, with the links to go further.
+- On a phone, a lesson you haven't practised yet has its **Practise** button at the end, after the explanations and before the links to go further. Once you've practised it, the button is at the top too.
+- A study session ends on the new words you met and the ones that slipped. Tap one to open its page.
+- On a phone, the study card has one line above it: how far you are, Undo, and the ⋮ menu. The menu now holds the choice between all cards, reviews, and new cards, and **Type the answers**. A word you have never studied says **New word**, and what it means is centred under it. A card from English to French no longer repeats the meanings it asked with.
+- A lesson's links to situations, mistakes, and other practice come after its practice button.
+- At the largest text sizes, a long word on a card no longer breaks before its last letter.
+- Each mark has one name: **I know it** (was Mastered), **Not sure** (was Shaky), and **Ignored**, with **Don't show again** as the action. Sorting easier words uses the same names, and **Fill in the gaps** on Today is now called **Easier words**, like the page it opens. Your marks stay as they were.
+- The sheet for a tapped word starts with what it means in that text.
 
 ### Typed answers
 
@@ -78,6 +90,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - The first page of setup says Welcome under Bienvenue. Its language choice is now headed **Interface language · Langue de l’interface**, and Settings calls it **Interface language** too, which makes clear that it sets the app's language, not the French you learn.
 - On the desktop, setup says that a reminder comes only while OuiLearn is open.
+- On the desktop, setup and Settings no longer offer vibration.
+- In the check that suggests a level, the button for the next sentence no longer looks like the page's own **Next**.
 
 ### Le or la?
 
@@ -98,6 +112,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Study and backups
 
+- The study calendar goes by the goal each day had. A new goal no longer changes which past days show as met. Its days are also larger, so they are easier to tap.
+- The days of a routine show a tick when they are picked.
 - Now and then, **Hard** showed a longer interval than **Good**, or **Good** a longer one than **Easy**, because each got its own small random shift. They now share one, so the buttons keep their order.
 - Undo no longer takes back a change you made to a card after answering it, such as marking it as mastered on its page. It goes to the answer before.
 - If an update of the cards can't be saved, for example because the disk is full, OuiLearn opens with the cards it has and tries again at the next start. Before, the app could not open.

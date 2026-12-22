@@ -16,15 +16,17 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.animation.core.VisibilityThreshold
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -78,6 +80,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
@@ -86,6 +89,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -111,6 +115,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -118,16 +123,18 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -155,6 +162,7 @@ import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
+import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.FootOfPage
@@ -182,6 +190,9 @@ import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.PosTag
+import app.ouilearn.ui.components.ReviewItem
+import app.ouilearn.ui.components.ReviewList
+import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appViewModel
@@ -221,6 +232,7 @@ import app.ouilearn.ui.res.celebrate_streak
 import app.ouilearn.ui.res.flag_ignored_action
 import app.ouilearn.ui.res.flag_mastered_action
 import app.ouilearn.ui.res.flag_shaky_action
+import app.ouilearn.ui.res.gender_to_review
 import app.ouilearn.ui.res.rate_spoken
 import app.ouilearn.ui.res.rate_suggested
 import app.ouilearn.ui.res.word_copy_french
@@ -240,6 +252,7 @@ import app.ouilearn.ui.res.shortcut_study
 import app.ouilearn.ui.res.study_add_note
 import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_done_body
+import app.ouilearn.ui.res.study_done_met
 import app.ouilearn.ui.res.study_done_new
 import app.ouilearn.ui.res.study_done_reviews
 import app.ouilearn.ui.res.study_done_title
@@ -265,6 +278,8 @@ import app.ouilearn.ui.res.study_mode_new
 import app.ouilearn.ui.res.study_mode_new_short
 import app.ouilearn.ui.res.study_mode_practice
 import app.ouilearn.ui.res.study_mode_reviews
+import app.ouilearn.ui.res.study_new_other
+import app.ouilearn.ui.res.study_new_word
 import app.ouilearn.ui.res.study_next_new
 import app.ouilearn.ui.res.study_next_reviews
 import app.ouilearn.ui.res.study_nothing_due
@@ -376,11 +391,17 @@ private fun StudyPage(
     // The middle of the buttons under the card, down from the top of the window, for the overview to stand level with.
     var footLine by remember { mutableStateOf<Float?>(null) }
 
+    // How far through the session: answered cards out of answered plus those left.
+    val showCard = !state.finished && !state.loading && state.waitingUntil == null
+    val done = state.reviewed.toFloat() / (state.reviewed + state.remaining).coerceAtLeast(1)
+    // A phone has one line above the card, with the switch in its menu.
+    val slim = !LocalWideLayout.current
+
     PageScaffold(
         topBar = { Column {
             val left = pluralStringResource(Res.plurals.cards_left, state.remaining, grouped(state.remaining))
-            // With the switch below the bar, the mode is already on screen.
-            val prefix = if (state.practice) stringResource(Res.string.study_mode_practice) else if (switchShown) null else when (mode) {
+            // With the switch below the bar, the mode is already on screen, and a free practice's cards say so themselves.
+            val prefix = if (state.practice) (if (slim) null else stringResource(Res.string.study_mode_practice)) else if (switchShown && !slim) null else when (mode) {
                 app.ouilearn.data.StudyMode.ReviewsOnly -> stringResource(Res.string.study_mode_reviews)
                 app.ouilearn.data.StudyMode.NewOnly -> stringResource(Res.string.study_mode_new)
                 app.ouilearn.data.StudyMode.All -> null
@@ -395,9 +416,8 @@ private fun StudyPage(
                 }
             }
             val title = titleWith(panel)
-            // In a bar the system draws on a narrow screen, as on an iPhone, four buttons left the
-            // count of cards no room at large text sizes. The two used least are lines of the menu there.
-            val fewButtons = LocalNativeBar.current != null && !LocalWideLayout.current
+            // On a narrow screen the bar keeps to how far the session is, Undo and the menu, which has the rest.
+            val fewButtons = !LocalWideLayout.current
             val reports = reportButtonsOn()
             val actions: @Composable RowScope.() -> Unit = {
                 // One tap between flipping the card and typing the answer, saved for next time too.
@@ -431,7 +451,15 @@ private fun StudyPage(
                         }
                     }
                     val mix = state.settings.mixEasierWords
+                    val sessions = if (switchShown && fewButtons) {
+                        studyModes(counts.dueNow, counts.newAvailable).map { (option, label, count) ->
+                            SessionChoice(stringResource(label) + " · " + grouped(count), option == mode, count > 0 || option == mode) { if (option != mode) onStudyMode(option, false) }
+                        }
+                    } else {
+                        emptyList()
+                    }
                     val menu = buildList {
+                        sessions.forEach { add(NativeBarButton(it.label, "", it.enabled, it.chosen, it.onChoose)) }
                         if (fewButtons) {
                             add(NativeBarButton(stringResource(Res.string.study_type_answers), "keyboard", true, state.typing, { vm.setTyping(!state.typing) }))
                         }
@@ -454,31 +482,39 @@ private fun StudyPage(
                                 }
                             }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(Res.string.flag_mastered_action)) },
-                                    onClick = { menuOpen = false; vm.flag(Flag.Mastered) },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(Res.string.flag_shaky_action)) },
-                                    onClick = { menuOpen = false; vm.flag(Flag.Shaky) },
-                                )
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(Res.string.flag_ignored_action)) },
-                                    onClick = { menuOpen = false; vm.flag(Flag.Ignored) },
-                                )
+                                if (sessions.isNotEmpty()) {
+                                    Column(Modifier.selectableGroup()) {
+                                        sessions.forEach { choice ->
+                                            DropdownMenuItem(
+                                                text = { Text(choice.label) },
+                                                leadingIcon = { RadioButton(selected = choice.chosen, onClick = null, enabled = choice.enabled) },
+                                                enabled = choice.enabled,
+                                                onClick = { menuOpen = false; choice.onChoose() },
+                                                modifier = Modifier.semantics {
+                                                    role = Role.RadioButton
+                                                    selected = choice.chosen
+                                                },
+                                            )
+                                        }
+                                    }
+                                    HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
+                                }
+                                if (fewButtons) {
+                                    MenuCheck(stringResource(Res.string.study_type_answers), state.typing) { menuOpen = false; vm.setTyping(!state.typing) }
+                                }
+                                if (topic == null) {
+                                    MenuCheck(stringResource(Res.string.settings_mix_easier), mix) { menuOpen = false; vm.setMixEasier(!mix) }
+                                }
+                                if (fewButtons || topic == null) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
+                                listOf(Res.string.flag_mastered_action to Flag.Mastered, Res.string.flag_shaky_action to Flag.Shaky, Res.string.flag_ignored_action to Flag.Ignored).forEach { (label, flag) ->
+                                    DropdownMenuItem(text = { Text(stringResource(label)) }, onClick = { menuOpen = false; vm.flag(flag) })
+                                }
                                 DropdownMenuItem(
                                     text = { Text(stringResource(Res.string.action_open_entry)) },
                                     onClick = { menuOpen = false; state.entry?.let { onOpenEntry(it.id) } },
                                 )
-                                if (topic == null) {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(Res.string.settings_mix_easier)) },
-                                        trailingIcon = { androidx.compose.material3.Checkbox(checked = mix, onCheckedChange = null) },
-                                        onClick = { menuOpen = false; vm.setMixEasier(!mix) },
-                                        modifier = Modifier.semantics {
-                                            toggleableState = androidx.compose.ui.state.ToggleableState(mix)
-                                        },
-                                    )
+                                if (fewButtons && reports && state.entry != null) {
+                                    DropdownMenuItem(text = { Text(stringResource(Res.string.report_title)) }, onClick = { menuOpen = false; reportOpen = true })
                                 }
                             }
                         }
@@ -488,6 +524,10 @@ private fun StudyPage(
             ScreenBar(title, actions, onBack = onClose) { barActions ->
                 TopAppBar(
                     title = {
+                        if (slim) {
+                            if (showCard) SessionLine(done, title)
+                            return@TopAppBar
+                        }
                         // The page's name and the count of cards change places as the overview opens and folds.
                         val effects = MaterialTheme.motionScheme
                         AnimatedContent(
@@ -514,7 +554,7 @@ private fun StudyPage(
                     actions = barActions,
                 )
             }
-            if (switchShown) {
+            if (switchShown && !slim) {
                 // The overview has the switch while it is whole. It unfolds here as the overview folds.
                 Unfold(!panel) {
                     Box(Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = column)) {
@@ -524,9 +564,6 @@ private fun StudyPage(
             }
         } },
     ) { padding ->
-        // How far through the session: answered cards out of answered plus those left.
-        val showCard = !state.finished && !state.loading && state.waitingUntil == null
-        val done = state.reviewed.toFloat() / (state.reviewed + state.remaining).coerceAtLeast(1)
         val today = todayCounts
         // The Scaffold's padding already clears the navigation bar, which the buttons' own padding then leaves alone.
         OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
@@ -534,7 +571,7 @@ private fun StudyPage(
             // across the whole page, as the bar does: kept to a column in the middle, it stopped short of
             // the screen's edges like a stray rule. It stands above the card, whose fade under the bar would
             // otherwise hide it over the column once a long card scrolls and leave it only at the sides.
-            if (showCard && !beside) {
+            if (showCard && !beside && (!slim || LocalNativeBar.current != null)) {
                 LinearProgressIndicator(
                     progress = springProgress(done),
                     modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter).zIndex(1f),
@@ -572,6 +609,7 @@ private fun StudyPage(
                             onClose = onClose,
                             onNext = { onStudyMode(it, false) },
                             onMore = onMore,
+                            words = { SessionWords(state, onOpenEntry) },
                         )
                     }
                     state.waitingUntil != null -> Waiting(
@@ -584,8 +622,9 @@ private fun StudyPage(
                         onNext = { onStudyMode(it, false) },
                         onMore = onMore,
                         onClose = onClose,
+                        words = { SessionWords(state, onOpenEntry) },
                     )
-                    else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel, onFoot = { footLine = it }) }
+                    else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onFoot = { footLine = it }) }
                 }
                 state.celebration?.let { c ->
                     val haptics = rememberHaptics(state.settings.haptics)
@@ -638,6 +677,34 @@ private fun StudyPage(
                 },
             )
         }
+    }
+}
+
+/** One of the session's three choices in the menu of a narrow page. */
+private class SessionChoice(val label: String, val chosen: Boolean, val enabled: Boolean, val onChoose: () -> Unit)
+
+/** A line of the session's menu that is on or off. */
+@Composable
+private fun MenuCheck(label: String, on: Boolean, onToggle: () -> Unit) {
+    DropdownMenuItem(
+        text = { Text(label) },
+        trailingIcon = { androidx.compose.material3.Checkbox(checked = on, onCheckedChange = null) },
+        onClick = onToggle,
+        modifier = Modifier.semantics { toggleableState = androidx.compose.ui.state.ToggleableState(on) },
+    )
+}
+
+/** How far the session is, in the top bar of a narrow page: a bar and how many cards are [left]. */
+@Composable
+private fun SessionLine(done: Float, left: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        LinearProgressIndicator(
+            progress = springProgress(done),
+            modifier = Modifier.weight(1f).clearAndSetSemantics {},
+            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            drawStopIndicator = {},
+        )
+        Text(left, style = MaterialTheme.typography.labelLarge, maxLines = 2, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -817,9 +884,7 @@ private fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean): 
     return Onward()
 }
 
-/** An end screen's panel and buttons share one width, so they line up on a phone and don't stretch on a tablet. */
-private val END_WIDTH = 360.dp
-private val END_BUTTON = Modifier.widthIn(max = END_WIDTH).fillMaxWidth().heightIn(min = 52.dp)
+private val END_BUTTON = Modifier.fillMaxWidth().heightIn(min = 52.dp)
 
 /**
  * The day's goal on an end screen, as Today's panel shows it: reached, with the streak, or how many
@@ -836,7 +901,7 @@ private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier =
         else -> (goal - today.reviewedToday).coerceAtLeast(1).let { pluralStringResource(Res.plurals.today_goal_left, it, grouped(it)) }
     }
     val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
-    Panel(modifier.widthIn(max = END_WIDTH).fillMaxWidth()) {
+    Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = Spacing.l, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
@@ -866,7 +931,6 @@ private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier =
 @Composable
 private fun OnwardButtons(onward: Onward, onNext: (StudyMode) -> Unit, onMore: () -> Unit) {
     onward.next?.let { (nextMode, count) ->
-        Spacer(Modifier.height(8.dp))
         FilledTonalButton(onClick = { onNext(nextMode) }, shapes = pressShapes(), modifier = END_BUTTON) {
             Text(
                 pluralStringResource(
@@ -882,7 +946,6 @@ private fun OnwardButtons(onward: Onward, onNext: (StudyMode) -> Unit, onMore: (
     if (!extra.none) {
         val reviews = extra.reviews > 0
         val count = if (reviews) extra.reviews else extra.fresh
-        Spacer(Modifier.height(8.dp))
         FilledTonalButton(onClick = onMore, shapes = pressShapes(), modifier = END_BUTTON) {
             Text(
                 pluralStringResource(if (reviews) Res.plurals.study_more_reviews else Res.plurals.study_more_new, count, count),
@@ -896,13 +959,11 @@ private fun OnwardButtons(onward: Onward, onNext: (StudyMode) -> Unit, onMore: (
 @Composable
 private fun OnwardNote(onward: Onward) {
     if (onward.extra.none) return
-    Spacer(Modifier.height(12.dp))
     Text(
         stringResource(if (onward.extra.reviews > 0) Res.string.study_more_reviews_note else Res.string.study_more_new_note),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center,
-        modifier = Modifier.widthIn(max = END_WIDTH),
     )
 }
 
@@ -921,6 +982,7 @@ private fun Waiting(
     onNext: (StudyMode) -> Unit,
     onMore: () -> Unit,
     onClose: () -> Unit,
+    words: @Composable () -> Unit,
 ) {
     var now by remember { mutableLongStateOf(nowMillis()) }
     LaunchedEffect(until) {
@@ -930,7 +992,18 @@ private fun Waiting(
         }
     }
     val seconds = ((until - now) / 1000).coerceAtLeast(0)
-    CenteredColumn {
+    EndPage(
+        foot = {
+            Button(onClick = onStudyNow, shapes = pressShapes(), modifier = END_BUTTON) {
+                Text(pluralStringResource(Res.plurals.study_wait_go, left), textAlign = TextAlign.Center)
+            }
+            OnwardButtons(onward, onNext, onMore)
+            OutlinedButton(onClick = onClose, shapes = pressShapes(), modifier = END_BUTTON) {
+                Text(stringResource(Res.string.study_wait_later))
+            }
+            OnwardNote(onward)
+        },
+    ) {
         Column(Modifier.entrance(rememberEntrance(0)), horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(Res.string.study_wait_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             Spacer(Modifier.height(Spacing.s))
@@ -941,22 +1014,21 @@ private fun Waiting(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        goalDay?.let {
-            Spacer(Modifier.height(Spacing.xl))
-            GoalPanel(it, dailyGoal, Modifier.entrance(rememberEntrance(1)))
-        }
-        Spacer(Modifier.height(Spacing.xl))
-        Column(Modifier.entrance(rememberEntrance(2)), horizontalAlignment = Alignment.CenterHorizontally) {
-            Button(onClick = onStudyNow, shapes = pressShapes(), modifier = END_BUTTON) {
-                Text(pluralStringResource(Res.plurals.study_wait_go, left), textAlign = TextAlign.Center)
-            }
-            OnwardButtons(onward, onNext, onMore)
-            Spacer(Modifier.height(Spacing.s))
-            OutlinedButton(onClick = onClose, shapes = pressShapes(), modifier = END_BUTTON) {
-                Text(stringResource(Res.string.study_wait_later))
-            }
-            OnwardNote(onward)
-        }
+        goalDay?.let { GoalPanel(it, dailyGoal, Modifier.entrance(rememberEntrance(1))) }
+        words()
+    }
+}
+
+/** What the session was about: the words met for the first time, then the ones that slipped. Each opens its page. */
+@Composable
+private fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
+    @Composable
+    fun items(entries: List<Entry>) = entries.map {
+        ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) })
+    }
+    Column(Modifier.entrance(rememberEntrance(2)), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        ReviewList(stringResource(Res.string.study_done_met), items(state.metWords))
+        ReviewList(stringResource(Res.string.gender_to_review), items(state.slippedWords))
     }
 }
 
@@ -975,6 +1047,7 @@ private fun Finished(
     onClose: () -> Unit,
     onNext: (StudyMode) -> Unit,
     onMore: () -> Unit,
+    words: @Composable () -> Unit,
 ) {
     // A check mark that springs into place above the summary, with confetti when cards were completed.
     // Once per session: turning the device shows the summary in place, without a second buzz.
@@ -1001,7 +1074,13 @@ private fun Finished(
         if (reviewed > 0 && celebrations) {
             Confetti(trigger = "study-finished-${mode.name}-$reviewed")
         }
-        CenteredColumn {
+        EndPage(
+            foot = {
+                Button(onClick = onClose, shapes = pressShapes(), modifier = END_BUTTON) { Text(stringResource(Res.string.action_done)) }
+                OnwardButtons(onward, onNext, onMore)
+                OnwardNote(onward)
+            },
+        ) {
             Icon(
                 Icons.Outlined.TaskAlt,
                 contentDescription = null,
@@ -1012,7 +1091,6 @@ private fun Finished(
                     alpha = badge.value.coerceIn(0f, 1f)
                 },
             )
-            Spacer(Modifier.height(Spacing.xl))
             Column(Modifier.entrance(rememberEntrance(0)), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(stringResource(titleRes), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
                 Spacer(Modifier.height(Spacing.s))
@@ -1028,16 +1106,8 @@ private fun Finished(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            goalDay?.let {
-                Spacer(Modifier.height(Spacing.xl))
-                GoalPanel(it, dailyGoal, Modifier.entrance(rememberEntrance(1)))
-            }
-            Spacer(Modifier.height(Spacing.xl))
-            Column(Modifier.entrance(rememberEntrance(2)), horizontalAlignment = Alignment.CenterHorizontally) {
-                Button(onClick = onClose, shapes = pressShapes(), modifier = END_BUTTON) { Text(stringResource(Res.string.action_done)) }
-                OnwardButtons(onward, onNext, onMore)
-                OnwardNote(onward)
-            }
+            goalDay?.let { GoalPanel(it, dailyGoal, Modifier.entrance(rememberEntrance(1))) }
+            words()
         }
     }
 }
@@ -1139,13 +1209,7 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, u
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // Under the session's switch on a wide page, the switch's own margin is room enough.
-                val lead by animateDpAsState(
-                    if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp,
-                    if (animate && afloat) screenSpring(speed, Dp.VisibilityThreshold) else snap(),
-                    label = "card lead",
-                )
-                Spacer(Modifier.height(lead))
+                CardLead(state, scroll, least = if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp)
                 if (state.easier) {
                     EasierWordLabel(onStop = { vm.setMixEasier(false) })
                     Spacer(Modifier.height(8.dp))
@@ -1157,6 +1221,14 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, u
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
+                if (state.newWord && !state.easier) {
+                    Tag(
+                        stringResource(if (entry.type == EntryType.Word) Res.string.study_new_word else Res.string.study_new_other),
+                        MaterialTheme.colorScheme.primaryContainer,
+                        MaterialTheme.colorScheme.onPrimaryContainer,
                     )
                     Spacer(Modifier.height(8.dp))
                 }
@@ -1193,7 +1265,13 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, u
                             Headword(entry, settings, vm::speak)
                             Spacer(Modifier.height(16.dp))
                         }
-                        EntryDetails(entry, settings, vm::speak, Modifier.fillMaxWidth(), note = state.note)
+                        EntryDetails(
+                            entry, settings, vm::speak, Modifier.fillMaxWidth(),
+                            note = state.note,
+                            // The card asked with the first ones.
+                            meanings = if (card.direction == Direction.Production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
+                            centred = true,
+                        )
                         NoteButton(state.note, entry.id, vm::saveNote)
                         Spacer(Modifier.height(16.dp))
                     }
@@ -1245,6 +1323,28 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, u
             }
         }
     }
+}
+
+/** How much of the page's height stands above a card that is waiting to be turned over. */
+private const val CARD_LEAD = 0.2f
+private val CARD_LEAD_MOST = 180.dp
+
+/**
+ * The room above a card's word. A card with only its question stands down the page, where the eyes
+ * rest, and moves up to the [least] room as its answer opens. One that is typed keeps to the top,
+ * clear of the keyboard.
+ */
+@Composable
+private fun CardLead(state: StudyUiState, scroll: ScrollState, least: Dp) {
+    val page = with(LocalDensity.current) { scroll.viewportSize.toDp() }
+    val target = if (state.revealed || state.asksTyping) least else maxOf(least, minOf(page * CARD_LEAD, CARD_LEAD_MOST))
+    val spec: AnimationSpec<Dp> = if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, Dp.VisibilityThreshold) else snap()
+    // The next card comes in at its place. One on screen moves as it is turned over, and as the panel beside it folds.
+    val lead = remember(state.cardToken) { Animatable(target, Dp.VectorConverter) }
+    LaunchedEffect(target) {
+        if (state.revealed || state.asksTyping) lead.animateTo(target, spec) else lead.snapTo(target)
+    }
+    Spacer(Modifier.height(lead.value))
 }
 
 /**
@@ -1661,23 +1761,6 @@ private fun EasierWordLabel(onStop: () -> Unit) {
                 androidx.compose.material3.TextButton(onClick = { open = false; onStop() }) { Text(stringResource(Res.string.study_easier_stop)) }
             },
         )
-    }
-}
-
-/** Centred on the screen, and scrolls instead of cutting off its buttons on a phone held sideways. */
-@Composable
-private fun CenteredColumn(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-        val scroll = rememberScrollState()
-        val minHeight = maxHeight
-        app.ouilearn.ui.components.ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-            Column(
-                Modifier.fillMaxWidth().verticalScroll(scroll).heightIn(min = minHeight).padding(32.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally,
-                content = content,
-            )
-        }
     }
 }
 

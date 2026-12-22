@@ -132,6 +132,7 @@ import app.ouilearn.ui.res.settings_colours
 import app.ouilearn.ui.res.settings_theme
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.settings.pickColour
 import app.ouilearn.ui.settings.selectedColour
 import app.ouilearn.ui.settings.colourChoices
@@ -533,7 +534,7 @@ fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
                         Question(stringResource(Res.string.onboarding_last))
                         Toggle(stringResource(Res.string.onboarding_autoplay), autoplay, stringResource(Res.string.onboarding_autoplay_summary)) { autoplay = it }
                         Toggle(stringResource(Res.string.settings_sounds), sounds, stringResource(Res.string.settings_sounds_help)) { sounds = it }
-                        Toggle(stringResource(Res.string.settings_haptics), vibration, stringResource(Res.string.settings_haptics_help)) { vibration = it }
+                        if (!pointsWithMouse()) Toggle(stringResource(Res.string.settings_haptics), vibration, stringResource(Res.string.settings_haptics_help)) { vibration = it }
                         Hint(stringResource(Res.string.onboarding_later))
                     }
                 }

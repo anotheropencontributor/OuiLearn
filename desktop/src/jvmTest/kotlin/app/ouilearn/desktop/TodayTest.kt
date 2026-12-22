@@ -30,6 +30,9 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
@@ -295,6 +298,29 @@ class TodayTest {
             assertFalse(shows("Something else"))
             click("Start")
             waitUntil(timeoutMillis = 30_000) { !shows("0 of 1 done") }
+        }
+    }
+
+    /** With two columns a question keeps its place beside the study panel, and the steps are still listed. */
+    @Test
+    fun onAWideWindowTheStepsAreListedBesideAQuestion() = withApp({
+        it.copy(firstDays = false, dailyGoal = 2, newWaitAfterBreak = null, routine = Routine(items = listOf(RoutineItem(RoutineKind.Conjugation, 10))))
+    }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            val longAgo = System.currentTimeMillis() - 60 * 86_400_000L
+            app.container.study.buildQueue(settings, now = longAgo).take(6).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+        }
+        runDesktopComposeUiTest(width = 1280, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Yes, wait")
+            waitFor("0 of 1 done")
+            assertTrue(shows("Start"), "the step is listed with its button")
+            assertFalse(shows("0 of 10"), "a step that hasn’t begun shows no count")
+            click("Yes, wait")
+            waitUntil(timeoutMillis = 10_000) { !shows("Yes, wait") }
+            assertTrue(shows("Start"))
+            assertFalse(shows("Something else"), "the steps take the place of Next for you")
         }
     }
 

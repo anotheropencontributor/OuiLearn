@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -235,13 +236,39 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
 @Composable
 private fun StepText(status: ItemStatus, titles: Map<RoutineStep, String>, modifier: Modifier) {
     val name = stepName(status.item.step, titles)
-    val count = if (status.item.kind.named) null else stringResource(Res.string.today_count_of, grouped(minOf(status.done, status.item.target)), grouped(status.item.target)).replace(' ', '\u00a0')
+    val count = if (status.item.kind.named || status.done == 0) null else stringResource(Res.string.today_count_of, grouped(minOf(status.done, status.item.target)), grouped(status.item.target)).replace(' ', '\u00a0')
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         StepMark(status.complete)
         Column {
             Text(fr(name.title), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(fr(listOfNotNull(name.detail, count).joinToString(" · ")), style = MaterialTheme.typography.bodySmall, color = quiet)
+            Detail(name.detail, count)
+        }
+    }
+}
+
+/** [detail] and [count] with a dot between them, or one under the other without it where the line is too short. */
+@Composable
+private fun Detail(detail: String?, count: String?) {
+    val parts = listOfNotNull(detail, count)
+    if (parts.isEmpty()) return
+    val style = MaterialTheme.typography.bodySmall
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    Layout(content = {
+        parts.forEach { Text(fr(it), style = style, color = quiet) }
+        if (parts.size > 1) Text(" · ", style = style, color = quiet, modifier = Modifier.clearAndSetSemantics {})
+    }) { measurables, constraints ->
+        val all = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+        val words = all.take(parts.size)
+        val dot = all.getOrNull(parts.size)
+        val line = all.sumOf { it.width }
+        // Words that already take two lines have none to share.
+        val fits = line <= constraints.maxWidth && words.all { it.height == words.last().height }
+        val height = if (fits) words.maxOf { it.height } else words.sumOf { it.height }
+        layout(if (fits) line else words.maxOf { it.width }, height) {
+            words.first().placeRelative(0, 0)
+            if (dot != null && fits) dot.placeRelative(words.first().width, 0)
+            if (dot != null) words.last().placeRelative(if (fits) words.first().width + dot.width else 0, if (fits) 0 else words.first().height)
         }
     }
 }

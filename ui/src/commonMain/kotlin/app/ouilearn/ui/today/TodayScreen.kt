@@ -223,6 +223,8 @@ internal fun TodayScreen(
             val early = studying.firstDays != null
             // The steps left today are what comes next. Only a question the app asks goes before them.
             val stepsFirst = routineNow is RoutineState.StepsLeft && chosen?.next?.activity != null
+            // Two columns have room for the steps even then, under the panel that asks.
+            val stepsListed = stepsFirst || (beside && routineNow is RoutineState.StepsLeft)
             // The words that slip have a panel of their own where there is room, at any hour of the day.
             val listed = if (!early && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)) slipping else emptyList()
 
@@ -276,7 +278,7 @@ internal fun TodayScreen(
                 routine?.let { today ->
                     if (routineNow != null) {
                         RoutinePanel(
-                            today.routine, routineNow, listed = stepsFirst,
+                            today.routine, routineNow, listed = stepsListed,
                             RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = vm::addStep),
                             modifier.entrance(rememberEntrance(1)),
                         )
@@ -399,7 +401,7 @@ internal fun TodayScreen(
                                     Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(gap)) {
                                         if (!stepsFirst) routineCard(Modifier)
                                         resumeSection()
-                                        SlippingPanel(if (routineNow != null && !stepsFirst) listed.take(SLIPPING_WITH_ROUTINE) else listed, columns = false, actions.practise, Modifier.weight(1f).entrance(rememberEntrance(3)))
+                                        SlippingPanel(if (routineNow == null || stepsFirst) listed else listed.take(if (stepsListed) SLIPPING_WITH_STEPS else SLIPPING_WITH_ROUTINE), columns = false, actions.practise, Modifier.weight(1f).entrance(rememberEntrance(3)))
                                     }
                                     practice(Modifier.weight(1f).fillMaxHeight(), 2, half, TodayTiles.ON_A_WIDE_WINDOW)
                                 }
@@ -572,3 +574,4 @@ private const val SLIPPING_WITH_DONE = 3
 
 /** How many stand under the routine in one column of a wide window. */
 private const val SLIPPING_WITH_ROUTINE = 3
+private const val SLIPPING_WITH_STEPS = 1

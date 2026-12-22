@@ -72,6 +72,7 @@ import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
@@ -660,7 +661,7 @@ private fun WordRows(words: List<SlippingWord>, modifier: Modifier = Modifier, s
             ) {
                 Text(fr(word.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(1f).padding(vertical = Spacing.xs))
                 Text(
-                    word.meaning,
+                    en(word.meaning),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.End,

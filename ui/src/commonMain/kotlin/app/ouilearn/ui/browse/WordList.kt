@@ -95,6 +95,7 @@ import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LIST_PANE_WIDTH
 import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
 import app.ouilearn.ui.components.PageBesideList
@@ -467,7 +468,7 @@ fun WordListScreen(
                             )
                         }
                         if (items != null && items.isEmpty()) {
-                            Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Text(stringResource(Res.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 val query = filter.query.trim()
                                 if (filter.activeCount > 0) {
@@ -693,15 +694,7 @@ private fun BrowseFilterSheet(
                     }
                 }
 
-                FilterSection(stringResource(Res.string.browse_filter_level)) {
-                    Level.entries.forEach { l ->
-                        ChoiceChip(
-                            selected = l in filter.levels,
-                            onClick = { onLevel(l) },
-                            label = { Text(l.name) },
-                        )
-                    }
-                }
+                FilterSection(stringResource(Res.string.browse_filter_level)) { LevelFilter(filter.levels, onLevel) }
 
                 FilterSection(stringResource(Res.string.browse_filter_type), help = stringResource(Res.string.browse_filter_type_help)) {
                     EntryType.categories.forEach { t ->

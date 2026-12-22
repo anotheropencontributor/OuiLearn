@@ -72,9 +72,11 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.text.plainCharacters
 import app.ouilearn.core.text.stripAccents
 import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.res.Res
@@ -248,7 +250,7 @@ fun SliderRow(
             Text(shown, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
         }
         summary?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp))
         }
         StepSlider(
             value = local,
@@ -294,6 +296,19 @@ fun <T> ChipsRow(
                 )
             }
         }
+    }
+}
+
+/** The levels to choose among, any number but none, in equal shares of the line. */
+@Composable
+fun LevelsRow(title: String, selected: Set<Level>, onChange: (Set<Level>) -> Unit) {
+    if (!visible(title, Level.entries.joinToString(" ") { it.name })) return
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(title, style = MaterialTheme.typography.bodyLarge)
+        LevelFilter(selected, onToggle = { level ->
+            val next = if (level in selected) selected - level else selected + level
+            if (next.isNotEmpty()) onChange(next)
+        })
     }
 }
 

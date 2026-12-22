@@ -413,7 +413,7 @@ internal fun ContentFolder(
             }
         }
     }
-    ChipsRow(stringResource(Res.string.settings_levels), Level.entries, s.levels, { it.name }) { v ->
+    LevelsRow(stringResource(Res.string.settings_levels), s.levels) { v ->
         vm.update { it.copy(levels = v) }
     }
     ChipsRow(

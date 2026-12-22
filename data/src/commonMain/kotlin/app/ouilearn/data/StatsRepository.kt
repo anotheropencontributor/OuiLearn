@@ -16,6 +16,8 @@ import app.ouilearn.data.db.HardWord
 import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.WordCounts
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -29,6 +31,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 
 data class Streak(val current: Int, val best: Int, val goalMetToday: Boolean)
@@ -142,7 +145,12 @@ data class LearnedWord(val id: String, val day: LocalDate)
 enum class Maturity { New, Learning, Young, Mature, Shaky, Mastered, Ignored }
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class StatsRepository(private val db: OuiDatabase, private val settings: SettingsRepository) {
+class StatsRepository(
+    private val db: OuiDatabase,
+    private val settings: SettingsRepository,
+    /** Where the numbers of a day are worked out. */
+    private val context: CoroutineContext = Dispatchers.Default,
+) {
     private val study = StudyRepository(db)
 
     /** Reviews of cards in [topics], for the points from topic study. */
@@ -331,7 +339,10 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
             .toList()
     }
 
-    /** Re-runs [block] when settings change and again when a new study day starts, so an open screen doesn't show yesterday. */
+    /**
+     * Re-runs [block] when settings change and again when a new study day starts, so an open screen
+     * doesn't show yesterday. [block] can go through years of reviews, so it stays off the main thread.
+     */
     private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.settings.flatMapLatest { s ->
         flow {
             var start = StudyDay(s.dayStartHour).start(nowMillis())
@@ -350,7 +361,7 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
                     emit(now)
                 }
             }
-        }.flatMapLatest { now -> block(s, now) }
+        }.flatMapLatest { now -> block(s, now).flowOn(context) }
     }
 
     private fun classify(state: String, flag: String, stability: Double) = when {

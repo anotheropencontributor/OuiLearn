@@ -45,7 +45,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.routine.nameOf
-import app.ouilearn.ui.wrap
+import app.ouilearn.ui.now
 import app.ouilearn.widget.TodayWidget
 import java.time.LocalTime
 import java.time.ZoneId
@@ -167,7 +167,7 @@ object Reminders {
 
     suspend fun show(appContext: Context, says: Says, content: ContentRepository) {
         // The application context keeps the language it started with; read the current choice.
-        val context = AppLanguage.wrap(appContext)
+        val context = AppLanguage.now(appContext)
         if (!canNotify(context)) return
         val text = when (says) {
             is Says.RoutineLeft -> {

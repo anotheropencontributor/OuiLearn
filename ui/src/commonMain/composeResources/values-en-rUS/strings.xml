@@ -14,6 +14,7 @@
     <string name="about_summary">Licenses, sources, and credits</string>
     <string name="about_credit_sounds">Sound effects, synthesized for OuiLearn by tools/make_sounds.py</string>
     <string name="setup_look">The theme and the English spelling follow your device. Change them, and the colors, in Settings.</string>
+    <string name="tour_progress_body">See how many words you know at each level, practice the ones that keep slipping, and follow your streak.\n\nYour routine is here too. Choose what to practice and on which days, share it, or start with a ready-made one.</string>
     <string name="tour_settings_body">Change your level, pace, colors, sounds, and reminders, back up your progress, or replay this tour.\n\nSwipe sideways to move between tabs.</string>
     <string name="tour_settings_body_tap">Change your level, pace, colors, sounds, and reminders, back up your progress, or replay this tour.</string>
     <string name="mistakes_intro">Each one explains the mistake and the fix, with a few quick drills. Start with the ones you recognize in your own French.</string>

@@ -35,6 +35,8 @@ import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.platform.LocalOpenDialog
+import app.ouilearn.ui.platform.LocalOpenedBackup
+import app.ouilearn.ui.platform.OpenedBackup
 import java.io.File
 import java.nio.file.Files
 import java.util.Locale
@@ -56,7 +58,6 @@ class SetupTest {
     /** What Skip leaves when nothing was chosen. The deck's own versions are the app's business. */
     private fun skipped(app: DesktopApp) = Settings(
         onboarded = true,
-        tutorialSeen = true,
         animations = false,
         startLevel = Level.A1,
         region = Region.France,
@@ -129,6 +130,47 @@ class SetupTest {
             assertEquals(skipped(app).copy(newPerDay = 8, dailyGoal = 15, remindersEnabled = true), settings(app))
             key(Key.Enter)
             waitFor("Something else")
+        }
+    }
+
+    @Test
+    fun theTourShowsOnceAfterSetup() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Continue")
+            click("Learn my first word")
+            click("Show answer")
+            click("Good", substring = true)
+            waitFor("That’s your first word")
+            waitForIdle()
+            assertFalse(shows("Skip the tour"), "the page after the first word comes first")
+            click("Go to Today")
+            waitFor("Your daily plan")
+            click("Next")
+            waitFor("How to answer")
+            click("Skip the tour")
+            waitUntil(timeoutMillis = 10_000) { settings(app).tutorialSeen && !shows("Skip the tour") }
+            assertTrue(shows("Something else"))
+        }
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Something else")
+            waitForIdle()
+            assertFalse(shows("Skip the tour"))
+        }
+    }
+
+    @Test
+    fun someoneWhoReadsWhatHasMovedGetsNoTour() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(onboarded = true, tutorialSeen = false, movedSeen = false) } }
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("A few things have moved")
+            click("Go to Today")
+            waitFor("Something else", "Study")
+            waitForIdle()
+            assertFalse(shows("Skip the tour"))
+            assertTrue(settings(app).tutorialSeen)
         }
     }
 
@@ -207,9 +249,52 @@ class SetupTest {
             click("I have a backup")
             waitFor("Edit", "Something else", "Study")
             assertFalse(shows("How much French do you know?"))
+            waitForIdle()
+            assertFalse(shows("Skip the tour"), "someone with a backup knows the app")
             val restored = settings(app)
             assertEquals(listOf(true, Level.B2, 7), listOf(restored.onboarded, restored.startLevel, restored.newPerDay))
             assertEquals(3, reviews(app))
+        }
+    }
+
+    @Test
+    fun aBackupOpenedFromOutsideIsTheOneToStartFrom() = withApp { app ->
+        val backup = File(Files.createTempDirectory("backup").toFile(), "mine.ouilearn")
+        runBlocking {
+            app.container.settings.update { it.copy(onboarded = true, startLevel = Level.B2) }
+            learn(app, 3)
+            app.container.backups.export(backup.absolutePath, null)
+            app.container.resetEverything()
+            withTimeout(60_000) { app.container.deckReady.first { it } }
+            app.container.settings.update { it.copy(animations = false) }
+        }
+        val opened = OpenedBackup()
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides opened) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Continue")
+            waitFor("How much French do you know?")
+            opened.file = backup.absolutePath
+            waitFor("Edit", "Something else", "Study")
+            assertEquals(null, opened.file)
+            assertEquals(Level.B2, settings(app).startLevel)
+            assertEquals(3, reviews(app))
+        }
+    }
+
+    @Test
+    fun aBackupOpenedAfterTheFirstWordWaits() = withApp { app ->
+        val opened = OpenedBackup()
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { CompositionLocalProvider(LocalOpenedBackup provides opened) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Continue")
+            click("Learn my first word")
+            click("Show answer")
+            click("Good", substring = true)
+            waitFor("That’s your first word")
+            opened.file = "/mine.ouilearn"
+            waitForIdle()
+            assertTrue(shows("That’s your first word"))
+            assertEquals("/mine.ouilearn", opened.file, "Settings asks about it, as it would replace the first word")
         }
     }
 

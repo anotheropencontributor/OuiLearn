@@ -48,8 +48,6 @@ internal enum class Pace(val newPerDay: Int, val goal: Int) { Light(8, 15), Stea
  */
 internal fun Settings.setUp(level: Level, region: Region): Settings = copy(
     onboarded = true,
-    // The tour waits in Settings.
-    tutorialSeen = true,
     startLevel = level,
     region = region,
     newPerDay = Pace.Steady.newPerDay,

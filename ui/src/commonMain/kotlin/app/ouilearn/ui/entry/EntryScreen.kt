@@ -162,7 +162,7 @@ data class WordNotes(val from: List<FreeNoteEntity> = emptyList(), val beside: L
     val isEmpty: Boolean get() = from.isEmpty() && beside.isEmpty()
 }
 
-data class EntryUi(val entry: Entry?, val cards: List<CardEntity>, val settings: Settings, val note: String?)
+data class EntryUi(val entry: Entry?, val cards: List<CardEntity>, val settings: Settings, val note: String?, val lastReview: Long? = null)
 
 /**
  * A card made from a verb's present participle but spelled differently from it, or the verb it is
@@ -186,7 +186,8 @@ class EntryViewModel(
         study.observeCards(id),
         settingsRepo.settings,
         deck.observeNote(id),
-    ) { entry, cards, settings, note -> EntryUi(entry, cards, settings, note) }
+        study.observeLastReview(id),
+    ) { entry, cards, settings, note, last -> EntryUi(entry, cards, settings, note, last) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val custom = id.startsWith(DeckRepository.CUSTOM_PREFIX)
@@ -539,7 +540,7 @@ private fun EntryRows(
             ) { WordNote(state, vm, onNoteFocusChanged, onSaved = { onWriting(false) }) }
             RowDivider()
         }
-        val detail = lastReview(state.cards, state.settings.dayStartHour)
+        val detail = lastReview(state)
         FoldRow(Icons.Outlined.History, stringResource(Res.string.stats_reviews), open = reviews, onToggle = { reviews = !reviews }, detail = detail.takeIf { !reviews }) {
             EntryCards(state, onReset)
         }

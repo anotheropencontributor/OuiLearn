@@ -31,7 +31,7 @@ import app.ouilearn.data.StudyDay
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
-import app.ouilearn.ui.wrap
+import app.ouilearn.ui.now
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -106,7 +106,7 @@ object TodayWidget {
         val settings = container.settings.current()
         val today = if (settings.onboarded) container.stats.today().first() else null
         // The application context keeps the language it started with; read the current choice.
-        val context = AppLanguage.wrap(app)
+        val context = AppLanguage.now(app)
         val textScale = context.resources.configuration.fontScale.coerceAtLeast(1f)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             // The launcher picks the largest layout that fits each widget, and switches as it is resized.

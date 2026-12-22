@@ -90,15 +90,16 @@ class GrammarPointViewModel(content: ContentRepository, lessonProgress: LessonPr
         val point = content.grammarPoints().point(content.idChanges().points.current(id)) ?: return@combine null
         val library = content.lessons().lessons.associateBy { it.id }
         val lessons = point.lessons.mapNotNull(library::get)
+        val before = lessons.flatMap { it.after }.distinct() - point.lessons
         val texts = content.reading().texts.associateBy { it.id }
         PointUi(
             point = point,
             lessons = lessons,
-            before = lessons.flatMap { it.after }.distinct().filter { it !in point.lessons }.mapNotNull(library::get),
+            before = before.mapNotNull(library::get),
             mistakes = content.mistakes().mistakes.filter { it.id in point.mistakes },
             practice = practice(point, lessons),
             quotes = point.texts.mapNotNull { quote -> texts[quote.id]?.let { quote to it } },
-            also = point.also.mapNotNull(library::get),
+            also = (point.also - before).mapNotNull(library::get),
             done = LessonProgress.done(records, marks),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

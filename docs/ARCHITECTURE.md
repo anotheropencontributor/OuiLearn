@@ -196,7 +196,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Change entries in the database | Call `KeptLists.clear()` after the save (`DeckRepository.invalidateCaches()` from outside its parts), or lists worked out from them stay old |
 | Add a setting | Give it one line in `StoredSettings.kt`. Its key never changes |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
-| Add a kind of practice | Add a `RoutineKind` with its line in `activity`, and in `activityOf` what Today opens to go back to it |
+| Add a kind of practice | Add a `RoutineKind` with its line in `activity` (`ui/routine/Activity.kt`), and for Today its case in `Drill` (`ui/today/NextStep.kt`) |
 | Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions |
 | Rename or remove content | List its ID in `ids.json`. An ID is never used again for something else |
 | Change a table | Add a migration and commit the schema |
@@ -225,7 +225,7 @@ The layout check's reports and small screenshots are printed into the log, so re
 `.github/workflows/ios.yml` runs on a macOS runner. It runs the `core` and `data` tests on the iOS simulator, then the app's XCTests and UI tests on an iPhone simulator. It starts on pull requests that change the shared modules, `ios`, the decks, or the build files, on a push of such a change to `main`, and on demand.
 
 - `.github/workflows/ios-layout.yml` runs the layout check on a push to `main` that changes `ui` or `ios`, and on demand. It covers French, Québec French in the dark at a large text size, and an iPad held sideways.
-- `.github/workflows/ios-ipa.yml` builds the unsigned `.ipa` as the run's artifact. It runs on pull requests that change `ios` or the build files, and for the release workflow.
+- `.github/workflows/ios-ipa.yml` builds the unsigned `.ipa` as the run's artifact. It runs on a push to `main` that changes `ios`, an `iosMain` folder, or the build files, on demand, and for the release workflow.
 
 [IOS.md](IOS.md#ci-and-releases) has the details.
 
@@ -251,7 +251,7 @@ A last job saves a draft release targeting that commit. It holds:
 - the desktop packages, including a zip of the Windows app to run without installing
 - the install guide in English and French as single web pages, made from `docs/INSTALL.md` and `docs/INSTALL.fr.md` by `tools/build_install_guide.py`
 
-The downloads are named `OuiLearn-<system>-<tag>`, each with its SHA-256. GitHub lists a release's files by name, so the three store files start with `StoreUpload-` to come after the downloads.
+The downloads are named `OuiLearn-<system>-<tag>`, each with its SHA-256. GitHub lists a release's files by name, so the three store files start with `StoreUpload-` to come after the downloads. A version with a suffix is a pre-release, and its draft has no store files.
 
 The notes have three headed parts:
 

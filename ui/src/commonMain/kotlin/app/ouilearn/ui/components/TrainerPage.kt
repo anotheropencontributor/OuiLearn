@@ -154,7 +154,7 @@ fun TrainerCard(
             lines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
             if (result != null) Text(lastResult(result), style = MaterialTheme.typography.bodyMedium)
             if (problem != null) Text(problem, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = Spacing.xs))
-            Row(Modifier.padding(top = Spacing.s), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            Row(Modifier.padding(top = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
                     Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
                 }
@@ -217,7 +217,7 @@ fun TrainerChoices(choices: List<TrainerChoice>) {
         choices.forEachIndexed { i, choice ->
             if (i > 0) HorizontalDivider(Modifier.padding(horizontal = Spacing.l))
             PressRow(choice.onClick) {
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(choice.name, style = MaterialTheme.typography.titleSmall)
                     Text(choice.help, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }

@@ -431,7 +431,7 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, listen: Boo
                 if (position != null) placeIn(text, position) else "${stringResource(text.form.label)} · ${cardMeta(text)}",
                 style = MaterialTheme.typography.bodySmall,
             )
-            Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.padding(top = Spacing.xs).heightIn(min = 48.dp)) {
+            Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.padding(top = Spacing.s).heightIn(min = 48.dp)) {
                 Text(
                     stringResource(
                         when {

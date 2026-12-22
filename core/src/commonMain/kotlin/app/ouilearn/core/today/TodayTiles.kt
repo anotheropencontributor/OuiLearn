@@ -17,7 +17,7 @@ import app.ouilearn.core.deck.Level
  * A practice Today can show as a tile. The names are saved in the learner's settings and backups, in
  * the order of their tiles, so never rename one.
  */
-enum class TodayTile { Gender, Conjugation, Expressions, Constructions, LinkingWords, Mistakes, EasierWords, Topics, Notes }
+enum class TodayTile { Gender, Conjugation, Expressions, Constructions, LinkingWords, Mistakes, EasierWords, Topics, Notes, ShortText }
 
 /** Which tiles Today shows, and in what order. */
 object TodayTiles {
@@ -45,9 +45,16 @@ object TodayTiles {
         return (first + listOfNotNull(TodayTile.Notes.takeIf { notes }) + TodayTile.Topics + REST).distinct().take(count)
     }
 
+    /** The [count] tiles of the first days, all of them easy: [first], if there is one, then the exercises. */
+    fun forFirstDays(count: Int, first: TodayTile? = null): List<TodayTile> =
+        (listOfNotNull(first) + TodayTile.Gender + TodayTile.Topics + TodayTile.Conjugation + TodayTile.Expressions).distinct().take(count)
+
+    /** The learner's own tiles, or none until they change one. */
+    fun own(saved: List<String>): List<TodayTile> = saved.mapNotNull(::named).distinct()
+
     /** The tiles to show. [saved] holds the names of the learner's own, or nothing until they change one. */
     fun shown(saved: List<String>, level: Level, count: Int, notes: Boolean = false): List<TodayTile> =
-        saved.mapNotNull(::named).distinct().ifEmpty { forLevel(level, count, notes) }
+        own(saved).ifEmpty { forLevel(level, count, notes) }
 
     /**
      * What to save for [tiles]. A name in [saved] that this version doesn't know, from a newer one, is

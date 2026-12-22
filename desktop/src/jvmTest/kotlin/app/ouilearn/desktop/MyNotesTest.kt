@@ -65,6 +65,7 @@ import app.ouilearn.ui.notes.NoteStart
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.notes.TakeNotesViewModel
 import app.ouilearn.ui.notes.Taking
+import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
@@ -72,8 +73,10 @@ import app.ouilearn.ui.res.note_deleted
 import java.io.File
 import java.nio.file.Files
 import java.util.Locale
+import java.util.concurrent.CopyOnWriteArraySet
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -81,7 +84,10 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.FlowCollector
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -470,7 +476,7 @@ class MyNotesTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = Launch.Keep("Bonjour à tous,\nà jeudi !"), onLaunchHandled = {}) }
             waitFor("Keep this text in My notes?")
-            assertTrue(onAllNodes(hasText("Skip the tour")).fetchSemanticsNodes().isEmpty())
+            assertTrue(onAllNodes(hasContentDescription("Skip the tour")).fetchSemanticsNodes().isEmpty())
             click("Cancel")
             waitFor("Skip the tour")
         }
@@ -557,6 +563,25 @@ class MyNotesTest {
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Note") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
             assertEquals(left, app.container.lastActivity.leftLesson())
         }
+    }
+
+    /** Today names the last note and My notes lists them all, so years of notes must not hold up a page. */
+    @OptIn(ExperimentalForInheritanceCoroutinesApi::class)
+    @Test
+    fun theNotesAreReadOffTheMainThread() = withApp { app ->
+        val data = app.container
+        val threads = CopyOnWriteArraySet<Thread>()
+        val watched = object : DataServices by data {
+            override val deckReady = object : StateFlow<Boolean> by data.deckReady {
+                override suspend fun collect(collector: FlowCollector<Boolean>): Nothing {
+                    threads += Thread.currentThread()
+                    data.deckReady.collect(collector)
+                }
+            }
+        }
+        runBlocking { watched.noteLines().first() }
+        assertTrue(threads.isNotEmpty())
+        assertFalse(Thread.currentThread() in threads)
     }
 
     private suspend fun TakeNotesViewModel.settled(done: (Taking) -> Boolean = { true }): Taking = withTimeout(30_000) {

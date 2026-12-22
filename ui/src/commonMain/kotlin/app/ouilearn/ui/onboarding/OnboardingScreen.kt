@@ -66,6 +66,7 @@ import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.interfaceInCanada
 import app.ouilearn.ui.platform.phoneInCanada
 import app.ouilearn.ui.platform.rememberNotificationPermission
@@ -147,6 +148,18 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val restore = rememberRestore(onRestored = ::finish)
     val enabled = !leaving && !saving && !restore.busy
 
+    // A backup opened from outside the app is the one to start from. Once a word has been studied here
+    // there is something to replace, so the file waits for Settings, which asks first. So does a second
+    // file, opened while the first is being read in.
+    val opened = LocalOpenedBackup.current
+    LaunchedEffect(opened.file, page, restore.busy) {
+        val file = opened.file ?: return@LaunchedEffect
+        if (leaving || restore.busy || page == Page.Word || page == Page.Pace) return@LaunchedEffect
+        opened.file = null
+        page = Page.Welcome
+        restore.open(file)
+    }
+
     // A device that dropped the page keeps where setup was, but not the words.
     LaunchedEffect(page, checkSeed) { if (page == Page.Check && check.isEmpty()) vm.startCheck(checkSeed, region) }
     LaunchedEffect(page) { if (page == Page.Word) vm.find(level, region) }
@@ -198,7 +211,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.safeDrawingPadding().fillMaxSize()) {
             // Its room stays on the last page, so nothing jumps.
-            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 if (page != Page.Welcome && page != Page.Pace) {
                     val label = stringResource(Res.string.action_back)
                     Tip(label) { IconButton(onClick = ::goBack, enabled = canGoBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = label) } }

@@ -90,10 +90,11 @@ import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
-import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.reading.label
@@ -128,10 +129,10 @@ import app.ouilearn.ui.res.today_practice
 import app.ouilearn.ui.res.today_practise
 import app.ouilearn.ui.res.today_read
 import app.ouilearn.ui.res.today_read_minutes
-import app.ouilearn.ui.res.today_short_text
 import app.ouilearn.ui.res.today_start_lesson
 import app.ouilearn.ui.res.today_text
 import app.ouilearn.ui.res.today_unfinished
+import app.ouilearn.ui.res.trainer_start
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -212,8 +213,9 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
     val started = unfinishedTexts.mapTo(HashSet()) { it.text.id }
     // Once every short text is read they come round again, but not the one just finished.
     val studyDay = StudyDay(lessons.settings.dayStartHour)
+    val later = ui.textsForLater
     val daily = ReadingLibrary.daily(ui.texts, level, read)
-        .filter { it.id !in started && ui.totals.readingDates[it.id]?.let(studyDay::dayNumber) != ui.day }
+        .filter { it.id !in started && it.id !in later && ui.totals.readingDates[it.id]?.let(studyDay::dayNumber) != ui.day }
     fun text(after: Int = 0) = daily.getOrNull((ui.day + after).mod(daily.size.coerceAtLeast(1)))
     val drill = NextStep.practice(lessons.lessons, ui.finished)?.let { Drill.of(it.practice) } ?: Drill(RoutineKind.LeOuLa)
 
@@ -390,7 +392,8 @@ internal sealed interface Opening {
  * The next step in its panel. [headed] puts **Next for you** in its small line, on a wide window where
  * the panel stands beside the study panel with no heading of its own; it then spreads over the height
  * it is given, with its buttons at the foot. [opening] adds the first lines of a text.
- * [short] puts it there too, on a phone, and leaves out what the page has no height for.
+ * [short] puts it there too, on a phone, and leaves out what the page has no height for. [tight] is for
+ * a phone with no height to spare, where the panel is [width] wide inside.
  */
 @Composable
 internal fun NextPanel(
@@ -407,14 +410,18 @@ internal fun NextPanel(
     narrow: Boolean = false,
     opening: Opening? = null,
     short: Boolean = false,
+    tight: Boolean = false,
+    width: Dp = 0.dp,
 ) {
     val large = largeText()
     val text = stepText(step, ui, brief = narrow || large, short = short)
+    // With slightly larger text the longer label would push the other button to a line of its own.
+    val brief = narrow && with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } > USUAL_LINE
     val meta = listOfNotNull(stringResource(Res.string.today_next).takeIf { headed || short }, text.meta.ifEmpty { null }).joinToString(" · ")
     Panel(modifier.fillMaxWidth()) {
         // In a scrolling page a weight would leave no height at all, so only the panel beside another spreads.
         val spread = if (headed) Modifier.weight(1f) else Modifier
-        Column(spread.padding(inset)) {
+        Column(spread.padding(horizontal = inset, vertical = if (tight) Spacing.m else inset)) {
             if (meta.isNotEmpty()) {
                 Text(
                     meta,
@@ -425,7 +432,11 @@ internal fun NextPanel(
                 )
                 Spacer(Modifier.height(if (short) Spacing.xs else Spacing.s))
             }
-            Text(text.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+            // Where every line counts, a name a little too long for one is set a little smaller.
+            val usual = MaterialTheme.typography.titleLarge
+            val smallest = usual.fontSize * SMALLER_TITLE
+            val size = if (tight && labelsFit(listOf(text.title), width, usual, smallest)) sharedLabelSize(listOf(text.title), width, usual, smallest) else usual.fontSize
+            Text(text.title, style = usual.copy(fontSize = size), modifier = Modifier.semantics { heading() })
             text.line?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             val reading = (step as? Step.ToText)?.text
             if (reading != null && opening is Opening.Lines) {
@@ -451,7 +462,7 @@ internal fun NextPanel(
                         }
                         Step.NewWait -> stringResource(Res.string.today_ask_new_yes)
                         is Step.NewBack -> stringResource(Res.string.today_ask_back_yes)
-                        is Step.ToLesson -> stringResource(if (step.unfinished) Res.string.today_keep_lesson else Res.string.today_start_lesson)
+                        is Step.ToLesson -> stringResource(if (step.unfinished) Res.string.today_keep_lesson else if (brief) Res.string.trainer_start else Res.string.today_start_lesson)
                         is Step.ToText -> stringResource(if (step.at != null) Res.string.today_keep_reading else Res.string.today_read)
                         is Step.ToDrill -> stringResource(Res.string.today_practise)
                     },
@@ -497,6 +508,8 @@ internal fun NextPanel(
         }
     }
 }
+
+private const val SMALLER_TITLE = 0.8f
 
 @Composable
 private fun StepButton(label: String, side: Dp, onClick: () -> Unit) {
@@ -546,7 +559,8 @@ internal fun ResumePanel(step: Step, ui: StepsUi, onOpen: (Any) -> Unit, modifie
 /** One very short text, for a first visit with a minute to spare: a line of it, or its first [lines] where there is room for more. */
 @Composable
 internal fun ShortTextPanel(text: ReadingText, onOpen: (Any) -> Unit, modifier: Modifier = Modifier, lines: Int = 0) {
-    val meta = "${levelAndForm(text)} · ${readingTime(text, brief = largeText())}"
+    // In French the line starts with the kind of text, « Fable A1 ».
+    val meta = "${levelAndForm(text).replaceFirstChar { it.uppercase() }} · ${readingTime(text, brief = largeText())}"
     TextPanel(Icons.Outlined.AutoStories, fr(text.title), meta, quoteFrom(text, lines), { onOpen(ReadingRoute(text.id)) }, modifier, maxOf(lines, QUOTE_LINES))
 }
 
@@ -630,16 +644,16 @@ private fun Modifier.noHeightOfItsOwn(): Modifier = this then object : LayoutMod
     override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int) = 0
 }
 
-/** The very short [text] as a tile, on a phone. */
-@Composable
-internal fun shortTextTile(text: ReadingText, onOpen: (Any) -> Unit): Tile =
-    Tile(Icons.Outlined.AutoStories, stringResource(Res.string.today_short_text), fr(text.title)) { onOpen(ReadingRoute(text.id)) }
+/** The texts the routine asks for on a later day, which are left for that day. */
+private val StepsUi.textsForLater: Set<String>
+    get() = lessons.settings.routine.items.filter { it.kind == RoutineKind.NamedText && it.waits(day) }.mapNotNullTo(HashSet()) { it.of }
 
 /** The very short text of the first days: one of the shortest the learner hasn't started, another each day. */
 internal fun shortText(texts: List<ReadingText>, ui: StepsUi, shown: Step?): ReadingText? {
     val taken = (shown as? Step.ToText)?.text?.id
+    val later = ui.textsForLater
     return ReadingLibrary.daily(texts, ui.lessons.settings.startLevel, ui.totals.readingsDone)
-        .filter { it.id != taken && it.id !in ui.unfinished }.sortedBy { it.wordCount }.take(SHORTEST)
+        .filter { it.id != taken && it.id !in ui.unfinished && it.id !in later }.sortedBy { it.wordCount }.take(SHORTEST)
         .let { it.getOrNull(ui.day.mod(it.size.coerceAtLeast(1))) }
 }
 

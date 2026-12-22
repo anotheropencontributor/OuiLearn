@@ -24,6 +24,7 @@ import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -84,15 +85,18 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.ui.ConjugationRoute
+import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.TileInColumn
 import app.ouilearn.ui.components.TileInRow
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.labelsFit
@@ -107,6 +111,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.conj_card_level
 import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
+import app.ouilearn.ui.res.today_short_text
 import app.ouilearn.ui.res.today_move_earlier
 import app.ouilearn.ui.res.today_move_later
 import app.ouilearn.ui.res.today_take_off
@@ -156,22 +161,31 @@ internal val TodayTile.place: SearchPlace
         TodayTile.EasierWords -> SearchPlace.EasierWords
         TodayTile.Topics -> SearchPlace.Topics
         TodayTile.Notes -> SearchPlace.Notes
+        TodayTile.ShortText -> SearchPlace.Reading
     }
 
 /** Its name on the tile and wherever the tile is spoken of: the page's own title, shortened where a tile has no room for it. */
 internal val TodayTile.title: StringResource
-    get() = if (this == TodayTile.Expressions) Res.string.today_tile_expressions else place.look.title
+    get() = when (this) {
+        TodayTile.Expressions -> Res.string.today_tile_expressions
+        TodayTile.ShortText -> Res.string.today_short_text
+        else -> place.look.title
+    }
 
 /** A tile as it stands on the page, with what a tap will ask under its name. */
 @Composable
 internal fun TodayTile.shown(ui: TilesUi, onOpen: (Any) -> Unit): Tile {
     val look = place.look
-    val route = if (this == TodayTile.Conjugation && ui.tenses.fromLesson) ConjugationRoute(Practice.tenseKey(ui.tenses.tenses)) else look.opens
+    val route = when {
+        this == TodayTile.Conjugation && ui.tenses.fromLesson -> ConjugationRoute(Practice.tenseKey(ui.tenses.tenses))
+        this == TodayTile.ShortText && ui.text != null -> ReadingRoute(ui.text.id)
+        else -> look.opens
+    }
     return Tile(look.icon, stringResource(title), line(ui)) { onOpen(route) }
 }
 
 @Composable
-private fun TodayTile.line(ui: TilesUi): String = when (this) {
+private fun TodayTile.line(ui: TilesUi): String? = when (this) {
     TodayTile.Gender -> stringResource(Res.string.today_tile_gender)
     TodayTile.Conjugation -> {
         val tenses = ui.tenses.tenses
@@ -192,6 +206,7 @@ private fun TodayTile.line(ui: TilesUi): String = when (this) {
         ui.topics.joinToString(", ") { it.title(french) }.ifEmpty { stringResource(Res.string.today_tile_topics) }
     }
     TodayTile.Notes -> ui.note?.shortName() ?: stringResource(Res.string.today_tile_notes)
+    TodayTile.ShortText -> ui.text?.let { fr(it.title) }
 }
 
 private const val NAMED_TENSES = 2
@@ -517,23 +532,55 @@ private fun BoardTile(
             )
         }
         if (moving && !lifted && count > 1) {
-            IconButton(
-                onClick = onTakeOff,
-                modifier = Modifier.offset(BADGE_INSET - BADGE_TARGET / 2, BADGE_INSET - BADGE_TARGET / 2).size(BADGE_TARGET).semantics { contentDescription = off },
-            ) {
-                Box(
-                    Modifier
-                        .size(26.dp)
-                        .background(MaterialTheme.colorScheme.surface, CircleShape)
-                        .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) { Icon(Icons.Outlined.Remove, contentDescription = null, modifier = Modifier.size(18.dp)) }
-            }
+            Minus(off, onTakeOff)
         }
         DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.large) {
             if (index > 0) DropdownMenuItem({ Text(earlier) }, { menu = false; onMove(-1) }, leadingIcon = { Icon(Icons.Outlined.ArrowUpward, contentDescription = null) })
             if (index < count - 1) DropdownMenuItem({ Text(later) }, { menu = false; onMove(1) }, leadingIcon = { Icon(Icons.Outlined.ArrowDownward, contentDescription = null) })
             if (count > 1) DropdownMenuItem({ Text(off) }, { menu = false; onTakeOff() }, leadingIcon = { Icon(Icons.Outlined.Remove, contentDescription = null) })
+        }
+    }
+}
+
+/** The round minus on a tile's corner, which takes it off. */
+@Composable
+private fun Minus(label: String, onClick: () -> Unit) {
+    IconButton(
+        onClick = onClick,
+        modifier = Modifier.offset(BADGE_INSET - BADGE_TARGET / 2, BADGE_INSET - BADGE_TARGET / 2).size(BADGE_TARGET).semantics { contentDescription = label },
+    ) {
+        Box(
+            Modifier
+                .size(26.dp)
+                .background(MaterialTheme.colorScheme.surface, CircleShape)
+                .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Icons.Outlined.Remove, contentDescription = null, modifier = Modifier.size(18.dp)) }
+    }
+}
+
+/**
+ * The short text's tile where there is room for the text itself: its first [lines] in a panel, which has
+ * one place on the page. It can be taken off like the tiles, unless it is the last one ([onTakeOff] is null).
+ */
+@Composable
+internal fun ShortTextTile(text: ReadingText, lines: Int, moving: Boolean, onOpen: (Any) -> Unit, onTakeOff: (() -> Unit)?, modifier: Modifier = Modifier) {
+    val off = stringResource(Res.string.today_take_off, stringResource(TodayTile.ShortText.title))
+    var menu by remember { mutableStateOf(false) }
+    Box(modifier) {
+        ShortTextPanel(
+            text,
+            onOpen = { if (moving) menu = onTakeOff != null else onOpen(it) },
+            modifier = Modifier.fillMaxHeight().semantics {
+                customActions = listOfNotNull(onTakeOff?.let { CustomAccessibilityAction(off) { it(); true } })
+            },
+            lines = lines,
+        )
+        if (onTakeOff != null) {
+            if (moving) Minus(off, onTakeOff)
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, shape = MaterialTheme.shapes.large) {
+                DropdownMenuItem({ Text(off) }, { menu = false; onTakeOff() }, leadingIcon = { Icon(Icons.Outlined.Remove, contentDescription = null) })
+            }
         }
     }
 }

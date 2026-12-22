@@ -52,6 +52,7 @@ import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_edit
@@ -68,6 +69,7 @@ import app.ouilearn.ui.res.routine_goal_reached
 import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_rest_day
 import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.res.stats_calendar_studied
 import app.ouilearn.ui.routine.StepMark
 import app.ouilearn.ui.routine.StepName
 import app.ouilearn.ui.routine.goalLabel
@@ -154,10 +156,14 @@ private fun dayOf(day: LocalDate, name: String, t: RoutineToday, o: Overview): W
     val epochDay = day.toEpochDays()
     val today = epochDay == t.today
     val said = if (today) stringResource(Res.string.routine_day_today, name) else name
+    // The routine keeps only its finished days, so for a day gone by the reviews say whether it was begun.
+    val begun = o.calendar.any { (date, reviews) -> date == day && reviews > 0 } || today && t.status.items.any { it.done > 0 }
+    val studied = stringResource(Res.string.stats_calendar_studied)
     return when {
         if (t.followsGoal(o.streak.current)) day in o.goalDays else epochDay in t.doneDays -> WeekDay(DayMark.Done, stringResource(Res.string.routine_day_done, said))
-        !t.isRoutineDay(epochDay) -> WeekDay(DayMark.Rest, stringResource(Res.string.routine_day_rest, said))
-        epochDay < t.today -> WeekDay(DayMark.Open, stringResource(Res.string.routine_day_missed, said))
+        !t.isRoutineDay(epochDay) -> stringResource(Res.string.routine_day_rest, said).let { WeekDay(DayMark.Rest, if (begun) "$it, $studied" else it, begun) }
+        begun -> WeekDay(DayMark.Started, "$said, $studied")
+        epochDay < t.today -> if (o.firstStudied()?.let { day >= it } == true) WeekDay(DayMark.Missed, stringResource(Res.string.routine_day_missed, said)) else WeekDay(DayMark.Open, said)
         else -> WeekDay(DayMark.Open, stringResource(Res.string.routine_day_planned, said))
     }
 }
@@ -175,13 +181,24 @@ private fun StepRow(status: ItemStatus, name: StepName, muted: Boolean, onOpen: 
     PressRow(onOpen, Modifier.semantics { if (status.complete) stateDescription = done }, minHeight = ROW_HEIGHT) {
         StepMark(status.complete)
         // A detail without room beside its title goes below it whole, so a tense is never cut in two.
-        FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            Text(name.title, style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
-            name.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.alignByBaseline()) }
+        val title = @Composable {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(name.title, style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
+                name.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.alignByBaseline()) }
+            }
         }
-        // One lesson or text is done or not, and the circle says so.
-        if (!status.item.kind.named && status.item.target > 0) {
-            Text(stringResource(Res.string.progress_share, grouped(status.done), grouped(status.item.target)), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+        val share = @Composable {
+            // One lesson or text is done or not, and the circle says so.
+            if (!status.item.kind.named && status.item.target > 0) {
+                Text(stringResource(Res.string.progress_share, grouped(status.done), grouped(status.item.target)), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
+            }
+        }
+        if (largeText()) {
+            // The count goes under a title it leaves too little room for, which would break inside a word.
+            Box(Modifier.weight(1f)) { Beside(title, share) }
+        } else {
+            Box(Modifier.weight(1f)) { title() }
+            share()
         }
         Chevron()
     }

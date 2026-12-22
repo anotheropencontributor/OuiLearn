@@ -17,9 +17,11 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.requestFocus
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -30,6 +32,8 @@ import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.gender.GenderDrillScreen
@@ -103,11 +107,14 @@ class PracticeRoundsTest : RoundTests() {
     @Test
     fun anEndingsRoundScoresFirstTriesAndNothingComesBack() {
         val endings = runBlocking { container.content.genderFile().endings }.associateBy { "-${it.ending}" }
+        val chosen = container.lastActivity.chosen
+        container.lastActivity.choose(LastActivity(ActivityKind.Gender), 20_000)
         play({ GenderDrillScreen(onBack = {}, infinite = false, endingsMode = true) }) {
             waitUntil(timeoutMillis = 60_000) { shows("1 of ${endings.size}") }
             val asked = ArrayList<String>()
             while (!shows("Another round")) {
                 assertTrue(shows("${asked.size + 1} of ${endings.size}"))
+                assertEquals(ActivityKind.Gender, chosen.value?.activity?.kind)
                 val ending = texts().first { it in endings }
                 // The first and the last are missed.
                 val wrong = asked.size == 0 || asked.size == endings.size - 1
@@ -118,6 +125,7 @@ class PracticeRoundsTest : RoundTests() {
                 press("Next")
                 waitForIdle()
             }
+            assertEquals(null, chosen.value, "a round that is done leaves Today")
             assertEquals(endings.keys, asked.toSet())
             assertEquals(endings.size, asked.size)
             assertTrue(shows("${endings.size - 2} out of ${endings.size}"))
@@ -317,6 +325,23 @@ class PracticeRoundsTest : RoundTests() {
         assertTrue(shows("0 out of 10"))
         assertEquals(0, container.activityProgress.totals.value.conjugationRight)
         assertEquals(10, runBlocking { container.settings.current().trainerResults }.getValue(Trainer.Conjugation).asked)
+    }
+
+    /** The link goes once it's used, and Enter stays with Next instead of opening the word's page from the link beside it. */
+    @Test
+    fun countingAnAnswerAsRightLeavesEnterToNext() = play({ ConjugationScreen(onBack = {}) }) {
+        waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        press("Start")
+        waitUntil(timeoutMillis = 10_000) { shows("1 of 10") }
+        onAllNodes(hasSetTextAction()).onFirst().performTextInput("zzz")
+        onAllNodes(hasSetTextAction()).onFirst().performImeAction()
+        waitForIdle()
+        // A click with the mouse gives a button the focus, and the tap of a test doesn't.
+        onNode(hasText("Count it as right")).requestFocus()
+        press("Count it as right")
+        waitForIdle()
+        assertTrue(shows("Right"))
+        assertEquals(0, onAllNodes(isFocused()).fetchSemanticsNodes().size)
     }
 
     /** A verb opened from the search is the only one asked, also after the app was closed, and leaves the learner's own result alone. */

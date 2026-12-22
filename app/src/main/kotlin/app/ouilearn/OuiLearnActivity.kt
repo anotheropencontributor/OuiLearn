@@ -47,6 +47,7 @@ import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.OuiLearnNavHost
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.followPhone
+import app.ouilearn.ui.now
 import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.startAfresh
 import app.ouilearn.ui.theme.OuiLearnTheme
@@ -161,7 +162,7 @@ class OuiLearnActivity : ComponentActivity() {
         if (tag == language.value) return
         language.value = tag
         // The activity's own resources keep the language it started in; a fresh context has the new one.
-        val fresh = AppLanguage.wrap(applicationContext)
+        val fresh = AppLanguage.now(applicationContext)
         Shortcuts.publish(fresh)
         // The name the system's notification settings show for the reminders.
         Reminders.createChannel(fresh)

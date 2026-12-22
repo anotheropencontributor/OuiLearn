@@ -342,7 +342,7 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(stringResource(Res.string.topics_practice_counts), style = MaterialTheme.typography.titleSmall)
                     Text(
                         stringResource(if (ui.settings.topicPracticeCounts) Res.string.topics_practice_counts_on else Res.string.topics_free_note),
@@ -366,7 +366,12 @@ private fun WordsHeading(words: List<TopicWord>, onAdd: (List<String>) -> Unit) 
     ) {
         GroupHeading(stringResource(Res.string.search_words), Modifier.weight(1f))
         if (next.isNotEmpty()) {
-            TextButton(onClick = { onAdd(next) }, contentPadding = PaddingValues(0.dp), modifier = Modifier.heightIn(min = 48.dp)) {
+            TextButton(
+                onClick = { onAdd(next) },
+                shape = MaterialTheme.shapes.extraSmall,
+                contentPadding = PaddingValues(vertical = Spacing.s),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Text(pluralStringResource(Res.plurals.topics_add_next, next.size, next.size))
             }
         }
@@ -401,9 +406,9 @@ private fun WordRow(word: TopicWord, onAdd: () -> Unit, onOpen: () -> Unit, modi
                 word.status == Status.Ignored -> State(stringResource(Res.string.topics_word_ignored))
                 word.excluded -> Column(horizontalAlignment = Alignment.End) {
                     State(stringResource(Res.string.topics_word_excluded))
-                    AddButton(stringResource(Res.string.entry_include), stringResource(Res.string.entry_include_word_named, row.term), onAdd)
+                    AddButton(stringResource(Res.string.entry_include), stringResource(Res.string.entry_include_word_named, fr(row.term)), onAdd)
                 }
-                word.canAdd -> AddButton(stringResource(Res.string.gender_add_to_fsrs), stringResource(Res.string.topics_add_named, row.term), onAdd)
+                word.canAdd -> AddButton(stringResource(Res.string.gender_add_to_fsrs), stringResource(Res.string.topics_add_named, fr(row.term)), onAdd)
                 word.status == Status.New -> State(stringResource(Res.string.gender_in_fsrs))
                 word.status == Status.Known -> State(stringResource(Res.string.topics_word_known))
                 else -> State(statusLabel(word.status))

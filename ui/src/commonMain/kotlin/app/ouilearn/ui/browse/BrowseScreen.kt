@@ -17,13 +17,11 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -59,6 +57,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -93,12 +92,14 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_all_words
@@ -109,8 +110,8 @@ import app.ouilearn.ui.res.browse_grammar_line
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.browse_known
 import app.ouilearn.ui.res.browse_level_line
+import app.ouilearn.ui.res.browse_my_cards
 import app.ouilearn.ui.res.browse_notes_line
-import app.ouilearn.ui.res.browse_own_cards
 import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.browse_slipping
 import app.ouilearn.ui.res.browse_topics_line
@@ -140,7 +141,7 @@ enum class WordGroup(val label: StringResource, val icon: ImageVector, val count
     // A word marked I know it is known as well as one learned here, as on Progress.
     Known(Res.string.browse_known, Icons.Outlined.Check, { it.known }, BrowseFilter(statuses = setOf(Status.Known, Status.Mastered))),
     Unsure(Res.string.status_shaky, Icons.Outlined.WarningAmber, { it.unsure }, BrowseFilter(statuses = setOf(Status.Shaky))),
-    Own(Res.string.browse_own_cards, Icons.Outlined.EditNote, { it.own }, BrowseFilter(customOnly = true)),
+    Own(Res.string.browse_my_cards, Icons.Outlined.EditNote, { it.own }, BrowseFilter(customOnly = true)),
 }
 
 /** The search and filters the word list of [route] opens with, or null until the learner's level is known for one that needs it. */
@@ -267,13 +268,7 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
     if (groups.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             GroupHeading(stringResource(Res.string.browse_your_words))
-            groups.chunked(2).forEach { row ->
-                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    row.forEach { group ->
-                        CountTile(group, group.count(ui.counts), Modifier.weight(1f).fillMaxHeight()) { onOpen(WordsRoute(show = group.name)) }
-                    }
-                }
-            }
+            CountTiles(groups.map { it to it.count(ui.counts) }) { onOpen(WordsRoute(show = it.name)) }
         }
     }
     NotesDoor { onOpen(NotesRoute) }
@@ -312,32 +307,79 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
 private fun NotesDoor(onClick: () -> Unit) {
     Panel(onClick, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
         Row(
-            Modifier.heightIn(min = 64.dp).padding(horizontal = Spacing.l, vertical = Spacing.m),
+            Modifier.padding(Spacing.l),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
             Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
-            Column(Modifier.weight(1f)) {
-                Text(stringResource(Res.string.notes_title), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(Res.string.browse_notes_line), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(stringResource(Res.string.notes_title), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(Res.string.browse_notes_line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Chevron()
         }
     }
 }
 
+/**
+ * How many words each of [counts] has, all of them set the same way: the number and its name on one
+ * line, with an icon where every tile has room for it. Where text is too large for one line the name
+ * goes under the number, and where it is too large for that too, the tiles go one under the other.
+ */
 @Composable
-private fun CountTile(group: WordGroup, count: Int, modifier: Modifier, onClick: () -> Unit) {
-    Panel(onClick, modifier.semantics { role = Role.Button }) {
-        Row(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m)) {
-            Column(Modifier.weight(1f)) {
-                Text(grouped(count), style = MaterialTheme.typography.titleLarge)
-                Text(stringResource(group.label), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun CountTiles(counts: List<Pair<WordGroup, Int>>, onOpen: (WordGroup) -> Unit) {
+    val names = labelWidths(counts.map { (group, _) -> stringResource(group.label) }, MaterialTheme.typography.bodyMedium)
+    val numbers = labelWidths(counts.map { (_, count) -> grouped(count) }, MaterialTheme.typography.titleLarge)
+    // The measures are rounded, so a dp more keeps the widest on its line.
+    val widest = names.zip(numbers) { name, number -> name + number }.max() + COUNT_GAP + 1.dp
+    BoxWithConstraints {
+        val tile = (maxWidth - TILE_GAP) / 2
+        val inset = if (widest <= tile - Spacing.l * 2) Spacing.l else Spacing.m
+        val room = tile - inset * 2
+        val columns = if (names.max() <= room) 2 else 1
+        val oneLine = columns == 1 || widest <= room
+        val icons = columns == 1 || oneLine && widest + COUNT_GAP + COUNT_ICON <= room
+        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+            counts.chunked(columns).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+                    row.forEach { (group, count) -> CountTile(group, count, oneLine, icons, inset, Modifier.weight(1f)) { onOpen(group) } }
+                    // One of an odd number keeps the width of the others.
+                    if (row.size < columns) Spacer(Modifier.weight(1f))
+                }
             }
-            Icon(group.icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
         }
     }
 }
+
+@Composable
+private fun CountTile(group: WordGroup, count: Int, oneLine: Boolean, icon: Boolean, inset: Dp, modifier: Modifier, onClick: () -> Unit) {
+    val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    val number = @Composable { place: Modifier -> Text(grouped(count), style = MaterialTheme.typography.titleLarge, modifier = place) }
+    val name = @Composable { place: Modifier -> Text(stringResource(group.label), style = MaterialTheme.typography.bodyMedium, color = quiet, modifier = place) }
+    Panel(onClick, modifier.semantics { role = Role.Button }) {
+        Row(
+            Modifier.heightIn(min = 56.dp).padding(horizontal = inset, vertical = Spacing.s),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(COUNT_GAP),
+        ) {
+            if (oneLine) {
+                Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(COUNT_GAP)) {
+                    number(Modifier.alignByBaseline())
+                    name(Modifier.alignByBaseline())
+                }
+            } else {
+                Column(Modifier.weight(1f)) {
+                    number(Modifier)
+                    name(Modifier)
+                }
+            }
+            if (icon) Icon(group.icon, contentDescription = null, tint = quiet, modifier = Modifier.size(COUNT_ICON))
+        }
+    }
+}
+
+private val COUNT_GAP = 8.dp
+private val COUNT_ICON = 20.dp
 
 /** What can be looked through, whoever the learner is. */
 @Composable

@@ -313,7 +313,7 @@ private fun InUse(s: Settings, onChange: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val saved = s.savedRoutines.size
     InUsePanel {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(s.routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             Text(
                 listOfNotNull(
@@ -440,7 +440,7 @@ private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) 
 private fun PartPanel(icon: ImageVector, title: String, detail: String, modifier: Modifier, onClick: () -> Unit) = Panel(onClick, modifier) {
     Row(Modifier.padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

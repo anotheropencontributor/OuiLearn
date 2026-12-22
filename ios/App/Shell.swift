@@ -25,6 +25,9 @@ final class PageItem: ObservableObject, Hashable {
     @Published private(set) var background = Color("LaunchBackground")
     /** The colour of a panel at the foot of the screen, which the strip under the screen takes; nil without one. */
     @Published private(set) var foot: Color?
+    /** Goes up each time the search field is to take the cursor. */
+    @Published private(set) var searchAsks = 0
+    private var onScreen = false
     @Published var searchText = "" { didSet { if searchText != page.searchQuery { page.typeInSearch(text: searchText) } } }
 
     init(_ page: Page) {
@@ -43,6 +46,18 @@ final class PageItem: ObservableObject, Hashable {
         if page.backgroundColor != 0 { background = Self.color(page.backgroundColor) }
         foot = page.footColor != 0 ? Self.color(page.footColor) : nil
         if searchText != page.searchQuery { searchText = page.searchQuery }
+        passSearchAsk()
+    }
+
+    /** The page has come on screen. A field takes the cursor only from then on. */
+    func appeared() {
+        onScreen = true
+        // On the next turn, as in [init]: UIKit can say so while SwiftUI is still updating the page.
+        DispatchQueue.main.async { [weak self] in self?.passSearchAsk() }
+    }
+
+    private func passSearchAsk() {
+        if onScreen && page.takeSearchAsk() { searchAsks += 1 }
     }
 
     private static func color(_ value: Int32) -> Color {
@@ -232,6 +247,18 @@ final class Shell: NSObject, ObservableObject, PageHost {
         tab = Int(index)
     }
 
+    func backTo(page: Page) -> Bool {
+        guard let task else { return false }
+        if task.page === page {
+            taskPath = []
+        } else if let i = taskPath.firstIndex(where: { $0.page === page }) {
+            taskPath = Array(taskPath[...i])
+        } else {
+            return false
+        }
+        return true
+    }
+
     func front() -> Page? {
         guard ready, onboarded else { return nil }
         if let task { return (taskPath.last ?? task).page }
@@ -269,6 +296,12 @@ final class Shell: NSObject, ObservableObject, PageHost {
 
     /** A tap on the tab already shown: back to its first page, or to the top of that page. */
     func reselect(_ i: Int) {
-        if paths[i].isEmpty { roots[i].page.reselect() } else { paths[i] = [] }
+        if paths[i].isEmpty {
+            roots[i].page.reselect()
+        } else {
+            // With the cursor in a search field, a stack may not show that its pages have gone.
+            UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+            paths[i] = []
+        }
     }
 }

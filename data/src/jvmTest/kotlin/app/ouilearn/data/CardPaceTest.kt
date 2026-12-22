@@ -19,12 +19,17 @@ import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.AnswerTime
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 
@@ -101,6 +106,24 @@ class CardPaceTest {
         for (ago in 3 downTo 1) studyOn(ago)
         assertEquals(3, stats.daysStudiedBefore().first())
         assertEquals(6_000L, stats.pace().first()?.fresh)
+    }
+
+    /** A page collects these on the main thread, and with a long history they take longer than a frame. */
+    @Test
+    fun theNumbersAreWorkedOutAwayFromThePage() = runBlocking {
+        val used = AtomicInteger()
+        val away = object : CoroutineDispatcher() {
+            override fun dispatch(context: CoroutineContext, block: Runnable) {
+                used.incrementAndGet()
+                Dispatchers.Default.dispatch(context, block)
+            }
+        }
+        val stats = StatsRepository(db, settings, away)
+        for ((name, numbers) in listOf("today" to stats.today(), "pace" to stats.pace(), "overview" to stats.overview())) {
+            used.set(0)
+            numbers.first()
+            assertTrue(name, used.get() > 0)
+        }
     }
 
     private companion object {

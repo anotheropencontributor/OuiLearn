@@ -14,6 +14,7 @@ package app.ouilearn.ui.today
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -58,6 +59,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -214,6 +216,8 @@ class StudyActions(
     val more: () -> Unit,
     /** Free practice of the words with these IDs. */
     val practise: (List<String>) -> Unit,
+    /** Opens the page of the word with this ID. */
+    val openWord: (String) -> Unit,
     /** Settings, at the daily limits. */
     val changeLimits: () -> Unit,
     /** Settings, at what to study. */
@@ -230,10 +234,11 @@ internal fun StudyActions.onEnter(state: StudyState): (() -> Unit)? = when (stat
  * Studying, first on Today: what is ready, the one filled button of the page, and the day's goal. Once
  * the day is done it turns into a quiet panel ([DonePanel]), with the words still [slipping] unless
  * the page lists them elsewhere. Beside another panel it fills the height it is given ([spread]). Its
- * buttons have [room] to stand side by side in. Without [note] it leaves out the words that a first day can do without.
+ * buttons have [room] to stand side by side in. Without [note] it leaves out the words that a
+ * first day can do without, and [tight] is for a phone with no height to spare.
  */
 @Composable
-internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp, note: Boolean = true) {
+internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingWord>, actions: StudyActions, modifier: Modifier = Modifier, spread: Boolean = false, inset: Dp = Spacing.l, room: Dp = 0.dp, note: Boolean = true, tight: Boolean = false) {
     if (state == StudyState.Done) {
         DonePanel(ui, slipping, actions, modifier, inset)
         return
@@ -280,7 +285,7 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                         stringResource(Res.string.today_max_line) + " " + pluralStringResource(Res.plurals.today_held, held, grouped(held)),
                     )
                 }
-                StudyState.StepsLeft -> Heading(stepsTitle(today), stringResource(Res.string.today_steps_line))
+                StudyState.StepsLeft -> Heading(stepsTitle(today), stringResource(Res.string.today_steps_line).takeIf { !tight })
                 StudyState.NoneLeft, StudyState.Done -> Heading(
                     stringResource(Res.string.today_done_title),
                     listOfNotNull(
@@ -289,18 +294,18 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                     ).joinToString(" "),
                 )
             }
-            Spacer((if (spread) Modifier.weight(1f) else Modifier).heightIn(min = Spacing.l))
+            Spacer((if (spread) Modifier.weight(1f) else Modifier).heightIn(min = if (tight) Spacing.m else Spacing.l))
             if (state == StudyState.AfterBreak && today.dueNow + fresh > today.offered.cards) BackButtons(today, actions, room)
             else SideBySideOrStacked(Modifier.fillMaxWidth(), lead = true) {
                 MainButton(state, today, actions)
                 newCards(state, today)?.let { NewButton(it, actions) }
             }
-            Spacer(Modifier.height(Spacing.l))
+            Spacer(Modifier.height(if (tight) Spacing.m else Spacing.l))
             GoalMeter(ui.settings, today, counted = state == StudyState.GoalReached)
             when (state) {
                 StudyState.FirstWords -> if (note) Note(stringResource(Res.string.today_first_note))
                 StudyState.AfterBreak -> backNote(ui)?.let { Note(it) }
-                StudyState.StepsLeft -> if (!today.more().none) Note(stringResource(Res.string.today_steps_note))
+                StudyState.StepsLeft -> if (!tight && !today.more().none) Note(stringResource(Res.string.today_steps_note))
                 StudyState.MaxReached -> if (today.waiting > 0) Note(pluralStringResource(Res.plurals.today_steps_waiting, today.waiting, today.waiting))
                 StudyState.Paused -> TextButton(
                     onClick = actions.changeLimits,
@@ -467,9 +472,9 @@ private const val CLOCK_MS = 10_000L
 private const val SOON = 90
 
 @Composable
-private fun Heading(title: String, line: String) {
+private fun Heading(title: String, line: String?) {
     Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-    Text(line, style = MaterialTheme.typography.bodySmall)
+    if (line != null) Text(line, style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
@@ -626,7 +631,7 @@ private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyA
             if (slipping.isNotEmpty()) {
                 Column {
                     Text(stringResource(Res.string.browse_slipping), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    WordRows(slipping)
+                    WordRows(slipping, actions.openWord)
                 }
             }
             if (slipping.isNotEmpty() || fresh > 0) {
@@ -648,14 +653,14 @@ private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyA
     }
 }
 
-/** [words], French on the left and English on the right. Each row is read as one. [spread] shares out the height given. */
+/** [words], French on the left and English on the right. Each row is read as one, and opens the word's page. [spread] shares out the height given. */
 @Composable
-private fun WordRows(words: List<SlippingWord>, modifier: Modifier = Modifier, spread: Boolean = false) {
+private fun WordRows(words: List<SlippingWord>, onOpen: (String) -> Unit, modifier: Modifier = Modifier, spread: Boolean = false) {
     Column(modifier) {
         words.forEachIndexed { i, word ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Row(
-                (if (spread) Modifier.weight(1f) else Modifier).fillMaxWidth().heightIn(min = 40.dp).semantics(mergeDescendants = true) {},
+                (if (spread) Modifier.weight(1f) else Modifier).fillMaxWidth().clickable(role = Role.Button) { onOpen(word.id) }.heightIn(min = 48.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
@@ -688,7 +693,7 @@ private fun QuietButton(label: String, onClick: () -> Unit, modifier: Modifier =
  * with the button by the title; otherwise the panel fills the height it is given, its button at the bottom.
  */
 @Composable
-internal fun SlippingPanel(words: List<SlippingWord>, columns: Boolean, onPractise: (List<String>) -> Unit, modifier: Modifier = Modifier) {
+internal fun SlippingPanel(words: List<SlippingWord>, columns: Boolean, onPractise: (List<String>) -> Unit, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     Panel(modifier.fillMaxWidth()) {
         Column((if (columns) Modifier else Modifier.weight(1f)).padding(Spacing.l)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -696,9 +701,9 @@ internal fun SlippingPanel(words: List<SlippingWord>, columns: Boolean, onPracti
                 if (columns) PractiseButton(words, onPractise)
             }
             if (columns) {
-                SideBySide(words)
+                SideBySide(words, onOpen, Modifier.padding(top = Spacing.s))
             } else {
-                WordRows(words, Modifier.weight(1f).padding(top = Spacing.xs, bottom = Spacing.s), spread = true)
+                WordRows(words, onOpen, Modifier.weight(1f).padding(top = Spacing.xs, bottom = Spacing.s), spread = true)
                 PractiseButton(words, onPractise, Modifier.fillMaxWidth())
             }
         }
@@ -707,20 +712,21 @@ internal fun SlippingPanel(words: List<SlippingWord>, columns: Boolean, onPracti
 
 /** The words the learner has so far, in the first days. [columns] puts them side by side. */
 @Composable
-internal fun FirstWordsPanel(words: List<SlippingWord>, columns: Boolean, modifier: Modifier = Modifier) {
+internal fun FirstWordsPanel(words: List<SlippingWord>, columns: Boolean, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(Spacing.l)) {
+        // The rows have room of their own above and below their words.
+        Column(Modifier.padding(start = Spacing.l, top = Spacing.l, end = Spacing.l, bottom = Spacing.s)) {
             Text(stringResource(Res.string.today_your_words), style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
-            if (columns && words.size > 1) SideBySide(words) else WordRows(words, Modifier.padding(top = Spacing.xs))
+            if (columns && words.size > 1) SideBySide(words, onOpen) else WordRows(words, onOpen)
         }
     }
 }
 
 /** [words] in two columns, read across as the pairs of rows are. */
 @Composable
-private fun SideBySide(words: List<SlippingWord>) {
-    Row(Modifier.padding(top = Spacing.s), horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
-        WordRows(words.filterIndexed { i, _ -> i % 2 == 0 }, Modifier.weight(1f))
-        WordRows(words.filterIndexed { i, _ -> i % 2 == 1 }, Modifier.weight(1f))
+private fun SideBySide(words: List<SlippingWord>, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
+        WordRows(words.filterIndexed { i, _ -> i % 2 == 0 }, onOpen, Modifier.weight(1f))
+        WordRows(words.filterIndexed { i, _ -> i % 2 == 1 }, onOpen, Modifier.weight(1f))
     }
 }

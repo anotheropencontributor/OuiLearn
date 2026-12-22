@@ -275,12 +275,13 @@ private fun SituationPage(
                     }
                     items(s.entries, key = { it.id }) { entry ->
                         Panel(onClick = { onOpenEntry(entry.id) }, modifier = Modifier.fillMaxWidth()) {
-                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Row(verticalAlignment = Alignment.Top) {
+                            // The headword is level with its speaker, whose own room is the margin around it.
+                            Row(Modifier.padding(start = 16.dp, top = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
                                 FlowRow(
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                     verticalArrangement = Arrangement.spacedBy(4.dp),
-                                    modifier = Modifier.weight(1f),
+                                    itemVerticalAlignment = Alignment.CenterVertically,
+                                    modifier = Modifier.weight(1f).padding(top = 12.dp),
                                 ) {
                                     // Tags describe the word shown, which may be the learner's regional variant.
                                     Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
@@ -295,15 +296,21 @@ private fun SituationPage(
                                         Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
                                     }
                                 }
-                                }
+                            }
+                            // The button has room of its own under its words.
+                            val button = entry.id in s.untouched && entry.id !in s.queued
+                            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = if (button) 4.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium)
                                 val more = alternatives(entry, s.settings)
                                 if (more.isNotEmpty()) {
-                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                         more.forEach { alt ->
-                                            Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                            alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
-                                            RegionTag(alt.region)
+                                            // Its tags go to the next line with it.
+                                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                                                Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
+                                                RegionTag(alt.region)
+                                            }
                                         }
                                     }
                                 }
@@ -322,7 +329,7 @@ private fun SituationPage(
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.primary,
                                     )
-                                    entry.id in s.untouched -> TextButton(
+                                    button -> TextButton(
                                         onClick = { vm.learn(entry.id) },
                                         contentPadding = PaddingValues(horizontal = 0.dp),
                                     ) {

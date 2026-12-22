@@ -52,7 +52,16 @@ import app.ouilearn.core.deck.Level
  * so they can't stand in a parent that asks for their natural size (`IntrinsicSize`).
  */
 @Composable
-fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = Modifier, maxWidth: Dp = 420.dp, tick: Boolean = true) {
+fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = Modifier, maxWidth: Dp = 420.dp, tick: Boolean = true) =
+    LevelButtons({ it == selected }, Role.RadioButton, onPick, modifier, Modifier.selectableGroup(), maxWidth, tick)
+
+/** The six levels as [LevelChips], any number of them [selected]. */
+@Composable
+fun LevelFilter(selected: Set<Level>, onToggle: (Level) -> Unit, modifier: Modifier = Modifier) =
+    LevelButtons({ it in selected }, Role.Checkbox, onToggle, modifier, Modifier, 420.dp, tick = true)
+
+@Composable
+private fun LevelButtons(on: (Level) -> Boolean, role: Role, onPick: (Level) -> Unit, modifier: Modifier, group: Modifier, maxWidth: Dp, tick: Boolean) {
     val levels = Level.entries
     val style = MaterialTheme.typography.labelLarge
     // A line of a list has a set width, so it is loosened first for the row to be narrower.
@@ -61,10 +70,10 @@ fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = M
         val oneLine = labelsFit(levels.map { it.name }, share - LEVEL_PADDING * 2, style, min = style.fontSize)
         val inHalves = (this.maxWidth - LEVEL_GAP * (levels.size / 2 - 1)) / (levels.size / 2)
         val showTick = tick && labelsFit(levels.map { it.name }, (if (oneLine) share else inHalves) - LEVEL_PADDING * 2 - TICK, style, min = style.fontSize)
-        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(group, verticalArrangement = Arrangement.spacedBy(4.dp)) {
             levels.chunked(if (oneLine) levels.size else levels.size / 2).forEach { line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(LEVEL_GAP), verticalAlignment = Alignment.CenterVertically) {
-                    line.forEach { LevelChip(it, on = it == selected, showTick, onPick, Modifier.weight(1f)) }
+                    line.forEach { LevelChip(it, on(it), role, showTick, onPick, Modifier.weight(1f)) }
                 }
             }
         }
@@ -80,7 +89,7 @@ private val LEVEL_PADDING = 4.dp
 private val TICK = 20.dp
 
 @Composable
-private fun LevelChip(level: Level, on: Boolean, tick: Boolean, onPick: (Level) -> Unit, modifier: Modifier) {
+private fun LevelChip(level: Level, on: Boolean, kind: Role, tick: Boolean, onPick: (Level) -> Unit, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     val spec = MaterialTheme.motionScheme.fastEffectsSpec<Color>()
     val container by animateColorAsState(if (on) colors.secondaryContainer else colors.background.copy(alpha = 0f), spec, label = "level container")
@@ -92,7 +101,7 @@ private fun LevelChip(level: Level, on: Boolean, tick: Boolean, onPick: (Level) 
         border = if (on) BorderStroke(CHOSEN_OUTLINE, colors.primary) else BorderStroke(1.dp, colors.outlineVariant),
         contentPadding = PaddingValues(0.dp),
         modifier = modifier.heightIn(min = 32.dp).semantics {
-            role = Role.RadioButton
+            role = kind
             selected = on
         },
     ) {

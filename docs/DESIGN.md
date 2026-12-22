@@ -77,17 +77,17 @@ The level doesn't have to be right for good. Once the learner has started most o
 
 Today answers three questions in order: what to study, what to do after that, and what else there is. Cards come first, because reviews that wait are the ones that get lost. The panel that starts them is the only coloured one and has the page's only filled button. It says how many cards are ready, about how long they take, and how far the goal is. The time comes from the learner's own answers, so there is none until three days have some.
 
-**Next for you** names one thing, not a list, so nobody has to choose before they start. An unfinished text or lesson comes first, then the lesson or text that fits. **Something else** offers three others, and the one picked stays until the study day ends. Something that has been read or done leaves the page at once.
+**Next for you** names one thing, not a list, so nobody has to choose before they start. An unfinished text or lesson comes first, then the lesson or text that fits. **Something else** offers three others, and the one picked stays until the study day ends. Something that has been read or done leaves the page at once, and so does a trainer after a round. A text that the routine has waiting for a later day isn't offered before it.
 
 **Your routine** stands right under the cards, for everyone, since a plan nobody sees isn't followed. Until it has steps of its own, one line says that it is only flashcards, with **Add** beside it. Steps left today take the place of **Next for you**: the learner has already chosen what comes next. Only a question the app has to ask goes before them.
 
-The practice tiles are the learner's to arrange, since they know best which exercises they come back to. On a computer or a tablet they grow into the room the day's cards and the next step leave, so the page fills the window. A tile held for a moment, or **Edit**, lets them be dragged, taken off, or added. The same is possible with a keyboard and a screen reader. Until a learner changes them, the tiles follow their level.
+The practice tiles are the learner's to arrange, since they know best which exercises they come back to. On a tablet they grow into the room the day's cards and the next step leave, so the page fills the screen. On a computer they grow too, but to a quarter of the window's height at most, because taller ones would be mostly empty. A tile held for a moment, or **Edit**, lets them be dragged, taken off, or added. The same is possible with a keyboard and a screen reader. Until a learner changes them, the tiles follow their level.
 
-A new learner sees less. For the first six study days, or until they have done ten things, a very short text, **Le or la?**, and Topics stand in place of the tiles. A phone with room for them adds Conjugation, and a small one shows only the first two. If **Next for you** is a text already, a phone offers Expressions instead of a second one. A wide window has room for more of the text, and from the second day it lists the learner's words so far.
+A new learner sees less. For the first six study days, or until they have done ten things, the tiles are easy ones: a very short text, **Le or la?**, Topics, and Conjugation. A small phone shows only the first two. If **Next for you** is a text already, a phone offers Expressions instead of a second one. A wide window has the start of the text in place of its tile, with Expressions as the fourth tile. In two columns the tiles stand beside the text and end level with it, and without the text they are one row of four. From the second day the learner's words so far come below. These tiles can be edited like any others from the first day, and a learner who changes them keeps them.
 
 Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door.
 
-The page fits on a phone of regular size without scrolling. To leave room for that and for the routine, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
+The page fits on a phone of regular size without scrolling. To leave room for that and for the routine, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. Where the page would only just fit, its panels stand a little closer, since the bars at the top and bottom of the screen differ from phone to phone. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
 
 ### Topic focus
 
@@ -240,6 +240,18 @@ The interface is in English, France French, or Québec French. The language is p
 
 Card meanings and explanations stay in English in every interface language, on purpose. The app is for English speakers, and a gloss in French would teach nothing at the levels where it matters. Topic and situation titles have French versions because they are part of the navigation. Another interface language needs its strings and one line of code ([MAINTAINING.md](../MAINTAINING.md#adding-an-interface-language)).
 
+### Finding something
+
+Learn is for what to do next, and Browse is for finding something. Its first page starts with the learner's own words, since those are what they look for most, and then has the ways to look something up: topics, grammar, situations, level, and all words.
+
+One search covers the whole app. A learner who types « imparfait » may want the lesson, the practice, or the word, and shouldn't have to know which part of the app has it. Words come first, because a search is most often for a word.
+
+Each point of grammar has a page, although the lessons are named after what they teach to say. Someone who has met object pronouns in a class or a book looks for them by that name, in French or in English. The page only gathers what is there already: the lessons, the common mistakes, the practice, and sentences from the texts.
+
+### Beside a class
+
+Many learners have a teacher as well, or a course book, so the parts of the app a class would use are easy to reach by name, and every lesson is open. There is nothing in the app just for teachers, though, and a routine never calls itself homework. Most people learn on their own, and a page about classes would only be in their way. What a teacher needs to know is in [TEACHERS.md](TEACHERS.md), which About links to.
+
 ### Setup and the tour
 
 Setup asks only what the first word needs, then teaches it:
@@ -251,7 +263,7 @@ Setup asks only what the first word needs, then teaches it:
 
 A first word says more about how the app works than a page about it would, and it leaves the learner with something done. **Skip** is on every page until then. It opens Today with what was chosen so far and defaults for the rest: a beginner's level and a steady pace, with no reminder. Nothing is saved before the first answer or **Skip**, so someone who closes the app halfway starts again from the first page. Everything setup asks can be changed in Settings, and what it doesn't ask is there too: topics, what goes on the cards, answer style, sounds, and the look.
 
-A tour of six pages follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. On the desktop, a seventh covers the keyboard and mouse. It opens from Settings, and every page has a Skip button. Each page names its tab and shows the tab's icon, so a learner sees which one it is about.
+A tour of six pages follows the tabs in order: Today (with how to grade), Learn, Browse and marking cards, Progress and the routine, and Settings. On the desktop, a seventh covers the keyboard and mouse. It shows once over Today when setup is done, also after **Skip**, so it never stands before the first word. Someone who restores a backup or comes from an earlier version knows the app and isn't shown it. It opens again from Settings, under **Help and about**. Every page but the last has a **Skip** button. Each page names its tab and shows the tab's icon, so a learner sees which one it is about.
 
 ### After an update that moves things
 

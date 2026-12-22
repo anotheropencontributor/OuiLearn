@@ -27,11 +27,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.data.Spelling
+import app.ouilearn.ui.components.LocalInterfaceLanguage
 import app.ouilearn.ui.platform.PhoneCountry
 import java.util.Locale
 
 // On Android 13+ the system stores the interface language (it also appears under the app's language
-// in system settings) and restarts the activity. Older versions keep it in a small preferences file
+// in system settings) and tells the activity. Older versions keep it in a small preferences file
 // read before the first screen is created, because DataStore is asynchronous. The English spelling
 // is kept in the same file.
 
@@ -81,12 +82,15 @@ fun AppLanguage.Companion.set(activity: Activity, language: AppLanguage) {
 /**
  * Sets Java's default locale to the interface language in [config], which the screens' strings and
  * dates follow, with the English spelling chosen when the interface is in English, as [wrap] does
- * when the activity starts.
+ * when the activity starts. Before Android 13 the system doesn't know the language picked here, so
+ * its [config] names the phone's; a stored one goes first.
  */
 fun AppLanguage.Companion.applyDefault(context: Context, config: Configuration) {
-    if (config.locales.isEmpty) return
+    val stored = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) "" else storedTag(context)
+    val locales = if (stored.isEmpty()) config.locales else LocaleList.forLanguageTags(stored)
+    if (locales.isEmpty) return
     Locale.setDefault(
-        frenchLocale(config.locales) ?: Locale.forLanguageTag("en-" + EnglishChoice.shown(EnglishChoice.stored(context)).country),
+        frenchLocale(locales) ?: Locale.forLanguageTag("en-" + EnglishChoice.shown(EnglishChoice.stored(context)).country),
     )
 }
 
@@ -95,6 +99,19 @@ fun AppLanguage.Companion.applyDefault(context: Context, config: Configuration) 
  * when the interface is English, the chosen English spelling ([EnglishChoice]).
  */
 fun AppLanguage.Companion.wrap(base: Context): Context = withEnglishSpelling(base, withLanguage(base))
+
+/**
+ * [app] in the language chosen now, for what shows outside the app's own pages: the widget, the
+ * reminders, and the shortcuts. The application's context keeps the language it started in, and
+ * nothing starts it again when another one is picked.
+ */
+fun AppLanguage.Companion.now(app: Context): Context {
+    val chosen = current(app)
+    val locales = if (chosen == AppLanguage.System) systemLocales(app) else LocaleList.forLanguageTags(chosen.tag)
+    val locale = frenchLocale(locales) ?: Locale.forLanguageTag("en-" + EnglishChoice.shown(EnglishChoice.stored(app)).country)
+    Locale.setDefault(locale)
+    return app.createConfigurationContext(onlyLanguage(locale))
+}
 
 /**
  * The French the interface is in on a phone with [locales], or null when it is in English. As Android
@@ -113,9 +130,7 @@ private fun withEnglishSpelling(base: Context, context: Context): Context {
     val locale = Locale.forLanguageTag("en-$country")
     // The shared screens choose their strings by the default locale, so it carries the spelling too.
     Locale.setDefault(locale)
-    val config = Configuration(context.resources.configuration)
-    config.setLocales(LocaleList(locale))
-    return context.createConfigurationContext(config)
+    return context.createConfigurationContext(onlyLanguage(locale))
 }
 
 private fun withLanguage(base: Context): Context {
@@ -124,10 +139,15 @@ private fun withLanguage(base: Context): Context {
     val locale = Locale.forLanguageTag(tag)
     // Dates and numbers formatted with the default locale should match the interface.
     Locale.setDefault(locale)
-    val config = Configuration(base.resources.configuration)
-    config.setLocales(LocaleList(locale))
-    return base.createConfigurationContext(config)
+    return base.createConfigurationContext(onlyLanguage(locale))
 }
+
+/**
+ * A configuration that says nothing but the language. A context keeps whatever its configuration
+ * says, so a copy of the whole one would hold the pages to the window's first size when it changes
+ * without the activity starting again.
+ */
+private fun onlyLanguage(locale: Locale) = Configuration().apply { setLocales(LocaleList(locale)) }
 
 private fun storedTag(context: Context): String =
     context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_TAG, "").orEmpty()
@@ -249,5 +269,10 @@ actual fun rememberLanguageSettings(): LanguageSettings {
     }
 }
 
+/** The language the screens were given goes first: the activity's own configuration keeps the one it started in. */
 @Composable
-actual fun frenchUi(): Boolean = LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0)?.language == "fr"
+actual fun frenchUi(): Boolean {
+    val tag = LocalInterfaceLanguage.current
+    if (tag.isNotEmpty()) return Locale.forLanguageTag(tag).language == "fr"
+    return LocalConfiguration.current.locales.takeIf { !it.isEmpty }?.get(0)?.language == "fr"
+}

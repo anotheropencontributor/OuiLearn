@@ -13,10 +13,15 @@ package app.ouilearn
 
 import android.Manifest
 import android.app.Application
+import android.content.pm.ActivityInfo
 import android.content.pm.ComponentInfo
 import android.content.pm.PackageManager
+import android.content.res.Configuration
+import android.os.LocaleList
+import app.ouilearn.data.isBeta
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -55,6 +60,21 @@ class ManifestTest {
         assertEquals(expected, info.requestedPermissions.orEmpty().toSet())
     }
 
+    /**
+     * Android keeps each app's data under its ID. A beta has another one, so it installs beside the
+     * normal app and can't open or replace the progress there. Every other version has the ID that
+     * the installed copies have, or it wouldn't update them. The debug build adds its own suffix.
+     */
+    @Test
+    fun onlyABetaIsAnotherApp() {
+        val beta = isBeta(info.versionName.orEmpty())
+        val id = "io.github.anotheropencontributor.ouilearn" + if (beta) ".beta" else ""
+        assertEquals("$id.debug", context.packageName)
+        assertEquals(if (beta) "OuiLearn beta" else "OuiLearn", context.applicationInfo.loadLabel(context.packageManager).toString())
+        // Two apps can't install side by side if they offer a provider under the same name.
+        assertEquals(emptyList<String>(), info.providers.orEmpty().map { it.authority }.filterNot { it.startsWith("$id.debug.") })
+    }
+
     @Test
     fun noInternetPermission() {
         assertFalse(Manifest.permission.INTERNET in info.requestedPermissions.orEmpty())
@@ -79,6 +99,24 @@ class ManifestTest {
     }
 
     /**
+     * Android starts the activity again, over a black window, for any change it doesn't say it handles.
+     * The first time an app gets a language of its own, the change isn't only the language: Android
+     * also clears the flag it sets on every screen larger than the first phones had.
+     */
+    @Test
+    fun theFirstChangeOfLanguageDoesNotStartTheScreenAgain() {
+        val before = Configuration(context.resources.configuration)
+        before.setLocales(LocaleList.forLanguageTags("en-CA"))
+        before.screenLayout = before.screenLayout or COMPAT_NEEDED
+        val picked = Configuration().apply { setLocales(LocaleList.forLanguageTags("fr,en-CA")) }
+        val after = Configuration(before).apply { updateFrom(picked) }
+        val changes = before.diff(after)
+        assertNotEquals("the case this test is about", 0, changes and ActivityInfo.CONFIG_SCREEN_LAYOUT)
+        val handled = info.activities.orEmpty().single { it.name == "app.ouilearn.OuiLearnActivity" }.configChanges
+        assertEquals("changes the activity doesn't handle", 0, changes and handled.inv())
+    }
+
+    /**
      * Android keeps the icon a learner picked, and the place of the app on the home screen, by these names.
      * If one goes, an update takes the app off the home screen or brings back the default icon.
      */
@@ -94,9 +132,14 @@ class ManifestTest {
     }
 
     private fun permission(component: ComponentInfo): String? = when (component) {
-        is android.content.pm.ActivityInfo -> component.permission
+        is ActivityInfo -> component.permission
         is android.content.pm.ServiceInfo -> component.permission
         is android.content.pm.ProviderInfo -> component.readPermission ?: component.writePermission
         else -> null
+    }
+
+    private companion object {
+        /** Configuration.SCREENLAYOUT_COMPAT_NEEDED, which Android doesn't publish. */
+        const val COMPAT_NEEDED = 0x10000000
     }
 }

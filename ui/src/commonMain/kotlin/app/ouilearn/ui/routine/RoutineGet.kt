@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -89,6 +90,7 @@ import app.ouilearn.ui.res.routine_new
 import app.ouilearn.ui.res.routine_paste
 import app.ouilearn.ui.res.routine_paste_body
 import app.ouilearn.ui.res.routine_paste_button
+import app.ouilearn.ui.res.routine_paste_empty
 import app.ouilearn.ui.res.routine_paste_field
 import app.ouilearn.ui.res.routine_paste_show
 import app.ouilearn.ui.res.routine_room
@@ -146,6 +148,8 @@ private const val LONGEST = 20_000
 @Composable
 private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringResource?, onShow: (String) -> Unit, onBack: () -> Unit) {
     val clipboard = LocalClipboardManager.current
+    var nothing by remember { mutableStateOf(false) }
+    val said = if (nothing) Res.string.routine_paste_empty else problem
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_paste), onBack) }) { padding ->
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize().imePadding()) {
@@ -156,10 +160,13 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
                 Text(stringResource(Res.string.routine_paste_body), style = MaterialTheme.typography.bodyLarge)
                 OutlinedTextField(
                     value = text,
-                    onValueChange = onText,
+                    onValueChange = {
+                        nothing = false
+                        onText(it)
+                    },
                     label = { Text(stringResource(Res.string.routine_paste_field)) },
-                    isError = problem != null,
-                    supportingText = problem?.let { { Text(stringResource(it), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) } },
+                    isError = said != null,
+                    supportingText = said?.let { { Text(stringResource(it), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) } },
                     minLines = 5,
                     maxLines = 10,
                     // The code must stay as it was written.
@@ -168,12 +175,14 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
                 )
                 SideBySideOrStacked {
                     PaleButton(stringResource(Res.string.routine_paste_button)) {
-                        clipboard.getText()?.text?.takeIf { it.isNotBlank() }?.let {
-                            onText(it)
-                            onShow(it)
+                        val copied = clipboard.getText()?.text.orEmpty()
+                        nothing = copied.isBlank()
+                        if (!nothing) {
+                            onText(copied)
+                            onShow(copied)
                         }
                     }
-                    Button(onClick = { onShow(text) }, enabled = text.isNotBlank(), shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
+                    Button(onClick = { nothing = false; onShow(text) }, enabled = text.isNotBlank(), shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
                         Text(stringResource(Res.string.routine_paste_show))
                     }
                 }

@@ -104,10 +104,13 @@ internal fun WelcomePage(
         },
         foot = { MainButton(stringResource(Res.string.action_continue), enabled, onContinue) },
         note = stringResource(Res.string.setup_look),
+        // The link over it already has room under its words.
+        gap = Spacing.m,
     ) {
         SetupLabel(stringResource(Res.string.onboarding_language))
         LanguagePicker(enabled, onLanguage)
-        SetupLabel(stringResource(Res.string.onboarding_region), Modifier.padding(top = Spacing.xl))
+        SetupGap()
+        SetupLabel(stringResource(Res.string.onboarding_region))
         SetupOptions(listOf(Region.France, Region.Quebec), region, enabled, onRegion) { r ->
             if (r == Region.France) stringResource(Res.string.region_france) to stringResource(Res.string.setup_france_summary)
             else stringResource(Res.string.region_quebec) to stringResource(Res.string.setup_quebec_summary)
@@ -139,7 +142,7 @@ private fun LanguagePicker(enabled: Boolean, onPick: (AppLanguage) -> Unit) {
                 Box(place, propagateMinConstraints = true) {
                     ChoiceBox(
                         chosen,
-                        Modifier.heightIn(min = 56.dp).selectable(chosen, enabled = enabled, role = Role.RadioButton) {
+                        Modifier.heightIn(min = 56.dp + LocalChoiceRoom.current / 2).selectable(chosen, enabled = enabled, role = Role.RadioButton) {
                             val kept = AppLanguage.choose(option, system)
                             language = kept
                             onPick(option)
@@ -166,8 +169,8 @@ private val LANGUAGE_INSET = 6.dp
 private val TICK = 12.dp
 private val TICK_EDGE = 4.dp
 
-/** Restoring a backup from setup: [pick] opens the file picker. [busy] is while the file is being read in. */
-internal class Restore(val pick: () -> Unit, val busy: Boolean, val problem: SettingsMessage?)
+/** Restoring a backup from setup: [pick] opens the file picker, and [open] takes a file already chosen. [busy] is while the file is being read in. */
+internal class Restore(val pick: () -> Unit, val open: (file: String) -> Unit, val busy: Boolean, val problem: SettingsMessage?)
 
 /** Restores as Settings does, but without asking first: there is no progress here to replace. [onRestored] runs once it is all in. */
 @Composable
@@ -192,6 +195,10 @@ internal fun rememberRestore(onRestored: () -> Unit): Restore {
         pick = {
             vm.messageShown()
             if (!picker.launch(listOf("*/*"))) vm.showMessage(SettingsMessage.BackupUnreadable)
+        },
+        open = { file ->
+            vm.messageShown()
+            vm.pickedImport(file)
         },
         busy = busy || prompt is BackupPrompt.ConfirmImport || message == SettingsMessage.BackupImported,
         problem = message.takeUnless { it == SettingsMessage.BackupImported },

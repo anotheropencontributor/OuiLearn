@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -108,6 +109,7 @@ import app.ouilearn.ui.res.pick_select_all
 import app.ouilearn.ui.res.pick_selected
 import app.ouilearn.ui.res.pick_title
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -342,6 +344,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                                 leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
                                 label = { Text(stringResource(Res.string.pick_search)) },
                                 singleLine = true,
+                                shape = MaterialTheme.shapes.medium,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -349,7 +352,12 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                                 levels.forEach { l -> ChoiceChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
                             }
                             if (shown.isNotEmpty()) {
-                                TextButton(onClick = { vm.select(shown.map { it.id }) }) { Text(stringResource(Res.string.pick_select_all)) }
+                                TextButton(
+                                    onClick = { vm.select(shown.map { it.id }) },
+                                    // Its words, and not its edge, stand under what is over it.
+                                    modifier = Modifier.offset(x = -Spacing.s),
+                                    contentPadding = PaddingValues(horizontal = Spacing.s),
+                                ) { Text(stringResource(Res.string.pick_select_all)) }
                             }
                         }
                     }
@@ -359,13 +367,13 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                                 stringResource(if (ui.words.isEmpty()) Res.string.pick_empty else Res.string.pick_none_found),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(24.dp),
+                                modifier = Modifier.padding(16.dp),
                             )
                         }
                     }
                     items(shown, key = { it.id }) { w ->
                         WordRow(w, w.id in ui.selected, onToggle = { vm.toggle(w.id) }, onOpen = { opened = true; onOpenEntry(w.id) })
-                        HorizontalDivider(Modifier.padding(start = 64.dp))
+                        HorizontalDivider(Modifier.padding(start = 64.dp, end = 16.dp))
                     }
                 }
             }

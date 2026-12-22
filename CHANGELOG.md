@@ -2,19 +2,73 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
-## Unreleased
+## 2.0.0-beta.1 (versionCode 26)
+
+The first test version of 2.0.0. It keeps its own progress and never opens or changes what OuiLearn 1.2.0 saved, so you can try it and go back.
+
+### Try the beta
+
+1. In OuiLearn 1.2.0, choose **Settings**, **Backups and data**, **Export backup**. Keep the file until 2.0.0 is out.
+2. On a computer, quit OuiLearn. It may still be open in the tray after you close its window.
+3. Install the beta. On Android it is a second app, **OuiLearn beta**. On a computer it takes the place of OuiLearn, except beside the Microsoft Store copy or the portable Windows version, and it opens on setup because its progress is in a folder of its own.
+4. On the first page, choose **I have a backup** and pick the file.
+5. From then on, study in only one of the two, and turn off reminders in the other. Neither sees what you do in the other.
+
+If you have OuiLearn from the Microsoft Store, try the portable version of the beta. An installed beta has the same name as the Store copy, and uninstalling the wrong one deletes your progress.
+
+Automatic backups are off in the beta until you turn them on. The names of its backup files start with `ouilearn-beta-`, so they never replace those of 1.2.0, even in the same folder.
+
+### Go back to 1.2.0
+
+You go back to the progress you had before the beta. To take along what you did in the beta, export a backup there first. Once the beta is replaced or uninstalled, you can't export one any more, and on Android uninstalling it deletes what it saved.
+
+Then quit the beta. On a computer, you also need the file from the [1.2.0 release](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v1.2.0).
+
+| Device | What to do |
+| --- | --- |
+| Android | Uninstall **OuiLearn beta**. OuiLearn is as you left it. |
+| Windows, `.msi` | Uninstall OuiLearn in **Settings**, **Apps**, **Installed apps**, then install the 1.2.0 `.msi`. If you also have the Microsoft Store copy, uninstall only the OuiLearn with version 1.99.1. |
+| Windows, portable version | Open your old copy. If you unzipped the beta over it, unzip the 1.2.0 `.zip` over it in the same way. |
+| macOS | Open the 1.2.0 `.dmg`, drag OuiLearn onto Applications, and choose **Replace**. |
+| Linux, Flatpak | `flatpak install --user ./OuiLearn-Linux-v1.2.0.flatpak` replaces the beta. Don't uninstall it with its data, which would delete the progress of both. |
+| Debian, Ubuntu | `sudo apt install --allow-downgrades ./OuiLearn-Linux-v1.2.0-amd64.deb` |
+| Fedora | `sudo dnf downgrade ./OuiLearn-Linux-v1.2.0-x86_64.rpm` |
+
+If you exported a backup in the beta, restore it in 1.2.0. It replaces the progress there and leaves out routine steps and goals that 1.2.0 doesn't have.
+
+1.2.0 can't read a backup with the new kind of note: one you wrote in **My notes** or beside a lesson or text, or something you kept there. It then refuses the file and changes nothing. If you delete those notes in the beta and export again, it can read the new file. Notes on words are fine.
+
+### Go on to 2.0.0
+
+The finished 2.0.0 will carry on from your progress in 1.2.0. To carry on from the beta instead, export a backup in the beta before you install 2.0.0, and restore it in 2.0.0. On Android, you can then uninstall **OuiLearn beta**.
+
+### What to try
+
+- After restoring your backup, compare your streak, your goal, and today's cards with 1.2.0. They should be the same. The number of words you know may be lower, as described below.
+- Study a day's cards, with a wrong answer, an **Undo**, and a word marked **I know it**.
+- Open Today in the morning, after your goal, and when the cards are done. Move a tile, take one off, and put it back.
+- Do one lesson well and one badly, and see how each ends.
+- Search for a word, a tense, "object pronouns", and a text.
+- Write a note beside a lesson, close the app straight away, and open it again. From then on, 1.2.0 can't read the beta's backups unless you delete the note.
+- Make a routine and share it with yourself on another device.
+- Try the largest text, the dark theme, and French as the interface language.
+- Use the widget and a reminder for a few days.
+- Make a backup in the beta and restore it there.
+
+If something is wrong, use the report button on the card, lesson, or text, or [open an issue](https://github.com/anotheropencontributor/OuiLearn/issues).
 
 ### Setup
 
-- Setup is shorter: the language, your level, and a first word to learn, then how much to study a day. **Skip** is on every page until the word is learned, and **I have a backup** brings back your progress straight away. The tour is in Settings, under **Help and about**.
+- Setup is shorter: the language, your level, and a first word to learn, then how much to study a day. **Skip** is on every page until the word is learned, and **I have a backup** brings back your progress straight away. A short tour follows, with **Skip** on its pages, and stays in Settings, under **Help and about**.
 - If you used OuiLearn before, a page called **A few things have moved** shows once and says where to find what changed place.
+- On Android, the screen no longer flashes black the first time you change the app's language. The widget, the reminders, and the shortcuts under the app's icon change language with it.
 
 ### Today
 
-- Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping.
+- Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping, or tap one to open its page.
 - The practice tiles on Today can be moved, taken off, and added: hold one, or press **Edit**.
 - A text you leave halfway stays on offer for two weeks. So does the last lesson you left, until you open another.
-- New learners start with a page for their first days, with a very short text and a tile for **Le or la?**.
+- New learners start with a page for their first days, with a very short text and a tile for **Le or la?**. Its tiles can be changed like any others.
 - After a week or more away, Today offers as many cards as your daily goal, the ones you're likeliest to remember first, and the widget and reminders show the same number. New words can wait until you've caught up. If you use OuiLearn already, it asks you first. After two weeks of waiting, it asks whether a few new words a day should come back.
 - A button beside **Study** starts today's new cards on their own, and offers a few more once they're done. It works while new cards are paused too.
 - Today is shorter on phones, so it fits more of them without scrolling. Where it still scrolls, the fade above the tabs is easier to see.
@@ -63,6 +117,10 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Once a question is answered, you can tap any French word in the sentence to see what it means, in every trainer, drill, and lesson, and in the examples on a word's page. After a wrong answer in Common mistakes, a link opens the rule, and Back returns to your question.
 - A lesson ends on the sentences you missed, each written out with the right word, the reason, and your answer. The texts, situations, and mistakes that go with the lesson are on the same page.
 - Typed questions in lessons and Common mistakes have **Show answer**, and what you miss in Common mistakes comes back at the end of the round. A round is still there when Android closes the app.
+- An English to French card no longer shows the French word it asks for. About 1,600 cards named it in brackets, as in « (appartenir à) to belong to ». The word now shows with the answer.
+- On a phone on its side or with large text, a card with a long question scrolls to its answer when you show it. The answer opened below the edge of the page.
+- After **Count it as right**, Enter goes on to the next question. In Conjugation it opened the word's page.
+- While you study, a card's menu no longer offers to mix in easier words at level A1, where there are none.
 - On a phone, a lesson's **Practise** button is always at the end, after the explanations.
 - With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », « la chamade », and languages such as « l'anglais » have their own article. An answer typed with un or une still counts. Le or la no longer asks the nouns that stand alone or only take l'.
 
@@ -81,10 +139,21 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Tablets and wide windows have fewer empty strips, on Today above all, and long French names no longer break or lose their end with large text.
 - On a computer, the scroll bar shows while you scroll or when the mouse is near it, and the round arrow at the foot of a page is gone.
 
+### iPhone and iPad
+
+- The search opens with the cursor in its field, from Learn, from ⌘K, and from **Look up a word** under the app's icon. Going back returns to the page you were on.
+- A card you're still writing is no longer lost when you press ⌘ and a number or open a backup file. OuiLearn asks about it first.
+- A backup file opened before OuiLearn is set up brings back your progress, as **I have a backup** does.
+
 ### Backups and saved data
 
 - Restoring a backup keeps the notes that aren't in it, and says how many. Before, it deleted every note first. If a note was changed on two devices, the newer text stays, or both.
 - When your device has no room left to open your progress, OuiLearn says so, tells you what to do, and opens once there is space. Before, it closed each time it started.
+
+### Help and guides
+
+- A new page, **Using OuiLearn with a teacher**, says what the app can add to a French class and what it can't do. About links to it.
+- The tour, About, and the install guide describe the app as it is now. The guide also says how to move your progress to a new device, and what to do if your device is full.
 
 ## 1.2.0 (versionCode 25)
 

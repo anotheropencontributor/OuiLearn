@@ -12,16 +12,29 @@
 package app.ouilearn.ui
 
 import android.app.Application
+import android.app.LocaleManager
+import android.content.Context
 import android.content.res.Configuration
+import android.os.Build
 import android.os.LocaleList
+import android.os.Looper
 import android.view.View
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import app.ouilearn.ui.components.InterfaceLanguage
 import java.util.Locale
+import java.util.concurrent.TimeUnit
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -51,4 +64,75 @@ class PhoneLanguageTest {
         assertEquals("fr-CH", Locale.getDefault().toLanguageTag())
         assertEquals("fr-BE", wrapped("fr-rBE").locales.get(0).toLanguageTag())
     }
+
+    /**
+     * The app's screen can stay open while its window changes size, in split screen or as a phone
+     * folds. Whatever the language, the pages must then see the new width.
+     */
+    @Test
+    @Config(sdk = [26, 36])
+    fun theLanguageLeavesTheWindowsSizeToTheSystem() {
+        for (phone in listOf("en-rGB", "fr-rFR", "de-rDE")) {
+            RuntimeEnvironment.setQualifiers("$phone-w840dp-h900dp")
+            val context = AppLanguage.wrap(RuntimeEnvironment.getApplication())
+            val language = context.resources.configuration.locales.get(0)
+            assertEquals(phone, 840, context.resources.configuration.screenWidthDp)
+            RuntimeEnvironment.setQualifiers("$phone-w360dp-h800dp")
+            assertEquals(phone, 360, context.resources.configuration.screenWidthDp)
+            assertEquals(language, context.resources.configuration.locales.get(0))
+        }
+    }
+
+    /** Before Android 13 the system reports a change with the phone's languages, not the one picked in the app. */
+    @Test
+    @Config(sdk = [26])
+    fun aLanguagePickedInTheAppOutlastsOtherChanges() {
+        RuntimeEnvironment.setQualifiers("en-rGB")
+        val app = RuntimeEnvironment.getApplication()
+        app.getSharedPreferences("app_language", Context.MODE_PRIVATE).edit().putString("tag", "fr-CA").commit()
+        AppLanguage.applyDefault(app, Configuration(app.resources.configuration))
+        assertEquals("fr-CA", Locale.getDefault().toLanguageTag())
+    }
+
+    /**
+     * The widget, the reminders, and the shortcuts take their words from the application, which
+     * stays in the language it started in until Android closes it.
+     */
+    @Test
+    @Config(sdk = [26, 36])
+    fun theApplicationSpeaksTheLanguagePickedSinceItStarted() {
+        RuntimeEnvironment.setQualifiers("en-rGB")
+        val app = AppLanguage.wrap(RuntimeEnvironment.getApplication())
+        fun words() = AppLanguage.now(app).resources.configuration.locales.get(0).toLanguageTag() to Locale.getDefault().toLanguageTag()
+        assertEquals("en-GB" to "en-GB", words())
+        pick("fr-CA")
+        assertEquals("fr-CA" to "fr-CA", words())
+        pick("")
+        assertEquals("en-GB" to "en-GB", words())
+    }
+
+    private fun pick(tag: String) {
+        val app = RuntimeEnvironment.getApplication()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            app.getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags(tag)
+        } else {
+            app.getSharedPreferences("app_language", Context.MODE_PRIVATE).edit().putString("tag", tag).commit()
+        }
+    }
+
+    /** The activity's configuration still says English after French is picked, until the app is opened again. */
+    @Test
+    fun contentFollowsTheLanguageTheScreensWereGiven() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        var tag by mutableStateOf("en-GB")
+        var french: Boolean? = null
+        activity.setContent { InterfaceLanguage(tag) { french = frenchUi() } }
+        settle()
+        assertEquals(false, french)
+        tag = "fr-FR"
+        settle()
+        assertEquals(true, french)
+    }
+
+    private fun settle() = shadowOf(Looper.getMainLooper()).idleFor(200, TimeUnit.MILLISECONDS)
 }

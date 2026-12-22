@@ -77,6 +77,9 @@ interface NativeBar {
     /** The page's search field in the bar: what is typed, its placeholder, and where typing goes; null for none. */
     fun search(search: BarSearch?)
 
+    /** Puts the cursor in the bar's search field, as soon as the page is on screen. */
+    fun focusSearch()
+
     /** The colour, as ARGB, of a panel that reaches the foot of the screen; null when the screen has none. */
     fun foot(argb: Int?)
 }

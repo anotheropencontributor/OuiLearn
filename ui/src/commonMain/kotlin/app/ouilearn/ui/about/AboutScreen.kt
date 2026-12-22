@@ -71,6 +71,7 @@ import app.ouilearn.ui.res.about_credit_wiktionary
 import app.ouilearn.ui.res.about_credits
 import app.ouilearn.ui.res.about_privacy
 import app.ouilearn.ui.res.about_source
+import app.ouilearn.ui.res.about_teacher
 import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.app_name
@@ -84,6 +85,7 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val SOURCE_URL = "https://github.com/anotheropencontributor/OuiLearn"
+private const val TEACHER_URL = "$SOURCE_URL/blob/main/docs/TEACHERS.md"
 
 /**
  * [url] with a zero-width space after each slash of its path, so at large text a long address wraps
@@ -171,6 +173,13 @@ fun AboutScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium)
+                val teacher = stringResource(Res.string.about_teacher)
+                Text(
+                    buildAnnotatedString {
+                        withLink(LinkAnnotation.Url(TEACHER_URL, linkStyle) { openUrl(TEACHER_URL) }) { append(teacher) }
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                )
 
                 HorizontalDivider()
                 Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })

@@ -179,7 +179,8 @@ internal fun SharesPanel(title: String, shares: List<LevelShare>, onOpen: () -> 
                 Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).semantics { heading() })
                 Chevron()
             }
-            shares.forEach { LevelRow(it.level.name, it.done, 0, it.total) { growth.value } }
+            val room = shareRoom(shares.map { it.done to it.total })
+            shares.forEach { LevelRow(it.level.name, it.done, 0, it.total, room) { growth.value } }
         }
     }
 }

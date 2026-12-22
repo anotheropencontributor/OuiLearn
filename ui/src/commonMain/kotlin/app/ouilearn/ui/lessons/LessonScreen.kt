@@ -423,7 +423,8 @@ private fun LearnPage(
                     Column(Modifier.padding(top = 8.dp)) {
                         SectionTitle(stringResource(Res.string.lesson_dialogue))
                         val playing = ui.playingLine != null
-                        TextButton(onClick = onPlayConversation, modifier = Modifier.heightIn(min = 48.dp)) {
+                        // Its icon, and not its edge, stands under the title.
+                        TextButton(onClick = onPlayConversation, modifier = Modifier.heightIn(min = 48.dp).offset(x = -8.dp), contentPadding = PaddingValues(horizontal = 8.dp)) {
                             Icon(
                                 if (playing) Icons.Outlined.Stop else Icons.Outlined.PlayArrow,
                                 contentDescription = null,
@@ -441,7 +442,7 @@ private fun LearnPage(
                                 val current = ui.playingLine == i
                                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                     Text(
-                                        line.speaker,
+                                        fr(line.speaker),
                                         style = MaterialTheme.typography.labelMedium,
                                         color = if (current) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
                                         fontWeight = if (current) FontWeight.Bold else null,

@@ -109,7 +109,7 @@ internal fun CheckPage(words: List<WordToKnow>, page: Int, pages: Int, known: Li
                     Modifier.fillMaxWidth().toggleable(picked, enabled = enabled, role = Role.Checkbox) { onKnown(if (picked) known - word.id else known + word.id) },
                 ) {
                     Row(
-                        Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.l, vertical = Spacing.s),
+                        Modifier.fillMaxWidth().heightIn(min = 56.dp + LocalChoiceRoom.current).padding(horizontal = Spacing.l, vertical = Spacing.s),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
                     ) {

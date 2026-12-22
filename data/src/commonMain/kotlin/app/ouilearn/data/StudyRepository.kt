@@ -838,6 +838,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     fun observeCards(entryId: String): Flow<List<CardEntity>> = db.cards().observeForEntry(entryId)
 
+    /** When a word was last reviewed. Marking it known or not sure moves its cards but is no review. */
+    fun observeLastReview(entryId: String): Flow<Long?> = db.reviews().observeLastOf(entryId)
+
     /** The cards of one word, as they are now. */
     suspend fun cards(entryId: String): List<CardEntity> = db.cards().forEntry(entryId)
 

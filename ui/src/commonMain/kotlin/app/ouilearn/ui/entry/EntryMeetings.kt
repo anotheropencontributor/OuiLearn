@@ -117,7 +117,9 @@ internal fun EntryMeetings(
         if (links.size > meetings.sentences.size) {
             TextButton(
                 onClick = { listed = true },
-                contentPadding = PaddingValues(0.dp),
+                // A pill's round ends would cut the first letters of a name on two lines.
+                shape = MaterialTheme.shapes.extraSmall,
+                contentPadding = PaddingValues(vertical = Spacing.s),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) { Text(moreLabel(meetings)) }
         }

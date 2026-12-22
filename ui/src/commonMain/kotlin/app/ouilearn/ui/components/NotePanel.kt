@@ -44,9 +44,9 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * French worth keeping: a missed sentence, a verb from the learner's cards, a note of their own.
  * Yellow is for these alone, never for a button or a warning. The [french] is in the card font, and
- * is announced as a note. Under it goes [content], such as the reason, then the [source]. What needs
- * the whole width, such as a table, goes [under] the buttons too. [onListen]
- * reads the French aloud. [pin] is the button that keeps it, for a page where it can be kept.
+ * is announced as a note. Under it goes [content], such as the reason, then the [source], then what
+ * stands [under] them, such as a table. [onListen] reads the French aloud. [pin] is the button that
+ * keeps it, for a page where it can be kept.
  */
 @Composable
 fun NotePanel(
@@ -57,19 +57,18 @@ fun NotePanel(
     pin: (@Composable () -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     under: (@Composable ColumnScope.() -> Unit)? = null,
-    content: @Composable ColumnScope.() -> Unit = {},
+    content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val note = stringResource(Res.string.note_label)
     val buttons = onListen != null || pin != null
+    val more = content != null || source != null || under != null
     val body: @Composable () -> Unit = {
         Column {
             Row(Modifier.padding(start = Spacing.l, end = if (buttons) Spacing.xs else Spacing.l), verticalAlignment = Alignment.Top) {
-                Column(Modifier.weight(1f).padding(top = Spacing.m, bottom = if (under == null) Spacing.m else 0.dp), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Column(Modifier.semantics(mergeDescendants = true) { stateDescription = note }) {
-                        ProvideTextStyle(ExampleStyle.copy(fontFamily = LocalCardFont.current)) { french() }
-                    }
-                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) { content() }
-                    source?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                Column(
+                    Modifier.weight(1f).padding(top = Spacing.m, bottom = if (more) 0.dp else Spacing.m).semantics(mergeDescendants = true) { stateDescription = note },
+                ) {
+                    ProvideTextStyle(ExampleStyle.copy(fontFamily = LocalCardFont.current)) { french() }
                 }
                 onListen?.let { listen ->
                     val label = stringResource(Res.string.action_listen)
@@ -79,9 +78,14 @@ fun NotePanel(
                 }
                 pin?.invoke()
             }
-            if (under != null) {
-                Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.m)) {
-                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) { under() }
+            if (more) {
+                // Under the buttons and not beside them, where a phone would leave it a narrow column.
+                Column(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
+                        content?.invoke(this)
+                        source?.let { Text(it, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                        under?.let { Column { it() } }
+                    }
                 }
             }
         }

@@ -52,6 +52,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.BrowseRoute
+import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.GenderDrillRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.IosLanguage
@@ -148,6 +149,9 @@ interface PageHost {
     /** Shows tab [index] at its first page, with the pages opened from it and any task gone. */
     fun showTabStart(index: Int)
 
+    /** Takes away the pages opened over [page] in the task over the tabs. False when it isn't in one. */
+    fun backTo(page: Page): Boolean
+
     /** The page in front, on the tab that shows or in the task over the tabs; null until setup is done. */
     fun front(): Page?
 
@@ -231,6 +235,18 @@ class Page internal constructor(internal val route: Any, private val pages: Page
         private set
     private var onQuery: ((String) -> Unit)? = null
 
+    /** The one search over the whole app, which is opened to type in it. */
+    val isSearch = route == SearchRoute
+    private var searchAsked = false
+
+    /** Whether the search field is to take the cursor: true once for each time the screen asks. */
+    fun takeSearchAsk(): Boolean = searchAsked.also { searchAsked = false }
+
+    internal fun focusSearch() {
+        searchAsked = true
+        onChange?.invoke()
+    }
+
     /** The learner typed in the bar's search field. */
     fun typeInSearch(text: String) {
         if (text == searchQuery) return
@@ -268,15 +284,31 @@ class Page internal constructor(internal val route: Any, private val pages: Page
 
         override fun replace(route: Any) = pages.host?.replace(this@Page, Page(route, pages)) ?: Unit
 
-        override fun showTab(index: Int) = pages.host?.showTabStart(index) ?: Unit
+        override fun showTab(index: Int) {
+            if (pages.cardFirst(this@Page)) return
+            leaveForGood()
+            pages.host?.showTabStart(index)
+        }
 
         override fun openSettings(folder: String) {
+            if (pages.cardFirst(this@Page)) return
+            leaveForGood()
             pages.settingsFolder = folder
             pages.settingsResetTick++
             pages.host?.showTabStart(tabRoutes.indexOf(SettingsRoute))
         }
 
-        override fun finishSetup() = pages.host?.finishSetup() ?: Unit
+        // The page about what moved is read once. Left under Today, it would be in the way there later
+        // and keep the tour waiting.
+        private fun leaveForGood() {
+            if (route is MovedRoute && !route.again) pages.host?.close(this@Page)
+        }
+
+        override fun finishSetup() {
+            pages.host?.finishSetup()
+            // A backup opened too late in setup to start from it.
+            pages.deliver()
+        }
 
         override fun restart() = pages.host?.restart() ?: Unit
     }
@@ -312,6 +344,8 @@ class Page internal constructor(internal val route: Any, private val pages: Page
     fun dispose() {
         pages.live -= this
         owner.viewModelStore.clear()
+        // A backup opened while the card was being written has waited for this.
+        if (route is EditRoute) pages.deliver()
     }
 
     /** What the screen publishes for the navigation bar. */
@@ -365,6 +399,8 @@ class Page internal constructor(internal val route: Any, private val pages: Page
             searchQuery = query
             onChange?.invoke()
         }
+
+        override fun focusSearch() = this@Page.focusSearch()
     }
 }
 
@@ -494,16 +530,45 @@ class Pages internal constructor(private val services: IosContainer) {
         ShortcutAction.entries.firstOrNull { it.name == action }?.let { perform(it) }
     }
 
+    /**
+     * Another tab, or Settings with a backup, would close the task over the tabs. A card being written
+     * there comes first: in [front] it asks about unsaved changes, and under the search or another page it
+     * comes back into view. False when there is none to lose.
+     */
+    internal fun cardFirst(front: Page): Boolean {
+        val host = host ?: return false
+        if (front.route is EditRoute) {
+            // Its close button asks if anything has changed, and closes the card if not. [Page.holdsBack]
+            // can't tell: it is false while the app comes back from Files with a backup to open.
+            front.goBack()
+            if (host.front() === front) return true
+        }
+        // The newest first, since going back to one closes those over it.
+        return live.toList().asReversed().any { it !== front && it.route is EditRoute && host.backTo(it) }
+    }
+
     /** The pages and search wait for setup to be done; the list of shortcuts opens from anywhere. */
     private fun perform(action: ShortcutAction) {
-        when (action) {
-            ShortcutAction.Shortcuts -> shortcutsShown = true
-            ShortcutAction.Search -> if (services.settingsState.value?.onboarded == true) host?.showTab(searchTab)
-            else -> {
-                val tab = MENU_ACTIONS.indexOf(action) - 1
-                if (tab in tabRoutes.indices && services.settingsState.value?.onboarded == true) host?.showTab(tab)
-            }
+        if (action == ShortcutAction.Shortcuts) {
+            shortcutsShown = true
+            return
         }
+        val host = host ?: return
+        val front = host.front() ?: return
+        if (action == ShortcutAction.Search) {
+            openSearch(host, front)
+            return
+        }
+        val tab = MENU_ACTIONS.indexOf(action) - 1
+        if (tab !in tabRoutes.indices || cardFirst(front)) return
+        front.closePresented()
+        host.showTab(tab)
+    }
+
+    /** The search with the cursor in its field, over whatever is open, so that going back returns there. */
+    private fun openSearch(host: PageHost, front: Page) {
+        front.closePresented()
+        if (front.isSearch) front.focusSearch() else host.open(front, Page(SearchRoute, this))
     }
 
     /** The same shortcuts from a keyboard, for the keys the menu bar doesn't list, such as ⌘F beside ⌘K. */
@@ -530,6 +595,12 @@ class Pages internal constructor(private val services: IosContainer) {
     private val openedBackup = OpenedBackup()
 
     /**
+     * A backup that was opened and that the pages don't know of yet. Settings stays composed behind the
+     * other tabs, so it would ask about the file over a half-written card as soon as it could see it.
+     */
+    private var waitingBackup: String? = null
+
+    /**
      * Opens what was asked for from outside the app: a study session, the le or la drill or a search,
      * for [text] if there is some, or for the widget and a reminder only the app. Links (`ouilearn://study`, `ouilearn://gender`,
      * `ouilearn://lookup?q=chat`), the actions under the app's icon and the Shortcuts actions all come
@@ -549,8 +620,8 @@ class Pages internal constructor(private val services: IosContainer) {
 
     /**
      * A backup file opened from Files, Mail or AirDrop, which iOS copied to [path] in the app's
-     * Inbox: Settings shows and asks before restoring it, as for a file picked there. The copy of a
-     * file opened earlier is deleted.
+     * Inbox: Settings shows and asks before restoring it, as for a file picked there. Setup
+     * starts from it instead. The copy of a file opened earlier is deleted.
      */
     fun openBackup(path: String) {
         val files = NSFileManager.defaultManager
@@ -559,37 +630,43 @@ class Pages internal constructor(private val services: IosContainer) {
             files.contentsOfDirectoryAtPath(folder, null)?.filterIsInstance<String>().orEmpty()
                 .map { "$folder/$it" }.filter { it != path }.forEach { files.removeItemAtPath(it, null) }
         }
-        openedBackup.file = path
+        waitingBackup = path
         deliver()
     }
 
-    private fun deliver() {
+    private fun showBackup() {
+        openedBackup.file = waitingBackup ?: return
+        waitingBackup = null
+    }
+
+    internal fun deliver() {
         val host = host?.takeIf { started } ?: return
         val launch = asked
         asked = null
         val front = host.front()
         if (front == null) {
-            openedBackup.file = null
+            showBackup()
             return
         }
-        if (openedBackup.file != null) {
+        if (waitingBackup != null || openedBackup.file != null) {
+            // It waits until a half-written card is saved or closed.
+            if (cardFirst(front)) return
+            showBackup()
             front.closePresented()
             host.showTabStart(tabRoutes.indexOf(SettingsRoute))
             return
         }
         val route: Any = when (launch) {
             Launch.Today -> {
-                cameForToday = true
+                if (front.route == TodayRoute) cameForToday = true
                 return
             }
             is Launch.LookUp -> LookUpRoute(launch.text)
             Launch.Study -> StudyRoute()
             Launch.Gender -> GenderRoute
             is Launch.Routine -> RoutineGetRoute(launch.code)
-            // A search with nothing to search for is the search tab.
             Launch.Search -> {
-                front.closePresented()
-                host.showTab(searchTab)
+                openSearch(host, front)
                 return
             }
             else -> return
@@ -609,6 +686,9 @@ class Pages internal constructor(private val services: IosContainer) {
 
     /** It is open, so the tour waits. */
     private var movedShows by mutableStateOf(false)
+
+    /** Setup is on the page after the first word, when the app already counts as set up. The tour waits for it too. */
+    private var setupShows by mutableStateOf(false)
 
     /** Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves. */
     @Composable
@@ -652,7 +732,7 @@ class Pages internal constructor(private val services: IosContainer) {
     fun overlay(): UIViewController = ComposeUIViewController(configure = { opaque = false }) {
         Themed { settings ->
             RoutineCelebration()
-            val tour = settings.onboarded && settings.movedSeen && !movedShows && !settings.tutorialSeen
+            val tour = settings.onboarded && settings.movedSeen && !movedShows && !setupShows && !settings.tutorialSeen
             LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
             if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
             if (tour) {
@@ -747,6 +827,12 @@ class Pages internal constructor(private val services: IosContainer) {
             DisposableEffect(Unit) {
                 movedShows = true
                 onDispose { movedShows = false }
+            }
+        }
+        if (page.route == OnboardingRoute) {
+            DisposableEffect(Unit) {
+                setupShows = true
+                onDispose { setupShows = false }
             }
         }
         val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick, settingsFolder)

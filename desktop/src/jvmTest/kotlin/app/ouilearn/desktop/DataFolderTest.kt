@@ -55,4 +55,54 @@ class DataFolderTest {
     fun thePropertyWins() {
         assertEquals(File("/tmp/test"), folder("Linux", extra = mapOf("ouilearn.data" to "/tmp/test")))
     }
+
+    private val appData = mapOf("APPDATA" to "C:/Users/marie/AppData/Roaming")
+
+    /** Every way to a data folder: each system, a Flatpak, the portable copy, and the Store's. */
+    private fun folders(version: String?): List<File> {
+        val named = version?.let { mapOf("ouilearn.version" to it) }.orEmpty()
+        return listOf(
+            folder("Linux", extra = named),
+            folder("Linux", env = mapOf("XDG_DATA_HOME" to "/home/marie/.var/app/io.github.anotheropencontributor.ouilearn/data"), extra = named),
+            folder("Mac OS X", extra = named),
+            folder("Windows 11", env = appData, extra = named),
+            folder("Windows 11", extra = named),
+            folder("Windows 11", env = appData, extra = named + ("ouilearn.data" to "D:/OuiLearn/app/../data")),
+            folder("Windows 11", env = appData, extra = named + ("ouilearn.package" to "msix")),
+        )
+    }
+
+    /**
+     * A beta takes the installed program's place and changes the saved data in ways the version
+     * before can't read. The Store gets no beta, so its folder is the same in every version.
+     */
+    @Test
+    fun aBetaNeverOpensTheFolderOfTheNormalApp() {
+        val beta = listOf(
+            File("/home/marie/.local/share/ouilearn-beta"),
+            File("/home/marie/.var/app/io.github.anotheropencontributor.ouilearn/data/ouilearn-beta"),
+            File("/home/marie/Library/Application Support/OuiLearn-beta"),
+            File("C:/Users/marie/AppData/Roaming/OuiLearn-beta"),
+            File("/home/marie/AppData/Roaming/OuiLearn-beta"),
+            File("D:/OuiLearn/app/../data-beta"),
+            File("C:/Users/marie/AppData/Roaming/OuiLearn-Store"),
+        )
+        assertEquals(beta, folders("2.0.0-beta.1"))
+        assertEquals(beta, folders("2.0.0-beta.12"))
+        assertEquals(emptySet(), folders("2.0.0-beta.1").dropLast(1).toSet() intersect folders("1.2.0").toSet())
+    }
+
+    @Test
+    fun aVersionThatIsNoBetaKeepsTheFolderItAlwaysHad() {
+        val always = listOf(
+            File("/home/marie/.local/share/ouilearn"),
+            File("/home/marie/.var/app/io.github.anotheropencontributor.ouilearn/data/ouilearn"),
+            File("/home/marie/Library/Application Support/OuiLearn"),
+            File("C:/Users/marie/AppData/Roaming/OuiLearn"),
+            File("/home/marie/AppData/Roaming/OuiLearn"),
+            File("D:/OuiLearn/app/../data"),
+            File("C:/Users/marie/AppData/Roaming/OuiLearn-Store"),
+        )
+        listOf("1.2.0", "2.0.0", "2.0.0-rc.1", "dev", null).forEach { assertEquals(always, folders(it), "$it") }
+    }
 }

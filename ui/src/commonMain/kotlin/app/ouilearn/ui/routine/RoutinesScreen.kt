@@ -140,7 +140,7 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onPaste: 
 @Composable
 private fun InUseNow(routine: Routine) {
     InUsePanel {
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}) {
+        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall)
             val steps = routine.items.size
             Text(

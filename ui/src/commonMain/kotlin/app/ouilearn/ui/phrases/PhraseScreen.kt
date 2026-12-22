@@ -57,6 +57,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.phrases.PhraseQuestion
 import app.ouilearn.core.phrases.PhraseResult
 import app.ouilearn.core.practice.Round
+import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.NotePage
@@ -283,6 +284,8 @@ class PhraseViewModel(
     private val setup: PhraseSetup,
     private val appScope: CoroutineScope,
     private val study: StudyRepository,
+    /** Told of every finished round. */
+    private val finished: () -> Unit = {},
     /** Keeps how a round of the trainer's own choices went. */
     private val keepResult: (right: Int, asked: Int) -> Unit = { _, _ -> },
 ) : ViewModel() {
@@ -492,6 +495,7 @@ class PhraseViewModel(
             _answer.value = null
             _asked.value = null
             _results.value = results()
+            finished()
             if (plan?.own == true) keepResult(round.right, round.size)
             return
         }
@@ -545,7 +549,7 @@ fun PhraseScreen(
 ) {
     val container = appContainer()
     val vm = appViewModel(key = "phrases-${kind.name}") {
-        PhraseViewModel(kind, it.activityProgress, it.deck, it.deckReady, it.phraseSetup, it.scope, it.study) { right, asked ->
+        PhraseViewModel(kind, it.activityProgress, it.deck, it.deckReady, it.phraseSetup, it.scope, it.study, { it.lastActivity.finished(ActivityKind.Phrases, kind.name) }) { right, asked ->
             it.keepResult(Trainer.of(kind), right, asked)
         }
     }

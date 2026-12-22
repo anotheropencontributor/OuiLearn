@@ -29,7 +29,7 @@ data class LeftLesson(val id: String, val day: Long)
 
 /**
  * Remembers the lesson opened last, so Today can offer to finish it, and what the learner picked
- * there instead, which holds until the study day ends. Versions before 2.0.0 kept any practice here.
+ * there instead, which holds until it is done or the study day ends. Versions before 2.0.0 kept any practice here.
  */
 class LastActivityStore(private val prefs: KeyValueStore, private val today: () -> Long = { todayEpochDay() }) {
     private val _current = MutableStateFlow(read())
@@ -60,6 +60,21 @@ class LastActivityStore(private val prefs: KeyValueStore, private val today: () 
             putString(KEY_CHOSEN_DAY, day.toString())
         }
         _chosen.value = next
+    }
+
+    /**
+     * A round of a trainer was finished, so it no longer stands as the learner's choice on Today. [targetId]
+     * says which of the phrase trainers it was.
+     */
+    fun finished(kind: ActivityKind, targetId: String? = null) {
+        val activity = _chosen.value?.activity ?: return
+        if (activity.kind != kind || kind == ActivityKind.Phrases && activity.targetId != targetId) return
+        prefs.edit {
+            remove(KEY_CHOSEN_KIND)
+            remove(KEY_CHOSEN_TARGET)
+            remove(KEY_CHOSEN_DAY)
+        }
+        _chosen.value = null
     }
 
     fun record(kind: ActivityKind, targetId: String? = null) = write(LastActivity(kind, targetId?.takeIf { it.isNotBlank() }), today())

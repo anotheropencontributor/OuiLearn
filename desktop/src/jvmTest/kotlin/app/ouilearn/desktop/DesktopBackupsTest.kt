@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import app.ouilearn.core.backup.BackupCodec
 import java.io.File
 import java.nio.file.Files
+import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -64,5 +65,33 @@ class DesktopBackupsTest {
         } finally {
             container.close()
         }
+    }
+
+    /**
+     * Someone who tries a beta may give it the folder their normal app saves into. Seven days of the
+     * normal app's backups, today's among them, must all still be there and unchanged.
+     */
+    @Test
+    fun aBetaLeavesTheNormalAppsBackupsAlone() {
+        val folder = Files.createTempDirectory("ouilearn-backups").toFile()
+        val today = LocalDate.now()
+        val normal = (0L..6L).map { File(folder, DesktopBackups.fileName(today.minusDays(it))).apply { writeText("normal $name") } }
+        val older = (1L..7L).map { File(folder, DesktopBackups.fileName(today.minusDays(it), beta = true)).apply { writeText("beta") } }
+        val container = DesktopContainer(Files.createTempDirectory("ouilearn").toFile(), "2.0.0-beta.1")
+        try {
+            container.data.start()
+            runBlocking {
+                withTimeout(180_000) { container.deckReady.first { it } }
+                container.settings.update { it.copy(autoBackup = true, autoBackupFolder = folder.absolutePath) }
+                container.activityProgress.recordGenderRight()
+                assertTrue(container.autoBackups.run())
+            }
+        } finally {
+            container.close()
+        }
+        normal.forEach { assertEquals("normal ${it.name}", it.readText()) }
+        // The beta wrote today's and let its own eighth go.
+        val own = File(folder, "ouilearn-beta-auto-$today.ouilearn")
+        assertEquals((normal + older.dropLast(1) + own).map { it.name }.sorted(), folder.list().orEmpty().sorted())
     }
 }

@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import app.ouilearn.data.isBeta
 import java.io.File
 
 /**
@@ -19,10 +20,14 @@ import java.io.File
  * AppData folder on Windows. The `ouilearn.data` system property points it elsewhere, for tests and
  * the portable Windows copy.
  *
+ * A beta adds `-beta` to that folder's name, wherever it is. It takes the installed program's place,
+ * so it must not open the progress of the version before, which couldn't read it afterwards.
+ *
  * The Microsoft Store copy, whose launcher sets `ouilearn.package` to `msix`, keeps its progress
  * apart from an installed `.msi` copy, in a folder of its own name. Windows redirects a packaged
  * app's new files in AppData to the package's private folder and deletes that folder when the app
  * is uninstalled; a name the `.msi` copy never uses means no file of one copy is read by the other.
+ * The Store gets no betas, and its package has the one folder whatever the version.
  */
 object DataFolder {
     const val STORE_FOLDER = "OuiLearn-Store"
@@ -35,6 +40,12 @@ object DataFolder {
         property: (String) -> String? = System::getProperty,
         env: (String) -> String? = System::getenv,
     ): File {
+        val folder = normal(property, env)
+        val beta = isBeta(property("ouilearn.version").orEmpty()) && !isStoreCopy(property)
+        return if (beta) File(folder.path + "-beta") else folder
+    }
+
+    private fun normal(property: (String) -> String?, env: (String) -> String?): File {
         property("ouilearn.data")?.takeIf { it.isNotBlank() }?.let { return File(it) }
         val os = property("os.name").orEmpty()
         val home = File(property("user.home").orEmpty())

@@ -26,6 +26,7 @@ import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Settings
+import app.ouilearn.data.backupPrefix
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.LocalWideLayout
@@ -254,7 +255,8 @@ fun SettingsScreen(
     val feedback = rememberFeedback()
     val languageState = remember { mutableStateOf(languages.language()) }
     val englishState = remember { mutableStateOf(languages.english()) }
-    val deck = appContainer().deck
+    val container = appContainer()
+    val deck = container.deck
 
     LaunchedEffect(resetDone) {
         if (resetDone) {
@@ -357,16 +359,15 @@ fun SettingsScreen(
             onValueChange = { query = it },
             placeholder = { SearchHint(stringResource(Res.string.settings_search)) },
             leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-            trailingIcon = {
-                if (query.isNotEmpty()) {
-                    Tip(stringResource(Res.string.settings_search_clear)) {
-                        IconButton(onClick = { query = "" }) {
-                            Icon(Icons.Outlined.Clear, contentDescription = stringResource(Res.string.settings_search_clear))
-                        }
+            trailingIcon = if (query.isEmpty()) null else ({
+                Tip(stringResource(Res.string.settings_search_clear)) {
+                    IconButton(onClick = { query = "" }) {
+                        Icon(Icons.Outlined.Clear, contentDescription = stringResource(Res.string.settings_search_clear))
                     }
                 }
-            },
+            }),
             singleLine = true,
+            shape = MaterialTheme.shapes.medium,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
         )
@@ -573,7 +574,7 @@ fun SettingsScreen(
                 exportDialog = false
                 exportExpectEncrypted = password != null
                 vm.setExportPassword(password)
-                if (!exportLauncher.launch("ouilearn-${today()}.ouilearn")) {
+                if (!exportLauncher.launch("${backupPrefix(container.beta)}${today()}.ouilearn")) {
                     exportExpectEncrypted = false
                     vm.setExportPassword(null)
                     vm.showMessage(SettingsMessage.BackupFailed)

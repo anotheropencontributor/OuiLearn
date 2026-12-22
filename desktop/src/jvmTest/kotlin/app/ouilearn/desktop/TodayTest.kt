@@ -29,7 +29,9 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
@@ -38,6 +40,9 @@ import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
+import app.ouilearn.data.StudyDay
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
 import java.nio.file.Files
 import java.util.Locale
@@ -52,6 +57,9 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 
 /** Today with the real deck: its tiles moved, taken off, and put back, and what it offers next. */
 @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
@@ -94,6 +102,31 @@ class TodayTest {
             waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "LinkingWords" }
             click("Done")
             waitFor("Edit")
+        }
+    }
+
+    /** Its page dates the last review by the answers given. Marking the word is no review. */
+    @Test
+    fun aWordStillSlippingOpensItsPage() = withApp({ it.copy(firstDays = false) }) { app ->
+        val term = runBlocking {
+            val d = app.container
+            val settings = d.settings.current()
+            val id = d.study.buildQueue(settings).first { it.direction == Direction.Recognition }.entryId
+            val start = System.currentTimeMillis() - 20 * 86_400_000L
+            for ((i, rating) in listOf(Rating.Easy, Rating.Again, Rating.Easy, Rating.Again, Rating.Easy).withIndex()) {
+                d.study.grade(d.study.cards(id).first { it.direction == Direction.Recognition }, rating, settings, 1_000, start + i * 86_400_000L)
+            }
+            d.study.setFlag(id, Flag.Shaky, settings)
+            d.deck.get(id)!!.let { Articles.withArticle(it) ?: it.term }
+        }
+        for (width in listOf(1280, 800)) runDesktopComposeUiTest(width = width, height = 1400) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Still slipping")
+            assertTrue(onAllNodes(hasText(term) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.height >= 48f)
+            click(term)
+            waitFor("Seen 5 times", substring = true)
+            // A page with room for it shows every card's figures in place of this line.
+            if (width == 800) waitFor("Last review on ", substring = true)
         }
     }
 
@@ -267,22 +300,44 @@ class TodayTest {
         }
     }
 
-    /** The sizes leave out the status and gesture bars of a phone 800 or 915 dp high. */
+    /**
+     * The sizes are those of phones 792 and 915 dp high, less their status and gesture bars, and some
+     * more for a phone whose bars are taller. With a lesson done, the next one's name takes two lines in English.
+     */
     @Test
-    fun theFirstDaysFitAPhoneInFrench() = withApp({ it.copy(startLevel = Level.B2) }) { app ->
-        for (language in listOf(AppLanguage.French, AppLanguage.QuebecFrench)) {
+    fun theFirstDaysFitAPhone() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        fun fits(language: AppLanguage, minute: String, sizes: List<Pair<Int, Int>>) {
             app.languages.setLanguage(language)
-            for ((width, height) in listOf(360 to 732, 412 to 851)) {
+            for ((width, height) in sizes) {
                 runDesktopComposeUiTest(width = width, height = height) {
                     setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-                    waitFor("Quand vous avez une minute")
+                    waitFor(minute)
                     waitForIdle()
                     assertEquals(0f, scrollRoom(), "$language at $width by $height")
-                    assertTrue(shows("Autre chose"))
                     assertFalse(shows("Lire") && shows("Texte court"), "one text is enough")
                 }
             }
         }
+        val french = listOf(AppLanguage.French, AppLanguage.QuebecFrench)
+        val phones = listOf(360 to 700, 360 to 732, 412 to 820, 412 to 851)
+        for (level in listOf(Level.A1, Level.B2)) {
+            runBlocking { app.container.settings.update { it.copy(startLevel = level) } }
+            french.forEach { fits(it, "Quand vous avez une minute", phones) }
+            fits(AppLanguage.English, "When you have a minute", phones)
+        }
+        runBlocking {
+            app.container.settings.update { it.copy(startLevel = Level.A1) }
+            app.container.lessonProgress.record(app.container.content.lessons().lessons.first().id, LessonScore(10, 10))
+        }
+        fits(AppLanguage.English, "When you have a minute", listOf(360 to 720, 412 to 830))
+
+        // Right after the first session its cards come back within minutes, which takes the panel two lines to say.
+        runBlocking {
+            val settings = app.container.settings.current()
+            val now = System.currentTimeMillis()
+            app.container.study.buildQueue(settings, now = now).forEach { app.container.study.grade(it, Rating.Again, settings, 5_000, now) }
+        }
+        fits(AppLanguage.French, "Quand vous avez une minute", listOf(360 to 720, 412 to 820))
     }
 
     @Test
@@ -291,10 +346,85 @@ class TodayTest {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("When you have a minute")
-                assertTrue(shows("Le or la?") && shows("Topics"))
-                assertEquals(height >= 800, shows("Conjugation"), "$width by $height")
+                assertTrue(shows("Le or la?") && shows("Topics") && shows("Conjugation") && shows("Expressions"))
                 assertEquals(0f, scrollRoom(), "$width by $height")
             }
+        }
+    }
+
+    /** Nothing changes until a tile does, and then the learner's tiles stay, the short text among them. */
+    @Test
+    fun theTilesOfTheFirstDaysCanBeChanged() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 851) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            assertFalse(shows("See all"))
+            click("Edit")
+            click("Done")
+            assertEquals(emptyList(), tiles(app))
+
+            click("Edit")
+            click("Take Topics off Today")
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("ShortText", "Gender", "Conjugation") }
+            click("Add")
+            click("Linking words")
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("ShortText", "Gender", "Conjugation", "LinkingWords") }
+            click("Done")
+            waitFor("When you have a minute")
+            assertTrue(shows("Short text") && shows("Linking words") && !shows("Topics"))
+        }
+    }
+
+    /** A wide window has the start of the text in place of its tile, and that can go and come back too. */
+    @Test
+    fun theTextBesideTheFirstTilesCanBeTakenOff() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        runDesktopComposeUiTest(width = 1280, height = 800) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            assertFalse(shows("Short text"))
+            click("Edit")
+            click("Take Short text off Today")
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "Topics", "Conjugation", "Expressions") }
+            click("Add")
+            click("Short text")
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "Topics", "Conjugation", "Expressions", "ShortText") }
+            waitFor("Take Short text off Today")
+        }
+    }
+
+    /** With large text in a low window, the tiles beside the text once ran over the line above them. */
+    @Test
+    fun largeTextKeepsTheFirstTilesUnderTheirHeading() = withApp({
+        it.copy(startLevel = Level.A1, uiTextScale = 1.4f, todayTiles = listOf("ShortText", "Gender", "Topics", "Conjugation", "Mistakes", "EasierWords", "Notes"))
+    }) { app ->
+        runDesktopComposeUiTest(width = 1024, height = 600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            waitForIdle()
+            fun box(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(box("Le or la?").top >= box("Edit").bottom, "${box("Le or la?")} ${box("Edit")}")
+        }
+    }
+
+    /** Where the window has room for only some of the words, it shows the ones learned last. */
+    @Test
+    fun aLowWindowListsTheNewestOfTheFirstWords() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        val names = runBlocking {
+            val d = app.container
+            val settings = d.settings.current()
+            val yesterday = System.currentTimeMillis() - 24 * 3_600_000L
+            d.study.buildQueue(settings, now = yesterday).forEachIndexed { i, card -> d.study.grade(card, Rating.Easy, settings, 5_000, yesterday + i * 1_000L) }
+            val today = LocalDate.fromEpochDays(StudyDay(settings.dayStartHour).dayNumber(System.currentTimeMillis()))
+            val last = d.stats.learned(today.minus(7, DateTimeUnit.DAY), today).first().takeLast(8).map { it.id }
+            val entries = d.deck.getAll(last)
+            last.map { id -> entries.getValue(id).let { Articles.withArticle(it) ?: it.term } }
+        }
+        assertEquals(8, names.size)
+        runDesktopComposeUiTest(width = 1280, height = 720) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Your words so far")
+            waitForIdle()
+            assertEquals(names.takeLast(4), names.filter { shows(it) })
         }
     }
 
@@ -340,17 +470,18 @@ class TodayTest {
         }
     }
 
-    /** With only a lesson above them the tiles take the rest of the window, and no strip stays empty at the foot. */
+    /** With only a lesson above them the tiles take the rest of an upright window, and in two columns on a computer they stop at a quarter of its height. */
     @Test
-    fun theTilesFillATabletAndAWideWindow() = withApp({ it.copy(firstDays = false) }) { app ->
-        for ((width, height) in listOf(800 to 1280, 1366 to 1024, 1440 to 900)) {
+    fun theTilesFillAnUprightWindowAndStopSoonerInAWideOne() = withApp({ it.copy(firstDays = false) }) { app ->
+        for ((width, height) in listOf(800 to 1280, 1280 to 720, 1440 to 900, 1920 to 1080)) {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("Common mistakes")
                 waitForIdle()
                 val last = onAllNodes(hasText("Common mistakes") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
                 assertEquals(0f, scrollRoom(), "$width by $height")
-                assertTrue(height - last.bottom in 0f..40f, "$width by $height leaves ${height - last.bottom} dp empty")
+                if (width < height) assertTrue(height - last.bottom in 0f..40f, "$width by $height leaves ${height - last.bottom} dp empty")
+                else assertTrue(last.height in 98f..minOf(height / 4f, 220f), "$width by $height has tiles ${last.height} dp high")
             }
         }
     }

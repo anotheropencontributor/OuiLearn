@@ -27,6 +27,9 @@ import XCTest
 final class LayoutTests: XCTestCase {
     private let app = XCUIApplication()
 
+    /** The last ⌘ key changed nothing. */
+    private var deaf = false
+
     override func setUp() {
         continueAfterFailure = true
     }
@@ -154,16 +157,19 @@ final class LayoutTests: XCTestCase {
 
     /**
      * ⌘ and a number goes to a tab. A key pressed just after the start can be lost, so it is pressed until
-     * the page changes, and an iPhone's tab is tapped if it never does. The tab bar has Browse (3) last.
+     * the page changes, and an iPhone's tab is tapped if it never does. A run that hears none of three
+     * presses can stay like that for minutes, so the next key is then tried once. The tab bar has Browse (3)
+     * last.
      */
     private func press(_ key: String) {
         let before = bars
         var arrived = false
-        for attempt in 1...3 where !arrived {
+        for attempt in 1...(deaf ? 1 : 3) where !arrived {
             app.typeKey(key, modifierFlags: .command)
             arrived = changed(from: before)
             if !arrived { print("LAYOUTNOTE ⌘\(key) changed nothing, attempt \(attempt)") }
         }
+        deaf = !arrived
         if !arrived, let place = ["1": 0, "2": 1, "3": 4, "4": 2, "5": 3][key] {
             let tab = app.tabBars.buttons.element(boundBy: place)
             if tab.exists { tab.tap() }

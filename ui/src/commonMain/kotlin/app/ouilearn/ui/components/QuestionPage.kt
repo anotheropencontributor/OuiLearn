@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -330,7 +331,7 @@ private fun RuleRow(rule: RuleLink, modifier: Modifier) {
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Icon(OpenBook, contentDescription = null, tint = colors.primary)
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(rule.label, style = MaterialTheme.typography.titleSmall)
                 Text(rule.note, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
@@ -342,8 +343,13 @@ private fun RuleRow(rule: RuleLink, modifier: Modifier) {
 /** A soft blue on either panel, so it stays quieter than Next. */
 @Composable
 private fun LinkButton(link: AnswerLink, container: Color) {
+    // A link can go once it's used. Its focus would pass to the next one, which then takes Enter from Next.
+    val focus = LocalFocusManager.current
     Button(
-        onClick = link.onClick,
+        onClick = {
+            focus.clearFocus()
+            link.onClick()
+        },
         enabled = !link.done,
         shapes = pressShapes(),
         contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),

@@ -353,7 +353,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
             }
 
             val about: @Composable (Modifier) -> Unit = { modifier ->
-                Column(modifier.padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(modifier.padding(vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         pluralStringResource(Res.plurals.triage_reassure, ui.left, grouped(ui.left)),
                         style = MaterialTheme.typography.bodyMedium,
@@ -370,7 +370,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
             }
             // With large text the word and its meaning need the room, so this comes after them.
             val large = largeText()
-            if (!large) about(Modifier.padding(horizontal = 20.dp))
+            if (!large) about(Modifier.padding(horizontal = 16.dp))
             val cueScroll = rememberScrollState()
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
                 Column(
@@ -393,9 +393,9 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 pluralStringResource(Res.plurals.triage_progress, ui.sorted, grouped(ui.sorted), grouped(ui.counts[Sort.Familiar] ?: 0), grouped(ui.counts[Sort.Learn] ?: 0)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 20.dp),
+                modifier = Modifier.padding(horizontal = 16.dp),
             )
-            BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp)) {
+            BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp)) {
                 val each = if (large && maxWidth < TWO_LARGE) 1 else 2
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf<@Composable () -> Unit>(

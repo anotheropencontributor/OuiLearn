@@ -12,19 +12,14 @@
 package app.ouilearn.ui.today
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.FitnessCenter
@@ -32,13 +27,11 @@ import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.WbSunny
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -52,9 +45,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.datastore.core.IOException
 import androidx.lifecycle.Lifecycle
@@ -65,20 +56,20 @@ import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Readable
 import app.ouilearn.ui.components.ScreenBar
-import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.onboarding.SetupNote
-import app.ouilearn.ui.onboarding.scrollsAt
-import app.ouilearn.ui.onboarding.setupTitle
+import app.ouilearn.ui.onboarding.LocalChoiceRoom
+import app.ouilearn.ui.onboarding.MainButton
+import app.ouilearn.ui.onboarding.SetupColumn
+import app.ouilearn.ui.onboarding.SetupGap
+import app.ouilearn.ui.onboarding.SetupHeading
+import app.ouilearn.ui.onboarding.SetupLine
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
-import app.ouilearn.ui.res.key_enter
 import app.ouilearn.ui.res.moved_again
 import app.ouilearn.ui.res.moved_body
 import app.ouilearn.ui.res.moved_open
@@ -100,9 +91,6 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 
-/** About a large phone's height, so the button isn't far from the list on a tall tablet. */
-private val TALLEST = 840.dp
-
 /**
  * Where things went in 2.0.0, for someone who knew the app before. It opens over Today once, the first
  * time they get there themselves; from Settings, with [onBack], it can be read again.
@@ -120,7 +108,8 @@ fun MovedPage(
     val container = appContainer()
     LaunchedEffect(Unit) {
         try {
-            container.settings.record { it.copy(movedSeen = true) }
+            // Someone who never finished the tour before the update doesn't get it on top of this page.
+            container.settings.record { it.copy(movedSeen = true, tutorialSeen = true) }
         } catch (_: IOException) {
             // The device is full, say. The page then comes back at the next start.
         }
@@ -155,48 +144,31 @@ fun MovedPage(
         },
     ) { padding ->
         Readable(FocusWidth) {
-            BoxWithConstraints(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.Center) {
-                Column(Modifier.heightIn(max = TALLEST).fillMaxSize().navigationBarsPadding()) {
-                    val scroll = rememberScrollState()
-                    val note = stringResource(Res.string.moved_again)
-                    val noteScrolls = scrollsAt(this@BoxWithConstraints.maxHeight, scroll, note)
-                    ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth(), endsBare = true) {
-                        BoxWithConstraints {
-                            val page = maxHeight
-                            Column(
-                                Modifier.fillMaxWidth().verticalScroll(scroll).heightIn(min = page).padding(horizontal = Spacing.xl, vertical = Spacing.l),
-                                verticalArrangement = Arrangement.Center,
-                            ) {
-                                Text(stringResource(Res.string.moved_title), style = setupTitle, modifier = Modifier.semantics { heading() })
-                                Text(stringResource(Res.string.moved_body), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = Spacing.s))
-                                Spacer(Modifier.height(Spacing.l))
-                                Moved(Icons.Outlined.WbSunny, stringResource(Res.string.moved_today), stringResource(Res.string.moved_today_line), onOpen = null)
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                Moved(Icons.Outlined.FitnessCenter, stringResource(Res.string.moved_practice), stringResource(Res.string.moved_practice_line), onPractice)
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                Moved(Icons.Outlined.QuestionAnswer, stringResource(Res.string.moved_situations), stringResource(Res.string.moved_situations_line), onSituations)
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                Moved(Icons.Outlined.Search, stringResource(Res.string.moved_search), stringResource(Res.string.moved_search_line), onSearch)
-                                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                                val fewer = words?.takeIf { (known, started) -> known < started }
-                                Moved(
-                                    Icons.Outlined.Insights,
-                                    stringResource(Res.string.moved_progress),
-                                    if (fewer == null) stringResource(Res.string.moved_progress_line)
-                                    else stringResource(Res.string.moved_progress_fewer, grouped(fewer.first), grouped(fewer.second)),
-                                    onProgress,
-                                )
-                                if (onBack == null && noteScrolls) SetupNote(note, Modifier.padding(top = Spacing.l))
-                            }
-                        }
-                    }
-                    Column(Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.m, bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        Button(onClick = onToday, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                            Text(stringResource(Res.string.setup_go), textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
-                            ShortcutHint(stringResource(Res.string.key_enter), Modifier.padding(start = Spacing.m), color = LocalContentColor.current.copy(alpha = 0.75f))
-                        }
-                        if (onBack == null && !noteScrolls) SetupNote(note)
-                    }
+            Box(Modifier.padding(padding).navigationBarsPadding()) {
+                SetupColumn(
+                    foot = { MainButton(stringResource(Res.string.setup_go), enabled = true, onToday) },
+                    // From Settings, there is no need to say where to find it.
+                    note = if (onBack == null) stringResource(Res.string.moved_again) else null,
+                ) {
+                    SetupHeading(stringResource(Res.string.moved_title))
+                    SetupLine(stringResource(Res.string.moved_body))
+                    SetupGap()
+                    Moved(Icons.Outlined.WbSunny, stringResource(Res.string.moved_today), stringResource(Res.string.moved_today_line), onOpen = null)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Moved(Icons.Outlined.FitnessCenter, stringResource(Res.string.moved_practice), stringResource(Res.string.moved_practice_line), onPractice)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Moved(Icons.Outlined.QuestionAnswer, stringResource(Res.string.moved_situations), stringResource(Res.string.moved_situations_line), onSituations)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    Moved(Icons.Outlined.Search, stringResource(Res.string.moved_search), stringResource(Res.string.moved_search_line), onSearch)
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    val fewer = words?.takeIf { (known, started) -> known < started }
+                    Moved(
+                        Icons.Outlined.Insights,
+                        stringResource(Res.string.moved_progress),
+                        if (fewer == null) stringResource(Res.string.moved_progress_line)
+                        else stringResource(Res.string.moved_progress_fewer, grouped(fewer.first), grouped(fewer.second)),
+                        onProgress,
+                    )
                 }
             }
         }
@@ -206,7 +178,7 @@ fun MovedPage(
 @Composable
 private fun Moved(icon: ImageVector, name: String, line: String, onOpen: (() -> Unit)?) {
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(vertical = Spacing.m),
+        Modifier.fillMaxWidth().heightIn(min = 72.dp + LocalChoiceRoom.current).padding(vertical = Spacing.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {

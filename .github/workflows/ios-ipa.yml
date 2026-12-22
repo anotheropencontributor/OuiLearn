@@ -1,11 +1,13 @@
 # Builds the iPhone and iPad app for devices in the Release configuration, unsigned, and packs it
-# as an .ipa, a download on the run. The Release workflow calls it and attaches the file. On a pull
-# request it runs when what only this build uses has changed: the Swift app, the iOS-only Kotlin
-# or the build files. The simulator's build in ios.yml compiles the rest. See docs/IOS.md.
+# as an .ipa, a download on the run. The Release workflow calls it and attaches the file. It also
+# runs on main when what only this build uses has changed: the Swift app, the iOS-only Kotlin or the
+# build files. A pull request leaves it out: linking for devices takes about twenty minutes, and the
+# simulator's build in ios.yml compiles the same code. See docs/IOS.md.
 name: iOS package
 
 on:
-  pull_request:
+  push:
+    branches: [main]
     paths:
       - "ios/**"
       - "**/src/iosMain/**"
@@ -30,8 +32,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-ios-ipa-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ${{ github.workflow }}-ios-ipa-${{ github.sha }}
 
 jobs:
   ipa:
@@ -67,7 +68,7 @@ jobs:
         if: failure()
         run: python3 .github/scripts/annotate_errors.py build.log
 
-      # A release attaches the file to its draft, and a pull request's is only there to be looked at.
+      # A release attaches the file to its draft, and any other run's is only there to be looked at.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ouilearn-ios-ipa

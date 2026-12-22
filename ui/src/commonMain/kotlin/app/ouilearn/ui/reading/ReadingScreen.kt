@@ -1060,8 +1060,8 @@ private fun Glossary(text: ReadingText) {
         Text(stringResource(Res.string.reading_glossary), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         text.glossary.forEach { g ->
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(fr(g.term), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(0.4f))
-                Text(en(g.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.6f))
+                Text(fr(g.term), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(0.4f).alignByBaseline())
+                Text(en(g.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.6f).alignByBaseline())
             }
         }
     }

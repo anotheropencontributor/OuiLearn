@@ -50,6 +50,7 @@ import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AddButton
@@ -153,7 +154,7 @@ import org.jetbrains.compose.resources.stringResource
 fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, preset: Set<VerbTense> = emptySet(), verb: String? = null) {
     val container = appContainer()
     val vm = appViewModel {
-        ConjugationViewModel(it.activityProgress, it.conjugationSetup, it.deck, it.deckReady, it.scope, it.study) { right, asked ->
+        ConjugationViewModel(it.activityProgress, it.conjugationSetup, it.deck, it.deckReady, it.scope, it.study, { it.lastActivity.finished(ActivityKind.Conjugation) }) { right, asked ->
             it.keepResult(Trainer.Conjugation, right, asked)
         }
     }

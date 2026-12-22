@@ -11,6 +11,9 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.ClipboardManager
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -26,6 +29,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.text.AnnotatedString
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
@@ -125,6 +129,33 @@ class RoutinePagesTest {
             waitUntil { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.NamedLesson, 1, lesson.id, again = true), app.routine.items.last())
             waitFor("${lesson.level.name} · until it’s finished")
+        }
+    }
+
+    @Test
+    fun pasteSaysWhenThereIsNothingToPaste() = withApp { app ->
+        val clipboard = object : ClipboardManager {
+            var copied: AnnotatedString? = null
+            override fun getText() = copied
+            override fun setText(annotatedString: AnnotatedString) {
+                copied = annotatedString
+            }
+        }
+        val nothing = "There’s no text to paste. Copy the message first."
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { CompositionLocalProvider(LocalClipboardManager provides clipboard) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("Paste a routine")
+            click("Paste")
+            waitFor(nothing)
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bon")
+            waitUntil { !shows(nothing) }
+            clipboard.copied = AnnotatedString("Bonjour")
+            click("Paste")
+            waitFor("There’s no routine in this text. Copy the whole message, down to “:end”.")
+            assertTrue(!shows(nothing))
         }
     }
 

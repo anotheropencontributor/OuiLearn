@@ -63,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.LocalHighContrast
 
 /**
  * A button's [shape] and the slightly squarer one it takes while pressed, which Material's buttons
@@ -99,10 +100,15 @@ fun answerColors(right: Boolean): ButtonColors {
     return ButtonDefaults.outlinedButtonColors(containerColor = container, contentColor = content)
 }
 
-/** The outline of an answer button, in the cross's red around a [wrong] pick. */
+/**
+ * The outline of an answer button, in the cross's red around a [wrong] pick. The red is softened,
+ * except with **Higher contrast** on, where it would be fainter than the outlines around it.
+ */
 @Composable
-fun answerBorder(wrong: Boolean): BorderStroke =
-    if (wrong) BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)) else ButtonDefaults.outlinedButtonBorder(enabled = true)
+fun answerBorder(wrong: Boolean): BorderStroke {
+    if (!wrong) return ButtonDefaults.outlinedButtonBorder(enabled = true)
+    return BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = if (LocalHighContrast.current) 1f else 0.5f))
+}
 
 /** One choice in [ConnectedChoices]: its name, the icon it shows while chosen, and how many items it holds, if that is worth showing. */
 class ConnectedChoice(val label: String, val icon: ImageVector, val count: Int? = null, val enabled: Boolean = true)

@@ -144,6 +144,7 @@ fun OuiLearnTheme(settings: Settings, content: @Composable () -> Unit) {
         LocalSwipeGestures provides settings.swipeGestures,
         LocalDensity provides Density(density.density, density.fontScale * settings.uiTextScale),
         LocalAppTextScale provides settings.uiTextScale,
+        LocalHighContrast provides settings.highContrast,
         LocalCardFont provides if (settings.cardFont == CardFont.Serif) literataFamily() else interFamily(),
     ) {
         MaterialTheme(
@@ -173,6 +174,9 @@ private fun ColorScheme.contrasted() = copy(
     outline = onSurface,
     outlineVariant = outline,
 )
+
+/** Whether **Higher contrast** is on, for colours that are softened otherwise. */
+val LocalHighContrast = staticCompositionLocalOf { false }
 
 /** The App text size setting as the theme has put it into the font scale, for [TabsTextSize] to take out again. */
 val LocalAppTextScale = staticCompositionLocalOf { 1f }

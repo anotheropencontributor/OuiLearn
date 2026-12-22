@@ -14,11 +14,14 @@ package app.ouilearn.ui.components
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -38,35 +41,49 @@ import app.ouilearn.core.deck.Level
 
 /**
  * The six levels in equal shares of the line, to pick the one a list shows. Material's own chips have
- * fixed padding, so on a small phone six of them run past the edge. On a wide page the row keeps to a
- * phone's width.
+ * fixed padding, so on a small phone six of them run past the edge. At the largest text sizes they
+ * take two lines of three. On a wide page they keep to a phone's width.
  */
 @Composable
 fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = Modifier) {
-    val colors = MaterialTheme.colorScheme
-    val spec = MaterialTheme.motionScheme.fastEffectsSpec<Color>()
-    Row(
-        modifier.widthIn(max = 420.dp).fillMaxWidth().selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Level.entries.forEach { level ->
-            val on = level == selected
-            val container by animateColorAsState(if (on) colors.secondaryContainer else colors.background.copy(alpha = 0f), spec, label = "level container")
-            val content by animateColorAsState(if (on) colors.onSecondaryContainer else colors.onSurfaceVariant, spec, label = "level content")
-            OutlinedButton(
-                onClick = { onPick(level) },
-                shapes = pressShapes(MaterialTheme.shapes.small),
-                colors = ButtonDefaults.outlinedButtonColors(containerColor = container, contentColor = content),
-                border = BorderStroke(1.dp, if (on) container else colors.outlineVariant),
-                contentPadding = PaddingValues(0.dp),
-                modifier = Modifier.weight(1f).heightIn(min = 32.dp).semantics {
-                    role = Role.RadioButton
-                    this.selected = on
-                },
-            ) {
-                Text(level.name, style = MaterialTheme.typography.labelLarge, softWrap = false)
+    val levels = Level.entries
+    val style = MaterialTheme.typography.labelLarge
+    // A line of a list has a set width, so it is loosened first for the row to be narrower.
+    BoxWithConstraints(modifier.wrapContentWidth(Alignment.Start).widthIn(max = 420.dp).fillMaxWidth()) {
+        val share = (maxWidth - LEVEL_GAP * (levels.size - 1)) / levels.size
+        val oneLine = labelsFit(levels.map { it.name }, share - LEVEL_PADDING * 2, style, min = style.fontSize)
+        Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            levels.chunked(if (oneLine) levels.size else levels.size / 2).forEach { line ->
+                Row(horizontalArrangement = Arrangement.spacedBy(LEVEL_GAP), verticalAlignment = Alignment.CenterVertically) {
+                    line.forEach { LevelChip(it, on = it == selected, onPick, Modifier.weight(1f)) }
+                }
             }
         }
+    }
+}
+
+private val LEVEL_GAP = 8.dp
+
+/** The least room on each side of a level's name. */
+private val LEVEL_PADDING = 4.dp
+
+@Composable
+private fun LevelChip(level: Level, on: Boolean, onPick: (Level) -> Unit, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    val spec = MaterialTheme.motionScheme.fastEffectsSpec<Color>()
+    val container by animateColorAsState(if (on) colors.secondaryContainer else colors.background.copy(alpha = 0f), spec, label = "level container")
+    val content by animateColorAsState(if (on) colors.onSecondaryContainer else colors.onSurfaceVariant, spec, label = "level content")
+    OutlinedButton(
+        onClick = { onPick(level) },
+        shapes = pressShapes(MaterialTheme.shapes.small),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = container, contentColor = content),
+        border = BorderStroke(1.dp, if (on) container else colors.outlineVariant),
+        contentPadding = PaddingValues(0.dp),
+        modifier = modifier.heightIn(min = 32.dp).semantics {
+            role = Role.RadioButton
+            selected = on
+        },
+    ) {
+        Text(level.name, style = MaterialTheme.typography.labelLarge, softWrap = false)
     }
 }

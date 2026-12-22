@@ -12,7 +12,9 @@
 package app.ouilearn.ui.gender
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -62,6 +64,7 @@ import app.ouilearn.ui.components.answerColors
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -464,29 +467,46 @@ private fun RuleReason(rule: EndingRule) {
 
 @Composable
 private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (NounGender) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        NounGender.entries.forEachIndexed { index, gender ->
-            val label = stringResource(if (gender == NounGender.Masculine) Res.string.gender_pick_m else Res.string.gender_pick_f)
-            val name = stringResource(if (gender == NounGender.Masculine) Res.string.gender_masculine else Res.string.gender_feminine)
-            val right = picked != null && gender == correct
-            val wrong = picked == gender && gender != correct
-            OutlinedButton(
-                onClick = { onPick(gender) },
-                shapes = pressShapes(),
-                colors = answerColors(right),
-                border = answerBorder(wrong),
-                modifier = Modifier.weight(1f).heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "$name, $label" },
-            ) {
-                ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(label, style = MaterialTheme.typography.titleLarge)
-                    Text(name, style = MaterialTheme.typography.labelMedium)
+    val labels = listOf(stringResource(Res.string.gender_pick_m), stringResource(Res.string.gender_pick_f))
+    val names = listOf(stringResource(Res.string.gender_masculine), stringResource(Res.string.gender_feminine))
+    val labelStyle = MaterialTheme.typography.titleLarge
+    val nameStyle = MaterialTheme.typography.labelMedium
+    BoxWithConstraints {
+        // Room for the tick or the cross beside the words, or for the key hint before them.
+        val room = (maxWidth - CHOICE_GAP) / 2 - CHOICE_PADDING * 2 - 34.dp
+        val inARow = labelsFit(labels, room, labelStyle, min = labelStyle.fontSize) && labelsFit(names, room, nameStyle, min = nameStyle.fontSize)
+        val choices: @Composable (Modifier) -> Unit = { share ->
+            NounGender.entries.forEachIndexed { index, gender ->
+                val right = picked != null && gender == correct
+                val wrong = picked == gender && gender != correct
+                OutlinedButton(
+                    onClick = { onPick(gender) },
+                    shapes = pressShapes(),
+                    colors = answerColors(right),
+                    border = answerBorder(wrong),
+                    contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
+                    modifier = share.heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "${names[index]}, ${labels[index]}" },
+                ) {
+                    // The key does nothing once answered, and the tick or the cross needs its room.
+                    if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
+                    Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(labels[index], style = labelStyle, textAlign = TextAlign.Center)
+                        Text(names[index], style = nameStyle)
+                    }
+                    AnswerMark(right, wrong)
                 }
-                AnswerMark(right, wrong)
             }
+        }
+        if (inARow) {
+            Row(horizontalArrangement = Arrangement.spacedBy(CHOICE_GAP)) { choices(Modifier.weight(1f)) }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(CHOICE_GAP)) { choices(Modifier.fillMaxWidth()) }
         }
     }
 }
+
+private val CHOICE_GAP = 12.dp
+private val CHOICE_PADDING = 12.dp
 
 @Composable
 private fun Question(

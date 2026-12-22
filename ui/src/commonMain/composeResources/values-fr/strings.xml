@@ -1151,9 +1151,9 @@
         <item quantity="other">S’entraîner (%1$d questions)</item>
     </plurals>
     <plurals name="lesson_words_add">
-        <item quantity="one">Ajouter %1$d mot à mes nouvelles cartes</item>
-        <item quantity="many">Ajouter %1$d mots à mes nouvelles cartes</item>
-        <item quantity="other">Ajouter %1$d mots à mes nouvelles cartes</item>
+        <item quantity="one">Ajouter %1$d mot à mes cartes</item>
+        <item quantity="many">Ajouter %1$d mots à mes cartes</item>
+        <item quantity="other">Ajouter %1$d mots à mes cartes</item>
     </plurals>
     <plurals name="lesson_streak">
         <item quantity="one">%1$d d’affilée</item>
@@ -1218,9 +1218,9 @@
     <string name="grammar_word_open_card">Ouvrir ma carte</string>
     <string name="word_add">Ajouter à mes cartes</string>
     <plurals name="situation_add_all">
-        <item quantity="one">Ajouter %1$d nouvelle expression à mes nouvelles cartes</item>
-        <item quantity="many">Ajouter les %1$d nouvelles expressions à mes nouvelles cartes</item>
-        <item quantity="other">Ajouter les %1$d nouvelles expressions à mes nouvelles cartes</item>
+        <item quantity="one">Ajouter %1$d nouvelle expression à mes cartes</item>
+        <item quantity="many">Ajouter les %1$d nouvelles expressions à mes cartes</item>
+        <item quantity="other">Ajouter les %1$d nouvelles expressions à mes cartes</item>
     </plurals>
     <plurals name="situation_progress">
         <item quantity="one">%1$d sur %2$d dans vos cartes</item>

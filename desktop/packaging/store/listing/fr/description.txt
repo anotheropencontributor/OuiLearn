@@ -1,12 +1,13 @@
-OuiLearn est un cours de français, de débutant à avancé (niveaux A1 à C2 du CECRL). Chaque mot appris devient une carte qui revient au moment où vous risqueriez de l’oublier (répétition espacée, avec le même algorithme FSRS qu’Anki). Vous y trouverez aussi des textes à lire à tous les niveaux, des leçons et des expressions de tous les jours. Cliquez sur un mot inconnu pour voir son sens et l’ajouter à vos cartes. Les cartes sont traduites en anglais.
+OuiLearn aide les anglophones à apprendre le français, de débutant à avancé (niveaux A1 à C2 du CECRL), seuls ou en complément d’un cours. Chaque mot appris devient une carte qui revient au moment où vous risqueriez de l’oublier (répétition espacée, avec le même algorithme FSRS qu’Anki). Vous y trouverez aussi des textes, des leçons et des exercices à tous les niveaux. Cliquez sur un mot inconnu pour voir son sens et l’ajouter à vos cartes. Les cartes sont traduites en anglais.
 
-La configuration demande votre niveau, votre région et votre rythme. Les débutants commencent par de courtes leçons et des contes connus racontés simplement. Avec des bases, un test de vocabulaire situe votre niveau, puis vous triez les mots plus faciles un par un ou dans une liste. Une fois la plupart des mots d’un niveau commencés, l’application propose le suivant.
+La configuration demande votre niveau et vous apprend un premier mot. Avec des bases, un test de vocabulaire situe votre niveau, puis vous triez les mots plus faciles un par un ou dans une liste. Chaque jour, OuiLearn affiche vos cartes, le temps qu’elles prennent et une leçon, un texte ou un exercice à faire ensuite. Après une pause, vous reprenez avec un petit nombre de cartes. Une fois la plupart des mots d’un niveau commencés, l’application propose le suivant.
 
 L’application est en anglais, en français de France ou en français du Québec, et son anglais peut suivre l’orthographe des États-Unis, du Canada ou du Royaume-Uni. Vous apprenez le français de France ou du Québec, au choix.
 
-Lecture, leçons et situations
-• Plus de 130 textes et leurs questions : textes du quotidien et histoires racontées simplement d’abord, originaux dès le B2 (Molière, Voltaire, Hugo, George Sand, Colette, Proust…), philosophie et droit de France, du Québec et du Canada. Les longs récits se lisent page par page et reprennent là où vous en étiez
+Leçons, lecture et grammaire
+• Plus de 130 textes et leurs questions, à lire ou à écouter : textes du quotidien et histoires racontées simplement d’abord, originaux dès le B2 (Molière, Voltaire, Hugo, George Sand, Colette, Proust…), philosophie et droit de France, du Québec et du Canada. Les longs récits se lisent page par page et reprennent là où vous en étiez
 • Plus de 100 leçons de A1 à C2 sur ce qu’on veut dire et sur la grammaire, avec phrases clés, exemples, conversation et exercices, proposées selon votre niveau et les mots que vous connaissez. À la fin de chaque série, vous voyez la liste de vos erreurs, avec les bonnes réponses
+• Une page par point de grammaire, avec ses leçons, les erreurs fréquentes, des exercices et des phrases tirées des textes
 • Remercier, exprimer un désaccord ou changer de sujet, du soutenu au familier, avec un exercice pour choisir le bon registre
 • Plus de 100 erreurs fréquentes des anglophones (je suis 20 ans, actuellement…), et « Le ou la ? », pour reconnaître le genre d’un nom à sa terminaison
 • Conjugaison dans les temps choisis, aussi longtemps que vous le souhaitez, et entraînement aux expressions, constructions et mots de liaison
@@ -14,14 +15,21 @@ Lecture, leçons et situations
 Cartes
 • Environ 20 000 mots, les plus courants d’abord, et des expressions (idiomatiques comprises), constructions (avoir beau, quitte à…) et mots de liaison écrits pour OuiLearn, avec exemples, synonymes et registre
 • 25 thèmes, des achats, des nombres et des dates aux arts, à l’argot actuel (avoir le seum) et aux textos. Un thème peut passer en premier ou se mêler au reste
-• Le français de France et du Québec : les mots et l’accent de votre région d’abord, ceux de l’autre région signalés
+• Le français de France et du Québec : chaque mot régional a sa propre carte, avec sa région indiquée, et les mots et l’accent de votre région viennent d’abord
 • Français → anglais, anglais → français, ou les deux, et des cartes d’écoute en option. Retournez la carte ou tapez la réponse, avec vérification du genre et des accents
 • Marquez une carte comme connue, à vérifier ou ignorée
+• Prenez des notes à côté d’une leçon, d’un texte ou d’un mot. Elles s’enregistrent pendant que vous tapez, et leurs mots français peuvent rejoindre vos cartes
+
+Routine et progrès
+• Prévoyez des cartes, un temps verbal, un thème, une leçon ou un texte pour les jours de votre choix, avec des jours de repos, des rappels et des objectifs à long terme
+• Gardez jusqu’à 20 routines et passez de l’une à l’autre, ou envoyez-en une à quelqu’un par message. Cette personne voit son contenu avant de l’utiliser, et sa propre routine est conservée
+• Voyez combien de mots vous connaissez à chaque niveau, et revoyez ceux qui restent fragiles
+• Créez une image de votre semaine, de votre mois ou de votre année en français, à partager. Vous choisissez ce qu’elle montre
 
 Pensé pour l’ordinateur
-• Chaque réponse a sa touche, Ctrl K lance une recherche depuis n’importe quelle page et Ctrl / affiche tous les raccourcis
+• Chaque réponse a sa touche, Ctrl K cherche des mots, des leçons, de la grammaire et des textes depuis n’importe quelle page et Ctrl / affiche tous les raccourcis
 • Un clic droit sur un mot, dans Parcourir ou une liste de mots, permet de l’ajouter à vos cartes, de le marquer ou de le copier. Le français des leçons et des textes se sélectionne et se copie
-• En grande fenêtre : barre latérale, Progrès sur deux colonnes, leçons et thèmes en grille, vue d’ensemble à côté d’un texte, d’une leçon ou d’un mot
+• En grande fenêtre : barre latérale, pages sur deux colonnes, listes avec la page choisie à côté, et vue d’ensemble ou notes à côté d’un texte, d’une leçon ou d’un mot
 • L’étude et les exercices gardent la carte au milieu de la fenêtre, avec la progression de la séance dans un petit panneau en coin
 • La taille du texte se règle depuis n’importe quelle page avec Ctrl et la molette, ou en pinçant le pavé tactile
 • L’icône de la zone de notification garde OuiLearn ouvert quand vous le réduisez, et les rappels arrivent en notifications Windows tant que l’application est ouverte ou dans cette zone
@@ -32,7 +40,7 @@ Vos données
 • Désinstaller l’application du Store efface sa progression : après la configuration, OuiLearn propose donc d’activer les sauvegardes quotidiennes
 • Export des cartes vers Anki
 
-Aussi : une routine du jour avec objectifs, séries et rappels, un calendrier d’étude et la liste des mots difficiles. Neuf palettes en clair, sombre ou noir pur. Contraste, taille du texte, police, animations et sons réglables.
+Aussi : des séries, un calendrier d’étude et des graphiques. Neuf palettes en clair, sombre ou noir pur. Contraste, taille du texte, police, animations et sons réglables.
 
 Les cartes d’écoute et l’audio utilisent les voix françaises installées dans Windows.
 

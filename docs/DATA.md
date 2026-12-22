@@ -84,7 +84,7 @@ The `ouilearn.data` system property points it elsewhere. The portable Windows ve
 | --- | --- |
 | The database, with the same tables and migrations as on Android | `ouilearn.db` |
 | Settings | `settings.preferences_pb`, the same DataStore file as on Android |
-| Sorting history, last activity with what was picked for Today instead, the choices in Conjugation, Le or la, and the phrase trainers, and places in texts | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, with the same keys as the Android preferences files |
+| Sorting history, the lesson opened last with what was picked on Today instead, the choices in Conjugation, Le or la, and the phrase trainers, and places in texts | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, with the same keys as the Android preferences files |
 | Interface language (`tag`, empty for the system's), English spelling (`english`) and whether it has been set up (`set_up`) | `app_language.json` |
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |

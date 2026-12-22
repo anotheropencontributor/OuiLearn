@@ -85,6 +85,9 @@ class ReadingPositions(private val prefs: KeyValueStore, private val today: () -
             .sortedWith(compareByDescending<String> { dayOf(it, now) }.thenBy { latest.indexOf(it).let { at -> if (at < 0) latest.size else at } }.thenBy { it })
     }
 
+    /** The epoch day the text was last left on, or null when it has no place. */
+    fun leftOn(id: String): Long? = if (id in _current.value) dayOf(id, today()) else null
+
     /** A clock that was ahead can leave a day still to come, which would keep the text on offer until then. */
     private fun dayOf(id: String, now: Long): Long = minOf(days[id] ?: now, now)
 

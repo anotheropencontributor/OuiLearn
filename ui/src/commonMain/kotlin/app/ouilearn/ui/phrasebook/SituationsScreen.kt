@@ -121,15 +121,11 @@ class SituationsViewModel(
     }
 }
 
-/**
- * Every situation, in folders, with what is open beside them on a wide window ([pane]). [onShow] is
- * told of one picked to show there, not of the first, which opens by itself.
- */
+/** Every situation, in folders, with what is open beside them on a wide window ([pane]). */
 @Composable
 fun SituationsScreen(
     onBack: () -> Unit,
     onOpen: (String) -> Unit,
-    onShow: (String) -> Unit,
     onPractise: () -> Unit,
     pane: @Composable (String) -> Unit,
 ) {
@@ -154,14 +150,7 @@ fun SituationsScreen(
                     folders = folders,
                     onToggle = { id -> openIds = (if (id in folders) folders - id else folders + id).joinToString(",") },
                     shown = (shown ?: first?.id).takeIf { beside },
-                    onOpen = {
-                        if (beside) {
-                            shown = it
-                            onShow(it)
-                        } else {
-                            onOpen(it)
-                        }
-                    },
+                    onOpen = { if (beside) shown = it else onOpen(it) },
                     onPractise = onPractise,
                 )
             }

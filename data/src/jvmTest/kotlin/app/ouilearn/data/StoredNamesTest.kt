@@ -33,8 +33,11 @@ class StoredNamesTest {
 
     @Test
     fun lastActivityKeys() = assertEquals(
-        listOf("chosen_kind", "chosen_target", "chosen_day"),
-        listOf(LastActivityStore.KEY_CHOSEN_KIND, LastActivityStore.KEY_CHOSEN_TARGET, LastActivityStore.KEY_CHOSEN_DAY),
+        listOf("kind", "target", "day", "chosen_kind", "chosen_target", "chosen_day"),
+        listOf(
+            LastActivityStore.KEY_KIND, LastActivityStore.KEY_TARGET, LastActivityStore.KEY_DAY,
+            LastActivityStore.KEY_CHOSEN_KIND, LastActivityStore.KEY_CHOSEN_TARGET, LastActivityStore.KEY_CHOSEN_DAY,
+        ),
     )
 
     @Test

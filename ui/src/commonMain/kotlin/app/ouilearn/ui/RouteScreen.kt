@@ -24,7 +24,6 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.data.ActivityKind
-import app.ouilearn.data.LastActivity
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.about.AboutScreen
 import app.ouilearn.ui.browse.BrowseScreen
@@ -159,29 +158,6 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
 
 private fun phraseKind(route: PhraseRoute) = PhraseKind.entries.firstOrNull { it.name == route.kind } ?: PhraseKind.Expressions
 
-/** What **Continue** on Today goes back to after [route] was open, or null for a page it leaves out. */
-internal fun activityOf(route: Any): LastActivity? = when (route) {
-    GenderRoute -> LastActivity(ActivityKind.Gender)
-    is GenderDrillRoute -> LastActivity(
-        ActivityKind.Gender,
-        when {
-            route.endingsMode -> "endings"
-            route.infinite -> "infinite"
-            else -> "round"
-        },
-    )
-    is ConjugationRoute -> LastActivity(ActivityKind.Conjugation)
-    is PhraseRoute -> LastActivity(ActivityKind.Phrases, phraseKind(route).name)
-    is MistakeRoute -> LastActivity(ActivityKind.Mistake, route.id)
-    // A topic is recorded as its session starts: the same session can be opened from a link.
-    TopicsRoute -> LastActivity(ActivityKind.Topic)
-    is LessonRoute -> LastActivity(ActivityKind.Lesson, route.id)
-    is SituationRoute -> LastActivity(ActivityKind.Situation, route.id)
-    // A text opened at a sentence is looked at, and doesn't take the place of what was being read.
-    is ReadingRoute -> if (route.paragraph == null) LastActivity(ActivityKind.Reading, route.id) else null
-    else -> null
-}
-
 /** Opens the page a link in a lesson, a mistake, a text or a word's notes points to. */
 fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
     nav.open(
@@ -233,12 +209,9 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         nav.showTab(TAB_LEARN)
     }
     fun openActivity(kind: RoutineKind) = kind.activity.place.let { if (it is LearnSection) showLearn(it) else nav.open(it) }
-    val opened = activityOf(route)
-    LaunchedEffect(opened) {
-        // A trainer's own page, or the list of topics, keeps what was last practised there.
-        if (opened != null && (opened.targetId != null || container.lastActivity.current.value?.kind != opened.kind)) {
-            container.lastActivity.record(opened.kind, opened.targetId)
-        }
+    LaunchedEffect(route) {
+        // Today offers to finish this one. Going back to a finished lesson doesn't take its place.
+        if (route is LessonRoute && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)
     }
     val openText = { text: String, paragraph: Int -> nav.open(ReadingRoute(text, paragraph)) }
     // The pages a wide window also shows beside their list, without a way back there.
@@ -263,10 +236,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         TopicScreen(
             id,
             onBack = onBack,
-            onPractise = {
-                container.lastActivity.record(ActivityKind.Topic, id)
-                nav.open(StudyRoute(id))
-            },
+            onPractise = { nav.open(StudyRoute(id)) },
             onOpenEntry = { nav.open(EntryRoute(it)) },
         )
     }
@@ -387,7 +357,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     onAdd = { nav.open(EditRoute(term = it)) },
                     wordPane = wordPane,
                     pointPane = { pointPage(it, null) },
-                    onShowSituation = { container.lastActivity.record(ActivityKind.Situation, it) },
                     situationPane = { situationPage(it, null) },
                 )
             }
@@ -424,7 +393,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             SituationsScreen(
                 onBack = { nav.close() },
                 onOpen = { nav.open(SituationRoute(it)) },
-                onShow = { container.lastActivity.record(ActivityKind.Situation, it) },
                 onPractise = { nav.open(PractiseRoute) },
                 pane = { situationPage(it, null) },
             )

@@ -48,6 +48,37 @@ class LastActivityTest {
     }
 
     @Test
+    fun aLessonIsOfferedForTwoWeeksAfterItWasOpened() {
+        var today = 20_000L
+        fun open() = LastActivityStore(FileKeyValueStore(file)) { today }
+        open().record(ActivityKind.Lesson, "a1-old")
+        today += 13
+        assertEquals(LeftLesson("a1-old", 20_000), open().leftLesson())
+        // A new ID doesn't start the two weeks again.
+        open().rename(IdChanges(lessons = IdTable(renamed = mapOf("a1-old" to "a1-new"))))
+        assertEquals(LeftLesson("a1-new", 20_000), open().leftLesson())
+        today += 1
+        assertNull(open().leftLesson())
+        open().record(ActivityKind.Lesson, "a1-new")
+        assertEquals(LeftLesson("a1-new", today), open().leftLesson())
+        // A clock that was ahead doesn't keep it longer.
+        today -= 5
+        assertEquals(LeftLesson("a1-new", today), open().leftLesson())
+        open().record(ActivityKind.Gender)
+        assertNull(open().leftLesson())
+    }
+
+    @Test
+    fun aLessonKeptByAnEarlierVersionGetsTheDayItIsFirstSeenOn() {
+        FileKeyValueStore(file).edit {
+            putString("kind", "Lesson")
+            putString("target", "a1-old")
+        }
+        assertEquals(LeftLesson("a1-old", 20_000), LastActivityStore(FileKeyValueStore(file)) { 20_000 }.leftLesson())
+        assertNull(LastActivityStore(FileKeyValueStore(file)) { 20_014 }.leftLesson())
+    }
+
+    @Test
     fun aResetForgetsBoth() {
         val store = open()
         store.record(ActivityKind.Lesson, "a1-old")

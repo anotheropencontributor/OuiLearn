@@ -60,7 +60,8 @@ class TodayStepsTest {
         done: Set<String> = emptySet(),
         read: Set<String> = emptySet(),
         unfinished: List<String> = emptyList(),
-        last: LastActivity? = null,
+        leftLesson: String? = null,
+        textIsLater: Boolean = false,
         chosen: LastActivity? = null,
         offer: Offer? = null,
     ) = StepsUi(
@@ -70,7 +71,8 @@ class TodayStepsTest {
         totals = ActivityTotals(readingsDone = read),
         positions = unfinished.associateWith { ReadingPosition(0, 2) },
         unfinished = unfinished,
-        last = last,
+        leftLesson = leftLesson,
+        textIsLater = textIsLater,
         chosen = chosen,
         offer = offer,
         day = day,
@@ -96,10 +98,9 @@ class TodayStepsTest {
 
     @Test
     fun aFinishedTextOrLessonIsNeverUnfinished() {
-        val opened = LastActivity(ActivityKind.Lesson, "past")
-        assertTrue(assertIs<Step.ToLesson>(todaySteps(ui(last = opened), wide = false).next).unfinished)
+        assertTrue(assertIs<Step.ToLesson>(todaySteps(ui(leftLesson = "past"), wide = false).next).unfinished)
         for (wide in listOf(false, true)) {
-            val steps = todaySteps(ui(unfinished = listOf("tale"), read = setOf("tale"), last = opened, done = setOf("past")), wide)
+            val steps = todaySteps(ui(unfinished = listOf("tale"), read = setOf("tale"), leftLesson = "past", done = setOf("past")), wide)
             val next = assertIs<Step.ToLesson>(steps.next)
             assertFalse(next.unfinished)
             assertNotEquals("past", next.lesson.id)
@@ -108,9 +109,21 @@ class TodayStepsTest {
     }
 
     @Test
+    fun ofALessonAndATextLeftHalfwayTheLaterOneComesFirst() {
+        fun left(textIsLater: Boolean, wide: Boolean) = todaySteps(ui(unfinished = listOf("tale"), leftLesson = "past", textIsLater = textIsLater), wide)
+        assertEquals("past", assertIs<Step.ToLesson>(left(textIsLater = false, wide = false).next).lesson.id)
+        assertEquals("past", assertIs<Step.ToLesson>(left(textIsLater = false, wide = true).resume).lesson.id)
+        assertEquals("tale", assertIs<Step.ToText>(left(textIsLater = true, wide = true).resume).text.id)
+        val steps = left(textIsLater = true, wide = false)
+        assertEquals("tale", assertIs<Step.ToText>(steps.next).text.id)
+        // The other one is still there, and still says that it isn't finished.
+        assertTrue(steps.others.filterIsInstance<Step.ToLesson>().single().let { it.lesson.id == "past" && it.unfinished })
+    }
+
+    @Test
     fun continueNeverNamesWhatNextForYouShows() {
         // The lesson that fits is also the one left halfway.
-        val steps = todaySteps(ui(last = LastActivity(ActivityKind.Lesson, "hello"), unfinished = listOf("tale")), wide = true)
+        val steps = todaySteps(ui(leftLesson = "hello", unfinished = listOf("tale")), wide = true)
         val next = assertIs<Step.ToLesson>(steps.next)
         assertEquals("hello", next.lesson.id)
         assertTrue(next.unfinished)

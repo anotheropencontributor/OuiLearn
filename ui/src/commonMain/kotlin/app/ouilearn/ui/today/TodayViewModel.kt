@@ -74,7 +74,10 @@ data class StepsUi(
     val positions: Map<String, ReadingPosition>,
     /** The texts left halfway in the last two weeks, by ID, the one read last first. */
     val unfinished: List<String>,
-    val last: LastActivity?,
+    /** The lesson left halfway in the last two weeks, by ID. */
+    val leftLesson: String?,
+    /** Whether the first of [unfinished] was left on a later day than [leftLesson]. */
+    val textIsLater: Boolean,
     /** What was picked under Something else today. */
     val chosen: LastActivity?,
     val offer: Offer?,
@@ -153,13 +156,17 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             emit(data.content.reading().texts)
         },
         combine(data.activityProgress.totals, data.readingPositions.current, ::Pair),
-        combine(data.lastActivity.current, data.lastActivity.chosen, ::Pair),
+        combine(data.lastActivity.lesson, data.lastActivity.chosen, ::Pair),
         combine(day, offers.current, ::Pair),
-    ) { (lessons, finished), texts, (totals, positions), (last, chosen), (day, offer) ->
+    ) { (lessons, finished), texts, (totals, positions), (_, chosen), (day, offer) ->
         lessons?.let {
+            val unfinished = data.readingPositions.unfinished(totals.readingsDone)
+            val left = data.lastActivity.leftLesson()
+            val textDay = unfinished.firstOrNull()?.let(data.readingPositions::leftOn)
             StepsUi(
-                it, finished, texts, totals, positions, data.readingPositions.unfinished(totals.readingsDone),
-                last, chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day,
+                it, finished, texts, totals, positions, unfinished,
+                left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
+                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day,
             )
         }
     }.shared()

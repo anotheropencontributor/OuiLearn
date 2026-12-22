@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.ui.AppLanguage
 import java.nio.file.Files
@@ -30,6 +31,7 @@ import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
@@ -84,6 +86,38 @@ class TodayAndReadingTest {
         }
     }
 
+    /** Only another lesson, or finishing it, takes the place of a lesson left halfway. */
+    @Test
+    fun aLessonLeftHalfwayStaysOnTodayWhateverIsOpenedNext() = withApp { app ->
+        val finished = runBlocking { app.container.content.lessons().lessons.filter { it.level == Level.A1 }[2] }
+        app.container.lessonProgress.mark(finished.id, true)
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Start the lesson")
+            click("Back")
+            waitFor("Not finished yet", "Something else")
+            val left = app.container.lastActivity.leftLesson()
+            assertTrue(left != null && left.id != finished.id)
+
+            for (tile in listOf("Topics", "Le or la?", "Conjugation")) {
+                click(tile)
+                click("Back")
+                waitFor("Not finished yet", "Something else")
+            }
+            click("Learn")
+            click("Show the finished lesson")
+            click(finished.title)
+            click("Back")
+            click("Reading")
+            click("Read it")
+            waitFor("Show the English")
+            click("Back")
+            click("Today")
+            waitFor("Not finished yet", "Something else")
+            assertEquals(left, app.container.lastActivity.leftLesson())
+        }
+    }
+
     /** Learn comes back with the page it was left on, which covered the one the link names. */
     @Test
     fun seeAllOpensPracticeWhateverLearnWasLeftOn() = withApp { app ->
@@ -131,8 +165,8 @@ class TodayAndReadingTest {
         onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(text)
     }
 
-    private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(timeoutMillis = 30_000) {
-        onAllNodes(hasText(text, substring = true) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
+    private fun DesktopComposeUiTest.waitFor(vararg texts: String) = waitUntil(timeoutMillis = 30_000) {
+        texts.all { onAllNodes(hasText(it, substring = true) or hasContentDescription(it)).fetchSemanticsNodes().isNotEmpty() }
     }
 
     private fun DesktopComposeUiTest.click(name: String, substring: Boolean = false) {

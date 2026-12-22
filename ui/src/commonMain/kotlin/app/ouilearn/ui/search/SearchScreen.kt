@@ -260,7 +260,6 @@ fun SearchScreen(
     onAdd: (String) -> Unit,
     wordPane: (@Composable (id: String, onClose: () -> Unit) -> Unit)?,
     pointPane: @Composable (String) -> Unit,
-    onShowSituation: (String) -> Unit,
     situationPane: @Composable (String) -> Unit,
 ) {
     var typed by rememberSaveable { mutableStateOf("") }
@@ -280,10 +279,7 @@ fun SearchScreen(
             open = open.takeIf { beside },
             onWord = { hit -> if (hit.id == null) onOpenGrammarWord(hit.term) else if (wordPane != null) show(WORD, hit.id, onOpenEntry) else onOpenEntry(hit.id) },
             onPoint = { show(POINT, it, onOpenPoint) },
-            onSituation = { id ->
-                show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) }
-                if (beside) onShowSituation(id)
-            },
+            onSituation = { id -> show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) } },
             onOpenLink = onOpenLink,
             onOpenVerb = onOpenVerb,
             onOpenPlace = onOpenPlace,

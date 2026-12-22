@@ -170,9 +170,9 @@ fun todaySteps(ui: StepsUi, wide: Boolean): TodaySteps {
     val level = lessons.settings.startLevel
     val texts = ui.texts.associateBy { it.id }
     val unfinishedTexts = ui.unfinished.mapNotNull { id -> texts[id]?.takeIf { id !in read }?.let { Step.ToText(it, ui.positions[id]) } }
-    val leftLesson = ui.last?.takeIf { it.kind == ActivityKind.Lesson }?.targetId
-        ?.let { id -> lessons.lessons.firstOrNull { it.id == id && id !in lessons.done } }
-    val unfinished = listOfNotNull(leftLesson?.let { Step.ToLesson(it, unfinished = true) }) + unfinishedTexts
+    val leftLesson = ui.leftLesson?.let { id -> lessons.lessons.firstOrNull { it.id == id && id !in lessons.done } }
+    val unfinishedLesson = listOfNotNull(leftLesson?.let { Step.ToLesson(it, unfinished = true) })
+    val unfinished = if (ui.textIsLater) unfinishedTexts + unfinishedLesson else unfinishedLesson + unfinishedTexts
 
     val fitting = Lessons.suggest(lessons.lessons, level, lessons.done, lessons::startedShare, limit = 2)
     val nextLesson = NextStep.lesson(lessons.lessons, level, lessons.done, lessons::startedShare)
@@ -205,7 +205,7 @@ fun todaySteps(ui: StepsUi, wide: Boolean): TodaySteps {
     val shown = setOf(next.key, resume?.key)
     // What is unfinished comes first here too, so picking something else on a phone doesn't lose it for the day.
     val others = listOfNotNull(
-        (unfinished.filterIsInstance<Step.ToLesson>() + fitting.map { Step.ToLesson(it) }).firstOrNull { it.key !in shown },
+        (unfinishedLesson + fitting.map { Step.ToLesson(it) }).firstOrNull { it.key !in shown },
         (unfinishedTexts + listOfNotNull(text(), text(after = 1)).map { Step.ToText(it) }).firstOrNull { it.key !in shown },
         Step.ToDrill(drill).takeIf { it.key !in shown } ?: Step.ToDrill(otherDrill(drill)),
     )

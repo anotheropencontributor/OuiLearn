@@ -37,19 +37,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.ui.components.Chevron
-import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.fr
@@ -142,16 +143,20 @@ internal class RoutineActions(
     val add: () -> Unit,
 )
 
+/** Whether large text leaves no room for a button beside the words of a card [width] wide: on a phone, and in half of a small window. */
+@Composable
+private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 310.dp * LocalDensity.current.fontScale)
+
 /**
  * The learner's routine on Today: one line about it, or with [listed] the steps left today, each
- * opening what it asks for. The rest of the routine is on its page, which the card opens.
+ * opening what it asks for, on a card [width] wide. The rest of the routine is on its page, which the card opens.
  */
 @Composable
-internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, actions: RoutineActions, modifier: Modifier = Modifier) {
+internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier) {
     val name = routine.name ?: stringResource(Res.string.routine_title)
     val titles = rememberStepTitles(routine)
     if (listed && state is RoutineState.StepsLeft) {
-        StepsPanel(name, state, titles, actions, modifier)
+        StepsPanel(name, state, titles, width, actions, modifier)
         return
     }
     val line = when (state) {
@@ -181,8 +186,7 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
         }
         else -> null
     }
-    // On a phone, large text leaves no room for a button beside the words.
-    val under = largeText() && !LocalWideLayout.current
+    val under = crowded(width)
     Panel(actions.open, modifier.fillMaxWidth()) {
         Row(
             Modifier.heightIn(min = 68.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l, top = Spacing.s, bottom = Spacing.s),
@@ -201,9 +205,9 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
 }
 
 @Composable
-private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>, actions: RoutineActions, modifier: Modifier) {
+private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>, width: Dp, actions: RoutineActions, modifier: Modifier) {
     val first = state.shown.first()
-    val large = largeText() && !LocalWideLayout.current
+    val large = crowded(width)
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(vertical = Spacing.xs)) {
             PressRow(actions.open, minHeight = ROW_HEIGHT) {

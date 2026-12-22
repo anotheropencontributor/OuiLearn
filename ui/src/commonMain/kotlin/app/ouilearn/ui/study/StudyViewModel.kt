@@ -564,8 +564,10 @@ class StudyViewModel(
         watchJob?.cancel()
         val id = card.entryId
         watchJob = viewModelScope.launch {
-            combine(repo.observeCards(id), deck.observe(id), deck.observeNote(id)) { c, e, n -> Triple(c, e, n) }
-                .collect { (all, entry, note) -> changed(card, all, entry, note) }
+            // A note that waits to be saved is newer than the one stored. Emptied, it is gone.
+            combine(repo.observeCards(id), deck.observe(id), deck.observeNote(id), deck.notes.unsavedOnWords) { c, e, stored, unsaved ->
+                Triple(c, e, if (id in unsaved) unsaved[id]?.ifEmpty { null } else stored)
+            }.collect { (all, entry, note) -> changed(card, all, entry, note) }
         }
     }
 

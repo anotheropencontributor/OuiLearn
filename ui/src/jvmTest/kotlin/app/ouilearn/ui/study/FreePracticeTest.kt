@@ -24,6 +24,7 @@ import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Saver
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
@@ -36,6 +37,7 @@ import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -151,6 +153,33 @@ class FreePracticeTest {
         assertEquals(before, practised)
         vm.undo()
         assertEquals(before - 1, practised)
+    }
+
+    /** On a full device the note a card comes back with is the one just written, not the older one still stored. */
+    @Test
+    fun aNoteThatWaitsToBeSavedStaysOnItsCard() = runBlocking {
+        val room = CompletableDeferred<Unit>()
+        val full = object : Saver {
+            override suspend fun <R> save(block: suspend (again: Boolean) -> R): R {
+                room.await()
+                return block(false)
+            }
+        }
+        val deck = DeckRepository(db, settings, ContentRepository(NoAssets), full)
+        val practice = StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), words = listOf("w1", "w2"))
+        withTimeout(10_000) { while (practice.state.value.card == null) delay(20) }
+        practice.saveNote("au marché")
+        practice.reveal()
+        practice.grade(Rating.Again)
+        practice.reveal()
+        practice.grade(Rating.Good)
+        assertEquals("w1", practice.state.value.card!!.entryId)
+        settle()
+        assertEquals("au marché", practice.state.value.note)
+        room.complete(Unit)
+        settle()
+        assertEquals("au marché", practice.state.value.note)
+        assertEquals("au marché", deck.notesFor(listOf("w1"))["w1"])
     }
 
     /** Practise these on Progress: the words asked for, in their order, whatever their state. */

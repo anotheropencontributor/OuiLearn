@@ -196,6 +196,7 @@ private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit =
         Surface(
             color = MaterialTheme.colorScheme.surfaceContainerLow,
             shape = MaterialTheme.shapes.medium,
+            border = panelOutline(),
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -232,6 +233,7 @@ private fun LevelCheckStepper(onResult: (Level) -> Unit, onRestart: () -> Unit =
                         onResult(Level.C2)
                     }
                 },
+                border = panelOutline(),
                 shapes = pressShapes(),
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {

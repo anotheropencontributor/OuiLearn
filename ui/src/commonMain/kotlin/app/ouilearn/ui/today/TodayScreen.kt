@@ -14,6 +14,7 @@ package app.ouilearn.ui.today
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -116,6 +117,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.shownTitle
@@ -548,6 +550,7 @@ private fun StudyPanel(
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.large)
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
+            .then(panelOutline()?.let { Modifier.border(it, MaterialTheme.shapes.large) } ?: Modifier)
             .padding(20.dp),
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -602,6 +605,7 @@ private fun StudyPanel(
                     disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
+                border = if (keepGoing) panelOutline() else null,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
             ) {
                 Icon(
@@ -658,6 +662,7 @@ private fun StudyPanel(
                 FilledTonalButton(
                     onClick = onResume,
                     shapes = pressShapes(MaterialTheme.shapes.medium),
+                    border = panelOutline(),
                     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
                 ) {
@@ -694,6 +699,7 @@ private fun CountSquare(value: Int, label: String, action: String?, icon: ImageV
         enabled = active,
         shape = MaterialTheme.shapes.medium,
         color = if (active) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
+        border = panelOutline(),
         modifier = modifier.semantics(mergeDescendants = true) {},
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

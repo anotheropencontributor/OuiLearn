@@ -84,6 +84,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.lesson_stars
@@ -450,6 +451,7 @@ private fun LessonCard(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
             ),
+            border = panelOutline(),
         ) { content() }
     } else {
         Panel(onClick = onClick, modifier = modifier.fillMaxWidth()) { content() }

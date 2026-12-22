@@ -28,14 +28,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,6 +54,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -72,6 +70,7 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReminderTimeDialog
 import app.ouilearn.ui.components.ReminderTimesRow
@@ -328,16 +327,14 @@ private fun DayChips(days: Set<Int>, onToggle: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         (0 until 7).map { (first - 1 + it) % 7 + 1 }.forEach { iso ->
             val selected = iso in days
-            FilterChip(
+            val whole = dayName(DayOfWeek(iso), DayNameStyle.Full)
+            ChoiceChip(
                 selected = selected,
                 // The last day can't be taken off: a routine needs at least one.
                 onClick = { if (!selected || days.size > 1) onToggle(iso) },
                 label = { Text(dayName(DayOfWeek(iso), DayNameStyle.Short)) },
-                leadingIcon = if (selected) {
-                    { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-                } else {
-                    null
-                },
+                modifier = Modifier.semantics { contentDescription = whole },
+                tick = true,
             )
         }
     }

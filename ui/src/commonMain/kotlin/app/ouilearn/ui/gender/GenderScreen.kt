@@ -85,6 +85,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
@@ -567,6 +568,7 @@ private fun QueueButton(queued: Boolean, onAdd: () -> Unit) {
         FilledTonalButton(
             onClick = onAdd,
             shapes = pressShapes(),
+            border = panelOutline(),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
         ) {
             Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))

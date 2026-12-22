@@ -130,6 +130,7 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     ),
                     shape = MaterialTheme.shapes.large,
+                    border = panelOutline(),
                 ) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.EmojiEvents, contentDescription = null, modifier = Modifier.size(32.dp))

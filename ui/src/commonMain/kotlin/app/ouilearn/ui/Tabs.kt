@@ -39,7 +39,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -81,6 +80,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
+import app.ouilearn.ui.components.OpenBook
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageColumn
@@ -115,7 +115,7 @@ internal class Tab(
 
 internal val tabs = listOf(
     Tab(TodayRoute, Res.string.nav_today, Icons.Outlined.WbSunny, Icons.Filled.WbSunny) { it.hasRoute<TodayRoute>() },
-    Tab(PhrasebookRoute, Res.string.nav_phrasebook, Icons.AutoMirrored.Outlined.MenuBook, Icons.AutoMirrored.Filled.MenuBook) { it.hasRoute<PhrasebookRoute>() },
+    Tab(PhrasebookRoute, Res.string.nav_phrasebook, OpenBook, Icons.AutoMirrored.Filled.MenuBook) { it.hasRoute<PhrasebookRoute>() },
     Tab(BrowseRoute, Res.string.nav_browse, Icons.Outlined.Search, Icons.Filled.Search) { it.hasRoute<BrowseRoute>() },
     Tab(ProgressRoute, Res.string.nav_progress, Icons.Outlined.Insights, Icons.Filled.Insights) { it.hasRoute<ProgressRoute>() },
     Tab(SettingsRoute, Res.string.nav_settings, Icons.Outlined.Settings, Icons.Filled.Settings) { it.hasRoute<SettingsRoute>() },

@@ -52,6 +52,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.roomToEnd
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
@@ -221,6 +222,7 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
                 color = verdictContainer(good),
                 contentColor = verdictInk(good),
                 shape = MaterialTheme.shapes.medium,
+                border = panelOutline(),
                 modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -505,7 +507,7 @@ private fun ReadingPage(
                                 item(key = "head") { TextHead(text) }
                                 text.note?.let { note ->
                                     item(key = "note") {
-                                        Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
+                                        Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                                             SelectableText {
                                                 Text(fr(note), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
                                             }
@@ -841,7 +843,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.endOfText(
                 Text(stringResource(Res.string.reading_mark_unread))
             }
         } else {
-            FilledTonalButton(onClick = { onMarkRead(true) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            FilledTonalButton(onClick = { onMarkRead(true) }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.reading_mark_read))

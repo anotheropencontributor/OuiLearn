@@ -84,8 +84,8 @@ internal class PageScroll {
     }
 }
 
-/** A list that scrolls on a page, with the scrollbar it shows for a mouse. */
-internal class PageList(val page: PageScroll, val state: ScrollableState, val bar: @Composable BoxScope.() -> Unit) {
+/** A list that scrolls on a page, with the scrollbar it has for a mouse and when that is [shown]. */
+internal class PageList(val page: PageScroll, val state: ScrollableState, val shown: ScrollBarShown, val bar: @Composable BoxScope.() -> Unit) {
     /** Where the list is on its page, in pixels. Null until it is laid out, and in a dialog or a sheet. */
     var bounds by mutableStateOf<Rect?>(null)
 
@@ -122,13 +122,16 @@ private val BAR_ROOM = 16.dp
 private val BAR_REACH = 96.dp
 private val BAR_WIDTH = 12.dp
 
+/** The strip at the page's edge that shows the bar when the mouse comes into it. */
+private val BAR_REVEAL = 48.dp
+
 internal val LocalPageScroll = compositionLocalOf<PageScroll?> { null }
 
 /** Makes a scrolling list known to its page; null where the page keeps no column, as on a phone. */
 @Composable
-internal fun rememberPageList(state: ScrollableState, bar: @Composable BoxScope.() -> Unit): PageList? {
+internal fun rememberPageList(state: ScrollableState, shown: ScrollBarShown, bar: @Composable BoxScope.() -> Unit): PageList? {
     val page = LocalPageScroll.current ?: return null
-    val list = remember(page, state) { PageList(page, state, bar) }
+    val list = remember(page, state) { PageList(page, state, shown, bar) }
     DisposableEffect(list) {
         page.lists += list
         onDispose { page.lists -= list }
@@ -179,9 +182,15 @@ internal fun BoxScope.PageSides(scroll: PageScroll) {
             val at = main.bounds
             if (at != null && main.atPageEdge && pointsWithMouse()) {
                 Box(
-                    Modifier.align(Alignment.TopEnd).absoluteOffset { IntOffset(0, at.top.roundToInt()) }.width(BAR_WIDTH).height(at.height.toDp()),
-                    content = main.bar,
-                )
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .absoluteOffset { IntOffset(0, at.top.roundToInt()) }
+                        .width(BAR_REVEAL)
+                        .height(at.height.toDp())
+                        .watchesScrollBar(main.shown),
+                ) {
+                    Box(Modifier.align(Alignment.TopEnd).width(BAR_WIDTH).fillMaxHeight()) { ShownScrollBar(main.shown, main.bar) }
+                }
             }
         }
     }

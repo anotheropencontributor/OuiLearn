@@ -12,60 +12,45 @@
 package app.ouilearn.ui.onboarding
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.snap
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material3.Icon
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.key
-import androidx.compose.ui.unit.Dp
-import app.ouilearn.ui.components.FocusWidth
-import app.ouilearn.ui.components.KeyCap
-import app.ouilearn.ui.components.KeyHandler
-import app.ouilearn.ui.components.LocalShowShortcuts
-import app.ouilearn.ui.components.LocalWideLayout
-import app.ouilearn.ui.components.Readable
-import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.isPlainPress
-import app.ouilearn.ui.res.app_name
-import app.ouilearn.ui.res.key_enter
-import app.ouilearn.ui.res.key_esc
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -74,6 +59,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -81,13 +67,15 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.material3.ripple
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -95,7 +83,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -103,13 +93,25 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Autoplay
+import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDirections
+import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.appLanguageLabel
+import app.ouilearn.ui.components.CHOSEN_OUTLINE
+import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.FocusWidth
+import app.ouilearn.ui.components.KeyCap
+import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.LocalShowShortcuts
+import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.Readable
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.TextInfoButton
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.levelSummary
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.pressShapes
@@ -120,31 +122,20 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.interfaceInCanada
 import app.ouilearn.ui.platform.phoneInCanada
+import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.platform.rememberNotificationPermission
 import app.ouilearn.ui.rememberLanguageSettings
-import app.ouilearn.ui.settings.AppearanceSheet
-import androidx.compose.foundation.layout.offset
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import app.ouilearn.ui.res.theme_dark
-import app.ouilearn.ui.res.theme_light
-import app.ouilearn.ui.res.theme_follow_system
-import app.ouilearn.ui.res.settings_colours
-import app.ouilearn.ui.res.settings_theme
-import app.ouilearn.data.ThemeMode
-import app.ouilearn.data.Settings
-import app.ouilearn.ui.platform.pointsWithMouse
-import app.ouilearn.ui.settings.pickColour
-import app.ouilearn.ui.settings.selectedColour
-import app.ouilearn.ui.settings.colourChoices
-import app.ouilearn.ui.settings.ColourDots
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.answer_flip
 import app.ouilearn.ui.res.answer_type
+import app.ouilearn.ui.res.app_name
 import app.ouilearn.ui.res.direction_en_fr
 import app.ouilearn.ui.res.direction_fr_en
 import app.ouilearn.ui.res.directions_both
+import app.ouilearn.ui.res.key_enter
+import app.ouilearn.ui.res.key_esc
 import app.ouilearn.ui.res.mix_everything
 import app.ouilearn.ui.res.mix_everything_summary
 import app.ouilearn.ui.res.mix_words
@@ -204,6 +195,7 @@ import app.ouilearn.ui.res.pace_steady
 import app.ouilearn.ui.res.pace_steady_summary
 import app.ouilearn.ui.res.region_france
 import app.ouilearn.ui.res.region_quebec
+import app.ouilearn.ui.res.settings_colours
 import app.ouilearn.ui.res.settings_english
 import app.ouilearn.ui.res.settings_folder_appearance
 import app.ouilearn.ui.res.settings_haptics
@@ -211,6 +203,10 @@ import app.ouilearn.ui.res.settings_haptics_help
 import app.ouilearn.ui.res.settings_reminder_help_open
 import app.ouilearn.ui.res.settings_sounds
 import app.ouilearn.ui.res.settings_sounds_help
+import app.ouilearn.ui.res.settings_theme
+import app.ouilearn.ui.res.theme_dark
+import app.ouilearn.ui.res.theme_follow_system
+import app.ouilearn.ui.res.theme_light
 import app.ouilearn.ui.res.topics_first
 import app.ouilearn.ui.res.topics_first_help
 import app.ouilearn.ui.res.topics_first_help_several
@@ -219,6 +215,11 @@ import app.ouilearn.ui.res.topics_mixed
 import app.ouilearn.ui.res.topics_mixed_help
 import app.ouilearn.ui.res.topics_mixed_help_several
 import app.ouilearn.ui.res.topics_mixed_several
+import app.ouilearn.ui.settings.AppearanceSheet
+import app.ouilearn.ui.settings.ColourDots
+import app.ouilearn.ui.settings.colourChoices
+import app.ouilearn.ui.settings.pickColour
+import app.ouilearn.ui.settings.selectedColour
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animSpring
@@ -495,7 +496,7 @@ fun OnboardingScreen(onDone: () -> Unit, onTriage: () -> Unit = {}) {
                         // the name would fill its chip from edge to edge: a one-line chip is taller than its text.
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             topics.forEach { t ->
-                                FilterChip(
+                                ChoiceChip(
                                     selected = t.id in focus,
                                     onClick = { focus = if (t.id in focus) focus - t.id else focus + t.id },
                                     label = { Text(fr(t.title(frenchUi())), Modifier.padding(vertical = 4.dp)) },
@@ -727,7 +728,7 @@ private fun <T> Options(options: List<T>, selected: T, onSelect: (T) -> Unit, te
             Surface(
                 shape = MaterialTheme.shapes.medium,
                 color = if (isSelected) MaterialTheme.colorScheme.secondaryContainer else MaterialTheme.colorScheme.surface,
-                border = if (isSelected) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                border = if (isSelected) BorderStroke(CHOSEN_OUTLINE, MaterialTheme.colorScheme.primary) else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
                     .fillMaxWidth()
                     .selectable(isSelected, role = Role.RadioButton) { onSelect(option) },
@@ -938,7 +939,7 @@ private fun PickerGroup(label: String, content: @Composable () -> Unit) {
 /** A chip for a setting picked on the first page, in plain text so the choices read as options rather than buttons. */
 @Composable
 private fun PickerChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    FilterChip(
+    ChoiceChip(
         selected = selected,
         onClick = onClick,
         label = { Text(label, style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal)) },

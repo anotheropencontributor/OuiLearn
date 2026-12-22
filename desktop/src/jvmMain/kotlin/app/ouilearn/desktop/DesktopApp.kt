@@ -162,8 +162,9 @@ fun AppScreens(services: AppServices, launch: Launch?, onLaunchHandled: () -> Un
                 thickness = 8.dp,
                 shape = RoundedCornerShape(4.dp),
                 hoverDurationMillis = fade,
-                unhoverColor = colors.onSurfaceVariant.copy(alpha = 0.3f),
-                hoverColor = colors.onSurfaceVariant.copy(alpha = 0.6f),
+                // It only shows while it is of use, so it is plain to see then.
+                unhoverColor = colors.onSurfaceVariant.copy(alpha = 0.5f),
+                hoverColor = colors.onSurfaceVariant.copy(alpha = 0.8f),
             )
         }
         CompositionLocalProvider(

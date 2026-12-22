@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.Card
@@ -20,21 +21,31 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.theme.LocalHighContrast
 
 /**
- * A block of related things set on a slightly darker ground with large corners, with no outline or
- * shadow. Screens group content in these rather than in outlined cards.
+ * A block of related things set on a slightly darker ground with large corners, with no shadow, and
+ * an outline only with **Higher contrast** ([panelOutline]). Screens group content in these rather
+ * than in outlined cards.
  */
 @Composable
 fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Card(modifier, shape = MaterialTheme.shapes.large, colors = panelColors(), content = content)
+    Card(modifier, shape = MaterialTheme.shapes.large, colors = panelColors(), border = panelOutline(), content = content)
 }
 
 /** A [Panel] that opens something when pressed. A [Chevron] in it moves with the press. */
 @Composable
 fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
     val presses = remember { MutableInteractionSource() }
-    Card(onClick = onClick, modifier = modifier, shape = MaterialTheme.shapes.large, colors = panelColors(), interactionSource = presses) {
+    Card(
+        onClick = onClick,
+        modifier = modifier,
+        shape = MaterialTheme.shapes.large,
+        colors = panelColors(),
+        border = panelOutline(),
+        interactionSource = presses,
+    ) {
         val column = this
         CompositionLocalProvider(LocalRowPresses provides presses) { column.content() }
     }
@@ -45,3 +56,11 @@ private fun panelColors() = CardDefaults.cardColors(
     containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
     contentColor = MaterialTheme.colorScheme.onSurface,
 )
+
+/**
+ * The outline of a panel, a tile, a note, or a pale filled button with **Higher contrast** on: their
+ * grounds are close to the page's colour. Null without it.
+ */
+@Composable
+fun panelOutline(): BorderStroke? =
+    if (LocalHighContrast.current) BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant) else null

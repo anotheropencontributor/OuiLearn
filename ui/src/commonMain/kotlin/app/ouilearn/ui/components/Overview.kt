@@ -385,6 +385,7 @@ fun Overview(
         Surface(
             color = ground,
             shape = MaterialTheme.shapes.large,
+            border = panelOutline(),
             modifier = Modifier
                 .padding(
                     start = if (atStart) OVERVIEW_EDGE else OVERVIEW_GAP,

@@ -52,7 +52,7 @@ class TabsDropTest {
         setContent {
             CompositionLocalProvider(LocalTabBarDrop provides { drop }, LocalTabScrollRoom provides room) {
                 scroll = rememberScrollState()
-                ScrollCueBox(scroll, Color.White, Modifier.fillMaxSize(), bottomInset = 100.dp) {
+                ScrollCueBox(scroll, Color.White, Modifier.fillMaxSize(), showArrow = true, bottomInset = 100.dp) {
                     Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
                         repeat(40) { Text("Line $it", Modifier.height(48.dp)) }
                     }

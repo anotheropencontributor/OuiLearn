@@ -76,6 +76,7 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.frenchUi
@@ -331,6 +332,7 @@ private fun FolderHeader(title: String, count: Int, open: Boolean, onToggle: () 
         onClick = onToggle,
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainer,
+        border = panelOutline(),
         modifier = Modifier.fillMaxWidth().semantics { stateDescription = state },
     ) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {

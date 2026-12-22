@@ -37,7 +37,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
@@ -75,6 +74,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ouilearn.core.text.plainCharacters
 import app.ouilearn.core.text.stripAccents
+import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.res.Res
@@ -283,13 +283,14 @@ fun <T> ChipsRow(
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             all.forEach { item ->
                 val on = item in selected
-                FilterChip(
+                ChoiceChip(
                     selected = on,
                     onClick = {
                         val next = if (on) selected - item else selected + item
                         if (next.isNotEmpty()) onChange(next)
                     },
                     label = { Text(label(item)) },
+                    tick = true,
                 )
             }
         }

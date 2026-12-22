@@ -1676,4 +1676,12 @@
     <string name="unsaved_still">Still not saved. Free up some space on your device, and keep OuiLearn open meanwhile.</string>
     <string name="unsaved_retry">Try again</string>
     <string name="unsaved_saved">Saved</string>
+    <string name="settings_small_tabs">Small tabs</string>
+    <string name="settings_small_tabs_help">The tabs at the bottom of a phone show only their icons, in a smaller bar. At large text sizes, when the names don’t fit, they do that anyway.</string>
+    <string name="mistake_rule_lesson">See the rule and its lesson</string>
+    <string name="mistake_rule">See the rule</string>
+    <string name="conj_tense_lesson">See the lesson on this tense</string>
+    <string name="round_comes_back_here">You come back to this question</string>
+    <string name="word_also_be">This form can also be:</string>
+    <string name="note_label">Note</string>
 </resources>

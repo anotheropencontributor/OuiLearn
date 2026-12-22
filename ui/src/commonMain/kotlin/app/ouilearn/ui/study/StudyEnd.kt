@@ -69,6 +69,7 @@ import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.springProgress
@@ -219,7 +220,7 @@ private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier =
 @Composable
 private fun OnwardButtons(onward: Onward, onNext: (StudyMode) -> Unit, onMore: () -> Unit) {
     onward.next?.let { (nextMode, count) ->
-        FilledTonalButton(onClick = { onNext(nextMode) }, shapes = pressShapes(), modifier = END_BUTTON) {
+        FilledTonalButton(onClick = { onNext(nextMode) }, shapes = pressShapes(), border = panelOutline(), modifier = END_BUTTON) {
             Text(
                 pluralStringResource(
                     if (nextMode == StudyMode.ReviewsOnly) Res.plurals.study_next_reviews else Res.plurals.study_next_new,
@@ -234,7 +235,7 @@ private fun OnwardButtons(onward: Onward, onNext: (StudyMode) -> Unit, onMore: (
     if (!extra.none) {
         val reviews = extra.reviews > 0
         val count = if (reviews) extra.reviews else extra.fresh
-        FilledTonalButton(onClick = onMore, shapes = pressShapes(), modifier = END_BUTTON) {
+        FilledTonalButton(onClick = onMore, shapes = pressShapes(), border = panelOutline(), modifier = END_BUTTON) {
             Text(
                 pluralStringResource(if (reviews) Res.plurals.study_more_reviews else Res.plurals.study_more_new, count, count),
                 textAlign = TextAlign.Center,

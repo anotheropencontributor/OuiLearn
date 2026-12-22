@@ -50,7 +50,6 @@ import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -107,29 +106,30 @@ import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.ChoiceMenu
-import app.ouilearn.ui.components.LocalNativeBar
-import app.ouilearn.ui.components.ScreenBar
-import app.ouilearn.ui.components.SearchHint
-import app.ouilearn.ui.components.SearchInBar
-import app.ouilearn.ui.components.WordMenu
-import app.ouilearn.ui.components.WordMenuState
-import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.followsTabs
+import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SearchHint
+import app.ouilearn.ui.components.SearchInBar
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.WordMenu
+import app.ouilearn.ui.components.WordMenuState
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.typeLabel
@@ -151,8 +151,6 @@ import app.ouilearn.ui.res.browse_filters
 import app.ouilearn.ui.res.browse_filters_count
 import app.ouilearn.ui.res.browse_include_verb_forms
 import app.ouilearn.ui.res.browse_include_verb_forms_chip
-import app.ouilearn.ui.res.browse_strict_accents_chip
-import app.ouilearn.ui.res.browse_strict_accents_off
 import app.ouilearn.ui.res.browse_include_verb_forms_help
 import app.ouilearn.ui.res.browse_loading
 import app.ouilearn.ui.res.browse_matched_form
@@ -168,6 +166,8 @@ import app.ouilearn.ui.res.browse_sort_level
 import app.ouilearn.ui.res.browse_sort_order
 import app.ouilearn.ui.res.browse_sort_status
 import app.ouilearn.ui.res.browse_sort_status_help
+import app.ouilearn.ui.res.browse_strict_accents_chip
+import app.ouilearn.ui.res.browse_strict_accents_off
 import app.ouilearn.ui.res.browse_verb_form
 import app.ouilearn.ui.res.browse_verb_form_of
 import app.ouilearn.ui.res.lookup_title
@@ -374,7 +374,7 @@ fun BrowseScreen(
                                     val shown = filter.shownSort
                                     val sortDescription = stringResource(Res.string.browse_sort_order, sortLabel(shown))
                                     // Marked while the learner's own pick is in use rather than the usual order.
-                                    FilterChip(
+                                    ChoiceChip(
                                         selected = filter.sort != null,
                                         onClick = { showSort = true },
                                         label = { Text(sortLabel(shown)) },
@@ -407,7 +407,7 @@ fun BrowseScreen(
                             }
                             item {
                                 val count = filter.activeCount
-                                FilterChip(
+                                ChoiceChip(
                                     selected = count > 0,
                                     onClick = { showFilters = true },
                                     label = {
@@ -434,7 +434,7 @@ fun BrowseScreen(
                             }
                             if (settings?.strictAccentsSearch == true) {
                                 item {
-                                    FilterChip(
+                                    ChoiceChip(
                                         selected = true,
                                         onClick = { vm.setStrictAccents(false) },
                                         label = { Text(stringResource(Res.string.browse_strict_accents_chip)) },
@@ -445,7 +445,7 @@ fun BrowseScreen(
                             }
                             if (filter.includeVerbForms) {
                                 item {
-                                    FilterChip(
+                                    ChoiceChip(
                                         selected = true,
                                         onClick = vm::toggleVerbForms,
                                         label = { Text(stringResource(Res.string.browse_include_verb_forms_chip)) },
@@ -455,7 +455,7 @@ fun BrowseScreen(
                             }
                             if (filter.customOnly) {
                                 item {
-                                    FilterChip(
+                                    ChoiceChip(
                                         selected = true,
                                         onClick = vm::toggleCustom,
                                         label = { Text(stringResource(Res.string.browse_my_cards)) },
@@ -465,7 +465,7 @@ fun BrowseScreen(
                             }
                             filter.statuses.sortedBy { it.ordinal }.forEach { s ->
                                 item(key = "status:${s.name}") {
-                                    FilterChip(
+                                    ChoiceChip(
                                         selected = true,
                                         onClick = { vm.status(s) },
                                         label = { Text(statusLabel(s)) },
@@ -475,7 +475,7 @@ fun BrowseScreen(
                             }
                             filter.levels.sortedBy { it.ordinal }.forEach { l ->
                                 item(key = "level:${l.name}") {
-                                    FilterChip(
+                                    ChoiceChip(
                                         selected = true,
                                         onClick = { vm.level(l) },
                                         label = { Text(l.name) },
@@ -485,7 +485,7 @@ fun BrowseScreen(
                             }
                             filter.types.sortedBy { it.ordinal }.forEach { t ->
                                 item(key = "type:${t.name}") {
-                                    FilterChip(
+                                    ChoiceChip(
                                         selected = true,
                                         onClick = { vm.type(t) },
                                         label = { Text(typeLabel(t)) },
@@ -495,7 +495,7 @@ fun BrowseScreen(
                             }
                             filter.regions.sortedBy { it.ordinal }.forEach { r ->
                                 item(key = "region:${r.name}") {
-                                    FilterChip(
+                                    ChoiceChip(
                                         selected = true,
                                         onClick = { vm.region(r) },
                                         label = { Text(regionLabel(r)) },
@@ -750,14 +750,14 @@ private fun BrowseFilterSheet(
 
                 FilterSection(stringResource(Res.string.browse_filter_status), help = stringResource(Res.string.browse_filter_status_help)) {
                     Status.entries.forEach { s ->
-                        FilterChip(
+                        ChoiceChip(
                             selected = s in filter.statuses,
                             onClick = { onStatus(s) },
                             label = { Text(statusLabel(s)) },
                         )
                     }
                     if (hasCustom || filter.customOnly) {
-                        FilterChip(
+                        ChoiceChip(
                             selected = filter.customOnly,
                             onClick = onToggleCustom,
                             label = { Text(stringResource(Res.string.browse_my_cards)) },
@@ -767,7 +767,7 @@ private fun BrowseFilterSheet(
 
                 FilterSection(stringResource(Res.string.browse_filter_level)) {
                     Level.entries.forEach { l ->
-                        FilterChip(
+                        ChoiceChip(
                             selected = l in filter.levels,
                             onClick = { onLevel(l) },
                             label = { Text(l.name) },
@@ -777,7 +777,7 @@ private fun BrowseFilterSheet(
 
                 FilterSection(stringResource(Res.string.browse_filter_type), help = stringResource(Res.string.browse_filter_type_help)) {
                     EntryType.categories.forEach { t ->
-                        FilterChip(
+                        ChoiceChip(
                             selected = t in filter.types,
                             onClick = { onType(t) },
                             label = { Text(typeLabel(t)) },
@@ -787,7 +787,7 @@ private fun BrowseFilterSheet(
 
                 FilterSection(stringResource(Res.string.browse_filter_region)) {
                     listOf(Region.France, Region.Quebec).forEach { r ->
-                        FilterChip(
+                        ChoiceChip(
                             selected = r in filter.regions,
                             onClick = { onRegion(r) },
                             label = { Text(regionLabel(r)) },

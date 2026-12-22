@@ -47,6 +47,7 @@ import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.res.Res
@@ -120,6 +121,7 @@ fun GitHubAccountNote() {
     Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
         shape = MaterialTheme.shapes.small,
+        border = panelOutline(),
         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
     ) {
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {

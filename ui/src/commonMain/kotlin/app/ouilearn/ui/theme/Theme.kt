@@ -18,8 +18,11 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import app.ouilearn.data.CardFont
@@ -145,6 +148,7 @@ fun OuiLearnTheme(settings: Settings, content: @Composable () -> Unit) {
         LocalDensity provides Density(density.density, density.fontScale * settings.uiTextScale),
         LocalAppTextScale provides settings.uiTextScale,
         LocalHighContrast provides settings.highContrast,
+        LocalAccents provides remember(scheme) { accentsFor(scheme) },
         LocalCardFont provides if (settings.cardFont == CardFont.Serif) literataFamily() else interFamily(),
     ) {
         MaterialTheme(
@@ -174,6 +178,46 @@ private fun ColorScheme.contrasted() = copy(
     outline = onSurface,
     outlineVariant = outline,
 )
+
+/**
+ * The app's own colours, beside Material's. [note] is the yellow a sentence or a verb worth keeping
+ * stands on: never a button's colour or a warning's. [feminine] is the amber of feminine labels,
+ * which red would make look like a miss.
+ */
+@Immutable
+class Accents(val note: Color, val feminine: Color, val onFeminine: Color)
+
+/**
+ * The [Accents] beside [scheme]. A warm colour set (Maple, Café au lait, Sunflower, and any such
+ * wallpaper) has pages close to the usual yellow, so it gets a stronger one, and a stronger amber.
+ */
+fun accentsFor(scheme: ColorScheme): Accents {
+    val warm = scheme.primary.hue() in WARM_HUES
+    return when {
+        scheme.surface.luminance() > 0.5f ->
+            if (warm) Accents(Color(0xFFF8E4A8), Color(0xFFFFC34A), Color(0xFF2B1C00)) else Accents(Color(0xFFFBF1D8), Color(0xFFFFE1A8), Color(0xFF2B1C00))
+        warm -> Accents(Color(0xFF3D3417), Color(0xFF8A6000), Color(0xFFFFF4E0))
+        else -> Accents(Color(0xFF2D281B), Color(0xFF5C4300), Color(0xFFFFDF9E))
+    }
+}
+
+/** From orange to yellow, in degrees round the colour wheel. */
+private val WARM_HUES = 12f..70f
+
+/** Where the colour is on the wheel, in degrees; -1 for a grey, which is nowhere on it. */
+private fun Color.hue(): Float {
+    val most = maxOf(red, green, blue)
+    val range = most - minOf(red, green, blue)
+    if (range < 0.05f) return -1f
+    val sixth = when (most) {
+        red -> (green - blue) / range
+        green -> (blue - red) / range + 2
+        else -> (red - green) / range + 4
+    }
+    return (sixth * 60 + 360) % 360
+}
+
+val LocalAccents = staticCompositionLocalOf { accentsFor(ClassicLight) }
 
 /** Whether **Higher contrast** is on, for colours that are softened otherwise. */
 val LocalHighContrast = staticCompositionLocalOf { false }

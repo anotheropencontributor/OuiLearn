@@ -30,11 +30,6 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.material3.ListItemDefaults
-import androidx.compose.ui.graphics.Color
-import app.ouilearn.ui.components.AppSheet
-import app.ouilearn.ui.components.LazyGridScrollCueBox
-import app.ouilearn.ui.components.LocalWideLayout
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -46,12 +41,12 @@ import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
@@ -66,6 +61,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -88,22 +84,27 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.browse.Status
 import app.ouilearn.ui.browse.status
 import app.ouilearn.ui.browse.statusLabel
-import app.ouilearn.ui.components.ScreenBar
-import app.ouilearn.ui.components.WordMenu
-import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.menuState
+import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.LazyGridScrollCueBox
 import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.menuState
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.feedback.CardProblem
@@ -406,7 +407,7 @@ private fun TopicCard(
                 itemVerticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                FilterChip(
+                ChoiceChip(
                     selected = focused,
                     onClick = onFocus,
                     label = { Text(stringResource(if (focused) Res.string.topics_focused else Res.string.topics_focus)) },
@@ -420,7 +421,7 @@ private fun TopicCard(
                     Spacer(Modifier.width(4.dp))
                     Text(stringResource(Res.string.topics_preview))
                 }
-                FilledTonalButton(onClick = onStudy, shapes = pressShapes()) {
+                FilledTonalButton(onClick = onStudy, shapes = pressShapes(), border = panelOutline()) {
                     Text(
                         stringResource(if (freePractice) Res.string.topics_practise_free else Res.string.topics_study),
                         textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -472,7 +473,7 @@ private fun TopicBrowseSheet(
                         color = MaterialTheme.colorScheme.primary,
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
-                        FilledTonalButton(onClick = onStudy, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                        FilledTonalButton(onClick = onStudy, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                             Text(stringResource(if (settings.topicPracticeCounts) Res.string.topics_study else Res.string.topics_practise_free))
                         }
                         // The same switch as in Settings, where the choice is made: free practice changes nothing.
@@ -554,6 +555,7 @@ private fun TopicBrowseSheet(
                                 FilledTonalButton(
                                     onClick = { onAdd(row.id) },
                                     shapes = pressShapes(),
+                                    border = panelOutline(),
                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                                 ) {
                                     Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))

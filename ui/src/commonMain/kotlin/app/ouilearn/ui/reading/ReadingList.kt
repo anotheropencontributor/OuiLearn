@@ -44,7 +44,6 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
@@ -85,6 +84,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.AppSheet
+import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.LazyGridScrollCueBox
 import app.ouilearn.ui.components.LevelChips
@@ -306,7 +306,7 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             if (!side) {
-                                FilterChip(
+                                ChoiceChip(
                                     selected = filter.count > 0,
                                     onClick = { filtersOpen = true },
                                     label = {
@@ -314,7 +314,7 @@ fun ReadingList(onOpen: (String) -> Unit, contentPadding: PaddingValues, modifie
                                         Text(if (filter.count > 0) "$label (${filter.count})" else label)
                                     },
                                 )
-                                FilterChip(
+                                ChoiceChip(
                                     selected = filter.unreadOnly,
                                     onClick = { change(filter.copy(unreadOnly = !filter.unreadOnly)) },
                                     label = { Text(stringResource(Res.string.reading_unread_only)) },
@@ -401,7 +401,7 @@ private fun SearchField(query: String, onQuery: (String) -> Unit, modifier: Modi
 private fun SortChip(sort: ReadingSort, onSort: (ReadingSort) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
-        FilterChip(
+        ChoiceChip(
             selected = sort != ReadingSort.Suggested,
             onClick = { open = true },
             label = { Text(stringResource(Res.string.reading_sort, stringResource(sort.label))) },
@@ -475,7 +475,7 @@ private fun FilterSheet(filter: ReadingFilter, texts: List<ReadingText>, onChang
 private fun FilterGroups(filter: ReadingFilter, texts: List<ReadingText>, onChange: (ReadingFilter) -> Unit, modifier: Modifier = Modifier) {
     val forms = ReadingForm.entries.filter { f -> texts.any { it.form == f } }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        FilterChip(
+        ChoiceChip(
             selected = filter.unreadOnly,
             onClick = { onChange(filter.copy(unreadOnly = !filter.unreadOnly)) },
             label = { Text(stringResource(Res.string.reading_unread_only)) },
@@ -514,7 +514,7 @@ private fun <T> Group(title: StringResource, options: List<T>, chosen: Set<T>, l
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             options.forEach { o ->
                 val on = o in chosen
-                FilterChip(selected = on, onClick = { onChange(if (on) chosen - o else chosen + o) }, label = { Text(stringResource(label(o))) })
+                ChoiceChip(selected = on, onClick = { onChange(if (on) chosen - o else chosen + o) }, label = { Text(stringResource(label(o))) })
             }
         }
     }

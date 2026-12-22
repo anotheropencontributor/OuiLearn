@@ -288,12 +288,13 @@ private fun VerbPanel(written: WrittenVerb, tense: VerbTense, second: VerbTense?
     val shown = listOfNotNull(tense, second)
     val lines = shown.map { table.tenses[it].orEmpty() }
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
+    // On a phone the meaning has the whole width under the verb; beside a second tense there is room next to it.
+    val meaning = listOfNotNull(en(verb.gloss), if (second == null) tenseLabel(tense).replaceFirstChar(Char::lowercase) else null).joinToString(" · ")
     NotePanel(
         french = {
-            val name = if (second == null) tenseLabel(tense).replaceFirstChar(Char::lowercase) else null
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
                 FrenchText(fr(verb.infinitive), MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), answered = true)
-                Text(listOfNotNull(en(verb.gloss), name).joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = quiet)
+                if (second != null) Text(meaning, style = MaterialTheme.typography.bodyMedium, color = quiet)
             }
         },
         onListen = { container.speaker.speak(lines.flatten().joinToString(". ") { it.spoken }, settings) },
@@ -303,6 +304,7 @@ private fun VerbPanel(written: WrittenVerb, tense: VerbTense, second: VerbTense?
         },
         under = {
             if (second == null) {
+                Text(meaning, color = quiet, modifier = Modifier.padding(bottom = Spacing.m))
                 FormLines(lines.first().mapIndexed { i, line -> written.form(tense, line) to VerbOfTheDay.english(verb.gloss, tense, i, EnglishChoice.variant)?.let { en(it) } })
             } else {
                 // One gap over each person and one over the example. They are whole pixels, and the rest goes over
@@ -399,7 +401,7 @@ private fun VerbSheet(verbs: List<ConjugationVerb>, onDismiss: () -> Unit, onOpe
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(vertical = Spacing.s)) {
                 items(found, key = { it.id }) { verb ->
                     PressRow({ onOpen(verb.id) }, Modifier.padding(horizontal = Spacing.xs)) {
-                        Column(Modifier.weight(1f)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(fr(verb.infinitive), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                             Text(en(verb.gloss), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }

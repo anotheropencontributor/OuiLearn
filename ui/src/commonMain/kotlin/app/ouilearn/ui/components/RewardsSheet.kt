@@ -46,14 +46,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.conj_title
-import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.lessons_points
 import app.ouilearn.ui.res.lessons_rewards_turn_off
 import app.ouilearn.ui.res.lessons_stars_total
-import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.rewards_count_gender
 import app.ouilearn.ui.res.rewards_count_lessons
 import app.ouilearn.ui.res.rewards_count_other_reviews
@@ -65,10 +63,8 @@ import app.ouilearn.ui.res.rewards_row_reviews
 import app.ouilearn.ui.res.rewards_row_topics
 import app.ouilearn.ui.res.rewards_sheet_intro
 import app.ouilearn.ui.res.rewards_topics_none
-import app.ouilearn.ui.res.sayit_tab_lessons
-import app.ouilearn.ui.res.sayit_tab_reading
-import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.stats_rewards_title
+import app.ouilearn.ui.routine.activity
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -177,25 +173,25 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                     stars = 0,
                 )
                 RewardRow(
-                    label = stringResource(Res.string.sayit_tab_lessons),
+                    label = stringResource(RoutineKind.Lessons.activity.title),
                     detail = pluralStringResource(Res.plurals.rewards_count_lessons, records.size, grouped(records.size)),
                     points = lessonPoints,
                     stars = lessonStars,
                 )
                 RewardRow(
-                    label = stringResource(Res.string.sayit_tab_reading),
+                    label = stringResource(RoutineKind.Readings.activity.title),
                     detail = pluralStringResource(Res.plurals.rewards_count_readings, activity.readingsDone.size, grouped(activity.readingsDone.size)),
                     points = activity.readingsDone.size * 25,
                     stars = activity.readingsDone.size,
                 )
                 RewardRow(
-                    label = stringResource(Res.string.gender_title),
+                    label = stringResource(RoutineKind.LeOuLa.activity.title),
                     detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.genderRight, grouped(activity.genderRight)),
                     points = activity.genderRight * 2,
                     stars = activity.genderRight / 20,
                 )
                 RewardRow(
-                    label = stringResource(Res.string.conj_title),
+                    label = stringResource(RoutineKind.Conjugation.activity.title),
                     detail = pluralStringResource(Res.plurals.rewards_count_gender, activity.conjugationRight, grouped(activity.conjugationRight)),
                     points = activity.conjugationRight * 2,
                     stars = activity.conjugationRight / 20,
@@ -210,13 +206,13 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                     )
                 }
                 RewardRow(
-                    label = stringResource(Res.string.mistakes_title),
+                    label = stringResource(RoutineKind.Mistakes.activity.title),
                     detail = pluralStringResource(Res.plurals.rewards_count_rounds, activity.mistakeDrills, grouped(activity.mistakeDrills)),
                     points = activity.mistakeDrills * 20,
                     stars = activity.mistakeDrills,
                 )
                 RewardRow(
-                    label = stringResource(Res.string.sayit_tab_situations),
+                    label = stringResource(RoutineKind.Situations.activity.title),
                     detail = pluralStringResource(Res.plurals.rewards_count_rounds, activity.situationDrills, grouped(activity.situationDrills)),
                     points = activity.situationDrills * 20,
                     stars = activity.situationDrills,

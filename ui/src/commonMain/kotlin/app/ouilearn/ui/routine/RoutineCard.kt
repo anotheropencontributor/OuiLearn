@@ -96,17 +96,6 @@ import app.ouilearn.ui.res.routine_goal_routine_days
 import app.ouilearn.ui.res.routine_goal_streak
 import app.ouilearn.ui.res.routine_goals
 import app.ouilearn.ui.res.routine_item_progress
-import app.ouilearn.ui.res.routine_kind_conjugation
-import app.ouilearn.ui.res.routine_kind_constructions
-import app.ouilearn.ui.res.routine_kind_expressions
-import app.ouilearn.ui.res.routine_kind_gender
-import app.ouilearn.ui.res.routine_kind_lessons
-import app.ouilearn.ui.res.routine_kind_linking
-import app.ouilearn.ui.res.routine_kind_mistakes
-import app.ouilearn.ui.res.routine_kind_new_words
-import app.ouilearn.ui.res.routine_kind_readings
-import app.ouilearn.ui.res.routine_kind_reviews
-import app.ouilearn.ui.res.routine_kind_situations
 import app.ouilearn.ui.res.routine_open
 import app.ouilearn.ui.res.routine_reminders_at
 import app.ouilearn.ui.res.routine_reminders_off
@@ -120,28 +109,11 @@ import app.ouilearn.ui.res.routine_today_progress
 import kotlinx.coroutines.delay
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.isoDayNumber
-import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun kindLabel(kind: RoutineKind): String = stringResource(kindLabelRes(kind))
-
-/** The name of a routine item, also used by the reminders on Android and the desktop. */
-fun kindLabelRes(kind: RoutineKind): StringResource =
-    when (kind) {
-        RoutineKind.Reviews -> Res.string.routine_kind_reviews
-        RoutineKind.NewWords -> Res.string.routine_kind_new_words
-        RoutineKind.LeOuLa -> Res.string.routine_kind_gender
-        RoutineKind.Conjugation -> Res.string.routine_kind_conjugation
-        RoutineKind.Expressions -> Res.string.routine_kind_expressions
-        RoutineKind.Constructions -> Res.string.routine_kind_constructions
-        RoutineKind.LinkingWords -> Res.string.routine_kind_linking
-        RoutineKind.Lessons -> Res.string.routine_kind_lessons
-        RoutineKind.Readings -> Res.string.routine_kind_readings
-        RoutineKind.Mistakes -> Res.string.routine_kind_mistakes
-        RoutineKind.Situations -> Res.string.routine_kind_situations
-    }
+fun kindLabel(kind: RoutineKind): String = stringResource(kind.activity.counted)
 
 @Composable
 fun goalLabel(kind: GoalKind): String = stringResource(

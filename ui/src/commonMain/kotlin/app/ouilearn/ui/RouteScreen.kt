@@ -23,6 +23,7 @@ import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.LastActivity
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.about.AboutScreen
 import app.ouilearn.ui.browse.BrowseScreen
@@ -52,6 +53,7 @@ import app.ouilearn.ui.phrasebook.SituationScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.routine.RoutineScreen
+import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.settings.SettingsScreen
 import app.ouilearn.ui.stats.StatsScreen
 import app.ouilearn.ui.study.StudyScreen
@@ -136,6 +138,30 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     else -> ReadableWidth
 }
 
+private fun phraseKind(route: PhraseRoute) = PhraseKind.entries.firstOrNull { it.name == route.kind } ?: PhraseKind.Expressions
+
+/** What **Continue** on Today goes back to after [route] was open, or null for a page it leaves out. */
+internal fun activityOf(route: Any): LastActivity? = when (route) {
+    GenderRoute -> LastActivity(ActivityKind.Gender)
+    is GenderDrillRoute -> LastActivity(
+        ActivityKind.Gender,
+        when {
+            route.endingsMode -> "endings"
+            route.infinite -> "infinite"
+            else -> "round"
+        },
+    )
+    is ConjugationRoute -> LastActivity(ActivityKind.Conjugation)
+    is PhraseRoute -> LastActivity(ActivityKind.Phrases, phraseKind(route).name)
+    is MistakeRoute -> LastActivity(ActivityKind.Mistake, route.id)
+    // A topic is recorded as its session starts: the same session can be opened from a link.
+    TopicsRoute -> LastActivity(ActivityKind.Topic)
+    is LessonRoute -> LastActivity(ActivityKind.Lesson, route.id)
+    is SituationRoute -> LastActivity(ActivityKind.Situation, route.id)
+    is ReadingRoute -> LastActivity(ActivityKind.Reading, route.id)
+    else -> null
+}
+
 /** Opens the page a link in a lesson, a mistake, a text or a word's notes points to. */
 fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
     nav.open(
@@ -178,6 +204,14 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         tabs.onLearnTab(section.ordinal)
         nav.showTab(TAB_LEARN)
     }
+    fun openActivity(kind: RoutineKind) = kind.activity.place.let { if (it is LearnSection) showLearn(it) else nav.open(it) }
+    val opened = activityOf(route)
+    LaunchedEffect(opened) {
+        // A trainer's own page, or the list of topics, keeps what was last practised there.
+        if (opened != null && (opened.targetId != null || container.lastActivity.current.value?.kind != opened.kind)) {
+            container.lastActivity.record(opened.kind, opened.targetId)
+        }
+    }
     // Browse and Look up keep the whole width: with room, the word opens beside the list.
     val wordPane: (@Composable (String, () -> Unit) -> Unit)? = if (!LocalWideLayout.current) null else { id, onClose ->
         EntryScreen(
@@ -199,25 +233,16 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onTriage = { nav.open(TriageRoute) },
             onKnownWords = { nav.open(PickWordsRoute(known = it)) },
             onTopics = { nav.open(TopicsRoute) },
-            onGender = { nav.open(GenderRoute) },
+            onActivity = { openActivity(it) },
             onGenderDrill = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
-            onConjugation = { nav.open(ConjugationRoute()) },
-            onPhrases = { nav.open(PhraseRoute(it.name)) },
             onLesson = { nav.open(LessonRoute(it)) },
             onReading = { nav.open(ReadingRoute(it)) },
             onAddCard = { nav.open(EditRoute()) },
-            onLessons = { showLearn(LearnSection.Lessons) },
             onRoutine = { nav.showTab(TAB_PROGRESS) },
             onSituation = { nav.open(SituationRoute(it)) },
-            onSituations = { showLearn(LearnSection.Situations) },
-            onMistake = { id -> nav.open(if (id != null) MistakeRoute(id) else MistakesRoute) },
+            onMistake = { nav.open(MistakeRoute(it)) },
         )
         GenderRoute -> {
-            LaunchedEffect(Unit) {
-                if (container.lastActivity.current.value?.kind != ActivityKind.Gender) {
-                    container.lastActivity.record(ActivityKind.Gender)
-                }
-            }
             swipe(true) {
                 GenderScreen(
                     onBack = { nav.close() },
@@ -227,12 +252,10 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             }
         }
         is ConjugationRoute -> {
-            LaunchedEffect(Unit) { container.lastActivity.record(ActivityKind.Conjugation) }
             Centred { ConjugationScreen(onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }, preset = Practice.tensesOf(route.tenses)) }
         }
         is PhraseRoute -> {
-            val kind = PhraseKind.entries.firstOrNull { it.name == route.kind } ?: PhraseKind.Expressions
-            LaunchedEffect(kind) { container.lastActivity.record(ActivityKind.Phrases, kind.name) }
+            val kind = phraseKind(route)
             Centred {
                 PhraseScreen(
                     kind,
@@ -244,12 +267,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             }
         }
         is GenderDrillRoute -> {
-            val modeKey = when {
-                route.endingsMode -> "endings"
-                route.infinite -> "infinite"
-                else -> "round"
-            }
-            LaunchedEffect(modeKey) { container.lastActivity.record(ActivityKind.Gender, modeKey) }
             Centred {
                 GenderDrillScreen(
                     onBack = { nav.close() },
@@ -268,7 +285,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             )
         }
         is MistakeRoute -> {
-            LaunchedEffect(route.id) { container.lastActivity.record(ActivityKind.Mistake, route.id) }
             swipe(true) {
                 MistakeScreen(
                     route.id,
@@ -281,11 +297,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         }
         is DrillRoute -> Centred { DrillScreen(route.mistakeId, onBack = { nav.close() }) }
         TopicsRoute -> {
-            LaunchedEffect(Unit) {
-                if (container.lastActivity.current.value?.kind != ActivityKind.Topic) {
-                    container.lastActivity.record(ActivityKind.Topic)
-                }
-            }
             swipe(true) {
                 TopicsScreen(
                     onBack = { nav.close() },
@@ -326,7 +337,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onTab = tabs.onLearnTab,
         )
         is LessonRoute -> {
-            LaunchedEffect(route.id) { container.lastActivity.record(ActivityKind.Lesson, route.id) }
             LessonScreen(
                 route.id,
                 onBack = { nav.close() },
@@ -339,7 +349,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         }
         is PickWordsRoute -> swipe(true) { PickWordsScreen(known = route.known, onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }) }
         is SituationRoute -> {
-            LaunchedEffect(route.id) { container.lastActivity.record(ActivityKind.Situation, route.id) }
             swipe(true) {
                 SituationScreen(
                     route.id,
@@ -351,7 +360,6 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             }
         }
         is ReadingRoute -> {
-            LaunchedEffect(route.id) { container.lastActivity.record(ActivityKind.Reading, route.id) }
             swipe(true) {
                 ReadingScreen(
                     route.id,
@@ -368,21 +376,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onEditRoutine = { nav.open(RoutineRoute) },
-            onOpenRoutineItem = { kind ->
-                when (kind) {
-                    RoutineKind.Reviews -> nav.open(StudyRoute())
-                    RoutineKind.NewWords -> nav.open(StudyRoute(mode = StudyMode.NewOnly.name))
-                    RoutineKind.LeOuLa -> nav.open(GenderRoute)
-                    RoutineKind.Conjugation -> nav.open(ConjugationRoute())
-                    RoutineKind.Expressions -> nav.open(PhraseRoute(PhraseKind.Expressions.name))
-                    RoutineKind.Constructions -> nav.open(PhraseRoute(PhraseKind.Constructions.name))
-                    RoutineKind.LinkingWords -> nav.open(PhraseRoute(PhraseKind.LinkingWords.name))
-                    RoutineKind.Mistakes -> nav.open(MistakesRoute)
-                    RoutineKind.Lessons -> showLearn(LearnSection.Lessons)
-                    RoutineKind.Readings -> showLearn(LearnSection.Reading)
-                    RoutineKind.Situations -> showLearn(LearnSection.Situations)
-                }
-            },
+            onOpenRoutineItem = { openActivity(it) },
         )
         SettingsRoute -> SettingsScreen(
             onAbout = { nav.open(AboutRoute) },

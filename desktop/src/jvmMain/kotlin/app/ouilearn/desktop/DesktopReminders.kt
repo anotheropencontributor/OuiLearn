@@ -21,7 +21,7 @@ import app.ouilearn.ui.res.reminder_goal
 import app.ouilearn.ui.res.reminder_title
 import app.ouilearn.ui.res.routine_reminder_item
 import app.ouilearn.ui.res.routine_reminder_left
-import app.ouilearn.ui.routine.kindLabelRes
+import app.ouilearn.ui.routine.activity
 import java.time.Duration
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -68,7 +68,7 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
         val today = if (settings.routine.enabled) container.routine.now() else null
         val text = when (val says = ReminderSchedule.saysNow(settings, today, container.stats.today().first()) ?: return) {
             is Says.RoutineLeft -> {
-                val items = says.items.map { getString(Res.string.routine_reminder_item, getString(kindLabelRes(it.item.kind)), it.left) }
+                val items = says.items.map { getString(Res.string.routine_reminder_item, getString(it.item.kind.activity.counted), it.left) }
                 getString(Res.string.routine_reminder_left, items.joinToString(", "))
             }
             is Says.Due -> getPluralString(Res.plurals.reminder_due, says.cards, says.cards)

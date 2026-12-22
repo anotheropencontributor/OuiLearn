@@ -21,16 +21,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Category
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.ReportProblem
-import androidx.compose.material.icons.outlined.School
-import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -60,8 +52,10 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.routineKind
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.res.Res
@@ -117,6 +111,7 @@ import app.ouilearn.ui.res.settings_strict_accents_help
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_ui_text_size
+import app.ouilearn.ui.routine.activity
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -129,7 +124,19 @@ import org.jetbrains.compose.resources.stringResource
  * LinkingWords open a trainer: [AppLink.id] holds the tenses (Conjugation) or the cards to ask first
  * (phrase trainers). Word opens the card [AppLink.id].
  */
-enum class LinkKind { Lesson, Situation, Mistake, Reading, Topic, Conjugation, Gender, Expressions, Constructions, LinkingWords, Word }
+enum class LinkKind(val routine: RoutineKind? = null) {
+    Lesson(RoutineKind.Lessons),
+    Situation(RoutineKind.Situations),
+    Mistake(RoutineKind.Mistakes),
+    Reading(RoutineKind.Readings),
+    Topic,
+    Conjugation(RoutineKind.Conjugation),
+    Gender(RoutineKind.LeOuLa),
+    Expressions(RoutineKind.Expressions),
+    Constructions(RoutineKind.Constructions),
+    LinkingWords(RoutineKind.LinkingWords),
+    Word,
+}
 
 /** [asWritten] keeps the label as the deck has it, for the one title that shows both regions' punctuation. */
 data class AppLink(val kind: LinkKind, val id: String, val label: String, val asWritten: Boolean = false)
@@ -149,19 +156,7 @@ fun RelatedLinks(title: String, links: List<AppLink>, onOpen: (AppLink) -> Unit,
                     label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
                     leadingIcon = {
                         Icon(
-                            when (link.kind) {
-                                LinkKind.Lesson -> Icons.Outlined.School
-                                LinkKind.Situation -> Icons.Outlined.ChatBubbleOutline
-                                LinkKind.Mistake -> Icons.Outlined.ReportProblem
-                                LinkKind.Reading -> Icons.Outlined.AutoStories
-                                LinkKind.Topic -> Icons.Outlined.Category
-                                LinkKind.Conjugation -> Icons.Outlined.Translate
-                                LinkKind.Gender -> Icons.Outlined.SwapHoriz
-                                LinkKind.Expressions -> Icons.Outlined.FormatQuote
-                                LinkKind.Constructions -> Icons.Outlined.Extension
-                                LinkKind.LinkingWords -> Icons.Outlined.Link
-                                LinkKind.Word -> Icons.Outlined.Translate
-                            },
+                            link.kind.routine?.activity?.icon ?: if (link.kind == LinkKind.Topic) Icons.Outlined.Category else Icons.Outlined.Translate,
                             contentDescription = null,
                             modifier = Modifier.size(AssistChipDefaults.IconSize),
                         )
@@ -189,11 +184,7 @@ fun practiceLinks(practice: Practice, topics: List<Topic>, french: Boolean): Lis
     PhraseKind.entries.forEach { kind ->
         val ids = practice.phrases(kind)
         if (ids.isNotEmpty()) {
-            val linkKind = when (kind) {
-                PhraseKind.Expressions -> LinkKind.Expressions
-                PhraseKind.Constructions -> LinkKind.Constructions
-                PhraseKind.LinkingWords -> LinkKind.LinkingWords
-            }
+            val linkKind = LinkKind.entries.first { it.routine == kind.routineKind }
             links += AppLink(linkKind, Practice.idKey(ids), stringResource(kind.title), asWritten = true)
         }
     }

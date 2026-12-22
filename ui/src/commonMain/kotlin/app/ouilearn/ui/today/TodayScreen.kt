@@ -38,19 +38,14 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FilterList
-import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Interests
-import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Replay
 import androidx.compose.material.icons.outlined.School
-import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material.icons.outlined.TaskAlt
-import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -92,6 +87,7 @@ import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
@@ -103,26 +99,27 @@ import app.ouilearn.data.StudyDay
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
+import app.ouilearn.data.routineKind
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
-import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.LocalSidebar
-import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.OfferRow
 import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.components.shownTitle
-import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberEntrance
+import app.ouilearn.ui.components.shownTitle
+import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.lessons.LessonLibrary
@@ -133,27 +130,21 @@ import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.reading.label
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_add_card
-import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.conj_today_body
 import app.ouilearn.ui.res.gender_mode_endings
 import app.ouilearn.ui.res.gender_mode_infinite
 import app.ouilearn.ui.res.gender_mode_round
-import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.gender_today_body
 import app.ouilearn.ui.res.lessons_known_words
-import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.routine_done_today
 import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_today_progress
-import app.ouilearn.ui.res.sayit_tab_lessons
-import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.streak_best
 import app.ouilearn.ui.res.streak_days
 import app.ouilearn.ui.res.streak_none
 import app.ouilearn.ui.res.today_all_caught_up
 import app.ouilearn.ui.res.today_all_done_short
-import app.ouilearn.ui.res.today_new_none_left
 import app.ouilearn.ui.res.today_continue_where_left_off
 import app.ouilearn.ui.res.today_done_more
 import app.ouilearn.ui.res.today_due
@@ -165,6 +156,7 @@ import app.ouilearn.ui.res.today_lessons_all
 import app.ouilearn.ui.res.today_more_new
 import app.ouilearn.ui.res.today_more_reviews
 import app.ouilearn.ui.res.today_new
+import app.ouilearn.ui.res.today_new_none_left
 import app.ouilearn.ui.res.today_new_only
 import app.ouilearn.ui.res.today_new_paused
 import app.ouilearn.ui.res.today_reading_meta
@@ -186,6 +178,7 @@ import app.ouilearn.ui.res.today_triage_body
 import app.ouilearn.ui.res.today_triage_count
 import app.ouilearn.ui.res.today_triage_title
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.animMs
@@ -298,18 +291,15 @@ fun TodayScreen(
     /** Opens the easier words of a level the learner seems to know, all ticked. */
     onKnownWords: (level: String) -> Unit = {},
     onTopics: () -> Unit,
-    onGender: () -> Unit,
-    onGenderDrill: (infinite: Boolean, endingsMode: Boolean) -> Unit = { _, _ -> onGender() },
-    onConjugation: () -> Unit = {},
-    onPhrases: (PhraseKind) -> Unit = {},
+    /** Opens a trainer, or a part of Learn. */
+    onActivity: (RoutineKind) -> Unit,
+    onGenderDrill: (infinite: Boolean, endingsMode: Boolean) -> Unit,
     onLesson: (String) -> Unit,
-    onLessons: () -> Unit,
     onReading: (String) -> Unit = {},
     onAddCard: () -> Unit = {},
     onRoutine: () -> Unit = {},
     onSituation: (String) -> Unit = {},
-    onSituations: () -> Unit = onLessons,
-    onMistake: (String?) -> Unit = {},
+    onMistake: (String) -> Unit = {},
 ) {
     val container = app.ouilearn.ui.components.appContainer()
     val vm = appViewModel { TodayViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.lessonProgress, it.settings, it.stats, it.study) }
@@ -344,30 +334,35 @@ fun TodayScreen(
         val (settings, today, untriaged, topics, lessons) = data ?: return@PageScaffold
         val french = frenchUi()
         val resume = lastActivity?.let { last ->
+            val kind = when (last.kind) {
+                ActivityKind.Gender -> RoutineKind.LeOuLa
+                ActivityKind.Conjugation -> RoutineKind.Conjugation
+                ActivityKind.Phrases -> (PhraseKind.entries.firstOrNull { it.name == last.targetId } ?: PhraseKind.Expressions).routineKind
+                ActivityKind.Lesson -> RoutineKind.Lessons
+                ActivityKind.Reading -> RoutineKind.Readings
+                ActivityKind.Situation -> RoutineKind.Situations
+                ActivityKind.Mistake -> RoutineKind.Mistakes
+                ActivityKind.Topic -> null
+            }
+            val place = stringResource(kind?.activity?.title ?: Res.string.topics_title)
+            val openPlace = { if (kind != null) onActivity(kind) else onTopics() }
             when (last.kind) {
-                app.ouilearn.data.ActivityKind.Gender -> when (last.targetId) {
-                    "endings" -> "${stringResource(Res.string.gender_title)} · ${stringResource(Res.string.gender_mode_endings)}" to { onGenderDrill(false, true) }
-                    "infinite" -> "${stringResource(Res.string.gender_title)} · ${stringResource(Res.string.gender_mode_infinite)}" to { onGenderDrill(true, false) }
-                    "round" -> "${stringResource(Res.string.gender_title)} · ${stringResource(Res.string.gender_mode_round)}" to { onGenderDrill(false, false) }
-                    else -> stringResource(Res.string.gender_title) to onGender
+                ActivityKind.Gender -> when (last.targetId) {
+                    "endings" -> "$place · ${stringResource(Res.string.gender_mode_endings)}" to { onGenderDrill(false, true) }
+                    "infinite" -> "$place · ${stringResource(Res.string.gender_mode_infinite)}" to { onGenderDrill(true, false) }
+                    "round" -> "$place · ${stringResource(Res.string.gender_mode_round)}" to { onGenderDrill(false, false) }
+                    else -> place to openPlace
                 }
-                app.ouilearn.data.ActivityKind.Topic -> {
+                ActivityKind.Topic -> {
                     val t = topics.firstOrNull { it.id == last.targetId }
-                    val name = t?.let { "${stringResource(Res.string.topics_title)} · ${fr(it.title(french))}" }
-                        ?: stringResource(Res.string.topics_title)
-                    name to { if (t != null) onStudyTopic(t.id) else onTopics() }
+                    if (t != null) "$place · ${fr(t.title(french))}" to { onStudyTopic(t.id) } else place to openPlace
                 }
-                app.ouilearn.data.ActivityKind.Conjugation -> stringResource(Res.string.conj_title) to onConjugation
-                app.ouilearn.data.ActivityKind.Phrases -> {
-                    val kind = PhraseKind.entries.firstOrNull { it.name == last.targetId } ?: PhraseKind.Expressions
-                    stringResource(kind.title) to { onPhrases(kind) }
-                }
-                app.ouilearn.data.ActivityKind.Lesson -> {
+                ActivityKind.Conjugation, ActivityKind.Phrases -> place to openPlace
+                ActivityKind.Lesson -> {
                     val l = lessons?.lessons?.firstOrNull { it.id == last.targetId }
-                    val name = l?.let { fr(it.title(french)) } ?: stringResource(Res.string.sayit_tab_lessons)
-                    name to { if (l != null) onLesson(l.id) else onLessons() }
+                    if (l != null) fr(l.title(french)) to { onLesson(l.id) } else place to openPlace
                 }
-                app.ouilearn.data.ActivityKind.Reading -> {
+                ActivityKind.Reading -> {
                     val id = last.targetId
                     val title = id?.let { readingTitles[it] } ?: reading?.takeIf { it.id == id }?.title
                     val name = title?.let { fr(it) } ?: stringResource(Res.string.today_reading_title)
@@ -375,19 +370,14 @@ fun TodayScreen(
                     val action: () -> Unit = { if (target != null) onReading(target) }
                     name to action
                 }
-                app.ouilearn.data.ActivityKind.Situation -> {
+                ActivityKind.Situation -> {
                     val situation = last.targetId?.let { situations[it] }
-                    val name = situation?.let { "${stringResource(Res.string.sayit_tab_situations)} · ${fr(it.title(french))}" }
-                        ?: stringResource(Res.string.sayit_tab_situations)
-                    val action: () -> Unit = { if (situation != null) onSituation(situation.id) else onSituations() }
-                    name to action
+                    if (situation != null) "$place · ${fr(situation.title(french))}" to { onSituation(situation.id) } else place to openPlace
                 }
-                app.ouilearn.data.ActivityKind.Mistake -> {
-                    val title = last.targetId?.let { mistakes[it] }?.shownTitle()
-                    val name = title?.let { "${stringResource(Res.string.mistakes_title)} · $it" }
-                        ?: stringResource(Res.string.mistakes_title)
-                    val action: () -> Unit = { onMistake(last.targetId?.takeIf { title != null }) }
-                    name to action
+                ActivityKind.Mistake -> {
+                    val id = last.targetId
+                    val title = id?.let { mistakes[it] }?.shownTitle()
+                    if (id != null && title != null) "$place · $title" to { onMistake(id) } else place to openPlace
                 }
             }
         }
@@ -424,12 +414,7 @@ fun TodayScreen(
         val practice: @Composable (Modifier) -> Unit = { modifier ->
             Column(modifier.entrance(rememberEntrance(1))) {
                 SectionHeading(stringResource(Res.string.today_section_explore))
-                TodayRow(
-                    icon = Icons.Outlined.SwapHoriz,
-                    title = stringResource(Res.string.gender_title),
-                    body = stringResource(Res.string.gender_today_body),
-                    onClick = onGender,
-                )
+                ActivityRow(RoutineKind.LeOuLa, stringResource(Res.string.gender_today_body), onActivity)
                 if (untriaged > 0) {
                     RowDivider()
                     TodayRow(
@@ -449,24 +434,10 @@ fun TodayScreen(
                     onClick = onTopics,
                 )
                 RowDivider()
-                TodayRow(
-                    icon = Icons.Outlined.Translate,
-                    title = stringResource(Res.string.conj_title),
-                    body = stringResource(Res.string.conj_today_body),
-                    onClick = onConjugation,
-                )
+                ActivityRow(RoutineKind.Conjugation, stringResource(Res.string.conj_today_body), onActivity)
                 PhraseKind.entries.forEach { kind ->
                     RowDivider()
-                    TodayRow(
-                        icon = when (kind) {
-                            PhraseKind.Expressions -> Icons.Outlined.FormatQuote
-                            PhraseKind.Constructions -> Icons.Outlined.Extension
-                            PhraseKind.LinkingWords -> Icons.Outlined.Link
-                        },
-                        title = stringResource(kind.title),
-                        body = stringResource(kind.todayBody),
-                        onClick = { onPhrases(kind) },
-                    )
+                    ActivityRow(kind.routineKind, stringResource(kind.todayBody), onActivity)
                 }
             }
         }
@@ -479,7 +450,7 @@ fun TodayScreen(
                     reading = reading,
                     french = french,
                     onLesson = { lesson?.let { onLesson(it.id) } },
-                    onLessons = onLessons,
+                    onLessons = { onActivity(RoutineKind.Lessons) },
                     onReading = { reading?.let { onReading(it.id) } },
                     modifier = modifier.entrance(rememberEntrance(2)),
                 )
@@ -830,6 +801,12 @@ private fun SectionHeading(text: String, link: String? = null, onLink: () -> Uni
             androidx.compose.material3.TextButton(onClick = onLink) { Text(link) }
         }
     }
+}
+
+@Composable
+private fun ActivityRow(kind: RoutineKind, body: String, onOpen: (RoutineKind) -> Unit) {
+    val activity = kind.activity
+    TodayRow(activity.icon ?: return, stringResource(activity.title), body, onClick = { onOpen(kind) })
 }
 
 /** One thing to open from Today: an icon, a title and a line about it. */

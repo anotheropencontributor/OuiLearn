@@ -25,6 +25,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.idiomsFollowExpressions
+import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
@@ -47,6 +48,7 @@ import app.ouilearn.ui.englishChoiceLabel
 import app.ouilearn.ui.platform.NotificationPermission
 import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.platform.is24HourClock
+import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.platform.rememberTimeFormatter
 import app.ouilearn.ui.res.Res
@@ -352,7 +354,7 @@ internal fun StudyFolder(
     SwitchRow(
         stringResource(Res.string.settings_new_wait),
         s.pauseNewWhenBehind && s.newWaitAfterBreak == true,
-        { v -> vm.update { it.copy(newWaitAfterBreak = v, newWordsBack = null) } },
+        { v -> vm.update { AfterBreak.choose(it, wait = v, nowMillis()) } },
         stringResource(if (s.pauseNewWhenBehind) Res.string.settings_new_wait_help else Res.string.settings_new_wait_off),
         enabled = s.pauseNewWhenBehind,
     )

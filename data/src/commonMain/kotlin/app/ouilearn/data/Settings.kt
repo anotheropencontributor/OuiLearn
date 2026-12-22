@@ -92,7 +92,7 @@ data class Settings(
     val afterBreak: Long? = null,
     /** The break after which the learner asked for new words again, as [afterBreak] had it. It holds for that one only. */
     val newWordsBack: Long? = null,
-    /** When the learner last said "not yet" to new words after a break. */
+    /** When the learner last let new words wait during a break, by a "not yet" or by choosing the wait. */
     val newWordsLater: Long? = null,
     /** Practising a topic grades its cards as usual. Turned off, topic practice is a free run that changes no progress. */
     val topicPracticeCounts: Boolean = true,

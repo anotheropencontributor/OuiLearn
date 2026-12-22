@@ -118,6 +118,9 @@ class ReminderScheduleTest {
         val says = ReminderSchedule.says(thursday, settings, today(routine), progress(), 0)
         // Reviews follow the daily goal, as on the routine card.
         assertEquals(listOf(RoutineKind.Reviews to 30, RoutineKind.LeOuLa to 15), (says as Says.RoutineLeft).items.map { it.item.kind to it.left })
+        val words = settings.copy(newPerDay = 15, routine = routine.copy(items = listOf(RoutineItem(RoutineKind.Reviews, 1), RoutineItem(RoutineKind.NewWords, 15))))
+        fun newWords(most: Int) = (ReminderSchedule.says(thursday, words, today(routine), progress(), 0, newLater = most) as Says.RoutineLeft).items.find { it.item.kind == RoutineKind.NewWords }?.left
+        assertEquals("while they wait after a break, a few, and on other days", listOf(null, 2, 15), listOf(0, 2, 15).map { newWords(it) })
         val saturday = Slot(at("2026-12-19T19:00"), wednesday + 3, today = false)
         assertNull(ReminderSchedule.says(saturday, settings, today(routine), progress(), 40))
         val everyDay = settings.copy(routine = routine.copy(remindOnRoutineDaysOnly = false))

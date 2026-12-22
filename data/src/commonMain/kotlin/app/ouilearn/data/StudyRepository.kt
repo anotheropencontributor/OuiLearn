@@ -349,8 +349,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         observeReturn(settings, now),
     ) { learning, reviews, back ->
         val onBreak = AfterBreak.holds(learning + reviews.shown + reviews.held, settings.dailyGoal, back.noted, back.away)
-        val wait = settings.pauseNewWhenBehind && (reviews.held > 0 || (onBreak && settings.newWaitAfterBreak == true))
-        val asked = onBreak && AfterBreak.newWordsBack(settings)
+        val wait = settings.pauseNewWhenBehind && reviews.held > 0 || onBreak && AfterBreak.newWait(settings, back.away)
+        val asked = onBreak && AfterBreak.newWordsBack(settings, back.away)
         Due(
             count = learning + reviews.shown,
             held = reviews.held,
@@ -402,13 +402,17 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         return day.dayNumber(now) - day.dayNumber(since)
     }
 
-    /** A day's new cards, fewer or none while they wait after a break. The daily maximum's pause isn't counted. */
-    fun observeNewPerDay(settings: Settings, now: Long = nowMillis()): Flow<Int> {
-        val usual = settings.newPerDay.coerceAtLeast(0)
-        if (!settings.pauseNewWhenBehind || settings.newWaitAfterBreak != true) return flowOf(usual)
-        val after = if (AfterBreak.newWordsBack(settings)) AfterBreak.few(usual, settings.dailyGoal) else 0
-        return observeOnBreak(settings, now).map { if (it) after else usual }
+    /** Whether the learner was away between the answer at [last] and the next one. */
+    suspend fun isBreakAfter(settings: Settings, last: Long): Boolean {
+        val day = StudyDay(settings.dayStartHour)
+        val next = db.reviews().firstAfter(last) ?: return false
+        return AfterBreak.away(day.dayNumber(next) - day.dayNumber(last))
     }
+
+    /** The new cards of the study day of [now] ([AfterBreak.newPerDay]). */
+    fun observeNewPerDay(settings: Settings, now: Long = nowMillis()): Flow<Int> =
+        if (!AfterBreak.newWait(settings, away = false)) flowOf(settings.newPerDay.coerceAtLeast(0))
+        else observeBreak(settings, now).map { AfterBreak.newPerDay(settings, onBreak = it != null, away = it?.away == true) }
 
     /**
      * How many words a session could start on the study day from [dayStart], by the same rules as

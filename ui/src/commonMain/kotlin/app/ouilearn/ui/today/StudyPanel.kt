@@ -315,21 +315,21 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
 }
 
 /** New cards to study alone: how [many], and whether they are [more] than the day has. */
-private data class NewCards(val many: Int, val more: Boolean)
+internal data class NewCards(val many: Int, val more: Boolean)
 
 /**
  * What the button beside Study starts, or null where it has no place: the very first day has one thing
  * to do, without reviews Study itself is the new cards, and a panel with a few more to offer says so
- * in its own button.
+ * in its own button. Where that offers reviews past the daily maximum, new cards still get theirs.
  */
-private fun newCards(state: StudyState, today: TodayProgress): NewCards? = when {
-    state !in WITH_NEW || today.dueReady == 0 -> null
+internal fun newCards(state: StudyState, today: TodayProgress): NewCards? = when {
+    state !in WITH_NEW || today.dueReady == 0 && state != StudyState.MaxReached -> null
     today.newAlone > 0 -> NewCards(today.newAlone, more = false)
     today.newMore > 0 -> NewCards(today.newMore, more = true)
     else -> null
 }
 
-private val WITH_NEW = setOf(StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Paused)
+private val WITH_NEW = setOf(StudyState.Ready, StudyState.GoalReached, StudyState.AfterBreak, StudyState.Paused, StudyState.MaxReached)
 
 @Composable
 private fun NewButton(cards: NewCards, actions: StudyActions, modifier: Modifier = Modifier) {

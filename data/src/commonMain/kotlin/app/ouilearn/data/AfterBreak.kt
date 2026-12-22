@@ -26,8 +26,8 @@ object AfterBreak {
     const val DAYS = 7
 
     /**
-     * Study days after the return, or after a "not yet", until Today asks whether new words should come
-     * back. With a large pile, getting down to the goal can take months.
+     * Study days after the return, or after the learner last let new words wait, until Today asks whether
+     * they should come back. With a large pile, getting down to the goal can take months.
      */
     const val ASK_DAYS = 14
 
@@ -41,8 +41,36 @@ object AfterBreak {
      */
     fun few(usual: Int, dailyGoal: Int): Int = minOf(usual, ((dailyGoal * 2L + 12) / 25).toInt().coerceIn(1, NEW_PER_DAY))
 
-    /** Whether the learner has asked for new words again after the break that [settings] have noted. */
-    fun newWordsBack(settings: Settings): Boolean = settings.afterBreak != null && settings.newWordsBack == settings.afterBreak
+    /**
+     * Whether the learner has asked for new words again after the break that [settings] have noted. Someone
+     * who is [away] again is coming back from another one.
+     */
+    fun newWordsBack(settings: Settings, away: Boolean): Boolean =
+        !away && settings.afterBreak != null && settings.newWordsBack == settings.afterBreak
+
+    /** Whether new words wait during a break, all but the [few] a learner has asked for. Those last until it ends. */
+    fun newWait(settings: Settings, away: Boolean): Boolean =
+        settings.pauseNewWhenBehind && settings.newWaitAfterBreak ?: newWordsBack(settings, away)
+
+    /** The new cards of a study day, fewer or none while they wait after a break. The daily maximum's pause isn't counted. */
+    fun newPerDay(settings: Settings, onBreak: Boolean, away: Boolean): Int {
+        val usual = settings.newPerDay.coerceAtLeast(0)
+        return when {
+            !onBreak || !newWait(settings, away) -> usual
+            newWordsBack(settings, away) -> few(usual, settings.dailyGoal)
+            else -> 0
+        }
+    }
+
+    /**
+     * [settings] with the learner's choice whether new words [wait] after a break. Someone who has just
+     * chosen that isn't asked at once whether they should come back.
+     */
+    fun choose(settings: Settings, wait: Boolean, now: Long): Settings = settings.copy(
+        newWaitAfterBreak = wait,
+        newWordsBack = null,
+        newWordsLater = if (wait && settings.afterBreak != null) now else settings.newWordsLater,
+    )
 
     /** Whether [days] study days since the last answer make a break, today being one of them. */
     fun away(days: Long): Boolean = days > DAYS

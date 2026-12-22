@@ -188,7 +188,7 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
                     offered = due.cards.offered(s.dailyGoal, available),
                     away = due.cards.away,
                     lastStudied = due.lastStudied,
-                    askNewWait = s.pauseNewWhenBehind && s.newWaitAfterBreak == null && available > 0 && !behind && !AfterBreak.newWordsBack(s),
+                    askNewWait = s.pauseNewWhenBehind && s.newWaitAfterBreak == null && available > 0 && !behind && !AfterBreak.newWordsBack(s, due.cards.away),
                     askNewBack = due.askNewBack && all > 0,
                     left = due.cards.count + due.cards.held,
                 ),

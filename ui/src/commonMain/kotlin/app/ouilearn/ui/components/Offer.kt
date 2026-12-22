@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.NextLevel
 import app.ouilearn.data.Offer
 import app.ouilearn.data.SettingsRepository
@@ -91,10 +92,10 @@ class Offers(
 
     /** Whether new words wait after a break, for a learner who hadn't said ([app.ouilearn.data.Settings.newWaitAfterBreak]). */
     fun answerNewWait(wait: Boolean) = change {
-        settingsRepo.update { it.copy(newWaitAfterBreak = wait) }
+        settingsRepo.update { AfterBreak.choose(it, wait, nowMillis()) }
     }
 
-    /** Whether new words come back, a few a day, for a learner whose break they have waited out ([app.ouilearn.data.AfterBreak]). */
+    /** Whether new words come back, a few a day, for a learner whose break they have waited out ([AfterBreak]). */
     fun answerNewBack(back: Boolean) = change {
         settingsRepo.update { if (back) it.copy(newWordsBack = it.afterBreak) else it.copy(newWordsLater = nowMillis()) }
     }

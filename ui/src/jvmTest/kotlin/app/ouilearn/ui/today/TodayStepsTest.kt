@@ -279,6 +279,21 @@ class TodayStepsTest {
         assertEquals(StudyState.MaxReached, studyState(study(held = 14, paused = true)))
     }
 
+    /** New cards have their own button on any day, also once the daily maximum is reached. */
+    @Test
+    fun newCardsAreOneTapAway() {
+        fun button(state: StudyState, due: Int, fresh: Int = 0, waiting: Int = 0, more: Int = 0) =
+            newCards(state, study(due = due, fresh = fresh, held = 14).today.copy(newWaiting = waiting, newMore = more))
+        assertEquals(NewCards(11, more = false), button(StudyState.Ready, due = 41, fresh = 11))
+        assertEquals(NewCards(5, more = true), button(StudyState.GoalReached, due = 41, more = 5))
+        assertEquals(NewCards(15, more = false), button(StudyState.Paused, due = 200, waiting = 15))
+        assertEquals(NewCards(15, more = false), button(StudyState.MaxReached, due = 0, waiting = 15))
+        assertEquals(NewCards(5, more = true), button(StudyState.MaxReached, due = 0, more = 5))
+        assertNull(button(StudyState.FirstWords, due = 0, fresh = 15))
+        assertNull(button(StudyState.Ready, due = 0, fresh = 15), "Study has the same cards")
+        assertNull(button(StudyState.StepsLeft, due = 0, more = 5), "its own button has them")
+    }
+
     @Test
     fun theFirstDaysEndAfterSixDaysOrTenThingsDone() {
         val settings = Settings()

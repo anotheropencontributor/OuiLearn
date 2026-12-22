@@ -289,10 +289,69 @@ class AfterBreakTest {
         answered(now - 9 * DAY)
         val store = store(settings.copy(afterBreak = now - 40 * DAY, newWordsBack = now - 40 * DAY, newWordsLater = now - 20 * DAY))
         BreakTracker(repo, store, scope)
+        delay(300)
+        val before = store.current()
+        assertEquals("not before the first answer", now - 40 * DAY, before.afterBreak)
+        assertEquals("the old yes doesn't hold", 0, repo.buildQueue(before, now = now).count { it.state == CardState.New })
+        assertTrue(due(before).behind)
+        answered(now)
         val s = withTimeout(10_000) { store.settings.first { it.afterBreak == now - 9 * DAY } }
         assertNull(s.newWordsBack)
         assertNull(s.newWordsLater)
         assertEquals(0, repo.buildQueue(s, now = now).count { it.state == CardState.New })
+    }
+
+    /** Someone in the middle of a break whose clock is a month ahead for a while keeps the break and their yes. */
+    @Test
+    fun aClockThatIsAheadEndsNoBreak() = runBlocking {
+        waiting(60)
+        answered(now - 40 * DAY)
+        answered(now - DAY)
+        val yes = settings.copy(afterBreak = now - 40 * DAY, newWordsBack = now - 40 * DAY)
+        val store = store(yes)
+        var time = now + 30 * DAY
+        val both = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        BreakTracker(repo, store, both, clock = { time })
+        delay(300)
+        assertEquals(yes.afterBreak, store.current().afterBreak)
+        time = now
+        // Any change of the settings reads the clock again.
+        store.update { it.copy(newPerDay = 5) }
+        delay(300)
+        answered(now)
+        delay(300)
+        both.coroutineContext.job.cancelAndJoin()
+        assertEquals(yes.afterBreak, store.current().afterBreak)
+        assertEquals(yes.newWordsBack, store.current().newWordsBack)
+        assertTrue(due(store.current()).onBreak)
+    }
+
+    /** Someone who was never asked about the wait, and says yes to a few a day, has a few until the break is over. */
+    @Test
+    fun aYesHoldsOnceTheMaximumPausesNothing() = runBlocking {
+        val s = backFor(14).copy(newWaitAfterBreak = null, dailyGoal = 25)
+        val yes = s.copy(newWordsBack = s.afterBreak)
+        suspend fun fresh(s: Settings) = repo.buildQueue(s, now = now).count { it.state == CardState.New }
+        assertEquals("not asked", 15, fresh(s))
+        for (most in listOf(50, 200)) {
+            assertEquals("a maximum of $most", 2, fresh(yes.copy(maxReviewsPerDay = most)))
+            assertFalse(StatsRepository(db, store(yes.copy(maxReviewsPerDay = most))).today().first().back!!.askNewWait)
+        }
+        assertEquals(2, repo.observeNewPerDay(yes, now).first())
+        assertEquals("new words were to stay", 15, fresh(yes.copy(newWaitAfterBreak = false)))
+    }
+
+    /** Someone who has just let new words wait isn't asked in the same minute whether they should come back. */
+    @Test
+    fun choosingTheWaitStartsItsTwoWeeks() = runBlocking {
+        val s = backFor(20).copy(newWaitAfterBreak = null)
+        suspend fun back(s: Settings) = StatsRepository(db, store(s)).today().first().back!!
+        assertTrue(back(s).askNewWait)
+        val waits = AfterBreak.choose(s, wait = true, now)
+        assertEquals(true, waits.newWaitAfterBreak)
+        assertFalse(back(waits).askNewWait || back(waits).askNewBack)
+        assertTrue(back(waits.copy(newWordsLater = now - 14 * DAY)).askNewBack)
+        assertNull("without a break", AfterBreak.choose(settings, wait = true, now).newWordsLater)
     }
 
     /** Today's button, the session, Android's widget, the iPhone's prepared days, and the reminder. */
@@ -302,9 +361,11 @@ class AfterBreakTest {
         db.cards().upsert(card(1).copy(state = CardState.Relearning, due = now + 600_000))
         answered(now - 8 * DAY)
         for (s in listOf(settings, settings.copy(newWaitAfterBreak = null), settings.copy(maxReviewsPerDay = 4), settings.copy(dailyGoal = 25, newPerDay = 20, newWaitAfterBreak = false), settings.copy(dailyGoal = 25, newPerDay = 20, afterBreak = now - 8 * DAY, newWordsBack = now - 8 * DAY))) {
+            if (s.newWordsBack != null) answered(now - DAY)
             val today = StatsRepository(db, store(s)).today().first()
             val offered = today.offered
             val batch = repo.buildSession(s, now = now).cards.take(s.dailyGoal)
+            if (s.newWordsBack != null) assertEquals("a few after a yes", 2, offered.fresh)
             assertEquals(Offered(batch.count { it.state != CardState.New }, batch.count { it.state == CardState.New }), offered)
             assertEquals(minOf(s.dailyGoal, s.maxReviewsPerDay + 1), offered.cards)
             assertEquals(offered.cards, WidgetDays.today(0, s, today).left)
@@ -504,6 +565,7 @@ class AfterBreakTest {
         store.update { it.copy(newWaitAfterBreak = false) }
         assertEquals(4, newWords())
         // At the learner's word, a few a day come back, and the routine asks for those.
+        answered(now - DAY)
         store.update { it.copy(newWaitAfterBreak = true, newPerDay = 15, dailyGoal = 40, afterBreak = now - 8 * DAY, newWordsBack = now - 8 * DAY, routine = routine.copy(items = routine.items.map { i -> if (i.kind == RoutineKind.NewWords) i.copy(target = 15) else i })) }
         assertEquals(3, newWords())
         scope.coroutineContext.job.cancelAndJoin()

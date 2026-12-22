@@ -14,6 +14,8 @@
 package app.ouilearn.ios
 
 import androidx.compose.runtime.snapshotFlow
+import app.ouilearn.data.AfterBreak
+import app.ouilearn.data.Due
 import app.ouilearn.data.ReminderSchedule
 import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.Settings
@@ -96,13 +98,15 @@ class IosReminders(private val container: IosContainer) {
         val today = if (settings.routine.enabled) container.routine.now() else null
         val progress = container.stats.today().first()
         val title = getString(Res.string.reminder_title)
-        val dueByDay = mutableMapOf<Long, Int>()
+        val dueByDay = mutableMapOf<Long, Due>()
         val now = Clock.System.now().toEpochMilliseconds()
         return ReminderSchedule.slots(now, ReminderSchedule.times(settings), settings.dayStartHour).mapNotNull { slot ->
-            val due = if (slot.today) 0 else dueByDay.getOrPut(slot.day) {
-                ReminderSchedule.cardsLater(settings, progress, container.study.observeDue(settings, slot.at).first())
+            val says = if (slot.today) ReminderSchedule.saysNow(settings, today, progress) else {
+                val due = dueByDay.getOrPut(slot.day) { container.study.observeDue(settings, slot.at).first() }
+                val fresh = AfterBreak.newPerDay(settings, due.onBreak, due.away)
+                ReminderSchedule.says(slot, settings, today, progress, ReminderSchedule.cardsLater(settings, progress, due), fresh)
             }
-            val says = ReminderSchedule.says(slot, settings, today, progress, due) ?: return@mapNotNull null
+            if (says == null) return@mapNotNull null
             request(slot, title, words(says))
         }
     }

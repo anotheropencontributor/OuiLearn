@@ -102,13 +102,13 @@ object ReminderSchedule {
     /**
      * What the reminder at [slot] says, or null when there is nothing to remind of. Today's goes by
      * [today] and [progress]. A later day's has that day's whole routine, or the cards due by then
-     * ([dueLater]).
+     * ([dueLater]), and its routine asks for no more new words than [newLater] ([AfterBreak.newPerDay]).
      */
-    fun says(slot: Slot, settings: Settings, today: RoutineToday?, progress: TodayProgress, dueLater: Int): Says? {
+    fun says(slot: Slot, settings: Settings, today: RoutineToday?, progress: TodayProgress, dueLater: Int, newLater: Int = Int.MAX_VALUE): Says? {
         if (slot.today) return saysNow(settings, today, progress)
         val routine = settings.routine
         if (routine.enabled) {
-            val status = routine.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else Int.MAX_VALUE)
+            val status = routine.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else newLater)
                 .status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty())
             if (quiet(status, routine)) return null
             if (!status.finished && status.reminds) return routineLeft(status)

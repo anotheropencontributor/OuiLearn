@@ -44,19 +44,28 @@ class BreakTracker(
     /** The break the learner is back from on the study day from [start], if any, by the settings [read]. */
     private class Standing(val read: Settings, val start: Long, val back: StudyRepository.OnBreak?)
 
+    /**
+     * The last answer of someone who is away again before the pile is down. That is another break, noted
+     * once they answer: until then it may be a clock that is ahead, which must not end the break they are in.
+     */
+    private var again: Long? = null
+
     private suspend fun note(now: Standing) {
         val read = now.read
         val noted = read.afterBreak
-        // Someone who goes away again before the pile is down comes back from another break.
-        if (now.back?.away != true && (now.back != null) == (noted != null)) return
         // A clock that is behind, as after an empty battery, sees no cards waiting. That ends no break.
         if (noted != null && noted >= StudyDay(read.dayStartHour).end(now.start)) return
         while (true) {
             try {
                 val last = if (now.back != null) study.lastAnswer(read, now.start) else null
-                if (last == noted) return
+                if (noted != null && now.back?.away == true) {
+                    again = last
+                    return
+                }
+                val breakFrom = if (noted == null || last == null) last else again?.takeIf { study.isBreakAfter(read, it) } ?: noted
                 // Settings changed since, by a restore for one, are read again and bring the answer for them.
-                settings.record { if (it == read) it.copy(afterBreak = last, newWordsBack = null, newWordsLater = null) else it }
+                if (breakFrom != noted) settings.record { if (it == read) it.copy(afterBreak = breakFrom, newWordsBack = null, newWordsLater = null) else it }
+                else again = null
                 return
             } catch (e: Exception) {
                 if (e is CancellationException) throw e

@@ -144,7 +144,7 @@ internal fun EntryStanding(state: EntryUi, entry: Entry, own: Boolean, onAdd: ()
     Box {
         Panel(onClick = { marking = true }, modifier = Modifier.fillMaxWidth().semantics { onClick(marks, null) }) {
             Row(Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(title, style = MaterialTheme.typography.titleMedium)
                     Text(standing(cards, state.settings, paused = entry.leftOut(state)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
@@ -320,7 +320,7 @@ private fun CardSummary(card: CardEntity, dayStartHour: Int) {
             card.lapses,
         )
     }
-    Column {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(direction, style = MaterialTheme.typography.titleSmall)
         Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

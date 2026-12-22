@@ -331,7 +331,7 @@ private fun RuleRow(rule: RuleLink, modifier: Modifier) {
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Icon(OpenBook, contentDescription = null, tint = colors.primary)
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(rule.label, style = MaterialTheme.typography.titleSmall)
                 Text(rule.note, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }

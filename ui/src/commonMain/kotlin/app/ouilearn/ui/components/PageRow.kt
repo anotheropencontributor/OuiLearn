@@ -95,12 +95,12 @@ fun RowDivider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVa
 @Composable
 private fun RowBody(icon: ImageVector, title: String, detail: String?, modifier: Modifier, end: @Composable () -> Unit) {
     Row(
-        modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = Spacing.s),
+        modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }

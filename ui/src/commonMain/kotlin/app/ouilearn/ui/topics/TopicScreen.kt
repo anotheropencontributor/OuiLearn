@@ -342,7 +342,7 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.m),
             ) {
-                Column(Modifier.weight(1f)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(stringResource(Res.string.topics_practice_counts), style = MaterialTheme.typography.titleSmall)
                     Text(
                         stringResource(if (ui.settings.topicPracticeCounts) Res.string.topics_practice_counts_on else Res.string.topics_free_note),

@@ -115,7 +115,7 @@ suspend fun CardDao.practice(scope: StudyScope, topic: String, limit: Int): List
     practice(topic, scope.directions, scope.regions, limit)
 
 suspend fun CardDao.untriaged(scope: StudyScope, limit: Int): List<String> =
-    untriaged(scope.startLevel, scope.decks, scope.topics, scope.regions, limit)
+    untriaged(scope.startLevel, scope.decks, scope.topics, scope.regions, scope.region, limit)
 
 suspend fun CardDao.untriagedWords(scope: StudyScope): List<EasyWord> =
     untriagedWords(scope.startLevel, scope.decks, scope.topics, scope.regions)

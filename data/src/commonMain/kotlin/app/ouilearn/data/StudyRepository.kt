@@ -201,19 +201,24 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             due?.fewNew == true && mode != StudyMode.NewOnly -> (AfterBreak.few(settings.newPerDay, settings.dailyGoal) - introduced).coerceAtLeast(0) + extra.fresh.coerceAtLeast(0)
             else -> (settings.newPerDay - introduced).coerceAtLeast(0) + extra.fresh.coerceAtLeast(0)
         }
+        // What a new word is kept apart from: the cards above, and what was answered earlier today.
+        val met = if (newLeft == 0) emptySet() else busy + db.cards().metSince(dayStart)
+        val metLinks = links(met)
         // Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
         // they get checked a little at a time instead of in one long sorting session.
         val easier = if (topic != null || newLeft == 0 || !settings.mixEasierWords) emptyList() else {
             val slots = minOf(newLeft, (settings.easierPerDay - db.cards().introducedBelowSince(dayStart, day.end(now), settings.startLevel.name)).coerceAtLeast(0))
             if (slots == 0) emptyList() else {
-                val ids = untriaged(settings, slots)
+                // More than the slots, for the words that wait for another day.
+                val ids = untriaged(settings, slots * 2)
                 if (ids.isEmpty()) emptyList() else {
                     val byEntry = db.cards().forEntries(ids).groupBy { it.entryId }
-                    ids.mapNotNull { id ->
+                    val cards = ids.mapNotNull { id ->
                         // A word is never met first by ear.
                         val cards = byEntry[id].orEmpty().filter { it.direction.name in directions && it.direction != Direction.Listening }
                         cards.firstOrNull { it.direction == Direction.Recognition } ?: cards.firstOrNull()
                     }
+                    apart(cards, met, metLinks).take(slots)
                 }
             }
         }
@@ -309,7 +314,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         }
         val held = sentenceIds - askedIds
         val candidates = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }
-        val chosen = apart(candidates, askedIds, busy + easierIds + db.cards().metSince(dayStart)).take(freshLeft)
+        val starting = asked.filter { !takesTurns || it.direction == Direction.Recognition }.map { it.entryId }.toSet()
+        val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart).toSet()
+        val chosen = apart(candidates, met + easierIds, metLinks + links(easierIds), askedIds, starting, startedToday).take(freshLeft)
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
         val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
 
@@ -320,22 +327,40 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * [cards] with two words for one thing on different days: « une fin de semaine » waits when « un
      * week-end » comes before it or is in [met]. A pair met together is hard to keep apart. Such a card
-     * only goes behind the others, so a day never has fewer new cards for it, and one the learner
-     * [asked] for keeps its place.
+     * only goes behind the others, so a day never has fewer new cards for it. One the learner [asked] for
+     * keeps its place, unless they asked for both, as a lesson that teaches the pair does: then it waits
+     * when the other is [starting] now or has [startedToday]. [metLinks] are the [links] of [met].
      */
-    private suspend fun apart(cards: List<CardEntity>, asked: Set<String>, met: Set<String>): List<CardEntity> {
-        val links = (cards.map { it.entryId } + met).distinct().chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }
-            .filter { LINK in it.json }
-            .associate { row -> row.id to DeckParser.decodeEntry(row.json).let { e -> (e.variants + e.synonyms).mapNotNullTo(HashSet()) { it.card } } }
+    private suspend fun apart(
+        cards: List<CardEntity>,
+        met: Set<String>,
+        metLinks: Map<String, Set<String>>,
+        asked: Set<String> = emptySet(),
+        starting: Set<String> = emptySet(),
+        startedToday: Set<String> = emptySet(),
+    ): List<CardEntity> {
+        val links = metLinks + links(cards.map { it.entryId })
         if (links.isEmpty()) return cards
         val coming = HashSet(met)
+        val askedComing = HashSet(startedToday)
         val (now, later) = cards.partition { card ->
             val id = card.entryId
-            val pair = links[id].orEmpty().any { it in coming } || coming.any { id in links[it].orEmpty() }
-            (id in asked || !pair).also { if (it) coming += id }
+            val among = if (id in asked) askedComing else coming
+            val pair = links[id].orEmpty().any { it in among } || among.any { id in links[it].orEmpty() }
+            if (!pair) {
+                coming += id
+                if (id in starting) askedComing += id
+            }
+            !pair
         }
         return now + later
     }
+
+    /** The words that each of [ids] names as another word for the same thing, for those that name one. */
+    private suspend fun links(ids: Collection<String>): Map<String, Set<String>> =
+        ids.distinct().chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }
+            .filter { LINK in it.json }
+            .associate { row -> row.id to DeckParser.decodeEntry(row.json).let { e -> (e.variants + e.synonyms).mapNotNullTo(HashSet()) { it.card } } }
 
     /**
      * Cards for practising [topic] freely: up to [PRACTICE_WORDS] of its words, one direction each,

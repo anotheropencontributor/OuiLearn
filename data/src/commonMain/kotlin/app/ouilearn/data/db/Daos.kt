@@ -268,6 +268,15 @@ interface CardDao {
     @Query("SELECT DISTINCT entryId FROM cards WHERE introducedAt >= :since OR lastReview >= :since")
     suspend fun metSince(since: Long): List<String>
 
+    /** Of the words the learner asked for, those first met since [since]. */
+    @Query(
+        """
+        SELECT DISTINCT c.entryId FROM cards c WHERE c.introducedAt >= :since AND c.priority > 0
+            AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND COALESCE(s.introducedAt, s.lastReview) < :since)
+        """
+    )
+    suspend fun askedForAndStartedSince(since: Long): List<String>
+
     @Query("SELECT entryId FROM cards WHERE entryId IN (:ids) AND (state != 'New' OR flag != 'None' OR priority != 0)")
     suspend fun touchedAmong(ids: List<String>): List<String>
 
@@ -335,7 +344,8 @@ interface CardDao {
 
     /**
      * Easier words not sorted yet, the likeliest gaps first: the level just below, starting with its
-     * rarest words. Someone who knows those knows « bonjour » too.
+     * rarest words. Someone who knows those knows « bonjour » too. As among new cards, a level's words of
+     * the other region come after the learner's own [region]'s and the shared ones.
      */
     @Query(
         """
@@ -344,11 +354,11 @@ interface CardDao {
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
             AND NOT ($UNLISTED)
-        ORDER BY e.level DESC, e.deck = 'core', COALESCE(e.rank, 999999) DESC, e.id
+        ORDER BY e.level DESC, e.region NOT IN ('All', :region), e.deck = 'core', COALESCE(e.rank, 999999) DESC, e.id
         LIMIT :limit
         """
     )
-    suspend fun untriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>, limit: Int): List<String>
+    suspend fun untriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>, region: String, limit: Int): List<String>
 
     @Query(
         """

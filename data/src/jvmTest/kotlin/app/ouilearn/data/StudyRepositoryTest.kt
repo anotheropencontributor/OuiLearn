@@ -369,6 +369,42 @@ class StudyRepositoryTest {
         assertEquals("fin", day(only, noon + 60_000).first())
     }
 
+    /** As with the words of the lesson on the weekend, which teaches both. */
+    @Test
+    fun aPairAskedForTogetherStillTakesTwoDays() = runBlocking {
+        fun word(id: String, rank: Int, card: String? = null) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), rank = rank,
+            variants = listOfNotNull(card?.let { Alternative(it, card = it) }),
+        )
+        installFrequency(listOf(word("week-end", 1), word("fin", 2, card = "week-end"), word("sport", 3), word("jour", 4), word("nuit", 5), word("soir", 6)))
+        val few = settings.copy(newPerDay = 4, levels = setOf(Level.B1), types = setOf(EntryType.Word))
+        fun new(now: Long) = runBlocking { repo.buildQueue(few, now = now).filter { it.state == CardState.New } }
+        repo.prioritiseAll(listOf("week-end", "fin", "sport"))
+        assertEquals(listOf("week-end", "sport", "jour", "nuit"), new(noon).map { it.entryId })
+
+        // The learner stops after the first card and comes back later that day.
+        repo.grade(card("week-end", Direction.Recognition), Rating.Easy, few, 1_000, now = noon)
+        assertEquals(listOf("sport", "jour", "nuit"), new(noon + 60_000).map { it.entryId })
+
+        // The other direction of the first word doesn't hold the second one back another day.
+        assertTrue(new(noon + day).any { it.entryId == "fin" })
+    }
+
+    @Test
+    fun easierWordsFollowTheSameRulesAsOtherNewWords() = runBlocking {
+        fun word(id: String, rank: Int, region: Region = Region.All, card: String? = null) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), region = region, rank = rank,
+            variants = listOfNotNull(card?.let { Alternative(it, card = it) }),
+        )
+        installFrequency(
+            listOf(word("char", 9, Region.Quebec), word("week-end", 8), word("fin", 7, card = "week-end"), word("jour", 6)) + words("c", Level.B2, 10),
+        )
+        val b2 = settings.copy(startLevel = Level.B2, levels = setOf(Level.B2), mixEasierWords = true, easierPerDay = 2, region = Region.France)
+        assertEquals("the other region's come last in a level", listOf("week-end", "fin", "jour", "char"), repo.untriaged(b2, limit = 4))
+        assertEquals("a pair on two days", setOf("week-end", "jour"), repo.buildSession(b2, now = noon).easier)
+        assertEquals("the other region's first in Québec", "char", repo.untriaged(b2.copy(region = Region.Quebec), limit = 1).single())
+    }
+
     @Test
     fun easierWordsStartJustBelowTheLearnersLevelWithTheRarest() = runBlocking {
         installFrequency(words("a", Level.A1, 5) + words("b", Level.B1, 5) + words("c", Level.B2, 5))

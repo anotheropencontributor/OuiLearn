@@ -115,7 +115,7 @@ internal fun routineState(today: RoutineToday): RoutineState? {
     val routine = today.routine
     val status = today.status
     if (!routine.enabled) return null
-    if (routine.coveredByStudy) return RoutineState.OnlyCards(routine.items.flatMapTo(HashSet()) { it.days ?: routine.days })
+    if (routine.coveredByStudy) return RoutineState.OnlyCards(routine.items.flatMapTo(HashSet()) { routine.daysOf(it) })
     val own = routine.items.filterNot { it.kind.linked }
     if (own.all { it.kind.named } && status.namedDone) return RoutineState.Finished
     val steps = if (status.reminds) status.items.filterNot { it.item.kind.linked } else emptyList()
@@ -129,8 +129,10 @@ internal fun routineState(today: RoutineToday): RoutineState? {
 /** The first step of a day to come, within a week, and that day, from 1 for Monday. */
 internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
     val left = today.routine.items.filterNot { it.kind.linked || (it.step in today.done && !it.again) }
-    return (1..7).map { (today.isoDay - 1 + it) % 7 + 1 }
-        .firstNotNullOfOrNull { day -> left.firstOrNull { day in (it.days ?: today.routine.days) }?.let { it.step to day } }
+    return (1..7).firstNotNullOfOrNull { ahead ->
+        val day = (today.isoDay - 1 + ahead) % 7 + 1
+        left.firstOrNull { if (it.waits(today.today)) it.from == today.today + ahead else day in today.routine.daysOf(it) }?.let { it.step to day }
+    }
 }
 
 /** What the routine's card can lead to. */

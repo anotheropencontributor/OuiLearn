@@ -2055,7 +2055,7 @@
     <string name="routine_screen_title">Routine</string>
     <string name="routine_enabled">Afficher ma routine</string>
     <string name="routine_days">Jours</string>
-    <string name="routine_days_hint">Les autres jours, la routine se repose, et votre série de routine continue.</string>
+    <string name="routine_days_hint">Un jour sans étape est un jour de repos, et votre série de routine continue.</string>
     <string name="routine_add_step">Ajouter une étape</string>
     <string name="routine_cards_daily">Cartes tous les jours</string>
     <string name="routine_cards_on">Cartes : %1$s</string>
@@ -2171,6 +2171,7 @@
     <string name="routine_about_phrases">Chaque phrase compte quand vous affichez sa réponse.</string>
     <string name="routine_about_lesson">La leçon reste dans votre liste jusqu’à ce qu’elle soit réussie. Votre série ne l’attend pas.</string>
     <string name="routine_about_text">Le texte reste dans votre liste jusqu’à ce que vous arriviez à la fin. Votre série ne l’attend pas.</string>
+    <string name="routine_about_text_check">Le texte reste dans votre liste jusqu’à ce que vous le marquiez comme lu. Votre série ne l’attend pas.</string>
     <string name="routine_step_in">Une étape de «\u00a0%1$s\u00a0»</string>
     <string name="routine_step_in_unnamed">Une étape de votre routine</string>
     <string name="routine_step_remove">Retirer cette étape</string>
@@ -2228,7 +2229,7 @@
     <string name="routine_get_off">Votre routine est désactivée. Utiliser celle-ci la réactive.</string>
     <string name="routine_use">Utiliser cette routine</string>
     <string name="routine_add_to_mine">Ajouter à la mienne</string>
-    <string name="routine_kept">Vous pourrez revenir à celle que vous avez maintenant.</string>
+    <string name="routine_kept">Celle que vous avez maintenant reste dans Mes routines.</string>
     <string name="routine_same">C’est la routine que vous avez maintenant.</string>
     <plurals name="routine_left_out">
         <item quantity="one">%1$d étape est laissée de côté, car cette version de OuiLearn ne l’a pas. Mettez l’application à jour pour l’obtenir.</item>
@@ -2242,6 +2243,36 @@
     </plurals>
     <string name="routine_used">Routine changée</string>
     <string name="routine_added">Étapes ajoutées à votre routine</string>
+    <string name="routine_from">À partir de %1$s</string>
+    <string name="routine_right_away">Dès maintenant</string>
+    <string name="routine_first_day">Premier jour</string>
+    <string name="routine_first_day_none">L’étape est sur votre liste. Choisissez un jour si elle doit attendre jusque-là.</string>
+    <string name="routine_first_day_waits">L’étape arrivera sur votre liste %1$s.</string>
+    <string name="routine_days_named">Les jours de votre rappel, jusqu’à ce que chaque leçon et chaque texte soit terminé</string>
+    <plurals name="routine_more_saved">
+        <item quantity="one">%1$d autre gardée</item>
+        <item quantity="other">%1$d autres gardées</item>
+    </plurals>
+    <plurals name="routine_steps_count">
+        <item quantity="one">%1$d étape</item>
+        <item quantity="other">%1$d étapes</item>
+    </plurals>
+    <string name="routines_title">Mes routines</string>
+    <string name="routines_saved">Gardées</string>
+    <string name="routines_none">Aucune pour l’instant. Quand vous changez de routine, celle que vous avez est gardée ici.</string>
+    <string name="routines_unnamed">Routine sans nom</string>
+    <string name="routines_more">Plus d’options : %1$s</string>
+    <string name="routines_step_days">%1$s (%2$s)</string>
+    <string name="routines_full">Mes routines a de la place pour %1$d routines. Supprimez-en une pour en ajouter une autre.</string>
+    <string name="routines_ready">Prêtes à l’emploi, niveau %1$s</string>
+    <string name="routines_note">Vos objectifs, votre rappel et votre série restent les mêmes, quelle que soit la routine.</string>
+    <string name="routine_ready_verbs">Des verbes tous les jours</string>
+    <string name="routine_ready_texts">Trois textes par semaine</string>
+    <string name="routine_ready_gender">Le ou la, et un thème</string>
+    <string name="routine_ready_expressions">Expressions et mots de liaison</string>
+    <string name="routine_save_later">Garder pour plus tard</string>
+    <string name="routine_saved">Gardée dans Mes routines</string>
+    <string name="routine_deleted">Routine supprimée</string>
 
     <!-- Phrase trainers -->
     <string name="phrase_expressions_title">Expressions</string>

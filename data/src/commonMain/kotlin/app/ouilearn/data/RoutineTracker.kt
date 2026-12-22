@@ -135,7 +135,7 @@ class RoutineTracker(
             counts[RoutineStep(RoutineKind.NewWords)] = cards.introduced
             for ((step, words) in topics) counts[step] = (counts[step] ?: 0) + words
             RoutineToday(
-                routine, routine.status(counts, iso, done), day, iso, doneDays, routineStreak(doneDays, day) { rest.isRest(it, routine) },
+                routine, routine.status(counts, iso, done, day), day, iso, doneDays, routineStreak(doneDays, day) { rest.isRest(it, routine) },
                 reviewed = cards.reviewed,
                 goal = s.dailyGoal.coerceAtLeast(1),
                 done = done,

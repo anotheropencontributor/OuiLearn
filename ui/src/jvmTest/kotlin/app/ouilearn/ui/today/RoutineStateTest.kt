@@ -30,7 +30,7 @@ class RoutineStateTest {
 
     /** [day] is Tuesday unless said otherwise. */
     private fun state(routine: Routine, counts: Map<RoutineStep, Int> = emptyMap(), day: Int = 2, done: Set<RoutineStep> = emptySet(), streak: Int = 0) =
-        routineState(RoutineToday(routine, routine.status(counts, day, done), today = 0, isoDay = day, doneDays = emptySet(), streak = streak, done = done))
+        routineState(RoutineToday(routine, routine.status(counts, day, done, day = 0), today = 0, isoDay = day, doneDays = emptySet(), streak = streak, done = done))
 
     @Test
     fun flashcardsAndNewWordsAreNoStepsOfTheirOwn() {
@@ -62,6 +62,15 @@ class RoutineStateTest {
         assertEquals(RoutineState.NoSteps(cards = true, verbs.step, 1), state(routine, day = 7))
         // A rest day has no steps either, though the routine's page still lists them.
         assertEquals(RoutineState.NoSteps(cards = false, verbs.step, 3), state(Routine(days = setOf(3), items = listOf(cards, verbs))))
+    }
+
+    @Test
+    fun aLessonThatWaitsIsTheNextStepOnItsDay() {
+        // Day 0 of the test is a Tuesday, and the lesson comes on Friday.
+        val friday = lesson.copy(days = setOf(5), from = 3)
+        val state = state(Routine(items = listOf(cards, friday)))
+        assertEquals(RoutineState.NoSteps(cards = true, lesson.step, 5), state)
+        assertEquals(RoutineState.NoSteps(cards = true, verbs.step, 4), state(Routine(items = listOf(cards, friday, verbs.copy(days = setOf(4))))))
     }
 
     @Test

@@ -44,6 +44,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Your routine is on Today too, under your cards, where **Add** puts a step in it. On a day with steps still to do they stand there in place of **Next for you**, and the first one has a button to start it.
 - A step of your routine can be one tense, one topic, one lesson, or one text. Each step has a page of its own, and the routine can have a name.
 - **Share this routine** makes a message you can send to anyone. Paste it on the routine page, or on Android share it to OuiLearn, to see the routine and then use it or add its steps to yours. Your progress, goals, and settings stay as they are, and you can go back to the routine you had.
+- Each step of your routine has its own days, and a lesson or text can wait for a day of the week. **My routines** keeps up to 20 routines to change between, with a few ready to use for your level.
 - **Share my progress**, at the top of Progress, makes a picture of your week, month, year, or everything so far, with a few of your new words. You choose what's on it, and it has no level, score, or streak.
 - A word's page shows up to three sentences from the lessons and texts at your level that use the word, each with a link to where it comes from.
 - Changing the days of your routine no longer shortens its streak. Days that were rest days when they passed stay rest days.

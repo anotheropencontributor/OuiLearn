@@ -49,7 +49,6 @@ import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberShareText
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.routine_every_day
 import app.ouilearn.ui.res.routine_line
 import app.ouilearn.ui.res.routine_line_lesson
 import app.ouilearn.ui.res.routine_line_once
@@ -85,7 +84,7 @@ private fun shareMessage(routine: Routine): String? {
             else -> listOfNotNull(stepName(item.step, emptyMap()).title, VerbTense.entries.firstOrNull { it.name == item.of }?.let { tenseLabel(it).replaceFirstChar(Char::lowercase) }, amountText(item.kind, item.target)).joinToString(", ")
         }
         "• " + when {
-            item.kind.named -> stringResource(Res.string.routine_line, stringResource(Res.string.routine_line_once), what)
+            item.kind.named -> stringResource(Res.string.routine_line, item.days?.singleOrNull()?.let { fromDay(it) } ?: stringResource(Res.string.routine_line_once), what)
             days.size > 1 -> stringResource(Res.string.routine_line, stepDays(item.days ?: routine.days), what)
             else -> what
         }

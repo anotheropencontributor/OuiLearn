@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -207,7 +208,7 @@ class RoutinePagesTest {
             click("Use this routine")
             waitUntil { app.routine.items.any { it.again } }
             waitFor("Show my routine")
-            click("Change")
+            click("More options")
             click("Rename")
             waitFor("Name of the routine")
         }
@@ -243,6 +244,194 @@ class RoutinePagesTest {
             click("Carry on with the rest")
             waitUntil { app.routine.items.none { it.kind.named } }
             assertEquals(3, app.routine.items.size)
+        }
+    }
+
+    @Test
+    fun eachStepHasItsDays() = withApp { app ->
+        app.uses(trip)
+        fun days(kind: RoutineKind) = app.routine.let { r -> r.daysOf(r.items.first { it.kind == kind }) }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Conjugation")
+            waitFor("Monday, Wednesday, and Friday")
+            click("Tuesday")
+            click("Monday")
+            waitFor("Tuesday, Wednesday, and Friday")
+            waitUntil { days(RoutineKind.Conjugation) == setOf(2, 3, 5) }
+            assertEquals(setOf(1, 3, 5), days(RoutineKind.Reviews))
+            assertEquals(setOf(1, 2, 3, 5), app.routine.days)
+            click("Tuesday")
+            click("Wednesday")
+            // The last day stays.
+            click("Friday")
+            waitUntil { days(RoutineKind.Conjugation) == setOf(5) }
+            click("Every day")
+            waitUntil { days(RoutineKind.Conjugation) == Routine.ALL_DAYS }
+            click("Back")
+            waitFor("Mon, Wed, Fri")
+        }
+    }
+
+    @Test
+    fun aStepPutBackHasItsDaysAgain() = withApp { app ->
+        // Without the flashcards the routine has two days, which they would have to do with.
+        val before = Routine(items = listOf(RoutineItem(RoutineKind.Reviews), RoutineItem(RoutineKind.Readings, 1, days = setOf(2, 4))))
+        app.uses(before)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Flashcards")
+            click("Remove this step")
+            waitFor("Step removed")
+            waitUntil { app.routine.days == setOf(2, 4) }
+            click("Undo")
+            waitUntil { app.routine.items.size == 2 }
+            assertEquals(listOf(Routine.ALL_DAYS, setOf(2, 4)), app.routine.items.map { app.routine.daysOf(it) })
+        }
+    }
+
+    @Test
+    fun aLessonCanWaitForADay() = withApp { app ->
+        app.uses(trip)
+        val today = runBlocking { app.container.routine.now()!!.isoDay }
+        val names = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+        val next = names[today % 7]
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Take the train")
+            waitFor("It’s on your list now. Choose a day if it should wait until then.")
+            click(next)
+            waitFor("It comes onto your list on $next.")
+            assertTrue(runBlocking { app.container.routine.now()!! }.status.items.none { it.item.kind.named })
+            click("Back")
+            waitFor("From $next")
+            click("Take the train")
+            click("Right away")
+            waitFor("It’s on your list now. Choose a day if it should wait until then.")
+            assertTrue(runBlocking { app.container.routine.now()!! }.status.items.any { it.item.kind.named })
+        }
+    }
+
+    @Test
+    fun aWidePageHasTheDaysInTheList() = withApp { app ->
+        app.uses(trip)
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("Take the train")
+            waitUntil { onAllNodes(hasContentDescription("Tuesday") and hasClickAction()).fetchSemanticsNodes().size == 3 }
+            // The first is that of the flashcards.
+            click("Tuesday")
+            waitUntil { app.routine.daysOf(app.routine.items.first()) == setOf(1, 2, 3, 5) }
+            assertEquals(setOf(1, 3, 5), app.routine.daysOf(app.routine.items[1]))
+            click("Right away")
+            click("From Monday")
+            waitUntil { app.routine.items.last().days == setOf(1) }
+        }
+    }
+
+    @Test
+    fun aWidePageOpensAStepBesideTheRoutine() = withApp { app ->
+        app.uses(trip)
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("Copy the message")
+            click("Take the train")
+            waitFor("It’s on your list now. Choose a day if it should wait until then.")
+            assertTrue(!shows("Copy the message"))
+            click("Close")
+            waitFor("Copy the message")
+            // The list stays while a step is chosen, changed, and taken out.
+            click("Conjugation")
+            waitFor("How much")
+            waitFor("Take the train")
+            click("Remove this step")
+            waitFor("Copy the message")
+            waitUntil { app.routine.items.none { it.kind == RoutineKind.Conjugation } }
+            click("Add a step")
+            click("Common mistakes")
+            // The new one is open beside the routine too.
+            waitFor("How much")
+            waitFor("Take the train")
+        }
+    }
+
+    @Test
+    fun anUprightTabletHasTheMessageUnderTheRoutine() = withApp { app ->
+        app.uses(trip)
+        runDesktopComposeUiTest(width = 800, height = 1280) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("Confetti when the routine is done")
+            waitFor("Copy the message")
+        }
+    }
+
+    @Test
+    fun routinesAreSavedUsedRenamedAndDeleted() = withApp { app ->
+        app.uses(Routine(name = "Mine", items = listOf(RoutineItem(RoutineKind.LeOuLa, 5))))
+        fun saved() = runBlocking { app.container.settings.current() }.savedRoutines.map { it.name }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            waitFor("My routines")
+            waitFor("Ready to use, for A1")
+            click("Three texts a week")
+            waitFor("New routine")
+            waitFor("Mon, Wed, Fri")
+            click("Save for later")
+            waitUntil { saved() == listOf("Three texts a week") }
+            click("Verbs every day")
+            click("Use this routine")
+            waitUntil { app.routine.name == "Verbs every day" }
+            assertEquals(listOf("Mine", "Three texts a week"), saved())
+            // Two taps to go back.
+            click("Mine")
+            assertTrue(!shows("Save for later"))
+            click("Use this routine")
+            waitUntil { app.routine.name == "Mine" }
+            assertEquals(listOf("Verbs every day", "Three texts a week"), saved())
+
+            click("More for Verbs every day")
+            click("Rename")
+            val field = onAllNodes(hasSetTextAction()).onFirst()
+            field.performTextClearance()
+            field.performTextInput("Evenings")
+            click("Save")
+            waitUntil { saved() == listOf("Evenings", "Three texts a week") }
+            click("More for Evenings")
+            click("Delete")
+            waitFor("Routine deleted")
+            waitUntil { saved() == listOf("Three texts a week") }
+            click("Undo")
+            waitUntil { saved() == listOf("Evenings", "Three texts a week") }
+        }
+    }
+
+    @Test
+    fun withTwentySavedNothingIsLost() = withApp { app ->
+        runBlocking { repeat(Routine.MAX_SAVED) { app.container.routines.save(Routine(name = "R$it")) } }
+        runDesktopComposeUiTest(width = 412, height = 2400) {
+            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            waitFor("My routines has room for 20. Delete one to make room for another.")
+            assertTrue(!shows("Save for later"))
+            onAllNodes(hasText("Use this routine")).onFirst().assertIsNotEnabled()
+            // Its steps can still be added.
+            click("Add to mine")
+            waitUntil { app.routine.items.size == 4 }
+            assertEquals(20, runBlocking { app.container.settings.current() }.savedRoutines.size)
         }
     }
 

@@ -41,6 +41,7 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -70,7 +71,7 @@ class RoutinesTest {
         settings = SettingsRepository(testSettingsStore())
         settings.update { it.copy(onboarded = true, dayStartHour = 4) }
         progress = testProgress(db) { today() }
-        routines = Routines(settings, progress.activity)
+        routines = Routines(settings, progress.activity, ::now)
     }
 
     @After
@@ -114,11 +115,11 @@ class RoutinesTest {
     fun usingTheSameRoutineTwiceKeepsTheOneBefore() = runBlocking {
         val mine = Routine(name = "Mine", items = listOf(RoutineItem(RoutineKind.Expressions, 5)))
         val start = Settings(routine = mine)
-        val once = start.usingRoutine(shared)
+        val once = start.usingRoutine(shared)!!
         assertEquals(once, once.usingRoutine(shared))
         assertEquals(listOf(mine), once.savedRoutines)
         // And there and back again.
-        val back = once.usingRoutine(once.savedRoutines.single())
+        val back = once.usingRoutine(once.savedRoutines.single())!!
         assertEquals(mine, back.routine)
         assertEquals(listOf(shared), back.savedRoutines)
         assertEquals(back, back.usingRoutine(mine))
@@ -133,20 +134,33 @@ class RoutinesTest {
         routines.use(shared, again = setOf(text))
         val mine = settings.current().routine
         routines.use(Routine(name = "Next"))
-        routines.goBack(settings.current().savedRoutines.single())
+        routines.use(settings.current().savedRoutines.first { it.name == mine.name })
         assertEquals(mine, settings.current().routine)
-        assertEquals("Next", settings.current().savedRoutines.single().name)
+        assertEquals("Next", settings.current().savedRoutines.first().name)
         assertTrue(text in left(tracker))
+    }
+
+    /** Read today for its own sake, while another routine was in use, it counts for the one that waited for it. */
+    @Test
+    fun whatASavedRoutineWaitedForCountsWhenItWasDoneToday() = runBlocking {
+        progress.activity.markReading(text.of!!, true)
+        ahead += DAY
+        val tracker = tracker()
+        routines.use(shared, again = setOf(text))
+        routines.use(Routine(name = "Next"))
+        progress.activity.countReading(text.of!!)
+        routines.use(shared, again = setOf(text))
+        assertFalse(text in left(tracker))
     }
 
     @Test
     fun turningTheSameRoutineOnAgainKeepsTheOneBefore() {
         val before = listOf(Routine(name = "Before"))
         val off = Settings(routine = shared.copy(enabled = false), savedRoutines = before)
-        assertEquals(before, off.usingRoutine(shared).savedRoutines)
-        assertTrue(off.usingRoutine(shared).routine.enabled)
+        assertEquals(before, off.usingRoutine(shared)!!.savedRoutines)
+        assertTrue(off.usingRoutine(shared)!!.routine.enabled)
         // Nor is a routine without steps one to go back to.
-        assertEquals(before, Settings(routine = Routine(items = emptyList()), savedRoutines = before).usingRoutine(shared).savedRoutines)
+        assertEquals(before, Settings(routine = Routine(items = emptyList()), savedRoutines = before).usingRoutine(shared)!!.savedRoutines)
     }
 
     @Test
@@ -265,10 +279,13 @@ class RoutinesTest {
             val early = random.nextBoolean()
             if (early) finish()
             if (random.nextInt(4) == 0) {
-                s = when (random.nextInt(3)) {
-                    0 -> s.usingRoutine((RoutineCode.read(RoutineCode.write(plan())) as SharedRoutine.Read).routine)
-                    1 -> s.savedRoutines.firstOrNull()?.let(s::usingRoutine) ?: s
-                    else -> s.copy(routine = s.routine.plusSteps(plan()))
+                s = when (random.nextInt(5)) {
+                    // Once there are as many saved ones as there can be, one goes for the next.
+                    0 -> plan().let { new -> s.usingRoutine((RoutineCode.read(RoutineCode.write(new)) as SharedRoutine.Read).routine) } ?: s.copy(savedRoutines = s.savedRoutines.drop(5))
+                    1 -> s.savedRoutines.randomOrNull(random)?.let(s::usingRoutine) ?: s
+                    2 -> s.copy(routine = s.routine.plusSteps(plan()))
+                    3 -> s.copy(routine = s.routine.withDays(s.routine.items.random(random).step, days()))
+                    else -> s.copy(routine = s.routine.copy(items = s.routine.items.drop(1)).sanitized()).takeIf { it.routine.items.isNotEmpty() } ?: s
                 }
                 progress.activity.catchUpRestDays(today, s.routine)
             }
@@ -278,6 +295,76 @@ class RoutinesTest {
             today++
         }
         assertTrue(kept > 100)
+    }
+
+    /** With 20 saved and one in use, nothing the learner can do makes one of them disappear. */
+    @Test
+    fun theListOfRoutinesIsFullRatherThanLosingOne() = runBlocking {
+        val many = (1..Routine.MAX_SAVED).map { Routine(name = "R$it", items = listOf(RoutineItem(RoutineKind.LeOuLa, it))) }
+        many.forEach { assertTrue(routines.save(it)) }
+        routines.save(many[4])
+        assertEquals(many.reversed(), settings.current().savedRoutines)
+        val full = settings.current()
+        assertFalse(routines.save(shared))
+        assertNull(routines.use(shared))
+        assertEquals(full, settings.current())
+
+        // One of them can still be used, as the one in use takes its place.
+        routines.use(many[7])
+        assertEquals(setOf<String?>(null) + many.map { it.name } - "R8", settings.current().savedRoutines.map { it.name }.toSet())
+        assertEquals(Routine.MAX_SAVED, settings.current().savedRoutines.size)
+
+        // All of them are in a backup, in their order.
+        val saved = settings.current()
+        val exported = settings.export()
+        settings.reset()
+        settings.import(exported)
+        assertEquals(saved.savedRoutines, settings.current().savedRoutines)
+        assertEquals(saved.routine, settings.current().routine)
+
+        val undo = routines.delete(many[2])
+        assertFalse(settings.current().savedRoutines.any { it.name == "R3" })
+        undo()
+        undo()
+        assertEquals(saved.savedRoutines, settings.current().savedRoutines)
+        routines.rename(many[2], "  Evenings ")
+        assertEquals(1, settings.current().savedRoutines.count { it.name == "Evenings" })
+        assertEquals(Routine.MAX_SAVED, settings.current().savedRoutines.size)
+    }
+
+    @Test
+    fun aLessonWithADayWaitsInTheRoutineUntilThen() = runBlocking {
+        // To a Monday, whatever day the test runs.
+        while (Routine.isoDayOf(today()) != 1) ahead += DAY
+        val week = Routine(name = "Week 3", items = listOf(RoutineItem(RoutineKind.NamedLesson, of = lesson.of, days = setOf(1)), RoutineItem(RoutineKind.NamedText, of = text.of, days = setOf(4))))
+        val tracker = tracker()
+        routines.use(week)
+        assertEquals(listOf(lesson), left(tracker))
+        ahead += 3 * DAY
+        assertEquals(listOf(lesson, text), left(tracker))
+
+        // Used again on that Thursday, both are asked for at once. Kept and sent, they have their days.
+        routines.use(Routine())
+        assertEquals(week, settings.current().savedRoutines.first())
+        routines.use(week)
+        assertEquals(listOf(lesson, text), left(tracker))
+
+        routines.startOn(text, 5)
+        assertEquals(listOf(lesson), left(tracker))
+        routines.startOn(text, null)
+        assertEquals(listOf(lesson, text), left(tracker))
+    }
+
+    /** A lesson still to be done again when its routine was left is so when the learner comes back to it. */
+    @Test
+    fun aStepToBeDoneAgainIsStillSoAfterAnotherRoutine() = runBlocking {
+        progress.activity.markReading(text.of!!, true)
+        ahead += 2 * DAY
+        val tracker = tracker()
+        routines.use(shared, again = setOf(text))
+        routines.use(Routine())
+        routines.use(settings.current().savedRoutines.first())
+        assertTrue(text in left(tracker))
     }
 
     @Test
@@ -290,7 +377,7 @@ class RoutinesTest {
         settings.reset()
         assertTrue(settings.current().savedRoutines.isEmpty())
         settings.import(exported)
-        val saved = settings.current().savedRoutines.single()
+        val saved = settings.current().savedRoutines.first()
         assertEquals("Week 3", saved.name)
         assertEquals("candide-extrait", saved.items.last().of)
         assertFalse(settings.current().routine.samePlanAs(saved))

@@ -32,6 +32,8 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_added
+import app.ouilearn.ui.res.routine_deleted
+import app.ouilearn.ui.res.routine_saved
 import app.ouilearn.ui.res.routine_step_removed
 import app.ouilearn.ui.res.routine_used
 import kotlinx.coroutines.Dispatchers
@@ -114,30 +116,52 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
     /** Takes [step] out, with a line that can put it back where it was. */
     fun remove(step: RoutineStep, notes: OpenNotes?) {
         data.scope.launch {
-            val before = data.settings.current().routine.items
-            val at = before.indexOfFirst { it.step == step }.takeIf { it >= 0 } ?: return@launch
+            val before = data.settings.current().routine
+            val at = before.items.indexOfFirst { it.step == step }.takeIf { it >= 0 } ?: return@launch
+            // With its days written out, as the days of the routine can be fewer without it.
+            val removed = before.items[at].let { if (it.kind.named) it else it.copy(days = before.daysOf(it)) }
             data.settings.update { s -> s.copy(routine = s.routine.copy(items = s.routine.items.filterNot { it.step == step })) }
             notes?.say(Res.string.routine_step_removed) {
                 data.settings.update { s ->
                     val now = s.routine.items
-                    if (now.any { it.step == step }) s else s.copy(routine = s.routine.copy(items = now.take(at) + before[at] + now.drop(at)))
+                    if (now.any { it.step == step }) s else s.copy(routine = s.routine.copy(items = now.take(at) + removed + now.drop(at)))
                 }
             }
         }
     }
 
+    /** Takes [day] off the days of [step] or adds it. A step needs one, so the last stays. */
+    fun toggleDay(step: RoutineStep, day: Int) = routine { r ->
+        val item = r.items.firstOrNull { it.step == step } ?: return@routine r
+        r.withDays(step, r.daysOf(item).toggled(day))
+    }
+
+    fun everyDay(step: RoutineStep) = routine { it.withDays(step, Routine.ALL_DAYS) }
+
+    /** Asks for a lesson or text from the next [day] on, or right away without one. */
+    fun startOn(step: RoutineStep, day: Int?) {
+        data.scope.launch { data.routines.startOn(step, day) }
+    }
+
     fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?) {
         data.scope.launch {
             val before = data.routines.use(plan, again)
-            notes?.say(Res.string.routine_used) { data.routines.undo(before) }
+            if (before != null) notes?.say(Res.string.routine_used) { data.routines.undo(before) }
         }
     }
 
-    /** Back to [saved], the routine before this one. */
-    fun goBack(saved: Routine, notes: OpenNotes?) {
+    fun save(plan: Routine, notes: OpenNotes?) {
+        data.scope.launch { if (data.routines.save(plan)) notes?.say(Res.string.routine_saved) { data.routines.delete(plan) } }
+    }
+
+    fun rename(saved: Routine, name: String) {
+        data.scope.launch { data.routines.rename(saved, name) }
+    }
+
+    fun delete(saved: Routine, notes: OpenNotes?) {
         data.scope.launch {
-            val before = data.routines.goBack(saved)
-            notes?.say(Res.string.routine_used) { data.routines.undo(before) }
+            val undo = data.routines.delete(saved)
+            notes?.say(Res.string.routine_deleted) { undo() }
         }
     }
 

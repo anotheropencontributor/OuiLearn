@@ -66,7 +66,6 @@ import app.ouilearn.ui.res.routine_detail_own_goal
 import app.ouilearn.ui.res.routine_detail_own_new
 import app.ouilearn.ui.res.routine_done_lesson
 import app.ouilearn.ui.res.routine_done_text
-import app.ouilearn.ui.res.routine_every_day
 import app.ouilearn.ui.res.routine_lesson_finished
 import app.ouilearn.ui.res.routine_line_lesson
 import app.ouilearn.ui.res.routine_line_text
@@ -209,10 +208,6 @@ fun stepDetail(item: RoutineItem, named: Map<RoutineStep, Named>, mine: Boolean,
     }
     return parts.filterNotNull().joinToString(" · ")
 }
-
-/** The days of a step in words, "Every day" for all seven. */
-@Composable
-fun stepDays(days: Set<Int>): String = if (days == Routine.ALL_DAYS) stringResource(Res.string.routine_every_day) else routineDaysText(days)
 
 /** A step on the routine's page or in a routine someone sent: its icon, name, what it asks for, and its [days]. */
 @Composable

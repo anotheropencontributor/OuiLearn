@@ -472,6 +472,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<RoutinePartRoute> { back -> page(back.toRoute<RoutinePartRoute>(), back) }
                 screen<RoutineShareRoute> { back -> page(RoutineShareRoute, back) }
                 screen<RoutineGetRoute> { back -> page(back.toRoute<RoutineGetRoute>(), back) }
+                screen<RoutinesRoute> { back -> page(RoutinesRoute, back) }
                 screen<StudyRoute>(fullWidth = true) { back -> page(back.toRoute<StudyRoute>(), back) }
                 screen<EntryRoute>(fullWidth = true) { back -> page(back.toRoute<EntryRoute>(), back) }
                 screen<GrammarWordRoute> { back -> page(back.toRoute<GrammarWordRoute>(), back) }

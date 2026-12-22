@@ -13,6 +13,7 @@ package app.ouilearn.ui.routine
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -21,10 +22,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,6 +37,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.Routine
@@ -41,18 +49,24 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.detailLine
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.tenseHint
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.platform.DayNameStyle
+import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.routine_about_answers
 import app.ouilearn.ui.res.routine_about_lesson
 import app.ouilearn.ui.res.routine_about_lessons
@@ -60,18 +74,26 @@ import app.ouilearn.ui.res.routine_about_phrases
 import app.ouilearn.ui.res.routine_about_rounds
 import app.ouilearn.ui.res.routine_about_tense
 import app.ouilearn.ui.res.routine_about_text
+import app.ouilearn.ui.res.routine_about_text_check
 import app.ouilearn.ui.res.routine_about_texts
 import app.ouilearn.ui.res.routine_about_topic
 import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_cards_hint
+import app.ouilearn.ui.res.routine_days
+import app.ouilearn.ui.res.routine_days_hint
 import app.ouilearn.ui.res.routine_each_day
+import app.ouilearn.ui.res.routine_every_day
+import app.ouilearn.ui.res.routine_first_day
+import app.ouilearn.ui.res.routine_first_day_none
+import app.ouilearn.ui.res.routine_first_day_waits
 import app.ouilearn.ui.res.routine_how_much
 import app.ouilearn.ui.res.routine_label_answers
 import app.ouilearn.ui.res.routine_label_phrases
 import app.ouilearn.ui.res.routine_label_rounds
 import app.ouilearn.ui.res.routine_label_words
 import app.ouilearn.ui.res.routine_lesson_finished
+import app.ouilearn.ui.res.routine_right_away
 import app.ouilearn.ui.res.routine_step_in
 import app.ouilearn.ui.res.routine_step_in_unnamed
 import app.ouilearn.ui.res.routine_step_remove
@@ -86,6 +108,7 @@ import app.ouilearn.ui.res.today_lesson
 import app.ouilearn.ui.res.today_text
 import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -93,35 +116,22 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit) {
     val vm = routineViewModel()
-    val settings by vm.settings.collectAsStateWithLifecycle()
-    val done by vm.done.collectAsStateWithLifecycle()
     // Choosing another tense or lesson makes it another step, on the same page.
     var key by rememberSaveable { mutableStateOf(start.key) }
     var picking by rememberSaveable { mutableStateOf(false) }
     val step = RoutineStep.ofKey(key) ?: start
     if (picking) {
-        PickPage(
-            step.kind,
-            taken = settings?.routine?.items.orEmpty().mapTo(HashSet()) { it.step },
-            done = done.orEmpty(),
-            onBack = { picking = false },
-        ) { new ->
-            vm.replace(step, new)
-            key = new.key
+        ReplaceStepPage(step, vm, onBack = { picking = false }) {
+            key = it.key
             picking = false
         }
         return
     }
-    val s = settings ?: return PageScaffold(topBar = { BackBar("", onBack) }) {}
-    val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay)
-    // The last one looked at stays on the page while it closes, after the step was taken out.
-    val item = routine.items.firstOrNull { it.step == step } ?: RoutineItem(step.kind, of = step.of)
-    val named = rememberNamed(Routine(items = listOf(item)))
-    val name = stepName(step, named.orEmpty().mapValues { it.value.title })
+    val settings by vm.settings.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
     PageScaffold(
         topBar = {
-            BackBar(name.title, onBack) {
+            BackBar(settings?.let { stepTitle(it, step) }.orEmpty(), onBack) {
                 val remove = stringResource(Res.string.routine_step_remove)
                 val act = {
                     vm.remove(step, notes)
@@ -133,31 +143,133 @@ fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit) {
             }
         },
     ) { padding ->
+        val s = settings ?: return@PageScaffold
         val scroll = rememberScrollState()
         ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
             Column(
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             ) {
-                Quiet(routine.name?.let { stringResource(Res.string.routine_step_in, it) } ?: stringResource(Res.string.routine_step_in_unnamed))
-                if (step.kind == RoutineKind.Conjugation || step.kind.needsOf) {
-                    What(step, named?.get(step), finished = done?.let { step in it && !item.again } == true) { picking = true }
-                }
-                if (!step.kind.named) {
-                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        GroupHeading(stringResource(Res.string.routine_how_much))
-                        Amount(amountLabel(step.kind), stringResource(Res.string.routine_each_day).takeIf { !step.kind.linked }, item.target, stepper(step.kind)) { vm.nudge(step, it) }
-                    }
-                }
-                Panel(Modifier.fillMaxWidth()) { Text(stringResource(about(step)), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyLarge) }
+                Quiet(s.routine.name?.let { stringResource(Res.string.routine_step_in, it) } ?: stringResource(Res.string.routine_step_in_unnamed))
+                StepParts(s, step, vm, inPanel = false) { picking = true }
             }
         }
     }
 }
 
+/** The step that is open beside the routine on a wide page. */
+@Composable
+internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onPick: () -> Unit, onClose: () -> Unit) {
+    val notes = LocalOpenNotes.current
+    val title = stepTitle(s, step)
+    Panel(Modifier.fillMaxWidth().semantics { paneTitle = title }) {
+        Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+            Row(Modifier.bleed(Spacing.s).padding(start = Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+                Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
+                val remove = stringResource(Res.string.routine_step_remove)
+                val removes = {
+                    vm.remove(step, notes)
+                    onClose()
+                }
+                Tip(remove) { IconButton(onClick = removes) { Icon(Icons.Outlined.Delete, contentDescription = remove) } }
+                val close = stringResource(Res.string.action_close)
+                Tip(close) { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, contentDescription = close) } }
+            }
+            StepParts(s, step, vm, inPanel = true, onPick)
+        }
+    }
+}
+
+/** The list to choose another tense, topic, lesson, or text from, for [step]. */
+@Composable
+internal fun ReplaceStepPage(step: RoutineStep, vm: RoutineViewModel, onBack: () -> Unit, onReplaced: (RoutineStep) -> Unit) {
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val done by vm.done.collectAsStateWithLifecycle()
+    PickPage(
+        step.kind,
+        taken = settings?.routine?.items.orEmpty().mapTo(HashSet()) { it.step },
+        done = done.orEmpty(),
+        onBack = onBack,
+    ) { new ->
+        vm.replace(step, new)
+        onReplaced(new)
+    }
+}
+
+/** [step] as the routine has it, with the daily goal in it. One that was just taken out stays as it was named while its page closes. */
+private fun itemOf(s: Settings, step: RoutineStep): RoutineItem =
+    s.routine.withLinked(s.dailyGoal, s.newPerDay).items.firstOrNull { it.step == step } ?: RoutineItem(step.kind, of = step.of)
+
+@Composable
+private fun stepTitle(s: Settings, step: RoutineStep): String =
+    stepName(step, rememberNamed(Routine(items = listOf(itemOf(s, step)))).orEmpty().mapValues { it.value.title }).title
+
+@Composable
+private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPanel: Boolean, onPick: () -> Unit) {
+    val done by vm.done.collectAsStateWithLifecycle()
+    val today by vm.today.collectAsStateWithLifecycle()
+    val item = itemOf(s, step)
+    val named = rememberNamed(Routine(items = listOf(item)))
+    if (step.kind == RoutineKind.Conjugation || step.kind.needsOf) {
+        What(step, named?.get(step), finished = done?.let { step in it && !item.again } == true, inPanel, onChange = onPick)
+    }
+    if (!step.kind.named) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            GroupHeading(stringResource(Res.string.routine_how_much))
+            Amount(amountLabel(step.kind), stringResource(Res.string.routine_each_day).takeIf { !step.kind.linked }, item.target, stepper(step.kind)) { vm.nudge(step, it) }
+        }
+        StepDays(s.routine.daysOf(item), onToggle = { vm.toggleDay(step, it) }, onAll = { vm.everyDay(step) })
+    } else if (item.again || step !in done.orEmpty()) {
+        FirstDay(today?.let { item.waitsFor(it.today) }) { vm.startOn(step, it) }
+    }
+    Part(inPanel) { Text(stringResource(about(step, s.autoMarkReadings)), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyLarge) }
+}
+
+/** A panel, or on another panel a sheet in the colour of the page. */
+@Composable
+private fun Part(inPanel: Boolean, content: @Composable () -> Unit) {
+    if (inPanel) Surface(Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.background, content = content)
+    else Panel(Modifier.fillMaxWidth()) { content() }
+}
+
+@Composable
+private fun StepDays(days: Set<Int>, onToggle: (Int) -> Unit, onAll: () -> Unit) {
+    Column {
+        DaysPart(Res.string.routine_days, Res.string.routine_every_day.takeIf { days != Routine.ALL_DAYS }, onAll, days, onToggle, stepDaysInFull(days))
+        Quiet(stringResource(Res.string.routine_days_hint), Modifier.padding(top = Spacing.xs))
+    }
+}
+
+/** The [day] that a lesson or text waits for, or null when it is asked for already. */
+@Composable
+private fun FirstDay(day: Int?, onPick: (Int?) -> Unit) = DaysPart(
+    Res.string.routine_first_day,
+    Res.string.routine_right_away.takeIf { day != null },
+    onReset = { onPick(null) },
+    days = setOfNotNull(day),
+    onDay = { onPick(it.takeIf { picked -> picked != day }) },
+    said = if (day == null) stringResource(Res.string.routine_first_day_none) else fr(stringResource(Res.string.routine_first_day_waits, dayName(DayOfWeek(day), DayNameStyle.Full))),
+)
+
+@Composable
+private fun DaysPart(title: StringResource, reset: StringResource?, onReset: () -> Unit, days: Set<Int>, onDay: (Int) -> Unit, said: String) {
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+            GroupHeading(stringResource(title), Modifier.weight(1f))
+            if (reset != null) {
+                TextButton(onClick = onReset, contentPadding = PaddingValues(start = 20.dp), modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(reset), style = MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+        DayButtons(days, Modifier.bleed(DAY_INSET), onDay)
+        Text(said, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+    }
+}
+
 /** The tense, topic, lesson, or text of [step], and **Change**. */
 @Composable
-private fun What(step: RoutineStep, named: Named?, finished: Boolean, onChange: () -> Unit) {
+private fun What(step: RoutineStep, named: Named?, finished: Boolean, inPanel: Boolean, onChange: () -> Unit) {
     val lesson = step.kind == RoutineKind.NamedLesson
     val (heading, title, detail) = when (step.kind) {
         RoutineKind.Conjugation -> {
@@ -181,7 +293,7 @@ private fun What(step: RoutineStep, named: Named?, finished: Boolean, onChange: 
     }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
         GroupHeading(stringResource(heading))
-        Panel(Modifier.fillMaxWidth()) {
+        Part(inPanel) {
             Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(title, style = MaterialTheme.typography.titleMedium)
@@ -204,7 +316,8 @@ private fun amountLabel(kind: RoutineKind): String = when (kind) {
     else -> stringResource(Res.string.routine_label_answers)
 }
 
-private fun about(step: RoutineStep): StringResource = when (step.kind) {
+/** What counts for [step]. A text is read at its end, or with [marksTexts] off when the learner says so. */
+private fun about(step: RoutineStep, marksTexts: Boolean): StringResource = when (step.kind) {
     RoutineKind.Reviews, RoutineKind.NewWords -> Res.string.routine_cards_hint
     RoutineKind.Conjugation -> if (step.of == null) Res.string.routine_about_answers else Res.string.routine_about_tense
     RoutineKind.LeOuLa, RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Res.string.routine_about_answers
@@ -214,5 +327,5 @@ private fun about(step: RoutineStep): StringResource = when (step.kind) {
     RoutineKind.Mistakes -> Res.string.routine_about_rounds
     RoutineKind.Situations -> Res.string.routine_about_phrases
     RoutineKind.NamedLesson -> Res.string.routine_about_lesson
-    RoutineKind.NamedText -> Res.string.routine_about_text
+    RoutineKind.NamedText -> if (marksTexts) Res.string.routine_about_text else Res.string.routine_about_text_check
 }

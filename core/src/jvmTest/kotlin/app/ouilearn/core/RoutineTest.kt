@@ -11,14 +11,18 @@
 
 package app.ouilearn.core
 
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.LongGoal
+import app.ouilearn.core.routine.ReadyMade
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.SharedRoutine
 import app.ouilearn.core.routine.goalProgress
 import app.ouilearn.core.routine.routineStreak
 import java.time.LocalDate
@@ -287,6 +291,78 @@ class RoutineTest {
         assertFalse(start.copy(items = start.items + RoutineItem(RoutineKind.Conjugation)).coveredByStudy)
     }
 
+    @Test
+    fun changingTheDaysOfOneStepLeavesTheOthers() {
+        val verbs = RoutineItem(RoutineKind.Conjugation, 10)
+        val start = Routine(days = setOf(1, 3, 5), items = listOf(RoutineItem(RoutineKind.Reviews), verbs, RoutineItem(RoutineKind.NamedText, of = "candide")))
+        val moved = start.withDays(verbs.step, setOf(2, 3))
+        assertEquals(setOf(1, 3, 5), moved.daysOf(moved.items[0]))
+        assertEquals(setOf(2, 3), moved.daysOf(moved.items[1]))
+        // 1.2.0 knows only the routine's own days, so they are all the days with a step.
+        assertEquals(setOf(1, 2, 3, 5), moved.days)
+        assertEquals(setOf(1, 2, 3, 5), (1..7).filter(moved::isRoutineDay).toSet())
+        assertEquals(listOf(RoutineKind.Conjugation, RoutineKind.NamedText), moved.status(emptyMap(), isoDay = 2).items.map { it.item.kind })
+        // Back on the days it had, the routine is written as it was.
+        assertEquals(start, moved.withDays(verbs.step, setOf(1, 3, 5)))
+        assertEquals(start, start.withDays(verbs.step, emptySet()))
+        assertEquals(moved, moved.sanitized())
+        assertEquals(moved, Routine.decode(moved.encode()))
+        // A day that only the step taken out had is a rest day again.
+        assertEquals(setOf(1, 3, 5), moved.copy(items = moved.items.filterNot { it.step == verbs.step }).sanitized().days)
+    }
+
+    @Test
+    fun aRoutineWithoutDaysOfItsStepsIsWrittenAsBefore() {
+        for (r in listOf(Routine(), Routine(days = setOf(1, 4), items = listOf(RoutineItem(RoutineKind.LeOuLa, 5))), Routine(days = setOf(2), items = emptyList()), Routine(days = setOf(6), items = listOf(RoutineItem(RoutineKind.NamedText, of = "candide"))))) {
+            assertEquals(r, r.sanitized())
+        }
+    }
+
+    @Test
+    fun aLessonWithADayWaitsForIt() {
+        // 21 December 2026 is a Monday.
+        val monday = 20_808L
+        assertEquals(1, Routine.isoDayOf(monday))
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor", days = setOf(4))
+        // Accepted from Monday to Sunday.
+        fun from(item: RoutineItem, on: Int) = item.acceptedOn(monday + on - 1).from
+        assertEquals(listOf(monday + 3, monday + 3, monday + 3, null, null, null, monday + 10), (1..7).map { from(lesson, it) })
+        // Chosen on the learner's own page, it is always the next one.
+        assertEquals(listOf(monday + 3, monday + 3, monday + 3, null, monday + 10, monday + 10, monday + 10), (0..6).map { lesson.startingOn(4, monday + it).from })
+        assertEquals(RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor"), lesson.startingOn(null, monday))
+
+        val r = Routine(items = listOf(lesson.acceptedOn(monday)))
+        assertEquals(emptyList(), r.status(emptyMap(), 1, day = monday).items)
+        assertFalse(r.status(emptyMap(), 1, day = monday).let { it.reminds || it.namedDone || it.finished })
+        assertEquals(1, r.status(emptyMap(), 4, day = monday + 3).remaining.size)
+        assertEquals(1, r.status(emptyMap(), 1, day = monday + 7).remaining.size)
+        // Done early, it is done.
+        assertTrue(r.status(emptyMap(), 1, setOf(lesson.step), monday).finished)
+        // A date set by a clock that was a year ahead keeps nothing waiting.
+        assertEquals(1, Routine(items = listOf(lesson.acceptedOn(monday + 365))).status(emptyMap(), 1, day = monday).remaining.size)
+        // What is kept or sent has the day of the week, not the date.
+        assertEquals(listOf(lesson), r.plan().items)
+        assertTrue(r.samePlanAs(Routine(items = listOf(lesson))))
+        assertEquals(r, Routine.decode(r.encode()))
+        // The names it is saved under never change.
+        assertEquals("""{"items":[{"kind":"NamedLesson","of":"a2-doctor","days":[4],"from":20811}]}""", r.encode())
+        assertEquals(listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = setOf(1))), listOfNotNull(RoutineItem(RoutineKind.LeOuLa, 5, days = setOf(1), from = 9).sanitized()))
+        assertEquals(setOf(2), RoutineItem(RoutineKind.NamedText, of = "candide", days = setOf(5, 2)).sanitized()!!.days)
+    }
+
+    @Test
+    fun readyMadeRoutinesHoldWhatTheyAreNamedFor() {
+        for (level in Level.entries) {
+            val all = ReadyMade.of(level).map { it.routine(level, it.name) }
+            assertEquals(3, all.distinctBy { it.items }.size)
+            for (r in all) {
+                assertEquals(r, r.sanitized())
+                assertEquals(SharedRoutine.Read(r, 0), RoutineCode.read(RoutineCode.write(r)))
+                assertTrue((1..7).all(r::isRoutineDay))
+            }
+        }
+    }
+
     /** A shared routine can ask for a lesson the learner has done already. */
     @Test
     fun aStepToBeDoneAgainWaitsForToday() {
@@ -335,9 +411,12 @@ class RoutineTest {
         )
         val both = mine.plusSteps(plan)
         assertEquals(
-            listOf(RoutineItem(RoutineKind.LeOuLa, 5), RoutineItem(RoutineKind.Expressions, 5, days = setOf(2, 4)), RoutineItem(RoutineKind.Mistakes, 1), RoutineItem(RoutineKind.NamedText, of = "candide")),
-            both.items,
+            listOf(RoutineKind.LeOuLa to setOf(1, 3), RoutineKind.Expressions to setOf(2, 4), RoutineKind.Mistakes to setOf(1, 3)),
+            both.items.dropLast(1).map { it.kind to both.daysOf(it) },
         )
+        assertEquals(RoutineItem(RoutineKind.NamedText, of = "candide"), both.items.last())
+        assertEquals(5, both.items.first().target)
+        assertEquals(setOf(1, 2, 3, 4), both.days)
         assertEquals(both, both.plusSteps(plan))
         val full = Routine(items = List(Routine.MAX_ITEMS - 1) { RoutineItem(RoutineKind.NamedText, of = "text-$it") })
         assertEquals(Routine.MAX_ITEMS, full.plusSteps(plan).items.size)

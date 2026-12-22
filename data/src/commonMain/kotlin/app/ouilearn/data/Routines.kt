@@ -20,23 +20,45 @@ import app.ouilearn.core.routine.RoutineStep
  * learner's goals, reminders, level, daily goal, and new words a day stay, and so do the days already
  * done. The routine that was in use is kept, to go back to.
  */
-class Routines(private val settings: SettingsRepository, private val activity: ActivityProgress) {
+class Routines(private val settings: SettingsRepository, private val activity: ActivityProgress, private val clock: () -> Long = ::nowMillis) {
     /**
-     * Uses [plan] from now on. The lessons and texts in [again] are done already, and are to be done
-     * once more. Returns the settings before, for [undo].
+     * Uses [plan] from now on, a new one or one of those saved, which is as it was left. The lessons
+     * and texts in [again] are done already, and are to be done once more. Returns the settings before, for [undo], or null when there is no room to keep the
+     * routine in use now.
      */
-    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings {
+    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings? {
         val before = settings.current()
-        val new = plan.asking(again)
-        settings.update { it.usingRoutine(new) }
+        val new = plan.asking(again, before)
+        if (before.usingRoutine(new) == null) return null
+        settings.update { it.usingRoutine(new) ?: it }
         return before
     }
 
-    /** Goes back to [saved], one of the routines kept, as it was left. Returns the settings before, for [undo]. */
-    suspend fun goBack(saved: Routine): Settings {
-        val before = settings.current()
-        settings.update { it.usingRoutine(saved) }
-        return before
+    /** Keeps [plan] besides the routine in use. False when there is no room for it. */
+    suspend fun save(plan: Routine): Boolean {
+        settings.update { it.savingRoutine(plan) }
+        return settings.current().savedRoutines.any { it.samePlanAs(plan) }
+    }
+
+    /** Calls the saved routine [plan] by another [name]. */
+    suspend fun rename(plan: Routine, name: String) = settings.update { s ->
+        val named = plan.copy(name = name).sanitized()
+        if (s.savedRoutines.any { it.samePlanAs(named) }) s
+        else s.copy(savedRoutines = s.savedRoutines.map { if (it.samePlanAs(plan)) it.copy(name = named.name) else it })
+    }
+
+    /** Takes [plan] from the saved routines. Returns what puts it back where it was, if there is still room. */
+    suspend fun delete(plan: Routine): suspend () -> Unit {
+        val before = settings.current().savedRoutines
+        val at = before.indexOfFirst { it.samePlanAs(plan) }
+        if (at < 0) return {}
+        settings.update { s -> s.copy(savedRoutines = s.savedRoutines.filterNot { it.samePlanAs(plan) }) }
+        return {
+            settings.update { s ->
+                val now = s.savedRoutines
+                if (now.size >= Routine.MAX_SAVED || now.any { it.samePlanAs(plan) }) s else s.copy(savedRoutines = now.take(at) + before[at] + now.drop(at))
+            }
+        }
     }
 
     /**
@@ -45,7 +67,7 @@ class Routines(private val settings: SettingsRepository, private val activity: A
      */
     suspend fun add(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings {
         val before = settings.current()
-        val new = plan.asking(again)
+        val new = plan.asking(again, before)
         settings.update { s ->
             val all = s.routine.plusSteps(new)
             s.copy(routine = all.copy(enabled = true, items = all.items.map { if (it.step in again) it.copy(again = true) else it }))
@@ -69,15 +91,36 @@ class Routines(private val settings: SettingsRepository, private val activity: A
         s.copy(routine = s.routine.copy(items = s.routine.items.filterNot { it.kind.named && it.step in done }))
     }
 
-    private fun Routine.asking(again: Set<RoutineStep>): Routine {
-        activity.forgetToday(again)
-        return copy(items = items.map { it.copy(again = it.step in again) })
+    /** Asks for the lesson or text [step] from the next [isoDay] on, or at once without one. */
+    suspend fun startOn(step: RoutineStep, isoDay: Int?) {
+        val today = today(settings.current())
+        settings.update { s -> s.copy(routine = s.routine.copy(items = s.routine.items.map { if (it.step == step && it.kind.named) it.startingOn(isoDay, today) else it })) }
+    }
+
+    private fun today(s: Settings): Long = StudyDay(s.dayStartHour).dayNumber(clock())
+
+    private fun Routine.asking(again: Set<RoutineStep>, s: Settings): Routine {
+        // What a saved one still asks for can have been done today, while another was in use.
+        val waiting = s.savedRoutines.firstOrNull { it.samePlanAs(this) }?.items.orEmpty().filter { it.again }.map { it.step }
+        activity.forgetToday(again - waiting.toSet())
+        val today = today(s)
+        return copy(items = items.map { it.acceptedOn(today).copy(again = it.again || it.step in again) })
     }
 }
 
-/** These settings with [plan] as the routine and the one before it kept. Saving this twice changes nothing more. */
-internal fun Settings.usingRoutine(plan: Routine): Settings {
-    // The same one, turned on again, or one with no steps is nothing to go back to.
-    val keep = routine.items.isNotEmpty() && !routine.samePlanAs(plan)
-    return copy(routine = routine.using(plan), savedRoutines = if (keep) listOf(routine.plan()) else savedRoutines)
+/**
+ * These settings with [plan] as the routine, and the one before it first among the saved ones, where
+ * [plan] isn't any more. Null when that makes too many. Saving this twice changes nothing more.
+ */
+internal fun Settings.usingRoutine(plan: Routine): Settings? {
+    if (routine.enabled && routine.samePlanAs(plan)) return copy(routine = routine.using(plan))
+    val others = savedRoutines.filterNot { it.samePlanAs(plan) || it.samePlanAs(routine) }
+    val saved = if (routine.items.isEmpty() || routine.samePlanAs(plan)) others else listOf(routine.plan()) + others
+    if (saved.size > Routine.MAX_SAVED) return null
+    return copy(routine = routine.using(plan), savedRoutines = saved)
 }
+
+/** These settings with [plan] first among the saved routines, unless it is there or there is no room. */
+internal fun Settings.savingRoutine(plan: Routine): Settings =
+    if (savedRoutines.size >= Routine.MAX_SAVED || savedRoutines.any { it.samePlanAs(plan) }) this
+    else copy(savedRoutines = listOf(plan.sanitized().plan()) + savedRoutines)

@@ -74,7 +74,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() -> Res.string.info_situations_title
         destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations
         destination.hasRoute<RoutineRoute>() || destination.hasRoute<RoutineStepRoute>() || destination.hasRoute<RoutineAddRoute>() ||
-            destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() -> Res.string.routine_screen_title
+            destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() || destination.hasRoute<RoutinesRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title
         destination.hasRoute<TriageRoute>() -> Res.string.triage_title

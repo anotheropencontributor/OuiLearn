@@ -108,10 +108,12 @@ import app.ouilearn.ui.res.routine_one_lesson
 import app.ouilearn.ui.res.routine_one_topic
 import app.ouilearn.ui.res.routine_paste
 import app.ouilearn.ui.res.routine_paste_show
+import app.ouilearn.ui.res.routine_ready_verbs
 import app.ouilearn.ui.res.routine_search_lessons
 import app.ouilearn.ui.res.routine_share
 import app.ouilearn.ui.res.routine_share_copy
 import app.ouilearn.ui.res.routine_steps
+import app.ouilearn.ui.res.routine_use
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -366,7 +368,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("share-keep")
     }
 
-    /** A step added from its list, the step's own page, and the message that shares the routine. */
+    /** A step added from its list, the step's own page, the message that shares the routine, and the other routines. */
     private fun routinePages() {
         // The settings outlive a run: a step that is there already can't be added, and the next run starts without one.
         val app = RuntimeEnvironment.getApplication() as OuiLearnApp
@@ -393,9 +395,17 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             capture("routine-share")
             if (!exists(Res.string.routine_steps)) back()
             click(Res.string.routine_change)
+            waitFor(Res.string.routine_ready_verbs)
+            capture("routines")
+            scrollCapture("routines", 1)
+            click(Res.string.routine_ready_verbs)
+            waitFor(Res.string.routine_use)
+            capture("routine-preview")
+            back()
             click(Res.string.routine_paste)
             waitFor(Res.string.routine_paste_show)
             capture("routine-paste")
+            back()
             back()
         } finally {
             runBlocking { app.container.settings.update { it.copy(routine = Routine()) } }

@@ -2014,7 +2014,7 @@
     <string name="routine_screen_title">Routine</string>
     <string name="routine_enabled">Show my routine</string>
     <string name="routine_days">Days</string>
-    <string name="routine_days_hint">On other days the routine rests, and your routine streak carries on.</string>
+    <string name="routine_days_hint">A day without a step is a rest day, and your routine streak carries on.</string>
     <string name="routine_add_step">Add a step</string>
     <string name="routine_cards_daily">Flashcards every day</string>
     <string name="routine_cards_on">Flashcards: %1$s</string>
@@ -2119,6 +2119,7 @@
     <string name="routine_about_phrases">Each phrase counts when you show its answer.</string>
     <string name="routine_about_lesson">It stays on your list until you pass the lesson. Your streak doesn’t wait for it.</string>
     <string name="routine_about_text">It stays on your list until you reach the end of the text. Your streak doesn’t wait for it.</string>
+    <string name="routine_about_text_check">It stays on your list until you mark the text as read. Your streak doesn’t wait for it.</string>
     <string name="routine_step_in">A step in “%1$s”</string>
     <string name="routine_step_in_unnamed">A step in your routine</string>
     <string name="routine_step_remove">Remove this step</string>
@@ -2176,7 +2177,7 @@
     <string name="routine_get_off">Your routine is turned off. Using this one turns it on again.</string>
     <string name="routine_use">Use this routine</string>
     <string name="routine_add_to_mine">Add to mine</string>
-    <string name="routine_kept">You can go back to the one you have now.</string>
+    <string name="routine_kept">The one you have now stays in My routines.</string>
     <string name="routine_same">This is the routine you have now.</string>
     <plurals name="routine_left_out">
         <item quantity="one">%1$d step is left out, because this version of OuiLearn doesn’t have it. Update the app to get it.</item>
@@ -2188,6 +2189,36 @@
     </plurals>
     <string name="routine_used">Routine changed</string>
     <string name="routine_added">Steps added to your routine</string>
+    <string name="routine_from">From %1$s</string>
+    <string name="routine_right_away">Right away</string>
+    <string name="routine_first_day">First day</string>
+    <string name="routine_first_day_none">It’s on your list now. Choose a day if it should wait until then.</string>
+    <string name="routine_first_day_waits">It comes onto your list on %1$s.</string>
+    <string name="routine_days_named">The days for your reminder, until every lesson and text is done</string>
+    <plurals name="routine_more_saved">
+        <item quantity="one">%1$d more saved</item>
+        <item quantity="other">%1$d more saved</item>
+    </plurals>
+    <plurals name="routine_steps_count">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+    <string name="routines_title">My routines</string>
+    <string name="routines_saved">Saved</string>
+    <string name="routines_none">None yet. When you change to another routine, the one you have now is kept here.</string>
+    <string name="routines_unnamed">Routine without a name</string>
+    <string name="routines_more">More for %1$s</string>
+    <string name="routines_step_days">%1$s (%2$s)</string>
+    <string name="routines_full">My routines has room for %1$d. Delete one to make room for another.</string>
+    <string name="routines_ready">Ready to use, for %1$s</string>
+    <string name="routines_note">Your goals, reminder, and streak stay the same with any of them.</string>
+    <string name="routine_ready_verbs">Verbs every day</string>
+    <string name="routine_ready_texts">Three texts a week</string>
+    <string name="routine_ready_gender">Le or la, and a topic</string>
+    <string name="routine_ready_expressions">Expressions and linking words</string>
+    <string name="routine_save_later">Save for later</string>
+    <string name="routine_saved">Saved in My routines</string>
+    <string name="routine_deleted">Routine deleted</string>
 
     <!-- Phrase trainers -->
     <string name="phrase_expressions_title">Expressions and idioms</string>

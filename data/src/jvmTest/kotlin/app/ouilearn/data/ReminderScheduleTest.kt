@@ -162,6 +162,29 @@ class ReminderScheduleTest {
         assertEquals(null, steps(3))
     }
 
+    /** The 14 days an iPhone is given, over the night of 1 November 2026 when Toronto's clocks go back. */
+    @Test
+    fun twoWeeksOfDifferentStepsKeepTheirDaysWhenTheClocksChange() {
+        val now = at("2026-10-27T10:00")
+        val today = StudyDay(4, zone).dayNumber(now)
+        assertEquals("a Tuesday", 2, Routine.isoDayOf(today))
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor", days = setOf(6)).acceptedOn(today)
+        val routine = Routine(
+            items = listOf(RoutineItem(RoutineKind.LeOuLa, 15, days = setOf(1, 3)), RoutineItem(RoutineKind.Conjugation, 10, of = "Imparfait", days = setOf(3, 7)), lesson),
+        ).sanitized()
+        val settings = Settings(routine = routine)
+        val standing = RoutineToday(routine, routine.status(emptyMap(), 2, day = today), today, 2, emptySet(), 0)
+        val slots = ReminderSchedule.slots(now, listOf(19 * 60), dayStartHour = 4, zone = zone)
+        assertEquals(ReminderSchedule.DAYS, slots.size)
+        assertEquals((0L until ReminderSchedule.DAYS).map { today + it }, slots.map { it.day })
+        val said = slots.map { slot ->
+            (ReminderSchedule.says(slot, settings, standing, progress(due = 3), 9) as? Says.RoutineLeft)?.items?.joinToString(" ") { it.item.kind.name }.orEmpty()
+        }
+        val week = listOf("", "LeOuLa Conjugation", "", "", "", "Conjugation NamedLesson", "LeOuLa NamedLesson")
+        // Rest days stay quiet. The lesson is named from its Saturday on, on the days a reminder comes.
+        assertEquals(week + listOf("", "LeOuLa Conjugation NamedLesson", "", "", "", "Conjugation NamedLesson", "LeOuLa NamedLesson"), said)
+    }
+
     @Test
     fun withoutARoutineTheReminderGoesByTheCardsAndTheGoal() {
         val settings = Settings(routine = Routine(enabled = false), dailyGoal = 20, newPerDay = 10)

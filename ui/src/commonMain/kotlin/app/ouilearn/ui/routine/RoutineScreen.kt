@@ -12,17 +12,17 @@
 package app.ouilearn.ui.routine
 
 import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -45,8 +45,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,6 +58,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -69,16 +68,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.GoalProgress
@@ -87,9 +89,10 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
-import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.MenuItem
+import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageRow
@@ -109,9 +112,6 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
-import app.ouilearn.ui.platform.DayNameStyle
-import app.ouilearn.ui.platform.dayName
-import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_save
@@ -120,7 +120,7 @@ import app.ouilearn.ui.res.routine_carry_on
 import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_confetti
 import app.ouilearn.ui.res.routine_days
-import app.ouilearn.ui.res.routine_days_hint
+import app.ouilearn.ui.res.routine_days_named
 import app.ouilearn.ui.res.routine_enabled
 import app.ouilearn.ui.res.routine_full
 import app.ouilearn.ui.res.routine_go_back
@@ -129,6 +129,7 @@ import app.ouilearn.ui.res.routine_goal_so_far
 import app.ouilearn.ui.res.routine_goals
 import app.ouilearn.ui.res.routine_goals_none
 import app.ouilearn.ui.res.routine_in_use
+import app.ouilearn.ui.res.routine_more_saved
 import app.ouilearn.ui.res.routine_name
 import app.ouilearn.ui.res.routine_named_done
 import app.ouilearn.ui.res.routine_off
@@ -144,53 +145,72 @@ import app.ouilearn.ui.res.routine_share
 import app.ouilearn.ui.res.routine_steps
 import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.theme.Spacing
-import kotlinx.datetime.DayOfWeek
-import kotlinx.datetime.isoDayNumber
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** Where the routine's page leads. */
-class RoutineLinks(
+data class RoutineLinks(
     val step: (RoutineStep) -> Unit,
     val add: () -> Unit,
     val part: (RoutinePart) -> Unit,
     val share: () -> Unit,
     val paste: () -> Unit,
+    val all: () -> Unit,
 )
 
 /**
- * The routine: its name, its steps, its days, the long-term goals, and the reminder. With room for it,
- * the message that shares it stands beside them.
+ * The routine: its name, its steps with their days, the long-term goals, and the reminder. A wide page
+ * has a step beside them, first the one named by [start], and with none open the message that shares the
+ * routine. A tablet held upright has the message under them.
  */
 @Composable
-fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks) {
+fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = null) {
     val vm = routineViewModel()
     val settings by vm.settings.collectAsStateWithLifecycle()
+    var key by rememberSaveable { mutableStateOf(start?.key) }
+    var picking by rememberSaveable { mutableStateOf(false) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+        val under = !beside && LocalWideLayout.current && maxHeight > maxWidth
+        val step = key?.let(RoutineStep::ofKey)?.takeIf { beside && settings?.routine?.items.orEmpty().any { item -> item.step == it } }
+        if (picking && step != null) {
+            PageColumn(ReadableWidth) {
+                ReplaceStepPage(step, vm, onBack = { picking = false }) {
+                    key = it.key
+                    picking = false
+                }
+            }
+            return@BoxWithConstraints
+        }
         PageColumn(if (beside) WIDEST else ReadableWidth) {
             val snackbar = remember { SnackbarHostState() }
             PageScaffold(
                 topBar = {
                     BackBar(stringResource(Res.string.routine_screen_title), onBack) {
-                        if (!beside && settings?.routine?.items?.isNotEmpty() == true) {
+                        if (!beside && !under && settings?.routine?.items?.isNotEmpty() == true) {
                             val share = stringResource(Res.string.routine_share)
                             BarButton(share, "square.and.arrow.up", onClick = open.share) {
                                 Tip(share) { IconButton(onClick = open.share) { Icon(Icons.Outlined.Share, contentDescription = share) } }
                             }
                         }
+                        settings?.let { RoutineMenu(it, vm, open.paste) }
                     }
                 },
                 snackbarHost = { SnackbarHost(snackbar) },
             ) { padding ->
                 val s = settings ?: return@PageScaffold
-                val scroll = rememberScrollState()
-                ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
-                    Row(
-                        Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
-                    ) {
-                        RoutineBody(s, vm, open, beside, Modifier.weight(1f))
-                        if (beside && s.routine.items.isNotEmpty()) SharePanel(s.routine, snackbar, Modifier.width(SHARE_WIDTH))
+                val shares = s.routine.items.isNotEmpty()
+                Row(Modifier.padding(padding).fillMaxSize()) {
+                    Scrolling(Modifier.weight(1f)) {
+                        RoutineBody(s, vm, if (beside) open.copy(step = { key = it.key }) else open, panels = beside, shown = step)
+                        if (under && shares) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth().padding(top = Spacing.l))
+                    }
+                    if (beside && (shares || step != null)) {
+                        // Each side scrolls by itself, so a step from the end of a long routine opens in sight.
+                        Scrolling(Modifier.width(SIDE_WIDTH), start = 0.dp) {
+                            if (step == null) SharePanel(s.routine, snackbar, Modifier.fillMaxWidth())
+                            else key(step.key) { StepPanel(s, step, vm, onPick = { picking = true }, onClose = { key = null }) }
+                        }
                     }
                 }
             }
@@ -198,33 +218,70 @@ fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks) {
     }
 }
 
-private val WIDEST = 1400.dp
-private val SHARE_WIDTH = 372.dp
+/** A step's own page, or the routine with that step beside it where there is room. */
+@Composable
+fun RoutineStepPage(step: RoutineStep, onBack: () -> Unit, open: RoutineLinks) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        if (LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH) RoutineScreen(onBack, open, start = step)
+        else PageColumn(ReadableWidth) { RoutineStepScreen(step, onBack) }
+    }
+}
 
 @Composable
-private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, panels: Boolean, modifier: Modifier) {
+private fun Scrolling(modifier: Modifier, start: Dp = Spacing.l, content: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = modifier.fillMaxHeight()) {
+        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = start, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl), content = content)
+    }
+}
+
+private val WIDEST = 1400.dp
+private val SIDE_WIDTH = 388.dp
+
+/** Room for seven days beside the name of a step and what it asks for. */
+private val DAYS_IN_LIST = 640.dp
+
+@Composable
+private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, panels: Boolean, shown: RoutineStep?) {
     val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay)
     val named = rememberNamed(routine)
     val done by vm.done.collectAsStateWithLifecycle()
     val goals by vm.goals.collectAsStateWithLifecycle()
-    Column(modifier) {
-        InUse(s, vm, open)
+    val today by vm.today.collectAsStateWithLifecycle()
+    Column {
+        InUse(s, open.all)
         // The steps' names and whether they are done come with the page, rather than changing under the eyes.
         val finished = done ?: return@Column
         val names = named ?: return@Column
         AllDone(s, finished, vm)
         GroupHeading(stringResource(Res.string.routine_steps), Modifier.padding(top = Spacing.xl, bottom = Spacing.xs))
-        Column(Modifier.bleed(PLACE_INSET)) {
-            routine.items.forEachIndexed { i, item ->
-                if (i > 0) PlaceDivider()
-                val presses = remember { MutableInteractionSource() }
-                StepLine(
-                    item.kind.stepIcon,
-                    stepName(item.step, names.mapValues { it.value.title }).title,
-                    stepDetail(item, names, mine = true, done = item.step in finished && !item.again),
-                    Modifier.clip(MaterialTheme.shapes.medium).clickable(presses, LocalIndication.current, role = Role.Button) { open.step(item.step) },
-                    days = item.days?.takeIf { !item.kind.named }?.let { stepDays(it) },
-                ) { Chevron(presses = presses) }
+        BoxWithConstraints(Modifier.bleed(PLACE_INSET)) {
+            val daysInList = maxWidth >= DAYS_IN_LIST
+            Column {
+                routine.items.forEachIndexed { i, item ->
+                    if (i > 0) PlaceDivider()
+                    val presses = remember { MutableInteractionSource() }
+                    val isDone = item.step in finished && !item.again
+                    // The day of a lesson or text says nothing any more once it has come.
+                    val first = today?.let { item.waitsFor(it.today) }?.takeUnless { isDone }
+                    StepLine(
+                        item.kind.stepIcon,
+                        stepName(item.step, names.mapValues { it.value.title }).title,
+                        stepDetail(item, names, mine = true, done = isDone),
+                        Modifier.clip(MaterialTheme.shapes.medium)
+                            .background(if (item.step == shown) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
+                            .clickable(presses, LocalIndication.current, role = Role.Button) { open.step(item.step) }
+                            .semantics { if (shown != null) selected = item.step == shown },
+                        days = if (daysInList) null else if (item.kind.named) first?.let { fromDay(it) } else stepDays(routine.daysOf(item)),
+                    ) {
+                        if (daysInList && !item.kind.named) {
+                            DayButtons(routine.daysOf(item)) { vm.toggleDay(item.step, it) }
+                        } else if (daysInList && !isDone) {
+                            FirstDayMenu(first) { vm.startOn(item.step, it) }
+                        }
+                        Chevron(presses = presses)
+                    }
+                }
             }
         }
         if (routine.items.size < Routine.MAX_ITEMS) {
@@ -236,14 +293,12 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
             Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS), Modifier.padding(vertical = Spacing.m))
         }
 
-        GroupHeading(stringResource(Res.string.routine_days), Modifier.padding(top = Spacing.l, bottom = Spacing.s))
-        DayChips(routine.days) { day ->
-            vm.routine { r ->
-                val next = if (day in r.days) r.days - day else r.days + day
-                if (next.isEmpty()) r else r.copy(days = next)
-            }
+        // Lessons and texts have no days that repeat, so a routine of nothing else has its own, for the reminder.
+        if (routine.items.isNotEmpty() && routine.items.all { it.kind.named }) {
+            GroupHeading(stringResource(Res.string.routine_days), Modifier.padding(top = Spacing.l, bottom = Spacing.xs))
+            DayButtons(routine.days, Modifier.bleed(DAY_INSET)) { day -> vm.routine { it.copy(days = it.days.toggled(day)) } }
+            Quiet(stringResource(Res.string.routine_days_named), Modifier.padding(top = Spacing.xs, bottom = Spacing.l))
         }
-        Quiet(stringResource(Res.string.routine_days_hint), Modifier.padding(top = Spacing.s, bottom = Spacing.l))
 
         Parts(s, goals, open.part, panels)
         RowDivider()
@@ -252,44 +307,52 @@ private fun RoutineBody(s: Settings, vm: RoutineViewModel, open: RoutineLinks, p
     }
 }
 
-/** The name of the routine in use, and **Change**. */
+/** The name of the routine in use, and **Change**, which leads to the others. */
 @Composable
-private fun InUse(s: Settings, vm: RoutineViewModel, open: RoutineLinks) {
+private fun InUse(s: Settings, onChange: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val before = s.savedRoutines.firstOrNull()
-    var menu by remember { mutableStateOf(false) }
-    var naming by rememberSaveable { mutableStateOf(false) }
+    val saved = s.savedRoutines.size
+    InUsePanel {
+        Column(Modifier.weight(1f)) {
+            Text(s.routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            Text(
+                listOfNotNull(
+                    stringResource(if (s.routine.enabled) Res.string.routine_in_use else Res.string.routine_off),
+                    if (saved > 0) pluralStringResource(Res.plurals.routine_more_saved, saved, saved) else null,
+                ).joinToString(" · "),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        TextButton(onClick = onChange, colors = ButtonDefaults.textButtonColors(contentColor = scheme.onPrimaryContainer), modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(Res.string.routine_change), style = MaterialTheme.typography.titleMedium)
+        }
+    }
+}
+
+/** The blue panel of the routine in use. */
+@Composable
+internal fun InUsePanel(content: @Composable RowScope.() -> Unit) {
+    val scheme = MaterialTheme.colorScheme
     Card(
         Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(scheme.primaryContainer, scheme.onPrimaryContainer),
         border = panelOutline(),
     ) {
-        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text(s.routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-                Text(
-                    if (s.routine.enabled) "${stringResource(Res.string.routine_in_use)} · ${stepDays(s.routine.days)}" else stringResource(Res.string.routine_off),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-            Box {
-                TextButton(onClick = { menu = true }, colors = ButtonDefaults.textButtonColors(contentColor = scheme.onPrimaryContainer), modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(Res.string.routine_change), style = MaterialTheme.typography.titleMedium)
-                }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                    @Composable
-                    fun item(text: String, act: () -> Unit) = DropdownMenuItem(text = { Text(text) }, onClick = { menu = false; act() })
-                    item(stringResource(Res.string.routine_rename)) { naming = true }
-                    item(stringResource(Res.string.routine_paste), open.paste)
-                    if (before != null) {
-                        val notes = LocalOpenNotes.current
-                        item(goBackText(before)) { vm.goBack(before, notes) }
-                    }
-                }
-            }
-        }
+        Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.m, bottom = Spacing.m), verticalAlignment = Alignment.CenterVertically, content = content)
     }
+}
+
+/** **Rename** and **Paste a routine**, in the bar. */
+@Composable
+private fun RoutineMenu(s: Settings, vm: RoutineViewModel, onPaste: () -> Unit) {
+    var naming by rememberSaveable { mutableStateOf(false) }
+    MoreButton(
+        listOf(
+            MenuItem(stringResource(Res.string.routine_rename), "pencil") { naming = true },
+            MenuItem(stringResource(Res.string.routine_paste), "doc.on.clipboard", onPaste),
+        ),
+    )
     if (naming) {
         RenameDialog(s.routine.name.orEmpty(), onDismiss = { naming = false }) { name ->
             naming = false
@@ -303,7 +366,7 @@ private fun goBackText(before: Routine): String =
     before.name?.let { stringResource(Res.string.routine_go_back, it) } ?: stringResource(Res.string.routine_go_back_unnamed)
 
 @Composable
-private fun RenameDialog(name: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
+internal fun RenameDialog(name: String, onDismiss: () -> Unit, onSave: (String) -> Unit) {
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(name, TextRange(0, name.length))) }
     val focus = remember { FocusRequester() }
     AlertDialog(
@@ -339,7 +402,7 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, vm: RoutineViewModel) {
             Text(stringResource(Res.string.routine_named_done), style = MaterialTheme.typography.bodyLarge)
             if (before != null || goesOn) {
                 SideBySideOrStacked(fill = false) {
-                    if (before != null) PaleButton(goBackText(before)) { vm.goBack(before, notes) }
+                    if (before != null) PaleButton(goBackText(before)) { vm.use(before, emptySet(), notes) }
                     if (goesOn) PaleButton(stringResource(Res.string.routine_carry_on)) { vm.carryOn() }
                 }
             }
@@ -415,22 +478,5 @@ internal fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> U
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun DayChips(days: Set<Int>, onToggle: (Int) -> Unit) {
-    val first = weekStart().isoDayNumber
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-        (0 until 7).map { (first - 1 + it) % 7 + 1 }.forEach { iso ->
-            val selected = iso in days
-            val whole = dayName(DayOfWeek(iso), DayNameStyle.Full)
-            ChoiceChip(
-                selected = selected,
-                // The last day can't be taken off: a routine needs at least one.
-                onClick = { if (!selected || days.size > 1) onToggle(iso) },
-                label = { Text(dayName(DayOfWeek(iso), DayNameStyle.Short)) },
-                modifier = Modifier.semantics { contentDescription = whole },
-                tick = true,
-            )
-        }
-    }
-}
+/** With [day] on if it was off. The last day stays on, as a step needs one. */
+internal fun Set<Int>.toggled(day: Int): Set<Int> = if (day !in this) this + day else if (size > 1) this - day else this

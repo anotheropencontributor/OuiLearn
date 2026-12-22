@@ -68,8 +68,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class RoutinePartRoute(val part: String)
 @Serializable object RoutineShareRoute
 
-/** A routine someone sent, from its [code], or first the page to paste the message in. */
-@Serializable data class RoutineGetRoute(val code: String? = null)
+/** A routine someone sent, from its [code], or first the page to paste the message in. [listed] is one opened from [RoutinesRoute]. */
+@Serializable data class RoutineGetRoute(val code: String? = null, val listed: Boolean = false)
+@Serializable object RoutinesRoute
 @Serializable object PhrasebookRoute
 @Serializable object PractiseRoute
 @Serializable object TriageRoute

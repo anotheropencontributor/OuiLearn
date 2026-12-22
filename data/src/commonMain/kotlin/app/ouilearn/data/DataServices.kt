@@ -31,6 +31,9 @@ interface DataServices {
 
     /** The notes open in an editor, saved as they are typed. */
     val drafts: NoteDrafts
+
+    /** The texts the learner added to Reading. */
+    val texts: OwnTexts
     val study: StudyRepository
     val stats: StatsRepository
     val activityProgress: ActivityProgress

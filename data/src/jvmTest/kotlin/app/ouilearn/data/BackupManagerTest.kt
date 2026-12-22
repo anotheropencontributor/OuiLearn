@@ -28,6 +28,12 @@ import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.notes.NoteLinkKind
+import app.ouilearn.core.reading.OwnParagraph
+import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.Direction
@@ -529,6 +535,36 @@ class BackupManagerTest {
         assertEquals(2, taken.added)
         assertEquals(mapOf("bus" to "un"), notes())
         assertTrue("only the notes come over", db.cards().forEntry("bus").all { it.reps == 7 })
+    }
+
+    /** A text goes with the notes, and with nothing but the notes. 1.2.0 refuses a file of version 2, so none can be lost there unseen. */
+    @Test
+    fun ownTextsGoThroughABackup() = runBlocking {
+        deckReady.value = true
+        val texts = OwnTexts(deck.notes, settings)
+        val text = OwnText("Une chanson", listOf(OwnParagraph("Un vers\nUn autre", "A line\nAnother"), OwnParagraph("La fin.")), "A Song", Level.B1, "Un ami")
+        val id = texts.add(text)
+        activity.markReading(id, true)
+        settings.update { it.copy(routine = it.routine.plusSteps(Routine(items = listOf(RoutineItem(RoutineKind.NamedText, of = id))))) }
+        progress.flush()
+        val file = exported()
+        assertEquals(2, decoded(file).version)
+        assertEquals("Text", decoded(file).freeNotes.single().kind)
+
+        manager.reset()
+        assertEquals(emptyList<ReadingText>(), texts.all())
+        assertEquals(0, manager.import(file, null))
+        assertEquals(text, texts.get(id)?.own)
+        assertTrue(id in activity.totals.value.readingsDone)
+        assertTrue(settings.current().routine.items.any { it.of == id })
+
+        // One added since stays, and the notes alone bring the text too.
+        val other = texts.add(text.copy(title = "Une autre"))
+        assertEquals(1, manager.import(file, null))
+        assertEquals(setOf(id, other), texts.all().map { it.id }.toSet())
+        manager.reset()
+        assertEquals(1, deck.notes.take(manager.readNotes(file, null)).added)
+        assertEquals(text, texts.all().single().own)
     }
 
     @Test

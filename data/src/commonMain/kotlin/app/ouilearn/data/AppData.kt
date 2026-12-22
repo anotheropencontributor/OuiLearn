@@ -67,6 +67,7 @@ class AppData(
     override val content = ContentRepository(assets)
     override val deck = DeckRepository(database, settings, content, writer)
     override val drafts = NoteDrafts(deck.notes, scope)
+    override val texts = OwnTexts(deck.notes, settings)
     override val study = StudyRepository(database, writer)
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))

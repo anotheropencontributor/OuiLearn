@@ -318,12 +318,15 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             if (nav.currentBackStackEntry?.id == back.id) nav.navigate(route) { popUpTo(back.destination.id) { inclusive = true } }
         }
 
-        override fun showTab(index: Int) = goToTab(tabs[index])
+        override fun showTab(index: Int) {
+            goToTab(tabs[index])
+            // A tab comes back with the page it was left on, such as a text in Learn, which would cover
+            // the one asked for. A half-written card stays.
+            if (runCatching { nav.getBackStackEntry<EditRoute>() }.isFailure) nav.popBackStack(tabs[index].route, inclusive = false)
+        }
 
         override fun openSettings(folder: String) {
-            goToTab(tabs[TAB_SETTINGS])
-            // Settings comes back with the page it was left on, such as About, which would cover the folder.
-            nav.popBackStack(SettingsRoute, inclusive = false)
+            showTab(TAB_SETTINGS)
             settingsFolder = folder
         }
 

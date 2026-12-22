@@ -259,7 +259,7 @@ class Page internal constructor(internal val route: Any, private val pages: Page
 
         override fun replace(route: Any) = pages.host?.replace(this@Page, Page(route, pages)) ?: Unit
 
-        override fun showTab(index: Int) = pages.host?.showTab(index) ?: Unit
+        override fun showTab(index: Int) = pages.host?.showTabStart(index) ?: Unit
 
         override fun openSettings(folder: String) {
             pages.settingsFolder = folder

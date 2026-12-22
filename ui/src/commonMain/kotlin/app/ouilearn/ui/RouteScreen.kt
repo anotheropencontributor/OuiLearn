@@ -91,7 +91,7 @@ interface Navigator {
     /** Puts [route] in this page's place, so going back still returns to the page before it. */
     fun replace(route: Any)
 
-    /** Shows the tab at [index] (see [TAB_TODAY] and the rest). */
+    /** Shows the tab at [index] (see [TAB_TODAY] and the rest) at its first page, whatever it was left on. */
     fun showTab(index: Int)
 
     /** Shows Settings with [folder] open, by the name of its [SettingsFolder]. */

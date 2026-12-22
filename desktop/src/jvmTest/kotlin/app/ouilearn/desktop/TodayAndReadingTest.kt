@@ -21,6 +21,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.ui.AppLanguage
@@ -83,6 +84,32 @@ class TodayAndReadingTest {
         }
     }
 
+    /** Learn comes back with the page it was left on, which covered the one the link names. */
+    @Test
+    fun seeAllOpensPracticeWhateverLearnWasLeftOn() = withApp { app ->
+        app.container.readingPositions.save(NECKLACE, ReadingPosition(page = 1))
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Learn")
+            click("Reading")
+            click("Continue")
+            waitFor("Page 2 of 5")
+            click("Today")
+            click("See all")
+            waitFor("A text read aloud, one paragraph at a time")
+
+            // A half-written card is still there, though.
+            click("Search")
+            search("zzzz")
+            click("Add it as my own card")
+            waitFor("Save")
+            search("dépanneur")
+            click("Today")
+            click("See all")
+            waitFor("dépanneur")
+        }
+    }
+
     /** The gap under a paragraph is still in view once the next one is at the top. */
     @Test
     fun openingATextKeepsThePlaceItWasLeftAt() = withApp { app ->
@@ -97,6 +124,11 @@ class TodayAndReadingTest {
                 assertEquals(left, app.container.readingPositions.of(NECKLACE), "$width × $height")
             }
         }
+    }
+
+    private fun DesktopComposeUiTest.search(text: String) {
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(text)
     }
 
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(timeoutMillis = 30_000) {

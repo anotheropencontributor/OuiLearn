@@ -82,12 +82,14 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 | `cards` | `entryId`, `direction` | FSRS state (stability, difficulty, due, state, step), flag (none, shaky, mastered, ignored), priority |
 | `reviews` | autoincrement | Every review: rating, time taken, state before, and resulting interval. Used for stats and streaks |
 | `entry_topics` | `topic`, `entryId` | Which entries belong to which topic, across all decks |
-| `notes` | `entryId` | The learner's own note on a card. Bundled cards can have one too; deck updates never touch it |
+| `notes` | `entryId` | The learner's own note on a card. Bundled cards can have one too; deck updates never touch it (`Notes`) |
+| `free_notes`, `note_links`, `note_words` | `id`, `noteId` | The learner's free notes, the pages they are linked to, and the words added to the cards from them |
+| `note_versions`, `deleted_notes` | `noteId`, `id` | What a restore needs to know about notes of both kinds ([DATA.md](DATA.md#notes)) |
 | `lesson_records`, `lesson_marks` | `lessonId` | Each lesson's best run, and lessons marked done or not done by hand (`LessonProgress`) |
 | `gender_missed` | `entryId` | Nouns missed in Le or la, with `seq` for their order (`GenderHistory`) |
 | `activity_counts` | `name` | Practice totals, today's routine counts and their day (`ActivityProgress`) |
 | `readings_done`, `readings_today`, `routine_days` | `readingId`, `day` | Texts read, texts opened today, and study days with the whole routine done |
-| `goal_days` | `day` | Study days on which the daily goal was met, as they happened (`ActivityProgress`) |
+| `goal_days`, `rest_days` | `day` | Study days on which the daily goal was met, as they happened, and those on which the routine asked for nothing (`ActivityProgress`) |
 
 The progress stores in the last five rows (`data/Progress.kt`) answer from memory. They save in the background through `ProgressWriter`, one save at a time and in order.
 
@@ -115,7 +117,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 2. For additive changes (a new table, or a new column with a default), add `AutoMigration(from = old, to = new)`. For renames and data moves, add a `Migration` to `OuiDatabase.MIGRATIONS`.
 3. Build once and the new schema appears in `data/schemas/`. Commit it. CI fails if you forget.
 
-`MigrationTest` rebuilds every old schema from those files and fills it with a studied card and a review. It then opens the database with the current code and checks the progress is still there. It lives in the app and runs under Robolectric, because it builds the old schemas with Android's SQLite.
+`MigrationTest` rebuilds every old schema from those files and fills it with a studied card, a review, a note, and a row of every other progress table. It then opens the database with the current code and checks that all of it is still there. It lives in the app and runs under Robolectric, because it builds the old schemas with Android's SQLite.
 
 ### Settings
 
@@ -123,7 +125,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 
 ### The words
 
-`DeckRepository` reads entries, notes, and topics, and installs the bundled decks. The rest of what the app asks of the words is in five parts it holds:
+`DeckRepository` reads entries, notes, and topics, and installs the bundled decks. The rest of what the app asks of the words is in six parts it holds:
 
 | Part | What it answers |
 | --- | --- |
@@ -131,6 +133,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 | `deck.answers` (`AnswerWords`) | Other words a typed or heard answer can be |
 | `deck.trainers` (`TrainerWords`) | Nouns, verbs, phrases, and situations for the trainers |
 | `deck.own` (`OwnCards`) | The learner's own cards |
+| `deck.notes` (`Notes`) | The learner's notes, on words and free ones |
 | `deck.search` (`SearchTexts`) | The text Browse searches |
 
 A list worked out from every card is kept in `KeptLists` until the cards change. Anything that changes entries calls its `clear()` once the change is saved.

@@ -18,14 +18,18 @@ The tests that enforce this are listed at the end of the page.
 | --- | --- | --- | --- |
 | Card state: FSRS memory, flag, priority, first study | `cards` table | `cards` | Yes |
 | Review history | `reviews` table | `reviews` | Yes |
-| Notes | `notes` table | `notes` | Yes |
+| The note on each word | `notes` table | `notes`, `noteDates` (from 2.0.0) | Yes |
+| Free notes, what they are linked to, and the words added to the cards from them | `free_notes`, `note_links`, `note_words` tables | `freeNotes` (from 2.0.0) | Yes, from 2.0.0 |
+| Which versions of a note have been in a backup | `note_versions` table | `noteDates` and `freeNotes`, as `versions` | Yes, from 2.0.0 |
+| When a note was deleted | `deleted_notes` table | No | Yes, from 2.0.0 |
 | The learner's own cards | `entries` table, with `custom` set | `customEntries` | Yes |
 | Settings | DataStore `settings` | `settings` | Yes |
-| Lesson scores, and lessons marked done or not done by hand | `lesson_records`, `lesson_marks` tables | `lessons`, `lessonMarks` (from 1.0.0-rc.12) | Yes |
+| Lesson scores, when each lesson was first finished (`doneAt`, from 2.0.0), and lessons marked done or not done by hand, with the time of the mark (`markedAt`, from 2.0.0) | `lesson_records`, `lesson_marks` tables | `lessons`, `lessonMarks` (from 1.0.0-rc.12), `lessonMarkDates` (from 2.0.0) | Yes |
 | Nouns missed in Le or la | `gender_missed` table | `genderMissed` | Yes, from 0.4.0 |
-| Practice counts behind the points and stars: passages read; right answers in Le or la, Conjugation, and the three phrase trainers (from 1.0.0-rc.17); and finished rounds of Common mistakes and Situations | `activity_counts`, `readings_done` tables | `activity` | Yes, from 1.0.0-rc.11 |
+| Practice counts behind the points and stars: passages read; right answers in Le or la, Conjugation, and the three phrase trainers (from 1.0.0-rc.17); and finished rounds of Common mistakes and Situations. Also when each passage was read (`doneAt`, from 2.0.0) | `activity_counts`, `readings_done` tables | `activity` | Yes, from 1.0.0-rc.11 |
 | Today's counts for the routine, and the study days on which the whole routine was done | `activity_counts`, `readings_today`, `routine_days` tables | `activity.routineDays` (the days only) | Yes, from 1.0.0-rc.12 |
 | The study days on which the daily goal was met, for the streak, and the last day they are complete for (`goal_checked`) | `goal_days`, `activity_counts` tables | `activity.goalDays`, `activity.goalDaysThrough` (from 1.0.1) | Yes, from 1.0.1 |
+| The study days on which the routine asked for nothing, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
 | Conjugation practice choices: exercise, direction, answer style, tenses, whether the tenses were picked by hand or follow the level (`tenses_picked`), and common verbs first (`common_verbs`, unset until the learner chooses) | `conjugation_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.11 |
 | Phrase trainer choices, one set per trainer with keys starting `Expressions_`, `Constructions_`, or `LinkingWords_`: questions (`_exercises`), typed gaps (`_type_gaps`), levels (`_levels`), whether the levels were picked by hand (`_levels_picked`), round size (`_round`), and whether the questions and the typed gaps were picked by hand (`_exercises_picked`, `_type_gaps_picked`, from 1.0.0-rc.18; without them, saved questions that differ from the old defaults, or typed gaps turned on, count as picked) | `phrase_practice.xml` (SharedPreferences) | No | Yes, from 1.0.0-rc.17 |
 | Sorting history, for Undo | `triage.xml` (SharedPreferences) | No | No |
@@ -35,6 +39,8 @@ The tests that enforce this are listed at the end of the page.
 Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were kept in `lessons.xml`, `gender.xml`, and `activity_progress.xml` (SharedPreferences). From 1.0.0-rc.12 (database version 4), `ProgressMove` copies them into the database on the first start, in one transaction. It sets `moved_to_database` in each file, so it never copies them again. The files are kept as they were, with their Android backup rules.
 
 1.0.1 (database version 5) adds `goal_days`, empty at first. On the first study day, it is filled from the review history with the daily goal set then. 1.1.0 (database version 6) drops an index on the entries' search text that nothing used. No table changes.
+
+2.0.0 (database version 7) adds `rest_days` and the five tables for notes, all empty, `doneAt` in `lesson_records` and `readings_done`, and `markedAt` in `lesson_marks`. These dates stay empty for what was finished or marked before, since nothing says when that was.
 
 The bundled entries and topic links are not learner data and are never backed up as such. They are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Places in long reads are only a bookmark on this device, so a restore or a reset clears them too. Device-only settings stay out of backup files: the installed deck versions, the automatic backup toggle, the automatic backup folder, and the time of the last automatic backup.
 
@@ -106,13 +112,13 @@ Reset removes the progress as on the other platforms, and the widget then asks t
 
 Progress points at content by ID:
 
-- Entries: cards, reviews, notes, missed genders, and the sorting history.
-- Lessons: lesson scores.
-- Reading passages: the passages read, in the practice counts.
+- Entries: cards, reviews, notes, missed genders, the sorting history, and the words and links of free notes.
+- Lessons: lesson scores, and links of free notes.
+- Reading passages: the passages read, in the practice counts, and links of free notes.
 - Topics: the focused topics in settings, and the ones the learner put first.
 - Decks: the chosen decks and the installed deck versions in settings.
 
-Hand-written entries use a slug of the term (`avoir-beau`). The word list uses `lx-` and the lemma with its part of speech (`lx-chose-noun`), and topic cards use `tp-`. The learner's own cards are `user-` and a random UUID, and no content ID may start with `user-`; the deck ID `custom` is theirs too. IDs are lowercase letters, digits, and hyphens.
+Hand-written entries use a slug of the term (`avoir-beau`). The word list uses `lx-` and the lemma with its part of speech (`lx-chose-noun`), and topic cards use `tp-`. The learner's own cards are `user-` and a random UUID, and no content ID may start with `user-`; the deck ID `custom` is theirs too. A free note's ID is `note-` and a random UUID, and no entry's may start with `note-`, because a free note and the note on a word share two tables. IDs are lowercase letters, digits, and hyphens.
 
 ### Rules
 
@@ -144,12 +150,45 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 
 ### What happens to moved progress
 
-`IdUpdater` in `data` runs on every start, before the decks install, and after every restore. For each renamed entry it finds, it moves the cards, reviews, note, missed gender, and sorting history to the new ID, and deletes the old entry. Lessons, topics, decks, and the passages read are renamed in their own stores. When the learner had progress under both IDs, `ProgressMerge` in core decides what stays, so every platform merges the same way:
+`IdUpdater` in `data` runs on every start, before the decks install, and after every restore. For each renamed entry it finds, it moves the cards, reviews, note, missed gender, and sorting history to the new ID, and deletes the old entry. Free notes follow it with their words and links. Lessons, topics, decks, and the passages read are renamed in their own stores. When the learner had progress under both IDs, `ProgressMerge` in core decides what stays, so every platform merges the same way:
 
 - Cards, direction by direction: a card the learner never touched gives way to one they did. Between two studied cards, the one reviewed last wins, since it has the newest memory state, then the one reviewed more often. A priority set on either is kept.
 - Reviews: all of them, from both IDs.
-- Notes: both, the current card's first, unless they are the same.
-- Lesson scores: the better of the two best runs, the runs of both added up, and the later last run.
+- Notes: as when a backup is restored, below. Two that differ are joined, the current card's first.
+- Lesson scores: the better of the two best runs, the runs of both added up, the later last run, and the earlier date of finishing. When one of the two was finished on a day nobody knows, before 2.0.0, there is no date.
+- Passages read: the earlier date, in the same way.
+
+## Notes
+
+`Notes` (data) saves the note on a word and the free notes. Deleting one returns what `undo` needs to put it back, and so does `OwnCards.delete`, which takes a card's note with it.
+
+### Two texts of one note
+
+A backup can hold another text of a note than the device it is restored on, and either can be the newer one. `NoteMerge` (core) decides, by the time each text was written (`updatedAt`) and the times of the earlier texts it grew from (`versions`):
+
+| The backup's text | What stays |
+| --- | --- |
+| Is the same | The note as it is |
+| Is one that the note here grew from | The one here |
+| Grew from the one here | The backup's |
+| Was changed on its own, and one of the two holds all of the other | The longer one |
+| Was changed on its own, and neither holds the other | Both: on a word, one note with the text here first; for a free note, a second one, whose ID adds `.2` |
+
+- An `updatedAt` stands for one text. An edit gets a later time than the note had, even when the clock says otherwise, and saving the same text again changes nothing. With the clock behind, it is up to a second later (`NoteMerge.timeAfter`), so that two devices don't give two texts the same time.
+- After an export, the times of the texts in it go into `note_versions`. So a text that comes back from another device is known, and a note edited there is not taken for one changed on both. If the record can't be written, on a full disk for example, the backup still counts, and at worst a note comes back twice.
+- A text that stood for an hour is also recorded when it is changed, because Android's backup or a copied folder can hold it.
+- Backups made before 2.0.0 have no times. Of two texts that differ, the longer one stays if it holds the other, and otherwise both do.
+- A free note's title counts as part of it, so one with another title doesn't hold the other.
+- Links and words of both sides are kept.
+- The same backup restored twice changes nothing the second time.
+
+### Restoring, and taking only the notes
+
+A restore replaces all progress except notes. Notes that the backup doesn't have stay, and the message after it says how many. Notes deleted since the backup come back. The learner's own cards that the backup doesn't have go, as before, and a note on one of them becomes a free note under the card's word. If a later restore brings the card back with that note, the free one goes again, unless something was added to it.
+
+`Notes.take` brings in the notes of a backup and nothing else. A note deleted here after the backup's text was written stays deleted, and one on a word that isn't here is left out and counted. `Notes.preview` counts the same without changing anything. Reset deletes every note.
+
+A kind of note or of link that this version doesn't know, from a later one, is kept and goes into the next backup.
 
 ## Stored names
 
@@ -160,12 +199,14 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Card state (`cards.state`, `reviews.stateBefore`, backups) | `New`, `Learning`, `Review`, `Relearning` |
 | Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
 | Direction | `Recognition`, `Production`, and `Listening` in the database; `fr_en`, `en_fr`, and `audio_fr` in backups |
+| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written` and `Kept` |
+| What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, and `Tense`. The target of a `Tense` is a name of `VerbTense` |
 | Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
 | The same in deck files and the learner's own cards in backups | The deck format's names, such as `word`, `qc`, `f`, `familier` |
 | Setting choices | The names of the enums in `Settings.kt`, such as `FrenchToEnglish` |
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
-| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_`, and a routine item (`day_LeOuLa`), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; and `goal_checked` (from 1.0.1) |
+| Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_`, and a routine item (`day_LeOuLa`), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` (from 2.0.0) |
 | Routine items and goals (the `routine` setting, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays` |
 | Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, and `ActivityKind` |
 
@@ -189,23 +230,26 @@ Settings go into backups under their DataStore keys (`new_per_day`, `region`, `l
 - An export that has been asked for is finished even when the screen that asked closes, so the chosen file is never left empty.
 - On the desktop, every backup and export is written beside its place under another name and moved there once it is whole (`PathFiles`). So saving over an older backup on a full disk leaves the older one as it was.
 
-An automatic backup is written under a temporary name first, and the day's earlier one is only deleted once the new one is complete. The app may hold no progress, as after a reset or a new install: no card studied or marked, no note, no card of the learner's own, no lesson score, and no practice count (`BackupManager.hasProgress`). It then writes no automatic backup into a folder that already has one. An empty backup there would replace the day's earlier file and push the oldest of the seven out. A folder with no automatic backup still gets a first one. `Backup.kt` in core defines it, and `BackupFile` reads and writes the JSON on every platform.
+An automatic backup is written under a temporary name first, and the day's earlier one is only deleted once the new one is complete. The app may hold no progress, as after a reset or a new install: no card studied or marked, no note of either kind, no card of the learner's own, no lesson score, and no practice count (`BackupManager.hasProgress`). It then writes no automatic backup into a folder that already has one. An empty backup there would replace the day's earlier file and push the oldest of the seven out. A folder with no automatic backup still gets a first one. `Backup.kt` in core defines it, and `BackupFile` reads and writes the JSON on every platform.
 
 | Field | Type | Since | Holds |
 | --- | --- | --- | --- |
 | `format` | text | 0.1.0 | Always `ouilearn-backup` |
-| `version` | number | 0.1.0 | The format version, 1 |
+| `version` | number | 0.1.0 | The format version: 2 with free notes, and 1 without |
 | `createdAt` | milliseconds | 0.1.0 | When the backup was made |
 | `appVersion` | text | 0.1.0 | The version of the app that made it |
 | `cards` | list | 0.1.0 | Every card that is not new, or is flagged or has a priority |
 | `reviews` | list | 0.1.0 | Every review, oldest first |
 | `customEntries` | list | 0.1.0 | The learner's own cards, in the deck format ([CONTENT.md](CONTENT.md)) |
 | `settings` | text to text | 0.1.0 | Settings by key, as above |
-| `notes` | entry ID to text | 0.1.0 | The learner's notes |
+| `notes` | entry ID to text | 0.1.0 | The learner's notes on words |
 | `lessons` | list | 0.3.0 | Each lesson's best run |
 | `genderMissed` | list of entry IDs | 0.4.0 | Nouns missed in Le or la, to bring back |
 | `activity` | object | 1.0.0-rc.11 | The practice counts behind the points and stars |
 | `lessonMarks` | lesson ID to true or false | 1.0.0-rc.12 | Lessons marked done (true) or not done (false) by hand, where that differs from the runs |
+| `lessonMarkDates` | lesson ID to milliseconds | 2.0.0 | When each of the `lessonMarks` was made, where that is known |
+| `noteDates` | entry ID to object | 2.0.0 | `updatedAt` and `versions` of each note on a word |
+| `freeNotes` | list | 2.0.0 | The learner's free notes |
 
 Times are milliseconds since 1 January 1970, UTC.
 
@@ -224,7 +268,18 @@ A **card** has these fields:
 
 A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave), and `durationMs` (how long the answer took).
 
-A **lesson** has `id`, `correct` and `total` (the best run), `runs`, and `lastRun`.
+A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, and, from 2.0.0, `doneAt`: when the first run good enough to finish it ended.
+
+A **free note** has these fields:
+
+- `id`, `title`, and `text`
+- `kind`: `Written`, or `Kept` for a sentence or a verb the learner kept, with the French as its title
+- `createdAt` and `updatedAt`, which are times
+- `versions`: the times of the earlier texts it grew from, as far as they have been in a backup
+- `links`: each with a `kind` and a `targetId`
+- `words`: each with an `entryId` and `addedAt`, a time
+
+A free note can be up to 40,000 characters long, and its title 200 (`NoteLimits`). A reader takes ten times that, so that two notes joined into one, or a longer one from a later version, come through whole. It cuts off the rest, because Android can't read a row of more than 2 MB.
 
 The **activity** object has these fields:
 
@@ -235,6 +290,9 @@ The **activity** object has these fields:
 - `mistakeDrills` and `situationDrills`: finished rounds
 - `goalDays`, from 1.0.1: the study days (epoch days) on which the daily goal was met
 - `goalDaysThrough`, from 1.0.1: the last day that the `goalDays` list is complete for
+- `restDays`, from 2.0.0: the study days (epoch days) on which the routine asked for nothing
+- `restDaysThrough`, from 2.0.0: the last day that the `restDays` list is complete for
+- `readingDates`, from 2.0.0: when each passage in `readingsDone` was marked read, where that is known
 
 `goalDays` and `goalDaysThrough` are left out until the app has gone through its reviews once. A backup without `goalDays` has them worked out from its reviews after the restore, with the restored daily goal, as earlier versions did for every day. Counts below zero are read as zero. A backup made before 1.0.0-rc.11 has no `activity`, and restoring it leaves the counts on the phone as they are; before that version a restore set them to zero.
 
@@ -255,9 +313,9 @@ The key is PBKDF2-HMAC-SHA256 of the password's UTF-8 bytes, with the salt and i
 
 ### Changing the format
 
-- Adding a field: give it a default in `Backup.kt`, so backups without it still load, and keep `version` at 1, since earlier versions skip it. Add a backup made by the new version to `core/src/jvmTest/resources/backups`, a test that reads it, and a row to the table above.
+- Adding a field: give it a default in `Backup.kt`, so backups without it still load, and leave `version` as it is, since earlier versions skip it. Add a backup made by the new version to `core/src/jvmTest/resources/backups`, a test that reads it, and a row to the table above.
 - Never remove or rename a field, or change what one means. A field that stops being used is still read from older backups.
-- Raise `version` only for a change that earlier versions would get wrong by skipping what they don't know, such as a field that changes how another one is read. Earlier versions then refuse the file as made by a newer version. The new version still reads every older one.
+- Raise `version` only for a change that earlier versions would get wrong by skipping what they don't know, such as a field that changes how another one is read. Earlier versions then refuse the file as made by a newer version. The new version still reads every older one. Version 2 is for free notes: an earlier version would leave them out without a word, and out of its next backup too. A backup without them keeps version 1, so it restores in every version.
 - Change the container version only for a new kind of encryption. Readers must keep reading version 1.
 
 ## Changing the database
@@ -277,8 +335,11 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `IdRegistryTest` (core) | Every ID is recorded, every ID that left is renamed or retired, none comes back, renames lead to content that exists |
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
+| `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
+| `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |
+| `DatabaseUpgradeTest` (data) | A database from an earlier version opens on the desktop's driver with its progress, and one that can't be updated on a full disk stays as it was |
 | `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, and so do the encrypted layout and gzipped and compressed backups. Newer fields are skipped, and a newer format is refused |
-| `BackupManagerTest` (data) | A restore brings back everything and wipes the password, even when it fails. An export finishes when its screen closes, and a long history restores quickly while a screen is open. Also **Compress backups** on and off, what counts as progress, and the setting names in backups |
+| `BackupManagerTest` (data) | A restore brings back everything and wipes the password, even when it fails. Notes that the backup doesn't have stay. An export finishes when its screen closes, and a long history restores quickly while a screen is open. Also **Compress backups** on and off, what counts as progress, and the setting names in backups |
 | `DesktopBackupsTest` (desktop) | An app with nothing studied leaves the automatic backups in its folder alone |
 | `PathFilesTest` (desktop) | A file is written whole, and a write that fails leaves the older file as it was |
 | `DeviceBackupTest` (app) | A database too large for Android's backup goes packed and comes back the same, with its indexes, also when the first try to unpack it fails. A damaged or left-over copy never replaces the learner's database, and a late restore keeps what was studied before it |

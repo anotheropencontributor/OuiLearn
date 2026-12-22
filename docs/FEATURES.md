@@ -87,7 +87,7 @@ Code: `ui/lessons`, `core/lessons`.
 - A lesson has a reading page and a practice round. The reading page has the idea, key phrases with audio, sections of examples, a conversation, and its words, which can be moved to the front of the new cards.
 - `Lessons.round` builds the practice round from the hand-written exercises. On "Practise again" it takes four of them plus up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example has no list of other right answers.
 - `Mistakes.check` checks the answers, so typed answers get the same accent leniency. A typed translation marked wrong has **Count it as right**, as in Common mistakes.
-- `LessonProgress` keeps each lesson's best score, run count, and last run in the `lesson_records` table. Backups and Android's own backup include it, and Reset erases it.
+- `LessonProgress` keeps each lesson's best score, run count, last run, and the date it was first finished in the `lesson_records` table. Backups and Android's own backup include it, and Reset erases it.
 - Stars, points, and the streak badge show while **Stars and points** is on (`Settings.lessonRewards`, on by default).
 - A lesson can also be marked done or not done by hand, from its card or its page. `LessonProgress.marks` keeps only the marks that differ from the runs, and a new run drops the lesson's mark. `LessonProgress.done` is the runs not marked not done, plus the lessons marked done. That is what the list, the level bars, Stats, `Lessons.suggest`, and `Lessons.next` count. Scores and stars still come from runs alone.
 
@@ -416,7 +416,8 @@ Settings, cards, reviews, the learner's own cards, notes, lesson scores, missed 
 
 - `BackupFile` in core reads and writes the JSON and defines the encrypted layout. `BackupCodec` (one for the JVM, one for iOS) does the compression and the encryption. `data/BackupRecords.kt` converts between database rows and backup records.
 - The format is in [DATA.md](DATA.md#the-backup-file), and `BackupFormatTest` reads a backup from every version that changed it.
-- Restoring replaces progress after a confirmation.
+- Restoring replaces progress after a confirmation. Notes stay, the backup's are added, and the message at the end says how many the backup didn't have (see [DATA.md](DATA.md#notes)).
+- `BackupManager.readNotes` reads only the notes of a backup, for `Notes.take`.
 - **Automatic backups** (`data/AutoBackup.kt`) are a daily WorkManager job. It writes an unencrypted backup into a folder picked with the system folder picker and keeps the newest seven. A file dated after tomorrow was made with the clock set ahead and counts as the oldest. An app with no progress yet writes none into a folder that already has backups (see [DATA.md](DATA.md#the-backup-file)).
 - **Reset** (`BackupManager.reset`) erases progress, notes, own cards, and settings after a tick-box confirmation, then restarts setup. The screen puts the interface language and the English spelling back to following the device.
 

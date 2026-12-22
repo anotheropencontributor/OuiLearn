@@ -8,11 +8,11 @@ The Android app has no `INTERNET` permission in its manifest (`app/src/main/Andr
 
 ## What is stored, and where
 
-Your study progress, your review history, your own cards, and your settings are stored on your device. On Android they are in the app's database (Room) and settings (DataStore). On a computer they are in OuiLearn's data folder, and on an iPhone or iPad in the app's own folder. [docs/DATA.md](docs/DATA.md) lists every piece and where it is kept.
+Your study progress, your review history, your notes, your own cards, and your settings are stored on your device. On Android they are in the app's database (Room) and settings (DataStore). On a computer they are in OuiLearn's data folder, and on an iPhone or iPad in the app's own folder. [docs/DATA.md](docs/DATA.md) lists every piece and where it is kept.
 
-- Backups: when you export a backup or turn on automatic backups under **Settings → Backups and data**, OuiLearn writes the file only to the place you choose, encrypted with AES-256-GCM if you set a password.
-- Android device backup: Android can include OuiLearn's progress and settings in the device backup it keeps in your Google account, and restore them on a new phone. Android does this, not OuiLearn, and you can turn it off in your device settings.
-- iPhone and iPad backup: iOS includes the app's folder in the device's iCloud or computer backup, if you use one. An automatic backup folder you pick in iCloud Drive is synced by iOS. The Today widget reads the day's numbers from a file the app writes for it on the device.
+- Backups: when you export a backup or turn on automatic backups under **Settings → Backups and data**, OuiLearn writes the file only to the place you choose, encrypted with AES-256-GCM if you set a password. A backup holds your notes too, with any text you pasted into one. Automatic backups, and exports without a password, are not encrypted, so anyone who can open the file can read them.
+- Android device backup: Android can include OuiLearn's progress, notes, and settings in the device backup it keeps in your Google account, and restore them on a new phone. Android does this, not OuiLearn, and you can turn it off in your device settings.
+- iPhone and iPad backup: iOS includes the app's folder, with your progress, notes, and settings, in the device's iCloud or computer backup, if you use one. An automatic backup folder you pick in iCloud Drive is synced by iOS. The Today widget reads the day's numbers from a file the app writes for it on the device.
 - Anki exports are saved where you choose, when you ask for one.
 - Problem reports and suggestions: these buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, and the name and version of your system, so GitHub receives those when the page opens. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
 

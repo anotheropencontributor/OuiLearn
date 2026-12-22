@@ -132,7 +132,14 @@ internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
     val left = today.routine.items.filterNot { it.kind.linked || (it.step in today.done && !it.again) }
     return (1..7).firstNotNullOfOrNull { ahead ->
         val day = (today.isoDay - 1 + ahead) % 7 + 1
-        left.firstOrNull { if (it.waits(today.today)) it.from == today.today + ahead else day in today.routine.daysOf(it) }?.let { it.step to day }
+        left.firstOrNull {
+            when {
+                it.waits(today.today) -> it.from == today.today + ahead
+                // Asked for already, it is there on every day with steps and on its own day of the week.
+                it.kind.named -> day in today.routine.days || day in it.days.orEmpty()
+                else -> day in today.routine.daysOf(it)
+            }
+        }?.let { it.step to day }
     }
 }
 

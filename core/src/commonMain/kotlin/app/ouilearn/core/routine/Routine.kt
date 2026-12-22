@@ -130,8 +130,8 @@ data class RoutineStep(val kind: RoutineKind, val of: String? = null) {
 /**
  * One step of a routine. [of] is a [VerbTense] for Conjugation and the ID of a topic, lesson, or text
  * for the kinds that need one. [days] are the days it falls on, as in [Routine.days], which it follows
- * when null. A lesson or text has one day at most, the first it is asked for: [from] is that day once
- * the routine is in use, as an epoch day. With [again], a lesson or text done before this step was
+ * when null. A lesson or text has one day at most, the first it is asked for: [from] is the epoch day
+ * that stands for, once the routine is in use. With [again], a lesson or text done before this step was
  * added is to be done once more: the app takes that off once it has been.
  */
 @Serializable
@@ -155,7 +155,7 @@ data class RoutineItem(
     fun startingOn(isoDay: Int?, today: Long): RoutineItem {
         if (isoDay == null) return copy(days = null, from = null)
         val ahead = (isoDay - Routine.isoDayOf(today) + 7) % 7
-        return copy(days = setOf(isoDay), from = if (ahead == 0) null else today + ahead)
+        return copy(days = setOf(isoDay), from = today + ahead)
     }
 
     /**
@@ -166,8 +166,12 @@ data class RoutineItem(
     fun acceptedOn(today: Long): RoutineItem {
         val day = days?.singleOrNull()?.takeIf { kind.named } ?: return copy(from = null)
         val now = Routine.isoDayOf(today)
-        return if (now == 7 || day > now) startingOn(day, today) else copy(from = null)
+        return if (now == 7 || day > now) startingOn(day, today) else copy(from = today)
     }
+
+    /** This step in a routine that the learner comes back to on [today], still asked for from the day it was in [left]. */
+    fun resumedOn(today: Long, left: RoutineItem?): RoutineItem =
+        if (left?.from != null && left.from - today <= 7) copy(from = left.from) else acceptedOn(today)
 
     /** In range, or null for a step that asks for nothing this version can count. */
     fun sanitized(): RoutineItem? {
@@ -294,7 +298,7 @@ data class Routine(
      * What of this can be kept for later or sent to someone: its name, steps, and days. The goals, the
      * reminders, the confetti, and the switch belong to the learner, whichever routine is in use.
      */
-    fun plan(): Routine = Routine(days = days, items = items.map { it.copy(from = null) }, name = name)
+    fun plan(): Routine = Routine(days = days, items = items, name = name)
 
     /** This learner's routine with the name, steps, and days of [plan]. Using one switches the routine on. */
     fun using(plan: Routine): Routine = copy(enabled = true, days = plan.days, items = plan.items, name = plan.name)
@@ -346,29 +350,32 @@ data class Routine(
      * lessons and texts that are done, whenever that was. One done on the day keeps its place until the
      * day ends, so the list doesn't get shorter while the learner works through it. One done before is
      * left out, unless the step asks for it [again][RoutineItem.again]. One that [waits][RoutineItem.waits]
-     * on [day], the epoch day this is, is left out until its day comes.
+     * on [day], the epoch day this is, is left out until its day comes. It is then a step of that day, and
+     * of that day of each week until it is done, even when nothing that repeats falls on it.
      */
     fun status(counts: Map<RoutineStep, Int>, isoDay: Int, done: Set<RoutineStep> = emptySet(), day: Long = Long.MAX_VALUE): RoutineStatus {
         val (named, repeating) = items.partition { it.kind.named }
-        // On a rest day the steps still show for whoever wants to do them anyway, unless they have days of their own.
-        val today = repeating.filter { isoDay in daysOf(it) }.ifEmpty { if (repeating.all { it.days == null }) repeating else emptyList() }.toSet()
         val routineDay = enabled && isRoutineDay(isoDay)
         fun isDone(item: RoutineItem) = item.step in done && (!item.again || (counts[item.step] ?: 0) > 0)
+        fun isListed(item: RoutineItem) = if (isDone(item)) (counts[item.step] ?: 0) > 0 else !item.waits(day)
+        val namedToday = named.any { (isoDay in it.days.orEmpty() || it.from == day) && isListed(it) }
+        // On a rest day the steps still show for whoever wants to do them anyway, unless they have days of
+        // their own or the day has a lesson or text to do.
+        val today = repeating.filter { isoDay in daysOf(it) }.ifEmpty { if (!namedToday && repeating.all { it.days == null }) repeating else emptyList() }.toSet()
         val namedDone = named.isNotEmpty() && named.all(::isDone)
         return RoutineStatus(
             items = items.mapNotNull {
                 val count = (counts[it.step] ?: 0).coerceAtLeast(0)
                 when {
                     !it.kind.named -> if (it in today) ItemStatus(it, count) else null
-                    !isDone(it) -> if (it.waits(day)) null else ItemStatus(it, 0)
-                    count > 0 -> ItemStatus(it, 1)
+                    isListed(it) -> ItemStatus(it, if (isDone(it)) 1 else 0)
                     else -> null
                 }
             },
             routineDay = routineDay,
             // Named steps have no streak to make a day of, so they go by the days of the routine. A day
             // when all that are left still wait is like a rest day.
-            reminds = routineDay || (enabled && repeating.isEmpty() && isoDay in days && (namedDone || named.any { !isDone(it) && !it.waits(day) } || items.isEmpty())),
+            reminds = routineDay || (enabled && namedToday) || (enabled && repeating.isEmpty() && isoDay in days && (namedDone || named.any { !isDone(it) && !it.waits(day) } || items.isEmpty())),
             finished = enabled && namedDone && repeating.isEmpty(),
             namedDone = namedDone,
         )

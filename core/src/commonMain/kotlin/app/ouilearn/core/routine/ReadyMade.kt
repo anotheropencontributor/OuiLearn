@@ -25,7 +25,7 @@ enum class ReadyMade {
     /** The steps for a learner at [level], under the [name] it has in their language. */
     fun routine(level: Level, name: String): Routine {
         val practice = when (this) {
-            // At A1 every other tense is still to come.
+            // At A1 most of the tenses are still to come.
             Verbs -> listOf(RoutineItem(RoutineKind.Conjugation, 10, of = VerbTense.Present.name.takeIf { level == Level.A1 }))
             Texts -> listOf(RoutineItem(RoutineKind.Readings, 1, days = setOf(1, 3, 5)))
             GenderAndTopic -> listOf(RoutineItem(RoutineKind.LeOuLa, 10), RoutineItem(RoutineKind.Topic, 10, of = topic(level)))
@@ -40,7 +40,7 @@ enum class ReadyMade {
     companion object {
         fun of(level: Level): List<ReadyMade> = listOf(Verbs, Texts, if (level < Level.B2) GenderAndTopic else ExpressionsAndLinking)
 
-        /** The topic with the most words of [level] among the everyday ones. */
+        /** An everyday topic with many words of [level]. */
         private fun topic(level: Level) = when (level) {
             Level.A1 -> "daily"
             Level.A2 -> "food"

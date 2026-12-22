@@ -180,9 +180,9 @@ class ReminderScheduleTest {
         val said = slots.map { slot ->
             (ReminderSchedule.says(slot, settings, standing, progress(due = 3), 9) as? Says.RoutineLeft)?.items?.joinToString(" ") { it.item.kind.name }.orEmpty()
         }
-        val week = listOf("", "LeOuLa Conjugation", "", "", "", "Conjugation NamedLesson", "LeOuLa NamedLesson")
-        // Rest days stay quiet. The lesson is named from its Saturday on, on the days a reminder comes.
-        assertEquals(week + listOf("", "LeOuLa Conjugation NamedLesson", "", "", "", "Conjugation NamedLesson", "LeOuLa NamedLesson"), said)
+        val week = listOf("", "LeOuLa Conjugation", "", "", "NamedLesson", "Conjugation NamedLesson", "LeOuLa NamedLesson")
+        // Rest days stay quiet. The lesson has a reminder on its Saturday, and is named on the days after it that have one.
+        assertEquals(week + listOf("", "LeOuLa Conjugation NamedLesson", "", "", "NamedLesson", "Conjugation NamedLesson", "LeOuLa NamedLesson"), said)
     }
 
     @Test

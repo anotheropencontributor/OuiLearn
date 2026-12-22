@@ -71,6 +71,9 @@ class RoutineStateTest {
         val state = state(Routine(items = listOf(cards, friday)))
         assertEquals(RoutineState.NoSteps(cards = true, lesson.step, 5), state)
         assertEquals(RoutineState.NoSteps(cards = true, verbs.step, 4), state(Routine(items = listOf(cards, friday, verbs.copy(days = setOf(4))))))
+        // On a rest day, a lesson asked for since Monday is there again on the next day with steps.
+        val monday = lesson.copy(days = setOf(1), from = -1)
+        assertEquals(RoutineState.NoSteps(cards = false, lesson.step, 3), state(Routine(days = setOf(3, 5), items = listOf(monday, verbs))))
     }
 
     @Test

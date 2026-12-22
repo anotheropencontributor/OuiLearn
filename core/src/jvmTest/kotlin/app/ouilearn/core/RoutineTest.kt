@@ -326,9 +326,9 @@ class RoutineTest {
         val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor", days = setOf(4))
         // Accepted from Monday to Sunday.
         fun from(item: RoutineItem, on: Int) = item.acceptedOn(monday + on - 1).from
-        assertEquals(listOf(monday + 3, monday + 3, monday + 3, null, null, null, monday + 10), (1..7).map { from(lesson, it) })
+        assertEquals(listOf(monday + 3, monday + 3, monday + 3, monday + 3, monday + 4, monday + 5, monday + 10), (1..7).map { from(lesson, it) })
         // Chosen on the learner's own page, it is always the next one.
-        assertEquals(listOf(monday + 3, monday + 3, monday + 3, null, monday + 10, monday + 10, monday + 10), (0..6).map { lesson.startingOn(4, monday + it).from })
+        assertEquals(listOf(monday + 3, monday + 3, monday + 3, monday + 3, monday + 10, monday + 10, monday + 10), (0..6).map { lesson.startingOn(4, monday + it).from })
         assertEquals(RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor"), lesson.startingOn(null, monday))
 
         val r = Routine(items = listOf(lesson.acceptedOn(monday)))
@@ -340,14 +340,41 @@ class RoutineTest {
         assertTrue(r.status(emptyMap(), 1, setOf(lesson.step), monday).finished)
         // A date set by a clock that was a year ahead keeps nothing waiting.
         assertEquals(1, Routine(items = listOf(lesson.acceptedOn(monday + 365))).status(emptyMap(), 1, day = monday).remaining.size)
-        // What is kept or sent has the day of the week, not the date.
-        assertEquals(listOf(lesson), r.plan().items)
+        // What is sent has the day of the week, not the date.
+        assertEquals(listOf(lesson), (RoutineCode.read(RoutineCode.write(r)) as SharedRoutine.Read).routine.items)
         assertTrue(r.samePlanAs(Routine(items = listOf(lesson))))
         assertEquals(r, Routine.decode(r.encode()))
         // The names it is saved under never change.
         assertEquals("""{"items":[{"kind":"NamedLesson","of":"a2-doctor","days":[4],"from":20811}]}""", r.encode())
         assertEquals(listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = setOf(1))), listOfNotNull(RoutineItem(RoutineKind.LeOuLa, 5, days = setOf(1), from = 9).sanitized()))
         assertEquals(setOf(2), RoutineItem(RoutineKind.NamedText, of = "candide", days = setOf(5, 2)).sanitized()!!.days)
+    }
+
+    /** The step's page says that the lesson comes on that day, so it does, whatever else the day has. */
+    @Test
+    fun aLessonComesOnItsDayWhenNothingElseDoes() {
+        val monday = 20_808L
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor", days = setOf(4))
+        val verbs = RoutineItem(RoutineKind.Conjugation, 10)
+        val r = Routine(days = setOf(1, 3, 5), items = listOf(verbs, lesson.acceptedOn(monday))).sanitized()
+        fun on(day: Long, counts: Map<RoutineStep, Int> = emptyMap(), done: Set<RoutineStep> = emptySet()) = r.status(counts, Routine.isoDayOf(day), done, day)
+        assertFalse(on(monday + 1).reminds)
+        val thursday = on(monday + 3)
+        assertTrue(thursday.reminds)
+        assertEquals(listOf(lesson.step), thursday.remaining.map { it.item.step })
+        // It is still a rest day for the streak.
+        assertFalse(thursday.routineDay || thursday.complete)
+        // Done, it keeps its tick that day, and the next Thursday is free.
+        assertEquals(listOf(true), on(monday + 3, mapOf(lesson.step to 1), setOf(lesson.step)).items.map { it.complete })
+        assertFalse(on(monday + 10, done = setOf(lesson.step)).reminds)
+        // Until it is done, it comes on the days with steps too, and on each Thursday.
+        assertEquals(listOf(4, 5, 1, 3, 4), (3L..10L).filter { on(monday + it).reminds }.map { Routine.isoDayOf(monday + it) })
+        // One whose day has passed when the routine arrives is there that same day.
+        val late = Routine(days = setOf(1), items = listOf(verbs, lesson.acceptedOn(monday + 5))).sanitized()
+        assertTrue(late.status(emptyMap(), 6, day = monday + 5).reminds)
+        assertFalse(late.status(emptyMap(), 7, day = monday + 6).reminds)
+        // A routine that is turned off reminds of nothing.
+        assertFalse(r.copy(enabled = false).status(emptyMap(), 4, day = monday + 3).reminds)
     }
 
     @Test

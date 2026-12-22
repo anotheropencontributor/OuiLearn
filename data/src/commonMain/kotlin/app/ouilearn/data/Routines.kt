@@ -23,13 +23,13 @@ import app.ouilearn.core.routine.RoutineStep
 class Routines(private val settings: SettingsRepository, private val activity: ActivityProgress, private val clock: () -> Long = ::nowMillis) {
     /**
      * Uses [plan] from now on, a new one or one of those saved, which is as it was left. The lessons
-     * and texts in [again] are done already, and are to be done once more. Returns the settings before, for [undo], or null when there is no room to keep the
-     * routine in use now.
+     * and texts in [again] are done already, and are to be done once more. Returns the settings before,
+     * for [undo], or null when there is no room to keep the routine in use now.
      */
     suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings? {
         val before = settings.current()
+        if (!before.hasRoomToUse(plan)) return null
         val new = plan.asking(again, before)
-        if (before.usingRoutine(new) == null) return null
         settings.update { it.usingRoutine(new) ?: it }
         return before
     }
@@ -101,10 +101,10 @@ class Routines(private val settings: SettingsRepository, private val activity: A
 
     private fun Routine.asking(again: Set<RoutineStep>, s: Settings): Routine {
         // What a saved one still asks for can have been done today, while another was in use.
-        val waiting = s.savedRoutines.firstOrNull { it.samePlanAs(this) }?.items.orEmpty().filter { it.again }.map { it.step }
-        activity.forgetToday(again - waiting.toSet())
+        val left = (s.savedRoutines + s.routine).firstOrNull { it.samePlanAs(this) }?.items.orEmpty().associateBy { it.step }
+        activity.forgetToday(again.filterNotTo(HashSet()) { left[it]?.again == true })
         val today = today(s)
-        return copy(items = items.map { it.acceptedOn(today).copy(again = it.again || it.step in again) })
+        return copy(items = items.map { it.resumedOn(today, left[it.step]).copy(again = it.again || it.step in again) })
     }
 }
 
@@ -119,6 +119,9 @@ internal fun Settings.usingRoutine(plan: Routine): Settings? {
     if (saved.size > Routine.MAX_SAVED) return null
     return copy(routine = routine.using(plan), savedRoutines = saved)
 }
+
+/** Whether the routine in use can be kept when [plan] takes its place. */
+fun Settings.hasRoomToUse(plan: Routine): Boolean = usingRoutine(plan) != null
 
 /** These settings with [plan] first among the saved routines, unless it is there or there is no room. */
 internal fun Settings.savingRoutine(plan: Routine): Settings =

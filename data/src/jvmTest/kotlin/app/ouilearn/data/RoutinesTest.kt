@@ -297,6 +297,23 @@ class RoutinesTest {
         assertTrue(kept > 100)
     }
 
+    /** With 20 saved, whatever leaves room for the one in use can still be used. */
+    @Test
+    fun aFullListLeavesRoomForWhatNeedsNone() = runBlocking {
+        val many = (1..Routine.MAX_SAVED).map { Routine(name = "R$it", items = listOf(RoutineItem(RoutineKind.LeOuLa, it))) }
+        val full = Settings(savedRoutines = many)
+        assertFalse(full.hasRoomToUse(shared))
+        assertTrue(full.hasRoomToUse(many[3]))
+        assertTrue(full.copy(routine = many[3]).hasRoomToUse(shared))
+        assertTrue(full.copy(routine = Routine(items = emptyList())).hasRoomToUse(shared))
+        // One that can't be used leaves today's list as it was.
+        settings.update { it.copy(savedRoutines = many) }
+        progress.activity.markReading(text.of!!, true)
+        val before = progress.activity.daily.value
+        assertNull(routines.use(shared, again = setOf(text)))
+        assertEquals(before, progress.activity.daily.value)
+    }
+
     /** With 20 saved and one in use, nothing the learner can do makes one of them disappear. */
     @Test
     fun theListOfRoutinesIsFullRatherThanLosingOne() = runBlocking {
@@ -343,13 +360,27 @@ class RoutinesTest {
         ahead += 3 * DAY
         assertEquals(listOf(lesson, text), left(tracker))
 
-        // Used again on that Thursday, both are asked for at once. Kept and sent, they have their days.
+        // The next Monday, another routine for a moment. Both were asked for already, so neither waits again.
+        ahead += 4 * DAY
         routines.use(Routine())
-        assertEquals(week, settings.current().savedRoutines.first())
+        assertTrue(settings.current().savedRoutines.first().samePlanAs(week))
         routines.use(week)
         assertEquals(listOf(lesson, text), left(tracker))
+        // Someone who hasn't used it yet waits for Thursday.
+        settings.update { it.copy(routine = Routine(), savedRoutines = emptyList()) }
+        routines.use(week)
+        assertEquals(listOf(lesson), left(tracker))
+        // One that still waited when it was left comes on the day it had, not a week later.
+        routines.use(Routine())
+        ahead += 7 * DAY
+        routines.use(week)
+        assertEquals(listOf(lesson, text), left(tracker))
+        // A date from a clock that was far ahead is worked out again.
+        settings.update { s -> s.copy(routine = Routine(), savedRoutines = listOf(week.copy(items = week.items.map { it.copy(from = today() + 400) }))) }
+        routines.use(week)
+        assertTrue(settings.current().routine.items.all { it.from!! <= today() + 7 })
 
-        routines.startOn(text, 5)
+        routines.startOn(text, Routine.isoDayOf(today() + 1))
         assertEquals(listOf(lesson), left(tracker))
         routines.startOn(text, null)
         assertEquals(listOf(lesson, text), left(tracker))

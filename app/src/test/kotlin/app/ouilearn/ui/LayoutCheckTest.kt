@@ -45,6 +45,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_next
 import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.browse_find_by
@@ -63,6 +64,9 @@ import app.ouilearn.ui.res.lesson_start
 import app.ouilearn.ui.res.lessons_next
 import app.ouilearn.ui.res.lessons_start_next
 import app.ouilearn.ui.res.links_where_used
+import app.ouilearn.ui.res.listen_no_voice
+import app.ouilearn.ui.res.listen_stop
+import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.mistakes_practise_this
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_browse
@@ -120,6 +124,7 @@ import app.ouilearn.ui.res.today_goal_left
 import app.ouilearn.ui.res.today_goal_met
 import app.ouilearn.ui.res.today_study_button
 import app.ouilearn.ui.res.topics_intro
+import app.ouilearn.ui.res.topics_practice_counts
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.res.trainer_start
@@ -234,7 +239,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             checkConfiguration("app")
             step("today") { compose.waitUntil(20_000) { studyButtonShown() && exists(Res.string.today_else) }; capture("today"); scrollCapture("today", 2) }
             step("tiles on today") { tiles() }
-            step("topics") { click(Res.string.topics_title); waitFor(Res.string.topics_intro); capture("topics"); scrollCapture("topics", 3); back() }
+            step("topics") { topics() }
             step("le or la") { gender() }
             step("linking words") { phrases() }
             step("study") { study() }
@@ -591,6 +596,25 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         waitFor(Res.string.reading_show_english)
     }
 
+    private fun topics() {
+        click(Res.string.topics_title)
+        // A wide window has the first topic open beside the list, and no line above the list.
+        compose.waitUntil(20_000) { exists(Res.string.topics_intro) || exists(Res.string.topics_practice_counts) }
+        val wide = !exists(Res.string.topics_intro)
+        capture("topics")
+        val health = hasText(if (language.startsWith("fr")) "Santé" else "Health", substring = true) and hasClickAction()
+        compose.onAllNodes(health).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        waitFor(Res.string.topics_practice_counts)
+        capture("topic")
+        scrollCapture("topic", 1)
+        if (!wide) {
+            backUntil(Res.string.topics_intro)
+            scrollCapture("topics", 3)
+        }
+        back()
+    }
+
     private fun learn() {
         click(Res.string.nav_phrasebook)
         click(Res.string.sayit_tab_reading)
@@ -600,6 +624,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("reading-text")
         scrollCapture("reading-text", 2)
         back()
+        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(0)
+        idle()
         // A long read opens on its first page, with the page controls. The first ones are at higher levels.
         val level = s(Res.string.reading_level_shown).substringBefore("%")
         compose.onAllNodes(hasContentDescription(level, substring = true)).onFirst().performSemanticsAction(SemanticsActions.OnClick)
@@ -636,6 +662,14 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         click(Res.string.sayit_tab_practice)
         waitFor(Res.string.practice_phrases)
         capture("practice")
+        click(Res.string.listen_to_text)
+        waitFor(Res.string.action_listen)
+        capture("listen")
+        click(Res.string.action_listen)
+        // With no voice here, the page can say so instead.
+        compose.waitUntil(20_000) { exists(Res.string.listen_stop) || exists(Res.string.listen_no_voice) }
+        capture("listening")
+        backUntil(Res.string.practice_phrases)
         click(Res.string.mistakes_title)
         waitFor(Res.string.trainer_start)
         capture("mistakes")

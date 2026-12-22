@@ -191,6 +191,40 @@ class LearnAndBrowseTest {
         }
     }
 
+    @Test
+    fun aTopicOpensOnItsOwnPageAndIsPutInFocusThere() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Topics")
+            waitFor("Open one to see its words")
+            click("Health and medicine", substring = true)
+            waitFor("Count as reviews")
+            click("Put in focus")
+            waitFor("How should its words come into your new cards?")
+            click("This topic first", substring = true)
+            waitUntil(timeoutMillis = 30_000) { "health" in runBlocking { app.container.settings.current() }.topics }
+            waitFor("In focus, comes first")
+            click("Back")
+            waitFor("Open one to see its words")
+            waitFor("In focus")
+        }
+    }
+
+    /** Listening is reached from Practice, so the way back goes there and not to the reading list. */
+    @Test
+    fun listeningGoesBackToPractice() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Learn")
+            click("Practice")
+            click("Listen to a text")
+            waitFor("Listen")
+            click("Back")
+            waitFor("A text read aloud, one paragraph at a time")
+        }
+    }
+
     private fun DesktopComposeUiTest.search(text: String) {
         waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(hasSetTextAction()).onFirst().performTextReplacement(text)

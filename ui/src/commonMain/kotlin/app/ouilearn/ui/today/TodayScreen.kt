@@ -64,6 +64,7 @@ import app.ouilearn.core.today.TodayTile
 import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.EditRoute
+import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.PickWordsRoute
 import app.ouilearn.ui.RoutineAddRoute
 import app.ouilearn.ui.RoutineRoute
@@ -166,6 +167,7 @@ internal fun TodayScreen(
         studyNew = { more -> onOpen(StudyRoute(mode = StudyMode.NewOnly.name, more = more)) },
         more = { onOpen(StudyRoute(mode = StudyMode.All.name, more = true)) },
         practise = { onOpen(StudyRoute(words = it.joinToString(","))) },
+        openWord = { onOpen(EntryRoute(it)) },
         changeLimits = { onSettings(SettingsFolder.Study) },
         chooseWords = { onSettings(SettingsFolder.Content) },
     )
@@ -250,7 +252,7 @@ internal fun TodayScreen(
             val opening = when {
                 layout == TodayLayout.Wide -> Opening.Fill
                 layout == TodayLayout.Tall && !early ->
-                    Opening.Lines(linesIn(high - 680.dp - tileHeight * 2 - (if (chosen?.resume != null) 170.dp else 0.dp) - (if (listed.isNotEmpty()) 190.dp else 0.dp)))
+                    Opening.Lines(linesIn(high - 680.dp - tileHeight * 2 - (if (chosen?.resume != null) 170.dp else 0.dp) - (if (listed.isNotEmpty()) 206.dp else 0.dp)))
                 else -> null
             }
 
@@ -391,8 +393,8 @@ internal fun TodayScreen(
                                     lines = when (layout) {
                                         TodayLayout.Phone, TodayLayout.Side -> 0
                                         // What the panels above and the words below leave of the window.
-                                        TodayLayout.Wide -> linesIn(high - 420.dp - 41.dp * words.size)
-                                        TodayLayout.Tall -> linesIn(high - 780.dp - 41.dp * (words.size / 2f))
+                                        TodayLayout.Wide -> linesIn(high - 420.dp - 49.dp * words.size)
+                                        TodayLayout.Tall -> linesIn(high - 780.dp - 49.dp * (words.size / 2f))
                                     },
                                     gap = columnGap,
                                     onOpen = onOpen, onMore = { onLearn(LearnSection.Lessons) }, modifier = Modifier.entrance(rememberEntrance(3)),
@@ -410,18 +412,18 @@ internal fun TodayScreen(
                                     Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(gap)) {
                                         if (!stepsFirst) routineCard(Modifier)
                                         resumeSection()
-                                        SlippingPanel(if (routineNow == null || stepsFirst) listed else listed.take(if (stepsListed) SLIPPING_WITH_STEPS else SLIPPING_WITH_ROUTINE), columns = false, actions.practise, Modifier.weight(1f).entrance(rememberEntrance(3)))
+                                        SlippingPanel(if (routineNow == null || stepsFirst) listed else listed.take(if (stepsListed) SLIPPING_WITH_STEPS else SLIPPING_WITH_ROUTINE), columns = false, actions.practise, actions.openWord, Modifier.weight(1f).entrance(rememberEntrance(3)))
                                     }
                                     practice(Modifier.weight(1f).fillMaxHeight(), 2, half, TodayTiles.ON_A_WIDE_WINDOW)
                                 }
                             else -> {
                                 resumeSection()
                                 // With only a lesson above them on an upright tablet, four across would be tall and narrow.
-                                val left = high - 864.dp + (if (chosen?.resume == null) 170.dp else 0.dp) + (if (listed.isEmpty()) 190.dp else 0.dp)
+                                val left = high - 864.dp + (if (chosen?.resume == null) 170.dp else 0.dp) + (if (listed.isEmpty()) 206.dp else 0.dp)
                                 val columns = if (layout == TodayLayout.Phone || layout == TodayLayout.Tall && chosen?.next !is Step.ToText && left > FOUR_ACROSS * 2) 2 else 4
                                 val count = if (layout == TodayLayout.Wide || layout == TodayLayout.Tall) TodayTiles.ON_A_WIDE_WINDOW else TodayTiles.ON_A_PHONE
                                 practice(Modifier, columns, room, count)
-                                if (listed.isNotEmpty()) SlippingPanel(listed, columns = true, actions.practise, Modifier.padding(top = Spacing.xs).entrance(rememberEntrance(4)))
+                                if (listed.isNotEmpty()) SlippingPanel(listed, columns = true, actions.practise, actions.openWord, Modifier.padding(top = Spacing.xs).entrance(rememberEntrance(4)))
                             }
                         }
                     }
@@ -510,7 +512,7 @@ private fun FirstDays(
     val exercises = FIRST_EXERCISES.take(count).map { it.shown(drills, onOpen) }
     val reading: @Composable () -> Unit = {
         if (text != null) ShortTextPanel(text, onOpen, lines = lines)
-        if (words.isNotEmpty()) FirstWordsPanel(words, columns = !columns)
+        if (words.isNotEmpty()) FirstWordsPanel(words, columns = !columns, { onOpen(EntryRoute(it)) })
     }
     Column(modifier) {
         SectionHeading(stringResource(Res.string.today_minute)) {

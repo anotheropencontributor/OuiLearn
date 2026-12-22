@@ -64,7 +64,7 @@ If something is wrong, use the report button on the card, lesson, or text, or [o
 
 ### Today
 
-- Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping.
+- Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping, or tap one to open its page.
 - The practice tiles on Today can be moved, taken off, and added: hold one, or press **Edit**.
 - A text you leave halfway stays on offer for two weeks. So does the last lesson you left, until you open another.
 - New learners start with a page for their first days, with a very short text and a tile for **Le or la?**.

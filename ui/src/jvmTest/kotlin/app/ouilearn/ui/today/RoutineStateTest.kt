@@ -70,5 +70,8 @@ class RoutineStateTest {
         assertIs<RoutineState.StepsLeft>(state(routine))
         assertEquals(RoutineState.Finished, state(routine, mapOf(lesson.step to 1), done = setOf(lesson.step)))
         assertIs<RoutineState.StepsLeft>(state(routine.copy(items = routine.items + verbs), done = setOf(lesson.step)))
+        // A lesson done long ago that is to be done again.
+        val again = Routine(items = listOf(cards, lesson.copy(again = true)))
+        assertIs<RoutineState.StepsLeft>(state(again, done = setOf(lesson.step)))
     }
 }

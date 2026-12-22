@@ -65,6 +65,7 @@ import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.PickWordsRoute
+import app.ouilearn.ui.RoutineAddRoute
 import app.ouilearn.ui.RoutineRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.browse.SlippingWord
@@ -279,7 +280,7 @@ internal fun TodayScreen(
                     if (routineNow != null) {
                         RoutinePanel(
                             today.routine, routineNow, listed = stepsListed,
-                            RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = vm::addStep),
+                            RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = { onOpen(RoutineAddRoute) }),
                             modifier.entrance(rememberEntrance(1)),
                         )
                     }

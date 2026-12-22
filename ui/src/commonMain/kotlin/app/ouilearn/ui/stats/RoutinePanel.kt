@@ -34,8 +34,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,7 +45,6 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.GoalProgress
 import app.ouilearn.core.routine.ItemStatus
-import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
@@ -71,7 +68,6 @@ import app.ouilearn.ui.res.routine_goal_reached
 import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_rest_day
 import app.ouilearn.ui.res.routine_title
-import app.ouilearn.ui.routine.AddStepMenu
 import app.ouilearn.ui.routine.StepMark
 import app.ouilearn.ui.routine.StepName
 import app.ouilearn.ui.routine.goalLabel
@@ -104,7 +100,7 @@ internal fun RoutinePanel(
     o: Overview,
     goals: List<GoalProgress>,
     onOpenStep: (RoutineStep) -> Unit,
-    onAddStep: (RoutineKind) -> Unit,
+    onAddStep: () -> Unit,
     onEdit: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -142,11 +138,7 @@ internal fun RoutinePanel(
             val more = t.status.items.size - shown.size
             if (more > 0) LinkRow(pluralStringResource(Res.plurals.routine_more_steps, more, more), onEdit)
             if (t.status.items.isEmpty() || routine.onlyFlashcards) {
-                var adding by remember { mutableStateOf(false) }
-                Box {
-                    LinkRow(stringResource(Res.string.routine_add_step), onClick = { adding = true }, plus = true)
-                    AddStepMenu(routine, adding, onDismiss = { adding = false }, onAdd = onAddStep)
-                }
+                LinkRow(stringResource(Res.string.routine_add_step), onAddStep, plus = true)
             }
             if (goals.isNotEmpty()) {
                 HorizontalDivider(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s), color = MaterialTheme.colorScheme.outlineVariant)

@@ -121,7 +121,9 @@ class ProgressTest {
             waitUntil(timeoutMillis = 10_000) { onAllNodes(hasText("3")).fetchSemanticsNodes().size >= 2 }
             click("Back")
             click("Add a step")
-            click("Lessons finished")
+            click("Any lessons")
+            waitFor("A step in your routine")
+            click("Back")
             waitUntil(timeoutMillis = 10_000) { !shows("Add a step") }
             assertEquals(listOf(RoutineKind.Reviews, RoutineKind.Lessons), runBlocking { app.container.settings.current() }.routine.items.map { it.kind })
             // Now the two streaks differ, and each has its own place.

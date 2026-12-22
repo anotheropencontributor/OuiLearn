@@ -13,6 +13,10 @@ package app.ouilearn
 
 import android.app.Application
 import android.content.Intent
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.ui.Launch
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -58,6 +62,18 @@ class LaunchTest {
         // The text-selection menu says "look up", whatever is selected.
         val selected = Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, "premier\nsecond")
         assertEquals(Launch.LookUp("premier"), Launch.from(selected))
+    }
+
+    /** A routine someone sent opens as one, shared or selected, whatever stands around its code. */
+    @Test
+    fun aSharedRoutineOpens() {
+        val routine = Routine(name = "Avant le voyage", items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)))
+        val code = RoutineCode.write(routine)
+        val message = "Regarde ma routine !\n\nAvant le voyage\n• Le or la?, 15\n\n$code\n\nÀ demain"
+        assertEquals(Launch.Routine(code), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, message)))
+        assertEquals(Launch.Routine(code), Launch.from(Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, code)))
+        // The app's name alone is no routine.
+        assertEquals(Launch.LookUp("OuiLearn routine"), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, "OuiLearn routine")))
     }
 
     @Test

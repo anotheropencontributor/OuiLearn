@@ -44,7 +44,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Level
-import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.GoalProgress
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
@@ -54,7 +53,6 @@ import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.LessonProgress
-import app.ouilearn.data.Maturity
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.data.RoutineTracker
@@ -92,6 +90,7 @@ import app.ouilearn.ui.res.routine_setup_action
 import app.ouilearn.ui.res.routine_setup_title
 import app.ouilearn.ui.res.share_title
 import app.ouilearn.ui.res.stats_lessons
+import app.ouilearn.ui.routine.goalValues
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -100,7 +99,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -110,7 +108,7 @@ class StatsViewModel(
     private val deck: DeckRepository,
     lessonProgress: LessonProgress,
     routineTracker: RoutineTracker,
-    private val settingsRepo: SettingsRepository,
+    settingsRepo: SettingsRepository,
     stats: StatsRepository,
 ) : ViewModel() {
     val overview: StateFlow<Overview?> = stats.overview()
@@ -145,20 +143,8 @@ class StatsViewModel(
 
     /** The routine's long-term goals, with how far each one is. */
     val goals: StateFlow<List<GoalProgress>> = combine(overview.filterNotNull(), routine.filterNotNull(), lessons, activityProgress.totals) { o, r, lessons, totals ->
-        r.routine.goalProgress(
-            mapOf(
-                GoalKind.CardsLearned to listOf(Maturity.Young, Maturity.Mature, Maturity.Mastered, Maturity.Shaky).sumOf { o.counts[it] ?: 0 },
-                GoalKind.StreakDays to o.streak.current,
-                GoalKind.Lessons to lessons.sumOf { it.done },
-                GoalKind.Readings to totals.readingsDone.size,
-                GoalKind.Reviews to o.totalReviews,
-                GoalKind.RoutineDays to r.doneDays.size,
-                GoalKind.WordsKnown to o.wordsKnown,
-            ),
-        )
+        r.routine.goalProgress(goalValues(o, lessons.sumOf { it.done }, totals.readingsDone.size, r.doneDays.size))
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-
-    fun addStep(kind: RoutineKind) = viewModelScope.launch { settingsRepo.update { it.copy(routine = it.routine.plus(kind)) } }
 }
 
 /** How many of a level's lessons or texts are done. */
@@ -180,6 +166,7 @@ internal fun statsViewModel(): StatsViewModel =
 fun StatsScreen(
     onOpenEntry: (String) -> Unit,
     onEditRoutine: () -> Unit,
+    onAddStep: () -> Unit,
     onOpenStep: (RoutineStep) -> Unit,
     onOpenPart: (ProgressPart) -> Unit,
     onPractise: (List<String>) -> Unit,
@@ -198,7 +185,7 @@ fun StatsScreen(
         val arrives = Modifier.entrance(rememberEntrance(1))
         when {
             r == null -> Unit
-            r.routine.enabled -> RoutinePanel(r, o, goals, onOpenStep, { vm.addStep(it) }, onEditRoutine, arrives)
+            r.routine.enabled -> RoutinePanel(r, o, goals, onOpenStep, onAddStep, onEditRoutine, arrives)
             else -> WeekPanel(o, arrives)
         }
     }

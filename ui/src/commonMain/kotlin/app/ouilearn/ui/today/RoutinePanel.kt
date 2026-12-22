@@ -32,8 +32,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,7 +46,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
-import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.ui.components.Chevron
@@ -80,7 +77,6 @@ import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
 import app.ouilearn.ui.res.trainer_change
 import app.ouilearn.ui.res.trainer_start
-import app.ouilearn.ui.routine.AddStepMenu
 import app.ouilearn.ui.routine.StepMark
 import app.ouilearn.ui.routine.rememberStepTitles
 import app.ouilearn.ui.routine.routineDaysText
@@ -120,7 +116,7 @@ internal fun routineState(today: RoutineToday): RoutineState? {
     if (!routine.enabled) return null
     if (routine.coveredByStudy) return RoutineState.OnlyCards(routine.items.flatMapTo(HashSet()) { it.days ?: routine.days })
     val own = routine.items.filterNot { it.kind.linked }
-    if (own.all { it.step in today.done }) return RoutineState.Finished
+    if (own.all { it.kind.named } && status.namedDone) return RoutineState.Finished
     val steps = if (status.reminds) status.items.filterNot { it.item.kind.linked } else emptyList()
     if (steps.isNotEmpty()) {
         return if (steps.all { it.complete }) RoutineState.StepsDone(steps.size, today.streak) else RoutineState.StepsLeft(steps)
@@ -131,7 +127,7 @@ internal fun routineState(today: RoutineToday): RoutineState? {
 
 /** The first step of a day to come, within a week, and that day, from 1 for Monday. */
 internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
-    val left = today.routine.items.filterNot { it.kind.linked || it.step in today.done }
+    val left = today.routine.items.filterNot { it.kind.linked || (it.step in today.done && !it.again) }
     return (1..7).map { (today.isoDay - 1 + it) % 7 + 1 }
         .firstNotNullOfOrNull { day -> left.firstOrNull { day in (it.days ?: today.routine.days) }?.let { it.step to day } }
 }
@@ -140,7 +136,7 @@ internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
 internal class RoutineActions(
     val open: () -> Unit,
     val openStep: (RoutineStep) -> Unit,
-    val add: (RoutineKind) -> Unit,
+    val add: () -> Unit,
 )
 
 /**
@@ -174,8 +170,8 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
     }
     val done = state is RoutineState.StepsDone || state is RoutineState.Finished
     val button: (@Composable () -> Unit)? = when {
-        state is RoutineState.OnlyCards && routine.addable.isNotEmpty() -> {
-            { AddButton(routine, actions.add) }
+        state is RoutineState.OnlyCards -> {
+            { CardButton(stringResource(Res.string.today_add), actions.add, Icons.Outlined.Add, said = stringResource(Res.string.routine_add_step)) }
         }
         state is RoutineState.Finished -> {
             { CardButton(stringResource(Res.string.trainer_change), actions.open) }
@@ -282,15 +278,6 @@ private fun progressText(state: RoutineState.StepsLeft): String =
 private fun CardIcon(icon: ImageVector) {
     Box(Modifier.size(26.dp), contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
-    }
-}
-
-@Composable
-private fun AddButton(routine: Routine, onAdd: (RoutineKind) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    Box {
-        CardButton(stringResource(Res.string.today_add), { open = true }, Icons.Outlined.Add, said = stringResource(Res.string.routine_add_step))
-        AddStepMenu(routine, open, { open = false }, onAdd)
     }
 }
 

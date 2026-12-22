@@ -41,6 +41,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.work.testing.WorkManagerTestInitHelper
 import app.ouilearn.OuiLearnActivity
 import app.ouilearn.OuiLearnApp
+import app.ouilearn.core.routine.Routine
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
@@ -94,7 +95,18 @@ import app.ouilearn.ui.res.rate_good
 import app.ouilearn.ui.res.reading_level_shown
 import app.ouilearn.ui.res.reading_read_it
 import app.ouilearn.ui.res.reading_show_english
+import app.ouilearn.ui.res.routine_add_step
+import app.ouilearn.ui.res.routine_change
 import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.routine_how_much
+import app.ouilearn.ui.res.routine_one_lesson
+import app.ouilearn.ui.res.routine_one_topic
+import app.ouilearn.ui.res.routine_paste
+import app.ouilearn.ui.res.routine_paste_show
+import app.ouilearn.ui.res.routine_search_lessons
+import app.ouilearn.ui.res.routine_share
+import app.ouilearn.ui.res.routine_share_copy
+import app.ouilearn.ui.res.routine_steps
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -120,6 +132,7 @@ import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
+import app.ouilearn.ui.res.tense_passe_compose
 import app.ouilearn.ui.res.today_done_title
 import app.ouilearn.ui.res.today_edit
 import app.ouilearn.ui.res.today_else
@@ -251,7 +264,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             step("learn") { learn() }
             step("my notes") { notes() }
             step("progress") { progress() }
-            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
+            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2); routinePages() }
             step("conjugation") { conjugation() }
             step("mistake drill") { mistakeDrill() }
             step("settings") { settings() }
@@ -345,6 +358,42 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         scrollCapture("share", 2)
         tryClick(Res.string.share_keep)
         capture("share-keep")
+    }
+
+    /** A step added from its list, the step's own page, and the message that shares the routine. */
+    private fun routinePages() {
+        // The settings outlive a run: a step that is there already can't be added, and the next run starts without one.
+        val app = RuntimeEnvironment.getApplication() as OuiLearnApp
+        try {
+            click(Res.string.routine_add_step)
+            waitFor(Res.string.routine_one_topic)
+            capture("routine-add")
+            scrollCapture("routine-add", 1)
+            click(Res.string.routine_one_lesson)
+            waitFor(Res.string.routine_search_lessons)
+            capture("routine-lessons")
+            back()
+            click(Res.string.conj_title)
+            waitFor(Res.string.tense_passe_compose)
+            click(Res.string.tense_passe_compose)
+            waitFor(Res.string.routine_how_much)
+            capture("routine-step")
+            back()
+            // With room for it, the message is on the page already.
+            if (!exists(Res.string.routine_share_copy)) {
+                click(Res.string.routine_share)
+                waitFor(Res.string.routine_share_copy)
+            }
+            capture("routine-share")
+            if (!exists(Res.string.routine_steps)) back()
+            click(Res.string.routine_change)
+            click(Res.string.routine_paste)
+            waitFor(Res.string.routine_paste_show)
+            capture("routine-paste")
+            back()
+        } finally {
+            runBlocking { app.container.settings.update { it.copy(routine = Routine()) } }
+        }
     }
 
     private fun gender() {

@@ -1,0 +1,188 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.routine
+
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.routine.GoalKind
+import app.ouilearn.core.routine.GoalProgress
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.SharedRoutine
+import app.ouilearn.core.routine.goalProgress
+import app.ouilearn.data.DataServices
+import app.ouilearn.data.LessonProgress
+import app.ouilearn.data.Maturity
+import app.ouilearn.data.Overview
+import app.ouilearn.data.RoutineToday
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.notes.OpenNotes
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.routine_added
+import app.ouilearn.ui.res.routine_step_removed
+import app.ouilearn.ui.res.routine_used
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+
+/** The routine's pages: they show [settings] and change them, each change saved at once. */
+@OptIn(ExperimentalCoroutinesApi::class)
+class RoutineViewModel(private val data: DataServices) : ViewModel() {
+    val settings: StateFlow<Settings?> = data.settings.settings
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** The lessons passed and the texts read, whatever the routine asks for. Null until they are read. */
+    val done: StateFlow<Set<RoutineStep>?> =
+        combine(data.lessonProgress.records, data.lessonProgress.marks, data.activityProgress.totals) { records, marks, totals ->
+            LessonProgress.done(records, marks).map { RoutineStep(RoutineKind.NamedLesson, it) }.toSet() +
+                totals.readingsDone.map { RoutineStep(RoutineKind.NamedText, it) }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val today: StateFlow<RoutineToday?> = data.routine.today
+
+    /** The long-term goals with how far each one is. Without any, the whole history isn't gone through for them. */
+    val goals: StateFlow<List<GoalProgress>> = data.settings.settings.map { it.routine.goals }.distinctUntilChanged().flatMapLatest { goals ->
+        if (goals.isEmpty()) return@flatMapLatest flowOf(emptyList())
+        combine(data.stats.overview(), data.routine.today.filterNotNull(), done.filterNotNull(), flow { emit(data.content.lessons().lessons) }) { o, today, done, lessons ->
+            val lessonsDone = lessons.count { RoutineStep(RoutineKind.NamedLesson, it.id) in done }
+            Routine(goals = goals).goalProgress(goalValues(o, lessonsDone, done.count { it.kind == RoutineKind.NamedText }, today.doneDays.size))
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    // In the app's own scope, so that a change made just before leaving the page is saved.
+    fun update(transform: (Settings) -> Settings) {
+        data.scope.launch { data.settings.update(transform) }
+    }
+
+    fun routine(transform: (Routine) -> Routine) = update { it.copy(routine = transform(it.routine)) }
+
+    /** One more or one less of what [step] asks for. Reviews and new cards are the daily goal and new cards a day. */
+    fun nudge(step: RoutineStep, up: Boolean) = update { s ->
+        val by = stepper(step.kind)
+        when (step.kind) {
+            RoutineKind.Reviews -> s.copy(dailyGoal = by.next(s.dailyGoal, up))
+            RoutineKind.NewWords -> s.copy(newPerDay = by.next(s.newPerDay, up))
+            else -> s.copy(routine = s.routine.copy(items = s.routine.items.map { if (it.step == step) it.copy(target = by.next(it.target, up)) else it }))
+        }
+    }
+
+    fun nudge(goal: GoalKind, up: Boolean) = routine { r ->
+        r.copy(goals = r.goals.map { if (it.kind == goal) it.copy(target = stepper(goal).next(it.target, up)) else it })
+    }
+
+    /** Adds [step] at the end. A lesson or text done already is one to do once more. */
+    fun add(step: RoutineStep) {
+        val again = step in done.value.orEmpty()
+        data.scope.launch { data.routines.add(step, again) }
+    }
+
+    /** Has the step [old] ask for [new] instead, in the same place, as often and on the same days. */
+    fun replace(old: RoutineStep, new: RoutineStep) {
+        val again = new in done.value.orEmpty()
+        data.scope.launch {
+            if (again) data.activityProgress.forgetToday(setOf(new))
+            data.settings.update { s ->
+                s.copy(routine = s.routine.copy(items = s.routine.items.map { if (it.step == old) it.copy(of = new.of, again = again) else it }))
+            }
+        }
+    }
+
+    /** Takes [step] out, with a line that can put it back where it was. */
+    fun remove(step: RoutineStep, notes: OpenNotes?) {
+        data.scope.launch {
+            val before = data.settings.current().routine.items
+            val at = before.indexOfFirst { it.step == step }.takeIf { it >= 0 } ?: return@launch
+            data.settings.update { s -> s.copy(routine = s.routine.copy(items = s.routine.items.filterNot { it.step == step })) }
+            notes?.say(Res.string.routine_step_removed) {
+                data.settings.update { s ->
+                    val now = s.routine.items
+                    if (now.any { it.step == step }) s else s.copy(routine = s.routine.copy(items = now.take(at) + before[at] + now.drop(at)))
+                }
+            }
+        }
+    }
+
+    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?) {
+        data.scope.launch {
+            val before = data.routines.use(plan, again)
+            notes?.say(Res.string.routine_used) { data.routines.undo(before) }
+        }
+    }
+
+    fun addAll(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?) {
+        data.scope.launch {
+            val before = data.routines.add(plan, again)
+            notes?.say(Res.string.routine_added) { data.routines.undo(before) }
+        }
+    }
+
+    fun carryOn() {
+        data.scope.launch { data.routines.carryOn(done.value.orEmpty()) }
+    }
+
+    /** What [text] holds, with its steps under their current IDs. */
+    suspend fun read(text: String): SharedRoutine = when (val read = RoutineCode.read(text)) {
+        is SharedRoutine.Read -> read.copy(routine = read.routine.withCurrentIds(data.content.idChanges()))
+        else -> read
+    }
+}
+
+@Composable
+internal fun routineViewModel(): RoutineViewModel = appViewModel { RoutineViewModel(it) }
+
+/** How far each kind of long-term goal is. */
+internal fun goalValues(o: Overview, lessonsDone: Int, textsRead: Int, routineDays: Int): Map<GoalKind, Int> = mapOf(
+    GoalKind.CardsLearned to listOf(Maturity.Young, Maturity.Mature, Maturity.Mastered, Maturity.Shaky).sumOf { o.counts[it] ?: 0 },
+    GoalKind.StreakDays to o.streak.current,
+    GoalKind.Lessons to lessonsDone,
+    GoalKind.Readings to textsRead,
+    GoalKind.Reviews to o.totalReviews,
+    GoalKind.RoutineDays to routineDays,
+    GoalKind.WordsKnown to o.wordsKnown,
+)
+
+/** How a number moves with − and +: its range, and by how much. */
+internal data class Stepper(val min: Int, val max: Int, val by: Int) {
+    fun next(value: Int, up: Boolean): Int = when {
+        up -> if (value >= max) value else (value + by).coerceAtMost(max)
+        else -> if (value <= min) value else (value - by).coerceAtLeast(min)
+    }
+}
+
+internal fun stepper(kind: RoutineKind) = when (kind) {
+    RoutineKind.NewWords -> Stepper(0, 60, 5)
+    RoutineKind.Reviews, RoutineKind.LeOuLa, RoutineKind.Conjugation -> Stepper(5, 200, 5)
+    RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords, RoutineKind.Topic -> Stepper(5, 100, 5)
+    RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Mistakes, RoutineKind.Situations -> Stepper(1, 10, 1)
+    RoutineKind.NamedLesson, RoutineKind.NamedText -> Stepper(1, 1, 1)
+}
+
+internal fun stepper(kind: GoalKind) = when (kind) {
+    GoalKind.CardsLearned, GoalKind.WordsKnown -> Stepper(100, 20_000, 100)
+    GoalKind.StreakDays -> Stepper(5, 365, 5)
+    GoalKind.Lessons, GoalKind.Readings -> Stepper(5, 200, 5)
+    GoalKind.Reviews -> Stepper(1_000, 200_000, 1_000)
+    GoalKind.RoutineDays -> Stepper(10, 365, 10)
+}

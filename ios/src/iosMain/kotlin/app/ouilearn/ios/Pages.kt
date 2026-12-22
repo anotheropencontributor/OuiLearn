@@ -64,6 +64,7 @@ import app.ouilearn.ui.OnboardingRoute
 import app.ouilearn.ui.PhrasebookRoute
 import app.ouilearn.ui.ProgressRoute
 import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.RoutineGetRoute
 import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SettingsRoute
 import app.ouilearn.ui.StudyRoute
@@ -584,6 +585,7 @@ class Pages internal constructor(private val services: IosContainer) {
             is Launch.LookUp -> LookUpRoute(launch.text)
             Launch.Study -> StudyRoute()
             Launch.Gender -> GenderRoute
+            is Launch.Routine -> RoutineGetRoute(launch.code)
             // A search with nothing to search for is the search tab.
             Launch.Search -> {
                 front.closePresented()
@@ -596,7 +598,7 @@ class Pages internal constructor(private val services: IosContainer) {
         // Already there: a second study session or drill over the first would only be in the way.
         if (there == route || (there is StudyRoute && route is StudyRoute) || (there is GenderDrillRoute && route == GenderRoute)) return
         front.closePresented()
-        if (there is LookUpRoute && route is LookUpRoute) host.replace(front, Page(route, this)) else host.open(front, Page(route, this))
+        if ((there is LookUpRoute && route is LookUpRoute) || (there is RoutineGetRoute && route is RoutineGetRoute)) host.replace(front, Page(route, this)) else host.open(front, Page(route, this))
     }
 
     /** The widget or a reminder opened the app, so Today stays as it is until the learner comes back to it. */

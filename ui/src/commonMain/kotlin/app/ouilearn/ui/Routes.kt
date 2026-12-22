@@ -59,6 +59,17 @@ import kotlinx.serialization.Serializable
 @Serializable data class GenderDrillRoute(val infinite: Boolean = true, val endingsMode: Boolean = false)
 @Serializable object AboutRoute
 @Serializable object RoutineRoute
+
+/** The step of the routine with this [key][app.ouilearn.core.routine.RoutineStep.key]. */
+@Serializable data class RoutineStepRoute(val step: String)
+@Serializable object RoutineAddRoute
+
+/** [part] is the name of a `RoutinePart`: the goals or the reminder. */
+@Serializable data class RoutinePartRoute(val part: String)
+@Serializable object RoutineShareRoute
+
+/** A routine someone sent, from its [code], or first the page to paste the message in. */
+@Serializable data class RoutineGetRoute(val code: String? = null)
 @Serializable object PhrasebookRoute
 @Serializable object PractiseRoute
 @Serializable object TriageRoute

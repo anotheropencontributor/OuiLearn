@@ -36,15 +36,20 @@ private object SystemShare : PictureSharing {
     override val copies = false
 
     override fun send(png: ByteArray, name: String, text: String): Boolean {
-        val presenter = topViewController() ?: return false
         val picture = UIImage(data = png.toNSData())
-        val sheet = UIActivityViewController(activityItems = listOf(picture, text), applicationActivities = null)
-        // An iPad shows it as a popover, which has to point at something: the foot of the page.
-        presenter.view.let { view ->
-            sheet.popoverPresentationController?.sourceView = view
-            sheet.popoverPresentationController?.sourceRect = view.bounds.useContents { CGRectMake(size.width / 2, size.height - 80, 1.0, 1.0) }
-        }
-        presenter.presentViewController(sheet, animated = true, completion = null)
-        return true
+        return showShareSheet(listOf(picture, text))
     }
+}
+
+/** The system's share menu over the page in front, for [items]. False when there is no page. */
+internal fun showShareSheet(items: List<Any>): Boolean {
+    val presenter = topViewController() ?: return false
+    val sheet = UIActivityViewController(activityItems = items, applicationActivities = null)
+    // An iPad shows it as a popover, which has to point at something: the foot of the page.
+    presenter.view.let { view ->
+        sheet.popoverPresentationController?.sourceView = view
+        sheet.popoverPresentationController?.sourceRect = view.bounds.useContents { CGRectMake(size.width / 2, size.height - 80, 1.0, 1.0) }
+    }
+    presenter.presentViewController(sheet, animated = true, completion = null)
+    return true
 }

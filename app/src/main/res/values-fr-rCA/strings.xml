@@ -28,6 +28,8 @@
     <string name="routine_kind_reviews">Révisions de cartes</string>
     <string name="routine_kind_situations">Phrases de situations pratiquées</string>
     <string name="routine_kind_topic">Mots d’un thème pratiqués</string>
+    <string name="routine_line_lesson">la leçon «\u00a0%1$s\u00a0»</string>
+    <string name="routine_line_text">le texte «\u00a0%1$s\u00a0»</string>
     <string name="routine_reminder_item">%1$s\u00a0: %2$d</string>
     <string name="routine_reminder_left">Reste à faire aujourd’hui\u00a0: %1$s</string>
     <string name="shortcut_gender_long">S’entraîner au genre des noms</string>

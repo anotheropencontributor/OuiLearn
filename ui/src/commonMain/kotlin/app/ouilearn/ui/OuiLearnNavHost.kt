@@ -466,7 +466,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<ShareProgressRoute>(fullWidth = true) { back -> page(ShareProgressRoute, back) }
                 composable<SettingsRoute> { back -> TabBox(tabFrame, reselectTicks[4], readable = false) { page(SettingsRoute, back) } }
                 screen<AboutRoute> { back -> page(AboutRoute, back) }
-                screen<RoutineRoute> { back -> page(RoutineRoute, back) }
+                screen<RoutineRoute>(fullWidth = wide) { back -> page(RoutineRoute, back) }
+                screen<RoutineStepRoute> { back -> page(back.toRoute<RoutineStepRoute>(), back) }
+                screen<RoutineAddRoute> { back -> page(RoutineAddRoute, back) }
+                screen<RoutinePartRoute> { back -> page(back.toRoute<RoutinePartRoute>(), back) }
+                screen<RoutineShareRoute> { back -> page(RoutineShareRoute, back) }
+                screen<RoutineGetRoute> { back -> page(back.toRoute<RoutineGetRoute>(), back) }
                 screen<StudyRoute>(fullWidth = true) { back -> page(back.toRoute<StudyRoute>(), back) }
                 screen<EntryRoute>(fullWidth = true) { back -> page(back.toRoute<EntryRoute>(), back) }
                 screen<GrammarWordRoute> { back -> page(back.toRoute<GrammarWordRoute>(), back) }
@@ -614,6 +619,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
                 Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
                 Launch.Shortcuts -> shortcutsOpen = true
+                is Launch.Routine -> nav.navigate(RoutineGetRoute(request.code)) {
+                    if (nav.currentDestination?.hasRoute<RoutineGetRoute>() == true) popUpTo<RoutineGetRoute> { inclusive = true }
+                }
                 is Launch.Keep -> {
                     openNotes.shared = request.text
                     // The question stands over the page that is open.

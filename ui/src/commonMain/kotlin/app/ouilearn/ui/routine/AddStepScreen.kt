@@ -1,0 +1,273 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.routine
+
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.text.BrowseSearch
+import app.ouilearn.core.text.VerbTense
+import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PlaceDivider
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SearchField
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.detailLine
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.tenseHint
+import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.routine_add_step
+import app.ouilearn.ui.res.routine_all_tenses
+import app.ouilearn.ui.res.routine_all_tenses_detail
+import app.ouilearn.ui.res.routine_any_lesson
+import app.ouilearn.ui.res.routine_any_text
+import app.ouilearn.ui.res.routine_full
+import app.ouilearn.ui.res.routine_group_read
+import app.ouilearn.ui.res.routine_lesson_finished
+import app.ouilearn.ui.res.routine_one_lesson
+import app.ouilearn.ui.res.routine_one_text
+import app.ouilearn.ui.res.routine_one_topic
+import app.ouilearn.ui.res.routine_one_you_choose
+import app.ouilearn.ui.res.routine_pick_lesson
+import app.ouilearn.ui.res.routine_pick_tense
+import app.ouilearn.ui.res.routine_pick_text
+import app.ouilearn.ui.res.routine_pick_topic
+import app.ouilearn.ui.res.routine_search_lessons
+import app.ouilearn.ui.res.routine_search_texts
+import app.ouilearn.ui.res.routine_step_cards
+import app.ouilearn.ui.res.routine_text_read
+import app.ouilearn.ui.res.sayit_tab_practice
+import app.ouilearn.ui.res.search_none
+import app.ouilearn.ui.theme.Spacing
+import org.jetbrains.compose.resources.stringResource
+
+/** What a routine can ask for, in groups. [onAdded] opens the page of the new step, where its amount can be changed. */
+@Composable
+fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
+    val vm = routineViewModel()
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val done by vm.done.collectAsStateWithLifecycle()
+    var picking by rememberSaveable { mutableStateOf<RoutineKind?>(null) }
+    val taken = settings?.routine?.items.orEmpty().mapTo(HashSet()) { it.step }
+    val add = { step: RoutineStep ->
+        vm.add(step)
+        onAdded(step)
+    }
+    picking?.let { kind ->
+        PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add)
+        return
+    }
+    PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_add_step), onBack) }) { padding ->
+        val routine = settings?.routine ?: return@PageScaffold
+        val scroll = rememberScrollState()
+        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
+            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)) {
+                if (routine.items.size >= Routine.MAX_ITEMS) {
+                    Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
+                    return@Column
+                }
+                var first = true
+                GROUPS.forEach { (heading, kinds) ->
+                    val free = kinds.filter { it.chosen || RoutineStep(it) !in taken }
+                    if (free.isEmpty()) return@forEach
+                    GroupHeading(stringResource(heading), Modifier.padding(top = if (first) 0.dp else Spacing.xl, bottom = Spacing.xs))
+                    first = false
+                    Column(Modifier.bleed(PLACE_INSET)) {
+                        free.forEachIndexed { i, kind ->
+                            if (i > 0) PlaceDivider()
+                            AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** Asks which tense, topic, lesson, or text before it is added. */
+private val RoutineKind.chosen: Boolean get() = this == RoutineKind.Conjugation || needsOf
+
+private val GROUPS = listOf(
+    Res.string.routine_step_cards to listOf(RoutineKind.Reviews, RoutineKind.NewWords),
+    Res.string.sayit_tab_practice to listOf(
+        RoutineKind.Conjugation, RoutineKind.LeOuLa, RoutineKind.Topic, RoutineKind.Expressions, RoutineKind.Constructions,
+        RoutineKind.LinkingWords, RoutineKind.Mistakes, RoutineKind.Situations,
+    ),
+    Res.string.routine_group_read to listOf(RoutineKind.NamedLesson, RoutineKind.NamedText, RoutineKind.Lessons, RoutineKind.Readings),
+)
+
+@Composable
+private fun AddRow(kind: RoutineKind, amount: Int, onClick: () -> Unit) {
+    val title = when (kind) {
+        RoutineKind.Reviews -> kindLabel(kind)
+        RoutineKind.Topic -> stringResource(Res.string.routine_one_topic)
+        RoutineKind.NamedLesson -> stringResource(Res.string.routine_one_lesson)
+        RoutineKind.NamedText -> stringResource(Res.string.routine_one_text)
+        RoutineKind.Lessons -> stringResource(Res.string.routine_any_lesson)
+        RoutineKind.Readings -> stringResource(Res.string.routine_any_text)
+        else -> stringResource(kind.activity.title)
+    }
+    val detail = when {
+        kind == RoutineKind.Conjugation -> stringResource(Res.string.routine_pick_tense)
+        kind.chosen -> stringResource(Res.string.routine_one_you_choose)
+        else -> amountText(kind, amount).orEmpty()
+    }
+    val presses = remember { MutableInteractionSource() }
+    StepLine(
+        kind.stepIcon,
+        title,
+        detail,
+        Modifier.clip(MaterialTheme.shapes.medium).clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick),
+    ) { if (kind.chosen) Chevron(presses = presses) else Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
+}
+
+private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?, val french: Boolean = false)
+
+/** Which tense, topic, lesson, or text a step of [kind] asks for. Those in [taken] are in the routine already. */
+@Composable
+internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<RoutineStep>, onBack: () -> Unit, onPick: (RoutineStep) -> Unit) {
+    val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+    BackHandler(enabled = resumed, onBack = onBack)
+    val choices = choices(kind)
+    val container = appContainer()
+    val settings by container.settingsState.collectAsStateWithLifecycle()
+    var query by rememberSaveable { mutableStateOf("") }
+    var level by rememberSaveable { mutableStateOf<Level?>(null) }
+    val title = when (kind) {
+        RoutineKind.Conjugation -> Res.string.routine_pick_tense
+        RoutineKind.Topic -> Res.string.routine_pick_topic
+        RoutineKind.NamedLesson -> Res.string.routine_pick_lesson
+        else -> Res.string.routine_pick_text
+    }
+    PageScaffold(topBar = { BackBar(stringResource(title), onBack) }) { padding ->
+        val s = settings ?: return@PageScaffold
+        val all = choices ?: return@PageScaffold
+        val shownLevel = level ?: s.startLevel
+        val typed = query.trim()
+        val shown = remember(all, taken, typed, shownLevel) {
+            val search = BrowseSearch(typed, s.strictAccents)
+            // A search goes through every level, so a title typed whole is always found.
+            all.filter { it.step !in taken && if (typed.isEmpty()) it.level == null || it.level == shownLevel else search.matchesText(it.title) }
+        }
+        Column(Modifier.padding(padding).fillMaxSize()) {
+            if (kind.named) {
+                SearchField(
+                    query,
+                    { query = it },
+                    stringResource(if (kind == RoutineKind.NamedLesson) Res.string.routine_search_lessons else Res.string.routine_search_texts),
+                    Modifier.fillMaxWidth().padding(horizontal = Spacing.l),
+                )
+                if (typed.isEmpty()) LevelChips(shownLevel, { level = it }, Modifier.padding(horizontal = Spacing.l, vertical = Spacing.s))
+            }
+            val list = rememberLazyListState()
+            LaunchedEffect(shownLevel, typed) { list.scrollToItem(0) }
+            LazyScrollCueBox(state = list, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
+                LazyColumn(state = list, contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = Spacing.xl), modifier = Modifier.fillMaxSize()) {
+                    if (shown.isEmpty() && typed.isNotEmpty()) item { Quiet(stringResource(Res.string.search_none, typed), Modifier.padding(Spacing.m)) }
+                    itemsIndexed(shown, key = { _, it -> it.step.key }) { i, choice ->
+                        if (i > 0) PlaceDivider()
+                        ChoiceRow(choice, choice.step in done, level = typed.isNotEmpty()) { onPick(choice.step) }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChoiceRow(choice: Choice, done: Boolean, level: Boolean, onClick: () -> Unit) {
+    val finished = when {
+        !done -> null
+        choice.step.kind == RoutineKind.NamedLesson -> detailLine(stringResource(Res.string.routine_lesson_finished))
+        else -> detailLine(stringResource(Res.string.routine_text_read))
+    }
+    Row(
+        Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onClick).heightIn(min = 56.dp).padding(horizontal = PLACE_INSET, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(if (choice.french) fr(choice.title) else choice.title, style = MaterialTheme.typography.titleMedium)
+            val detail = listOfNotNull(choice.level?.name?.takeIf { level }, choice.detail, finished).joinToString(" · ")
+            if (detail.isNotEmpty()) Quiet(detail)
+        }
+        if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+    }
+}
+
+@Composable
+private fun choices(kind: RoutineKind): List<Choice>? {
+    val content = appContainer().content
+    val french = frenchUi()
+    if (kind == RoutineKind.Conjugation) {
+        return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_tenses), stringResource(Res.string.routine_all_tenses_detail), null)) +
+            VerbTense.entries.map { Choice(RoutineStep(kind, it.name), tenseLabel(it), tenseHint(it)?.let { hint -> detailLine(hint) }, null, french = true) }
+    }
+    val found by produceState<List<Choice>?>(null, kind, french) {
+        value = when (kind) {
+            RoutineKind.Topic -> content.topics().map { Choice(RoutineStep(kind, it.id), it.title(french), null, null, french) }
+            RoutineKind.NamedLesson -> content.lessons().lessons.map { Choice(RoutineStep(kind, it.id), it.title(french), null, it.level, french) }
+            else -> content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level, french = true) }
+        }
+    }
+    return found
+}

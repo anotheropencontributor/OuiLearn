@@ -289,6 +289,12 @@ Progress answers one question first: how many French words do I know? A word bei
 
 The app is a supplement to other ways of learning and doesn't assess anyone. So the picture a learner can share says what they did and never how well: new words, lessons, and texts, with no level, score, streak, or comparison. A quiet week shows the words the learner is keeping. The picture is the one decorated thing in the app, since it is meant for other people to look at. Nothing in the app suggests sharing it.
 
+### Sharing a routine
+
+A routine can go from one learner to another, or to a second device, as a message with a code at its end. The message says in words what the routine asks for, so it is of use to someone without the app, and any app that sends text can carry it. The code holds the steps and days alone. Nothing comes back to whoever sent it, and the app says what the message holds before it is sent.
+
+A routine that arrives is shown before it changes anything. Using it leaves the level, the daily goal, new cards a day, the goals, and the streak as they were, and the routine it replaces is kept to go back to.
+
 ### No server
 
 Feedback and card corrections open a pre-filled GitHub issue in the browser. There is no account, sync service, or analytics. The Android app doesn't request the INTERNET permission.

@@ -96,6 +96,19 @@ class RoutinesTest {
         assertEquals(before.copy(routine = mine.copy(enabled = true, name = "Week 3", days = shared.days, items = shared.items), savedRoutines = listOf(mine.plan())), after)
     }
 
+    @Test
+    fun aStepAddedOnTheRoutinesPageDoesNotTurnItOn() = runBlocking {
+        settings.update { it.copy(routine = Routine(enabled = false, days = setOf(2))) }
+        routines.add(RoutineStep(RoutineKind.LeOuLa), again = false)
+        routines.add(RoutineStep(RoutineKind.LeOuLa), again = false)
+        assertEquals(Routine(enabled = false, days = setOf(2), items = Routine.DEFAULT_ITEMS + RoutineItem(RoutineKind.LeOuLa)), settings.current().routine)
+        // Steps someone sent are there to be used, so those do.
+        val before = routines.add(shared)
+        assertTrue(settings.current().routine.enabled)
+        routines.undo(before)
+        assertEquals(before, settings.current())
+    }
+
     /** A save that failed after it was written runs again, and must not lose the routine before. */
     @Test
     fun usingTheSameRoutineTwiceKeepsTheOneBefore() = runBlocking {

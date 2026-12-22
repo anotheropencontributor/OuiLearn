@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineStep
 
 /**
@@ -20,16 +21,34 @@ import app.ouilearn.core.routine.RoutineStep
  * done. The routine that was in use is kept, to go back to.
  */
 class Routines(private val settings: SettingsRepository, private val activity: ActivityProgress) {
-    /** Uses [plan] from now on. The lessons and texts in [again] are done already, and are to be done once more. */
-    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet()) {
+    /**
+     * Uses [plan] from now on. The lessons and texts in [again] are done already, and are to be done
+     * once more. Returns the settings before, for [undo].
+     */
+    suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings {
+        val before = settings.current()
         val new = plan.asking(again)
         settings.update { it.usingRoutine(new) }
+        return before
     }
 
-    /** Puts the steps of [plan] that the routine doesn't have after its own. */
-    suspend fun add(plan: Routine, again: Set<RoutineStep> = emptySet()) {
+    /** Puts the steps of [plan] that the routine doesn't have after its own. Returns the settings before, for [undo]. */
+    suspend fun add(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings {
+        val before = settings.current()
         val new = plan.asking(again)
-        settings.update { it.copy(routine = it.routine.plusSteps(new)) }
+        settings.update { it.copy(routine = it.routine.plusSteps(new).copy(enabled = true)) }
+        return before
+    }
+
+    /** Adds one step at the end, from the routine's own page. A routine that is turned off stays off. */
+    suspend fun add(step: RoutineStep, again: Boolean) {
+        if (again) activity.forgetToday(setOf(step))
+        settings.update { it.copy(routine = it.routine.plusSteps(Routine(days = it.routine.days, items = listOf(RoutineItem(step.kind, of = step.of, again = again))))) }
+    }
+
+    /** Puts the routine and those kept besides it back to what they were in [before]. */
+    suspend fun undo(before: Settings) = settings.update {
+        it.copy(routine = it.routine.using(before.routine).copy(enabled = before.routine.enabled), savedRoutines = before.savedRoutines)
     }
 
     /** Takes the lessons and texts in [done] out of the routine, which goes on with the rest. */

@@ -66,7 +66,14 @@ import app.ouilearn.ui.phrasebook.SituationsScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ListenScreen
 import app.ouilearn.ui.reading.ReadingScreen
+import app.ouilearn.ui.routine.AddStepScreen
+import app.ouilearn.ui.routine.RoutineGetScreen
+import app.ouilearn.ui.routine.RoutineLinks
+import app.ouilearn.ui.routine.RoutinePart
+import app.ouilearn.ui.routine.RoutinePartScreen
 import app.ouilearn.ui.routine.RoutineScreen
+import app.ouilearn.ui.routine.RoutineStepScreen
+import app.ouilearn.ui.routine.ShareRoutineScreen
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
@@ -160,7 +167,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
 
@@ -502,6 +509,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onEditRoutine = { nav.open(RoutineRoute) },
+            onAddStep = { nav.open(RoutineAddRoute) },
             onOpenStep = { openStep(it) },
             onOpenPart = { nav.open(ProgressPartRoute(it.name)) },
             onPractise = { nav.open(StudyRoute(words = it.joinToString(","))) },
@@ -531,7 +539,26 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             startAt = tabs.settingsFolder,
         )
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
-        RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }) }
+        RoutineRoute -> swipe(true) {
+            RoutineScreen(
+                onBack = { nav.close() },
+                open = RoutineLinks(
+                    step = { nav.open(RoutineStepRoute(it.key)) },
+                    add = { nav.open(RoutineAddRoute) },
+                    part = { nav.open(RoutinePartRoute(it.name)) },
+                    share = { nav.open(RoutineShareRoute) },
+                    paste = { nav.open(RoutineGetRoute()) },
+                ),
+            )
+        }
+        is RoutineStepRoute -> swipe(true) { RoutineStep.ofKey(route.step)?.let { RoutineStepScreen(it, onBack = { nav.close() }) } }
+        RoutineAddRoute -> swipe(true) { AddStepScreen(onBack = { nav.close() }, onAdded = { nav.replace(RoutineStepRoute(it.key)) }) }
+        is RoutinePartRoute -> swipe(true) { RoutinePartScreen(RoutinePart.valueOf(route.part), onBack = { nav.close() }) }
+        RoutineShareRoute -> swipe(true) { ShareRoutineScreen(onBack = { nav.close() }) }
+        is RoutineGetRoute -> swipe(true) {
+            // From a shared text the learner hasn't seen the routine's page yet, so what they chose shows there.
+            RoutineGetScreen(route.code, onBack = { nav.close() }, onDone = { if (route.code == null) nav.close() else nav.replace(RoutineRoute) })
+        }
         is StudyRoute -> {
             val mode = StudyMode.entries.firstOrNull { it.name == route.mode } ?: StudyMode.All
             StudyScreen(

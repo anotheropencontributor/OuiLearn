@@ -234,13 +234,6 @@ data class Routine(
     /** Nothing but reviews and new words, which **Study** on Today covers. */
     val coveredByStudy: Boolean get() = items.all { it.kind.linked }
 
-    /** The kinds of step it can still take, for a list to add from. None once it is full. */
-    val addable: List<RoutineKind>
-        get() = if (items.size >= MAX_ITEMS) emptyList() else RoutineKind.entries.filter { kind -> !kind.needsOf && items.none { it.step == RoutineStep(kind) } }
-
-    /** The same routine with a step of [kind] at its end, asking for the usual amount. */
-    fun plus(kind: RoutineKind): Routine = if (kind in addable) copy(items = items + RoutineItem(kind)) else this
-
     /** Whether this asks for the same as [other] on the same days, whatever its goals, reminders, and name. */
     fun asksTheSameAs(other: Routine): Boolean {
         // The amounts of reviews and new words are study settings, not the routine's.
@@ -267,7 +260,6 @@ data class Routine(
     fun plusSteps(plan: Routine): Routine {
         val new = plan.items.filter { step -> items.none { it.step == step.step } }.take((MAX_ITEMS - items.size).coerceAtLeast(0))
         return copy(
-            enabled = true,
             items = items + new.map { if (it.kind.named) it else it.copy(days = (it.days ?: plan.days).takeIf { own -> own != days }) },
         )
     }

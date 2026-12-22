@@ -278,23 +278,13 @@ class RoutineTest {
     }
 
     @Test
-    fun stepsToAddLeaveOutTheOnesItHas() {
+    fun aRoutineOfCardsIsCoveredByStudy() {
         val start = Routine()
         assertTrue(start.onlyFlashcards)
-        assertFalse(RoutineKind.Reviews in start.addable)
-        assertTrue(start.addable.none { it.needsOf })
-        val more = start.plus(RoutineKind.Conjugation)
-        assertEquals(listOf(RoutineKind.Reviews, RoutineKind.Conjugation), more.items.map { it.kind })
-        assertFalse(more.onlyFlashcards)
-        assertFalse(more.coveredByStudy)
-        assertEquals(more, more.plus(RoutineKind.Conjugation))
-        // One tense in the routine still leaves the whole trainer to add.
-        val tense = Routine(items = listOf(RoutineItem(RoutineKind.Conjugation, of = "present")))
-        assertTrue(RoutineKind.Conjugation in tense.addable)
-        assertTrue(start.plus(RoutineKind.NewWords).coveredByStudy)
-        val full = Routine(items = List(Routine.MAX_ITEMS) { RoutineItem(RoutineKind.NamedText, of = "text-$it") })
-        assertTrue(full.addable.isEmpty())
-        assertEquals(full, full.plus(RoutineKind.Reviews))
+        val words = start.copy(items = start.items + RoutineItem(RoutineKind.NewWords))
+        assertFalse(words.onlyFlashcards)
+        assertTrue(words.coveredByStudy)
+        assertFalse(start.copy(items = start.items + RoutineItem(RoutineKind.Conjugation)).coveredByStudy)
     }
 
     /** A shared routine can ask for a lesson the learner has done already. */

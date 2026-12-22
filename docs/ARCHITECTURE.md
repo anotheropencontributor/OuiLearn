@@ -162,7 +162,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
-| [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `ui/routine` |
+| [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine` |
 | [Streak](FEATURES.md#streak) | `StatsRepository`, `RoutineTracker`, `ActivityProgress` |
 | [Progress](FEATURES.md#progress) | `ui/stats` |
 | [Sharing progress](FEATURES.md#sharing-progress) | `ui/share`, `data/SharedProgress.kt` |

@@ -61,8 +61,14 @@ import kotlinx.serialization.Serializable
 /** Easier words to pick from a list; with [known], a level whose words all start out ticked. */
 @Serializable data class PickWordsRoute(val known: String? = null)
 
-/** [paragraph] opens the text there, counted from 0 over the whole text, instead of where the learner stopped. */
-@Serializable data class ReadingRoute(val id: String, val paragraph: Int? = null)
+/**
+ * [paragraph] opens the text there, counted from 0 over the whole text, instead of where the learner
+ * stopped. With [listen] it is read aloud as it opens.
+ */
+@Serializable data class ReadingRoute(val id: String, val paragraph: Int? = null, val listen: Boolean = false)
+
+/** The texts, to pick one to listen to. */
+@Serializable object ListenRoute
 @Serializable data class EntryRoute(val id: String)
 @Serializable data class GrammarWordRoute(val term: String)
 @Serializable data class EditRoute(val id: String? = null, val term: String? = null)

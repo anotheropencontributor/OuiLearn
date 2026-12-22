@@ -33,6 +33,7 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
@@ -72,6 +73,8 @@ class FreePracticeTest {
         override val speaking: StateFlow<String?> = MutableStateFlow(null)
 
         override fun speak(text: String, settings: Settings) = Unit
+
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
 
         override fun stop() = Unit
     }

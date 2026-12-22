@@ -1373,6 +1373,8 @@
     <string name="practice_linking_line">donc, cependant…</string>
     <string name="practice_situations">What would you say?</string>
     <string name="practice_situations_line">Find the right expression for a situation</string>
+    <string name="practice_listening">Listening</string>
+    <string name="practice_listen_line">A text read aloud, one paragraph at a time</string>
     <string name="browse_home_search">Search words, lessons, and texts</string>
     <string name="browse_your_words">Your words</string>
     <string name="browse_known">Known</string>
@@ -1403,7 +1405,7 @@
     <string name="grammar_builds_on">Builds on</string>
     <string name="grammar_in_texts">In the texts</string>
     <string name="grammar_also">Also in</string>
-    <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. When you have finished a lesson with something to practise, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
+    <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. When you have finished a lesson with something to practise, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="info_grammar_body">Every point of grammar in the lessons, at all levels. Each has a page with its lessons, the lessons those build on, common mistakes, practice, and sentences from the reading texts. Open a sentence to read on from there.\n\nTenses and moods keep their French names, as in French courses.</string>
     <string name="shortcut_study">Study</string>
     <string name="shortcut_study_long">Start studying</string>
@@ -1618,7 +1620,7 @@
     <string name="info_situations_title">Situations</string>
     <string name="info_situations_body">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Tap one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_title">Reading</string>
-    <string name="info_reading_body">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Tap any word for its meaning, gender, and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
+    <string name="info_reading_body">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Tap any word for its meaning, gender, and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="info_easier_title">Easier words</string>
     <string name="info_easier_body">Words below your level that you haven’t sorted yet. Sort them one by one, or pick from a list. Words you know come back only every few months, and the ones you don’t know go first in your new cards. You can also let a few of them join your new cards each day.</string>
     <string name="info_mistakes_title">Common mistakes</string>
@@ -1626,7 +1628,7 @@
     <string name="info_gender_title">Le or la?</string>
     <string name="info_gender_body">The endings that give a noun’s gender away, how reliable each one is, and the usual exceptions. The rounds bring back the nouns you missed first.</string>
     <string name="info_topics_title">Topics</string>
-    <string name="info_topics_body">Word lists by theme. Focus on a topic to add its words to your new cards, first or mixed in, or practise it on its own. Stories in Reading link to Arts and culture.</string>
+    <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practise it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Stories in Reading link to Arts and culture.</string>
     <string name="sayit_tab_reading">Reading</string>
     <string name="reading_card_retold">After %1$s, %2$d · %3$d min</string>
     <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
@@ -1712,6 +1714,18 @@
         <item quantity="one">Show %1$d more</item>
         <item quantity="other">Show %1$d more</item>
     </plurals>
+    <string name="listen_to_text">Listen to a text</string>
+    <string name="listen_unfinished">Not finished yet</string>
+    <string name="listen_tap">Tap any paragraph to hear it from there</string>
+    <string name="listen_from_here">Listen from here</string>
+    <string name="listen_whole">Listen to the whole text</string>
+    <string name="listen_slow">Slow</string>
+    <string name="listen_pause">Pause</string>
+    <string name="listen_previous">Previous paragraph</string>
+    <string name="listen_next">Next paragraph</string>
+    <string name="listen_stop">Stop listening</string>
+    <string name="listen_no_voice">No French voice on this device</string>
+    <string name="listen_no_voice_help">Add one in the device’s settings, then come back. Everything else works without it.</string>
     <string name="conj_title">Conjugation</string>
     <string name="conj_mode_title">What to practise</string>
     <string name="conj_mode_conjugate">Conjugate</string>
@@ -1988,8 +2002,10 @@
     <string name="settings_mark_words_summary_click">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations, and reading. Click any word to see what it means.</string>
     <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practise it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
-    <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Click any word for its meaning, gender, and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
+    <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Click any word for its meaning, gender, and register, and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
+    <string name="listen_tap_click">Click any paragraph to hear it from there</string>
+    <string name="listen_no_voice_help_click">Add one in the computer’s settings, or install eSpeak NG on Linux, then come back. Everything else works without it.</string>
     <string name="settings_reminder_help_open">Only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>
     <string name="shortcuts_title">Keyboard shortcuts</string>
     <string name="shortcuts_anywhere">Anywhere</string>

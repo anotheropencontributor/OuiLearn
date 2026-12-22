@@ -28,6 +28,7 @@ import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.info_lessons_title
 import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.info_situations_title
+import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
@@ -67,6 +68,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<GenderRoute>() || destination.hasRoute<GenderDrillRoute>() -> Res.string.gender_title
         destination.hasRoute<ConjugationRoute>() -> Res.string.conj_title
         destination.hasRoute<LessonRoute>() -> Res.string.info_lessons_title
+        destination.hasRoute<ListenRoute>() -> Res.string.listen_to_text
         destination.hasRoute<ReadingRoute>() -> Res.string.info_reading_title
         destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() -> Res.string.info_situations_title
         destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations

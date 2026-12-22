@@ -17,16 +17,24 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
 import app.ouilearn.data.VoiceAccent
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import kotlinx.cinterop.ObjCSignatureOverride
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import platform.AVFAudio.AVAudioSession
 import platform.AVFAudio.AVAudioSessionCategoryAmbient
 import platform.AVFAudio.AVAudioSessionCategoryOptionDuckOthers
+import platform.AVFAudio.AVAudioSessionCategoryOptions
 import platform.AVFAudio.AVAudioSessionCategoryPlayback
+import platform.AVFAudio.AVAudioSessionInterruptionNotification
 import platform.AVFAudio.AVAudioSessionModeDefault
 import platform.AVFAudio.AVAudioSessionModeSpokenAudio
+import platform.AVFAudio.AVAudioSessionRouteChangeNotification
+import platform.AVFAudio.AVAudioSessionRouteChangeReasonKey
+import platform.AVFAudio.AVAudioSessionRouteChangeReasonOldDeviceUnavailable
 import platform.AVFAudio.AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
 import platform.AVFAudio.AVSpeechBoundary
 import platform.AVFAudio.AVSpeechSynthesisVoice
@@ -39,7 +47,10 @@ import platform.AVFAudio.AVSpeechUtteranceDefaultSpeechRate
 import platform.AVFAudio.AVSpeechUtteranceMaximumSpeechRate
 import platform.AVFAudio.AVSpeechUtteranceMinimumSpeechRate
 import platform.AVFAudio.setActive
+import platform.Foundation.NSNotificationCenter
+import platform.Foundation.NSOperationQueue
 import platform.darwin.NSObject
+import platform.darwin.NSObjectProtocol
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
 
@@ -54,14 +65,17 @@ class IosSpeaker : Speaker {
     override val speaking: StateFlow<String?> = _speaking.asStateFlow()
     private var current: AVSpeechUtterance? = null
 
+    /** What [current] owes its answer to, when it is part of a text being [read]. */
+    private var ending: CompletableDeferred<SpeechEnd>? = null
+
     private val delegate = object : NSObject(), AVSpeechSynthesizerDelegateProtocol {
         @ObjCSignatureOverride
         override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, didFinishSpeechUtterance: AVSpeechUtterance) =
-            onMain { finished(didFinishSpeechUtterance) }
+            onMain { finished(didFinishSpeechUtterance, SpeechEnd.Finished) }
 
         @ObjCSignatureOverride
         override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, didCancelSpeechUtterance: AVSpeechUtterance) =
-            onMain { finished(didCancelSpeechUtterance) }
+            onMain { finished(didCancelSpeechUtterance, SpeechEnd.Stopped) }
     }
 
     init {
@@ -74,31 +88,87 @@ class IosSpeaker : Speaker {
         if (spoken.isBlank()) return
         if (_speaking.value == spoken) return stop()
         stop()
+        playSession(AVAudioSessionCategoryOptionDuckOthers)
+        begin(spoken, settings, voice(accent(settings)), null)
+    }
+
+    /** A whole text holds other audio back rather than lowering it: two stories at once are none. */
+    override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
+        stop()
+        val voice = voice(accent(settings)) ?: return SpeechEnd.NoVoice
+        playSession(0u)
+        val watching = watchForOtherAudio()
+        try {
+            texts.forEachIndexed { i, text ->
+                onStart(i)
+                val end = CompletableDeferred<SpeechEnd>()
+                begin(text, settings, voice, end)
+                try {
+                    val how = end.await()
+                    if (how != SpeechEnd.Finished) return how
+                } catch (e: CancellationException) {
+                    if (ending === end) stop()
+                    throw e
+                }
+            }
+            return SpeechEnd.Finished
+        } finally {
+            watching.forEach { NSNotificationCenter.defaultCenter.removeObserver(it) }
+            // Another text may have started by now, and the session is its own.
+            if (current == null) quietSession()
+        }
+    }
+
+    private fun begin(spoken: String, settings: Settings, voice: AVSpeechSynthesisVoice?, end: CompletableDeferred<SpeechEnd>?) {
         val utterance = AVSpeechUtterance(string = spoken)
-        utterance.voice = voice(accent(settings))
+        utterance.voice = voice
         utterance.rate = (AVSpeechUtteranceDefaultSpeechRate * settings.speechRate)
             .coerceIn(AVSpeechUtteranceMinimumSpeechRate, AVSpeechUtteranceMaximumSpeechRate)
-        val session = AVAudioSession.sharedInstance()
-        session.setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionModeSpokenAudio, AVAudioSessionCategoryOptionDuckOthers, null)
-        session.setActive(true, null)
         current = utterance
+        ending = end
         _speaking.value = spoken
         synthesizer.speakUtterance(utterance)
     }
 
     override fun stop() {
         if (current == null) return
+        val end = ending
         current = null
+        ending = null
         _speaking.value = null
         synthesizer.stopSpeakingAtBoundary(AVSpeechBoundary.AVSpeechBoundaryImmediate)
         quietSession()
+        end?.complete(SpeechEnd.Stopped)
     }
 
-    private fun finished(utterance: AVSpeechUtterance) {
+    private fun finished(utterance: AVSpeechUtterance, how: SpeechEnd) {
         if (current !== utterance) return
+        val end = ending
         current = null
+        ending = null
         _speaking.value = null
-        quietSession()
+        // The next paragraph of a text follows at once, and keeps the session.
+        if (end == null) quietSession() else end.complete(how)
+    }
+
+    /** A call, or headphones pulled out, ends a text being read. */
+    private fun watchForOtherAudio(): List<NSObjectProtocol> {
+        val center = NSNotificationCenter.defaultCenter
+        val queue = NSOperationQueue.mainQueue
+        return listOf(
+            center.addObserverForName(AVAudioSessionInterruptionNotification, null, queue) { stop() },
+            center.addObserverForName(AVAudioSessionRouteChangeNotification, null, queue) { note ->
+                // Compared as text: the number may come out of the map as an NSNumber or as one of Kotlin's own.
+                val reason = note?.userInfo?.get(AVAudioSessionRouteChangeReasonKey)?.toString()
+                if (reason == AVAudioSessionRouteChangeReasonOldDeviceUnavailable.toString()) stop()
+            },
+        )
+    }
+
+    private fun playSession(options: AVAudioSessionCategoryOptions) {
+        val session = AVAudioSession.sharedInstance()
+        session.setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionModeSpokenAudio, options, null)
+        session.setActive(true, null)
     }
 
     /** Back to the session the app's sounds use, which the ring switch silences, letting other audio come back up. */

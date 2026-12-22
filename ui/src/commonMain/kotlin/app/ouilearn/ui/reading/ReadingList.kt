@@ -116,6 +116,7 @@ import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.browse_filters_count
 import app.ouilearn.ui.res.lessons_your_level
+import app.ouilearn.ui.res.listen_unfinished
 import app.ouilearn.ui.res.reading_card_original
 import app.ouilearn.ui.res.reading_card_retold
 import app.ouilearn.ui.res.reading_card_written
@@ -408,7 +409,16 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, listen: Boo
     val colors = MaterialTheme.colorScheme
     Surface(color = colors.secondaryContainer, contentColor = colors.onSecondaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline(), modifier = modifier) {
         Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(if (position != null) Res.string.reading_continue else Res.string.reading_next_up), style = MaterialTheme.typography.labelLarge)
+            Text(
+                stringResource(
+                    when {
+                        position == null -> Res.string.reading_next_up
+                        listen -> Res.string.listen_unfinished
+                        else -> Res.string.reading_continue
+                    },
+                ),
+                style = MaterialTheme.typography.labelLarge,
+            )
             Column {
                 Text(
                     fr(text.title),

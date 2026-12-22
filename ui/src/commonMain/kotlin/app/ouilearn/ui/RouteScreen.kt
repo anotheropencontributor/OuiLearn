@@ -58,6 +58,7 @@ import app.ouilearn.ui.phrasebook.PractiseScreen
 import app.ouilearn.ui.phrasebook.SituationScreen
 import app.ouilearn.ui.phrasebook.SituationsScreen
 import app.ouilearn.ui.phrases.PhraseScreen
+import app.ouilearn.ui.reading.ListenScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.routine.RoutineScreen
 import app.ouilearn.ui.routine.activity
@@ -152,7 +153,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, is LookUpRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, ListenRoute, is LookUpRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
 
@@ -460,17 +461,25 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         }
         is PickWordsRoute -> swipe(true) { PickWordsScreen(known = route.known, onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }) }
         is SituationRoute -> swipe(true) { situationPage(route.id) { nav.close() } }
+        ListenRoute -> swipe(true) {
+            ListenScreen(
+                onBack = { nav.close() },
+                onSearch = { nav.open(SearchRoute) },
+                onOpen = { nav.open(ReadingRoute(it, listen = true)) },
+            )
+        }
         is ReadingRoute -> {
             swipe(true) {
                 ReadingScreen(
                     route.id,
                     paragraph = route.paragraph,
+                    listen = route.listen,
                     onBack = { nav.close() },
                     onOpenEntry = { nav.open(EntryRoute(it)) },
                     onMakeOwn = { nav.open(EditRoute(term = it)) },
                     onOpenLink = openLink,
                     // The next text replaces this one, so back still returns to the list.
-                    onOpenReading = { nav.replace(ReadingRoute(it)) },
+                    onOpenReading = { nav.replace(ReadingRoute(it, listen = route.listen)) },
                 )
             }
         }

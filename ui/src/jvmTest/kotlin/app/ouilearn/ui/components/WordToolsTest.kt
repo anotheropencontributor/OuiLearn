@@ -26,6 +26,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
@@ -54,6 +55,8 @@ class WordToolsTest {
         override val speaking: StateFlow<String?> = MutableStateFlow(null)
 
         override fun speak(text: String, settings: Settings) = Unit
+
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
 
         override fun stop() = Unit
     }

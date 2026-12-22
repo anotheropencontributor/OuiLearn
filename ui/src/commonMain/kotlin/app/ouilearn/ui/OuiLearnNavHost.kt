@@ -444,6 +444,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<GrammarPointRoute> { back -> page(back.toRoute<GrammarPointRoute>(), back) }
                 screen<LookUpRoute>(fullWidth = wide) { back -> page(back.toRoute<LookUpRoute>(), back) }
                 composable<PhrasebookRoute> { back -> TabBox(tabFrame, reselectTicks[1]) { page(PhrasebookRoute, back) } }
+                screen<ListenRoute>(fullWidth = wide) { back -> page(ListenRoute, back) }
                 screen<ReadingRoute>(fullWidth = true) { back -> page(back.toRoute<ReadingRoute>(), back) }
                 screen<LessonRoute>(fullWidth = true) { back -> page(back.toRoute<LessonRoute>(), back) }
                 screen<PickWordsRoute> { back -> page(back.toRoute<PickWordsRoute>(), back) }

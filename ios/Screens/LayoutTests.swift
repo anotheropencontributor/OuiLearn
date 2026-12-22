@@ -93,7 +93,7 @@ final class LayoutTests: XCTestCase {
      */
     private func readingPages(_ name: String) {
         press("2")
-        if tap("Reading", atStart: true), tap("Un mot sur le frigo") {
+        if tap("Reading", atStart: true), tap("Petites annonces") {
             page("\(name)-text", audit: false)
             back()
         }

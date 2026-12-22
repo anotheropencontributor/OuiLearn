@@ -391,6 +391,9 @@ class WordTools(
     private val text = MutableStateFlow(OpenText())
     private var sheetJob: Job? = null
     private var learningId: String? = null
+
+    /** What the voice was last asked for here, as it reads it. */
+    private var asked: String? = null
     private val _marks = MutableStateFlow<WordMarks?>(null)
     val marks: StateFlow<WordMarks?> = _marks.asStateFlow()
     private val _sheet = MutableStateFlow<WordSheetUi?>(null)
@@ -537,7 +540,13 @@ class WordTools(
     }
 
     fun speak(text: String) {
+        asked = Speaker.speakable(text)
         scope.launch { speaker.speak(text, settingsRepo.current()) }
+    }
+
+    /** Stops the voice if it still reads what was asked for here, and leaves another page's alone. */
+    fun hush() {
+        if (asked != null && speaker.speaking.value == asked) speaker.stop()
     }
 
     companion object {

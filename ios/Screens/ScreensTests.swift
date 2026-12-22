@@ -253,12 +253,11 @@ final class ScreensTests: XCTestCase {
     }
 
     private func openReading(_ words: String, title: String) {
-        var field = app.textFields.firstMatch
-        if !field.waitForExistence(timeout: 5) {
-            field = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Search titles")).firstMatch
-        }
+        // The list's search opens the one search, whose field is in the bar.
+        guard tap(labelStartingWith: "Search") else { return }
+        let field = app.searchFields.firstMatch
         guard field.waitForExistence(timeout: 5) else {
-            print("LAYOUTNOTE no reading search field")
+            print("LAYOUTNOTE no search field for the texts")
             return
         }
         field.tap()
@@ -271,7 +270,7 @@ final class ScreensTests: XCTestCase {
         app.typeText("\n")
         sleep(2)
         let card = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label CONTAINS %@ AND elementType != %d", title, XCUIElement.ElementType.textField.rawValue))
+            .matching(NSPredicate(format: "label CONTAINS %@ AND elementType != %d", title, XCUIElement.ElementType.searchField.rawValue))
             .firstMatch
         guard card.waitForExistence(timeout: 10) else {
             print("LAYOUTNOTE no reading titled \(title)")
@@ -295,8 +294,11 @@ final class ScreensTests: XCTestCase {
         } else {
             print("LAYOUTNOTE no translation button")
         }
-        app.navigationBars.buttons.firstMatch.tap()
-        sleep(2)
+        // Back to the search, and from there to the list.
+        for _ in 0..<2 {
+            app.navigationBars.buttons.firstMatch.tap()
+            sleep(2)
+        }
     }
 
     /** A new simulator's keyboard opens with a page of tips over it; its Continue button puts it away. */

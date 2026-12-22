@@ -15,10 +15,13 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
 import app.ouilearn.data.VoiceAccent
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.io.IOException
 import java.io.OutputStream
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -45,7 +48,8 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
     /** The command silencing the speech stopped last, which the next text waits for. */
     private var silencing: Process? = null
 
-    private class Request(val text: String)
+    /** [end] gets the answer for a text that is part of a longer one being [read]. */
+    private class Request(val text: String, val end: CompletableDeferred<SpeechEnd>? = null)
 
     @Synchronized
     override fun speak(text: String, settings: Settings) {
@@ -53,15 +57,36 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
         if (spoken.isBlank()) return
         if (asked?.text == spoken) return stop()
         stop()
-        val voice = engine ?: return
-        val request = Request(spoken)
-        asked = request
-        val command = voice.command(spoken, accent(settings), settings.speechRate)
-        // Off the screen's thread: starting a command and handing it a long paragraph can take a moment.
-        scope.launch { read(request, command, voice.input(spoken)) }
+        begin(engine ?: return, Request(spoken), settings)
     }
 
-    private fun read(request: Request, command: List<String>, input: String?) {
+    override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd {
+        stop()
+        val voice = engine?.takeIf { it.french } ?: return SpeechEnd.NoVoice
+        texts.forEachIndexed { i, text ->
+            onStart(i)
+            val end = CompletableDeferred<SpeechEnd>()
+            begin(voice, Request(text, end), settings)
+            try {
+                val how = end.await()
+                if (how != SpeechEnd.Finished) return how
+            } catch (e: CancellationException) {
+                synchronized(this) { if (asked?.end === end) stop() }
+                throw e
+            }
+        }
+        return SpeechEnd.Finished
+    }
+
+    @Synchronized
+    private fun begin(voice: SpeechEngine, request: Request, settings: Settings) {
+        asked = request
+        val command = voice.command(request.text, accent(settings), settings.speechRate)
+        // Off the screen's thread: starting a command and handing it a long paragraph can take a moment.
+        scope.launch { run(request, command, voice.input(request.text)) }
+    }
+
+    private fun run(request: Request, command: List<String>, input: String?) {
         // Speech Dispatcher's cancel silences whatever it is reading when it arrives, so the next
         // text starts once the cancel is through, or the cancel could take that one instead.
         val before = synchronized(this) { silencing }
@@ -72,6 +97,7 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
                 ProcessBuilder(command).redirectErrorStream(true).start()
             } catch (_: Exception) {
                 asked = null
+                request.end?.complete(SpeechEnd.Failed)
                 return
             }.also {
                 process = it
@@ -88,13 +114,14 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
             started.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
         } catch (_: IOException) {
         }
-        started.waitFor()
-        finished(request)
+        finished(request, started.waitFor())
     }
 
     @Synchronized
     override fun stop() {
+        val before = asked
         asked = null
+        before?.end?.complete(SpeechEnd.Stopped)
         val running = process ?: return
         process = null
         _speaking.value = null
@@ -105,11 +132,17 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
     }
 
     @Synchronized
-    private fun finished(request: Request) {
+    private fun finished(request: Request, exit: Int) {
         if (asked !== request) return
         asked = null
         process = null
         _speaking.value = null
+        val how = when (exit) {
+            0 -> SpeechEnd.Finished
+            NO_FRENCH_VOICE -> SpeechEnd.NoVoice
+            else -> SpeechEnd.Failed
+        }
+        request.end?.complete(how)
     }
 
     private fun accent(settings: Settings): VoiceAccent = when (settings.voiceAccent) {
@@ -122,6 +155,9 @@ class DesktopSpeaker(private val engine: SpeechEngine? = SpeechEngine.find()) : 
     }
 }
 
+/** What the Windows command exits with when no French voice is installed. */
+private const val NO_FRENCH_VOICE = 3
+
 /** A speech command and how to call it; [command] never puts the text where it could be read as an option. */
 sealed class SpeechEngine {
     /** The command line that reads [text] in [accent] at [rate] (1 is normal speed). */
@@ -129,6 +165,9 @@ sealed class SpeechEngine {
 
     /** What to write to the command's input, for commands that read the text from there. */
     open fun input(text: String): String? = null
+
+    /** False when the computer is known to have no French voice; Windows says so only once it is asked to read. */
+    open val french: Boolean = true
 
     /** A command that silences speech already handed to a service, which stopping the process doesn't. */
     open fun stopCommand(): List<String>? = null
@@ -151,6 +190,8 @@ sealed class SpeechEngine {
 
     /** macOS's own voices: [france] and [canada] are the names `say -v ?` lists for fr_FR and fr_CA. */
     data class Say(val france: String?, val canada: String?) : SpeechEngine() {
+        override val french = france != null || canada != null
+
         override fun command(text: String, accent: VoiceAccent, rate: Float): List<String> {
             val voice = (if (accent == VoiceAccent.Quebec) canada ?: france else france ?: canada)
             return listOfNotNull("say", voice?.let { "-v" }, voice, "-r", (180 * rate).toInt().toString())
@@ -170,7 +211,7 @@ sealed class SpeechEngine {
                 "\$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
                 "\$v = \$s.GetInstalledVoices() | ForEach-Object { \$_.VoiceInfo } | Where-Object { \$_.Culture.Name -like 'fr-*' } | " +
                 "Sort-Object { \$_.Culture.Name -ne '$culture' } | Select-Object -First 1; " +
-                "if (-not \$v) { exit 3 }; \$s.SelectVoice(\$v.Name); \$s.Rate = $speed; \$s.Speak([Console]::In.ReadToEnd())"
+                "if (-not \$v) { exit $NO_FRENCH_VOICE }; \$s.SelectVoice(\$v.Name); \$s.Rate = $speed; \$s.Speak([Console]::In.ReadToEnd())"
             return listOf("powershell", "-NoProfile", "-NonInteractive", "-Command", script)
         }
 

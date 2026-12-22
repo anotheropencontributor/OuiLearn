@@ -22,6 +22,7 @@ import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.FilterList
 import androidx.compose.material.icons.outlined.FitnessCenter
 import androidx.compose.material.icons.outlined.FormatQuote
+import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Link
@@ -43,6 +44,7 @@ import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.GrammarRoute
+import app.ouilearn.ui.ListenRoute
 import app.ouilearn.ui.MistakesRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.PractiseRoute
@@ -69,6 +71,7 @@ import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
@@ -81,6 +84,7 @@ import app.ouilearn.ui.res.practice_constructions_line
 import app.ouilearn.ui.res.practice_expressions_line
 import app.ouilearn.ui.res.practice_gender_line
 import app.ouilearn.ui.res.practice_linking_line
+import app.ouilearn.ui.res.practice_listen_line
 import app.ouilearn.ui.res.practice_mistakes_line
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practice_situations_line
@@ -113,6 +117,7 @@ val SearchPlace.look: PlaceLook
             PlaceLook(Icons.Outlined.Extension, Res.string.phrase_constructions_title, Res.string.practice_constructions_line, PhraseRoute(PhraseKind.Constructions.name))
         SearchPlace.LinkingWords ->
             PlaceLook(Icons.Outlined.Link, Res.string.phrase_linking_title, Res.string.practice_linking_line, PhraseRoute(PhraseKind.LinkingWords.name))
+        SearchPlace.Listening -> PlaceLook(Icons.Outlined.Headphones, Res.string.listen_to_text, Res.string.practice_listen_line, ListenRoute)
         SearchPlace.SituationDrill -> PlaceLook(Icons.Outlined.QuestionAnswer, Res.string.practice_situations, Res.string.practice_situations_line, PractiseRoute)
         SearchPlace.Today -> PlaceLook(Icons.Outlined.WbSunny, Res.string.nav_today, null, TAB_TODAY)
         SearchPlace.Lessons -> PlaceLook(Icons.Outlined.School, Res.string.sayit_tab_lessons, null, LearnSection.Lessons)

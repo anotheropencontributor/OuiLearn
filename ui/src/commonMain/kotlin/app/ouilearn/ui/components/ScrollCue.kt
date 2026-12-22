@@ -202,6 +202,7 @@ fun LazyScrollCueBox(
     fadeColor: Color,
     modifier: Modifier = Modifier,
     bottomInset: Dp = 0.dp,
+    showArrow: Boolean = !pointsWithMouse(),
     content: @Composable BoxScope.() -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -238,6 +239,7 @@ fun LazyScrollCueBox(
             visible = showMore,
             fadeColor = fadeColor,
             bottomInset = bottomInset,
+            showArrow = showArrow,
             kept = kept,
             onScrollDown = {
                 val vp = state.layoutInfo.viewportSize.height

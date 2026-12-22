@@ -54,6 +54,8 @@ actual fun rememberSystemSettings(): SystemSettings {
                 start(context, Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
             }
 
+            override val hasSpeechSettings = true
+
             override fun openSpeechSettings(): Boolean = start(context, Intent("com.android.settings.TTS_SETTINGS"))
         }
     }
@@ -102,6 +104,12 @@ actual fun KeepScreenOn(on: Boolean) {
             if (on && --screenKeepers == 0) view.keepScreenOn = false
         }
     }
+}
+
+@Composable
+actual fun rememberIsRecreated(): () -> Boolean {
+    val activity = LocalContext.current.findActivity()
+    return { activity?.isChangingConfigurations == true }
 }
 
 @Composable

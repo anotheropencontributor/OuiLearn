@@ -71,6 +71,8 @@ actual fun rememberSystemSettings(): SystemSettings = remember {
         override fun openNotificationSettings() = openUrl(UIApplicationOpenNotificationSettingsURLString)
 
         // iOS has no page an app may open for its voices; Settings explains where to find them.
+        override val hasSpeechSettings = false
+
         override fun openSpeechSettings(): Boolean = false
     }
 }
@@ -128,6 +130,9 @@ actual fun KeepScreenOn(on: Boolean) {
         }
     }
 }
+
+@Composable
+actual fun rememberIsRecreated(): () -> Boolean = { false }
 
 @Composable
 actual fun DialogScrim(dim: Float) = Unit

@@ -34,7 +34,7 @@
     <string name="settings_folder_about">Feedback, the tour, licenses, and credits</string>
     <string name="onboarding_mix_help">Lessons, reading, and Common mistakes are always there to browse and practice; this only decides what comes up in your daily cards. You can change it under Settings, What you study, Card types.</string>
     <string name="settings_colours">Colors</string>
-    <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. When you have finished a lesson with something to practice, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
+    <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. When you have finished a lesson with something to practice, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="shortcut_gender_long">Practice le or la</string>
     <string name="lesson_more">Practice again with new sentences</string>
     <string name="lesson_practise_step">Practice: %1$s</string>
@@ -47,7 +47,7 @@
     <string name="links_practise">Practice it</string>
     <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practice. The next one is chosen for your level and the words you already know, but every lesson is open. Tap a word in an example to see what it means and add it to your new cards. “Practice it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
     <string name="info_mistakes_body">Mistakes English speakers often make in French, each explained with wrong and right examples, then drilled. Lessons that touch on a mistake link to it, and where it helps, “Practice it” opens Conjugation in the tenses concerned or Le or la.</string>
-    <string name="info_topics_body">Word lists by theme. Focus on a topic to add its words to your new cards, first or mixed in, or practice it on its own. Stories in Reading link to Arts and culture.</string>
+    <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practice it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Stories in Reading link to Arts and culture.</string>
     <string name="conj_mode_title">What to practice</string>
     <string name="conj_start">Start practicing</string>
     <string name="conj_one_tense">Or practice one tense</string>

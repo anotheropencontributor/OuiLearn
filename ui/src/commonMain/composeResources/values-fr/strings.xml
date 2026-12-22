@@ -1364,6 +1364,8 @@
     <string name="practice_linking_line">donc, cependant…</string>
     <string name="practice_situations">Que diriez-vous ?</string>
     <string name="practice_situations_line">Trouver la bonne expression pour une situation</string>
+    <string name="practice_listening">Écoute</string>
+    <string name="practice_listen_line">Un texte lu à voix haute, un paragraphe à la fois</string>
     <string name="browse_home_search">Mots, leçons et textes</string>
     <string name="browse_your_words">Vos mots</string>
     <string name="browse_known">Connus</string>
@@ -1395,7 +1397,7 @@
     <string name="grammar_builds_on">S’appuie sur</string>
     <string name="grammar_in_texts">Dans les textes</string>
     <string name="grammar_also">Aussi dans</string>
-    <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Quand une leçon terminée a de quoi s’entraîner, elle vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
+    <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée a de quoi s’entraîner, elle vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
     <string name="info_grammar_body">Tous les points de grammaire des leçons, à tous les niveaux. Chacun a une page avec ses leçons, celles sur lesquelles elles s’appuient, les erreurs fréquentes, de quoi s’entraîner et des phrases tirées des textes. Ouvrez une phrase pour lire la suite.</string>
     <string name="shortcut_study">Réviser</string>
     <string name="shortcut_study_long">Commencer à réviser</string>
@@ -1631,7 +1633,7 @@
     <string name="info_situations_title">Situations</string>
     <string name="info_situations_body">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Touchez une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_reading_title">Lecture</string>
-    <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Touchez un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
+    <string name="info_reading_body">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient où vous en êtes. Écouter lit un texte à voix haute, un paragraphe à la fois. Touchez un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="info_easier_title">Mots plus faciles</string>
     <string name="info_easier_body">Les mots sous votre niveau que vous n’avez pas encore triés. Triez-les un par un ou choisissez-les dans une liste. Ceux que vous connaissez ne reviennent que tous les quelques mois, les autres passent en tête de vos nouvelles cartes. Vous pouvez aussi en glisser quelques-uns chaque jour dans vos nouvelles cartes.</string>
     <string name="info_mistakes_title">Erreurs fréquentes</string>
@@ -1639,7 +1641,7 @@
     <string name="info_gender_title">Le ou la ?</string>
     <string name="info_gender_body">Les terminaisons qui trahissent le genre d’un nom, leur fiabilité et les exceptions courantes. Les séries reprennent d’abord les noms que vous avez ratés.</string>
     <string name="info_topics_title">Thèmes</string>
-    <string name="info_topics_body">Des listes de mots par thème. Choisissez un thème pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste, ou travaillez-le à part. Les textes de Lecture renvoient à Arts et culture.</string>
+    <string name="info_topics_body">Des listes de mots par thème, avec le nombre de mots déjà commencés. Ouvrez un thème pour voir ses mots, l’étudier à part, ou le choisir pour ajouter ses mots à vos nouvelles cartes, en premier ou mêlés au reste. Les textes de Lecture renvoient à Arts et culture.</string>
     <string name="sayit_tab_reading">Lecture</string>
     <string name="reading_card_retold">D’après %1$s, %2$d · %3$d min</string>
     <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
@@ -1726,6 +1728,18 @@
         <item quantity="many">Afficher encore %1$d textes</item>
         <item quantity="other">Afficher encore %1$d textes</item>
     </plurals>
+    <string name="listen_to_text">Écouter un texte</string>
+    <string name="listen_unfinished">Pas encore terminé</string>
+    <string name="listen_tap">Touchez un paragraphe pour l’écouter</string>
+    <string name="listen_from_here">Écouter à partir d’ici</string>
+    <string name="listen_whole">Écouter tout le texte</string>
+    <string name="listen_slow">Lent</string>
+    <string name="listen_pause">Pause</string>
+    <string name="listen_previous">Paragraphe précédent</string>
+    <string name="listen_next">Paragraphe suivant</string>
+    <string name="listen_stop">Arrêter l’écoute</string>
+    <string name="listen_no_voice">Aucune voix française sur cet appareil</string>
+    <string name="listen_no_voice_help">Ajoutez-en une dans les réglages de l’appareil, puis revenez. Tout le reste fonctionne sans elle.</string>
     <string name="conj_title">Conjugaison</string>
     <string name="conj_mode_title">Exercice</string>
     <string name="conj_mode_conjugate">Conjuguer</string>
@@ -2008,8 +2022,10 @@
     <string name="settings_mark_words_summary_click">Un trait pointillé sous les mots de votre niveau ou au-dessus que vous n’avez pas encore appris, dans les leçons, les situations et les lectures. Cliquez sur un mot pour voir ce qu’il veut dire.</string>
     <string name="info_lessons_body_click">Chaque leçon porte sur quelque chose que vous voudrez savoir dire. Lisez l’idée et les exemples, écoutez-les, puis entraînez-vous. La prochaine est choisie selon votre niveau et les mots que vous connaissez déjà, mais toutes les leçons sont ouvertes. Cliquez sur un mot dans un exemple pour voir ce qu’il veut dire et l’ajouter à vos nouvelles cartes. « Pour s’entraîner », après les questions, ouvre la conjugaison aux temps de la leçon, « Le ou la ? », un entraînement qui commence par les expressions de la leçon ou les mots d’un thème, sans changer vos choix.</string>
     <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
-    <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient la page où vous en êtes. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
+    <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient où vous en êtes. Écouter lit un texte à voix haute, un paragraphe à la fois. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
+    <string name="listen_tap_click">Cliquez sur un paragraphe pour l’écouter</string>
+    <string name="listen_no_voice_help_click">Ajoutez-en une dans les réglages de l’ordinateur, ou installez eSpeak NG sous Linux, puis revenez. Tout le reste fonctionne sans elle.</string>
     <string name="settings_reminder_help_open">Seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="shortcuts_title">Raccourcis clavier</string>
     <string name="shortcuts_anywhere">Partout</string>

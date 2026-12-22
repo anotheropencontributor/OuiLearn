@@ -57,7 +57,7 @@ import kotlinx.coroutines.withTimeout
  */
 @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 class OverviewTest {
-    private val text = "Un mot sur le frigo"
+    private val text = "Petites annonces"
     private val about = "About this text"
     private val glossary = "Words to know"
     private val lesson = "Say hello and goodbye"

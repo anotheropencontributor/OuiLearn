@@ -23,8 +23,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -57,6 +57,7 @@ import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.practice_listening
 import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_suggested
 import app.ouilearn.ui.search.look
@@ -78,9 +79,10 @@ class PracticeViewModel(content: ContentRepository, lessonProgress: LessonProgre
 }
 
 private val GRAMMAR = listOf(SearchPlace.Gender, SearchPlace.Conjugation, SearchPlace.Mistakes)
+private val LISTENING = listOf(SearchPlace.Listening)
 private val PHRASES = listOf(SearchPlace.Expressions, SearchPlace.Constructions, SearchPlace.LinkingWords, SearchPlace.SituationDrill)
 
-/** Everything that asks questions, under practice for a lesson the learner has finished. */
+/** Everything to practise with, under practice for a lesson the learner has finished. */
 @Composable
 fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier) {
     val vm = appViewModel { PracticeViewModel(it.content, it.lessonProgress) }
@@ -97,6 +99,7 @@ fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPa
         Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(contentPadding), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
             shown.suggested?.let { Suggested(it, onOpenLink) }
             Group(Res.string.grammar_title, GRAMMAR, onOpen)
+            Group(Res.string.practice_listening, LISTENING, onOpen)
             Group(Res.string.practice_phrases, PHRASES, onOpen)
         }
     }

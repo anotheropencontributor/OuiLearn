@@ -1004,6 +1004,7 @@
     <string name="about_body">OuiLearn helps learners from first words to advanced keep the vocabulary, expressions, and idioms that make French sound natural, using spaced repetition.</string>
     <string name="about_source">Free software under the GNU GPL v3. Source code:</string>
     <string name="about_privacy">OuiLearn has no internet permission, no ads, and no tracking. Everything stays on your device unless you export it.</string>
+    <string name="about_teacher">Using OuiLearn with a teacher</string>
     <string name="about_content_title">Card content</string>
     <string name="about_content_body">Cards, lessons, and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations, and lessons, and the simple retellings and everyday texts in Reading, were written for OuiLearn. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. There are two exceptions: the French Constitution, from Légifrance, is reused under the Licence Ouverte 2.0, and the Canadian Charter of Rights and Freedoms is reproduced in both its official languages under Canada’s Reproduction of Federal Law Order. The frequency word list combines Lexique 4.15 with glosses and examples from Wiktionary, and the word forms that let you tap any word in a sentence come from Lexique 4.15 too. Corrections are very welcome.</string>
     <string name="about_ai_title">AI disclosure</string>

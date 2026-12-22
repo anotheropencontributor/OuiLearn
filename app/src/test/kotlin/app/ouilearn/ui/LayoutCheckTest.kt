@@ -523,13 +523,15 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
     private fun newCard() {
         click(Res.string.nav_today)
         click(Res.string.action_add_card)
-        waitFor(Res.string.edit_more)
+        compose.waitUntil(20_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size > 1 }
+        // A wide window has the rest of the form in a second column.
+        val folded = exists(Res.string.edit_more)
         compose.onAllNodes(hasSetTextAction())[0].performTextInput("l’arbre")
         compose.onAllNodes(hasSetTextAction())[1].performTextInput("tree")
         waitFor(Res.string.edit_gender_help)
         capture("new-card")
         click(Res.string.gender_masculine)
-        click(Res.string.edit_more)
+        if (folded) click(Res.string.edit_more)
         capture("new-card-details")
         scrollCapture("new-card-details", 3)
         back()

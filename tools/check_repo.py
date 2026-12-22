@@ -287,15 +287,13 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
         errors.append(("Deck lock", f"{len(changed)} values differ from tools/deck_lock/ (python3 tools/lock_deck.py lists them all). "
                        "Fix the cards, or if every change is wanted, run python3 tools/lock_deck.py --update and commit the lock (MAINTAINING.md)."))
 
-    # Files built from the decks must be rebuilt when the decks change.
-    import build_sentences
-    import build_vocabulary_check
-    sentences = json.loads(build_sentences.OUT.read_text(encoding="utf-8"))
-    if sentences["entries"] != build_sentences.entries():
-        errors.append(("Generated file", f"sentences.json is out of date: run python3 tools/build_sentences.py {sentences['version'] + 1}"))
-    check = json.loads(build_vocabulary_check.OUT.read_text(encoding="utf-8"))
-    if build_vocabulary_check.build(check["version"]) != check:
-        errors.append(("Generated file", f"vocabulary_check.json is out of date: run python3 tools/build_vocabulary_check.py {check['version'] + 1}"))
+    # A deck file is what its sources in tools/ make it: an edit to the JSON alone would be lost in the next build.
+    import build_decks
+    try:
+        for name in build_decks.rebuilt():
+            errors.append(("Generated file", f"{name} isn't what its sources in tools/ make: change those, then run python3 tools/build_decks.py"))
+    except RuntimeError as error:
+        errors.append(("Generated file", str(error)))
 
     # Check cefr_overrides.tsv integrity and that all overrides are applied.
     overrides_path = ROOT / "tools/cefr_overrides.tsv"

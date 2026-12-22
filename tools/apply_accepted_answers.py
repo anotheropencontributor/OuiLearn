@@ -9,9 +9,8 @@
 # the GPL allows.
 
 """Sets the answers in tools/accepted_answers.tsv on their cards as "accept": English answers a typed
-card takes besides the meanings it shows. Run it after every deck build, once the meanings are final
-(after apply_frequency_fixes.py), then bump the version of every deck it changes. --check only
-reports.
+card takes besides the meanings it shows. build_decks.py runs it once the meanings are final.
+--check only reports.
 """
 import json
 import sys

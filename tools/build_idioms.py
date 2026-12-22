@@ -12,8 +12,8 @@
 
 Entries are matched by id: a row already in core.json is replaced, a new one is added after the
 hand-written cards, and a family card no longer in data.py is removed. The family name becomes a tag, so a search for « coup de » or « animal idioms »
-in Browse lists the whole family. Run it after editing data.py, then bump nothing by hand: the deck
-version goes up in core.json and index.json whenever the entries change.
+in Browse lists the whole family. build_decks.py runs it. On its own it raises the deck
+version in core.json and index.json whenever the entries change.
 """
 import json
 import sys
@@ -24,7 +24,9 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 sys.path.insert(0, str(Path(__file__).resolve().parent / "idioms"))
 from data import FAMILIES  # noqa: E402
 
-KEYS = ("id", "type", "level", "term", "en", "register", "examples", "synonyms", "variants", "notes", "region", "tags", "uses")
+KEYS = ("id", "type", "level", "rank", "term", "en", "register", "examples", "synonyms", "variants", "notes", "region", "tags", "uses")
+
+APPLIED = ("unlisted", "feminine", "crude", "accept")
 
 
 def entry(family, row):
@@ -44,6 +46,10 @@ def main():
     if clash:
         sys.exit(f"ids already used by another deck: {', '.join(clash)}")
     by_id = {e["id"]: e for e in new}
+    # What the apply_*.py scripts put on a card stays on it.
+    for old in deck["entries"]:
+        if old["id"] in by_id:
+            by_id[old["id"]].update({key: old[key] for key in APPLIED if key in old})
     # A card this script made earlier and has since dropped from data.py goes too, so the deck
     # never keeps a row nobody maintains. Only cards tagged with a family are ours to drop.
     ours = set(FAMILIES)

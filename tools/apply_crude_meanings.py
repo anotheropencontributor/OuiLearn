@@ -9,9 +9,8 @@
 # the GPL allows.
 
 """Marks the meanings in tools/crude_meanings.tsv on their cards as "crude", which the sheet a tap
-opens leaves out (the card itself still shows them). Run it after every deck build, once the meanings
-are final (after apply_frequency_fixes.py), then bump the version of every deck it changes. --check
-only reports.
+opens leaves out (the card itself still shows them). build_decks.py runs it once the meanings
+are final. --check only reports.
 """
 import json
 import sys

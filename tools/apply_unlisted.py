@@ -12,8 +12,8 @@
 mark from any other entry.
 
 An unlisted entry is never picked for new cards, level progress, topics or Le or la, and Browse
-shows it only to someone searching for it. Its id and the learner's history are unchanged. Bump the
-version of every deck this changes, in the deck and in index.json, so installed apps pick it up.
+shows it only to someone searching for it. Its id and the learner's history are unchanged.
+build_decks.py runs it.
 """
 import json
 from pathlib import Path

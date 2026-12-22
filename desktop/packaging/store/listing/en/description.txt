@@ -1,19 +1,19 @@
 OuiLearn is a French course for English speakers, from beginner to advanced (CEFR levels A1–C2). Each word you learn becomes a flashcard that comes back just before you’d forget it (spaced repetition, using the same FSRS algorithm as Anki). You also get texts to read and lessons at every level, and everyday expressions. Click a new word in any of them to look it up and add it to your cards.
 
-A short setup asks for your level, region, and pace. Beginners start with short lessons and simple retellings of well-known stories. If you know some French, a quick vocabulary check suggests your level, and you can sort the easier words one by one or pick them from a list.
+A short setup asks for your level, region, and pace. Beginners start with short lessons and simple retellings of well-known stories. If you know some French, a quick vocabulary check suggests your level, and you can sort the easier words one by one or pick them from a list. Once you’ve started most of a level’s words, the app offers the next one.
 
 The app is in English, French, or Québec French, and its English can use US, Canadian, or UK spelling. You learn the French of France or of Québec, whichever you choose.
 
 Reading, lessons, and situations
 • 130+ texts with questions. Everyday texts and retold stories come first, then originals from B2 (Molière, Voltaire, Hugo, George Sand, Colette, Proust…) and philosophy and law from France, Québec, and Canada. Long stories are read page by page and open where you stopped
-• 100+ lessons from A1 to C2, on things you want to say and on grammar, with key phrases, examples, a conversation, and exercises, suggested by your level and the words you know
+• 100+ lessons from A1 to C2, on things you want to say and on grammar, with key phrases, examples, a conversation, and exercises, suggested by your level and the words you know. Each round ends with a list of what you missed and the right answers
 • Ways to thank someone, disagree, or change the subject, from formal to casual, with a drill on choosing the right formality (register)
 • 100+ common mistakes English speakers make (je suis 20 ans, actuellement…), and “Le or la?”, which teaches the endings that show a noun’s gender
 • Conjugation practice in the tenses you pick, for as long as you like, and trainers for expressions, constructions, and linking words
 
 Flashcards
 • About 20,000 words, most common first, plus hand-written expressions and idioms, constructions (avoir beau, quitte à…), and linking words, with examples, synonyms, and formality labels
-• 25 topics, from shopping and the weather to arts and culture, current slang (avoir le seum), and texting. Learn a topic first or mix it in
+• 25 topics, from shopping, numbers, and dates to arts and culture, current slang (avoir le seum), and texting. Learn a topic first or mix it in
 • France and Québec French. Your region’s words and accent come first, and the other region’s words are labelled
 • French to English, English to French, or both, plus optional listening cards. Flip the card or type your answer, with gender and accents checked
 • Mark any card as known, unsure, or ignored

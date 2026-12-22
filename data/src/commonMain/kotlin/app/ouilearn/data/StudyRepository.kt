@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Fsrs
@@ -307,12 +308,33 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
                 .take(freshLeft - asked.size)
         }
         val held = sentenceIds - askedIds
-        val chosen = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }.take(freshLeft)
+        val candidates = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }
+        val chosen = apart(candidates, askedIds, busy + easierIds + db.cards().metSince(dayStart)).take(freshLeft)
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
         val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
 
         val within = (settings.dailyGoal.coerceAtLeast(1) - learning.size).coerceAtLeast(0).takeIf { due?.fewNew == true && mode == StudyMode.All }
         return Session(learning + AfterBreak.order(reviews, interleave(fresh, easier), within), easierIds, onBreak)
+    }
+
+    /**
+     * [cards] with two words for one thing on different days: « une fin de semaine » waits when « un
+     * week-end » comes before it or is in [met]. A pair met together is hard to keep apart. Such a card
+     * only goes behind the others, so a day never has fewer new cards for it, and one the learner
+     * [asked] for keeps its place.
+     */
+    private suspend fun apart(cards: List<CardEntity>, asked: Set<String>, met: Set<String>): List<CardEntity> {
+        val links = (cards.map { it.entryId } + met).distinct().chunked(QUERY_CHUNK).flatMap { db.entries().getAll(it) }
+            .filter { LINK in it.json }
+            .associate { row -> row.id to DeckParser.decodeEntry(row.json).let { e -> (e.variants + e.synonyms).mapNotNullTo(HashSet()) { it.card } } }
+        if (links.isEmpty()) return cards
+        val coming = HashSet(met)
+        val (now, later) = cards.partition { card ->
+            val id = card.entryId
+            val pair = links[id].orEmpty().any { it in coming } || coming.any { id in links[it].orEmpty() }
+            (id in asked || !pair).also { if (it) coming += id }
+        }
+        return now + later
     }
 
     /**
@@ -858,6 +880,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
         /** SQLite reads every row for a negative limit. */
         private const val NO_LIMIT = -1
+
+        /** In the stored entry of a word that names another word's card. */
+        private const val LINK = "\"card\":\""
 
         /**
          * Seeds the fuzz on a card's next interval, so the buttons show the same interval the card

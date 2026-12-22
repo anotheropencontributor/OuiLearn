@@ -28,6 +28,7 @@ class StudyScope(settings: Settings) {
     val levels: List<String> = settings.levels.map { it.name }
     val types: List<String> = settings.types.map { it.name }
     val regions: List<String> = settings.regionsToStudy.map { it.name }
+    val region: String = settings.region.name
     val decks: List<String> = settings.decksToStudy
     val topics: List<String> = settings.topics.toList()
     val startLevel: String = settings.startLevel.name
@@ -73,6 +74,7 @@ suspend fun CardDao.fresh(
     levels = scope.levels,
     types = scope.types,
     regions = scope.regions,
+    region = scope.region,
     decks = scope.decks,
     topics = scope.topics,
     topic = topic,

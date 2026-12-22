@@ -264,6 +264,10 @@ interface CardDao {
     @Query("DELETE FROM cards")
     suspend fun deleteAll()
 
+    /** The words answered since [since], this study day say. */
+    @Query("SELECT DISTINCT entryId FROM cards WHERE introducedAt >= :since OR lastReview >= :since")
+    suspend fun metSince(since: Long): List<String>
+
     @Query("SELECT entryId FROM cards WHERE entryId IN (:ids) AND (state != 'New' OR flag != 'None' OR priority != 0)")
     suspend fun touchedAmong(ids: List<String>): List<String>
 
@@ -493,7 +497,8 @@ interface CardDao {
      * [part] keeps only the expressions and idioms of the core deck ([PART_PHRASES]), only the
      * other words ([PART_WORDS]), or both ([PART_ALL]). Within a level, ranked words come by
      * frequency and the rest in a fixed shuffled order (a hash of the row number), so the core
-     * deck's « à » phrases don't all come first. With [random], each level is shuffled instead.
+     * deck's « à » phrases don't all come first. With [random], each level is shuffled instead. Either
+     * way the words of the other region come after the learner's own [region]'s and the shared ones.
      *
      * A [Direction.Listening] card waits until another direction of its word, with no mark, was
      * started on an earlier day: hearing a word is practice for one already met. A word sorted as Not
@@ -528,6 +533,7 @@ interface CardDao {
             AND (:sentences OR e.type != 'Sentence')
         ORDER BY c.priority DESC, e.custom DESC, e.level < :startLevel,
             e.level, NOT EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)),
+            e.region NOT IN ('All', :region),
             CASE WHEN :random THEN RANDOM() ELSE 0 END,
             e.deck != 'core', COALESCE(e.rank, 999999),
             CASE WHEN e.rank IS NULL THEN (e.rowid * 2654435761) % 4294967296 ELSE 0 END, e.id, c.direction
@@ -539,6 +545,7 @@ interface CardDao {
         levels: List<String>,
         types: List<String>,
         regions: List<String>,
+        region: String,
         decks: List<String>,
         topics: List<String>,
         topic: String?,

@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -332,6 +333,41 @@ class StudyRepositoryTest {
 
     private suspend fun installFrequency(entries: List<Entry>) =
         DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = entries))
+
+    @Test
+    fun theOtherRegionsWordsComeAfterTheLearnersOwn() = runBlocking {
+        fun word(id: String, region: Region, rank: Int) =
+            Entry(id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), region = region, rank = rank)
+        installFrequency(listOf(word("char", Region.Quebec, 1), word("caisse", Region.France, 2), word("voiture", Region.All, 3)))
+        fun order(region: Region) = runBlocking {
+            repo.buildQueue(settings.copy(region = region, showOtherRegion = true, levels = setOf(Level.B1), types = setOf(EntryType.Word))).map { it.entryId }
+        }
+        assertEquals(listOf("caisse", "voiture", "char"), order(Region.France))
+        assertEquals(listOf("char", "voiture", "caisse"), order(Region.Quebec))
+    }
+
+    @Test
+    fun twoWordsForOneThingComeOnDifferentDays() = runBlocking {
+        fun word(id: String, rank: Int, card: String? = null) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), rank = rank,
+            variants = listOfNotNull(card?.let { Alternative(it, card = it) }),
+        )
+        installFrequency(listOf(word("week-end", 1), word("fin", 2, card = "week-end"), word("jour", 3), word("nuit", 4), word("soir", 5)))
+        val only = settings.copy(newPerDay = 3, levels = setOf(Level.B1), types = setOf(EntryType.Word), directions = StudyDirections.FrenchToEnglish)
+        fun day(s: Settings, now: Long) = runBlocking { repo.buildQueue(s, now = now).filter { it.state == CardState.New }.map { it.entryId } }
+        assertEquals("the day is still full", listOf("week-end", "jour", "nuit"), day(only, noon))
+        assertEquals("nothing is held back for good", setOf("week-end", "fin", "jour", "nuit", "soir"), day(only.copy(newPerDay = 5), noon).toSet())
+
+        // One of the pair was answered today: the other waits until tomorrow.
+        val met = db.cards().forEntry("week-end").single { it.direction == Direction.Recognition }
+        db.cards().upsertAll(listOf(met.copy(state = CardState.Review, introducedAt = noon, lastReview = noon, due = noon + 9 * day, stability = 9.0, difficulty = 5.0, reps = 1)))
+        assertEquals(listOf("jour", "nuit"), day(only, noon + 60_000))
+        assertEquals("fin", day(only, noon + day).first())
+
+        // A word the learner asked for comes when they asked.
+        repo.prioritise("fin")
+        assertEquals("fin", day(only, noon + 60_000).first())
+    }
 
     @Test
     fun easierWordsStartJustBelowTheLearnersLevelWithTheRarest() = runBlocking {

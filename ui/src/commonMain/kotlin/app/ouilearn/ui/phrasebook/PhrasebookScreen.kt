@@ -123,7 +123,7 @@ class PhrasebookViewModel(
     init {
         viewModelScope.launch {
             deckReady.first { it }
-            val entries = deck.situationEntries()
+            val entries = deck.trainers.situationEntries()
             val list = content.situationList()
             settingsRepo.settings.map { it.region to it.showOtherRegion }.distinctUntilChanged().collect { (region, showOther) ->
                 val visible = entries.filter { showOther || it.region == Region.All || it.region == region }

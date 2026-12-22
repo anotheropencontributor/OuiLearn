@@ -24,6 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
 sys.path.insert(0, str(Path(__file__).resolve().parent / "topics"))
+from apply_unlisted import read_list  # noqa: E402
 from data import TOPICS  # noqa: E402
 
 
@@ -81,7 +82,7 @@ def main(version):
             expressions.setdefault(key, entry["id"])
 
     entries, topics, problems = [], [], []
-    seen = set()
+    seen, unlisted = set(), read_list()
     # A topic can also list a card that another topic defines, by its tp- id.
     topic_entries = {entry["id"] for topic in TOPICS for entry in topic["entries"]}
     for topic in TOPICS:
@@ -104,9 +105,6 @@ def main(version):
                 problems.append(f"{topic['id']}: '{word}' is not in core or frequency; add it to entries")
                 continue
             ids.append(found[0]["id"])
-        for word_id in ids:
-            if by_id.get(word_id, {}).get("unlisted"):
-                problems.append(f"{topic['id']}: {word_id} is unlisted (tools/unlisted.tsv), so it can't be in a topic")
         for entry in topic["entries"]:
             entry = without_articles(entry)
             if entry["id"] in seen:
@@ -124,6 +122,9 @@ def main(version):
             seen.add(entry["id"])
             entries.append(entry)
             ids.append(entry["id"])
+        for word_id in ids:
+            if word_id in unlisted:
+                problems.append(f"{topic['id']}: {word_id} is unlisted (tools/unlisted.tsv), so it can't be in a topic")
         for word_id in sorted({i for i in ids if ids.count(i) > 1}):
             problems.append(f"{topic['id']}: lists {word_id} twice")
         out = {"id": topic["id"], "title": topic["title"], "summary": topic["summary"], "entries": ids}

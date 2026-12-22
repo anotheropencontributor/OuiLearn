@@ -266,7 +266,7 @@ private fun LessonPage(
                     marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
                     onPlayConversation = vm::playConversation,
                 )
-                LessonStage.Practise -> PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.index) }, onSpeak = vm::speak)
+                LessonStage.Practise -> PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.round.index) }, onSpeak = vm::speak)
                 LessonStage.Finished -> FinishedPage(
                     ui,
                     french,
@@ -608,7 +608,7 @@ private fun FinishedPage(
     onOpenLink: (AppLink) -> Unit,
     onDone: () -> Unit,
 ) {
-    val score = ui.round.score
+    val score = ui.score
     val rewards = ui.settings.lessonRewards
     val passed = score.stars >= Lessons.DONE_STARS
     val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
@@ -672,7 +672,7 @@ private fun FinishedPage(
             if (said.isNotEmpty()) {
                 Text(said.joinToString(" "), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             }
-            ReviewList(stringResource(Res.string.gender_to_review), ui.round.missed.map { missedItem(it) }, Modifier.padding(top = 8.dp))
+            ReviewList(stringResource(Res.string.gender_to_review), ui.missed.map { missedItem(it) }, Modifier.padding(top = 8.dp))
             if (ui.words.isNotEmpty()) WordsButton(ui, onLearnWords)
             if (passed && hasLinks(ui)) LessonLinks(ui, french, onOpenLink, Modifier.padding(top = 8.dp), step)
         }

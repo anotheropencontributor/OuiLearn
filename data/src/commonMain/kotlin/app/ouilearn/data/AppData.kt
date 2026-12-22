@@ -116,7 +116,7 @@ class AppData(
         }
         deckReady.value = true
         try {
-            deck.refreshCustomSearchTexts()
+            deck.own.refreshSearchTexts()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not refresh the search text of the learner's own cards", e)

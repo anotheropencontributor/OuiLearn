@@ -246,9 +246,9 @@ class ConjugationViewModel(
         verbsKey = key
         viewModelScope.launch {
             deckReady.first { it }
-            allVerbs = deck.conjugationVerbs(settings, allLevels = true)
-            meanings = deck.verbMeanings(settings)
-            _verbs.value = deck.conjugationVerbs(settings)
+            allVerbs = deck.trainers.conjugationVerbs(settings, allLevels = true)
+            meanings = deck.trainers.verbMeanings(settings)
+            _verbs.value = deck.trainers.conjugationVerbs(settings)
         }
     }
 
@@ -339,9 +339,9 @@ class ConjugationViewModel(
         val level = (allVerbs ?: _verbs.value)?.firstOrNull { it.id == question.verbId }?.level ?: Level.A1
         // In the app's scope, so stopping or leaving straight away still saves the card.
         appScope.launch {
-            val exists = deck.customEntries().any { it.term == question.french }
+            val exists = deck.own.all().any { it.term == question.french }
             if (exists) return@launch
-            val id = deck.saveCustom(
+            val id = deck.own.save(
                 Entry(
                     id = "",
                     type = EntryType.Expression,

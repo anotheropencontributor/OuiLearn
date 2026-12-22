@@ -165,7 +165,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
@@ -208,10 +207,6 @@ class StatsViewModel(
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), app.ouilearn.data.ActivityTotals())
 
     val routine: StateFlow<app.ouilearn.data.RoutineToday?> = routineTracker.today
-
-    fun updateSettings(transform: (Settings) -> Settings) = viewModelScope.launch {
-        settingsRepo.update(transform)
-    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

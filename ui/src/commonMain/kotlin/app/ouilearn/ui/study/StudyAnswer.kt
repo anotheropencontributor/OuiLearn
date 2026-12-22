@@ -1,0 +1,222 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.study
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.answer.DiffWord
+import app.ouilearn.core.answer.SentenceDiff
+import app.ouilearn.core.answer.Verdict
+import app.ouilearn.core.deck.Region
+import app.ouilearn.data.TypedWord
+import app.ouilearn.data.db.Direction
+import app.ouilearn.ui.components.VerdictIcon
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.entrance
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberArrival
+import app.ouilearn.ui.components.verdictContainer
+import app.ouilearn.ui.components.verdictInk
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.mistakes_you_answered
+import app.ouilearn.ui.res.study_check
+import app.ouilearn.ui.res.study_show_answer
+import app.ouilearn.ui.res.study_type_english
+import app.ouilearn.ui.res.study_type_french
+import app.ouilearn.ui.res.study_type_heard
+import app.ouilearn.ui.res.verdict_accents
+import app.ouilearn.ui.res.verdict_alternative
+import app.ouilearn.ui.res.verdict_article
+import app.ouilearn.ui.res.verdict_close
+import app.ouilearn.ui.res.verdict_correct
+import app.ouilearn.ui.res.verdict_gender
+import app.ouilearn.ui.res.verdict_same_english
+import app.ouilearn.ui.res.verdict_same_sound
+import app.ouilearn.ui.res.verdict_typed_means
+import app.ouilearn.ui.res.verdict_wrong
+import app.ouilearn.ui.res.verdict_wrong_accents
+import org.jetbrains.compose.resources.stringResource
+
+@Composable
+internal fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
+    val production = state.card?.direction == Direction.Production
+    // Typing a listening card means writing down the French that was heard.
+    val french = production || state.card?.direction == Direction.Listening
+    val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+    // Each new card puts the cursor in the answer field, so the keyboard is ready without a tap.
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(state.card?.entryId, state.card?.direction, state.cardToken) {
+        val _ = runCatching { focus.requestFocus() }
+    }
+    // Kept with its cursor, so an accent button types at the cursor and the next letter goes after it.
+    var field by remember(state.card?.entryId, state.card?.direction, state.cardToken) {
+        mutableStateOf(TextFieldValue(state.typed, TextRange(state.typed.length)))
+    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = field,
+            onValueChange = {
+                field = it
+                vm.onTyped(it.text)
+            },
+            modifier = Modifier.fillMaxWidth().focusRequester(focus),
+            singleLine = true,
+            label = {
+                Text(
+                    stringResource(
+                        when {
+                            production -> Res.string.study_type_french
+                            french -> Res.string.study_type_heard
+                            else -> Res.string.study_type_english
+                        },
+                    ),
+                )
+            },
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                imeAction = ImeAction.Done,
+                hintLocales = LocaleList(if (!french) "en" else if (state.settings.region == Region.Quebec) "fr-CA" else "fr-FR"),
+            ),
+            keyboardActions = KeyboardActions(onDone = {
+                keyboard?.hide()
+                vm.check()
+            }),
+        )
+        if (french) {
+            app.ouilearn.ui.components.FrenchAccentBar(
+                onInsert = { accent ->
+                    field = app.ouilearn.ui.components.insertAccent(field, accent)
+                    vm.onTyped(field.text)
+                },
+            )
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = {
+                keyboard?.hide()
+                vm.reveal()
+            }) {
+                Text(stringResource(Res.string.study_show_answer))
+            }
+            Button(
+                onClick = {
+                    keyboard?.hide()
+                    vm.check()
+                },
+                shapes = pressShapes(),
+                modifier = Modifier.weight(1f),
+                enabled = state.typed.isNotBlank(),
+            ) {
+                Text(stringResource(Res.string.study_check))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun VerdictBanner(verdict: Verdict, matched: String?, typed: String, sentence: String? = null, accentsOnly: Boolean = false, typedWord: TypedWord? = null) {
+    val good = verdict.countsAsRight()
+    // The answer as the card shows it; what was typed stays as typed.
+    val answer = fr(matched.orEmpty())
+    val text = when (verdict) {
+        Verdict.Correct -> stringResource(Res.string.verdict_correct)
+        Verdict.CorrectWithAccentSlip -> stringResource(Res.string.verdict_accents, answer)
+        Verdict.WrongGender -> stringResource(Res.string.verdict_gender)
+        Verdict.MissingArticle -> stringResource(Res.string.verdict_article, answer)
+        Verdict.Alternative -> stringResource(Res.string.verdict_alternative, answer)
+        Verdict.SameEnglish -> stringResource(Res.string.verdict_same_english, answer)
+        Verdict.SameSound -> stringResource(Res.string.verdict_same_sound, answer)
+        Verdict.Close -> stringResource(Res.string.verdict_close, answer)
+        Verdict.Wrong -> if (accentsOnly) stringResource(Res.string.verdict_wrong_accents, answer) else stringResource(Res.string.verdict_wrong)
+    }
+    Surface(
+        color = verdictContainer(good),
+        contentColor = verdictInk(good),
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp).entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
+        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                VerdictIcon(good)
+                Text(text, style = MaterialTheme.typography.bodyLarge)
+            }
+            // What was typed stays visible, so the learner can compare it with the answer below.
+            if (verdict != Verdict.Correct && typed.isNotBlank()) {
+                val answered = stringResource(Res.string.mistakes_you_answered, typed.trim())
+                // In a sentence, the words that differ from the card's are underlined, so ten words
+                // don't have to be compared by eye.
+                val marks = if (sentence == null || verdict.countsAsRight()) emptyList() else SentenceDiff.typed(typed, matched ?: sentence)
+                Text(markWords(answered, typed.trim(), marks), style = MaterialTheme.typography.bodyMedium)
+            }
+            typedWord?.let {
+                val about = it.difference?.let { line -> fr(line) }
+                    ?: stringResource(Res.string.verdict_typed_means, fr(it.term), en(it.meanings.joinToString(", ")))
+                Text(about, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}
+
+/** [text] with the words of [marks] that didn't match, found in order inside [typed], in bold and underlined. */
+private fun markWords(text: String, typed: String, marks: List<DiffWord>): androidx.compose.ui.text.AnnotatedString =
+    androidx.compose.ui.text.buildAnnotatedString {
+        append(text)
+        var at = text.indexOf(typed).coerceAtLeast(0)
+        for (word in marks) {
+            val start = text.indexOf(word.text, at)
+            if (start < 0) break
+            if (!word.matched) {
+                addStyle(
+                    androidx.compose.ui.text.SpanStyle(
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                        textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
+                    ),
+                    start,
+                    start + word.text.length,
+                )
+            }
+            at = start + word.text.length
+        }
+    }

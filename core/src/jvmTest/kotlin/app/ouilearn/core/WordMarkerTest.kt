@@ -21,6 +21,7 @@ import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.GrammarWord
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.NOT_CONJUGATED
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.TAP_EXCEPTIONS
 import app.ouilearn.core.text.TapException
@@ -480,7 +481,7 @@ class WordMarkerTest {
             .flatMap { DeckParser.parse(File(deckDir, it).readText()).entries }
             .filter { it.pos.orEmpty().startsWith("verb") }
             .flatMapTo(HashSet()) { FrenchConjugator.wordForms(it.term) }
-        for (word in WordMarker.NOT_CONJUGATED) {
+        for (word in NOT_CONJUGATED) {
             assertTrue(word in made, "$word: no verb of the decks makes it; remove it")
             assertTrue(word !in forms.forms, "$word: forms.json lists it now; remove it")
         }
@@ -1171,8 +1172,10 @@ class WordMarkerTest {
         assertTrue(marker.lookup("aboi").entries.any { it.term == "aboyer" })
     }
 
-    private fun field(marker: WordMarker, name: String): Any? =
-        WordMarker::class.java.getDeclaredField(name).apply { isAccessible = true }.get(marker)
+    private fun field(marker: WordMarker, name: String): Any? = privateField(privateField(marker, "lookup")!!, name)
+
+    private fun privateField(owner: Any, name: String): Any? =
+        owner.javaClass.getDeclaredField(name).apply { isAccessible = true }.get(owner)
 
     @Test
     fun bundledLessonsFindDeckWords() {

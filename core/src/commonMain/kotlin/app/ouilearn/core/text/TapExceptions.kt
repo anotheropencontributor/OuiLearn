@@ -20,8 +20,8 @@ package app.ouilearn.core.text
  * and why this card is right, for anyone reviewing the list.
  */
 class TapException(val phrase: String, val card: String, val example: String, val why: String) {
-    internal val tokens: List<String> = WordMarker.tokens(phrase.replace("[", "").replace("]", "")).map { it.text }
-    internal val index: Int = WordMarker.tokens(phrase.substringBefore("[")).size
+    internal val tokens: List<String> = tokens(phrase.replace("[", "").replace("]", "")).map { it.text }
+    internal val index: Int = tokens(phrase.substringBefore("[")).size
     internal val word: String = tokens[index]
 }
 

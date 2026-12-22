@@ -26,12 +26,12 @@ import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.SessionCards
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TypedWord
-import app.ouilearn.data.Undo
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -120,21 +120,17 @@ class StudyViewModel(
     private val _state = MutableStateFlow(StudyUiState())
     val state: StateFlow<StudyUiState> = _state.asStateFlow()
 
-    private val queue = ArrayDeque<CardEntity>()
-    private val learning = mutableListOf<CardEntity>()
+    private var cards = SessionCards()
     private val entries = mutableMapOf<String, Entry>()
     private val notes = mutableMapOf<String, String>()
     private val easierIds = mutableSetOf<String>()
 
     /** The session's words that had never been studied when it took them in. */
     private val newWords = mutableSetOf<String>()
-    private val answers = mutableListOf<Answered>()
 
     /** Words that sound like other words, for listening cards; read only when the session has some. */
     private var homophones: Homophones? = null
     private val spelledLikeAnother = HashSet<String>()
-    private val undoStack = ArrayDeque<Undo>()
-    private val practiceSteps = ArrayDeque<PracticeStep>()
 
     /**
      * Free practice of [topic]: the topic's cards in any state, graded only in memory. Again brings a
@@ -146,10 +142,6 @@ class StudyViewModel(
     private var cardCounter = 0L
     private var saving = false
     private var goalPending = false
-
-    /** The learner chose not to wait for learning steps: once nothing else is left, those cards come early. */
-    private var ahead = false
-    private var lastShown: Pair<String, Direction>? = null
     private var reviewedBefore = 0
     private var bestBefore = 0
     private var waitJob: Job? = null
@@ -166,13 +158,14 @@ class StudyViewModel(
             val settings = settingsRepo.current()
             practice = topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
             _state.update { it.copy(settings = settings, practice = practice) }
-            val cards = if (practice && topic != null) repo.practiceSession(settings, topic) else {
+            cards = SessionCards(practice)
+            val first = if (practice && topic != null) repo.practiceSession(settings, topic) else {
                 val session = repo.buildSession(settings, topic, mode)
                 easierIds += session.easier
                 session.cards
             }
-            admit(cards)
-            if (startWithMore && queue.isEmpty() && learning.none { it.due <= nowMillis() }) admit(nextBatch())
+            admit(first)
+            if (startWithMore && !cards.hasReady(nowMillis())) admit(nextBatch())
             showNext()
         }
         viewModelScope.launch {
@@ -180,13 +173,9 @@ class StudyViewModel(
         }
     }
 
-    /**
-     * Takes [cards] into the session and returns how many were new to it. Cards in their learning
-     * steps wait apart from the rest, in due order.
-     */
-    private suspend fun admit(cards: List<CardEntity>): Int {
-        val held = (queue + learning + listOfNotNull(_state.value.card)).mapTo(HashSet()) { it.entryId to it.direction }
-        val added = cards.filter { held.add(it.entryId to it.direction) }
+    /** Takes [more] cards into the session, with their words and notes, and returns how many were new to it. */
+    private suspend fun admit(more: List<CardEntity>): Int {
+        val added = cards.newTo(more)
         val unknown = added.map { it.entryId }.toSet() - entries.keys
         if (unknown.isNotEmpty()) {
             entries.putAll(deck.getAll(unknown))
@@ -194,15 +183,11 @@ class StudyViewModel(
         }
         val fresh = added.filter { it.state == CardState.New }.map { it.entryId }.toSet()
         if (fresh.isNotEmpty()) newWords += fresh - deck.knownAmong(fresh)
-        if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.homophones()
+        if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.answers.homophones()
         val heard = added.filter { it.direction == Direction.Listening }.mapNotNull { entries[it.entryId] }
-        if (heard.isNotEmpty()) spelledLikeAnother += deck.spelledLikeAnother(heard)
+        if (heard.isNotEmpty()) spelledLikeAnother += deck.answers.spelledLikeAnother(heard)
         val shown = added.filter { it.entryId in entries }
-        shown.forEach { card ->
-            val stepping = card.state == CardState.Learning || card.state == CardState.Relearning
-            if (stepping && !practice) learning += card else queue += card
-        }
-        learning.sortBy { it.due }
+        cards.add(shown)
         return shown.size
     }
 
@@ -251,8 +236,8 @@ class StudyViewModel(
         _state.update { it.copy(settings = it.settings.copy(mixEasierWords = on)) }
         viewModelScope.launch { settingsRepo.update { it.copy(mixEasierWords = on) } }
         if (!on) {
-            queue.removeAll { it.entryId in easierIds && it.state == CardState.New }
-            _state.update { s -> if (s.card == null) s else s.copy(remaining = queue.size + learning.size + 1) }
+            cards.removeNew(easierIds)
+            _state.update { s -> if (s.card == null) s else s.copy(remaining = cards.left + 1) }
         }
     }
 
@@ -267,11 +252,11 @@ class StudyViewModel(
                 strictAccents = s.settings.strictAccents,
                 // Dictation asks for the article only when it was heard.
                 requireArticle = s.settings.genderWhenTyping && (card.direction != Direction.Listening || s.settings.showArticles),
-                formsOf = deck.readingsOf(s.typed),
+                formsOf = deck.answers.readingsOf(s.typed),
             )
             val result = when (card.direction) {
                 Direction.Production -> checker.checkFrench(
-                    s.typed, entry, s.settings.region, deck.sameMeaning(entry), deck.mixedUp(entry, s.settings.region),
+                    s.typed, entry, s.settings.region, deck.answers.sameMeaning(entry), deck.answers.mixedUp(entry, s.settings.region),
                 )
                 // Typing a listening card is dictation: what was heard, not another word that means the
                 // same. A word that sounds the same was heard right.
@@ -285,7 +270,7 @@ class StudyViewModel(
                 Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound, Verdict.Close, Verdict.Wrong -> true
                 else -> false
             } && card.direction != Direction.Recognition && entry.type != EntryType.Sentence
-            val typedWord = if (another) deck.typedWord(s.typed, entry, s.settings.region) else null
+            val typedWord = if (another) deck.answers.typedWord(s.typed, entry, s.settings.region) else null
             if (_state.value.card != card || _state.value.revealed) return@launch
             _state.update { it.copy(answer = result, typedWord = typedWord) }
             if (result.verdict.countsAsRight()) sounds.play(Sound.Correct, s.settings)
@@ -308,68 +293,28 @@ class StudyViewModel(
         val s = _state.value
         val card = s.card ?: return
         if (!s.revealed) return
-        if (practice) return practiceGrade(card, rating)
+        if (practice) return practiceGrade(rating)
         busy {
             val (updated, undo) = repo.grade(card, rating, s.settings, nowMillis() - shownAt)
-            undoStack.addLast(undo)
-            if (undoStack.size > MAX_UNDO) undoStack.removeFirst()
-            if (updated.state == CardState.Learning || updated.state == CardState.Relearning) {
-                learning += updated
-                learning.sortBy { it.due }
-            }
-            answers += Answered(card, again = rating == Rating.Again)
+            cards.answered(updated, rating, undo)
             _state.update { it.copy(reviewed = it.reviewed + 1) }
             checkGoal()
             showNext()
         }
     }
 
-    /** Grades a practice card in memory only: Again brings it back a few cards later. */
-    private fun practiceGrade(card: CardEntity, rating: Rating) {
+    private fun practiceGrade(rating: Rating) {
         if (saving) return
-        val again = rating == Rating.Again
-        practiceSteps.addLast(PracticeStep(card, again))
-        if (practiceSteps.size > MAX_UNDO) practiceSteps.removeFirst()
-        answers += Answered(card, again)
-        if (again) queue.add(minOf(PRACTICE_AGAIN_GAP, queue.size), card)
+        cards.practised(rating)
         _state.update { it.copy(reviewed = it.reviewed + 1) }
         showNext()
     }
 
-    private fun practiceUndo() {
-        val step = practiceSteps.removeLastOrNull() ?: return
-        val card = step.card
-        takeBack(card)
-        if (step.requeued) {
-            val i = queue.indexOfFirst { it.entryId == card.entryId && it.direction == card.direction }
-            if (i >= 0) queue.removeAt(i)
-        }
-        _state.value.card?.let { current ->
-            if (current.entryId != card.entryId || current.direction != card.direction) queue.addFirst(current)
-        }
-        show(card)
-        _state.update { it.copy(reviewed = (it.reviewed - 1).coerceAtLeast(0)) }
-    }
-
-    /** Forgets the last answer to [card], which was undone. */
-    private fun takeBack(card: CardEntity) {
-        val at = answers.indexOfLast { it.id == card.entryId && it.direction == card.direction }
-        if (at >= 0) answers.removeAt(at)
-    }
-
-    /** Marked as known, put away, or deleted, a word isn't one to look at again at the end. One marked Not sure is. */
-    private fun leaveOut(id: String) {
-        answers.removeAll { it.id == id }
-    }
-
     /** What the session was about, for the page it ends or waits on. */
     private fun StudyUiState.withWords(): StudyUiState {
-        val met = answers.map { it.id }.filterTo(LinkedHashSet()) { it in newWords }
-        val slipped = answers.filter { it.again }.mapTo(LinkedHashSet()) { it.id } - met
+        val (met, slipped) = cards.words(newWords)
         return copy(metWords = met.mapNotNull(entries::get), slippedWords = slipped.mapNotNull(entries::get))
     }
-
-    private fun canUndo() = undoStack.isNotEmpty() || practiceSteps.isNotEmpty()
 
     private suspend fun checkGoal() {
         val s = _state.value
@@ -385,39 +330,36 @@ class StudyViewModel(
 
     fun undo() {
         if (saving) return
-        if (practice) return practiceUndo()
-        if (undoStack.isEmpty()) return
+        if (practice) {
+            showAgain(cards.takeBackPractised() ?: return)
+            return
+        }
+        if (!cards.canUndo) return
         busy {
             // An answer whose word was changed since, on its page say, stays, and the one before it goes back.
-            var undo = undoStack.removeLastOrNull()
-            while (undo != null && !repo.undo(undo)) undo = undoStack.removeLastOrNull()
+            var undo = cards.lastAnswer()
+            while (undo != null && !repo.undo(undo)) undo = cards.lastAnswer()
             if (undo == null) {
-                _state.update { it.copy(canUndo = canUndo()) }
+                _state.update { it.copy(canUndo = cards.canUndo) }
                 // Nothing went back, so the card on screen stays, or the wait for the next one goes on.
                 _state.value.card?.let(::watch) ?: showNext()
                 return@busy
             }
-            takeBack(undo.before)
-            learning.removeAll { it.entryId == undo.before.entryId && it.direction == undo.before.direction }
-            _state.value.card?.let { current ->
-                if (current.entryId != undo.before.entryId || current.direction != undo.before.direction) {
-                    pushFront(current)
-                }
-            }
-            show(undo.before)
-            _state.update { it.copy(reviewed = (it.reviewed - 1).coerceAtLeast(0)) }
+            cards.takeBack(undo)
+            showAgain(undo.before)
         }
+    }
+
+    private fun showAgain(card: CardEntity) {
+        show(card)
+        _state.update { it.copy(reviewed = (it.reviewed - 1).coerceAtLeast(0)) }
     }
 
     fun flag(flag: Flag) {
         val card = _state.value.card ?: return
         busy {
             repo.setFlag(card.entryId, flag, _state.value.settings)
-            undoStack.clear()
-            practiceSteps.removeAll { it.card.entryId == card.entryId }
-            queue.removeAll { it.entryId == card.entryId }
-            learning.removeAll { it.entryId == card.entryId }
-            if (flag != Flag.Shaky) leaveOut(card.entryId)
+            cards.marked(card.entryId, flag)
             showNext()
         }
     }
@@ -455,62 +397,33 @@ class StudyViewModel(
         viewModelScope.launch { deck.saveNote(id, text) }
     }
 
-    private fun pushFront(card: CardEntity) {
-        if (card.state == CardState.Learning || card.state == CardState.Relearning) {
-            // Kept in due order: a card studied ahead must not hold back one that is already due.
-            learning.add(0, card)
-            learning.sortBy { it.due }
-        } else {
-            queue.addFirst(card)
-        }
-    }
-
-    /**
-     * Picks the next card. A card in its learning steps comes back only once its step is over, so
-     * the time shown under each rating button is when the card really returns. Until then the rest
-     * of the session goes first; if nothing else is left, the screen says when the next card is due,
-     * unless the learner chose to go through those cards early ([studyAhead]).
-     */
+    /** Shows the next card, or says when it is due if only cards in their learning steps are left. */
     private fun showNext() {
         waitJob?.cancel()
         watchJob?.cancel()
-        val now = nowMillis()
-        val next = when {
-            learning.firstOrNull()?.let { it.due <= now } == true -> learning.removeAt(0)
-            queue.isNotEmpty() -> queue.removeFirst()
-            // Going ahead, the card just answered isn't the next one while another is waiting.
-            ahead && learning.isNotEmpty() ->
-                learning.removeAt(learning.indexOfFirst { (it.entryId to it.direction) != lastShown }.coerceAtLeast(0))
-            else -> null
-        }
-        if (next != null) return show(next)
-        val waiting = learning.firstOrNull()
-        if (waiting != null) {
-            _state.update {
-                it.copy(
-                    loading = false, finished = false, card = null, entry = null, waitingUntil = waiting.due,
-                    canUndo = canUndo(), remaining = learning.size,
-                ).withWords()
-            }
-            waitJob = viewModelScope.launch {
-                // A coroutine's delay stops counting while the phone sleeps, so wait in short steps
-                // and check the clock, or a phone left locked for ten minutes would wait ten more.
-                val until = waiting.due + 500
-                while (true) {
-                    val left = until - nowMillis()
-                    if (left <= 0) break
-                    delay(minOf(left, WAIT_STEP_MS))
+        when (val next = cards.next(nowMillis())) {
+            is SessionCards.Next.Show -> show(next.card)
+            is SessionCards.Next.Wait -> {
+                pause { it.copy(finished = false, waitingUntil = next.until) }
+                waitJob = viewModelScope.launch {
+                    // A coroutine's delay stops counting while the phone sleeps, so wait in short steps
+                    // and check the clock, or a phone left locked for ten minutes would wait ten more.
+                    val until = next.until + 500
+                    while (true) {
+                        val left = until - nowMillis()
+                        if (left <= 0) break
+                        delay(minOf(left, WAIT_STEP_MS))
+                    }
+                    if (_state.value.waitingUntil != null) showNext()
                 }
-                if (_state.value.waitingUntil != null) showNext()
             }
-            return
+            SessionCards.Next.Done -> pause { it.copy(finished = true, waitingUntil = null) }
         }
-        _state.update {
-            it.copy(
-                loading = false, finished = true, card = null, entry = null, waitingUntil = null,
-                canUndo = canUndo(), remaining = 0,
-            ).withWords()
-        }
+    }
+
+    /** No card on screen: the session waits, or is over. */
+    private fun pause(change: (StudyUiState) -> StudyUiState) = _state.update {
+        change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left).withWords()
     }
 
     /**
@@ -519,7 +432,7 @@ class StudyViewModel(
      */
     fun studyAhead() {
         if (saving || _state.value.waitingUntil == null) return
-        ahead = true
+        cards.studyAhead()
         showNext()
     }
 
@@ -528,7 +441,6 @@ class StudyViewModel(
         waitJob?.cancel()
         val settings = _state.value.settings
         shownAt = nowMillis()
-        lastShown = card.entryId to card.direction
         val token = ++cardCounter
         _state.update {
             it.copy(
@@ -543,8 +455,8 @@ class StudyViewModel(
                 answer = null,
                 typedWord = null,
                 intervals = if (practice) emptyMap() else repo.preview(card, settings).mapValues { (_, v) -> v.interval },
-                remaining = queue.size + learning.size + 1,
-                canUndo = canUndo(),
+                remaining = cards.left + 1,
+                canUndo = cards.canUndo,
                 cardToken = token,
                 easier = card.entryId in easierIds && card.state == CardState.New,
                 newWord = card.entryId in newWords && card.state == CardState.New,
@@ -576,52 +488,35 @@ class StudyViewModel(
         val id = card.entryId
         watchJob = viewModelScope.launch {
             combine(repo.observeCards(id), deck.observe(id), deck.observeNote(id)) { c, e, n -> Triple(c, e, n) }
-                .collect { (cards, entry, note) -> changed(card, cards, entry, note) }
+                .collect { (all, entry, note) -> changed(card, all, entry, note) }
         }
     }
 
-    private fun changed(watched: CardEntity, cards: List<CardEntity>, entry: Entry?, note: String?) {
+    private fun changed(watched: CardEntity, all: List<CardEntity>, entry: Entry?, note: String?) {
         val shown = _state.value.card ?: return
         if (shown.entryId != watched.entryId || shown.direction != watched.direction) return
         val id = shown.entryId
-        val latest = cards.firstOrNull { it.direction == shown.direction }
-        if (latest != shown) {
-            // An undo from before the change would put the old state back.
-            undoStack.removeAll { it.before.entryId == id }
-        }
+        val latest = all.firstOrNull { it.direction == shown.direction }
+        if (latest != shown) cards.keepAnswersTo(id)
         val settings = _state.value.settings
         val flaggedOut = latest != null && latest.flag != shown.flag &&
             (latest.flag == Flag.Mastered || latest.flag == Flag.Shaky || latest.flag == Flag.Ignored)
         // Free practice takes a topic's words whatever their state, mastered ones too.
         val notReviewed = latest != null && latest.flag == Flag.Mastered && !settings.reviewMastered && !practice
         if (latest == null || entry == null || flaggedOut || latest.flag == Flag.Ignored || notReviewed) {
-            queue.removeAll { it.entryId == id }
-            learning.removeAll { it.entryId == id }
-            if (latest == null || entry == null || latest.flag != Flag.Shaky) leaveOut(id)
+            cards.remove(id, forget = latest == null || entry == null || latest.flag != Flag.Shaky)
             showNext()
             return
         }
-        // Answered in another session since this one read it, such as a topic's session opened from
-        // the word's page: it has had its turn, and comes back here only for a step still to do.
+        // Answered in another session since this one read it, such as a topic's session opened from the word's page.
         if (!practice && latest.reps > shown.reps) {
-            queue.removeAll { it.entryId == id }
-            learning.removeAll { it.entryId == id }
-            if (latest.state == CardState.Learning || latest.state == CardState.Relearning) {
-                learning += latest
-                learning.sortBy { it.due }
-            }
+            cards.answeredElsewhere(latest)
             showNext()
             return
         }
         entries[id] = entry
         if (note != null) notes[id] = note else notes.remove(id)
-        // The word's other direction may be waiting further on in the session.
-        for (i in queue.indices) {
-            if (queue[i].entryId == id) cards.firstOrNull { it.direction == queue[i].direction }?.let { queue[i] = it }
-        }
-        for (i in learning.indices) {
-            if (learning[i].entryId == id) cards.firstOrNull { it.direction == learning[i].direction }?.let { learning[i] = it }
-        }
+        cards.refresh(latest, all)
         _state.update {
             it.copy(
                 card = latest,
@@ -630,7 +525,7 @@ class StudyViewModel(
                 answer = if (entry != it.entry) null else it.answer,
                 typedWord = if (entry != it.entry) null else it.typedWord,
                 intervals = if (latest == shown || practice) it.intervals else repo.preview(latest, settings).mapValues { (_, v) -> v.interval },
-                canUndo = canUndo(),
+                canUndo = cards.canUndo,
             )
         }
     }
@@ -640,25 +535,12 @@ class StudyViewModel(
     }
 
     companion object {
-        private const val MAX_UNDO = 20
         private const val WAIT_STEP_MS = 2_000L
 
         /** A save that takes longer than this shows: the rating buttons turn grey. */
         private const val SLOW_SAVE_MILLIS = 500L
-
-        /** A practice card answered Again comes back after this many others, or at the end. */
-        private const val PRACTICE_AGAIN_GAP = 3
     }
 }
-
-/** One answer of the session: which card it was for, and whether it was Again. */
-private class Answered(card: CardEntity, val again: Boolean) {
-    val id = card.entryId
-    val direction = card.direction
-}
-
-/** One answer in free practice, so it can be undone: the card, and whether Again put it back in the queue. */
-private data class PracticeStep(val card: CardEntity, val requeued: Boolean)
 
 /** The verdicts shown in green: the answer is right, maybe with a slip in the accents or as another word with the same meaning. */
 internal fun Verdict.countsAsRight(): Boolean =

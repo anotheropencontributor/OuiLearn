@@ -1,0 +1,401 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.study
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material.icons.outlined.TaskAlt
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.data.Extra
+import app.ouilearn.data.StudyMode
+import app.ouilearn.data.TodayProgress
+import app.ouilearn.ui.components.Confetti
+import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.entrance
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.ReviewItem
+import app.ouilearn.ui.components.ReviewList
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberEntrance
+import app.ouilearn.ui.components.springProgress
+import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.platform.nowMillis
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.celebrate_goal
+import app.ouilearn.ui.res.celebrate_more
+import app.ouilearn.ui.res.celebrate_record
+import app.ouilearn.ui.res.celebrate_streak
+import app.ouilearn.ui.res.gender_to_review
+import app.ouilearn.ui.res.study_done_body
+import app.ouilearn.ui.res.study_done_met
+import app.ouilearn.ui.res.study_done_new
+import app.ouilearn.ui.res.study_done_reviews
+import app.ouilearn.ui.res.study_done_title
+import app.ouilearn.ui.res.study_done_today
+import app.ouilearn.ui.res.study_more_new
+import app.ouilearn.ui.res.study_more_new_note
+import app.ouilearn.ui.res.study_more_reviews
+import app.ouilearn.ui.res.study_more_reviews_note
+import app.ouilearn.ui.res.study_next_new
+import app.ouilearn.ui.res.study_next_reviews
+import app.ouilearn.ui.res.study_nothing_due
+import app.ouilearn.ui.res.study_practice_done_body
+import app.ouilearn.ui.res.study_practice_empty
+import app.ouilearn.ui.res.study_wait_body
+import app.ouilearn.ui.res.study_wait_later
+import app.ouilearn.ui.res.study_wait_go
+import app.ouilearn.ui.res.study_wait_title
+import app.ouilearn.ui.res.today_goal_left
+import app.ouilearn.ui.res.today_goal_met
+import app.ouilearn.ui.res.today_goal_progress
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.theme.animSpring
+import kotlinx.coroutines.delay
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The day's goal is reached. With cards still [left] in the session, it also says that stopping
+ * here or going on are both fine. The end screens have [GoalPanel] instead.
+ */
+@Composable
+internal fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+    LaunchedEffect(c) {
+        delay(if (left > 0) 6_000 else 4_000)
+        onDismiss()
+    }
+    Surface(
+        onClick = onDismiss,
+        color = MaterialTheme.colorScheme.tertiaryContainer,
+        contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+        shape = MaterialTheme.shapes.large,
+        shadowElevation = 4.dp,
+        modifier = modifier.padding(16.dp).semantics { liveRegion = LiveRegionMode.Polite },
+    ) {
+        Column(Modifier.padding(horizontal = 20.dp, vertical = 14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(stringResource(Res.string.celebrate_goal), style = MaterialTheme.typography.titleMedium)
+            if (c.streak > 1) {
+                Text(
+                    if (c.record) stringResource(Res.string.celebrate_record) + " · " + pluralStringResource(Res.plurals.celebrate_streak, c.streak, grouped(c.streak))
+                    else pluralStringResource(Res.plurals.celebrate_streak, c.streak, grouped(c.streak)),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
+            if (left > 0) {
+                Text(
+                    pluralStringResource(Res.plurals.celebrate_more, left, left),
+                    style = MaterialTheme.typography.bodyMedium,
+                    textAlign = TextAlign.Center,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * What an end screen offers besides stopping: the rest of the day's cards when the session took
+ * only a part ([next]), or cards past the day's limits ([extra]). Those join this session, unless
+ * they belong in another one ([extraIn]).
+ */
+internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null)
+
+internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean): Onward {
+    val next = when (mode) {
+        // The whole queue rather than new cards only, so the cards in their steps come back in it.
+        StudyMode.ReviewsOnly -> today.newAvailable.takeIf { it > 0 }?.let { StudyMode.All to it }
+        StudyMode.NewOnly -> today.dueReady.takeIf { it > 0 }?.let { StudyMode.ReviewsOnly to it }
+        StudyMode.All -> null
+    }
+    if (next != null || noMore) return Onward(next)
+    val here = today.more(mode)
+    if (!here.none) return Onward(extra = here)
+    if (mode == StudyMode.ReviewsOnly) {
+        val all = today.more(StudyMode.All)
+        if (!all.none) return Onward(extra = all, extraIn = StudyMode.All)
+    }
+    return Onward()
+}
+
+private val END_BUTTON = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+
+/**
+ * The day's goal on an end screen, as Today's panel shows it: reached, with the streak, or how many
+ * cards it still takes, over the same bar.
+ */
+@Composable
+private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier = Modifier) {
+    val goal = dailyGoal.coerceAtLeast(1)
+    val met = today.streak.goalMetToday
+    val streak = today.streak.current
+    val text = when {
+        met && streak > 1 -> stringResource(Res.string.today_goal_met) + " · " + pluralStringResource(Res.plurals.celebrate_streak, streak, grouped(streak))
+        met -> stringResource(Res.string.today_goal_met)
+        else -> (goal - today.reviewedToday).coerceAtLeast(1).let { pluralStringResource(Res.plurals.today_goal_left, it, grouped(it)) }
+    }
+    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(horizontal = Spacing.l, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Outlined.LocalFireDepartment,
+                    contentDescription = null,
+                    tint = if (met) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(Spacing.s))
+                // Announced, as the banner is during a session.
+                Text(text, style = MaterialTheme.typography.titleSmall, modifier = if (met) Modifier.semantics { liveRegion = LiveRegionMode.Polite } else Modifier)
+            }
+            LinearProgressIndicator(
+                progress = springProgress(today.reviewedToday.toFloat() / goal),
+                modifier = Modifier.fillMaxWidth().height(6.dp).semantics { contentDescription = reviewed },
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                strokeCap = StrokeCap.Round,
+                gapSize = 0.dp,
+                drawStopIndicator = {},
+            )
+        }
+    }
+}
+
+/** The buttons that carry on from an end screen. */
+@Composable
+private fun OnwardButtons(onward: Onward, onNext: (StudyMode) -> Unit, onMore: () -> Unit) {
+    onward.next?.let { (nextMode, count) ->
+        FilledTonalButton(onClick = { onNext(nextMode) }, shapes = pressShapes(), modifier = END_BUTTON) {
+            Text(
+                pluralStringResource(
+                    if (nextMode == StudyMode.ReviewsOnly) Res.plurals.study_next_reviews else Res.plurals.study_next_new,
+                    count,
+                    count,
+                ),
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+    val extra = onward.extra
+    if (!extra.none) {
+        val reviews = extra.reviews > 0
+        val count = if (reviews) extra.reviews else extra.fresh
+        FilledTonalButton(onClick = onMore, shapes = pressShapes(), modifier = END_BUTTON) {
+            Text(
+                pluralStringResource(if (reviews) Res.plurals.study_more_reviews else Res.plurals.study_more_new, count, count),
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** Says what the extra cards are, under the buttons: they go past a limit the learner set. */
+@Composable
+private fun OnwardNote(onward: Onward) {
+    if (onward.extra.none) return
+    Text(
+        stringResource(if (onward.extra.reviews > 0) Res.string.study_more_reviews_note else Res.string.study_more_new_note),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+    )
+}
+
+/**
+ * Only cards in their learning steps are left, and none is due yet. The learner can go through them
+ * now, carry on with other cards while they wait, or stop; the next one shows by itself when due.
+ */
+@Composable
+internal fun Waiting(
+    until: Long,
+    left: Int,
+    goalDay: TodayProgress?,
+    dailyGoal: Int,
+    onward: Onward,
+    onStudyNow: () -> Unit,
+    onNext: (StudyMode) -> Unit,
+    onMore: () -> Unit,
+    onClose: () -> Unit,
+    words: @Composable () -> Unit,
+) {
+    var now by remember { mutableLongStateOf(nowMillis()) }
+    LaunchedEffect(until) {
+        while (true) {
+            now = nowMillis()
+            delay(1_000)
+        }
+    }
+    val seconds = ((until - now) / 1000).coerceAtLeast(0)
+    EndPage(
+        foot = {
+            Button(onClick = onStudyNow, shapes = pressShapes(), modifier = END_BUTTON) {
+                Text(pluralStringResource(Res.plurals.study_wait_go, left), textAlign = TextAlign.Center)
+            }
+            OnwardButtons(onward, onNext, onMore)
+            OutlinedButton(onClick = onClose, shapes = pressShapes(), modifier = END_BUTTON) {
+                Text(stringResource(Res.string.study_wait_later))
+            }
+            OnwardNote(onward)
+        },
+    ) {
+        Column(Modifier.entrance(rememberEntrance(0)), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(stringResource(Res.string.study_wait_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+            Spacer(Modifier.height(Spacing.s))
+            Text(
+                pluralStringResource(Res.plurals.study_wait_body, left, left, "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"),
+                style = MaterialTheme.typography.bodyLarge,
+                textAlign = TextAlign.Center,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        goalDay?.let { GoalPanel(it, dailyGoal, Modifier.entrance(rememberEntrance(1))) }
+        words()
+    }
+}
+
+/** What the session was about: the words met for the first time, then the ones that slipped. Each opens its page. */
+@Composable
+internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
+    @Composable
+    fun items(entries: List<Entry>) = entries.map {
+        ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) })
+    }
+    Column(Modifier.entrance(rememberEntrance(2)), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        ReviewList(stringResource(Res.string.study_done_met), items(state.metWords))
+        ReviewList(stringResource(Res.string.gender_to_review), items(state.slippedWords))
+    }
+}
+
+@Composable
+internal fun Finished(
+    reviewed: Int,
+    mode: app.ouilearn.data.StudyMode,
+    practice: Boolean,
+    /** The session was the day's own queue, not a topic's or free practice. */
+    dayQueue: Boolean,
+    celebrations: Boolean,
+    hapticsEnabled: Boolean,
+    goalDay: TodayProgress?,
+    dailyGoal: Int,
+    onward: Onward,
+    onClose: () -> Unit,
+    onNext: (StudyMode) -> Unit,
+    onMore: () -> Unit,
+    words: @Composable () -> Unit,
+) {
+    // A check mark that springs into place above the summary, with confetti when cards were completed.
+    // Once per session: turning the device shows the summary in place, without a second buzz.
+    val animate = LocalAnimations.current
+    var played by rememberSaveable { mutableStateOf(false) }
+    val badge = remember { Animatable(if (animate && !played) 0f else 1f) }
+    val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
+    val haptics = rememberHaptics(hapticsEnabled)
+    LaunchedEffect(Unit) {
+        if (!played) {
+            if (reviewed > 0) haptics.confirm()
+            badge.animateTo(1f, bounce)
+        }
+        played = true
+    }
+    val titleRes = when {
+        reviewed == 0 -> Res.string.study_done_title
+        mode == app.ouilearn.data.StudyMode.ReviewsOnly -> Res.string.study_done_reviews
+        mode == app.ouilearn.data.StudyMode.NewOnly -> Res.string.study_done_new
+        dayQueue -> Res.string.study_done_today
+        else -> Res.string.study_done_title
+    }
+    Box(Modifier.fillMaxSize()) {
+        if (reviewed > 0 && celebrations) {
+            Confetti(trigger = "study-finished-${mode.name}-$reviewed")
+        }
+        EndPage(
+            foot = {
+                Button(onClick = onClose, shapes = pressShapes(), modifier = END_BUTTON) { Text(stringResource(Res.string.action_done)) }
+                OnwardButtons(onward, onNext, onMore)
+                OnwardNote(onward)
+            },
+        ) {
+            Icon(
+                Icons.Outlined.TaskAlt,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(64.dp).graphicsLayer {
+                    scaleX = badge.value
+                    scaleY = badge.value
+                    alpha = badge.value.coerceIn(0f, 1f)
+                },
+            )
+            Column(Modifier.entrance(rememberEntrance(0)), horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(stringResource(titleRes), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                Spacer(Modifier.height(Spacing.s))
+                Text(
+                    when {
+                        practice && reviewed == 0 -> stringResource(Res.string.study_practice_empty)
+                        practice -> pluralStringResource(Res.plurals.study_practice_done_body, reviewed, reviewed)
+                        reviewed == 0 -> stringResource(Res.string.study_nothing_due)
+                        else -> pluralStringResource(Res.plurals.study_done_body, reviewed, grouped(reviewed))
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            goalDay?.let { GoalPanel(it, dailyGoal, Modifier.entrance(rememberEntrance(1))) }
+            words()
+        }
+    }
+}

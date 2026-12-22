@@ -25,8 +25,7 @@ A mistake's card has the wrong version in its note, after the example's own note
 or else the mistake's summary.
 
 IDs are "ls-<lesson>-<first words of the French>" and "mk-<mistake>-<first words>", so editing the
-start of a sentence changes its ID: run tools/update_ids.py afterwards and record the rename in
-ids.json.
+start of a sentence changes its ID: record the rename in ids.json.
 
     python3 tools/build_sentences.py VERSION
     python3 tools/build_sentences.py --check    # fails when sentences.json is out of date
@@ -145,7 +144,7 @@ def main(arg):
     built = entries()
     if arg == "--check":
         if current is None or current["entries"] != built:
-            sys.exit("sentences.json is out of date: run python3 tools/build_sentences.py VERSION")
+            sys.exit("sentences.json is out of date: run python3 tools/build_decks.py")
         return
     deck = {
         "id": "sentences",

@@ -74,8 +74,7 @@ import app.ouilearn.core.phrases.PhraseItem
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.phrases.PhraseQuestion
 import app.ouilearn.core.phrases.PhraseResult
-import app.ouilearn.core.phrases.PhraseRound
-import app.ouilearn.core.phrases.RoundQuestion
+import app.ouilearn.core.practice.Round
 import app.ouilearn.data.ActivityProgress
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.PhraseChoices
@@ -238,19 +237,17 @@ class PhraseViewModel(
     private val _level = MutableStateFlow(Level.A1)
     val level: StateFlow<Level> = _level.asStateFlow()
 
-    private var round: PhraseRound? = null
     private var drill: PhraseDrill? = null
-    private val _asked = MutableStateFlow<RoundQuestion?>(null)
-    val asked: StateFlow<RoundQuestion?> = _asked.asStateFlow()
+    private var questions: List<PhraseQuestion> = emptyList()
+    private val _round = MutableStateFlow(Round(0))
+    /** Where the learner is in the round. */
+    val round: StateFlow<Round> = _round.asStateFlow()
+    private val _asked = MutableStateFlow<PhraseQuestion?>(null)
+    /** The question on screen, its choices moved when it comes back. */
+    val asked: StateFlow<PhraseQuestion?> = _asked.asStateFlow()
     private val _number = MutableStateFlow(0)
     /** Counts every question shown, so each one gets fresh input state. */
     val number: StateFlow<Int> = _number.asStateFlow()
-    private val _position = MutableStateFlow(0)
-    /** The question on screen is number [position] in its round. */
-    val position: StateFlow<Int> = _position.asStateFlow()
-    private val _size = MutableStateFlow(0)
-    /** How many questions the round has, the missed ones that come back included. */
-    val size: StateFlow<Int> = _size.asStateFlow()
     private val _rounds = MutableStateFlow(0)
     /** Counts the rounds started, so each round's results are announced once. */
     val rounds: StateFlow<Int> = _rounds.asStateFlow()
@@ -271,7 +268,7 @@ class PhraseViewModel(
         itemsRegion = settings.region
         viewModelScope.launch {
             deckReady.first { it }
-            _items.value = deck.phraseItems(kind, settings.region)
+            _items.value = deck.trainers.phraseItems(kind, settings.region)
             ownCards.withLock { readOwn() }
         }
     }
@@ -279,7 +276,7 @@ class PhraseViewModel(
     private suspend fun readOwn() {
         val small = _items.value.orEmpty().filterNot { it.card }
         if (small.isEmpty()) return
-        val terms = deck.termsWithOwnCard(small.map { it.term })
+        val terms = deck.own.termsWithCard(small.map { it.term })
         _own.value = small.filter { it.term in terms }.map { it.id }.toSet()
     }
 
@@ -334,11 +331,12 @@ class PhraseViewModel(
 
     private fun begin(questions: List<PhraseQuestion>) {
         if (questions.isEmpty()) return
-        round = PhraseRound(questions)
+        this.questions = questions
+        _round.value = Round(questions.size, Round.AT_THE_END)
         _rounds.value = _rounds.value + 1
         _results.value = null
         _started.value = true
-        advance()
+        show()
     }
 
     fun stop() {
@@ -346,58 +344,47 @@ class PhraseViewModel(
         _asked.value = null
         _answer.value = null
         _results.value = null
-        round = null
     }
 
     fun answer(given: String, strictAccents: Boolean) {
         val current = _asked.value ?: return
         if (_answer.value != null) return
-        val result = PhraseDrill.check(current.question, given, strictAccents)
+        val result = PhraseDrill.check(current, given, strictAccents)
         val right = result != PhraseResult.Wrong
-        round?.record(current, right)
-        countSize()
+        _round.update { it.answer(right) }
         _answer.value = PhraseAnswer(result, right, given)
-        if (right && current.firstTry) activityProgress.recordPhraseRight(kind)
+        if (right && !_round.value.isRepeat) activityProgress.recordPhraseRight(kind)
     }
 
     /** A typed gap the check didn't accept that the learner says was right. */
     fun overrule() {
-        val current = _asked.value ?: return
         val previous = _answer.value ?: return
         if (previous.right) return
-        round?.overrule(current)
-        countSize()
+        _round.update { it.overrule() }
         _answer.value = previous.copy(right = true)
-        if (current.firstTry) activityProgress.recordPhraseRight(kind)
+        if (!_round.value.isRepeat) activityProgress.recordPhraseRight(kind)
     }
 
     fun next() {
         if (_answer.value == null) return
-        advance()
-    }
-
-    private fun advance() {
-        val r = round ?: return
-        _answer.value = null
-        val question = r.next()
-        if (question == null) {
+        val round = _round.value
+        if (round.isLast) {
+            _answer.value = null
             _asked.value = null
-            _results.value = PhraseResults(r.right, r.total, r.missedItems)
+            _results.value = PhraseResults(round.right, round.size, round.missed.map { questions[it].item }.distinctBy { it.id })
             return
         }
+        _round.value = round.next()
+        show()
+    }
+
+    private fun show() {
+        val round = _round.value
+        val question = round.current?.let(questions::get) ?: return
+        _answer.value = null
         _number.value = _number.value + 1
-        _position.value = r.shown
-        countSize()
-        _asked.value = question
+        _asked.value = if (round.isRepeat) question.reshuffled(Random.Default) else question
     }
-
-    /** A missed question joins the end of the round, and leaves it again if it is counted as right. */
-    private fun countSize() {
-        round?.let { _size.value = it.shown + it.pending }
-    }
-
-    /** True when the question on screen is the last one in the round. */
-    fun isLast(): Boolean = (round?.pending ?: 0) == 0
 
     /**
      * Puts the phrases first among the new cards. A small word gets a card of its own, since the decks
@@ -410,10 +397,10 @@ class PhraseViewModel(
             if (small.isEmpty()) return@launch
             ownCards.withLock {
                 readOwn()
-                val words = deck.wordMarker().allGrammarWords().associateBy { it.id }
+                val words = deck.finder.wordMarker().allGrammarWords().associateBy { it.id }
                 for (item in small) {
                     if (item.id in _own.value) continue
-                    val ignored = deck.customIdForTerm(item.term)
+                    val ignored = deck.own.idForTerm(item.term)
                     if (ignored != null) study.prioritise(ignored) else addGrammarWord(words[item.id] ?: continue, deck, study)
                     _own.update { it + item.id }
                 }
@@ -457,7 +444,7 @@ fun PhraseScreen(
     PageScaffold(
         topBar = {
             BackBar(stringResource(kind.title), onBack = { if (started) vm.stop() else onBack() }) {
-                asked?.question?.takeIf { started }?.let { q ->
+                asked?.takeIf { started }?.let { q ->
                     ReportButton(
                         "Phrases",
                         "${q.item.term} (${q.exercise.name}): ${q.example?.fr ?: q.item.meaning}",
@@ -658,14 +645,11 @@ private fun OptionRow(title: String, summary: String?, selected: Boolean, onSele
     }
 }
 
-private val PAGE_PADDING = 20.dp
-
 /** The question's number in the corner panel of a wide page, with the way back to the setup. */
 @Composable
 private fun QuestionStatus(vm: PhraseViewModel) {
-    val position by vm.position.collectAsStateWithLifecycle()
-    val size by vm.size.collectAsStateWithLifecycle()
-    RoundOverview(stringResource(Res.string.round_question_of, position, size), progress = (position - 1f) / size.coerceAtLeast(1)) {
+    val round by vm.round.collectAsStateWithLifecycle()
+    RoundOverview(stringResource(Res.string.round_question_of, round.index + 1, round.length), progress = round.index.toFloat() / round.length.coerceAtLeast(1)) {
         OutlinedButton(onClick = vm::stop, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Text(stringResource(Res.string.conj_change_setup))
         }
@@ -679,13 +663,11 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
     val asked by vm.asked.collectAsStateWithLifecycle()
     val answer by vm.answer.collectAsStateWithLifecycle()
     val number by vm.number.collectAsStateWithLifecycle()
-    val position by vm.position.collectAsStateWithLifecycle()
-    val size by vm.size.collectAsStateWithLifecycle()
+    val round by vm.round.collectAsStateWithLifecycle()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     val own by vm.own.collectAsStateWithLifecycle()
     val feedback = rememberHaptics(settings.haptics)
-    val current = asked ?: return
-    val q = current.question
+    val q = asked ?: return
     val speak: (String) -> Unit = { container.speaker.speak(it, settings) }
 
     // Once per answer, and again only when "Count it as right" changes it: not each time the
@@ -699,7 +681,7 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
         if (a.right) container.sounds.play(Sound.Correct, settings)
     }
 
-    RoundLine(position, size, onSetup = vm::stop)
+    RoundLine(round.index + 1, round.length, onSetup = vm::stop)
 
     fun submit(given: String) = vm.answer(given, settings.strictAccents)
 
@@ -719,18 +701,18 @@ private fun Question(vm: PhraseViewModel, settings: Settings, onOpen: (PhraseIte
                 val added = item.id in inQueue || item.id in own
                 Feedback(
                     q, a,
-                    firstTry = current.firstTry,
+                    firstTry = !round.isRepeat,
                     onListen = { speak(item.term) },
                     countRight = if (!a.right && q.typed && a.given.isNotBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
                     add = AnswerLink(stringResource(if (added) Res.string.gender_in_fsrs else Res.string.word_add), done = added) { vm.add(listOf(item)) },
                     open = AnswerLink(stringResource(Res.string.action_open_entry)) { onOpen(item) },
-                    next = stringResource(if (vm.isLast()) Res.string.phrase_see_results else Res.string.action_next),
+                    next = stringResource(if (round.isLast) Res.string.phrase_see_results else Res.string.action_next),
                     onNext = vm::next,
                 )
             }
         },
     ) {
-        Prompt(current, answered = answer != null, onSpeak = speak)
+        Prompt(q, repeat = round.isRepeat, answered = answer != null, onSpeak = speak)
 
         if (q.typed) {
             TypedAnswer(number, stringResource(Res.string.phrase_type_missing), open = answer == null, onCheck = ::submit)
@@ -757,15 +739,14 @@ private fun choiceText(q: PhraseQuestion, choice: String): String = when (q.exer
 }
 
 @Composable
-private fun Prompt(asked: RoundQuestion, answered: Boolean, onSpeak: (String) -> Unit) {
-    val q = asked.question
+private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpeak: (String) -> Unit) {
     val cardStyle = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current)
     val exampleStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
     Panel(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Tag(q.item.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
-                if (!asked.firstTry) {
+                if (repeat) {
                     Tag(stringResource(Res.string.conj_again_badge), MaterialTheme.colorScheme.tertiaryContainer, MaterialTheme.colorScheme.onTertiaryContainer)
                 }
             }

@@ -1,0 +1,89 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.toRoute
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.edit_new_title
+import app.ouilearn.ui.res.edit_title
+import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.info_lessons_title
+import app.ouilearn.ui.res.info_reading_title
+import app.ouilearn.ui.res.info_situations_title
+import app.ouilearn.ui.res.lookup_title
+import app.ouilearn.ui.res.mistakes_title
+import app.ouilearn.ui.res.phrase_constructions_title
+import app.ouilearn.ui.res.phrase_expressions_title
+import app.ouilearn.ui.res.phrase_linking_title
+import app.ouilearn.ui.res.pick_title
+import app.ouilearn.ui.res.routine_screen_title
+import app.ouilearn.ui.res.shortcut_study
+import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.triage_title
+import app.ouilearn.ui.res.window_title
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * Set by a desktop window to show the page's name in its title bar ("Browse – OuiLearn"); null on
+ * Android, where the system shows no title.
+ */
+val LocalWindowTitle = staticCompositionLocalOf<((String) -> Unit)?> { null }
+
+/** The window title for [destination]: its page's name and the app's, or the app's alone. */
+@Composable
+internal fun windowTitle(destination: NavDestination?): String {
+    val tab = destination?.let { d -> tabs.firstOrNull { it.matches(d) } }
+    val page: StringResource? = when {
+        destination == null -> null
+        tab != null -> tab.label
+        destination.hasRoute<AboutRoute>() -> return stringResource(Res.string.about_title)
+        destination.hasRoute<StudyRoute>() -> Res.string.shortcut_study
+        destination.hasRoute<TopicsRoute>() -> Res.string.topics_title
+        destination.hasRoute<MistakesRoute>() || destination.hasRoute<MistakeRoute>() || destination.hasRoute<DrillRoute>() -> Res.string.mistakes_title
+        destination.hasRoute<GenderRoute>() || destination.hasRoute<GenderDrillRoute>() -> Res.string.gender_title
+        destination.hasRoute<ConjugationRoute>() -> Res.string.conj_title
+        destination.hasRoute<LessonRoute>() -> Res.string.info_lessons_title
+        destination.hasRoute<ReadingRoute>() -> Res.string.info_reading_title
+        destination.hasRoute<SituationRoute>() || destination.hasRoute<PractiseRoute>() -> Res.string.info_situations_title
+        destination.hasRoute<RoutineRoute>() -> Res.string.routine_screen_title
+        destination.hasRoute<TriageRoute>() -> Res.string.triage_title
+        destination.hasRoute<PickWordsRoute>() -> Res.string.pick_title
+        destination.hasRoute<LookUpRoute>() -> Res.string.lookup_title
+        else -> null
+    }
+    return if (page == null) "OuiLearn" else stringResource(Res.string.window_title, stringResource(page))
+}
+
+/** The page name for a phrase screen or a card being edited, which their routes' arguments decide. */
+@Composable
+internal fun argumentTitle(entry: NavBackStackEntry?): String? {
+    val destination = entry?.destination ?: return null
+    val page = when {
+        destination.hasRoute<PhraseRoute>() -> when (entry.toRoute<PhraseRoute>().kind) {
+            app.ouilearn.core.phrases.PhraseKind.Constructions.name -> Res.string.phrase_constructions_title
+            app.ouilearn.core.phrases.PhraseKind.LinkingWords.name -> Res.string.phrase_linking_title
+            else -> Res.string.phrase_expressions_title
+        }
+        destination.hasRoute<EditRoute>() -> if (entry.toRoute<EditRoute>().id == null) Res.string.edit_new_title else Res.string.edit_title
+        else -> return null
+    }
+    return stringResource(Res.string.window_title, stringResource(page))
+}

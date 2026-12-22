@@ -15,12 +15,11 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
-import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.Region
-import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.foldAccents
 import app.ouilearn.core.text.plainCharacters
+import kotlin.math.abs
 
 /**
  * [Alternative] is one of the card's own synonyms. [SameEnglish] is another card's word that shares
@@ -226,46 +225,7 @@ class AnswerChecker(
      * A card also takes the answers of [Entry.accept], which it doesn't show. The result then names
      * the card's own first meaning, so no message shows an answer the card doesn't.
      */
-    fun checkEnglish(input: String, entry: Entry): AnswerResult {
-        val typed = english(input)
-        if (typed.isEmpty()) return AnswerResult(Verdict.Wrong, null)
-        val word = entry.type == EntryType.Word
-        // A proverb's comma is part of the saying: "like son" is no answer for "like father, like son".
-        val whole = PROVERBS in entry.tags
-        val shown = entry.en.flatMap { englishOptions(it, word, whole) }.distinct()
-        val options = shown + entry.accept.flatMap { englishOptions(it, word, whole) }.distinct().filter { it !in shown }
-        fun onCard(option: String) = if (option in shown) option else entry.en.firstOrNull()
-        // Someone and something stand for what the verb acts on, typed or not, whichever the card writes.
-        val answers = listOf(typed, withoutEnglishPlaceholders(typed)).distinct()
-        val keys = answers.flatMap { englishKeys(it) }
-        // A meaning's "one's" stands for my, your, his: "to break your arm" for "to break one's arm".
-        val impersonal = answers.flatMap { englishKeys(it.replace(POSSESSIVE, "one's").replace(REFLEXIVE, "oneself")) }
-        options.firstOrNull { option ->
-            val accepted = english(option)
-            answers.any { EnglishSpelling.sameAnswer(it, accepted) } || englishKeys(accepted).let { wanted ->
-                (if (ONES.containsMatchIn(accepted)) impersonal else keys).any { a -> wanted.any { b -> EnglishSpelling.sameAnswer(a, b) } }
-            }
-        }?.let { return AnswerResult(Verdict.Correct, onCard(it)) }
-        val spelled = EnglishSpelling.canonical(typed)
-        val number = entry.pos == PartOfSpeech.Numeral.french
-        options.firstOrNull { option ->
-            val accepted = english(option)
-            // 100 for « mille », eighty for « huit », or million for « milliard » is another number, not a typo.
-            !anotherNumber(typed, accepted, number) && isClose(spelled, EnglishSpelling.canonical(accepted), french = false)
-        }?.let { return AnswerResult(Verdict.Close, onCard(it)) }
-        // Several meanings typed at once, "house, home" or "house / home", are right when each one is.
-        val parts = if (whole) emptyList() else topLevelParts(input).flatMap { if (ANY_BRACKET.containsMatchIn(it)) listOf(it) else it.split(SLASH) }
-            .filter { it.any(Char::isLetterOrDigit) }
-        if (parts.size > 1) return parts.map { checkEnglish(it, entry) }.maxBy { SEVERITY[it.verdict.ordinal] }
-        return AnswerResult(Verdict.Wrong, null)
-    }
-
-    private fun anotherNumber(typed: String, option: String, numberCard: Boolean): Boolean {
-        if (numberCard && (typed.any(Char::isDigit) || option.any(Char::isDigit))) return true
-        fun numbers(s: String) = s.split(' ', '-').filter { it in NUMBER_WORDS }
-        val wanted = numbers(option)
-        return (numberCard || wanted.isNotEmpty()) && numbers(typed).any { it !in wanted }
-    }
+    fun checkEnglish(input: String, entry: Entry): AnswerResult = EnglishAnswers.check(input, entry)
 
     private class Match(val verdict: Verdict, val article: String?)
 
@@ -274,7 +234,7 @@ class AnswerChecker(
      * With [keepArticle] the candidate's first « le » or « une » has to be typed.
      */
     private fun compare(typed: String, candidate: String, keepArticle: Boolean): Match? {
-        val forms = expandFrench(candidate, keepArticle)
+        val forms = FrenchNotation.ways(candidate, keepArticle)
         val strict = plain(typed, accents = true)
         forms.firstOrNull { (_, form) -> ReformSpelling.same(strict, plain(form, accents = true)) }?.let { return Match(Verdict.Correct, it.first) }
         val loose = plain(typed, accents = false)
@@ -284,184 +244,9 @@ class AnswerChecker(
 
     private fun verdict(typed: String, expected: String): Verdict = accentVerdict(typed, expected, strictAccents)
 
-    private fun isClose(typed: String, candidate: String, french: Boolean = true, keepArticle: Boolean = false): Boolean {
-        val keepAccents = french && strictAccents
-        val a = if (french) plain(typed, keepAccents) else normalize(typed, accents = keepAccents)
-        val targets = if (french) expandFrench(candidate, keepArticle).map { it.second } else listOf(candidate)
-        return targets.any { target ->
-            val b = if (french) plain(target, keepAccents) else normalize(target, accents = keepAccents)
-            val maxDist = if (b.length < 8) 1 else 2
-            b.length >= 4 && kotlin.math.abs(a.length - b.length) <= maxDist && levenshtein(a, b) <= maxDist
-        }
-    }
-
-    /**
-     * What may be typed for a card's term, which is written in the app's notation: « a / b » for two
-     * ways to say it, « (de) » for words that can be left out, « + infinitif » for what follows,
-     * qqn and qqch for someone and something. Each comes with the article it starts with, split off
-     * unless [keepArticle] is set.
-     */
-    private fun expandFrench(candidate: String, keepArticle: Boolean): List<Pair<String?, String>> =
-        withOptionalWords(candidate).flatMap { alternatives(it) }.flatMap { part ->
-            if ("(e)" in part) listOf(part.replace("(e)", ""), part.replace("(e)", "e")) else listOf(part)
-        }.map { if (keepArticle) null to it else splitArticle(it) }.filter { it.second.isNotBlank() }.distinctBy { it.second }
-
-    /**
-     * [text] as it is, and with its bracketed words kept: « en avoir marre (de) » is right with or
-     * without « de ». A bracket that holds a list or a quoted gloss says which sense is meant
-     * (« planter (ordinateur, appli) »), so it stays out.
-     */
-    private fun withOptionalWords(text: String): List<String> {
-        val bracket = NON_FEM_PARENS.find(text) ?: return listOf(text)
-        val inside = bracket.value.drop(1).dropLast(1)
-        if (inside.any { it in ",«" }) return listOf(text)
-        return listOf(text) + inside.split(SLASH).map { text.replaceRange(bracket.range, it.trim()) }
-    }
-
-    private fun alternatives(text: String): List<String> {
-        val bare = text.replace(NON_FEM_PARENS, "")
-        val plus = PLUS.find(bare) ?: return slashParts(stripPlaceholders(bare), sharedStart = false)
-        val heads = slashParts(stripPlaceholders(bare.substring(0, plus.range.first)), sharedStart = true)
-        val main = heads.firstOrNull() ?: return emptyList()
-        // « si + adjectif + que + subjonctif » is « si… que », with the adjective in the gap.
-        val steps = bare.split(PLUS)
-        if (steps.size == 4 && steps.none { part -> part.any { it in "/," } }) return heads + "$main… ${steps[2].trim()}"
-        // What follows the first + is grammar: « faute de + nom / infinitif » is one phrase. A later
-        // part with a + of its own is another way to say it, whole (« afin de + infinitif / afin que
-        // + subjonctif ») or as the link word that changes (« il est temps de + infinitif / que +
-        // subjonctif »).
-        val later = bare.substring(plus.range.first).split(SLASH).drop(1).filter { PLUS.containsMatchIn(it) }
-            .map { stripPlaceholders(it) }.filter { it.isNotEmpty() }
-            .map { part ->
-                when {
-                    part.lowercase() !in TRAILING_LINK -> part
-                    main.substringAfterLast(' ').lowercase() in TRAILING_LINK -> "${main.substringBeforeLast(' ')} $part"
-                    else -> "$main $part"
-                }
-            }
-        return heads + later
-    }
-
-    /**
-     * The parts of « a / b ». A link word alone after the slash replaces the one before it, and the
-     * phrase is right without either: « avoir envie de / que ». With [sharedStart], in a term that
-     * goes on with a +, or has a gap, any single word does the same: « après avoir / être + participe
-     * passé », « ne… aucun / aucune ».
-     */
-    private fun slashParts(text: String, sharedStart: Boolean): List<String> {
-        val parts = text.split(SLASH).map { it.trim() }.filter { it.isNotEmpty() }
-        if (parts.size != 2 || ' ' !in parts[0] || ' ' in parts[1]) return parts
-        val base = parts[0].substringBeforeLast(' ')
-        return when {
-            parts[1].lowercase() in TRAILING_LINK -> listOf(parts[0], "$base ${parts[1]}", base)
-            // « ne… aucun / aucune »: the word after the slash takes the place of the one after the gap.
-            sharedStart || GAP.containsMatchIn(parts[0]) -> listOf(parts[0], "$base ${parts[1]}")
-            else -> parts
-        }
-    }
-
-    /**
-     * What may be typed for one English [meaning], which the decks write with a notation of their
-     * own: commas and semicolons between ways to say it, a slash between two words or phrases,
-     * brackets around words that can be left out or that say which sense is meant, "someone" and
-     * "something" for what the verb acts on. A word card's "glutton or wolverine" is two answers;
-     * an expression's "like it or not" is one. With [whole], the meaning is not cut at its commas
-     * and semicolons.
-     */
-    private fun englishOptions(meaning: String, word: Boolean, whole: Boolean = false): List<String> =
-        (listOf(meaning) + if (whole) emptyList() else topLevelParts(meaning)).flatMap { part ->
-            val spelled = withLettersInWord(part)
-            listOf(part) + spelled.map { it.replace(ANY_BRACKET, " ") } + spelled.flatMap { withBracketWords(it) }
-        }.flatMap { if (ANY_BRACKET.containsMatchIn(it)) listOf(it) else listOf(it) + slashed(it) }.flatMap { option ->
-            val either = if (word) EITHER.matchEntire(option.trim()) else null
-            if (either == null) listOf(option) else {
-                val (lead, first, second) = either.destructured
-                listOf(option, lead + first, lead + second)
-            }
-        }.flatMap { option ->
-            listOf(option, withoutEnglishPlaceholders(option))
-        }.flatMap { option ->
-            val tidy = option.replace(MULTI_SPACE, " ").trim()
-            listOf(tidy, tidy.replace(LEADING_TO, ""))
-        }.filter { it.any(Char::isLetterOrDigit) }.distinct()
-
-    private fun withoutEnglishPlaceholders(text: String): String =
-        text.replace(ENGLISH_PLACEHOLDER, " ").replace(MULTI_SPACE, " ").trim()
-            .takeIf { it.replace(LEADING_TO, "").any(Char::isLetter) } ?: text
-
-    /** [text] cut at its commas and semicolons, but for those inside brackets. */
-    private fun topLevelParts(text: String): List<String> {
-        val parts = mutableListOf<String>()
-        var depth = 0
-        var start = 0
-        text.forEachIndexed { i, c ->
-            when {
-                c == '(' || c == '[' -> depth++
-                c == ')' || c == ']' -> depth = maxOf(0, depth - 1)
-                depth == 0 && (c == ',' || c == ';') -> {
-                    parts += text.substring(start, i)
-                    start = i + 1
-                }
-            }
-        }
-        return (parts + text.substring(start)).map { it.trim() }.filter { it.isNotEmpty() }
-    }
-
-    /** Letters bracketed inside a word are that word both ways: "rag(s)", "favo(u)rite". */
-    private fun withLettersInWord(text: String): List<String> {
-        val letters = LETTERS_IN_WORD.find(text) ?: return listOf(text)
-        return listOf(letters.groupValues[1], "").flatMap { withLettersInWord(text.replaceRange(letters.range, it)) }
-    }
-
-    /**
-     * [text] with the words of its brackets typed too: all of them, or one of a list, so that "to
-     * clear (a table, a desk etc.)" is also "to clear a table" and "to consist (of / in)" is "to
-     * consist of".
-     */
-    private fun withBracketWords(text: String): List<String> {
-        val bracket = ANY_BRACKET.find(text) ?: return listOf(text)
-        val inside = bracket.value.drop(1).dropLast(1)
-        val items = inside.split(LIST).map { it.replace(AND_SO_ON, "").trim() }.filter { it.isNotEmpty() }
-        val choices = if (items.size > 1 && inside.any { it in ",;" }) items + inside else items.ifEmpty { listOf("") }
-        return choices.flatMap { withBracketWords(text.replaceRange(bracket.range, " $it ")) }
-    }
-
-    /**
-     * The answers in "a / b": each side, and when one side is a single word, the other with that
-     * word in its place ("gas stove / cooker" is also "gas cooker"). A slash inside a word is a
-     * choice of that word alone: "to point to/at".
-     */
-    private fun slashed(text: String): List<String> {
-        val sides = text.split(SPACED_SLASH).map { it.trim() }.filter { it.isNotEmpty() }
-        val phrases = if (sides.size != 2) sides else {
-            val first = sides[0].replace(LEADING_TO, "").split(' ')
-            val second = sides[1].split(' ')
-            sides + when {
-                first.size > 1 && second.size == 1 -> listOf("${sides[0].substringBeforeLast(' ')} ${sides[1]}")
-                first.size == 1 && second.size > 1 && !LEADING_TO.containsMatchIn(sides[1]) ->
-                    listOf("${sides[0]} ${sides[1].substringAfter(' ')}")
-                else -> emptyList()
-            }
-        }
-        return phrases.flatMap { wordChoices(it) }.filter { it != text }
-    }
-
-    private fun wordChoices(text: String): List<String> {
-        val word = SLASHED_WORD.find(text) ?: return listOf(text)
-        return word.value.split('/').flatMap { wordChoices(text.replaceRange(word.range, it)) }
-    }
-
-    /** A typed or accepted English answer, in lower case, without the marks that don't change it. */
-    private fun english(text: String): String =
-        normalize(plainCharacters(text).replace(GAP, " ").replace(ENGLISH_CLOCK, "$1 $2 $3m").replace(ENGLISH_MARKS, " "), accents = false)
-
-    /**
-     * The spellings under which an English answer is compared once it didn't match as typed:
-     * contractions spelled out, apostrophes left out, a hyphen as a space or as nothing.
-     */
-    private fun englishKeys(text: String): Set<String> = (EnglishSpelling.spelledOut(text) + text).flatMapTo(mutableSetOf()) { reading ->
-        val words = reading.replace("can not", "cannot").replace(SOMEBODY, "someone").replace("'", "")
-        listOf(words.replace('-', ' ').replace(MULTI_SPACE, " ").trim(), words.replace("-", ""))
+    private fun isClose(typed: String, candidate: String, keepArticle: Boolean): Boolean {
+        val a = plain(typed, strictAccents)
+        return FrenchNotation.ways(candidate, keepArticle).any { (_, target) -> isNear(a, plain(target, strictAccents)) }
     }
 
     /**
@@ -469,12 +254,6 @@ class AnswerChecker(
      * « ça va bien, merci » with or without its comma.
      */
     private fun plain(text: String, accents: Boolean) = normalize(text.replace(GAP, " ").replace(INNER_PUNCT, " "), accents)
-
-    private fun stripPlaceholders(text: String): String {
-        val base = text.replace(NON_FEM_PARENS, "").replace(PLUS_TAIL, "").trim()
-        val cleaned = base.replace(PLACEHOLDER, "").trim()
-        return if (cleaned.any(Char::isLetter)) cleaned else base
-    }
 
     /**
      * A typed answer without someone and something, which are not part of it, abbreviated as the card
@@ -515,62 +294,33 @@ class AnswerChecker(
         private val SENTENCE_PUNCT = Regex("[,;:!?.«»\"…]")
         private val GLUED_HOUR = Regex("(?<=\\d)\\s*h\\s*(?![\\p{L}])", RegexOption.IGNORE_CASE)
         private val FIGURES = Regex("\\d+")
-        private val TRAILING_LINK = setOf("de", "à", "que", "qu'")
-        private val NON_FEM_PARENS = Regex("\\((?!e\\)).*?\\)")
         /** A slash between two ways to say it, spaced or not: « tu / vous », « stp/svp ». */
         val SLASH = Regex("\\s*/\\s*")
 
         /** What may stand between two forms typed at once: a slash, a comma or a semicolon. */
-        private val LIST = Regex("\\s*[/,;]\\s*")
+        internal val LIST = Regex("\\s*[/,;]\\s*")
 
         /** How far each verdict is from right, so that the worst of several answers stands. */
-        private val SEVERITY = Verdict.entries.map {
+        internal val SEVERITY = Verdict.entries.map {
             listOf(
                 Verdict.Correct, Verdict.CorrectWithAccentSlip, Verdict.Alternative, Verdict.SameEnglish, Verdict.SameSound,
                 Verdict.MissingArticle, Verdict.WrongGender, Verdict.Close, Verdict.Wrong,
             ).indexOf(it)
         }
-        private val PLUS = Regex("\\s+\\+\\s+")
-        private val PLUS_TAIL = Regex("\\s+\\+\\s+.*$")
-        private val GAP = Regex("\\s*(…|\\.{3})\\s*")
-        private val PLACEHOLDER = Regex("\\b(qqn|qqch)\\b")
+        internal val GAP = Regex("\\s*(…|\\.{3})\\s*")
         private val SOMEONE = Regex("\\bquelqu'un\\b")
         private val SOMETHING = Regex("\\bquelque chose\\b")
         private val TYPED_PLACEHOLDER = Regex("\\b(qqn|qqch|quelqu'un|quelque chose)\\b", RegexOption.IGNORE_CASE)
         private val TRAILING_PUNCT = Regex("[.!?,;:…]+$")
         private val INNER_PUNCT = Regex("[,;:!?«»\"“”]")
         private val BRACKET = Regex("[()]")
-        private val ANY_BRACKET = Regex("\\([^)]*\\)|\\[[^\\]]*]")
-        private val LETTERS_IN_WORD = Regex("(?<=\\p{L})\\((\\p{L}{1,2})\\)")
-        private val AND_SO_ON = Regex("\\b(?:etc\\.?|e\\.g\\.,?)|…")
-        private val SPACED_SLASH = Regex("\\s+/\\s+")
-        private val SLASHED_WORD = Regex("[^\\s/]+(?:/[^\\s/]+)+")
-        private val ENGLISH_MARKS = Regex("[,;:!?\"“”()\\[\\]/]")
-        /** A time of day in English, so that "7.30 p.m.", "7:30 pm" and "7:30PM" are the same answer. */
-        private val ENGLISH_CLOCK = Regex("\\b(\\d{1,2})(?:[.:](\\d{2}))?\\s?([ap])\\.?m\\b\\.?", RegexOption.IGNORE_CASE)
-        private val LEADING_TO = Regex("^to ", RegexOption.IGNORE_CASE)
-        /**
-         * "A or b" with one word each side. "A hundred or so", "more or less" and "somehow or other"
-         * are one answer each: "so", "less" and "other" aren't meanings of the word.
-         */
-        private val EITHER = Regex("((?:(?:to|a|an|the) )?)(\\S+) or (?:(?:to|a|an|the) )?(?!(?:so|less|other)$)(\\S+)", RegexOption.IGNORE_CASE)
-        private val ENGLISH_PLACEHOLDER = Regex("\\b(?:someone|somebody|something)(?: or (?:someone|somebody|something))?\\b(?!')", RegexOption.IGNORE_CASE)
-        private val SOMEBODY = Regex("\\bsomebody")
-        private val ONES = Regex("\\bone's\\b|\\boneself\\b")
-        private val NUMBER_WORDS = setOf(
-            "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen",
-            "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty",
-            "ninety", "hundred", "thousand", "million", "billion", "trillion",
-        )
-        private val POSSESSIVE = Regex("\\b(?:my|your|his|her|its|our|their)\\b")
-        private val REFLEXIVE = Regex("\\b(?:myself|yourself|himself|herself|itself|ourselves|yourselves|themselves)\\b")
-        private val MULTI_SPACE = Regex("\\s+")
+        internal val MULTI_SPACE = Regex("\\s+")
         private val SPACE_AFTER_APOSTROPHE = Regex("(?<=\\p{L})' +(?=\\p{L})")
 
         /** The word in a typed answer, without « le » or « une », as forms.json files it. */
         fun bareWord(input: String): String = normalize(splitArticle(tidy(input)).second, accents = true)
 
-        private fun splitArticle(text: String): Pair<String?, String> {
+        internal fun splitArticle(text: String): Pair<String?, String> {
             val lower = text.lowercase()
             for (article in ARTICLES) {
                 if (lower.startsWith(article)) return article.trim().removeSuffix("'") to text.substring(article.length).trim()
@@ -632,6 +382,12 @@ class AnswerChecker(
                 previous = c
             }
             return true
+        }
+
+        /** Whether [typed] is a slip or two away from [expected], both normalised. */
+        internal fun isNear(typed: String, expected: String): Boolean {
+            val maxDist = if (expected.length < 8) 1 else 2
+            return expected.length >= 4 && abs(typed.length - expected.length) <= maxDist && levenshtein(typed, expected) <= maxDist
         }
 
         fun levenshtein(a: String, b: String): Int {

@@ -22,7 +22,7 @@ examples of cards that had none left for the meaning they show, or none fit for 
     python3 tools/fit_examples.py            # rewrite frequency.json in place
     python3 tools/fit_examples.py --check    # list what would change and fail if anything would
 
-build_frequency_deck.py applies the meaning check with fits(); run this script after a rebuild for the rest.
+build_frequency_deck.py applies the meaning check with fits(); this script does the rest, and build_decks.py runs it.
 """
 import json
 import re

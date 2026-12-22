@@ -146,46 +146,6 @@ data class LessonRecord(val best: LessonScore, val runs: Int, val lastRun: Long)
     val passed: Boolean get() = stars >= Lessons.DONE_STARS
 }
 
-/**
- * A round being played: the exercises asked so far and still to come. A missed exercise is asked
- * once more at the end; the score counts first tries only, out of [firstTries].
- */
-data class LessonRound(
-    val items: List<Exercise> = emptyList(),
-    val firstTries: Int = items.size,
-    val correct: Int = 0,
-    /** For each exercise after [firstTries], the position of the first try it repeats. */
-    val repeats: List<Int> = emptyList(),
-) {
-    val size: Int get() = items.size
-    val score: LessonScore get() = LessonScore(correct, firstTries)
-
-    /** The exercises answered wrong the first time, in the order they were asked. */
-    val missed: List<Exercise> get() = repeats.map { items[it] }
-
-    operator fun get(index: Int): Exercise? = items.getOrNull(index)
-
-    fun isRepeat(index: Int): Boolean = index >= firstTries
-
-    fun answer(index: Int, right: Boolean): LessonRound = when {
-        index !in items.indices || isRepeat(index) -> this
-        right -> copy(correct = correct + 1)
-        else -> copy(items = items + items[index], repeats = repeats + index)
-    }
-
-    /** The learner says a wrong first try was right after all: it counts, and isn't asked again. */
-    fun overrule(index: Int): LessonRound {
-        val at = repeats.indexOf(index)
-        if (isRepeat(index) || at < 0) return this
-        // Only an exercise not yet reached can be taken out.
-        return copy(
-            items = items.filterIndexed { i, _ -> i != firstTries + at },
-            repeats = repeats.filterIndexed { i, _ -> i != at },
-            correct = correct + 1,
-        )
-    }
-}
-
 object Lessons {
     const val GAP = "___"
 

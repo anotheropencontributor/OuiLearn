@@ -14,9 +14,8 @@ A full rebuild needs the Lexique and Wiktionary downloads. This applies only the
 repository: the meanings in tools/frequency_fixes.tsv, the builder's register and region exceptions
 (NO_REGISTER, REGISTER_FIXES, NO_REGION, FRANCE_ONLY, QUEBEC_ONLY), the genders in EITHER_GENDER and
 USUAL_GENDER, the spellings in SPELLINGS, the notes on cards spelled like a grammar word, and its
-synonym rules. Ids, levels and everything else stay. Run it after every build, once the levels,
-unlisted marks and feminines are in, since the synonym rules read them (MAINTAINING.md lists the
-order).
+synonym rules. Ids, levels and everything else stay. build_decks.py runs it once the
+levels, unlisted marks and feminines are in, since the synonym rules read them.
 
 On A1 to B2 cards a one-word synonym stays only when it is a listed card of its own or a form of
 this card (« amie » on « ami », which has no card of its own), and slang

@@ -24,7 +24,7 @@ import app.ouilearn.ui.res.reminder_goal
 import app.ouilearn.ui.res.reminder_title
 import app.ouilearn.ui.res.routine_reminder_item
 import app.ouilearn.ui.res.routine_reminder_left
-import app.ouilearn.ui.routine.kindLabelRes
+import app.ouilearn.ui.routine.activity
 import kotlin.coroutines.resume
 import kotlin.time.Clock
 import kotlinx.coroutines.CancellationException
@@ -98,7 +98,7 @@ class IosReminders(private val container: IosContainer) {
         val title = getString(Res.string.reminder_title)
         val dueByDay = mutableMapOf<Long, Int>()
         val now = Clock.System.now().toEpochMilliseconds()
-        return ReminderSchedule.slots(now, settings.reminderTimes, settings.dayStartHour).mapNotNull { slot ->
+        return ReminderSchedule.slots(now, ReminderSchedule.times(settings), settings.dayStartHour).mapNotNull { slot ->
             val due = if (slot.today) 0 else dueByDay.getOrPut(slot.day) { container.study.observeDueCount(settings, slot.at).first() }
             val says = ReminderSchedule.says(slot, settings, today, progress, due) ?: return@mapNotNull null
             request(slot, title, words(says))
@@ -107,7 +107,7 @@ class IosReminders(private val container: IosContainer) {
 
     private suspend fun words(says: Says): String = when (says) {
         is Says.RoutineLeft -> {
-            val items = says.items.map { getString(Res.string.routine_reminder_item, getString(kindLabelRes(it.item.kind)), it.left) }
+            val items = says.items.map { getString(Res.string.routine_reminder_item, getString(it.item.kind.activity.counted), it.left) }
             getString(Res.string.routine_reminder_left, items.joinToString(", "))
         }
         is Says.Due -> getPluralString(Res.plurals.reminder_due, says.cards, says.cards)

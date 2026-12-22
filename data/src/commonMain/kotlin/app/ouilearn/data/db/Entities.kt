@@ -24,11 +24,7 @@ import app.ouilearn.core.srs.Memory
 enum class Direction(val key: String) {
     Recognition("fr_en"),
     Production("en_fr"),
-    Listening("audio_fr");
-
-    companion object {
-        fun fromKey(key: String) = entries.firstOrNull { it.key == key } ?: Recognition
-    }
+    Listening("audio_fr"),
 }
 
 enum class Flag { None, Shaky, Mastered, Ignored }

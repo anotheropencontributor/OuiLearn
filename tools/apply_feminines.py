@@ -15,8 +15,8 @@ Nouns get theirs from tools/feminine.tsv, checked by hand, and the gender mf: Le
 feminine of a person noun under the masculine, so the deck has one card for both. Adjectives get the
 singular forms forms.json files under them other than the word itself (petite, belle, vieille), or the
 one tools/feminine.tsv gives where forms.json has none. A synonym that is the card's own feminine is
-dropped, since the card shows it already. Run it after every deck build (frequency, topics), then bump
-the version of every deck it changes. --check only reports.
+dropped, since the card shows it already. build_decks.py runs it after the
+frequency and topics decks are built. --check only reports.
 """
 import json
 import sys
@@ -101,7 +101,7 @@ def main() -> None:
     if missing:
         raise SystemExit(f"Not in any deck: {', '.join(sorted(missing))}")
     if check and stale:
-        raise SystemExit(f"Feminines not applied ({', '.join(stale[:5])}…): run tools/apply_feminines.py")
+        raise SystemExit(f"Feminines not applied ({', '.join(stale[:5])}…): run tools/build_decks.py")
 
 
 if __name__ == "__main__":

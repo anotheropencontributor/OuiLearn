@@ -91,6 +91,25 @@ class ReminderScheduleTest {
     }
 
     @Test
+    fun aRestDayStaysQuietOrGoesByTheCards() {
+        // Wednesday isn't one of the routine's days.
+        val routine = Routine(days = setOf(1, 2), items = listOf(RoutineItem(RoutineKind.Reviews, 25)))
+        val quiet = Settings(routine = routine, dailyGoal = 20)
+        assertNull(ReminderSchedule.saysNow(quiet, today(routine), progress(due = 12)))
+        val everyDay = quiet.copy(routine = routine.copy(remindOnRoutineDaysOnly = false))
+        assertEquals(Says.Due(12), ReminderSchedule.saysNow(everyDay, today(routine), progress(due = 12)))
+        assertNull(ReminderSchedule.saysNow(everyDay, today(routine), progress(reviewed = 20, due = 12)))
+    }
+
+    @Test
+    fun reminderTimesAreAtMostFiveInOrder() {
+        assertEquals(listOf(8 * 60, 19 * 60), ReminderSchedule.times(Settings(reminderTimes = listOf(19 * 60, 8 * 60, 8 * 60))))
+        assertEquals(listOf(0, 60, 120, 180, 240), ReminderSchedule.times(Settings(reminderTimes = (6 downTo 0).map { it * 60 })))
+        assertEquals(listOf(7 * 60), ReminderSchedule.times(Settings(reminderMinutes = 7 * 60, reminderTimes = emptyList())))
+        assertEquals(listOf(0, 24 * 60 - 1), ReminderSchedule.times(Settings(reminderTimes = listOf(-5, 5_000))))
+    }
+
+    @Test
     fun aLaterDayHasItsWholeRoutineAndRestDaysStayQuiet() {
         val routine = Routine(days = setOf(1, 2, 3, 4, 5), items = listOf(RoutineItem(RoutineKind.Reviews, 1), RoutineItem(RoutineKind.LeOuLa, 15)))
         val settings = Settings(routine = routine, dailyGoal = 30)

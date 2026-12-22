@@ -239,7 +239,7 @@ class BrowseSortTest {
     @Test
     fun verbFormsComeFromVerbsOnly() = browse {
         // The learner's own cards have no part of speech, so their forms are still listed.
-        deck.saveCustom(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "glombiner", en = listOf("to glombine")))
+        deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "glombiner", en = listOf("to glombine")))
         toggleVerbForms()
         query("glomb")
         val now = filter.value

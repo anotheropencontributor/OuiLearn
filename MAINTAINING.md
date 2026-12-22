@@ -115,37 +115,19 @@ The frequency deck comes from two sources.
 
 ### Adding words or rebuilding the deck
 
-Build the deck in one of two ways. To add new words from a newer download without changing the cards learners already study:
+`tools/build_decks.py` builds every deck file from its sources, in the order the steps need each other. To add new words from a newer download without changing the cards learners already study:
 
 ```sh
-python3 tools/build_frequency_deck.py Lexique4.15.txt kaikki.org-dictionary-French.jsonl --extend --limit <new size> --version <next>
+python3 tools/build_decks.py --lexique Lexique4.15.txt --kaikki kaikki.org-dictionary-French.jsonl --extend --limit <new size>
 ```
 
-`--extend` leaves every shipped card as it is, and with the same Lexique file `build_forms.py` below changes nothing but the forms of the new cards, so the lock (below) should only report those. A full rebuild replaces every card with what the new download says, and the steps after it put the hand fixes back:
+`--extend` leaves every shipped card as it is, and with the same Lexique file the word forms change only for the new cards, so the lock (below) should only report those. Without `--extend`, every card is replaced with what the new download says, and the steps after it put the hand fixes back. With `--lexique` alone, only the word forms and the homophones are read again.
 
-```sh
-python3 tools/build_frequency_deck.py Lexique4.15.txt kaikki.org-dictionary-French.jsonl --limit 20000 --version <next>
-```
-
-Then, either way:
-
-```sh
-python3 tools/apply_cefr_overrides.py
-python3 tools/apply_unlisted.py
-python3 tools/build_topics.py <next topics version>
-python3 tools/build_forms.py Lexique4.15.txt
-python3 tools/apply_feminines.py
-python3 tools/apply_frequency_fixes.py
-python3 tools/apply_crude_meanings.py
-python3 tools/apply_accepted_answers.py
-python3 tools/fit_examples.py
-python3 tools/build_homophones.py Lexique4.15.txt
-python3 tools/build_vocabulary_check.py <next version>
-```
+The script raises the version of each file that differs from the last commit, in `index.json` as well, so run it before you commit. It ends by recording new ids and listing the reviewed values that differ.
 
 `build_forms.py` builds `forms.json` from the Lexique file and `tools/forms_kept.tsv` alone, and with the file of the last build it changes nothing but the forms of new cards. With a newer Lexique, go through what the lock reports and add a row to `tools/forms_kept.tsv` for each reading that should stay as it was. A verb form Lexique stops listing is still read, since the app conjugates the verbs of the decks itself (`docs/CONTENT.md`, forms.json).
 
-Then set the frequency and topics versions in `app/src/main/assets/deck/index.json`, run `python3 tools/update_ids.py` and `./gradlew :core:jvmTest`, and go through what `python3 tools/lock_deck.py` reports. The data files are large, so don't commit them. Commit only the generated decks.
+Then run `./gradlew :core:jvmTest` and go through what the script listed (`python3 tools/lock_deck.py` lists the values again). The data files are large, so don't commit them. Commit only the generated decks.
 
 Progress is safe through a rebuild: ids are built from the lemma and part of speech (`lx-<lemma>-<pos>`), so the same word keeps the same id. A word that falls out of the top 20,000 is removed only if nobody has studied it. Every id that leaves needs an entry in `deck/ids.json`, and `update_ids.py` lists them. The entry is `retired` for a word that dropped out, or `renamed` if Lexique now files it under another lemma or part of speech, so learners keep their history. The builder never makes a card again under an id that is retired or renamed there, so merged cards stay merged.
 
@@ -169,9 +151,9 @@ For each difference after a rebuild, decide which value is right. If the old val
 
 Examples aren't in the lock. A card's own ones are rows of `tools/own_examples.tsv`, applied by `fit_examples.py`.
 
-Then run the steps again. If the new value is right, leave it. Once every remaining difference is wanted, run `python3 tools/lock_deck.py --update` and commit the lock with the decks. The lock's diff in the pull request is the list of reviewed values that changed.
+Then build again. If the new value is right, leave it. Once every remaining difference is wanted, run `python3 tools/lock_deck.py --update` and commit the lock with the decks. The lock's diff in the pull request is the list of reviewed values that changed.
 
-The same goes for any deliberate change to a card, such as a new row in `frequency_fixes.tsv` or `cefr_overrides.tsv`. Apply it, run `lock_deck.py --update`, and commit the lock with it. New reading texts and lessons need no update, but running it locks what a tap on their words opens.
+The same goes for any deliberate change to a card, such as a new row in `frequency_fixes.tsv` or `cefr_overrides.tsv`. Build, run `lock_deck.py --update`, and commit the lock with it. New reading texts and lessons need no update, but running it locks what a tap on their words opens.
 
 ## Content corrections
 
@@ -179,13 +161,13 @@ Card reports arrive as GitHub issues with the **content** label. For each:
 
 1. Check the claim against a dictionary (Le Robert, Larousse, Usito for Québec, Wiktionnaire).
 2. Fix it where the card comes from:
-   - `core.json`
-   - `tools/topics/data.py`, then rebuild topics and run `python3 tools/apply_feminines.py`, `python3 tools/apply_crude_meanings.py`, and `python3 tools/apply_accepted_answers.py`, which put back what the rebuild leaves out
+   - `core.json`, or `tools/idioms/data.py` for a card of an idiom family
+   - `tools/topics/data.py`
    - `mistakes.json`
-   - `tools/frequency_fixes.tsv`, then run `python3 tools/apply_frequency_fixes.py` and `python3 tools/lock_deck.py --update`
-3. Bump the deck version in the deck file and `index.json`. See [docs/CONTENT.md](docs/CONTENT.md#shipping-a-content-update).
+   - `tools/frequency_fixes.tsv`
+3. Build the decks and accept the change, as in [docs/CONTENT.md](docs/CONTENT.md#shipping-a-content-update).
 
-To check the translations of the hand-written content in bulk, run `python3 tools/export_translation_check.py OUT_DIR` (it needs `pip install reportlab`). It writes a French-only and an English-only PDF with matching ids. They hold the card terms and examples, topic and situation names, Common mistakes examples, the le or la exceptions, and the interface text. Run each through a translator and compare by id. `--lessons OUT_DIR VERSION` exports only the lessons. `--quebec OUT_DIR` exports everything specific to Québec French, for a check with a French (Canada) translator: Québec cards and the Québec forms of other cards, the Québec lesson, notes about Québec, and the interface wording that differs. `gender.json`, `mistakes.json`, and `differences.json` are edited directly, core cards in `core.json`, and topic cards in `tools/topics/data.py`.
+To check the translations of the hand-written content in bulk, run `python3 tools/export_translation_check.py OUT_DIR` (it needs `pip install reportlab`). It writes a French-only and an English-only PDF with matching ids. They hold the card terms and examples, topic and situation names, Common mistakes examples, the le or la exceptions, and the interface text. Run each through a translator and compare by id. `--lessons OUT_DIR VERSION` exports only the lessons. `--quebec OUT_DIR` exports everything specific to Québec French, for a check with a French (Canada) translator: Québec cards and the Québec forms of other cards, the Québec lesson, notes about Québec, and the interface wording that differs. `gender.json`, `mistakes.json`, and `differences.json` are edited directly, core cards in `core.json` (the idiom families in `tools/idioms/data.py`), and topic cards in `tools/topics/data.py`.
 
 ## Adding an interface language
 
@@ -261,7 +243,7 @@ Two matching builds don't prove much: that method differed in about one clean bu
 When a change alters how something works, update the doc that describes it in the same pull request:
 
 - [docs/DESIGN.md](docs/DESIGN.md) for what each part of the app does and why
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for code structure
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for code structure, and [docs/STUDYING.md](docs/STUDYING.md) and [docs/FEATURES.md](docs/FEATURES.md) for how each part works
 - [docs/CONTENT.md](docs/CONTENT.md) for card data and how it is built
 - [docs/DATA.md](docs/DATA.md) for learner data, IDs, and the backup format
 - [docs/PORTING.md](docs/PORTING.md) for how the code is shared between platforms

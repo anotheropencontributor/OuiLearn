@@ -1,0 +1,125 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.data.db.CardDao
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.EasyWord
+import app.ouilearn.data.db.LevelCount
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * What the learner studies, by their [settings], in the form the queries ask for it. Every count and
+ * every session reads cards through one of the functions below, so Today can't promise twelve cards
+ * where the session has eleven because one of them left a setting out.
+ */
+class StudyScope(settings: Settings) {
+    val directions: List<String> = settings.studyDirections.map { it.name }
+    val levels: List<String> = settings.levels.map { it.name }
+    val types: List<String> = settings.types.map { it.name }
+    val regions: List<String> = settings.regionsToStudy.map { it.name }
+    val decks: List<String> = settings.decksToStudy
+    val topics: List<String> = settings.topics.toList()
+    val startLevel: String = settings.startLevel.name
+    val includeMastered: Boolean = settings.reviewMastered
+
+    /** A word's second direction waits for a day after its first. */
+    val staggered: Boolean = settings.staggerDirections && settings.directions == StudyDirections.Both
+
+    /** Sentences from lessons and mistakes are among the new cards. */
+    val sentences: Boolean = settings.lessonCards
+}
+
+suspend fun CardDao.learning(scope: StudyScope, until: Long, topic: String? = null): List<CardEntity> =
+    learning(until, scope.directions, scope.regions, scope.includeMastered, topic)
+
+suspend fun CardDao.due(scope: StudyScope, until: Long, dayStart: Long, limit: Int, topic: String? = null): List<CardEntity> =
+    due(until, dayStart, scope.directions, scope.regions, scope.includeMastered, topic, limit)
+
+fun CardDao.observeLearningCount(scope: StudyScope, until: Long): Flow<Int> =
+    observeLearningCount(until, scope.directions, scope.regions, scope.includeMastered)
+
+fun CardDao.observeLearningDue(scope: StudyScope, until: Long): Flow<List<Long>> =
+    observeLearningDue(until, scope.directions, scope.regions, scope.includeMastered)
+
+fun CardDao.observeDueWordCount(scope: StudyScope, until: Long, dayStart: Long): Flow<Int> =
+    observeDueWordCount(until, dayStart, scope.directions, scope.regions, scope.includeMastered)
+
+fun CardDao.observeUpcoming(scope: StudyScope, until: Long): Flow<List<Long>> =
+    observeUpcoming(until, scope.directions, scope.regions, scope.includeMastered)
+
+/** New cards, the ones asked for first. [directions] can narrow the learner's own, and [sentences] leave the sentences out. */
+suspend fun CardDao.fresh(
+    scope: StudyScope,
+    dayStart: Long,
+    limit: Int,
+    random: Boolean,
+    part: Int,
+    topic: String? = null,
+    directions: List<String> = scope.directions,
+    sentences: Boolean = scope.sentences,
+): List<CardEntity> = fresh(
+    directions = directions,
+    levels = scope.levels,
+    types = scope.types,
+    regions = scope.regions,
+    decks = scope.decks,
+    topics = scope.topics,
+    topic = topic,
+    startLevel = scope.startLevel,
+    staggered = scope.staggered,
+    dayStart = dayStart,
+    random = random,
+    part = part,
+    limit = limit,
+    sentences = sentences,
+)
+
+/** How many words a session could start on the day from [dayStart], counted up to [limit]. */
+fun CardDao.observeFreshCount(scope: StudyScope, dayStart: Long, limit: Int): Flow<Int> =
+    observeFreshCount(scope, dayStart, limit, scope.staggered)
+
+/**
+ * 1 while any new card is left at all, else 0: the one direction of a word a day, and the second
+ * direction coming a day after the first, only hold cards back until tomorrow.
+ */
+fun CardDao.observeAnyFresh(scope: StudyScope): Flow<Int> =
+    observeFreshCount(scope, dayStart = Long.MAX_VALUE, limit = 1, staggered = false)
+
+private fun CardDao.observeFreshCount(scope: StudyScope, dayStart: Long, limit: Int, staggered: Boolean): Flow<Int> = observeFreshCount(
+    directions = scope.directions,
+    levels = scope.levels,
+    types = scope.types,
+    regions = scope.regions,
+    decks = scope.decks,
+    topics = scope.topics,
+    staggered = staggered,
+    dayStart = dayStart,
+    sentences = scope.sentences,
+    limit = limit,
+)
+
+suspend fun CardDao.practice(scope: StudyScope, topic: String, limit: Int): List<CardEntity> =
+    practice(topic, scope.directions, scope.regions, limit)
+
+suspend fun CardDao.untriaged(scope: StudyScope, limit: Int): List<String> =
+    untriaged(scope.startLevel, scope.decks, scope.topics, scope.regions, limit)
+
+suspend fun CardDao.untriagedWords(scope: StudyScope): List<EasyWord> =
+    untriagedWords(scope.startLevel, scope.decks, scope.topics, scope.regions)
+
+fun CardDao.observeUntriaged(scope: StudyScope): Flow<Int> =
+    observeUntriaged(scope.startLevel, scope.decks, scope.topics, scope.regions)
+
+suspend fun CardDao.levelProgress(scope: StudyScope, level: String): LevelCount = levelProgress(level, scope.regions)
+
+fun CardDao.observeLevelProgress(scope: StudyScope): Flow<List<LevelCount>> = observeLevelProgress(scope.regions)

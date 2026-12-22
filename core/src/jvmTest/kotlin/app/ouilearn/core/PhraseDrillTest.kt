@@ -29,7 +29,6 @@ import app.ouilearn.core.phrases.PhraseItems
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.phrases.PhraseQuestion
 import app.ouilearn.core.phrases.PhraseResult
-import app.ouilearn.core.phrases.PhraseRound
 import app.ouilearn.core.phrases.PhraseShape
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.MarkWord
@@ -41,7 +40,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class PhraseDrillTest {
@@ -187,35 +185,16 @@ class PhraseDrillTest {
     }
 
     @Test
-    fun aMissedQuestionComesBackOnceAtTheEnd() {
+    fun aQuestionThatComesBackHasTheSameChoicesInANewOrder() {
         val items = (1..6).map { PhraseItem("p$it", "phrase $it", listOf("meaning $it"), Level.B1) }
-        val drill = PhraseDrill(items, setOf(PhraseExercise.Meaning))
-        val questions = drill.round(3, Random(1))
-        val round = PhraseRound(questions)
-        assertEquals(0, round.shown)
-        val first = assertNotNull(round.next())
-        assertEquals(1, round.shown)
-        round.record(first, correct = false)
-        assertEquals(3, round.pending)
-        round.record(assertNotNull(round.next()), correct = true)
-        round.record(assertNotNull(round.next()), correct = true)
-        assertEquals(1, round.pending)
-        val again = assertNotNull(round.next())
-        assertEquals(first.question.item, again.question.item)
-        assertEquals(first.question.choices.toSet(), again.question.choices.toSet())
-        // The same choices in a new order, so the second try is about the phrase, not the button.
-        assertNotEquals(first.question.choices, again.question.choices)
-        assertFalse(again.firstTry)
-        assertEquals(4, round.shown)
-        round.record(again, correct = true)
-        assertEquals(null, round.next())
-        assertEquals(4, round.shown)
-        assertEquals(2 to 3, round.right to round.total)
-        assertEquals(listOf(first.question.item), round.missedItems)
-        // The next round counts its questions from one again.
-        val next = PhraseRound(drill.round(3, Random(2)))
-        next.next()
-        assertEquals(1, next.shown)
+        val question = PhraseDrill(items, setOf(PhraseExercise.Meaning)).round(1, Random(1)).single()
+        val again = question.reshuffled(Random(1))
+        assertEquals(question.choices.toSet(), again.choices.toSet())
+        assertNotEquals(question.choices, again.choices)
+        assertEquals(question, again.copy(choices = question.choices))
+        // A typed gap has no choices to move.
+        val typed = question.copy(choices = emptyList())
+        assertEquals(typed, typed.reshuffled(Random(1)))
     }
 
     @Test
@@ -246,19 +225,6 @@ class PhraseDrillTest {
             // Wrong answers still come from the whole selection.
             assertTrue(questions.flatMap { it.choices }.any { c -> items.filter { it.id !in setOf("p3", "p7", "p11") }.any { it.meaning == c } })
         }
-    }
-
-    @Test
-    fun countItAsRightTakesTheMissBack() {
-        val items = (1..6).map { PhraseItem("p$it", "phrase $it", listOf("meaning $it"), Level.B1) }
-        val round = PhraseRound(PhraseDrill(items, setOf(PhraseExercise.Meaning)).round(2, Random(2)))
-        val first = assertNotNull(round.next())
-        round.record(first, correct = false)
-        round.overrule(first)
-        round.record(assertNotNull(round.next()), correct = true)
-        assertEquals(null, round.next())
-        assertEquals(2, round.right)
-        assertEquals(emptyList(), round.missedItems)
     }
 
     @Test

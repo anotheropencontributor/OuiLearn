@@ -77,7 +77,9 @@ To move to another phone or to a computer, use **Settings → Backups and data �
 
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
 - [docs/DESIGN.md](docs/DESIGN.md): what the app is for, what each part of it does, and why
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): modules, database, how sessions are built, CI, and releases
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): a map of the code, with the modules, the database, CI, and releases
+- [docs/STUDYING.md](docs/STUDYING.md): how a study session is put together
+- [docs/FEATURES.md](docs/FEATURES.md): how each screen and feature works in the code
 - [docs/CONTENT.md](docs/CONTENT.md): card format, how the decks are generated, shipping content updates, and sending corrections
 - [docs/DATA.md](docs/DATA.md): what the app stores about you, the backup format, and the rules that keep updates from losing progress
 - [docs/INSTALL.md](docs/INSTALL.md) ([en français](docs/INSTALL.fr.md)): installing, updating, and removing OuiLearn on Android, Windows, macOS, and Linux, and the warnings for unsigned apps

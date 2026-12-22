@@ -44,7 +44,7 @@ class AppData(
     val database: OuiDatabase,
     settingsStore: DataStore<Preferences>,
     assets: AssetLoader,
-    files: DocumentFiles<String>,
+    override val files: DocumentFiles<String>,
     versionName: String,
     store: (name: String) -> KeyValueStore,
     private val log: (message: String, error: Throwable) -> Unit,
@@ -87,6 +87,7 @@ class AppData(
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val deckReady = MutableStateFlow(false)
     override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log)
+    override val share = ShareRepository(stats, settings, lessonProgress, activityProgress, content)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */

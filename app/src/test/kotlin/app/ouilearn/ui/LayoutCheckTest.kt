@@ -52,7 +52,6 @@ import app.ouilearn.ui.res.conj_change_setup
 import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_start
 import app.ouilearn.ui.res.conj_title
-import app.ouilearn.ui.res.entry_your_progress
 import app.ouilearn.ui.res.gender_feminine_endings
 import app.ouilearn.ui.res.gender_pick_m
 import app.ouilearn.ui.res.gender_start_infinite
@@ -64,6 +63,7 @@ import app.ouilearn.ui.res.lesson_phrases
 import app.ouilearn.ui.res.lesson_start
 import app.ouilearn.ui.res.lessons_next
 import app.ouilearn.ui.res.lessons_start_next
+import app.ouilearn.ui.res.links_where_used
 import app.ouilearn.ui.res.mistakes_mix_title
 import app.ouilearn.ui.res.mistakes_practise_mix
 import app.ouilearn.ui.res.mistakes_practise_this
@@ -85,11 +85,15 @@ import app.ouilearn.ui.res.phrase_loading
 import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_reveal
+import app.ouilearn.ui.res.progress_history
+import app.ouilearn.ui.res.progress_lessons_reading
+import app.ouilearn.ui.res.progress_rule
 import app.ouilearn.ui.res.rate_easy
 import app.ouilearn.ui.res.rate_good
 import app.ouilearn.ui.res.reading_intro
 import app.ouilearn.ui.res.reading_show_english
 import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -102,6 +106,11 @@ import app.ouilearn.ui.res.settings_effects
 import app.ouilearn.ui.res.settings_general
 import app.ouilearn.ui.res.settings_study
 import app.ouilearn.ui.res.settings_theme
+import app.ouilearn.ui.res.share_empty_title
+import app.ouilearn.ui.res.share_in_words
+import app.ouilearn.ui.res.share_keep
+import app.ouilearn.ui.res.share_title
+import app.ouilearn.ui.res.stats_lessons
 import app.ouilearn.ui.res.stats_streak
 import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_show_answer
@@ -227,8 +236,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             step("study") { study() }
             step("browse") { browse() }
             step("learn") { learn() }
-            step("progress") { click(Res.string.nav_progress); waitFor(Res.string.stats_streak); capture("progress"); scrollCapture("progress", 2) }
-            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
+            step("progress") { progress() }
+            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.progress_rule); click(Res.string.routine_title); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
             step("conjugation") { conjugation() }
             step("mistake drill") { mistakeDrill() }
             step("settings") { settings() }
@@ -293,6 +302,33 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         // Let the sheet finish sliding up before the picture.
         compose.mainClock.advanceTimeBy(1_000)
         capture("onboarding-appearance")
+    }
+
+    /** Progress, the pages one tap down from it, and the picture of it to share. */
+    private fun progress() {
+        click(Res.string.nav_progress)
+        waitFor(Res.string.progress_rule)
+        capture("progress")
+        scrollCapture("progress", 2)
+        click(Res.string.progress_rule)
+        capture("progress-rule")
+        click(Res.string.progress_history)
+        waitFor(Res.string.stats_streak)
+        capture("progress-history")
+        scrollCapture("progress-history", 2)
+        back()
+        waitFor(Res.string.progress_lessons_reading)
+        click(Res.string.progress_lessons_reading)
+        waitFor(Res.string.stats_lessons)
+        capture("progress-lessons")
+        back()
+        waitFor(Res.string.share_title)
+        click(Res.string.share_title)
+        compose.waitUntil(20_000) { exists(Res.string.share_in_words) || exists(Res.string.share_empty_title) }
+        capture("share")
+        scrollCapture("share", 2)
+        tryClick(Res.string.share_keep)
+        capture("share-keep")
     }
 
     private fun gender() {
@@ -450,7 +486,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         compose.waitUntil(20_000) { compose.onAllNodes(result).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
         compose.onAllNodes(result).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
-        waitFor(Res.string.entry_your_progress)
+        waitFor(Res.string.links_where_used)
         capture("entry")
         scrollCapture("entry", 4)
         backUntil(Res.string.browse_find_by)
@@ -500,7 +536,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         idle()
         compose.onAllNodes(expression).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
-        waitFor(Res.string.entry_your_progress)
+        waitFor(Res.string.links_where_used)
         capture("entry-page")
         scrollCapture("entry-page", 4)
         // The way into the drill sits at the top of the list, which opens there again.

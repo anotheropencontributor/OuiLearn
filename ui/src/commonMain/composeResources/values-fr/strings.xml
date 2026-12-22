@@ -481,6 +481,78 @@
         <item quantity="many">%1$d textes lus</item>
         <item quantity="other">%1$d textes lus</item>
     </plurals>
+    <string name="share_title">Partager mes progrès</string>
+    <string name="share_week">Semaine</string>
+    <string name="share_month">Mois</string>
+    <string name="share_year">Année</string>
+    <string name="share_sofar">Au total</string>
+    <string name="share_previous">Période précédente</string>
+    <string name="share_next">Période suivante</string>
+    <string name="share_title_week">Ma semaine en français</string>
+    <string name="share_title_month">%1$s en français</string>
+    <string name="share_title_year">Mon année %1$s en français</string>
+    <string name="share_title_sofar">Mon français jusqu’ici</string>
+    <string name="share_title_keeping">Le français que je retiens</string>
+    <string name="share_seasons">Un mot de chaque saison</string>
+    <string name="share_range">Du %1$s au %2$s</string>
+    <string name="share_on_day">Le %1$s</string>
+    <string name="share_until">Jusqu’au %1$s</string>
+    <plurals name="share_new_words">
+        <item quantity="one">nouveau mot</item>
+        <item quantity="many">de nouveaux mots</item>
+        <item quantity="other">nouveaux mots</item>
+    </plurals>
+    <plurals name="share_known_words">
+        <item quantity="one">mot français que je connais</item>
+        <item quantity="many">de mots français que je connais</item>
+        <item quantity="other">mots français que je connais</item>
+    </plurals>
+    <string name="share_lesson">Leçon : %1$s</string>
+    <plurals name="share_lessons">
+        <item quantity="one">%1$s leçon</item>
+        <item quantity="many">%1$s leçons</item>
+        <item quantity="other">%1$s leçons</item>
+    </plurals>
+    <string name="share_text">Texte : %1$s</string>
+    <plurals name="share_texts">
+        <item quantity="one">%1$s texte</item>
+        <item quantity="many">%1$s textes</item>
+        <item quantity="other">%1$s textes</item>
+    </plurals>
+    <string name="share_words_with">%1$s, dont %2$s</string>
+    <string name="share_said">%1$s : %2$s</string>
+    <string name="share_keep">Un mot à garder</string>
+    <string name="share_show">Afficher</string>
+    <string name="share_chip_new">Nouveaux mots</string>
+    <string name="share_chip_known">Mots connus</string>
+    <plurals name="share_chip_lessons">
+        <item quantity="one">Leçon</item>
+        <item quantity="many">Leçons</item>
+        <item quantity="other">Leçons</item>
+    </plurals>
+    <plurals name="share_chip_texts">
+        <item quantity="one">Texte</item>
+        <item quantity="many">Textes</item>
+        <item quantity="other">Textes</item>
+    </plurals>
+    <string name="share_tap_hint">Touchez un mot pour en choisir un autre.</string>
+    <string name="share_tap_hint_click">Cliquez sur un mot de l’image pour en choisir un autre.</string>
+    <string name="share_change">Changer « %1$s »</string>
+    <string name="share_choose">Choisir un autre mot</string>
+    <string name="share_own">Vos propres cartes</string>
+    <string name="share_in_words">Le même contenu en texte</string>
+    <string name="share_copy_words">Copier</string>
+    <string name="share_words_copied">Texte copié</string>
+    <string name="share_save">Enregistrer</string>
+    <string name="share_save_picture">Enregistrer l’image</string>
+    <string name="share_send">Partager</string>
+    <string name="share_copy_picture">Copier l’image</string>
+    <string name="share_saved">Image enregistrée</string>
+    <string name="share_copied">Image copiée</string>
+    <string name="share_save_failed">Impossible d’enregistrer l’image. Essayez un autre dossier.</string>
+    <string name="share_failed">Impossible de partager l’image. Enregistrez-la plutôt.</string>
+    <string name="share_empty_title">Rien à partager pour l’instant</string>
+    <string name="share_empty_body">Apprenez quelques mots, ou terminez une leçon ou un texte : leur image s’affichera ici.</string>
     <string name="list_two">%1$s et %2$s</string>
     <string name="list_more">%1$s, %2$s</string>
     <string name="list_last">%1$s et %2$s</string>

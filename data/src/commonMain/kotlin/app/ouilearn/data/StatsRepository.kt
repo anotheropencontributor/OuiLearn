@@ -26,6 +26,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -213,6 +214,21 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         db.cards().observeLearned(day.startOf(from), day.startOf(to.plus(1, DateTimeUnit.DAY)))
             .map { rows -> rows.map { LearnedWord(it.id, day.date(it.at)) } }
             .distinctUntilChanged()
+
+    /** Every study day with a review. */
+    suspend fun studiedDays(): Set<LocalDate> {
+        val day = StudyDay(settings.current().dayStartHour)
+        return day.byDay(db.reviews().observeQuarterHours().first()).keys.mapTo(HashSet()) { LocalDate.fromEpochDays(it) }
+    }
+
+    /** Every word the learner knows, as Progress counts them. */
+    suspend fun wordsKnown(): Int = db.cards().observeLevelProgress(StudyScope(settings.current())).first().sumOf { it.known }
+
+    /** The known words reviewed on the study days [from] to [to], both included, and not missed then. */
+    suspend fun keptWords(from: LocalDate, to: LocalDate): List<String> {
+        val day = StudyDay(settings.current().dayStartHour)
+        return db.reviews().keptWords(day.startOf(from), day.startOf(to.plus(1, DateTimeUnit.DAY)))
+    }
 
     /** Whole weeks, starting on the locale's first day of the week, so the calendar's rows are weekdays. */
     private fun calendar(byDay: Map<Long, Int>, today: LocalDate): List<Pair<LocalDate, Int>> {

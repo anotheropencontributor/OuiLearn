@@ -18,7 +18,8 @@ ios/App/<language>.lproj:
 
     Localizable.strings   every quoted word in ios/App/*.swift that is the name of a string
     AppShortcuts.strings  the spoken phrases (siri_*), which ios/App/Intents.swift has in English
-    InfoPlist.strings     the app's name and the backup file type, which Info.plist has in English
+    InfoPlist.strings     the app's name, the backup file type, and why the app may add a picture to
+                          Photos, which Info.plist has in English
 
 The Today widget is a program of its own with its own bundle, so the few strings it shows before
 the app has written anything for it go into ios/Widget/<language>.lproj/Localizable.strings, found
@@ -52,6 +53,7 @@ STRING = re.compile(r'<string name="([a-z0-9_]+)"[^>]*>(.*?)</string>', re.DOTAL
 QUOTED = re.compile(r'"([a-z0-9]+(?:_[a-z0-9]+)+)"')
 PHRASES = ["siri_study", "siri_lookup"]
 FILE_KIND = "backup_file_kind"
+PHOTOS_REASON = "photos_reason"
 APP_NAME = "app_name"
 
 
@@ -99,7 +101,7 @@ def main() -> int:
             errors.append(f"{key} takes a value, which the Swift that names it doesn't give")
     for folder in SPELLINGS:
         other = strings(folder)
-        for key in sorted(set(keys + widget_keys)) + PHRASES + [FILE_KIND]:
+        for key in sorted(set(keys + widget_keys)) + PHRASES + [FILE_KIND, PHOTOS_REASON]:
             if other.get(key, english[key]) != english[key]:
                 errors.append(f"{key} is spelt differently in {folder}; iOS has one English for these")
 
@@ -112,6 +114,8 @@ def main() -> int:
             errors.append(f"ios/App/Intents.swift doesn't have the phrase of {key}: {phrase}")
     if f"<string>{english[FILE_KIND]}</string>" not in (APP / "Info.plist").read_text("utf-8"):
         errors.append(f"ios/App/Info.plist doesn't name the backup file type as {FILE_KIND} does: {english[FILE_KIND]}")
+    if f"<key>NSPhotoLibraryAddUsageDescription</key>\n\t<string>{english[PHOTOS_REASON]}</string>" not in (APP / "Info.plist").read_text("utf-8"):
+        errors.append(f"ios/App/Info.plist doesn't say why the app adds to Photos as {PHOTOS_REASON} does: {english[PHOTOS_REASON]}")
     if errors:
         print("\n".join(errors))
         return 1
@@ -119,7 +123,7 @@ def main() -> int:
     stale = []
     for language, folder in LANGUAGES.items():
         local = strings(folder)
-        missing = [key for key in keys + widget_keys + PHRASES + [FILE_KIND] if key not in local]
+        missing = [key for key in keys + widget_keys + PHRASES + [FILE_KIND, PHOTOS_REASON] if key not in local]
         if missing:
             print(f"Not in {folder}/strings.xml: " + ", ".join(missing))
             return 1
@@ -130,7 +134,11 @@ def main() -> int:
                 [(english[key].replace("%1$s", app), local[key].replace("%1$s", app)) for key in PHRASES]
             ),
             APP / f"{language}.lproj/InfoPlist.strings": table(
-                [("CFBundleDisplayName", english[APP_NAME]), (english[FILE_KIND], local[FILE_KIND])]
+                [
+                    ("CFBundleDisplayName", english[APP_NAME]),
+                    ("NSPhotoLibraryAddUsageDescription", local[PHOTOS_REASON]),
+                    (english[FILE_KIND], local[FILE_KIND]),
+                ]
             ),
             WIDGET / f"{language}.lproj/Localizable.strings": table([(key, local[key]) for key in widget_keys]),
         }

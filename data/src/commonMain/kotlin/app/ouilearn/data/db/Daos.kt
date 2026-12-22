@@ -812,6 +812,18 @@ interface ReviewDao {
     )
     fun observeMaturePasses(since: Long): Flow<Int>
 
+    /** Known words reviewed from [since] to [until] without a miss, in the order of their last review. */
+    @Query(
+        """
+        SELECT r.entryId FROM reviews r JOIN entries e ON e.id = r.entryId JOIN ($CARD_SUMMARY) a ON a.entryId = r.entryId
+        WHERE r.reviewedAt >= :since AND r.reviewedAt < :until AND e.type != 'Sentence' AND ($LEARNED OR $MARKED)
+        GROUP BY r.entryId
+        HAVING MIN(r.rating) > 1
+        ORDER BY MAX(r.reviewedAt), r.entryId
+        """
+    )
+    suspend fun keptWords(since: Long, until: Long): List<String>
+
     /**
      * Words forgotten at least twice since [since], most often first, leaving out words set aside.
      * Only a word that had been learned can be forgotten: "Again" during a new word's first steps

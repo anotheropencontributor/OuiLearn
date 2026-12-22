@@ -26,8 +26,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -53,6 +55,7 @@ import app.ouilearn.data.RoutineTracker
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
+import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
@@ -65,6 +68,7 @@ import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.grouped
@@ -81,6 +85,7 @@ import app.ouilearn.ui.res.progress_texts_read
 import app.ouilearn.ui.res.routine_setup_title
 import app.ouilearn.ui.res.routine_streak
 import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.res.share_title
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -153,6 +158,7 @@ fun StatsScreen(
     onEditRoutine: () -> Unit,
     onOpenPart: (ProgressPart) -> Unit,
     onPractise: (List<String>) -> Unit,
+    onShare: () -> Unit,
 ) {
     val vm = statsViewModel()
     val data by vm.overview.collectAsStateWithLifecycle()
@@ -165,7 +171,15 @@ fun StatsScreen(
     ProgressFrame(
         bar = {
             val title = stringResource(Res.string.nav_progress)
-            ScreenBar(title) { actions -> TopAppBar(title = { BarTitle(title) }, actions = actions) }
+            val share = stringResource(Res.string.share_title)
+            ScreenBar(
+                title,
+                actions = {
+                    BarButton(share, "square.and.arrow.up", onClick = onShare) {
+                        Tip(share) { IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, contentDescription = share) } }
+                    }
+                },
+            ) { actions -> TopAppBar(title = { BarTitle(title) }, actions = actions) }
         },
         tab = true,
         ready = data != null && settings != null,

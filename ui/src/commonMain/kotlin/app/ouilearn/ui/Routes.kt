@@ -30,6 +30,7 @@ import kotlinx.serialization.Serializable
 
 /** What Progress keeps one tap down: [part] is the name of a `ProgressPart`. */
 @Serializable data class ProgressPartRoute(val part: String)
+@Serializable object ShareProgressRoute
 @Serializable object SettingsRoute
 
 /** [words], ids joined by commas, makes the session free practice of those words. */

@@ -65,6 +65,7 @@ import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
 import app.ouilearn.ui.search.look
 import app.ouilearn.ui.settings.SettingsScreen
+import app.ouilearn.ui.share.ShareProgressScreen
 import app.ouilearn.ui.stats.ProgressPart
 import app.ouilearn.ui.stats.ProgressPartScreen
 import app.ouilearn.ui.stats.StatsScreen
@@ -139,7 +140,7 @@ fun isTaskRoute(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, ProgressRoute, SettingsRoute, is ProgressPartRoute -> null
+    OnboardingRoute, TodayRoute, ProgressRoute, SettingsRoute, is ProgressPartRoute, ShareProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
@@ -480,6 +481,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onEditRoutine = { nav.open(RoutineRoute) },
             onOpenPart = { nav.open(ProgressPartRoute(it.name)) },
             onPractise = { nav.open(StudyRoute(words = it.joinToString(","))) },
+            onShare = { nav.open(ShareProgressRoute) },
         )
         is ProgressPartRoute -> swipe(true) {
             ProgressPartScreen(
@@ -489,6 +491,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpenRoutineItem = { openActivity(it) },
             )
         }
+        ShareProgressRoute -> swipe(true) { ShareProgressScreen(onBack = { nav.close() }) }
         SettingsRoute -> SettingsScreen(
             onAbout = { nav.open(AboutRoute) },
             onRoutine = { nav.open(RoutineRoute) },

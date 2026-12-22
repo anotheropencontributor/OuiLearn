@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The only folder another app can be let into: the picture of the learner's progress they are sharing. -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+</paths>

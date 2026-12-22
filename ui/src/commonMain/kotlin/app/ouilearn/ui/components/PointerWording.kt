@@ -33,6 +33,8 @@ import app.ouilearn.ui.res.settings_lesson_translations_help
 import app.ouilearn.ui.res.settings_lesson_translations_help_click
 import app.ouilearn.ui.res.settings_mark_words_summary
 import app.ouilearn.ui.res.settings_mark_words_summary_click
+import app.ouilearn.ui.res.share_tap_hint
+import app.ouilearn.ui.res.share_tap_hint_click
 import app.ouilearn.ui.res.stats_tap_day_hint
 import app.ouilearn.ui.res.stats_tap_day_hint_click
 import app.ouilearn.ui.res.tour_grading_body
@@ -50,6 +52,7 @@ fun pointerWording(text: StringResource): StringResource = if (pointsWithMouse()
 
 internal val clickWording: Map<StringResource, StringResource> by lazy {
     mapOf(
+        Res.string.share_tap_hint to Res.string.share_tap_hint_click,
         Res.string.stats_tap_day_hint to Res.string.stats_tap_day_hint_click,
         Res.string.reminder_times_hint to Res.string.reminder_times_hint_click,
         Res.string.tour_grading_body to Res.string.tour_grading_body_click,

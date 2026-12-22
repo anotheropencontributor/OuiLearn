@@ -518,6 +518,72 @@
         <item quantity="one">%1$d text read</item>
         <item quantity="other">%1$d texts read</item>
     </plurals>
+    <string name="share_title">Share my progress</string>
+    <string name="share_week">Week</string>
+    <string name="share_month">Month</string>
+    <string name="share_year">Year</string>
+    <string name="share_sofar">So far</string>
+    <string name="share_previous">Earlier</string>
+    <string name="share_next">Later</string>
+    <string name="share_title_week">My week in French</string>
+    <string name="share_title_month">My %1$s in French</string>
+    <string name="share_title_year">My %1$s in French</string>
+    <string name="share_title_sofar">My French so far</string>
+    <string name="share_title_keeping">French I’m keeping</string>
+    <string name="share_seasons">A word from each season</string>
+    <string name="share_range">%1$s to %2$s</string>
+    <string name="share_on_day">%1$s</string>
+    <string name="share_until">Up to %1$s</string>
+    <plurals name="share_new_words">
+        <item quantity="one">new word</item>
+        <item quantity="other">new words</item>
+    </plurals>
+    <plurals name="share_known_words">
+        <item quantity="one">French word I know</item>
+        <item quantity="other">French words I know</item>
+    </plurals>
+    <string name="share_lesson">Lesson: %1$s</string>
+    <plurals name="share_lessons">
+        <item quantity="one">%1$s lesson</item>
+        <item quantity="other">%1$s lessons</item>
+    </plurals>
+    <string name="share_text">Text: %1$s</string>
+    <plurals name="share_texts">
+        <item quantity="one">%1$s text</item>
+        <item quantity="other">%1$s texts</item>
+    </plurals>
+    <string name="share_words_with">%1$s, with %2$s</string>
+    <string name="share_said">%1$s: %2$s</string>
+    <string name="share_keep">A word to keep</string>
+    <string name="share_show">Show</string>
+    <string name="share_chip_new">New words</string>
+    <string name="share_chip_known">Words I know</string>
+    <plurals name="share_chip_lessons">
+        <item quantity="one">Lesson</item>
+        <item quantity="other">Lessons</item>
+    </plurals>
+    <plurals name="share_chip_texts">
+        <item quantity="one">Text</item>
+        <item quantity="other">Texts</item>
+    </plurals>
+    <string name="share_tap_hint">Tap a word to choose another.</string>
+    <string name="share_tap_hint_click">Click a word on the picture to choose another.</string>
+    <string name="share_change">Change “%1$s”</string>
+    <string name="share_choose">Choose another word</string>
+    <string name="share_own">Your own cards</string>
+    <string name="share_in_words">The same in words</string>
+    <string name="share_copy_words">Copy</string>
+    <string name="share_words_copied">Words copied</string>
+    <string name="share_save">Save</string>
+    <string name="share_save_picture">Save the picture</string>
+    <string name="share_send">Share</string>
+    <string name="share_copy_picture">Copy the picture</string>
+    <string name="share_saved">Picture saved</string>
+    <string name="share_copied">Picture copied</string>
+    <string name="share_save_failed">The picture couldn’t be saved. Try another folder.</string>
+    <string name="share_failed">The picture couldn’t be shared. Save it instead.</string>
+    <string name="share_empty_title">Nothing to share yet</string>
+    <string name="share_empty_body">Learn a few words, or finish a lesson or a text, and a picture of them will be here.</string>
     <string name="list_two">%1$s and %2$s</string>
     <string name="list_more">%1$s, %2$s</string>
     <string name="list_last">%1$s, and %2$s</string>

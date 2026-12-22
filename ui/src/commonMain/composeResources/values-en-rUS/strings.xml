@@ -38,6 +38,7 @@
     <string name="shortcut_gender_long">Practice le or la</string>
     <string name="lessons_intro">Short lessons, each built around something you want to be able to say. Read the idea, see it in examples and a conversation, then practice.</string>
     <string name="lesson_more">Practice again with new sentences</string>
+    <string name="lesson_practise_step">Practice: %1$s</string>
     <plurals name="lesson_start">
         <item quantity="one">Practice (%1$d question)</item>
         <item quantity="other">Practice (%1$d questions)</item>

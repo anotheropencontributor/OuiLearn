@@ -1118,6 +1118,7 @@
         <item quantity="other">%1$d phrases de cette leçon rejoignent vos nouvelles cartes et reviennent en révision comme vos mots.</item>
     </plurals>
     <string name="lesson_next">Ensuite : %1$s</string>
+    <string name="lesson_practise_step">S’entraîner : %1$s</string>
     <string name="lesson_back_to_list">Retour aux leçons</string>
     <string name="lesson_review">Relire la leçon</string>
     <string name="settings_lesson_rewards">Étoiles et points</string>

@@ -239,6 +239,19 @@ class LessonsTest {
     }
 
     @Test
+    fun aLessonLeadsToTheOneThatFitsBest() {
+        val lessons = data.lessons
+        fun first(level: Level) = lessons.first { it.level == level }
+        val greetings = first(Level.A1)
+        val done = setOf(greetings.id)
+        assertEquals(Lessons.suggest(lessons, Level.A1, done, { 0f }).first(), Lessons.follow(lessons, greetings, Level.A1, done, { 0f }))
+        // A beginner who opened a B2 lesson goes on from there.
+        val b2 = first(Level.B2)
+        assertEquals(lessons[lessons.indexOf(b2) + 1], Lessons.follow(lessons, b2, Level.A1, done + b2.id, { 0f }))
+        assertEquals(null, Lessons.follow(lessons, greetings, Level.A1, lessons.map { it.id }.toSet(), { 0f }))
+    }
+
+    @Test
     fun aLongerPerfectRunIsNotABetterBest() {
         assertFalse(LessonScore(18, 18).beats(LessonScore(8, 8)))
         assertFalse(LessonScore(16, 18).beats(LessonScore(8, 9)))

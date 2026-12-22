@@ -1164,6 +1164,7 @@
         <item quantity="other">%1$d sentences from this lesson join your new cards and come back for review like your words.</item>
     </plurals>
     <string name="lesson_next">Next: %1$s</string>
+    <string name="lesson_practise_step">Practise: %1$s</string>
     <string name="lesson_back_to_list">Back to lessons</string>
     <string name="lesson_review">Read the lesson again</string>
     <string name="settings_lesson_rewards">Stars and points</string>

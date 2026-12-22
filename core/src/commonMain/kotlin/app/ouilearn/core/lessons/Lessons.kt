@@ -306,6 +306,17 @@ object Lessons {
         return candidates.sortedByDescending(::score).take(cap)
     }
 
+    /**
+     * What to do after [lesson]: the best suggestion while the learner works near their own level. Further
+     * away they are following an order of their own, a course's or a teacher's, so it is the next lesson
+     * in the library.
+     */
+    fun follow(lessons: List<Lesson>, lesson: Lesson, learner: Level, done: Set<String>, knownShare: (Lesson) -> Float): Lesson? {
+        val suggested = suggest(lessons.filter { it.id != lesson.id }, learner, done, knownShare, limit = 1).firstOrNull()
+        val near = lesson.level.ordinal - learner.ordinal in -1..1
+        return if (near && suggested != null) suggested else next(lessons, lesson.id, done)
+    }
+
     /** The lesson after [id] in the library, at any level, that isn't in [done]. */
     fun next(lessons: List<Lesson>, id: String, done: Set<String>): Lesson? {
         val i = lessons.indexOfFirst { it.id == id }

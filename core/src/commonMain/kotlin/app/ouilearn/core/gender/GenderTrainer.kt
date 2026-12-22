@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.gender
 
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -151,14 +152,14 @@ object GenderTrainer {
      * listed in [variableAdjectives], apart from the ones that name a thing (le plan, le feu). A
      * feminine noun spelled like an adjective names a thing (la rose, la fin), and so does a noun
      * spelled like a verb or an adverb (le dîner, le bien), unless it is in [SKIPPED_NOUNS] (le
-     * peu, la reum).
+     * peu, la reum). A noun French uses with no article (août, minuit) has no le or la to choose.
      */
     fun asks(entry: Entry, region: Region, variableAdjectives: Set<String>): Boolean {
         if (entry.type != EntryType.Word) return false
         if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return false
         if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return false
         if (entry.notes?.contains("also accepted", ignoreCase = true) == true) return false
-        if (entry.term in SKIPPED_NOUNS) return false
+        if (entry.term in SKIPPED_NOUNS || Articles.takesNone(entry)) return false
         return when (entry.genderFor(region)) {
             Gender.Masculine -> entry.term !in variableAdjectives || entry.term in THING_NOUNS
             Gender.Feminine -> true

@@ -8,6 +8,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 - Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping.
 - The practice tiles on Today can be moved, taken off, and added: hold one, or press **Edit**.
+- A lesson or text you leave halfway stays on offer for two weeks, whatever you open next.
 - New learners start with a page for their first days, with a very short text and a tile for **Le or la?**.
 
 ### Learn, Browse, and search
@@ -31,6 +32,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - A lesson ends on the sentences you missed, each written out with the right word, the reason, and your answer. The texts, situations, and mistakes that go with the lesson are on the same page.
 - Typed questions in lessons and Common mistakes have **Show answer**, and what you miss in Common mistakes comes back at the end of the round. A round is still there when Android closes the app.
 - On a phone, a lesson's **Practise** button is always at the end, after the explanations.
+- With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », and « la chamade » have their own article. An answer typed with un or une still counts, and Le or la no longer asks the nouns that stand alone.
 
 ### Reading and listening
 

@@ -139,6 +139,7 @@ class SharedProgressTest {
         assertEquals("le voisin", shown(word("voisin") { copy(gender = Gender.Masculine) }))
         assertEquals("la neige", shown(word("neige") { copy(gender = Gender.Feminine) }))
         assertEquals("une étincelle", shown(word("étincelle") { copy(gender = Gender.Feminine) }))
+        assertEquals("août", shown(word("lx-aout-noun", "août") { copy(gender = Gender.Masculine) }))
         assertNull("too long", shown(word("anticonstitutionnel")))
         assertNull(shown(word("mot") { copy(register = Register.Vulgar) }))
         assertNull(shown(word("mot") { copy(register = Register.Slang) }))

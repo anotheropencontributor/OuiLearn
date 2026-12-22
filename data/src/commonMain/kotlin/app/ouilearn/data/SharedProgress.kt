@@ -164,11 +164,11 @@ object SharedWords {
         return SharedWord(entry.id, french, meaning, WordKind.of(entry), own = entry.id.startsWith(CUSTOM_PREFIX), spare)
     }
 
-    /** « le voisin », « la neige », « une étincelle »: the article that shows the gender and that any noun can take. */
+    /** « le voisin », « la neige », « une étincelle »: the article that shows the gender and that almost any noun can take. */
     private fun withArticle(entry: Entry, region: Region): String {
         val term = entry.termFor(region)
         if (Articles.takesDefinite(entry, region)) return Articles.withArticle(entry, region) ?: term
-        if (WordKind.of(entry) != WordKind.Noun) return term
+        if (WordKind.of(entry) != WordKind.Noun || Articles.takesNone(entry)) return term
         return when (entry.genderFor(region)) {
             Gender.Masculine -> GenderTrainer.withArticle(term, NounGender.Masculine)
             Gender.Feminine -> GenderTrainer.withArticle(term, NounGender.Feminine)

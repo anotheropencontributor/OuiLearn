@@ -52,6 +52,12 @@ data class Extra(val reviews: Int = 0, val fresh: Int = 0) {
     val none get() = reviews <= 0 && fresh <= 0
 }
 
+/**
+ * What a session holds today besides new cards, the review words [held] back by the daily maximum, and
+ * whether new cards are paused because of them ([behind]).
+ */
+data class Due(val count: Int, val held: Int, val behind: Boolean)
+
 /** Cards in their learning steps today whose step isn't over yet, and when the next one is. */
 data class StepsWaiting(val count: Int = 0, val nextAt: Long? = null)
 
@@ -112,8 +118,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     ): Session {
         val day = StudyDay(settings.dayStartHour)
         val dayStart = day.start(now)
-        val directions = settings.studyDirections.map { it.name }
-        val regions = settings.regionsToStudy.map { it.name }
+        val scope = StudyScope(settings)
+        val directions = scope.directions
 
         val includeReviews = mode != StudyMode.NewOnly
         val includeNew = mode != StudyMode.ReviewsOnly
@@ -122,26 +128,18 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         // and of forgotten cards never crowd out the reviews that are due.
         val reviewsLeft = if (!includeReviews) 0 else
             (settings.maxReviewsPerDay - db.reviews().countGraduatedSince(dayStart, day.end(now))).coerceAtLeast(0) + extra.reviews.coerceAtLeast(0)
-        val learning = if (!includeReviews) emptyList() else db.cards().learning(
-            until = day.end(now),
-            directions = directions,
-            regions = regions,
-            includeMastered = settings.reviewMastered,
-            topic = topic,
-        )
+        val learning = if (!includeReviews) emptyList() else db.cards().learning(scope, until = day.end(now), topic)
         val learningIds = learning.map { it.entryId }.toSet()
         // One direction of a word per day: « chat » just before "cat" would give the answer away.
         // The query skips a card whose other direction was already studied today, and distinctBy
         // keeps one of the directions that are due together. The other ones come up on a later day.
         // So the query reads up to one card per direction studied for each review left.
         val reviews = if (reviewsLeft == 0) emptyList() else db.cards().due(
+            scope,
             until = day.end(now),
             dayStart = dayStart,
-            directions = directions,
-            regions = regions,
-            includeMastered = settings.reviewMastered,
-            topic = topic,
             limit = reviewsLeft * directions.size + learningIds.size,
+            topic = topic,
         ).filter { it.entryId !in learningIds }.distinctBy { it.entryId }.shuffled().take(reviewsLeft)
         val busy = learningIds + reviews.map { it.entryId }
 
@@ -177,7 +175,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val random = settings.newCardOrder == NewCardOrder.Random
         // Yesterday's words come back in the other direction ahead of every word not met yet, so on
         // their own they would leave some days with hardly a new word. Each direction gets its turn.
-        val takesTurns = settings.staggerDirections && settings.directions == StudyDirections.Both
+        val takesTurns = scope.staggered
         // With fewer new cards than directions, a word not met yet opens some of the days instead, or the
         // hundreds of words that come back after moving up a level would take every one of them.
         val unmetOpens = freshLeft < directions.size && day.dayNumber(now) % directions.size == 0L
@@ -185,34 +183,20 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         var started: Map<String, Started>? = null
         suspend fun freshPart(only: String?, part: Int): List<CardEntity> {
             val limit = freshLeft * 2 + easierIds.size * 2 + busy.size
-            suspend fun read(sentences: Boolean, among: List<String> = directions) = db.cards().fresh(
-                directions = among,
-                levels = settings.levels.map { it.name },
-                types = settings.types.map { it.name },
-                regions = regions,
-                decks = settings.decksToStudy,
-                topics = settings.topics.toList(),
-                topic = only,
-                startLevel = settings.startLevel.name,
-                staggered = settings.staggerDirections && settings.directions == StudyDirections.Both,
-                dayStart = dayStart,
-                random = random,
-                part = part,
-                limit = limit,
-                sentences = sentences,
-            )
-            val rows = read(settings.lessonCards)
+            suspend fun read(sentences: Boolean, among: List<String> = directions) =
+                db.cards().fresh(scope, dayStart, limit, random, part, topic = only, directions = among, sentences = sentences)
+            val rows = read(scope.sentences)
             // Sentences queued by lessons sort ahead of ordinary words, and only a share of them is
             // taken each day. After a few lessons they could fill the query on their own, leaving no
             // words and not even the ones the learner asked for. So when asked-for cards may have
             // filled it, the words are read again without sentences; those not yet in come after, in
             // the same order.
-            val crowded = settings.lessonCards && only == null && part != PART_PHRASES && rows.size >= limit && rows.any { it.priority > 0 }
+            val crowded = scope.sentences && only == null && part != PART_PHRASES && rows.size >= limit && rows.any { it.priority > 0 }
             val words = if (crowded) read(sentences = false) else emptyList()
             // Turning listening cards on makes hundreds of cards of words already met, which could fill
             // the query in the same way.
             val allMet = takesTurns && rows.size >= limit && rows.count { it.direction == Direction.Recognition } < freshLeft
-            val unmet = if (allMet) read(settings.lessonCards, listOf(Direction.Recognition.name)) else emptyList()
+            val unmet = if (allMet) read(scope.sentences, listOf(Direction.Recognition.name)) else emptyList()
             // The other way round, words already met can sit far behind a long list of words asked for, and
             // anywhere in a random order.
             val metShort = takesTurns && rows.size >= limit && rows.count { it.direction != Direction.Recognition } < turnsForMet
@@ -289,61 +273,49 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * started words before new ones. Nothing here or in the session is written to the database.
      */
     suspend fun practiceSession(settings: Settings, topic: String): List<CardEntity> =
-        db.cards().practice(
-            topic = topic,
-            directions = settings.studyDirections.map { it.name },
-            regions = settings.regionsToStudy.map { it.name },
-            limit = PRACTICE_WORDS * 2,
-        ).distinctBy { it.entryId }.take(PRACTICE_WORDS)
+        db.cards().practice(StudyScope(settings), topic, limit = PRACTICE_WORDS * 2).distinctBy { it.entryId }.take(PRACTICE_WORDS)
 
     /**
      * How many cards [buildQueue] would show besides new ones, by the same rules: every card in its
      * learning steps, then one direction per word, up to what is left of the daily review limit. Today,
      * the widget and the reminder use it, so the number they show is the number a session holds.
      */
-    fun observeDueCount(settings: Settings, now: Long = nowMillis()): Flow<Int> {
-        val day = StudyDay(settings.dayStartHour)
-        val dayStart = day.start(now)
-        val directions = settings.studyDirections.map { it.name }
-        val regions = settings.regionsToStudy.map { it.name }
-        return combine(
-            db.cards().observeLearningCount(day.end(now), directions, regions, settings.reviewMastered),
-            db.cards().observeDueWordCount(day.end(now), dayStart, directions, regions, settings.reviewMastered),
-            db.reviews().observeGraduatedSince(dayStart, day.end(now)),
-        ) { learning, words, graduated -> learning + minOf(words, (settings.maxReviewsPerDay - graduated).coerceAtLeast(0)) }
-    }
+    fun observeDueCount(settings: Settings, now: Long = nowMillis()): Flow<Int> =
+        observeDue(settings, now).map { it.count }
+
+    /** [observeDueCount], [observeReviewsHeld], and [observeBehind] from one read of the database. */
+    fun observeDue(settings: Settings, now: Long = nowMillis()): Flow<Due> = combine(
+        db.cards().observeLearningCount(StudyScope(settings), until = StudyDay(settings.dayStartHour).end(now)),
+        observeReviewLoad(settings, now),
+    ) { learning, reviews -> Due(learning + reviews.shown, reviews.held, behind = settings.pauseNewWhenBehind && reviews.held > 0) }
 
     /**
      * How many words a session could start on the study day from [dayStart], by the same rules as
      * [buildSession], counted up to [limit].
      */
-    fun observeFreshCount(settings: Settings, dayStart: Long, limit: Int): Flow<Int> = db.cards().observeFreshCount(
-        directions = settings.studyDirections.map { it.name },
-        levels = settings.levels.map { it.name },
-        types = settings.types.map { it.name },
-        regions = settings.regionsToStudy.map { it.name },
-        decks = settings.decksToStudy,
-        topics = settings.topics.toList(),
-        staggered = settings.staggerDirections && settings.directions == StudyDirections.Both,
-        dayStart = dayStart,
-        sentences = settings.lessonCards,
-        limit = limit,
-    )
+    fun observeFreshCount(settings: Settings, dayStart: Long, limit: Int): Flow<Int> =
+        db.cards().observeFreshCount(StudyScope(settings), dayStart, limit)
 
     /**
      * How many review words are due today beyond what the daily maximum lets through. A learner who
      * has done the day's reviews can ask for them with [Extra.reviews].
      */
-    fun observeReviewsHeld(settings: Settings, now: Long = nowMillis()): Flow<Int> {
+    fun observeReviewsHeld(settings: Settings, now: Long = nowMillis()): Flow<Int> =
+        observeReviewLoad(settings, now).map { it.held }
+
+    /** The review words due today: those a session shows, and those past the daily maximum. */
+    private class ReviewLoad(val shown: Int, val held: Int)
+
+    private fun observeReviewLoad(settings: Settings, now: Long): Flow<ReviewLoad> {
         val day = StudyDay(settings.dayStartHour)
         val dayStart = day.start(now)
         return combine(
-            db.cards().observeDueWordCount(
-                day.end(now), dayStart, settings.studyDirections.map { it.name },
-                settings.regionsToStudy.map { it.name }, settings.reviewMastered,
-            ),
+            db.cards().observeDueWordCount(StudyScope(settings), until = day.end(now), dayStart = dayStart),
             db.reviews().observeGraduatedSince(dayStart, day.end(now)),
-        ) { words, graduated -> (words - (settings.maxReviewsPerDay - graduated).coerceAtLeast(0)).coerceAtLeast(0) }
+        ) { words, graduated ->
+            val shown = minOf(words, (settings.maxReviewsPerDay - graduated).coerceAtLeast(0))
+            ReviewLoad(shown, held = words - shown)
+        }
     }
 
     /**
@@ -353,9 +325,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     @OptIn(ExperimentalCoroutinesApi::class)
     fun observeStepsWaiting(settings: Settings, now: Long = nowMillis(), clock: () -> Long = { nowMillis() }): Flow<StepsWaiting> {
         val day = StudyDay(settings.dayStartHour)
-        return db.cards().observeLearningDue(
-            day.end(now), settings.studyDirections.map { it.name }, settings.regionsToStudy.map { it.name }, settings.reviewMastered,
-        ).transformLatest { dues ->
+        return db.cards().observeLearningDue(StudyScope(settings), until = day.end(now)).transformLatest { dues ->
             while (true) {
                 val at = clock()
                 val later = dues.filter { it > at }
@@ -414,18 +384,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * True when new cards are paused: [Settings.pauseNewWhenBehind] is on and more review words are
      * due today than the daily review limit leaves room for.
      */
-    fun observeBehind(settings: Settings, now: Long = nowMillis()): Flow<Boolean> {
-        if (!settings.pauseNewWhenBehind) return flowOf(false)
-        val day = StudyDay(settings.dayStartHour)
-        val dayStart = day.start(now)
-        return combine(
-            db.cards().observeDueWordCount(
-                day.end(now), dayStart, settings.studyDirections.map { it.name },
-                settings.regionsToStudy.map { it.name }, settings.reviewMastered,
-            ),
-            db.reviews().observeGraduatedSince(dayStart, day.end(now)),
-        ) { words, graduated -> words > (settings.maxReviewsPerDay - graduated).coerceAtLeast(0) }
-    }
+    fun observeBehind(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
+        if (!settings.pauseNewWhenBehind) flowOf(false) else observeReviewsHeld(settings, now).map { it > 0 }
 
     private suspend fun behind(settings: Settings, now: Long) = observeBehind(settings, now).first()
 
@@ -615,20 +575,21 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     fun observeInQueue(): Flow<Set<String>> = db.cards().observeInQueue().map { it.toSet() }
 
     suspend fun untriaged(settings: Settings, limit: Int = 50): List<String> =
-        db.cards().untriaged(settings.startLevel.name, settings.decksToStudy, settings.topics.toList(), settings.regionsToStudy.map { it.name }, limit)
+        db.cards().untriaged(StudyScope(settings), limit)
 
     suspend fun untriagedWords(settings: Settings) =
-        db.cards().untriagedWords(settings.startLevel.name, settings.decksToStudy, settings.topics.toList(), settings.regionsToStudy.map { it.name })
+        db.cards().untriagedWords(StudyScope(settings))
 
     fun observeUntriaged(settings: Settings): Flow<Int> =
-        db.cards().observeUntriaged(settings.startLevel.name, settings.decksToStudy, settings.topics.toList(), settings.regionsToStudy.map { it.name })
+        db.cards().observeUntriaged(StudyScope(settings))
 
     /**
      * The level to offer a learner who has started most of the words of theirs, or null. It is the first
      * one with plenty left, so a learner who never changed the setting is asked once, not level by level.
      */
     suspend fun nextLevel(settings: Settings): NextLevel? {
-        suspend fun count(level: Level) = db.cards().levelProgress(level.name, settings.regionsToStudy.map { it.name })
+        val scope = StudyScope(settings)
+        suspend fun count(level: Level) = db.cards().levelProgress(scope, level.name)
         fun mostlyStarted(count: LevelCount) = count.total > 0 && count.started >= count.total * MOST_OF_A_LEVEL
         val now = count(settings.startLevel)
         if (!mostlyStarted(now)) return null

@@ -123,6 +123,8 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 
 ## Studying
 
+`StudyScope` is what the learner studies, by their settings: directions, levels, card types, regions, decks, and topics. The counts on Today and the session both read cards through it, so they follow the same rules.
+
 `StudyRepository.buildQueue` assembles a session:
 
 1. Cards in learning or relearning that are due, in due order. These are never cut by the review limit.

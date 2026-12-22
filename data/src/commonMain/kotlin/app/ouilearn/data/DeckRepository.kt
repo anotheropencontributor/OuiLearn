@@ -460,7 +460,7 @@ class DeckRepository(
     private var genderWordsCache: Pair<String, List<GenderQuestion>>? = null
 
     fun observeTopicCounts(settings: Settings): Flow<Map<String, TopicCount>> =
-        db.topics().observeCounts(settings.regionsToStudy.map { it.name }).map { rows -> rows.associateBy { it.topic } }
+        db.topics().observeCounts(StudyScope(settings).regions).map { rows -> rows.associateBy { it.topic } }
 
     /** Every word of [topic], the other region's too: lists show those as excluded rather than leaving them out. */
     fun observeTopicEntries(topic: String): Flow<List<app.ouilearn.data.db.EntryRow>> =

@@ -6,25 +6,24 @@
     android:viewportHeight="108">
     <path
         android:fillColor="#FF000000"
-        android:fillAlpha="0.30"
-        android:pathData="M39,31.5h30a12,12 0,0 1,12 12v17a12,12 0,0 1,-12 12h-19l-10,10.5v-10.5a12,12 0,0 1,-12 -12v-17a12,12 0,0 1,12 -12z" />
+        android:fillAlpha="0.16"
+        android:pathData="M39,31h30a12,12 0,0 1,12 12v17a12,12 0,0 1,-12 12h-19l-10,10.5v-10.5a12,12 0,0 1,-12 -12v-17a12,12 0,0 1,12 -12z" />
     <path
         android:fillColor="@color/launcher_foreground"
         android:pathData="M39,29h30a12,12 0,0 1,12 12v17a12,12 0,0 1,-12 12h-19l-10,10.5v-10.5a12,12 0,0 1,-12 -12v-17a12,12 0,0 1,12 -12z" />
     <path
-        android:fillColor="@color/launcher_accent"
-        android:fillAlpha="0.18"
-        android:pathData="M61.8,39a8.2,8.2 0,1 1,16.4,0a8.2,8.2 0,1 1,-16.4,0z" />
+        android:fillColor="@color/launcher_halo"
+        android:pathData="M59,41.8a9.4,9.4 0,1 1,18.8,0a9.4,9.4 0,1 1,-18.8,0z" />
     <path
         android:fillColor="#00000000"
         android:strokeColor="@color/launcher_accent"
-        android:strokeWidth="2.2"
+        android:strokeWidth="3.4"
         android:strokeLineCap="round"
-        android:pathData="M36.5,59.5C46,55.6 57,50.2 70,39" />
+        android:pathData="M37.4,59.2C48,55.4 58.5,50 68.4,41.8" />
     <path
         android:fillColor="@color/launcher_accent"
-        android:pathData="M33.5,59.5a3,3 0,1 1,6,0a3,3 0,1 1,-6,0zM41.1,56a3.4,3.4 0,1 1,6.8,0a3.4,3.4 0,1 1,-6.8,0zM51.6,49.5a3.9,3.9 0,1 1,7.8,0a3.9,3.9 0,1 1,-7.8,0z" />
+        android:pathData="M33.5,59.2a3.9,3.9 0,1 1,7.8,0a3.9,3.9 0,1 1,-7.8,0zM45.5,54a4.7,4.7 0,1 1,9.4,0a4.7,4.7 0,1 1,-9.4,0z" />
     <path
         android:fillColor="@color/launcher_accent_last"
-        android:pathData="M65.2,39a4.8,4.8 0,1 1,9.6,0a4.8,4.8 0,1 1,-9.6,0z" />
+        android:pathData="M62.4,41.8a6,6 0,1 1,12,0a6,6 0,1 1,-12,0z" />
 </vector>

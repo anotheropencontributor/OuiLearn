@@ -2,6 +2,19 @@
 
 What each screen and feature does in the code, and why it is done that way. [ARCHITECTURE.md](ARCHITECTURE.md) maps the modules and says where each part lives, and [STUDYING.md](STUDYING.md) covers study sessions.
 
+## Today
+
+Code: `ui/today`, `core/today/TodayTiles.kt`, `core/lessons/NextStep.kt`, `data/CardPace.kt`.
+
+- `studyState` picks what the study panel says (`StudyState`): the first words, cards ready, goal reached, new cards paused, daily maximum reached, cards still in their steps, nothing left to start, or done. While there are cards to study, Enter starts them.
+- `CardPace` gives the time for the day's cards. It is the median time a card took in a day, for new cards and reviews apart, over the last weeks. The answers of fewer than three days give no time, and ten minutes or more is rounded to five.
+- `todaySteps` picks **Next for you**: an offer to move up, then what the learner picked that day, then a lesson or text left unfinished, then a lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`). On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing done or read counts as unfinished, and nothing is named twice. Once every short text is read they come round again, apart from those finished that day.
+- **Something else** offers a lesson, a text, and a drill, with what is unfinished first. What was picked there is kept in `LastActivityStore` with its study day, on the device only.
+- The page for the first days shows while `Settings.firstDays` is on (key `first_days`), for the first six study days or until ten lessons, texts, and rounds of practice are done. Setup turns it on, so a learner who updates never sees it. On a wide window it also has up to eight of the words learned last (`StatsRepository.learned`).
+- The tiles are in `Settings.todayTiles` (key `today_tiles`), as names of `TodayTile` in order. While that is empty, `TodayTiles.forLevel` picks them: four on a phone, eight on a wide window. A name that this version doesn't know isn't shown, and is kept for a version that does.
+- `TileBoard` moves the tiles. A drag saves the order when the tile is dropped. Each tile can also be moved one place earlier or later, or taken off, through its actions in a screen reader and a menu for the keyboard and the right mouse button. Back, or a tap beside the tiles, ends it. A swipe doesn't change tabs meanwhile.
+- When a tile's name would need a second line, at a large text size, the tiles become rows.
+
 ## Practice
 
 ### What the trainers share
@@ -33,7 +46,7 @@ The endings, and practice of the nouns or of the endings themselves.
 
 Code: `ui/conjugation`, `core/conjugation`.
 
-Practice of verb forms, in rounds or without an end, opened from **Practice** in Learn, from Today, and from the search.
+Practice of verb forms, in rounds or without an end, opened from **Practice** in Learn, from a tile on Today, and from the search.
 
 - Verbs: `TrainerWords.conjugationVerbs` lists the listed, non-slang verbs at the learner's levels, most frequent first, from one decoded list per region. With Common verbs first it takes every level.
 - Questions: `ConjugationDrill` asks about a verb, a tense the learner picked, and a person. It uses `FrenchConjugator` for the French and `EnglishVerbGloss` for the English. It favours common verbs by taking the lower of two random positions.
@@ -57,7 +70,7 @@ Practice of verb forms, in rounds or without an end, opened from **Practice** in
 
 Code: `ui/phrases`, `core/phrases`.
 
-**Expressions and idioms**, **Constructions**, and **Linking words**, opened from **Practice** in Learn and from Today.
+**Expressions and idioms**, **Constructions**, and **Linking words**, opened from **Practice** in Learn and from their tiles on Today.
 
 - Items: `TrainerWords.phraseItems` reads the hand-written cards of the trainer's types (`PhraseKind`). For Linking words it also reads the linking adverbs of the frequency deck (`LinkingWords.words`) and the small linking words of `grammar.json` (`LinkingWords.grammar`). Those have no card in the decks, so **Add to my cards** makes one of the learner's own (`addGrammarWord`), as the word's page in Browse does.
 - `PhraseItems.build` leaves out unlisted cards and slang and vulgar ones. It asks about the other region's card only through its variant marked for the learner's region. When another card stands in with the same words, the card's own phrase wins.
@@ -369,7 +382,7 @@ Code: `ui/theme`, `ui/components/Motion.kt`.
 Code: `ui/components/Buttons.kt`, `ui/components/Chevron.kt`.
 
 - Every filled, tonal, and outlined button passes `pressShapes()`, so its corners tighten a step while pressed. Answer buttons in the drills take `answerColors`, which blends to the right or wrong colour.
-- A row that opens another page ends in the shared `Chevron`, which nudges towards it while the row is pressed. A clickable `Panel` provides its presses through `LocalRowPresses`, and other rows pass theirs. Today has none.
+- A row that opens another page ends in the shared `Chevron`, which nudges towards it while the row is pressed. A clickable `Panel` provides its presses through `LocalRowPresses`, and other rows pass theirs.
 - `ConnectedChoices` is the connected button group for switching what a screen shows: Learn's sections, and the All, To review, and New switch at the top of a study session on a wide screen (a phone has the choice in the ⋮ menu). The chosen button is a little wider, on a spring, and alone shows its icon.
 - Every name is drawn at one size that fits the narrowest a button gets, so no name changes size when chosen. A count sits in smaller text under its name, so it never makes the names smaller. `ConnectedChoicesTest` checks the names keep the button size on a 360 dp phone. The group keeps to 560 dp on a wide screen.
 - Screen readers hear Learn's sections as tabs and the study modes as radio buttons, each with its count.
@@ -410,16 +423,14 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
   - The rail goes on the left or the right, as the learner picks under **Side for the tabs** (`Settings.railSide`, key `rail_side`). The side is absolute (`AbsoluteAlignment`, `PaddingValues.Absolute`), so a right-to-left language doesn't swap it. The rail takes the system bar insets of its own side.
   - The whole tab and screen area is padded by the horizontal display cutout. So on a phone on its side, neither the rail nor the start of a line sits under the front camera.
   - Without the sidebar, the rail sits in an `AnimatedVisibility`. It slides out on the screen spring when a screen opens from a tab, and back in on return, keeping the tab it came from marked while it goes.
-  - From 1200 dp (`SIDEBAR_SCREEN_DP`) the rail becomes a `Sidebar`. It has the tab names with their shortcuts, a button that opens the search with the cursor in its field, and today's progress and streak at the foot.
+  - From 1200 dp (`SIDEBAR_SCREEN_DP`) the rail becomes a `Sidebar`. It has the tab names with their shortcuts, a button that opens the search with the cursor in its field, and today's progress and streak at the foot. Today has both in its study panel, so the foot is empty there.
   - On a screen that isn't one of the five tabs, once setup is done, the sidebar folds to its icons (80 dp, `SIDEBAR_FOLDED`) with a short slide. `screen<T>` pads the screen by that width through `LocalSidebarPadding`. Tab screens are always padded by the open width, so nothing shifts while it moves.
   - The tab a page was opened from goes back to that tab's own page. When that would drop a card with unsaved changes, the page asks first (`AskBeforeLeaving`). Another tab keeps the page for later.
-  - Beside the sidebar (`LocalSidebar`), Today's goal shows the routine under it instead of the streak, which the sidebar already shows.
 - Page widths:
   - Every route goes through `screen<T>` (or `TabBox` for a tab), which wraps it in `PageColumn` (`ui/components/WideLayout.kt`). That gives the page at most 840 dp (`ReadableWidth`) for what it has under its top bar.
   - Every page uses `PageScaffold` in place of Material's Scaffold. The page takes the whole width, so the top bar runs across it. `PageScaffold` centres the content, the bottom bar, and the snackbar at the width in `LocalPageColumn`. `Readable` centres a part of a page, as setup's card.
   - The routes that ask one thing at a time take the whole width (`screen<T>(fullWidth = true)`) and centre a column of 640 dp (`FocusWidth`) themselves: study, the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words. `pageMaxWidth` returns null for them, which the iOS pages follow.
-  - Today skips that. From 840 dp it shows two columns up to 1180 dp wide: the study panel with Learn under it, beside practice, each at its own height. Below that it is one column of at most 688 dp.
-  - On a tablet (shorter side at least 600 dp), Today's study panel adds two squares, To review and New cards. They open study with only reviews or only new cards (`StudyRoute.mode`).
+  - Today skips that. `TodayLayout` picks one of four forms: a phone's, one for a phone on its side (two columns from 560 dp, in a window lower than 480 dp), one column of at most 688 dp, and from 840 dp two columns up to 1180 dp wide, unless the window is higher than it is wide. Then it stays one column, of at most 920 dp. On the wide ones the height of the tiles follows the window's, within limits.
   - Browse skips `PageColumn` too, and so do the search, the word list, Grammar, and Situations. From 840 dp these four show the list at 400 dp and the page opened from it beside it (`ListBesidePage`). Each page shown there gets its own `ViewModelStoreOwner`, cleared when the next one replaces it. Grammar and Situations open on their first item. Look up does the same with its results.
 - The overview panel on the pages that are read:
   - These pages (`ReadingRoute`, `LessonRoute`, `SituationRoute`, `MistakeRoute`, and `EntryRoute`) take the whole width too (`screen<T>(fullWidth = true)`). `pageMaxWidth` returns null for them, which the iOS pages follow. They wrap themselves in `OverviewFrame` (`ui/components/Overview.kt`).
@@ -469,7 +480,7 @@ Code: `ui/components/Shortcuts.kt`.
 
 - The root of `OuiLearnNavHost` holds the keyboard focus whenever nothing else does. It passes each key to the `KeyHandlers` that screens register with `KeyHandler`, newest first. A text field with the focus keeps the keys it types.
 - Ctrl K or Ctrl F, Ctrl 1 to Ctrl 5, and Ctrl comma are caught at the root before any screen. On a Mac they use Cmd: `commandIsMeta` is true and `commandKey` labels them ⌘. On the desktop, Esc goes back through Compose's back handler. Alt Left (Cmd [ on a Mac) and a mouse's back button go back like Esc.
-- Study registers Space and Enter (show the answer), 1 to 4 (grade), and Ctrl Z (undo). The word list registers the up and down arrows beside a word, and also catches them while its search field has the focus.
+- Today registers Enter (start the cards). Study registers Space and Enter (show the answer), 1 to 4 (grade), and Ctrl Z (undo). The word list registers the up and down arrows beside a word, and also catches them while its search field has the focus.
 - Page Up, Page Down, Home, and End (`ui/components/PageKeys.kt`) go to the root after the screens. Every `ScrollCueBox`, `LazyScrollCueBox`, and `LazyGridScrollCueBox` registers its list with `PageKeys`. The root moves one of them, as a browser does: the one the keyboard focus went into or the last click or tap landed in, whichever came later, else the largest in view, so a page with an overview panel scrolls its text until the panel is clicked. Lists inside each other go by the innermost. Lists in dialogs and sheets are left out. A list with the focus inside it would take Page Up and Page Down itself and jump a whole screen, so it hands them to the root first (`PageKeys.dispatch`), where Reading can still turn the page. A step is 87.5% of the list's height, so a few lines stay in view, and presses faster than the scroll add up instead of cutting each other short. In a long read, Reading's own handler takes Page Down and Page Up at the end or the top of a page and turns it, opening the page before at its end.
 - `ShortcutHint` shows a key next to its button only while `hasHardwareKeyboard()` is true, which it always is on the desktop.
 - Every shortcut is listed once in `AppShortcuts` (`ui/components/ShortcutTable.kt`). The root's keys, the desktop menu bar, and the shortcut list on Ctrl / or F1 (`ShortcutSheet.kt`) all read that table, so they can't disagree.

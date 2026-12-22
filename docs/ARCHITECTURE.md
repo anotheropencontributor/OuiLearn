@@ -147,7 +147,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | --- | --- |
 | [Study session](STUDYING.md) | `ui/study`, `data/SessionCards.kt`, `data/StudyRepository.kt`, `core/srs`, `core/answer` |
 | [Sorting easier words](STUDYING.md#sorting-easier-words) | `ui/triage`, `data/Triage.kt` |
-| Today | `ui/today`, `ui/components/Offer.kt` |
+| [Today](FEATURES.md#today) | `ui/today`, `ui/components/Offer.kt`, `core/today`, `data/CardPace.kt` |
 | [A word's page](FEATURES.md#a-words-page) | `ui/entry`, `ui/components/EntryDetails.kt`, `data/WordSentences.kt` |
 | [Le or la](FEATURES.md#le-or-la) | `ui/gender`, `core/gender` |
 | [Conjugation](FEATURES.md#conjugation) | `ui/conjugation`, `core/conjugation` |
@@ -195,7 +195,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Change entries in the database | Call `KeptLists.clear()` after the save (`DeckRepository.invalidateCaches()` from outside its parts), or lists worked out from them stay old |
 | Add a setting | Give it one line in `StoredSettings.kt`. Its key never changes |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
-| Add a kind of practice | Add a `RoutineKind` with its line in `activity`, and in `activityOf` what **Continue** on Today opens |
+| Add a kind of practice | Add a `RoutineKind` with its line in `activity`, and in `activityOf` what Today opens to go back to it |
 | Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions |
 | Rename or remove content | List its ID in `ids.json`. An ID is never used again for something else |
 | Change a table | Add a migration and commit the schema |

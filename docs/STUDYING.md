@@ -87,14 +87,14 @@ A learner who has done the day's cards can take a few more from the same queue. 
 `TodayProgress.more` decides what can be offered: nothing while cards of the day are still ready, then the held-back reviews, then new cards.
 
 - The end screens of a session offer the next batch, with the day's goal as Today shows it. `StudyViewModel.more` adds it to the session in place.
-- Today's button turns into **Keep going** once the day's cards are done. `StudyRoute.more` opens the session on the next batch.
+- Once the day's cards are done, Today offers the next batch too: **Learn 5 more**, or the reviews the daily maximum held back. `StudyRoute.more` opens the session on it.
 - Cards in a step come back between the extra cards as they come due.
 
 Today's new cards are counted only up to the day's allowance and one batch of extra cards (`observeFreshCount` takes a `limit`). So `newBeyond` says whether there are more, not how many. The count runs again after every answer, and reading every new card each time was the slowest part of it.
 
 The streak on Today reads only the reviews after the last day the goal was checked (`ActivityProgress.GOAL_CHECKED`). The days before are in `goal_days`. The Progress screen still reads every review, for its totals.
 
-`TodayProgress.dueNow` counts every card to review today. `waiting` counts those of them in a learning step that isn't over (`StudyRepository.observeStepsWaiting`, which emits again as each step ends). Today's button counts only the cards a session shows at once (`dueReady`), so it doesn't open onto a countdown. The widget, the reminder, and the tablet's **To review** square keep the full count.
+`TodayProgress.dueNow` counts every card to review today. `waiting` counts those of them in a learning step that isn't over (`StudyRepository.observeStepsWaiting`, which emits again as each step ends). Today counts only the cards a session shows at once (`dueReady`), so **Study** doesn't open onto a countdown. The widget and the reminder keep the full count.
 
 The keyboard button in the top bar switches between flipping and typing (`settings.answerMode`), for this session and the next. On a narrow page, it and the report flag are lines of the bar's menu (⋮, or ⋯ on an iPhone), which leaves room for the session's progress.
 
@@ -150,4 +150,4 @@ Marking a new word puts its cards in review at once, and they stay there when th
 - `Offer.HigherLevel`, once the learner has started 80 % of the words of their level (`MOST_OF_A_LEVEL`). It names the first level above with fewer started than that.
 - `Offer.KnownWords`, when they knew each of the last ten words of an easier level at once (`KNOWN_RUN`), by an Easy rating or by marking it as known, and at least 20 are left to check (`WORTH_MARKING`). It opens `PickWordsScreen` on that level with every word ticked.
 
-`Offers` (`ui/components/Offer.kt`) keeps it for a screen, and `OfferRow` shows it on Today. The Lessons tab shows only the level. An offer turned down is kept in `Settings.declinedOffers` (key `declined_offers`, in backups) and isn't made again. The list of known words adds its own once words of that level are marked there, since those left unticked are the ones to learn. Undo takes it out, unless an earlier batch had added it. Moving up changes `startLevel`, as Settings does. Either way `levelChanged` gives a priority to the other direction of the words already started, since cards below the learner's level otherwise wait for last.
+`Offers` (`ui/components/Offer.kt`) keeps it for a screen, and Today shows it as the first choice under **Next for you**. The Lessons tab shows only the level, as an `OfferRow`. An offer turned down is kept in `Settings.declinedOffers` (key `declined_offers`, in backups) and isn't made again. The list of known words adds its own once words of that level are marked there, since those left unticked are the ones to learn. Undo takes it out, unless an earlier batch had added it. Moving up changes `startLevel`, as Settings does. Either way `levelChanged` gives a priority to the other direction of the words already started, since cards below the learner's level otherwise wait for last.

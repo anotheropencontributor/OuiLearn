@@ -72,7 +72,7 @@ The first time, winget asks you to accept the Microsoft Store’s terms.
 
 The Store copy keeps its progress apart from a copy installed from the `.msi` or the portable `.zip`: the two don’t share cards or history. To carry your progress over, export a backup in the copy you used and restore it in the other ([Moving your progress](#moving-your-progress)).
 
-Its progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup and the tutorial, the Store copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
+Its progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup and the tour, the Store copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
 
 Uninstalling: right-click OuiLearn in the Start menu and choose **Uninstall**, or go to **Settings**, **Apps**, **Installed apps**.
 
@@ -88,7 +88,7 @@ When OuiLearn opens for the first time it starts setup:
 
 If Windows says the app was blocked and offers no **Run anyway**, Smart App Control is on. It blocks every unsigned app and has no exception for one app ([Microsoft’s FAQ](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). You can turn it off in **Windows Security**, **App & browser control**, **Smart App Control settings**. That setting affects every app, so it is your call.
 
-Without installing: unzip `OuiLearn-Windows-portable-vX.Y.Z.zip` anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, copy that `data` folder into the newer `OuiLearn` folder.
+Without installing: unzip `OuiLearn-Windows-portable-vX.Y.Z.zip` anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, quit OuiLearn and copy the whole `data` folder into the newer `OuiLearn` folder.
 
 Updating: download the newer `.msi` and open it. It replaces the installed version and keeps your progress. SmartScreen may ask again.
 
@@ -155,7 +155,7 @@ Uninstalling: `sudo apt remove ouilearn` or `sudo dnf remove ouilearn`. Your pro
 
 ## Moving your progress
 
-OuiLearn doesn’t sync between devices, but a backup moves everything: your progress, your history, your own cards, and your settings. On the old device, choose **Settings**, **Backups and data**, **Export backup**. Copy the file to the new device and choose **Restore backup** there. This works between phones and computers in both directions. Restoring replaces the progress on the device you restore to.
+OuiLearn doesn’t sync between devices, but a backup moves your progress, your history, your notes, your own cards, and your settings. A few small things stay on the old device, such as the app’s language and your place in long texts. On the old device, choose **Settings**, **Backups and data**, **Export backup**. Copy the file to the new device and choose **Restore backup** there. This works between phones and computers in both directions. Restoring replaces the progress on the device you restore to.
 
 More on the desktop app, such as its keyboard shortcuts and tray icon, is in [DESKTOP.md](DESKTOP.md).
 

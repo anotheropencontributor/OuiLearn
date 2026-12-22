@@ -1,4 +1,4 @@
 /* Written by tools/build_ios_strings.py from ui/src/commonMain/composeResources. Do not edit by hand. */
-"widget_description" = "Cards left today, your daily goal and your streak";
+"widget_description" = "Cards left today, your daily goal, and your streak";
 "widget_name" = "Today’s cards";
 "widget_setup" = "Open OuiLearn to set it up";

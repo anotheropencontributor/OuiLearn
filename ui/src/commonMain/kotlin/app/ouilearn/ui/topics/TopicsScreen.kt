@@ -444,7 +444,7 @@ private fun TopicBrowseSheet(
     onOpenEntry: (String) -> Unit,
 ) {
     // The other region's words (when the learner doesn't study it) and ignored words stay in the list with a
-    // tag, so the topic shows everything it has. They are left out of « Add 5 to study ».
+    // tag, so the topic shows everything it has. They are left out of « Add 5 to my cards ».
     fun excluded(row: EntryRow) = settings.excludes(row.region, row.priority)
     fun ignored(row: EntryRow) = row.status() == Status.Ignored
     val unqueued = entries.filter { it.id !in inQueue && !excluded(it) && !ignored(it) }

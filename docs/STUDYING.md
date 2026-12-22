@@ -44,7 +44,7 @@ A card with a priority skips the level, type, region, deck, and topic filters, s
 
 A session started from the Topics screen is limited to that topic's cards and gets at least 10 new cards.
 
-When the learner doesn't study the other region (`Settings.excludes`), its words still show in Browse and in a topic's word list, which reads every region. They carry an Excluded tag, and `EntryRow.priority` tells an included word apart. Including one gives it a priority. **Exclude it again** on its page sets the priority back to 0 (`StudyRepository.unprioritise`). Ignored words show in topic lists with their tag. The topic list's **Add 5 to study** button leaves out both kinds.
+When the learner doesn't study the other region (`Settings.excludes`), its words still show in Browse and in a topic's word list, which reads every region. They carry an Excluded tag, and `EntryRow.priority` tells an included word apart. Including one gives it a priority. **Exclude it again** on its page sets the priority back to 0 (`StudyRepository.unprioritise`). Ignored words show in topic lists with their tag. The topic list's **Add 5 to my cards** button leaves out both kinds.
 
 A lesson's key phrases are cards too, and so are the right examples of each Common mistake. They are entries of type `Sentence` in `sentences.json`, built by `tools/build_sentences.py`. The first tag is the lesson's ID, or `mistake:` and the mistake's ID. These cards never come up as new cards on their own.
 
@@ -119,7 +119,7 @@ Both spreads use the card's seed, so a long sorting session doesn't bring every 
 
 Words are read aloud when shown, unless autoplay is off. The last 50 choices are kept in `TriageHistory`, a small preferences file, so Undo still works after the screen is closed and reopened. Undo puts the cards back to new and skips a word that has been studied since. The screen also offers the mix-into-new-cards switch.
 
-`PickWordsScreen` shows the same untouched easier words as a scrollable list. It opens from the list icon in the sorting screen's top bar, or from **Pick from a list** on Today. `CardDao.untriagedWords` gives one row per entry with its term, gloss, and level. The term is swapped for the learner's regional form from `DeckRepository.regionalTerms`, which Browse and a topic's word list also use, there with that form's own gender (`EntryRow.shownAs`). A search field and level chips filter the list.
+`PickWordsScreen` shows the same untouched easier words as a scrollable list. It opens from three places: **Check the easier words** at the end of setup, **Pick from a list** (the list button in the sorting screen's top bar), and Today's offer to mark a level's words as known, which opens the list on that level with its words ticked. `CardDao.untriagedWords` gives one row per entry with its term, gloss, and level. The term is swapped for the learner's regional form from `DeckRepository.regionalTerms`, which Browse and a topic's word list also use, there with that form's own gender (`EntryRow.shownAs`). A search field and level chips filter the list.
 
 The learner ticks words, or uses **Select all** to take every word the search and level chips leave. Then one action applies to all of them: **Learn**, **I know them**, or **Don't show again**. It is saved in one database transaction (`StudyRepository.prioritiseAll` or `setFlagAll`), like the other buttons that add many words at once. These go through the same `TriageHistory`, so the snackbar's Undo and the sorting screen's Undo both work.
 

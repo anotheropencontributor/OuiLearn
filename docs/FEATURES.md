@@ -52,7 +52,7 @@ Code: `ui/phrases`, `core/phrases`.
 - A typed gap also takes, as **Also right**, a synonym or variant from the card that can be typed as it is, and shows the words the sentence used. It leaves out those marked for the other region (`PhraseItem.elsewhere`) and those that don't fit one sentence (`PhraseDrill.SYNONYM_MISFITS`: *il existe* for *il y a deux jours*).
 - Where the gap holds an adverb of the sentence's own (*vaut vraiment le coup*), the phrase typed without it is right too. Where the sentence elides the phrase (*Pour peu qu'il fasse beau*), the phrase typed in full is right too (`PhraseDrill.unelided`), and a space follows the blank.
 - What it does shows the word's example, with the word in bold, when the word has one job.
-- Feedback: after every answer it shows the card's note (`PhraseItem.note`, left out for the other region's stand-in) and, after a wrong pick, what that choice is in the other language (`PhraseQuestion.glosses`). **The other choices** shows the rest. For What it does, it shows the two easiest words that do only each other job.
+- Feedback: after every answer it shows the card's note (`PhraseItem.note`, left out for the other region's stand-in) and, after a wrong pick, what that choice is in the other language (`PhraseQuestion.glosses`). **Other choices** shows the rest. For What it does, it shows the two easiest words that do only each other job.
 - A missed question comes back once at the end, and only first tries count (`Round` in `core/practice`, which lessons, Le or la, and Common mistakes use too). The round lives in memory, so there is no second queue.
 - Points: a right answer on the first try, or one counted as right, goes to `ActivityProgress.recordPhraseRight`. That counts it for the points and stars (two points each and a star for every 20) and for the trainer's routine item (`PhraseKind.routineKind`).
 - The results list the missed phrases with **Add**, **Add them all**, and **Practise these again**.
@@ -69,7 +69,7 @@ Reads `mistakes.json`, shows the explanation and examples, and runs drills. A dr
 
 ### Learn
 
-Code: `ui/phrasebook` (the section was called Say it before 0.4.0).
+Code: `ui/phrasebook`.
 
 Three sections, **Reading**, **Lessons**, and **Situations**, in that order.
 
@@ -280,7 +280,7 @@ Code: `ui/components/Buttons.kt`, `ui/components/Chevron.kt`.
 
 - Every filled, tonal, and outlined button passes `pressShapes()`, so its corners tighten a step while pressed. Answer buttons in the drills take `answerColors`, which blends to the right or wrong colour.
 - A row that opens another page ends in the shared `Chevron`, which nudges towards it while the row is pressed. A clickable `Panel` provides its presses through `LocalRowPresses`, and other rows pass theirs. Today has none.
-- `ConnectedChoices` is the connected button group for switching what a screen shows: Learn's sections, and the All, To review, and New switch at the top of a study session. The chosen button is a little wider, on a spring, and alone shows its icon.
+- `ConnectedChoices` is the connected button group for switching what a screen shows: Learn's sections, and the All, To review, and New switch at the top of a study session on a wide screen (a phone has the choice in the ⋮ menu). The chosen button is a little wider, on a spring, and alone shows its icon.
 - Every name is drawn at one size that fits the narrowest a button gets, so no name changes size when chosen. A count sits in smaller text under its name, so it never makes the names smaller. `ConnectedChoicesTest` checks the names keep the button size on a 360 dp phone. The group keeps to 560 dp on a wide screen.
 - Screen readers hear Learn's sections as tabs and the study modes as radio buttons, each with its count.
 
@@ -389,7 +389,7 @@ Code: `ui/components/Shortcuts.kt`.
 
 Code: `ui/components/PointerInput.kt`, with `android` and `jvm` versions.
 
-`RightClickMenu`, `SelectableText`, and `Scrollbar` leave the content as it is on Android. On the desktop they use Compose's menus, selection, and scrollbars. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words: open the word, add it to new cards, mark it **I know it**, stop or start showing it, or copy the French.
+`RightClickMenu`, `SelectableText`, and `Scrollbar` leave the content as it is on Android. On the desktop they use Compose's menus, selection, and scrollbars. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words: open the word, add it to your cards, mark it **I know it**, stop or start showing it, or copy the French.
 
 ## Settings and data
 
@@ -400,7 +400,7 @@ Code: `ui/onboarding`, `ui/tutorial`.
 - The setup steps are an enum, so adding or reordering a step is a one-line change.
 - The tour is a list of title and body string pairs, ordered like the tab bar, each tied to the tab it describes. It shows in a dialog on Today while `Settings.tutorialSeen` is false. Settings sets it back to false to replay it.
 - `tourText` sets the name before a colon at the start of a line in bold, so the rating words stand apart from their descriptions. Each tour page shows the icon of the tab it describes beside the tab's name (`tabIcon`).
-- On the level step, **Check your vocabulary** (`ui/components/VocabularyCheck.kt`, `core/placement`) asks yes or no about eight words of each level from `vocabulary_check.json`, easiest level first. It suggests the first level where fewer than 70 % were known. `VocabularyCheck.settled` ends the check as soon as a level can no longer reach 70 %, and **Back** takes the last answer back.
+- On the level step, **Or check your vocabulary** (`ui/components/VocabularyCheck.kt`, `core/placement`) asks yes or no about eight words of each level from `vocabulary_check.json`, easiest level first. It suggests the first level where fewer than 70 % were known. `VocabularyCheck.settled` ends the check as soon as a level can no longer reach 70 %, and **Back** takes the last answer back.
 
 ### Settings
 

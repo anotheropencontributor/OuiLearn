@@ -24,7 +24,7 @@ body:
     id: tools
     attributes:
       label: Assistive technology or accessibility settings used
-      placeholder: "e.g. TalkBack, Switch Access, 140% text size, High contrast, external keyboard"
+      placeholder: "e.g. TalkBack, Switch Access, 140% text size, Higher contrast, external keyboard"
     validations:
       required: true
   - type: textarea

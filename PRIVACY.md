@@ -1,6 +1,6 @@
 # Privacy policy
 
-OuiLearn is copyright © 2026 Adil Amarsi and licensed under the GNU General Public License v3.0. It works offline and does not collect, store, send, or share any personal data.
+OuiLearn is copyright © 2026 Adil Amarsi and licensed under the GNU General Public License v3.0. It works offline and does not collect, send, or share any personal data. What you do in the app is saved only on your device, and in the backups described below.
 
 ## Network access and tracking
 
@@ -14,6 +14,7 @@ Your study progress, your review history, your own cards, and your settings are 
 - Android device backup: Android can include OuiLearn's progress and settings in the device backup it keeps in your Google account, and restore them on a new phone. Android does this, not OuiLearn, and you can turn it off in your device settings.
 - iPhone and iPad backup: iOS includes the app's folder in the device's iCloud or computer backup, if you use one. An automatic backup folder you pick in iCloud Drive is synced by iOS. The Today widget reads the day's numbers from a file the app writes for it on the device.
 - Anki exports are saved where you choose, when you ask for one.
+- Problem reports and suggestions: these buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, and the name and version of your system, so GitHub receives those when the page opens. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
 
 ## Permissions
 

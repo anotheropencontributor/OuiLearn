@@ -72,7 +72,7 @@ La première fois, winget vous demande d’accepter les conditions du Microsoft 
 
 La copie du Store a sa propre progression, distincte de celle d’une copie installée avec le `.msi` ou de la version portable en `.zip` : les deux ne partagent ni cartes ni historique. Pour passer de l’une à l’autre, exportez une sauvegarde dans la copie que vous utilisiez et restaurez-la dans l’autre ([Transférer votre progression](#transférer-votre-progression)).
 
-Sa progression se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration et le tutoriel, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
+Sa progression se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration et la visite guidée, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
 
 Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et choisissez **Désinstaller**, ou passez par **Paramètres**, **Applications**, **Applications installées**.
 
@@ -88,7 +88,7 @@ Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et cho
 
 Si Windows indique que l’application a été bloquée sans proposer **Exécuter quand même**, c’est que Smart App Control est activé. Il bloque toute application non signée et ne permet aucune exception pour une seule application ([FAQ de Microsoft](https://support.microsoft.com/fr-fr/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). Il se désactive dans l’application Sécurité Windows, à la rubrique du contrôle des applications et du navigateur ; c’est à vous de décider, car cela concerne toutes les applications.
 
-Sans installation : décompressez `OuiLearn-Windows-portable-vX.Y.Z.zip` où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté d’`OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, copiez ce dossier `data` dans le nouveau dossier `OuiLearn`.
+Sans installation : décompressez `OuiLearn-Windows-portable-vX.Y.Z.zip` où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté d’`OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`.
 
 Mettre à jour : téléchargez le nouveau fichier `.msi` et ouvrez-le. Il remplace la version installée et garde votre progression. SmartScreen peut redemander confirmation.
 
@@ -155,7 +155,7 @@ Désinstaller : `sudo apt remove ouilearn` ou `sudo dnf remove ouilearn`. Votre
 
 ## Transférer votre progression
 
-Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transporte tout : progression, historique, vos propres cartes et vos réglages. Sur l’ancien appareil, choisissez **Réglages**, **Sauvegardes et données**, **Exporter une sauvegarde**, copiez le fichier sur le nouvel appareil et choisissez **Restaurer une sauvegarde**. Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. La restauration remplace la progression de l’appareil sur lequel vous restaurez.
+Il n’y a pas de synchronisation entre appareils, mais une sauvegarde transporte votre progression, votre historique, vos notes, vos propres cartes et vos réglages. Quelques petites choses restent sur l’ancien appareil, comme la langue de l’application et l’endroit où vous en étiez dans les longs textes. Sur l’ancien appareil, choisissez **Réglages**, **Sauvegardes et données**, **Exporter une sauvegarde**, copiez le fichier sur le nouvel appareil et choisissez **Restaurer une sauvegarde**. Cela fonctionne entre téléphones et ordinateurs, dans les deux sens. La restauration remplace la progression de l’appareil sur lequel vous restaurez.
 
 Le reste de l’application de bureau, comme ses raccourcis clavier et son icône dans la zone de notification, est décrit dans [DESKTOP.md](DESKTOP.md) (en anglais).
 

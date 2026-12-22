@@ -118,6 +118,7 @@ If something is wrong, use the report button on the card, lesson, or text, or [o
 - Typed questions in lessons and Common mistakes have **Show answer**, and what you miss in Common mistakes comes back at the end of the round. A round is still there when Android closes the app.
 - An English to French card no longer shows the French word it asks for. About 1,600 cards named it in brackets, as in « (appartenir à) to belong to ». The word now shows with the answer.
 - On a phone on its side or with large text, a card with a long question scrolls to its answer when you show it. The answer opened below the edge of the page.
+- After **Count it as right**, Enter goes on to the next question. In Conjugation it opened the word's page.
 - On a phone, a lesson's **Practise** button is always at the end, after the explanations.
 - With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », « la chamade », and languages such as « l'anglais » have their own article. An answer typed with un or une still counts. Le or la no longer asks the nouns that stand alone or only take l'.
 

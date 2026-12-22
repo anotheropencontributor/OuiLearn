@@ -17,9 +17,11 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
+import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.requestFocus
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -317,6 +319,23 @@ class PracticeRoundsTest : RoundTests() {
         assertTrue(shows("0 out of 10"))
         assertEquals(0, container.activityProgress.totals.value.conjugationRight)
         assertEquals(10, runBlocking { container.settings.current().trainerResults }.getValue(Trainer.Conjugation).asked)
+    }
+
+    /** The link goes once it's used, and Enter stays with Next instead of opening the word's page from the link beside it. */
+    @Test
+    fun countingAnAnswerAsRightLeavesEnterToNext() = play({ ConjugationScreen(onBack = {}) }) {
+        waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        press("Start")
+        waitUntil(timeoutMillis = 10_000) { shows("1 of 10") }
+        onAllNodes(hasSetTextAction()).onFirst().performTextInput("zzz")
+        onAllNodes(hasSetTextAction()).onFirst().performImeAction()
+        waitForIdle()
+        // A click with the mouse gives a button the focus, and the tap of a test doesn't.
+        onNode(hasText("Count it as right")).requestFocus()
+        press("Count it as right")
+        waitForIdle()
+        assertTrue(shows("Right"))
+        assertEquals(0, onAllNodes(isFocused()).fetchSemanticsNodes().size)
     }
 
     /** A verb opened from the search is the only one asked, also after the app was closed, and leaves the learner's own result alone. */

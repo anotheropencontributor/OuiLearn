@@ -22,6 +22,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -35,6 +36,9 @@ import kotlinx.coroutines.withTimeoutOrNull
  * What every version of the app keeps about the learner: the database, the settings and the small
  * preference stores, with the repositories over them, and the steps that change all of them at once
  * (start-up, restore, reset). Each platform opens the files where it keeps them and passes them in.
+ *
+ * The database is opened and read as this is made. If that fails, the database is closed again and
+ * making it throws; see [openUnlessFull].
  *
  * @param store opens the named preference store ("triage", "last_activity" and so on).
  * @param beforeLoad runs before progress is first read, for a platform that moves older files in.
@@ -75,9 +79,20 @@ class AppData(
     init {
         // Read once here, before the routine follows it, so every screen has progress from its
         // first frame and the routine never sees an empty day that then fills up.
-        runBlockingIo {
-            beforeLoad()
-            progress.load()
+        try {
+            runBlockingIo {
+                beforeLoad()
+                progress.load()
+            }
+        } catch (e: Exception) {
+            // Nothing else has read the database yet, so it can close, and be opened again later.
+            scope.cancel()
+            try {
+                database.close()
+            } catch (closing: Exception) {
+                e.addSuppressed(closing)
+            }
+            throw e
         }
     }
 

@@ -244,13 +244,15 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
         /** How often a change that couldn't be saved is tried again without anyone asking. */
         const val RETRY_MILLIS = 15_000L
 
+        private const val FULL = 13
+
         /** SQLite's own numbers for a database that can't be written now and may be later. */
         private val STORAGE_CODES = setOf(
             5, // busy
             6, // locked
             8, // read-only
             10, // input or output error
-            13, // full
+            FULL,
             14, // can't be opened
         )
 
@@ -258,18 +260,31 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
         private val CODE = Regex("""code:? (\d+)""")
 
         /**
+         * SQLite takes a whole transaction back by itself when the storage fails under it. The rollback that
+         * follows then finds nothing to do, and its error is thrown in place of the first one.
+         */
+        private const val TAKEN_BACK = "no transaction is active"
+
+        /**
          * Whether [e] comes from the storage, a full disk above all, so that the same change can work
          * later. Any other failure is a mistake in the app and must show as one.
          */
-        internal fun isStorageFailure(e: Throwable): Boolean {
-            if (e is CancellationException) return false
-            if (e is IOException) return true
-            if (e is SQLiteException) {
-                val code = CODE.find(e.message.orEmpty())?.groupValues?.get(1)?.toIntOrNull()
-                // The low byte is the kind of error; the rest says more about it.
-                if (code != null && (code and 0xff) in STORAGE_CODES) return true
-            }
-            return e.suppressedExceptions.any(::isStorageFailure) || e.cause?.takeIf { it !== e }?.let(::isStorageFailure) == true
+        internal fun isStorageFailure(e: Throwable): Boolean = comesFrom(e) {
+            it is IOException || code(it) in STORAGE_CODES || (it is SQLiteException && TAKEN_BACK in it.message.orEmpty())
+        }
+
+        /** Whether [e] is SQLite's error for a full disk. */
+        internal fun isFull(e: Throwable): Boolean = comesFrom(e) { code(it) == FULL }
+
+        private fun code(e: Throwable): Int? =
+            // The low byte is the kind of error; the rest says more about it.
+            if (e is SQLiteException) CODE.find(e.message.orEmpty())?.groupValues?.get(1)?.toIntOrNull()?.and(0xff) else null
+
+        /** Whether [test] holds for [e], for what caused it, or for an error it hid. */
+        private fun comesFrom(e: Throwable, test: (Throwable) -> Boolean): Boolean = when {
+            e is CancellationException -> false
+            test(e) -> true
+            else -> e.suppressedExceptions.any { comesFrom(it, test) } || e.cause?.takeIf { it !== e }?.let { comesFrom(it, test) } == true
         }
     }
 }

@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -33,6 +34,13 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
     val settings: Flow<Settings> = store.data.map(::read)
 
     suspend fun current(): Settings = settings.first()
+
+    /** The settings for a page that must show even when they can't be read: the defaults then. */
+    suspend fun currentOrDefaults(): Settings = try {
+        current()
+    } catch (_: IOException) {
+        Settings()
+    }
 
     /**
      * Saves a choice the learner made. It finishes even when the screen that asked for it closes, so a

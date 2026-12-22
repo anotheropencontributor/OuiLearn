@@ -50,6 +50,12 @@ class BreakTracker(
      */
     private var again: Long? = null
 
+    /**
+     * The last answer before a break that couldn't be noted, on a full device say. The next answer can be
+     * saved before the note is tried again, and from then on nothing else tells of the break.
+     */
+    private var unnoted: Long? = null
+
     private suspend fun note(now: Standing) {
         val read = now.read
         val noted = read.afterBreak
@@ -62,7 +68,12 @@ class BreakTracker(
                     again = last
                     return
                 }
-                val breakFrom = if (noted == null || last == null) last else again?.takeIf { study.isBreakAfter(read, it) } ?: noted
+                val breakFrom = when {
+                    noted == null -> last ?: unnoted?.takeIf { study.isBreakAfter(read, it) }
+                    last == null -> null
+                    else -> again?.takeIf { study.isBreakAfter(read, it) } ?: noted
+                }
+                unnoted = breakFrom.takeIf { noted == null }
                 // Settings changed since, by a restore for one, are read again and bring the answer for them.
                 if (breakFrom != noted) settings.record { if (it == read) it.copy(afterBreak = breakFrom, newWordsBack = null, newWordsLater = null) else it }
                 else again = null

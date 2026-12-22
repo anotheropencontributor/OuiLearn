@@ -11,6 +11,9 @@
 
 package app.ouilearn.data
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.IOException
+import androidx.datastore.preferences.core.Preferences
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -27,6 +30,7 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import java.io.File
 import java.time.LocalTime
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -299,6 +303,33 @@ class AfterBreakTest {
         assertNull(s.newWordsBack)
         assertNull(s.newWordsLater)
         assertEquals(0, repo.buildQueue(s, now = now).count { it.state == CardState.New })
+    }
+
+    /** On a full device the first answer can be saved before the break is, and the break still counts. */
+    @Test
+    fun aBreakThatCouldNotBeNotedIsNotedAfterTheFirstAnswer() = runBlocking {
+        waiting(60)
+        answered(now - 9 * DAY)
+        val disk = testSettingsStore()
+        var full = false
+        val tried = CompletableDeferred<Unit>()
+        val store = SettingsRepository(
+            object : DataStore<Preferences> by disk {
+                override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences {
+                    if (full) throw IOException("No space left on device").also { tried.complete(Unit) }
+                    return disk.updateData(transform)
+                }
+            },
+        )
+        store.update { settings }
+        full = true
+        BreakTracker(repo, store, scope)
+        withTimeout(10_000) { tried.await() }
+        full = false
+        answered(now)
+        val s = withTimeout(10_000) { store.settings.first { it.afterBreak != null } }
+        assertEquals(now - 9 * DAY, s.afterBreak)
+        assertTrue(due(s).onBreak)
     }
 
     /** Someone in the middle of a break whose clock is a month ahead for a while keeps the break and their yes. */

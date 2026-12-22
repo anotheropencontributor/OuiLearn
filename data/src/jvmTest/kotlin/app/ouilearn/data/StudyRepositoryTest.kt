@@ -405,6 +405,34 @@ class StudyRepositoryTest {
     }
 
     @Test
+    fun aWordAskedForKeepsItsOtherDirectionWhileOthersWait() = runBlocking {
+        suspend fun startYesterday(id: String) =
+            db.cards().upsert(card(id, Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
+        suspend fun fresh(settings: Settings) = repo.buildQueue(settings, now = noon + day).filter { it.state == CardState.New }.map { it.entryId to it.direction }
+        installFrequency(words("f", Level.A2, 20))
+        // A long list ticked on the easier words page, of which two were met yesterday.
+        repo.prioritiseAll((1..20).map { "f$it" })
+        startYesterday("f1")
+        startYesterday("f2")
+        val six = fresh(settings.copy(newPerDay = 6))
+        assertEquals(setOf("f1", "f2"), six.filter { it.second == Direction.Production }.map { it.first }.toSet())
+        assertEquals("new words keep coming", 4, six.count { it.second == Direction.Recognition })
+
+        // Topics to start with don't push it back either.
+        val health = (1..10).map { Entry(id = "h$it", type = EntryType.Word, level = Level.A2, term = "sante$it", en = listOf("health $it")) }
+        DeckInstaller(db).install(
+            Deck(
+                id = "topics", version = 1, name = "Topics", license = "CC BY-SA 4.0", entries = health,
+                topics = listOf(Topic(id = "health", title = "Health", summary = "", entries = health.map { it.id })),
+            ),
+        )
+        (3..20).forEach { repo.unprioritise("f$it") }
+        val topics = fresh(settings.copy(newPerDay = 6, topics = setOf("health"), firstTopics = setOf("health")))
+        assertEquals(setOf("f1", "f2"), topics.filter { it.second == Direction.Production }.map { it.first }.toSet())
+        assertEquals(4, topics.count { it.first.startsWith("h") })
+    }
+
+    @Test
     fun wordsStartedBeforeMovingUpKeepTheirOtherDirection() = runBlocking {
         installFrequency(words("b", Level.B1, 20))
         db.cards().upsert(card("w1", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))

@@ -250,10 +250,14 @@ class StudyRepository(private val db: OuiDatabase) {
                 .chunked(QUERY_CHUNK).flatMap { db.entries().sentencesAmong(it) }.toSet()
         val sentenceShare = maxOf(1, freshLeft / SENTENCE_SHARE)
         var sentencesTaken = 0
-        // A word asked for comes back in its other direction in turn with new ones, like any other.
+        // A word asked for comes back in its other direction in turn with new ones, like any other. Moving
+        // up a level asks for hundreds of these at once, so they get their turns and no more.
+        val turnsForMet = (freshLeft * (directions.size - 1) + directions.size - 1) / directions.size
+        var metTaken = 0
         val asked = if (topic != null) emptyList() else usual
-            .filter { it.priority > 0 && (!takesTurns || it.direction == Direction.Recognition || it.entryId in sentenceIds) }
+            .filter { it.priority > 0 }
             .distinctBy { it.entryId }
+            .filter { !takesTurns || it.direction == Direction.Recognition || it.entryId in sentenceIds || metTaken++ < turnsForMet }
             .filter { it.entryId !in sentenceIds || sentencesTaken++ < sentenceShare }
             .take(freshLeft)
         val askedIds = asked.map { it.entryId }.toSet()

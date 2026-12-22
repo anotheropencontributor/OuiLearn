@@ -38,6 +38,7 @@ import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.platform.toPng
+import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.share.KeptWord
 import app.ouilearn.ui.share.ShareColors
 import app.ouilearn.ui.share.ShareContent
@@ -58,6 +59,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import kotlinx.datetime.isoDayNumber
 
 /** Progress, its pages, and the picture to share, in the whole app. */
 @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
@@ -158,6 +160,33 @@ class ProgressTest {
             waitForIdle()
             waitFor("3 days in a row")
         }
+    }
+
+    @Test
+    fun onlyDaysSinceTheFirstReviewCanBeMissed() = withApp { app ->
+        learn(app)
+        val d = app.container
+        var firstDay = 1
+        fun missed(expected: Int) = runDesktopComposeUiTest(width = 360, height = 1600) {
+            setContent {
+                firstDay = weekStart().isoDayNumber
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            click("Progress")
+            waitFor("Your routine")
+            waitUntil(timeoutMillis = 10_000) { descriptions().any { ", today, " in it } }
+            waitUntil("$expected days not done", 10_000) { descriptions().count { it.endsWith(", not done") } == expected }
+        }
+        missed(0)
+        val before = runBlocking {
+            val s = d.settings.current()
+            val now = System.currentTimeMillis()
+            val card = d.study.buildQueue(s).first()
+            d.study.grade(card, Rating.Good, s, 1_000, now - 8 * 24 * 3_600_000L)
+            val today = Routine.isoDayOf(StudyDay(s.dayStartHour).dayNumber(now))
+            (today - firstDay + 7) % 7
+        }
+        missed(before)
     }
 
     @Test

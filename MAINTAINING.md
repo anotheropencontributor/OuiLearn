@@ -123,7 +123,7 @@ python3 tools/build_decks.py --lexique Lexique4.15.txt --kaikki kaikki.org-dicti
 
 `--extend` leaves every shipped card as it is, and with the same Lexique file the word forms change only for the new cards, so the lock (below) should only report those. Without `--extend`, every card is replaced with what the new download says, and the steps after it put the hand fixes back. With `--lexique` alone, only the word forms and the homophones are read again.
 
-The script raises the version of each file that changed, in `index.json` as well. It ends by recording new ids and listing the reviewed values that differ.
+The script raises the version of each file that differs from the last commit, in `index.json` as well, so run it before you commit. It ends by recording new ids and listing the reviewed values that differ.
 
 `build_forms.py` builds `forms.json` from the Lexique file and `tools/forms_kept.tsv` alone, and with the file of the last build it changes nothing but the forms of new cards. With a newer Lexique, go through what the lock reports and add a row to `tools/forms_kept.tsv` for each reading that should stay as it was. A verb form Lexique stops listing is still read, since the app conjugates the verbs of the decks itself (`docs/CONTENT.md`, forms.json).
 

@@ -11,9 +11,9 @@
 """Builds every deck file again from its sources, in the order the steps depend on each other.
 
 A deck file made by a script is never edited by hand: its words, corrections, lessons, and texts
-live in tools/, and this puts them all in. A file whose content changes gets its version raised, in
-index.json as well, so installed apps pick it up. Then it records new ids (update_ids.py) and lists
-the reviewed values that changed (lock_deck.py).
+live in tools/, and this puts them all in. A file whose content differs from the last commit gets its
+version raised, in index.json as well, so installed apps pick it up. Then it records new ids
+(update_ids.py) and lists the reviewed values that changed (lock_deck.py).
 
     python3 tools/build_decks.py            # everything that needs no download
     python3 tools/build_decks.py --check    # change nothing, fail if a file is out of date
@@ -33,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -76,7 +77,7 @@ def content(text):
 def rebuilt(**downloads):
     """The deck files whose content changes when they are built again, by name. Built in a copy."""
     before = {path.name: path.read_text(encoding="utf-8") for path in (ROOT / DECKS).glob("*.json")}
-    versions = {name: json.loads(text).get("version") for name, text in before.items()}
+    versions = defaultdict(lambda: 1, {name: json.loads(text).get("version") for name, text in before.items()})
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder)
         shutil.copytree(ROOT / "tools", copy / "tools", ignore=shutil.ignore_patterns("__pycache__"))
@@ -85,24 +86,38 @@ def rebuilt(**downloads):
             run = subprocess.run([sys.executable, str(copy / "tools" / script), *map(str, args)], cwd=copy, capture_output=True, text=True)
             if run.returncode:
                 raise RuntimeError(f"{script} failed: {(run.stderr or run.stdout).strip()}")
-        after = {name: (copy / DECKS / name).read_text(encoding="utf-8") for name in before if name != "index.json"}
-    return {name: text for name, text in after.items() if content(text) != content(before[name])}
+        after = {path.name: path.read_text(encoding="utf-8") for path in (copy / DECKS).glob("*.json") if path.name != "index.json"}
+    return {name: text for name, text in sorted(after.items()) if name not in before or content(text) != content(before[name])}
+
+
+def committed(name):
+    """The deck file as last committed, or None for a new one or outside a clone."""
+    run = subprocess.run(["git", "show", f"HEAD:{(DECKS / name).as_posix()}"], cwd=ROOT, capture_output=True)
+    return run.stdout.decode("utf-8") if run.returncode == 0 else None
 
 
 def write(changed):
+    """Writes the [changed] files, and gives every file that differs from its last commit a higher version than it had
+    there, one edited by hand or built twice included."""
     index_path = ROOT / DECKS / "index.json"
-    index = json.loads(index_path.read_text(encoding="utf-8"))
-    for name, text in changed.items():
+    index_text = index_path.read_text(encoding="utf-8")
+    index = json.loads(index_text)
+    for name in sorted({path.name for path in (ROOT / DECKS).glob("*.json")} | changed.keys()):
         path = ROOT / DECKS / name
-        version = json.loads(path.read_text(encoding="utf-8")).get("version")
+        now = path.read_text(encoding="utf-8") if path.exists() else changed[name]
+        text, last = changed.get(name, now), committed(name) or now
+        version = json.loads(now).get("version")
         if version is not None:
-            text = VERSION.sub(f'"version": {version + 1}', text, count=1)
-            for deck in index["decks"]:
-                if deck["file"] == name:
-                    deck["version"] = version + 1
-        path.write_text(text, encoding="utf-8")
-        print(f"{name}: rebuilt" + ("" if version is None else f", version {version + 1}"))
-    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            version = max(version, json.loads(last)["version"] + (content(text) != content(last)))
+            text = VERSION.sub(f'"version": {version}', text, count=1)
+        for deck in index["decks"]:
+            if deck["file"] == name:
+                deck["version"] = version
+        if text != now or not path.exists():
+            path.write_text(text, encoding="utf-8")
+            print(f"{name}: " + ("rebuilt" if name in changed else "edited by hand") + ("" if version is None else f", version {version}"))
+    if index != json.loads(index_text):
+        index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def main():
@@ -129,10 +144,9 @@ def main():
         for name in changed:
             print(f"{name} is out of date: run python3 tools/build_decks.py")
         sys.exit(1 if changed else 0)
-    if changed:
-        write(changed)
-    else:
-        print("Every deck file is up to date.")
+    write(changed)
+    if not changed:
+        print("Every deck file is what its sources make.")
     ids = subprocess.run([sys.executable, str(ROOT / "tools/update_ids.py")]).returncode
     lock = subprocess.run([sys.executable, str(ROOT / "tools/lock_deck.py")]).returncode
     sys.exit(1 if ids or lock else 0)

@@ -81,11 +81,11 @@ Today answers three questions in order: what to study, what to do after that, an
 
 The practice tiles are the learner's to arrange, since they know best which exercises they come back to. A tile held for a moment, or **Edit**, lets them be dragged, taken off, or added. The same is possible with a keyboard and a screen reader. Until a learner changes them, the tiles follow their level.
 
-A new learner sees less. For the first six study days, or until they have done ten things, a very short text, **Le or la?**, and Topics stand in place of the tiles. A wide window has room for more of the text, and from the second day it lists the learner's words so far.
+A new learner sees less. For the first six study days, or until they have done ten things, a very short text, **Le or la?**, and Topics stand in place of the tiles. A phone with room for them adds Conjugation, and a small one shows only the first two. If **Next for you** is a text already, a phone offers Expressions instead of a second one. A wide window has room for more of the text, and from the second day it lists the learner's words so far.
 
 Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door.
 
-The page fits on a phone of regular size without scrolling. On a small phone or with large text it scrolls, and a fade at the bottom shows that there is more.
+The page fits on a phone of regular size without scrolling. To leave room for that, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
 
 ### Topic focus
 
@@ -178,7 +178,7 @@ The look aims to be quiet and easy to read, closer to a notebook than a dashboar
 
 Related things sit together in panels on a slightly darker ground, with no outlines or shadows. **Higher contrast** gives every panel and every pale filled button an outline. Lists are rows with a chevron and a thin line between them. The choice between reviews and new cards is made on the study screen, in its ⋮ menu on a phone and as a switch on wider screens. Icons are plain, with no tinted discs, and there are no decorative illustrations or emoji outside the picture of progress to share. Charts use colour only to tell stages apart, and say what they show to screen readers.
 
-Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays. The cue stays hidden when the content fits or is only a little too tall. The arrow steps aside while a page's Start button is under it, and the fade stays. Today shows the fade alone, since its page already runs on visibly under the floating tabs. `check_repo.py` fails if a scrolling screen or dialog doesn't use the shared `ScrollCueBox` or `LazyScrollCueBox`, unless a `// scroll-cue:` comment says why it needs none.
+Any area that scrolls shows a soft fade at the bottom while there is more below, so nothing is missed on a small phone. On a phone or a tablet a down arrow stands on it. On a computer the scroll bar does that job: it shows for a moment when a page opens, while the page scrolls, and when the mouse comes near it. With **Higher contrast** it stays. The cue stays hidden when the content fits or is only a little too tall. The arrow steps aside while a page's Start button is under it, and the fade stays. Today shows the fade alone. It ends in the page's own colour just above the floating tabs, so that it is seen in full, and it shows as soon as anything is hidden under them. `check_repo.py` fails if a scrolling screen or dialog doesn't use the shared `ScrollCueBox` or `LazyScrollCueBox`, unless a `// scroll-cue:` comment says why it needs none.
 
 Everything that affects reading can be adjusted: theme, pure black, higher contrast, app text size, card text size, and font.
 

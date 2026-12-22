@@ -63,8 +63,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.ouilearn.ui.components.labelsFit
-import app.ouilearn.ui.components.sharedLabelSize
+import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import kotlinx.coroutines.launch
@@ -73,27 +72,48 @@ import kotlinx.coroutines.launch
 internal class PillTab(val label: String, val icon: ImageVector, val selectedIcon: ImageVector)
 
 /**
- * How big the pill is, and the size of the names under its icons, or null with icons alone. With
- * [PILL_GAP] below it and [PILL_BREATHING] above, its [height] is the room a page leaves for it.
+ * How big the pill is: how wide each tab, and the size of the names under the icons, or null with icons
+ * alone. With [PILL_GAP] below it and [PILL_BREATHING] above, its [height] is the room a page leaves for it.
  */
-internal class PillSize(val itemWidth: Dp, val nameSize: TextUnit?) {
+internal class PillSize(val widths: List<Dp>, val nameSize: TextUnit?) {
     val itemHeight: Dp get() = if (nameSize == null) ITEM_HEIGHT else NAMED_ITEM_HEIGHT
     val height: Dp get() = itemHeight + PILL_PADDING * 2
+
+    /** How far from the start [tab] begins. Between two whole numbers it is that far through the tab, and past the ends the last tab goes on. */
+    fun edge(tab: Float): Dp {
+        val whole = tab.toInt().coerceIn(widths.indices)
+        return widths.take(whole).fold(0.dp, Dp::plus) + widths[whole] * (tab - whole)
+    }
 }
 
 /**
- * The size for a pill of these [names] at most [maxWidth] wide. The names all take one size. At a
- * larger text size the tabs widen for them, as far as the screen allows. The names go when the
- * learner wants [small] tabs, and at a text size where the longest doesn't fit its tab even then.
+ * The size for a pill of these [names] at most [maxWidth] wide. The names go when the learner wants
+ * [small] tabs, and at a text size where they don't fit even at their smallest.
  */
 @Composable
 internal fun pillSize(names: List<String>, maxWidth: Dp, small: Boolean): PillSize {
-    val share = (maxWidth - PILL_PADDING * 2) / names.size
     val style = nameStyle()
-    val named = listOf(NAMED_ITEM_WIDTH, WIDEST_NAMED_ITEM).map { share.coerceIn(48.dp, it) }
-        .firstOrNull { !small && labelsFit(names, it - NAME_PADDING * 2, style, min = SMALLEST_NAME) }
-        ?: return PillSize(share.coerceIn(48.dp, ITEM_WIDTH), null)
-    return PillSize(named, sharedLabelSize(names, named - NAME_PADDING * 2, style, min = SMALLEST_NAME))
+    val widths = NAME_SIZES.map { it to labelWidths(names, style.copy(fontSize = it)) }
+    return pillSize(if (small) emptyList() else widths, names.size, maxWidth)
+}
+
+/**
+ * The size for a pill of [count] tabs, by how wide their names are at each size, the largest first.
+ * The tabs are equally wide while every name has room inside the round highlight. Where a long one
+ * has none, as « Aujourd’hui » on a phone, each tab is as wide as its own name needs.
+ */
+internal fun pillSize(names: List<Pair<TextUnit, List<Dp>>>, count: Int, maxWidth: Dp): PillSize {
+    val room = maxWidth - PILL_PADDING * 2
+    val share = room / count
+    val equal = minOf(share, NAMED_ITEM_WIDTH)
+    for ((size, widths) in names) {
+        val needed = widths.map { (it + NAME_PADDING * 2).coerceAtLeast(48.dp) }
+        val total = needed.fold(0.dp, Dp::plus)
+        if (needed.all { it <= equal }) return PillSize(needed.map { equal }, size)
+        val spare = (equal * count - total).coerceAtLeast(0.dp) / count
+        if (total <= room) return PillSize(needed.map { it + spare }, size)
+    }
+    return PillSize(List(count) { share.coerceIn(48.dp, ITEM_WIDTH) }, null)
 }
 
 /** A little smaller than the app's labels, as names under icons usually are, with lines as close. */
@@ -102,14 +122,15 @@ private fun nameStyle(): TextStyle = MaterialTheme.typography.labelMedium.copy(f
 
 internal val PILL_GAP = 12.dp
 internal val PILL_BREATHING = 12.dp
-private val PILL_PADDING = 4.dp
+internal val PILL_PADDING = 4.dp
 private val ITEM_HEIGHT = 48.dp
 private val ITEM_WIDTH = 52.dp
 private val NAMED_ITEM_HEIGHT = 54.dp
 private val NAMED_ITEM_WIDTH = 72.dp
-private val WIDEST_NAMED_ITEM = 88.dp
-private val NAME_PADDING = 2.dp
-private val SMALLEST_NAME = 11.sp
+
+/** The room at each side of a name, which keeps its first and last letters off the round ends of the highlight. */
+internal val NAME_PADDING = 8.dp
+private val NAME_SIZES = listOf(12.sp, 11.5.sp, 11.sp)
 
 /**
  * The five tabs on a phone: icons with their names in a rounded bar floating above the bottom edge, with the page
@@ -165,9 +186,8 @@ internal fun TabPill(
             Modifier
                 .padding(PILL_PADDING)
                 .drawBehind {
-                    val unit = size.itemWidth.toPx()
-                    val left = near.value * unit
-                    val width = (far.value - near.value) * unit
+                    val left = size.edge(near.value).toPx()
+                    val width = size.edge(far.value).toPx() - left
                     val x = if (layoutDirection == LayoutDirection.Rtl) this.size.width - left - width else left
                     drawRoundRect(
                         color = indicator.copy(alpha = indicator.alpha * shown),
@@ -179,7 +199,7 @@ internal fun TabPill(
                 .selectableGroup(),
         ) {
             tabs.forEachIndexed { i, tab ->
-                PillItem(tab, selected = i == selected, size = size, onClick = { onSelect(i) })
+                PillItem(tab, selected = i == selected, size = size, width = size.widths[i], onClick = { onSelect(i) })
             }
         }
     }
@@ -187,7 +207,7 @@ internal fun TabPill(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PillItem(tab: PillTab, selected: Boolean, size: PillSize, onClick: () -> Unit) {
+private fun PillItem(tab: PillTab, selected: Boolean, size: PillSize, width: Dp, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val motion = MaterialTheme.motionScheme
@@ -200,12 +220,11 @@ private fun PillItem(tab: PillTab, selected: Boolean, size: PillSize, onClick: (
     val item: @Composable () -> Unit = {
         Box(
             Modifier
-                .size(size.itemWidth, size.itemHeight)
+                .size(width, size.itemHeight)
                 .selectable(selected = selected, interactionSource = interaction, indication = null, role = Role.Tab, onClick = onClick)
                 .semantics { contentDescription = tab.label },
             contentAlignment = Alignment.Center,
         ) {
-            // Only the press is cut to the rounded shape: « Aujourd’hui » can be as wide as its tab.
             Box(Modifier.matchParentSize().clip(CircleShape).indication(interaction, ripple()))
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(

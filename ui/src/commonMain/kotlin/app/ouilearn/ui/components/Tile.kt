@@ -187,7 +187,7 @@ private fun TileInGrid(tile: Tile, fit: TileFit, bars: Boolean, modifier: Modifi
                 modifier = Modifier.padding(top = Spacing.s),
             )
             Spacer(Modifier.weight(1f).heightIn(min = if (fit.nameLines == 1) 0.dp else 4.dp))
-            tile.line?.let { TileLine(tile, it, maxLines = if (fit.nameLines == 1) 2 else 1) }
+            tile.line?.let { TileLine(tile, it, maxLines = 1) }
             if (bars) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
         }
     }

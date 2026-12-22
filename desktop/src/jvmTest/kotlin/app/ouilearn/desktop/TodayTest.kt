@@ -262,6 +262,24 @@ class TodayTest {
         }
     }
 
+    /** The sizes leave out the status and gesture bars of a phone 800 or 915 dp high. */
+    @Test
+    fun theFirstDaysFitAPhoneInFrench() = withApp({ it.copy(startLevel = Level.B2) }) { app ->
+        for (language in listOf(AppLanguage.French, AppLanguage.QuebecFrench)) {
+            app.languages.setLanguage(language)
+            for ((width, height) in listOf(360 to 732, 412 to 851)) {
+                runDesktopComposeUiTest(width = width, height = height) {
+                    setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                    waitFor("Quand vous avez une minute")
+                    waitForIdle()
+                    assertEquals(0f, scrollRoom(), "$language at $width by $height")
+                    assertTrue(shows("Autre chose"))
+                    assertFalse(shows("Lire") && shows("Texte court"), "one text is enough")
+                }
+            }
+        }
+    }
+
     /** Whatever the window, everything on the page can be scrolled clear of the tabs. */
     @Test
     fun nothingStaysUnderTheTabs() = withApp({ it.copy(firstDays = false) }) { app ->

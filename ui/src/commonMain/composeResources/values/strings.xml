@@ -177,6 +177,7 @@
     <string name="today_level_form">%1$s %2$s</string>
     <string name="today_keep_reading">Keep reading</string>
     <string name="today_keep_lesson">Back to the lesson</string>
+    <string name="today_start_lesson">Start the lesson</string>
     <string name="today_read">Read it</string>
     <string name="today_practise">Practise</string>
     <string name="today_continue">Continue</string>
@@ -208,6 +209,7 @@
     <string name="today_tile_topics">Pick what to learn</string>
     <string name="today_practice_notes">Practice and notes</string>
     <string name="today_tile_notes">Write your first one</string>
+    <string name="today_short_text">Short text</string>
     <string name="today_minute">When you have a minute</string>
     <string name="today_see_more">See more</string>
     <string name="today_your_words">Your words so far</string>

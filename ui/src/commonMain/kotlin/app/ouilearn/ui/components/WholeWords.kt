@@ -95,6 +95,16 @@ fun labelsFit(labels: List<String>, room: Dp, style: TextStyle, min: TextUnit = 
     }
 }
 
+/** How wide each of [labels] is on one line. */
+@Composable
+internal fun labelWidths(labels: List<String>, style: TextStyle): List<Dp> {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(labels, style, density) {
+        with(density) { labels.map { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width.toDp() } }
+    }
+}
+
 private fun TextMeasurer.fit(labels: List<String>, style: TextStyle, width: Float): Boolean =
     labels.all { measure(it, style, maxLines = 1, softWrap = false).size.width <= width }
 

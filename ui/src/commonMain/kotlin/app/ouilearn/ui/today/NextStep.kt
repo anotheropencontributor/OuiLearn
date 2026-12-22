@@ -91,6 +91,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.Tile
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
@@ -98,7 +99,6 @@ import app.ouilearn.ui.reading.label
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.gender_mode_round
 import app.ouilearn.ui.res.interval_spoken_minutes
-import app.ouilearn.ui.res.lessons_start_next
 import app.ouilearn.ui.res.offer_known_body
 import app.ouilearn.ui.res.offer_known_keep
 import app.ouilearn.ui.res.offer_known_show
@@ -127,6 +127,8 @@ import app.ouilearn.ui.res.today_practice
 import app.ouilearn.ui.res.today_practise
 import app.ouilearn.ui.res.today_read
 import app.ouilearn.ui.res.today_read_minutes
+import app.ouilearn.ui.res.today_short_text
+import app.ouilearn.ui.res.today_start_lesson
 import app.ouilearn.ui.res.today_text
 import app.ouilearn.ui.res.today_unfinished
 import app.ouilearn.ui.routine.activity
@@ -289,7 +291,7 @@ internal val Step.route: Any?
 private class StepText(val icon: ImageVector, val meta: String, val title: String, val line: String?)
 
 @Composable
-private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false): StepText {
+private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boolean = false): StepText {
     val french = frenchUi()
     return when (step) {
         Step.NewWait -> {
@@ -325,10 +327,10 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false): StepText 
                     stringResource(Res.string.today_unfinished).takeIf { step.unfinished },
                     stringResource(Res.string.today_lesson),
                     lesson.level.name,
-                    point,
+                    point.takeIf { !short },
                 ).joinToString(" · "),
                 fr(lesson.title(french)),
-                fr(lesson.goal(french)),
+                fr(lesson.goal(french)).takeIf { !short },
             )
         }
         is Step.ToText -> {
@@ -344,10 +346,10 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false): StepText 
             StepText(
                 Icons.Outlined.AutoStories,
                 if (step.at != null) "${stringResource(Res.string.today_unfinished)} · $form"
-                else listOfNotNull(stringResource(Res.string.today_text), form, fr(text.author).takeIf { text.kind != ReadingKind.Written }).joinToString(" · "),
+                else listOfNotNull(stringResource(Res.string.today_text), form, fr(text.author).takeIf { !short && text.kind != ReadingKind.Written }).joinToString(" · "),
                 fr(text.title),
                 // The title in English says most about a text. In a French app it is French already.
-                listOfNotNull(text.titleEn.takeIf { !french && it != text.title }, minutes).joinToString(" · "),
+                listOfNotNull(text.titleEn.takeIf { !french && it != text.title }, minutes).joinToString(" · ").takeIf { !short },
             )
         }
         is Step.ToDrill -> {
@@ -387,6 +389,7 @@ internal sealed interface Opening {
  * The next step in its panel. [headed] puts **Next for you** in its small line, on a wide window where
  * the panel stands beside the study panel with no heading of its own; it then spreads over the height
  * it is given, with its buttons at the foot. [opening] adds the first lines of a text.
+ * [short] puts it there too, on a phone, and leaves out what the page has no height for.
  */
 @Composable
 internal fun NextPanel(
@@ -402,16 +405,23 @@ internal fun NextPanel(
     inset: Dp = Spacing.l,
     narrow: Boolean = false,
     opening: Opening? = null,
+    short: Boolean = false,
 ) {
     val large = largeText()
-    val text = stepText(step, ui, brief = narrow || large)
-    val meta = listOfNotNull(stringResource(Res.string.today_next).takeIf { headed }, text.meta.ifEmpty { null }).joinToString(" · ")
+    val text = stepText(step, ui, brief = narrow || large, short = short)
+    val meta = listOfNotNull(stringResource(Res.string.today_next).takeIf { headed || short }, text.meta.ifEmpty { null }).joinToString(" · ")
     Panel(modifier.fillMaxWidth()) {
         // In a scrolling page a weight would leave no height at all, so only the panel beside another spreads.
         val spread = if (headed) Modifier.weight(1f) else Modifier
         Column(spread.padding(inset)) {
             if (meta.isNotEmpty()) {
-                Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    meta,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = if (short && !large) 1 else Int.MAX_VALUE,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Spacer(Modifier.height(Spacing.s))
             }
             Text(text.title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
@@ -440,7 +450,7 @@ internal fun NextPanel(
                         }
                         Step.NewWait -> stringResource(Res.string.today_ask_new_yes)
                         is Step.NewBack -> stringResource(Res.string.today_ask_back_yes)
-                        is Step.ToLesson -> stringResource(if (step.unfinished) Res.string.today_keep_lesson else Res.string.lessons_start_next)
+                        is Step.ToLesson -> stringResource(if (step.unfinished) Res.string.today_keep_lesson else Res.string.today_start_lesson)
                         is Step.ToText -> stringResource(if (step.at != null) Res.string.today_keep_reading else Res.string.today_read)
                         is Step.ToDrill -> stringResource(Res.string.today_practise)
                     },
@@ -618,6 +628,11 @@ private fun Modifier.noHeightOfItsOwn(): Modifier = this then object : LayoutMod
 
     override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int) = 0
 }
+
+/** The very short [text] as a tile, on a phone. */
+@Composable
+internal fun shortTextTile(text: ReadingText, onOpen: (Any) -> Unit): Tile =
+    Tile(Icons.Outlined.AutoStories, stringResource(Res.string.today_short_text), fr(text.title)) { onOpen(ReadingRoute(text.id)) }
 
 /** The very short text of the first days: one of the shortest the learner hasn't started, another each day. */
 internal fun shortText(texts: List<ReadingText>, ui: StepsUi, shown: Step?): ReadingText? {

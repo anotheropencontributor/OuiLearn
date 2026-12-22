@@ -219,6 +219,8 @@ internal fun TodayScreen(
             val beside = layout == TodayLayout.Wide || layout == TodayLayout.Side
             val limit = if (beside) PAGE_WIDTH else COLUMN_WIDTH
             val high = maxHeight
+            // What a phone shows without scrolling, above the tabs.
+            val roomy = maxHeight - LocalTabBarClearance.current >= ROOMY
             val room = minOf(maxWidth - Spacing.l * 2, if (wide) limit else maxWidth)
             val gap = if (wide && layout != TodayLayout.Side) SECTION_GAP else PHONE_SECTION_GAP
             val inset = if (layout == TodayLayout.Wide) Spacing.xl else Spacing.l
@@ -235,7 +237,7 @@ internal fun TodayScreen(
 
             // Taller tiles take up what a high window leaves under the other panels.
             val tileHeight = when (layout) {
-                TodayLayout.Phone -> 112.dp
+                TodayLayout.Phone -> if (roomy) 112.dp else 98.dp
                 TodayLayout.Side -> 98.dp
                 TodayLayout.Tall -> ((maxHeight - 864.dp) / 2).coerceIn(98.dp, 168.dp)
                 TodayLayout.Wide ->
@@ -271,6 +273,7 @@ internal fun TodayScreen(
                         inset = inset,
                         narrow = maxWidth < NARROW,
                         opening = opening,
+                        short = layout == TodayLayout.Phone,
                     )
                 }
             }
@@ -357,7 +360,9 @@ internal fun TodayScreen(
                             }
                         } else {
                             studyPanel(Modifier)
-                            if (chosen?.next != null) {
+                            if (layout == TodayLayout.Phone) {
+                                nextPanel(Modifier)
+                            } else if (chosen?.next != null) {
                                 Column {
                                     SectionHeading(stringResource(Res.string.today_next))
                                     nextPanel(Modifier)
@@ -368,7 +373,12 @@ internal fun TodayScreen(
                         val firstSteps: @Composable () -> Unit = {
                             val ui = steps
                             val drills = tiles
-                            if (ui != null && drills != null) {
+                            if (ui != null && drills != null && layout == TodayLayout.Phone) {
+                                FirstTiles(
+                                    ui, drills, chosen?.next, count = if (roomy && !largeText()) 4 else 2,
+                                    onOpen = onOpen, onMore = { onLearn(LearnSection.Lessons) }, modifier = Modifier.entrance(rememberEntrance(3)),
+                                )
+                            } else if (ui != null && drills != null) {
                                 FirstDays(
                                     ui, drills, chosen?.next,
                                     words = words.takeIf { layout == TodayLayout.Wide || layout == TodayLayout.Tall }.orEmpty(),
@@ -511,6 +521,20 @@ private fun FirstDays(
     }
 }
 
+/** The first days on a phone: [count] tiles, one of them a very short text unless the [next] step is a text already. */
+@Composable
+private fun FirstTiles(ui: StepsUi, drills: TilesUi, next: Step?, count: Int, onOpen: (Any) -> Unit, onMore: () -> Unit, modifier: Modifier = Modifier) {
+    val text = remember(ui, next) { if (next is Step.ToText) null else shortText(ui.texts, ui, next) }
+    val exercises = listOf(TodayTile.Gender, TodayTile.Topics, TodayTile.Conjugation).map { it.shown(drills, onOpen) }
+    val first = if (text != null) shortTextTile(text, onOpen) else TodayTile.Expressions.shown(drills, onOpen)
+    Column(modifier) {
+        SectionHeading(stringResource(Res.string.today_minute)) {
+            TextButton(onClick = onMore, shapes = pressShapes()) { Text(stringResource(Res.string.today_see_more)) }
+        }
+        TileGrid((listOf(first) + exercises).take(count))
+    }
+}
+
 /** How many lines of French fit in [height], and never fewer than two. */
 @Composable
 private fun linesIn(height: Dp): Int = with(LocalDensity.current) { (height / ExampleStyle.lineHeight.toDp()).toInt().coerceAtLeast(2) }
@@ -541,6 +565,9 @@ private val TWO_COLUMNS = 840.dp
 private val SHORT = 480.dp
 private val TWO_SHORT_COLUMNS = 560.dp
 
+/** The height from which a phone holds two rows of tiles under the panels. */
+private val ROOMY = 630.dp
+
 /** A phone narrower than this is a small one. */
 private val NARROW = 380.dp
 
@@ -552,7 +579,7 @@ private val COLUMN_WIDTH = 920.dp
 
 /** Before a part of the page. Its heading adds room of its own. */
 private val SECTION_GAP = 12.dp
-private val PHONE_SECTION_GAP = 8.dp
+private val PHONE_SECTION_GAP = 12.dp
 private val COLUMN_GAP = 28.dp
 
 /** The room on each side of a text button's label. */

@@ -97,7 +97,7 @@
         <item quantity="many">%1$d mots reviennent dans quelques minutes. Prêts maintenant : %2$d.</item>
         <item quantity="other">%1$d mots reviennent dans quelques minutes. Prêts maintenant : %2$d.</item>
     </plurals>
-    <string name="today_first_note">Arrêtez-vous quand vous voulez. Chaque réponse est enregistrée.</string>
+    <string name="today_first_note">Une pause ? Tout est enregistré.</string>
     <string name="today_goal_title">L’objectif du jour est atteint</string>
     <plurals name="today_left">
         <item quantity="one">Il reste %1$d carte, si vous avez le temps.</item>
@@ -205,8 +205,9 @@
     <string name="today_text">Texte</string>
     <string name="today_level_form">%2$s %1$s</string>
     <string name="today_keep_reading">Reprendre</string>
-    <string name="today_keep_lesson">Reprendre la leçon</string>
-    <string name="today_read">Lire le texte</string>
+    <string name="today_keep_lesson">Reprendre</string>
+    <string name="today_start_lesson">Commencer</string>
+    <string name="today_read">Lire</string>
     <string name="today_practise">S’entraîner</string>
     <string name="today_continue">À reprendre</string>
     <plurals name="today_read_minutes">
@@ -240,6 +241,7 @@
     <string name="today_tile_topics">Mots par sujet</string>
     <string name="today_practice_notes">Exercices et notes</string>
     <string name="today_tile_notes">Écrivez la première</string>
+    <string name="today_short_text">Texte court</string>
     <string name="today_minute">Quand vous avez une minute</string>
     <string name="today_see_more">Voir plus</string>
     <string name="today_your_words">Vos mots jusqu’ici</string>

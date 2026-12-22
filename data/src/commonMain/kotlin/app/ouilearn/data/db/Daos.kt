@@ -128,6 +128,9 @@ interface EntryDao {
     @Query("SELECT id FROM entries WHERE type = 'Sentence' AND id IN (:ids)")
     suspend fun sentencesAmong(ids: List<String>): List<String>
 
+    @Query("SELECT level FROM entries WHERE id = :id")
+    suspend fun levelOf(id: String): String?
+
     @Query("DELETE FROM entries WHERE id IN (:ids)")
     suspend fun delete(ids: List<String>)
 
@@ -283,6 +286,10 @@ interface CardDao {
     )
     suspend fun untriagedWords(below: String, decks: List<String>, topics: List<String>, regions: List<String>): List<EasyWord>
 
+    /**
+     * Easier words not sorted yet, the likeliest gaps first: the level just below, starting with its
+     * rarest words. Someone who knows those knows « bonjour » too.
+     */
     @Query(
         """
         SELECT e.id FROM entries e
@@ -290,7 +297,7 @@ interface CardDao {
             AND (e.deck != 'topics' OR EXISTS (SELECT 1 FROM entry_topics t WHERE t.entryId = e.id AND t.topic IN (:topics)))
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = e.id AND (c.state != 'New' OR c.flag != 'None' OR c.priority != 0))
             AND NOT ($UNLISTED)
-        ORDER BY e.level, e.deck != 'core', COALESCE(e.rank, 999999), e.id
+        ORDER BY e.level DESC, e.deck = 'core', COALESCE(e.rank, 999999) DESC, e.id
         LIMIT :limit
         """
     )
@@ -306,6 +313,38 @@ interface CardDao {
         """
     )
     fun observeUntriaged(below: String, decks: List<String>, topics: List<String>, regions: List<String>): Flow<Int>
+
+    /**
+     * Of the last [limit] words of [level] that were started or sorted, how many the learner knew at
+     * once: marked as known, or never rated below Easy.
+     */
+    @Query(
+        """
+        SELECT COUNT(*) FROM (
+            SELECT c.entryId AS id, c.flag AS flag FROM cards c JOIN entries e ON e.id = c.entryId
+            WHERE e.level = :level AND e.type != 'Sentence' AND c.direction = 'Recognition' AND c.state != 'New'
+            ORDER BY COALESCE(c.introducedAt, c.lastReview) DESC, c.entryId
+            LIMIT :limit
+        ) w
+        WHERE w.flag = 'Mastered' OR (EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = w.id)
+            AND NOT EXISTS (SELECT 1 FROM reviews r WHERE r.entryId = w.id AND r.rating < 4))
+        """
+    )
+    suspend fun knownAmongLatest(level: String, limit: Int): Int
+
+    /**
+     * Puts the other directions of words already started, from level [from] up to but not at [to],
+     * first among new cards. The queue otherwise leaves cards below the learner's level for last, so
+     * moving up from [from] to [to] would strand them.
+     */
+    @Query(
+        """
+        UPDATE cards SET priority = 1 WHERE state = 'New' AND flag = 'None' AND priority = 0 AND direction = 'Production'
+            AND entryId IN (SELECT id FROM entries WHERE level >= :from AND level < :to)
+            AND EXISTS (SELECT 1 FROM cards s WHERE s.entryId = cards.entryId AND s.direction = 'Recognition' AND s.introducedAt IS NOT NULL AND s.flag != 'Ignored')
+        """
+    )
+    suspend fun keepOtherDirections(from: String, to: String)
 
     @Query("UPDATE cards SET flag = :flag WHERE entryId = :entryId")
     suspend fun setFlag(entryId: String, flag: Flag)
@@ -567,6 +606,19 @@ interface CardDao {
         """
     )
     fun observeLevelProgress(regions: List<String>): Flow<List<LevelCount>>
+
+    /** [observeLevelProgress] for one [level], read once and without going through the others. */
+    @Query(
+        """
+        SELECT :level AS level, COUNT(DISTINCT e.id) AS total,
+            COUNT(DISTINCT CASE WHEN c.state != 'New' OR c.flag = 'Mastered' THEN e.id END) AS started
+        FROM entries e
+        LEFT JOIN cards c ON c.entryId = e.id
+        WHERE e.level = :level AND e.region IN (:regions) AND e.deck != 'topics' AND e.type != 'Sentence'
+            AND (NOT ($UNLISTED) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
+        """
+    )
+    suspend fun levelProgress(level: String, regions: List<String>): LevelCount
 }
 
 data class CardMaturity(val state: String, val flag: String, val stability: Double)

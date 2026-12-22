@@ -62,6 +62,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Undo
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.ExpandMore
@@ -1211,7 +1212,7 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, u
             ) {
                 CardLead(state, scroll, least = if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp)
                 if (state.easier) {
-                    EasierWordLabel(onStop = { vm.setMixEasier(false) })
+                    EasierWordLabel(onKnown = { vm.flag(Flag.Mastered) }, onStop = { vm.setMixEasier(false) })
                     Spacer(Modifier.height(8.dp))
                 }
                 if (state.practice) {
@@ -1736,19 +1737,33 @@ private val FOOT_MARGIN_SHORT = 12.dp
  * why it's there and offers to stop mixing them in, without leaving the session.
  */
 @Composable
-private fun EasierWordLabel(onStop: () -> Unit) {
+private fun EasierWordLabel(onKnown: () -> Unit, onStop: () -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
-    androidx.compose.material3.AssistChip(
-        onClick = { open = true },
-        label = { Text(stringResource(Res.string.study_easier_label)) },
-        leadingIcon = {
-            Icon(
-                Icons.Outlined.Info,
-                contentDescription = null,
-                modifier = Modifier.size(androidx.compose.material3.AssistChipDefaults.IconSize),
-            )
-        },
-    )
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+        androidx.compose.material3.AssistChip(
+            onClick = { open = true },
+            label = { Text(stringResource(Res.string.study_easier_label)) },
+            leadingIcon = {
+                Icon(
+                    Icons.Outlined.Info,
+                    contentDescription = null,
+                    modifier = Modifier.size(androidx.compose.material3.AssistChipDefaults.IconSize),
+                )
+            },
+        )
+        // Settles the word in both directions with one tap, without turning the card.
+        androidx.compose.material3.AssistChip(
+            onClick = onKnown,
+            label = { Text(stringResource(Res.string.flag_mastered_action)) },
+            leadingIcon = {
+                Icon(
+                    Icons.Outlined.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(androidx.compose.material3.AssistChipDefaults.IconSize),
+                )
+            },
+        )
+    }
     if (open) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { open = false },

@@ -103,6 +103,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             listeningCards = values.bool(Keys.listeningCards.name, defaults.listeningCards),
             markHardWords = values.bool(Keys.markHardWords.name, defaults.markHardWords),
             firstTopics = values.set(Keys.firstTopics.name) ?: defaults.firstTopics,
+            declinedOffers = values.set(Keys.declinedOffers.name) ?: defaults.declinedOffers,
             autoplay = values.enum(Keys.autoplay.name, defaults.autoplay),
             voiceAccent = values.enum(Keys.voiceAccent.name, defaults.voiceAccent),
             speechRate = values[Keys.speechRate.name]?.toFloatOrNull() ?: defaults.speechRate,
@@ -201,6 +202,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             listeningCards = p[Keys.listeningCards] ?: d.listeningCards,
             markHardWords = p[Keys.markHardWords] ?: d.markHardWords,
             firstTopics = p[Keys.firstTopics] ?: d.firstTopics,
+            declinedOffers = p[Keys.declinedOffers] ?: d.declinedOffers,
             autoplay = p[Keys.autoplay].toEnum(d.autoplay),
             voiceAccent = p[Keys.voiceAccent].toEnum(d.voiceAccent),
             speechRate = p[Keys.speechRate] ?: d.speechRate,
@@ -292,6 +294,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[Keys.listeningCards] = s.listeningCards
         p[Keys.markHardWords] = s.markHardWords
         p[Keys.firstTopics] = s.firstTopics
+        p[Keys.declinedOffers] = s.declinedOffers
         p[Keys.autoplay] = s.autoplay.name
         p[Keys.voiceAccent] = s.voiceAccent.name
         p[Keys.speechRate] = s.speechRate
@@ -391,6 +394,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val listeningCards = booleanPreferencesKey("listening_cards")
         val markHardWords = booleanPreferencesKey("mark_hard_words")
         val firstTopics = stringSetPreferencesKey("first_topics")
+        val declinedOffers = stringSetPreferencesKey("declined_offers")
         val autoplay = stringPreferencesKey("autoplay")
         val voiceAccent = stringPreferencesKey("voice_accent")
         val speechRate = floatPreferencesKey("speech_rate")

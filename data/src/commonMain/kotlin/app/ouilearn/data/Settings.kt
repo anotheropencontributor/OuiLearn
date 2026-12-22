@@ -123,6 +123,8 @@ data class Settings(
     val markHardWords: Boolean = true,
     /** Focused topics whose words come before any other new card until they have all been started. Always among [topics]. */
     val firstTopics: Set<String> = emptySet(),
+    /** Offers of the next level, or to mark an easier level as known, that the learner turned down, so each is made once. */
+    val declinedOffers: Set<String> = emptySet(),
     val autoplay: Autoplay = Autoplay.WhenShown,
     val voiceAccent: VoiceAccent = VoiceAccent.FollowRegion,
     val speechRate: Float = 1.0f,

@@ -183,7 +183,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
         )
     }
     when (route) {
-        OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup, onTriage = { nav.open(PickWordsRoute) })
+        OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup, onTriage = { nav.open(PickWordsRoute()) })
         TodayRoute -> TodayScreen(
             onStudy = { nav.open(StudyRoute()) },
             onStudyReviews = { nav.open(StudyRoute(mode = StudyMode.ReviewsOnly.name)) },
@@ -191,6 +191,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
             onStudyMore = { mode -> nav.open(StudyRoute(mode = mode.name, more = true)) },
             onStudyTopic = { nav.open(StudyRoute(it)) },
             onTriage = { nav.open(TriageRoute) },
+            onKnownWords = { nav.open(PickWordsRoute(known = it)) },
             onTopics = { nav.open(TopicsRoute) },
             onGender = { nav.open(GenderRoute) },
             onGenderDrill = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
@@ -282,7 +283,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
                 )
             }
         }
-        TriageRoute -> swipe(true) { Centred { TriageScreen(onClose = { nav.close() }, onPickWords = { nav.open(PickWordsRoute) }) } }
+        TriageRoute -> swipe(true) { Centred { TriageScreen(onClose = { nav.close() }, onPickWords = { nav.open(PickWordsRoute()) }) } }
         BrowseRoute -> BrowseScreen(
             onOpen = { nav.open(EntryRoute(it)) },
             onAdd = { nav.open(EditRoute(term = it)) },
@@ -322,7 +323,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
                 onMakeOwn = { nav.open(EditRoute(term = it)) },
             )
         }
-        PickWordsRoute -> swipe(true) { PickWordsScreen(onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }) }
+        is PickWordsRoute -> swipe(true) { PickWordsScreen(known = route.known, onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }) }
         is SituationRoute -> {
             LaunchedEffect(route.id) { container.lastActivity.record(ActivityKind.Situation, route.id) }
             swipe(true) {

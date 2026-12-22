@@ -269,7 +269,10 @@ object Lessons {
         return (lesson.exercises.shuffled(random).take(4) + made).shuffled(random)
     }
 
-    /** The lessons a learner gets the most from next, best first. */
+    /**
+     * The lessons a learner gets the most from next, best first: at their level, or one below or above.
+     * With all of those done, the nearest higher level takes over, then the lower ones left.
+     */
     fun suggest(
         lessons: List<Lesson>,
         learner: Level,
@@ -284,22 +287,23 @@ object Lessons {
         val target = minOf(learner.ordinal, top)
         val open = lessons.filter { it.id !in done }
         val ids = lessons.mapTo(HashSet()) { it.id }
-        fun score(l: Lesson): Float? {
+        val near = open.filter { it.level.ordinal - target in -1..1 }
+        val candidates = near.ifEmpty {
+            val next = open.filter { it.level.ordinal > target }.minOfOrNull { it.level } ?: open.maxOfOrNull { it.level }
+            open.filter { it.level == next }
+        }
+        fun score(l: Lesson): Float {
             val level = when (l.level.ordinal - target) {
-                0 -> 1f
                 -1 -> 0.6f
                 1 -> 0.3f
-                else -> return null
+                else -> 1f
             }
             val share = knownShare(l).let { if (it.isFinite()) it else 0f }
             // A lesson whose groundwork isn't done waits behind the ones that lay it.
             val missing = l.after.count { it !in done && it in ids }
             return level + 0.8f * share - missing
         }
-        val ranked = open.mapNotNull { l -> score(l)?.let { l to it } }
-            .sortedByDescending { it.second }
-            .map { it.first }
-        return ranked.take(cap)
+        return candidates.sortedByDescending(::score).take(cap)
     }
 
     /** The lesson after [id] in the library, at any level, that isn't in [done]. */

@@ -85,11 +85,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.reading.ReadingKind
+import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.ActivityProgress
@@ -110,6 +110,8 @@ import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.LocalSidebar
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.OfferRow
+import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
@@ -226,13 +228,15 @@ class TodayViewModel(
 
     private val lessons = LessonLibrary(content, deck, deckReady, lessonProgress, settingsRepo, viewModelScope)
 
-    /** Words studied since the last visit change which lesson fits best. */
-    fun refresh() = lessons.refresh()
+    val offers = Offers(deckReady, settingsRepo, study, viewModelScope)
 
-    /**
-     * A short text at the learner's level, a different one each study day. Texts marked as read
-     * make way for the others; once all of them are read, any of them comes round again.
-     */
+    /** Words studied since the last visit change which lesson fits best, and what the app has to offer. */
+    fun refresh() {
+        lessons.refresh()
+        offers.refresh()
+    }
+
+    /** A short text ([ReadingLibrary.daily]), a different one each study day. */
     val reading: StateFlow<ReadingText?> = combine(
         settingsRepo.settings.map { it.startLevel to it.dayStartHour }.distinctUntilChanged(),
         activityProgress.totals.map { it.readingsDone }.distinctUntilChanged(),
@@ -241,11 +245,7 @@ class TodayViewModel(
             val (startLevel, dayStartHour) = levelAndHour
             flow {
                 deckReady.first { it }
-                val all = content.reading().texts
-                // A text with pages is a longer sit-down read, which the library offers instead.
-                val atLevel = all.filter { it.level == startLevel && !it.paged }
-                    .ifEmpty { all.filter { it.level == Level.C1 && !it.paged } }
-                val texts = atLevel.filter { it.id !in read }.ifEmpty { atLevel }
+                val texts = ReadingLibrary.daily(content.reading().texts, startLevel, read)
                 if (texts.isEmpty()) return@flow emit(null)
                 val day = StudyDay(dayStartHour)
                 while (true) {
@@ -295,6 +295,8 @@ fun TodayScreen(
     onStudyMore: (StudyMode) -> Unit = { onStudy() },
     onStudyTopic: (String) -> Unit = {},
     onTriage: () -> Unit,
+    /** Opens the easier words of a level the learner seems to know, all ticked. */
+    onKnownWords: (level: String) -> Unit = {},
     onTopics: () -> Unit,
     onGender: () -> Unit,
     onGenderDrill: (infinite: Boolean, endingsMode: Boolean) -> Unit = { _, _ -> onGender() },
@@ -313,6 +315,7 @@ fun TodayScreen(
     val vm = appViewModel { TodayViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.lessonProgress, it.settings, it.stats, it.study) }
     val data by vm.state.collectAsStateWithLifecycle()
     val reading by vm.reading.collectAsStateWithLifecycle()
+    val offer by vm.offers.current.collectAsStateWithLifecycle()
     val readingTitles by vm.readingTitles.collectAsStateWithLifecycle()
     val situations by vm.situations.collectAsStateWithLifecycle()
     val mistakes by vm.mistakes.collectAsStateWithLifecycle()
@@ -415,6 +418,9 @@ fun TodayScreen(
                 modifier = modifier.entrance(rememberEntrance(0)),
             )
         }
+        val suggestion: @Composable () -> Unit = {
+            offer?.let { OfferRow(it, vm.offers, onKnownWords) }
+        }
         val practice: @Composable (Modifier) -> Unit = { modifier ->
             Column(modifier.entrance(rememberEntrance(1))) {
                 SectionHeading(stringResource(Res.string.today_section_explore))
@@ -513,12 +519,14 @@ fun TodayScreen(
                             Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP)) {
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SECTION_GAP)) {
                                     studyPanel(Modifier)
+                                    suggestion()
                                     learn(Modifier)
                                 }
                                 practice(Modifier.weight(1f))
                             }
                         } else {
                             studyPanel(Modifier)
+                            suggestion()
                             practice(Modifier)
                             learn(Modifier)
                         }

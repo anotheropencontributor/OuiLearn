@@ -222,6 +222,7 @@ fun SettingsScreen(
             resetAll = c::resetEverything,
             addPassedLessonSentences = { c.study.addLessonSentences(c.lessonProgress.passed) },
             addListeningCards = { c.study.addListeningCards() },
+            levelChanged = c.study::levelChanged,
         )
     }
     val settings by vm.settings.collectAsStateWithLifecycle()

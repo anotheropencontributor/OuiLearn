@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -323,6 +324,98 @@ class StudyRepositoryTest {
         // The session says which cards are easier words, so the review screen can label them.
         val session = repo.buildSession(b1.copy(mixEasierWords = true, easierPerDay = 2))
         assertEquals(session.cards.filter { it.entryId.startsWith("w") }.map { it.entryId }.toSet(), session.easier)
+    }
+
+    /** [n] words of [level] in the frequency deck, « [prefix]1 » the commonest. */
+    private fun words(prefix: String, level: Level, n: Int) =
+        (1..n).map { Entry(id = "$prefix$it", type = EntryType.Word, level = level, term = "$prefix$it", en = listOf("$prefix $it"), rank = it) }
+
+    private suspend fun installFrequency(entries: List<Entry>) =
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = entries))
+
+    @Test
+    fun easierWordsStartJustBelowTheLearnersLevelWithTheRarest() = runBlocking {
+        installFrequency(words("a", Level.A1, 5) + words("b", Level.B1, 5) + words("c", Level.B2, 5))
+        val b2 = settings.copy(startLevel = Level.B2, mixEasierWords = true)
+        assertEquals(listOf("b5", "b4", "b3"), repo.untriaged(b2, limit = 3))
+        assertEquals("A2 comes after all of B1", "w", repo.untriaged(b2, limit = 6).last().take(1))
+    }
+
+    @Test
+    fun anEasierWordNotKnownFollowsInTheOtherDirection() = runBlocking {
+        installFrequency(words("b", Level.B1, 5))
+        val b1 = settings.copy(startLevel = Level.B1)
+        val (_, undo) = repo.grade(card("w1", Direction.Recognition), Rating.Again, b1, 1_000, now = noon)
+        assertEquals(1, card("w1", Direction.Production).priority)
+        assertTrue(repo.undo(undo))
+        assertEquals(0, card("w1", Direction.Production).priority)
+        assertEquals(0, card("w1", Direction.Recognition).priority)
+
+        // Known words, and words at the learner's own level, go on as before.
+        repo.grade(card("w2", Direction.Recognition), Rating.Good, b1, 1_000, now = noon)
+        repo.grade(card("b1", Direction.Recognition), Rating.Again, b1, 1_000, now = noon)
+        assertEquals(0, card("w2", Direction.Production).priority)
+        assertEquals(0, card("b1", Direction.Production).priority)
+    }
+
+    @Test
+    fun tenEasierWordsKnownAtOnceOfferToMarkTheRest() = runBlocking {
+        installFrequency(words("a", Level.A2, 20) + words("b", Level.B1, 5))
+        val b1 = settings.copy(startLevel = Level.B1)
+        (1..9).forEach { repo.grade(card("a$it", Direction.Recognition), Rating.Easy, b1, 1_000, now = noon + it) }
+        assertNull(repo.knownLevel(b1))
+        // One tap on « I know it » counts too.
+        repo.setFlag("a10", Flag.Mastered, b1)
+        assertEquals(KnownLevel(Level.A2, 30), repo.knownLevel(b1))
+        assertEquals(Offer.KnownWords(KnownLevel(Level.A2, 30)), repo.offer(b1))
+        assertNull(repo.offer(b1.copy(declinedOffers = setOf("known-A2"))))
+
+        repo.grade(card("a11", Direction.Recognition), Rating.Good, b1, 1_000, now = System.currentTimeMillis() + day)
+        assertNull("the run is broken", repo.knownLevel(b1))
+    }
+
+    @Test
+    fun theNextLevelIsOfferedOnceMostWordsAreStarted() = runBlocking {
+        installFrequency(words("b", Level.B1, 5) + words("c", Level.B2, 5))
+        val a2 = settings.copy(startLevel = Level.A2)
+        (1..15).forEach { makeReview("w$it", Direction.Recognition, noon) }
+        assertNull(repo.nextLevel(a2))
+        makeReview("w16", Direction.Recognition, noon)
+        assertEquals(NextLevel(Level.A2, Level.B1, percent = 80), repo.nextLevel(a2))
+        // A learner far past their setting is offered the level that fits, not each one in between.
+        (1..5).forEach { makeReview("b$it", Direction.Recognition, noon) }
+        val next = NextLevel(Level.A2, Level.B2, percent = 80)
+        assertEquals(next, repo.nextLevel(a2))
+        assertEquals(Offer.HigherLevel(next), repo.offer(a2))
+        // Turned down once, it doesn't come back.
+        assertNull(repo.offer(a2.copy(declinedOffers = setOf("level-B2"))))
+    }
+
+    @Test
+    fun newWordsAndOtherDirectionsShareTheDay() = runBlocking {
+        suspend fun fresh(perDay: Int) = repo.buildQueue(settings.copy(newPerDay = perDay), now = noon + day)
+            .filter { it.state == CardState.New }.groupingBy { it.direction }.eachCount()
+        (1..8).forEach {
+            db.cards().upsert(card("w$it", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
+        }
+        assertEquals(mapOf(Direction.Production to 3, Direction.Recognition to 3), fresh(6))
+        assertEquals("yesterday's words aren't left behind", mapOf(Direction.Production to 1), fresh(1))
+        // With few words to come back, the day fills up with new ones.
+        assertEquals(mapOf(Direction.Production to 8, Direction.Recognition to 12), fresh(20))
+    }
+
+    @Test
+    fun wordsStartedBeforeMovingUpKeepTheirOtherDirection() = runBlocking {
+        installFrequency(words("b", Level.B1, 20))
+        db.cards().upsert(card("w1", Direction.Recognition).copy(state = CardState.Review, stability = 5.0, difficulty = 5.0, due = noon + 5 * day, lastReview = noon, reps = 1, introducedAt = noon))
+        repo.levelChanged(Level.A2, Level.B1)
+        val b1 = settings.copy(startLevel = Level.B1, levels = setOf(Level.A2, Level.B1), mixEasierWords = false)
+        val queue = repo.buildQueue(b1, now = noon + day).filter { it.state == CardState.New }
+        assertEquals("w1" to Direction.Production, queue.first().let { it.entryId to it.direction })
+        assertTrue("the rest are the new level's words", queue.drop(1).all { it.entryId.startsWith("b") })
+
+        repo.levelChanged(Level.B1, Level.A2)
+        assertEquals("moving down changes nothing", 0, card("w2", Direction.Production).priority)
     }
 
     private suspend fun card(id: String, direction: Direction) = db.cards().forEntry(id).first { it.direction == direction }

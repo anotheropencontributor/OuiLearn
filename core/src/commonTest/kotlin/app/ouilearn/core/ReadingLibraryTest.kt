@@ -63,6 +63,17 @@ class ReadingLibraryTest {
     }
 
     @Test
+    fun todaysTextsMoveUpOnceTheLevelIsRead() {
+        fun daily(level: Level, vararg read: String) = ReadingLibrary.daily(texts, level, read.toSet()).map { it.id }
+        assertEquals(listOf("fable"), daily(Level.A1))
+        assertEquals(listOf("poeme", "charte", "essai"), daily(Level.A1, "fable"))
+        assertEquals(listOf("charte"), daily(Level.B2, "poeme", "essai"))
+        // Nothing higher is left, so the level starts over.
+        assertEquals(listOf("poeme", "charte", "essai"), daily(Level.B2, "poeme", "charte", "essai"))
+        assertEquals(emptyList(), daily(Level.C2))
+    }
+
+    @Test
     fun choicesInOneGroupWidenAndGroupsNarrow() {
         assertEquals(listOf("poeme", "roman"), ids(ReadingFilter(forms = setOf(ReadingForm.Poem, ReadingForm.Novel))))
         assertEquals(listOf("roman"), ids(ReadingFilter(forms = setOf(ReadingForm.Poem, ReadingForm.Novel), lengths = setOf(ReadingLength.Long))))

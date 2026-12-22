@@ -214,7 +214,8 @@ import org.jetbrains.compose.resources.stringResource
 @Serializable object TriageRoute
 @Serializable data class SituationRoute(val id: String)
 @Serializable data class LessonRoute(val id: String)
-@Serializable object PickWordsRoute
+/** Easier words to pick from a list; with [known], a level whose words all start out ticked. */
+@Serializable data class PickWordsRoute(val known: String? = null)
 @Serializable data class ReadingRoute(val id: String)
 @Serializable data class EntryRoute(val id: String)
 @Serializable data class GrammarWordRoute(val term: String)
@@ -641,7 +642,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 composable<PhrasebookRoute> { back -> TabBox(tabFrame, reselectTicks[1]) { page(PhrasebookRoute, back) } }
                 screen<ReadingRoute>(fullWidth = true) { back -> page(back.toRoute<ReadingRoute>(), back) }
                 screen<LessonRoute>(fullWidth = true) { back -> page(back.toRoute<LessonRoute>(), back) }
-                screen<PickWordsRoute> { back -> page(PickWordsRoute, back) }
+                screen<PickWordsRoute> { back -> page(back.toRoute<PickWordsRoute>(), back) }
                 screen<SituationRoute>(fullWidth = true) { back -> page(back.toRoute<SituationRoute>(), back) }
                 screen<PractiseRoute>(fullWidth = true) { back -> page(PractiseRoute, back) }
                 composable<ProgressRoute> { back -> TabBox(tabFrame, reselectTicks[3], readable = false) { page(ProgressRoute, back) } }

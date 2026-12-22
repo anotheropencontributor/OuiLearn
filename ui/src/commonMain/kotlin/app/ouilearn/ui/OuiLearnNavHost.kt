@@ -546,12 +546,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
             val liveSettings by container.settingsState.collectAsStateWithLifecycle()
             val scope = androidx.compose.runtime.rememberCoroutineScope()
+            // The tour and the offer of backups below wait for its answer.
             KeepTextDialog(openNotes) { nav.navigate(NoteRoute(it)) }
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true) {
+            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
@@ -569,7 +570,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             // daily backups, once: nothing can warn at the moment it is uninstalled.
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
-                if (onboarded && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered) {
+                if (onboarded && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null) {
                     app.ouilearn.ui.settings.BackupOfferDialog(offer)
                 }
             }

@@ -51,6 +51,7 @@ import app.ouilearn.ui.lessons.LessonScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.mistakes.MistakeScreen
 import app.ouilearn.ui.mistakes.MistakesScreen
+import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteFrame
 import app.ouilearn.ui.notes.NoteMessages
 import app.ouilearn.ui.notes.NoteScreen
@@ -219,6 +220,7 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
 @Composable
 private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame) {
     val container = appContainer()
+    val openNotes = LocalOpenNotes.current
     val openLink = linkOpener(nav)
     fun showLearn(section: LearnSection) {
         tabs.onLearnTab(section.ordinal)
@@ -509,6 +511,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onMoved = { nav.open(MovedRoute(again = true)) },
             onResetDone = {
                 tabs.onLearnTab(LearnSection.entries.first().ordinal)
+                openNotes?.forget()
                 nav.restart()
             },
             resetTick = tabs.settingsResetTick,

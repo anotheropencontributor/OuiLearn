@@ -20,6 +20,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.datastore.core.IOException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.notes.NoteKind
@@ -97,6 +98,13 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
         }
     }
 
+    /** Closes the note beside the pages and drops what was said or asked about one, once everything has been erased. */
+    fun forget() {
+        closeBeside(elsewhere = true)
+        shared = null
+        _message.value = null
+    }
+
     /**
      * Lets go of an [editor]. A note left empty goes, unless the learner gave it a name of its own, and
      * the first note offers its tile to someone whose tiles are their own.
@@ -151,7 +159,12 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
     suspend fun offerTile() {
         val settings = data.settings.current()
         if (settings.notesTileOffered || settings.todayTiles.isEmpty() || TodayTile.Notes.name in settings.todayTiles) return
-        data.settings.record { it.copy(notesTileOffered = true) }
+        try {
+            data.settings.record { it.copy(notesTileOffered = true) }
+        } catch (_: IOException) {
+            // No room to note it, so the offer comes after a later note.
+            return
+        }
         _message.value = NoteMessage(Res.string.note_kept, Res.string.notes_add_tile) {
             data.settings.update {
                 it.copy(todayTiles = TodayTiles.saved(TodayTiles.shown(it.todayTiles, it.startLevel, 0) + TodayTile.Notes, it.todayTiles))

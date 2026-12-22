@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -37,6 +38,10 @@ import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.IOException
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.Preferences
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -45,17 +50,31 @@ import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.DataServices
 import app.ouilearn.data.NotePage
+import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
+import app.ouilearn.ui.LocalDesktopLanguage
+import app.ouilearn.ui.Navigator
+import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.SettingsRoute
+import app.ouilearn.ui.TabState
+import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.NoteStart
+import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.notes.TakeNotesViewModel
 import app.ouilearn.ui.notes.Taking
+import app.ouilearn.ui.platform.LocalAppServices
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.note_deleted
 import java.io.File
 import java.nio.file.Files
 import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -379,6 +398,56 @@ class MyNotesTest {
         }
     }
 
+    /** With no room to keep that the tile was offered, the offer waits for a later note, and the app goes on. */
+    @Test
+    fun theTileIsNotOfferedOnAFullDevice() = withApp { app ->
+        val disk = PreferenceDataStoreFactory.create { File(dir, "tiles.preferences_pb") }
+        runBlocking { SettingsRepository(disk).update { it.copy(todayTiles = listOf(TodayTile.Gender.name)) } }
+        val full = object : DataStore<Preferences> by disk {
+            override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) = throw IOException("No space left on device")
+        }
+        val notes = OpenNotes(object : DataServices by app.container.data { override val settings = SettingsRepository(full) })
+        runBlocking { notes.offerTile() }
+        assertNull(notes.message.value)
+    }
+
+    /** Setup after a reset has no note beside it, nothing to undo, and no text still to ask about. */
+    @Test
+    fun aResetLeavesNothingOfTheNotes() = withApp { app ->
+        val notes = OpenNotes(app.container)
+        var restarted = false
+        val nav = object : Navigator {
+            override fun open(route: Any) = Unit
+            override fun close() = false
+            override fun replace(route: Any) = Unit
+            override fun showTab(index: Int) = Unit
+            override fun openSettings(folder: String) = Unit
+            override fun finishSetup() = Unit
+            override fun restart() {
+                restarted = true
+            }
+        }
+        val id = runBlocking { app.container.deck.notes.add("Cours", "un accord") }
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent {
+                CompositionLocalProvider(LocalAppServices provides app.container, LocalDesktopLanguage provides app.languages, LocalOpenNotes provides notes) {
+                    RouteScreen(SettingsRoute, nav, TabState(learnTab = 0, onLearnTab = {}))
+                }
+            }
+            notes.openBeside(NoteStart(id), page = null)
+            notes.say(Res.string.note_deleted) {}
+            notes.shared = "Bonjour"
+            click("Backups and data")
+            click("Reset OuiLearn")
+            click("I understand this can’t be undone")
+            click("Erase everything")
+            waitUntil(timeoutMillis = 60_000) { restarted }
+            assertNull(notes.beside)
+            assertNull(notes.message.value)
+            assertNull(notes.shared)
+        }
+    }
+
     @Test
     fun aTextSharedFromOutsideMakesANote() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 915) {
@@ -390,6 +459,19 @@ class MyNotesTest {
                 assertEquals(NoteKind.Pasted.name, it.kind)
                 assertEquals("Cours déplacé" to "Bonjour à tous,\nà jeudi !", it.title to it.text)
             }
+        }
+    }
+
+    /** The question about a shared text comes alone, and the tour after its answer. */
+    @Test
+    fun theTourWaitsForASharedText() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(tutorialSeen = false) } }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.Keep("Bonjour à tous,\nà jeudi !"), onLaunchHandled = {}) }
+            waitFor("Keep this text in My notes?")
+            assertTrue(onAllNodes(hasText("Skip the tour")).fetchSemanticsNodes().isEmpty())
+            click("Cancel")
+            waitFor("Skip the tour")
         }
     }
 

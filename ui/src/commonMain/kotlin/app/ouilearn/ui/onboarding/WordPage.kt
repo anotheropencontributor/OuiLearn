@@ -59,7 +59,6 @@ import androidx.compose.ui.unit.dp
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.ui.components.EntryMeaning
 import app.ouilearn.ui.components.ExampleQuote
-import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.ScrollCueBox
@@ -124,7 +123,7 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
         true
     }
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Column(Modifier.widthIn(max = FocusWidth).heightIn(max = SETUP_HEIGHT).fillMaxSize()) {
+        Column(Modifier.setupPage()) {
             val scroll = rememberScrollState()
             ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
                 BoxWithConstraints {
@@ -151,7 +150,7 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
                     }
                 }
             }
-            Column(Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = Spacing.xl)) {
+            Column(Modifier.fillMaxWidth().padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.l)) {
                 if (revealed) {
                     SetupTip(stringResource(Res.string.setup_tip_back_title), stringResource(Res.string.setup_tip_back), pointsDown = false)
                     Spacer(Modifier.height(Spacing.l))

@@ -211,7 +211,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(Modifier.safeDrawingPadding().fillMaxSize()) {
             // Its room stays on the last page, so nothing jumps.
-            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.m), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                 if (page != Page.Welcome && page != Page.Pace) {
                     val label = stringResource(Res.string.action_back)
                     Tip(label) { IconButton(onClick = ::goBack, enabled = canGoBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = label) } }

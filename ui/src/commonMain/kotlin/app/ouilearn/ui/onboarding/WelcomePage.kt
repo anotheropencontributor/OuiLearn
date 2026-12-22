@@ -104,10 +104,13 @@ internal fun WelcomePage(
         },
         foot = { MainButton(stringResource(Res.string.action_continue), enabled, onContinue) },
         note = stringResource(Res.string.setup_look),
+        // The link over it already has room under its words.
+        gap = Spacing.m,
     ) {
         SetupLabel(stringResource(Res.string.onboarding_language))
         LanguagePicker(enabled, onLanguage)
-        SetupLabel(stringResource(Res.string.onboarding_region), Modifier.padding(top = Spacing.xl))
+        SetupGap()
+        SetupLabel(stringResource(Res.string.onboarding_region))
         SetupOptions(listOf(Region.France, Region.Quebec), region, enabled, onRegion) { r ->
             if (r == Region.France) stringResource(Res.string.region_france) to stringResource(Res.string.setup_france_summary)
             else stringResource(Res.string.region_quebec) to stringResource(Res.string.setup_quebec_summary)
@@ -139,7 +142,7 @@ private fun LanguagePicker(enabled: Boolean, onPick: (AppLanguage) -> Unit) {
                 Box(place, propagateMinConstraints = true) {
                     ChoiceBox(
                         chosen,
-                        Modifier.heightIn(min = 56.dp).selectable(chosen, enabled = enabled, role = Role.RadioButton) {
+                        Modifier.heightIn(min = 56.dp + LocalChoiceRoom.current / 2).selectable(chosen, enabled = enabled, role = Role.RadioButton) {
                             val kept = AppLanguage.choose(option, system)
                             language = kept
                             onPick(option)

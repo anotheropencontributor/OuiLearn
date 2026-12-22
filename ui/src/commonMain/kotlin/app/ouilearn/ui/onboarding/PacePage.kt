@@ -83,9 +83,10 @@ internal fun PacePage(
                 Pace.Intense -> stringResource(Res.string.pace_intense) to stringResource(Res.string.pace_intense_summary)
             }
         }
+        SetupGap()
         val at = timeOfDay(Settings().reminderMinutes)
         Row(
-            Modifier.fillMaxWidth().padding(top = Spacing.l).heightIn(min = 56.dp).toggleable(remind, role = Role.Switch, onValueChange = onRemind).padding(vertical = Spacing.s),
+            Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(remind, role = Role.Switch, onValueChange = onRemind).padding(vertical = Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {

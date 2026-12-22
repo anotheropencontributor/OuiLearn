@@ -44,7 +44,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,6 +65,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
@@ -81,11 +84,14 @@ import org.jetbrains.compose.resources.stringResource
 private val TWO_COLUMNS = 840.dp
 private val COLUMN = 520.dp
 
-/** The tallest a page grows, about a large phone, so its button isn't far from what it is about on a tall tablet. */
-internal val SETUP_HEIGHT = 840.dp
+/** The tallest a page grows on a tablet, about a large phone, so its button isn't far from what it is about. */
+private val TALLEST = 840.dp
 
-/** The page's edge on a phone. */
-internal val SETUP_EDGE = 24.dp
+/** The page's edge on a phone, as everywhere else in the app. */
+internal val SETUP_EDGE = Spacing.l
+
+/** How much taller each choice is on a tall page, so that not all of the room to spare goes between them. */
+internal val LocalChoiceRoom = compositionLocalOf { 0.dp }
 
 /** The titles after the first page's « Bienvenue », which is larger still. */
 internal val setupTitle: TextStyle
@@ -93,14 +99,15 @@ internal val setupTitle: TextStyle
 
 /**
  * A page of setup: [about] says what it is for, then its [choices], over its button and what stands with it
- * ([foot]). The first two scroll when they are taller than the page, and are in the middle of it when they are not.
- * Each is told whether the page is in two columns. On a page of one, a [note] stands under the button.
+ * ([foot]). The first two scroll when they are taller than the page. Each is told whether the page is in two
+ * columns. On a page of one, a [note] stands under the button, and at least [gap] is over the choices.
  */
 @Composable
 internal fun SetupColumns(
     about: @Composable ColumnScope.(twoColumns: Boolean) -> Unit,
     foot: @Composable ColumnScope.() -> Unit,
     note: String? = null,
+    gap: Dp = Spacing.xl,
     choices: @Composable ColumnScope.(twoColumns: Boolean) -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -117,33 +124,65 @@ internal fun SetupColumns(
                 }
             }
         } else {
-            Column(Modifier.widthIn(max = FocusWidth).heightIn(max = SETUP_HEIGHT).fillMaxSize()) {
-                val scroll = rememberScrollState()
-                val noteScrolls = note != null && scrollsAt(this@BoxWithConstraints.maxHeight, scroll, note)
-                ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth(), endsBare = true) {
-                    BoxWithConstraints {
-                        val page = maxHeight
-                        Column(
-                            Modifier.fillMaxWidth().verticalScroll(scroll).heightIn(min = page).padding(horizontal = SETUP_EDGE, vertical = Spacing.s),
-                            verticalArrangement = Arrangement.Center,
-                        ) {
-                            about(false)
-                            Spacer(Modifier.height(Spacing.xl))
-                            choices(false)
-                            if (note != null && noteScrolls) SetupNote(note, Modifier.padding(top = Spacing.xl))
-                        }
-                    }
-                }
-                Column(
-                    Modifier.padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.xl),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.m),
-                ) {
-                    foot()
-                    if (note != null && !noteScrolls) SetupNote(note)
-                }
+            SetupColumn(foot, note) {
+                about(false)
+                SetupGap(gap)
+                choices(false)
             }
         }
     }
+}
+
+/**
+ * A page in one column, from the top down to its button. What the page has to spare goes evenly to the
+ * [SetupGap]s in [content] and the one over the button, and half as much to the top.
+ */
+@Composable
+internal fun SetupColumn(foot: @Composable ColumnScope.() -> Unit, note: String? = null, content: @Composable ColumnScope.() -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        val height = maxHeight
+        Column(Modifier.setupPage()) {
+            val scroll = rememberScrollState()
+            val noteScrolls = note != null && scrollsAt(height, scroll, note)
+            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth(), endsBare = true) {
+                BoxWithConstraints {
+                    val page = maxHeight
+                    CompositionLocalProvider(LocalChoiceRoom provides ((height - ROOMY) / 8).coerceIn(0.dp, 24.dp)) {
+                        Column(Modifier.fillMaxWidth().verticalScroll(scroll).heightIn(min = page).padding(horizontal = SETUP_EDGE)) {
+                            Spacer(Modifier.height(Spacing.s))
+                            Spacer(Modifier.weight(0.5f))
+                            content()
+                            if (note != null && noteScrolls) SetupNote(note, Modifier.padding(top = Spacing.xl))
+                            Spacer(Modifier.height(Spacing.m))
+                            Spacer(Modifier.weight(1f))
+                        }
+                    }
+                }
+            }
+            Column(
+                Modifier.padding(start = SETUP_EDGE, end = SETUP_EDGE, top = Spacing.m, bottom = Spacing.l),
+                verticalArrangement = Arrangement.spacedBy(Spacing.m),
+            ) {
+                foot()
+                if (note != null && !noteScrolls) SetupNote(note)
+            }
+        }
+    }
+}
+
+/** From this height a page has room to spare. */
+private val ROOMY = 700.dp
+
+/** The whole page on a phone, however tall it is, and about a phone's size in the middle of a tablet. */
+@Composable
+internal fun Modifier.setupPage(): Modifier =
+    widthIn(max = FocusWidth).heightIn(max = if (LocalWideLayout.current) TALLEST else Dp.Unspecified).fillMaxSize()
+
+/** Between two parts of a page: [least], and wider where the page has room to spare. */
+@Composable
+internal fun ColumnScope.SetupGap(least: Dp = Spacing.xl) {
+    Spacer(Modifier.height(least))
+    Spacer(Modifier.weight(1f))
 }
 
 @Composable
@@ -242,7 +281,7 @@ internal fun <T> SetupOptions(options: List<T>, selected: T, enabled: Boolean, o
             val (title, line) = text(option)
             ChoiceBox(option == selected, Modifier.fillMaxWidth().selectable(option == selected, enabled = enabled, role = Role.RadioButton) { onSelect(option) }) {
                 Row(
-                    Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(horizontal = Spacing.m, vertical = 10.dp),
+                    Modifier.fillMaxWidth().heightIn(min = 64.dp + LocalChoiceRoom.current).padding(horizontal = Spacing.m, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(Spacing.m),
                 ) {

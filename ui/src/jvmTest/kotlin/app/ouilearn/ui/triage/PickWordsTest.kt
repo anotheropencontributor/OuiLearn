@@ -38,9 +38,10 @@ import java.util.concurrent.Executors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.asCoroutineDispatcher
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -109,7 +110,7 @@ class PickWordsTest {
             withTimeout(20_000) { vm.state.first { it.words.size == 40 } }
             assertEquals(Offer.KnownWords(KnownLevel(Level.A2, 40)), study.offer(settings.current()))
         } finally {
-            vm.viewModelScope.cancel()
+            vm.viewModelScope.coroutineContext.job.cancelAndJoin()
             db.close()
         }
     }

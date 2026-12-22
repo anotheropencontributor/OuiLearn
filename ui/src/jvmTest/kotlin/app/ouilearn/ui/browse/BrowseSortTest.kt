@@ -38,11 +38,12 @@ import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -124,7 +125,8 @@ class BrowseSortTest {
         try {
             vm.test()
         } finally {
-            vm.viewModelScope.cancel()
+            // Waits for its last steps, which may still need the main thread that tearDown takes away.
+            vm.viewModelScope.coroutineContext.job.cancelAndJoin()
         }
     }
 
@@ -288,7 +290,7 @@ class BrowseSortTest {
                 val items = withTimeout(20_000) { vm.results.filterNotNull().first() }.items
                 assertEquals(group.name, group.count(counts), items.size)
             } finally {
-                vm.viewModelScope.cancel()
+                vm.viewModelScope.coroutineContext.job.cancelAndJoin()
             }
         }
     }

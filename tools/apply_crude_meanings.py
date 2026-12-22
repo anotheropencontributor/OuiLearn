@@ -78,7 +78,7 @@ def main() -> None:
     if found:
         raise SystemExit("\n".join(found))
     if check and stale:
-        raise SystemExit(f"Crude meanings not applied ({', '.join(stale[:5])}…): run tools/apply_crude_meanings.py")
+        raise SystemExit(f"Crude meanings not applied ({', '.join(stale[:5])}…): run tools/build_decks.py")
 
 
 if __name__ == "__main__":

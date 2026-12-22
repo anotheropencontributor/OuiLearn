@@ -66,7 +66,7 @@
 Card content and learner progress are kept apart. Decks are plain JSON in the APK, and progress lives in the app's database and points at cards by `id`. So a content update is a data change and a release, with no code involved:
 
 1. Edit the source: a file in `tools/`, or one of the decks written by hand (`core.json` apart from the idiom families, `grammar.json`, `situations.json`, `mistakes.json`, `gender.json`, and `differences.json`). In a deck written by hand, raise its `version`, and for `core.json` the one in `index.json` too.
-2. Run `python3 tools/build_decks.py`. It builds the other files again in the right order, about three seconds in all, and raises the version of each one that changed. `check_repo.py` fails while one is out of date.
+2. Run `python3 tools/build_decks.py`. It builds the other files again in the right order, about three seconds in all, and raises the version of each one that changed. `check_repo.py` fails while one is out of date. It can't tell for `forms.json`, `homophones.json`, and what `frequency.json` takes from Wiktionary, which need the downloads: there, `tools/deck_lock/` holds the reviewed values.
 3. Read what it lists. It records new ids in `tools/known_ids.txt` and names any id that left the content without an entry in `ids.json` (see below). It also names the reviewed values that changed, which `python3 tools/lock_deck.py --update` accepts.
 4. Run `./gradlew :core:jvmTest`. It fails on duplicate ids, blank fields, topics pointing at missing cards, a version mismatch, or ids that left without being renamed or retired.
 5. Release as usual (see [MAINTAINING.md](../MAINTAINING.md)).

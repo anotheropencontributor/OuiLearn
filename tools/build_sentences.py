@@ -144,7 +144,7 @@ def main(arg):
     built = entries()
     if arg == "--check":
         if current is None or current["entries"] != built:
-            sys.exit("sentences.json is out of date: run python3 tools/build_sentences.py VERSION")
+            sys.exit("sentences.json is out of date: run python3 tools/build_decks.py")
         return
     deck = {
         "id": "sentences",

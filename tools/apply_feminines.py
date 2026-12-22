@@ -101,7 +101,7 @@ def main() -> None:
     if missing:
         raise SystemExit(f"Not in any deck: {', '.join(sorted(missing))}")
     if check and stale:
-        raise SystemExit(f"Feminines not applied ({', '.join(stale[:5])}…): run tools/apply_feminines.py")
+        raise SystemExit(f"Feminines not applied ({', '.join(stale[:5])}…): run tools/build_decks.py")
 
 
 if __name__ == "__main__":

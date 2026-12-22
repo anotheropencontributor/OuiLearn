@@ -84,7 +84,7 @@ def rebuilt(**downloads):
         for script, *args in steps(versions, **downloads):
             run = subprocess.run([sys.executable, str(copy / "tools" / script), *map(str, args)], cwd=copy, capture_output=True, text=True)
             if run.returncode:
-                raise RuntimeError(f"{script} failed:\n{run.stdout}{run.stderr}".rstrip())
+                raise RuntimeError(f"{script} failed: {(run.stderr or run.stdout).strip()}")
         after = {name: (copy / DECKS / name).read_text(encoding="utf-8") for name in before if name != "index.json"}
     return {name: text for name, text in after.items() if content(text) != content(before[name])}
 

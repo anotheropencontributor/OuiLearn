@@ -115,7 +115,7 @@ def main():
     if sys.argv[1:] == ["--check"]:
         current = json.loads(OUT.read_text(encoding="utf-8"))
         if build(current["version"]) != current:
-            sys.exit(f"{OUT.relative_to(ROOT)} is out of date: run python3 tools/build_vocabulary_check.py {current['version'] + 1}")
+            sys.exit(f"{OUT.relative_to(ROOT)} is out of date: run python3 tools/build_decks.py")
         return
     data = build(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

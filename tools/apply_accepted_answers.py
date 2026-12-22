@@ -87,7 +87,7 @@ def main() -> None:
     if found:
         raise SystemExit("\n".join(found))
     if check and stale:
-        raise SystemExit(f"Accepted answers not applied ({', '.join(stale[:5])}…): run tools/apply_accepted_answers.py")
+        raise SystemExit(f"Accepted answers not applied ({', '.join(stale[:5])}…): run tools/build_decks.py")
 
 
 if __name__ == "__main__":

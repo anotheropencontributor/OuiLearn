@@ -10,7 +10,7 @@
 
 """Repo-wide preventative checks for content, localisation, privacy, and Compose patterns.
 
-Runs fast (< 1 s) in CI before Gradle so regressions fail immediately.
+Runs in a few seconds in CI, before Gradle, so regressions fail at once.
 """
 import json
 import re
@@ -213,7 +213,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
             seen_fixes.add(key)
     frequency = [e for e in all_entries.values() if e["id"].startswith("lx-")]
     for entry, field, value in apply_frequency_fixes.differences(frequency):
-        errors.append(("Frequency fixes", f"{entry['id']} {field} is {entry.get(field)!r}, tools want {value!r} (run apply_frequency_fixes.py)"))
+        errors.append(("Frequency fixes", f"{entry['id']} {field} is {entry.get(field)!r}, tools want {value!r} (run build_decks.py)"))
 
     import copy
     # Every example shows the card's own word: fit_examples.py has nothing to change in frequency.json, and
@@ -222,7 +222,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
     fitted = copy.deepcopy({"entries": frequency})
     dropped, added = fit_examples.fit(fitted)
     if fitted["entries"] != frequency:
-        errors.append(("Examples", f"frequency.json: {dropped} examples don't fit their card and {added} could be added (run fit_examples.py)"))
+        errors.append(("Examples", f"frequency.json: {dropped} examples don't fit their card and {added} could be added (run build_decks.py)"))
     lx_ids = {e["id"]: e for e in frequency}
     for entry_id, examples in fit_examples.OWN_EXAMPLES.items():
         if entry_id not in lx_ids:
@@ -246,7 +246,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
         errors.append(("Feminines", f"tools/feminine.tsv: {entry_id} is not in any deck"))
     for entry in all_entries.values():
         if apply_feminines.apply(copy.deepcopy(entry), *apply_feminines.feminine_of(entry, listed, adjective_forms)):
-            errors.append(("Feminines", f"{entry['id']} doesn't have the feminine tools/feminine.tsv or forms.json give it (run apply_feminines.py)"))
+            errors.append(("Feminines", f"{entry['id']} doesn't have the feminine tools/feminine.tsv or forms.json give it (run build_decks.py)"))
 
     # A verb's infinitive is no form of another verb, and the readings build_forms.py takes out stay out.
     # Lexique has such rows (« passer » under prendre), and a tap on the word then opened the wrong card.
@@ -263,7 +263,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                 errors.append(("Word forms", f"forms.json reads the infinitive « {form} » as a form of {entry_id}: add it to NOT_FORMS in build_forms.py"))
     for form, entry_id in [*build_forms.NOT_FORMS.items(), *((form, "*") for form in build_forms.NOT_GRAMMAR)]:
         if entry_id in readings.get(form, []):
-            errors.append(("Word forms", f"forms.json still reads « {form} » as {entry_id} (run build_forms.py)"))
+            errors.append(("Word forms", f"forms.json still reads « {form} » as {entry_id} (run build_decks.py --lexique)"))
     # A row of tools/forms_kept.tsv names cards that exist, and forms.json reads the form in the row's order.
     renamed = json.loads((DECK_DIR / "ids.json").read_text(encoding="utf-8"))["entries"].get("renamed", {})
     kept_rows = build_forms.kept_readings()
@@ -273,7 +273,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                 errors.append(("Word forms", f"tools/forms_kept.tsv: « {form} » goes to {entry_id}, which is no card"))
     for form, ids in build_forms.current_ids(kept_rows, set(all_entries)).items():
         if [i for i in readings.get(form, []) if i in ids] != ids:
-            errors.append(("Word forms", f"forms.json doesn't read « {form} » as tools/forms_kept.tsv lists it ({' '.join(ids)}): run build_forms.py or correct the row"))
+            errors.append(("Word forms", f"forms.json doesn't read « {form} » as tools/forms_kept.tsv lists it ({' '.join(ids)}): run build_decks.py --lexique or correct the row"))
 
     # The reviewed values of the generated decks must match tools/deck_lock/, and every hand fix must
     # still reach a card, so that a rebuild from new Lexique or Wiktionary data changes nothing unseen.
@@ -288,6 +288,8 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                        "Fix the cards, or if every change is wanted, run python3 tools/lock_deck.py --update and commit the lock (MAINTAINING.md)."))
 
     # A deck file is what its sources in tools/ make it: an edit to the JSON alone would be lost in the next build.
+    # Without the downloads this can't tell for forms.json, homophones.json, and what frequency.json takes from
+    # Wiktionary, where the lock above holds the reviewed values.
     import build_decks
     try:
         for name in build_decks.rebuilt():
@@ -315,7 +317,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
             if entry is None:
                 errors.append(("CEFR overrides", f"tools/cefr_overrides.tsv:{lineno}: unknown entry {eid}"))
             elif entry.get("level") != level:
-                errors.append(("CEFR overrides", f"tools/cefr_overrides.tsv:{lineno}: {eid} is {entry.get('level')} in deck, expected {level} (run apply_cefr_overrides.py)"))
+                errors.append(("CEFR overrides", f"tools/cefr_overrides.tsv:{lineno}: {eid} is {entry.get('level')} in deck, expected {level} (run build_decks.py)"))
 
 
     # Unlisted entries (tools/unlisted.tsv) must be marked in the decks and kept out of topics.
@@ -327,7 +329,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
             if eid not in all_entries:
                 errors.append(("Unlisted", f"tools/unlisted.tsv: unknown entry {eid}"))
             elif not all_entries[eid].get("unlisted"):
-                errors.append(("Unlisted", f"{eid} is in tools/unlisted.tsv but not marked (run apply_unlisted.py)"))
+                errors.append(("Unlisted", f"{eid} is in tools/unlisted.tsv but not marked (run build_decks.py)"))
         for eid, entry in all_entries.items():
             # Lesson sentences are unlisted until their lesson is passed (tools/build_sentences.py).
             if entry.get("unlisted") and eid not in listed_ids and entry.get("type") != "sentence":
@@ -348,7 +350,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
             errors.append(("Crude meanings", message))
         for eid, entry in all_entries.items():
             if apply_crude_meanings.apply(copy.deepcopy(entry), crude_listed.get(eid, [])):
-                errors.append(("Crude meanings", f"{eid} doesn't mark the meanings tools/crude_meanings.tsv gives it (run apply_crude_meanings.py)"))
+                errors.append(("Crude meanings", f"{eid} doesn't mark the meanings tools/crude_meanings.tsv gives it (run build_decks.py)"))
             if entry.get("unlisted"):
                 continue
             for gloss in entry.get("en", [])[1:]:
@@ -362,7 +364,7 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
             errors.append(("Accepted answers", message))
         for eid, entry in all_entries.items():
             if apply_accepted_answers.apply(copy.deepcopy(entry), accepted.get(eid, [])):
-                errors.append(("Accepted answers", f"{eid} doesn't have the answers tools/accepted_answers.tsv gives it (run apply_accepted_answers.py)"))
+                errors.append(("Accepted answers", f"{eid} doesn't have the answers tools/accepted_answers.tsv gives it (run build_decks.py)"))
             for answer in entry.get("accept", []):
                 if SLANG_MEANING.search(answer):
                     errors.append(("Accepted answers", f"{eid} takes the slang answer « {answer} »; take it out of tools/accepted_answers.tsv"))

@@ -296,9 +296,12 @@ class PracticeRoundsTest : RoundTests() {
         waitForIdle()
         assertTrue(shows("Not quite"))
         assertEquals(0, container.activityProgress.totals.value.conjugationRight)
+        // The link to the lesson shows once the lessons are read, which can be after the answer.
+        val link = "See the lesson on this tense"
+        waitUntil(timeoutMillis = 30_000) { shows(link) }
         val before = texts()
         leaveAndComeBack(closed = true)
-        waitUntil(timeoutMillis = 30_000) { shows("Next") }
+        waitUntil(timeoutMillis = 30_000) { shows("Next") && shows(link) }
         assertEquals(before, texts())
         // Ten new questions, and each one missed once more, are the whole round.
         var asked = 1

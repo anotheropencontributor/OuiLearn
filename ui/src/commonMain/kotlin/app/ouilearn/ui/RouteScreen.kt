@@ -70,6 +70,7 @@ import app.ouilearn.ui.stats.ProgressPart
 import app.ouilearn.ui.stats.ProgressPartScreen
 import app.ouilearn.ui.stats.StatsScreen
 import app.ouilearn.ui.study.StudyScreen
+import app.ouilearn.ui.today.MovedPage
 import app.ouilearn.ui.today.TodayScreen
 import app.ouilearn.ui.topics.TopicScreen
 import app.ouilearn.ui.topics.TopicsScreen
@@ -145,7 +146,7 @@ fun isTaskRoute(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
+    OnboardingRoute, TodayRoute, is MovedRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
@@ -259,12 +260,22 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         }
     }
     when (route) {
-        OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup, onTriage = { nav.open(PickWordsRoute()) })
+        OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup)
         TodayRoute -> TodayScreen(
             onOpen = { nav.open(it) },
             onLearn = { showLearn(it) },
             onSettings = { nav.openSettings(it.name) },
         )
+        is MovedRoute -> swipe(true) {
+            MovedPage(
+                onBack = if (route.again) ({ nav.close() }) else null,
+                onToday = { if (route.again) nav.showTab(TAB_TODAY) else nav.close() },
+                onPractice = { showLearn(LearnSection.Practice) },
+                onSituations = { nav.open(SituationsRoute) },
+                onSearch = { nav.open(SearchRoute) },
+                onProgress = { nav.showTab(TAB_PROGRESS) },
+            )
+        }
         GenderRoute -> {
             swipe(true) {
                 Centred {
@@ -474,6 +485,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             onTriage = { nav.open(TriageRoute) },
             onTopics = { nav.open(TopicsRoute) },
             onTutorial = { nav.showTab(TAB_TODAY) },
+            onMoved = { nav.open(MovedRoute(again = true)) },
             onResetDone = {
                 tabs.onLearnTab(LearnSection.entries.first().ordinal)
                 nav.restart()

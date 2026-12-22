@@ -206,6 +206,20 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** The view model of Settings, which setup restores a backup with too. */
+@Composable
+internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
+    SettingsViewModel(
+        c.settings, c.backups, c.speaker, c.sounds,
+        autoBackup = c::autoBackupResult,
+        restore = c::restore,
+        resetAll = c::resetEverything,
+        addPassedLessonSentences = { c.study.addLessonSentences(c.lessonProgress.passed) },
+        addListeningCards = { c.study.addListeningCards() },
+        levelChanged = c.study::levelChanged,
+    )
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
@@ -213,23 +227,14 @@ fun SettingsScreen(
     onTriage: () -> Unit,
     onTopics: () -> Unit,
     onTutorial: () -> Unit,
+    onMoved: () -> Unit,
     onRoutine: () -> Unit,
     onResetDone: () -> Unit,
     resetTick: Int = 0,
     /** The folder to open at, by its name, or null for the list. */
     startAt: String? = null,
 ) {
-    val vm = appViewModel { c ->
-        SettingsViewModel(
-            c.settings, c.backups, c.speaker, c.sounds,
-            autoBackup = c::autoBackupResult,
-            restore = c::restore,
-            resetAll = c::resetEverything,
-            addPassedLessonSentences = { c.study.addLessonSentences(c.lessonProgress.passed) },
-            addListeningCards = { c.study.addListeningCards() },
-            levelChanged = c.study::levelChanged,
-        )
-    }
+    val vm = settingsViewModel()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val message by vm.message.collectAsStateWithLifecycle()
     val notesKept by vm.notesKept.collectAsStateWithLifecycle()
@@ -369,7 +374,7 @@ fun SettingsScreen(
         Folder(SettingsFolder.Appearance, nav) { AppearanceFolder(s, { vm.update(it) }, showPreview = nav.query.isEmpty()) }
         Folder(SettingsFolder.Effects, nav) { EffectsFolder(s, vm) }
         Folder(SettingsFolder.Data, nav) { DataFolder(s, vm, ankiLauncher, folderLauncher, importLauncher, exportDialogState, resetDialogState) }
-        Folder(SettingsFolder.About, nav) { AboutFolder(vm, onAbout, onTutorial, feedbackDialogState) }
+        Folder(SettingsFolder.About, nav) { AboutFolder(vm, onAbout, onTutorial, onMoved, feedbackDialogState) }
         if (nav.query.isNotEmpty() && !nav.match.any) {
             Text(
                 stringResource(Res.string.settings_search_none, nav.query),

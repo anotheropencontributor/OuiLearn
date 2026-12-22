@@ -13,9 +13,7 @@
     </plurals>
     <string name="about_summary">Licenses, sources, and credits</string>
     <string name="about_credit_sounds">Sound effects, synthesized for OuiLearn by tools/make_sounds.py</string>
-    <string name="onboarding_step_customize">Customize more</string>
-    <string name="onboarding_topics_help">Pick the areas you need French for. Their words join your new cards, and you can practice each one on its own. Change this any time under Topics.</string>
-    <string name="onboarding_both_summary">Recognize words and produce them</string>
+    <string name="setup_look">The theme and the English spelling follow your device. Change them, and the colors, in Settings.</string>
     <string name="tour_settings_body">Change your level, pace, colors, sounds, and reminders, back up your progress, or replay this tour.\n\nSwipe sideways to move between tabs.</string>
     <string name="tour_settings_body_tap">Change your level, pace, colors, sounds, and reminders, back up your progress, or replay this tour.</string>
     <string name="mistakes_intro">Each one explains the mistake and the fix, with a few quick drills. Start with the ones you recognize in your own French.</string>
@@ -32,7 +30,6 @@
     </plurals>
     <string name="settings_folder_appearance">Theme, colors, text size, and fonts</string>
     <string name="settings_folder_about">Feedback, the tour, licenses, and credits</string>
-    <string name="onboarding_mix_help">Lessons, reading, and Common mistakes are always there to browse and practice; this only decides what comes up in your daily cards. You can change it under Settings, What you study, Card types.</string>
     <string name="settings_colours">Colors</string>
     <string name="info_practice_body">Questions on one thing at a time: genders, verb endings, common mistakes, expressions, linking words, and what to say in a situation. You can also hear a whole text read aloud. When you have finished a lesson with something to practice, that comes first.\n\nPractice here is extra. Your reviews and new cards are on Today.</string>
     <string name="shortcut_gender_long">Practice le or la</string>

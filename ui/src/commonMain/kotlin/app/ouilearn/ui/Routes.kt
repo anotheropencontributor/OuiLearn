@@ -15,6 +15,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable object OnboardingRoute
 @Serializable object TodayRoute
+
+/** Where things went in 2.0.0. It opens over Today once, and [again] from Settings. */
+@Serializable data class MovedRoute(val again: Boolean = false)
+
 @Serializable object BrowseRoute
 
 /** The one search, over words, grammar, lessons, practice, situations, texts, and pages. */

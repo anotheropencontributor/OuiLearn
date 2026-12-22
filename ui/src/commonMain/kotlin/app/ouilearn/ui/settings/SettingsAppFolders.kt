@@ -11,13 +11,6 @@
 
 package app.ouilearn.ui.settings
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,14 +18,8 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.AnimationSpeed
 import app.ouilearn.data.AutoBackupSchedule
 import app.ouilearn.data.CardFont
@@ -40,8 +27,6 @@ import app.ouilearn.data.Palette
 import app.ouilearn.data.RailSide
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
-import app.ouilearn.ui.components.AppSheet
-import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.platform.Launcher
@@ -82,7 +67,6 @@ import app.ouilearn.ui.res.feedback_feature
 import app.ouilearn.ui.res.feedback_help
 import app.ouilearn.ui.res.font_sans
 import app.ouilearn.ui.res.font_serif
-import app.ouilearn.ui.res.onboarding_appearance
 import app.ouilearn.ui.res.rail_side_left
 import app.ouilearn.ui.res.rail_side_right
 import app.ouilearn.ui.res.reset_summary
@@ -111,6 +95,8 @@ import app.ouilearn.ui.res.settings_pure_black
 import app.ouilearn.ui.res.settings_pure_black_help
 import app.ouilearn.ui.res.settings_rail_side
 import app.ouilearn.ui.res.settings_rail_side_help
+import app.ouilearn.ui.res.moved_title
+import app.ouilearn.ui.res.settings_moved_summary
 import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.settings_replay_tour_summary
 import app.ouilearn.ui.res.settings_report_buttons
@@ -140,7 +126,6 @@ internal fun AppearanceFolder(
     s: Settings,
     update: ((Settings) -> Settings) -> Unit,
     showPreview: Boolean = true,
-    showIcon: Boolean = true,
 ) {
     // Colour first: it changes the whole look the most, and the preview below shows it.
     val colours = colourChoices()
@@ -246,7 +231,7 @@ internal fun AppearanceFolder(
             help = stringResource(Res.string.settings_rail_side_help),
         ) { side -> update { it.copy(railSide = side) } }
     }
-    if (showIcon) appContainer().launcherIcons?.let { AppIconRow(it) }
+    appContainer().launcherIcons?.let { AppIconRow(it) }
 }
 
 /**
@@ -287,38 +272,6 @@ private fun AppIconRow(icons: LauncherIcons) {
     ) { picked ->
         icon = picked
         icons.set(picked)
-    }
-}
-
-/** Theme, colours and text size in a sheet, for setup where Settings isn't open yet. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-internal fun AppearanceSheet(onDismiss: () -> Unit) {
-    val container = appContainer()
-    val scope = rememberCoroutineScope()
-    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
-    // On the page's own surface, as in Settings, so the rows and the preview panel read the same.
-    AppSheet(
-        onDismissRequest = onDismiss,
-        fullHeight = true,
-        containerColor = MaterialTheme.colorScheme.surface,
-    ) {
-        val scroll = rememberScrollState()
-        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
-            Column(
-                Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 8.dp, end = 8.dp, bottom = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Text(
-                    stringResource(Res.string.onboarding_appearance),
-                    style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.padding(horizontal = 16.dp).semantics { heading() },
-                )
-                settings?.let { s ->
-                    AppearanceFolder(s, { transform -> scope.launch { container.settings.update(transform) } }, showIcon = false)
-                }
-            }
-        }
     }
 }
 
@@ -424,6 +377,7 @@ internal fun AboutFolder(
     vm: SettingsViewModel,
     onAbout: () -> Unit,
     onTutorial: () -> Unit,
+    onMoved: () -> Unit,
     feedbackDialogState: MutableState<Boolean?>,
 ) {
     var feedbackDialog by feedbackDialogState
@@ -437,5 +391,6 @@ internal fun AboutFolder(
         vm.update { it.copy(tutorialSeen = false) }
         onTutorial()
     }
+    ActionRow(stringResource(Res.string.moved_title), stringResource(Res.string.settings_moved_summary), onMoved)
     ActionRow(stringResource(Res.string.about_title), stringResource(Res.string.about_summary), onAbout)
 }

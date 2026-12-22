@@ -562,7 +562,7 @@ private fun ProductionPrompt(entry: Entry, settings: Settings) {
 internal const val PROMPT_GLOSSES = 2
 
 @Composable
-private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
+internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
     val suggested = when (state.answer?.verdict) {
         null -> null
         Verdict.Correct, Verdict.SameSound -> Rating.Good

@@ -279,7 +279,7 @@ enum Look {
 }
 
 /**
- * A window above the app for the tour after setup and the confetti when the day's routine is done,
+ * A window above the app for the tour and the confetti when the day's routine is done,
  * so they show over a task too. It takes touches only while the tour shows.
  */
 final class OverlayWindow: UIWindow {

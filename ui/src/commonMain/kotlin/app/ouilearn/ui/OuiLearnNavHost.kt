@@ -427,6 +427,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 },
             ) {
                 screen<OnboardingRoute>(fullWidth = true) { back -> page(OnboardingRoute, back) }
+                screen<MovedRoute>(fullWidth = true) { back -> page(back.toRoute<MovedRoute>(), back) }
                 composable<TodayRoute> { back -> TabBox(tabFrame, reselectTicks[0], readable = false) { page(TodayRoute, back) } }
                 screen<GenderRoute>(fullWidth = true) { back -> page(GenderRoute, back) }
                 screen<ConjugationRoute>(fullWidth = true) { back -> page(back.toRoute<ConjugationRoute>(), back) }
@@ -542,7 +543,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false) {
+            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
@@ -556,14 +557,29 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     sidebarRight = railRight,
                 )
             }
-            // Once setup and the tour are done, a copy whose progress goes when it is uninstalled offers
+            // Once setup is done, a copy whose progress goes when it is uninstalled offers
             // daily backups, once: nothing can warn at the moment it is uninstalled.
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
-                if (onboarded && showBar && liveSettings?.tutorialSeen == true && !answered) {
+                if (onboarded && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered) {
                     app.ouilearn.ui.settings.BackupOfferDialog(offer)
                 }
             }
+        }
+    }
+
+    // Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves.
+    // Whatever they opened the app for comes first.
+    var cameForToday by rememberSaveable { mutableStateOf(false) }
+    // When it can't be saved that the page was seen, it must not come back each time Today does.
+    var movedOpened by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(destination, launch, layoutSettings?.movedSeen) {
+        if (layoutSettings?.movedSeen == true) movedOpened = false
+        if (destination?.hasRoute<TodayRoute>() != true) {
+            if (destination != null) cameForToday = false
+        } else if (launch == null && !cameForToday && layoutSettings?.onboarded == true && !layoutSettings.movedSeen && !movedOpened) {
+            movedOpened = true
+            nav.navigate(MovedRoute()) { launchSingleTop = true }
         }
     }
 
@@ -574,8 +590,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (openedAtStart) {
             // Already open: it was the first screen.
             openedAtStart = false
-        } else if (onboarded) {
+        } else if (onboarded && nav.currentDestination?.hasRoute<OnboardingRoute>() != true) {
             when (request) {
+                Launch.Today -> cameForToday = true
                 is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
                     if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
                 }

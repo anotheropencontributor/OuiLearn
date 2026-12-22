@@ -54,6 +54,7 @@ struct TodayWidgetView: View {
             study: entry.snapshot?.study ?? ""
         )
         .containerBackground(for: .widget) { TodayColours(dark: scheme == .dark).background }
+        .widgetURL(URL(string: "ouilearn://today"))
     }
 
     private var face: TodayFace {

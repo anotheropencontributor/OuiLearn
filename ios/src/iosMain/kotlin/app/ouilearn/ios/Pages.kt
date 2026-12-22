@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
@@ -42,8 +43,11 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.window.ComposeUIViewController
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
@@ -53,6 +57,7 @@ import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.IosLanguage
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LookUpRoute
+import app.ouilearn.ui.MovedRoute
 import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.OnboardingRoute
 import app.ouilearn.ui.PhrasebookRoute
@@ -519,13 +524,14 @@ class Pages internal constructor(private val services: IosContainer) {
 
     /**
      * Opens what was asked for from outside the app: a study session, the le or la drill or a search,
-     * for [text] if there is some. Links (`ouilearn://study`, `ouilearn://gender`,
+     * for [text] if there is some, or for the widget and a reminder only the app. Links (`ouilearn://study`, `ouilearn://gender`,
      * `ouilearn://lookup?q=chat`), the actions under the app's icon and the Shortcuts actions all come
      * here. Asked before the pages exist, it waits for them; before setup is done there is nothing to
      * open, as on Android.
      */
     fun follow(place: String, text: String?) {
         asked = when (place) {
+            PLACE_TODAY -> Launch.Today
             PLACE_STUDY -> Launch.Study
             PLACE_GENDER -> Launch.Gender
             PLACE_LOOKUP -> Launch.lookUp(text)
@@ -565,6 +571,10 @@ class Pages internal constructor(private val services: IosContainer) {
             return
         }
         val route: Any = when (launch) {
+            Launch.Today -> {
+                cameForToday = true
+                return
+            }
             is Launch.LookUp -> LookUpRoute(launch.text)
             Launch.Study -> StudyRoute()
             Launch.Gender -> GenderRoute
@@ -581,6 +591,33 @@ class Pages internal constructor(private val services: IosContainer) {
         if (there == route || (there is StudyRoute && route is StudyRoute) || (there is GenderDrillRoute && route == GenderRoute)) return
         front.closePresented()
         if (there is LookUpRoute && route is LookUpRoute) host.replace(front, Page(route, this)) else host.open(front, Page(route, this))
+    }
+
+    /** The widget or a reminder opened the app, so Today stays as it is until the learner comes back to it. */
+    private var cameForToday = false
+
+    /** The page about what moved has been opened, which can't always be saved. */
+    private var movedOpened = false
+
+    /** It is open, so the tour waits. */
+    private var movedShows by mutableStateOf(false)
+
+    /** Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves. */
+    @Composable
+    private fun MovedOnce(page: Page) {
+        val settings by services.settingsState.collectAsState()
+        val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+        val shows = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
+        val waits = settings?.let { it.onboarded && !it.movedSeen } == true
+        LaunchedEffect(shows, waits) {
+            val host = host ?: return@LaunchedEffect
+            if (settings?.movedSeen == true) movedOpened = false
+            if (shows && waits && !movedOpened && asked == null && !cameForToday && host.front() === page) {
+                movedOpened = true
+                host.open(page, Page(MovedRoute(), this@Pages))
+            }
+        }
+        if (shows) DisposableEffect(Unit) { onDispose { cameForToday = false } }
     }
 
     private var skipSetup = false
@@ -603,11 +640,11 @@ class Pages internal constructor(private val services: IosContainer) {
         }
     }
 
-    /** The layer above every page: the confetti when the day's routine is done, the tour after setup, and the list of shortcuts. */
+    /** The layer above every page: the confetti when the day's routine is done, the tour, and the list of shortcuts. */
     fun overlay(): UIViewController = ComposeUIViewController(configure = { opaque = false }) {
         Themed { settings ->
             RoutineCelebration()
-            val tour = settings.onboarded && !settings.tutorialSeen
+            val tour = settings.onboarded && settings.movedSeen && !movedShows && !settings.tutorialSeen
             LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
             if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
             if (tour) {
@@ -696,11 +733,19 @@ class Pages internal constructor(private val services: IosContainer) {
 
     @Composable
     private fun Route(page: Page) {
+        if (page.route == TodayRoute) MovedOnce(page)
+        if (page.route is MovedRoute) {
+            DisposableEffect(Unit) {
+                movedShows = true
+                onDispose { movedShows = false }
+            }
+        }
         val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick, settingsFolder)
         RouteScreen(page.route, page.navigator, tabs)
     }
 
     private companion object {
+        const val PLACE_TODAY = "today"
         const val PLACE_STUDY = "study"
         const val PLACE_GENDER = "gender"
         const val PLACE_LOOKUP = "lookup"

@@ -50,7 +50,7 @@ SUNFLOWER = ("#FFDEA2", "#251A00", "#775A00")
 RIVIERA = ("#95F1FF", "#001F24", "#006874")
 PISTACHIO = ("#C3EFA4", "#121F00", "#3F6927")
 CREAM, GOLD = "#F7F1E3", "#E6D3A0"
-# The app's own one-line summary (onboarding_body), three facts from the short description, and the width the
+# A one-line summary of the app, three facts from the short description, and the width the
 # summary wraps at, chosen so no line ends on a short word.
 LISTING_TEXT = {
     "en-US": ("Learn French words and expressions, and keep them.", "Spaced repetition · A1 to C2 · France and Québec", 360),

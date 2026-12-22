@@ -41,6 +41,7 @@ import app.ouilearn.data.ReminderSchedule
 import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.Launch
 import app.ouilearn.ui.wrap
 import app.ouilearn.widget.TodayWidget
 import java.time.LocalTime
@@ -165,7 +166,7 @@ object Reminders {
         val intent = PendingIntent.getActivity(
             context,
             0,
-            Intent(context, OuiLearnActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            Intent(context, OuiLearnActivity::class.java).putExtra(Launch.EXTRA_TODAY, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)

@@ -48,6 +48,7 @@ import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.text.Inflection
@@ -214,40 +215,7 @@ fun EntryDetails(
         if (settings.showExamples && examples.isNotEmpty()) {
             Section(stringResource(Res.string.section_examples)) {
                 examples.forEach { example ->
-                    // A quote: a bar in the accent colour beside the French and its translation.
-                    val bar = MaterialTheme.colorScheme.primary
-                    Row(verticalAlignment = Alignment.Top, modifier = Modifier.padding(top = 8.dp)) {
-                        Column(
-                            Modifier
-                                .weight(1f)
-                                .drawBehind { drawRect(bar, size = Size(3.dp.toPx(), size.height)) }
-                                .padding(start = 16.dp, top = 4.dp, bottom = 4.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            FrenchText(
-                                fr(example.fr),
-                                ExampleStyle.copy(
-                                    fontFamily = LocalCardFont.current,
-                                    fontSize = ExampleStyle.fontSize * settings.cardTextScale,
-                                    lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
-                                ),
-                                answered = true,
-                            )
-                            Text(
-                                en(example.en),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            if (example.region != Region.All) RegionTag(example.region, Modifier.padding(top = 4.dp))
-                        }
-                        IconButton(onClick = { onSpeak(example.fr) }) {
-                            Icon(
-                                Icons.AutoMirrored.Outlined.VolumeUp,
-                                contentDescription = stringResource(Res.string.action_listen),
-                                modifier = Modifier.size(20.dp),
-                            )
-                        }
-                    }
+                    ExampleQuote(example, settings, onSpeak, Modifier.padding(top = 8.dp))
                 }
             }
         }
@@ -259,6 +227,44 @@ fun EntryDetails(
         }
 
         if (differences) DifferencesSection(entry)
+    }
+}
+
+/** An example of a word: a bar in the accent colour beside the French and its translation. */
+@Composable
+internal fun ExampleQuote(example: Example, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier) {
+    val bar = MaterialTheme.colorScheme.primary
+    Row(verticalAlignment = Alignment.Top, modifier = modifier) {
+        Column(
+            Modifier
+                .weight(1f)
+                .drawBehind { drawRect(bar, size = Size(3.dp.toPx(), size.height)) }
+                .padding(start = 16.dp, top = 4.dp, bottom = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            FrenchText(
+                fr(example.fr),
+                ExampleStyle.copy(
+                    fontFamily = LocalCardFont.current,
+                    fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+                    lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+                ),
+                answered = true,
+            )
+            Text(
+                en(example.en),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (example.region != Region.All) RegionTag(example.region, Modifier.padding(top = 4.dp))
+        }
+        IconButton(onClick = { onSpeak(example.fr) }) {
+            Icon(
+                Icons.AutoMirrored.Outlined.VolumeUp,
+                contentDescription = stringResource(Res.string.action_listen),
+                modifier = Modifier.size(20.dp),
+            )
+        }
     }
 }
 

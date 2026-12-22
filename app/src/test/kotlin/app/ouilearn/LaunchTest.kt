@@ -47,6 +47,7 @@ class LaunchTest {
         assertEquals(Launch.Gender, Launch.from(Intent(Launch.ACTION_GENDER)))
         assertEquals(Launch.Search, Launch.from(Intent(Launch.ACTION_SEARCH)))
         assertEquals(null, Launch.from(Intent(Intent.ACTION_MAIN)))
+        assertEquals(Launch.Today, Launch.from(Intent(Intent.ACTION_MAIN).putExtra(Launch.EXTRA_TODAY, true)))
         assertEquals(null, Launch.from(null))
     }
 

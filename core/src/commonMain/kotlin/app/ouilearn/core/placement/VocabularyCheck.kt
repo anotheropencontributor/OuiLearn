@@ -24,47 +24,34 @@ data class VocabularyCheckFile(val version: Int, val words: List<CheckWord>)
 data class CheckWord(val id: String, val term: String, val level: Level)
 
 /**
- * A yes or no vocabulary check for setup: the learner says which words they know, and the first
- * level whose words they mostly don't know is where their new cards start.
+ * The vocabulary check in setup: the learner picks the words they know on up to three pages, from
+ * easy to hard, and the first level whose words they mostly don't know is where their new cards start.
  */
 object VocabularyCheck {
-    const val PER_LEVEL = 8
+    const val WORDS_A_PAGE = 6
 
-    /** The share of a level's words a learner must know to be past it. */
-    const val KNOWN = 0.7
+    /** The words a beginner is likeliest to know come first, so nobody starts with a page of strangers. They count for nothing. */
+    val OPENERS = listOf(CheckWord("bonjour", "bonjour", Level.A1), CheckWord("merci", "merci", Level.A1))
+
+    /** The levels of each page: A1 has the first, so a beginner is done after it. Knowing C1 leaves only C2, which needs no page. */
+    private val PAGES = listOf(listOf(Level.A1), listOf(Level.A2, Level.B1), listOf(Level.B2, Level.C1))
 
     private val json = Json { ignoreUnknownKeys = true }
 
     fun parse(text: String): VocabularyCheckFile = json.decodeFromString(VocabularyCheckFile.serializer(), text)
 
-    /** [PER_LEVEL] words of each level, easiest level first and shuffled within it. */
-    fun pick(file: VocabularyCheckFile, random: Random = Random.Default): List<CheckWord> =
-        Level.entries.flatMap { level -> file.words.filter { it.level == level }.shuffled(random).take(PER_LEVEL) }
+    /** The pages of a check, the easiest first, with other words each time after the [OPENERS]. */
+    fun pages(file: VocabularyCheckFile, random: Random = Random.Default): List<List<CheckWord>> =
+        PAGES.map { levels ->
+            val openers = if (Level.A1 in levels) OPENERS else emptyList()
+            val each = (WORDS_A_PAGE - openers.size) / levels.size
+            openers + levels.flatMap { level -> file.words.filter { it.level == level && it !in OPENERS }.shuffled(random).take(each) }
+        }
 
     /**
-     * The suggested level as soon as the answers so far settle it, or null while they don't. Words
-     * come level by level, and the first level the learner fails is the answer, so once too many of
-     * a level's words are unknown for it to reach [KNOWN], the rest needn't be asked: a beginner
-     * stops after a few words instead of saying no forty times. [answers] go with [items] in order.
+     * The level the words of [asked] settle, going by the ids the learner knows: the first one where
+     * they know fewer than two words in three, or null when there is none so far.
      */
-    fun settled(items: List<CheckWord>, answers: List<Boolean>): Level? {
-        if (answers.size >= items.size) return result(items.zip(answers))
-        val asked = items.zip(answers)
-        // The level just finished counts too: its last word can be the one that fails it.
-        return Level.entries.firstOrNull { level ->
-            val size = items.count { it.level == level }
-            if (size == 0) return@firstOrNull false
-            val needed = (0..size).first { it.toDouble() / size >= KNOWN }
-            asked.count { it.first.level == level && !it.second } > size - needed
-        }
-    }
-
-    /** The suggested level from the learner's answers: true for "I know it". */
-    fun result(answers: List<Pair<CheckWord, Boolean>>): Level {
-        val byLevel = answers.groupBy { it.first.level }
-        return Level.entries.firstOrNull { level ->
-            val asked = byLevel[level].orEmpty()
-            asked.isNotEmpty() && asked.count { it.second }.toDouble() / asked.size < KNOWN
-        } ?: Level.C2
-    }
+    fun settled(asked: List<CheckWord>, known: Set<String>): Level? =
+        (asked - OPENERS).groupBy { it.level }.entries.sortedBy { it.key }.firstOrNull { (_, words) -> words.count { it.id in known } * 3 < words.size * 2 }?.key
 }

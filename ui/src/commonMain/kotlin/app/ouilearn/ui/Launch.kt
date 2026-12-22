@@ -16,6 +16,12 @@ package app.ouilearn.ui
  * the widget, or on the desktop the menu bar and the tray.
  */
 sealed interface Launch {
+    /**
+     * The app as it was left, or Today: what the widget and a reminder open. It says only that the learner
+     * came for that, so nothing else may open over it.
+     */
+    data object Today : Launch
+
     data class LookUp(val text: String) : Launch
     data object Study : Launch
     data object Gender : Launch
@@ -33,6 +39,8 @@ sealed interface Launch {
     data object Shortcuts : Launch
 
     companion object {
+        /** On the widget's and a reminder's own intent, which otherwise opens the app as its icon does. */
+        const val EXTRA_TODAY = "app.ouilearn.extra.TODAY"
         const val ACTION_STUDY = "app.ouilearn.action.STUDY"
         const val ACTION_GENDER = "app.ouilearn.action.GENDER"
         const val ACTION_SEARCH = "app.ouilearn.action.SEARCH"

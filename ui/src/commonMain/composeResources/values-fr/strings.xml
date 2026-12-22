@@ -339,7 +339,6 @@
     <string name="maturity_young">Connue (récente)</string>
     <string name="maturity_mature">Connue (ancrée)</string>
 
-    <string name="entry_your_progress">Votre progression</string>
     <string name="entry_flags_help">« Je connais » (avant : Maîtrisée) fait revenir la carte tous les quelques mois. « À vérifier » (avant : Fragile) la fait revenir d’ici trois jours, puis souvent jusqu’à ce qu’elle soit ancrée. « Ignorée » la retire des révisions.</string>
     <string name="entry_reset">Réinitialiser la progression</string>
     <string name="entry_reset_title">Réinitialiser cette carte ?</string>
@@ -420,6 +419,71 @@
     <string name="stats_in_14_days">Dans 14 jours</string>
     <string name="stats_tap_day_hint">Touchez un jour pour les détails</string>
     <string name="stats_goal_line_legend">Ligne pointillée : objectif quotidien (%1$d)</string>
+    <!-- Progress -->
+    <plurals name="progress_words_known">
+        <item quantity="one">mot français connu</item>
+        <item quantity="many">de mots français connus</item>
+        <item quantity="other">mots français connus</item>
+    </plurals>
+    <string name="progress_lately">+%1$s en 7 jours</string>
+    <string name="progress_learning">%1$s en cours d’apprentissage</string>
+    <string name="progress_key_known">Connus</string>
+    <string name="progress_key_learning">En cours d’apprentissage</string>
+    <plurals name="progress_marked">
+        <item quantity="one">dont %1$s marqué « Je connais »</item>
+        <item quantity="many">dont %1$s marqués « Je connais »</item>
+        <item quantity="other">dont %1$s marqués « Je connais »</item>
+    </plurals>
+    <string name="progress_share">%1$s sur %2$s</string>
+    <plurals name="progress_levels_done">
+        <item quantity="one">%1$s est terminé</item>
+        <item quantity="many">%1$s sont terminés</item>
+        <item quantity="other">%1$s sont terminés</item>
+    </plurals>
+    <string name="progress_rule">Quand un mot est-il connu ?</string>
+    <string name="progress_rule_answers">Un mot compte dès que vos réponses font passer une de ses cartes au-delà des premières étapes.</string>
+    <string name="progress_rule_mark">Il compte tout de suite quand vous le marquez « Je connais ».</string>
+    <string name="progress_rule_forgotten">Si vous l’oubliez plus tard, il compte toujours. Il revient en révision.</string>
+    <string name="progress_rule_not_yet">Les mots tout juste commencés ou marqués « À vérifier » sont en cours d’apprentissage, et les mots ignorés ne comptent pas.</string>
+    <string name="progress_slipping">Encore fragiles</string>
+    <string name="progress_slipping_help">Oubliés au moins deux fois ces 30 derniers jours</string>
+    <plurals name="progress_practise">
+        <item quantity="one">Revoir ce mot</item>
+        <item quantity="many">Revoir ces %1$d mots</item>
+        <item quantity="other">Revoir ces %1$d mots</item>
+    </plurals>
+    <string name="progress_week">Cette semaine</string>
+    <plurals name="progress_streak_best">
+        <item quantity="one">%1$s jour, votre record</item>
+        <item quantity="many">%1$s jours, votre record</item>
+        <item quantity="other">%1$s jours, votre record</item>
+    </plurals>
+    <plurals name="progress_streak">
+        <item quantity="one">%1$s jour · record : %2$s</item>
+        <item quantity="many">%1$s jours · record : %2$s</item>
+        <item quantity="other">%1$s jours · record : %2$s</item>
+    </plurals>
+    <string name="progress_streak_none">Atteignez votre objectif pour commencer une série</string>
+    <string name="progress_history">Calendrier et révisions</string>
+    <plurals name="progress_days_this_month">
+        <item quantity="one">%1$d jour de révision ce mois-ci</item>
+        <item quantity="many">%1$d jours de révision ce mois-ci</item>
+        <item quantity="other">%1$d jours de révision ce mois-ci</item>
+    </plurals>
+    <string name="progress_lessons_reading">Leçons et lecture</string>
+    <plurals name="progress_lessons_done">
+        <item quantity="one">%1$d leçon terminée</item>
+        <item quantity="many">%1$d leçons terminées</item>
+        <item quantity="other">%1$d leçons terminées</item>
+    </plurals>
+    <plurals name="progress_texts_read">
+        <item quantity="one">%1$d texte lu</item>
+        <item quantity="many">%1$d textes lus</item>
+        <item quantity="other">%1$d textes lus</item>
+    </plurals>
+    <string name="list_two">%1$s et %2$s</string>
+    <string name="list_more">%1$s, %2$s</string>
+    <string name="list_last">%1$s et %2$s</string>
     <string name="reminder_times_hint">Touchez une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="reminder_add">Ajouter une heure</string>
     <string name="reminder_remove">Supprimer le rappel</string>
@@ -429,7 +493,6 @@
     <string name="reminder_permission_denied">Les notifications sont désactivées pour OuiLearn</string>
     <string name="action_open_settings">Ouvrir les réglages</string>
     <string name="stats_lessons">Leçons</string>
-    <string name="stats_by_level">Mots par niveau</string>
     <string name="action_decrease">Diminuer</string>
     <string name="action_increase">Augmenter</string>
     <string name="stats_cards">Cartes</string>
@@ -1155,13 +1218,6 @@
     <string name="stats_next_month">Mois suivant</string>
     <string name="stats_calendar_studied">Révisé</string>
     <string name="stats_calendar_goal_met">Objectif atteint</string>
-    <string name="stats_hard">Les mots qui vous font trébucher</string>
-    <string name="stats_hard_help">Oubliés au moins deux fois ces 30 derniers jours. Touchez-en un pour le revoir.</string>
-    <plurals name="stats_misses">
-        <item quantity="one">%1$d fois</item>
-        <item quantity="many">%1$d fois</item>
-        <item quantity="other">%1$d fois</item>
-    </plurals>
     <!-- 0.3.0: lessons and the easier-word list -->
     <string name="sayit_tab_lessons">Leçons</string>
     <string name="sayit_tab_situations">Situations</string>
@@ -1658,7 +1714,6 @@
     <string name="tour_learn_body_click">Des leçons de A1 à C2, des textes à lire à tous les niveaux, des chansons et des fables à la philosophie et au droit, et des exercices sur le genre, les verbes et les expressions.\n\nCliquez sur un mot pour voir ce qu’il veut dire et l’ajouter à vos cartes.</string>
     <string name="tour_states_body_click">Cherchez des mots, des leçons et des textes, ou cliquez sur + pour créer votre carte.\n\nSur la page d’un mot, indiquez ce que vous savez :\nJe connais : revient rarement.\nÀ vérifier : revient d’ici trois jours.\nIgnorée : mise de côté jusqu’à ce que vous la repreniez.</string>
     <string name="tour_settings_body_click">Changez votre niveau, votre rythme, les couleurs, les sons et les rappels, sauvegardez votre progression ou revoyez cette visite.\n\nLe menu Aller et ses raccourcis permettent de changer de page.</string>
-    <string name="stats_hard_help_click">Oubliés au moins deux fois ces 30 derniers jours. Cliquez sur l’un d’eux pour le revoir.</string>
     <string name="lesson_tap_hint_click">Cliquez sur un mot français pour voir ce qu’il veut dire.</string>
     <string name="lesson_build_tap_click">Cliquez sur les mots ci-dessous pour construire la phrase.</string>
     <string name="settings_lesson_translations_help_click">Désactivée, l’anglais reste caché jusqu’à ce que vous cliquiez sur « Voir l’anglais », pour essayer de comprendre le français d’abord.</string>
@@ -1707,6 +1762,7 @@
     <!-- The iPhone and iPad app: reminders handed over ahead of time, and what iOS itself shows. -->
     <string name="settings_reminder_help_ahead">Envoyé seulement si l’objectif n’est pas atteint et que des cartes attendent. Les rappels s’arrêtent après deux semaines sans ouvrir OuiLearn.</string>
     <string name="backup_file_kind">Sauvegarde OuiLearn</string>
+    <string name="photos_reason">OuiLearn ajoute à vos photos l’image que vous enregistrez. Vos autres photos lui restent invisibles.</string>
     <string name="siri_study">Réviser avec %1$s</string>
     <string name="siri_lookup">Rechercher un mot dans %1$s</string>
     <string name="settings_app_icon_help_told">L’icône sur l’écran d’accueil. iOS affiche un message chaque fois qu’elle change.</string>

@@ -388,7 +388,6 @@
     <string name="maturity_young">Known (recent)</string>
     <string name="maturity_mature">Known (settled)</string>
 
-    <string name="entry_your_progress">Your progress</string>
     <string name="entry_flags_help">“I know it” (called Mastered before) brings the card back every few months. “Not sure” (called Shaky before) brings it back within three days, then often until it settles. “Ignored” keeps it out of study.</string>
     <string name="entry_reset">Reset progress</string>
     <string name="entry_reset_title">Reset this card?</string>
@@ -466,6 +465,62 @@
     <string name="stats_in_14_days">In 14 days</string>
     <string name="stats_tap_day_hint">Tap a day for details</string>
     <string name="stats_goal_line_legend">Dashed line: daily goal (%1$d)</string>
+    <!-- Progress -->
+    <plurals name="progress_words_known">
+        <item quantity="one">French word known</item>
+        <item quantity="other">French words known</item>
+    </plurals>
+    <string name="progress_lately">+%1$s in 7 days</string>
+    <string name="progress_learning">%1$s being learned</string>
+    <string name="progress_key_known">Known</string>
+    <string name="progress_key_learning">Being learned</string>
+    <plurals name="progress_marked">
+        <item quantity="one">%1$s of them you marked “I know it”</item>
+        <item quantity="other">%1$s of them you marked “I know it”</item>
+    </plurals>
+    <string name="progress_share">%1$s of %2$s</string>
+    <plurals name="progress_levels_done">
+        <item quantity="one">%1$s is done</item>
+        <item quantity="other">%1$s are done</item>
+    </plurals>
+    <string name="progress_rule">What counts as known?</string>
+    <string name="progress_rule_answers">A word counts once your answers take one of its cards past its first steps.</string>
+    <string name="progress_rule_mark">It counts straight away when you mark it “I know it”.</string>
+    <string name="progress_rule_forgotten">Forgetting it later doesn’t take it away. The word comes back for review.</string>
+    <string name="progress_rule_not_yet">Words you have only just started or marked “Not sure” are being learned, and ignored words don’t count.</string>
+    <string name="progress_slipping">Still slipping</string>
+    <string name="progress_slipping_help">Forgotten at least twice in the last 30 days</string>
+    <plurals name="progress_practise">
+        <item quantity="one">Practise this one</item>
+        <item quantity="other">Practise these %1$d</item>
+    </plurals>
+    <string name="progress_week">This week</string>
+    <plurals name="progress_streak_best">
+        <item quantity="one">%1$s day, your best</item>
+        <item quantity="other">%1$s days, your best</item>
+    </plurals>
+    <plurals name="progress_streak">
+        <item quantity="one">%1$s day · best %2$s</item>
+        <item quantity="other">%1$s days · best %2$s</item>
+    </plurals>
+    <string name="progress_streak_none">Meet your goal to start a streak</string>
+    <string name="progress_history">Calendar and reviews</string>
+    <plurals name="progress_days_this_month">
+        <item quantity="one">%1$d day studied this month</item>
+        <item quantity="other">%1$d days studied this month</item>
+    </plurals>
+    <string name="progress_lessons_reading">Lessons and reading</string>
+    <plurals name="progress_lessons_done">
+        <item quantity="one">%1$d lesson done</item>
+        <item quantity="other">%1$d lessons done</item>
+    </plurals>
+    <plurals name="progress_texts_read">
+        <item quantity="one">%1$d text read</item>
+        <item quantity="other">%1$d texts read</item>
+    </plurals>
+    <string name="list_two">%1$s and %2$s</string>
+    <string name="list_more">%1$s, %2$s</string>
+    <string name="list_last">%1$s, and %2$s</string>
     <string name="reminder_times_hint">Tap a time to change it, or add another</string>
     <string name="reminder_add">Add time</string>
     <string name="reminder_remove">Remove reminder</string>
@@ -475,7 +530,6 @@
     <string name="reminder_permission_denied">Notifications are turned off for OuiLearn</string>
     <string name="action_open_settings">Open settings</string>
     <string name="stats_lessons">Lessons</string>
-    <string name="stats_by_level">Words by level</string>
     <string name="action_decrease">Decrease</string>
     <string name="action_increase">Increase</string>
     <string name="stats_cards">Cards</string>
@@ -1197,12 +1251,6 @@
     <string name="stats_next_month">Next month</string>
     <string name="stats_calendar_studied">Studied</string>
     <string name="stats_calendar_goal_met">Goal met</string>
-    <string name="stats_hard">Words that trip you up</string>
-    <string name="stats_hard_help">Forgotten at least twice in the last 30 days. Tap one to look at it again.</string>
-    <plurals name="stats_misses">
-        <item quantity="one">%1$d time</item>
-        <item quantity="other">%1$d times</item>
-    </plurals>
     <!-- 0.3.0: lessons and the easier-word list -->
     <string name="sayit_tab_lessons">Lessons</string>
     <string name="sayit_tab_situations">Situations</string>
@@ -1680,7 +1728,6 @@
     <string name="tour_learn_body_click">Lessons from A1 to C2, texts to read at every level, from songs and fables to philosophy and law, and practice for genders, verbs, and expressions.\n\nClick any word to see what it means and add it to your cards.</string>
     <string name="tour_states_body_click">Search for words, lessons, and texts, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
-    <string name="stats_hard_help_click">Forgotten at least twice in the last 30 days. Click one to look at it again.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>
     <string name="lesson_build_tap_click">Click the words below to build the sentence.</string>
     <string name="settings_lesson_translations_help_click">When off, the English stays hidden until you click Show English, so you can try to understand the French first.</string>
@@ -1734,6 +1781,7 @@
     <!-- The iPhone and iPad app: reminders handed over ahead of time, and what iOS itself shows. -->
     <string name="settings_reminder_help_ahead">Only sent if you haven’t met your goal and cards are waiting. Reminders stop after two weeks without opening OuiLearn.</string>
     <string name="backup_file_kind">OuiLearn backup</string>
+    <string name="photos_reason">OuiLearn adds the picture you save to your photos. It can’t see the ones you have.</string>
     <string name="siri_study">Study with %1$s</string>
     <string name="siri_lookup">Look up a word in %1$s</string>
     <string name="settings_app_icon_help_told">The icon on your Home Screen. iOS shows a message each time it changes.</string>

@@ -161,9 +161,11 @@ fun StudyScreen(
     onOpenEntry: (String) -> Unit,
     /** Opens another session in this one's place; true to start it with the next batch past the day's limits. */
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
+    /** Words to practise freely, joined by commas, instead of the day's cards. */
+    words: String? = null,
 ) {
-    val vm = appViewModel(key = "study-$topic-${mode.name}-$more") {
-        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised)
+    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}") {
+        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty())
     }
     val state by vm.state.collectAsStateWithLifecycle()
     // A card has the session's overview beside it. The end of a session and the wait for a
@@ -299,7 +301,7 @@ private fun StudyPage(
                         add(NativeBarButton(stringResource(Res.string.flag_shaky_action), "exclamationmark.triangle", !state.saving, false, { vm.flag(Flag.Shaky) }))
                         add(NativeBarButton(stringResource(Res.string.flag_ignored_action), "eye.slash", !state.saving, false, { vm.flag(Flag.Ignored) }))
                         add(NativeBarButton(stringResource(Res.string.action_open_entry), "book", true, false, { state.entry?.let { onOpenEntry(it.id) } }))
-                        if (topic == null) {
+                        if (topic == null && !state.practice) {
                             add(NativeBarButton(stringResource(Res.string.settings_mix_easier), "", true, mix, { vm.setMixEasier(!mix) }))
                         }
                         if (fewButtons && reports && state.entry != null) {
@@ -334,10 +336,10 @@ private fun StudyPage(
                                 if (fewButtons) {
                                     MenuCheck(stringResource(Res.string.study_type_answers), state.typing) { menuOpen = false; vm.setTyping(!state.typing) }
                                 }
-                                if (topic == null) {
+                                if (topic == null && !state.practice) {
                                     MenuCheck(stringResource(Res.string.settings_mix_easier), mix) { menuOpen = false; vm.setMixEasier(!mix) }
                                 }
-                                if (fewButtons || topic == null) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
+                                if (fewButtons || topic == null && !state.practice) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
                                 listOf(Res.string.flag_mastered_action to Flag.Mastered, Res.string.flag_shaky_action to Flag.Shaky, Res.string.flag_ignored_action to Flag.Ignored).forEach { (label, flag) ->
                                     DropdownMenuItem(text = { Text(stringResource(label)) }, enabled = !state.saving, onClick = { menuOpen = false; vm.flag(flag) })
                                 }

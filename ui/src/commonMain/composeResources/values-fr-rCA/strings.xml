@@ -8,6 +8,7 @@
     <string name="entry_reset_title">Réinitialiser cette carte?</string>
     <string name="entry_delete_title">Supprimer cette carte?</string>
     <string name="edit_discard_title">Abandonner les modifications?</string>
+    <string name="progress_rule">Quand un mot est-il connu?</string>
     <string name="backup_confirm_title">Remplacer la progression sur cet appareil?</string>
     <string name="about_content_body">Les cartes, les leçons et les traductions sont partagées sous licence CC BY-SA 4.0. Les expressions, tournures, situations et leçons, ainsi que les adaptations en français simple et les textes du quotidien de Lecture, ont été écrits pour OuiLearn. Les textes originaux de Lecture sont dans le domaine public; chacun reprend l’édition imprimée indiquée sous le texte, telle que transcrite sur Wikisource. Deux exceptions : la Constitution française, tirée de Légifrance, est réutilisée sous Licence Ouverte 2.0, et la Charte canadienne des droits et libertés est reproduite dans ses deux langues officielles en vertu du Décret sur la reproduction de la législation fédérale du Canada. La liste de fréquence combine Lexique 4.15 avec des traductions et des exemples du Wiktionary anglais, et les formes qui permettent de toucher n’importe quel mot d’une phrase viennent aussi de Lexique 4.15. Les corrections sont les bienvenues.</string>
     <string name="onboarding_level">Où en est votre français?</string>

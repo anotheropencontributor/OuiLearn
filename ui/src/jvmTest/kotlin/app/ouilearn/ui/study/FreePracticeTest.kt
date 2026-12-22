@@ -150,6 +150,27 @@ class FreePracticeTest {
         assertEquals(before - 1, practised)
     }
 
+    /** Practise these on Progress: the words asked for, in their order, whatever their state. */
+    @Test
+    fun chosenWordsArePractisedWithoutReviews() = runBlocking {
+        StudyRepository(db).setFlag("w2", Flag.Ignored, settings.current())
+        val before = db.cards().touched()
+        val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
+        val practice = StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = null, words = listOf("w5", "w2", "w3", "gone"))
+        withTimeout(10_000) { while (practice.state.value.card == null) delay(20) }
+        assertTrue(practice.state.value.practice)
+        assertEquals(2, practice.state.value.remaining)
+        assertEquals("w5", practice.state.value.card!!.entryId)
+        repeat(2) {
+            practice.reveal()
+            practice.grade(Rating.Good)
+            settle()
+        }
+        assertTrue(practice.state.value.finished)
+        assertEquals(before, db.cards().touched())
+        assertEquals(0, practised)
+    }
+
     @Test
     fun aMarkFromTheMenuIsSaved() = runBlocking {
         val id = vm.state.value.card!!.entryId

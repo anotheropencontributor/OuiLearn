@@ -6,6 +6,10 @@
         <item quantity="one">You practiced %1$d card. It didn’t count as a review, so its next review date stays the same.</item>
         <item quantity="other">You practiced %1$d cards. They didn’t count as reviews, so their next review dates stay the same.</item>
     </plurals>
+    <plurals name="progress_practise">
+        <item quantity="one">Practice this one</item>
+        <item quantity="other">Practice these %1$d</item>
+    </plurals>
     <string name="about_summary">Licenses, sources, and credits</string>
     <string name="about_credit_sounds">Sound effects, synthesized for OuiLearn by tools/make_sounds.py</string>
     <string name="onboarding_step_customize">Customize more</string>

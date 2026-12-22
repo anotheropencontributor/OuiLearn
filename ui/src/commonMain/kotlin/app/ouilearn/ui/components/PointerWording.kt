@@ -33,8 +33,6 @@ import app.ouilearn.ui.res.settings_lesson_translations_help
 import app.ouilearn.ui.res.settings_lesson_translations_help_click
 import app.ouilearn.ui.res.settings_mark_words_summary
 import app.ouilearn.ui.res.settings_mark_words_summary_click
-import app.ouilearn.ui.res.stats_hard_help
-import app.ouilearn.ui.res.stats_hard_help_click
 import app.ouilearn.ui.res.stats_tap_day_hint
 import app.ouilearn.ui.res.stats_tap_day_hint_click
 import app.ouilearn.ui.res.tour_grading_body
@@ -58,7 +56,6 @@ internal val clickWording: Map<StringResource, StringResource> by lazy {
         Res.string.tour_learn_body to Res.string.tour_learn_body_click,
         Res.string.tour_states_body to Res.string.tour_states_body_click,
         Res.string.tour_settings_body to Res.string.tour_settings_body_click,
-        Res.string.stats_hard_help to Res.string.stats_hard_help_click,
         Res.string.lesson_tap_hint to Res.string.lesson_tap_hint_click,
         Res.string.lesson_build_tap to Res.string.lesson_build_tap_click,
         Res.string.settings_lesson_translations_help to Res.string.settings_lesson_translations_help_click,

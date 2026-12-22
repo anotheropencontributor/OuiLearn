@@ -115,6 +115,8 @@ class StudyViewModel(
     private val practiceChoice: Boolean? = null,
     /** Opened to keep going after the day's cards: when none of those is ready, the next batch starts at once. */
     private val startWithMore: Boolean = false,
+    /** Words to go through as free practice, whatever their state, instead of the day's cards. */
+    private val words: List<String> = emptyList(),
     /** Told of each of the topic's words the first time it is answered in free practice, and of one taken back (-1). */
     private val onPractised: (topic: String, words: Int) -> Unit = { _, _ -> },
 ) : ViewModel() {
@@ -135,7 +137,7 @@ class StudyViewModel(
     private val spelledLikeAnother = HashSet<String>()
 
     /**
-     * Free practice of [topic]: the topic's cards in any state, graded only in memory. Again brings a
+     * Free practice of [topic] or of [words]: their cards in any state, graded only in memory. Again brings a
      * card back a few cards later. Ratings write no reviews, so when each word comes up stays the
      * same; marks from the menu and notes still save.
      */
@@ -161,10 +163,14 @@ class StudyViewModel(
             reviewedBefore = today.reviewedToday
             bestBefore = today.streak.best
             val settings = settingsRepo.current()
-            practice = topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
+            practice = words.isNotEmpty() || topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
             _state.update { it.copy(settings = settings, practice = practice) }
             cards = SessionCards(practice)
-            val first = if (practice && topic != null) repo.practiceSession(settings, topic) else {
+            val first = if (words.isNotEmpty()) {
+                repo.practiceWords(settings, words)
+            } else if (practice && topic != null) {
+                repo.practiceSession(settings, topic)
+            } else {
                 val session = repo.buildSession(settings, topic, mode)
                 easierIds += session.easier
                 session.cards

@@ -27,8 +27,14 @@ import kotlinx.serialization.Serializable
 @Serializable data class GrammarPointRoute(val id: String)
 @Serializable object SituationsRoute
 @Serializable object ProgressRoute
+
+/** What Progress keeps one tap down: [part] is the name of a `ProgressPart`. */
+@Serializable data class ProgressPartRoute(val part: String)
 @Serializable object SettingsRoute
-@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false)
+
+/** [words], ids joined by commas, makes the session free practice of those words. */
+@Serializable data class StudyRoute(val topic: String? = null, val mode: String = app.ouilearn.data.StudyMode.All.name, val more: Boolean = false, val words: String? = null)
+
 @Serializable object TopicsRoute
 @Serializable object MistakesRoute
 @Serializable data class MistakeRoute(val id: String)

@@ -30,6 +30,7 @@ import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.info_situations_title
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.mistakes_title
+import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
@@ -67,6 +68,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<ReadingRoute>() -> Res.string.info_reading_title
         destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() || destination.hasRoute<PractiseRoute>() -> Res.string.info_situations_title
         destination.hasRoute<RoutineRoute>() -> Res.string.routine_screen_title
+        destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<TriageRoute>() -> Res.string.triage_title
         destination.hasRoute<PickWordsRoute>() -> Res.string.pick_title
         destination.hasRoute<LookUpRoute>() -> Res.string.lookup_title

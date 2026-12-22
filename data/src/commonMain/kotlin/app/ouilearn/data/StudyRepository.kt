@@ -276,6 +276,18 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         db.cards().practice(StudyScope(settings), topic, limit = PRACTICE_WORDS * 2).distinctBy { it.entryId }.take(PRACTICE_WORDS)
 
     /**
+     * Cards for practising [words] freely, such as those that keep slipping: one direction each, the
+     * one forgotten most, in the order given. As in [practiceSession], nothing is written.
+     */
+    suspend fun practiceWords(settings: Settings, words: List<String>): List<CardEntity> {
+        val directions = settings.studyDirections
+        val cards = words.distinct().chunked(QUERY_CHUNK).flatMap { db.cards().forEntries(it) }
+            .filter { it.flag != Flag.Ignored && it.direction in directions }
+            .groupBy { it.entryId }
+        return words.distinct().mapNotNull { id -> cards[id]?.maxByOrNull { it.lapses } }
+    }
+
+    /**
      * How many cards [buildQueue] would show besides new ones, by the same rules: every card in its
      * learning steps, then one direction per word, up to what is left of the daily review limit. Today,
      * the widget and the reminder use it, so the number they show is the number a session holds.

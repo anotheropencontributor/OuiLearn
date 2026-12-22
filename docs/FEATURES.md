@@ -4,14 +4,26 @@ What each screen and feature does in the code, and why it is done that way. [ARC
 
 ## Practice
 
+### What the trainers share
+
+Code: `ui/components`, `core/practice`, `TrainerResults` and the setup classes in `data`.
+
+- First page: `TrainerPage` lays out the card (`TrainerCard`), the single choices (`ExampleTileGrid` for tenses, `TrainerChoices` for the others), and the French worth keeping, on a `NotePanel`. From 840 dp of a wide layout (`TrainerColumnsWidth`) the choices stand beside the other two. `SetupPage` holds every option, behind **Change**.
+- Last result: `AppServices.keepResult` stores the last round of each trainer (`Trainer`) in `Settings.trainerResults` (key `trainer_results`), with first tries only. Only a round the card started is stored. A single tense, a single kind of question, a link from a lesson, and one mistake's own drills leave both the result and the choice alone.
+- What a page shows for the day (`VerbOfTheDay`, `GenderTrainer.endingOfTheDay`, `phrasesOfTheDay`) is picked from the study day, so it is the same until the next one.
+- Rounds: `Round` keeps the order, the misses, and which of them were put right when they came back (`putRight`). A round held on the page is saved by `rememberRound`, and one held in a view model by `KeepRound`, which writes it as text (`saved` and `restore`). A round is built again from its seed and checked against what was saved, so Android can close the app in the middle of one.
+- `RoundBar` is the top bar of a round and of its end. `Ask` draws the question, `ShowAnswer` gives a typed one up, and `EndPage` with `MissedSentences` or `ReviewList` makes the end.
+
 ### Le or la
 
 Code: `ui/gender`, `core/gender`.
 
-A lesson and rounds of 20 nouns.
+The endings, and practice of the nouns or of the endings themselves.
 
-- The lesson lists the endings, the exceptions, and the words that change meaning, from `gender.json`.
-- Exceptions at C1 and C2 carry a `level` in `gender.json`. `GenderFile.withExceptions` leaves them out of the lesson and the rounds, and the sheet for an ending leaves out its C1 and C2 nouns, unless `Settings.genderAdvancedExceptions` (key `gender_advanced_exceptions`) is on. The key is only stored once the learner sets it. Until then, `genderAdvancedExceptionsOn` follows the level and is on from C1. The switch is on the Le or la page above the button that starts a round, in its info sheet, and in Settings.
+- The page starts practice as the other trainers do: until the learner stops, a round of 20 nouns, or endings only. The choice is kept in `GenderSetup` (`gender_practice.xml`). Before there is one, a new learner gets a round of 20, and someone who practised before 2.0.0 goes on without an end (`GenderPractice.default`).
+- The ending on the first page is one with exceptions that at least 50 of the nouns have (`COMMON_ENDINGS`, which `GenderTrainerTest` checks against the decks).
+- Under that, it lists the endings, the exceptions, and the words that change meaning, from `gender.json`.
+- Exceptions at C1 and C2 carry a `level` in `gender.json`. `GenderFile.withExceptions` leaves them out of the lesson and the rounds, and the sheet for an ending leaves out its C1 and C2 nouns, unless `Settings.genderAdvancedExceptions` (key `gender_advanced_exceptions`) is on. The key is only stored once the learner sets it. Until then, `genderAdvancedExceptionsOn` follows the level and is on from C1. The switch is behind **Change**, in the page's info sheet, and in Settings.
 - `GenderTrainer.round` builds each round. Missed words, exceptions, and words that change meaning come first. Half of what is left comes from every noun up to one level above the learner's, and the rest from the most frequent nouns.
 - After each answer the trainer explains the ending rule and adds the ending's `note` where it has one (-eur, where meaning splits the words better than counting does). It flags exceptions. For a word that changes meaning with its gender, the meaning asked about stands out, and the sentence for the right gender is in bold (`boldPart`). For nouns where l' hides the gender, it suggests un or une.
 - **Add this ending to my cards** saves the rule as one of the learner's own cards, with a fixed id per ending (`DeckRepository.endingRuleId`), so adding it twice keeps one card. Those cards start with a hyphen (*-ence*). Browse leaves them out unless the **My cards** filter is on, and word taps never match them.
@@ -21,7 +33,7 @@ A lesson and rounds of 20 nouns.
 
 Code: `ui/conjugation`, `core/conjugation`.
 
-Endless practice of verb forms, opened from Today under Topics.
+Practice of verb forms, in rounds or without an end, opened from Today under Topics.
 
 - Verbs: `TrainerWords.conjugationVerbs` lists the listed, non-slang verbs at the learner's levels, most frequent first, from one decoded list per region. With Common verbs first it takes every level.
 - Questions: `ConjugationDrill` asks about a verb, a tense the learner picked, and a person. It uses `FrenchConjugator` for the French and `EnglishVerbGloss` for the English. It favours common verbs by taking the lower of two random positions.
@@ -30,7 +42,10 @@ Endless practice of verb forms, opened from Today under Topics.
 - English answers take any subject and choice the translation lists, contractions, and the other ways to say a tense (`EnglishVerbGloss.alsoAccepted`). So *I am eating* is right for the present, *I was eating* and *I ate* for the imparfait, and *I just ate* for the passé récent. When the answer is one of these other forms, the feedback says **Also right** above the form it shows (`ConjugationDrill.isOtherForm`).
 - Wrong answers: for a wrong French answer, `ConjugationDrill.diagnose` says what it can tell. That can be the other auxiliary, a form that goes with other subjects, or the right person of another tense. For *monter* and the other verbs of movement, it adds that avoir is right with a direct object.
 - Verbs only used in the third person (*advenir*, *résulter*, *incomber*, *urger*, *échoir*, *éclore*, *seoir*, *s'ensuivre*) are asked for il and ils alone, and never in the imperative. *Renaître* is not asked in the compound tenses (`FrenchConjugator.compoundTensesUnused`). A verb that lacks some forms (*faillir*, *frire*, *clore*, *choir*, *paître*) is asked only the tenses and persons it has: `conjugate` leaves out a tense French doesn't use and blanks a person it doesn't use.
-- `ConjugationSession` brings a missed question back three questions later, once. It is kept in memory only, so there is no second queue.
+- `ConjugationSession` brings a missed question back three questions later, once. A round of 10 or 20 (`ConjugationChoices.length`) counts new questions, asks each one once while there are others to ask, and brings up whatever still waits before it ends. The round is never stored with the learner's progress, so there is no second queue.
+- While the tenses follow the level (`tensesPicked` is false), the card is named after the level. A single tense or a link never changes that.
+- `ConjugationChoices.lengthFor` gives a new learner 10 questions. Someone who practised before rounds had a length goes on without an end until they choose.
+- The verb on the first page comes from `VerbOfTheDay.pick`: one the learner has started, with all six persons, and otherwise one of the 60 most common at their levels. It is in one of their tenses, another each day, and never in the imperative. **Look one up** opens any verb the trainer knows.
 - Right answers on the first try count in `ActivityProgress` for the points and stars. **Add to my cards** adds the verb to new cards with a priority, and **Make a card** adds the exact form as one of the learner's own cards.
 - The screen's choices are kept in `ConjugationSetup` (`conjugation_practice.xml`).
 - Until the learner ticks or unticks a tense, the tenses follow their level (`ConjugationDrill.defaultTenses`, through `ConjugationChoices.tensesFor`). A1 has the present, passé composé, and futur proche. A2 adds the imparfait, futur simple, passé récent, and imperative. B1 has the passé composé, imparfait, futur simple, plus-que-parfait, conditionnel, and subjonctif. B2 has the plus-que-parfait, futur antérieur, conditionnel and conditionnel passé, and subjonctif and subjonctif passé. C1 and C2 add the passé simple.
@@ -53,7 +68,7 @@ Code: `ui/phrases`, `core/phrases`.
 - Where the gap holds an adverb of the sentence's own (*vaut vraiment le coup*), the phrase typed without it is right too. Where the sentence elides the phrase (*Pour peu qu'il fasse beau*), the phrase typed in full is right too (`PhraseDrill.unelided`), and a space follows the blank.
 - What it does shows the word's example, with the word in bold, when the word has one job.
 - Feedback: after every answer it shows the card's note (`PhraseItem.note`, left out for the other region's stand-in) and, after a wrong pick, what that choice is in the other language (`PhraseQuestion.glosses`). **Other choices** shows the rest. For What it does, it shows the two easiest words that do only each other job.
-- A missed question comes back once at the end, and only first tries count (`Round` in `core/practice`, which lessons, Le or la, and Common mistakes use too). The round lives in memory, so there is no second queue.
+- A missed question comes back once at the end, and only first tries count (`Round` in `core/practice`, which lessons, Le or la, and Common mistakes use too). The round is never stored with the learner's progress, so there is no second queue.
 - Points: a right answer on the first try, or one counted as right, goes to `ActivityProgress.recordPhraseRight`. That counts it for the points and stars (two points each and a star for every 20) and for the trainer's routine item (`PhraseKind.routineKind`).
 - The results list the missed phrases with **Add**, **Add them all**, and **Practise these again**.
 - Until the learner ticks or unticks a level, the levels follow theirs: their own level and the one below (`PhraseDrill.defaultLevels`). The questions and typed gaps follow the level the same way until the learner changes them (`PhraseChoices.forLevel`). From B2, What it does starts unticked and gaps start typed.
@@ -63,7 +78,7 @@ Code: `ui/phrases`, `core/phrases`.
 
 Code: `ui/mistakes`, `core/mistakes`.
 
-Reads `mistakes.json`, shows the explanation and examples, and runs drills. A drill is a fixed set for one mistake, or a random mix of 12. `Mistakes.check` checks the answers. Every drill has a `why`, shown after answering whether the answer was right or wrong, and `MistakesTest` fails if one is missing.
+Reads `mistakes.json`, shows the explanation and examples, and runs drills. A drill is a fixed set for one mistake, or a random mix of 12. `Mistakes.check` checks the answers. A miss comes back once at the end, and the score counts first tries. Every drill has a `why`, shown after answering whether the answer was right or wrong, and `MistakesTest` fails if one is missing.
 
 After a wrong answer, `RuleLink` in the `AnswerPanel` opens the mistake's page. The round is saved with the drill's screen, so Back shows the same question with its answer. Conjugation has the same link to the lesson on the tense (`Lessons.teaching`), for the tenses that have one.
 
@@ -87,8 +102,9 @@ Code: `ui/lessons`, `core/lessons`.
 - The list (`LessonsList`) shows one level at a time, with how many of its lessons are done and the finished ones folded under a button. The next lesson stands in a panel above the others, on the level it belongs to. Each row has the lesson's grammar point.
 - Suggestions: `NextStep.lesson` picks the one next lesson that Learn and Today both show. `LessonLibrary`, shared by the two, combines it with `LessonProgress` and the words the learner has started. From those it works out, for each lesson, the share of its words that aren't new to the learner. `Lessons.suggest` then orders the lessons: at the learner's level first, then one below, then one above. Words already started break ties, and finished lessons are left out. A lesson's page says how many of its words the learner knows, which is a stricter count ([STUDYING.md](STUDYING.md#words-known-and-words-started)).
 - A lesson has a reading page and a practice round. The reading page has the idea, key phrases with audio, sections of examples, a conversation, and its words, which can be moved to the front of the new cards.
-- `Lessons.round` builds the practice round from the hand-written exercises. On "Practise again" it takes four of them plus up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example has no list of other right answers.
-- `Mistakes.check` checks the answers, so typed answers get the same accent leniency. A typed translation marked wrong has **Count it as right**, as in Common mistakes.
+- `Lessons.round` builds the practice round from the hand-written exercises. On **Practise again** it takes four of them plus up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example has no list of other right answers.
+- `Mistakes.check` checks the answers, so typed answers get the same accent leniency. A typed translation marked wrong has **Count it as right**, as in Common mistakes. **Show answer** on a typed question counts as a miss.
+- The end page (`FinishedPage`) follows the result. Under two stars, its main button is the same lesson with new sentences. From two stars, it is the lesson's trainer where it has one (`practiceStep`), and otherwise the next lesson (`Lessons.follow`). `StudyRepository.joinLessonSentences` returns the sentences that joined the cards, which the page lists after a perfect round.
 - `LessonProgress` keeps each lesson's best score, run count, last run, and the date it was first finished in the `lesson_records` table. Backups and Android's own backup include it, and Reset erases it.
 - Stars, points, and the streak badge show while **Stars and points** is on (`Settings.lessonRewards`, on by default).
 - A lesson can also be marked done or not done by hand on its page. `LessonProgress.marks` keeps only the marks that differ from the runs, and a new run drops the lesson's mark. `LessonProgress.done` is the runs not marked not done, plus the lessons marked done. That is what the list, the level bars, Stats, `Lessons.suggest`, and `Lessons.next` count. Scores and stars still come from runs alone.
@@ -177,8 +193,8 @@ The chips that join screens, and the info sheets.
 - `AppLink` and `RelatedLinks` are the chips that join lessons, situations, mistakes, reading, and topics. The nav host turns a link into a route in one place (`openLink`).
 - Lessons list their situations and mistakes (`tools/lessons/related.py`), and reading texts list their lessons and topics. The reverse links are worked out when a screen opens.
 - A word's page has up to three sentences from lessons and texts under **Where you'll meet it** ([A word's page](#a-words-page)), and a link to every lesson and text that uses the word, from `WordFinder.lessonUses()` and `textUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
-- A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). When a lesson is passed, its first trainer is the page's main button instead (`practiceStep`), and `Lessons.follow` gives the lesson after it.
-- A Conjugation link carries its tenses in `ConjugationRoute(tenses)`. It starts one session with them through `ConjugationViewModel.start(tenses)`, without saving them as the learner's choice.
+- A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). When a lesson is passed, its first trainer is the end page's main button instead (`practiceStep`).
+- A Conjugation link carries its tenses in `ConjugationRoute(tenses)`. It starts one session with them through `ConjugationViewModel.start(tenses)`, without saving them as the learner's choice. A verb found in the search opens `ConjugationRoute(verb)`, which asks only that verb in the same way.
 - A phrase trainer link carries its cards in `PhraseRoute(kind, focus)`. It starts one round with them asked first (`PhraseViewModel.startFocused`, `PhraseDrill.round(first = …)`), and adds them to the selection for that round, even at a level it leaves out.
 - Each screen does this once per visit (`rememberSaveable`), so going back to the setup shows the learner's own choices.
 - `InfoButton` opens a sheet for a `FeatureInfo`, which names its text and the `InfoSetting`s it can change in place.
@@ -422,8 +438,8 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
 - The trainers' corner panel:
   - `Centred` in `RouteScreen.kt` wraps the Le or la drill, Conjugation, the phrase trainers, Common mistakes drills, **What would you say?**, and sorting easier words in `CentredOverviewFrame`. `LessonScreen` does the same for a lesson's exercises.
   - `CentredColumn` puts the page's column in the middle (`Modifier.centredPage`, at the width in `LocalCentredColumn`) and an `Overview` in the corner. `RoundOverview` is the panel's content for a round: its place, a bar where the round has an end, a note, and an action such as **Change setup**.
-  - `QuestionPage` lays out one question of a trainer, drill, or lesson, with `AnswerChoice` for a choice and `TypedAnswer` for a typed one. Once it is answered, `AnswerPanel` stands at the foot with the verdict, the answer, up to two links (more go in its menu), and Next. `RoundLine` is the line at the top. `EndPage` and `ReviewList` make the page a round, a lesson, or a study session ends on.
-  - `cornerOverview()` is true while the frame has room for the panel. The page then leaves out the status line or the hairline progress bar that a phone shows under the top bar.
+  - `QuestionPage` lays out one question of a trainer, drill, or lesson, with `AnswerChoice` for a choice and `TypedAnswer` for a typed one. Once it is answered, `AnswerPanel` stands at the foot with the verdict, the answer, up to two links (more go in its menu), and Next. `RoundBar` has the round's place on a page without the panel. `EndPage` and `ReviewList` make the page a round, a lesson, or a study session ends on.
+  - `cornerOverview()` is true while the frame has room for the panel. The top bar then has the page's name instead of the round's place, and the study screen leaves out its hairline progress bar.
   - Sorting easier words and **What would you say?** centre their column and show no panel.
 - Scrolling beside a column (`ui/components/PageScroll.kt`):
   - On a wide layout, each `ScrollCueBox`, `LazyScrollCueBox`, and `LazyGridScrollCueBox` tells its page's `PageScaffold` where it is (`PageList`). The largest one in the column is the page's main list.

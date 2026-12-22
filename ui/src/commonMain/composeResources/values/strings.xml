@@ -1183,6 +1183,7 @@
     <string name="today_easier_pick">Pick from a list</string>
     <string name="pick_title">Pick easier words</string>
     <string name="pick_intro">Every word below your level that you haven’t sorted yet. Tick the ones you want, then choose what to do with them.</string>
+    <string name="pick_intro_known">The %1$s words you haven’t sorted yet. Untick any you want to learn, then choose “I know them”.</string>
     <string name="pick_search">Find a word</string>
     <string name="pick_all_levels">All</string>
     <string name="pick_select_all">Select all</string>

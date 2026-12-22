@@ -1137,6 +1137,7 @@
     <string name="today_easier_pick">Choisir dans la liste</string>
     <string name="pick_title">Choisir des mots plus faciles</string>
     <string name="pick_intro">Tous les mots sous votre niveau que vous n’avez pas encore triés. Cochez ceux que vous voulez, puis choisissez quoi en faire.</string>
+    <string name="pick_intro_known">Les mots du niveau %1$s que vous n’avez pas encore triés. Décochez ceux que vous voulez apprendre, puis choisissez « Je les connais ».</string>
     <string name="pick_search">Chercher un mot</string>
     <string name="pick_all_levels">Tous</string>
     <string name="pick_select_all">Tout sélectionner</string>

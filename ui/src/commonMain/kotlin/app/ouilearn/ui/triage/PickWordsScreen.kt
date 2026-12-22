@@ -99,6 +99,7 @@ import app.ouilearn.ui.res.pick_done_learn
 import app.ouilearn.ui.res.pick_empty
 import app.ouilearn.ui.res.pick_hide
 import app.ouilearn.ui.res.pick_intro
+import app.ouilearn.ui.res.pick_intro_known
 import app.ouilearn.ui.res.pick_known
 import app.ouilearn.ui.res.pick_learn
 import app.ouilearn.ui.res.pick_none_found
@@ -324,7 +325,8 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                 LazyColumn(Modifier.fillMaxSize(), state = cueList, contentPadding = PaddingValues(bottom = 24.dp)) {
                     item {
                         Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(stringResource(Res.string.pick_intro), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            val intro = if (known != null && level == known) stringResource(Res.string.pick_intro_known, known) else stringResource(Res.string.pick_intro)
+                            Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             OutlinedTextField(
                                 value = query,
                                 onValueChange = { query = it },

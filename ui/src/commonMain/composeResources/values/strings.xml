@@ -202,9 +202,9 @@
     <string name="verdict_wrong">Not quite</string>
     <string name="verdict_wrong_accents">Not quite, because of the accents: %1$s</string>
 
-    <string name="flag_mastered_action">Mark as mastered</string>
-    <string name="flag_shaky_action">I know it, but not well</string>
-    <string name="flag_ignored_action">Don’t show this again</string>
+    <string name="flag_mastered_action">I know it</string>
+    <string name="flag_shaky_action">Not sure</string>
+    <string name="flag_ignored_action">Don’t show again</string>
 
     <string name="section_regional">In France and Québec</string>
     <string name="section_other_ways">Synonyms</string>
@@ -379,14 +379,14 @@
     <string name="status_new">New</string>
     <string name="status_learning">Learning</string>
     <string name="status_known">Known</string>
-    <string name="status_shaky">Shaky</string>
-    <string name="status_mastered">Mastered</string>
+    <string name="status_shaky">Not sure</string>
+    <string name="status_mastered">I know it</string>
     <string name="status_ignored">Ignored</string>
     <string name="maturity_young">Known (recent)</string>
     <string name="maturity_mature">Known (settled)</string>
 
     <string name="entry_your_progress">Your progress</string>
-    <string name="entry_flags_help">Shaky keeps the card coming back often until it settles. Mastered pushes it months out. Ignored hides it from study.</string>
+    <string name="entry_flags_help">“I know it” (called Mastered before) brings the card back every few months. “Not sure” (called Shaky before) brings it back within three days, then often until it settles. “Ignored” keeps it out of study.</string>
     <string name="entry_reset">Reset progress</string>
     <string name="entry_reset_title">Reset this card?</string>
     <string name="entry_reset_body">Both directions go back to new. Your review history stays in your statistics.</string>
@@ -489,8 +489,8 @@
     <string name="settings_decks">Card sets</string>
     <string name="deck_core">Expressions and idioms</string>
     <string name="deck_frequency">20,000 most frequent words</string>
-    <string name="settings_review_mastered">Review mastered cards</string>
-    <string name="settings_review_mastered_help">Check in on them every few months, including easier words marked Mostly familiar</string>
+    <string name="settings_review_mastered">Review the cards I know</string>
+    <string name="settings_review_mastered_help">Check in every few months on the cards marked “I know it”, called Mastered before</string>
     <string name="settings_day_start">New day starts at</string>
     <string name="settings_cards">Cards and lessons</string>
     <string name="settings_show_examples">Show examples</string>
@@ -693,7 +693,7 @@
     <string name="tour_learn_title">Reading, lessons and situations</string>
     <string name="tour_learn_body">Texts to read at every level, from songs and fables to philosophy and law, lessons from A1 to C2, and expressions for real situations.\n\nTap any word to see what it means and add it to your cards.</string>
     <string name="tour_states_title">Browse and mark cards</string>
-    <string name="tour_states_body">Search any French or English word, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nIgnored: hidden until you bring it back.</string>
+    <string name="tour_states_body">Search any French or English word, or tap + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_progress_title">Progress and your routine</string>
     <string name="tour_progress_body">Plan a routine for the days you choose, add long-term goals, and see your streaks and hardest words.</string>
     <string name="tour_settings_title">Make it yours</string>
@@ -709,9 +709,9 @@
     <string name="triage_learn">Learn it</string>
     <string name="triage_unsure">Not sure</string>
     <string name="triage_done_title">All sorted</string>
-    <string name="triage_done_body">Words to learn come first in your new cards. Unsure ones come back within three days for a quick check, familiar ones every few months, and ignored ones never. Undo works even after you close this screen.</string>
+    <string name="triage_done_body">Words to learn come first in your new cards. The ones you weren’t sure of come back within three days for a quick check, the ones you know every few months, and the ones not to show again never. Undo works even after you close this screen.</string>
     <string name="settings_start_level">Your level</string>
-    <string name="settings_triage_summary">Sort words below your level: learn, not sure, familiar or ignore</string>
+    <string name="settings_triage_summary">Sort words below your level: learn it, not sure, I know it, or don’t show again</string>
     <string name="settings_pure_black">Pure black in dark mode</string>
     <string name="settings_pure_black_help">Saves battery on OLED screens</string>
     <string name="settings_high_contrast">Higher contrast</string>
@@ -808,8 +808,8 @@
     <string name="settings_topic_practice_counts_help">Turned off, practising a topic is free practice: your answers don’t change when words come back, your daily goal or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
     <string name="settings_gender_advanced">Rarer gender exceptions (C1–C2)</string>
     <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le trampoline and la brebis, to the “Le or la?” lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
-    <string name="today_triage_title">Fill in the gaps</string>
-    <string name="today_triage_body">Easier words below your level that you haven’t sorted yet.</string>
+    <string name="today_triage_title">Easier words</string>
+    <string name="today_triage_body">Words below your level that you haven’t sorted yet.</string>
 
     <string name="phrasebook_intro">Pick a situation to see the expressions that fit it, from formal to casual.</string>
     <string name="phrasebook_practise">Practise situations</string>
@@ -877,10 +877,10 @@
     <string name="triage_mix">Also mix a few into my daily new cards</string>
     <string name="triage_learn_help">Teach me this word</string>
     <string name="triage_unsure_help">Quick check in 1 to 3 days</string>
-    <string name="triage_familiar">Mostly familiar</string>
+    <string name="triage_familiar">I know it</string>
     <string name="triage_familiar_help">Show it now and then</string>
-    <string name="triage_ignore">Ignore</string>
-    <string name="triage_ignore_help">Never show it</string>
+    <string name="triage_ignore">Don’t show again</string>
+    <string name="triage_ignore_help">Keep it out of study</string>
     <string name="settings_mix_easier">Mix easier words into new cards</string>
     <string name="settings_mix_easier_help">A few unsorted easier words take some of each day’s new-card slots</string>
     <string name="study_type_answers">Type the answers</string>
@@ -1066,10 +1066,10 @@
     <string name="browse_sort_status">Progress</string>
     <string name="browse_sort_best">Best match</string>
     <string name="browse_sort_best_help">Closest matches first, then easier and more common words</string>
-    <string name="browse_sort_status_help">New first, then learning, known, shaky, mastered, and ignored</string>
+    <string name="browse_sort_status_help">New first, then learning, known, not sure, I know it, and ignored</string>
     <string name="browse_sort_order">Sort order: %1$s</string>
     <string name="browse_filter_status">Your progress</string>
-    <string name="browse_filter_status_help">Where each card is in your study: not started, being learned or known, or marked by you as shaky, mastered or ignored.</string>
+    <string name="browse_filter_status_help">Where each card is in your study: not started, being learned, or known from your reviews. “I know it”, “Not sure” and “Ignored” are the ones you marked yourself.</string>
     <string name="browse_filter_level">Level</string>
     <string name="browse_filter_type">Kind</string>
     <string name="browse_filter_type_help">Expressions are set phrases, idioms included (tout de suite, right away; poser un lapin, to stand someone up). Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant). Pick several to see them together.</string>
@@ -1183,7 +1183,7 @@
     <string name="pick_clear">Clear</string>
     <string name="pick_learn">Learn</string>
     <string name="pick_known">I know them</string>
-    <string name="pick_hide">Hide</string>
+    <string name="pick_hide">Don’t show again</string>
     <string name="pick_empty">Nothing left to sort below your level.</string>
     <string name="pick_none_found">No word matches.</string>
     <plurals name="lesson_start">
@@ -1219,12 +1219,12 @@
         <item quantity="other">%1$d words moved to the front of your new cards</item>
     </plurals>
     <plurals name="pick_done_known">
-        <item quantity="one">%1$d word marked as known</item>
-        <item quantity="other">%1$d words marked as known</item>
+        <item quantity="one">%1$d word marked “I know it”</item>
+        <item quantity="other">%1$d words marked “I know it”</item>
     </plurals>
     <plurals name="pick_done_hide">
-        <item quantity="one">%1$d word hidden</item>
-        <item quantity="other">%1$d words hidden</item>
+        <item quantity="one">%1$d word won’t show again</item>
+        <item quantity="other">%1$d words won’t show again</item>
     </plurals>
     <plurals name="lessons_known_words">
         <item quantity="one">You know %1$d of %2$d words</item>
@@ -1261,8 +1261,8 @@
     <string name="entry_unlisted_paused">This word is now left out of your levels and topics, so its reviews are paused. Your progress is kept.</string>
     <string name="entry_unlisted_keep">Keep reviewing it</string>
     <string name="word_status_learning">Already in your reviews.</string>
-    <string name="word_status_mastered">You marked this one as known.</string>
-    <string name="word_status_ignored">You hid this word. Open it to bring it back.</string>
+    <string name="word_status_mastered">You marked this one “I know it”.</string>
+    <string name="word_status_ignored">You asked not to see this word again. Open it to bring it back.</string>
     <string name="word_not_in_deck">This one isn’t in the cards. You can make it your own.</string>
     <string name="word_in_this_text">In this text: %1$s</string>
     <string name="word_open">Open the word</string>
@@ -1592,7 +1592,7 @@
     <string name="reminder_times_hint_click">Click a time to change it, or add another</string>
     <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>
     <string name="tour_learn_body_click">Texts to read at every level, from songs and fables to philosophy and law, lessons from A1 to C2, and expressions for real situations.\n\nClick any word to see what it means and add it to your cards.</string>
-    <string name="tour_states_body_click">Search any French or English word, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nMastered: comes back rarely.\nShaky: comes back within three days.\nIgnored: hidden until you bring it back.</string>
+    <string name="tour_states_body_click">Search any French or English word, or click + to make your own card.\n\nOn a word’s page, mark what you know:\nI know it: comes back rarely.\nNot sure: comes back within three days.\nIgnored: hidden until you bring it back.</string>
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds and reminders, back up your progress or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="stats_hard_help_click">Forgotten at least twice in the last 30 days. Click one to look at it again.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>

@@ -553,8 +553,8 @@ private fun EntryNote(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (B
 private fun EntryFlags(state: EntryUi, vm: EntryViewModel) {
     val flag = state.cards.firstOrNull()?.flag ?: Flag.None
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FlagChip(stringResource(Res.string.status_shaky), flag == Flag.Shaky) { vm.flag(if (flag == Flag.Shaky) Flag.None else Flag.Shaky) }
         FlagChip(stringResource(Res.string.status_mastered), flag == Flag.Mastered) { vm.flag(if (flag == Flag.Mastered) Flag.None else Flag.Mastered) }
+        FlagChip(stringResource(Res.string.status_shaky), flag == Flag.Shaky) { vm.flag(if (flag == Flag.Shaky) Flag.None else Flag.Shaky) }
         FlagChip(stringResource(Res.string.status_ignored), flag == Flag.Ignored) { vm.flag(if (flag == Flag.Ignored) Flag.None else Flag.Ignored) }
     }
     Text(

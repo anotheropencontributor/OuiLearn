@@ -13,7 +13,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 ### Seeing and reading
 
 - Light, dark, or following the system, with **Pure black in dark mode** for OLED screens. Colours come from the wallpaper (Android 12 and later) or one of nine built-in colour sets.
-- **Higher contrast** (Settings, Appearance) strengthens the contrast between text, borders, and surfaces.
+- **Higher contrast** (Settings, Appearance) strengthens the contrast between text, borders, and surfaces. Panels and pale buttons get an outline, the right answer a thick one, and a wrong answer a dashed one. On a computer the scroll bar stays in view.
 - **App text size** (85% to 140%) and **Card text size** (80% to 150%) apply on top of Android's own font size. **Font for French text** is Serif or Sans serif.
 - App text size can also be changed from any page:
   - with a two-finger pinch on a tablet, but not on a phone, and not while TalkBack or VoiceOver is on, since they keep two fingers for scrolling
@@ -33,7 +33,8 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 
 - Icons and buttons that do something have spoken labels in English, France French, and Québec French.
 - Switches, checkboxes, and radio options are whole rows with the matching role (`Switch`, `Checkbox`, `RadioButton`).
-- On a phone the tabs show icons only. Each is announced as a tab with its name, and a long press or a mouse hover shows the name.
+- On a phone the tabs show their names. With **Small tabs** (Settings, Appearance), or at a text size where the names don't fit, they show icons only, and a long press or a mouse hover shows the name. Each is announced as a tab with its name either way.
+- After an answer, each word of the sentence that can be opened is an action TalkBack lists ("Meaning of…"), and a keyboard reaches each with Tab. None is there before the answer.
 - Section titles are headings, and the feedback after an answer is a polite live region, so TalkBack says whether it was right.
 - The rating buttons in Study say in words when the card comes back, rather than the "3 d" they show, and the one a typed answer suggests is announced as suggested, not only coloured.
 - The charts and the study calendar each have a short spoken summary. Axis ticks and legends are hidden from TalkBack.

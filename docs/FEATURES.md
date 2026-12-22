@@ -65,6 +65,8 @@ Code: `ui/mistakes`, `core/mistakes`.
 
 Reads `mistakes.json`, shows the explanation and examples, and runs drills. A drill is a fixed set for one mistake, or a random mix of 12. `Mistakes.check` checks the answers. Every drill has a `why`, shown after answering whether the answer was right or wrong, and `MistakesTest` fails if one is missing.
 
+After a wrong answer, `RuleLink` in the `AnswerPanel` opens the mistake's page. The round is saved with the drill's screen, so Back shows the same question with its answer. Conjugation has the same link to the lesson on the tense (`Lessons.teaching`), for the tenses that have one.
+
 ## Learn and topics
 
 ### Learn
@@ -133,10 +135,12 @@ Finds the words of a text and opens a sheet for the one tapped.
 - The index has each entry by its dictionary form, with and without its article or reflexive pronoun. It adds the regular plural, feminine, and -er/-ir verb forms. A real dictionary form beats a generated one, and an easier word beats a harder one.
 - `WordMarker.marks` finds words in a sentence, longest expression first, never across punctuation.
 - `WordMarker` is the way in, and the work is split behind it: `WordIndex` knows every spelling, `Expressions` finds the ones of several words, `WordSenses` picks a word's meaning from the words around it, and `WordLookup` answers searches.
-- `WordTools` is the per-screen helper that lessons, situations, and reading hold in their view model. It exposes `WordMarks` (the marker, a text's own glossary, the learner's level and known words, and whether **Underline words to learn** is on) and the state of the word sheet.
+- A participle can be a verb or an adjective. `WordSenses.other` gives the reading the marker didn't pick, and the sheet offers it.
+- `WordTools` is the per-screen helper that lessons, situations, and reading hold in their view model. The trainers, drills, and word pages get theirs from `TapWords`, which makes one the first time it is needed. It exposes `WordMarks` (the marker, a text's own glossary, the learner's level and known words, and whether **Underline words to learn** is on) and the state of the word sheet.
 - The words of each paragraph are found once per open text (`TextWords`). The level, known words, and underline setting are applied over them, so adding a word from its sheet doesn't find every word on screen again. Reading hands over a text's paragraphs with `setText`, and they are found in the background before the text is drawn.
 - The sheet's **Add to my cards** calls `StudyRepository.prioritise` and then the screen's `onLearned`, so a lesson's word list or a situation's buttons update at once.
 - `MarkedText` turns each found word into a `LinkAnnotation.Clickable`, so taps and TalkBack work without custom gesture code. It draws the dashed underline itself from the text layout, under the baseline.
+- `FrenchText` is the French of a question. It is plain text until `answered` is true, and has no underlines. The argument has no default, so a new trainer can't forget it.
 
 ### Links and info
 
@@ -267,6 +271,9 @@ Code: `ui/theme`, `ui/components/Motion.kt`.
 - It provides the composition locals `LocalCardFont` for French text, `LocalSwipeGestures`, and `LocalAnimations`. `LocalAnimations` is false when animations are off in the app or in Android. Anything that animates should check it, and take its length from `animMs` so the animation speed setting applies.
 - It also gives `MaterialTheme` a motion scheme (`theme/MotionScheme.kt`, `ouiLearnMotionScheme`, tested in `MotionSchemeTest`). It uses Material's expressive springs, all snapped when animations are off, and otherwise with their stiffness divided by the speed squared. So Material's own switches, sheets, and indicators follow both settings too.
 - The app's own motion reads `MaterialTheme.motionScheme` for small things. Whole screens, panels, and section heights use `screenSpring`, which is critically damped.
+- `LocalAccents` (`accentsFor`) holds the colours Material has no role for: the amber of a feminine label, and the yellow of `NotePanel`. Both are stronger in the three warm sets (`WARM_HUES`). `AccentsTest` checks the text on them at 4.5:1 or more in every set, light and dark.
+- `panelOutline()` is the outline a panel has with **Higher contrast** on. Every panel uses it.
+- `ChoiceChip` is the chip for one choice among several, with its outline and tick. `Tile` and `TileGrid` lay out an icon, a name, and a line in columns, with the names of a row level, and become rows when a name would need a second line.
 - `tools/make_palettes.py` generates the palettes other than Classic into `ui/theme/Palettes.kt`. Each starts from one seed colour and takes Material 3's tone for every colour role. The hue is kept and the colourfulness reduced until it fits on screen. The script checks every text colour against its background at 4.5:1 or more.
 - `Motion.kt` holds the shared pieces:
   - `rememberEntrance`: blocks settle in from top to bottom on a spring the first time a screen shows, not on every return to a tab
@@ -310,7 +317,8 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
 `LocalWideLayout` is true from 600 dp wide (`WIDE_SCREEN_DP`), which takes in a phone turned on its side, while **Wide layout** is on (`Settings.wideLayout`, key `wide_layout`). The tabs then show in a `NavigationRail`, and tab screens are padded by its width.
 
 - The tabs on a phone:
-  - They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their names as TalkBack labels and tooltips, and an indicator whose two edges follow on springs of different stiffness.
+  - They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their names, and an indicator whose two edges follow on springs of different stiffness.
+  - `pillSize` finds one size for the names. In larger text the tabs widen for them, from 72 dp to 88 dp, where the screen has the room. They go while **Small tabs** is on (`Settings.smallTabs`, key `small_tabs`, off by default) and when the longest doesn't fit at 11 sp. The names are then tooltips, and the pill is 6 dp lower.
   - A tab's page isn't padded for the pill. `TabBox` consumes the navigation bar inset and provides `LocalTabBarClearance`, the pill's reach. The five pages add it inside what they scroll (`tabPageBottom`), to their scroll cue (`bottomInset`), to their snackbar, and to Browse's add button. Today's scroll cue passes `showArrow = false`, as its page runs on visibly under the pill.
   - `TabBarScroll`, a nested scroll connection on the tab's page, hides the pill after a scroll down. It brings it back on a scroll up, or as the end of the page comes into view.
   - The scroll cue box that scrolls the page and keeps the clearance at its end tells it how much is left (`reportTabScrollRoom`, `TabScrollRoom`). The pill goes only while at least 240 dp is left (`TABS_HIDE_ROOM`), so a page barely longer than the screen, such as Today, keeps it. It is back once no more than the clearance is left, while the page still moves.

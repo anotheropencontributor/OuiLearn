@@ -224,7 +224,7 @@ data class Routine(
     fun isRoutineDay(isoDay: Int): Boolean =
         if (items.isEmpty()) isoDay in days else items.any { !it.kind.named && isoDay in (it.days ?: days) }
 
-    /** Nothing but the reviews, as every routine starts. Its days are those the daily goal was met, so it has no streak of its own. */
+    /** Nothing but the reviews, as every routine starts. */
     val onlyFlashcards: Boolean get() = items.all { it.kind == RoutineKind.Reviews }
 
     /** Nothing but reviews and new words, which **Study** on Today covers. */

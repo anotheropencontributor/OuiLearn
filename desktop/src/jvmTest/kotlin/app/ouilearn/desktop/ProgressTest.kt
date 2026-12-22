@@ -131,6 +131,32 @@ class ProgressTest {
     }
 
     @Test
+    fun restDaysDoNotShortenTheStreakOfARoutineOfFlashcards() = withApp { app ->
+        learn(app)
+        val d = app.container
+        runBlocking {
+            val today = StudyDay(d.settings.current().dayStartHour).dayNumber(System.currentTimeMillis())
+            // Every second day for a week, today among them, and none of the days between.
+            val done = (2..6 step 2).map { today - it }
+            val saved = d.activityProgress.export()
+            d.activityProgress.replace(saved.copy(goalDays = done, routineDays = done, restDays = done.map { it + 1 }, restDaysThrough = today - 1))
+            d.activityProgress.load()
+            val days = (listOf(today) + done).map { Routine.isoDayOf(it) }.toSet()
+            d.settings.update { it.copy(routine = Routine(days = days), dailyGoal = 200) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            waitFor("3 days in a row")
+            waitFor("Add a step")
+            // The same routine on every day from now on: what was a rest day stays one.
+            runBlocking { d.settings.update { it.copy(routine = Routine()) } }
+            waitForIdle()
+            waitFor("3 days in a row")
+        }
+    }
+
+    @Test
     fun aRoutineThatIsOffLeavesTheWeekAndAWayBack() = withApp { app ->
         learn(app)
         meetTheGoal(app, days = 2)

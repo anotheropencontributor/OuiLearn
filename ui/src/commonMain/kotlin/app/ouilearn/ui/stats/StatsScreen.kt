@@ -221,7 +221,10 @@ fun StatsScreen(
             val o = data ?: return@ProgressFrame
             val s = settings ?: return@ProgressFrame
             KnownPanel(o, s.startLevel, Modifier.entrance(rememberEntrance(0)))
-            if (twoColumns) CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
+            if (twoColumns) {
+                CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
+                LastDaysCard(o, Modifier.entrance(rememberEntrance(4)))
+            }
         },
         right = { twoColumns ->
             val o = data ?: return@ProgressFrame
@@ -232,8 +235,8 @@ fun StatsScreen(
                 SlippingPanel(words, s, onOpenEntry, onPractise = { onPractise(words.map { it.id }) }, Modifier.entrance(rememberEntrance(2)))
             }
             // A phone has these one tap down; a larger page has the room.
-            if (LocalWideLayout.current) {
-                if (!twoColumns) CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
+            if (LocalWideLayout.current && !twoColumns) {
+                CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
                 LastDaysCard(o, Modifier.entrance(rememberEntrance(4)))
             }
             Column(Modifier.entrance(rememberEntrance(if (LocalWideLayout.current) 5 else 3))) {
@@ -246,7 +249,7 @@ fun StatsScreen(
                     detail = listOfNotNull(
                         pluralStringResource(Res.plurals.progress_days_this_month, studied, studied),
                         // The routine's card shows its own streak then, and the goal's still counts.
-                        o.streak.current.takeIf { it > 0 && routine?.routine?.let { r -> r.enabled && !r.onlyFlashcards } == true }
+                        o.streak.current.takeIf { it > 0 && routine?.let { r -> r.routine.enabled && !r.followsGoal(it) } == true }
                             ?.let { pluralStringResource(Res.plurals.progress_goal_streak, it, it) },
                     ).joinToString(" · "),
                 )

@@ -62,6 +62,13 @@ data class RoutineToday(
     /** Today's reviews have reached the daily goal. */
     val goalMet: Boolean get() = reviewed >= goal
 
+    /**
+     * The routine asks for the daily goal every day and nothing else, so the goal's streak stands for
+     * both. A routine with rest days keeps its own, since those break the goal's. So does one that is
+     * longer than the goal's, from the time when the routine had rest days.
+     */
+    fun followsGoal(goalStreak: Int): Boolean = routine.onlyFlashcards && (1..7).all { routine.isRoutineDay(it) } && streak <= goalStreak
+
     /** Whether the routine asks for something on [day], or did when it was that day. */
     fun isRoutineDay(day: Long): Boolean = if (day < today) !restDays.isRest(day, routine) else routine.isRoutineDay(Routine.isoDayOf(day))
 }

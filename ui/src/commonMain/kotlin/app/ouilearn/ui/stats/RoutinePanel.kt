@@ -14,6 +14,7 @@ package app.ouilearn.ui.stats
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -43,9 +44,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.GoalProgress
 import app.ouilearn.core.routine.ItemStatus
@@ -97,8 +95,8 @@ internal fun shownSteps(steps: List<ItemStatus>): List<ItemStatus> {
 
 /**
  * The routine: this week, its streak, the day's steps with how far each one is, and the long-term
- * goals. While it is only flashcards, a day is done when the daily goal is met, so its week and its
- * streak are those of the goal and no second number stands on Progress.
+ * goals. While it is flashcards every day, its week and its streak are those of the daily goal, so
+ * no second number stands on Progress ([RoutineToday.followsGoal]).
  */
 @Composable
 internal fun RoutinePanel(
@@ -111,7 +109,7 @@ internal fun RoutinePanel(
     modifier: Modifier = Modifier,
 ) {
     val routine = t.routine
-    val streak = if (routine.onlyFlashcards) o.streak.current else t.streak
+    val streak = if (t.followsGoal(o.streak.current)) o.streak.current else t.streak
     val titles = rememberStepTitles(routine)
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(top = Spacing.xs, bottom = Spacing.s)) {
@@ -165,7 +163,7 @@ private fun dayOf(day: LocalDate, name: String, t: RoutineToday, o: Overview): W
     val today = epochDay == t.today
     val said = if (today) stringResource(Res.string.routine_day_today, name) else name
     return when {
-        if (t.routine.onlyFlashcards) day in o.goalDays else epochDay in t.doneDays -> WeekDay(DayMark.Done, stringResource(Res.string.routine_day_done, said))
+        if (t.followsGoal(o.streak.current)) day in o.goalDays else epochDay in t.doneDays -> WeekDay(DayMark.Done, stringResource(Res.string.routine_day_done, said))
         !t.isRoutineDay(epochDay) -> WeekDay(DayMark.Rest, stringResource(Res.string.routine_day_rest, said))
         epochDay < t.today -> WeekDay(DayMark.Open, stringResource(Res.string.routine_day_missed, said))
         else -> WeekDay(DayMark.Open, stringResource(Res.string.routine_day_planned, said))
@@ -184,18 +182,11 @@ private fun StepRow(status: ItemStatus, name: StepName, muted: Boolean, onOpen: 
     val done = stringResource(Res.string.action_done)
     PressRow(onOpen, Modifier.semantics { if (status.complete) stateDescription = done }, minHeight = ROW_HEIGHT) {
         StepMark(status.complete)
-        Text(
-            buildAnnotatedString {
-                append(name.title)
-                name.detail?.let {
-                    append(" ")
-                    withStyle(MaterialTheme.typography.bodyMedium.toSpanStyle().merge(SpanStyle(color = scheme.onSurfaceVariant))) { append(it) }
-                }
-            },
-            style = MaterialTheme.typography.titleMedium,
-            color = if (muted) scheme.onSurfaceVariant else scheme.onSurface,
-            modifier = Modifier.weight(1f),
-        )
+        // A detail without room beside its title goes below it whole, so a tense is never cut in two.
+        FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            Text(name.title, style = MaterialTheme.typography.titleMedium, color = if (muted) scheme.onSurfaceVariant else scheme.onSurface, modifier = Modifier.alignByBaseline())
+            name.detail?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.alignByBaseline()) }
+        }
         // One lesson or text is done or not, and the circle says so.
         if (!status.item.kind.named && status.item.target > 0) {
             Text(stringResource(Res.string.progress_share, grouped(status.done), grouped(status.item.target)), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)

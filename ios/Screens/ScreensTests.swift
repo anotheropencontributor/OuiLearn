@@ -137,6 +137,7 @@ final class ScreensTests: XCTestCase {
         // The learner's notes, which Browse lists above the word lists.
         if tap(labelStartingWith: "My notes") {
             shoot("notes")
+            XCTAssertEqual(app.searchFields.firstMatch.placeholderValue, "Search my notes", "the search over the notes says what it searches")
             app.navigationBars.buttons.firstMatch.tap()
             sleep(2)
         }

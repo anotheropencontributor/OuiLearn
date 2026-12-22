@@ -223,6 +223,9 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: (@Composabl
                 }
             },
         ) { padding ->
+            // iOS keeps the field in its bar for as long as the page is open, so it needs its name before the first note too.
+            val hint = stringResource(Res.string.notes_search)
+            val inBar = SearchInBar(query, hint, vm::search)
             val now = ui ?: return@PageScaffold
             Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) {
                 TakenNotice(taking, Modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.s))
@@ -230,8 +233,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: (@Composabl
                     NoNotes(add, wide = beside)
                     return@Column
                 }
-                val hint = stringResource(Res.string.notes_search)
-                if (!SearchInBar(query, hint, vm::search)) {
+                if (!inBar) {
                     SearchField(query, vm::search, hint, Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.xs))
                 }
                 if (now.lines.isEmpty()) {

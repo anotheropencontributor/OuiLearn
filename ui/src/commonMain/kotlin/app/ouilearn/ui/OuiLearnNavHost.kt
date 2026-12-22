@@ -438,8 +438,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         right = railRight,
                         folded = sidebarFolded,
                         openWidth = sidebarWidth,
-                        onTab = ::goToTab,
-                        onSearch = ::openSearch,
+                        onTab = { goToTab(it) },
+                        onSearch = { openSearch() },
                         onTabPlaced = { i, bounds -> sidebarTabs[i] = bounds },
                         modifier = Modifier
                             .align(if (railRight) AbsoluteAlignment.CenterRight else AbsoluteAlignment.CenterLeft)

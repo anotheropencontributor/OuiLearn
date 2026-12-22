@@ -6,7 +6,8 @@ Only the original texts in reading.json are different: most are in the public do
 Constitution is reused under the Licence Ouverte 2.0, and the Canadian Charter is reproduced under
 Canada's Reproduction of Federal Law Order.
 
-core.json, topics.json, situations.json, mistakes.json, gender.json, lessons.json, grammar.json
+core.json, topics.json, situations.json, mistakes.json, gender.json, lessons.json, points.json,
+grammar.json
   Written for OuiLearn by Adil Amarsi and OuiLearn contributors.
 
 reading.json

@@ -96,7 +96,7 @@ class DeckRepositoryTest {
         with(byId.getValue("parler")) {
             assertEquals(1, flagRank)
             assertEquals(1, newCards)
-            assertEquals(1, learningCards)
+            assertEquals(0, learnedCards)
             assertEquals(2, totalCards)
             assertEquals(0, priority)
         }
@@ -105,7 +105,7 @@ class DeckRepositoryTest {
         assertEquals(2, byId.getValue("maison").newCards)
         with(byId.getValue("zut")) {
             assertTrue(unlisted)
-            assertEquals(listOf(0, 0, 0, 0, 0), listOf(flagRank, newCards, learningCards, totalCards, priority))
+            assertEquals(listOf(0, 0, 0, 0, 0), listOf(flagRank, newCards, learnedCards, totalCards, priority))
         }
         assertEquals(false, byId.getValue("parler").unlisted)
     }

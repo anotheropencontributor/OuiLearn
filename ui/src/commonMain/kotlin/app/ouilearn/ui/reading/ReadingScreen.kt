@@ -15,6 +15,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,10 +29,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
@@ -48,51 +51,40 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.foundation.selection.selectableGroup
-import app.ouilearn.ui.components.Overview
-import app.ouilearn.ui.components.TabScrollRoom
-import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.roomToEnd
-import app.ouilearn.ui.components.OverviewBox
-import app.ouilearn.ui.components.OverviewButton
-import app.ouilearn.ui.components.OverviewFrame
-import app.ouilearn.ui.components.OverviewGroup
-import app.ouilearn.ui.components.OverviewPlace
-import app.ouilearn.ui.components.OverviewProgress
-import app.ouilearn.ui.components.OverviewSection
-import app.ouilearn.ui.components.overviewRoom
-import app.ouilearn.ui.components.overviewShown
-import app.ouilearn.ui.components.readingScale
-import app.ouilearn.ui.components.verdictContainer
-import app.ouilearn.ui.components.verdictInk
-import app.ouilearn.ui.res.reading_about
-import app.ouilearn.ui.res.reading_contents
-import app.ouilearn.ui.res.reading_page_numbered
-import app.ouilearn.ui.res.reading_progress
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.answer.Choices
@@ -107,6 +99,7 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.ReadingPosition
+import app.ouilearn.data.ReadingPositions
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.AnswerChoice
@@ -121,6 +114,14 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.MarkedText
+import app.ouilearn.ui.components.Overview
+import app.ouilearn.ui.components.OverviewBox
+import app.ouilearn.ui.components.OverviewButton
+import app.ouilearn.ui.components.OverviewFrame
+import app.ouilearn.ui.components.OverviewGroup
+import app.ouilearn.ui.components.OverviewPlace
+import app.ouilearn.ui.components.OverviewProgress
+import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageMove
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
@@ -128,6 +129,8 @@ import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.TabBarScroll
+import app.ouilearn.ui.components.TabScrollRoom
+import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.VerdictTitle
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordSheetHost
@@ -137,17 +140,27 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.overviewRoom
+import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.pageMove
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberArrival
+import app.ouilearn.ui.components.roomToEnd
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
+import app.ouilearn.ui.components.verdictContainer
+import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.hasHardwareKeyboard
+import app.ouilearn.ui.platform.pointsWithMouse
+import app.ouilearn.ui.platform.rememberIsRecreated
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
@@ -156,15 +169,19 @@ import app.ouilearn.ui.res.lesson_next
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
+import app.ouilearn.ui.res.reading_about
 import app.ouilearn.ui.res.reading_byline_original
 import app.ouilearn.ui.res.reading_byline_retold
 import app.ouilearn.ui.res.reading_byline_written
+import app.ouilearn.ui.res.reading_contents
 import app.ouilearn.ui.res.reading_edition
 import app.ouilearn.ui.res.reading_glossary
 import app.ouilearn.ui.res.reading_long_meta
 import app.ouilearn.ui.res.reading_mark_read
 import app.ouilearn.ui.res.reading_mark_unread
+import app.ouilearn.ui.res.reading_page_numbered
 import app.ouilearn.ui.res.reading_page_of
+import app.ouilearn.ui.res.reading_progress
 import app.ouilearn.ui.res.reading_questions
 import app.ouilearn.ui.res.reading_questions_help
 import app.ouilearn.ui.res.reading_read
@@ -185,6 +202,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -210,6 +228,7 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
         choices.forEachIndexed { index, choice ->
             AnswerChoice(
                 fr(choice), index,
+                answered = picked != null,
                 right = picked != null && choice == q.answer,
                 wrong = picked != null && choice != q.answer && choice == picked,
                 keys = active,
@@ -221,6 +240,7 @@ private fun QuestionCard(q: ReadingQuestion, key: String, english: Boolean, keys
                 color = verdictContainer(good),
                 contentColor = verdictInk(good),
                 shape = MaterialTheme.shapes.medium,
+                border = panelOutline(),
                 modifier = Modifier.fillMaxWidth().entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
             ) {
                 Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -245,13 +265,14 @@ class ReadingViewModel(
     private val deck: DeckRepository,
     private val deckReady: StateFlow<Boolean>,
     private val settingsRepo: SettingsRepository,
-    private val speaker: Speaker,
+    speaker: Speaker,
     private val study: StudyRepository,
     id: String,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ReadingUi())
     val state: StateFlow<ReadingUi> = _state.asStateFlow()
     val words = WordTools(deck, deckReady, settingsRepo, speaker, study, viewModelScope)
+    val listening = Listening(speaker, settingsRepo, viewModelScope)
 
     init {
         viewModelScope.launch {
@@ -268,9 +289,9 @@ class ReadingViewModel(
 
     fun speak(text: String) = words.speak(text)
 
-    override fun onCleared() {
-        speaker.stop()
-    }
+    // A text being listened to stops with viewModelScope. The next text may be playing by now, as this
+    // page goes only once the other has slid in.
+    override fun onCleared() = words.hush()
 }
 
 @Composable
@@ -281,14 +302,18 @@ fun ReadingScreen(
     onMakeOwn: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit,
     onOpenReading: (String) -> Unit = {},
+    paragraph: Int? = null,
+    listen: Boolean = false,
 ) {
-    OverviewFrame(textWidth = READER_WIDTH) { beside -> ReadingPage(id, beside, onBack, onOpenEntry, onMakeOwn, onOpenLink, onOpenReading) }
+    OverviewFrame(textWidth = READER_WIDTH) { beside -> ReadingPage(id, paragraph, listen, beside, onBack, onOpenEntry, onMakeOwn, onOpenLink, onOpenReading) }
 }
 
 /** The text, with its overview [beside] it on a page wide enough, where the text column leaves out what the overview shows. */
 @Composable
 private fun ReadingPage(
     id: String,
+    paragraph: Int?,
+    listen: Boolean,
     beside: Boolean,
     onBack: () -> Unit,
     onOpenEntry: (String) -> Unit,
@@ -313,12 +338,22 @@ private fun ReadingPage(
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
     val speaking by container.speaker.speaking.collectAsStateWithLifecycle()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)
-    app.ouilearn.ui.platform.KeepScreenOn(settings?.keepScreenOn == true)
+    val heard by vm.listening.state.collectAsStateWithLifecycle()
+    app.ouilearn.ui.platform.KeepScreenOn(settings?.keepScreenOn == true || heard?.playing == true)
+    // Opened to be listened to, it starts to play once the text is there.
+    var toPlay by rememberSaveable(id) { mutableStateOf(listen) }
+    // Neither the end in view nor the first paragraph on screen counts while the voice is what is followed.
+    val following = heard?.quiet == false || toPlay
+    // The page's own title has scrolled away.
+    var titleGone by remember(id) { mutableStateOf(false) }
     var english by rememberSaveable { mutableStateOf(false) }
     // New on each visit, so the answers to Did you understand? aren't in the same places every time.
     val visit by rememberSaveable(id) { mutableStateOf(Random.nextInt()) }
     var answeredQuestions by rememberSaveable(id, visit) { mutableStateOf("") }
     val french = frenchUi()
+    // Opened at a sentence, a text is only looked at: it keeps the place the learner was reading at
+    // and isn't marked read, until they turn a page, or read on from its start with no place kept.
+    var reading by rememberSaveable(id) { mutableStateOf(paragraph == null) }
     // Where the learner stopped last time, read once as the text opens.
     val saved = remember(id) { positions.of(id) }
     var page by rememberSaveable(id) { mutableStateOf(saved?.page ?: 0) }
@@ -326,13 +361,52 @@ private fun ReadingPage(
     // The page Page Up turns back to, to open at its end.
     var openAtEnd by remember(id) { mutableStateOf<Int?>(null) }
 
+    // Read to its end on this visit, a text is finished, also when the learner looks back up its last
+    // page. Turning to another page or listening again reads on.
+    var finished by rememberSaveable(id) { mutableStateOf(false) }
+    // The place this page kept last. The same text can be open in Learn and from Today, so the page may
+    // come back into view after the learner has read on in the other.
+    var kept by rememberSaveable(id) { mutableStateOf("") }
+    fun keepPlace(at: ReadingPosition) {
+        if (!reading || finished || id in container.activityProgress.totals.value.readingsDone) return
+        val here = "${at.page}:${at.paragraph}"
+        if (here == kept && positions.readOnSince(id, at)) return
+        kept = here
+        positions.save(id, at, beside = paragraph != null)
+    }
+    // The place on the open page to go on from, after the learner has read on in the other.
+    var readOn by remember(id) { mutableStateOf<ReadingPosition?>(null) }
+
     // How many of the text's paragraphs have come into view, for the overview's bar.
     var reached by remember(id) { mutableStateOf(0) }
+
+    var toQuestions by remember(id) { mutableStateOf(false) }
+    LaunchedEffect(vm) {
+        vm.listening.finished.collect {
+            finished = true
+            positions.forget(id)
+            if (container.settings.current().autoMarkReadings && !unmarkedHere) container.activityProgress.markReading(id, true)
+            container.activityProgress.countReading(id)
+            toQuestions = true
+        }
+    }
+    val turning = rememberIsRecreated()
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if (!turning()) vm.listening.pause() }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) {
+        val left = ReadingPositions.parse(kept)
+        val now = positions.of(id)
+        if (left != null && now != null && positions.readOnSince(id, left) && heard == null) {
+            readOn = now
+            restore = now.takeIf { it.page != page }
+            page = now.page
+        }
+    }
+    BackHandler(enabled = heard != null) { vm.listening.close() }
 
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
     PageScaffold(
         topBar = {
-            BackBar("", onBack) {
+            BackBar(if (heard?.quiet == false && !beside && titleGone) ui.text?.let { fr(it.title) }.orEmpty() else "", onBack) {
                 OverviewButton()
                 val englishLabel = stringResource(Res.string.reading_show_english)
                 BarButton(englishLabel, "translate", onClick = { english = !english }, on = english) {
@@ -342,36 +416,72 @@ private fun ReadingPage(
                         }
                     }
                 }
-                val readLabel = stringResource(Res.string.reading_read)
-                BarButton(readLabel, if (read) "checkmark.circle.fill" else "checkmark.circle", onClick = { markRead(!read) }, on = read) {
-                    Tip(readLabel) {
-                        IconToggleButton(checked = read, onCheckedChange = { markRead(it) }) {
-                            Icon(
-                                if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                                contentDescription = readLabel,
-                                tint = if (read) MaterialTheme.colorScheme.primary else LocalContentColor.current,
-                            )
+                // Beside the title there is room for one button, the one that helps to follow the voice.
+                if (heard?.quiet != false || beside) {
+                    val readLabel = stringResource(Res.string.reading_read)
+                    BarButton(readLabel, if (read) "checkmark.circle.fill" else "checkmark.circle", onClick = { markRead(!read) }, on = read) {
+                        Tip(readLabel) {
+                            IconToggleButton(checked = read, onCheckedChange = { markRead(it) }) {
+                                Icon(
+                                    if (read) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                                    contentDescription = readLabel,
+                                    tint = if (read) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                                )
+                            }
                         }
                     }
+                    ui.text?.let { ReportButton("Reading", it.title, it.id, Res.string.report_title_text) }
+                    InfoButton(FeatureInfo.Reading)
                 }
-                ui.text?.let { ReportButton("Reading", it.title, it.id, Res.string.report_title_text) }
-                InfoButton(FeatureInfo.Reading)
             }
         },
     ) { padding ->
         val text = ui.text ?: return@PageScaffold
         val pages = text.pages
+        var placed by rememberSaveable(id) { mutableStateOf(paragraph == null) }
+        if (!placed && paragraph != null) {
+            placed = true
+            page = pages.indexOfLast { it.firstParagraph <= paragraph }.coerceAtLeast(0)
+            restore = ReadingPosition(page, (paragraph - pages[page].firstParagraph).coerceAtLeast(0))
+        }
         val shownPage = page.coerceIn(0, pages.lastIndex)
         val paged = pages.size > 1
         fun turnTo(to: Int, atEnd: Boolean = false) {
             if (to !in pages.indices || to == shownPage) return
+            // The voice goes along to the page the learner turns to, and brings it up itself.
+            if (heard != null) return vm.listening.moveTo(pages[to].firstParagraph)
             restore = null
             openAtEnd = if (atEnd) to else null
             page = to
-            if (paged) positions.save(id, ReadingPosition(to))
+            reading = true
+            finished = false
+            kept = ""
+            keepPlace(ReadingPosition(to))
         }
         // The list of the page in view, for Page Down and Page Up.
         val pageLists = remember(id) { mutableMapOf<Int, LazyListState>() }
+        fun play(from: Int) {
+            reading = true
+            finished = false
+            kept = ""
+            vm.listening.start(text.paragraphs.map { it.fr }, from)
+        }
+        LaunchedEffect(id) {
+            if (toPlay) play(saved?.let { pages.getOrNull(it.page)?.firstParagraph?.plus(it.paragraph) } ?: 0)
+            toPlay = false
+        }
+        // Where the voice is, is the place kept, and the page it is on is the one shown.
+        LaunchedEffect(heard?.at) {
+            val at = heard?.takeIf { !it.quiet }?.at ?: return@LaunchedEffect
+            val on = pages.indexOfLast { it.firstParagraph <= at }
+            val here = ReadingPosition(on, at - pages[on].firstParagraph)
+            if (on != page) {
+                restore = here
+                openAtEnd = null
+                page = on
+            }
+            keepPlace(here)
+        }
         val pageKeys = LocalPageKeys.current
         KeyHandler(enabled = paged) { event ->
             when (AppShortcuts.match(event, PAGE_KEYS)) {
@@ -390,6 +500,8 @@ private fun ReadingPage(
         }
         // With the overview set aside, the page controls and the glossary are back where a narrow page has them.
         val panel = overviewShown(beside)
+        // A phone on its side keeps the text more than the controls.
+        val lowWindow = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < 480.dp
         val hideControls = paged && !panel && (settings?.hideTabsOnScroll ?: true) && !screenReaderOn() && !hasHardwareKeyboard()
         val density = androidx.compose.ui.platform.LocalDensity.current
         // As the phone's tabs do: a page with little left keeps its controls, and they come back as
@@ -409,182 +521,283 @@ private fun ReadingPage(
         androidx.compose.runtime.LaunchedEffect(shownPage, hideControls) { controlsScroll.show() }
         val animate = LocalAnimations.current
         val speed = LocalAnimationSpeed.current
+        /** Listens from the first paragraph whose start is on screen, or from the page's own first. */
+        fun listenHere() {
+            val list = pageLists[shownPage]
+            val shown = list?.layoutInfo?.visibleItemsInfo.orEmpty().filter { (it.key as? String)?.startsWith("p-") == true }
+            val first = (shown.firstOrNull { it.offset >= 0 } ?: shown.firstOrNull())?.takeIf { list?.canScrollBackward == true }
+            play(first?.let { (it.key as String).removePrefix("p-").toInt() } ?: pages[shownPage].firstParagraph)
+        }
+        KeyHandler { event ->
+            (AppShortcuts.match(event, LISTEN_KEY) != null).also { pressed ->
+                val now = heard
+                if (pressed) when {
+                    now == null -> listenHere()
+                    now.playing -> vm.listening.pause()
+                    else -> vm.listening.play()
+                }
+            }
+        }
         OverviewBox(Modifier.padding(padding)) {
-            AnimatedContent(
-                targetState = shownPage,
-                transitionSpec = {
-                    if (animate) sideStep(targetState > initialState, speed) else EnterTransition.None togetherWith ExitTransition.None
-                },
-                label = "reading page",
-                modifier = Modifier
-                    .fillMaxSize()
-                    .overviewRoom(beside)
-                    // Pages turn with a swipe; on the first page a swipe back still leaves the text.
-                    .sideSwipe(accepts = { if (it == Swipe.Next) shownPage < pages.lastIndex else shownPage > 0 }) {
-                        turnTo(if (it == Swipe.Next) shownPage + 1 else shownPage - 1)
+            Column(Modifier.fillMaxSize().overviewRoom(beside)) {
+                AnimatedContent(
+                    targetState = shownPage,
+                    transitionSpec = {
+                        if (animate) sideStep(targetState > initialState, speed) else EnterTransition.None togetherWith ExitTransition.None
+                    },
+                    label = "reading page",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        // Pages turn with a swipe; on the first page a swipe back still leaves the text.
+                        .sideSwipe(accepts = { if (it == Swipe.Next) shownPage < pages.lastIndex else shownPage > 0 }) {
+                            turnTo(if (it == Swipe.Next) shownPage + 1 else shownPage - 1)
+                        }
+                        .then(if (hideControls) Modifier.nestedScroll(controlsScroll) else Modifier),
+                ) { at ->
+                    val onPage = pages[at]
+                    val last = at == pages.lastIndex
+                    val startAt = restore?.takeIf { it.page == at }?.paragraph ?: 0
+                    // The items above the paragraphs; beside the overview, only what it doesn't show.
+                    val head = when {
+                        at == 0 -> if (beside) 1 else 2 + (if (text.note != null) 1 else 0)
+                        beside && panel -> if (onPage.title != null) 1 else 0
+                        else -> 1
                     }
-                    .then(if (hideControls) Modifier.nestedScroll(controlsScroll) else Modifier),
-            ) { at ->
-                val onPage = pages[at]
-                val last = at == pages.lastIndex
-                val startAt = restore?.takeIf { it.page == at }?.paragraph ?: 0
-                // The items above the paragraphs; beside the overview, only what it doesn't show.
-                val head = when {
-                    at == 0 -> if (beside) 1 else 2 + (if (text.note != null) 1 else 0)
-                    beside -> if (onPage.title != null) 1 else 0
-                    else -> 1
-                }
-                val cueList = androidx.compose.foundation.lazy.rememberLazyListState(
-                    initialFirstVisibleItemIndex = if (startAt > 0) head + startAt.coerceAtMost(onPage.paragraphs.lastIndex) else 0,
-                )
-                androidx.compose.runtime.DisposableEffect(cueList, at) {
-                    pageLists[at] = cueList
-                    onDispose { if (pageLists[at] === cueList) pageLists.remove(at) }
-                }
-                androidx.compose.runtime.LaunchedEffect(cueList) {
-                    if (openAtEnd != at) return@LaunchedEffect
-                    openAtEnd = null
-                    val last = snapshotFlow { cueList.layoutInfo.totalItemsCount }.first { it > 0 } - 1
-                    cueList.scrollToItem(last)
-                    cueList.roomToEnd()?.takeIf { it > 0f && it.isFinite() }?.let { cueList.scrollBy(it) }
-                }
-                androidx.compose.runtime.DisposableEffect(cueList) {
-                    val remove = controlsRoom.add { cueList.roomToEnd() }
-                    onDispose { remove() }
-                }
-                // The first paragraph in view, kept so a long text opens there next time.
-                if (paged) {
-                    androidx.compose.runtime.LaunchedEffect(cueList, at) {
+                    val cueList = androidx.compose.foundation.lazy.rememberLazyListState(
+                        initialFirstVisibleItemIndex = if (startAt > 0) head + startAt.coerceAtMost(onPage.paragraphs.lastIndex) else 0,
+                    )
+                    androidx.compose.runtime.DisposableEffect(cueList, at) {
+                        pageLists[at] = cueList
+                        onDispose { if (pageLists[at] === cueList) pageLists.remove(at) }
+                    }
+                    if (at == shownPage) {
+                        val title = with(LocalDensity.current) { TITLE_ROOM.toPx() }
+                        LaunchedEffect(cueList, title) {
+                            snapshotFlow { cueList.firstVisibleItemIndex > 0 || cueList.firstVisibleItemScrollOffset > title }.collect { titleGone = it }
+                        }
+                    }
+                    LaunchedEffect(cueList, readOn) {
+                        val place = readOn?.takeIf { it.page == at } ?: return@LaunchedEffect
+                        cueList.scrollToItem(head + place.paragraph)
+                        readOn = null
+                    }
+                    androidx.compose.runtime.LaunchedEffect(cueList) {
+                        if (openAtEnd != at) return@LaunchedEffect
+                        openAtEnd = null
+                        val last = snapshotFlow { cueList.layoutInfo.totalItemsCount }.first { it > 0 } - 1
+                        cueList.scrollToItem(last)
+                        cueList.roomToEnd()?.takeIf { it > 0f && it.isFinite() }?.let { cueList.scrollBy(it) }
+                    }
+                    androidx.compose.runtime.DisposableEffect(cueList) {
+                        val remove = controlsRoom.add { cueList.roomToEnd() }
+                        onDispose { remove() }
+                    }
+                    // The first paragraph in view, kept so the text opens there next time and Today can offer to go on with it.
+                    // The list counts one as visible while only the gap under it is, and the text would open a paragraph earlier each time.
+                    // Once the voice has been followed, the place is where it stopped until the learner scrolls. Closing
+                    // its panel makes the page taller, which can move another paragraph to the top.
+                    var voiceLed by remember(cueList) { mutableStateOf(false) }
+                    androidx.compose.runtime.LaunchedEffect(cueList, at, following) {
+                        if (following) {
+                            voiceLed = true
+                            return@LaunchedEffect
+                        }
+                        if (voiceLed) repeat(2) { withFrameNanos { } }
                         snapshotFlow {
                             cueList.layoutInfo.visibleItemsInfo
-                                .firstOrNull { (it.key as? String)?.startsWith("p-") == true }
+                                .firstOrNull { (it.key as? String)?.startsWith("p-") == true && it.offset + it.size > 0 }
                                 ?.let { (it.key as String).removePrefix("p-").toInt() - onPage.firstParagraph }
                         }
                             .filterNotNull()
                             .distinctUntilChanged()
-                            .collect { if (id !in container.activityProgress.totals.value.readingsDone) positions.save(id, ReadingPosition(at, it)) }
+                            .drop(if (voiceLed) 1 else 0)
+                            .collect { keepPlace(ReadingPosition(at, it)) }
                     }
-                }
-                androidx.compose.runtime.LaunchedEffect(cueList, at) {
-                    snapshotFlow {
-                        val shown = cueList.layoutInfo.visibleItemsInfo.lastOrNull { (it.key as? String)?.startsWith("p-") == true }
-                        when {
-                            shown != null -> (shown.key as String).removePrefix("p-").toInt() + 1
-                            // Past the paragraphs, at the questions or the end of the page.
-                            cueList.firstVisibleItemIndex > 0 -> onPage.firstParagraph + onPage.paragraphs.size
-                            else -> onPage.firstParagraph
+                    androidx.compose.runtime.LaunchedEffect(cueList, at) {
+                        snapshotFlow {
+                            val shown = cueList.layoutInfo.visibleItemsInfo.lastOrNull { (it.key as? String)?.startsWith("p-") == true }
+                            when {
+                                shown != null -> (shown.key as String).removePrefix("p-").toInt() + 1
+                                // Past the paragraphs, at the questions or the end of the page.
+                                cueList.firstVisibleItemIndex > 0 -> onPage.firstParagraph + onPage.paragraphs.size
+                                else -> onPage.firstParagraph
+                            }
+                        }.collect { reached = it }
+                    }
+                    val atEnd by remember(cueList) {
+                        // Scrolled to the bottom: a text that fits without scrolling isn't marked just for opening it.
+                        derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward && (cueList.canScrollBackward || at > 0) }
+                    }
+                    if (!reading && saved == null) {
+                        androidx.compose.runtime.LaunchedEffect(cueList, at) {
+                            snapshotFlow { at == 0 && cueList.isScrollInProgress && cueList.firstVisibleItemIndex == 0 }.first { it }
+                            reading = true
                         }
-                    }.collect { reached = it }
-                }
-                val atEnd by remember(cueList) {
-                    // Scrolled to the bottom: a text that fits without scrolling isn't marked just for opening it.
-                    derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward && (cueList.canScrollBackward || at > 0) }
-                }
-                androidx.compose.runtime.LaunchedEffect(atEnd, last, settings?.autoMarkReadings) {
-                    if (!last || !atEnd) return@LaunchedEffect
-                    positions.forget(id)
-                    if (settings?.autoMarkReadings == true && !unmarkedHere) container.activityProgress.markReading(id, true)
-                }
-                // The routine counts a text once its end is in view, scrolled to or short enough to fit.
-                val endShown by remember(cueList) {
-                    derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward }
-                }
-                androidx.compose.runtime.LaunchedEffect(endShown, last) {
-                    if (last && endShown) container.activityProgress.countReading(id)
-                }
-                ReaderColumn {
-                    LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-                        LazyColumn(
-                            Modifier.fillMaxSize(), state = cueList,
-                            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = if (beside) 8.dp else 4.dp, bottom = if (paged && !panel) 32.dp + PAGE_BAR_ROOM else 32.dp),
-                            verticalArrangement = Arrangement.spacedBy(16.dp),
+                    }
+                    androidx.compose.runtime.LaunchedEffect(atEnd, last, reading, following, settings?.autoMarkReadings) {
+                        if (!last || !atEnd || !reading || following) return@LaunchedEffect
+                        finished = true
+                        positions.forget(id)
+                        if (settings?.autoMarkReadings == true && !unmarkedHere) container.activityProgress.markReading(id, true)
+                    }
+                    // The routine counts a text once its end is in view, scrolled to or short enough to fit.
+                    val endShown by remember(cueList) {
+                        derivedStateOf { cueList.layoutInfo.totalItemsCount > 0 && !cueList.canScrollForward }
+                    }
+                    androidx.compose.runtime.LaunchedEffect(endShown, last, reading, following) {
+                        if (last && endShown && reading && !following) container.activityProgress.countReading(id)
+                    }
+                    // The paragraph being read stays in view, below the top so the one before it shows too.
+                    val above = with(density) { 72.dp.roundToPx() }
+                    LaunchedEffect(cueList, heard?.at, heard?.quiet) {
+                        val n = heard?.takeIf { !it.quiet }?.let { it.at - onPage.firstParagraph } ?: return@LaunchedEffect
+                        if (n !in onPage.paragraphs.indices) return@LaunchedEffect
+                        // The controls have come up by the next frame, and taken their room.
+                        withFrameNanos {}
+                        val item = cueList.layoutInfo.visibleItemsInfo.firstOrNull { it.index == head + n }
+                        val whole = item != null && item.offset >= 0 && item.offset + item.size <= cueList.layoutInfo.viewportEndOffset - above / 2
+                        if (whole) return@LaunchedEffect
+                        if (animate) cueList.animateScrollToItem(head + n, -above) else cueList.scrollToItem(head + n, -above)
+                    }
+                    if (last && toQuestions) {
+                        LaunchedEffect(cueList) {
+                            val after = head + onPage.paragraphs.size + if (text.glossary.isNotEmpty() && !panel) 1 else 0
+                            if (animate) cueList.animateScrollToItem(after) else cueList.scrollToItem(after)
+                            toQuestions = false
+                        }
+                    }
+                    ReaderColumn {
+                        LazyScrollCueBox(
+                            state = cueList,
+                            fadeColor = MaterialTheme.colorScheme.background,
+                            modifier = Modifier.fillMaxSize(),
+                            showArrow = heard == null && !pointsWithMouse(),
                         ) {
-                            if (at == 0 && beside) {
-                                item(key = "hint") { WordHint() }
-                            } else if (at == 0) {
-                                item(key = "head") { TextHead(text) }
-                                text.note?.let { note ->
-                                    item(key = "note") {
-                                        Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
-                                            SelectableText {
-                                                Text(fr(note), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
+                            LazyColumn(
+                                Modifier.fillMaxSize(), state = cueList,
+                                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = if (beside) 8.dp else 4.dp, bottom = if (paged && !panel && heard == null) 32.dp + PAGE_BAR_ROOM else 32.dp),
+                                verticalArrangement = Arrangement.spacedBy(16.dp),
+                            ) {
+                                // The overview has the way to listen at its foot; without it the page has it at its top.
+                                val listenTop: @Composable () -> Unit = {
+                                    if (!panel && heard == null) ListenButton(::listenHere, Modifier.padding(top = 12.dp))
+                                }
+                                if (at == 0 && beside) {
+                                    item(key = "hint") {
+                                        Column {
+                                            if (heard?.quiet != false) WordHint()
+                                            listenTop()
+                                        }
+                                    }
+                                } else if (at == 0) {
+                                    item(key = "head") {
+                                        Column {
+                                            TextHead(text)
+                                            listenTop()
+                                        }
+                                    }
+                                    text.note?.let { note ->
+                                        item(key = "note") {
+                                            Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
+                                                SelectableText {
+                                                    Text(fr(note), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.fillMaxWidth().padding(16.dp))
+                                                }
                                             }
                                         }
                                     }
+                                    item(key = "hint") { if (heard?.quiet != false) WordHint() }
+                                } else if (beside && panel) {
+                                    onPage.title?.let { title -> item(key = "page-head") { PartTitle(title) } }
+                                } else {
+                                    item(key = "page-head") {
+                                        Column {
+                                            PageHead(text, onPage, pages.size)
+                                            listenTop()
+                                        }
+                                    }
                                 }
-                                item(key = "hint") { WordHint() }
-                            } else if (beside) {
-                                onPage.title?.let { title -> item(key = "page-head") { PartTitle(title) } }
-                            } else {
-                                item(key = "page-head") { PageHead(text, onPage, pages.size) }
-                            }
-                            itemsIndexed(onPage.paragraphs, key = { i, _ -> "p-${onPage.firstParagraph + i}" }) { i, p ->
-                                Column {
-                                    // A part's title opens its page, so the first page's title shows here.
-                                    if (at == 0 && paged && i == 0) onPage.title?.let { PartTitle(it) }
-                                    ParagraphRow(
-                                        p.fr, p.en, p.footnote, english, marks,
-                                        playing = speaking == app.ouilearn.ui.platform.Speaker.speakable(p.fr),
-                                        onWord = vm.words::open,
-                                        onSpeak = { vm.speak(p.fr) },
+                                itemsIndexed(onPage.paragraphs, key = { i, _ -> "p-${onPage.firstParagraph + i}" }) { i, p ->
+                                    Column {
+                                        // A part's title opens its page, so the first page's title shows here.
+                                        if (at == 0 && paged && i == 0) onPage.title?.let { PartTitle(it) }
+                                        if (heard?.quiet == false) {
+                                            val n = onPage.firstParagraph + i
+                                            HeardParagraph(p.fr, p.footnote, p.en.takeIf { english }, current = heard?.at == n) { vm.listening.play(n) }
+                                        } else {
+                                            ParagraphRow(
+                                                p.fr, p.en, p.footnote, english, marks,
+                                                playing = speaking == app.ouilearn.ui.platform.Speaker.speakable(p.fr),
+                                                onWord = vm.words::open,
+                                                onSpeak = { vm.speak(p.fr) },
+                                            )
+                                        }
+                                    }
+                                }
+                                if (last && text.glossary.isNotEmpty() && !panel) {
+                                    item(key = "glossary") { Glossary(text) }
+                                }
+                                if (onPage.questions.isNotEmpty()) {
+                                    item(key = "questions-title") {
+                                        Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            Text(stringResource(Res.string.reading_questions), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                                            Text(
+                                                stringResource(Res.string.reading_questions_help),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+                                    val offset = pages.take(at).sumOf { it.questions.size }
+                                    itemsIndexed(onPage.questions, key = { i, _ -> "question-${offset + i}" }) { i, q ->
+                                        val n = offset + i
+                                        val done = answeredQuestions.split(',').mapNotNull { it.toIntOrNull() }
+                                        // The number keys answer the first question still open on this page.
+                                        val first = onPage.questions.indices.map { offset + it }.firstOrNull { it !in done }
+                                        QuestionCard(q, key = "${text.id}-$visit-$n", english = english, keys = n == first) {
+                                            answeredQuestions = (done + n).joinToString(",")
+                                        }
+                                    }
+                                }
+                                if (!last) {
+                                    item(key = "next-page") {
+                                        NextPageButton(pages[at + 1], onClick = { turnTo(at + 1) })
+                                    }
+                                } else {
+                                    endOfText(
+                                        text = text,
+                                        read = read,
+                                        next = nextUnread(ui.levelTexts, id, totals.readingsDone),
+                                        links = ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) } +
+                                            ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
+                                        onMarkRead = ::markRead,
+                                        onOpenReading = onOpenReading,
+                                        onOpenLink = onOpenLink,
                                     )
                                 }
                             }
-                            if (last && text.glossary.isNotEmpty() && !panel) {
-                                item(key = "glossary") { Glossary(text) }
-                            }
-                            if (onPage.questions.isNotEmpty()) {
-                                item(key = "questions-title") {
-                                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                        Text(stringResource(Res.string.reading_questions), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                                        Text(
-                                            stringResource(Res.string.reading_questions_help),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                }
-                                val offset = pages.take(at).sumOf { it.questions.size }
-                                itemsIndexed(onPage.questions, key = { i, _ -> "question-${offset + i}" }) { i, q ->
-                                    val n = offset + i
-                                    val done = answeredQuestions.split(',').mapNotNull { it.toIntOrNull() }
-                                    // The number keys answer the first question still open on this page.
-                                    val first = onPage.questions.indices.map { offset + it }.firstOrNull { it !in done }
-                                    QuestionCard(q, key = "${text.id}-$visit-$n", english = english, keys = n == first) {
-                                        answeredQuestions = (done + n).joinToString(",")
-                                    }
-                                }
-                            }
-                            if (!last) {
-                                item(key = "next-page") {
-                                    NextPageButton(pages[at + 1], onClick = { turnTo(at + 1) })
-                                }
-                            } else {
-                                endOfText(
-                                    text = text,
-                                    read = read,
-                                    next = nextUnread(ui.levelTexts, id, totals.readingsDone),
-                                    links = ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) } +
-                                        ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
-                                    onMarkRead = ::markRead,
-                                    onOpenReading = onOpenReading,
-                                    onOpenLink = onOpenLink,
-                                )
-                            }
                         }
                     }
+                    // Brought here once, so the saved spot is used for this one page only.
+                    androidx.compose.runtime.LaunchedEffect(Unit) { if (restore?.page == at) restore = null }
                 }
-                // Brought here once, so the saved spot is used for this one page only.
-                androidx.compose.runtime.LaunchedEffect(Unit) { if (restore?.page == at) restore = null }
+                heard?.let {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        ListeningPanel(
+                            it, text.paragraphs.size, short = lowWindow, vm.listening,
+                            Modifier.widthIn(max = READER_WIDTH * readingScale()).padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp),
+                        )
+                    }
+                }
             }
             // The bar counts the paragraphs that have come into view and the questions answered, so a
             // text short enough to show whole isn't finished the moment it opens.
             val steps = text.paragraphs.size + pages.sumOf { it.questions.size }
             val taken = reached + answeredQuestions.split(',').count { it.isNotEmpty() }
-            Overview(beside) {
+            Overview(beside, foot = if (heard == null) { { ListenButton(::listenHere, Modifier.fillMaxWidth()) } } else null) {
                 TextOverview(text, pages, shownPage, progress = if (read) 1f else taken.toFloat() / steps.coerceAtLeast(1), read = read, onPage = { turnTo(it) })
             }
-            if (paged && !panel) {
+            if (paged && !panel && heard == null) {
                 val away by androidx.compose.animation.core.animateFloatAsState(
                     if (hideControls && controlsScroll.hidden) 1f else 0f,
                     if (animate) screenSpring(speed) else androidx.compose.animation.core.snap(),
@@ -608,6 +821,7 @@ private fun ReadingPage(
 }
 
 private val PAGE_KEYS = listOf(ShortcutAction.NextPage, ShortcutAction.PreviousPage)
+private val LISTEN_KEY = listOf(ShortcutAction.Listen)
 
 /** The next text at this level that isn't read yet, going round from this one. */
 private fun nextUnread(levelTexts: List<ReadingText>, id: String, done: Set<String>): ReadingText? {
@@ -626,6 +840,9 @@ private fun ReaderColumn(content: @Composable () -> Unit) {
 
 /** Lines of text read best at around 70 characters; the cards and buttons keep to the same width. */
 private val READER_WIDTH = 680.dp
+
+/** Down to the foot of the title at the head of a text or a page of one. */
+private val TITLE_ROOM = 56.dp
 
 /**
  * The overview beside a text on a wide page: what the text is, how far the reader is, a long read's
@@ -650,10 +867,22 @@ private fun TextOverview(text: ReadingText, pages: List<ReadingPage>, page: Int,
     }
     if (paged) {
         OverviewSection(stringResource(Res.string.reading_contents)) {
+            val view = remember { BringIntoViewRequester() }
+            var height by remember { mutableIntStateOf(0) }
+            // The open page comes into view with the pages on either side of it.
+            androidx.compose.runtime.LaunchedEffect(page, height > 0) {
+                if (height > 0) view.bringIntoView(Rect(0f, -height.toFloat(), 1f, 2f * height))
+            }
             Column(Modifier.selectableGroup()) {
                 pages.forEach { p ->
                     val label = p.title?.let { "${p.index + 1}. ${fr(it)}" } ?: stringResource(Res.string.reading_page_numbered, p.index + 1)
-                    OverviewPlace(label, open = p.index == page, onClick = { onPage(p.index) })
+                    val open = p.index == page
+                    OverviewPlace(
+                        label,
+                        open = open,
+                        modifier = if (open) Modifier.bringIntoViewRequester(view).onSizeChanged { height = it.height } else Modifier,
+                        onClick = { onPage(p.index) },
+                    )
                 }
             }
         }
@@ -743,6 +972,12 @@ private fun PartTitle(title: String) {
 }
 
 @Composable
+internal fun readerStyle(): TextStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current, lineHeight = 28.sp)
+
+@Composable
+internal fun footnoteStyle(): TextStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current, fontStyle = FontStyle.Italic)
+
+@Composable
 private fun ParagraphRow(
     french: String,
     english: String,
@@ -753,7 +988,7 @@ private fun ParagraphRow(
     onWord: (MarkWord) -> Unit,
     onSpeak: () -> Unit,
 ) {
-    val style = MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current, lineHeight = 28.sp)
+    val style = readerStyle()
     FirstLineRow(
         line = style.lineHeight,
         text = {
@@ -765,7 +1000,7 @@ private fun ParagraphRow(
                     footnote?.let {
                         MarkedText(
                             fr(it), marks,
-                            MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current, fontStyle = FontStyle.Italic),
+                            footnoteStyle(),
                             onWord = onWord,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -841,7 +1076,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.endOfText(
                 Text(stringResource(Res.string.reading_mark_unread))
             }
         } else {
-            FilledTonalButton(onClick = { onMarkRead(true) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            FilledTonalButton(onClick = { onMarkRead(true) }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                 Icon(Icons.Outlined.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(Res.string.reading_mark_read))

@@ -1,0 +1,133 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core.search
+
+import app.ouilearn.core.deck.Situation
+import app.ouilearn.core.lessons.GrammarPoint
+import app.ouilearn.core.lessons.GrammarPoints
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.text.VerbTense
+
+/**
+ * A page of the app that the search finds by its name. A [trainer] is listed with the practice, and
+ * the others on their own. [names] holds both languages, so either finds it whatever the app is in.
+ */
+enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
+    Gender(true, "Le ou la", "Le or la", "genders", "genre", "masculine or feminine", "masculin ou féminin"),
+    Conjugation(true, "Conjugaison", "Conjugation", "verbs", "verbes"),
+    Mistakes(true, "Erreurs fréquentes", "Common mistakes"),
+    Listening(true, "Écouter un texte", "Listen to a text", "listening", "écoute", "read aloud", "lire à voix haute", "audio"),
+    Expressions(true, "Expressions", "Expressions and idioms", "idioms"),
+    Constructions(true, "Constructions"),
+    LinkingWords(true, "Mots de liaison", "Linking words", "connectors", "connecteurs"),
+    SituationDrill(true, "Que diriez-vous", "What would you say", "roleplay"),
+    Today(false, "Aujourd’hui", "Today"),
+    Lessons(false, "Leçons", "Lessons", "cours", "course"),
+    Reading(false, "Lecture", "Reading", "textes", "texts", "stories", "histoires"),
+    Practice(false, "S’entraîner", "Practice", "exercices", "exercises", "drills"),
+    Topics(false, "Thèmes", "Topics", "vocabulary lists", "listes de vocabulaire"),
+    Grammar(false, "Grammaire", "Grammar"),
+    Situations(false, "Situations"),
+    Words(false, "Tous les mots", "All words", "word list", "liste de mots", "dictionary", "dictionnaire"),
+    MyCards(false, "Mes cartes", "My own cards", "my cards"),
+    AddCard(false, "Ajouter une carte", "Add a card", "new card", "nouvelle carte"),
+    EasierWords(false, "Mots plus faciles", "Easier words", "sort words", "trier les mots"),
+    Progress(false, "Progrès", "Progress", "statistics", "statistiques", "streak", "série"),
+    Calendar(false, "Calendrier et révisions", "Calendar and reviews", "calendrier de révision", "study calendar", "history"),
+    Share(false, "Partager mes progrès", "Share my progress"),
+    Routine(false, "Routine", "daily routine", "reminders", "rappels", "habit"),
+    Settings(false, "Réglages", "Settings", "paramètres", "preferences", "options"),
+    About(false, "À propos de OuiLearn", "About OuiLearn", "licence", "privacy", "confidentialité"),
+}
+
+/** Something to practise that the search found: a trainer, a tense for Conjugation, or a common mistake. */
+sealed interface PracticeHit {
+    data class Trainer(val place: SearchPlace) : PracticeHit
+    data class Tense(val tense: VerbTense) : PracticeHit
+    data class Slip(val mistake: Mistake) : PracticeHit
+}
+
+/** What the one search finds besides words, one list for each heading of its page. */
+data class ContentHits(
+    val points: List<GrammarPoint> = emptyList(),
+    val lessons: List<Lesson> = emptyList(),
+    val practice: List<PracticeHit> = emptyList(),
+    val situations: List<Situation> = emptyList(),
+    val texts: List<ReadingText> = emptyList(),
+    val places: List<SearchPlace> = emptyList(),
+) {
+    val isEmpty: Boolean
+        get() = points.isEmpty() && lessons.isEmpty() && practice.isEmpty() && situations.isEmpty() && texts.isEmpty() && places.isEmpty()
+}
+
+/**
+ * Searches the content that ships with the app: by its name in French or English, with or without
+ * accents, a text by its author too, and a lesson or a mistake by the grammar it is about.
+ */
+class ContentSearch(
+    private val points: GrammarPoints,
+    lessons: List<Lesson>,
+    mistakes: List<Mistake>,
+    situations: List<Situation>,
+    texts: List<ReadingText>,
+) {
+    private val lessonNames = NameSearch(lessons) { l -> listOfNotNull(l.title, l.titleFr) + points.of(l.id)?.names.orEmpty() }
+    private val mistakeNames = NameSearch(mistakes) { m ->
+        listOf(m.title) + points.forMistake(m.id).flatMap { listOfNotNull(it.name, it.nameEn) } + m.summary
+    }
+    private val situationNames = NameSearch(situations) { listOfNotNull(it.title, it.titleFr) }
+    private val textNames = NameSearch(texts) { listOf(it.title, it.titleEn, it.author) }
+    private val tenseNames = NameSearch(VerbTense.entries.toList()) { TENSE_NAMES.getValue(it) }
+    private val trainerNames = NameSearch(SearchPlace.entries.filter { it.trainer }) { it.names.toList() }
+    private val placeNames = NameSearch(SearchPlace.entries.filter { !it.trainer }) { it.names.toList() }
+
+    fun search(query: String): ContentHits {
+        // Two letters start too many names to be one: only the short names of grammar (« y », « à ») go by them.
+        val named = query.count { it.isLetterOrDigit() } >= SHORTEST_NAME
+        fun <T> NameSearch<T>.find(): List<T> = if (named) search(query) else emptyList()
+        return ContentHits(
+            points = points.search(query),
+            lessons = lessonNames.find(),
+            practice = trainerNames.find().map(PracticeHit::Trainer) + tenseNames.find().map(PracticeHit::Tense) +
+                mistakeNames.find().map(PracticeHit::Slip),
+            situations = situationNames.find(),
+            texts = textNames.find(),
+            places = placeNames.find(),
+        )
+    }
+
+    private companion object {
+        const val SHORTEST_NAME = 3
+
+        val TENSE_NAMES: Map<VerbTense, List<String>> = mapOf(
+            VerbTense.Present to listOf("Présent", "present tense"),
+            VerbTense.PasseCompose to listOf("Passé composé", "past tense", "perfect tense"),
+            VerbTense.Imparfait to listOf("Imparfait", "imperfect", "past tense"),
+            VerbTense.FuturProche to listOf("Futur proche", "near future"),
+            VerbTense.FuturSimple to listOf("Futur simple", "future tense"),
+            VerbTense.PlusQueParfait to listOf("Plus-que-parfait", "pluperfect", "past perfect"),
+            VerbTense.Conditionnel to listOf("Conditionnel", "conditional"),
+            VerbTense.ConditionnelPasse to listOf("Conditionnel passé", "past conditional"),
+            VerbTense.FuturAnterieur to listOf("Futur antérieur", "future perfect"),
+            VerbTense.Subjonctif to listOf("Subjonctif", "subjunctive"),
+            VerbTense.SubjonctifPasse to listOf("Subjonctif passé", "past subjunctive"),
+            VerbTense.Imperatif to listOf("Impératif", "imperative", "commands"),
+            VerbTense.PasseRecent to listOf("Passé récent", "recent past"),
+            VerbTense.PasseSimple to listOf("Passé simple", "past historic", "simple past"),
+            VerbTense.PasseAnterieur to listOf("Passé antérieur", "past anterior"),
+            VerbTense.SubjonctifImparfait to listOf("Subjonctif imparfait", "imperfect subjunctive"),
+            VerbTense.SubjonctifPlusQueParfait to listOf("Subjonctif plus-que-parfait", "pluperfect subjunctive"),
+        )
+    }
+}

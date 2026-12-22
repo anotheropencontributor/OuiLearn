@@ -77,6 +77,9 @@ import org.jetbrains.compose.resources.stringResource
 private val MinOverflow = 40.dp
 private const val MinOverflowFraction = 0.06f
 
+/** The same for content with no padding under it: only a rounding error counts as fitting. */
+private val BareOverflow = 2.dp
+
 /** Where on the screen the buttons marked with [keepsScrollArrowOff] are, for the cue box around them. */
 private class KeptClear {
     val bounds = mutableStateMapOf<Any, Rect>()
@@ -101,12 +104,14 @@ fun Modifier.keepsScrollArrowOff(): Modifier = composed {
  * and, whenever meaningful content lies below the fold, an optional thin trailing scrollbar thumb and
  * a soft bottom fade with a tappable downward chevron that disappears once the learner nears the end.
  * The chevron also hides while it would sit on a button marked with [keepsScrollArrowOff].
- * With a mouse, a scrollbar to drag shows whatever [showScrollbar] says, as on any desktop page. On
- * a page that keeps to a column, the page shows that bar at its own far edge ([PageScroll]).
+ * With a mouse there is no chevron, and a scrollbar to drag shows at the moments [ScrollBarShown]
+ * names, whatever [showScrollbar] says. On a page that keeps to a column, the page shows that bar at
+ * its own far edge ([PageScroll]).
  * [bottomInset] is the floating tabs' reach on a phone: the fade runs under them and the arrow sits
  * above them, and both go down with them while they slide away. The box then also tells the tabs how
  * much of the page is left ([reportTabScrollRoom]). Without [showArrow] only the fade shows, for a page whose content already visibly runs
- * on under the tabs.
+ * on under the tabs. With [endsBare] the content has no padding under it, so the fade and the bar show
+ * for anything hidden, not only for more than [MinOverflow].
  */
 @Composable
 fun ScrollCueBox(
@@ -114,20 +119,22 @@ fun ScrollCueBox(
     fadeColor: Color,
     modifier: Modifier = Modifier,
     showScrollbar: Boolean = true,
-    showArrow: Boolean = true,
+    showArrow: Boolean = !pointsWithMouse(),
     bottomInset: Dp = 0.dp,
+    endsBare: Boolean = false,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val animate = LocalAnimations.current
     val thumbColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)
-    val minOverflowPx = with(LocalDensity.current) { MinOverflow.roundToPx() }
+    val minOverflowPx = with(LocalDensity.current) { (if (endsBare) BareOverflow else MinOverflow).roundToPx() }
+    val fraction = if (endsBare) 0f else MinOverflowFraction
     val fallbackStepPx = with(LocalDensity.current) { 260.dp.roundToPx() }
-    val showMore by remember(state, minOverflowPx) {
+    val showMore by remember(state, minOverflowPx, fraction) {
         derivedStateOf {
             val max = state.maxValue
             if (max == Int.MAX_VALUE || max <= 0) return@derivedStateOf false
-            val threshold = maxOf(minOverflowPx, (state.viewportSize * MinOverflowFraction).toInt())
+            val threshold = maxOf(minOverflowPx, (state.viewportSize * fraction).toInt())
             max - state.value >= threshold
         }
     }
@@ -137,7 +144,7 @@ fun ScrollCueBox(
         modifier.drawWithContent {
             drawContent()
             val maxScroll = state.maxValue
-            val threshold = maxOf(minOverflowPx, (size.height * MinOverflowFraction).toInt())
+            val threshold = maxOf(minOverflowPx, (size.height * fraction).toInt())
             if (maxScroll in threshold until Int.MAX_VALUE && size.height > 0f) {
                 val trackWidth = 3.dp.toPx()
                 val pad = 4.dp.toPx()
@@ -160,12 +167,13 @@ fun ScrollCueBox(
     val scrolled by remember(state) { derivedStateOf { state.value > 0 } }
     reportTabScrollRoom(bottomInset > 0.dp) { state.maxValue.takeIf { it != Int.MAX_VALUE }?.let { (it - state.value).toFloat() } }
     val kept = remember { KeptClear() }
-    val onPage = rememberPageList(state) { Scrollbar(state) }
+    val bar = rememberScrollBarShown(state) { state.value }
+    val onPage = rememberPageList(state, bar) { Scrollbar(state) }
     val keys = rememberPageKeyArea(state)
-    Box(modifier = boxMod.pageList(onPage).pageKeyArea(keys)) {
+    Box(modifier = boxMod.pageList(onPage).pageKeyArea(keys).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
         CompositionLocalProvider(LocalKeptClear provides kept) { content() }
         TopScrollFade(scrolled, fadeColor)
-        if (mouse && onPage?.showsOwnBar != false) Scrollbar(state)
+        if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }
         BottomScrollFade(
             visible = showMore,
             fadeColor = fadeColor,
@@ -185,8 +193,8 @@ fun ScrollCueBox(
 
 /**
  * Wraps a [LazyColumn] with a soft bottom fade and tappable downward chevron whenever meaningful
- * content remains below the fold (ignoring tiny trailing padding). With a mouse it also has a
- * scrollbar to drag.
+ * content remains below the fold (ignoring tiny trailing padding). With a mouse it has a scrollbar
+ * to drag instead of the chevron.
  */
 @Composable
 fun LazyScrollCueBox(
@@ -194,6 +202,7 @@ fun LazyScrollCueBox(
     fadeColor: Color,
     modifier: Modifier = Modifier,
     bottomInset: Dp = 0.dp,
+    showArrow: Boolean = !pointsWithMouse(),
     content: @Composable BoxScope.() -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -218,16 +227,19 @@ fun LazyScrollCueBox(
     }
     reportTabScrollRoom(bottomInset > 0.dp) { state.roomToEnd() }
     val kept = remember { KeptClear() }
-    val onPage = rememberPageList(state) { Scrollbar(state) }
+    val mouse = pointsWithMouse()
+    val bar = rememberScrollBarShown(state) { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
+    val onPage = rememberPageList(state, bar) { Scrollbar(state) }
     val keys = rememberPageKeyArea(state)
-    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys)) {
+    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
         CompositionLocalProvider(LocalKeptClear provides kept) { content() }
         TopScrollFade(scrolled, fadeColor)
-        if (pointsWithMouse() && onPage?.showsOwnBar != false) Scrollbar(state)
+        if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }
         BottomScrollFade(
             visible = showMore,
             fadeColor = fadeColor,
             bottomInset = bottomInset,
+            showArrow = showArrow,
             kept = kept,
             onScrollDown = {
                 val vp = state.layoutInfo.viewportSize.height
@@ -293,12 +305,14 @@ fun LazyGridScrollCueBox(
     }
     reportTabScrollRoom(bottomInset > 0.dp) { state.roomToEnd() }
     val kept = remember { KeptClear() }
-    val onPage = rememberPageList(state) { Scrollbar(state) }
+    val mouse = pointsWithMouse()
+    val bar = rememberScrollBarShown(state) { state.firstVisibleItemIndex to state.firstVisibleItemScrollOffset }
+    val onPage = rememberPageList(state, bar) { Scrollbar(state) }
     val keys = rememberPageKeyArea(state)
-    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys)) {
+    Box(modifier = modifier.pageList(onPage).pageKeyArea(keys).then(if (mouse) Modifier.watchesScrollBar(bar) else Modifier)) {
         CompositionLocalProvider(LocalKeptClear provides kept) { content() }
         TopScrollFade(scrolled, fadeColor)
-        if (pointsWithMouse() && onPage?.showsOwnBar != false) Scrollbar(state)
+        if (mouse && onPage?.showsOwnBar != false) ShownScrollBar(bar) { Scrollbar(state) }
         BottomScrollFade(
             visible = showMore,
             fadeColor = fadeColor,
@@ -338,7 +352,7 @@ private fun BoxScope.BottomScrollFade(
     bottomInset: Dp,
     kept: KeptClear,
     onScrollDown: () -> Unit,
-    showArrow: Boolean = true,
+    showArrow: Boolean = !pointsWithMouse(),
 ) {
     val animate = LocalAnimations.current
     val ms = animMs(200)
@@ -368,6 +382,7 @@ private fun BoxScope.BottomScrollFade(
                 .background(Brush.verticalGradient(listOf(Color.Transparent, fadeColor))),
             contentAlignment = Alignment.BottomCenter,
         ) {
+            // A computer scrolls with the wheel, the bar, and the keys.
             if (showArrow) Box(
                 Modifier.padding(bottom = bottomInset).size(48.dp).onGloballyPositioned { slot = it.boundsInRoot() },
             ) {

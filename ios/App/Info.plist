@@ -62,6 +62,8 @@
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>OuiLearn adds the picture you save to your photos. It can’t see the ones you have.</string>
 	<key>OuiLearnVersionName</key>
 	<string>$(OUILEARN_VERSION_NAME)</string>
 	<key>UIApplicationSceneManifest</key>

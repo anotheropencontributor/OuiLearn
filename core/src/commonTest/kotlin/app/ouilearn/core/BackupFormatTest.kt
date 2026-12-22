@@ -16,6 +16,10 @@ import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.backup.BackupFile
 import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.backup.BackupNote
+import app.ouilearn.core.backup.BackupNoteDate
+import app.ouilearn.core.backup.BackupNoteLink
+import app.ouilearn.core.backup.BackupNoteWord
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.routine.RoutineKind
@@ -171,6 +175,48 @@ class BackupFormatTest {
         assertEquals(listOf(20805L, 20806L, 20807L), assertNotNull(backup.activity).goalDays)
     }
 
+    /** The notes of 2.0.0: free ones with their links and words, dates for those on words, and the rest days. */
+    @Test
+    fun backupsFrom200HoldFreeNotesAndDates() {
+        val backup = read("2.0.0-notes.ouilearn")
+        assertEquals(2, backup.version)
+        assertEquals(1_766_000_000_000, backup.lessons.single().doneAt)
+        assertEquals(mapOf("a1-bonjour" to 1_797_880_000_000), backup.lessonMarkDates)
+        checkCommonParts(backup.copy(version = 1, lessons = backup.lessons.map { it.copy(doneAt = null) }), laterCards = 4)
+        assertEquals(BackupNoteDate(1_797_000_000_000, listOf(1_796_000_000_000)), backup.noteDates["lx-chose-noun"])
+        val (written, kept) = backup.freeNotes
+        assertEquals("Mardi 22 décembre 2026", written.title)
+        assertEquals("participe passé avec avoir : accord si le COD est avant le verbe\n« les fleurs que j’ai achetées »", written.text)
+        assertEquals("Written", written.kind)
+        assertEquals(listOf(1_797_800_000_000, 1_797_900_000_000), listOf(written.createdAt, written.updatedAt))
+        assertEquals(listOf(1_797_850_000_000), written.versions)
+        assertEquals(listOf(BackupNoteLink("Lesson", "a1-cafe"), BackupNoteLink("Reading", "corbeau-renard-simple")), written.links)
+        assertEquals(listOf(BackupNoteWord("lx-vie-noun", 1_797_810_000_000)), written.words)
+        assertEquals("Kept", kept.kind)
+        val activity = assertNotNull(backup.activity)
+        assertEquals(listOf(20804L, 20808L), activity.restDays)
+        assertEquals(20807L, activity.restDaysThrough)
+        assertEquals(mapOf("corbeau-renard-simple" to 1_797_890_000_000), activity.readingDates)
+    }
+
+    /** One without free notes keeps the format that every version since 0.1.0 reads. */
+    @Test
+    fun onlyFreeNotesRaiseTheVersion() {
+        assertEquals(1, Backup.versionFor(emptyList()))
+        assertEquals(2, Backup.versionFor(listOf(BackupNote("note-1", "a"))))
+        val dated = read("1.1.0.ouilearn").copy(noteDates = mapOf("lx-chose-noun" to BackupNoteDate(5)))
+        assertEquals(1, BackupFile.decodeJson(BackupFile.encodeJson(dated)).version)
+        assertTrue("freeNotes" !in BackupFile.encodeJson(dated))
+    }
+
+    @Test
+    fun backupsBefore200HaveNoDatesFreeNotesOrRestDays() {
+        val backup = read("1.1.0.ouilearn")
+        assertEquals(emptyMap(), backup.noteDates)
+        assertEquals(emptyList(), backup.freeNotes)
+        assertNull(assertNotNull(backup.activity).restDays)
+    }
+
     @Test
     fun backupsBefore101HaveNoGoalDays() {
         listOf("1.0.0-rc.11.ouilearn", "1.0.0-rc.12.ouilearn", "1.0.0-rc.17.ouilearn").forEach {
@@ -209,11 +255,11 @@ class BackupFormatTest {
 
     @Test
     fun aBackupInANewerFormatIsRefused() {
-        val future = bytes("0.4.0-alpha.ouilearn").decodeToString().replaceFirst("\"version\":1", "\"version\":2")
+        val future = bytes("0.4.0-alpha.ouilearn").decodeToString().replaceFirst("\"version\":1", "\"version\":3")
         val error = assertFailsWith<BackupException.Unsupported> { BackupFile.decodeJson(future) }
         assertEquals("Made by a newer version of OuiLearn", error.message)
 
-        val incompatible = """{"format":"ouilearn-backup","version":2,"cards":"not-a-list"}"""
+        val incompatible = """{"format":"ouilearn-backup","version":3,"cards":"not-a-list"}"""
         val incompatibleError = assertFailsWith<BackupException.Unsupported> { BackupFile.decodeJson(incompatible) }
         assertEquals("Made by a newer version of OuiLearn", incompatibleError.message)
     }
@@ -276,9 +322,11 @@ class BackupFormatTest {
     /** When the format gains a field, add a backup from that version and point this test at it. */
     @Test
     fun theAppWritesTheNewestFormat() {
-        val backup = read("1.0.1.ouilearn")
+        val backup = read("2.0.0-notes.ouilearn")
         assertEquals(backup, codec.decode(codec.encode(backup)))
-        assertEquals(bytes("1.0.1.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
+        assertEquals(bytes("2.0.0-notes.ouilearn").decodeToString(), BackupFile.encodeJson(backup))
+        // One without free notes, note dates, or rest days is written as 1.0.1 wrote it.
+        assertEquals(bytes("1.0.1.ouilearn").decodeToString(), BackupFile.encodeJson(read("1.0.1.ouilearn")))
         // A backup without the days the goal was met is written as it was, without them.
         assertEquals(bytes("1.0.0-rc.17.ouilearn").decodeToString(), BackupFile.encodeJson(read("1.0.0-rc.17.ouilearn")))
     }

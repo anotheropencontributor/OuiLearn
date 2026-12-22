@@ -44,7 +44,7 @@ class AppData(
     val database: OuiDatabase,
     settingsStore: DataStore<Preferences>,
     assets: AssetLoader,
-    files: DocumentFiles<String>,
+    override val files: DocumentFiles<String>,
     versionName: String,
     store: (name: String) -> KeyValueStore,
     private val log: (message: String, error: Throwable) -> Unit,
@@ -53,9 +53,8 @@ class AppData(
     override val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     // Counts for the routine go by study day, which starts at the hour chosen in Settings.
-    val progress = Progress(database, scope) {
-        StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis())
-    }
+    private val today: () -> Long = { StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis()) }
+    val progress = Progress(database, scope, today)
     private val writer = progress.writer
     override val unsaved = writer.unsaved
 
@@ -84,10 +83,12 @@ class AppData(
 
     override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
     override val phraseSetup = PhraseSetup(store(PHRASES))
+    override val genderSetup = GenderSetup(store(GENDER))
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY))
-    override val readingPositions = ReadingPositions(store(READING_POSITIONS))
+    override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val deckReady = MutableStateFlow(false)
-    override val routine = RoutineTracker(database, settings, activityProgress, scope, log)
+    override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log)
+    override val share = ShareRepository(stats, settings, lessonProgress, activityProgress, content)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 
     /** Moves progress from renamed content IDs to their current ones; see [IdUpdater]. */
@@ -144,15 +145,15 @@ class AppData(
      * Replaces progress with a backup. The sorting history goes too: its undo would put back cards
      * from before the restore.
      */
-    override suspend fun restore(source: String, password: CharArray?) = replacingData {
-        backups.import(source, password)
+    override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
+        val notesKept = backups.import(source, password)
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()
         addPassedLessonSentences()
         // A backup made before the days the goal was met were kept has them worked out from its reviews.
         // The backup is in by now, so a failure here only leaves that to the next start.
         try {
-            routine.catchUpGoalDays()
+            routine.catchUpDays()
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not work out the days the daily goal was met", e)
@@ -160,6 +161,7 @@ class AppData(
         triageHistory.clear()
         lastActivity.clear()
         readingPositions.clear()
+        notesKept
     }
 
     /**
@@ -179,6 +181,7 @@ class AppData(
         readingPositions.clear()
         conjugationSetup.clear()
         phraseSetup.clear()
+        genderSetup.clear()
     }
 
     override suspend fun retryUnsaved(): Boolean = writer.retry()
@@ -192,9 +195,7 @@ class AppData(
      * Runs a restore or reset in the app's scope, one at a time. Leaving Settings halfway would
      * otherwise stop it after the cards were replaced but before the lesson scores and settings.
      */
-    private suspend fun replacingData(block: suspend () -> Unit) {
-        scope.async { replacing.withLock { block() } }.await()
-    }
+    private suspend fun <R> replacingData(block: suspend () -> R): R = scope.async { replacing.withLock { block() } }.await()
 
     /**
      * Lets the last progress saves finish and copies the log into the database file, for an app that
@@ -218,6 +219,7 @@ class AppData(
         const val TRIAGE = "triage"
         const val CONJUGATION = "conjugation_practice"
         const val PHRASES = "phrase_practice"
+        const val GENDER = "gender_practice"
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
 

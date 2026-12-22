@@ -8,7 +8,7 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Writes the colour palettes in app/src/main/kotlin/app/ouilearn/ui/theme/Palettes.kt.
+"""Writes the colour palettes in ui/src/commonMain/kotlin/app/ouilearn/ui/theme/Palettes.kt.
 
 Each palette is a full Material 3 colour scheme, light and dark, worked out from a seed colour. Every
 role uses the tone Material 3 gives it (primary is tone 40 in light mode and 80 in dark, the text on
@@ -29,7 +29,7 @@ from pathlib import Path
 
 from license_headers import with_header
 
-OUT = Path(__file__).resolve().parent.parent / "app/src/main/kotlin/app/ouilearn/ui/theme/Palettes.kt"
+OUT = Path(__file__).resolve().parent.parent / "ui/src/commonMain/kotlin/app/ouilearn/ui/theme/Palettes.kt"
 
 # Settings.Palette name, seed, how colourful (calm or playful), and an optional second seed whose hue
 # becomes the accent (tertiary) colour instead of the seed's hue turned by TERTIARY_TURN.

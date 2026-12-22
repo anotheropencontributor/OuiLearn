@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -36,7 +37,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -50,16 +53,23 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Topic
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.mistakes.Mistake
+import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.phrases.LinkingWords
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.routineKind
 import app.ouilearn.ui.phrases.title
+import app.ouilearn.ui.platform.KeepScreenOn
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.conj_card_two
 import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.info_about
 import app.ouilearn.ui.res.info_conj_body
 import app.ouilearn.ui.res.info_conj_title
@@ -69,11 +79,13 @@ import app.ouilearn.ui.res.info_easier_title
 import app.ouilearn.ui.res.info_expressions_body
 import app.ouilearn.ui.res.info_gender_body
 import app.ouilearn.ui.res.info_gender_title
+import app.ouilearn.ui.res.info_grammar_body
 import app.ouilearn.ui.res.info_lessons_body
 import app.ouilearn.ui.res.info_lessons_title
 import app.ouilearn.ui.res.info_linking_body
 import app.ouilearn.ui.res.info_mistakes_body
 import app.ouilearn.ui.res.info_mistakes_title
+import app.ouilearn.ui.res.info_practice_body
 import app.ouilearn.ui.res.info_reading_body
 import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.info_settings
@@ -83,10 +95,12 @@ import app.ouilearn.ui.res.info_situations_title
 import app.ouilearn.ui.res.info_topics_body
 import app.ouilearn.ui.res.info_topics_title
 import app.ouilearn.ui.res.lesson_practise_step
+import app.ouilearn.ui.res.lesson_practise_tense
 import app.ouilearn.ui.res.links_conjugation_tenses
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
+import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.settings_auto_mark_readings
 import app.ouilearn.ui.res.settings_auto_mark_readings_help
 import app.ouilearn.ui.res.settings_gender_advanced
@@ -193,14 +207,16 @@ fun practiceLinks(practice: Practice, topics: List<Topic>, french: Boolean): Lis
 }
 
 /**
- * The first trainer a passed lesson leads to, labelled as a button, or null when it has none. Topics
+ * The first trainer a passed lesson leads to, named as the thing to do, or null when it has none. Topics
  * stay links: a topic's words aren't practice of what the lesson taught.
  */
 @Composable
 fun practiceStep(practice: Practice): AppLink? {
     val link = practiceLinks(practice, emptyList(), french = false).firstOrNull() ?: return null
-    val tenses = practice.verbTenses.map { tenseLabel(it) }
-    return link.copy(label = stringResource(Res.string.lesson_practise_step, if (tenses.isEmpty()) link.label else tenses.joinToString(", ")))
+    val tenses = practice.verbTenses.map { tenseLabel(it).replaceFirstChar(Char::lowercase) }
+    if (tenses.isEmpty()) return link.copy(label = stringResource(Res.string.lesson_practise_step, link.label))
+    val names = if (tenses.size == 2) stringResource(Res.string.conj_card_two, tenses[0], tenses[1]) else tenses.joinToString(", ")
+    return link.copy(label = stringResource(Res.string.lesson_practise_tense, names))
 }
 
 /** A boolean setting that can be toggled right from a feature's info sheet. */
@@ -258,6 +274,8 @@ enum class FeatureInfo(
         listOf(InfoSetting.MarkWords, InfoSetting.LessonRewards, InfoSetting.StrictAccents),
         listOf(InfoSlider.SpeechRate),
     ),
+    Practice(Res.string.sayit_tab_practice, Res.string.info_practice_body, listOf(InfoSetting.StrictAccents, InfoSetting.SoundEffects)),
+    Grammar(Res.string.grammar_title, Res.string.info_grammar_body),
     Situations(
         Res.string.info_situations_title,
         Res.string.info_situations_body,
@@ -291,20 +309,26 @@ class InfoViewModel(private val settingsRepo: SettingsRepository) : ViewModel() 
 /** A small (i) button that opens a sheet explaining [info], with its settings to hand. */
 @Composable
 fun InfoButton(info: FeatureInfo, tint: Color = Color.Unspecified) {
-    var open by rememberSaveable { mutableStateOf(false) }
-    val label = stringResource(Res.string.info_about, stringResource(info.title))
-    BarButton(label, "info.circle", onClick = { open = true }) {
-        Tip(label) {
-            IconButton(onClick = { open = true }) {
+    val item = infoItem(info)
+    BarButton(item.label, item.symbol, onClick = item.onClick) {
+        Tip(item.label) {
+            IconButton(onClick = item.onClick) {
                 Icon(
                     Icons.Outlined.Info,
-                    contentDescription = label,
+                    contentDescription = item.label,
                     tint = if (tint == Color.Unspecified) MaterialTheme.colorScheme.onSurfaceVariant else tint,
                 )
             }
         }
     }
+}
+
+/** The same as an entry of a page's ⋮ menu. It shows the sheet itself. */
+@Composable
+fun infoItem(info: FeatureInfo): MenuItem {
+    var open by rememberSaveable { mutableStateOf(false) }
     if (open) InfoSheet(info, onDismiss = { open = false })
+    return MenuItem(stringResource(Res.string.info_about, stringResource(info.title)), "info.circle") { open = true }
 }
 
 /** An (i) that opens a sheet with [title] and the paragraphs of [body], for help that would otherwise sit on the page. */

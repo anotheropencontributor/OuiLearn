@@ -11,315 +11,190 @@
 
 package app.ouilearn.ui.today
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.AutoStories
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.FilterList
-import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.Interests
-import androidx.compose.material.icons.outlined.LocalFireDepartment
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Replay
-import androidx.compose.material.icons.outlined.School
-import androidx.compose.material.icons.outlined.TaskAlt
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewModelScope
-import app.ouilearn.core.deck.Topic
-import app.ouilearn.core.lessons.Lesson
-import app.ouilearn.core.phrases.PhraseKind
-import app.ouilearn.core.reading.ReadingKind
-import app.ouilearn.core.reading.ReadingLibrary
-import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.routine.RoutineKind
-import app.ouilearn.data.ActivityKind
-import app.ouilearn.data.ActivityProgress
-import app.ouilearn.data.ContentRepository
-import app.ouilearn.data.DeckRepository
-import app.ouilearn.data.LessonProgress
-import app.ouilearn.data.Settings
-import app.ouilearn.data.SettingsRepository
-import app.ouilearn.data.StatsRepository
-import app.ouilearn.data.StudyDay
+import app.ouilearn.core.today.TodayTile
+import app.ouilearn.core.today.TodayTiles
 import app.ouilearn.data.StudyMode
-import app.ouilearn.data.StudyRepository
-import app.ouilearn.data.TodayProgress
-import app.ouilearn.data.routineKind
+import app.ouilearn.ui.EditRoute
+import app.ouilearn.ui.PickWordsRoute
+import app.ouilearn.ui.ProgressPartRoute
+import app.ouilearn.ui.StudyRoute
+import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
-import app.ouilearn.ui.components.EmphasizedDecelerateEasing
-import app.ouilearn.ui.components.LocalSidebar
+import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
-import app.ouilearn.ui.components.OfferRow
-import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.TILE_GAP
+import app.ouilearn.ui.components.TileGrid
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
-import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.followsTabs
+import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberEntrance
-import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.components.tabPageBottom
-import app.ouilearn.ui.components.tabletScreen
-import app.ouilearn.ui.frenchUi
-import app.ouilearn.ui.lessons.LessonLibrary
-import app.ouilearn.ui.lessons.LessonsUi
-import app.ouilearn.ui.phrases.title
-import app.ouilearn.ui.phrases.todayBody
-import app.ouilearn.ui.platform.nowMillis
-import app.ouilearn.ui.reading.label
+import app.ouilearn.ui.phrasebook.LearnSection
+import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_add_card
-import app.ouilearn.ui.res.conj_today_body
-import app.ouilearn.ui.res.gender_mode_endings
-import app.ouilearn.ui.res.gender_mode_infinite
-import app.ouilearn.ui.res.gender_mode_round
-import app.ouilearn.ui.res.gender_today_body
-import app.ouilearn.ui.res.lessons_known_words
+import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.routine_done_today
 import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_today_progress
-import app.ouilearn.ui.res.streak_best
-import app.ouilearn.ui.res.streak_days
-import app.ouilearn.ui.res.streak_none
-import app.ouilearn.ui.res.today_all_caught_up
-import app.ouilearn.ui.res.today_all_done_short
-import app.ouilearn.ui.res.today_continue_where_left_off
-import app.ouilearn.ui.res.today_done_more
-import app.ouilearn.ui.res.today_due
-import app.ouilearn.ui.res.today_goal_left
-import app.ouilearn.ui.res.today_goal_met
-import app.ouilearn.ui.res.today_goal_progress
-import app.ouilearn.ui.res.today_keep_going
-import app.ouilearn.ui.res.today_lessons_all
-import app.ouilearn.ui.res.today_more_new
-import app.ouilearn.ui.res.today_more_reviews
-import app.ouilearn.ui.res.today_new
-import app.ouilearn.ui.res.today_new_none_left
-import app.ouilearn.ui.res.today_new_only
-import app.ouilearn.ui.res.today_new_paused
-import app.ouilearn.ui.res.today_reading_meta
-import app.ouilearn.ui.res.today_reading_meta_retold
-import app.ouilearn.ui.res.today_reading_meta_written
-import app.ouilearn.ui.res.today_reading_title
-import app.ouilearn.ui.res.today_review_only
-import app.ouilearn.ui.res.today_section_explore
-import app.ouilearn.ui.res.today_section_learn
-import app.ouilearn.ui.res.today_steps_waiting
-import app.ouilearn.ui.res.today_study
-import app.ouilearn.ui.res.today_study_new
-import app.ouilearn.ui.res.today_study_reviews
-import app.ouilearn.ui.res.today_study_split
-import app.ouilearn.ui.res.today_tile_more
-import app.ouilearn.ui.res.today_topics_focus
-import app.ouilearn.ui.res.today_topics_none
-import app.ouilearn.ui.res.today_triage_body
-import app.ouilearn.ui.res.today_triage_count
-import app.ouilearn.ui.res.today_triage_title
-import app.ouilearn.ui.res.topics_title
-import app.ouilearn.ui.routine.activity
-import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.res.today_continue
+import app.ouilearn.ui.res.today_edit
+import app.ouilearn.ui.res.today_minute
+import app.ouilearn.ui.res.today_next
+import app.ouilearn.ui.res.today_practice
+import app.ouilearn.ui.res.today_see_all
+import app.ouilearn.ui.res.today_see_more
+import app.ouilearn.ui.res.today_taken_off
+import app.ouilearn.ui.settings.SettingsFolder
+import app.ouilearn.ui.stats.ProgressPart
+import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.animMs
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.SharingStarted
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.distinctUntilChangedBy
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-data class TodayUi(
-    val settings: Settings,
-    val today: TodayProgress,
-    val untriaged: Int,
-    val topics: List<Topic>,
-    val lessons: LessonsUi?,
-)
+/** How Today lays itself out in the room it has. */
+private enum class TodayLayout {
+    /** One column, with four tiles. */
+    Phone,
 
-@OptIn(ExperimentalCoroutinesApi::class)
-class TodayViewModel(
-    private val activityProgress: ActivityProgress,
-    private val content: ContentRepository,
-    private val deck: DeckRepository,
-    private val deckReady: StateFlow<Boolean>,
-    private val lessonProgress: LessonProgress,
-    private val settingsRepo: SettingsRepository,
-    private val stats: StatsRepository,
-    private val study: StudyRepository,
-) : ViewModel() {
-    private val lessons = LessonLibrary(content, deck, deckReady, lessonProgress, settingsRepo, viewModelScope)
+    /** A phone on its side: studying beside the next step, over one row of tiles. */
+    Side,
 
-    val offers = Offers(deckReady, settingsRepo, study, viewModelScope)
+    /** One column with room on both sides, such as a tablet held upright. */
+    Tall,
 
-    /** Words studied since the last visit change which lesson fits best, and what the app has to offer. */
-    fun refresh() {
-        lessons.refresh()
-        offers.refresh()
-    }
-
-    /** A short text ([ReadingLibrary.daily]), a different one each study day. */
-    val reading: StateFlow<ReadingText?> = combine(
-        settingsRepo.settings.map { it.startLevel to it.dayStartHour }.distinctUntilChanged(),
-        activityProgress.totals.map { it.readingsDone }.distinctUntilChanged(),
-    ) { level, read -> level to read }
-        .flatMapLatest { (levelAndHour, read) ->
-            val (startLevel, dayStartHour) = levelAndHour
-            flow {
-                deckReady.first { it }
-                val texts = ReadingLibrary.daily(content.reading().texts, startLevel, read)
-                if (texts.isEmpty()) return@flow emit(null)
-                val day = StudyDay(dayStartHour)
-                while (true) {
-                    val now = nowMillis()
-                    emit(texts[day.dayNumber(now).mod(texts.size.toLong()).toInt()])
-                    // In steps, as a coroutine's delay stops counting while the phone sleeps.
-                    delay((day.end(now) - now + 1_000).coerceIn(1_000L, 60_000L))
-                }
-            }.distinctUntilChanged()
-        }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-
-    /** Situations and Common mistakes by ID, to name the one to pick up again. */
-    val situations: StateFlow<Map<String, app.ouilearn.core.deck.Situation>> = flow {
-        emit(content.situations().associateBy { it.id })
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
-
-    val mistakes: StateFlow<Map<String, app.ouilearn.core.mistakes.Mistake>> = flow {
-        emit(content.mistakes().mistakes.associateBy { it.id })
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
-
-    val readingTitles: StateFlow<Map<String, String>> = flow {
-        deckReady.first { it }
-        emit(content.reading().texts.associate { it.id to it.title })
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
-
-    val state: StateFlow<TodayUi?> =
-        combine(
-            settingsRepo.settings,
-            stats.today(),
-            settingsRepo.settings
-                .distinctUntilChangedBy { listOf(it.startLevel, it.decksToStudy, it.topics, it.regionsToStudy) }
-                .flatMapLatest { study.observeUntriaged(it) },
-            flow { emit(content.topics()) },
-            lessons.state,
-        ) { s, t, u, topics, l -> TodayUi(s, t, u, topics, l) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    /** Two columns: a tablet on its side or a computer. */
+    Wide,
 }
 
+/**
+ * The first page: today's cards, one thing to do next, and practice. It lays out four panels that
+ * each live in a file of their own ([StudyPanel], [NextPanel], [TileBoard]) and says where they lead.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun TodayScreen(
-    onStudy: () -> Unit,
-    onStudyReviews: () -> Unit = onStudy,
-    onStudyNew: () -> Unit = onStudy,
-    /** Opens a session that starts with the next batch past the day's limits. */
-    onStudyMore: (StudyMode) -> Unit = { onStudy() },
-    onStudyTopic: (String) -> Unit = {},
-    onTriage: () -> Unit,
-    /** Opens the easier words of a level the learner seems to know, all ticked. */
-    onKnownWords: (level: String) -> Unit = {},
-    onTopics: () -> Unit,
-    /** Opens a trainer, or a part of Learn. */
-    onActivity: (RoutineKind) -> Unit,
-    onGenderDrill: (infinite: Boolean, endingsMode: Boolean) -> Unit,
-    onLesson: (String) -> Unit,
-    onReading: (String) -> Unit = {},
-    onAddCard: () -> Unit = {},
-    onRoutine: () -> Unit = {},
-    onSituation: (String) -> Unit = {},
-    onMistake: (String) -> Unit = {},
+internal fun TodayScreen(
+    /** Opens a page by its route. */
+    onOpen: (Any) -> Unit,
+    onLearn: (LearnSection) -> Unit,
+    onSettings: (SettingsFolder) -> Unit,
 ) {
-    val container = app.ouilearn.ui.components.appContainer()
-    val vm = appViewModel { TodayViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.lessonProgress, it.settings, it.stats, it.study) }
-    val data by vm.state.collectAsStateWithLifecycle()
-    val reading by vm.reading.collectAsStateWithLifecycle()
-    val offer by vm.offers.current.collectAsStateWithLifecycle()
-    val readingTitles by vm.readingTitles.collectAsStateWithLifecycle()
-    val situations by vm.situations.collectAsStateWithLifecycle()
-    val mistakes by vm.mistakes.collectAsStateWithLifecycle()
-    val lastActivity by container.lastActivity.current.collectAsStateWithLifecycle()
+    val container = appContainer()
+    val vm = appViewModel { TodayViewModel(it) }
+    val study by vm.study.collectAsStateWithLifecycle()
+    val steps by vm.steps.collectAsStateWithLifecycle()
+    val tiles by vm.tiles.collectAsStateWithLifecycle()
+    val slipping by vm.slipping.collectAsStateWithLifecycle()
+    val words by vm.words.collectAsStateWithLifecycle()
     val routine by container.routine.today.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.refresh() }
 
+    val board = remember { TileBoardState() }
+    BackHandler(enabled = board.moving) { board.moving = false }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    // A screen reader needs longer than a few seconds to reach Undo.
+    val undoFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
+    val actions = StudyActions(
+        study = { onOpen(StudyRoute()) },
+        more = { onOpen(StudyRoute(mode = StudyMode.All.name, more = true)) },
+        practise = { onOpen(StudyRoute(words = it.joinToString(","))) },
+        changeLimits = { onSettings(SettingsFolder.Study) },
+        chooseWords = { onSettings(SettingsFolder.Content) },
+    )
+    val state = study?.let { studyState(it) }
+    val enter = state?.let { actions.onEnter(it) }
+    KeyHandler(enabled = enter != null && !board.moving) { event ->
+        val pressed = event.isPlainPress() && (event.key == Key.Enter || event.key == Key.NumPadEnter)
+        if (pressed) enter?.invoke()
+        pressed
+    }
+
+    // On a phone on its side the bar would take the height the tiles need. Browse has Add a card too.
+    val low = LocalWideLayout.current && with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < SHORT
     PageScaffold(
         topBar = {
+            if (low) return@PageScaffold
             val title = stringResource(Res.string.nav_today)
             ScreenBar(
                 title,
                 actions = {
                     val add = stringResource(Res.string.action_add_card)
-                    BarButton(add, "plus", onClick = onAddCard) {
+                    BarButton(add, "plus", onClick = { onOpen(EditRoute()) }) {
                         Tip(add) {
-                            IconButton(onClick = onAddCard) {
+                            IconButton(onClick = { onOpen(EditRoute()) }) {
                                 Icon(Icons.Outlined.Add, contentDescription = add)
                             }
                         }
@@ -327,176 +202,196 @@ fun TodayScreen(
                 },
             ) { actions -> TopAppBar(title = { BarTitle(title) }, actions = actions) }
         },
+        snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = LocalTabBarClearance.current).followsTabs()) },
     ) { padding ->
-        val (settings, today, untriaged, topics, lessons) = data ?: return@PageScaffold
-        val french = frenchUi()
-        val resume = lastActivity?.let { last ->
-            val kind = when (last.kind) {
-                ActivityKind.Gender -> RoutineKind.LeOuLa
-                ActivityKind.Conjugation -> RoutineKind.Conjugation
-                ActivityKind.Phrases -> (PhraseKind.entries.firstOrNull { it.name == last.targetId } ?: PhraseKind.Expressions).routineKind
-                ActivityKind.Lesson -> RoutineKind.Lessons
-                ActivityKind.Reading -> RoutineKind.Readings
-                ActivityKind.Situation -> RoutineKind.Situations
-                ActivityKind.Mistake -> RoutineKind.Mistakes
-                ActivityKind.Topic -> null
-            }
-            val place = stringResource(kind?.activity?.title ?: Res.string.topics_title)
-            val openPlace = { if (kind != null) onActivity(kind) else onTopics() }
-            when (last.kind) {
-                ActivityKind.Gender -> when (last.targetId) {
-                    "endings" -> "$place · ${stringResource(Res.string.gender_mode_endings)}" to { onGenderDrill(false, true) }
-                    "infinite" -> "$place · ${stringResource(Res.string.gender_mode_infinite)}" to { onGenderDrill(true, false) }
-                    "round" -> "$place · ${stringResource(Res.string.gender_mode_round)}" to { onGenderDrill(false, false) }
-                    else -> place to openPlace
-                }
-                ActivityKind.Topic -> {
-                    val t = topics.firstOrNull { it.id == last.targetId }
-                    if (t != null) "$place · ${fr(t.title(french))}" to { onStudyTopic(t.id) } else place to openPlace
-                }
-                ActivityKind.Conjugation, ActivityKind.Phrases -> place to openPlace
-                ActivityKind.Lesson -> {
-                    val l = lessons?.lessons?.firstOrNull { it.id == last.targetId }
-                    if (l != null) fr(l.title(french)) to { onLesson(l.id) } else place to openPlace
-                }
-                ActivityKind.Reading -> {
-                    val id = last.targetId
-                    val title = id?.let { readingTitles[it] } ?: reading?.takeIf { it.id == id }?.title
-                    val name = title?.let { fr(it) } ?: stringResource(Res.string.today_reading_title)
-                    val target = id ?: reading?.id
-                    val action: () -> Unit = { if (target != null) onReading(target) }
-                    name to action
-                }
-                ActivityKind.Situation -> {
-                    val situation = last.targetId?.let { situations[it] }
-                    if (situation != null) "$place · ${fr(situation.title(french))}" to { onSituation(situation.id) } else place to openPlace
-                }
-                ActivityKind.Mistake -> {
-                    val id = last.targetId
-                    val title = id?.let { mistakes[it] }?.shownTitle()
-                    if (id != null && title != null) "$place · $title" to { onMistake(id) } else place to openPlace
-                }
-            }
-        }
-        // The routine shows only when it holds more than the reviews and new words, which Study covers.
-        val routineToday = routine?.takeIf { r ->
-            r.routine.enabled && r.status.routineDay &&
-                r.routine.items.any { it.kind != RoutineKind.Reviews && it.kind != RoutineKind.NewWords }
-        }?.status
-
-        // A tablet has room for the two counts as their own buttons: reviews only, or new cards only.
-        val tablet = LocalWideLayout.current && tabletScreen()
-        val studyPanel: @Composable (Modifier) -> Unit = { modifier ->
-            StudyPanel(
-                settings = settings,
-                today = today,
-                resume = resume,
-                counts = tablet,
-                sidebar = LocalSidebar.current,
-                routine = routineToday?.let { status ->
-                    if (status.complete) stringResource(Res.string.routine_done_today)
-                    else status.items.count { it.complete }.let { done -> pluralStringResource(Res.plurals.routine_today_progress, done, done, status.items.size) }
-                },
-                onStudy = onStudy,
-                onStudyReviews = onStudyReviews,
-                onStudyNew = onStudyNew,
-                onStudyMore = onStudyMore,
-                onRoutine = onRoutine,
-                modifier = modifier.entrance(rememberEntrance(0)),
-            )
-        }
-        val suggestion: @Composable () -> Unit = {
-            offer?.let { OfferRow(it, vm.offers, onKnownWords) }
-        }
-        val practice: @Composable (Modifier) -> Unit = { modifier ->
-            Column(modifier.entrance(rememberEntrance(1))) {
-                SectionHeading(stringResource(Res.string.today_section_explore))
-                ActivityRow(RoutineKind.LeOuLa, stringResource(Res.string.gender_today_body), onActivity)
-                if (untriaged > 0) {
-                    RowDivider()
-                    TodayRow(
-                        icon = Icons.Outlined.FilterList,
-                        title = "${stringResource(Res.string.today_triage_title)} (${pluralStringResource(Res.plurals.today_triage_count, untriaged, grouped(untriaged))})",
-                        body = stringResource(Res.string.today_triage_body),
-                        onClick = onTriage,
-                    )
-                }
-                RowDivider()
-                val focused = topics.filter { it.id in settings.topics }.joinToString(", ") { it.title(french) }
-                TodayRow(
-                    icon = Icons.Outlined.Interests,
-                    title = stringResource(Res.string.topics_title),
-                    body = if (focused.isEmpty()) stringResource(Res.string.today_topics_none)
-                    else stringResource(Res.string.today_topics_focus, focused),
-                    onClick = onTopics,
-                )
-                RowDivider()
-                ActivityRow(RoutineKind.Conjugation, stringResource(Res.string.conj_today_body), onActivity)
-                PhraseKind.entries.forEach { kind ->
-                    RowDivider()
-                    ActivityRow(kind.routineKind, stringResource(kind.todayBody), onActivity)
-                }
-            }
-        }
-        val lesson = lessons?.suggested?.firstOrNull()
-        val learn: @Composable (Modifier) -> Unit = { modifier ->
-            if (lesson != null || reading != null) {
-                LearnSection(
-                    lesson = lesson,
-                    lessons = lessons,
-                    reading = reading,
-                    french = french,
-                    onLesson = { lesson?.let { onLesson(it.id) } },
-                    onLessons = { onActivity(RoutineKind.Lessons) },
-                    onReading = { reading?.let { onReading(it.id) } },
-                    modifier = modifier.entrance(rememberEntrance(2)),
-                )
-            }
-        }
-
+        val studying = study ?: return@PageScaffold
         BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
             val wide = LocalWideLayout.current
-            val twoColumns = wide && maxWidth >= TWO_COLUMNS
+            val layout = when {
+                !wide -> TodayLayout.Phone
+                low && maxWidth >= TWO_SHORT_COLUMNS -> TodayLayout.Side
+                maxWidth >= TWO_COLUMNS && maxHeight <= maxWidth -> TodayLayout.Wide
+                else -> TodayLayout.Tall
+            }
+            val beside = layout == TodayLayout.Wide || layout == TodayLayout.Side
+            val limit = if (beside) PAGE_WIDTH else if (maxWidth >= TWO_COLUMNS) LARGE_COLUMN_WIDTH else ONE_COLUMN_WIDTH
+            val high = maxHeight
+            val room = minOf(maxWidth - Spacing.l * 2, if (wide) limit else maxWidth)
+            val gap = if (wide && layout != TodayLayout.Side) SECTION_GAP else PHONE_SECTION_GAP
+            val inset = if (layout == TodayLayout.Wide) Spacing.xl else Spacing.l
+            val columnGap = if (layout == TodayLayout.Side) Spacing.m else COLUMN_GAP
+            val half = (room - columnGap) / 2
+
+            val chosen = steps?.let { todaySteps(it, wide = layout == TodayLayout.Wide || layout == TodayLayout.Tall) }
+            val early = studying.firstDays != null
+            // The words that slip have a panel of their own where there is room, at any hour of the day.
+            val listed = if (!early && (layout == TodayLayout.Wide || layout == TodayLayout.Tall)) slipping else emptyList()
+
+            // Continue and the words that slip stand beside the tiles, and both columns end at the same height.
+            val columnsBelow = layout == TodayLayout.Wide && chosen?.resume != null && listed.isNotEmpty()
+
+            // Taller tiles take up what a high window leaves under the other panels.
+            val tileHeight = when (layout) {
+                TodayLayout.Phone -> 112.dp
+                TodayLayout.Side -> 98.dp
+                TodayLayout.Tall -> ((maxHeight - 864.dp) / 2).coerceIn(98.dp, 168.dp)
+                TodayLayout.Wide ->
+                    if (columnsBelow) ((maxHeight - 330.dp) / 4).coerceIn(98.dp, 124.dp)
+                    else ((maxHeight - 480.dp) / 2).coerceIn(98.dp, 168.dp)
+            }
+
+            val studyPanel: @Composable (Modifier) -> Unit = { modifier ->
+                StudyPanel(
+                    studying, studyState(studying), slipping.take(SLIPPING_WITH_DONE).takeIf { listed.isEmpty() }.orEmpty(), actions,
+                    modifier.entrance(rememberEntrance(0)), spread = beside, inset = inset,
+                )
+            }
+            val nextPanel: @Composable (Modifier) -> Unit = { modifier ->
+                val ui = steps
+                val next = chosen?.next
+                if (ui != null && next != null) {
+                    NextPanel(
+                        next, ui, chosen.others, vm.offers, headed = beside,
+                        onOpen = onOpen,
+                        onKnownWords = { onOpen(PickWordsRoute(known = it)) },
+                        onChoose = { step -> step.activity?.let(vm::choose) },
+                        modifier = modifier.entrance(rememberEntrance(1)),
+                        inset = inset,
+                        narrow = maxWidth < NARROW,
+                    )
+                }
+            }
+            val routineRow: @Composable () -> Unit = {
+                // The routine shows only when it holds more than the reviews and new words, which Study covers.
+                val status = routine?.takeIf { r ->
+                    r.routine.enabled && r.status.routineDay &&
+                        r.routine.items.any { it.kind != RoutineKind.Reviews && it.kind != RoutineKind.NewWords }
+                }?.status
+                if (status != null) {
+                    RoutineRow(
+                        if (status.complete) stringResource(Res.string.routine_done_today)
+                        else status.items.count { it.complete }.let { done -> pluralStringResource(Res.plurals.routine_today_progress, done, done, status.items.size) },
+                        onClick = { onOpen(ProgressPartRoute(ProgressPart.Routine.name)) },
+                        modifier = Modifier.entrance(rememberEntrance(2)),
+                    )
+                }
+            }
+            val practice: @Composable (Modifier, columns: Int, width: Dp, count: Int) -> Unit = { modifier, columns, width, count ->
+                tiles?.let { ui ->
+                    val saved = studying.settings.todayTiles
+                    val shown = TodayTiles.shown(saved, studying.settings.startLevel, count)
+                    PracticeSection(
+                        shown, ui, board, columns, width, tileHeight, studying.settings.haptics,
+                        fill = width == half,
+                        onOpen = onOpen,
+                        onSeeAll = { onLearn(LearnSection.Practice) },
+                        onSave = {
+                            // Undo puts all the tiles back as they were, so it goes once they change again.
+                            snackbar.currentSnackbarData?.dismiss()
+                            vm.saveTiles(it)
+                        },
+                        onTakeOff = { tile ->
+                            vm.saveTiles(shown - tile)
+                            scope.launch {
+                                val name = getString(tile.title)
+                                snackbar.currentSnackbarData?.dismiss()
+                                val undone = snackbar.showSnackbar(
+                                    getString(Res.string.today_taken_off, name),
+                                    getString(Res.string.action_undo),
+                                    duration = undoFor,
+                                )
+                                if (undone == SnackbarResult.ActionPerformed) vm.restoreTiles(saved)
+                            }
+                        },
+                        modifier = modifier.entrance(rememberEntrance(3)),
+                    )
+                }
+            }
+            val resumeSection: @Composable () -> Unit = {
+                val ui = steps
+                val resume = chosen?.resume
+                if (ui != null && resume != null) {
+                    Column(Modifier.entrance(rememberEntrance(2))) {
+                        SectionHeading(stringResource(Res.string.today_continue))
+                        ResumePanel(resume, ui, onOpen)
+                    }
+                }
+            }
+
             val scroll = rememberScrollState()
-            app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+            ScrollToTopOnReselect(scroll)
             ScrollCueBox(
                 state = scroll,
                 fadeColor = MaterialTheme.colorScheme.background,
                 showScrollbar = false,
                 showArrow = false,
                 bottomInset = LocalTabBarClearance.current,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().then(if (board.moving) Modifier.endsMoving { board.moving = false } else Modifier),
             ) {
                 Column(
                     Modifier
                         .fillMaxSize()
                         .verticalScroll(scroll)
                         .padding(horizontal = Spacing.l)
-                        .padding(top = Spacing.xs, bottom = tabPageBottom(Spacing.xxl)),
+                        .padding(top = Spacing.xs, bottom = tabPageBottom(if (wide) Spacing.xl else Spacing.l)),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Column(
-                        Modifier
-                            .widthIn(max = if (twoColumns) PAGE_WIDTH else if (wide) ONE_COLUMN_WIDTH else Dp.Unspecified)
-                            .fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(if (wide) SECTION_GAP else PHONE_SECTION_GAP),
-                    ) {
-                        if (twoColumns) {
-                            // Studying with Learn under it, beside practice. Each column keeps its own
-                            // height, so the study panel never stretches to match the rows beside it.
-                            Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP)) {
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(SECTION_GAP)) {
-                                    studyPanel(Modifier)
-                                    suggestion()
-                                    learn(Modifier)
-                                }
-                                practice(Modifier.weight(1f))
+                    Column(Modifier.widthIn(max = if (wide) limit else Dp.Unspecified).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                        if (beside) {
+                            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
+                                studyPanel(Modifier.weight(1f).fillMaxHeight())
+                                if (steps == null) Spacer(Modifier.weight(1f)) else nextPanel(Modifier.weight(1f).fillMaxHeight())
                             }
                         } else {
                             studyPanel(Modifier)
-                            suggestion()
-                            practice(Modifier)
-                            learn(Modifier)
+                            if (chosen?.next != null) {
+                                Column {
+                                    SectionHeading(stringResource(Res.string.today_next))
+                                    nextPanel(Modifier)
+                                }
+                            }
+                        }
+                        routineRow()
+                        val firstSteps: @Composable () -> Unit = {
+                            val ui = steps
+                            val drills = tiles
+                            if (ui != null && drills != null) {
+                                FirstDays(
+                                    ui, drills, chosen?.next,
+                                    words = words.takeIf { layout == TodayLayout.Wide || layout == TodayLayout.Tall }.orEmpty(),
+                                    columns = layout == TodayLayout.Wide,
+                                    lines = when (layout) {
+                                        TodayLayout.Phone, TodayLayout.Side -> 0
+                                        // What the panels above and the words below leave of the window.
+                                        TodayLayout.Wide -> linesIn(high - 420.dp - 41.dp * words.size)
+                                        TodayLayout.Tall -> linesIn(high - 780.dp - 41.dp * (words.size / 2f))
+                                    },
+                                    gap = columnGap,
+                                    onOpen = onOpen, onMore = { onLearn(LearnSection.Lessons) }, modifier = Modifier.entrance(rememberEntrance(3)),
+                                )
+                            }
+                        }
+                        // Waits for the step above, which would push the tiles down as it appears.
+                        if (steps != null) when {
+                            early -> {
+                                if (layout != TodayLayout.Phone) resumeSection()
+                                firstSteps()
+                            }
+                            columnsBelow ->
+                                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
+                                    Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(gap)) {
+                                        resumeSection()
+                                        SlippingPanel(listed, columns = false, actions.practise, Modifier.weight(1f).entrance(rememberEntrance(3)))
+                                    }
+                                    practice(Modifier.weight(1f).fillMaxHeight(), 2, half, TodayTiles.ON_A_WIDE_WINDOW)
+                                }
+                            else -> {
+                                resumeSection()
+                                val columns = if (layout == TodayLayout.Phone) 2 else 4
+                                val count = if (layout == TodayLayout.Wide || layout == TodayLayout.Tall) TodayTiles.ON_A_WIDE_WINDOW else TodayTiles.ON_A_PHONE
+                                practice(Modifier, columns, room, count)
+                                if (listed.isNotEmpty()) SlippingPanel(listed, columns = true, actions.practise, Modifier.padding(top = Spacing.xs).entrance(rememberEntrance(4)))
+                            }
                         }
                     }
                 }
@@ -505,8 +400,136 @@ fun TodayScreen(
     }
 }
 
-/** From this width, on the wide layout, Today shows two columns: tablets in landscape and desktop windows. */
+/** A tap anywhere else ends moving the tiles, and a sideways swipe does nothing until then. */
+private fun Modifier.endsMoving(end: () -> Unit): Modifier =
+    pointerInput(Unit) { detectTapGestures { end() } }.pointerInput(Unit) { detectHorizontalDragGestures { _, _ -> } }
+
+/** The name of a part of the page, with its [buttons] at the end of the line. Every one is as tall, so columns side by side stay level. */
+@Composable
+private fun SectionHeading(text: String, buttons: @Composable RowScope.() -> Unit = {}) {
+    Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+        GroupHeading(text, Modifier.weight(1f))
+        // The last word ends where the panels do; the button around it reaches into the margin.
+        Row(Modifier.offset(x = BUTTON_SIDE), content = buttons)
+    }
+}
+
+/** The heading of the practice tiles with its buttons, and the tiles. [fill] spreads the tiles over the height given. */
+@Composable
+private fun PracticeSection(
+    shown: List<TodayTile>,
+    ui: TilesUi,
+    board: TileBoardState,
+    columns: Int,
+    width: Dp,
+    tileHeight: Dp,
+    haptics: Boolean,
+    fill: Boolean,
+    onOpen: (Any) -> Unit,
+    onSeeAll: () -> Unit,
+    onSave: (List<TodayTile>) -> Unit,
+    onTakeOff: (TodayTile) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val heading = stringResource(Res.string.today_practice)
+    val edit = stringResource(Res.string.today_edit)
+    val all = stringResource(Res.string.today_see_all)
+    // With large text the second button goes under the tiles rather than break a word.
+    val together = labelsFit(listOf("$heading $edit $all"), width - BUTTON_SIDE * 3, MaterialTheme.typography.titleMedium, min = MaterialTheme.typography.titleMedium.fontSize)
+    Column(modifier) {
+        SectionHeading(heading) {
+            if (board.moving) {
+                AddTile(TodayTile.entries - shown.toSet()) { onSave(shown + it) }
+                TextButton(onClick = { board.moving = false }, shapes = pressShapes()) { Text(stringResource(Res.string.action_done)) }
+            } else {
+                TextButton(onClick = { board.moving = true }, shapes = pressShapes()) { Text(edit) }
+                if (together) TextButton(onClick = onSeeAll, shapes = pressShapes()) { Text(all) }
+            }
+        }
+        TileBoard(
+            shown, ui, board, columns, width, tileHeight, haptics, onOpen, onOrder = onSave, onTakeOff = onTakeOff,
+            modifier = if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else Modifier.fillMaxWidth(),
+        )
+        if (!together && !board.moving) {
+            TextButton(onClick = onSeeAll, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(all) }
+        }
+    }
+}
+
+/**
+ * The first days: a very short text and two easy exercises, in place of the tiles. Where there is
+ * room, more [lines] of the text and the learner's [words] so far. With [columns] the exercises stand
+ * beside them, one above the other.
+ */
+@Composable
+private fun FirstDays(
+    ui: StepsUi,
+    drills: TilesUi,
+    next: Step?,
+    words: List<SlippingWord>,
+    columns: Boolean,
+    lines: Int,
+    gap: Dp,
+    onOpen: (Any) -> Unit,
+    onMore: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val text = remember(ui, next) { shortText(ui.texts, ui, next) }
+    val exercises = listOf(TodayTile.Gender, TodayTile.Topics).map { it.shown(drills, onOpen) }
+    val reading: @Composable () -> Unit = {
+        if (text != null) ShortTextPanel(text, onOpen, lines = lines)
+        if (words.isNotEmpty()) FirstWordsPanel(words, columns = !columns)
+    }
+    Column(modifier) {
+        SectionHeading(stringResource(Res.string.today_minute)) {
+            TextButton(onClick = onMore, shapes = pressShapes()) { Text(stringResource(Res.string.today_see_more)) }
+        }
+        if (columns) {
+            Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(TILE_GAP)) { reading() }
+                TileGrid(exercises, Modifier.weight(1f), columns = 1)
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+                reading()
+                TileGrid(exercises)
+            }
+        }
+    }
+}
+
+/** How many lines of French fit in [height], and never fewer than two. */
+@Composable
+private fun linesIn(height: Dp): Int = with(LocalDensity.current) { (height / ExampleStyle.lineHeight.toDp()).toInt().coerceAtLeast(2) }
+
+/** The day's routine: how much of it is done, and the way to its page. */
+@Composable
+private fun RoutineRow(line: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Panel(onClick, modifier.fillMaxWidth().semantics { role = Role.Button }) {
+        Row(
+            Modifier.heightIn(min = 56.dp).padding(horizontal = Spacing.l, vertical = Spacing.s),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            Icon(Icons.Outlined.Repeat, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(Res.string.routine_title), style = MaterialTheme.typography.titleSmall)
+                Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Chevron()
+        }
+    }
+}
+
+/** From this width, on the wide layout, Today shows two columns unless the window is higher than it is wide: tablets in landscape and desktop windows. */
 private val TWO_COLUMNS = 840.dp
+
+/** A window lower than this is a phone on its side, where two columns help from a smaller width. */
+private val SHORT = 480.dp
+private val TWO_SHORT_COLUMNS = 560.dp
+
+/** A phone narrower than this is a small one. */
+private val NARROW = 380.dp
 
 /** The widest Today gets with two columns. */
 private val PAGE_WIDTH = 1180.dp
@@ -514,375 +537,16 @@ private val PAGE_WIDTH = 1180.dp
 /** One column on the wide layout keeps to this width, so lines stay readable. */
 private val ONE_COLUMN_WIDTH = 688.dp
 
-private val SECTION_GAP = 28.dp
-private val PHONE_SECTION_GAP = 20.dp
-private val COLUMN_GAP = 40.dp
+/** The same on a large tablet held upright, where it would leave wide margins. */
+private val LARGE_COLUMN_WIDTH = 920.dp
 
-/**
- * Studying: how far the day's goal is, the button that studies everything waiting, a way back to
- * the last practice, and the routine when it has more in it than Study covers. With [counts], the
- * reviews and new cards also show as two squares that study only those. Beside the [sidebar], which
- * shows the streak, the line under the goal shows the routine instead.
- *
- * The button counts the cards a session shows at once. With the day's cards done it turns into
- * Keep going, which opens a few cards past the day's limits, and a line says how many cards in
- * their learning steps come back shortly.
- */
-@Composable
-private fun StudyPanel(
-    settings: Settings,
-    today: TodayProgress,
-    resume: Pair<String, () -> Unit>?,
-    routine: String?,
-    counts: Boolean,
-    sidebar: Boolean,
-    onStudy: () -> Unit,
-    onStudyReviews: () -> Unit,
-    onStudyNew: () -> Unit,
-    onStudyMore: (StudyMode) -> Unit,
-    onRoutine: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainerLow)
-            .padding(20.dp),
-        verticalArrangement = Arrangement.SpaceBetween,
-    ) {
-        GoalMeter(settings, today, routine = if (sidebar) routine else null, showStreak = !sidebar, onRoutine = onRoutine)
-        Spacer(Modifier.height(Spacing.xl))
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            val fresh = today.newAvailable
-            val waiting = today.waiting
-            val more = today.more()
-            // Cards in a step that isn't over don't count until nothing else is left to offer: opening
-            // a session for them alone only shows when they come back.
-            val due = if (today.dueReady + fresh == 0 && more.none) today.dueNow else today.dueReady
-            val total = due + fresh
-            val keepGoing = total == 0 && !more.none
-            if (counts) {
-                val moreReviews = today.more(StudyMode.ReviewsOnly).reviews.takeIf { today.dueNow == 0 } ?: 0
-                val moreNew = today.more(StudyMode.NewOnly).fresh.takeIf { fresh == 0 } ?: 0
-                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    CountSquare(
-                        value = today.dueNow,
-                        label = stringResource(Res.string.today_due),
-                        action = when {
-                            today.dueNow > 0 -> stringResource(Res.string.today_review_only)
-                            moreReviews > 0 -> pluralStringResource(Res.plurals.today_tile_more, moreReviews, grouped(moreReviews))
-                            else -> null
-                        },
-                        icon = Icons.Outlined.Replay,
-                        onClick = { if (today.dueNow > 0) onStudyReviews() else onStudyMore(StudyMode.ReviewsOnly) },
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                    )
-                    CountSquare(
-                        value = fresh,
-                        label = stringResource(Res.string.today_new),
-                        action = when {
-                            fresh > 0 -> stringResource(Res.string.today_new_only)
-                            moreNew > 0 -> pluralStringResource(Res.plurals.today_tile_more, moreNew, grouped(moreNew))
-                            else -> null
-                        },
-                        icon = Icons.Outlined.AutoAwesome,
-                        onClick = { if (fresh > 0) onStudyNew() else onStudyMore(StudyMode.NewOnly) },
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                    )
-                }
-            }
-            Button(
-                onClick = { if (keepGoing) onStudyMore(StudyMode.All) else onStudy() },
-                enabled = total > 0 || keepGoing,
-                shapes = pressShapes(MaterialTheme.shapes.medium),
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-                // Keep going is an extra, so it is quieter than the day's own Study button.
-                colors = if (keepGoing) ButtonDefaults.filledTonalButtonColors() else ButtonDefaults.buttonColors(
-                    disabledContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
-            ) {
-                Icon(
-                    when {
-                        total > 0 -> Icons.Outlined.PlayArrow
-                        keepGoing -> Icons.Outlined.Add
-                        else -> Icons.Outlined.Check
-                    },
-                    contentDescription = null,
-                )
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        when {
-                            total > 0 -> pluralStringResource(Res.plurals.today_study, total, grouped(total))
-                            keepGoing -> stringResource(Res.string.today_keep_going)
-                            else -> stringResource(Res.string.today_all_done_short)
-                        },
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    if (total > 0 || keepGoing) {
-                        Text(
-                            when {
-                                due > 0 && fresh > 0 -> pluralStringResource(Res.plurals.today_study_split, fresh, grouped(due), grouped(fresh))
-                                due > 0 -> pluralStringResource(Res.plurals.today_study_reviews, due, grouped(due))
-                                fresh > 0 -> pluralStringResource(Res.plurals.today_study_new, fresh, grouped(fresh))
-                                more.reviews > 0 -> pluralStringResource(Res.plurals.today_more_reviews, more.reviews, grouped(more.reviews))
-                                else -> pluralStringResource(Res.plurals.today_more_new, more.fresh, grouped(more.fresh))
-                            },
-                            style = MaterialTheme.typography.labelMedium,
-                            color = LocalContentColor.current.copy(alpha = 0.85f),
-                        )
-                    }
-                }
-            }
-            val note = when {
-                today.newPaused -> Res.string.today_new_paused
-                keepGoing -> Res.string.today_done_more
-                total == 0 && today.newNoneLeft -> Res.string.today_new_none_left
-                total == 0 -> Res.string.today_all_caught_up
-                else -> null
-            }
-            if (note != null) {
-                Text(stringResource(note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-            if (keepGoing && waiting > 0) {
-                Text(
-                    pluralStringResource(Res.plurals.today_steps_waiting, waiting, waiting),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            resume?.let { (label, onResume) ->
-                FilledTonalButton(
-                    onClick = onResume,
-                    shapes = pressShapes(MaterialTheme.shapes.medium),
-                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
-                ) {
-                    Icon(Icons.Outlined.History, contentDescription = null)
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(Res.string.today_continue_where_left_off), style = MaterialTheme.typography.labelMedium)
-                        Text(label, style = MaterialTheme.typography.titleSmall)
-                    }
-                }
-            }
-            routine?.takeUnless { sidebar }?.let { progress ->
-                TodayRow(
-                    icon = Icons.Outlined.TaskAlt,
-                    title = stringResource(Res.string.routine_title),
-                    body = progress,
-                    onClick = onRoutine,
-                )
-            }
-        }
-    }
-}
+/** Before a part of the page. Its heading adds room of its own. */
+private val SECTION_GAP = 12.dp
+private val PHONE_SECTION_GAP = 8.dp
+private val COLUMN_GAP = 28.dp
 
-/**
- * One of the two counts on a tablet: how many cards wait, and a tap that studies only those. Read
- * as one item: "12, To review, Review only". With none waiting, [action] can offer a few more past
- * the day's limits; without one the square only says that these are done.
- */
-@Composable
-private fun CountSquare(value: Int, label: String, action: String?, icon: ImageVector, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val active = action != null
-    Surface(
-        onClick = onClick,
-        enabled = active,
-        shape = MaterialTheme.shapes.medium,
-        color = if (active) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.surfaceContainer,
-        modifier = modifier.semantics(mergeDescendants = true) {},
-    ) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    if (active) icon else Icons.Outlined.Check,
-                    contentDescription = null,
-                    tint = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(20.dp),
-                )
-            }
-            Spacer(Modifier.height(6.dp))
-            Text(grouped(value), style = MaterialTheme.typography.headlineMedium)
-            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(
-                action ?: stringResource(Res.string.today_all_done_short),
-                style = MaterialTheme.typography.labelMedium,
-                color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
+/** The room on each side of a text button's label. */
+private val BUTTON_SIDE = 12.dp
 
-/**
- * The day's goal as a bar, with the streak under it, or with [routine] where the streak shows
- * elsewhere ([showStreak] false).
- */
-@Composable
-private fun GoalMeter(settings: Settings, today: TodayProgress, routine: String? = null, showStreak: Boolean = true, onRoutine: () -> Unit = {}) {
-    val goal = settings.dailyGoal.coerceAtLeast(1)
-    val target = (today.reviewedToday.toFloat() / goal).coerceIn(0f, 1f)
-    // The bar fills from empty the first time the screen shows, and from where it was after a
-    // study session, so the progress just made is visible.
-    val animate = LocalAnimations.current
-    var shown by rememberSaveable { mutableFloatStateOf(0f) }
-    val progress = remember { Animatable(if (animate) shown else target) }
-    val fillMs = animMs(800)
-    LaunchedEffect(target, animate) {
-        if (animate) progress.animateTo(target, tween(fillMs, easing = EmphasizedDecelerateEasing)) else progress.snapTo(target)
-        shown = target
-    }
-    val met = today.streak.goalMetToday
-    val goalText = if (met) stringResource(Res.string.today_goal_met)
-    else (goal - today.reviewedToday).coerceAtLeast(1).let { left -> pluralStringResource(Res.plurals.today_goal_left, left, grouped(left)) }
-    val reviewed = pluralStringResource(Res.plurals.today_goal_progress, goal, grouped(today.reviewedToday), grouped(goal))
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text(goalText, style = MaterialTheme.typography.titleSmall)
-        LinearProgressIndicator(
-            progress = { progress.value },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(6.dp)
-                .semantics { contentDescription = reviewed },
-            color = MaterialTheme.colorScheme.primary,
-            trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-            strokeCap = StrokeCap.Round,
-            gapSize = 0.dp,
-            drawStopIndicator = {},
-        )
-        if (routine != null) {
-            Row(
-                Modifier
-                    .clip(MaterialTheme.shapes.small)
-                    .clickable(role = Role.Button, onClick = onRoutine)
-                    .heightIn(min = 48.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(Icons.Outlined.TaskAlt, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(Spacing.xs))
-                Text("${stringResource(Res.string.routine_title)} · $routine", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        }
-        if (showStreak) Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                Icons.Outlined.LocalFireDepartment,
-                contentDescription = null,
-                tint = if (today.streak.current > 0) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(16.dp),
-            )
-            Spacer(Modifier.width(Spacing.xs))
-            val streak = if (today.streak.current > 0) pluralStringResource(Res.plurals.streak_days, today.streak.current, grouped(today.streak.current))
-            else stringResource(Res.string.streak_none)
-            val best = if (today.streak.best > today.streak.current) " · " + pluralStringResource(Res.plurals.streak_best, today.streak.best, grouped(today.streak.best)) else ""
-            Text(streak + best, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
-
-/** A heading over a group of rows, with an optional link at its end. */
-@Composable
-private fun SectionHeading(text: String, link: String? = null, onLink: () -> Unit = {}) {
-    // Only a heading with a link needs the height of a touch target; a plain one sits close to its rows.
-    val height = if (link != null) Modifier.heightIn(min = 48.dp) else Modifier.padding(top = Spacing.s, bottom = 6.dp)
-    Row(Modifier.fillMaxWidth().then(height), verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            text,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.weight(1f).semantics { heading() },
-        )
-        if (link != null) {
-            androidx.compose.material3.TextButton(onClick = onLink) { Text(link) }
-        }
-    }
-}
-
-@Composable
-private fun ActivityRow(kind: RoutineKind, body: String, onOpen: (RoutineKind) -> Unit) {
-    val activity = kind.activity
-    TodayRow(activity.icon ?: return, stringResource(activity.title), body, onClick = { onOpen(kind) })
-}
-
-/** One thing to open from Today: an icon, a title and a line about it. */
-@Composable
-private fun TodayRow(
-    icon: ImageVector,
-    title: String,
-    body: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    note: String? = null,
-) {
-    Row(
-        modifier
-            .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(vertical = 14.dp)
-            .semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(Spacing.l),
-    ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 1.dp))
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall)
-            Text(body, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            if (note != null) Text(note, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
-
-@Composable
-private fun RowDivider() = HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-/**
- * Learn: the lesson that fits the learner best right now and a text at their level, a different one
- * each study day, with a way into the whole lesson library.
- */
-@Composable
-private fun LearnSection(
-    lesson: Lesson?,
-    lessons: LessonsUi?,
-    reading: ReadingText?,
-    french: Boolean,
-    onLesson: () -> Unit,
-    onLessons: () -> Unit,
-    onReading: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val level = lesson?.level ?: reading?.level
-    Column(modifier) {
-        SectionHeading(
-            listOfNotNull(stringResource(Res.string.today_section_learn), level?.name).joinToString(" · "),
-            link = stringResource(Res.string.today_lessons_all),
-            onLink = onLessons,
-        )
-        if (lesson != null) {
-            val known = lessons?.known?.get(lesson.id) ?: 0
-            TodayRow(
-                icon = Icons.Outlined.School,
-                title = fr(lesson.title(french)),
-                body = fr(lesson.goal(french)),
-                onClick = onLesson,
-                note = if (known > 0) pluralStringResource(Res.plurals.lessons_known_words, known, known, lesson.words.size) else null,
-            )
-        }
-        if (lesson != null && reading != null) RowDivider()
-        if (reading != null) {
-            val meta = when (reading.kind) {
-                ReadingKind.Retold -> stringResource(Res.string.today_reading_meta_retold, fr(reading.author), reading.minutes)
-                ReadingKind.Original -> stringResource(Res.string.today_reading_meta, fr(reading.author), reading.minutes)
-                ReadingKind.Written -> stringResource(Res.string.today_reading_meta_written, stringResource(reading.form.label), reading.minutes)
-            }
-            TodayRow(
-                icon = Icons.Outlined.AutoStories,
-                title = fr(reading.title),
-                // The heading names the lesson's level; a text at another level says its own.
-                body = if (reading.level != level) "${reading.level.name} · $meta" else meta,
-                onClick = onReading,
-            )
-        }
-    }
-}
+/** How many slipping words stand under Done for today. */
+private const val SLIPPING_WITH_DONE = 3

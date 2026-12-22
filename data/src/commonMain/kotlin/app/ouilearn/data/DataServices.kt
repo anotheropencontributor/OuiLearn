@@ -35,6 +35,9 @@ interface DataServices {
     /** Today's routine, followed while the app runs. */
     val routine: RoutineTracker
 
+    /** What the picture of progress is made of. */
+    val share: ShareRepository
+
     /** True once the deck is installed and up to date. */
     val deckReady: StateFlow<Boolean>
 
@@ -47,9 +50,13 @@ interface DataServices {
     val triageHistory: TriageHistory
     val conjugationSetup: ConjugationSetup
     val phraseSetup: PhraseSetup
+    val genderSetup: GenderSetup
 
     /** Backups and exports, to files named the way the platform names them, as text: a content URI on Android. */
     val backups: BackupManager<String>
+
+    /** Writes a file the learner chose a place for, named as for [backups]. */
+    val files: DocumentFiles<String>
 
     /** True while a change the learner made couldn't be saved, on a full disk say. It is kept and tried again. */
     val unsaved: StateFlow<Boolean>
@@ -57,8 +64,11 @@ interface DataServices {
     /** Tries to save what is [unsaved] now. True if nothing is left to save. */
     suspend fun retryUnsaved(): Boolean
 
-    /** Replaces progress with the backup in [source]. */
-    suspend fun restore(source: String, password: CharArray?)
+    /**
+     * Replaces progress with the backup in [source]. Notes that the backup doesn't have stay, and this
+     * returns how many there were.
+     */
+    suspend fun restore(source: String, password: CharArray?): Int
 
     /** Back to a fresh install. */
     suspend fun resetEverything()

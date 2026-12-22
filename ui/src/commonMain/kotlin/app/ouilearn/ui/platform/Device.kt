@@ -26,6 +26,9 @@ interface SystemSettings {
     /** The app's notification settings, to turn reminders back on after saying no. */
     fun openNotificationSettings()
 
+    /** Whether there are text-to-speech settings to open. */
+    val hasSpeechSettings: Boolean
+
     /** The text-to-speech settings, to install or choose a French voice; false when there are none to open. */
     fun openSpeechSettings(): Boolean
 }
@@ -48,6 +51,13 @@ expect fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit):
 /** Keeps the screen awake while [on] and this is shown, for reading and study sessions. */
 @Composable
 expect fun KeepScreenOn(on: Boolean)
+
+/**
+ * Whether the page stops only to be built again, as Android does when the phone turns or its look
+ * changes. Asked at the moment it stops.
+ */
+@Composable
+expect fun rememberIsRecreated(): () -> Boolean
 
 /** Inside a dialog: how dark the scrim behind it is, from 0 (none) to 1. */
 @Composable

@@ -30,6 +30,7 @@ import app.ouilearn.core.text.WordMarker
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class WordMarkerTest {
@@ -533,6 +534,44 @@ class WordMarkerTest {
         assertEquals("lx-recu-noun", id("J'ai deux reçus dans mon sac.", "reçus"))
         assertEquals("lx-gorgee-noun", id("Je bois une seconde gorgée.", "gorgée"))
         assertEquals("lx-tourner-verb", id("Elle reste là, la tête tournée du côté de la montagne.", "tournée"))
+    }
+
+    @Test
+    fun aParticipleThatIsAlsoAnAdjectiveOffersBoth() {
+        val marker = bundledMarker()
+        fun ids(text: String, word: String): Pair<String?, String?> =
+            marker.tappable(text).let { words -> words.firstOrNull { text.substring(it.start, it.end).equals(word, ignoreCase = true) } ?: error("$text ${words.map { it.text }}") }
+                .let { it.word?.id to it.other?.id }
+        val adjective = "lx-deplace-adj" to "lx-deplacer-verb"
+        assertEquals(adjective, ids("Ce commentaire est déplacé.", "déplacé"))
+        assertEquals(adjective, ids("Une remarque déplacée.", "déplacée"))
+        assertEquals(adjective, ids("Le vase est déplacé.", "déplacé"))
+        assertEquals("lx-fatigue-adj" to "lx-fatiguer-verb", ids("Je suis fatigué.", "fatigué"))
+        // The sentence leaves no doubt here.
+        assertEquals("lx-deplacer-verb" to null, ids("J'ai vite déplacé le vase.", "déplacé"))
+        assertEquals("lx-deplacer-verb" to null, ids("Le vase a été déplacé hier.", "déplacé"))
+        assertEquals("lx-deplacer-verb" to null, ids("Il s'est déplacé.", "déplacé"))
+        assertEquals("lx-animer-verb" to null, ids("Elle est animée par les passions.", "animée"))
+        assertEquals("lx-ecrire-verb" to null, ids("Le professeur écrit une phrase au tableau.", "écrit"))
+        assertNull(ids("Elle est partie.", "partie").second)
+        assertNull(ids("Une grande maison.", "grande").second)
+        assertNull(ids("Il est calme.", "calme").second)
+    }
+
+    @Test
+    fun aParticipleAfterEteIsTheVerbWhereTheAdjectiveMeansSomethingElse() {
+        val marker = bundledMarker()
+        fun word(text: String, form: String): String? = marker.tappable(text).first { it.text == form }.word?.id
+        // Raised, borrowed, founded, and treated, not high, stilted, justified, and well-groomed.
+        assertEquals("lx-elever-verb", word("Elle a été élevée à la campagne.", "élevée"))
+        assertEquals("lx-emprunter-verb", word("Le livre a été emprunté hier.", "emprunté"))
+        assertEquals("lx-fonder-verb", word("La ville a été fondée en 1608.", "fondée"))
+        assertEquals("lx-soigner-verb", word("Il a été soigné à l'hôpital.", "soigné"))
+        // The adjective without « été », and where both mean the same.
+        assertEquals("lx-eleve-adj", word("Le prix est élevé.", "élevé"))
+        assertEquals("lx-blesse-adj", word("Il a été blessé hier.", "blessé"))
+        assertEquals("lx-anime-adj", word("Le débat a été animé.", "animé"))
+        assertEquals("lx-animer-verb", word("Le débat a été animé par une journaliste.", "animé"))
     }
 
     @Test

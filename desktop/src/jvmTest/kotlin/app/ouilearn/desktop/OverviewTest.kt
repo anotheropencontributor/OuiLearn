@@ -57,7 +57,7 @@ import kotlinx.coroutines.withTimeout
  */
 @OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
 class OverviewTest {
-    private val text = "Un mot sur le frigo"
+    private val text = "Petites annonces"
     private val about = "About this text"
     private val glossary = "Words to know"
     private val lesson = "Say hello and goodbye"
@@ -104,7 +104,7 @@ class OverviewTest {
             onAllNodes(start).onFirst().performClick()
             waitFor("Question 1 of", substring = true)
             assertTrue(onAllNodes(hasContentDescription(panel)).fetchSemanticsNodes().isEmpty())
-            click("Back")
+            click("Close")
             waitFor(panel)
             assertTrue(onAllNodesWithText(outline).fetchSemanticsNodes().isEmpty())
             click(panel)
@@ -139,9 +139,9 @@ class OverviewTest {
             assertPanelSortedWithTheText()
 
             // A situation's panel sits straight in its Scaffold, beside the top bar.
-            click("Back")
-            click("Situations")
-            click("Greetings and politeness")
+            // A lesson links to it once it is done.
+            click("Mark as done")
+            waitFor("Saying hello", inList = true)
             click("Saying hello")
             waitFor("in your cards", substring = true)
             assertPanelSortedWithTheText()
@@ -284,10 +284,10 @@ class OverviewTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             openTrainer()
             waitFor(round)
-            // The top bar runs the whole width of the page, so Back is at its edge and not at the column's.
-            val back = onNode(hasContentDescription("Back")).fetchSemanticsNode().boundsInRoot
+            // The top bar runs the whole width of the page, so Close is at its edge and not at the column's.
+            val back = onNode(hasContentDescription("Close")).fetchSemanticsNode().boundsInRoot
             val choice = onAllNodesWithText("Masculine").onFirst().fetchSemanticsNode().boundsInRoot
-            assertTrue(choice.left - back.left > 200f, "Back is at the page's edge: $back, the column starts at ${choice.left}")
+            assertTrue(choice.left - back.left > 200f, "Close is at the page's edge: $back, the column starts at ${choice.left}")
             // The round's place is in the corner panel, and the bar has no button for the panel.
             val place = bounds(round)
             assertTrue(place.left > 720f && place.top > 405f, "the round is in the bottom right corner: $place")
@@ -301,10 +301,10 @@ class OverviewTest {
         runDesktopComposeUiTest(width = 1440, height = 810) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Le or la", substring = true)
-            waitFor("20-word round")
+            waitFor("Or start one of these")
             // Back is at the page's edge, and the page keeps to a column in the middle.
             val back = onNode(hasContentDescription("Back")).fetchSemanticsNode().boundsInRoot
-            val mode = bounds("20-word round")
+            val mode = bounds("Or start one of these")
             assertTrue(mode.left - back.left > 100f, "Back is at the page's edge: $back, the column starts near ${mode.left}")
             // The wheel scrolls the page from the empty side beside the column, as from the column itself.
             onRoot().performMouseInput {
@@ -312,7 +312,7 @@ class OverviewTest {
                 scroll(3f)
             }
             waitForIdle()
-            val scrolled = bounds("20-word round")
+            val scrolled = bounds("Or start one of these")
             assertTrue(scrolled.top < mode.top, "the page scrolled from its side: ${mode.top} to ${scrolled.top}")
         }
     }
@@ -401,9 +401,10 @@ class OverviewTest {
         onAllNodes(button).onFirst().performClick()
     }
 
-    /** Learn opens on Reading, with the texts at the learner's level, A1 for a new one. */
+    /** Learn opens on Lessons; Reading lists the texts at the learner's level, A1 for a new one. */
     private fun DesktopComposeUiTest.openText() {
         click("Learn")
+        click("Reading")
         waitFor(text)
         click(text)
         waitFor("Show the English")
@@ -417,14 +418,14 @@ class OverviewTest {
     /** Le or la? from Today's shortcuts, and a round of twenty nouns. */
     private fun DesktopComposeUiTest.openTrainer() {
         click("Le or la", substring = true)
-        click("20-word round")
-        // "Practise" in British spelling, "Practice" in American, which the test's locale may pick.
-        click("20 nouns", substring = true)
+        waitFor("Or start one of these")
+        click("Start")
     }
 
     private fun DesktopComposeUiTest.openLesson() {
+        // A new learner's first lesson is the next one, which opens with its button.
         waitFor(lesson)
-        click(lesson)
+        click("Start the lesson")
     }
 
     private fun withApp(test: (DesktopApp) -> Unit) {

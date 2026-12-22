@@ -55,6 +55,7 @@ import app.ouilearn.ui.components.VerdictIcon
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberArrival
 import app.ouilearn.ui.components.verdictContainer
@@ -175,6 +176,7 @@ internal fun VerdictBanner(verdict: Verdict, matched: String?, typed: String, se
         color = verdictContainer(good),
         contentColor = verdictInk(good),
         shape = MaterialTheme.shapes.medium,
+        border = panelOutline(),
         modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp).entrance(rememberArrival(), rise = 12.dp).semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

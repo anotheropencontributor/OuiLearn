@@ -27,6 +27,7 @@ import app.ouilearn.ui.platform.AutoBackupResult
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import java.util.zip.GZIPInputStream
@@ -71,6 +72,8 @@ class SettingsExportTest {
 
         override fun speak(text: String, settings: Settings) = Unit
 
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
+
         override fun stop() = Unit
     }
 
@@ -101,7 +104,7 @@ class SettingsExportTest {
             speaker = NoSpeech,
             sounds = NoSounds,
             autoBackup = { folderBackup.await() },
-            restore = { _, _ -> },
+            restore = { _, _ -> 3 },
             resetAll = {},
         )
     }
@@ -130,5 +133,13 @@ class SettingsExportTest {
         assertTrue(GZIPInputStream(picked.inputStream()).use { it.readBytes() }.decodeToString().contains("ouilearn-backup"))
         assertEquals(SettingsMessage.BackupExported, vm.message.value)
         assertFalse(vm.busy.value)
+    }
+
+    @Test
+    fun aRestoreSaysHowManyNotesItKept() = runBlocking {
+        vm.import("any", null)
+        withTimeout(10_000) { while (vm.busy.value || vm.message.value == null) delay(20) }
+        assertEquals(SettingsMessage.BackupImported, vm.message.value)
+        assertEquals(3, vm.notesKept.value)
     }
 }

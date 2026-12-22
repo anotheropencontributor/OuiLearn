@@ -21,19 +21,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.TaskAlt
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -60,19 +56,21 @@ import app.ouilearn.data.Extra
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.TodayProgress
 import app.ouilearn.ui.components.Confetti
+import app.ouilearn.ui.components.EndButton
+import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.EndTitle
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.ReviewItem
+import app.ouilearn.ui.components.WordBlock
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
-import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.ReviewItem
-import app.ouilearn.ui.components.ReviewList
-import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberEntrance
-import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
@@ -80,11 +78,11 @@ import app.ouilearn.ui.res.celebrate_goal
 import app.ouilearn.ui.res.celebrate_more
 import app.ouilearn.ui.res.celebrate_record
 import app.ouilearn.ui.res.celebrate_streak
-import app.ouilearn.ui.res.gender_to_review
 import app.ouilearn.ui.res.study_done_body
 import app.ouilearn.ui.res.study_done_met
 import app.ouilearn.ui.res.study_done_new
 import app.ouilearn.ui.res.study_done_reviews
+import app.ouilearn.ui.res.study_done_slipping
 import app.ouilearn.ui.res.study_done_title
 import app.ouilearn.ui.res.study_done_today
 import app.ouilearn.ui.res.study_more_new
@@ -96,9 +94,11 @@ import app.ouilearn.ui.res.study_next_reviews
 import app.ouilearn.ui.res.study_nothing_due
 import app.ouilearn.ui.res.study_practice_done_body
 import app.ouilearn.ui.res.study_practice_empty
+import app.ouilearn.ui.res.study_practise_slipped
+import app.ouilearn.ui.res.study_practise_slipped_note
 import app.ouilearn.ui.res.study_wait_body
-import app.ouilearn.ui.res.study_wait_later
 import app.ouilearn.ui.res.study_wait_go
+import app.ouilearn.ui.res.study_wait_later
 import app.ouilearn.ui.res.study_wait_title
 import app.ouilearn.ui.res.today_goal_left
 import app.ouilearn.ui.res.today_goal_met
@@ -172,8 +172,6 @@ internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean):
     return Onward()
 }
 
-private val END_BUTTON = Modifier.fillMaxWidth().heightIn(min = 52.dp)
-
 /**
  * The day's goal on an end screen, as Today's panel shows it: reached, with the streak, or how many
  * cards it still takes, over the same bar.
@@ -215,31 +213,18 @@ private fun GoalPanel(today: TodayProgress, dailyGoal: Int, modifier: Modifier =
     }
 }
 
-/** The buttons that carry on from an end screen. */
+/** The ways to carry on from an end screen, as [EndLinks] shows them. */
 @Composable
-private fun OnwardButtons(onward: Onward, onNext: (StudyMode) -> Unit, onMore: () -> Unit) {
+private fun onwardLinks(onward: Onward, onNext: (StudyMode) -> Unit, onMore: () -> Unit): List<Pair<String, () -> Unit>> = buildList {
     onward.next?.let { (nextMode, count) ->
-        FilledTonalButton(onClick = { onNext(nextMode) }, shapes = pressShapes(), modifier = END_BUTTON) {
-            Text(
-                pluralStringResource(
-                    if (nextMode == StudyMode.ReviewsOnly) Res.plurals.study_next_reviews else Res.plurals.study_next_new,
-                    count,
-                    count,
-                ),
-                textAlign = TextAlign.Center,
-            )
-        }
+        val label = pluralStringResource(if (nextMode == StudyMode.ReviewsOnly) Res.plurals.study_next_reviews else Res.plurals.study_next_new, count, count)
+        add(label to { onNext(nextMode) })
     }
     val extra = onward.extra
     if (!extra.none) {
         val reviews = extra.reviews > 0
         val count = if (reviews) extra.reviews else extra.fresh
-        FilledTonalButton(onClick = onMore, shapes = pressShapes(), modifier = END_BUTTON) {
-            Text(
-                pluralStringResource(if (reviews) Res.plurals.study_more_reviews else Res.plurals.study_more_new, count, count),
-                textAlign = TextAlign.Center,
-            )
-        }
+        add(pluralStringResource(if (reviews) Res.plurals.study_more_reviews else Res.plurals.study_more_new, count, count) to onMore)
     }
 }
 
@@ -247,11 +232,15 @@ private fun OnwardButtons(onward: Onward, onNext: (StudyMode) -> Unit, onMore: (
 @Composable
 private fun OnwardNote(onward: Onward) {
     if (onward.extra.none) return
+    EndNote(stringResource(if (onward.extra.reviews > 0) Res.string.study_more_reviews_note else Res.string.study_more_new_note))
+}
+
+@Composable
+private fun EndNote(text: String) {
     Text(
-        stringResource(if (onward.extra.reviews > 0) Res.string.study_more_reviews_note else Res.string.study_more_new_note),
+        text,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center,
     )
 }
 
@@ -282,24 +271,15 @@ internal fun Waiting(
     val seconds = ((until - now) / 1000).coerceAtLeast(0)
     EndPage(
         foot = {
-            Button(onClick = onStudyNow, shapes = pressShapes(), modifier = END_BUTTON) {
-                Text(pluralStringResource(Res.plurals.study_wait_go, left), textAlign = TextAlign.Center)
-            }
-            OnwardButtons(onward, onNext, onMore)
-            OutlinedButton(onClick = onClose, shapes = pressShapes(), modifier = END_BUTTON) {
-                Text(stringResource(Res.string.study_wait_later))
-            }
+            EndButton(pluralStringResource(Res.plurals.study_wait_go, left), onStudyNow)
+            EndLinks(*(onwardLinks(onward, onNext, onMore) + (stringResource(Res.string.study_wait_later) to onClose)).toTypedArray())
             OnwardNote(onward)
         },
     ) {
-        Column(Modifier.entrance(rememberEntrance(0)), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(Res.string.study_wait_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-            Spacer(Modifier.height(Spacing.s))
-            Text(
+        Box(Modifier.entrance(rememberEntrance(0))) {
+            EndTitle(
+                stringResource(Res.string.study_wait_title),
                 pluralStringResource(Res.plurals.study_wait_body, left, left, "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"),
-                style = MaterialTheme.typography.bodyLarge,
-                textAlign = TextAlign.Center,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         goalDay?.let { GoalPanel(it, dailyGoal, Modifier.entrance(rememberEntrance(1))) }
@@ -314,9 +294,11 @@ internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
     fun items(entries: List<Entry>) = entries.map {
         ReviewItem(AnnotatedString(fr(it.headwordFor(state.settings))), it.en.take(PROMPT_GLOSSES).map { gloss -> en(gloss) }.joinToString("; "), onOpen = { onOpenEntry(it.id) })
     }
-    Column(Modifier.entrance(rememberEntrance(2)), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-        ReviewList(stringResource(Res.string.study_done_met), items(state.metWords))
-        ReviewList(stringResource(Res.string.gender_to_review), items(state.slippedWords))
+    Box(Modifier.entrance(rememberEntrance(2))) {
+        WordBlock(
+            stringResource(Res.string.study_done_met) to items(state.metWords),
+            stringResource(Res.string.study_done_slipping) to items(state.slippedWords),
+        )
     }
 }
 
@@ -335,9 +317,12 @@ internal fun Finished(
     onClose: () -> Unit,
     onNext: (StudyMode) -> Unit,
     onMore: () -> Unit,
+    /** How many words slipped, which [onPractise] goes over once more. */
+    slipped: Int,
+    onPractise: () -> Unit,
     words: @Composable () -> Unit,
 ) {
-    // A check mark that springs into place above the summary, with confetti when cards were completed.
+    // A check mark that springs into place beside the summary, with confetti when cards were completed.
     // Once per session: turning the device shows the summary in place, without a second buzz.
     val animate = LocalAnimations.current
     var played by rememberSaveable { mutableStateOf(false) }
@@ -364,35 +349,35 @@ internal fun Finished(
         }
         EndPage(
             foot = {
-                Button(onClick = onClose, shapes = pressShapes(), modifier = END_BUTTON) { Text(stringResource(Res.string.action_done)) }
-                OnwardButtons(onward, onNext, onMore)
+                EndButton(stringResource(Res.string.action_done), onClose)
+                val practise = if (slipped > 0) pluralStringResource(Res.plurals.study_practise_slipped, slipped, slipped) to onPractise else null
+                val links = listOfNotNull(practise) + onwardLinks(onward, onNext, onMore)
+                if (links.isNotEmpty()) EndLinks(*links.toTypedArray())
+                if (practise != null) EndNote(stringResource(Res.string.study_practise_slipped_note))
                 OnwardNote(onward)
             },
         ) {
-            Icon(
-                Icons.Outlined.TaskAlt,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(64.dp).graphicsLayer {
-                    scaleX = badge.value
-                    scaleY = badge.value
-                    alpha = badge.value.coerceIn(0f, 1f)
-                },
-            )
-            Column(Modifier.entrance(rememberEntrance(0)), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(stringResource(titleRes), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-                Spacer(Modifier.height(Spacing.s))
-                Text(
+            Box(Modifier.entrance(rememberEntrance(0))) {
+                EndTitle(
+                    stringResource(titleRes),
                     when {
                         practice && reviewed == 0 -> stringResource(Res.string.study_practice_empty)
                         practice -> pluralStringResource(Res.plurals.study_practice_done_body, reviewed, reviewed)
                         reviewed == 0 -> stringResource(Res.string.study_nothing_due)
                         else -> pluralStringResource(Res.plurals.study_done_body, reviewed, grouped(reviewed))
                     },
-                    style = MaterialTheme.typography.bodyLarge,
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                ) {
+                    Icon(
+                        Icons.Outlined.TaskAlt,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(48.dp).graphicsLayer {
+                            scaleX = badge.value
+                            scaleY = badge.value
+                            alpha = badge.value.coerceIn(0f, 1f)
+                        },
+                    )
+                }
             }
             goalDay?.let { GoalPanel(it, dailyGoal, Modifier.entrance(rememberEntrance(1))) }
             words()

@@ -28,14 +28,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Remove
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -57,6 +54,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -68,9 +66,11 @@ import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReminderTimeDialog
 import app.ouilearn.ui.components.ReminderTimesRow
@@ -122,11 +122,11 @@ class RoutineViewModel(private val settingsRepo: SettingsRepository) : ViewModel
     fun routine(transform: (Routine) -> Routine) = update { it.copy(routine = transform(it.routine)) }
 
     /** Reviews and new words are the daily goal and new cards a day; the rest live in the routine. */
-    fun setTarget(kind: RoutineKind, target: Int) = update {
-        when (kind) {
+    fun setTarget(step: RoutineStep, target: Int) = update {
+        when (step.kind) {
             RoutineKind.Reviews -> it.copy(dailyGoal = target)
             RoutineKind.NewWords -> it.copy(newPerDay = target)
-            else -> it.copy(routine = it.routine.copy(items = it.routine.items.map { item -> if (item.kind == kind) item.copy(target = target) else item }))
+            else -> it.copy(routine = it.routine.copy(items = it.routine.items.map { item -> if (item.step == step) item.copy(target = target) else item }))
         }
     }
 }
@@ -139,11 +139,13 @@ private fun steps(kind: RoutineKind) = when (kind) {
     RoutineKind.NewWords -> Steps(0, 60, 5)
     RoutineKind.LeOuLa, RoutineKind.Conjugation -> Steps(5, 200, 5)
     RoutineKind.Expressions, RoutineKind.Constructions, RoutineKind.LinkingWords -> Steps(5, 100, 5)
+    RoutineKind.Topic -> Steps(5, 100, 5)
     RoutineKind.Lessons, RoutineKind.Readings, RoutineKind.Mistakes, RoutineKind.Situations -> Steps(1, 10, 1)
+    RoutineKind.NamedLesson, RoutineKind.NamedText -> Steps(1, 1, 1)
 }
 
 private fun steps(kind: GoalKind) = when (kind) {
-    GoalKind.CardsLearned -> Steps(100, 20_000, 100)
+    GoalKind.CardsLearned, GoalKind.WordsKnown -> Steps(100, 20_000, 100)
     GoalKind.StreakDays -> Steps(5, 365, 5)
     GoalKind.Lessons -> Steps(5, 200, 5)
     GoalKind.Readings -> Steps(5, 200, 5)
@@ -219,12 +221,12 @@ fun RoutineScreen(onBack: () -> Unit) {
                         label = kindLabel(item.kind),
                         value = item.target,
                         steps = range,
-                        onChange = { vm.setTarget(item.kind, it) },
-                        onRemove = { vm.routine { r -> r.copy(items = r.items.filterNot { it.kind == item.kind }) } },
+                        onChange = { vm.setTarget(item.step, it) },
+                        onRemove = { vm.routine { r -> r.copy(items = r.items.filterNot { it.step == item.step }) } },
                     )
                 }
-                val missing = RoutineKind.entries.filter { kind -> routine.items.none { it.kind == kind } }
-                if (missing.isNotEmpty()) {
+                val missing = RoutineKind.entries.filter { kind -> !kind.needsOf && routine.items.none { it.step == RoutineStep(kind) } }
+                if (missing.isNotEmpty() && routine.items.size < Routine.MAX_ITEMS) {
                     AddMenu(stringResource(Res.string.routine_add_item), missing.map { it to kindLabel(it) }) { kind ->
                         vm.routine { r -> r.copy(items = r.items + RoutineItem(kind)) }
                     }
@@ -242,7 +244,7 @@ fun RoutineScreen(onBack: () -> Unit) {
                         onRemove = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } },
                     )
                 }
-                val freeGoals = GoalKind.entries.filter { kind -> routine.goals.none { it.kind == kind } }
+                val freeGoals = GoalKind.entries.filter { kind -> kind.offered && routine.goals.none { it.kind == kind } }
                 if (freeGoals.isNotEmpty() && routine.goals.size < Routine.MAX_GOALS) {
                     AddMenu(stringResource(Res.string.routine_add_goal), freeGoals.map { it to goalLabel(it) }) { kind ->
                         vm.routine { r -> r.copy(goals = r.goals + LongGoal(kind)) }
@@ -325,16 +327,14 @@ private fun DayChips(days: Set<Int>, onToggle: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         (0 until 7).map { (first - 1 + it) % 7 + 1 }.forEach { iso ->
             val selected = iso in days
-            FilterChip(
+            val whole = dayName(DayOfWeek(iso), DayNameStyle.Full)
+            ChoiceChip(
                 selected = selected,
                 // The last day can't be taken off: a routine needs at least one.
                 onClick = { if (!selected || days.size > 1) onToggle(iso) },
                 label = { Text(dayName(DayOfWeek(iso), DayNameStyle.Short)) },
-                leadingIcon = if (selected) {
-                    { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-                } else {
-                    null
-                },
+                modifier = Modifier.semantics { contentDescription = whole },
+                tick = true,
             )
         }
     }

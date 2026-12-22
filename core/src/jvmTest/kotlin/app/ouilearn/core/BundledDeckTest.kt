@@ -19,9 +19,11 @@ import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.Mistakes
@@ -37,6 +39,7 @@ import kotlinx.serialization.json.jsonObject
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 import kotlin.test.fail
@@ -309,9 +312,112 @@ class BundledDeckTest {
                 "tp-verlan" to "le verlan",
                 "tp-rentree-litteraire" to "la rentrée littéraire",
                 "tp-transition-ecologique" to "la transition écologique",
+                "tp-echecs" to "les échecs",
+                "lx-nord-noun" to "le nord",
+                "lx-sud-noun" to "le sud",
+                "lx-est-noun" to "l'est",
+                "lx-ouest-noun" to "l'ouest",
+                "lx-nord-est-noun" to "le nord-est",
+                "lx-nord-ouest-noun" to "le nord-ouest",
+                "lx-sud-est-noun" to "le sud-est",
+                "lx-sud-ouest-noun" to "le sud-ouest",
+                "lx-occident-noun" to "l'occident",
+                "lx-beaux-arts-noun" to "les beaux-arts",
+                "lx-bercail-noun" to "le bercail",
+                "lx-centuple-noun" to "le centuple",
+                "lx-chamade-noun" to "la chamade",
+                "lx-confins-noun" to "les confins",
+                "lx-dam-noun" to "le dam",
+                "lx-depens-noun" to "les dépens",
+                "lx-envi-noun" to "l'envi",
+                "lx-etouffee-noun" to "l'étouffée",
+                "lx-fisc-noun" to "le fisc",
+                "lx-gent-noun" to "la gent",
+                "lx-haute-noun" to "la haute",
+                "lx-insu-noun" to "l'insu",
+                "lx-jacques-noun" to "le jacques",
+                "lx-marechaussee-noun" to "la maréchaussée",
+                "lx-normale-noun" to "la normale",
+                "lx-presente-noun" to "la présente",
+                "lx-quadruple-noun" to "le quadruple",
+                "lx-rancart-noun" to "le rancart",
+                "lx-reel-noun" to "le réel",
+                "lx-rescousse-noun" to "la rescousse",
+                "lx-sauvette-noun" to "la sauvette",
+                "lx-sortir-noun" to "le sortir",
+                "lx-albanais-noun" to "l'albanais",
+                "lx-anglais-noun" to "l'anglais",
+                "lx-apache-noun" to "l'apache",
+                "lx-arabe-noun" to "l'arabe",
+                "lx-bengali-noun" to "le bengali",
+                "lx-cantonais-noun" to "le cantonais",
+                "lx-catalan-noun" to "le catalan",
+                "lx-cherokee-noun" to "le cherokee",
+                "lx-espagnol-noun" to "l'espagnol",
+                "lx-flamand-noun" to "le flamand",
+                "lx-gaelique-noun" to "le gaélique",
+                "lx-gallo-noun" to "le gallo",
+                "lx-gaulois-noun" to "le gaulois",
+                "lx-haitien-noun" to "l'haïtien",
+                "lx-hebreu-noun" to "l'hébreu",
+                "lx-hindi-noun" to "le hindi",
+                "lx-klingon-noun" to "le klingon",
+                "lx-latin-noun" to "le latin",
+                "lx-mandarin-noun" to "le mandarin",
+                "lx-mandchou-noun" to "le mandchou",
+                "lx-navajo-noun" to "le navajo",
+                "lx-portugais-noun" to "le portugais",
+                "lx-sanskrit-noun" to "le sanskrit",
+                "lx-serbe-noun" to "le serbe",
+                "lx-swahili-noun" to "le swahili",
+                "lx-tchetchene-noun" to "le tchétchène",
+                "lx-wu-noun" to "le wu",
+                "lx-xiang-noun" to "le xiang",
             ),
             shown,
         )
+    }
+
+    @Test
+    fun nounsFrenchUsesWithNoArticleStandAlone() {
+        val months = listOf("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+        val others = listOf(
+            "midi", "minuit", "bâbord", "tribord", "cache-cache", "colin-maillard", "internet", "antan", "berne", "cesse", "confesse",
+            "conteste", "encombre", "guise", "main-forte", "partance", "passe-passe", "venant", "verse", "vrac",
+        )
+        val alone = all.filter { Articles.takesNone(it) }
+        assertEquals((months + others).sorted(), alone.map { it.term }.sorted())
+        for (entry in alone) for (region in listOf(Region.France, Region.Quebec)) {
+            assertEquals(null, Articles.withArticle(entry, region), entry.id)
+            assertFalse(GenderTrainer.asks(entry, region, emptySet()), "${entry.id} in Le or la")
+        }
+    }
+
+    /** Le or la writes un or une before a vowel, and « un est » and « un anglais » (the language) aren't French. */
+    @Test
+    fun leOrLaLeavesOutNounsWhoseArticleIsAlwaysElided() {
+        fun asked(id: String) = GenderTrainer.asks(all.single { it.id == id }, Region.France, emptySet())
+        for (id in listOf("lx-est-noun", "lx-ouest-noun", "lx-anglais-noun", "lx-hebreu-noun")) assertFalse(asked(id), id)
+        for (id in listOf("lx-nord-noun", "lx-portugais-noun", "lx-arbre-noun")) assertTrue(asked(id), id)
+    }
+
+    /** Learners typed « un août » and « un nord » while the cards showed them that way, so those answers stay right. */
+    @Test
+    fun aNounShownWithoutUnTakesItsAnswerEitherWay() {
+        val checker = AnswerChecker(requireArticle = true)
+        for (entry in all.filter { it.feminine.isEmpty() && (Articles.takesNone(it) || Articles.takesDefinite(it, Region.France)) }) {
+            val articles = when (entry.genderFor(Region.France)) {
+                Gender.Masculine -> listOf("", "un ", "le ")
+                Gender.Feminine -> listOf("", "une ", "la ")
+                else -> listOf("", "des ", "les ")
+            }
+            for (article in articles + listOf("l'").filter { Articles.hidesGender(entry, Region.France) }) {
+                val typed = article + entry.termFor(Region.France)
+                assertEquals(Verdict.Correct, checker.checkFrench(typed, entry, Region.France).verdict, typed)
+            }
+        }
+        val august = all.single { it.id == "lx-aout-noun" }
+        assertEquals(Verdict.WrongGender, checker.checkFrench("une août", august, Region.France).verdict)
     }
 
     @Test

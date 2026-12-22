@@ -2,6 +2,56 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## Unreleased
+
+### Today
+
+- Today starts with your cards, about how long they take, and how far your goal is. **Next for you** then names one lesson, text, or exercise, and **Something else** offers others. When the day's cards are done, you can practise the words that keep slipping.
+- The practice tiles on Today can be moved, taken off, and added: hold one, or press **Edit**.
+- A text you leave halfway stays on offer for two weeks. So does the last lesson you left, until you open another.
+- New learners start with a page for their first days, with a very short text and a tile for **Le or la?**.
+
+### Learn, Browse, and search
+
+- Learn has Lessons, Reading, and Practice, with your next lesson at the top and all the trainers in one place. Browse starts with your own words, those that keep slipping, and ways to look things up. Situations moved there from Learn.
+- One search finds words, lessons, grammar, practice, situations, and texts. Each point of grammar has a page with its lessons, common mistakes, practice, and sentences from the texts.
+- Topics are tiles, and each topic has a page with its words, a **Practise** button, and the way to put it in focus.
+
+### Words you know and Progress
+
+- The levels on Progress, lessons, and Browse now agree on which words you know: those past their first steps, and those marked **I know it**. A word you have only started, or marked **Not sure**, no longer counts, so some numbers are lower than before. Nothing was removed. A new long-term goal counts words known.
+- Progress is shorter. It leads with the words you know, shows the words you're still learning in a paler colour on each level's bar, and lets you practise the words that keep slipping. The calendar, the charts, and your routine are one tap away.
+- **Share my progress**, at the top of Progress, makes a picture of your week, month, year, or everything so far, with a few of your new words. You choose what's on it, and it has no level, score, or streak.
+- A word's page shows up to three sentences from the lessons and texts at your level that use the word, each with a link to where it comes from.
+- Changing the days of your routine no longer shortens its streak. Days that were rest days when they passed stay rest days.
+
+### Practice and lessons
+
+- Conjugation, Le or la, the phrase trainers, and Common mistakes open on one card that says what you'll practise, with **Start**, your last result, and every option behind **Change**. Below it you can start a single tense or kind of question at once, and read a verb from your cards, an ending, or an expression that changes every day. Conjugation has rounds of 10 or 20 questions as well as practice without an end.
+- Once a question is answered, you can tap any French word in the sentence to see what it means, in every trainer, drill, and lesson, and in the examples on a word's page. After a wrong answer in Common mistakes, a link opens the rule, and Back returns to your question.
+- A lesson ends on the sentences you missed, each written out with the right word, the reason, and your answer. The texts, situations, and mistakes that go with the lesson are on the same page.
+- Typed questions in lessons and Common mistakes have **Show answer**, and what you miss in Common mistakes comes back at the end of the round. A round is still there when Android closes the app.
+- On a phone, a lesson's **Practise** button is always at the end, after the explanations.
+- With **Nouns with un or une** on, nouns French doesn't use that way are no longer shown with one. The months, « minuit », « internet », and nouns from phrases such as « en vrac » stand alone, and « le nord », « les échecs », « la chamade », and languages such as « l'anglais » have their own article. An answer typed with un or une still counts. Le or la no longer asks the nouns that stand alone or only take l'.
+
+### Reading and listening
+
+- Any text can be read aloud, one paragraph at a time, with pause, back, forward, and **Slow**. The paragraph being read is highlighted, and a tap on another starts there. **Listen to a text** in Practice opens the texts for listening.
+- Reading starts with the text you left last, or the next at your level, and keeps your place in short texts too. The search, the level, and the filters share one row.
+- A long text opens at the paragraph you left. It used to open one earlier each time.
+- A tap on a word such as « élevée » in « Elle a été élevée à la campagne » opens the verb (to raise), not the adjective (high).
+
+### Look
+
+- The app icon has a bolder, darker line with three dots, so it is easier to see at small sizes. The icon in your wallpaper's colours and Android's one-colour icon have it too. **Original** stays as it was.
+- On an Android phone, the tabs show their names. **Small tabs** (Settings, Appearance) brings back the icons alone.
+- **Higher contrast** now outlines panels and answers, and labels for feminine nouns are amber in every colour set.
+- On a computer, the scroll bar shows while you scroll or when the mouse is near it, and the round arrow at the foot of a page is gone.
+
+### Backups
+
+- Restoring a backup keeps the notes that aren't in it, and says how many. Before, it deleted every note first. If a note was changed on two devices, the newer text stays, or both.
+
 ## 1.2.0 (versionCode 25)
 
 OuiLearn now helps you find what to do next. It offers a higher level once you've started most of yours, suggests lessons in an order that builds, and follows a passed lesson with practice on the same point. Every exercise shows its answer in the same place, and every round ends with what you missed. Numbers, times, and dates have word cards and new lessons, and there are about 180 more expressions. Typed answers are fairer, and similar words such as « temps » and « fois » are told apart. When your device is full, your progress is kept until it can be saved, and Android's own backup has room for a long history.

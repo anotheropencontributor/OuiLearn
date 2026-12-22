@@ -72,12 +72,26 @@ class MigrationTest {
                 c.moveToFirst()
                 assertEquals("reviews lost when migrating from $version", 1, c.getInt(0))
             }
+            val tables = tablesAt(version)
+            for ((table, row) in SMALL_TABLES) {
+                val columns = row.keys.toList()
+                db.openHelper.readableDatabase.query("SELECT ${columns.joinToString()} FROM $table").use { c ->
+                    val rows = buildList { while (c.moveToNext()) add(columns.indices.map { c.getString(it) }) }
+                    val expected = if (table in tables) listOf(row.values.map { it.toString() }) else emptyList()
+                    assertEquals("$table when migrating from $version", expected, rows)
+                }
+            }
             db.close()
         }
     }
 
+    private fun schemaAt(version: Int) = JSONObject(File(schemaDir, "$version.json").readText()).getJSONObject("database")
+
+    private fun tablesAt(version: Int): Set<String> =
+        schemaAt(version).getJSONArray("entities").let { all -> (0 until all.length()).map { all.getJSONObject(it).getString("tableName") } }.toSet()
+
     private fun createAt(version: Int, file: File) {
-        val schema = JSONObject(File(schemaDir, "$version.json").readText()).getJSONObject("database")
+        val schema = schemaAt(version)
         val sqlite = SQLiteDatabase.openOrCreateDatabase(file, null)
         val entities = schema.getJSONArray("entities")
         for (i in 0 until entities.length()) {
@@ -100,7 +114,7 @@ class MigrationTest {
         "entries" -> mapOf("id" to "progress", "deck" to "core", "type" to "Word", "level" to "B2", "region" to "All")
         "cards" -> mapOf("entryId" to "progress", "direction" to "Recognition", "state" to "Review", "stability" to 42.0, "flag" to "Mastered")
         "reviews" -> mapOf("entryId" to "progress", "direction" to "Recognition", "stateBefore" to "Learning", "rating" to 3)
-        else -> null
+        else -> SMALL_TABLES[table]
     }
 
     /** Inserts a row, filling every NOT NULL column the sample doesn't name with a neutral value. */
@@ -125,5 +139,19 @@ class MigrationTest {
             }
         }
         sqlite.insertOrThrow(table, null, values)
+    }
+
+    private companion object {
+        /** One row for each of the other tables that hold what the learner did. Every one keeps its row. */
+        val SMALL_TABLES: Map<String, Map<String, Any>> = mapOf(
+            "notes" to mapOf("entryId" to "progress", "text" to "« déjà » : à revoir", "updatedAt" to 1_700),
+            "lesson_records" to mapOf("lessonId" to "a1-cafe", "correct" to 8, "total" to 9, "runs" to 2, "lastRun" to 1_701),
+            "lesson_marks" to mapOf("lessonId" to "a1-bonjour", "done" to 1),
+            "gender_missed" to mapOf("entryId" to "progress", "seq" to 4),
+            "readings_done" to mapOf("readingId" to "la-parure"),
+            "routine_days" to mapOf("day" to 20_500),
+            "goal_days" to mapOf("day" to 20_501),
+            "activity_counts" to mapOf("name" to "gender_right", "value" to 12),
+        )
     }
 }

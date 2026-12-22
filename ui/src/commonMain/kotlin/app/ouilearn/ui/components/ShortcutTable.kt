@@ -40,7 +40,10 @@ import app.ouilearn.ui.res.key_end
 import app.ouilearn.ui.res.key_enter
 import app.ouilearn.ui.res.key_esc
 import app.ouilearn.ui.res.key_home
+import app.ouilearn.ui.res.key_page_down
+import app.ouilearn.ui.res.key_page_up
 import app.ouilearn.ui.res.key_space
+import app.ouilearn.ui.res.listen_whole
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.nav_phrasebook
 import app.ouilearn.ui.res.nav_progress
@@ -50,6 +53,8 @@ import app.ouilearn.ui.res.rate_again
 import app.ouilearn.ui.res.rate_easy
 import app.ouilearn.ui.res.rate_good
 import app.ouilearn.ui.res.rate_hard
+import app.ouilearn.ui.res.reading_page_next
+import app.ouilearn.ui.res.reading_page_previous
 import app.ouilearn.ui.res.shortcuts_anywhere
 import app.ouilearn.ui.res.shortcuts_browse
 import app.ouilearn.ui.res.shortcuts_next_question
@@ -63,10 +68,6 @@ import app.ouilearn.ui.res.shortcuts_reading
 import app.ouilearn.ui.res.shortcuts_screen_down
 import app.ouilearn.ui.res.shortcuts_screen_up
 import app.ouilearn.ui.res.shortcuts_scrolling
-import app.ouilearn.ui.res.key_page_down
-import app.ouilearn.ui.res.key_page_up
-import app.ouilearn.ui.res.reading_page_next
-import app.ouilearn.ui.res.reading_page_previous
 import app.ouilearn.ui.res.shortcuts_study
 import app.ouilearn.ui.res.shortcuts_title
 import app.ouilearn.ui.res.shortcuts_to_end
@@ -74,15 +75,16 @@ import app.ouilearn.ui.res.shortcuts_to_top
 import app.ouilearn.ui.res.shortcuts_window
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.res.study_show_answer
+import app.ouilearn.ui.res.today_study_button
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** What a shortcut does. The menu bar, the key handling and the list of shortcuts all name it the same way. */
 enum class ShortcutAction {
-    StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts,
+    StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts, StartCards,
     TextBigger, TextSmaller, TextDefault, FullScreen, CloseWindow, Quit,
     ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord,
-    NextPage, PreviousPage, ReadOn, ReadBack, ScreenDown, ScreenUp, ToTop, ToEnd,
+    NextPage, PreviousPage, ReadOn, ReadBack, Listen, ScreenDown, ScreenUp, ToTop, ToEnd,
 }
 
 /**
@@ -172,6 +174,10 @@ object AppShortcuts {
             ),
         ),
         ShortcutGroup(
+            Res.string.nav_today,
+            listOf(Shortcut(ShortcutAction.StartCards, Res.string.today_study_button, listOf(KeyCombo(Key.Enter, nameRes = Res.string.key_enter)))),
+        ),
+        ShortcutGroup(
             Res.string.shortcuts_study,
             listOf(
                 Shortcut(ShortcutAction.ShowAnswer, Res.string.study_show_answer, listOf(KeyCombo(Key.Spacebar, nameRes = Res.string.key_space), KeyCombo(Key.Enter, nameRes = Res.string.key_enter))),
@@ -219,6 +225,8 @@ object AppShortcuts {
                 Shortcut(ShortcutAction.PreviousPage, Res.string.reading_page_previous, listOf(plain(Key.DirectionLeft, "←"))),
                 Shortcut(ShortcutAction.ReadOn, Res.string.shortcuts_read_on, listOf(KeyCombo(Key.PageDown, nameRes = Res.string.key_page_down))),
                 Shortcut(ShortcutAction.ReadBack, Res.string.shortcuts_read_back, listOf(KeyCombo(Key.PageUp, nameRes = Res.string.key_page_up))),
+                // Every word of a text takes the focus on the way to the button.
+                Shortcut(ShortcutAction.Listen, Res.string.listen_whole, listOf(plain(Key.L, "L"))),
             ),
         ),
         ShortcutGroup(

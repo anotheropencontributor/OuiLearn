@@ -56,6 +56,9 @@ data class Drill(
     val en: String? = null,
 ) {
     val isChoice: Boolean get() = choices.isNotEmpty()
+
+    /** « Cette route est large » means… asks for the English. Every other answer is French. */
+    val answerInEnglish: Boolean get() = prompt.endsWith("means…")
 }
 
 enum class DrillResult { Correct, AccentSlip, Wrong }

@@ -12,3 +12,6 @@ on gzip it didn't write itself. `1.1.0.ouilearn` is gzipped, since 1.1.0 gzips a
 password unless **Compress backups** is off. Its settings hold `compress_backups`. `1.2.0.ouilearn`
 holds `strict_accents_search`, `gender_advanced_exceptions`, and `declined_offers`, and cards for
 « deux » and « et quart ».
+
+`2.0.0-notes.ouilearn` has free notes, so its `version` is 2 and versions before 2.0.0 refuse it. It
+is plain JSON.

@@ -39,7 +39,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
-import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -81,6 +80,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
+import app.ouilearn.ui.components.OpenBook
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageColumn
@@ -110,12 +110,18 @@ internal class Tab(
     val label: StringResource,
     val icon: ImageVector,
     val selectedIcon: ImageVector,
+    /** Whether a page is the tab's first one. */
     val matches: (NavDestination) -> Boolean,
 )
 
+/** Pages that belong to Browse: they keep the tabs in view, with Browse marked. */
+internal fun inBrowse(destination: NavDestination): Boolean =
+    destination.hasRoute<SearchRoute>() || destination.hasRoute<WordsRoute>() || destination.hasRoute<GrammarRoute>() || destination.hasRoute<SituationsRoute>() ||
+        destination.hasRoute<TopicsRoute>()
+
 internal val tabs = listOf(
     Tab(TodayRoute, Res.string.nav_today, Icons.Outlined.WbSunny, Icons.Filled.WbSunny) { it.hasRoute<TodayRoute>() },
-    Tab(PhrasebookRoute, Res.string.nav_phrasebook, Icons.AutoMirrored.Outlined.MenuBook, Icons.AutoMirrored.Filled.MenuBook) { it.hasRoute<PhrasebookRoute>() },
+    Tab(PhrasebookRoute, Res.string.nav_phrasebook, OpenBook, Icons.AutoMirrored.Filled.MenuBook) { it.hasRoute<PhrasebookRoute>() },
     Tab(BrowseRoute, Res.string.nav_browse, Icons.Outlined.Search, Icons.Filled.Search) { it.hasRoute<BrowseRoute>() },
     Tab(ProgressRoute, Res.string.nav_progress, Icons.Outlined.Insights, Icons.Filled.Insights) { it.hasRoute<ProgressRoute>() },
     Tab(SettingsRoute, Res.string.nav_settings, Icons.Outlined.Settings, Icons.Filled.Settings) { it.hasRoute<SettingsRoute>() },
@@ -170,8 +176,13 @@ internal fun TabBox(frame: TabFrame, reselect: Int, readable: Boolean = true, co
     }
 }
 
+/** The tab whose first page [destination] is, or -1. */
 internal fun tabIndex(destination: NavDestination?): Int =
     if (destination == null) -1 else tabs.indexOfFirst { it.matches(destination) }
+
+/** The tab to mark while [destination] shows: its own, or Browse for a page that belongs to it. -1 on a page without tabs. */
+internal fun tabShown(destination: NavDestination?): Int =
+    if (destination != null && inBrowse(destination)) TAB_BROWSE else tabIndex(destination)
 
 /** Positive when moving to a tab further right, negative further left, 0 when not between tabs. */
 internal fun AnimatedContentTransitionScope<NavBackStackEntry>.tabStep(): Int {
@@ -236,6 +247,7 @@ internal fun Sidebar(
     )
     // Names show once there is room for them, so they never squeeze while the sidebar opens.
     val open = !folded && width > openWidth - 48.dp
+    val shown = tabShown(destination)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = modifier.width(width).fillMaxHeight(),
@@ -281,7 +293,7 @@ internal fun Sidebar(
             Spacer(Modifier.height(16.dp))
             tabs.forEachIndexed { i, tab ->
                 val label = stringResource(tab.label)
-                val selected = destination?.let(tab.matches) == true
+                val selected = i == shown
                 if (open) {
                     NavigationDrawerItem(
                         label = { Text(label, maxLines = 1, overflow = TextOverflow.Clip, softWrap = false) },
@@ -306,7 +318,8 @@ internal fun Sidebar(
             Spacer(Modifier.weight(1f))
             val t = today
             val s = settings
-            if (open && t != null && s != null) {
+            // Today's own panel says it all, so there the sidebar doesn't say it again.
+            if (open && t != null && s != null && shown != TAB_TODAY) {
                 val goal = s.dailyGoal.coerceAtLeast(1)
                 Column(
                     Modifier.padding(horizontal = 16.dp, vertical = 8.dp),

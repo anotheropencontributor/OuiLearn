@@ -1,0 +1,253 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.ShareSpan
+import app.ouilearn.data.StudyDay
+import app.ouilearn.data.db.Direction
+import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.platform.toPng
+import app.ouilearn.ui.share.KeptWord
+import app.ouilearn.ui.share.ShareColors
+import app.ouilearn.ui.share.ShareContent
+import app.ouilearn.ui.share.SharePicture
+import app.ouilearn.ui.share.ShareViewModel
+import app.ouilearn.ui.share.rememberSharePicture
+import java.nio.ByteBuffer
+import java.nio.file.Files
+import java.util.Locale
+import javax.imageio.ImageIO
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+
+/** Progress, its pages, and the picture to share, in the whole app. */
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+class ProgressTest {
+    /** A learner of today: twenty words known, one still being learned, and a lesson done. */
+    private fun learn(app: DesktopApp) = runBlocking {
+        val d = app.container
+        d.settings.update { it.copy(newPerDay = 30) }
+        val settings = d.settings.current()
+        val start = StudyDay(settings.dayStartHour).start(System.currentTimeMillis())
+        val new = d.study.buildQueue(settings).filter { it.direction == Direction.Recognition }.distinctBy { it.entryId }
+        for ((i, card) in new.take(KNOWN + 1).withIndex()) d.study.grade(card, if (i < KNOWN) Rating.Easy else Rating.Again, settings, 1_000, start + 1_000L * i)
+        d.lessonProgress.record(d.content.lessons().lessons.first().id, LessonScore(10, 10))
+    }
+
+    @Test
+    fun progressLeadsWithWordsKnownAndKeepsTheRestOneTapDown() = withApp { app ->
+        learn(app)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            waitFor("French words known")
+            waitFor("$KNOWN")
+            waitFor("+$KNOWN in 7 days")
+            waitFor("1 being learned")
+            // The bars say their numbers in words, the paler part included.
+            assertTrue(descriptions().any { it.startsWith("A1, $KNOWN of ") && it.endsWith(", 1 being learned") }, descriptions().toString())
+            click("Calendar and reviews")
+            waitFor("Study calendar")
+            waitFor("Best streak")
+            click("Back")
+            click("Lessons and reading")
+            waitFor("Stars and points")
+            click("Back")
+            click("Your routine")
+            waitFor("Flashcard reviews")
+        }
+    }
+
+    @Test
+    fun thePictureSaysWhatTheLearnerDidAndNothingElse() = withApp { app ->
+        learn(app)
+        runDesktopComposeUiTest(width = 1280, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("Share my progress")
+            waitFor("The same in words")
+            // A first week has none before it, so the page opens on this one.
+            val words = picture()
+            assertTrue(words.startsWith("My week in French, "), words)
+            assertTrue("$KNOWN new words, with " in words, words)
+            assertTrue("Lesson: " in words, words)
+            for (never in listOf("streak", "goal", "%", "A1", "level", "star", "minute", "review")) assertTrue(never !in words, words)
+            // The sidebar's Progress leads back from its pages.
+            click("Progress")
+            waitFor("What counts as known?")
+            click("Share my progress")
+            waitFor("The same in words")
+            // Each word on it is a button, and each part can go.
+            val shown = descriptions().filter { it.startsWith("Change “") }
+            assertEquals(5, shown.size)
+            click("Lesson")
+            waitUntil(timeoutMillis = 10_000) { "Lesson" !in picture() }
+            click("A word to keep")
+            waitUntil(timeoutMillis = 10_000) { "A word to keep: " in picture() }
+            // The note takes the place of the fifth card.
+            assertEquals(5, descriptions().count { it.startsWith("Change “") })
+            click(shown.first())
+            waitFor("Choose another word")
+        }
+    }
+
+    @Test
+    fun aStepPastTheEndDoesNothingAndAWordIsOnThePictureOnce() = withApp { app ->
+        learn(app)
+        val d = app.container
+        val vm = ShareViewModel(d.share, d.stats, d.deck, d.content, d.settings, d.files)
+        runBlocking {
+            val first = withTimeout(30_000) { vm.state.first { it.content != null } }
+            vm.step(-1)
+            vm.step(1)
+            assertEquals(first, vm.state.value)
+
+            val shown = checkNotNull(first.content).shown
+            val keep = checkNotNull(first.content?.keep)
+            assertTrue(keep !in shown)
+            fun now() = checkNotNull(vm.state.value.content)
+            vm.choose(0, shown[1])
+            assertEquals(listOf(shown[1], shown[0]) + shown.drop(2), now().shown)
+            vm.choose(0, keep)
+            assertEquals(listOf(keep, shown[0]) + shown.drop(2), now().shown)
+            assertEquals(shown[1], now().keep)
+            vm.choose(null, keep)
+            assertEquals(listOf(shown[1], shown[0]) + shown.drop(2), now().shown)
+            assertEquals(keep, now().keep)
+        }
+    }
+
+    @Test
+    fun aQuietWeekThatIsOverHasItsWordsWithoutTodaysCount() = withApp { app ->
+        val d = app.container
+        val vm = runBlocking {
+            d.settings.update { it.copy(newPerDay = 30) }
+            val s = d.settings.current()
+            val week = 7 * 24 * 3_600_000L
+            val now = StudyDay(s.dayStartHour).start(System.currentTimeMillis()) + 1_000L
+            val new = d.study.buildQueue(s).filter { it.direction == Direction.Recognition }.distinctBy { it.entryId }.take(KNOWN)
+            for ((i, card) in new.withIndex()) d.study.grade(card, Rating.Easy, s, 1_000, now - 3 * week + 1_000L * i)
+            for ((i, card) in new.withIndex()) {
+                val known = d.study.cards(card.entryId).single { it.direction == Direction.Recognition }
+                d.study.grade(known, Rating.Good, s, 1_000, now - week + 1_000L * i)
+            }
+            d.lessonProgress.record(d.content.lessons().lessons.first().id, LessonScore(10, 10))
+            ShareViewModel(d.share, d.stats, d.deck, d.content, d.settings, d.files)
+        }
+        fun read() = runBlocking { checkNotNull(withTimeout(30_000) { vm.state.first { it.content != null } }.content) }
+        // The page opens on the last week that is over.
+        val over = read()
+        assertTrue(over.keeping)
+        assertEquals(5, over.shown.size)
+        assertEquals(null, over.figure)
+        vm.step(1)
+        val underWay = read()
+        assertTrue(underWay.keeping)
+        assertEquals(KNOWN, underWay.figure)
+        vm.step(-1)
+        vm.step(-1)
+        val first = read()
+        assertTrue(!first.keeping)
+        assertEquals(KNOWN, first.figure)
+        vm.show(ShareSpan.SoFar)
+        assertEquals(KNOWN, read().figure)
+    }
+
+    @Test
+    fun theFileHoldsThePictureAndNothingAboutTheLearner() = runDesktopComposeUiTest {
+        lateinit var picture: SharePicture
+        val content = ShareContent("My week in French", "14 to 20 December", listOf("le voisin", "une forêt", "ranger"), "12", "new words", keep = KeptWord("A word to keep", "la clé", "key"))
+        setContent { picture = rememberSharePicture(content, ShareColors(Color(0xFF33579B))) }
+        val png = runOnIdle { picture.render().toPng() }
+        val image = ImageIO.read(png.inputStream())
+        assertEquals(1080 to 1350, image.width to image.height)
+        // A PNG is a list of blocks: a length, a name, and the bytes. Text, dates, and places have names of their own.
+        val blocks = buildList {
+            var at = 8
+            while (at < png.size) {
+                add(png.decodeToString(at + 4, at + 8))
+                at += 12 + ByteBuffer.wrap(png, at, 4).int
+            }
+        }
+        assertEquals(emptySet(), blocks.toSet() - setOf("IHDR", "sRGB", "sBIT", "IDAT", "IEND"))
+    }
+
+    private fun DesktopComposeUiTest.descriptions(): List<String> =
+        onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ContentDescription)).fetchSemanticsNodes()
+            .flatMap { it.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }
+
+    private fun DesktopComposeUiTest.picture(): String = descriptions().single { it.startsWith("My ") }
+
+    private fun DesktopComposeUiTest.waitFor(text: String) =
+        waitUntil("“$text” shows", 30_000) { onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty() }
+
+    private fun DesktopComposeUiTest.click(name: String) {
+        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction()
+        waitUntil("“$name” can be clicked", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+        onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitForIdle()
+    }
+
+    private fun withApp(test: (DesktopApp) -> Unit) {
+        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
+        // test runs its composition off the Swing thread.
+        Dispatchers.setMain(Dispatchers.Unconfined)
+        val before = Locale.getDefault()
+        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
+        try {
+            app.languages.defaultOnFirstSetup()
+            app.languages.setLanguage(AppLanguage.English)
+            app.languages.setEnglish(EnglishChoice.UK) {}
+            app.start()
+            runBlocking {
+                withTimeout(180_000) { app.container.deckReady.first { it } }
+                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
+            }
+            test(app)
+        } finally {
+            // The page just left may still have a query running on another thread, and SQLite
+            // crashes the whole test run when its database closes under one.
+            Thread.sleep(500)
+            app.container.close()
+            Locale.setDefault(before)
+            Dispatchers.resetMain()
+        }
+    }
+
+    private companion object {
+        const val KNOWN = 20
+    }
+}

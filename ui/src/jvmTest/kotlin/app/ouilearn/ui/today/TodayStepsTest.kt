@@ -1,0 +1,274 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.today
+
+import app.ouilearn.core.conjugation.ConjugationDrill
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.GrammarPointFile
+import app.ouilearn.core.lessons.GrammarPoints
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.reading.ReadingKind
+import app.ouilearn.core.reading.ReadingParagraph
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.ActivityTotals
+import app.ouilearn.data.CardPace
+import app.ouilearn.data.ConjugationChoices
+import app.ouilearn.data.LastActivity
+import app.ouilearn.data.NextLevel
+import app.ouilearn.data.Offer
+import app.ouilearn.data.ReadingPosition
+import app.ouilearn.data.Settings
+import app.ouilearn.data.Streak
+import app.ouilearn.data.StudyDay
+import app.ouilearn.data.TodayProgress
+import app.ouilearn.ui.lessons.LessonsUi
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+/** What Today suggests in each state, and what its study panel says. */
+class TodayStepsTest {
+    private fun lesson(id: String, practice: Practice = Practice()) = Lesson(id = id, level = Level.A1, title = id, goal = id, tip = id, practice = practice)
+
+    private fun text(id: String) = ReadingText(
+        id = id, level = Level.A1, kind = ReadingKind.Written, title = id, titleEn = id, author = "", work = "", year = 2026,
+        paragraphs = List(4) { ReadingParagraph("Une phrase.", "A sentence.") },
+    )
+
+    private val lessons = listOf(lesson("hello"), lesson("past", Practice(tenses = listOf(VerbTense.PasseCompose.name))), lesson("food"))
+    private val texts = listOf("tale", "note", "letter").map(::text)
+
+    private fun ui(
+        day: Long = LESSON_DAY,
+        done: Set<String> = emptySet(),
+        read: Set<String> = emptySet(),
+        unfinished: List<String> = emptyList(),
+        leftLesson: String? = null,
+        textIsLater: Boolean = false,
+        chosen: LastActivity? = null,
+        offer: Offer? = null,
+    ) = StepsUi(
+        lessons = LessonsUi(lessons, emptyMap(), Settings(startLevel = Level.A1), GrammarPoints(GrammarPointFile(1, emptyList(), emptyList())), emptyMap(), emptyMap(), done.associateWith { true }),
+        finished = done.associateWith { 1L },
+        texts = texts,
+        totals = ActivityTotals(readingsDone = read),
+        positions = unfinished.associateWith { ReadingPosition(0, 2) },
+        unfinished = unfinished,
+        leftLesson = leftLesson,
+        textIsLater = textIsLater,
+        chosen = chosen,
+        offer = offer,
+        day = day,
+    )
+
+    @Test
+    fun anOfferComesFirstThenWhatIsUnfinishedThenALessonOrAText() {
+        val offer = Offer.HigherLevel(NextLevel(Level.A1, Level.A2, 90))
+        val left = listOf("tale")
+        assertIs<Step.Offered>(todaySteps(ui(offer = offer, unfinished = left), wide = false).next)
+        assertEquals("tale", assertIs<Step.ToText>(todaySteps(ui(unfinished = left), wide = false).next).text.id)
+        assertEquals("hello", assertIs<Step.ToLesson>(todaySteps(ui(), wide = false).next).lesson.id)
+        assertIs<Step.ToText>(todaySteps(ui(day = TEXT_DAY), wide = false).next)
+    }
+
+    @Test
+    fun aWideWindowPutsWhatIsUnfinishedUnderContinue() {
+        val steps = todaySteps(ui(unfinished = listOf("tale")), wide = true)
+        assertIs<Step.ToLesson>(steps.next)
+        assertEquals("tale", assertIs<Step.ToText>(steps.resume).text.id)
+        assertNull(todaySteps(ui(unfinished = listOf("tale")), wide = false).resume)
+    }
+
+    @Test
+    fun aFinishedTextOrLessonIsNeverUnfinished() {
+        assertTrue(assertIs<Step.ToLesson>(todaySteps(ui(leftLesson = "past"), wide = false).next).unfinished)
+        for (wide in listOf(false, true)) {
+            val steps = todaySteps(ui(unfinished = listOf("tale"), read = setOf("tale"), leftLesson = "past", done = setOf("past")), wide)
+            val next = assertIs<Step.ToLesson>(steps.next)
+            assertFalse(next.unfinished)
+            assertNotEquals("past", next.lesson.id)
+            assertNull(steps.resume)
+        }
+    }
+
+    @Test
+    fun ofALessonAndATextLeftHalfwayTheLaterOneComesFirst() {
+        fun left(textIsLater: Boolean, wide: Boolean) = todaySteps(ui(unfinished = listOf("tale"), leftLesson = "past", textIsLater = textIsLater), wide)
+        assertEquals("past", assertIs<Step.ToLesson>(left(textIsLater = false, wide = false).next).lesson.id)
+        assertEquals("past", assertIs<Step.ToLesson>(left(textIsLater = false, wide = true).resume).lesson.id)
+        assertEquals("tale", assertIs<Step.ToText>(left(textIsLater = true, wide = true).resume).text.id)
+        val steps = left(textIsLater = true, wide = false)
+        assertEquals("tale", assertIs<Step.ToText>(steps.next).text.id)
+        // The other one is still there, and still says that it isn't finished.
+        assertTrue(steps.others.filterIsInstance<Step.ToLesson>().single().let { it.lesson.id == "past" && it.unfinished })
+    }
+
+    @Test
+    fun continueNeverNamesWhatNextForYouShows() {
+        // The lesson that fits is also the one left halfway.
+        val steps = todaySteps(ui(leftLesson = "hello", unfinished = listOf("tale")), wide = true)
+        val next = assertIs<Step.ToLesson>(steps.next)
+        assertEquals("hello", next.lesson.id)
+        assertTrue(next.unfinished)
+        assertEquals("tale", assertIs<Step.ToText>(steps.resume).text.id)
+    }
+
+    @Test
+    fun somethingElseOffersALessonATextAndADrillThatAreNotShown() {
+        for (day in 0L..9L) for (wide in listOf(false, true)) {
+            val steps = todaySteps(ui(day = day, unfinished = listOf("tale"), done = setOf("past")), wide)
+            assertEquals(listOf(Step.ToLesson::class, Step.ToText::class, Step.ToDrill::class), steps.others.map { it::class }, "day $day")
+            val shown = listOfNotNull(steps.next, steps.resume).map { it.route }
+            assertTrue(steps.others.none { it.route in shown }, "day $day")
+            assertEquals(setOf(VerbTense.PasseCompose), assertIs<Step.ToDrill>(steps.others.last()).drill.tenses)
+        }
+    }
+
+    @Test
+    fun whatTheLearnerPicksStaysUntilItIsDone() {
+        val steps = todaySteps(ui(unfinished = listOf("tale")), wide = false)
+        for (picked in steps.others) {
+            val again = todaySteps(ui(unfinished = listOf("tale"), chosen = picked.activity), wide = false)
+            assertEquals(picked.route, again.next?.route)
+        }
+        val food = LastActivity(ActivityKind.Lesson, "food")
+        assertEquals("food", assertIs<Step.ToLesson>(todaySteps(ui(chosen = food), wide = false).next).lesson.id)
+        assertEquals("hello", assertIs<Step.ToLesson>(todaySteps(ui(chosen = food, done = setOf("food")), wide = false).next).lesson.id)
+        // One this version doesn't have is passed over.
+        assertEquals("hello", assertIs<Step.ToLesson>(todaySteps(ui(chosen = LastActivity(ActivityKind.Lesson, "gone")), wide = false).next).lesson.id)
+    }
+
+    @Test
+    fun aTextLeftHalfwayCanStillBePickedAfterSomethingElse() {
+        val steps = todaySteps(ui(unfinished = listOf("tale"), chosen = LastActivity(ActivityKind.Gender)), wide = false)
+        assertIs<Step.ToDrill>(steps.next)
+        val text = steps.others.filterIsInstance<Step.ToText>().single()
+        assertEquals("tale", text.text.id)
+        assertEquals(ReadingPosition(0, 2), text.at)
+        assertEquals("tale", assertIs<Step.ToText>(todaySteps(ui(unfinished = listOf("tale"), chosen = text.activity), wide = false).next).text.id)
+    }
+
+    @Test
+    fun withEveryTextReadTheOnePickedStillStays() {
+        val steps = todaySteps(ui(read = texts.mapTo(HashSet()) { it.id }), wide = false)
+        val text = steps.others.filterIsInstance<Step.ToText>().single()
+        assertEquals(text.route, todaySteps(ui(read = texts.mapTo(HashSet()) { it.id }, chosen = text.activity), wide = false).next?.route)
+    }
+
+    @Test
+    fun theLastTextToReadGoesOnceItIsReadToo() {
+        val picked = LastActivity(ActivityKind.Reading, "tale")
+        val now = StudyDay(Settings().dayStartHour).let { day -> System.currentTimeMillis().let { it to day.dayNumber(it) } }
+        val all = ui(day = now.second, read = texts.mapTo(HashSet()) { it.id }, chosen = picked)
+        val steps = todaySteps(all.copy(totals = all.totals.copy(readingDates = mapOf("tale" to now.first))), wide = false)
+        assertTrue((steps.others + steps.next).none { it is Step.ToText && it.text.id == "tale" })
+        // Read on an earlier day, it can be picked again.
+        val before = todaySteps(all.copy(totals = all.totals.copy(readingDates = mapOf("tale" to now.first - 3 * 86_400_000L))), wide = false)
+        assertEquals("tale", assertIs<Step.ToText>(before.next).text.id)
+    }
+
+    @Test
+    fun withEveryLessonDoneThereAreTextsAndADrill() {
+        val all = lessons.mapTo(HashSet()) { it.id }
+        assertIs<Step.ToText>(todaySteps(ui(done = all), wide = false).next)
+        assertEquals(RoutineKind.Conjugation, assertIs<Step.ToDrill>(todaySteps(ui(done = all), wide = false).others.last()).drill.kind)
+    }
+
+    private fun study(
+        due: Int = 0, fresh: Int = 0, waiting: Int = 0, held: Int = 0, beyond: Int = 0, met: Boolean = false,
+        paused: Boolean = false, noneLeft: Boolean = false, firstDays: Int? = null, loading: Boolean = false,
+    ) = StudyUi(
+        Settings(),
+        TodayProgress(
+            reviewedToday = 0, dueNow = due + waiting, newAvailable = fresh, newToday = 0, streak = Streak(0, 0, met),
+            newPaused = paused, waiting = waiting, reviewsHeld = held, newBeyond = beyond, newNoneLeft = noneLeft,
+        ),
+        pace = CardPace(1, 1), firstDays = firstDays, loading = loading,
+    )
+
+    @Test
+    fun theStudyPanelHasOneStateForEachOfTheDaysTurns() {
+        assertEquals(StudyState.Loading, studyState(study(loading = true, firstDays = 0)))
+        assertEquals(StudyState.FirstWords, studyState(study(fresh = 15, firstDays = 0)))
+        assertEquals(StudyState.Ready, studyState(study(due = 3, fresh = 15, firstDays = 1)))
+        assertEquals(StudyState.GoalReached, studyState(study(due = 3, met = true)))
+        assertEquals(StudyState.StepsLeft, studyState(study(waiting = 4, beyond = 5, met = true)))
+        assertEquals(StudyState.MaxReached, studyState(study(held = 84, met = true)))
+        assertEquals(StudyState.NoneLeft, studyState(study(noneLeft = true)))
+        assertEquals(StudyState.Done, studyState(study(beyond = 5, met = true)))
+    }
+
+    /** Paused new cards need a word about it, and never read as a day that is done. */
+    @Test
+    fun whileNewCardsArePausedThePanelSaysSo() {
+        assertEquals(StudyState.Paused, studyState(study(due = 200, held = 14, paused = true)))
+        assertEquals(StudyState.Paused, studyState(study(due = 200, held = 14, paused = true, met = true)))
+        assertEquals(StudyState.MaxReached, studyState(study(held = 14, paused = true)))
+    }
+
+    @Test
+    fun theFirstDaysEndAfterSixDaysOrTenThingsDone() {
+        val settings = Settings()
+        assertTrue(inFirstDays(settings, studiedBefore = 0, practised = 0))
+        assertTrue(inFirstDays(settings, studiedBefore = 5, practised = 9))
+        assertFalse(inFirstDays(settings, studiedBefore = 6, practised = 0))
+        assertFalse(inFirstDays(settings, studiedBefore = 1, practised = 10))
+        assertFalse(inFirstDays(settings.copy(firstDays = false), studiedBefore = 0, practised = 0), "someone who updates")
+    }
+
+    @Test
+    fun theConjugationTileAsksAboutTheLastLessonsTensesUnlessTheLearnerPickedTheirOwn() {
+        val finished = mapOf("past" to 5L, "food" to 9L)
+        val level = TileTenses.of(Level.A1, ConjugationChoices(), lessons, emptyMap())
+        assertEquals(TileTenses(ConjugationDrill.defaultTenses(Level.A1), fromLesson = false, level = Level.A1), level)
+        assertEquals(TileTenses(setOf(VerbTense.PasseCompose), fromLesson = true), TileTenses.of(Level.A1, ConjugationChoices(), lessons, finished))
+        val own = ConjugationChoices(tenses = setOf(VerbTense.Subjonctif), tensesPicked = true)
+        assertEquals(TileTenses(setOf(VerbTense.Subjonctif), fromLesson = false), TileTenses.of(Level.A1, own, lessons, finished))
+    }
+
+    @Test
+    fun aQuoteIsWholeSentences() {
+        assertEquals("Il y a une pizza.", firstSentences("Il y a une pizza."))
+        assertEquals("Oui. Non ! D’accord.", firstSentences("Oui. Non ! D’accord. " + "Et puis une phrase bien plus longue que les autres, qui ne tient pas."))
+        assertEquals("« Je voudrais ce boudin !\u00a0» dit-il.", firstSentences("« Je voudrais ce boudin !\u00a0» dit-il."))
+    }
+
+    @Test
+    fun theLineShownFromATextIsMoreThanAGreeting() {
+        fun quoted(vararg fr: String) = oneLine(text("note").copy(paragraphs = fr.map { ReadingParagraph(it, "") }))
+        assertEquals("Il y a une pizza dans le frigo pour toi.", quoted("Salut Léa !", "Il y a une pizza dans le frigo pour toi. À ce soir !"))
+        assertEquals("Salut Léa !", quoted("Salut Léa !", "À ce soir !"))
+    }
+
+    @Test
+    fun theShortTextOfTheFirstDaysIsNeverTheOneUnderContinue() {
+        for (day in LESSON_DAY..TEXT_DAY) {
+            val ui = ui(day = day, unfinished = listOf("tale"))
+            val steps = todaySteps(ui, wide = true)
+            assertEquals("tale", assertIs<Step.ToText>(steps.resume).text.id)
+            assertTrue(shortText(texts, ui, steps.next)?.id in setOf("note", "letter"), "day $day")
+        }
+    }
+
+    private companion object {
+        const val LESSON_DAY = 1L
+        const val TEXT_DAY = 3L
+    }
+}

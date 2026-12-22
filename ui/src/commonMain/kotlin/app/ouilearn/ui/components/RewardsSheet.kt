@@ -72,23 +72,29 @@ import org.jetbrains.compose.resources.stringResource
 /** Top-bar trophy button that opens [RewardsBreakdownSheet] when Stars and points are enabled. */
 @Composable
 fun RewardsButton() {
-    val container = appContainer()
-    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
-    if (settings?.lessonRewards != true) return
-    var open by rememberSaveable { mutableStateOf(false) }
-    val label = stringResource(Res.string.stats_rewards_title)
-    BarButton(label, "trophy", onClick = { open = true }) {
-        Tip(label) {
-            IconButton(onClick = { open = true }) {
+    val item = rewardsItem() ?: return
+    BarButton(item.label, item.symbol, onClick = item.onClick) {
+        Tip(item.label) {
+            IconButton(onClick = item.onClick) {
                 Icon(
                     Icons.Outlined.EmojiEvents,
-                    contentDescription = label,
+                    contentDescription = item.label,
                     tint = MaterialTheme.colorScheme.primary,
                 )
             }
         }
     }
+}
+
+/** The same as an entry of a page's ⋮ menu, or null while stars and points are off. It shows the sheet itself. */
+@Composable
+fun rewardsItem(): MenuItem? {
+    val container = appContainer()
+    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    if (settings?.lessonRewards != true) return null
+    var open by rememberSaveable { mutableStateOf(false) }
     if (open) RewardsBreakdownSheet(onDismiss = { open = false })
+    return MenuItem(stringResource(Res.string.stats_rewards_title), "trophy") { open = true }
 }
 
 /** Detailed breakdown of optional Stars and points across FSRS reviews, lessons, and practice. */
@@ -130,6 +136,7 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                         contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     ),
                     shape = MaterialTheme.shapes.large,
+                    border = panelOutline(),
                 ) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Outlined.EmojiEvents, contentDescription = null, modifier = Modifier.size(32.dp))

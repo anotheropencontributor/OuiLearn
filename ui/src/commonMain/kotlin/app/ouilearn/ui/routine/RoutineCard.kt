@@ -94,6 +94,7 @@ import app.ouilearn.ui.res.routine_goal_readings
 import app.ouilearn.ui.res.routine_goal_reviews
 import app.ouilearn.ui.res.routine_goal_routine_days
 import app.ouilearn.ui.res.routine_goal_streak
+import app.ouilearn.ui.res.routine_goal_words
 import app.ouilearn.ui.res.routine_goals
 import app.ouilearn.ui.res.routine_item_progress
 import app.ouilearn.ui.res.routine_open
@@ -124,6 +125,7 @@ fun goalLabel(kind: GoalKind): String = stringResource(
         GoalKind.Readings -> Res.string.routine_goal_readings
         GoalKind.Reviews -> Res.string.routine_goal_reviews
         GoalKind.RoutineDays -> Res.string.routine_goal_routine_days
+        GoalKind.WordsKnown -> Res.string.routine_goal_words
     },
 )
 
@@ -261,7 +263,7 @@ private fun WeekStrip(t: RoutineToday) {
             val iso = Routine.isoDayOf(day)
             val name = DayOfWeek(iso)
             val done = day in t.doneDays
-            val planned = t.routine.isRoutineDay(iso)
+            val planned = t.isRoutineDay(day)
             val isToday = day == t.today
             val description = stringResource(
                 when {

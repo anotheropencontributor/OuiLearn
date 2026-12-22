@@ -63,7 +63,6 @@ final class LayoutTests: XCTestCase {
         page("\(name)-today", audit: audit)
         for (key, tab) in [("2", "learn"), ("3", "browse"), ("4", "progress"), ("5", "settings")] {
             press(key)
-            if tab == "browse" { waitForResults() }
             page("\(name)-\(tab)", audit: audit)
         }
         if panels { readingPages(name) }
@@ -89,16 +88,16 @@ final class LayoutTests: XCTestCase {
 
     /**
      * A text and a lesson, which on an iPad held sideways have their overview in a panel beside
-     * them. No link opens them, so they are opened from Learn by their names in the English run and
+     * them. No link opens them, so they are opened from Learn by what it shows in the English run and
      * left with the bar's back button. One that isn't found is noted and skipped.
      */
     private func readingPages(_ name: String) {
         press("2")
-        if tap("Un mot sur le frigo") {
+        if tap("Reading", atStart: true), tap("Petites annonces") {
             page("\(name)-text", audit: false)
             back()
         }
-        if tap("Lessons", atStart: true), tap("Say hello and goodbye") {
+        if tap("Lessons", atStart: true), tap("Start the lesson") {
             page("\(name)-lesson", audit: false)
             back()
         }
@@ -198,7 +197,7 @@ final class LayoutTests: XCTestCase {
         return false
     }
 
-    /** Browse counts its results once they are found: "9 results", « 9 résultats ». */
+    /** The word list counts its results once they are found: "9 results", « 9 résultats ». */
     private func waitForResults() {
         let space = "[ \u{00A0}\u{202F}]"
         let count = "^[0-9]([0-9,.]|\(space))*\(space)(results?|résultats?)$"

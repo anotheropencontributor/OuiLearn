@@ -33,12 +33,10 @@ enum class ReadingLength { Short, Long }
 
 /**
  * What the library shows: one [level], narrowed by the chosen kinds, forms, themes, regions and
- * lengths (any of the chosen in each group, every group that has a choice), unread texts only, and
- * a search on the title, the English title and the author.
+ * lengths (any of the chosen in each group, every group that has a choice), and unread texts only.
  */
 data class ReadingFilter(
     val level: Level? = null,
-    val query: String = "",
     val kinds: Set<ReadingKind> = emptySet(),
     val forms: Set<ReadingForm> = emptySet(),
     val themes: Set<ReadingTheme> = emptySet(),
@@ -47,11 +45,11 @@ data class ReadingFilter(
     val unreadOnly: Boolean = false,
     val sort: ReadingSort = ReadingSort.Suggested,
 ) {
-    /** How many groups have a choice, for the filter button's count; the level, search and sort don't count. */
+    /** How many groups have a choice, for the filter button's count; the level and sort don't count. */
     val count: Int
         get() = listOf(kinds, forms, themes, regions, lengths).count { it.isNotEmpty() } + (if (unreadOnly) 1 else 0)
 
-    fun cleared(): ReadingFilter = ReadingFilter(level = level, query = query, sort = sort)
+    fun cleared(): ReadingFilter = ReadingFilter(level = level, sort = sort)
 }
 
 val ReadingText.length: ReadingLength get() = if (paged) ReadingLength.Long else ReadingLength.Short
@@ -62,7 +60,6 @@ val ReadingText.from: Region get() = region ?: Region.France
 object ReadingLibrary {
     /** The texts [filter] lets through, in its order. [read] holds the IDs of texts already read. */
     fun apply(texts: List<ReadingText>, filter: ReadingFilter, read: Set<String>): List<ReadingText> {
-        val words = normalise(filter.query).split(' ').filter { it.isNotEmpty() }
         val shown = texts.filter { t ->
             (filter.level == null || t.level == filter.level) &&
                 (filter.kinds.isEmpty() || t.kind in filter.kinds) &&
@@ -70,8 +67,7 @@ object ReadingLibrary {
                 (filter.themes.isEmpty() || t.theme in filter.themes) &&
                 (filter.regions.isEmpty() || t.from in filter.regions) &&
                 (filter.lengths.isEmpty() || t.length in filter.lengths) &&
-                (!filter.unreadOnly || t.id !in read) &&
-                (words.isEmpty() || searchable(t).let { s -> words.all { it in s } })
+                (!filter.unreadOnly || t.id !in read)
         }
         return when (filter.sort) {
             ReadingSort.Suggested -> shown
@@ -79,6 +75,16 @@ object ReadingLibrary {
             ReadingSort.Author -> shown.sortedWith(compareBy({ authorKey(it.author) }, { it.year }))
             ReadingSort.Year -> shown.sortedBy { it.year }
         }
+    }
+
+    /**
+     * The texts to finish, first those in [recent], the one read last first, then the long reads left
+     * longer ago, which are still in [started] and worth going back to. A short one left that long is
+     * dropped, as on Today.
+     */
+    fun unfinished(texts: List<ReadingText>, recent: List<String>, started: Set<String>, read: Set<String>): List<ReadingText> {
+        val byId = texts.associateBy { it.id }
+        return recent.mapNotNull(byId::get) + texts.filter { it.paged && it.id in started && it.id !in read && it.id !in recent }
     }
 
     /**
@@ -111,12 +117,6 @@ object ReadingLibrary {
      */
     fun normalise(text: String): String =
         stripAccents(plainCharacters(text).lowercase()).replace(JOINS, " ").replace(SPACES, " ").trim()
-
-    private fun searchable(t: ReadingText): String {
-        val plain = normalise("${t.title} ${t.titleEn} ${t.author}")
-        // Elided words also match joined: « l etranger » and « letranger ».
-        return "$plain ${plain.replace(" ", "")}"
-    }
 
     /**
      * Sorts « Jean de La Fontaine » under L and « Victor Hugo » under H, by the last name. A hyphen

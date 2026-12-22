@@ -13,13 +13,18 @@ package app.ouilearn.data
 
 import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.phrases.PhraseKind
-import app.ouilearn.core.progress.IdTable
+import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.progress.ProgressMerge
+import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.ActivityCountEntity
 import app.ouilearn.data.db.GoalDayEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReadingDoneEntity
 import app.ouilearn.data.db.ReadingTodayEntity
+import app.ouilearn.data.db.RestDayEntity
 import app.ouilearn.data.db.RoutineDayEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +39,8 @@ data class ActivityTotals(
     val expressionsRight: Int = 0,
     val constructionsRight: Int = 0,
     val linkingRight: Int = 0,
+    /** When each of [readingsDone] was marked as read, apart from those read before the app kept the date. */
+    val readingDates: Map<String, Long> = emptyMap(),
 ) {
     /** Right answers on the first try in the three phrase trainers together. */
     val phrasesRight: Int get() = expressionsRight + constructionsRight + linkingRight
@@ -67,16 +74,22 @@ val PhraseKind.routineKind: RoutineKind
     }
 
 /** What was done on one study day (an epoch day), for the routine. Reviews and new words come from the database. */
-data class DailyActivity(val day: Long = Long.MIN_VALUE, val counts: Map<RoutineKind, Int> = emptyMap()) {
+data class DailyActivity(val day: Long = Long.MIN_VALUE, val counts: Map<RoutineStep, Int> = emptyMap()) {
     /** The counts if they are for [today]; a new study day starts from nothing. */
-    fun on(today: Long): Map<RoutineKind, Int> = if (day == today) counts else emptyMap()
+    fun on(today: Long): Map<RoutineStep, Int> = if (day == today) counts else emptyMap()
+}
+
+/** The study days that asked for nothing of the routine, as they were at the time. [checked] is the last one looked at. */
+data class RestDays(val days: Set<Long> = emptySet(), val checked: Long = Long.MIN_VALUE) {
+    /** Whether [day] was a rest day. One not looked at yet goes by [routine], the one in use now. */
+    fun isRest(day: Long, routine: Routine): Boolean = day in days || (day > checked && !routine.isRoutineDay(Routine.isoDayOf(day)))
 }
 
 /**
  * Lightweight optional gamification counter across Reading, Le or la, Conjugation, the phrase
  * trainers, Common mistakes and Situations so every activity counts alongside FSRS reviews and lessons without touching FSRS
  * scheduling. Saved in backups, and cleared on Reset. Kept in the database (activity_counts,
- * readings_done, readings_today, routine_days) and in memory for the screens.
+ * readings_done, readings_today, routine_days, goal_days, rest_days) and in memory for the screens.
  */
 class ActivityProgress(
     private val db: OuiDatabase,
@@ -95,10 +108,14 @@ class ActivityProgress(
         val goalDays: Set<Long> = emptySet(),
         /** The last study day [goalDays] is complete for, once the reviews have been gone through. */
         val goalChecked: Long = Long.MIN_VALUE,
+        /** Study days on which the routine asked for nothing. Today can be one of them already. */
+        val restDays: Set<Long> = emptySet(),
+        /** The last study day [restDays] is complete for. */
+        val restChecked: Long = Long.MIN_VALUE,
     ) {
         /**
          * This and what was done in [later], a history of its own that began after it. [goalChecked]
-         * stays, so the days since are worked out from the reviews of both.
+         * and [restChecked] stay, so the days since are worked out from what both hold.
          */
         fun plus(later: State): State {
             val a = totals
@@ -106,6 +123,11 @@ class ActivityProgress(
             return copy(
                 totals = ActivityTotals(
                     readingsDone = a.readingsDone + b.readingsDone,
+                    readingDates = (a.readingDates + b.readingDates).mapNotNull { (id, _) ->
+                        val both = id in a.readingsDone && id in b.readingsDone
+                        val at = if (both) ProgressMerge.firstDone(a.readingDates[id], b.readingDates[id]) else a.readingDates[id] ?: b.readingDates[id]
+                        at?.let { id to it }
+                    }.toMap(),
                     genderRight = a.genderRight + b.genderRight,
                     mistakeDrills = a.mistakeDrills + b.mistakeDrills,
                     situationDrills = a.situationDrills + b.situationDrills,
@@ -120,6 +142,8 @@ class ActivityProgress(
                 readToday = if (later.readTodayDay >= readTodayDay) later.readToday else readToday,
                 readTodayDay = maxOf(readTodayDay, later.readTodayDay),
                 goalDays = goalDays + later.goalDays,
+                // A day done in one is done, whatever the routine of the other asked for.
+                restDays = (restDays - later.routineDays) + (later.restDays - routineDays),
             )
         }
     }
@@ -137,6 +161,10 @@ class ActivityProgress(
     /** Study days on which the whole routine was done. */
     val routineDays: StateFlow<Set<Long>> = _routineDays.asStateFlow()
 
+    private val _restDays = MutableStateFlow(RestDays())
+    /** Study days on which the routine asked for nothing, so changing the routine leaves its streak alone. */
+    val restDays: StateFlow<RestDays> = _restDays.asStateFlow()
+
     /** The last study day the routine's confetti was shown, so it shows once a day. */
     val celebratedDay: Long get() = locked(this) { state.celebratedDay }
 
@@ -150,7 +178,7 @@ class ActivityProgress(
 
     fun recordRoutineDone(day: Long): Unit = locked(this) {
         if (day in state.routineDays) return@locked
-        change { it.copy(routineDays = it.routineDays + day) }
+        change { it.copy(routineDays = it.routineDays + day, restDays = it.restDays - day) }
     }
 
     /** Today's daily goal is met: the day counts for the streak whatever the goal is changed to later. */
@@ -190,7 +218,62 @@ class ActivityProgress(
         locked(this) { show(state.copy(goalDays = state.goalDays + met, goalChecked = maxOf(state.goalChecked, today - 1))) }
     }
 
+    /**
+     * Records which days before [today] were rest days, for those not looked at yet, by the [routine]
+     * in use. The first time that is every day since the first one done, by the rule the streak had
+     * before these days were kept, so the update doesn't move it, and the last week, which the routine's
+     * card shows. See [catchUpGoalDays], which also says why a check past yesterday goes back to it.
+     *
+     * Today is a rest day if it begins as one, so a routine changed in the evening doesn't make a missed
+     * day of it. Changing the routine to one that rests today makes no rest day at once, or trying it
+     * and changing back would save a missed day. The next check sees which routine the day ended with.
+     */
+    suspend fun catchUpRestDays(today: Long, routine: Routine) = writer.exclusive {
+        val saved = read()
+        val after = saved.restChecked.takeIf { it != Long.MIN_VALUE }
+        if (after == today - 1) return@exclusive
+        // Before the first day done, the clock is wrong. Going by it would look at the whole history again.
+        if ((saved.routineDays.minOrNull() ?: today) > today) return@exclusive
+        fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day))
+        fun next(s: State): State {
+            var rest = s.restDays + when {
+                // The card shows up to six days before today.
+                after == null -> (minOf(s.routineDays.minOrNull() ?: today, today - 6).coerceAtLeast(today - MOST_REST_DAYS) until today).filter(::rests)
+                after < today - 1 -> (maxOf(after + 1, today - MOST_REST_DAYS) until today).filter { it !in s.routineDays && rests(it) }
+                else -> emptyList()
+            }
+            if (after == null || after < today - 1) {
+                // A clock that was ahead can have left a rest day here that isn't one any more.
+                if (today !in s.routineDays) rest = if (rests(today)) rest + today else rest - today
+            } else if (s.routineDays.none { it > today }) {
+                // The clock was ahead: the routine can change before those days come. With a day done
+                // after today, it is more likely behind now, and the days are real.
+                rest = rest.filterTo(HashSet()) { it <= today }
+            }
+            return s.copy(restDays = rest, restChecked = today - 1)
+        }
+        save(next(saved))
+        locked(this) { show(next(state)) }
+    }
+
+    /** A lesson was finished, however it went. Whether it is passed is [recordPassed]. */
     fun recordLesson() = locked(this) { change { counted(it, RoutineKind.Lessons) } }
+
+    /** The lesson [id] was passed, or marked as done, today: a routine that names it keeps its tick until the day ends. */
+    fun recordPassed(id: String): Unit = locked(this) { change { doneToday(it, RoutineStep(RoutineKind.NamedLesson, id)) } }
+
+    /**
+     * A word of [topic] was answered in free practice, which saves no review to count it by. Going
+     * back to it takes that away again.
+     */
+    fun recordTopicPractised(topic: String, words: Int = 1): Unit = locked(this) {
+        val step = RoutineStep(RoutineKind.Topic, topic)
+        val day = today()
+        val now = state.daily.on(day)
+        val next = ((now[step] ?: 0) + words).coerceAtLeast(0)
+        if (next == (now[step] ?: 0)) return@locked
+        change { it.copy(daily = DailyActivity(day, now + (step to next))) }
+    }
 
     fun countReading(id: String): Unit = locked(this) {
         if (id.isBlank()) return@locked
@@ -204,10 +287,19 @@ class ActivityProgress(
     }
 
     /** Marks a text as read or not read, by hand or on reaching its end. It counts once for the points and stars. */
-    fun markReading(id: String, done: Boolean): Unit = locked(this) {
+    fun markReading(id: String, done: Boolean, now: Long = nowMillis()): Unit = locked(this) {
         val ids = state.totals.readingsDone
         if (id.isBlank() || (id in ids) == done) return@locked
-        change { it.copy(totals = it.totals.copy(readingsDone = if (done) ids + id else ids - id)) }
+        val dates = state.totals.readingDates
+        change {
+            val marked = it.copy(
+                totals = it.totals.copy(
+                    readingsDone = if (done) ids + id else ids - id,
+                    readingDates = if (done) dates + (id to now) else dates - id,
+                ),
+            )
+            if (done) doneToday(marked, RoutineStep(RoutineKind.NamedText, id)) else marked
+        }
     }
 
     fun recordGenderRight() = locked(this) {
@@ -216,9 +308,9 @@ class ActivityProgress(
         }
     }
 
-    fun recordConjugationRight() = locked(this) {
+    fun recordConjugationRight(tense: VerbTense) = locked(this) {
         change {
-            counted(it, RoutineKind.Conjugation).let { s -> s.copy(totals = s.totals.copy(conjugationRight = s.totals.conjugationRight + 1)) }
+            counted(it, RoutineKind.Conjugation, of = tense.name).let { s -> s.copy(totals = s.totals.copy(conjugationRight = s.totals.conjugationRight + 1)) }
         }
     }
 
@@ -250,7 +342,7 @@ class ActivityProgress(
     }
 
     fun export(): BackupActivity = _totals.value.let {
-        val (goalDays, goalChecked) = locked(this) { state.goalDays to state.goalChecked }
+        val now = locked(this) { state }
         BackupActivity(
             it.readingsDone.sorted(), it.genderRight, it.mistakeDrills, it.situationDrills, it.conjugationRight,
             routineDays = _routineDays.value.sorted(),
@@ -259,8 +351,11 @@ class ActivityProgress(
             linkingRight = it.linkingRight,
             // Left out until there is something to say, so a backup of an app that has never been
             // through its reviews is read like one from an earlier version.
-            goalDays = goalDays.sorted().takeUnless { it.isEmpty() && goalChecked == Long.MIN_VALUE },
-            goalDaysThrough = goalChecked.takeIf { it != Long.MIN_VALUE },
+            goalDays = now.goalDays.sorted().takeUnless { it.isEmpty() && now.goalChecked == Long.MIN_VALUE },
+            goalDaysThrough = now.goalChecked.takeIf { it != Long.MIN_VALUE },
+            restDays = now.restDays.sorted().takeUnless { it.isEmpty() && now.restChecked == Long.MIN_VALUE },
+            restDaysThrough = now.restChecked.takeIf { it != Long.MIN_VALUE },
+            readingDates = it.readingDates,
         )
     }
 
@@ -268,20 +363,25 @@ class ActivityProgress(
      * Takes the counts from a backup, in the database only: call it through [Progress.replacing].
      * A backup made before they were saved has none, and the device's stay. Today's routine counts
      * are the device's own and stay too. The days the goal was met go with the reviews: a backup
-     * without them has them worked out again from its reviews ([catchUpGoalDays]).
+     * without them has them worked out again from its reviews ([catchUpGoalDays]). The rest days go
+     * with the routine in the backup's settings, so one without them leaves none.
      */
     suspend fun replace(backup: BackupActivity?) {
         val current = read()
         val goalDays = backup?.goalDays
-        val goals = current.copy(
+        val restDays = backup?.restDays
+        val days = current.copy(
             goalDays = goalDays?.toSet().orEmpty(),
             goalChecked = backup?.goalDaysThrough?.takeIf { goalDays != null } ?: Long.MIN_VALUE,
+            restDays = restDays?.toSet().orEmpty(),
+            restChecked = backup?.restDaysThrough?.takeIf { restDays != null } ?: Long.MIN_VALUE,
         )
-        if (backup == null) return save(goals)
+        if (backup == null) return save(days)
         save(
-            current.copy(
+            days.copy(
                 totals = ActivityTotals(
                     readingsDone = backup.readingsDone.filter { it.isNotBlank() }.toSet(),
+                    readingDates = backup.readingDates.filter { (id, at) -> at > 0 && id in backup.readingsDone },
                     genderRight = backup.genderRight.coerceAtLeast(0),
                     mistakeDrills = backup.mistakeDrills.coerceAtLeast(0),
                     situationDrills = backup.situationDrills.coerceAtLeast(0),
@@ -291,27 +391,47 @@ class ActivityProgress(
                     linkingRight = backup.linkingRight.coerceAtLeast(0),
                 ),
                 routineDays = backup.routineDays.toSet(),
-                goalDays = goals.goalDays,
-                goalChecked = goals.goalChecked,
             ),
         )
     }
 
-    /** Files finished readings under the current IDs of renamed texts, in the database only; see [replace]. */
-    suspend fun rename(table: IdTable) {
+    /**
+     * Files finished readings and today's counts under the current IDs of renamed texts, lessons, and
+     * topics, in the database only; see [replace].
+     */
+    suspend fun rename(ids: IdChanges) {
         val current = read()
         val done = current.totals.readingsDone
-        if (done.any(table::isOld)) {
-            save(current.copy(totals = current.totals.copy(readingsDone = done.mapTo(LinkedHashSet(), table::current))))
+        val texts = ids.readings
+        val counts = LinkedHashMap<RoutineStep, Int>()
+        for ((step, n) in current.daily.counts) counts[step.current(ids)] = (counts[step.current(ids)] ?: 0) + n
+        if (done.any(texts::isOld) || counts != current.daily.counts) {
+            val dates = done.groupBy(texts::current).mapNotNull { (id, old) ->
+                old.map { current.totals.readingDates[it] }.reduce(ProgressMerge::firstDone)?.let { id to it }
+            }.toMap()
+            save(
+                current.copy(
+                    totals = current.totals.copy(readingsDone = done.mapTo(LinkedHashSet(), texts::current), readingDates = dates),
+                    daily = current.daily.copy(counts = counts),
+                ),
+            )
         }
     }
 
     /** Clears everything, in the database only; see [replace]. */
     suspend fun clear() = save(State())
 
-    private fun counted(s: State, kind: RoutineKind, day: Long = today()): State {
-        val current = s.daily.on(day)
-        return s.copy(daily = DailyActivity(day, current + (kind to (current[kind] ?: 0) + 1)))
+    /** One more of [kind] today, and of the one tense, topic, lesson, or text [of] when given. */
+    private fun counted(s: State, kind: RoutineKind, day: Long = today(), of: String? = null): State {
+        val counts = s.daily.on(day).toMutableMap()
+        for (step in setOf(RoutineStep(kind), RoutineStep(kind, of))) counts[step] = (counts[step] ?: 0) + 1
+        return s.copy(daily = DailyActivity(day, counts))
+    }
+
+    /** Notes that a routine's step [step] was done today, and not only some time before. */
+    private fun doneToday(s: State, step: RoutineStep): State {
+        val day = today()
+        return s.copy(daily = DailyActivity(day, s.daily.on(day) + (step to 1)))
     }
 
     private fun change(next: (State) -> State) {
@@ -324,6 +444,7 @@ class ActivityProgress(
         _totals.value = s.totals
         _daily.value = s.daily
         _routineDays.value = s.routineDays
+        _restDays.value = RestDays(s.restDays, s.restChecked)
     }
 
     private suspend fun save(s: State) = save(db, s)
@@ -346,24 +467,35 @@ class ActivityProgress(
         const val CELEBRATED = "routine_celebrated"
         const val GOAL_CHECKED = "goal_checked"
 
+        /** The streak looks no further back. */
+        private const val MOST_REST_DAYS = 3_660L
+        const val REST_CHECKED = "rest_checked"
+
         internal suspend fun save(db: OuiDatabase, s: State) {
             db.progress().replaceActivity(
                 counts = toCounts(s).map { (name, value) -> ActivityCountEntity(name, value) },
-                readingsDone = s.totals.readingsDone.map(::ReadingDoneEntity),
+                readingsDone = s.totals.readingsDone.map { ReadingDoneEntity(it, s.totals.readingDates[it]) },
                 readingsToday = s.readToday.map(::ReadingTodayEntity),
                 routineDays = s.routineDays.map(::RoutineDayEntity),
                 goalDays = s.goalDays.map(::GoalDayEntity),
+                restDays = s.restDays.map(::RestDayEntity),
             )
         }
 
         internal suspend fun read(db: OuiDatabase): State {
             val dao = db.progress()
-            return fromCounts(
+            val readings = dao.readingsDone().filter { it.readingId.isNotBlank() }
+            val state = fromCounts(
                 dao.activityCounts().associate { it.name to it.value },
-                readingsDone = dao.readingsDone().toSet(),
+                readingsDone = readings.map { it.readingId }.toSet(),
                 readToday = dao.readingsToday().toSet(),
                 routineDays = dao.routineDays().toSet(),
-            ).copy(goalDays = dao.goalDays().toSet())
+            )
+            return state.copy(
+                totals = state.totals.copy(readingDates = readings.mapNotNull { r -> r.doneAt?.let { r.readingId to it } }.toMap()),
+                goalDays = dao.goalDays().toSet(),
+                restDays = dao.restDays().toSet(),
+            )
         }
 
         fun toCounts(s: State): Map<String, Long> = buildMap {
@@ -376,11 +508,12 @@ class ActivityProgress(
             put(LINKING, s.totals.linkingRight.toLong())
             if (s.daily.day != Long.MIN_VALUE) {
                 put(DAY, s.daily.day)
-                s.daily.counts.forEach { (kind, n) -> if (n > 0) put(DAY_PREFIX + kind.name, n.toLong()) }
+                s.daily.counts.forEach { (step, n) -> if (n > 0) put(DAY_PREFIX + step.key, n.toLong()) }
             }
             if (s.readTodayDay != Long.MIN_VALUE) put(READ_TODAY_DAY, s.readTodayDay)
             if (s.celebratedDay != Long.MIN_VALUE) put(CELEBRATED, s.celebratedDay)
             if (s.goalChecked != Long.MIN_VALUE) put(GOAL_CHECKED, s.goalChecked)
+            if (s.restChecked != Long.MIN_VALUE) put(REST_CHECKED, s.restChecked)
         }
 
         fun fromCounts(counts: Map<String, Long>, readingsDone: Set<String>, readToday: Set<String>, routineDays: Set<Long>): State {
@@ -398,13 +531,16 @@ class ActivityProgress(
                 ),
                 daily = DailyActivity(
                     counts[DAY] ?: Long.MIN_VALUE,
-                    RoutineKind.entries.associateWith { int(DAY_PREFIX + it.name) }.filterValues { it > 0 },
+                    counts.keys.filter { it.startsWith(DAY_PREFIX) }
+                        .mapNotNull { name -> RoutineStep.ofKey(name.removePrefix(DAY_PREFIX))?.let { it to int(name) } }
+                        .filter { it.second > 0 }.toMap(),
                 ),
                 routineDays = routineDays,
                 celebratedDay = counts[CELEBRATED] ?: Long.MIN_VALUE,
                 readToday = readToday,
                 readTodayDay = counts[READ_TODAY_DAY] ?: Long.MIN_VALUE,
                 goalChecked = counts[GOAL_CHECKED] ?: Long.MIN_VALUE,
+                restChecked = counts[REST_CHECKED] ?: Long.MIN_VALUE,
             )
         }
     }

@@ -18,6 +18,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,6 +35,7 @@ import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Region
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.study_check
 import org.jetbrains.compose.resources.stringResource
 
@@ -75,5 +77,13 @@ fun TypedAnswer(key: Any, label: String, open: Boolean, sentence: Boolean = fals
         Button(onClick = ::check, shapes = pressShapes(), enabled = field.text.isNotBlank(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             Text(stringResource(Res.string.study_check))
         }
+    }
+}
+
+/** Under a [TypedAnswer]: not knowing is an answer too. It counts as missed and shows what was asked. */
+@Composable
+fun ShowAnswer(onShow: () -> Unit) {
+    TextButton(onClick = onShow, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+        Text(stringResource(Res.string.conj_show_answer))
     }
 }

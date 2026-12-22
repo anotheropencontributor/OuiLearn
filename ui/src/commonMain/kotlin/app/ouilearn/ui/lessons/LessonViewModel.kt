@@ -12,7 +12,6 @@
 package app.ouilearn.ui.lessons
 
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Text
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -20,7 +19,9 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Situation
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Exercise
+import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.LessonLine
 import app.ouilearn.core.lessons.LessonRecord
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.lessons.Lessons
@@ -38,9 +39,11 @@ import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.study.Finished
 import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,7 +57,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 enum class LessonStage { Learn, Practise, Finished }
 
 /** A word the lesson uses, as the learner's region writes it. */
-data class LessonWord(val id: String, val term: String, val known: Boolean, val touched: Boolean)
+data class LessonWord(val id: String, val term: String, val started: Boolean, val known: Boolean, val touched: Boolean)
 
 data class LessonUi(
     val lesson: Lesson? = null,
@@ -72,21 +75,25 @@ data class LessonUi(
     val newBest: Boolean = false,
     val words: List<LessonWord> = emptyList(),
     val wordsAdded: Boolean = false,
-    /** How many of the lesson's sentences the passing run just added to the new cards. */
-    val sentencesAdded: Int = 0,
+    /** The lesson's sentences the passing run just added to the new cards. */
+    val joined: List<LessonLine> = emptyList(),
+    /** What was answered at first to each exercise of [Round.missed], or null where the learner asked for the answer. */
+    val given: Map<Int, String?> = emptyMap(),
     /** The line of the dialogue being read aloud by "Play the conversation", or null. */
     val playingLine: Int? = null,
     val next: Lesson? = null,
+    /** The name of the grammar point [next] is about, in the interface's language. */
+    val nextPoint: GrammarPoint? = null,
     val situations: List<Situation> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
     val readings: List<ReadingText> = emptyList(),
+    /** The lessons this one builds on. */
+    val before: List<Lesson> = emptyList(),
     /** The topics the lesson's "Practise it" links open. */
     val topics: List<Topic> = emptyList(),
 ) {
     val exercise: Exercise? get() = round.current?.let(exercises::get)
 
-    /** The exercises answered wrong the first time, in the order they were asked. */
-    val missed: List<Exercise> get() = round.missed.map(exercises::get)
     val score: LessonScore get() = LessonScore(round.right, round.size)
 
     /** Words never studied, flagged or queued: the ones **Add to my cards** would add. */
@@ -109,8 +116,8 @@ class LessonViewModel(
     private val _state = MutableStateFlow(LessonUi())
     val state: StateFlow<LessonUi> = _state.asStateFlow()
     private var library: List<Lesson> = emptyList()
-    /** Of every lesson's words, the ones the learner knows: what to suggest after this lesson depends on them. */
-    private var knownWords: Set<String> = emptySet()
+    /** Of every lesson's words, the ones the learner has started: what to suggest after this lesson depends on them. */
+    private var startedWords: Set<String> = emptySet()
     val words = WordTools(deck, deckReady, settingsRepo, speaker, study, viewModelScope) { added ->
         _state.update { s -> s.copy(words = s.words.map { if (it.id == added) it.copy(touched = true) else it }) }
     }
@@ -128,6 +135,7 @@ class LessonViewModel(
             library = content.lessons().lessons
             val lesson = library.firstOrNull { it.id == id } ?: return@launch
             _state.update { it.copy(lesson = lesson) }
+            kept?.let(::goOn)
             loadLinks(lesson)
             loadWords(lesson)
         }
@@ -138,19 +146,23 @@ class LessonViewModel(
         val mistakes = content.mistakes().mistakes.filter { it.id in lesson.mistakes }
         val readings = content.reading().texts.filter { lesson.id in it.lessons }
         val topics = content.topics().filter { it.id in lesson.practice.topics }
-        _state.update { it.copy(situations = situations, mistakes = mistakes, readings = readings, topics = topics) }
+        val before = library.filter { it.id in lesson.after }
+        _state.update { it.copy(situations = situations, mistakes = mistakes, readings = readings, topics = topics, before = before) }
     }
 
     private suspend fun loadWords(lesson: Lesson) {
         deckReady.first { it }
         val region = settingsRepo.current().region
         val entries = deck.getAll(lesson.words)
-        knownWords = deck.knownAmong(library.flatMapTo(HashSet()) { it.words })
+        startedWords = deck.startedAmong(library.flatMapTo(HashSet()) { it.words })
+        val known = deck.knownAmong(lesson.words)
         val touched = study.touchedAmong(lesson.words)
         val words = lesson.words.mapNotNull { wid ->
-            entries[wid]?.let { LessonWord(wid, it.shownTerm(region), wid in knownWords, wid in touched) }
+            entries[wid]?.let { LessonWord(wid, it.shownTerm(region), wid in startedWords, wid in known, wid in touched) }
         }
         _state.update { it.copy(words = words) }
+        // A page brought back after Android closed the app has no next lesson yet.
+        if (_state.value.let { it.stage == LessonStage.Finished && it.next == null }) suggestNext(lesson)
     }
 
     fun start(more: Boolean) {
@@ -159,11 +171,64 @@ class LessonViewModel(
             conversation?.cancel()
             speaker.stop()
         }
-        val exercises = Lessons.round(lesson, more, Random.Default)
+        val seed = Random.nextInt()
+        val exercises = Lessons.round(lesson, more, Random(seed))
+        this.more = more
+        answeredAt = -1
         _state.update {
             it.copy(
                 stage = LessonStage.Practise, exercises = exercises, round = Round(exercises.size, Round.AT_THE_END),
-                roundId = it.roundId + 1, roundSeed = Random.nextInt(), streak = 0, newBest = false,
+                roundId = it.roundId + 1, roundSeed = seed, streak = 0, newBest = false, given = emptyMap(), joined = emptyList(),
+            )
+        }
+    }
+
+    private var more = false
+    /** The place in the round of the last answer, so one question can't be answered twice after a restore. */
+    private var answeredAt = -1
+    /** A round Android put away with the app, until the lesson is loaded. */
+    private var kept: List<String>? = null
+
+    /** The round as text, for [restore] once Android has closed the app. Empty without one. */
+    fun saved(): List<String> {
+        kept?.let { return it }
+        val s = _state.value
+        if (s.stage == LessonStage.Learn) return emptyList()
+        val r = s.round
+        return listOf(
+            listOf(s.stage.name, s.roundSeed, more, s.roundId, s.streak, s.newBest, r.index, r.right, answeredAt).joinToString(","),
+            r.order.joinToString(","),
+            r.missed.joinToString(","),
+            r.putRight.joinToString(","),
+            s.given.entries.joinToString("\n") { (at, text) -> if (text == null) "$at" else "$at=" + text.replace('\n', ' ') },
+            s.joined.joinToString("\n") { it.fr + "\t" + it.en },
+        )
+    }
+
+    fun restore(saved: List<String>) {
+        if (saved.size != SAVED_PARTS || _state.value.stage != LessonStage.Learn) return
+        if (_state.value.lesson == null) kept = saved else goOn(saved)
+    }
+
+    private fun goOn(saved: List<String>) {
+        kept = null
+        val lesson = _state.value.lesson ?: return
+        val state = saved[0].split(',')
+        fun int(at: Int) = state.getOrNull(at)?.toIntOrNull() ?: 0
+        fun numbers(text: String) = text.split(',').mapNotNull { it.toIntOrNull() }
+        more = state.getOrNull(2).toBoolean()
+        val exercises = Lessons.round(lesson, more, Random(int(1)))
+        val order = numbers(saved[1])
+        // An update may have changed the lesson, and then the round is another one.
+        if (order.isEmpty() || order.toSet().size != exercises.size || order.max() >= exercises.size) return
+        answeredAt = int(8)
+        _state.update { s ->
+            s.copy(
+                stage = LessonStage.valueOf(state[0]), exercises = exercises, roundSeed = int(1), roundId = int(3), streak = int(4),
+                newBest = state.getOrNull(5).toBoolean(),
+                round = Round(exercises.size, Round.AT_THE_END, order, int(6), int(7), numbers(saved[2]), numbers(saved[3])),
+                given = saved[4].lines().filter { it.isNotEmpty() }.associate { line -> line.substringBefore('=').toInt() to if ('=' in line) line.substringAfter('=') else null },
+                joined = saved[5].lines().filter { '\t' in it }.map { LessonLine(it.substringBefore('\t'), it.substringAfter('\t')) },
             )
         }
     }
@@ -173,10 +238,21 @@ class LessonViewModel(
         _state.update { it.copy(round = it.round.overrule()) }
     }
 
-    /** A miss is asked once more at the end of the round; only first tries count towards the score. */
-    fun answered(correct: Boolean) {
+    /**
+     * A miss is asked once more at the end of the round; only first tries count towards the score.
+     * [given] is what was answered, or null when the learner asked for the answer.
+     */
+    fun answered(correct: Boolean, given: String?) {
+        val at = _state.value.round.index
+        if (answeredAt == at) return
+        answeredAt = at
         _state.update {
-            it.copy(round = it.round.answer(correct), streak = if (correct) it.streak + 1 else 0)
+            val question = it.round.current
+            it.copy(
+                round = it.round.answer(correct),
+                streak = if (correct) it.streak + 1 else 0,
+                given = if (correct || question == null || it.round.isRepeat) it.given else it.given + (question to given),
+            )
         }
         if (correct) sounds.play(Sound.Correct, _state.value.settings)
     }
@@ -191,18 +267,30 @@ class LessonViewModel(
         val lesson = s.lesson ?: return
         val newBest = lessonProgress.record(lesson.id, s.score)
         activityProgress.recordLesson()
-        val done = LessonProgress.done(lessonProgress.records.value, lessonProgress.marks.value)
-        val next = Lessons.follow(library, lesson, s.settings.startLevel, done) { l ->
-            if (l.words.isEmpty()) 0f else l.words.count { it in knownWords }.toFloat() / l.words.size
-        }
-        _state.update { it.copy(stage = LessonStage.Finished, newBest = newBest, next = next, sentencesAdded = 0) }
+        _state.update { it.copy(stage = LessonStage.Finished, newBest = newBest, joined = emptyList()) }
+        suggestNext(lesson)
         sounds.play(Sound.Done, s.settings)
         viewModelScope.launch { loadWords(lesson) }
         if (s.settings.lessonCards && s.score.stars >= Lessons.DONE_STARS) {
             appScope.launch {
-                val added = study.addLessonSentences(listOf(lesson.id))
-                _state.update { it.copy(sentencesAdded = added) }
+                val ids = study.joinLessonSentences(lesson.id)
+                val entries = deck.getAll(ids)
+                val joined = ids.mapNotNull(entries::get).map { LessonLine(it.term, it.en.firstOrNull().orEmpty()) }
+                _state.update { it.copy(joined = joined) }
             }
+        }
+    }
+
+    /** The lesson to do after [lesson], for its end page. */
+    private fun suggestNext(lesson: Lesson) {
+        val done = LessonProgress.done(lessonProgress.records.value, lessonProgress.marks.value)
+        val next = Lessons.follow(library, lesson, _state.value.settings.startLevel, done) { l ->
+            if (l.words.isEmpty()) 0f else l.words.count { it in startedWords }.toFloat() / l.words.size
+        }
+        _state.update { it.copy(next = next, nextPoint = null) }
+        if (next != null) viewModelScope.launch {
+            val point = content.grammarPoints().of(next.id)
+            _state.update { if (it.next == next) it.copy(nextPoint = point) else it }
         }
     }
 
@@ -266,5 +354,7 @@ class LessonViewModel(
     }
 }
 
+/** How many texts [LessonViewModel.saved] writes. */
+private const val SAVED_PARTS = 6
 private const val SPEECH_START_MS = 3_000L
 private const val LINE_PAUSE_MS = 400L

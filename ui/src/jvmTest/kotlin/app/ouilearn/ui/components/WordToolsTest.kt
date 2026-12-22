@@ -14,6 +14,8 @@ package app.ouilearn.ui.components
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.AssetLoader
@@ -24,6 +26,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
@@ -44,6 +47,7 @@ import org.junit.Test
 /** The sheet that opens on a tapped word, for the words that aren't cards until the learner adds them. */
 class WordToolsTest {
     private lateinit var db: OuiDatabase
+    private lateinit var decks: DeckRepository
     private lateinit var tools: WordTools
     private val scope = CoroutineScope(Dispatchers.Default + Job())
 
@@ -51,6 +55,8 @@ class WordToolsTest {
         override val speaking: StateFlow<String?> = MutableStateFlow(null)
 
         override fun speak(text: String, settings: Settings) = Unit
+
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
 
         override fun stop() = Unit
     }
@@ -68,7 +74,8 @@ class WordToolsTest {
         val folder = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
         val settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
         // The decks are never ready here: the sheet doesn't need the words of a text.
-        tools = WordTools(DeckRepository(db, settings, ContentRepository(NoAssets)), MutableStateFlow(false), settings, NoSpeech, StudyRepository(db), scope)
+        decks = DeckRepository(db, settings, ContentRepository(NoAssets))
+        tools = WordTools(decks, MutableStateFlow(false), settings, NoSpeech, StudyRepository(db), scope)
     }
 
     @After
@@ -112,5 +119,39 @@ class WordToolsTest {
         tools.close()
         tools.open(old.copy(gloss = "a stitch"))
         assertEquals("a stitch", sheet().textNote)
+    }
+
+    @Test
+    fun aFormWithTwoReadingsLeadsFromOneToTheOtherAndBack() {
+        val (adjective, verb) = runBlocking {
+            study("déplacé", "inappropriate", "adjective") to study("déplacer", "to move", "verb")
+        }
+        tools.open(adjective.copy(surface = "déplacé", other = verb))
+        val first = sheet()
+        assertEquals("inappropriate", first.gloss)
+        assertEquals("déplacer", first.other?.term)
+
+        tools.openOther()
+        val second = sheet { it.id == verb.id }
+        assertEquals("to move", second.gloss)
+        assertEquals("déplacé", second.surface)
+        assertEquals(adjective.id, second.other?.id)
+
+        tools.openOther()
+        assertEquals(verb.id, sheet { it.id == adjective.id }.other?.id)
+    }
+
+    /** A card in the decks, as a text finds it. */
+    private suspend fun study(term: String, meaning: String, pos: String): MarkWord {
+        val id = decks.own.save(Entry(id = "", type = EntryType.Word, term = term, en = listOf(meaning), level = Level.B2, pos = pos))
+        return MarkWord(id, term, meaning, Level.B2, pos)
+    }
+
+    @Test
+    fun theOtherReadingIsOnlyThereForTheWordTapped() {
+        val moved = MarkWord("verb", "déplacer", "to move", Level.B2, "verb")
+        val out = MarkWord("adjective", "déplacé", "inappropriate", Level.C1, "adjective")
+        assertEquals(moved, FoundWord(0, 7, "Déplacé", out, underline = false, other = moved).tapped().other)
+        assertNull(FoundWord(0, 7, "Déplacé", out, underline = false).tapped().other)
     }
 }

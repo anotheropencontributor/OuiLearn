@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import java.util.Collections
@@ -19,6 +20,11 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import org.junit.Assume.assumeTrue
 
 /** The speech commands, played by shell scripts that stand in for them. */
@@ -57,7 +63,8 @@ class DesktopSpeakerTest {
             speaker.speak("chien", Settings())
             waitFor { log.readLines().size == 3 }
             assertEquals(listOf("chat", "cancel", "chien"), log.readLines())
-            assertEquals("chien", speaker.speaking.value)
+            // The command can write its line before the app has marked the word.
+            waitFor { speaker.speaking.value == "chien" }
         } finally {
             speaker.stop()
         }
@@ -76,6 +83,40 @@ class DesktopSpeakerTest {
         failing.speak("mot ".repeat(50_000), Settings())
         Thread.sleep(500)
         assertNull(failing.speaking.value)
+    }
+
+    @Test
+    fun aTextIsReadOnePartAfterTheOtherUntilAWordIsTapped() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val speaker = DesktopSpeaker(SpeechEngine.ESpeak(script("cat >> \"$log\"; echo >> \"$log\"").path))
+        val started = mutableListOf<Int>()
+        assertEquals(SpeechEnd.Finished, speaker.read(listOf("un (deux)", "trois"), Settings()) { started += it })
+        assertEquals(listOf(0, 1), started)
+        // As written: a story keeps what stands in brackets.
+        assertEquals(listOf("un (deux)", "trois"), log.readLines())
+
+        val slow = DesktopSpeaker(SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 5").path))
+        val end = async(Dispatchers.Default) { slow.read(listOf("un", "deux"), Settings()) {} }
+        waitFor { slow.speaking.value == "un" }
+        slow.speak("chat", Settings())
+        assertEquals(SpeechEnd.Stopped, withTimeout(2_000) { end.await() })
+        waitFor { slow.speaking.value == "chat" }
+
+        val left = async(Dispatchers.Default) { slow.read(listOf("un", "deux"), Settings()) {} }
+        waitFor { slow.speaking.value == "un" }
+        left.cancelAndJoin()
+        assertNull(slow.speaking.value)
+    }
+
+    @Test
+    fun aComputerWithoutAFrenchVoiceSaysSo() = runBlocking {
+        suspend fun end(engine: SpeechEngine?) = DesktopSpeaker(engine).read(listOf("un"), Settings()) {}
+        assertEquals(SpeechEnd.NoVoice, end(null))
+        assertEquals(SpeechEnd.NoVoice, end(SpeechEngine.Say(france = null, canada = null)))
+        // What the Windows command says once it has looked.
+        assertEquals(SpeechEnd.NoVoice, end(SpeechEngine.ESpeak(script("exit 3").path)))
+        assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak(script("exit 1").path)))
+        assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak("/nowhere/espeak-ng")))
     }
 
     /** Stopped while the app still reads what the speech command prints. */

@@ -13,8 +13,9 @@ package app.ouilearn.data
 
 import app.ouilearn.data.db.DayCount
 import app.ouilearn.data.db.HardWord
-import app.ouilearn.data.db.LevelCount
+import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.WordCounts
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -25,6 +26,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
@@ -93,8 +95,16 @@ data class Overview(
     val goalDays: Set<LocalDate> = emptySet(),
     val dailyGoal: Int = 1,
     val hardWords: List<HardWord> = emptyList(),
-    val levels: List<LevelCount> = emptyList(),
-)
+    val levels: List<LevelProgress> = emptyList(),
+    /** Of [wordsKnown], those learned in the last [RECENT_DAYS][StatsRepository.RECENT_DAYS] study days, today included. */
+    val learnedLately: Int = 0,
+) {
+    /** Every word the learner knows, whatever its level. */
+    val wordsKnown: Int get() = levels.sumOf { it.known }
+}
+
+/** A word that became known by study on the study day [day]. */
+data class LearnedWord(val id: String, val day: LocalDate)
 
 enum class Maturity { New, Learning, Young, Mature, Shaky, Mastered, Ignored }
 
@@ -138,6 +148,32 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         }
     }
 
+    /**
+     * How long the learner takes over a card, from the answers of the [PACE_DAYS] days before today, or
+     * null while there are too few days of them. It stays the same all day, so Today's guess doesn't jump about.
+     */
+    fun pace(): Flow<CardPace?> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        val today = day.date(now)
+        flow { emit(CardPace.of(db.reviews().answerTimes(day.startOf(today.minus(PACE_DAYS, DateTimeUnit.DAY)), day.startOf(today)), day)) }
+    }.distinctUntilChanged()
+
+    /** The cards of tomorrow as they stand now: those to review, and a day's new ones while any are left ([WidgetDays.later]). */
+    fun cardsTomorrow(): Flow<Int> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        val from = day.end(now)
+        combine(
+            study.observeDue(s, from),
+            db.cards().observeFreshCount(StudyScope(s), from, limit = s.newPerDay.coerceAtLeast(0)),
+        ) { due, fresh -> due.count + if (due.behind) 0 else fresh }
+    }.distinctUntilChanged()
+
+    /** How many study days before today have a review. */
+    fun daysStudiedBefore(): Flow<Int> = withDay { s, now ->
+        val today = StudyDay(s.dayStartHour).date(now)
+        flow { emit(studiedDays().count { it < today }) }
+    }.distinctUntilChanged()
+
     fun overview(): Flow<Overview> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)
         val today = day.date(now)
@@ -178,7 +214,46 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
             overview.copy(hardWords = hard)
         }.combine(db.cards().observeLevelProgress(scope)) { overview, levels ->
             overview.copy(levels = levels)
+        }.combine(learned(day, today.minus(RECENT_DAYS - 1, DateTimeUnit.DAY), today)) { overview, learned ->
+            overview.copy(learnedLately = learned.size)
         }
+    }
+
+    /** The words of Browse's first group; see [WordCounts]. */
+    fun wordCounts(): Flow<WordCounts> = db.cards().observeWordCounts().distinctUntilChanged()
+
+    /** The words that trip the learner up, as on Progress: forgotten at least twice in the last 30 days, most often first. */
+    fun hardWords(limit: Int = HARD_WORDS): Flow<List<HardWord>> = withDay { s, now ->
+        val day = StudyDay(s.dayStartHour)
+        db.reviews().observeHardWords(day.startOf(day.date(now).minus(29, DateTimeUnit.DAY)), limit)
+    }.distinctUntilChanged()
+
+    /**
+     * The words the learner knows that became known by study on the study days [from] to [to], both
+     * included, in the order they did. Each belongs to one day only, the first on which one of its cards
+     * got past its first steps. Words marked I know it or sorted as Not sure have no such day.
+     */
+    fun learned(from: LocalDate, to: LocalDate): Flow<List<LearnedWord>> =
+        settings.settings.map { it.dayStartHour }.distinctUntilChanged().flatMapLatest { learned(StudyDay(it), from, to) }
+
+    private fun learned(day: StudyDay, from: LocalDate, to: LocalDate): Flow<List<LearnedWord>> =
+        db.cards().observeLearned(day.startOf(from), day.startOf(to.plus(1, DateTimeUnit.DAY)))
+            .map { rows -> rows.map { LearnedWord(it.id, day.date(it.at)) } }
+            .distinctUntilChanged()
+
+    /** Every study day with a review. */
+    suspend fun studiedDays(): Set<LocalDate> {
+        val day = StudyDay(settings.current().dayStartHour)
+        return day.byDay(db.reviews().observeQuarterHours().first()).keys.mapTo(HashSet()) { LocalDate.fromEpochDays(it) }
+    }
+
+    /** Every word the learner knows, as Progress counts them. */
+    suspend fun wordsKnown(): Int = db.cards().observeLevelProgress(StudyScope(settings.current())).first().sumOf { it.known }
+
+    /** The known words reviewed on the study days [from] to [to], both included, and not missed then. */
+    suspend fun keptWords(from: LocalDate, to: LocalDate): List<String> {
+        val day = StudyDay(settings.current().dayStartHour)
+        return db.reviews().keptWords(day.startOf(from), day.startOf(to.plus(1, DateTimeUnit.DAY)))
     }
 
     /** Whole weeks, starting on the locale's first day of the week, so the calendar's rows are weekdays. */
@@ -282,6 +357,8 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         const val FORECAST_DAYS = 14
         const val CALENDAR_WEEKS = 18
         const val HARD_WORDS = 8
+        const val RECENT_DAYS = 7
+        const val PACE_DAYS = 30
         private const val DAY_CHECK_MS = 60_000L
     }
 }

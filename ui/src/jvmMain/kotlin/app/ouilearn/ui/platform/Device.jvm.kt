@@ -34,6 +34,8 @@ actual fun rememberSystemSettings(): SystemSettings = remember {
     object : SystemSettings {
         override fun openNotificationSettings() = Unit
 
+        override val hasSpeechSettings = false
+
         override fun openSpeechSettings(): Boolean = false
     }
 }
@@ -49,6 +51,9 @@ actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit):
 
 @Composable
 actual fun KeepScreenOn(on: Boolean) = Unit
+
+@Composable
+actual fun rememberIsRecreated(): () -> Boolean = { false }
 
 @Composable
 actual fun DialogScrim(dim: Float) = Unit

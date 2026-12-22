@@ -55,11 +55,12 @@ class ProgressMove(private val context: Context, private val db: OuiDatabase) {
                 val s = activityState(activity)
                 dao.replaceActivity(
                     counts = ActivityProgress.toCounts(s).map { (name, value) -> ActivityCountEntity(name, value) },
-                    readingsDone = s.totals.readingsDone.map(::ReadingDoneEntity),
+                    readingsDone = s.totals.readingsDone.map { ReadingDoneEntity(it) },
                     readingsToday = s.readToday.map(::ReadingTodayEntity),
                     routineDays = s.routineDays.map(::RoutineDayEntity),
                     // Filled from the reviews on the first study day, like every database from before them.
                     goalDays = emptyList(),
+                    restDays = emptyList(),
                 )
             }
         }

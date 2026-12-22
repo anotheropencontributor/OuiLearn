@@ -146,7 +146,7 @@ class WordMarker(
             }
             val word = senses.pick(text, tokens, i)?.let { senses.withoutNames(text, token, it) }
             if (word != null || '-' !in token.text) {
-                out += TextWord(token.start, token.end, token.text, word)
+                out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {
                 val reflImp = expressions.reflexiveImperative(token.text)
                 // « tout-à-fait », as older texts write « tout à fait ».

@@ -15,6 +15,21 @@ import app.ouilearn.core.text.Punctuation
 import app.ouilearn.data.Settings
 import kotlinx.coroutines.flow.StateFlow
 
+/** How a text read aloud came to its end. */
+enum class SpeechEnd {
+    /** Read to the end. */
+    Finished,
+
+    /** Stopped, by the app or by another sound. */
+    Stopped,
+
+    /** The device has nothing to read French with. */
+    NoVoice,
+
+    /** The voice is there, and didn't read. */
+    Failed,
+}
+
 /** Reads French aloud with the device's text-to-speech voice, one text at a time. */
 interface Speaker {
     /** The normalized text currently being read aloud, or null when idle. */
@@ -22,6 +37,13 @@ interface Speaker {
 
     /** Reads [text] in the accent and at the speed [settings] ask for; the same text again stops it. */
     fun speak(text: String, settings: Settings)
+
+    /**
+     * Reads [texts] as they are written, one after the other, and returns how that ended. [onStart]
+     * gives the index of each as its turn comes. Other audio is held back for the whole of it.
+     * Cancelling the caller stops the reading, and so do [speak] and [stop], as [SpeechEnd.Stopped].
+     */
+    suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit): SpeechEnd
 
     fun stop()
 

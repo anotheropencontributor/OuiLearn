@@ -31,7 +31,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -74,6 +73,7 @@ import app.ouilearn.data.TriageHistory
 import app.ouilearn.data.db.EasyWord
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FootOfPage
@@ -345,8 +345,8 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                FilterChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
-                                levels.forEach { l -> FilterChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
+                                ChoiceChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
+                                levels.forEach { l -> ChoiceChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
                             }
                             if (shown.isNotEmpty()) {
                                 TextButton(onClick = { vm.select(shown.map { it.id }) }) { Text(stringResource(Res.string.pick_select_all)) }

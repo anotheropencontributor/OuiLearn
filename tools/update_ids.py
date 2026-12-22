@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DECKS = ROOT / "app/src/main/assets/deck"
 KNOWN = ROOT / "tools/known_ids.txt"
-KINDS = {"deck": "decks", "entry": "entries", "lesson": "lessons", "topic": "topics", "reading": "readings"}
+KINDS = {"deck": "decks", "entry": "entries", "lesson": "lessons", "point": "points", "topic": "topics", "reading": "readings"}
 HEADER = """\
 # Every ID that has been in OuiLearn's content, as "<kind> <id>", sorted. Learners' progress
 # points at these, so none may ever mean something else. Lines are only ever added, by
@@ -50,6 +50,7 @@ def current_ids() -> set[tuple[str, str]]:
         found.update(("entry", e["id"]) for e in deck.get("entries", []))
         found.update(("topic", t["id"]) for t in deck.get("topics", []))
     found.update(("lesson", lesson["id"]) for lesson in load(DECKS / "lessons.json")["lessons"])
+    found.update(("point", point["id"]) for point in load(DECKS / "points.json")["points"])
     found.update(("reading", text["id"]) for text in load(DECKS / "reading.json")["texts"])
     return found
 

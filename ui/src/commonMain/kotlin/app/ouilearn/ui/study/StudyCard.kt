@@ -53,7 +53,6 @@ import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -105,6 +104,7 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.Headword
+import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.headwordFor
@@ -119,6 +119,7 @@ import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.formatInterval
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.spokenInterval
 import app.ouilearn.ui.components.tabletScreen
@@ -504,7 +505,7 @@ private fun ListeningPrompt(
                 pos?.let { PosTag(it) }
             }
         }
-        FilledTonalIconButton(onClick = onPlay, modifier = Modifier.size(88.dp)) {
+        TonalIconButton(onClick = onPlay, modifier = Modifier.size(88.dp)) {
             Icon(
                 Icons.AutoMirrored.Outlined.VolumeUp,
                 contentDescription = stringResource(Res.string.study_listening_play),
@@ -604,7 +605,8 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                     row.forEach { rating ->
                         // The colour shows which rating the typed answer suggests; a screen reader is told in words.
                         val isSuggested = rating == suggested
-                        val colors = if (isSuggested || (suggested == null && rating == Rating.Good)) {
+                        val main = isSuggested || (suggested == null && rating == Rating.Good)
+                        val colors = if (main) {
                             ButtonDefaults.buttonColors()
                         } else if (rating == Rating.Again) {
                             ButtonDefaults.filledTonalButtonColors(
@@ -619,6 +621,7 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                             enabled = !state.saving,
                             shapes = pressShapes(),
                             colors = colors,
+                            border = if (main) null else panelOutline(),
                             modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics {
                                 if (isSuggested) stateDescription = suggestedLabel
                             },

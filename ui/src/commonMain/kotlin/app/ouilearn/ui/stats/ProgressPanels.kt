@@ -1,0 +1,354 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.stats
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.LocalFireDepartment
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.Level
+import app.ouilearn.data.Overview
+import app.ouilearn.data.Settings
+import app.ouilearn.data.Streak
+import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.LevelProgress
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.Unfold
+import app.ouilearn.ui.components.WordMenu
+import app.ouilearn.ui.components.WordMenuState
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.inWords
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberGrowth
+import app.ouilearn.ui.platform.DayNameStyle
+import app.ouilearn.ui.platform.dayName
+import app.ouilearn.ui.platform.today
+import app.ouilearn.ui.platform.weekStart
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.browse_slipping
+import app.ouilearn.ui.res.folder_collapsed
+import app.ouilearn.ui.res.folder_expanded
+import app.ouilearn.ui.res.progress_key_known
+import app.ouilearn.ui.res.progress_key_learning
+import app.ouilearn.ui.res.progress_lately
+import app.ouilearn.ui.res.progress_learning
+import app.ouilearn.ui.res.progress_levels_done
+import app.ouilearn.ui.res.progress_marked
+import app.ouilearn.ui.res.progress_practise
+import app.ouilearn.ui.res.progress_rule
+import app.ouilearn.ui.res.progress_rule_answers
+import app.ouilearn.ui.res.progress_rule_forgotten
+import app.ouilearn.ui.res.progress_rule_mark
+import app.ouilearn.ui.res.progress_rule_not_yet
+import app.ouilearn.ui.res.progress_share
+import app.ouilearn.ui.res.progress_slipping_help
+import app.ouilearn.ui.res.progress_streak
+import app.ouilearn.ui.res.progress_streak_best
+import app.ouilearn.ui.res.progress_streak_none
+import app.ouilearn.ui.res.progress_week
+import app.ouilearn.ui.res.progress_words_known
+import app.ouilearn.ui.res.stats_calendar_goal_met
+import app.ouilearn.ui.res.stats_calendar_studied
+import app.ouilearn.ui.theme.ExampleStyle
+import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.LocalHighContrast
+import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.flow.map
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** How much of a level is known before its line folds away with the finished ones. */
+private const val DONE_SHARE = 0.95f
+
+internal val LevelProgress.finished: Boolean get() = total > 0 && known >= total * DONE_SHARE
+
+/**
+ * The levels worth a line of their own: those the learner has words in, and [startLevel], which a new
+ * learner has none in yet.
+ */
+internal fun levelsUnderWay(levels: List<LevelProgress>, startLevel: Level): List<LevelProgress> =
+    levels.filter { it.known + it.learning + it.unsure > 0 || it.level == startLevel.name }
+
+/** The words the learner knows, how that is moving, and each level's share. */
+@Composable
+internal fun KnownPanel(o: Overview, startLevel: Level, modifier: Modifier = Modifier) {
+    val growth = rememberGrowth(durationMs = 800)
+    var showDone by rememberSaveable { mutableStateOf(false) }
+    var showRule by rememberSaveable { mutableStateOf(false) }
+    val learning = o.levels.sumOf { it.learning + it.unsure }
+    val marked = o.levels.sumOf { it.marked }
+    val (done, underWay) = levelsUnderWay(o.levels, startLevel).partition { it.finished }
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = Spacing.m, bottom = Spacing.xs)) {
+            Beside(
+                main = {
+                    Column(Modifier.semantics(mergeDescendants = true) { heading() }) {
+                        Text(grouped(o.wordsKnown), style = MaterialTheme.typography.displaySmall)
+                        Text(pluralStringResource(Res.plurals.progress_words_known, o.wordsKnown), style = MaterialTheme.typography.titleMedium)
+                    }
+                },
+            ) {
+                if (o.learnedLately > 0) {
+                    Text(stringResource(Res.string.progress_lately, grouped(o.learnedLately)), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                }
+                if (learning > 0) {
+                    Text(stringResource(Res.string.progress_learning, grouped(learning)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            if (marked > 0) {
+                Text(
+                    pluralStringResource(Res.plurals.progress_marked, marked, grouped(marked)),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                underWay.forEach { LevelRow(it.level, it.known, it.learning + it.unsure, it.total) { growth.value } }
+                if (underWay.any { it.learning + it.unsure > 0 }) BarKey()
+            }
+            if (done.isNotEmpty()) {
+                TextLink(pluralStringResource(Res.plurals.progress_levels_done, done.size, inWords(done.map { it.level })), showDone) { showDone = !showDone }
+                Unfold(showDone) {
+                    Column(Modifier.padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                        done.forEach { LevelRow(it.level, it.known, it.learning + it.unsure, it.total) { 1f } }
+                    }
+                }
+            }
+            TextLink(stringResource(Res.string.progress_rule), showRule) { showRule = !showRule }
+            Unfold(showRule) {
+                Column(Modifier.padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    listOf(Res.string.progress_rule_answers, Res.string.progress_rule_mark, Res.string.progress_rule_forgotten, Res.string.progress_rule_not_yet).forEach {
+                        Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** [side] at the right of [main], its lines ending together, or under it from the left where there is no room for both. */
+@Composable
+private fun Beside(main: @Composable () -> Unit, side: @Composable () -> Unit) = Layout(listOf(main, side), Modifier.fillMaxWidth()) { (mains, sides), constraints ->
+    val loose = constraints.copy(minWidth = 0, minHeight = 0)
+    val first = mains.map { it.measure(loose) }
+    val rest = sides.map { it.measure(loose) }
+    val height = first.sumOf { it.height }
+    val under = rest.sumOf { it.height }
+    val fits = first.maxOf { it.width } + (rest.maxOfOrNull { it.width } ?: 0) + 16.dp.roundToPx() <= constraints.maxWidth
+    layout(constraints.maxWidth, if (fits) maxOf(height, under) else height + under) {
+        var y = if (fits) (height - under).coerceAtLeast(0) / 2 else height
+        first.forEach { it.placeRelative(0, if (fits) (under - height).coerceAtLeast(0) / 2 else 0) }
+        rest.forEach {
+            it.placeRelative(if (fits) constraints.maxWidth - it.width else 0, y)
+            y += it.height
+        }
+    }
+}
+
+/** A link in the main colour that opens and folds what is under it. */
+@Composable
+private fun TextLink(text: String, open: Boolean, onClick: () -> Unit) {
+    val state = stringResource(if (open) Res.string.folder_expanded else Res.string.folder_collapsed)
+    TextButton(onClick = onClick, contentPadding = PaddingValues(0.dp), modifier = Modifier.heightIn(min = 48.dp).semantics { stateDescription = state }) {
+        Text(text, textAlign = TextAlign.Start)
+    }
+}
+
+/**
+ * A level's share as a bar: what is done in the main colour, then what is [learning] in a paler one, so
+ * words that are on their way show too. [grown] is how far the bars have grown as the page opens.
+ */
+@Composable
+internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, grown: () -> Float) {
+    val fill = MaterialTheme.colorScheme.primary
+    val pale = paleFill()
+    val track = MaterialTheme.colorScheme.surfaceContainerHighest
+    val share = stringResource(Res.string.progress_share, grouped(done), grouped(total))
+    val spoken = "$level, $share" + if (learning > 0) ", " + stringResource(Res.string.progress_learning, grouped(learning)) else ""
+    Row(
+        Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+    ) {
+        Text(level, style = MaterialTheme.typography.labelLarge, modifier = Modifier.widthIn(min = 28.dp))
+        Canvas(Modifier.weight(1f).height(8.dp).clip(CircleShape)) {
+            drawRect(track)
+            if (total == 0) return@Canvas
+            // Even one word shows, as wide as the bar is high.
+            fun width(n: Int) = if (n == 0) 0f else (size.width * n / total * grown()).coerceAtLeast(size.height).coerceAtMost(size.width)
+            // Next to a bar that short, the paler part still has to show.
+            if (learning > 0) drawRect(pale, size = Size(maxOf(width(done + learning), width(done) + size.height / 2), size.height))
+            drawRoundRect(fill, size = Size(width(done), size.height), cornerRadius = CornerRadius(size.height / 2))
+        }
+        Text(share, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End, modifier = Modifier.widthIn(min = 88.dp))
+    }
+}
+
+@Composable
+private fun paleFill(): Color = MaterialTheme.colorScheme.primary.copy(alpha = if (LocalHighContrast.current) 0.55f else 0.35f)
+
+/** What the two parts of the bars stand for. The bars say it themselves to a screen reader. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BarKey() = FlowRow(Modifier.clearAndSetSemantics {}, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+    listOf(MaterialTheme.colorScheme.primary to Res.string.progress_key_known, paleFill() to Res.string.progress_key_learning).forEach { (color, label) ->
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Spacer(Modifier.size(10.dp).background(color, CircleShape))
+            Text(stringResource(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+/** The words forgotten most this month, each opening its page, and a round of free practice with them. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun SlippingPanel(words: List<Entry>, settings: Settings, onOpen: (String) -> Unit, onPractise: () -> Unit, modifier: Modifier = Modifier) {
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Column {
+                Text(stringResource(Res.string.browse_slipping), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                Text(stringResource(Res.string.progress_slipping_help), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            // Each chip takes 48 dp to touch, which already sets the lines apart.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                words.forEach { word ->
+                    val term = fr(word.headwordFor(settings))
+                    // Forgotten often, so studied already: nothing to add, but it can be set aside.
+                    WordMenu(word = { WordMenuState(word.id, term, canAdd = false, flag = Flag.None) }, onOpen = { onOpen(word.id) }) {
+                        AssistChip(onClick = { onOpen(word.id) }, label = { Text(term, style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = 4.dp)) })
+                    }
+                }
+            }
+            FilledTonalButton(onClick = onPractise, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Text(pluralStringResource(Res.plurals.progress_practise, words.size, words.size), textAlign = TextAlign.Center)
+            }
+        }
+    }
+}
+
+/** This week's days and the streak of the daily goal, the one streak Progress shows. */
+@Composable
+internal fun WeekPanel(o: Overview, modifier: Modifier = Modifier) {
+    val today = o.daily.lastOrNull()?.first ?: return
+    val first = weekStart()
+    val start = today.minus((today.dayOfWeek.isoDayNumber - first.isoDayNumber + 7) % 7, DateTimeUnit.DAY)
+    val reviews = remember(o.daily) { o.daily.toMap() }
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Beside(
+                main = { Text(stringResource(Res.string.progress_week), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) },
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                    Icon(Icons.Outlined.LocalFireDepartment, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Text(streakText(o.streak), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                repeat(7) { i ->
+                    val day = start.plus(i, DateTimeUnit.DAY)
+                    WeekDay(day, today, goalMet = day in o.goalDays, studied = (reviews[day] ?: 0) > 0)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun streakText(streak: Streak): String = when {
+    streak.current > 0 && streak.current >= streak.best -> pluralStringResource(Res.plurals.progress_streak_best, streak.current, grouped(streak.current))
+    streak.best > 0 -> pluralStringResource(Res.plurals.progress_streak, streak.current, grouped(streak.current), grouped(streak.best))
+    else -> stringResource(Res.string.progress_streak_none)
+}
+
+/** A day of the week: ticked once its goal was met, tinted if there were some reviews, a ring round today. */
+@Composable
+private fun WeekDay(day: LocalDate, today: LocalDate, goalMet: Boolean, studied: Boolean) {
+    val scheme = MaterialTheme.colorScheme
+    val name = dayName(day.dayOfWeek, DayNameStyle.Full)
+    val spoken = when {
+        goalMet -> "$name, " + stringResource(Res.string.stats_calendar_goal_met)
+        studied -> "$name, " + stringResource(Res.string.stats_calendar_studied)
+        else -> name
+    }
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.xs),
+        modifier = Modifier.clearAndSetSemantics { contentDescription = spoken },
+    ) {
+        Text(dayName(day.dayOfWeek, DayNameStyle.Narrow), style = MaterialTheme.typography.labelMedium, color = scheme.onSurfaceVariant)
+        val ring = when {
+            goalMet -> Modifier.background(scheme.primary, CircleShape)
+            day == today -> Modifier.border(2.dp, scheme.primary, CircleShape)
+            studied -> Modifier.background(scheme.primaryContainer, CircleShape)
+            else -> Modifier.border(1.dp, scheme.outlineVariant, CircleShape)
+        }
+        Box(Modifier.size(36.dp).then(ring), contentAlignment = Alignment.Center) {
+            when {
+                goalMet -> Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(20.dp))
+                day <= today -> Text(day.day.toString(), style = MaterialTheme.typography.labelMedium, color = if (day == today) scheme.primary else scheme.onSurfaceVariant)
+            }
+        }
+    }
+}

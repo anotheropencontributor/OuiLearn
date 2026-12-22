@@ -12,6 +12,8 @@
 package app.ouilearn.ui.platform
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalLocale
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 
@@ -22,6 +24,9 @@ enum class DayNameStyle { Full, Short, Narrow }
 enum class DateStyle {
     /** "Dec 14": chart labels. */
     DayMonth,
+
+    /** "December 14" or "14 December", in the locale's own order: read through [rememberDayAndMonth]. */
+    DayFullMonth,
 
     /** "Sun, Dec 14": the calendar's selected day. */
     WeekdayDayMonth,
@@ -44,6 +49,21 @@ expect fun weekStart(): DayOfWeek
 /** Writes dates in [style]; remembered, so lists can use it for every row. */
 @Composable
 expect fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String
+
+/**
+ * Writes a day and its month in full, for a sentence: "14 December", "December 14", and « 1er janvier »
+ * for the first of a month in French, which no date pattern has.
+ */
+@Composable
+fun rememberDayAndMonth(): (LocalDate) -> String {
+    val write = rememberDateFormatter(DateStyle.DayFullMonth)
+    val french = LocalLocale.current.language == "fr"
+    return remember(write, french) {
+        { date -> if (french && date.day == 1) write(date).replaceFirst(FIRST, "1er ") else write(date) }
+    }
+}
+
+private val FIRST = Regex("^1\\s")
 
 /** True when the device shows times on a 24-hour clock. */
 @Composable

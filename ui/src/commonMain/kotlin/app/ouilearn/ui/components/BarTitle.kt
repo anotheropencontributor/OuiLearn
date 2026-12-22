@@ -11,15 +11,18 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.text.modifiers.TextAutoSizeLayoutScope
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 
@@ -35,6 +38,8 @@ fun BarTitle(text: String) {
         text,
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
+        // Two lines of large text are taller than the bar, which then grows to them: this keeps them off its edges.
+        modifier = Modifier.padding(vertical = 4.dp),
         autoSize = OneLineFirst(min = 17.sp, max = if (max.isSpecified) max else 22.sp),
     )
 }

@@ -18,6 +18,9 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.notes.FREE_NOTE_PREFIX
+import app.ouilearn.core.notes.NoteKind
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.GoalKind
@@ -25,6 +28,7 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.core.today.TodayTile
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlinx.serialization.KSerializer
@@ -70,7 +74,7 @@ class StoredNamesTest {
 
     @Test
     fun routineItems() = assertEquals(
-        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Lessons", "Readings", "Mistakes", "Situations"),
+        listOf("Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Lessons", "Readings", "Mistakes", "Situations", "Topic", "NamedLesson", "NamedText"),
         RoutineKind.entries.map { it.name },
     )
 
@@ -89,10 +93,25 @@ class StoredNamesTest {
         )
     }
 
+    /** Free notes and their links keep these names in the database and in backups. */
+    @Test
+    fun notes() {
+        assertEquals(listOf("Written", "Kept"), NoteKind.entries.map { it.name })
+        assertEquals(listOf("Lesson", "Reading", "Situation", "Mistake", "Entry", "Tense"), NoteLinkKind.entries.map { it.name })
+        assertEquals("note-", FREE_NOTE_PREFIX)
+    }
+
+    /** The tiles on Today are kept by name in the settings and in backups. */
+    @Test
+    fun todayTiles() = assertEquals(
+        listOf("Gender", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Mistakes", "EasierWords", "Topics"),
+        TodayTile.entries.map { it.name },
+    )
+
     /** Long-term goals are kept by name in the routine setting and in backups. */
     @Test
     fun routineGoals() = assertEquals(
-        listOf("CardsLearned", "StreakDays", "Lessons", "Readings", "Reviews", "RoutineDays"),
+        listOf("CardsLearned", "StreakDays", "Lessons", "Readings", "Reviews", "RoutineDays", "WordsKnown"),
         GoalKind.entries.map { it.name },
     )
 

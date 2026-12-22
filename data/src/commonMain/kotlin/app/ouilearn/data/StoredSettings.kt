@@ -95,6 +95,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("wide_layout", { wideLayout }) { copy(wideLayout = it) },
     choice("rail_side", { railSide }) { copy(railSide = it) },
     flag("hide_tabs_on_scroll", { hideTabsOnScroll }) { copy(hideTabsOnScroll = it) },
+    flag("small_tabs", { smallTabs }) { copy(smallTabs = it) },
     flag("key_hints", { keyHints }) { copy(keyHints = it) },
     flag("tabs_follow_text_size", { tabsFollowTextSize }) { copy(tabsFollowTextSize = it) },
     flag("study_overview_folded", { studyOverviewFolded }) { copy(studyOverviewFolded = it) },
@@ -134,6 +135,10 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     text("routine", { routine.encode() }) { copy(routine = Routine.decode(it)) },
     names("decks", { decks }) { stored -> if (stored.isEmpty()) this else copy(decks = stored) },
     names("topics", { topics }) { copy(topics = it) },
+    text("trainer_results", { TrainerResults.encode(trainerResults) }) { copy(trainerResults = TrainerResults.decode(it)) },
+    // As one text, since a set of names has no order.
+    text("today_tiles", { todayTiles.joinToString(",") }) { copy(todayTiles = it.split(',')) },
+    flag("first_days", { firstDays }) { copy(firstDays = it) },
 )
 
 /** What belongs to this device rather than to the learner, so a backup leaves it out and a restore keeps it. */

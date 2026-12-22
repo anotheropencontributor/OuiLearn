@@ -19,16 +19,19 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
@@ -39,36 +42,26 @@ import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import app.ouilearn.ui.components.Overview
-import app.ouilearn.ui.components.OverviewBox
-import app.ouilearn.ui.components.OverviewButton
-import app.ouilearn.ui.components.OverviewFrame
-import app.ouilearn.ui.components.OverviewGroup
-import app.ouilearn.ui.components.OverviewPlace
-import app.ouilearn.ui.components.OverviewProgress
-import app.ouilearn.ui.components.OverviewSection
-import app.ouilearn.ui.components.overviewRoom
-import app.ouilearn.ui.res.lesson_outline
-import app.ouilearn.ui.res.lessons_known_words
-import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -92,56 +85,103 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
-import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.SelectableText
+import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.Confetti
+import app.ouilearn.ui.components.EndButton
+import app.ouilearn.ui.components.EndHeading
+import app.ouilearn.ui.components.EndLine
+import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FocusWidth
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
+import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.MarkedText
+import app.ouilearn.ui.components.MenuItem
+import app.ouilearn.ui.components.MissedSentence
+import app.ouilearn.ui.components.MissedSentences
+import app.ouilearn.ui.components.NextForYou
+import app.ouilearn.ui.components.NotePanel
+import app.ouilearn.ui.components.Overview
+import app.ouilearn.ui.components.OverviewBox
+import app.ouilearn.ui.components.OverviewButton
+import app.ouilearn.ui.components.OverviewFrame
+import app.ouilearn.ui.components.OverviewGroup
+import app.ouilearn.ui.components.OverviewPlace
+import app.ouilearn.ui.components.OverviewProgress
+import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
-import app.ouilearn.ui.components.ReviewItem
-import app.ouilearn.ui.components.ReviewList
-import app.ouilearn.ui.components.practiceLinks
-import app.ouilearn.ui.components.practiceStep
+import app.ouilearn.ui.components.RoundBar
+import app.ouilearn.ui.components.RoundPlace
+import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordSheetHost
+import app.ouilearn.ui.components.answerStyle
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.overviewRoom
+import app.ouilearn.ui.components.overviewShown
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
+import app.ouilearn.ui.components.practiceLinks
+import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
+import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
-import app.ouilearn.ui.res.gender_to_review
-import app.ouilearn.ui.res.lesson_back_to_list
+import app.ouilearn.ui.res.conj_start
+import app.ouilearn.ui.res.grammar_builds_on
+import app.ouilearn.ui.res.lesson_again
 import app.ouilearn.ui.res.lesson_dialogue
+import app.ouilearn.ui.res.lesson_done_before
+import app.ouilearn.ui.res.lesson_end_words
+import app.ouilearn.ui.res.lesson_end_words_add
+import app.ouilearn.ui.res.lesson_end_words_all
+import app.ouilearn.ui.res.lesson_end_words_in
+import app.ouilearn.ui.res.lesson_end_words_none
+import app.ouilearn.ui.res.lesson_finished
+import app.ouilearn.ui.res.lesson_finished_perfect
+import app.ouilearn.ui.res.lesson_joined
+import app.ouilearn.ui.res.lesson_joined_all
+import app.ouilearn.ui.res.lesson_joined_line
+import app.ouilearn.ui.res.lesson_kind
 import app.ouilearn.ui.res.lesson_more
 import app.ouilearn.ui.res.lesson_new_best
-import app.ouilearn.ui.res.lesson_next
+import app.ouilearn.ui.res.lesson_next_short
 import app.ouilearn.ui.res.lesson_not_done_yet
+import app.ouilearn.ui.res.lesson_outline
 import app.ouilearn.ui.res.lesson_phrases
 import app.ouilearn.ui.res.lesson_play_conversation
 import app.ouilearn.ui.res.lesson_review
-import app.ouilearn.ui.res.lesson_sentences_added
 import app.ouilearn.ui.res.lesson_show_english
 import app.ouilearn.ui.res.lesson_start
+import app.ouilearn.ui.res.lesson_start_next
+import app.ouilearn.ui.res.lesson_step_more
+import app.ouilearn.ui.res.lesson_step_verbs
 import app.ouilearn.ui.res.lesson_stop_conversation
 import app.ouilearn.ui.res.lesson_tap_hint
 import app.ouilearn.ui.res.lesson_tip
@@ -151,18 +191,21 @@ import app.ouilearn.ui.res.lesson_words_add
 import app.ouilearn.ui.res.lesson_words_added
 import app.ouilearn.ui.res.lesson_words_all_known
 import app.ouilearn.ui.res.lesson_words_help
+import app.ouilearn.ui.res.lessons_known_words
 import app.ouilearn.ui.res.lessons_mark_done
 import app.ouilearn.ui.res.lessons_mark_not_done
 import app.ouilearn.ui.res.lessons_points
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.links_practise
-import app.ouilearn.ui.res.mistakes_score
-import app.ouilearn.ui.res.mistakes_score_perfect
+import app.ouilearn.ui.res.phrase_round_size
 import app.ouilearn.ui.res.report_title_lesson
+import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.animSpring
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -177,6 +220,7 @@ fun LessonScreen(
 ) {
     val vm = appViewModel(key = "lesson-$id") { LessonViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.lessonProgress, it.scope, it.settings, it.sounds, it.speaker, it.study, id) }
     val stage = vm.state.collectAsStateWithLifecycle().value.stage
+    KeepRound(vm::saved, vm::restore)
     // The lesson is read with its overview beside it. Its questions come one at a time in the middle
     // of the page, as a trainer's do, with the round in the corner.
     // A panel set aside stays aside for the visit, the questions included.
@@ -236,24 +280,41 @@ private fun LessonPage(
     PageScaffold(
         modifier = swipes,
         topBar = {
-            BackBar(lesson?.let { fr(it.title(french)) }.orEmpty(), handleBack) {
-                OverviewButton()
-                if (lesson != null) {
-                    val label = stringResource(if (ui.done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done)
-                    BarButton(label, if (ui.done) "checkmark.circle.fill" else "checkmark.circle", onClick = { vm.mark(!ui.done) }, on = ui.done) {
-                        Tip(label) {
-                            IconToggleButton(checked = ui.done, onCheckedChange = { vm.mark(it) }) {
-                                Icon(
-                                    if (ui.done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
-                                    contentDescription = label,
-                                    tint = if (ui.done) MaterialTheme.colorScheme.primary else LocalContentColor.current,
-                                )
+            val title = lesson?.let { fr(it.title(french)) }.orEmpty()
+            if (ui.stage == LessonStage.Learn) {
+                BackBar(title, handleBack) {
+                    OverviewButton()
+                    if (lesson != null) {
+                        val label = stringResource(if (ui.done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done)
+                        BarButton(label, if (ui.done) "checkmark.circle.fill" else "checkmark.circle", onClick = { vm.mark(!ui.done) }, on = ui.done) {
+                            Tip(label) {
+                                IconToggleButton(checked = ui.done, onCheckedChange = { vm.mark(it) }) {
+                                    Icon(
+                                        if (ui.done) Icons.Filled.CheckCircle else Icons.Outlined.CheckCircle,
+                                        contentDescription = label,
+                                        tint = if (ui.done) MaterialTheme.colorScheme.primary else LocalContentColor.current,
+                                    )
+                                }
                             }
                         }
                     }
+                    lesson?.let { ReportButton("Lesson", it.title(false), it.id, Res.string.report_title_lesson) }
+                    InfoButton(FeatureInfo.Lessons)
                 }
-                lesson?.let { ReportButton("Lesson", it.title(false), it.id, Res.string.report_title_lesson) }
-                InfoButton(FeatureInfo.Lessons)
+            } else {
+                val mark = MenuItem(stringResource(if (ui.done) Res.string.lessons_mark_not_done else Res.string.lessons_mark_done), if (ui.done) "checkmark.circle.fill" else "checkmark.circle") { vm.mark(!ui.done) }
+                val report = lesson?.let { reportItem("Lesson", it.title(false), it.id, Res.string.report_title_lesson) }
+                val info = infoItem(FeatureInfo.Lessons)
+                val finished = ui.stage == LessonStage.Finished
+                val offered = EndOffers.of(ui)
+                val again = if (finished && !offered.again) MenuItem(stringResource(Res.string.lesson_again), "arrow.clockwise") { vm.start(more = true) } else null
+                val read = if (finished && !offered.read) MenuItem(stringResource(Res.string.lesson_review), "book") { vm.review() } else null
+                RoundBar(
+                    title,
+                    onClose = handleBack,
+                    place = if (finished) null else RoundPlace.Question(ui.round.index + 1, ui.round.length),
+                    menu = listOfNotNull(again, read, mark, report, info),
+                )
             }
         },
     ) { padding ->
@@ -266,7 +327,9 @@ private fun LessonPage(
                     marks = marks, onWord = vm.words::open, onWordChip = vm.words::openEntry, onOpenLink = onOpenLink,
                     onPlayConversation = vm::playConversation,
                 )
-                LessonStage.Practise -> PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.round.index) }, onSpeak = vm::speak)
+                LessonStage.Practise -> TapWords(vm.words) {
+                    PractisePage(ui, onAnswered = vm::answered, onOverruled = vm::overruled, onNext = { vm.next(ui.round.index) }, onSpeak = vm::speak)
+                }
                 LessonStage.Finished -> FinishedPage(
                     ui,
                     french,
@@ -275,6 +338,7 @@ private fun LessonPage(
                     onReview = vm::review,
                     onLearnWords = vm::learnWords,
                     onOpenLink = onOpenLink,
+                    onSpeak = vm::speak,
                     onDone = onBack,
                 )
             }
@@ -300,6 +364,7 @@ private fun LearnPage(
 ) {
     val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
     val parts = lessonParts(lesson, ui, french, beside)
+    val panel = overviewShown(beside)
     LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
         LazyColumn(
             Modifier.fillMaxSize(), state = cueList,
@@ -308,20 +373,8 @@ private fun LearnPage(
         ) {
             // Beside the overview, the goal and the way into the questions are there.
             if (!beside) item { LessonHead(lesson, ui, french) }
-            // Someone back for more questions doesn't scroll past the lesson again.
-            if (startsAtTop(ui) && !beside) {
-                item {
-                    Button(
-                        onClick = { onStart(false) },
-                        shapes = pressShapes(),
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
-                    ) {
-                        Text(pluralStringResource(Res.plurals.lesson_start, lesson.exercises.size, lesson.exercises.size))
-                    }
-                }
-            }
             item {
-                Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large) {
+                Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
                         SelectableText { Text(fr(lesson.tip), style = MaterialTheme.typography.bodyLarge) }
@@ -366,7 +419,7 @@ private fun LearnPage(
                     }
                 }
                 item {
-                    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.large) {
+                    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                             lesson.dialogue.forEachIndexed { i, line ->
                                 val current = ui.playingLine == i
@@ -388,6 +441,15 @@ private fun LearnPage(
                 item {
                     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SectionTitle(stringResource(Res.string.lesson_words))
+                        val known = ui.words.count { it.known }
+                        // The overview has it beside its bar.
+                        if (known > 0 && !panel) {
+                            Text(
+                                pluralStringResource(Res.plurals.lessons_known_words, known, known, ui.words.size),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
                         val studied = stringResource(Res.string.lesson_word_studied)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             ui.words.forEach { w ->
@@ -395,8 +457,8 @@ private fun LearnPage(
                                     onClick = { onWordChip(w.id) },
                                     label = { Text(fr(w.term), modifier = Modifier.padding(vertical = 6.dp)) },
                                     // The tick alone says nothing to TalkBack.
-                                    modifier = if (w.known) Modifier.semantics { stateDescription = studied } else Modifier,
-                                    leadingIcon = if (w.known) {
+                                    modifier = if (w.started) Modifier.semantics { stateDescription = studied } else Modifier,
+                                    leadingIcon = if (w.started) {
                                         { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) }
                                     } else {
                                         null
@@ -432,7 +494,14 @@ private fun LearnPage(
                     }
                 }
             }
-            if (hasLinks(ui)) item { LessonLinks(ui, french, onOpenLink, Modifier.padding(top = 8.dp)) }
+            if (ui.before.isNotEmpty() || (ui.done && hasLinks(ui))) {
+                item {
+                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        RelatedLinks(stringResource(Res.string.grammar_builds_on), ui.before.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
+                        if (ui.done) LessonLinks(ui, french, onOpenLink)
+                    }
+                }
+            }
         }
     }
     Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onLearnWords) }
@@ -469,9 +538,6 @@ private fun LessonHead(lesson: Lesson, ui: LessonUi, french: Boolean) {
     }
 }
 
-/** Whether the lesson's page has the way into its questions at the top too: once they have been practised. */
-private fun startsAtTop(ui: LessonUi): Boolean = ui.record != null && !ui.lesson?.exercises.isNullOrEmpty()
-
 /** A titled part of the lesson's page and the place of its title in the page's list. */
 private class LessonPart(val title: String, val item: Int)
 
@@ -479,7 +545,7 @@ private class LessonPart(val title: String, val item: Int)
 @Composable
 private fun lessonParts(lesson: Lesson, ui: LessonUi, french: Boolean, beside: Boolean): List<LessonPart> {
     val parts = mutableListOf<LessonPart>()
-    var item = if (beside) 0 else if (startsAtTop(ui)) 2 else 1
+    var item = if (beside) 0 else 1
     parts += LessonPart(stringResource(Res.string.lesson_tip), item)
     item += 1
     parts += LessonPart(stringResource(Res.string.lesson_phrases), item)
@@ -592,10 +658,21 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
     }
 }
 
+/** What the end page offers as buttons, so that its menu has the rest. */
+private class EndOffers(val again: Boolean, val read: Boolean) {
+    companion object {
+        fun of(ui: LessonUi): EndOffers {
+            val passed = ui.score.stars >= Lessons.DONE_STARS
+            val nothingNext = ui.next == null && ui.lesson?.practice?.hasTrainer != true
+            return EndOffers(again = !passed || nothingNext || ui.score.stars < 3, read = !passed || nothingNext)
+        }
+    }
+}
+
 /**
- * How the round went, the sentences missed with the reason for each, and what to do next. That is
- * another round while the lesson isn't done. Once it is, it is practice of the same point and the
- * lesson to do next, with where else this one leads.
+ * How the round went, the sentences missed with the reason for each, what joined the learner's cards,
+ * where else the lesson leads, and what to do next. That is another round while the lesson isn't
+ * done. Once it is, it is practice of the same point, or the lesson to do next.
  */
 @Composable
 private fun FinishedPage(
@@ -606,83 +683,162 @@ private fun FinishedPage(
     onReview: () -> Unit,
     onLearnWords: () -> Unit,
     onOpenLink: (AppLink) -> Unit,
+    onSpeak: (String) -> Unit,
     onDone: () -> Unit,
 ) {
     val score = ui.score
     val rewards = ui.settings.lessonRewards
     val passed = score.stars >= Lessons.DONE_STARS
-    val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
+    val perfect = score.correct >= score.total
+    val next = ui.next
     val step = ui.lesson?.practice?.takeIf { passed }?.let { practiceStep(it) }
+    val points = "+" + pluralStringResource(Res.plurals.lessons_points, score.points, grouped(score.points))
+    val said = listOfNotNull(
+        stringResource(
+            when {
+                perfect -> Res.string.lesson_finished_perfect
+                passed -> Res.string.lesson_finished
+                ui.done -> Res.string.lesson_done_before
+                else -> Res.string.lesson_not_done_yet
+            },
+        ),
+        if (!rewards) null else if (ui.newBest) points + " · " + stringResource(Res.string.lesson_new_best) else points,
+    )
     Box(Modifier.fillMaxSize()) {
         EndPage(
             foot = {
-                val next = ui.next
-                if (passed && (step != null || next != null)) {
-                    val text = Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                    if (step != null) {
-                        Button(onClick = { onOpenLink(step) }, shapes = pressShapes(), modifier = big) { Text(step.label, textAlign = TextAlign.Center) }
+                val again = stringResource(Res.string.lesson_again) to onAgain
+                val done = stringResource(Res.string.action_done) to onDone
+                val nextLesson = stringResource(Res.string.lesson_next_short) to onNext
+                when {
+                    !passed || (step == null && next == null) -> {
+                        EndButton(stringResource(Res.string.lesson_more), onAgain)
+                        EndLinks(stringResource(Res.string.lesson_review) to onReview, done)
                     }
-                    if (next != null) {
-                        val label = stringResource(Res.string.lesson_next, fr(next.title(french)))
-                        if (step == null) {
-                            Button(onClick = onNext, shapes = pressShapes(), modifier = big) { Text(label, textAlign = TextAlign.Center) }
-                        } else {
-                            OutlinedButton(onClick = onNext, shapes = pressShapes(), modifier = big) { Text(label, textAlign = TextAlign.Center) }
+                    step != null -> {
+                        EndButton(stringResource(Res.string.conj_start)) { onOpenLink(step) }
+                        when {
+                            next == null -> if (perfect) EndLinks(done) else EndLinks(again, done)
+                            perfect -> EndLinks(nextLesson, done)
+                            else -> EndLinks(again, nextLesson)
                         }
                     }
-                    TextButton(onClick = onAgain, modifier = text) { Text(stringResource(Res.string.lesson_more), textAlign = TextAlign.Center) }
-                    // With practice to do as well, the page would run past a phone's screen.
-                    if (step == null) TextButton(onClick = onReview, modifier = text) { Text(stringResource(Res.string.lesson_review)) }
-                } else {
-                    Button(onClick = onAgain, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.lesson_more), textAlign = TextAlign.Center) }
-                    OutlinedButton(onClick = onReview, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.lesson_review)) }
+                    else -> {
+                        EndButton(stringResource(Res.string.lesson_start_next), onNext)
+                        if (perfect) EndLinks(done) else EndLinks(again, done)
+                    }
                 }
-                TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.lesson_back_to_list)) }
             },
         ) {
-            if (rewards) {
-                val animate = LocalAnimations.current
-                val pop = remember { Animatable(if (animate) 0.4f else 1f) }
-                val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
-                LaunchedEffect(ui.roundId) { if (animate) pop.animateTo(1f, bounce) }
-                Stars(
-                    score.stars,
-                    size = 44.dp,
-                    modifier = Modifier.graphicsLayer {
-                        scaleX = pop.value
-                        scaleY = pop.value
-                    },
-                )
+            EndScore(score.correct, score.total, said.joinToString("\n")) {
+                if (rewards) {
+                    val animate = LocalAnimations.current
+                    val pop = remember { Animatable(if (animate) 0.4f else 1f) }
+                    val bounce = animSpring<Float>(Spring.DampingRatioMediumBouncy, Spring.StiffnessLow)
+                    LaunchedEffect(ui.roundId) { if (animate) pop.animateTo(1f, bounce) }
+                    Stars(
+                        score.stars,
+                        size = 32.dp,
+                        modifier = Modifier.graphicsLayer {
+                            scaleX = pop.value
+                            scaleY = pop.value
+                        },
+                    )
+                }
             }
-            Text(stringResource(Res.string.mistakes_score, score.correct, score.total), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-            if (rewards) {
-                val points = "+" + pluralStringResource(Res.plurals.lessons_points, score.points, grouped(score.points))
-                Text(
-                    if (ui.newBest) points + " · " + stringResource(Res.string.lesson_new_best) else points,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
+            MissedSentences(ui.round.missed.map { missedSentence(ui.exercises[it], ui.given[it], putRight = it in ui.round.putRight) }, onSpeak)
+            if (ui.joined.isNotEmpty() && perfect) Joined(ui.joined, onSpeak)
+            if (ui.words.isNotEmpty()) LessonWords(ui, onLearnWords)
+            if (ui.joined.isNotEmpty() && !perfect) {
+                EndLine(pluralStringResource(Res.plurals.lesson_joined, ui.joined.size, ui.joined.size), pluralStringResource(Res.plurals.lesson_joined_line, ui.joined.size))
             }
-            // What the round changed, in one paragraph.
-            val said = listOfNotNull(
-                if (score.correct >= score.total) stringResource(Res.string.mistakes_score_perfect) else null,
-                if (!passed && !ui.done) stringResource(Res.string.lesson_not_done_yet) else null,
-                if (ui.sentencesAdded > 0) pluralStringResource(Res.plurals.lesson_sentences_added, ui.sentencesAdded, ui.sentencesAdded) else null,
-            )
-            if (said.isNotEmpty()) {
-                Text(said.joinToString(" "), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+            if (step != null) {
+                NextForYou(stepLine(step), step.label, stringResource(if (step.kind == LinkKind.Conjugation) Res.string.lesson_step_verbs else Res.string.lesson_step_more))
+            } else if (passed && next != null) {
+                val point = ui.nextPoint?.name(french)?.replaceFirstChar(Char::lowercase)
+                NextForYou(detailLine(stringResource(Res.string.lesson_kind), next.level.name, point?.let { fr(it) }), fr(next.title(french)), fr(next.goal(french)))
             }
-            ReviewList(stringResource(Res.string.gender_to_review), ui.missed.map { missedItem(it) }, Modifier.padding(top = 8.dp))
-            if (ui.words.isNotEmpty()) WordsButton(ui, onLearnWords)
-            if (passed && hasLinks(ui)) LessonLinks(ui, french, onOpenLink, Modifier.padding(top = 8.dp), step)
+            if (hasLinks(ui)) LessonLinks(ui, french, onOpenLink, Modifier.padding(top = Spacing.m), step)
         }
         if (rewards && ui.settings.celebrations) Confetti(trigger = ui.roundId, modifier = Modifier.fillMaxSize())
     }
 }
 
+/** « Conjugation · 10 questions »: the trainer a lesson leads to, and how much it asks. */
+@Composable
+private fun stepLine(step: AppLink): String {
+    val container = appContainer()
+    val name = step.kind.routine?.activity?.title?.let { stringResource(it) } ?: return ""
+    if (step.kind != LinkKind.Conjugation) return name
+    val choices by container.conjugationSetup.choices.collectAsStateWithLifecycle()
+    val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
+    val length = choices.lengthFor(container.conjugationSetup.isTouched || totals.conjugationRight > 0)
+    return detailLine(name, if (length == ConjugationChoices.KEEP_GOING) null else pluralStringResource(Res.plurals.phrase_round_size, length, length))
+}
+
+/** How many of the sentences that joined the cards show until the learner asks for the rest. */
+private const val JOINED_SHOWN = 2
+
+/** The [sentences] that just joined the learner's cards, on one yellow panel. */
+@Composable
+private fun Joined(sentences: List<LessonLine>, onSpeak: (String) -> Unit) {
+    EndHeading(pluralStringResource(Res.plurals.lesson_joined, sentences.size, sentences.size), pluralStringResource(Res.plurals.lesson_joined_line, sentences.size))
+    var all by rememberSaveable { mutableStateOf(false) }
+    val shown = if (all) sentences else sentences.take(JOINED_SHOWN)
+    val listen = stringResource(Res.string.action_listen)
+    NotePanel(french = {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            shown.forEach { line ->
+                Row(verticalAlignment = Alignment.Top) {
+                    Column(Modifier.weight(1f)) {
+                        FrenchText(fr(line.fr), LocalTextStyle.current, answered = true)
+                        Text(en(line.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Tip(listen) {
+                        // In line with the speakers of the other panels.
+                        IconButton(onClick = { onSpeak(line.fr) }, modifier = Modifier.offset(x = Spacing.m)) {
+                            Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = listen, tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+            }
+        }
+    })
+    if (shown.size < sentences.size) {
+        TextButton(onClick = { all = true }, contentPadding = PaddingValues(horizontal = Spacing.xs), modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(Res.string.lesson_joined_all, sentences.size))
+        }
+    }
+}
+
+/** How many of the lesson's words are in the learner's cards, with a button for the others. */
+@Composable
+private fun LessonWords(ui: LessonUi, onLearnWords: () -> Unit) {
+    val fresh = ui.newWords.size
+    val total = ui.words.size
+    EndLine(
+        pluralStringResource(Res.plurals.lesson_end_words, total, total),
+        when {
+            ui.wordsAdded -> stringResource(Res.string.lesson_words_added)
+            fresh == 0 -> stringResource(Res.string.lesson_end_words_all)
+            fresh == total -> stringResource(Res.string.lesson_end_words_none)
+            else -> pluralStringResource(Res.plurals.lesson_end_words_in, total - fresh, total - fresh)
+        },
+    ) {
+        if (fresh > 0) {
+            FilledTonalButton(onClick = onLearnWords, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
+                Text(stringResource(Res.string.lesson_end_words_add, fresh))
+            }
+        }
+    }
+}
+
 /** A missed exercise's finished sentence, with the reason for the answer or, without one, its meaning. */
 @Composable
-private fun missedItem(exercise: Exercise): ReviewItem {
-    val sentence = if (exercise.type == ExerciseType.Gap) filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer) else AnnotatedString(fr(exercise.sentence))
-    return ReviewItem(sentence, exercise.why?.let { fr(it) } ?: en(exercise.en))
-}
+private fun missedSentence(exercise: Exercise, given: String?, putRight: Boolean): MissedSentence = MissedSentence(
+    french = if (exercise.type == ExerciseType.Gap) filledIn(exercise.fr.orEmpty(), Lessons.GAP, exercise.answer) else AnnotatedString(fr(exercise.sentence), answerStyle()),
+    spoken = exercise.sentence,
+    reason = exercise.why?.let { fr(it) } ?: en(exercise.en),
+    answered = given?.let { fr(it) },
+    putRight = putRight,
+)

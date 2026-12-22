@@ -119,6 +119,18 @@ class GenderTrainerTest {
         assertTrue(GenderTrainer.hint(file, "bateau", m)!!.follows)
     }
 
+    /** Le or la shows an ending a day, and a rule for a handful of words isn't worth one. */
+    @Test
+    fun theEndingOfTheDayIsOneManyNounsHave() {
+        val nouns = entries.filter { it.type == EntryType.Word && it.gender != null }.map { it.term }
+        val count = nouns.groupingBy { noun -> file.byLength.firstOrNull { noun.endsWith(it.ending) }?.ending }.eachCount()
+        val rare = GenderTrainer.COMMON_ENDINGS.filter { (count[it] ?: 0) < 50 }
+        assertEquals(emptyList(), rare, "too few nouns have these endings")
+        val shown = GenderTrainer.COMMON_ENDINGS.indices.map { GenderTrainer.endingOfTheDay(file, it.toLong())!! }
+        assertEquals(GenderTrainer.COMMON_ENDINGS, shown.map { it.ending })
+        assertTrue(shown.all { it.exceptions.isNotEmpty() })
+    }
+
     @Test
     fun articlesStayAudible() {
         assertEquals("la table", GenderTrainer.withArticle("table", f))

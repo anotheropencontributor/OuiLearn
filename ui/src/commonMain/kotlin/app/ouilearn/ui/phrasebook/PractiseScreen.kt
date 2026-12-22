@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -32,7 +31,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -52,32 +50,36 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
-import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.Ask
+import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.KeyHint
+import app.ouilearn.ui.components.NextKeyHint
+import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RegisterTag
-import app.ouilearn.ui.components.ScreenBar
+import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Swipe
+import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.res.key_space
+import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.isNextKey
-import app.ouilearn.ui.components.NextKeyHint
-import app.ouilearn.ui.components.KeyHint
-import app.ouilearn.ui.components.KeyHandler
-import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.centredPage
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.sideSwipe
-import app.ouilearn.ui.entry.ReportButton
+import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_listen
-import app.ouilearn.ui.res.phrasebook_practise
+import app.ouilearn.ui.res.key_space
+import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_hint
 import app.ouilearn.ui.res.practise_next
 import app.ouilearn.ui.res.practise_question
@@ -177,25 +179,8 @@ fun PractiseScreen(onBack: () -> Unit) {
             if (way == Swipe.Previous) onBack() else vm.next()
         },
         topBar = {
-            ScreenBar(
-                stringResource(Res.string.phrasebook_practise),
-                actions = {
-                    drill?.situation?.let { ReportButton("Situation", it.title(false), it.id, Res.string.report_title_situation) }
-                },
-                onBack = onBack,
-            ) { barActions ->
-                TopAppBar(
-                    title = { BarTitle(stringResource(Res.string.phrasebook_practise)) },
-                    navigationIcon = {
-                        Tip(stringResource(Res.string.action_back)) {
-                            IconButton(onClick = onBack) {
-                                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
-                            }
-                        }
-                    },
-                    actions = barActions,
-                )
-            }
+            val report = drill?.situation?.let { reportItem("Situation", it.title(false), it.id, Res.string.report_title_situation) }
+            RoundBar(stringResource(Res.string.practice_situations), onClose = onBack, menu = listOfNotNull(report, infoItem(FeatureInfo.Situations)))
         },
     ) { padding ->
         val d = drill ?: return@PageScaffold
@@ -207,26 +192,32 @@ fun PractiseScreen(onBack: () -> Unit) {
                 Modifier.fillMaxSize().verticalScroll(cueScroll).padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Text(fr(d.situation.title(frenchUi())), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-                Text(fr(d.situation.prompt(frenchUi())), style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    stringResource(
-                        Res.string.practise_question,
-                        stringResource(
-                            when (d.register) {
-                                Register.Formal -> Res.string.practise_register_formal
-                                Register.Neutral -> Res.string.practise_register_neutral
-                                Register.Informal -> Res.string.practise_register_informal
-                                Register.Slang -> Res.string.practise_register_slang
-                                Register.Vulgar -> Res.string.practise_register_vulgar
-                                Register.Literary -> Res.string.practise_register_literary
-                                Register.Technical -> Res.string.practise_register_technical
-                            },
-                        ),
-                    ),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                val prompt = fr(d.situation.prompt(frenchUi()))
+                Ask(
+                    line = fr(d.situation.title(frenchUi())),
+                    length = prompt.length,
+                    under = {
+                        Text(
+                            stringResource(
+                                Res.string.practise_question,
+                                stringResource(
+                                    when (d.register) {
+                                        Register.Formal -> Res.string.practise_register_formal
+                                        Register.Neutral -> Res.string.practise_register_neutral
+                                        Register.Informal -> Res.string.practise_register_informal
+                                        Register.Slang -> Res.string.practise_register_slang
+                                        Register.Vulgar -> Res.string.practise_register_vulgar
+                                        Register.Literary -> Res.string.practise_register_literary
+                                        Register.Technical -> Res.string.practise_register_technical
+                                    },
+                                ),
+                            ),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                    },
+                ) { style -> Text(prompt, style = style) }
                 if (!d.revealed) {
                     Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text(stringResource(Res.string.practise_reveal))
@@ -238,7 +229,7 @@ fun PractiseScreen(onBack: () -> Unit) {
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(fr(phrase), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                                    FrenchText(fr(phrase), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
                                     RegisterTag(entry.registerFor(d.settings.region))
                                     RegionTag(entry.regionFor(d.settings.region))
                                 }
@@ -254,7 +245,7 @@ fun PractiseScreen(onBack: () -> Unit) {
                             }
                         }
                     }
-                    FilledTonalButton(onClick = vm::next, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    FilledTonalButton(onClick = vm::next, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
                         Text(stringResource(Res.string.practise_next))
                         NextKeyHint(Modifier.padding(start = 10.dp))
                     }

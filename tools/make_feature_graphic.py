@@ -8,7 +8,7 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Draws the stores' wide graphics, in the launcher icon's greens and the app's colour palettes.
+"""Draws the stores' wide graphics, in greens and the app's colour palettes.
 
     python3 tools/make_feature_graphic.py
 
@@ -16,7 +16,7 @@ Needs Pillow. Writes:
 
 - fastlane/metadata/android/en-US/images/featureGraphic.png (1024 × 500), which Google Play and F-Droid
   show at the top of the listing: French word cards in the palettes' light colours, fanned round a white
-  card that carries the icon's line of reviews. Play asks for a bright field rather than dark grey, which
+  card that carries a line of reviews like the icon's. Play asks for a bright field rather than dark grey, which
   blends into its own background, and for art that extends the icon rather than repeats it. The words are
   French, so one image serves every listing.
 - desktop/packaging/store/hero.png (3840 × 2160), the Microsoft Store's 16:9 super hero art. The Store
@@ -32,12 +32,14 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from make_icon import ACCENT, ACCENT_LAST, DOTS, HALO, SHADOW, WHITE
+from make_icon import ORIGINAL_REVIEWS, SHADOW, WHITE
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "ui/src/commonMain/composeResources/font"
 FONT = FONTS / "literata_semibold.ttf"
-CURVE = ((36.5, 59.5), (46, 55.6), (57, 50.2), (70, 39))
+# These pictures have the line of four reviews, in two lighter greens than the icon's.
+CURVE, DOTS, HALO = ORIGINAL_REVIEWS.curve, ORIGINAL_REVIEWS.dots, ORIGINAL_REVIEWS.halo
+ACCENT, ACCENT_LAST = "#7ED69B", "#2FA55A"
 # The field: the icon's deeper green to a teal, both bright enough to stand off a dark store page.
 FIELD = ("#1F8A4C", "#0F6E5A")
 # Light colour, ink and main colour of four palettes (primaryContainer, onPrimaryContainer and primary in
@@ -167,7 +169,7 @@ def ink_box(draw_at, width: int, height: int) -> tuple:
 def card(word: str | None, fill: str, ink: str, main: str, width: int, height: int, size: int, ss: float, line: bool,
          spot: tuple = (0.5, 0.5), picture=None) -> Image.Image:
     """A card [width] × [height], drawn [ss] times larger, with [word] in [ink]. [line] adds the icon's line of
-    reviews under the word, in the icon's greens on a white card and in [main] on a palette's colour. A card
+    reviews under the word, in ACCENT on a white card and in [main] on a palette's colour. A card
     without a word has the line alone, larger, in its middle. [spot] places the word's middle, as shares of
     the card's width and height, so a card half hidden behind another still shows its word (see
     check_clear). [picture] draws a small picture there instead, in [main]."""

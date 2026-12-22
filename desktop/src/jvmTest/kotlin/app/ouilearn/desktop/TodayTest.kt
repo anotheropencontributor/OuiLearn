@@ -1,0 +1,265 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performMouseInput
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.LastActivity
+import app.ouilearn.data.ReadingPosition
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.AppLanguage
+import java.nio.file.Files
+import java.util.Locale
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withTimeout
+
+/** Today with the real deck: its tiles moved, taken off, and put back, and what it offers next. */
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+class TodayTest {
+    @Test
+    fun tilesAreMovedTakenOffAndPutBack() = withApp({ it.copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Conjugation")
+            assertEquals(emptyList(), tiles(app), "until one is changed the level decides")
+            assertEquals(0f, scrollRoom(), "a phone of regular size shows the whole page")
+
+            // Held, a tile comes loose, and the drop saves the new order.
+            val from = place("Le or la?")
+            val to = place("Expressions")
+            onAllNodes(isRoot()).onFirst().performTouchInput {
+                down(from)
+                advanceEventTime(800)
+                repeat(8) { moveBy((to - from) / 8f) }
+                up()
+            }
+            waitUntil(timeoutMillis = 10_000) { tiles(app).isNotEmpty() }
+            assertEquals(listOf("Conjugation", "Expressions", "Gender", "Topics"), tiles(app))
+            assertTrue(shows("Done"), "the tiles can still be moved")
+
+            // The same without dragging, as a screen reader and a keyboard have it.
+            action("Topics", "Move Topics earlier")
+            waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "Gender" }
+            click("Take Conjugation off Today")
+            waitUntil(timeoutMillis = 10_000) { "Conjugation" !in tiles(app) }
+            waitFor("Conjugation is off Today")
+            click("Undo")
+            waitUntil(timeoutMillis = 10_000) { "Conjugation" in tiles(app) }
+            assertEquals(listOf("Conjugation", "Expressions", "Topics", "Gender"), tiles(app))
+
+            click("Add")
+            click("Linking words")
+            waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "LinkingWords" }
+            click("Done")
+            waitFor("Edit")
+        }
+    }
+
+    @Test
+    fun aMouseMovesATileByItsHandle() = withApp({ it.copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Common mistakes")
+            fun drag(from: Offset, to: Offset) {
+                onAllNodes(isRoot()).onFirst().performMouseInput {
+                    moveTo(from)
+                    press()
+                    repeat(8) { moveBy((to - from) / 8f) }
+                    release()
+                }
+                waitForIdle()
+            }
+
+            // Anywhere else on a tile a mouse only clicks.
+            drag(place("Conjugation"), place("Topics"))
+            assertEquals(emptyList(), tiles(app))
+
+            drag(handle("Le or la?"), handle("Topics"))
+            waitUntil(timeoutMillis = 10_000) { tiles(app).isNotEmpty() }
+            assertEquals(listOf("Conjugation", "Expressions", "Topics", "Gender"), tiles(app).take(4))
+            assertTrue(shows("Edit") && shows("Something else"), "the drop opens nothing")
+        }
+    }
+
+    @Test
+    fun undoGoesOnceTheTilesChangeAgain() = withApp({ it.copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Edit")
+            click("Edit")
+            click("Take Conjugation off Today")
+            waitFor("Undo")
+            click("Add")
+            click("Linking words")
+            waitUntil(timeoutMillis = 10_000) { !shows("Undo") }
+            assertEquals(listOf("Gender", "Expressions", "Topics", "LinkingWords"), tiles(app))
+        }
+    }
+
+    /** A wide window keeps the page Settings was left on, and the link goes to its folder all the same. */
+    @Test
+    fun theLinkToTheLimitsOpensTheirFolder() = withApp({ it.copy(firstDays = false, maxReviewsPerDay = 1) }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            val longAgo = System.currentTimeMillis() - 60 * 86_400_000L
+            app.container.study.buildQueue(settings, now = longAgo).take(3).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
+        }
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Change this")
+            click("Settings")
+            click("Help and about")
+            click("About OuiLearn")
+            waitFor("AI disclosure")
+            click("Today")
+            click("Change this")
+            waitFor("New cards per day")
+            assertFalse(shows("AI disclosure"))
+        }
+    }
+
+    @Test
+    fun aTextJustFinishedLeavesTodayAtOnce() = withApp({ it.copy(firstDays = false, startLevel = Level.A2) }) { app ->
+        val text = runBlocking { app.container.content.reading().texts.first { it.level == Level.A2 && !it.paged } }
+        app.container.readingPositions.save(text.id, ReadingPosition(0, 1))
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Continue")
+            assertTrue(shows(text.title))
+            app.container.activityProgress.markReading(text.id, true)
+            waitUntil(timeoutMillis = 10_000) { !shows("Continue") }
+            assertFalse(shows("Not finished yet", substring = true))
+        }
+    }
+
+    @Test
+    fun whatIsPickedInsteadStaysAndEnterStartsTheCards() = withApp({ it.copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Something else")
+            click("Something else")
+            // The last of the three is the drill; with no lesson done it is Le or la.
+            waitUntil(timeoutMillis = 10_000) { count("Le or la?") > 1 }
+            onAllNodes(hasText("Le or la?") and hasClickAction()).fetchSemanticsNodes().last().config[SemanticsActions.OnClick].action?.invoke()
+            waitFor("Practise", "Practice")
+            assertEquals(LastActivity(ActivityKind.Gender), app.container.lastActivity.chosen.value?.activity)
+
+            onAllNodes(isRoot()).onFirst().performKeyInput { pressKey(Key.Enter) }
+            waitUntil(timeoutMillis = 30_000) { !shows("Something else") }
+        }
+    }
+
+    /** Whatever the window, everything on the page can be scrolled clear of the tabs. */
+    @Test
+    fun nothingStaysUnderTheTabs() = withApp({ it.copy(firstDays = false) }) { app ->
+        for ((size, scale) in listOf((360 to 752) to 1f, (393 to 793) to 1f, (412 to 867) to 1.4f, (915 to 388) to 1f, (800 to 1232) to 1f)) {
+            runBlocking { app.container.settings.update { it.copy(uiTextScale = scale) } }
+            runDesktopComposeUiTest(width = size.first, height = size.second) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Topics")
+                val page = onAllNodes(scrolls).onFirst()
+                page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }
+                waitForIdle()
+                val last = onAllNodes(hasText("Topics") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+                val tabs = onAllNodes(hasContentDescription("Browse")).fetchSemanticsNodes().map { it.boundsInRoot }.filter { it.top > size.second / 2 && size.first < 600 }
+                assertTrue(last.height > 0 && last.bottom <= (tabs.minOfOrNull { it.top } ?: size.second.toFloat()), "$size at $scale: $last, $tabs")
+            }
+        }
+    }
+
+    private val scrolls = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)
+
+    private fun DesktopComposeUiTest.scrollRoom(): Float =
+        onAllNodes(scrolls).onFirst().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].maxValue()
+
+    private fun tiles(app: DesktopApp): List<String> = runBlocking { app.container.settings.current().todayTiles }
+
+    private fun DesktopComposeUiTest.place(tile: String): Offset =
+        onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.center
+
+    private fun DesktopComposeUiTest.handle(tile: String): Offset =
+        onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.topRight + Offset(-20f, 20f)
+
+    private fun DesktopComposeUiTest.action(tile: String, label: String) {
+        val node = onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode()
+        node.config[SemanticsActions.CustomActions].first { it.label == label }.action()
+        waitForIdle()
+    }
+
+    private fun named(text: String, substring: Boolean = false) = hasText(text, substring) or hasContentDescription(text, substring)
+
+    private fun DesktopComposeUiTest.count(text: String) = onAllNodes(named(text)).fetchSemanticsNodes(atLeastOneRootRequired = false).size
+
+    private fun DesktopComposeUiTest.shows(text: String, substring: Boolean = false) =
+        onAllNodes(named(text, substring)).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
+
+    private fun DesktopComposeUiTest.waitFor(vararg texts: String) = waitUntil(timeoutMillis = 60_000) { texts.any { shows(it) } }
+
+    private fun DesktopComposeUiTest.click(text: String) {
+        waitFor(text)
+        onAllNodes(named(text) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitForIdle()
+    }
+
+    private fun withApp(change: (Settings) -> Settings, test: (DesktopApp) -> Unit) {
+        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
+        // test runs its composition off the Swing thread.
+        Dispatchers.setMain(Dispatchers.Unconfined)
+        val before = Locale.getDefault()
+        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
+        try {
+            app.languages.defaultOnFirstSetup()
+            app.languages.setLanguage(AppLanguage.English)
+            app.start()
+            runBlocking {
+                withTimeout(180_000) { app.container.deckReady.first { it } }
+                app.container.settings.update { change(it.copy(onboarded = true, tutorialSeen = true, animations = false)) }
+            }
+            test(app)
+        } finally {
+            // The page just left may still have a query running on another thread, and SQLite
+            // crashes the whole test run when its database closes under one.
+            Thread.sleep(500)
+            app.container.close()
+            Locale.setDefault(before)
+            Dispatchers.resetMain()
+        }
+    }
+}

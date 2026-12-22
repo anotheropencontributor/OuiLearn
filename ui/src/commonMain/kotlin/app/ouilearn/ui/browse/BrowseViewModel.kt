@@ -66,14 +66,15 @@ fun EntryRow.status(): Status = when (flagRank) {
     2 -> Status.Mastered
     1 -> Status.Shaky
     else -> when {
-        learningCards > 0 -> Status.Learning
+        // Known by one of its cards, even while another is new or in its first steps.
+        known -> Status.Known
         newCards == totalCards -> Status.New
-        else -> Status.Known
+        else -> Status.Learning
     }
 }
 
 /** [BestMatch] is only offered while searching: without a search every row matches as well as any other. */
-enum class BrowseSort { BestMatch, Alphabetical, Level, Status }
+enum class BrowseSort { BestMatch, Common, Alphabetical, Level, Status }
 
 data class BrowseFilter(
     val query: String = "",
@@ -192,9 +193,9 @@ class BrowseViewModel(
     private val settingsRepo: SettingsRepository,
     private val speaker: Speaker,
     private val study: StudyRepository,
-    initialQuery: String = "",
+    start: BrowseFilter = BrowseFilter(),
 ) : ViewModel() {
-    val filter = MutableStateFlow(BrowseFilter(query = initialQuery))
+    val filter = MutableStateFlow(start)
 
     // One query for the list, the verb forms and the My cards filter: each reads every word with its cards.
     private val allRows = deck.observeBrowseRows()
@@ -535,6 +536,8 @@ class BrowseViewModel(
         val combined: List<BrowseItem> = when (order) {
             BrowseSort.BestMatch ->
                 if (lookup.singleWord && lookup.grammar.isNotEmpty()) grammarItems + entryItems + verbFormItems else all
+            // The database's order within each level, after the grammar words, which are the commonest of all.
+            BrowseSort.Common -> (grammarItems + entryItems + verbFormItems).sortedBy { it.levelOrdinal }
             BrowseSort.Alphabetical -> all.sortedWith(compareBy({ it.sortKey }, { it.displayTerm.lowercase() }))
             BrowseSort.Level -> all.sortedWith(compareBy({ it.levelOrdinal }, { it.sortKey }, { it.displayTerm.lowercase() }))
             BrowseSort.Status -> all.sortedWith(
@@ -591,6 +594,7 @@ class BrowseViewModel(
     fun query(q: String) = filter.update { it.copy(query = q) }
     fun status(s: Status) = filter.update { it.copy(statuses = it.statuses.toggle(s)) }
     fun level(l: Level) = filter.update { it.copy(levels = it.levels.toggle(l)) }
+    fun onlyLevel(l: Level) = filter.update { it.copy(levels = setOf(l)) }
     fun type(t: EntryType) = filter.update { it.copy(types = it.types.toggle(t)) }
     fun region(r: Region) = filter.update { it.copy(regions = it.regions.toggle(r)) }
     private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item

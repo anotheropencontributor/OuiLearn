@@ -34,6 +34,28 @@ object Triage {
     } && (sort != Sort.Unsure || cards.any { it.flag == Flag.Shaky })
 }
 
+/**
+ * The mark a word has, from its cards: what `flagRank` says in a list. Not sure goes card by card, so
+ * the word no longer has it once one card has settled.
+ */
+fun List<CardEntity>.mark(): Flag = when {
+    any { it.flag == Flag.Ignored } -> Flag.Ignored
+    any { it.flag == Flag.Mastered } -> Flag.Mastered
+    any { it.flag == Flag.Shaky } && none { it.flag == Flag.None && it.pastSteps } -> Flag.Shaky
+    else -> Flag.None
+}
+
+/** Whether the learner knows the word these cards are of, by the one rule for that (docs/STUDYING.md). */
+fun List<CardEntity>.known(): Boolean = when (mark()) {
+    Flag.Mastered -> true
+    Flag.None -> any { it.pastSteps }
+    else -> false
+}
+
+private val CardEntity.pastSteps: Boolean get() = reps > 0 && state in PAST_STEPS
+
+private val PAST_STEPS = setOf(CardState.Review, CardState.Relearning)
+
 /** Something kept outside the database that names entries, and so follows them when their IDs change. */
 fun interface RenamesIds {
     fun rename(table: IdTable)

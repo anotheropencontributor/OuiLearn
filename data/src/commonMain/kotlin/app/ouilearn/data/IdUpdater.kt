@@ -11,10 +11,12 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.notes.LearnerNotes
+import app.ouilearn.core.notes.NoteLinkKind
+import app.ouilearn.core.notes.NoteMerge
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.progress.ProgressMerge
-import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.writeTransaction
 import kotlinx.coroutines.Dispatchers
@@ -24,7 +26,8 @@ import kotlinx.coroutines.withContext
 /**
  * Moves the learner's progress from content IDs that were renamed to the IDs that replaced them,
  * as listed in `deck/ids.json`: cards, reviews and notes in the database, missed genders, the
- * sorting history, lesson scores, finished readings and where long texts were left, the focused
+ * sorting history, lesson scores, finished readings and where long texts were left, the links and
+ * words of free notes, the focused
  * topics and chosen decks in settings, and what Today offers to continue. Where both
  * IDs hold progress, [ProgressMerge] decides what stays, the same way on every platform.
  *
@@ -45,11 +48,14 @@ class IdUpdater(
         val ids = changes()
         moveEntries(ids.entries)
         // Renamed lessons and texts are rare, so this usually skips the reads.
-        if (listOf(ids.entries, ids.lessons, ids.readings).any { it.renamed.isNotEmpty() }) progress.replacing {
+        if (listOf(ids.entries, ids.lessons, ids.readings, ids.topics).any { it.renamed.isNotEmpty() }) progress.replacing {
             db.writeTransaction {
                 progress.gender.rename(ids.entries)
                 progress.lessons.rename(ids.lessons)
-                progress.activity.rename(ids.readings)
+                progress.activity.rename(ids)
+                moveLinks(NoteLinkKind.Entry, ids.entries)
+                moveLinks(NoteLinkKind.Lesson, ids.lessons)
+                moveLinks(NoteLinkKind.Reading, ids.readings)
             }
         }
         triage.rename(ids.entries)
@@ -63,7 +69,8 @@ class IdUpdater(
         val old = table.renamed.keys.toList()
         if (old.isEmpty()) return
         val found = old.chunked(QUERY_CHUNK).flatMap { chunk ->
-            db.cards().presentAmong(chunk) + db.reviews().presentAmong(chunk) + db.notes().forEntries(chunk).map { it.entryId }
+            db.cards().presentAmong(chunk) + db.reviews().presentAmong(chunk) + db.notes().forEntries(chunk).map { it.entryId } +
+                db.freeNotes().presentAmong(chunk)
         }.toSet()
         if (found.isEmpty()) return
         db.writeTransaction {
@@ -81,16 +88,34 @@ class IdUpdater(
         db.cards().deleteFor(listOf(from))
         if (cards.isNotEmpty()) db.cards().upsertAll(cards)
         db.reviews().move(from, to)
-        val notes = db.notes().forEntries(listOf(from, to)).associateBy { it.entryId }
-        notes[from]?.let { moved ->
-            val current = notes[to]
-            val text = if (current == null) moved.text else ProgressMerge.note(current.text, moved.text)
-            db.notes().delete(from)
-            db.notes().upsert(listOf(NoteEntity(to, text, maxOf(moved.updatedAt, current?.updatedAt ?: 0L))))
-        }
+        moveNote(from, to)
+        db.freeNotes().copyWord(from, to)
+        db.freeNotes().deleteWordFromAll(from)
         // The old entry was only kept for its progress, which has moved.
         db.topics().removeEntry(from)
         db.entries().delete(listOf(from))
+    }
+
+    /** The note on a word, or the time it was deleted, so that taking an older backup's leaves it deleted. */
+    private suspend fun moveNote(from: String, to: String) {
+        val notes = db.readNotes(setOf(from, to)).onWords
+        val moved = notes[from]
+        val current = notes[to]
+        val deleted = db.freeNotes().deletedAt(from)
+        if (moved != null) {
+            db.writeNotes(LearnerNotes(mapOf(to to (current?.let { NoteMerge.onWord(it, moved, nowMillis()) } ?: moved))))
+        } else if (current == null && deleted != null) {
+            db.markNotesDeleted(mapOf(to to maxOf(deleted, db.freeNotes().deletedAt(to) ?: 0L)))
+        }
+        db.removeNotes(listOf(from))
+    }
+
+    private suspend fun moveLinks(kind: NoteLinkKind, table: IdTable) {
+        if (table.renamed.isEmpty()) return
+        for (old in db.freeNotes().linkTargets(kind.name).filter(table::isOld)) {
+            db.freeNotes().copyLinks(kind.name, old, table.current(old))
+            db.freeNotes().deleteLinksTo(kind.name, old)
+        }
     }
 
     private companion object {

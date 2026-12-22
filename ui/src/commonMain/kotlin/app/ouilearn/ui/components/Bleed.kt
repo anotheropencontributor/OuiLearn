@@ -14,12 +14,13 @@ package app.ouilearn.ui.components
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 /**
  * Lets a row's touch area and ripple reach [by] past both sides, so its text still lines up with
  * the plain text above and below it. Use the row's own horizontal padding as [by].
  */
-fun Modifier.bleed(by: Dp): Modifier = layout { measurable, constraints ->
+fun Modifier.bleed(by: Dp, vertical: Dp = 0.dp): Modifier = layout { measurable, constraints ->
     val extra = by.roundToPx()
     if (!constraints.hasBoundedWidth || extra == 0) {
         val placeable = measurable.measure(constraints)
@@ -28,5 +29,6 @@ fun Modifier.bleed(by: Dp): Modifier = layout { measurable, constraints ->
     val placeable = measurable.measure(
         constraints.copy(minWidth = constraints.minWidth + 2 * extra, maxWidth = constraints.maxWidth + 2 * extra),
     )
-    layout(placeable.width - 2 * extra, placeable.height) { placeable.place(-extra, 0) }
+    val over = vertical.roundToPx()
+    layout(placeable.width - 2 * extra, placeable.height - 2 * over) { placeable.place(-extra, -over) }
 }

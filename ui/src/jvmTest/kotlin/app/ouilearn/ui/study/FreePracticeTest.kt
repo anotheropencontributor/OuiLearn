@@ -33,6 +33,7 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
@@ -73,6 +74,8 @@ class FreePracticeTest {
 
         override fun speak(text: String, settings: Settings) = Unit
 
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
+
         override fun stop() = Unit
     }
 
@@ -98,9 +101,15 @@ class FreePracticeTest {
         withTimeout(10_000) { while (vm.state.value.card == null) delay(20) }
     }
 
+    /** The topic words the routine was told of. */
+    private var practised = 0
+
     private fun session(): StudyViewModel {
         val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
-        return StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = "tp-food")
+        return StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = "tp-food") { topic, words ->
+            assertEquals("tp-food", topic)
+            practised += words
+        }
     }
 
     @After
@@ -121,6 +130,76 @@ class FreePracticeTest {
         vm.grade(Rating.Good)
         settle()
         assertEquals(emptyList<Any>(), db.cards().touched())
+    }
+
+    /** No review says that these words were answered, so the routine's topic step has to be told. */
+    @Test
+    fun theRoutineHearsOfEachWordOnce() = runBlocking {
+        val first = vm.state.value.card!!.entryId
+        fun answer(rating: Rating) {
+            vm.reveal()
+            vm.grade(rating)
+        }
+        answer(Rating.Again)
+        assertEquals(1, practised)
+        while (vm.state.value.card!!.entryId != first) answer(Rating.Good)
+        val before = practised
+        answer(Rating.Good)
+        assertEquals(before, practised)
+        // Undo takes back the second answer to the first word, which still counts by its first.
+        vm.undo()
+        assertEquals(before, practised)
+        vm.undo()
+        assertEquals(before - 1, practised)
+    }
+
+    /** Practise these on Progress: the words asked for, in their order, whatever their state. */
+    @Test
+    fun chosenWordsArePractisedWithoutReviews() = runBlocking {
+        StudyRepository(db).setFlag("w2", Flag.Ignored, settings.current())
+        val before = db.cards().touched()
+        val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
+        val practice = StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = null, words = listOf("w5", "w2", "w3", "gone"))
+        withTimeout(10_000) { while (practice.state.value.card == null) delay(20) }
+        assertTrue(practice.state.value.practice)
+        assertEquals(2, practice.state.value.remaining)
+        assertEquals("w5", practice.state.value.card!!.entryId)
+        repeat(2) {
+            practice.reveal()
+            practice.grade(Rating.Good)
+            settle()
+        }
+        assertTrue(practice.state.value.finished)
+        assertEquals(before, db.cards().touched())
+        assertEquals(0, practised)
+        // They end there, and don't run on into the day's cards.
+        practice.more()
+        settle()
+        assertTrue(practice.state.value.finished)
+    }
+
+    /** Practising the slipped words again at the end is the same words, so the topic's step stays where it was. */
+    @Test
+    fun goingOverTheSlippedWordsCountsNoneTwice() = runBlocking {
+        // A word met for the first time never slips, so these were studied before.
+        val study = StudyRepository(db)
+        for (card in study.practiceSession(settings.current(), "tp-food")) study.grade(card, Rating.Good, settings.current(), 1_000)
+        val again = session()
+        withTimeout(10_000) { while (again.state.value.card == null) delay(20) }
+        fun answer(rating: Rating) {
+            again.reveal()
+            again.grade(rating)
+        }
+        answer(Rating.Again)
+        while (!again.state.value.finished) answer(Rating.Good)
+        assertEquals(6, practised)
+        again.practiseSlipped()
+        assertFalse(again.state.value.finished)
+        answer(Rating.Good)
+        assertTrue(again.state.value.finished)
+        assertEquals(6, practised)
+        again.undo()
+        assertEquals(6, practised)
     }
 
     @Test

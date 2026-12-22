@@ -81,9 +81,10 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
 
     /**
      * The settings before anything stored is read. Typing the article is on for a new learner, and off for
-     * someone who [setUp] the app before that setting existed, so they keep typing as they did.
+     * someone who [setUp] the app before that setting existed, so they keep typing as they did. In the same
+     * way Today's page for the first days is only for someone who started with it.
      */
-    private fun startingFrom(setUp: Boolean) = Settings(genderWhenTyping = !setUp)
+    private fun startingFrom(setUp: Boolean) = Settings(genderWhenTyping = !setUp, firstDays = !setUp)
 
     companion object {
         /**

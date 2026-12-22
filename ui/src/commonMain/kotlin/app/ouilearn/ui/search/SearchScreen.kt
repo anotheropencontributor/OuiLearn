@@ -1,0 +1,568 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.search
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.QuestionAnswer
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Spellcheck
+import androidx.compose.material.icons.outlined.Style
+import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.Articles
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.lessons.GrammarPoints
+import app.ouilearn.core.lessons.Practice
+import app.ouilearn.core.search.ContentHits
+import app.ouilearn.core.search.ContentSearch
+import app.ouilearn.core.search.PracticeHit
+import app.ouilearn.core.search.SearchPlace
+import app.ouilearn.core.text.BrowseSearch
+import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.browse.BrowseFilter
+import app.ouilearn.ui.browse.BrowseItem
+import app.ouilearn.ui.browse.BrowseResults
+import app.ouilearn.ui.browse.BrowseViewModel
+import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.ListBesidePage
+import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PlaceRow
+import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.ScreenBar
+import app.ouilearn.ui.components.SearchField
+import app.ouilearn.ui.components.SearchInBar
+import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.genderLabel
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.shownTitle
+import app.ouilearn.ui.components.tabPageBottom
+import app.ouilearn.ui.components.tenseHelp
+import app.ouilearn.ui.components.tenseLabel
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.line
+import app.ouilearn.ui.grammar.title
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_back
+import app.ouilearn.ui.res.browse_home_search
+import app.ouilearn.ui.res.browse_loading
+import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.links_conjugation_tenses
+import app.ouilearn.ui.res.sayit_tab_lessons
+import app.ouilearn.ui.res.sayit_tab_practice
+import app.ouilearn.ui.res.sayit_tab_reading
+import app.ouilearn.ui.res.sayit_tab_situations
+import app.ouilearn.ui.res.search_add_own
+import app.ouilearn.ui.res.search_all_words
+import app.ouilearn.ui.res.search_hint
+import app.ouilearn.ui.res.search_mistake_line
+import app.ouilearn.ui.res.search_none
+import app.ouilearn.ui.res.search_none_help
+import app.ouilearn.ui.res.search_pages
+import app.ouilearn.ui.res.search_pick
+import app.ouilearn.ui.res.search_show_all
+import app.ouilearn.ui.res.search_words
+import app.ouilearn.ui.res.sidebar_search
+import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.flow.stateIn
+import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** A word the search found: one of the deck's or the learner's own, or a grammar word, which has a page but no card. */
+data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String)
+
+/** A verb typed whole, which Conjugation can ask about, with its first forms in the present. */
+data class VerbHit(val infinitive: String, val forms: String)
+
+data class SearchUi(
+    val query: String,
+    val words: List<WordHit>,
+    /** How many words match in all: [words] are the closest. */
+    val wordCount: Int,
+    val verb: VerbHit?,
+    val content: ContentHits,
+    val points: GrammarPoints,
+) {
+    val isEmpty: Boolean get() = words.isEmpty() && verb == null && content.isEmpty
+}
+
+/**
+ * The one search. Words come from [found], the word list's own search, and the rest is looked up for
+ * the same query, so a page never shows words for one query and lessons for another.
+ */
+@OptIn(ExperimentalCoroutinesApi::class)
+class SearchViewModel(
+    found: Flow<BrowseResults?>,
+    private val content: ContentRepository,
+    private val deck: DeckRepository,
+    settings: SettingsRepository,
+) : ViewModel() {
+    private class Library(val search: ContentSearch, val points: GrammarPoints)
+
+    private val library = flow {
+        val points = content.grammarPoints()
+        emit(
+            Library(
+                ContentSearch(points, content.lessons().lessons, content.mistakes().mistakes, content.situations(), content.reading().texts),
+                points,
+            ),
+        )
+    }
+
+    val state: StateFlow<SearchUi?> = combine(found.filterNotNull(), library, settings.settings, ::Triple)
+        .mapLatest { (results, library, settings) -> search(results, library, settings) }
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private suspend fun search(results: BrowseResults, library: Library, settings: Settings): SearchUi {
+        val query = results.filter.query
+        if (!results.filter.searching) return SearchUi(query, emptyList(), 0, null, ContentHits(), library.points)
+        val closest = results.items.take(WORDS)
+        val entries = deck.getAll(closest.filterIsInstance<BrowseItem.Entry>().map { it.browseRow.row.id })
+        val words = closest.map { item ->
+            when (item) {
+                is BrowseItem.Entry -> {
+                    val row = item.browseRow.row
+                    val written = entries[row.id]?.let { Articles.withArticle(it, settings.region) }
+                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, EnglishChoice.gloss(row.id, row.gloss))
+                }
+                is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
+                is BrowseItem.VerbForm -> WordHit(item.entryId, item.form, null, item.gloss)
+            }
+        }
+        return SearchUi(query, words, results.items.size, verb(query, settings), library.search.search(query), library.points)
+    }
+
+    private suspend fun verb(query: String, settings: Settings): VerbHit? {
+        val typed = BrowseSearch.normalize(query, strictAccents = false).trim()
+        if (INFINITIVE_ENDINGS.none(typed::endsWith)) return null
+        val verb = deck.trainers.conjugationVerbs(settings, allLevels = true)
+            .firstOrNull { BrowseSearch.normalize(it.infinitive, strictAccents = false) == typed } ?: return null
+        val forms = FrenchConjugator.conjugate(verb.infinitive, "verbe")?.tenses?.get(VerbTense.Present).orEmpty()
+        return VerbHit(verb.infinitive, forms.map { it.spoken }.filter { it.isNotBlank() }.take(3).joinToString(", "))
+    }
+
+    companion object {
+        /** How many words the page shows before the link to the word list. */
+        const val WORDS = 5
+
+        private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
+    }
+}
+
+/**
+ * Where a search starts: with [inBar] set, from what is typed in a bar the platform draws, under
+ * another page's title. [focusTicks] goes up each time the search is asked for again while it is open.
+ */
+class SearchStart(val inBar: String? = null, val focusTicks: Int = 0)
+
+/** The one search over the whole app, with what is open beside it on a wide window. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SearchScreen(
+    start: SearchStart,
+    onBack: () -> Unit,
+    onOpenEntry: (String) -> Unit,
+    onOpenGrammarWord: (String) -> Unit,
+    onOpenLink: (AppLink) -> Unit,
+    onOpenPoint: (String) -> Unit,
+    onOpenVerb: (String) -> Unit,
+    onOpenPlace: (SearchPlace) -> Unit,
+    onAllWords: (String) -> Unit,
+    onAdd: (String) -> Unit,
+    wordPane: (@Composable (id: String, onClose: () -> Unit) -> Unit)?,
+    pointPane: @Composable (String) -> Unit,
+    situationPane: @Composable (String) -> Unit,
+) {
+    var typed by rememberSaveable { mutableStateOf("") }
+    val query = start.inBar ?: typed
+    val words = appViewModel(key = "search-words") { BrowseViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, BrowseFilter(query = query)) }
+    val vm = appViewModel(key = "search") { SearchViewModel(words.results, it.content, it.deck, it.settings) }
+    LaunchedEffect(query) { words.query(query) }
+    val ui by vm.state.collectAsStateWithLifecycle()
+    // What shows beside the results, as the kind and id of a link.
+    var open by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val results: @Composable (Boolean) -> Unit = { beside ->
+        fun show(kind: String, id: String, otherwise: (String) -> Unit) = if (beside) open = "$kind:$id" else otherwise(id)
+        Results(
+            ui,
+            typed = query,
+            open = open.takeIf { beside },
+            onWord = { hit -> if (hit.id == null) onOpenGrammarWord(hit.term) else if (wordPane != null) show(WORD, hit.id, onOpenEntry) else onOpenEntry(hit.id) },
+            onPoint = { show(POINT, it, onOpenPoint) },
+            onSituation = { id -> show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) } },
+            onOpenLink = onOpenLink,
+            onOpenVerb = onOpenVerb,
+            onOpenPlace = onOpenPlace,
+            onAllWords = onAllWords,
+            onAdd = onAdd,
+        )
+    }
+    val beside: @Composable (String) -> Unit = { key ->
+        val id = key.substringAfter(':')
+        when (key.substringBefore(':')) {
+            WORD -> wordPane?.invoke(id) { open = null }
+            POINT -> pointPane(id)
+            SITUATION -> situationPane(id)
+        }
+    }
+    // Nothing stands beside a search that has nothing to pick from.
+    val found = query.isNotBlank() && ui?.isEmpty == false
+    val page: @Composable () -> Unit = {
+        ListBesidePage(open.takeIf { found }, beside, if (found) stringResource(Res.string.search_pick) else "") { results(it) }
+    }
+    if (start.inBar != null) {
+        page()
+        return
+    }
+
+    val focus = remember { FocusRequester() }
+    // The cursor goes into the field as the page opens, not again on coming back from a result, and
+    // when the search is asked for once more.
+    var focusedFor by rememberSaveable { mutableIntStateOf(-1) }
+    LaunchedEffect(start.focusTicks) {
+        if (focusedFor == start.focusTicks) return@LaunchedEffect
+        focusedFor = start.focusTicks
+        withFrameNanos {}
+        val _ = runCatching { focus.requestFocus() }
+    }
+    val hint = stringResource(Res.string.browse_home_search)
+    PageScaffold(
+        topBar = {
+            val title = stringResource(Res.string.sidebar_search)
+            ScreenBar(title, onBack = onBack) {
+                TopAppBar(
+                    title = {
+                        SearchField(
+                            query,
+                            { typed = it },
+                            hint,
+                            Modifier.padding(end = Spacing.m).widthIn(max = ReadableWidth).fillMaxWidth().focusRequester(focus),
+                            name = title,
+                        )
+                    },
+                    navigationIcon = {
+                        Tip(stringResource(Res.string.action_back)) {
+                            IconButton(onClick = onBack) {
+                                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+                            }
+                        }
+                    },
+                )
+            }
+        },
+    ) { padding ->
+        SearchInBar(query, hint) { typed = it }
+        Box(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) {
+            page()
+        }
+    }
+}
+
+private const val WORD = "word"
+private const val POINT = "point"
+private const val SITUATION = "situation"
+
+@Composable
+private fun Results(
+    ui: SearchUi?,
+    typed: String,
+    open: String?,
+    onWord: (WordHit) -> Unit,
+    onPoint: (String) -> Unit,
+    onSituation: (String) -> Unit,
+    onOpenLink: (AppLink) -> Unit,
+    onOpenVerb: (String) -> Unit,
+    onOpenPlace: (SearchPlace) -> Unit,
+    onAllWords: (String) -> Unit,
+    onAdd: (String) -> Unit,
+) {
+    val french = frenchUi()
+    val list = rememberLazyListState()
+    // A group shows its first few until the rest are asked for.
+    var whole by rememberSaveable(typed) { mutableStateOf("") }
+    // A new search starts at the top of its results. Coming back from one of them keeps the place.
+    var scrolledFor by rememberSaveable { mutableStateOf(typed) }
+    LaunchedEffect(ui?.query) {
+        val shown = ui?.query ?: return@LaunchedEffect
+        if (shown != typed || shown == scrolledFor) return@LaunchedEffect
+        scrolledFor = shown
+        list.scrollToItem(0)
+    }
+    // A bar only once the search takes a moment, so a quick one doesn't flash it.
+    val behind = typed.isNotBlank() && ui?.query != typed
+    var showBusy by remember { mutableStateOf(false) }
+    LaunchedEffect(behind) {
+        showBusy = false
+        if (behind) {
+            delay(400)
+            showBusy = true
+        }
+    }
+    Column(Modifier.fillMaxSize()) {
+        if (showBusy) {
+            val loading = stringResource(Res.string.browse_loading)
+            LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = Spacing.l).semantics { contentDescription = loading })
+        }
+        if (typed.isBlank()) {
+            Text(
+                stringResource(Res.string.search_hint),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.l),
+            )
+            return@Column
+        }
+        // What was found for the letters before stays until the new results are in.
+        val found = ui?.takeIf { it.query.isNotBlank() } ?: return@Column
+        if (found.isEmpty) {
+            if (found.query == typed) NothingFound(typed.trim(), onAdd)
+            return@Column
+        }
+        LazyScrollCueBox(
+            state = list,
+            fadeColor = MaterialTheme.colorScheme.background,
+            modifier = Modifier.fillMaxSize(),
+            bottomInset = LocalTabBarClearance.current,
+        ) {
+            LazyColumn(
+                state = list,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, top = Spacing.xs, bottom = tabPageBottom(Spacing.xl)),
+            ) {
+                if (found.words.isNotEmpty()) {
+                    group(Res.string.search_words, first = true)
+                    items(found.words, key = { "w:${it.id ?: it.term}" }) { word ->
+                        PlaceRow(
+                            Icons.Outlined.Style,
+                            fr(word.term),
+                            listOfNotNull(word.gender?.let { genderLabel(it) }, en(word.meaning)).joinToString(" · "),
+                            { onWord(word) },
+                            french = true,
+                            open = word.id != null && open == "$WORD:${word.id}",
+                            lines = 1,
+                        )
+                    }
+                    if (found.wordCount > found.words.size) {
+                        item(key = "all-words") {
+                            SeeAll(pluralStringResource(Res.plurals.search_all_words, found.wordCount, grouped(found.wordCount))) { onAllWords(found.query.trim()) }
+                        }
+                    }
+                }
+                val hits = found.content
+                fun <T> some(all: List<T>, name: String): List<T> = if (name in whole) all else all.take(SHOWN)
+                fun rest(size: Int, name: String) {
+                    if (size > SHOWN && name !in whole) {
+                        item(key = "all-$name") { SeeAll(stringResource(Res.string.search_show_all, size)) { whole += name } }
+                    }
+                }
+                if (hits.points.isNotEmpty()) {
+                    group(Res.string.grammar_title)
+                    items(some(hits.points, "points"), key = { "p:${it.id}" }) { point ->
+                        PlaceRow(Icons.Outlined.Spellcheck, point.title(french), point.line(french), { onPoint(point.id) }, open = open == "$POINT:${point.id}")
+                    }
+                    rest(hits.points.size, "points")
+                }
+                if (hits.lessons.isNotEmpty()) {
+                    group(Res.string.sayit_tab_lessons)
+                    items(some(hits.lessons, "lessons"), key = { "l:${it.id}" }) { lesson ->
+                        val title = lesson.title(french)
+                        PlaceRow(
+                            Icons.Outlined.School,
+                            fr(title),
+                            listOfNotNull(lesson.level.name, found.points.of(lesson.id)?.let { fr(it.name(french)) }).joinToString(" · "),
+                            { onOpenLink(AppLink(LinkKind.Lesson, lesson.id, title)) },
+                        )
+                    }
+                    rest(hits.lessons.size, "lessons")
+                }
+                if (hits.practice.isNotEmpty() || found.verb != null) {
+                    group(Res.string.sayit_tab_practice)
+                    found.verb?.let { verb ->
+                        item(key = "verb") {
+                            PlaceRow(Icons.Outlined.Translate, stringResource(Res.string.links_conjugation_tenses, fr(verb.infinitive)), fr(verb.forms), { onOpenVerb(verb.infinitive) })
+                        }
+                    }
+                    items(some(hits.practice, "practice"), key = { "d:${it.key}" }) { hit ->
+                        when (hit) {
+                            is PracticeHit.Trainer -> Place(hit.place, onOpenPlace)
+                            is PracticeHit.Tense -> PlaceRow(
+                                Icons.Outlined.Translate,
+                                stringResource(Res.string.links_conjugation_tenses, tenseLabel(hit.tense)),
+                                tenseHelp(hit.tense),
+                                { onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(hit.tense)), "")) },
+                                lines = 4,
+                            )
+                            is PracticeHit.Slip -> PlaceRow(
+                                Icons.Outlined.ErrorOutline,
+                                hit.mistake.shownTitle(),
+                                stringResource(Res.string.search_mistake_line, hit.mistake.level.name),
+                                { onOpenLink(AppLink(LinkKind.Mistake, hit.mistake.id, hit.mistake.title)) },
+                            )
+                        }
+                    }
+                    rest(hits.practice.size, "practice")
+                }
+                if (hits.situations.isNotEmpty()) {
+                    group(Res.string.sayit_tab_situations)
+                    items(some(hits.situations, "situations"), key = { "s:${it.id}" }) { s ->
+                        PlaceRow(Icons.Outlined.QuestionAnswer, fr(s.title(french)), fr(s.prompt(french)), { onSituation(s.id) }, open = open == "$SITUATION:${s.id}")
+                    }
+                    rest(hits.situations.size, "situations")
+                }
+                if (hits.texts.isNotEmpty()) {
+                    group(Res.string.sayit_tab_reading)
+                    items(some(hits.texts, "texts"), key = { "t:${it.id}" }) { text ->
+                        PlaceRow(
+                            Icons.Outlined.AutoStories,
+                            fr(text.title),
+                            listOf(text.level.name, fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "),
+                            { onOpenLink(AppLink(LinkKind.Reading, text.id, text.title)) },
+                        )
+                    }
+                    rest(hits.texts.size, "texts")
+                }
+                if (hits.places.isNotEmpty()) {
+                    group(Res.string.search_pages)
+                    items(hits.places, key = { "g:$it" }) { Place(it, onOpenPlace) }
+                }
+            }
+        }
+    }
+}
+
+private val PracticeHit.key: String
+    get() = when (this) {
+        is PracticeHit.Trainer -> place.name
+        is PracticeHit.Tense -> tense.name
+        is PracticeHit.Slip -> mistake.id
+    }
+
+/** How many of a group show before the rest are asked for. */
+private const val SHOWN = 5
+
+private fun LazyListScope.group(title: StringResource, first: Boolean = false) {
+    item(key = "h:${title.key}") {
+        GroupHeading(stringResource(title), Modifier.padding(start = PLACE_INSET, end = PLACE_INSET, top = if (first) Spacing.s else Spacing.l, bottom = Spacing.xs))
+    }
+}
+
+@Composable
+private fun Place(place: SearchPlace, onOpen: (SearchPlace) -> Unit) {
+    val look = place.look
+    PlaceRow(look.icon, stringResource(look.title), look.line?.let { stringResource(it) }, { onOpen(place) })
+}
+
+@Composable
+private fun SeeAll(text: String, onClick: () -> Unit) {
+    TextButton(onClick, contentPadding = PaddingValues(horizontal = PLACE_INSET), modifier = Modifier.heightIn(min = 48.dp)) { Text(text) }
+}
+
+@Composable
+private fun NothingFound(query: String, onAdd: (String) -> Unit) {
+    Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Text(
+            stringResource(Res.string.search_none, query),
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.semantics {
+                heading()
+                liveRegion = LiveRegionMode.Polite
+            },
+        )
+        Text(stringResource(Res.string.search_none_help), style = MaterialTheme.typography.bodyLarge)
+        FilledTonalButton(onClick = { onAdd(query) }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
+            Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(Spacing.s))
+            Text(stringResource(Res.string.search_add_own), textAlign = TextAlign.Center)
+        }
+    }
+}

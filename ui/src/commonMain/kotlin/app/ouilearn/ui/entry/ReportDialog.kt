@@ -44,9 +44,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback
 import app.ouilearn.ui.res.Res
@@ -120,6 +122,7 @@ fun GitHubAccountNote() {
     Surface(
         color = MaterialTheme.colorScheme.secondaryContainer,
         shape = MaterialTheme.shapes.small,
+        border = panelOutline(),
         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
     ) {
         Row(Modifier.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -157,17 +160,28 @@ fun ReportButton(
     dialogTitle: StringResource,
     problems: List<CardProblem> = CardProblem.forTexts,
 ) {
-    if (!reportButtonsOn()) return
-    val feedback = rememberFeedback()
-    var open by rememberSaveable { mutableStateOf(false) }
-    val label = stringResource(dialogTitle)
-    BarButton(label, "flag", onClick = { open = true }) {
-        Tip(label) {
-            IconButton(onClick = { open = true }) {
-                Icon(Icons.Outlined.Flag, contentDescription = label)
+    val item = reportItem(kind, title, id, dialogTitle, problems) ?: return
+    BarButton(item.label, item.symbol, onClick = item.onClick) {
+        Tip(item.label) {
+            IconButton(onClick = item.onClick) {
+                Icon(Icons.Outlined.Flag, contentDescription = item.label)
             }
         }
     }
+}
+
+/** The same as an entry of a page's ⋮ menu, or null while **Report buttons** is off. It shows the dialog itself. */
+@Composable
+fun reportItem(
+    kind: String,
+    title: String,
+    id: String,
+    dialogTitle: StringResource,
+    problems: List<CardProblem> = CardProblem.forTexts,
+): MenuItem? {
+    if (!reportButtonsOn()) return null
+    val feedback = rememberFeedback()
+    var open by rememberSaveable { mutableStateOf(false) }
     if (open) {
         ReportDialog(
             onDismiss = { open = false },
@@ -179,4 +193,5 @@ fun ReportButton(
             problems = problems,
         )
     }
+    return MenuItem(stringResource(dialogTitle), "flag") { open = true }
 }

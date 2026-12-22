@@ -22,17 +22,20 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.data.ActivityKind
-import app.ouilearn.data.LastActivity
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.about.AboutScreen
 import app.ouilearn.ui.browse.BrowseScreen
+import app.ouilearn.ui.browse.WordListScreen
+import app.ouilearn.ui.browse.wordsStart
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.TapWords
 import app.ouilearn.ui.components.UnsavedNotice
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
@@ -41,6 +44,8 @@ import app.ouilearn.ui.entry.EntryScreen
 import app.ouilearn.ui.entry.GrammarWordScreen
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.gender.GenderScreen
+import app.ouilearn.ui.grammar.GrammarPointScreen
+import app.ouilearn.ui.grammar.GrammarScreen
 import app.ouilearn.ui.lessons.LessonScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.mistakes.MistakeScreen
@@ -50,14 +55,23 @@ import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.phrasebook.PhrasebookScreen
 import app.ouilearn.ui.phrasebook.PractiseScreen
 import app.ouilearn.ui.phrasebook.SituationScreen
+import app.ouilearn.ui.phrasebook.SituationsScreen
 import app.ouilearn.ui.phrases.PhraseScreen
+import app.ouilearn.ui.reading.ListenScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.routine.RoutineScreen
 import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.search.SearchScreen
+import app.ouilearn.ui.search.SearchStart
+import app.ouilearn.ui.search.look
 import app.ouilearn.ui.settings.SettingsScreen
+import app.ouilearn.ui.share.ShareProgressScreen
+import app.ouilearn.ui.stats.ProgressPart
+import app.ouilearn.ui.stats.ProgressPartScreen
 import app.ouilearn.ui.stats.StatsScreen
 import app.ouilearn.ui.study.StudyScreen
 import app.ouilearn.ui.today.TodayScreen
+import app.ouilearn.ui.topics.TopicScreen
 import app.ouilearn.ui.topics.TopicsScreen
 import app.ouilearn.ui.triage.PickWordsScreen
 import app.ouilearn.ui.triage.TriageScreen
@@ -76,8 +90,11 @@ interface Navigator {
     /** Puts [route] in this page's place, so going back still returns to the page before it. */
     fun replace(route: Any)
 
-    /** Shows the tab at [index] (see [TAB_TODAY] and the rest). */
+    /** Shows the tab at [index] (see [TAB_TODAY] and the rest) at its first page, whatever it was left on. */
     fun showTab(index: Int)
+
+    /** Shows Settings with [folder] open, by the name of its [SettingsFolder]. */
+    fun openSettings(folder: String)
 
     /** Setup is done: Today, with setup gone from the history. */
     fun finishSetup()
@@ -94,15 +111,15 @@ const val TAB_SETTINGS = 4
 
 /**
  * What the five tab pages share with the navigation around them: which part of Learn shows, how
- * often Settings was asked to go back to its top, and whether Browse should put the cursor in its
- * search field.
+ * often Settings was asked to go back to its top or to open at [settingsFolder], and how often the search was asked for again
+ * while it was open, which puts the cursor back in its field.
  */
 class TabState(
     val learnTab: Int,
     val onLearnTab: (Int) -> Unit,
     val settingsResetTick: Int = 0,
-    val searchRequested: Boolean = false,
-    val onSearchShown: () -> Unit = {},
+    val settingsFolder: String? = null,
+    val searchTicks: Int = 0,
 )
 
 /**
@@ -128,39 +145,18 @@ fun isTaskRoute(route: Any): Boolean = when (route) {
  * or null for a page that lays itself out for the width.
  */
 fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
-    OnboardingRoute, TodayRoute, ProgressRoute, SettingsRoute -> null
+    OnboardingRoute, TodayRoute, ProgressRoute, SettingsRoute, GenderRoute, is ProgressPartRoute, ShareProgressRoute -> null
     // A page that is read frames itself, with its overview beside it when there is room (OverviewFrame).
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
-    BrowseRoute, is LookUpRoute -> if (wide) null else ReadableWidth
+    // Browse and its pages show what is open beside their list.
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, ListenRoute, is LookUpRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
 
 private fun phraseKind(route: PhraseRoute) = PhraseKind.entries.firstOrNull { it.name == route.kind } ?: PhraseKind.Expressions
-
-/** What **Continue** on Today goes back to after [route] was open, or null for a page it leaves out. */
-internal fun activityOf(route: Any): LastActivity? = when (route) {
-    GenderRoute -> LastActivity(ActivityKind.Gender)
-    is GenderDrillRoute -> LastActivity(
-        ActivityKind.Gender,
-        when {
-            route.endingsMode -> "endings"
-            route.infinite -> "infinite"
-            else -> "round"
-        },
-    )
-    is ConjugationRoute -> LastActivity(ActivityKind.Conjugation)
-    is PhraseRoute -> LastActivity(ActivityKind.Phrases, phraseKind(route).name)
-    is MistakeRoute -> LastActivity(ActivityKind.Mistake, route.id)
-    // A topic is recorded as its session starts: the same session can be opened from a link.
-    TopicsRoute -> LastActivity(ActivityKind.Topic)
-    is LessonRoute -> LastActivity(ActivityKind.Lesson, route.id)
-    is SituationRoute -> LastActivity(ActivityKind.Situation, route.id)
-    is ReadingRoute -> LastActivity(ActivityKind.Reading, route.id)
-    else -> null
-}
 
 /** Opens the page a link in a lesson, a mistake, a text or a word's notes points to. */
 fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
@@ -188,6 +184,14 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
 @Composable
 private fun Centred(page: @Composable () -> Unit) = CentredOverviewFrame(FocusWidth) { _, _ -> page() }
 
+/** [page] with French whose words open their sheet, and from it their page or a card of the learner's own. */
+@Composable
+private fun Tappable(nav: Navigator, here: String? = null, page: @Composable () -> Unit) = TapWords(
+    onOpenEntry = { if (it != here) nav.open(EntryRoute(it)) },
+    onMakeOwn = { nav.open(EditRoute(term = it)) },
+    content = page,
+)
+
 /** The page for [route], with [nav] for where it leads, under a notice while a change couldn't be saved. */
 @Composable
 fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = noSwipe) {
@@ -205,75 +209,110 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         nav.showTab(TAB_LEARN)
     }
     fun openActivity(kind: RoutineKind) = kind.activity.place.let { if (it is LearnSection) showLearn(it) else nav.open(it) }
-    val opened = activityOf(route)
-    LaunchedEffect(opened) {
-        // A trainer's own page, or the list of topics, keeps what was last practised there.
-        if (opened != null && (opened.targetId != null || container.lastActivity.current.value?.kind != opened.kind)) {
-            container.lastActivity.record(opened.kind, opened.targetId)
-        }
+    LaunchedEffect(route) {
+        // Today offers to finish this one. Going back to a finished lesson, or looking up a rule, doesn't take its place.
+        if (route is LessonRoute && !route.lookedAt && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)
     }
-    // Browse and Look up keep the whole width: with room, the word opens beside the list.
-    val wordPane: (@Composable (String, () -> Unit) -> Unit)? = if (!LocalWideLayout.current) null else { id, onClose ->
-        EntryScreen(
+    val openText = { text: String, paragraph: Int -> nav.open(ReadingRoute(text, paragraph)) }
+    // The pages a wide window also shows beside their list, without a way back there.
+    val pointPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
+        GrammarPointScreen(
             id,
-            onBack = onClose,
-            onEdit = { nav.open(EditRoute(it)) },
+            onBack = onBack,
             onOpenLink = openLink,
-            inPane = true,
+            onOpenText = openText,
         )
+    }
+    val situationPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
+        SituationScreen(
+            id,
+            onBack = onBack,
+            onOpenEntry = { nav.open(EntryRoute(it)) },
+            onOpenLesson = { nav.open(LessonRoute(it)) },
+            onMakeOwn = { nav.open(EditRoute(term = it)) },
+        )
+    }
+    val topicPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
+        TopicScreen(
+            id,
+            onBack = onBack,
+            onPractise = { nav.open(StudyRoute(id)) },
+            onOpenEntry = { nav.open(EntryRoute(it)) },
+        )
+    }
+    fun openPlace(place: SearchPlace) = when (val to = place.look.opens) {
+        is LearnSection -> showLearn(to)
+        is Int -> nav.showTab(to)
+        else -> nav.open(to)
+    }
+    // Browse, the search, and Look up keep the whole width: with room, the word opens beside the list.
+    val wordPane: (@Composable (String, () -> Unit) -> Unit)? = if (!LocalWideLayout.current) null else { id, onClose ->
+        Tappable(nav, here = id) {
+            EntryScreen(
+                id,
+                onBack = onClose,
+                onEdit = { nav.open(EditRoute(it)) },
+                onOpenLink = openLink,
+                onOpenText = openText,
+                inPane = true,
+            )
+        }
     }
     when (route) {
         OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup, onTriage = { nav.open(PickWordsRoute()) })
         TodayRoute -> TodayScreen(
-            onStudy = { nav.open(StudyRoute()) },
-            onStudyReviews = { nav.open(StudyRoute(mode = StudyMode.ReviewsOnly.name)) },
-            onStudyNew = { nav.open(StudyRoute(mode = StudyMode.NewOnly.name)) },
-            onStudyMore = { mode -> nav.open(StudyRoute(mode = mode.name, more = true)) },
-            onStudyTopic = { nav.open(StudyRoute(it)) },
-            onTriage = { nav.open(TriageRoute) },
-            onKnownWords = { nav.open(PickWordsRoute(known = it)) },
-            onTopics = { nav.open(TopicsRoute) },
-            onActivity = { openActivity(it) },
-            onGenderDrill = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
-            onLesson = { nav.open(LessonRoute(it)) },
-            onReading = { nav.open(ReadingRoute(it)) },
-            onAddCard = { nav.open(EditRoute()) },
-            onRoutine = { nav.showTab(TAB_PROGRESS) },
-            onSituation = { nav.open(SituationRoute(it)) },
-            onMistake = { nav.open(MistakeRoute(it)) },
+            onOpen = { nav.open(it) },
+            onLearn = { showLearn(it) },
+            onSettings = { nav.openSettings(it.name) },
         )
         GenderRoute -> {
             swipe(true) {
-                GenderScreen(
-                    onBack = { nav.close() },
-                    onPractise = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
-                    onOpenEntry = { nav.open(EntryRoute(it)) },
-                )
+                Centred {
+                    GenderScreen(
+                        onBack = { nav.close() },
+                        onPractise = { infinite, endingsMode -> nav.open(GenderDrillRoute(infinite, endingsMode)) },
+                        onOpenEntry = { nav.open(EntryRoute(it)) },
+                    )
+                }
             }
         }
         is ConjugationRoute -> {
-            Centred { ConjugationScreen(onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }, preset = Practice.tensesOf(route.tenses)) }
+            Tappable(nav) {
+                Centred {
+                    ConjugationScreen(
+                        onBack = { nav.close() },
+                        onOpenEntry = { nav.open(EntryRoute(it)) },
+                        onOpenLesson = { nav.open(LessonRoute(it, lookedAt = true)) },
+                        preset = Practice.tensesOf(route.tenses),
+                        verb = route.verb,
+                    )
+                }
+            }
         }
         is PhraseRoute -> {
             val kind = phraseKind(route)
-            Centred {
-                PhraseScreen(
-                    kind,
-                    onBack = { nav.close() },
-                    onOpenEntry = { nav.open(EntryRoute(it)) },
-                    onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
-                    focus = Practice.idsOf(route.focus),
-                )
+            Tappable(nav) {
+                Centred {
+                    PhraseScreen(
+                        kind,
+                        onBack = { nav.close() },
+                        onOpenEntry = { nav.open(EntryRoute(it)) },
+                        onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
+                        focus = Practice.idsOf(route.focus),
+                    )
+                }
             }
         }
         is GenderDrillRoute -> {
-            Centred {
-                GenderDrillScreen(
-                    onBack = { nav.close() },
-                    infinite = route.infinite,
-                    endingsMode = route.endingsMode,
-                    onOpenEntry = { nav.open(EntryRoute(it)) },
-                )
+            Tappable(nav) {
+                Centred {
+                    GenderDrillScreen(
+                        onBack = { nav.close() },
+                        infinite = route.infinite,
+                        endingsMode = route.endingsMode,
+                        onOpenEntry = { nav.open(EntryRoute(it)) },
+                    )
+                }
             }
         }
         MistakesRoute -> swipe(true) {
@@ -295,30 +334,71 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 )
             }
         }
-        is DrillRoute -> Centred { DrillScreen(route.mistakeId, onBack = { nav.close() }) }
-        TopicsRoute -> {
-            swipe(true) {
-                TopicsScreen(
+        is DrillRoute -> Tappable(nav) {
+            Centred { DrillScreen(route.mistakeId, onBack = { nav.close() }, onOpenMistake = { nav.open(MistakeRoute(it)) }) }
+        }
+        TopicsRoute -> swipe(true) {
+            TopicsScreen(onBack = { nav.close() }, onOpen = { nav.open(TopicRoute(it)) }, pane = { topicPage(it, null) })
+        }
+        is TopicRoute -> swipe(true) { topicPage(route.id) { nav.close() } }
+        TriageRoute -> swipe(true) { Centred { TriageScreen(onClose = { nav.close() }, onPickWords = { nav.open(PickWordsRoute()) }) } }
+        BrowseRoute, SearchRoute -> {
+            val search: @Composable (SearchStart) -> Unit = { start ->
+                SearchScreen(
+                    start,
                     onBack = { nav.close() },
-                    onStudy = { topicId ->
-                        container.lastActivity.record(ActivityKind.Topic, topicId)
-                        nav.open(StudyRoute(topicId))
-                    },
                     onOpenEntry = { nav.open(EntryRoute(it)) },
+                    onOpenGrammarWord = { nav.open(GrammarWordRoute(it)) },
+                    onOpenLink = openLink,
+                    onOpenPoint = { nav.open(GrammarPointRoute(it)) },
+                    onOpenVerb = { nav.open(ConjugationRoute(verb = it)) },
+                    onOpenPlace = ::openPlace,
+                    onAllWords = { nav.open(WordsRoute(query = it)) },
+                    onAdd = { nav.open(EditRoute(term = it)) },
+                    wordPane = wordPane,
+                    pointPane = { pointPage(it, null) },
+                    situationPane = { situationPage(it, null) },
+                )
+            }
+            if (route == SearchRoute) {
+                swipe(true) { search(SearchStart(focusTicks = tabs.searchTicks)) }
+            } else {
+                BrowseScreen(
+                    onSearch = { nav.open(SearchRoute) },
+                    onAdd = { nav.open(EditRoute()) },
+                    onOpenEntry = { nav.open(EntryRoute(it)) },
+                    onOpen = { nav.open(it) },
+                    search = { search(SearchStart(inBar = it)) },
                 )
             }
         }
-        TriageRoute -> swipe(true) { Centred { TriageScreen(onClose = { nav.close() }, onPickWords = { nav.open(PickWordsRoute()) }) } }
-        BrowseRoute -> BrowseScreen(
-            onOpen = { nav.open(EntryRoute(it)) },
-            onAdd = { nav.open(EditRoute(term = it)) },
-            onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
-            searchRequested = tabs.searchRequested,
-            onSearchShown = tabs.onSearchShown,
-            wordPane = wordPane,
-        )
+        is WordsRoute -> wordsStart(route, container.settingsState.collectAsStateWithLifecycle().value)?.let { start ->
+            swipe(true) {
+                WordListScreen(
+                    onOpen = { nav.open(EntryRoute(it)) },
+                    onAdd = { nav.open(EditRoute(term = it)) },
+                    onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
+                    start = start,
+                    byLevel = route.byLevel,
+                    onBack = { nav.close() },
+                    wordPane = wordPane,
+                )
+            }
+        }
+        GrammarRoute -> swipe(true) {
+            GrammarScreen(onBack = { nav.close() }, onOpen = { nav.open(GrammarPointRoute(it)) }, pane = { pointPage(it, null) })
+        }
+        is GrammarPointRoute -> swipe(true) { pointPage(route.id) { nav.close() } }
+        SituationsRoute -> swipe(true) {
+            SituationsScreen(
+                onBack = { nav.close() },
+                onOpen = { nav.open(SituationRoute(it)) },
+                onPractise = { nav.open(PractiseRoute) },
+                pane = { situationPage(it, null) },
+            )
+        }
         is LookUpRoute -> swipe(true) {
-            BrowseScreen(
+            WordListScreen(
                 onOpen = { nav.open(EntryRoute(it)) },
                 onAdd = { nav.open(EditRoute(term = it)) },
                 onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
@@ -328,9 +408,9 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             )
         }
         PhrasebookRoute -> PhrasebookScreen(
-            onOpen = { nav.open(SituationRoute(it)) },
-            onPractise = { nav.open(PractiseRoute) },
-            onMistakes = { nav.open(MistakesRoute) },
+            onSearch = { nav.open(SearchRoute) },
+            onOpen = { nav.open(it) },
+            onOpenLink = openLink,
             onOpenLesson = { nav.open(LessonRoute(it)) },
             onOpenReading = { nav.open(ReadingRoute(it)) },
             tab = tabs.learnTab,
@@ -348,36 +428,46 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             )
         }
         is PickWordsRoute -> swipe(true) { PickWordsScreen(known = route.known, onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }) }
-        is SituationRoute -> {
-            swipe(true) {
-                SituationScreen(
-                    route.id,
-                    onBack = { nav.close() },
-                    onOpenEntry = { nav.open(EntryRoute(it)) },
-                    onOpenLesson = { nav.open(LessonRoute(it)) },
-                    onMakeOwn = { nav.open(EditRoute(term = it)) },
-                )
-            }
+        is SituationRoute -> swipe(true) { situationPage(route.id) { nav.close() } }
+        ListenRoute -> swipe(true) {
+            ListenScreen(
+                onBack = { nav.close() },
+                onSearch = { nav.open(SearchRoute) },
+                onOpen = { nav.open(ReadingRoute(it, listen = true)) },
+            )
         }
         is ReadingRoute -> {
             swipe(true) {
                 ReadingScreen(
                     route.id,
+                    paragraph = route.paragraph,
+                    listen = route.listen,
                     onBack = { nav.close() },
                     onOpenEntry = { nav.open(EntryRoute(it)) },
                     onMakeOwn = { nav.open(EditRoute(term = it)) },
                     onOpenLink = openLink,
                     // The next text replaces this one, so back still returns to the list.
-                    onOpenReading = { nav.replace(ReadingRoute(it)) },
+                    onOpenReading = { nav.replace(ReadingRoute(it, listen = route.listen)) },
                 )
             }
         }
-        PractiseRoute -> Centred { PractiseScreen(onBack = { nav.close() }) }
+        PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(onBack = { nav.close() }) } }
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onEditRoutine = { nav.open(RoutineRoute) },
-            onOpenRoutineItem = { openActivity(it) },
+            onOpenPart = { nav.open(ProgressPartRoute(it.name)) },
+            onPractise = { nav.open(StudyRoute(words = it.joinToString(","))) },
+            onShare = { nav.open(ShareProgressRoute) },
         )
+        is ProgressPartRoute -> swipe(true) {
+            ProgressPartScreen(
+                part = ProgressPart.entries.firstOrNull { it.name == route.part } ?: ProgressPart.History,
+                onBack = { nav.close() },
+                onEditRoutine = { nav.open(RoutineRoute) },
+                onOpenRoutineItem = { openActivity(it) },
+            )
+        }
+        ShareProgressRoute -> swipe(true) { ShareProgressScreen(onBack = { nav.close() }) }
         SettingsRoute -> SettingsScreen(
             onAbout = { nav.open(AboutRoute) },
             onRoutine = { nav.open(RoutineRoute) },
@@ -389,6 +479,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 nav.restart()
             },
             resetTick = tabs.settingsResetTick,
+            startAt = tabs.settingsFolder,
         )
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
         RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }) }
@@ -402,18 +493,22 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpenEntry = { nav.open(EntryRoute(it)) },
                 // The next session takes this one's place, so Close still goes back where it started.
                 onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more)) },
+                words = route.words,
             )
         }
         is EntryRoute -> {
             var noteFocused by remember { mutableStateOf(false) }
             swipe(!noteFocused) {
-                EntryScreen(
-                    route.id,
-                    onBack = { nav.close() },
-                    onEdit = { nav.open(EditRoute(it)) },
-                    onOpenLink = openLink,
-                    onNoteFocusChanged = { noteFocused = it },
-                )
+                Tappable(nav, here = route.id) {
+                    EntryScreen(
+                        route.id,
+                        onBack = { nav.close() },
+                        onEdit = { nav.open(EditRoute(it)) },
+                        onOpenLink = openLink,
+                        onOpenText = openText,
+                        onNoteFocusChanged = { noteFocused = it },
+                    )
+                }
             }
         }
         is GrammarWordRoute -> swipe(true) {

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -35,12 +36,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.ButtonShapes
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -48,8 +51,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -81,13 +90,37 @@ fun pressShapes(shape: Shape = ButtonDefaults.shape): ButtonShapes {
     return ButtonDefaults.shapes(shape, pressed)
 }
 
+/** A round pale button with an icon alone, outlined with **Higher contrast** on like the other pale ones. */
+@Composable
+fun TonalIconButton(onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: @Composable () -> Unit) {
+    OutlinedIconButton(
+        onClick = onClick,
+        modifier = modifier,
+        enabled = enabled,
+        colors = IconButtonDefaults.filledTonalIconButtonColors(),
+        border = if (enabled) panelOutline() else null,
+        content = icon,
+    )
+}
+
 /**
- * Colours for an outlined answer button: plain until answered, then the [right] answer in the
- * secondary container, blending in on the theme's effects spring rather than switching. A wrong pick
- * stays plain, with its cross and [answerBorder], so the right answer is what stands out.
+ * An answer to pick, as an outlined button. Once the question is [answered] its text is plain, as
+ * there is nothing left to press, and the [right] one blends
+ * into the secondary container on the theme's effects spring, rather than switching. A [wrong] pick
+ * stays plain, with its cross and a thin outline in the cross's red, softened, so the right answer
+ * is what stands out. With **Higher contrast** on, the right answer has a thick outline instead and
+ * the wrong one a dashed one, so they differ without their colours.
  */
 @Composable
-fun answerColors(right: Boolean): ButtonColors {
+fun AnswerButton(
+    onClick: () -> Unit,
+    answered: Boolean,
+    right: Boolean,
+    wrong: Boolean,
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    content: @Composable RowScope.() -> Unit,
+) {
     val scheme = MaterialTheme.colorScheme
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
     // Plain is the page's own colour made clear, so the blend never passes through grey.
@@ -96,18 +129,46 @@ fun answerColors(right: Boolean): ButtonColors {
         spec,
         label = "answer container",
     )
-    val content by animateColorAsState(if (right) scheme.onSecondaryContainer else scheme.primary, spec, label = "answer content")
-    return ButtonDefaults.outlinedButtonColors(containerColor = container, contentColor = content)
+    val ink by animateColorAsState(
+        when {
+            right -> scheme.onSecondaryContainer
+            answered -> scheme.onSurface
+            else -> scheme.primary
+        },
+        spec,
+        label = "answer content",
+    )
+    val contrast = LocalHighContrast.current
+    val dashed = contrast && wrong
+    OutlinedButton(
+        onClick = onClick,
+        // The dashes are drawn round the button's usual shape, so it keeps that while pressed.
+        shapes = if (dashed) ButtonDefaults.shapes(ButtonDefaults.shape, ButtonDefaults.shape) else pressShapes(),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = container, contentColor = ink),
+        border = when {
+            dashed -> null
+            wrong -> BorderStroke(1.dp, scheme.error.copy(alpha = 0.5f))
+            right && contrast -> BorderStroke(ANSWER_OUTLINE, scheme.primary)
+            else -> ButtonDefaults.outlinedButtonBorder(enabled = true)
+        },
+        contentPadding = contentPadding,
+        modifier = modifier.then(if (dashed) Modifier.dashedOutline(scheme.error, ButtonDefaults.shape) else Modifier),
+        content = content,
+    )
 }
 
-/**
- * The outline of an answer button, in the cross's red around a [wrong] pick. The red is softened,
- * except with **Higher contrast** on, where it would be fainter than the outlines around it.
- */
-@Composable
-fun answerBorder(wrong: Boolean): BorderStroke {
-    if (!wrong) return ButtonDefaults.outlinedButtonBorder(enabled = true)
-    return BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = if (LocalHighContrast.current) 1f else 0.5f))
+/** The thick outline of an answer with **Higher contrast** on. */
+private val ANSWER_OUTLINE = 3.dp
+
+/** Drawn inside the edge, as a button's own outline is. */
+private fun Modifier.dashedOutline(color: Color, shape: Shape): Modifier = drawWithCache {
+    val width = ANSWER_OUTLINE.toPx()
+    val outline = shape.createOutline(Size(size.width - width, size.height - width), layoutDirection, this)
+    val stroke = Stroke(width, pathEffect = PathEffect.dashPathEffect(floatArrayOf(width * 2.5f, width * 1.5f)))
+    onDrawWithContent {
+        drawContent()
+        translate(width / 2, width / 2) { drawOutline(outline, color, style = stroke) }
+    }
 }
 
 /** One choice in [ConnectedChoices]: its name, the icon it shows while chosen, and how many items it holds, if that is worth showing. */
@@ -118,7 +179,8 @@ class ConnectedChoice(val label: String, val icon: ImageVector, val count: Int? 
  * chosen one fills, widens, rounds into a pill and shows its icon. On a wide screen the group keeps
  * to a phone's width rather than stretching. Every name is drawn at one size that fits the narrowest
  * a button ever gets, so no name is smaller than another or changes size when chosen. A count sits
- * on its own line under its name, so it never makes the names smaller. [role] is what a screen
+ * on its own line under its name, so it never makes the names smaller. With [everyIcon] each button
+ * shows its icon, as long as that leaves every name its full size. [role] is what a screen
  * reader calls each button: tabs for sections, radio buttons for a mode.
  */
 @Composable
@@ -128,6 +190,7 @@ fun ConnectedChoices(
     onSelect: (Int) -> Unit,
     padding: PaddingValues = PaddingValues(0.dp),
     role: Role = Role.Tab,
+    everyIcon: Boolean = false,
 ) {
     val animate = LocalAnimations.current
     val motion = MaterialTheme.motionScheme
@@ -138,7 +201,11 @@ fun ConnectedChoices(
             .widthIn(max = CHOICES_MAX_WIDTH)
             .padding(padding),
     ) {
-        val nameSize = sharedLabelSize(choices.map { it.label }, choiceNameRoom(maxWidth, choices.size), MaterialTheme.typography.labelLarge)
+        val names = choices.map { it.label }
+        val style = MaterialTheme.typography.labelLarge
+        val allIcons = everyIcon && labelsFit(names, iconNameRoom(maxWidth, choices.size), style, min = style.fontSize)
+        val nameSize = if (allIcons) style.fontSize else sharedLabelSize(names, choiceNameRoom(maxWidth, choices.size), style)
+        val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else CHOSEN_WIDTH
         Row(
             horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
             modifier = Modifier.selectableGroup(),
@@ -148,7 +215,7 @@ fun ConnectedChoices(
                 val spoken = choice.count?.let { "${choice.label} $it" } ?: choice.label
                 // The chosen button widens into its neighbours to make room for its icon, so the names keep their size.
                 val width by animateFloatAsState(
-                    targetValue = if (isChosen) CHOSEN_WIDTH else 1f,
+                    targetValue = if (isChosen) chosenWidth else 1f,
                     animationSpec = if (animate) motion.fastSpatialSpec() else snap(),
                     label = "choice width",
                 )
@@ -161,6 +228,7 @@ fun ConnectedChoices(
                         choices.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
                         else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
                     },
+                    border = if (isChosen) null else panelOutline(),
                     contentPadding = PaddingValues(horizontal = CHOICE_PADDING),
                     modifier = Modifier
                         .weight(width)
@@ -173,9 +241,9 @@ fun ConnectedChoices(
                             if (choice.enabled) onClick { onSelect(i); true } else disabled()
                         },
                 ) {
-                    // Only the chosen button shows its icon, which leaves the others room for their names.
+                    // Where there isn't room for all of them, only the chosen button shows its icon.
                     AnimatedVisibility(
-                        visible = isChosen,
+                        visible = isChosen || allIcons,
                         enter = if (animate) expandHorizontally(motion.fastSpatialSpec()) + fadeIn(motion.fastEffectsSpec()) else EnterTransition.None,
                         exit = if (animate) shrinkHorizontally(motion.fastSpatialSpec()) + fadeOut(motion.fastEffectsSpec()) else ExitTransition.None,
                     ) {
@@ -208,9 +276,18 @@ fun choiceNameRoom(width: Dp, count: Int): Dp {
     return minOf(plain, chosen) - 1.dp
 }
 
+/** The room a name has beside its icon in the narrower buttons, those not chosen, when every button shows one. */
+private fun iconNameRoom(width: Dp, count: Int): Dp {
+    val buttons = width - ButtonGroupDefaults.ConnectedSpaceBetween * (count - 1)
+    return buttons / (count - 1 + CHOSEN_WIDTH_ICONS) - CHOICE_PADDING * 2 - CHOICE_ICON - ToggleButtonDefaults.IconSpacing - 1.dp
+}
+
 private val CHOICES_MAX_WIDTH = 560.dp
 private val CHOICE_PADDING = 8.dp
 private val CHOICE_ICON = 18.dp
 
 /** How much wider the chosen button is than the others. */
 private const val CHOSEN_WIDTH = 1.35f
+
+/** The same where every button shows its icon, so the chosen one needs no more room than the others. */
+private const val CHOSEN_WIDTH_ICONS = 1.08f

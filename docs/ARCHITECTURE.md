@@ -39,8 +39,9 @@ There is no dependency injection framework. `AppData` in `data` builds the repos
 | `frequency.json` | The word list: about 19,700 cards for the most frequent lemmas of Lexique | `tools/build_frequency_deck.py` |
 | `sentences.json` | Lesson key phrases and corrected Common mistakes examples, as cards | `tools/build_sentences.py` |
 | `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` |
-| `situations.json` | Situations for **Learn** → **Situations** | by hand |
+| `situations.json` | Situations for **Browse** → **Situations** | by hand |
 | `lessons.json` | Lessons for **Learn** → **Lessons** | `tools/build_lessons.py` from `tools/lessons/` |
+| `points.json` | Grammar points for **Browse** → **Grammar**, each with its names, lessons, common mistakes, tenses, and sentences from the texts | `tools/build_points.py` from `tools/lessons/points.py` |
 | `reading.json` | The texts of **Learn** → **Reading**, with their notes, glossaries, and questions | `tools/build_reading.py` from `tools/reading/` |
 | `grammar.json` | Meanings of the small grammar words, shown when one is tapped | by hand |
 | `forms.json` | Inflected forms of the deck words, so any word in a sentence can be tapped | `tools/build_forms.py` from Lexique |
@@ -82,12 +83,14 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 | `cards` | `entryId`, `direction` | FSRS state (stability, difficulty, due, state, step), flag (none, shaky, mastered, ignored), priority |
 | `reviews` | autoincrement | Every review: rating, time taken, state before, and resulting interval. Used for stats and streaks |
 | `entry_topics` | `topic`, `entryId` | Which entries belong to which topic, across all decks |
-| `notes` | `entryId` | The learner's own note on a card. Bundled cards can have one too; deck updates never touch it |
+| `notes` | `entryId` | The learner's own note on a card. Bundled cards can have one too; deck updates never touch it (`Notes`) |
+| `free_notes`, `note_links`, `note_words` | `id`, `noteId` | The learner's free notes, the pages they are linked to, and the words added to the cards from them |
+| `note_versions`, `deleted_notes` | `noteId`, `id` | What a restore needs to know about notes of both kinds ([DATA.md](DATA.md#notes)) |
 | `lesson_records`, `lesson_marks` | `lessonId` | Each lesson's best run, and lessons marked done or not done by hand (`LessonProgress`) |
 | `gender_missed` | `entryId` | Nouns missed in Le or la, with `seq` for their order (`GenderHistory`) |
 | `activity_counts` | `name` | Practice totals, today's routine counts and their day (`ActivityProgress`) |
 | `readings_done`, `readings_today`, `routine_days` | `readingId`, `day` | Texts read, texts opened today, and study days with the whole routine done |
-| `goal_days` | `day` | Study days on which the daily goal was met, as they happened (`ActivityProgress`) |
+| `goal_days`, `rest_days` | `day` | Study days on which the daily goal was met, as they happened, and those on which the routine asked for nothing (`ActivityProgress`) |
 
 The progress stores in the last five rows (`data/Progress.kt`) answer from memory. They save in the background through `ProgressWriter`, one save at a time and in order.
 
@@ -115,7 +118,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 2. For additive changes (a new table, or a new column with a default), add `AutoMigration(from = old, to = new)`. For renames and data moves, add a `Migration` to `OuiDatabase.MIGRATIONS`.
 3. Build once and the new schema appears in `data/schemas/`. Commit it. CI fails if you forget.
 
-`MigrationTest` rebuilds every old schema from those files and fills it with a studied card and a review. It then opens the database with the current code and checks the progress is still there. It lives in the app and runs under Robolectric, because it builds the old schemas with Android's SQLite.
+`MigrationTest` rebuilds every old schema from those files and fills it with a studied card, a review, a note, and a row of every other progress table. It then opens the database with the current code and checks that all of it is still there. It lives in the app and runs under Robolectric, because it builds the old schemas with Android's SQLite.
 
 ### Settings
 
@@ -123,7 +126,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 
 ### The words
 
-`DeckRepository` reads entries, notes, and topics, and installs the bundled decks. The rest of what the app asks of the words is in five parts it holds:
+`DeckRepository` reads entries, notes, and topics, and installs the bundled decks. The rest of what the app asks of the words is in six parts it holds:
 
 | Part | What it answers |
 | --- | --- |
@@ -131,6 +134,7 @@ Schemas are exported to `data/schemas/`. There is deliberately no destructive fa
 | `deck.answers` (`AnswerWords`) | Other words a typed or heard answer can be |
 | `deck.trainers` (`TrainerWords`) | Nouns, verbs, phrases, and situations for the trainers |
 | `deck.own` (`OwnCards`) | The learner's own cards |
+| `deck.notes` (`Notes`) | The learner's notes, on words and free ones |
 | `deck.search` (`SearchTexts`) | The text Browse searches |
 
 A list worked out from every card is kept in `KeptLists` until the cards change. Anything that changes entries calls its `clear()` once the change is saved.
@@ -143,8 +147,8 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | --- | --- |
 | [Study session](STUDYING.md) | `ui/study`, `data/SessionCards.kt`, `data/StudyRepository.kt`, `core/srs`, `core/answer` |
 | [Sorting easier words](STUDYING.md#sorting-easier-words) | `ui/triage`, `data/Triage.kt` |
-| Today | `ui/today`, `ui/components/Offer.kt` |
-| A word's page | `ui/entry`, `ui/components/EntryDetails.kt` |
+| [Today](FEATURES.md#today) | `ui/today`, `ui/components/Offer.kt`, `core/today`, `data/CardPace.kt` |
+| [A word's page](FEATURES.md#a-words-page) | `ui/entry`, `ui/components/EntryDetails.kt`, `data/WordSentences.kt` |
 | [Le or la](FEATURES.md#le-or-la) | `ui/gender`, `core/gender` |
 | [Conjugation](FEATURES.md#conjugation) | `ui/conjugation`, `core/conjugation` |
 | [Phrase trainers](FEATURES.md#phrase-trainers) | `ui/phrases`, `core/phrases` |
@@ -156,9 +160,11 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Tapping words](FEATURES.md#tapping-words) | `core/text/WordMarker.kt`, `ui/components/Words.kt` |
 | [Links and info](FEATURES.md#links-and-info) | `ui/components/Links.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
+| [Search](FEATURES.md#search) | `ui/search`, `core/search` |
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `ui/routine` |
 | [Streak](FEATURES.md#streak) | `StatsRepository`, `RoutineTracker`, `ActivityProgress` |
 | [Progress](FEATURES.md#progress) | `ui/stats` |
+| [Sharing progress](FEATURES.md#sharing-progress) | `ui/share`, `data/SharedProgress.kt` |
 | [Interface language](FEATURES.md#interface-language) | `ui/AppLanguage.kt` |
 | [English spelling](FEATURES.md#english-spelling) | `core/english/EnglishSpelling.kt`, `ui/EnglishChoice.kt` |
 | [Punctuation](FEATURES.md#punctuation) | `core/text/Punctuation.kt`, `ui/components/French.kt` |
@@ -189,7 +195,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Change entries in the database | Call `KeptLists.clear()` after the save (`DeckRepository.invalidateCaches()` from outside its parts), or lists worked out from them stay old |
 | Add a setting | Give it one line in `StoredSettings.kt`. Its key never changes |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
-| Add a kind of practice | Add a `RoutineKind` with its line in `activity`, and in `activityOf` what **Continue** on Today opens |
+| Add a kind of practice | Add a `RoutineKind` with its line in `activity`, and in `activityOf` what Today opens to go back to it |
 | Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions |
 | Rename or remove content | List its ID in `ids.json`. An ID is never used again for something else |
 | Change a table | Add a migration and commit the schema |

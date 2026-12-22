@@ -16,10 +16,8 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.data.db.EntryRow
-import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.TopicCount
-import app.ouilearn.data.db.writeTransaction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.Flow
@@ -40,7 +38,7 @@ class DeckRepository(
     private val db: OuiDatabase,
     private val settings: SettingsRepository,
     val content: ContentRepository,
-    private val saver: Saver = Saver.Once,
+    saver: Saver = Saver.Once,
 ) {
     private val installer = DeckInstaller(db)
     private val kept = KeptLists()
@@ -49,7 +47,8 @@ class DeckRepository(
     val finder = WordFinder(db, content, kept)
     val answers = AnswerWords(db, content, kept)
     val trainers = TrainerWords(db, content, finder, kept)
-    val own = OwnCards(db, settings, saver, kept)
+    val notes = Notes(db, saver, content::idChanges)
+    val own = OwnCards(db, settings, saver, kept, notes)
     val search = SearchTexts(db, kept)
 
     fun observe(id: String): Flow<Entry?> = db.entries().observe(id).map { it?.let { e -> decodeEntry(e.json) } }
@@ -85,22 +84,19 @@ class DeckRepository(
     suspend fun notesFor(ids: Collection<String>): Map<String, String> =
         ids.chunked(QUERY_CHUNK).flatMap { db.notes().forEntries(it) }.associate { it.entryId to it.text }
 
-    suspend fun saveNote(id: String, text: String) {
-        saver.save {
-            if (text.isBlank()) db.notes().delete(id) else db.writeTransaction {
-                // A note saved as its card is deleted would stay behind, in every backup, with no card.
-                if (db.entries().get(id) != null) db.notes().upsert(listOf(NoteEntity(id, text.trim(), nowMillis())))
-            }
-        }
-    }
+    suspend fun saveNote(id: String, text: String) = notes.saveOnWord(id, text)
 
     /**
-     * Every entry the learner has started or marked as known, kept up to date, so a word marked as
+     * Every word the learner has started or marked as known, kept up to date, so a word marked as
      * known on its page loses its underline at once.
      */
-    fun observeKnownIds(): Flow<Set<String>> = db.cards().observeKnownIds().map { it.toSet() }
+    fun observeStartedIds(): Flow<Set<String>> = db.cards().observeStartedIds().map { it.toSet() }
 
-    /** Which of these entries the learner has started or marked as known. */
+    /** Which of these words the learner has started or marked as known: those that are no longer new to them. */
+    suspend fun startedAmong(ids: Collection<String>): Set<String> =
+        ids.chunked(QUERY_CHUNK).flatMap { db.cards().startedAmong(it) }.toSet()
+
+    /** Which of these words the learner knows. Fewer than [startedAmong]: a word in its first steps isn't known yet. */
     suspend fun knownAmong(ids: Collection<String>): Set<String> =
         ids.chunked(QUERY_CHUNK).flatMap { db.cards().knownAmong(it) }.toSet()
 

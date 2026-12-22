@@ -194,13 +194,17 @@ The learning content stays in English: card meanings, lesson explanations, commo
 - one adaptive icon per choice under **Settings → Appearance → App icon**, in `app/src/main/res/mipmap-anydpi/`: `ic_launcher` is the default, `ic_launcher_original` is the original red one, and `ic_launcher_wallpaper` is the one in the wallpaper's colours
 - `fastlane/metadata/android/en-US/images/icon.svg`
 
-Render the SVG to a 512×512 `icon.png` beside it (any browser or `rsvg-convert -w 512 icon.svg > icon.png`) and commit both. Keep every shape inside the 66 dp safe circle so no launcher mask cuts it.
+`make_desktop_icons.py`, below, renders the SVG to the 512×512 `icon.png` beside it. Commit both. Keep every shape inside the 66 dp safe circle so no launcher mask cuts it.
 
-Each icon's colours are the `launcher_*` colours in `app/src/main/res/values/colors.xml`: a flat background, the bubble, the line and dots, and the last dot. The default icon's colours are also `BACKGROUND`, `ACCENT`, and `ACCENT_LAST` in `make_icon.py`, for the SVG. Keep the two the same, since the shortcut icons use `launcher_background` too. The wallpaper icon takes the system's colours from `values-v31/colors.xml`, and is only offered on Android 12 and later. Every icon shares the monochrome layer, the bubble with the line and dots cut out, kept as one traced outline in `MONOCHROME`. After a change, also run `python3 tools/make_feature_graphic.py`, which draws Google Play's feature graphics, the Microsoft Store's hero art, and its tile icon from the same shapes and colours. Run it after `make_desktop_icons.py`, since the tile is the desktop icon at 300 px.
+Each icon's colours are the `launcher_*` colours in `app/src/main/res/values/colors.xml`: a flat background, the bubble, the line and dots, the last dot, and the pale circle behind it. The default icon's colours are also `BACKGROUND`, `ACCENT`, `ACCENT_LAST`, and `HALO` in `make_icon.py`, for the SVG. Keep the two the same, since the shortcut icons use `launcher_background` too. The wallpaper icon takes the system's colours from `values-v31/colors.xml`, and is only offered on Android 12 and later. The original red icon has a line of its own, `ORIGINAL_REVIEWS`, thinner and with four dots, so changing `REVIEWS` leaves it as it is.
+
+The monochrome layer, for Android's themed icons, is the bubble with the line and dots cut out. The default and wallpaper icons share one traced outline, kept in `MONOCHROME`, and the original red icon has its own, `ORIGINAL_MONOCHROME`. After changing `REVIEWS` or `BUBBLE`, run `python3 tools/make_icon.py --trace` (which needs shapely), and put the path it prints there.
+
+`python3 tools/make_feature_graphic.py` draws Google Play's feature graphics, the Microsoft Store's hero art, and its tile icon. The pictures have the line with four dots. The tile is the desktop icon at 300 px, so run the script after `make_desktop_icons.py`.
 
 The desktop app's icons come from the same shapes. `python3 tools/make_desktop_icons.py` (which needs `rsvg-convert`, from librsvg) writes two designs as SVGs in `desktop/packaging/icons`:
 
-- for Windows and Linux, a free-standing bubble: the phone icon's white bubble and green line with a dark grey outline, simpler below 32 px
+- for Windows and Linux, a free-standing bubble: the phone icon's white bubble and green line with a dark grey outline, simpler up to 32 px
 - for macOS, the dark tile in Apple's rounded square
 
 It then renders them into:
@@ -208,6 +212,7 @@ It then renders them into:
 - `desktop/packaging/ouilearn.png`, `.ico`, and `.icns`
 - the Microsoft Store package's tiles, in `desktop/packaging/msix/Assets`
 - the window icon, and the tray icon at each size a tray asks for, in `desktop/src/jvmMain/resources`
+- the store icon, `fastlane/metadata/android/en-US/images/icon.png`
 - the iPhone and iPad icons, from the phone's square at 1024 px, in `ios/App/Assets.xcassets`: the green icon and the original red one, each also on a clear background for the dark Home Screen and in greys for the tinted one
 
 Run it after changing the shapes.

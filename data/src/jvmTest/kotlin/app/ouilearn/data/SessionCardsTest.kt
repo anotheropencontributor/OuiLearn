@@ -218,4 +218,14 @@ class SessionCardsTest {
         assertEquals("c", session.current?.entryId)
         assertEquals(0, session.left)
     }
+
+    @Test
+    fun theWordsThatSlippedCanBeGoneOverOnceMore() {
+        val session = session(fresh("new"), review("old"), review("fine"))
+        for (rating in listOf(Rating.Again, Rating.Again, Rating.Good)) {
+            session.next(0)
+            session.answer(review(session.current!!.entryId), rating)
+        }
+        assertEquals(listOf("old"), session.slipped(new = setOf("new")).map { it.entryId })
+    }
 }

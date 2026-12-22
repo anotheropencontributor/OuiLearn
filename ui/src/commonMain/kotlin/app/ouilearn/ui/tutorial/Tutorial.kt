@@ -153,8 +153,8 @@ private val tourPages = listOf(
 internal val TOUR_PAGES: Int get() = tourPages.size
 
 /**
- * The tab a page is about, by its icon and its name: the tab bar shows icons only, so this is where
- * a new learner sees which icon is which.
+ * The tab a page is about, by its icon and its name: so a new learner sees which tab it
+ * is, also with small tabs, which show icons only.
  */
 @Composable
 private fun TabName(index: Int, label: String) {

@@ -111,7 +111,7 @@ class TimeZoneChangeTest {
         val inUtc = setUp(settings)
         val progress = Progress(db, backgroundScope)
         progress.load()
-        val routine = RoutineTracker(db, settings, progress.activity, backgroundScope)
+        val routine = RoutineTracker(db, settings, progress.activity, progress.lessons, backgroundScope)
         fun reviews() = routine.today.value?.status?.items?.single { it.item.kind == RoutineKind.Reviews }?.done
         until { reviews() != null }
         assertEquals(inUtc, reviews())

@@ -17,9 +17,11 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -51,12 +53,18 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.coerceIn
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import kotlinx.coroutines.launch
@@ -64,20 +72,51 @@ import kotlinx.coroutines.launch
 /** A tab as the pill shows it: its icon, a filled one while it is open, and its name. */
 internal class PillTab(val label: String, val icon: ImageVector, val selectedIcon: ImageVector)
 
-/** Height of the pill; with [PILL_GAP] below it and [PILL_BREATHING] above, the room a page leaves for it. */
-internal val PILL_HEIGHT = 56.dp
+/**
+ * How big the pill is, and the size of the names under its icons, or null with icons alone. With
+ * [PILL_GAP] below it and [PILL_BREATHING] above, its [height] is the room a page leaves for it.
+ */
+internal class PillSize(val itemWidth: Dp, val nameSize: TextUnit?) {
+    val itemHeight: Dp get() = if (nameSize == null) ITEM_HEIGHT else NAMED_ITEM_HEIGHT
+    val height: Dp get() = itemHeight + PILL_PADDING * 2
+}
+
+/**
+ * The size for a pill of these [names] at most [maxWidth] wide. The names all take one size. At a
+ * larger text size the tabs widen for them, as far as the screen allows. The names go when the
+ * learner wants [small] tabs, and at a text size where the longest doesn't fit its tab even then.
+ */
+@Composable
+internal fun pillSize(names: List<String>, maxWidth: Dp, small: Boolean): PillSize {
+    val share = (maxWidth - PILL_PADDING * 2) / names.size
+    val style = nameStyle()
+    val named = listOf(NAMED_ITEM_WIDTH, WIDEST_NAMED_ITEM).map { share.coerceIn(48.dp, it) }
+        .firstOrNull { !small && labelsFit(names, it - NAME_PADDING * 2, style, min = SMALLEST_NAME) }
+        ?: return PillSize(share.coerceIn(48.dp, ITEM_WIDTH), null)
+    return PillSize(named, sharedLabelSize(names, named - NAME_PADDING * 2, style, min = SMALLEST_NAME))
+}
+
+/** A little smaller than the app's labels, as names under icons usually are, with lines as close. */
+@Composable
+private fun nameStyle(): TextStyle = MaterialTheme.typography.labelMedium.copy(fontSize = 12.sp, lineHeight = 15.sp)
+
 internal val PILL_GAP = 12.dp
 internal val PILL_BREATHING = 12.dp
 private val PILL_PADDING = 4.dp
 private val ITEM_HEIGHT = 48.dp
 private val ITEM_WIDTH = 52.dp
+private val NAMED_ITEM_HEIGHT = 54.dp
+private val NAMED_ITEM_WIDTH = 72.dp
+private val WIDEST_NAMED_ITEM = 88.dp
+private val NAME_PADDING = 2.dp
+private val SMALLEST_NAME = 11.sp
 
 /**
- * The five tabs on a phone: icons in a rounded bar floating above the bottom edge, with the page
+ * The five tabs on a phone: icons with their names in a rounded bar floating above the bottom edge, with the page
  * visible around it. The open tab sits on a soft pill that travels to the next tab with a spring,
  * its leading edge a little ahead of its trailing one, so it stretches as it goes and settles in
- * place. Each tab's name is its TalkBack label and shows as a tooltip on a long press or on hover.
- * Narrow windows shrink the tabs, never below a 48 dp target.
+ * place. Each tab's name is its TalkBack label, and where [size] has no room for names they show as
+ * tooltips on a long press or on hover. Narrow windows shrink the tabs, never below a 48 dp target.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,11 +124,10 @@ internal fun TabPill(
     tabs: List<PillTab>,
     selected: Int,
     onSelect: (Int) -> Unit,
-    maxWidth: Dp,
+    size: PillSize,
     highContrast: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val itemWidth = ((maxWidth - PILL_PADDING * 2) / tabs.size).coerceIn(48.dp, ITEM_WIDTH)
     val animate = LocalAnimations.current
     val speed = LocalAnimationSpeed.current.coerceAtLeast(0.1f)
     val start = selected.coerceAtLeast(0).toFloat()
@@ -127,21 +165,21 @@ internal fun TabPill(
             Modifier
                 .padding(PILL_PADDING)
                 .drawBehind {
-                    val unit = itemWidth.toPx()
+                    val unit = size.itemWidth.toPx()
                     val left = near.value * unit
                     val width = (far.value - near.value) * unit
-                    val x = if (layoutDirection == LayoutDirection.Rtl) size.width - left - width else left
+                    val x = if (layoutDirection == LayoutDirection.Rtl) this.size.width - left - width else left
                     drawRoundRect(
                         color = indicator.copy(alpha = indicator.alpha * shown),
                         topLeft = Offset(x, 0f),
-                        size = Size(width, size.height),
-                        cornerRadius = CornerRadius(size.height / 2f),
+                        size = Size(width, this.size.height),
+                        cornerRadius = CornerRadius(this.size.height / 2f),
                     )
                 }
                 .selectableGroup(),
         ) {
             tabs.forEachIndexed { i, tab ->
-                PillItem(tab, selected = i == selected, width = itemWidth, onClick = { onSelect(i) })
+                PillItem(tab, selected = i == selected, size = size, onClick = { onSelect(i) })
             }
         }
     }
@@ -149,7 +187,7 @@ internal fun TabPill(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PillItem(tab: PillTab, selected: Boolean, width: Dp, onClick: () -> Unit) {
+private fun PillItem(tab: PillTab, selected: Boolean, size: PillSize, onClick: () -> Unit) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val motion = MaterialTheme.motionScheme
@@ -159,34 +197,48 @@ private fun PillItem(tab: PillTab, selected: Boolean, width: Dp, onClick: () -> 
         motion.defaultEffectsSpec(),
         label = "tab tint",
     )
+    val item: @Composable () -> Unit = {
+        Box(
+            Modifier
+                .size(size.itemWidth, size.itemHeight)
+                .selectable(selected = selected, interactionSource = interaction, indication = null, role = Role.Tab, onClick = onClick)
+                .semantics { contentDescription = tab.label },
+            contentAlignment = Alignment.Center,
+        ) {
+            // Only the press is cut to the rounded shape: « Aujourd’hui » can be as wide as its tab.
+            Box(Modifier.matchParentSize().clip(CircleShape).indication(interaction, ripple()))
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Icon(
+                    if (selected) tab.selectedIcon else tab.icon,
+                    contentDescription = null,
+                    tint = tint,
+                    modifier = Modifier.graphicsLayer {
+                        scaleX = scale
+                        scaleY = scale
+                    },
+                )
+                if (size.nameSize != null) {
+                    Text(
+                        tab.label,
+                        style = nameStyle().copy(fontSize = size.nameSize),
+                        color = tint,
+                        maxLines = 1,
+                        softWrap = false,
+                        // The tab is read out by its name already.
+                        modifier = Modifier.clearAndSetSemantics {},
+                    )
+                }
+            }
+        }
+    }
+    if (size.nameSize != null) {
+        item()
+        return
+    }
     TooltipBox(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
         tooltip = { PlainTooltip { Text(tab.label) } },
         state = rememberTooltipState(),
-    ) {
-        Box(
-            Modifier
-                .size(width, ITEM_HEIGHT)
-                .clip(CircleShape)
-                .selectable(
-                    selected = selected,
-                    interactionSource = interaction,
-                    indication = ripple(),
-                    role = Role.Tab,
-                    onClick = onClick,
-                )
-                .semantics { contentDescription = tab.label },
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                if (selected) tab.selectedIcon else tab.icon,
-                contentDescription = null,
-                tint = tint,
-                modifier = Modifier.graphicsLayer {
-                    scaleX = scale
-                    scaleY = scale
-                },
-            )
-        }
-    }
+        content = item,
+    )
 }

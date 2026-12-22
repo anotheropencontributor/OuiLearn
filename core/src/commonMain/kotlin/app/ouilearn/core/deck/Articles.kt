@@ -14,27 +14,28 @@ package app.ouilearn.core.deck
 /**
  * Nouns shown and spoken with un or une, the way a learner should remember them: « une maison »
  * says the gender, « maison » doesn't. Un and une are used rather than le and la because they never
- * elide (« l'arbre » hides the gender). Names, and the few nouns French only uses with le, la or
- * les, are shown with that article instead.
+ * elide (« l'arbre » hides the gender). Names, and the nouns French only uses with le, la or les,
+ * are shown with that article instead, and those it uses with no article, such as « août », stand alone.
  */
 object Articles {
     /**
      * A noun with one gender a learner can be asked to give an article for. Homographs like livre
      * (m. book, f. pound) are [Gender.Both]. Nouns that take the definite article, such as « Sénat »,
-     * are left out: typing one bare or with its own article is right.
+     * or none, such as « août », are left out: typing one bare or with an article of its gender is right.
      */
     fun hasGender(entry: Entry, region: Region): Boolean =
-        isNoun(entry) && !takesDefinite(entry, region) &&
+        isNoun(entry) && !takesDefinite(entry, region) && !takesNone(entry) &&
             entry.genderFor(region).let { it == Gender.Masculine || it == Gender.Feminine }
 
     /**
-     * The headword with its indefinite article, or null when it isn't a noun or has no single gender.
+     * The headword with its indefinite article, or null when it isn't a noun, has no single gender, or
+     * [takesNone].
      * A noun with a [Entry.feminine] has both: « un ami / une amie ».
      * A noun that [takesDefinite] gets le, la, l' or les instead: there is one Sénat and one 49.3, so
      * French says « le Sénat », « l'Assemblée nationale » and « le 49.3 », never « un Sénat ».
      */
     fun withArticle(entry: Entry, region: Region): String? {
-        if (!isNoun(entry)) return null
+        if (!isNoun(entry) || takesNone(entry)) return null
         val term = entry.termFor(region)
         if (entry.feminine.isNotEmpty() && term == entry.term) {
             // « un ami / une amie », « le président de la République / la présidente de la République »
@@ -57,9 +58,23 @@ object Articles {
     /**
      * A name, or a noun French uses with le, la or les: there is one président de la République, one
      * political left, and « aller aux urgences » or « faire les soldes » are never with un or des.
+     * So are the points of the compass, languages (« l'anglais », where « un anglais » is an Englishman),
+     * and a noun whose card teaches it only in a phrase with le, la or les: « battre la chamade »,
+     * « rentrer au bercail », « à l'insu de ».
      */
     fun takesDefinite(entry: Entry, region: Region): Boolean =
         isNoun(entry) && entry.id !in COMMON_WITH_A_CAPITAL && (isName(entry.termFor(region)) || entry.id in DEFINITE_ONLY)
+
+    /**
+     * A noun French uses with no article: « en août », « il est minuit », « virer à tribord », « jouer à
+     * cache-cache », « sur internet ». A noun that only lives in a phrase without one, such as « en vrac »
+     * or « sans encombre », is here too.
+     */
+    fun takesNone(entry: Entry): Boolean = entry.id in NO_ARTICLE
+
+    /** Whether the noun's own article is l', which doesn't show the gender: « l'est », « l'anglais ». */
+    fun hidesGender(entry: Entry, region: Region): Boolean =
+        takesDefinite(entry, region) && withArticle(entry, region)?.startsWith("l'") == true
 
     // « un Noël en famille », « un joyeux Noël »: a capital, but un like any other noun.
     private val COMMON_WITH_A_CAPITAL = setOf("lx-noel-noun")
@@ -73,6 +88,60 @@ object Articles {
         "tp-verlan",
         "tp-rentree-litteraire",
         "tp-transition-ecologique",
+        "tp-echecs",
+        "lx-nord-noun", "lx-sud-noun", "lx-est-noun", "lx-ouest-noun",
+        "lx-nord-est-noun", "lx-nord-ouest-noun", "lx-sud-est-noun", "lx-sud-ouest-noun",
+        "lx-occident-noun",
+        "lx-beaux-arts-noun",
+        "lx-bercail-noun",
+        "lx-centuple-noun",
+        "lx-chamade-noun",
+        "lx-confins-noun",
+        "lx-dam-noun",
+        "lx-depens-noun",
+        "lx-envi-noun",
+        "lx-etouffee-noun",
+        "lx-fisc-noun",
+        "lx-gent-noun",
+        "lx-haute-noun",
+        "lx-insu-noun",
+        "lx-jacques-noun",
+        "lx-marechaussee-noun",
+        "lx-normale-noun",
+        "lx-presente-noun",
+        "lx-quadruple-noun",
+        "lx-rancart-noun",
+        "lx-reel-noun",
+        "lx-rescousse-noun",
+        "lx-sauvette-noun",
+        "lx-sortir-noun",
+        "lx-albanais-noun", "lx-anglais-noun", "lx-apache-noun", "lx-arabe-noun", "lx-bengali-noun", "lx-cantonais-noun",
+        "lx-catalan-noun", "lx-cherokee-noun", "lx-espagnol-noun", "lx-flamand-noun", "lx-gaelique-noun", "lx-gallo-noun",
+        "lx-gaulois-noun", "lx-haitien-noun", "lx-hebreu-noun", "lx-hindi-noun", "lx-klingon-noun", "lx-latin-noun",
+        "lx-mandarin-noun", "lx-mandchou-noun", "lx-navajo-noun", "lx-portugais-noun", "lx-sanskrit-noun", "lx-serbe-noun",
+        "lx-swahili-noun", "lx-tchetchene-noun", "lx-wu-noun", "lx-xiang-noun",
+    )
+
+    private val NO_ARTICLE = setOf(
+        "lx-janvier-noun", "lx-fevrier-noun", "lx-mars-noun", "lx-avril-noun", "lx-mai-noun", "lx-juin-noun",
+        "lx-juillet-noun", "lx-aout-noun", "lx-septembre-noun", "lx-octobre-noun", "lx-novembre-noun", "lx-decembre-noun",
+        "lx-midi-noun", "lx-minuit-noun",
+        "lx-babord-noun", "lx-tribord-noun",
+        "lx-cache-cache-noun", "lx-colin-maillard-noun",
+        "lx-internet-noun",
+        "lx-antan-noun",
+        "lx-berne-noun",
+        "lx-cesse-noun",
+        "lx-confesse-noun",
+        "lx-conteste-noun",
+        "lx-encombre-noun",
+        "lx-guise-noun",
+        "lx-main-forte-noun",
+        "lx-partance-noun",
+        "lx-passe-passe-noun",
+        "lx-venant-noun",
+        "lx-verse-noun",
+        "lx-vrac-noun",
     )
 
     private fun withDefiniteArticle(term: String, gender: Gender?): String? {
@@ -82,8 +151,7 @@ object Articles {
             Gender.MasculinePlural, Gender.FemininePlural -> return "les $term"
             Gender.Both, null -> return null
         }
-        // None of the names starts with an aspirated h, so only a vowel elides.
-        return if (term.first().lowercaseChar() in VOWELS) "l'$term" else "$article $term"
+        return if (term.first().lowercaseChar() in VOWELS || term in SILENT_H) "l'$term" else "$article $term"
     }
 
     /**
@@ -98,6 +166,9 @@ object Articles {
     }
 
     private val VOWELS = "aàâeéèêëiîïoôuùûüyœæ".toSet()
+
+    /** The nouns shown with le or la that start with a silent h: « l'hébreu », but « la haute » and « le hindi ». */
+    private val SILENT_H = setOf("haïtien", "hébreu")
 
     private fun isNoun(entry: Entry): Boolean = when (entry.pos) {
         "nom", "abréviation" -> true

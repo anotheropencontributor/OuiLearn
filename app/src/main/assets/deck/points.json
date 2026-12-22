@@ -1,0 +1,2905 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "tenses",
+   "title": "Tenses",
+   "title_fr": "Les temps"
+  },
+  {
+   "id": "moods",
+   "title": "Moods",
+   "title_fr": "Les modes"
+  },
+  {
+   "id": "verbs",
+   "title": "Building with verbs",
+   "title_fr": "Les constructions verbales"
+  },
+  {
+   "id": "nouns",
+   "title": "Articles, adjectives, and nouns",
+   "title_fr": "L'article, l'adjectif et le nom"
+  },
+  {
+   "id": "pronouns",
+   "title": "Pronouns",
+   "title_fr": "Les pronoms"
+  },
+  {
+   "id": "sentences",
+   "title": "Building sentences",
+   "title_fr": "La phrase"
+  },
+  {
+   "id": "time-place",
+   "title": "Time and place",
+   "title_fr": "Le temps et le lieu"
+  },
+  {
+   "id": "linking",
+   "title": "Linking ideas",
+   "title_fr": "Relier les idées"
+  }
+ ],
+ "points": [
+  {
+   "id": "present",
+   "group": "tenses",
+   "level": "A1",
+   "name": "présent",
+   "hint": "what happens now, or in general",
+   "search": [
+    "indicatif présent",
+    "present tense",
+    "verbes en -er",
+    "-er verbs",
+    "regular verbs",
+    "être",
+    "avoir",
+    "aller",
+    "faire",
+    "present continuous",
+    "present progressive",
+    "modal verbs",
+    "can",
+    "want to",
+    "en train de",
+    "pouvoir",
+    "vouloir",
+    "irregular verbs",
+    "verbes irréguliers",
+    "conjugation",
+    "conjugaison"
+   ],
+   "lessons": [
+    "a1-verbs"
+   ],
+   "also": [
+    "a2-how-long",
+    "c2-legal"
+   ],
+   "tenses": [
+    "Present"
+   ],
+   "texts": [
+    {
+     "id": "laitiere-simple",
+     "quote": "Perrette va au marché. Elle a un pot de lait sur la tête.",
+     "paragraph": 0
+    },
+    {
+     "id": "chien-fromage-simple",
+     "quote": "Le chien regarde l'eau, et il voit un autre fromage.",
+     "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "futur-proche",
+   "group": "tenses",
+   "level": "A1",
+   "name": "futur proche et passé récent",
+   "hint": "going to do, have just done",
+   "search": [
+    "near future",
+    "recent past",
+    "going to",
+    "aller + infinitif",
+    "venir de",
+    "just done",
+    "futur périphrastique"
+   ],
+   "lessons": [
+    "a2-plans"
+   ],
+   "also": [
+    "a1-weather"
+   ],
+   "tenses": [
+    "FuturProche",
+    "PasseRecent"
+   ],
+   "texts": [
+    {
+     "id": "corbeau-renard-simple",
+     "quote": "La prochaine fois, il va garder le bec fermé.",
+     "paragraph": 5
+    },
+    {
+     "id": "carte-postale-bretagne",
+     "quote": "Demain, on va prendre le bateau pour une petite île.",
+     "paragraph": 3
+    },
+    {
+     "id": "universite-laval",
+     "quote": "l'université catholique de Washington, qui vient d'admettre des femmes",
+     "paragraph": 7
+    }
+   ]
+  },
+  {
+   "id": "passe-compose",
+   "group": "tenses",
+   "level": "A2",
+   "name": "passé composé",
+   "hint": "what happened: a finished action",
+   "search": [
+    "past tense",
+    "perfect tense",
+    "participe passé",
+    "past participle",
+    "avoir + participe",
+    "j'ai fait"
+   ],
+   "lessons": [
+    "a2-weekend"
+   ],
+   "also": [
+    "a2-negation",
+    "b1-interview"
+   ],
+   "mistakes": [
+    "finir",
+    "er-e",
+    "etre-avoir"
+   ],
+   "tenses": [
+    "PasseCompose"
+   ],
+   "texts": [
+    {
+     "id": "carte-postale-bretagne",
+     "quote": "nous avons visité un musée et nous avons mangé des crêpes",
+     "paragraph": 1
+    },
+    {
+     "id": "lievre-tortue-simple",
+     "quote": "Il a mangé un peu d'herbe, il a dormi, il a regardé le ciel.",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "passe-compose-etre",
+   "group": "tenses",
+   "level": "A2",
+   "name": "passé composé avec être",
+   "hint": "je suis allé: the past of verbs of coming and going",
+   "search": [
+    "past tense with être",
+    "être ou avoir",
+    "auxiliaire être",
+    "verbs of movement",
+    "verbes de mouvement",
+    "house of être",
+    "maison d'être",
+    "DR MRS VANDERTRAMP"
+   ],
+   "lessons": [
+    "a2-went"
+   ],
+   "also": [
+    "a2-routine"
+   ],
+   "mistakes": [
+    "etre-avoir",
+    "rentrer-retourner"
+   ],
+   "tenses": [
+    "PasseCompose"
+   ],
+   "texts": [
+    {
+     "id": "carte-postale-bretagne",
+     "quote": "Hier, nous sommes allés à la plage.",
+     "paragraph": 2
+    },
+    {
+     "id": "cabane-a-sucre",
+     "quote": "Samedi dernier, je suis allée à la cabane à sucre avec mes collègues.",
+     "paragraph": 0
+    },
+    {
+     "id": "cadichon-simple",
+     "quote": "Ma maîtresse est revenue et elle a vu le panier vide.",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "imparfait",
+   "group": "tenses",
+   "level": "A2",
+   "name": "imparfait",
+   "hint": "how things were, or what used to happen",
+   "search": [
+    "imperfect",
+    "imparfect",
+    "imparfet",
+    "past tense",
+    "used to",
+    "was doing",
+    "indicatif imparfait"
+   ],
+   "lessons": [
+    "b1-childhood"
+   ],
+   "tenses": [
+    "Imparfait"
+   ],
+   "texts": [
+    {
+     "id": "cadichon-simple",
+     "quote": "Quand j'étais jeune, j'avais une maîtresse très méchante. Tous les mardis, elle allait au marché de Laigle.",
+     "paragraph": 0
+    },
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "Elle portait toujours un petit chaperon rouge",
+     "paragraph": 0
+    },
+    {
+     "id": "hiver-blanc",
+     "quote": "les toits étaient encapuchonnés de neige",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "imparfait-passe-compose",
+   "group": "tenses",
+   "level": "B1",
+   "name": "imparfait ou passé composé",
+   "hint": "the scene, or what happened next",
+   "search": [
+    "passé composé ou imparfait",
+    "imparfait vs passé composé",
+    "passé composé vs imparfait",
+    "imperfect or perfect",
+    "past tenses",
+    "temps du passé",
+    "temps du récit",
+    "telling a story"
+   ],
+   "lessons": [
+    "b1-story"
+   ],
+   "also": [
+    "b1-childhood",
+    "b2-anecdote"
+   ],
+   "tenses": [
+    "Imparfait",
+    "PasseCompose"
+   ],
+   "texts": [
+    {
+     "id": "loup-agneau-simple",
+     "quote": "Un agneau buvait tranquillement dans une rivière. Un loup affamé est arrivé, à la recherche d'un repas.",
+     "paragraph": 0
+    },
+    {
+     "id": "cite-des-dames-simple",
+     "quote": "Un jour, Christine lisait dans sa chambre, entourée de ses livres. Elle a ouvert un vieux livre",
+     "paragraph": 0
+    },
+    {
+     "id": "bisclavret-simple",
+     "quote": "Un an plus tard, le roi chassait dans la forêt. Le loup est venu vers lui",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "futur-simple",
+   "group": "tenses",
+   "level": "A2",
+   "name": "futur simple",
+   "hint": "what will happen",
+   "search": [
+    "future tense",
+    "simple future",
+    "will do",
+    "quand + futur"
+   ],
+   "lessons": [
+    "b1-future"
+   ],
+   "also": [
+    "b2-futur-anterieur"
+   ],
+   "mistakes": [
+    "quand-futur"
+   ],
+   "tenses": [
+    "FuturSimple"
+   ],
+   "texts": [
+    {
+     "id": "ourson-simple",
+     "quote": "Ton fils sera couvert de poils, comme un ours.",
+     "paragraph": 0
+    },
+    {
+     "id": "loup-chien-simple",
+     "quote": "En échange, tu auras les restes de tous les repas.",
+     "paragraph": 2
+    },
+    {
+     "id": "demain-des-laube",
+     "quote": "J'irai par la forêt, j'irai par la montagne.",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "plus-que-parfait",
+   "group": "tenses",
+   "level": "B1",
+   "name": "plus-que-parfait",
+   "hint": "what had already happened",
+   "search": [
+    "pluperfect",
+    "past perfect",
+    "had done",
+    "past before the past"
+   ],
+   "lessons": [
+    "b1-plus-que-parfait"
+   ],
+   "also": [
+    "b2-regrets",
+    "b2-reported"
+   ],
+   "tenses": [
+    "PlusQueParfait"
+   ],
+   "texts": [
+    {
+     "id": "chevre-seguin-simple",
+     "quote": "Il l'a enfermée dans l'étable, mais il avait oublié la fenêtre.",
+     "paragraph": 4
+    },
+    {
+     "id": "eveque-chandeliers-simple",
+     "quote": "il avait volé un pain pour les enfants de sa sœur",
+     "paragraph": 0
+    },
+    {
+     "id": "tour-du-monde-simple",
+     "quote": "Fogg est arrivé à Londres cinq minutes trop tard. Il avait perdu son pari.",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "present-narration",
+   "group": "tenses",
+   "level": "B2",
+   "name": "présent de narration",
+   "hint": "telling a past story in the present",
+   "search": [
+    "narrative present",
+    "historic present",
+    "historical present",
+    "présent historique",
+    "telling a story",
+    "présent narratif"
+   ],
+   "lessons": [
+    "b2-anecdote"
+   ],
+   "tenses": [
+    "Present"
+   ],
+   "texts": [
+    {
+     "id": "trois-mousquetaires-simple",
+     "quote": "En 1625, un jeune Gascon de dix-huit ans, d'Artagnan, arrive à Paris",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "futur-anterieur",
+   "group": "tenses",
+   "level": "B2",
+   "name": "futur antérieur",
+   "hint": "what will have happened",
+   "search": [
+    "future perfect",
+    "will have done",
+    "quand + futur antérieur"
+   ],
+   "lessons": [
+    "b2-futur-anterieur"
+   ],
+   "mistakes": [
+    "quand-futur"
+   ],
+   "tenses": [
+    "FuturAnterieur"
+   ],
+   "texts": [
+    {
+     "id": "memoires-ane",
+     "quote": "lorsqu'on aura lu ce livre",
+     "paragraph": 2
+    },
+    {
+     "id": "bergson-rire",
+     "quote": "On rira d'un animal, mais parce qu'on aura surpris chez lui une attitude d'homme ou une expression humaine.",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "passe-simple",
+   "group": "tenses",
+   "level": "B2",
+   "name": "passé simple",
+   "hint": "the past of novels and history books",
+   "search": [
+    "simple past",
+    "past simple",
+    "past historic",
+    "literary past",
+    "literary tenses",
+    "temps littéraires",
+    "passé antérieur",
+    "past anterior"
+   ],
+   "lessons": [
+    "c1-passe-simple"
+   ],
+   "tenses": [
+    "PasseSimple",
+    "PasseAnterieur"
+   ],
+   "texts": [
+    {
+     "id": "sophie-poupee",
+     "quote": "La bonne posa son ouvrage et suivit Sophie à l'antichambre.",
+     "paragraph": 3
+    },
+    {
+     "id": "vingt-mille-lieues",
+     "quote": "L'année 1866 fut marquée par un événement bizarre",
+     "paragraph": 0
+    },
+    {
+     "id": "un-coeur-simple",
+     "quote": "elle quitta sa maison de Saint-Melaine",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "imperatif",
+   "group": "moods",
+   "level": "A1",
+   "name": "impératif",
+   "hint": "telling someone what to do",
+   "search": [
+    "imperative",
+    "commands",
+    "orders",
+    "instructions",
+    "veuillez"
+   ],
+   "lessons": [
+    "a1-imperative"
+   ],
+   "also": [
+    "b1-pronoun-order",
+    "c1-official-language"
+   ],
+   "tenses": [
+    "Imperatif"
+   ],
+   "texts": [
+    {
+     "id": "loup-cigogne-simple",
+     "quote": "Aidez-moi, s'il vous plaît !",
+     "paragraph": 2
+    },
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "Va la voir et apporte-lui une galette",
+     "paragraph": 1
+    },
+    {
+     "id": "laboureur-enfants-simple",
+     "quote": "Creusez partout, ne laissez aucune place sans la travailler.",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "conditionnel",
+   "group": "moods",
+   "level": "B1",
+   "name": "conditionnel",
+   "hint": "would, could, should",
+   "search": [
+    "conditionnel présent",
+    "conditional",
+    "conditionel",
+    "polite requests",
+    "politeness",
+    "politesse",
+    "je voudrais",
+    "tu devrais"
+   ],
+   "lessons": [
+    "b1-advice"
+   ],
+   "also": [
+    "a1-cafe",
+    "a2-plans",
+    "a2-restaurant",
+    "b1-complain",
+    "b1-if",
+    "b1-email",
+    "b1-travel-trouble",
+    "b2-hedge",
+    "c1-feedback"
+   ],
+   "tenses": [
+    "Conditionnel"
+   ],
+   "texts": [
+    {
+     "id": "souhaits-ridicules-simple",
+     "quote": "Ah, je voudrais un bon boudin !",
+     "paragraph": 2
+    },
+    {
+     "id": "voitures-centre-ville",
+     "quote": "L'air serait plus propre, les rues moins bruyantes, et les enfants pourraient marcher sans danger.",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "hypothese-si",
+   "group": "moods",
+   "level": "B1",
+   "name": "hypothèse avec si",
+   "name_en": "if sentences",
+   "hint": "if I had the time, I would go",
+   "search": [
+    "phrases hypothétiques",
+    "hypothetical",
+    "si + imparfait",
+    "si clauses",
+    "if clauses",
+    "condition",
+    "subordonnée de condition",
+    "à condition que",
+    "if",
+    "si"
+   ],
+   "lessons": [
+    "b1-if",
+    "b2-negotiate"
+   ],
+   "also": [
+    "b1-future",
+    "b2-regrets",
+    "c2-nuance"
+   ],
+   "mistakes": [
+    "si-imparfait"
+   ],
+   "tenses": [
+    "Imparfait",
+    "Conditionnel"
+   ],
+   "texts": [
+    {
+     "id": "sous-la-pluie",
+     "quote": "Si vous aviez un ami, et s'il se plaignait amèrement de toutes choses, vous essaieriez sans doute de le calmer",
+     "paragraph": 2
+    },
+    {
+     "id": "belle-bete-souper",
+     "quote": "Si j'avais de l'esprit, reprit la Bête, je vous ferais un grand compliment",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "conditionnel-passe",
+   "group": "moods",
+   "level": "B2",
+   "name": "conditionnel passé",
+   "hint": "would have, could have, should have",
+   "search": [
+    "past conditional",
+    "conditional perfect",
+    "regrets",
+    "reproches",
+    "j'aurais dû",
+    "si + plus-que-parfait"
+   ],
+   "lessons": [
+    "b2-regrets"
+   ],
+   "also": [
+    "b2-news"
+   ],
+   "mistakes": [
+    "si-imparfait"
+   ],
+   "tenses": [
+    "ConditionnelPasse"
+   ],
+   "texts": [
+    {
+     "id": "loup-chien-simple",
+     "quote": "Le loup aurait bien voulu l'attaquer, mais le chien était trop fort.",
+     "paragraph": 1
+    },
+    {
+     "id": "chevre-seguin-simple",
+     "quote": "Elle aurait pu redescendre, mais elle a décidé de se battre",
+     "paragraph": 5
+    }
+   ]
+  },
+  {
+   "id": "conditionnel-information",
+   "group": "moods",
+   "level": "B2",
+   "name": "conditionnel journalistique",
+   "hint": "reported, but not confirmed",
+   "search": [
+    "information non confirmée",
+    "information incertaine",
+    "journalistic conditional",
+    "news",
+    "reportedly",
+    "allegedly",
+    "rumours",
+    "conditionnel de la rumeur"
+   ],
+   "lessons": [
+    "b2-news"
+   ],
+   "tenses": [
+    "Conditionnel",
+    "ConditionnelPasse"
+   ]
+  },
+  {
+   "id": "subjonctif-present",
+   "group": "moods",
+   "level": "B1",
+   "name": "subjonctif présent",
+   "hint": "after il faut que, je veux que, and feelings",
+   "search": [
+    "subjunctive",
+    "present subjunctive",
+    "subjonctif",
+    "subjonctive",
+    "il faut que",
+    "pour que",
+    "avant que",
+    "feelings",
+    "sentiments",
+    "infinitif ou subjonctif"
+   ],
+   "lessons": [
+    "b1-subjunctive",
+    "b1-feelings"
+   ],
+   "also": [
+    "b1-advice",
+    "b2-doubt",
+    "b2-concession",
+    "b2-negotiate",
+    "b2-news",
+    "b2-purpose"
+   ],
+   "mistakes": [
+    "subjonctif",
+    "avant-de"
+   ],
+   "tenses": [
+    "Subjonctif"
+   ],
+   "texts": [
+    {
+     "id": "premier-juillet",
+     "quote": "pour que les enfants n'aient pas à changer d'école",
+     "paragraph": 3
+    },
+    {
+     "id": "loup-agneau",
+     "quote": "On me l'a dit : il faut que je me venge.",
+     "paragraph": 3
+    },
+    {
+     "id": "la-parure",
+     "quote": "Que veux-tu que je fasse de cela ?",
+     "paragraph": 11
+    }
+   ]
+  },
+  {
+   "id": "subjonctif-indicatif",
+   "group": "moods",
+   "level": "B1",
+   "name": "subjonctif ou indicatif",
+   "hint": "which one comes after que: doubt, or certainty",
+   "search": [
+    "subjunctive or indicative",
+    "subjunctive vs indicative",
+    "indicatif ou subjonctif",
+    "doubt",
+    "doute",
+    "certainty",
+    "certitude",
+    "opinion",
+    "je ne pense pas que",
+    "wishes",
+    "souhaits"
+   ],
+   "lessons": [
+    "b1-opinion",
+    "b2-doubt"
+   ],
+   "also": [
+    "b1-subjunctive",
+    "c1-reporting-verbs"
+   ],
+   "mistakes": [
+    "penser-negatif",
+    "esperer-indicatif",
+    "apres-que"
+   ],
+   "tenses": [
+    "Subjonctif"
+   ],
+   "texts": [
+    {
+     "id": "sophie-poupee",
+     "quote": "je crois que c'est une poupée de cire",
+     "paragraph": 0
+    },
+    {
+     "id": "bergson-rire",
+     "quote": "Il semble que le rire ait besoin d'un écho.",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "subjonctif-passe",
+   "group": "moods",
+   "level": "B2",
+   "name": "subjonctif passé",
+   "hint": "glad that you came: the action came first",
+   "search": [
+    "past subjunctive",
+    "que j'aie fait",
+    "subjunctive"
+   ],
+   "lessons": [
+    "b2-subjunctive-past"
+   ],
+   "tenses": [
+    "SubjonctifPasse"
+   ],
+   "texts": [
+    {
+     "id": "trois-mousquetaires-simple",
+     "quote": "le roi lui-même, ravi qu'on ait humilié le cardinal",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "subjonctif-emplois",
+   "group": "moods",
+   "level": "C1",
+   "name": "autres emplois du subjonctif",
+   "hint": "after the best, the only, whatever, and whoever",
+   "search": [
+    "subjunctive",
+    "superlatif + subjonctif",
+    "subjonctif dans la relative",
+    "quoi que",
+    "qui que",
+    "où que",
+    "quel que soit",
+    "whatever",
+    "whoever",
+    "wherever"
+   ],
+   "lessons": [
+    "c1-subjunctive"
+   ],
+   "also": [
+    "a2-compare",
+    "c1-connectors",
+    "c2-nuance"
+   ],
+   "mistakes": [
+    "quel-que",
+    "quoique-quoi-que",
+    "apres-que"
+   ],
+   "tenses": [
+    "Subjonctif"
+   ],
+   "texts": [
+    {
+     "id": "au-voleur",
+     "quote": "qui que ce soit qui ait fait le coup",
+     "paragraph": 2
+    },
+    {
+     "id": "tyrannie-majorite",
+     "quote": "il a offensé la seule puissance qui ait la faculté de l'ouvrir",
+     "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "subjonctif-litteraire",
+   "group": "moods",
+   "level": "C2",
+   "name": "subjonctif littéraire",
+   "hint": "qu'il fût, eût-il su: old forms still met in books",
+   "search": [
+    "literary subjunctive",
+    "imperfect subjunctive",
+    "subjonctif imparfait",
+    "pluperfect subjunctive",
+    "subjonctif plus-que-parfait",
+    "conditionnel passé deuxième forme",
+    "ne fût-ce que"
+   ],
+   "lessons": [
+    "c2-literary-subjunctive"
+   ],
+   "also": [
+    "c1-passe-simple"
+   ],
+   "tenses": [
+    "SubjonctifImparfait",
+    "SubjonctifPlusQueParfait"
+   ],
+   "texts": [
+    {
+     "id": "belle-aux-cheveux-d-or",
+     "quote": "quoiqu'il fût jour maigre",
+     "paragraph": 10
+    },
+    {
+     "id": "bergson-rire",
+     "quote": "Vous auriez ri comme eux si vous eussiez été de leur société.",
+     "paragraph": 2
+    },
+    {
+     "id": "la-parure",
+     "quote": "comme s'ils eussent été honteux de leur misère pendant le jour",
+     "paragraph": 59
+    }
+   ]
+  },
+  {
+   "id": "gerondif",
+   "group": "moods",
+   "level": "B1",
+   "name": "gérondif",
+   "hint": "en faisant: while doing, by doing",
+   "search": [
+    "gerund",
+    "-ing",
+    "en + participe présent",
+    "while doing",
+    "by doing",
+    "present participle",
+    "infinitif après une préposition",
+    "infinitive after a preposition"
+   ],
+   "lessons": [
+    "b1-gerund"
+   ],
+   "also": [
+    "c1-participles"
+   ],
+   "mistakes": [
+    "sans-infinitif",
+    "apres-avoir",
+    "avant-de"
+   ],
+   "texts": [
+    {
+     "id": "tour-du-monde-simple",
+     "quote": "En voyageant vers l'est, autour du monde, ils avaient gagné un jour.",
+     "paragraph": 5
+    },
+    {
+     "id": "chat-botte-simple",
+     "quote": "en disant que c'était un cadeau de son maître",
+     "paragraph": 2
+    },
+    {
+     "id": "belle-bete-simple",
+     "quote": "En rentrant d'un voyage, il s'est perdu dans une forêt",
+     "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "participiales",
+   "group": "moods",
+   "level": "C1",
+   "name": "constructions participiales",
+   "name_en": "participle clauses",
+   "hint": "ayant fini, une fois arrivée: having done",
+   "search": [
+    "participe présent",
+    "present participle",
+    "past participle",
+    "participe passé composé",
+    "subordonnée participiale",
+    "adjectif verbal",
+    "verbal adjective",
+    "having done",
+    "propositions participiales",
+    "participe passé détaché"
+   ],
+   "lessons": [
+    "c1-participles"
+   ],
+   "also": [
+    "b1-gerund"
+   ],
+   "mistakes": [
+    "convaincant"
+   ],
+   "texts": [
+    {
+     "id": "cendrillon-simple",
+     "quote": "Restée seule en pleurs, Cendrillon a reçu la visite de sa marraine",
+     "paragraph": 3
+    },
+    {
+     "id": "un-coeur-simple",
+     "quote": "puis le dîner étant fini, la vaisselle en ordre et la porte bien close",
+     "paragraph": 4
+    },
+    {
+     "id": "origine-inegalite",
+     "quote": "Le premier qui, ayant enclos un terrain, s'avisa de dire : Ceci est à moi",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "avoir-expressions",
+   "group": "verbs",
+   "level": "A1",
+   "name": "expressions avec avoir",
+   "name_en": "expressions with avoir",
+   "hint": "age, hunger, and pain: avoir, not être",
+   "search": [
+    "avoir faim",
+    "avoir froid",
+    "avoir peur",
+    "avoir mal",
+    "j'ai mal à",
+    "j'ai vingt ans",
+    "age",
+    "âge",
+    "hungry",
+    "to be hungry",
+    "pain"
+   ],
+   "lessons": [
+    "a1-family",
+    "a2-doctor"
+   ],
+   "also": [
+    "a1-weather",
+    "a2-describe-people",
+    "b1-agree"
+   ],
+   "mistakes": [
+    "age",
+    "avoir-faim",
+    "chaud-froid",
+    "plein",
+    "excite"
+   ],
+   "texts": [
+    {
+     "id": "poupee-cire-simple",
+     "quote": "Sophie a quatre ans.",
+     "paragraph": 0
+    },
+    {
+     "id": "cigale-fourmi-simple",
+     "quote": "J'ai faim.",
+     "paragraph": 3
+    },
+    {
+     "id": "soleil-mariage-simple",
+     "quote": "Les animaux et les plantes ont peur.",
+     "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "il-y-a",
+   "group": "verbs",
+   "level": "A1",
+   "name": "il y a",
+   "hint": "there is, there are",
+   "search": [
+    "there is",
+    "there are",
+    "il n'y a pas de",
+    "présentatif"
+   ],
+   "lessons": [
+    "a1-home"
+   ],
+   "also": [
+    "a1-directions",
+    "a1-weather"
+   ],
+   "texts": [
+    {
+     "id": "mot-sur-le-frigo",
+     "quote": "Il y a une pizza dans le frigo pour toi.",
+     "paragraph": 1
+    },
+    {
+     "id": "chien-fromage-simple",
+     "quote": "Sous le pont, il y a une rivière.",
+     "paragraph": 1
+    },
+    {
+     "id": "poule-oeufs-or-simple",
+     "quote": "Il n'y a pas d'or.",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "impersonnel",
+   "group": "verbs",
+   "level": "A1",
+   "name": "tournures impersonnelles",
+   "name_en": "impersonal il",
+   "hint": "il pleut, il est temps de: il means it, not he",
+   "search": [
+    "verbes impersonnels",
+    "impersonal verbs",
+    "phrase impersonnelle",
+    "weather",
+    "il fait",
+    "il pleut",
+    "il s'agit de",
+    "il est + adjectif",
+    "force est de",
+    "constructions impersonnelles",
+    "forme impersonnelle"
+   ],
+   "lessons": [
+    "a1-weather",
+    "c1-persuade"
+   ],
+   "also": [
+    "b1-cest-il-est",
+    "a2-obligation",
+    "b1-recommend",
+    "c1-feedback"
+   ],
+   "texts": [
+    {
+     "id": "cigale-fourmi-simple",
+     "quote": "Il fait froid.",
+     "paragraph": 2
+    },
+    {
+     "id": "contrat-social",
+     "quote": "Il s'agit de savoir quelles sont ces conventions.",
+     "paragraph": 1
+    },
+    {
+     "id": "j-accuse",
+     "quote": "il est temps de conclure",
+     "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "faire-jouer",
+   "group": "verbs",
+   "level": "A1",
+   "name": "faire de, jouer à, jouer de",
+   "hint": "sports, games, and instruments",
+   "search": [
+    "playing sports",
+    "playing an instrument",
+    "sports",
+    "loisirs",
+    "hobbies",
+    "jouer au",
+    "jouer du",
+    "faire du"
+   ],
+   "lessons": [
+    "a1-free-time"
+   ],
+   "also": [
+    "a1-au-du"
+   ],
+   "mistakes": [
+    "jouer-a-de"
+   ],
+   "texts": [
+    {
+     "id": "texto-de-montreal",
+     "quote": "On peut faire du ski.",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "pronominaux",
+   "group": "verbs",
+   "level": "A2",
+   "name": "verbes pronominaux",
+   "name_en": "reflexive verbs",
+   "hint": "se lever, s'habiller: to do it to oneself",
+   "search": [
+    "verbe pronominal",
+    "verbes réfléchis",
+    "pronominal verbs",
+    "se laver",
+    "se lever",
+    "pronoms réfléchis",
+    "reflexive pronouns",
+    "réflexif"
+   ],
+   "lessons": [
+    "a2-routine"
+   ],
+   "also": [
+    "b2-passive"
+   ],
+   "mistakes": [
+    "c-est-s-est",
+    "pronominal-accord"
+   ],
+   "tenses": [
+    "Present",
+    "PasseCompose"
+   ],
+   "texts": [
+    {
+     "id": "belle-bois-dormant-simple",
+     "quote": "Il trouve la princesse, elle se réveille, et tout le château se réveille avec elle.",
+     "paragraph": 5
+    },
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "Il a mangé la grand-mère, puis il s'est couché dans son lit.",
+     "paragraph": 4
+    },
+    {
+     "id": "eveque-chandeliers-simple",
+     "quote": "Pendant la nuit, Valjean s'est réveillé.",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "obligation",
+   "group": "verbs",
+   "level": "A2",
+   "name": "il faut et devoir",
+   "name_en": "must and have to",
+   "hint": "what you must do, and don't have to do",
+   "search": [
+    "obligation",
+    "interdiction",
+    "necessity",
+    "nécessité",
+    "il faut",
+    "devoir",
+    "être obligé de",
+    "must not",
+    "don't have to"
+   ],
+   "lessons": [
+    "a2-obligation"
+   ],
+   "also": [
+    "a1-verbs",
+    "b1-advice"
+   ],
+   "mistakes": [
+    "ne-pas-devoir"
+   ],
+   "texts": [
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "les jeunes filles ne doivent pas écouter n'importe qui",
+     "paragraph": 6
+    },
+    {
+     "id": "rose-latulipe-simple",
+     "quote": "Il faut arrêter.",
+     "paragraph": 3
+    },
+    {
+     "id": "voitures-centre-ville",
+     "quote": "À mon avis, il ne faut pas tout interdire d'un coup.",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "passif",
+   "group": "verbs",
+   "level": "B2",
+   "name": "voix passive",
+   "name_en": "passive voice",
+   "hint": "it was made, it was done by",
+   "search": [
+    "passif",
+    "forme passive",
+    "tournure passive",
+    "phrase passive",
+    "passive",
+    "was done by",
+    "se faire"
+   ],
+   "lessons": [
+    "b2-passive"
+   ],
+   "also": [
+    "b1-travel-trouble",
+    "b2-faire-faire"
+   ],
+   "texts": [
+    {
+     "id": "oiseau-bleu-simple",
+     "quote": "Truitonne a été changée en truie",
+     "paragraph": 4
+    },
+    {
+     "id": "micromegas-simple",
+     "quote": "tout l'univers avait été créé uniquement pour l'homme",
+     "paragraph": 4
+    },
+    {
+     "id": "vingt-mille-lieues",
+     "quote": "L'année 1866 fut marquée par un événement bizarre",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "faire-infinitif",
+   "group": "verbs",
+   "level": "B2",
+   "name": "faire + infinitif",
+   "name_en": "faire + infinitive",
+   "hint": "to have something done, to make someone do it",
+   "search": [
+    "faire faire",
+    "faire causatif",
+    "causative faire",
+    "tournure factitive",
+    "factitif",
+    "se faire",
+    "laisser + infinitif",
+    "having something done"
+   ],
+   "lessons": [
+    "b2-faire-faire"
+   ],
+   "also": [
+    "b2-passive"
+   ],
+   "texts": [
+    {
+     "id": "fees-simple",
+     "quote": "La mère préférait l'aînée et faisait travailler la cadette sans arrêt.",
+     "paragraph": 1
+    },
+    {
+     "id": "cendrillon-simple",
+     "quote": "Le prince a fait essayer la pantoufle à toutes les jeunes filles du royaume.",
+     "paragraph": 5
+    },
+    {
+     "id": "chene-roseau-simple",
+     "quote": "Le moindre vent te fait plier la tête.",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "accord-participe",
+   "group": "verbs",
+   "level": "B2",
+   "name": "accord du participe passé",
+   "name_en": "past participle agreement",
+   "hint": "when to add -e or -s: les photos que j'ai prises",
+   "search": [
+    "accord avec avoir",
+    "accord avec le COD",
+    "agreement with avoir",
+    "participe passé",
+    "past participle"
+   ],
+   "lessons": [
+    "b2-agreement"
+   ],
+   "also": [
+    "a2-went",
+    "a2-object-pronouns",
+    "b1-pronoun-order"
+   ],
+   "mistakes": [
+    "accord-cod",
+    "pronominal-accord"
+   ],
+   "tenses": [
+    "PasseCompose",
+    "PlusQueParfait"
+   ],
+   "texts": [
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "Et le loup l'a mangée.",
+     "paragraph": 6
+    },
+    {
+     "id": "sophie-poupee",
+     "quote": "venez vite ouvrir une caisse que papa m'a envoyée de Paris",
+     "paragraph": 0
+    },
+    {
+     "id": "la-parure",
+     "quote": "cette rivière de diamants que tu m'as prêtée",
+     "paragraph": 118
+    }
+   ]
+  },
+  {
+   "id": "articles",
+   "group": "nouns",
+   "level": "A1",
+   "name": "articles",
+   "hint": "a, the, some: un, le, du",
+   "search": [
+    "articles définis",
+    "articles indéfinis",
+    "articles partitifs",
+    "definite article",
+    "indefinite article",
+    "partitive article",
+    "partitif",
+    "déterminants",
+    "déterminant défini",
+    "déterminant indéfini",
+    "gender",
+    "genre des noms",
+    "un une des",
+    "le la les",
+    "du de la des",
+    "some",
+    "any",
+    "des",
+    "masculine and feminine",
+    "masculin et féminin",
+    "élision",
+    "apostrophe"
+   ],
+   "lessons": [
+    "a1-articles",
+    "a1-likes"
+   ],
+   "also": [
+    "a1-introduce",
+    "a1-market",
+    "a2-work-studies"
+   ],
+   "mistakes": [
+    "aimer-le",
+    "job-no-article",
+    "elision",
+    "de-adjectif",
+    "pas-de"
+   ],
+   "texts": [
+    {
+     "id": "cigale-fourmi-simple",
+     "quote": "Elle aime la musique.",
+     "paragraph": 0
+    },
+    {
+     "id": "cabane-a-sucre",
+     "quote": "de la soupe aux pois, des fèves au lard, du jambon, des œufs et des crêpes",
+     "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "nombres",
+   "group": "nouns",
+   "level": "A1",
+   "name": "nombres",
+   "name_en": "numbers",
+   "hint": "counting, prices, fractions, and first, second, third",
+   "search": [
+    "chiffres",
+    "nombres cardinaux",
+    "nombres ordinaux",
+    "cardinal numbers",
+    "ordinal numbers",
+    "déterminants numéraux",
+    "adjectifs numéraux",
+    "counting",
+    "compter",
+    "fractions",
+    "percentages",
+    "pourcentages"
+   ],
+   "lessons": [
+    "a1-counting",
+    "a1-numbers",
+    "b1-numbers"
+   ],
+   "mistakes": [
+    "billion"
+   ],
+   "texts": [
+    {
+     "id": "texto-de-montreal",
+     "quote": "il fait moins vingt-cinq aujourd'hui",
+     "paragraph": 1
+    },
+    {
+     "id": "tour-du-monde-simple",
+     "quote": "Fogg a parié vingt mille livres qu'il pouvait faire le tour du monde en quatre-vingts jours.",
+     "paragraph": 1
+    },
+    {
+     "id": "chat-botte-simple",
+     "quote": "le moulin au premier, l'âne au deuxième",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "articles-contractes",
+   "group": "nouns",
+   "level": "A1",
+   "name": "articles contractés",
+   "name_en": "contracted articles",
+   "hint": "au, aux, du, des",
+   "search": [
+    "contractions",
+    "déterminants contractés",
+    "à + le",
+    "de + le",
+    "au aux du des"
+   ],
+   "lessons": [
+    "a1-au-du"
+   ],
+   "also": [
+    "a1-directions",
+    "a1-free-time",
+    "a2-doctor"
+   ],
+   "mistakes": [
+    "au-du"
+   ],
+   "texts": [
+    {
+     "id": "laitiere-simple",
+     "quote": "Perrette va au marché.",
+     "paragraph": 0
+    },
+    {
+     "id": "renard-bouc-simple",
+     "quote": "Le renard monte sur son dos, puis sur ses cornes, et il sort du puits.",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "quantite",
+   "group": "nouns",
+   "level": "A1",
+   "name": "expressions de quantité",
+   "name_en": "quantities with de",
+   "hint": "beaucoup de, un kilo de",
+   "search": [
+    "quantity",
+    "quantities",
+    "adverbes de quantité",
+    "beaucoup de",
+    "un peu de",
+    "trop de",
+    "how much",
+    "how many",
+    "partitif",
+    "déterminants quantitatifs"
+   ],
+   "lessons": [
+    "a1-market"
+   ],
+   "also": [
+    "a1-articles",
+    "a2-compare"
+   ],
+   "mistakes": [
+    "pas-de",
+    "plus-de"
+   ],
+   "texts": [
+    {
+     "id": "cigale-fourmi-simple",
+     "quote": "Tu peux me donner un peu de nourriture ?",
+     "paragraph": 3
+    },
+    {
+     "id": "renard-bouc-simple",
+     "quote": "Ils descendent dans le puits et ils boivent beaucoup d'eau.",
+     "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "adjectifs",
+   "group": "nouns",
+   "level": "A1",
+   "name": "adjectifs",
+   "name_en": "adjectives",
+   "hint": "how they agree and where they go",
+   "search": [
+    "accord des adjectifs",
+    "place des adjectifs",
+    "adjective agreement",
+    "adjective position",
+    "adjectifs qualificatifs",
+    "féminin",
+    "feminine",
+    "pluriel",
+    "plural",
+    "colours",
+    "couleurs",
+    "bel nouvel vieil",
+    "masculin",
+    "masculine"
+   ],
+   "lessons": [
+    "a1-adjectives"
+   ],
+   "also": [
+    "a1-introduce",
+    "a1-family",
+    "a2-clothes",
+    "a2-describe-people"
+   ],
+   "mistakes": [
+    "adjective-agreement",
+    "de-adjectif"
+   ],
+   "texts": [
+    {
+     "id": "petites-annonces",
+     "quote": "petit chien noir et blanc",
+     "paragraph": 3
+    },
+    {
+     "id": "poupee-cire-simple",
+     "quote": "Elle a des cheveux blonds, des joues roses et des yeux bleus.",
+     "paragraph": 1
+    },
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "Grand-mère, que vous avez de grandes dents !",
+     "paragraph": 5
+    }
+   ]
+  },
+  {
+   "id": "possessifs",
+   "group": "nouns",
+   "level": "A1",
+   "name": "possessifs et démonstratifs",
+   "name_en": "possessives and ce, cette",
+   "hint": "my, your, his, her, this, that",
+   "search": [
+    "adjectifs possessifs",
+    "adjectifs démonstratifs",
+    "déterminants possessifs",
+    "déterminants démonstratifs",
+    "possessive adjectives",
+    "demonstrative adjectives",
+    "mon ma mes",
+    "son sa ses",
+    "leur leurs",
+    "ce cet cette ces",
+    "possession",
+    "à moi"
+   ],
+   "lessons": [
+    "a2-possessives"
+   ],
+   "also": [
+    "a1-family"
+   ],
+   "mistakes": [
+    "son-sa",
+    "ces-ses",
+    "leur-invariable"
+   ],
+   "texts": [
+    {
+     "id": "poupee-cire-simple",
+     "quote": "Ma poupée a froid.",
+     "paragraph": 2
+    },
+    {
+     "id": "chien-fromage-simple",
+     "quote": "Je veux aussi ce fromage.",
+     "paragraph": 2
+    },
+    {
+     "id": "renart-anguilles-simple",
+     "quote": "Renart le renard n'a plus rien à manger, et sa famille a faim.",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "comparatif",
+   "group": "nouns",
+   "level": "A2",
+   "name": "comparatif et superlatif",
+   "name_en": "comparative and superlative",
+   "hint": "bigger, better, the best",
+   "search": [
+    "comparaison",
+    "comparing",
+    "plus que",
+    "moins que",
+    "aussi que",
+    "meilleur",
+    "mieux",
+    "better",
+    "best",
+    "the most",
+    "comparison",
+    "bon ou bien",
+    "more than",
+    "less than"
+   ],
+   "lessons": [
+    "a2-compare"
+   ],
+   "also": [
+    "c1-subjunctive"
+   ],
+   "mistakes": [
+    "bon-bien",
+    "superlatif-de",
+    "plus-de"
+   ],
+   "texts": [
+    {
+     "id": "grenouille-boeuf-simple",
+     "quote": "Mais elle veut être aussi grande que le bœuf.",
+     "paragraph": 1
+    },
+    {
+     "id": "lievre-tortue-simple",
+     "quote": "Tu es la plus lente de tous les animaux !",
+     "paragraph": 1
+    },
+    {
+     "id": "chene-roseau-simple",
+     "quote": "Les vents sont moins dangereux pour moi que pour vous",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "nominalisation",
+   "group": "nouns",
+   "level": "B2",
+   "name": "nominalisation",
+   "hint": "nouns in place of verbs: la fermeture",
+   "search": [
+    "nominalization",
+    "nominaliser",
+    "verb to noun",
+    "du verbe au nom",
+    "forme nominale",
+    "phrase nominale",
+    "formal style",
+    "style soutenu",
+    "headlines",
+    "suffixes"
+   ],
+   "lessons": [
+    "c1-nominal"
+   ],
+   "also": [
+    "b2-news",
+    "c2-press"
+   ],
+   "texts": [
+    {
+     "id": "renan-nation",
+     "quote": "L'une est la possession en commun d'un riche legs de souvenirs",
+     "paragraph": 0
+    },
+    {
+     "id": "les-miserables-preface",
+     "quote": "la dégradation de l'homme par le prolétariat",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "tu-vous",
+   "group": "pronouns",
+   "level": "A1",
+   "name": "tu ou vous",
+   "name_en": "tu or vous",
+   "hint": "the two words for you",
+   "search": [
+    "tu vs vous",
+    "tutoiement",
+    "vouvoiement",
+    "tutoyer",
+    "vouvoyer",
+    "you",
+    "formal and informal",
+    "formal you"
+   ],
+   "lessons": [
+    "a1-greetings"
+   ],
+   "also": [
+    "b1-quebec",
+    "b1-email"
+   ],
+   "texts": [
+    {
+     "id": "texto-de-montreal",
+     "quote": "Tu viens en fin de semaine ?",
+     "paragraph": 3
+    },
+    {
+     "id": "corbeau-renard-simple",
+     "quote": "Bonjour, monsieur le Corbeau ! Vous êtes très beau !",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "cest-il-est",
+   "group": "pronouns",
+   "level": "A2",
+   "name": "c'est ou il est",
+   "name_en": "c'est or il est",
+   "hint": "it is, he is, she is",
+   "search": [
+    "c'est vs il est",
+    "ce sont",
+    "elle est",
+    "it is",
+    "présentatif",
+    "c'est un",
+    "il est + profession",
+    "il est"
+   ],
+   "lessons": [
+    "b1-cest-il-est"
+   ],
+   "also": [
+    "a1-family"
+   ],
+   "mistakes": [
+    "cest-il-est"
+   ],
+   "texts": [
+    {
+     "id": "poule-oeufs-or-simple",
+     "quote": "C'est une poule comme les autres.",
+     "paragraph": 3
+    },
+    {
+     "id": "cabane-a-sucre",
+     "quote": "C'est délicieux, mais c'est très sucré.",
+     "paragraph": 2
+    },
+    {
+     "id": "meunier-ane-simple",
+     "quote": "Il est assis, et le pauvre enfant marche.",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "cod",
+   "group": "pronouns",
+   "level": "A2",
+   "name": "pronoms COD",
+   "name_en": "direct object pronouns",
+   "hint": "le, la, les: him, her, it, them",
+   "search": [
+    "COD",
+    "complément d'objet direct",
+    "complément direct",
+    "pronoms compléments",
+    "object pronouns",
+    "le la les",
+    "me te nous vous",
+    "personal pronouns",
+    "pronoms personnels"
+   ],
+   "lessons": [
+    "a2-object-pronouns"
+   ],
+   "also": [
+    "b1-pronoun-order",
+    "c1-emphasis",
+    "b2-agreement"
+   ],
+   "mistakes": [
+    "no-preposition"
+   ],
+   "texts": [
+    {
+     "id": "lion-rat-simple",
+     "quote": "Le lion peut manger le rat, mais il le laisse partir.",
+     "paragraph": 1
+    },
+    {
+     "id": "renart-anguilles-simple",
+     "quote": "Ils le prennent et ils le jettent sur la charrette, avec les poissons.",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "coi",
+   "group": "pronouns",
+   "level": "A2",
+   "name": "pronoms COI",
+   "name_en": "indirect object pronouns",
+   "hint": "lui, leur: to him, to her, to them",
+   "search": [
+    "COI",
+    "complément d'objet indirect",
+    "complément indirect",
+    "pronoms compléments",
+    "object pronouns",
+    "lui leur",
+    "verbs with à",
+    "personal pronouns",
+    "pronoms personnels"
+   ],
+   "lessons": [
+    "a2-phone"
+   ],
+   "also": [
+    "a2-object-pronouns",
+    "b1-pronoun-order"
+   ],
+   "mistakes": [
+    "needs-a",
+    "leur-invariable",
+    "manquer"
+   ],
+   "texts": [
+    {
+     "id": "petits-poissons-simple",
+     "quote": "Elle les aimait beaucoup, et elle leur donnait du pain chaque matin.",
+     "paragraph": 0
+    },
+    {
+     "id": "fees-simple",
+     "quote": "La jeune fille lui a donné de l'eau avec gentillesse.",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "relatifs",
+   "group": "pronouns",
+   "level": "A2",
+   "name": "pronoms relatifs qui, que, où",
+   "name_en": "relative pronouns",
+   "hint": "who, that, where: qui, que, où",
+   "search": [
+    "pronoms relatifs",
+    "propositions relatives",
+    "subordonnée relative",
+    "relative clauses",
+    "ce qui",
+    "ce que",
+    "who",
+    "which",
+    "that",
+    "whom"
+   ],
+   "lessons": [
+    "a2-relatives"
+   ],
+   "also": [
+    "b2-dont-lequel",
+    "b2-agreement"
+   ],
+   "mistakes": [
+    "preposition-relative"
+   ],
+   "texts": [
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "Il était une fois une petite fille qui habitait dans un village.",
+     "paragraph": 0
+    },
+    {
+     "id": "cite-des-dames-simple",
+     "quote": "Elle a pensé aux autres livres qu'elle connaissait.",
+     "paragraph": 1
+    },
+    {
+     "id": "chasse-galerie-simple",
+     "quote": "Bientôt, ils sont arrivés à Lavaltrie, où on dansait chez un ami.",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "y-en",
+   "group": "pronouns",
+   "level": "B1",
+   "name": "pronoms y et en",
+   "name_en": "y and en",
+   "hint": "there, some, of it",
+   "search": [
+    "pronoms adverbiaux",
+    "j'y vais",
+    "j'en ai",
+    "some of them",
+    "il y en a"
+   ],
+   "lessons": [
+    "b1-y-en"
+   ],
+   "also": [
+    "b1-opinion",
+    "b1-pronoun-order"
+   ],
+   "mistakes": [
+    "en-y",
+    "penser-a-de"
+   ],
+   "texts": [
+    {
+     "id": "carte-postale-bretagne",
+     "quote": "J'en ai pris trois !",
+     "paragraph": 1
+    },
+    {
+     "id": "cabane-a-sucre",
+     "quote": "Mais je vais y retourner l'année prochaine, c'est sûr !",
+     "paragraph": 3
+    },
+    {
+     "id": "loup-agneau-simple",
+     "quote": "Je n'en ai pas.",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "ordre-pronoms",
+   "group": "pronouns",
+   "level": "B1",
+   "name": "ordre des pronoms",
+   "name_en": "pronoun order",
+   "hint": "two pronouns together: je te le donne",
+   "search": [
+    "double pronoms",
+    "doubles pronoms",
+    "double object pronouns",
+    "two pronouns",
+    "place des pronoms",
+    "je le lui",
+    "object pronouns",
+    "double pronouns",
+    "order of pronouns"
+   ],
+   "lessons": [
+    "b1-pronoun-order"
+   ],
+   "also": [
+    "a1-imperative"
+   ],
+   "texts": [
+    {
+     "id": "sophie-poupee",
+     "quote": "car il m'en a promis une",
+     "paragraph": 0
+    },
+    {
+     "id": "loup-agneau",
+     "quote": "On me l'a dit",
+     "paragraph": 3
+    },
+    {
+     "id": "lettre-lauzun",
+     "quote": "je vous le donne en trois",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "dont-lequel",
+   "group": "pronouns",
+   "level": "B2",
+   "name": "pronoms relatifs dont, lequel",
+   "name_en": "dont and lequel",
+   "hint": "whose, of which, on which",
+   "search": [
+    "pronoms relatifs",
+    "pronoms relatifs composés",
+    "relative pronouns",
+    "whose",
+    "of which",
+    "auquel",
+    "duquel",
+    "laquelle",
+    "avec qui",
+    "ce dont"
+   ],
+   "lessons": [
+    "b2-dont-lequel"
+   ],
+   "mistakes": [
+    "ce-dont",
+    "preposition-relative"
+   ],
+   "texts": [
+    {
+     "id": "l-etranger",
+     "quote": "Vous vous servez là d'une parole dont le sens m'est resté jusqu'à ce jour inconnu.",
+     "paragraph": 3
+    },
+    {
+     "id": "bergson-rire",
+     "quote": "Voici le premier point sur lequel nous appellerons l'attention.",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "pronoms-possessifs",
+   "group": "pronouns",
+   "level": "B2",
+   "name": "pronoms possessifs",
+   "name_en": "possessive pronouns",
+   "hint": "mine, yours, theirs: le mien, le vôtre",
+   "search": [
+    "le mien",
+    "la mienne",
+    "le tien",
+    "le nôtre",
+    "le leur",
+    "mine",
+    "yours",
+    "celui de",
+    "celle de",
+    "pronoms démonstratifs",
+    "demonstrative pronouns",
+    "celui-ci",
+    "celle-là"
+   ],
+   "lessons": [
+    "c1-possessive-pronouns"
+   ],
+   "also": [
+    "a1-market"
+   ],
+   "texts": [
+    {
+     "id": "parure-simple",
+     "quote": "Mais la mienne était fausse.",
+     "paragraph": 5
+    },
+    {
+     "id": "la-parure",
+     "quote": "Tu dis que tu as acheté une rivière de diamants pour remplacer la mienne ?",
+     "paragraph": 124
+    }
+   ]
+  },
+  {
+   "id": "interrogation",
+   "group": "sentences",
+   "level": "A1",
+   "name": "interrogation",
+   "name_en": "questions",
+   "hint": "est-ce que, où, quand, combien",
+   "search": [
+    "poser une question",
+    "asking questions",
+    "question words",
+    "mots interrogatifs",
+    "est-ce que",
+    "qu'est-ce que",
+    "quel",
+    "phrase interrogative",
+    "inversion",
+    "who",
+    "what",
+    "when",
+    "where",
+    "why",
+    "how",
+    "qui",
+    "quoi",
+    "quand",
+    "pourquoi",
+    "comment"
+   ],
+   "lessons": [
+    "a1-questions"
+   ],
+   "also": [
+    "b2-casual",
+    "c1-register"
+   ],
+   "texts": [
+    {
+     "id": "grenouille-boeuf-simple",
+     "quote": "Est-ce que c'est assez ?",
+     "paragraph": 2
+    },
+    {
+     "id": "courriel-proprietaire",
+     "quote": "Pouvez-vous envoyer un plombier rapidement ?",
+     "paragraph": 3
+    },
+    {
+     "id": "loup-chien-simple",
+     "quote": "Qu'est-ce que tu as là ?",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "negation",
+   "group": "sentences",
+   "level": "A2",
+   "name": "négation",
+   "name_en": "negation",
+   "hint": "not, never, nothing, nobody, no longer",
+   "search": [
+    "ne pas",
+    "ne jamais",
+    "ne rien",
+    "ne personne",
+    "ne plus",
+    "ne que",
+    "restriction",
+    "negative sentences",
+    "phrase négative",
+    "only",
+    "pas de",
+    "négatif"
+   ],
+   "lessons": [
+    "a2-negation"
+   ],
+   "also": [
+    "a1-likes",
+    "a1-home",
+    "a1-free-time",
+    "a2-weekend",
+    "b1-agree",
+    "b2-casual"
+   ],
+   "mistakes": [
+    "pas-de"
+   ],
+   "texts": [
+    {
+     "id": "poupee-cire-simple",
+     "quote": "Mais Sophie n'écoute pas.",
+     "paragraph": 3
+    },
+    {
+     "id": "courriel-proprietaire",
+     "quote": "J'ai déjà appelé votre bureau deux fois, mais personne ne m'a répondu.",
+     "paragraph": 3
+    },
+    {
+     "id": "petits-poissons-simple",
+     "quote": "Elle a remis les poissons dans le bol, et elle n'a rien dit.",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "interrogation-indirecte",
+   "group": "sentences",
+   "level": "B1",
+   "name": "interrogation indirecte",
+   "name_en": "indirect questions",
+   "hint": "I wonder if, I don't know what",
+   "search": [
+    "questions indirectes",
+    "discours indirect",
+    "asking politely",
+    "demander si",
+    "je voudrais savoir",
+    "ce que",
+    "ce qui"
+   ],
+   "lessons": [
+    "b1-indirect-questions"
+   ],
+   "also": [
+    "b2-reported"
+   ],
+   "mistakes": [
+    "ce-que-indirect"
+   ],
+   "texts": [
+    {
+     "id": "chaperon-rouge-simple",
+     "quote": "Alors il lui a demandé où elle allait.",
+     "paragraph": 2
+    },
+    {
+     "id": "chat-botte-simple",
+     "quote": "Le chat a demandé à l'ogre s'il pouvait se transformer en souris.",
+     "paragraph": 5
+    }
+   ]
+  },
+  {
+   "id": "discours-indirect",
+   "group": "sentences",
+   "level": "B2",
+   "name": "discours indirect",
+   "name_en": "reported speech",
+   "hint": "he said that: il a dit que",
+   "search": [
+    "discours rapporté",
+    "indirect speech",
+    "style indirect",
+    "concordance des temps",
+    "sequence of tenses",
+    "reporting verbs",
+    "verbes introducteurs",
+    "he said",
+    "direct speech",
+    "discours direct"
+   ],
+   "lessons": [
+    "b2-reported",
+    "c1-reporting-verbs"
+   ],
+   "also": [
+    "b1-indirect-questions",
+    "b1-plus-que-parfait"
+   ],
+   "mistakes": [
+    "pretendre"
+   ],
+   "tenses": [
+    "Imparfait",
+    "PlusQueParfait",
+    "Conditionnel"
+   ],
+   "texts": [
+    {
+     "id": "tour-du-monde-simple",
+     "quote": "il a répondu qu'il l'aimait",
+     "paragraph": 4
+    },
+    {
+     "id": "micromegas-simple",
+     "quote": "un petit homme en bonnet de docteur a déclaré que tout l'univers avait été créé uniquement pour l'homme",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "mise-en-relief",
+   "group": "sentences",
+   "level": "B2",
+   "name": "mise en relief",
+   "name_en": "adding emphasis",
+   "hint": "it's you who, what I like is",
+   "search": [
+    "emphase",
+    "emphasis",
+    "cleft sentences",
+    "phrase emphatique",
+    "phrase clivée",
+    "dislocation",
+    "c'est qui",
+    "c'est que",
+    "ce qui c'est",
+    "mise en évidence"
+   ],
+   "lessons": [
+    "c1-emphasis"
+   ],
+   "mistakes": [
+    "moi-qui-ai"
+   ],
+   "texts": [
+    {
+     "id": "belle-bete-souper",
+     "quote": "tout ce que je puis vous dire, c'est que je vous suis bien obligé",
+     "paragraph": 3
+    },
+    {
+     "id": "belle-aux-cheveux-d-or",
+     "quote": "C'est moi qui vous dois tout",
+     "paragraph": 26
+    },
+    {
+     "id": "union-ouvriere",
+     "quote": "c'est à cette solennelle déclaration que vous devez d'être aujourd'hui des hommes libres",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "tu-interrogatif",
+   "group": "sentences",
+   "level": "B2",
+   "name": "particule interrogative -tu",
+   "name_en": "Québec questions with -tu",
+   "hint": "tu viens-tu: are you coming, in casual speech",
+   "search": [
+    "tu interrogatif",
+    "tu viens-tu",
+    "c'est-tu",
+    "Quebec French",
+    "français québécois",
+    "spoken Québec French"
+   ],
+   "lessons": [
+    "b2-quebec-speech"
+   ],
+   "also": [
+    "b1-quebec"
+   ]
+  },
+  {
+   "id": "inversion",
+   "group": "sentences",
+   "level": "C2",
+   "name": "inversion du sujet",
+   "name_en": "subject after the verb",
+   "hint": "peut-être viendra-t-il: perhaps he will come",
+   "search": [
+    "inversion",
+    "stylistic inversion",
+    "inversion complexe",
+    "peut-être",
+    "sans doute",
+    "à peine",
+    "ainsi",
+    "word order"
+   ],
+   "lessons": [
+    "c2-inversion"
+   ],
+   "also": [
+    "a1-questions",
+    "c1-register",
+    "c1-feedback"
+   ],
+   "texts": [
+    {
+     "id": "chene-roseau-simple",
+     "quote": "À peine avait-il fini de parler qu'un vent terrible est arrivé du nord.",
+     "paragraph": 3
+    },
+    {
+     "id": "trois-mousquetaires-simple",
+     "quote": "Les épées sont à peine sorties quand arrivent cinq gardes du cardinal",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "ne-seul",
+   "group": "sentences",
+   "level": "C2",
+   "name": "ne seul et ne explétif",
+   "name_en": "ne without pas",
+   "hint": "a formal ne that means not, or adds nothing",
+   "search": [
+    "ne explétif",
+    "expletive ne",
+    "ne littéraire",
+    "literary ne",
+    "ne sans pas",
+    "negation",
+    "négation",
+    "avant que ne",
+    "ne guère"
+   ],
+   "lessons": [
+    "c2-literary-ne"
+   ],
+   "also": [
+    "c1-register",
+    "c1-subjunctive"
+   ],
+   "texts": [
+    {
+     "id": "chevre-de-monsieur-seguin",
+     "quote": "de peur que tu ne rompes ta corde, je vais t'enfermer dans l'étable",
+     "paragraph": 33
+    },
+    {
+     "id": "roseau-pensant",
+     "quote": "que nous ne saurions remplir",
+     "paragraph": 1
+    }
+   ]
+  },
+  {
+   "id": "pays",
+   "group": "time-place",
+   "level": "A1",
+   "name": "prépositions devant les pays",
+   "name_en": "in or to a country",
+   "hint": "en France, au Canada, à Paris",
+   "search": [
+    "prepositions",
+    "countries",
+    "cities",
+    "villes",
+    "en au aux",
+    "noms de pays",
+    "aller en"
+   ],
+   "lessons": [
+    "a1-introduce"
+   ],
+   "also": [
+    "a1-au-du"
+   ],
+   "mistakes": [
+    "places"
+   ],
+   "texts": [
+    {
+     "id": "cabane-a-sucre",
+     "quote": "C'est une tradition au Québec",
+     "paragraph": 0
+    },
+    {
+     "id": "tour-du-monde-simple",
+     "quote": "Quand ils sont arrivés en Angleterre, Fix a arrêté Fogg.",
+     "paragraph": 3
+    }
+   ]
+  },
+  {
+   "id": "heure",
+   "group": "time-place",
+   "level": "A1",
+   "name": "l'heure",
+   "name_en": "telling the time",
+   "hint": "half past, quarter to: et demie, moins le quart",
+   "search": [
+    "quelle heure est-il",
+    "what time is it",
+    "clock",
+    "hours",
+    "minutes",
+    "heures",
+    "24-hour clock",
+    "midi",
+    "minuit"
+   ],
+   "lessons": [
+    "a1-time",
+    "a2-times-dates"
+   ],
+   "also": [
+    "a1-messages"
+   ],
+   "mistakes": [
+    "il-est-heure",
+    "demi-heure",
+    "no-am-pm"
+   ],
+   "texts": [
+    {
+     "id": "mot-sur-le-frigo",
+     "quote": "Le chat a faim à six heures.",
+     "paragraph": 2
+    },
+    {
+     "id": "petites-annonces",
+     "quote": "Téléphonez le soir après 18 heures.",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "dates",
+   "group": "time-place",
+   "level": "A1",
+   "name": "jours, mois et dates",
+   "name_en": "days, months, and dates",
+   "hint": "lundi, en mai, le 3 mai",
+   "search": [
+    "la date",
+    "jours de la semaine",
+    "days of the week",
+    "mois de l'année",
+    "seasons",
+    "saisons",
+    "years",
+    "années",
+    "lundi ou le lundi"
+   ],
+   "lessons": [
+    "a1-days"
+   ],
+   "also": [
+    "a1-free-time",
+    "a2-times-dates",
+    "b1-numbers"
+   ],
+   "mistakes": [
+    "lundi-le-lundi",
+    "date-numbers",
+    "days-months-small",
+    "an-annee"
+   ],
+   "texts": [
+    {
+     "id": "petites-annonces",
+     "quote": "Le mercredi et le samedi.",
+     "paragraph": 2
+    },
+    {
+     "id": "premier-juillet",
+     "quote": "la plupart des baux se terminent le 30 juin",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "lieu",
+   "group": "time-place",
+   "level": "A1",
+   "name": "prépositions de lieu",
+   "name_en": "prepositions of place",
+   "hint": "next to, opposite, in, on, under",
+   "search": [
+    "prepositions",
+    "directions",
+    "où",
+    "where things are",
+    "à côté de",
+    "en face de",
+    "près de",
+    "dans",
+    "sur",
+    "sous"
+   ],
+   "lessons": [
+    "a1-directions"
+   ],
+   "also": [
+    "a1-home",
+    "a2-work-studies"
+   ],
+   "mistakes": [
+    "chez",
+    "entrer-dans",
+    "dans-le-bus"
+   ],
+   "texts": [
+    {
+     "id": "mot-sur-le-frigo",
+     "quote": "Ses croquettes sont dans le placard, à côté du café.",
+     "paragraph": 2
+    },
+    {
+     "id": "poupee-cire-simple",
+     "quote": "Elle met la poupée au soleil, près de la fenêtre.",
+     "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "duree",
+   "group": "time-place",
+   "level": "A2",
+   "name": "depuis, il y a, pendant",
+   "name_en": "for, since, and ago",
+   "hint": "how long, how long ago, how soon",
+   "search": [
+    "expression de la durée",
+    "duration",
+    "how long",
+    "depuis combien de temps",
+    "prépositions de temps",
+    "ça fait que",
+    "en ou dans",
+    "marqueurs de temps",
+    "time expressions"
+   ],
+   "lessons": [
+    "a2-how-long"
+   ],
+   "also": [
+    "a2-doctor",
+    "b1-interview"
+   ],
+   "mistakes": [
+    "depuis",
+    "il-y-a",
+    "pendant-pour",
+    "dans-en"
+   ],
+   "texts": [
+    {
+     "id": "courriel-proprietaire",
+     "quote": "le chauffage ne marche plus dans mon appartement depuis jeudi",
+     "paragraph": 2
+    },
+    {
+     "id": "renard-cigogne-simple",
+     "quote": "Le renard, lui, a tout mangé en deux minutes.",
+     "paragraph": 2
+    },
+    {
+     "id": "parure-simple",
+     "quote": "Pendant dix ans, les Loisel ont travaillé pour rembourser leurs dettes.",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "cause",
+   "group": "linking",
+   "level": "B1",
+   "name": "cause et conséquence",
+   "name_en": "cause and result",
+   "hint": "because, so, that's why",
+   "search": [
+    "expression de la cause",
+    "expression de la conséquence",
+    "parce que",
+    "puisque",
+    "comme",
+    "car",
+    "grâce à",
+    "à cause de",
+    "donc",
+    "because",
+    "therefore",
+    "consequence",
+    "relations logiques"
+   ],
+   "lessons": [
+    "b2-cause"
+   ],
+   "texts": [
+    {
+     "id": "courriel-proprietaire",
+     "quote": "Je vous écris parce que le chauffage ne marche plus",
+     "paragraph": 2
+    },
+    {
+     "id": "ourson-simple",
+     "quote": "personne ne voulait de lui à cause de sa peau",
+     "paragraph": 3
+    },
+    {
+     "id": "cendrillon-simple",
+     "quote": "rentrer avant minuit, car tout redeviendrait comme avant",
+     "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "connecteurs",
+   "group": "linking",
+   "level": "B2",
+   "name": "connecteurs logiques",
+   "name_en": "linking words",
+   "hint": "first, however, therefore, indeed",
+   "search": [
+    "connectors",
+    "linking phrases",
+    "mots de liaison",
+    "marqueurs de relation",
+    "organisateurs textuels",
+    "articulateurs",
+    "en effet",
+    "d'ailleurs",
+    "cependant",
+    "however",
+    "argument",
+    "conjunctions",
+    "conjonctions"
+   ],
+   "lessons": [
+    "b2-debate",
+    "c1-connectors"
+   ],
+   "also": [
+    "a2-routine",
+    "b1-story",
+    "c1-presentation",
+    "c1-essay"
+   ],
+   "texts": [
+    {
+     "id": "vingt-mille-lieues",
+     "quote": "En effet, depuis quelque temps, plusieurs navires s'étaient rencontrés sur mer",
+     "paragraph": 1
+    },
+    {
+     "id": "contrat-social",
+     "quote": "Cependant ce droit ne vient point de la nature ; il est donc fondé sur des conventions.",
+     "paragraph": 1
+    },
+    {
+     "id": "la-parure",
+     "quote": "Or, un soir, son mari rentra, l'air glorieux",
+     "paragraph": 6
+    }
+   ]
+  },
+  {
+   "id": "but",
+   "group": "linking",
+   "level": "B2",
+   "name": "expression du but",
+   "name_en": "purpose",
+   "hint": "in order to, so that: pour, afin de",
+   "search": [
+    "pour + infinitif",
+    "pour que",
+    "afin de",
+    "afin que",
+    "in order to",
+    "so that",
+    "de peur que",
+    "complément de but"
+   ],
+   "lessons": [
+    "b2-purpose"
+   ],
+   "also": [
+    "b1-subjunctive"
+   ],
+   "tenses": [
+    "Subjonctif"
+   ],
+   "texts": [
+    {
+     "id": "meunier-ane-simple",
+     "quote": "Un meunier et son fils vont au marché pour vendre leur âne.",
+     "paragraph": 0
+    },
+    {
+     "id": "premier-juillet",
+     "quote": "pour que les enfants n'aient pas à changer d'école",
+     "paragraph": 3
+    },
+    {
+     "id": "la-parure",
+     "quote": "afin de se voir encore une fois dans sa gloire",
+     "paragraph": 61
+    }
+   ]
+  },
+  {
+   "id": "concession",
+   "group": "linking",
+   "level": "B2",
+   "name": "concession",
+   "name_en": "although and even if",
+   "hint": "bien que, même si, malgré, quand même",
+   "search": [
+    "opposition",
+    "expression de la concession",
+    "although",
+    "despite",
+    "in spite of",
+    "even though",
+    "bien que",
+    "malgré",
+    "même si",
+    "avoir beau",
+    "quoique",
+    "quand bien même"
+   ],
+   "lessons": [
+    "b2-concession",
+    "c2-nuance"
+   ],
+   "also": [
+    "c1-essay"
+   ],
+   "mistakes": [
+    "bien-que",
+    "quoique-quoi-que"
+   ],
+   "tenses": [
+    "Subjonctif"
+   ],
+   "texts": [
+    {
+     "id": "louise-michel-proces",
+     "quote": "moi je ne suis qu'une femme, et pourtant je vous regarde en face",
+     "paragraph": 1
+    },
+    {
+     "id": "monologue-figaro",
+     "quote": "quoiqu'on ne soit plus en prison, je taille encore ma plume",
+     "paragraph": 2
+    },
+    {
+     "id": "belle-aux-cheveux-d-or",
+     "quote": "bien qu'il ne l'eût point encore vue, il se prit à l'aimer si fort",
+     "paragraph": 1
+    }
+   ]
+  }
+ ]
+}

@@ -81,6 +81,7 @@ import app.ouilearn.ui.res.type_construction
 import app.ouilearn.ui.res.type_expression
 import app.ouilearn.ui.res.type_sentence
 import app.ouilearn.ui.res.type_word
+import app.ouilearn.ui.theme.LocalAccents
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -163,7 +164,7 @@ fun GenderTag(gender: Gender, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val (container, content) = when (gender) {
         Gender.Masculine, Gender.MasculinePlural -> colors.primaryContainer to colors.onPrimaryContainer
-        Gender.Feminine, Gender.FemininePlural -> colors.tertiaryContainer to colors.onTertiaryContainer
+        Gender.Feminine, Gender.FemininePlural -> LocalAccents.current.let { it.feminine to it.onFeminine }
         Gender.Both -> colors.secondaryContainer to colors.onSecondaryContainer
     }
     Tag(genderLabel(gender), container, content, modifier)

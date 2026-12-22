@@ -20,6 +20,7 @@ import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.gender.GenderFile
 import app.ouilearn.core.gender.GenderTrainer
+import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.LessonFile
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.MistakeFile
@@ -37,10 +38,10 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
 
 /**
- * The content that ships with the app and never changes on the device: lessons, texts, situations,
- * common mistakes, the Le or la rules, topics, word forms and the record of renamed IDs. Each file is
- * read once, in the chosen English spelling, and kept. The learner's cards and notes are in
- * [DeckRepository], which reads from the database.
+ * The content that ships with the app and never changes on the device: lessons, grammar points, texts,
+ * situations, common mistakes, the Le or la rules, topics, word forms and the record of renamed IDs.
+ * Each file is read once, in the chosen English spelling, and kept. The learner's cards and notes are
+ * in [DeckRepository], which reads from the database.
  */
 class ContentRepository(private val assets: AssetLoader) {
 
@@ -100,6 +101,13 @@ class ContentRepository(private val assets: AssetLoader) {
     }
 
     @Volatile
+    private var pointCache: GrammarPoints? = null
+
+    suspend fun grammarPoints(): GrammarPoints = pointCache ?: withContext(Dispatchers.IO) {
+        GrammarPoints.parse(englishAsset(POINTS_ASSET, POINT_KEYS)).also { pointCache = it }
+    }
+
+    @Volatile
     private var readingCache: ReadingFile? = null
 
     suspend fun reading(): ReadingFile = readingCache ?: withContext(Dispatchers.IO) {
@@ -145,6 +153,7 @@ class ContentRepository(private val assets: AssetLoader) {
         mistakeCache = null
         differenceCache = null
         lessonCache = null
+        pointCache = null
         readingCache = null
         genderCache = null
         topicCache = null
@@ -158,6 +167,7 @@ class ContentRepository(private val assets: AssetLoader) {
         const val DIFFERENCES_ASSET = "deck/differences.json"
         const val GENDER_ASSET = "deck/gender.json"
         const val LESSONS_ASSET = "deck/lessons.json"
+        const val POINTS_ASSET = "deck/points.json"
         const val READING_ASSET = "deck/reading.json"
         const val IDS_ASSET = "deck/ids.json"
         const val FORMS_ASSET = "deck/forms.json"
@@ -168,6 +178,7 @@ class ContentRepository(private val assets: AssetLoader) {
         // The English text in each content file, converted to the chosen spelling. Keys that hold
         // French, or French mixed with English (a mistake's prompt), are left out.
         private val LESSON_KEYS = setOf("title", "goal", "tip", "en", "note", "text", "why", "line_en")
+        private val POINT_KEYS = setOf("title", "name_en", "hint")
         private val READING_KEYS = setOf("title_en", "note", "en")
         private val SITUATION_KEYS = setOf("title", "prompt")
         private val MISTAKE_KEYS = setOf("title", "summary", "explanation", "en", "why")

@@ -28,6 +28,8 @@ data class Round(
     val right: Int = 0,
     /** The questions answered wrong the first time, in the order they were asked. */
     val missed: List<Int> = emptyList(),
+    /** Those of [missed] that came back and were answered right then. */
+    val putRight: List<Int> = emptyList(),
 ) {
     /** How many questions are asked in all, so far: a miss that comes back adds one. */
     val length: Int get() = order.size
@@ -43,7 +45,8 @@ data class Round(
     fun answer(correct: Boolean): Round {
         val question = current
         return when {
-            question == null || isRepeat -> this
+            question == null -> this
+            isRepeat -> if (correct && question !in putRight) copy(putRight = putRight + question) else this
             correct -> copy(right = right + 1)
             comeBackAfter == null -> copy(missed = missed + question)
             else -> {
@@ -53,10 +56,11 @@ data class Round(
         }
     }
 
-    /** The learner says a wrong first try was right after all: it counts, and doesn't come back. */
+    /** The learner says a wrong answer was right after all: a first try counts, and doesn't come back. */
     fun overrule(): Round {
         val question = current
-        if (question == null || isRepeat || question !in missed) return this
+        if (question == null || question !in missed) return this
+        if (isRepeat) return answer(correct = true)
         return copy(right = right + 1, missed = missed - question, order = order.filterIndexed { i, q -> q != question || i <= index })
     }
 

@@ -68,4 +68,46 @@ class ConjugationSetupTest {
         setup.update { it.copy(commonVerbs = null) }
         assertNull(ConjugationSetup(store).choices.value.commonVerbs)
     }
+
+    /** Up to 1.2.0 a round had no end, so it keeps none for those who practised then. */
+    @Test
+    fun aRoundHasTenQuestionsForNewLearnersOnly() {
+        val store = MemoryStore()
+        val setup = ConjugationSetup(store)
+        assertFalse(setup.isTouched)
+        assertEquals(10, setup.choices.value.lengthFor(practised = false))
+        assertEquals(ConjugationChoices.KEEP_GOING, setup.choices.value.lengthFor(practised = true))
+
+        setup.update { it.copy(length = 20) }
+        assertTrue(ConjugationSetup(store).isTouched)
+        assertEquals(20, ConjugationSetup(store).choices.value.lengthFor(practised = true))
+        setup.update { it.copy(length = ConjugationChoices.KEEP_GOING) }
+        assertEquals(ConjugationChoices.KEEP_GOING, ConjugationSetup(store).choices.value.lengthFor(practised = false))
+    }
+
+    /** Le or la opened with nouns without an end up to 1.2.0, and still does for those who practised then. */
+    @Test
+    fun leOrLaStartsWithARoundForNewLearnersOnly() {
+        val new = MemoryStore()
+        GenderSetup(new).settle(practised = false)
+        assertEquals(GenderPractice.Round, GenderSetup(new).practice.value)
+        val used = MemoryStore()
+        GenderSetup(used).settle(practised = true)
+        assertEquals(GenderPractice.Infinite, GenderSetup(used).practice.value)
+    }
+
+    @Test
+    fun leOrLaKeepsTheLastChoice() {
+        val store = MemoryStore()
+        assertNull(GenderSetup(store).practice.value)
+        GenderSetup(store).choose(GenderPractice.Endings)
+        assertEquals(GenderPractice.Endings, GenderSetup(store).practice.value)
+        // A choice that was made stays when the default is asked for.
+        GenderSetup(store).settle(practised = false)
+        assertEquals(GenderPractice.Endings, GenderSetup(store).practice.value)
+        store.values["practice"] = "Something newer"
+        assertNull(GenderSetup(store).practice.value)
+        GenderSetup(store).clear()
+        assertTrue(store.values.isEmpty())
+    }
 }

@@ -113,10 +113,22 @@ data class Settings(
     val railSide: RailSide = RailSide.Left,
     /** On a phone, the floating tabs slide away while scrolling down a page and come back on scrolling up. */
     val hideTabsOnScroll: Boolean = true,
+    /** On a phone, the floating tabs are icons alone, without their names. */
+    val smallTabs: Boolean = false,
     /** With a keyboard attached, buttons show the keys that work for them. The keys work either way. */
     val keyHints: Boolean = true,
     /** The names of the tabs down the side of a wide screen grow and shrink with [uiTextScale]; off, they keep the device's text size. */
     val tabsFollowTextSize: Boolean = true,
+    /**
+     * The tiles on Today, by [TodayTile][app.ouilearn.core.today.TodayTile] name in the order they stand.
+     * Empty until the learner changes one, and then the level decides.
+     */
+    val todayTiles: List<String> = emptyList(),
+    /**
+     * Whether Today may start with the page for the first days. False for someone who set the app up
+     * before that page existed, whatever they have done since.
+     */
+    val firstDays: Boolean = true,
     /** On a wide screen, the overview beside a study card is folded down to the day's goal. Set by the arrow on it; Settings has no row for it. */
     val studyOverviewFolded: Boolean = false,
     /** A dashed underline under words at or above the learner's level, in lessons, reading and situations. */
@@ -165,6 +177,8 @@ data class Settings(
     val routine: Routine = Routine(),
     val decks: Set<String> = setOf("core", "frequency"),
     val topics: Set<String> = emptySet(),
+    /** How the last round of each trainer went, for its first page. Set by the app; Settings has no row for it. */
+    val trainerResults: Map<Trainer, TrainerResult> = emptyMap(),
     val deckVersions: Map<String, Int> = emptyMap(),
 ) {
     val decksToStudy: List<String>
@@ -196,14 +210,15 @@ data class Settings(
     }
 
     /**
-     * The same settings with focused topics and chosen decks under their current IDs, for topics and
-     * decks renamed in `deck/ids.json`. A renamed deck is installed again under its new ID.
+     * The same settings with focused topics, chosen decks, and what the routine names under their
+     * current IDs, for those renamed in `deck/ids.json`. A renamed deck is installed again under its new ID.
      */
     fun withCurrentIds(changes: IdChanges): Settings = copy(
         decks = decks.mapTo(LinkedHashSet()) { changes.decks.current(it) },
         topics = topics.mapTo(LinkedHashSet()) { changes.topics.current(it) },
         firstTopics = firstTopics.mapTo(LinkedHashSet()) { changes.topics.current(it) },
         deckVersions = deckVersions.filterKeys { !changes.decks.isOld(it) },
+        routine = routine.withCurrentIds(changes),
     )
 
     /**
@@ -233,6 +248,12 @@ data class Settings(
             reminderTimes = cleanTimes,
             // A topic can only come first while it is focused.
             firstTopics = firstTopics.intersect(topics),
+            todayTiles = todayTiles.map { it.trim() }.filter { it.isNotEmpty() && ',' !in it }.distinct().take(MOST_TILES),
         )
+    }
+
+    private companion object {
+        /** More than there are tiles, with room for those of a newer version. */
+        const val MOST_TILES = 40
     }
 }

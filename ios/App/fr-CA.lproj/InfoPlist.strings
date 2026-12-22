@@ -1,3 +1,4 @@
 /* Written by tools/build_ios_strings.py from ui/src/commonMain/composeResources. Do not edit by hand. */
 "CFBundleDisplayName" = "OuiLearn";
+"NSPhotoLibraryAddUsageDescription" = "OuiLearn ajoute à vos photos l’image que vous enregistrez. Vos autres photos lui restent invisibles.";
 "OuiLearn backup" = "Sauvegarde OuiLearn";

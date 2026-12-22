@@ -13,8 +13,11 @@ package app.ouilearn.data
 
 import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -47,7 +50,7 @@ class ActivityProgressTest {
         testProgress(db) { day }.also { it.load() }.activity
     }
 
-    private fun readingsToday() = activity.daily.value.on(day)[RoutineKind.Readings] ?: 0
+    private fun readingsToday() = activity.daily.value.on(day)[RoutineStep(RoutineKind.Readings)] ?: 0
 
     @Test
     fun aTextCountsOnceADay() {
@@ -72,7 +75,7 @@ class ActivityProgressTest {
         activity.countReading("a")
         activity.markReading("a", true)
         activity.recordGenderRight()
-        activity.recordConjugationRight()
+        activity.recordConjugationRight(VerbTense.Present)
         activity.recordMistakeDrill()
         activity.recordSituationDrill()
         activity.recordLesson()
@@ -85,7 +88,7 @@ class ActivityProgressTest {
         assertEquals(day, again.celebratedDay)
         // The text opened today is remembered, so opening it again counts nothing.
         again.countReading("a")
-        assertEquals(1, again.daily.value.on(day)[RoutineKind.Readings])
+        assertEquals(1, again.daily.value.on(day)[RoutineStep(RoutineKind.Readings)])
     }
 
     @Test
@@ -101,14 +104,33 @@ class ActivityProgressTest {
     }
 
     @Test
+    fun aTextKeepsTheDateItWasFirstRead() = runBlocking {
+        activity.markReading("a", true, now = 5)
+        activity.markReading("a", true, now = 6)
+        activity.markReading("b", true, now = 7)
+        activity.markReading("b", false)
+        assertEquals(mapOf("a" to 5L), reopen().totals.value.readingDates)
+
+        // A backup before 2.0.0 has no dates, and one text with a date that isn't read has no place.
+        val backup = BackupActivity(listOf("old", "new", "c"), readingDates = mapOf("old" to 9, "new" to 8, "unread" to 1))
+        progress.replacing { activity.replace(backup) }
+        assertEquals(mapOf("old" to 9L, "new" to 8L), activity.totals.value.readingDates)
+        progress.replacing { activity.rename(IdChanges(readings = IdTable(renamed = mapOf("old" to "new")))) }
+        assertEquals(mapOf("new" to 8L), reopen().export().readingDates)
+        progress.replacing { activity.rename(IdChanges(readings = IdTable(renamed = mapOf("new" to "c")))) }
+        assertEquals("read before the dates were kept", emptyMap<String, Long>(), activity.totals.value.readingDates)
+        assertEquals(setOf("c"), activity.totals.value.readingsDone)
+    }
+
+    @Test
     fun aRestoreKeepsTodaysCountsAndARenameMovesReadings() = runBlocking {
         activity.recordGenderRight()
         progress.replacing { activity.replace(BackupActivity(listOf("old-text"), genderRight = 7, routineDays = listOf(1L, 2L))) }
         assertEquals(7, activity.totals.value.genderRight)
         assertEquals(setOf(1L, 2L), activity.routineDays.value)
-        assertEquals(1, activity.daily.value.on(day)[RoutineKind.LeOuLa])
+        assertEquals(1, activity.daily.value.on(day)[RoutineStep(RoutineKind.LeOuLa)])
 
-        progress.replacing { activity.rename(IdTable(renamed = mapOf("old-text" to "new-text"))) }
+        progress.replacing { activity.rename(IdChanges(readings = IdTable(renamed = mapOf("old-text" to "new-text")))) }
         assertEquals(setOf("new-text"), activity.totals.value.readingsDone)
         assertEquals(setOf("new-text"), reopen().totals.value.readingsDone)
 
@@ -125,9 +147,9 @@ class ActivityProgressTest {
         assertEquals(1, totals.expressionsRight)
         assertEquals(42, totals.practicePoints)
         assertEquals(1, totals.practiceStars)
-        assertEquals(20, activity.daily.value.on(day)[RoutineKind.LinkingWords])
-        assertEquals(1, activity.daily.value.on(day)[RoutineKind.Expressions])
-        assertEquals(null, activity.daily.value.on(day)[RoutineKind.Constructions])
+        assertEquals(20, activity.daily.value.on(day)[RoutineStep(RoutineKind.LinkingWords)])
+        assertEquals(1, activity.daily.value.on(day)[RoutineStep(RoutineKind.Expressions)])
+        assertEquals(null, activity.daily.value.on(day)[RoutineStep(RoutineKind.Constructions)])
         assertEquals(totals, reopen().totals.value)
 
         // A backup carries them, and one made before they existed leaves them at zero.

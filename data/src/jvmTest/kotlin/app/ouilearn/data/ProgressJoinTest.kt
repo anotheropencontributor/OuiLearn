@@ -11,7 +11,13 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.backup.BackupNote
+import app.ouilearn.core.backup.BackupNoteLink
+import app.ouilearn.core.backup.BackupNoteWord
+import app.ouilearn.core.notes.LearnerNotes
+import app.ouilearn.core.notes.NoteText
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
@@ -69,29 +75,47 @@ class ProgressJoinTest {
         later.cards().upsertAll(listOf(CardEntity("user-1", Direction.Recognition), CardEntity("user-1", Direction.Production)))
         restored.notes().upsert(listOf(NoteEntity("a", "un", 1)))
         later.notes().upsert(listOf(NoteEntity("a", "deux", 2), NoteEntity("b", "trois", 2)))
-        restored.progress().replaceLessons(listOf(LessonRecordEntity("l1", 9, 10, 3, 50)), listOf(LessonMarkEntity("l2", true)))
-        later.progress().replaceLessons(listOf(LessonRecordEntity("l1", 5, 10, 1, 60), LessonRecordEntity("l3", 7, 10, 1, 61)), listOf(LessonMarkEntity("l4", true)))
+        restored.progress().replaceLessons(listOf(LessonRecordEntity("l1", 9, 10, 3, 50, doneAt = 40)), listOf(LessonMarkEntity("l2", true, 41), LessonMarkEntity("same", true, 42), LessonMarkEntity("undated", true), LessonMarkEntity("other", true, 43)))
+        later.progress().replaceLessons(listOf(LessonRecordEntity("l1", 9, 10, 1, 60, doneAt = 60), LessonRecordEntity("l3", 7, 10, 1, 61)), listOf(LessonMarkEntity("l4", true, 62), LessonMarkEntity("same", true, 63), LessonMarkEntity("undated", true, 64), LessonMarkEntity("other", false, 65)))
 
         restored.addProgressFrom(later)
 
         assertEquals(listOf(own), restored.entries().custom())
         assertEquals(2, restored.cards().forEntry("user-1").size)
         assertEquals(mapOf("a" to "un\n\ndeux", "b" to "trois"), restored.notes().all().associate { it.entryId to it.text })
-        assertEquals(setOf(LessonRecordEntity("l1", 9, 10, 4, 60), LessonRecordEntity("l3", 7, 10, 1, 61)), restored.progress().lessonRecords().toSet())
-        assertEquals(setOf("l2", "l4"), restored.progress().lessonMarks().map { it.lessonId }.toSet())
+        assertEquals(setOf(LessonRecordEntity("l1", 9, 10, 4, 60, doneAt = 40), LessonRecordEntity("l3", 7, 10, 1, 61)), restored.progress().lessonRecords().toSet())
+        assertEquals(
+            setOf(
+                LessonMarkEntity("l2", true, 41), LessonMarkEntity("l4", true, 62), LessonMarkEntity("same", true, 42),
+                LessonMarkEntity("undated", true), LessonMarkEntity("other", false, 65),
+            ),
+            restored.progress().lessonMarks().toSet(),
+        )
+    }
+
+    @Test
+    fun freeNotesOfBothAreKept() = runBlocking {
+        val old = BackupNote("note-1", "Cours", "un", updatedAt = 5, versions = listOf(4), links = listOf(BackupNoteLink("Lesson", "a1-cafe")))
+        val new = BackupNote("note-2", "Cours", "deux", updatedAt = 9, versions = listOf(9), words = listOf(BackupNoteWord("a", 9)))
+        restored.writeNotes(LearnerNotes(mapOf("a" to NoteText("un", 5)), listOf(old)))
+        later.writeNotes(LearnerNotes(free = listOf(new)))
+        later.markNotesDeleted(mapOf("a" to 8, "b" to 8))
+        repeat(2) { restored.addProgressFrom(later) }
+        assertEquals(LearnerNotes(mapOf("a" to NoteText("un", 5)), listOf(old, new)), restored.readNotes())
+        assertEquals("a note deleted later on another device's word is not this one", mapOf("b" to 8L), restored.deletedNotes())
     }
 
     @Test
     fun countsAddUpOnceHoweverOftenItRuns() = runBlocking {
         val before = ActivityProgress.State(
-            totals = ActivityTotals(readingsDone = setOf("r1"), genderRight = 40, linkingRight = 2),
-            daily = DailyActivity(10, mapOf(RoutineKind.LeOuLa to 3)),
-            routineDays = setOf(9), goalDays = setOf(8, 9), goalChecked = 9,
+            totals = ActivityTotals(readingsDone = setOf("r1", "both", "undated"), readingDates = mapOf("r1" to 1, "both" to 2), genderRight = 40, linkingRight = 2),
+            daily = DailyActivity(10, mapOf(RoutineStep(RoutineKind.LeOuLa) to 3)),
+            routineDays = setOf(9), goalDays = setOf(8, 9), goalChecked = 9, restDays = setOf(7, 10, 20), restChecked = 9,
         )
         val since = ActivityProgress.State(
-            totals = ActivityTotals(readingsDone = setOf("r2"), genderRight = 5, conjugationRight = 7),
-            daily = DailyActivity(20, mapOf(RoutineKind.Readings to 1)),
-            routineDays = setOf(20), goalDays = setOf(20), goalChecked = 19, readToday = setOf("r2"), readTodayDay = 20,
+            totals = ActivityTotals(readingsDone = setOf("r2", "both", "undated"), readingDates = mapOf("r2" to 7, "both" to 8, "undated" to 9), genderRight = 5, conjugationRight = 7),
+            daily = DailyActivity(20, mapOf(RoutineStep(RoutineKind.Readings) to 1)),
+            routineDays = setOf(20), goalDays = setOf(20), goalChecked = 19, restDays = setOf(9, 18), restChecked = 19, readToday = setOf("r2"), readTodayDay = 20,
         )
         ActivityProgress.save(restored, before)
         ActivityProgress.save(later, since)
@@ -103,8 +127,8 @@ class ProgressJoinTest {
 
         assertEquals(
             before.copy(
-                totals = ActivityTotals(readingsDone = setOf("r1", "r2"), genderRight = 45, conjugationRight = 7, linkingRight = 2),
-                daily = since.daily, routineDays = setOf(9, 20), goalDays = setOf(8, 9, 20), readToday = setOf("r2"), readTodayDay = 20,
+                totals = ActivityTotals(readingsDone = setOf("r1", "r2", "both", "undated"), readingDates = mapOf("r1" to 1, "r2" to 7, "both" to 2), genderRight = 45, conjugationRight = 7, linkingRight = 2),
+                daily = since.daily, routineDays = setOf(9, 20), goalDays = setOf(8, 9, 20), restDays = setOf(7, 10, 18), readToday = setOf("r2"), readTodayDay = 20,
             ),
             ActivityProgress.read(restored),
         )

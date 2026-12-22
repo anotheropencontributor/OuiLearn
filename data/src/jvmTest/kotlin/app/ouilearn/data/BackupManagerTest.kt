@@ -18,12 +18,18 @@ import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.backup.BackupFile
 import app.ouilearn.core.backup.BackupLesson
+import app.ouilearn.core.backup.BackupNoteDate
 import app.ouilearn.core.backup.BackupReview
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.LessonScore
+import app.ouilearn.core.notes.LearnerNotes
+import app.ouilearn.core.notes.NoteKind
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -43,6 +49,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -53,6 +60,7 @@ class BackupManagerTest {
     private lateinit var manager: BackupManager<File>
     private lateinit var settings: SettingsRepository
     private lateinit var progress: Progress
+    private lateinit var deck: DeckRepository
     private val lessons get() = progress.lessons
     private val gender get() = progress.gender
     private val activity get() = progress.activity
@@ -62,7 +70,8 @@ class BackupManagerTest {
         db = memoryDatabase()
         settings = SettingsRepository(testSettingsStore())
         progress = testProgress(db)
-        manager = BackupManager(PlainFiles, db, DeckRepository(db, settings, ContentRepository(SourceAssets())), settings, "test", deckReady, progress)
+        deck = DeckRepository(db, settings, ContentRepository(SourceAssets()))
+        manager = BackupManager(PlainFiles, db, deck, settings, "test", deckReady, progress)
     }
 
     // Progress is written in the background; closing the database under a write crashes SQLite.
@@ -164,13 +173,61 @@ class BackupManagerTest {
     @Test
     fun practiceCountsGoIntoBackups() = runBlocking {
         deckReady.value = true
-        activity.markReading("corbeau-renard-simple", true)
-        activity.recordConjugationRight()
+        activity.markReading("corbeau-renard-simple", true, now = 6)
+        activity.recordConjugationRight(VerbTense.Present)
         activity.recordGenderRight()
         val file = File.createTempFile("export", ".ouilearn", tempDir())
         manager.export(file, null)
         val saved = BackupCodec().decode(file.readBytes(), null).activity
-        assertEquals(BackupActivity(listOf("corbeau-renard-simple"), 1, 0, 0, 1), saved)
+        assertEquals(BackupActivity(listOf("corbeau-renard-simple"), 1, 0, 0, 1, readingDates = mapOf("corbeau-renard-simple" to 6)), saved)
+    }
+
+    /** The rest days belong to the routine, so they come and go with it. The last one can be today, past the checked days. */
+    @Test
+    fun restDaysGoThroughABackup() = runBlocking {
+        deckReady.value = true
+        suspend fun set(state: ActivityProgress.State) = progress.replacing { ActivityProgress.save(db, state) }
+        val state = ActivityProgress.State(restDays = setOf(20_801, 20_808), restChecked = 20_807)
+        set(state)
+        assertFalse("days without anything to do are nothing to back up", manager.hasProgress())
+        val file = exported()
+        val saved = BackupCodec().decode(file.readBytes(), null).activity!!
+        assertEquals(listOf(20_801L, 20_808L) to 20_807L, saved.restDays to saved.restDaysThrough)
+
+        set(ActivityProgress.State(restDays = setOf(1), restChecked = 5))
+        manager.import(file, null)
+        assertEquals(state, ActivityProgress.read(db))
+        assertEquals(state, testProgress(db).also { it.load() }.activity.export().let { ActivityProgress.State(restDays = it.restDays!!.toSet(), restChecked = it.restDaysThrough!!) })
+
+        // One from 1.2.0 has none, and those here belonged to the routine that it replaces.
+        manager.import(backupFile(activity = BackupActivity()), null)
+        assertEquals(ActivityProgress.State(), ActivityProgress.read(db))
+        assertNull(activity.export().restDays)
+        set(state)
+        manager.reset()
+        assertEquals(emptyList<Long>(), db.progress().restDays())
+    }
+
+    @Test
+    fun datesOfLessonsAndTextsGoThroughABackup() = runBlocking {
+        deckReady.value = true
+        lessons.record("a1-cafe", LessonScore(9, 9), now = 5)
+        activity.markReading("la-parure", true, now = 6)
+        lessons.mark("a1-bonjour", true, now = 7)
+        val file = exported()
+        manager.reset()
+        manager.import(file, null)
+        assertEquals(mapOf("a1-bonjour" to 7L), lessons.markDates)
+        assertEquals(5L, lessons.records.value.getValue("a1-cafe").doneAt)
+        assertEquals(mapOf("la-parure" to 6L), activity.totals.value.readingDates)
+        assertEquals(1, decoded(file).version)
+
+        // One from 1.2.0 says nothing about them, and the day of the restore is not the day they were done.
+        manager.import(backupFile(), null)
+        assertNull(lessons.records.value.getValue("a1-cafe").doneAt)
+        assertEquals(emptyMap<String, Long>(), lessons.markDates)
+        assertEquals(emptyMap<String, Long>(), activity.totals.value.readingDates)
+        assertTrue(activity.totals.value.readingsDone.isNotEmpty())
     }
 
     @Test
@@ -214,7 +271,7 @@ class BackupManagerTest {
     @Test
     fun aBackupWithoutPracticeCountsKeepsTheDevicesCounts() = runBlocking {
         deckReady.value = true
-        activity.recordConjugationRight()
+        activity.recordConjugationRight(VerbTense.Present)
         manager.import(backupFile(activity = null), null)
         assertEquals(1, activity.totals.value.conjugationRight)
     }
@@ -284,7 +341,7 @@ class BackupManagerTest {
         settings.update { it.copy(onboarded = true, newPerDay = 5) }
         assertFalse(manager.hasProgress())
 
-        activity.recordConjugationRight()
+        activity.recordConjugationRight(VerbTense.Present)
         assertTrue(manager.hasProgress())
         manager.reset()
         assertFalse(manager.hasProgress())
@@ -295,6 +352,190 @@ class BackupManagerTest {
         assertFalse(manager.hasProgress())
 
         db.notes().upsert(listOf(NoteEntity("bundled", "rhymes with bus", 1L)))
+        assertTrue(manager.hasProgress())
+    }
+
+    private suspend fun install(vararg ids: String) {
+        val entries = ids.map { Entry(id = it, type = EntryType.Word, level = Level.A1, term = it, en = listOf("$it in English")) }
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        deckReady.value = true
+    }
+
+    private suspend fun exported(): File = File.createTempFile("export", ".ouilearn", tempDir()).also { manager.export(it, null) }
+
+    private suspend fun notes() = db.notes().all().associate { it.entryId to it.text }
+
+    @Test
+    fun notesAndOwnCardsComeBackAfterAReset() = runBlocking {
+        install("bus")
+        val own = deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "papoter", en = listOf("to chat")))
+        deck.saveNote("bus", " rhymes with « plus »\nsee « autobus » ")
+        deck.saveNote(own, "familier")
+        val before = notes()
+        assertEquals(mapOf("bus" to "rhymes with « plus »\nsee « autobus »", own to "familier"), before)
+        val file = exported()
+        manager.reset()
+        assertEquals(emptyMap<String, String>(), notes())
+        assertTrue(db.entries().custom().isEmpty())
+
+        manager.import(file, null)
+        assertEquals(before, notes())
+        assertEquals("papoter", deck.own.all().single().term)
+        assertEquals("the format every version since 0.1.0 reads", 1, BackupCodec().decode(file.readBytes(), null).version)
+    }
+
+    private suspend fun ownCard(term: String) = deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = term, en = listOf("to chat")))
+
+    private fun decoded(file: File) = BackupCodec().decode(file.readBytes(), null)
+
+    /** Every field of a free note, its links and words, and the dates of a note on a word. */
+    @Test
+    fun everythingAboutNotesGoesThroughABackup() = runBlocking {
+        install("bus")
+        deck.saveNote("bus", "un")
+        val id = deck.notes.add("Cours", "l’imparfait", links = listOf(NoteLinkKind.Lesson to "a2-imparfait", NoteLinkKind.Reading to "cigale-fourmi-simple"))
+        deck.notes.addWord(id, "bus")
+        deck.notes.add("Bonjour !", "Hello!", NoteKind.Kept)
+        exported()
+        deck.saveNote("bus", "deux")
+        deck.notes.edit(id, "Cours", "l’imparfait et le passé composé")
+        val file = exported()
+        val before = db.readNotes()
+        assertEquals("the text of the first backup and this one", 2, before.free.first { it.id == id }.versions.size)
+        assertEquals(2, decoded(file).version)
+
+        manager.reset()
+        assertEquals(LearnerNotes(), db.readNotes())
+        assertEquals(0, db.freeNotes().versions().size + db.freeNotes().links().size + db.freeNotes().words().size)
+        assertEquals(0, manager.import(file, null))
+        assertEquals(before, db.readNotes())
+        // Once more changes nothing, and neither does it after a new backup.
+        assertEquals(0, manager.import(file, null))
+        manager.import(exported(), null)
+        assertEquals(before, db.readNotes())
+    }
+
+    @Test
+    fun aRestoreKeepsTheNotesTheBackupDoesNotHave() = runBlocking {
+        install("bus", "chat", "gare")
+        deck.saveNote("bus", "un")
+        deck.saveNote("gare", "effacé plus tard")
+        val file = exported()
+        deck.saveNote("bus", "un, et corrigé depuis")
+        deck.saveNote("chat", "nouveau")
+        deck.saveNote("gare", "")
+        val id = deck.notes.add("Cours", "nouveau aussi")
+
+        deck.notes.add("", "")
+        assertEquals("one opened and left empty isn't counted", 2, manager.import(file, null))
+        assertEquals(mapOf("bus" to "un, et corrigé depuis", "chat" to "nouveau", "gare" to "effacé plus tard"), notes())
+        assertEquals(id, db.readNotes().free.single { it.title == "Cours" }.id)
+        assertEquals(emptyMap<String, Long>(), db.deletedNotes())
+        assertEquals("without free notes, the format every version since 0.1.0 reads", 1, decoded(file).version)
+    }
+
+    /** The card goes, as every one made since the backup does, so its note would have no page to be read on. */
+    @Test
+    fun aNoteOnAnOwnCardThatARestoreTakesAwayBecomesAFreeNote() = runBlocking {
+        install("bus")
+        val file = exported()
+        val own = ownCard("papoter")
+        deck.saveNote(own, "familier")
+        val withCard = exported()
+        assertEquals(1, manager.import(file, null))
+        assertTrue(notes().isEmpty() && deck.own.all().isEmpty())
+        val note = db.readNotes().free.single()
+        assertEquals("papoter" to "familier", note.title to note.text)
+
+        // The card comes back with its note, which isn't there twice.
+        assertEquals(0, manager.import(withCard, null))
+        assertEquals(mapOf(own to "familier"), notes())
+        assertEquals(emptyList<Any>(), db.readNotes().free)
+        manager.import(file, null)
+        assertEquals(listOf(note), db.readNotes().free)
+
+        // What the learner added since stays, and so does a later text of the card's own note.
+        deck.notes.edit(note.id, "papoter", "familier, comme bavarder")
+        assertEquals(1, manager.import(withCard, null))
+        assertEquals("familier, comme bavarder", db.readNotes().free.single().text)
+    }
+
+    @Test
+    fun aNoteOnAnOwnCardThatWasRewrittenBecomesOneFreeNote() = runBlocking {
+        install("bus")
+        val file = exported()
+        val own = ownCard("papoter")
+        deck.saveNote(own, "familier")
+        val withCard = exported()
+        manager.import(file, null)
+        val old = exported()
+        manager.import(withCard, null)
+        deck.saveNote(own, "argot")
+        manager.import(file, null)
+        manager.import(old, null)
+        assertEquals(listOf("argot"), db.readNotes().free.map { it.text })
+    }
+
+    /** A backup from before two words became one, with a note on each. */
+    @Test
+    fun notesThatMeetOnOneWordAreJoinedOnce() = runBlocking {
+        val (from, to) = deck.content.idChanges().entries.renamed.entries.first()
+        install(to)
+        val dates = mapOf(from to BackupNoteDate(5), to to BackupNoteDate(6))
+        val backup = Backup(createdAt = 1_000, appVersion = "test", cards = emptyList(), reviews = emptyList(), notes = mapOf(from to "vieux", to to "neuf"), noteDates = dates)
+        val file = File.createTempFile("backup", ".ouilearn", tempDir()).apply { writeBytes(BackupCodec().encode(backup, null)) }
+        manager.import(file, null)
+        assertEquals(mapOf(to to "neuf\n\nvieux"), notes())
+        deck.saveNote(to, "réécrit")
+        manager.import(file, null)
+        assertEquals(mapOf(to to "réécrit"), notes())
+    }
+
+    /** A damaged file with no date for its note, and one for itself that can't be counted up from. */
+    @Test
+    fun aNoteFromABackupWithAnImpossibleDateCanBeChanged() = runBlocking {
+        install("bus")
+        val backup = Backup(createdAt = Long.MAX_VALUE, appVersion = "test", cards = emptyList(), reviews = emptyList(), notes = mapOf("bus" to "un"))
+        val file = File.createTempFile("backup", ".ouilearn", tempDir()).apply { writeBytes(BackupCodec().encode(backup, null)) }
+        manager.import(file, null)
+        val taken = db.readNotes().onWords.getValue("bus").updatedAt!!
+        deck.saveNote("bus", "deux")
+        assertTrue(db.readNotes().onWords.getValue("bus").updatedAt!! > taken)
+    }
+
+    /** Backups made by 1.2.0 and earlier: no dates, and every note on a word. */
+    @Test
+    fun aBackupWithoutDatesLosesNoNote() = runBlocking {
+        install("bundled", "chat")
+        db.notes().upsert(listOf(NoteEntity("bundled", "écrit ici", 5), NoteEntity("chat", "ici", 6)))
+        val file = backupFile(card("bundled"))
+        assertEquals(1, manager.import(file, null))
+        val once = mapOf("bundled" to "écrit ici\n\nrhymes with bus", "chat" to "ici")
+        assertEquals(once, notes())
+        assertEquals(1, manager.import(file, null))
+        assertEquals(once, notes())
+    }
+
+    @Test
+    fun notesCanBeReadFromABackupOnTheirOwn() = runBlocking {
+        install("bus")
+        deck.saveNote("bus", "un")
+        deck.notes.add("Cours", "deux")
+        val file = File.createTempFile("export", ".ouilearn", tempDir())
+        manager.export(file, "secret".toCharArray())
+        manager.reset()
+        db.cards().upsertAll(db.cards().forEntry("bus").map { it.copy(reps = 7) })
+        val taken = deck.notes.take(manager.readNotes(file, "secret".toCharArray()))
+        assertEquals(2, taken.added)
+        assertEquals(mapOf("bus" to "un"), notes())
+        assertTrue("only the notes come over", db.cards().forEntry("bus").all { it.reps == 7 })
+    }
+
+    @Test
+    fun aFreeNoteAloneIsProgress() = runBlocking {
+        deckReady.value = true
+        assertFalse(manager.hasProgress())
+        deck.notes.add("Cours", "")
         assertTrue(manager.hasProgress())
     }
 
@@ -339,6 +580,8 @@ class BackupManagerTest {
             "compress_backups", "study_overview_folded",
             // 1.2.0
             "strict_accents_search", "declined_offers",
+            // 2.0.0
+            "small_tabs", "trainer_results", "today_tiles", "first_days",
         )
         assertEquals(names, settings.export().keys)
         assertTrue(SettingsRepository.RETIRED.none { it in names })

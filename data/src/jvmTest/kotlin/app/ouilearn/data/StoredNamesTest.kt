@@ -24,12 +24,21 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER),
     )
 
     @Test
-    fun readingPositionsKey() = assertEquals("positions", ReadingPositions.KEY)
+    fun readingPositionsKeys() = assertEquals(listOf("positions", "days"), listOf(ReadingPositions.KEY, ReadingPositions.KEY_DAYS))
+
+    @Test
+    fun lastActivityKeys() = assertEquals(
+        listOf("kind", "target", "day", "chosen_kind", "chosen_target", "chosen_day"),
+        listOf(
+            LastActivityStore.KEY_KIND, LastActivityStore.KEY_TARGET, LastActivityStore.KEY_DAY,
+            LastActivityStore.KEY_CHOSEN_KIND, LastActivityStore.KEY_CHOSEN_TARGET, LastActivityStore.KEY_CHOSEN_DAY,
+        ),
+    )
 
     @Test
     fun directions() {
@@ -42,6 +51,13 @@ class StoredNamesTest {
 
     @Test
     fun sortingChoices() = assertEquals(listOf("Learn", "Unsure", "Familiar", "Ignore"), Sort.entries.map { it.name })
+
+    @Test
+    fun trainers() {
+        assertEquals(listOf("Conjugation", "Gender", "Expressions", "Constructions", "LinkingWords", "Mistakes"), Trainer.entries.map { it.name })
+        assertEquals(listOf("Infinite", "Round", "Endings"), GenderPractice.entries.map { it.name })
+        assertEquals("Conjugation=8/10@20444;Gender=17/20@20440", TrainerResults.encode(mapOf(Trainer.Gender to TrainerResult(17, 20, 20440), Trainer.Conjugation to TrainerResult(8, 10, 20444))))
+    }
 
     @Test
     fun settingChoices() {
@@ -66,6 +82,7 @@ class StoredNamesTest {
             ActivityProgress.toCounts(ActivityProgress.State()).keys.toList(),
         )
         assertEquals("goal_checked", ActivityProgress.GOAL_CHECKED)
+        assertEquals("rest_checked", ActivityProgress.REST_CHECKED)
     }
 
     @Test

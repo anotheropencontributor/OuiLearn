@@ -1,0 +1,268 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.stats
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.pointerWording
+import app.ouilearn.ui.platform.DateStyle
+import app.ouilearn.ui.platform.DayNameStyle
+import app.ouilearn.ui.platform.dayName
+import app.ouilearn.ui.platform.rememberDateFormatter
+import app.ouilearn.ui.platform.today
+import app.ouilearn.ui.platform.weekStart
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.stats_calendar
+import app.ouilearn.ui.res.stats_calendar_goal_met
+import app.ouilearn.ui.res.stats_calendar_studied
+import app.ouilearn.ui.res.stats_chart_summary
+import app.ouilearn.ui.res.stats_days_studied
+import app.ouilearn.ui.res.stats_next_month
+import app.ouilearn.ui.res.stats_prev_month
+import app.ouilearn.ui.res.stats_tap_day_hint
+import kotlinx.coroutines.flow.map
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.isoDayNumber
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** Monthly study calendar with circular day pills, month navigation, and tap-to-inspect counts. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalDate>, modifier: Modifier = Modifier) {
+    if (days.isEmpty()) return
+    val countsByDate = remember(days) { days.toMap() }
+    val today = days.last().first
+    val firstMonth = remember(days) { monthOf(days.first().first) }
+    val lastMonth = remember(days) { monthOf(today) }
+    var monthOffset by rememberSaveable { mutableStateOf(0) }
+    val currentMonth = remember(lastMonth, monthOffset) {
+        val candidate = lastMonth.plus(monthOffset, DateTimeUnit.MONTH)
+        when {
+            candidate < firstMonth -> firstMonth
+            candidate > lastMonth -> lastMonth
+            else -> candidate
+        }
+    }
+    var selectedDate by remember(currentMonth) { mutableStateOf<LocalDate?>(null) }
+
+    val detailFormatter = rememberDateFormatter(DateStyle.WeekdayDayMonth)
+    val monthTitle = rememberDateFormatter(DateStyle.MonthYear)(currentMonth)
+    val firstDay = weekStart().isoDayNumber
+    val weekdayHeaders = (0..6).map { offset -> dayName(DayOfWeek((firstDay - 1 + offset) % 7 + 1), DayNameStyle.Narrow) }
+
+    val daysInMonth = currentMonth.plus(1, DateTimeUnit.MONTH).minus(1, DateTimeUnit.DAY).day
+    val firstDow = currentMonth.dayOfWeek
+    val leadingBlanks = (firstDow.isoDayNumber - firstDay + 7) % 7
+    val totalCells = ((leadingBlanks + daysInMonth + 6) / 7) * 7
+    val monthStudied = remember(currentMonth, countsByDate) {
+        (1..daysInMonth).count { day -> (countsByDate[currentMonth.atDay(day)] ?: 0) > 0 }
+    }
+    val canPrev = currentMonth > firstMonth
+    val canNext = currentMonth < lastMonth
+    val summary = pluralStringResource(Res.plurals.stats_days_studied, monthStudied, monthStudied)
+
+    Panel(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(Res.string.stats_calendar), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                IconButton(
+                    onClick = { monthOffset -= 1 },
+                    enabled = canPrev,
+                ) {
+                    Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
+                        contentDescription = stringResource(Res.string.stats_prev_month),
+                    )
+                }
+                Text(monthTitle, style = MaterialTheme.typography.titleSmall)
+                IconButton(
+                    onClick = { monthOffset += 1 },
+                    enabled = canNext,
+                ) {
+                    Icon(
+                        androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+                        contentDescription = stringResource(Res.string.stats_next_month),
+                    )
+                }
+            }
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics {}) {
+                weekdayHeaders.forEach { letter ->
+                    Text(
+                        letter,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+            // The days touch, so each has the whole of its square to tap.
+            Column {
+                for (rowStart in 0 until totalCells step 7) {
+                    Row(Modifier.fillMaxWidth()) {
+                        for (col in 0 until 7) {
+                            val dayNum = rowStart + col - leadingBlanks + 1
+                            if (dayNum !in 1..daysInMonth) {
+                                Spacer(Modifier.weight(1f).height(48.dp))
+                            } else {
+                                val date = currentMonth.atDay(dayNum)
+                                val count = countsByDate[date] ?: 0
+                                val isFuture = date > today
+                                val isToday = date == today
+                                val isSelected = date == selectedDate
+                                val goalMet = date in goalDays
+                                val studied = count > 0
+                                val bg = when {
+                                    goalMet -> MaterialTheme.colorScheme.primary
+                                    studied -> MaterialTheme.colorScheme.primaryContainer
+                                    else -> Color.Transparent
+                                }
+                                val fg = when {
+                                    goalMet -> MaterialTheme.colorScheme.onPrimary
+                                    studied -> MaterialTheme.colorScheme.onPrimaryContainer
+                                    isFuture -> MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                                    else -> MaterialTheme.colorScheme.onSurface
+                                }
+                                val borderColor = when {
+                                    isSelected -> MaterialTheme.colorScheme.tertiary
+                                    isToday -> MaterialTheme.colorScheme.primary
+                                    else -> Color.Transparent
+                                }
+                                val dayDesc = "${detailFormatter(date)}, ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}" +
+                                    if (goalMet) ", " + stringResource(Res.string.stats_calendar_goal_met) else ""
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(48.dp)
+                                        .clip(CircleShape)
+                                        .then(
+                                            if (!isFuture) Modifier.clickable {
+                                                selectedDate = if (selectedDate == date) null else date
+                                            } else Modifier,
+                                        )
+                                        .semantics { contentDescription = dayDesc },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(36.dp)
+                                            .clip(CircleShape)
+                                            .background(bg)
+                                            .then(
+                                                if (borderColor != Color.Transparent) {
+                                                    Modifier.border(if (isSelected) 2.dp else 1.5.dp, borderColor, CircleShape)
+                                                } else Modifier,
+                                            ),
+                                        contentAlignment = Alignment.Center,
+                                    ) {
+                                        Text(
+                                            "$dayNum",
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = fg,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            val detail = selectedDate?.let { date ->
+                val count = countsByDate[date] ?: 0
+                "${detailFormatter(date)} · ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}"
+            } ?: stringResource(pointerWording(Res.string.stats_tap_day_hint))
+            // The key goes under the line when the two don't fit side by side, as in French at large text sizes.
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    detail,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (selectedDate != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(end = 12.dp),
+                )
+                Row(
+                    Modifier.clearAndSetSemantics {},
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Spacer(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape))
+                        Text(stringResource(Res.string.stats_calendar_studied), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Spacer(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
+                        Text(stringResource(Res.string.stats_calendar_goal_met), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** The first day of [date]'s month, which stands for the month in the calendar. */
+private fun monthOf(date: LocalDate): LocalDate = LocalDate(date.year, date.month, 1)
+
+/** Day [day] of the month that starts on this date. */
+private fun LocalDate.atDay(day: Int): LocalDate = LocalDate(year, month, day)

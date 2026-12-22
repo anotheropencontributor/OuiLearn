@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.core.mistakes.Mistakes
+import app.ouilearn.core.text.VerbTense
 import kotlin.random.Random
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -138,7 +139,13 @@ data class LessonScore(val correct: Int, val total: Int) {
 }
 
 /** What the app has recorded for a lesson: the best run so far. */
-data class LessonRecord(val best: LessonScore, val runs: Int, val lastRun: Long) {
+data class LessonRecord(
+    val best: LessonScore,
+    val runs: Int,
+    val lastRun: Long,
+    /** When the first run that [passed] ended. Null without one, or when it was before the app kept the date. */
+    val doneAt: Long? = null,
+) {
     val stars: Int get() = best.stars
     val points: Int get() = best.points
 
@@ -147,6 +154,10 @@ data class LessonRecord(val best: LessonScore, val runs: Int, val lastRun: Long)
 }
 
 object Lessons {
+    /** The lesson that teaches [tense]: the first one that practises it with the fewest others, or null when none does. */
+    fun teaching(tense: VerbTense, lessons: List<Lesson>): Lesson? =
+        lessons.filter { tense.name in it.practice.tenses }.minByOrNull { it.practice.tenses.size }
+
     const val GAP = "___"
 
     /** The stars a run needs for the lesson to count as done. */

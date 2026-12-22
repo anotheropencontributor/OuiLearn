@@ -16,31 +16,28 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -56,57 +53,68 @@ import app.ouilearn.core.gender.GenderQuestion
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.gender.Strength
+import app.ouilearn.core.practice.Round
 import app.ouilearn.data.Autoplay
+import app.ouilearn.data.GenderPractice
 import app.ouilearn.data.Settings
-import app.ouilearn.ui.components.BarButton
-import app.ouilearn.ui.components.Tag
-import app.ouilearn.ui.components.answerBorder
-import app.ouilearn.ui.components.answerColors
-import app.ouilearn.ui.components.appContainer
-import app.ouilearn.ui.components.en
-import app.ouilearn.ui.components.fr
-import app.ouilearn.ui.components.labelsFit
-import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.data.Trainer
+import app.ouilearn.ui.components.AddButton
+import app.ouilearn.ui.components.AnswerButton
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerMark
 import app.ouilearn.ui.components.AnswerPanel
+import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ChoiceKeyHint
+import app.ouilearn.ui.components.EndButton
+import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
+import app.ouilearn.ui.components.EndScore
+import app.ouilearn.ui.components.EndSound
+import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.ReviewItem
 import app.ouilearn.ui.components.ReviewList
-import app.ouilearn.ui.components.RoundLine
+import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundOverview
+import app.ouilearn.ui.components.RoundPlace
+import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.infoItem
+import app.ouilearn.ui.components.keepResult
+import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.missedHeading
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rememberRound
+import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.rightAnswer
 import app.ouilearn.ui.components.roundScore
-import app.ouilearn.ui.entry.ReportButton
+import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
-import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.gender_add_rule_to_fsrs
 import app.ouilearn.ui.res.gender_comes_back
+import app.ouilearn.ui.res.gender_double_badge
 import app.ouilearn.ui.res.gender_double_hint
 import app.ouilearn.ui.res.gender_double_question
 import app.ouilearn.ui.res.gender_elision_hint
 import app.ouilearn.ui.res.gender_empty
 import app.ouilearn.ui.res.gender_ending_prompt
-import app.ouilearn.ui.res.gender_double_badge
 import app.ouilearn.ui.res.gender_exception_badge
 import app.ouilearn.ui.res.gender_exception_f
 import app.ouilearn.ui.res.gender_exception_m
 import app.ouilearn.ui.res.gender_exceptions
 import app.ouilearn.ui.res.gender_feminine
 import app.ouilearn.ui.res.gender_in_fsrs
-import app.ouilearn.ui.res.gender_infinite_status
 import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.gender_mode_endings
 import app.ouilearn.ui.res.gender_mode_infinite
@@ -118,14 +126,13 @@ import app.ouilearn.ui.res.gender_rule_always_m
 import app.ouilearn.ui.res.gender_rule_usually_f
 import app.ouilearn.ui.res.gender_rule_usually_m
 import app.ouilearn.ui.res.gender_title
-import app.ouilearn.ui.res.gender_to_review
 import app.ouilearn.ui.res.gender_verb_compound
 import app.ouilearn.ui.res.gender_verb_compound_exception
-import app.ouilearn.ui.res.mistakes_again
-import app.ouilearn.ui.res.mistakes_score
-import app.ouilearn.ui.res.mistakes_score_perfect
+import app.ouilearn.ui.res.phrase_another_round
+import app.ouilearn.ui.res.phrase_results_all_right
 import app.ouilearn.ui.res.report_title_question
 import app.ouilearn.ui.res.report_title_rule
+import app.ouilearn.ui.res.round_first_try
 import app.ouilearn.ui.res.round_question_of
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.theme.ExampleStyle
@@ -155,6 +162,13 @@ fun GenderDrillScreen(
     val file = remember(bundled, advanced) { bundled?.withExceptions(advanced) }
     val english = !frenchUi()
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
+    // Settled before the first answer, which would make a new learner look like one who has practised.
+    LaunchedEffect(Unit) { container.genderSetup.settle(practised = container.activityProgress.totals.value.genderRight > 0) }
+    // Only what the first page's card starts leaves its result there.
+    val practice = if (endingsMode) GenderPractice.Endings else if (infinite) GenderPractice.Infinite else GenderPractice.Round
+    val keep: (Int, Int) -> Unit = { right, asked ->
+        if (container.genderSetup.practice.value == practice) container.keepResult(Trainer.Gender, right, asked)
+    }
 
     if (endingsMode) {
         EndingsFlashcardScreen(
@@ -162,6 +176,7 @@ fun GenderDrillScreen(
             settings = settings,
             infinite = infinite,
             onBack = onBack,
+            onKeep = keep,
             onAddRule = { rule -> container.scope.launch { addEndingRuleToFsrs(container, rule) } },
         )
         return
@@ -176,9 +191,6 @@ fun GenderDrillScreen(
     // The screen can be in French; a card made from a question keeps its meaning in English.
     val englishMeanings = remember(file) { file?.let { GenderTrainer.specials(it, english = true) }.orEmpty().associate { it.id to it.meaning } }
 
-    DisposableEffect(Unit) {
-        onDispose { container.speaker.stop() }
-    }
     var round by rememberSaveable { mutableIntStateOf(0) }
     // Nouns up to one level above the learner's own come up as well as the most frequent ones.
     val upTo = settings?.startLevel?.let { Level.entries[minOf(it.ordinal + 1, Level.entries.lastIndex)] }
@@ -195,26 +207,41 @@ fun GenderDrillScreen(
     val held = first?.takeIf { it.isNotEmpty() }?.let { rememberRound(round, it.size, COME_BACK_AFTER) }
     var totalAnswered by rememberSaveable { mutableIntStateOf(0) }
     var totalCorrect by rememberSaveable { mutableIntStateOf(0) }
-    // The question on screen, for the report flag in the top bar.
-    var shown by remember { mutableStateOf<GenderQuestion?>(null) }
+    DisposableEffect(Unit) {
+        onDispose {
+            container.speaker.stop()
+            if (infinite) keep(totalCorrect, totalAnswered)
+        }
+    }
+    // What was added here, which has no card to look for until it is made.
+    var added by rememberSaveable(stateSaver = listSaver(save = { it.toList() }, restore = { it.toSet() })) { mutableStateOf(emptySet<String>()) }
+    fun add(question: GenderQuestion, cardId: String?) {
+        added += question.id
+        container.scope.launch {
+            if (cardId != null) container.study.prioritise(cardId)
+            else addExceptionToFsrs(container, question.term, question.gender, englishMeanings[question.id].orEmpty())
+        }
+    }
+    val end = held?.value?.done == true
+    val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull) }
 
     PageScaffold(
         topBar = {
-            BackBar(stringResource(Res.string.gender_title), onBack) {
-                if (infinite && totalAnswered > 0) {
-                    val done = stringResource(Res.string.action_done)
-                    BarButton(done, "", onClick = onBack) { TextButton(onClick = onBack) { Text(done) } }
-                }
-                shown?.let { q ->
-                    ReportButton(
-                        "Le or la question",
-                        "${q.term} (${q.gender.name.lowercase()}, ${q.meaning})",
-                        q.id,
-                        Res.string.report_title_question,
-                        CardProblem.forGenderQuestions,
-                    )
-                }
+            val report = shown?.let { q ->
+                reportItem(
+                    "Le or la question",
+                    "${q.term} (${q.gender.name.lowercase()}, ${q.meaning})",
+                    q.id,
+                    Res.string.report_title_question,
+                    CardProblem.forGenderQuestions,
+                )
             }
+            RoundBar(
+                stringResource(Res.string.gender_title),
+                onClose = onBack,
+                place = if (end) null else held?.value?.let { place(infinite, totalCorrect, totalAnswered, it) },
+                menu = listOfNotNull(report, rewardsItem(), infoItem(FeatureInfo.Gender)),
+            )
         },
     ) { padding ->
         val s = settings ?: return@PageScaffold
@@ -230,12 +257,17 @@ fun GenderDrillScreen(
         ) {
             val current = turns.current
             if (current == null) {
-                androidx.compose.runtime.SideEffect { shown = null }
+                EndSound(s)
                 Finished(
                     turns.right, turns.size,
                     turns.missed.map { questions[it] }.map { q ->
                         val id = if (q.kind == GenderQuestion.Kind.Word) q.id else nounCards[q.term to q.gender]
-                        ReviewItem(AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)), en(q.meaning).ifBlank { null }, onOpen = id?.let { { onOpenEntry(it) } })
+                        ReviewItem(
+                            AnnotatedString(GenderTrainer.withArticle(q.term, q.gender)),
+                            en(q.meaning).ifBlank { null },
+                            onOpen = id?.let { { onOpenEntry(it) } },
+                            end = { AddButton(q.id in added || (id != null && id in inQueue)) { add(q, id) } },
+                        )
                     },
                     onAgain = { round++ },
                     onDone = onBack,
@@ -243,14 +275,11 @@ fun GenderDrillScreen(
             } else key(turns.size) {
                 val index = turns.index
                 val question = questions[current]
-                if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, totalCorrect, totalAnswered)) else RoundLine(index + 1, turns.length)
-                androidx.compose.runtime.SideEffect { shown = question }
                 val deckEntryId = when (question.kind) {
                     GenderQuestion.Kind.Word -> question.id
                     else -> nounCards[question.term to question.gender]
                 }
-                var addedHere by rememberSaveable("$round-$index") { mutableStateOf(false) }
-                val isQueued = addedHere || (deckEntryId != null && deckEntryId in inQueue)
+                val isQueued = question.id in added || (deckEntryId != null && deckEntryId in inQueue)
                 Question(
                     file = file ?: return@CentredColumn,
                     question = question,
@@ -259,15 +288,7 @@ fun GenderDrillScreen(
                     cameBack = turns.isRepeat,
                     inFsrs = isQueued,
                     onOpenWord = deckEntryId?.let { id -> { onOpenEntry(id) } },
-                    onAddToFsrs = {
-                        if (!isQueued) {
-                            addedHere = true
-                            container.scope.launch {
-                                if (deckEntryId != null) container.study.prioritise(deckEntryId)
-                                else addExceptionToFsrs(container, question.term, question.gender, englishMeanings[question.id].orEmpty())
-                            }
-                        }
-                    },
+                    onAddToFsrs = { if (!isQueued) add(question, deckEntryId) },
                     onAnswered = { correct ->
                         if (!turns.isRepeat) {
                             container.genderHistory.record(question.id, correct)
@@ -284,7 +305,7 @@ fun GenderDrillScreen(
                         if (turns.index != index) return@Question
                         turns = turns.next()
                         if (turns.done) {
-                            if (infinite) round++ else container.sounds.play(Sound.Done, s)
+                            if (infinite) round++ else keep(turns.right, turns.size)
                         }
                     },
                 )
@@ -299,6 +320,7 @@ private fun EndingsFlashcardScreen(
     settings: Settings?,
     infinite: Boolean,
     onBack: () -> Unit,
+    onKeep: (Int, Int) -> Unit,
     onAddRule: (EndingRule) -> Unit,
 ) {
     val container = appContainer()
@@ -309,25 +331,26 @@ private fun EndingsFlashcardScreen(
     var answered by rememberSaveable { mutableIntStateOf(0) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
     var addedEndings by rememberSaveable { mutableStateOf("") }
+    DisposableEffect(Unit) { onDispose { if (infinite) onKeep(correctCount, answered) } }
     val addedSet = remember(addedEndings) { addedEndings.split(',').filter { it.isNotEmpty() }.toSet() }
 
     PageScaffold(
         topBar = {
-            BackBar(stringResource(Res.string.gender_mode_endings), onBack) {
-                if (infinite && answered > 0) {
-                    val done = stringResource(Res.string.action_done)
-                    BarButton(done, "", onClick = onBack) { TextButton(onClick = onBack) { Text(done) } }
-                }
-                held?.value?.current?.let(rules::get)?.let { rule ->
-                    ReportButton(
-                        "Le or la rule",
-                        "-${rule.ending} (${rule.gender.name.lowercase()})",
-                        rule.ending,
-                        Res.string.report_title_rule,
-                        CardProblem.forGenderQuestions,
-                    )
-                }
+            val report = held?.value?.current?.let(rules::getOrNull)?.let { rule ->
+                reportItem(
+                    "Le or la rule",
+                    "-${rule.ending} (${rule.gender.name.lowercase()})",
+                    rule.ending,
+                    Res.string.report_title_rule,
+                    CardProblem.forGenderQuestions,
+                )
             }
+            RoundBar(
+                stringResource(Res.string.gender_mode_endings),
+                onClose = onBack,
+                place = held?.value?.takeIf { !it.done }?.let { place(infinite, correctCount, answered, it) },
+                menu = listOfNotNull(report, rewardsItem(), infoItem(FeatureInfo.Gender)),
+            )
         },
     ) { padding ->
         val s = settings ?: return@PageScaffold
@@ -338,6 +361,7 @@ private fun EndingsFlashcardScreen(
         ) {
             val current = turns.current
             if (current == null) {
+                EndSound(s)
                 Finished(
                     turns.right, turns.size,
                     turns.missed.map { rules[it] }.map { rule ->
@@ -350,7 +374,6 @@ private fun EndingsFlashcardScreen(
                 val index = turns.index
                 val rule = rules[current]
                 val key = "end-$round-$index"
-                if (infinite) RoundLine(score = stringResource(Res.string.gender_infinite_status, correctCount, answered)) else RoundLine(index + 1, turns.length)
                 var picked by rememberSaveable(key) { mutableStateOf<NounGender?>(null) }
                 val haptics = rememberHaptics(s.haptics)
                 val ruleAdded = rule.ending in addedSet
@@ -373,7 +396,7 @@ private fun EndingsFlashcardScreen(
                     if (turns.index != index) return
                     turns = turns.next()
                     if (turns.done) {
-                        if (infinite) round++ else container.sounds.play(Sound.Done, s)
+                        if (infinite) round++ else onKeep(turns.right, turns.size)
                     }
                 }
                 AnswerKeys(count = 2, choosing = picked == null, onChoose = { answer(NounGender.entries[it]) }, onNext = { next() })
@@ -391,19 +414,7 @@ private fun EndingsFlashcardScreen(
                         }
                     },
                 ) {
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        "-${rule.ending}",
-                        style = MaterialTheme.typography.displayMedium.copy(fontFamily = LocalCardFont.current),
-                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                    )
-                    Text(
-                        stringResource(Res.string.gender_ending_prompt),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                    )
-                    Spacer(Modifier.height(8.dp))
+                    Ask(stringResource(Res.string.gender_ending_prompt), rule.ending.length) { style -> Text("-${rule.ending}", style = style) }
                     GenderChoiceRow(picked = picked, correct = rule.gender, onPick = { answer(it) })
                 }
             }
@@ -426,10 +437,7 @@ private fun RuleReason(rule: EndingRule) {
         ),
         style = MaterialTheme.typography.bodyMedium,
     )
-    Text(
-        rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) },
-        style = ExampleStyle.copy(fontFamily = LocalCardFont.current),
-    )
+    FrenchText(rule.examples.joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }, ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
     rule.note?.let { Text(fr(if (frenchUi()) it.fr else it.en), style = MaterialTheme.typography.bodyMedium) }
     if (rule.exceptions.isNotEmpty()) {
         Text(
@@ -453,21 +461,20 @@ private fun GenderChoiceRow(picked: NounGender?, correct: NounGender, onPick: (N
             NounGender.entries.forEachIndexed { index, gender ->
                 val right = picked != null && gender == correct
                 val wrong = picked == gender && gender != correct
-                OutlinedButton(
+                AnswerButton(
                     onClick = { onPick(gender) },
-                    shapes = pressShapes(),
-                    colors = answerColors(right),
-                    border = answerBorder(wrong),
+                    answered = picked != null,
+                    right = right,
+                    wrong = wrong,
                     contentPadding = PaddingValues(horizontal = CHOICE_PADDING, vertical = 8.dp),
                     modifier = share.heightIn(min = 72.dp).rightAnswer(right).semantics { contentDescription = "${names[index]}, ${labels[index]}" },
                 ) {
-                    // The key does nothing once answered, and the tick or the cross needs its room.
-                    if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
+                    // The tick or the cross takes the key's place, which does nothing once answered.
+                    if (right || wrong) AnswerMark(right) else if (picked == null) ChoiceKeyHint(index, Modifier.padding(end = 12.dp))
                     Column(Modifier.weight(1f, fill = false), horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(labels[index], style = labelStyle, textAlign = TextAlign.Center)
                         Text(names[index], style = nameStyle)
                     }
-                    AnswerMark(right, wrong)
                 }
             }
         }
@@ -532,32 +539,22 @@ private fun Question(
             }
         },
     ) {
-        Spacer(Modifier.height(12.dp))
-        Text(
-            fr(question.term),
-            style = MaterialTheme.typography.displaySmall.copy(fontFamily = LocalCardFont.current),
-            modifier = Modifier.align(Alignment.CenterHorizontally),
-        )
-        if (question.kind == GenderQuestion.Kind.Double) {
-            Text(
-                stringResource(Res.string.gender_double_question),
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-            )
-        }
-        if (question.meaning.isNotBlank()) {
-            // For a word that changes meaning with its gender, the meaning is what decides the
-            // answer, so it stands out.
-            val double = question.kind == GenderQuestion.Kind.Double
-            Text(
-                en(question.meaning),
-                style = if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
-                color = if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.align(Alignment.CenterHorizontally),
-            )
-        }
-        Spacer(Modifier.height(8.dp))
+        // For a word that changes meaning with its gender, the meaning is what decides the answer, so it stands out.
+        val double = question.kind == GenderQuestion.Kind.Double
+        Ask(
+            line = if (double) stringResource(Res.string.gender_double_question) else null,
+            length = question.term.length,
+            under = if (question.meaning.isBlank()) null else {
+                {
+                    Text(
+                        en(question.meaning),
+                        style = if (double) MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold) else MaterialTheme.typography.bodyLarge,
+                        color = if (double) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            },
+        ) { style -> FrenchText(fr(question.term), style, answered = picked != null) }
         GenderChoiceRow(picked = picked, correct = question.gender, onPick = { answer(it) })
     }
 }
@@ -588,7 +585,7 @@ private fun Feedback(
             if (isDouble) Tag(stringResource(Res.string.gender_double_badge), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurface)
         },
     ) {
-        Text(GenderTrainer.withArticle(question.term, question.gender), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+        FrenchText(GenderTrainer.withArticle(question.term, question.gender), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
         Text(reason(file, question, french), style = MaterialTheme.typography.bodyMedium)
         // h is left out: before an aspirated h (le héros) the article stays whole.
         if (GenderTrainer.elides(question.term) && !question.term.trim().startsWith('h', ignoreCase = true)) {
@@ -648,20 +645,19 @@ private fun ruleReason(file: GenderFile, question: GenderQuestion, french: Boole
 
 @Composable
 private fun Finished(score: Int, total: Int, missed: List<ReviewItem>, onAgain: () -> Unit, onDone: () -> Unit) {
-    val big = Modifier.fillMaxWidth().heightIn(min = 52.dp)
     EndPage(
         foot = {
-            Button(onClick = onAgain, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.mistakes_again)) }
-            OutlinedButton(onClick = onDone, shapes = pressShapes(), modifier = big) { Text(stringResource(Res.string.action_done)) }
+            EndButton(stringResource(Res.string.phrase_another_round), onAgain)
+            EndLinks(stringResource(Res.string.action_done) to onDone)
         },
     ) {
-        Text(stringResource(Res.string.mistakes_score, score, total), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-        if (missed.isEmpty()) {
-            Text(stringResource(Res.string.mistakes_score_perfect), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        ReviewList(stringResource(Res.string.gender_to_review), missed)
+        EndScore(score, total, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
+        ReviewList(missedHeading(missed.size), missed)
     }
 }
+
+private fun place(infinite: Boolean, right: Int, answered: Int, round: Round): RoundPlace =
+    if (infinite) RoundPlace.Score(right, answered) else RoundPlace.Question(round.index + 1, round.length)
 
 /**
  * The round in the corner panel of a wide page: the running score of an endless round, or the

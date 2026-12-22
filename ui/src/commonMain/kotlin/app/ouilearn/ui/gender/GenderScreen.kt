@@ -14,25 +14,22 @@ package app.ouilearn.ui.gender
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
@@ -52,12 +49,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Entry
@@ -72,20 +69,38 @@ import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.gender.Strength
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.GenderPractice
+import app.ouilearn.data.Settings
+import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppSheet
+import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.NotePanel
+import app.ouilearn.ui.components.OptionRow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.SetupPage
+import app.ouilearn.ui.components.SetupTitle
+import app.ouilearn.ui.components.SwitchOption
 import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.TrainerCard
+import app.ouilearn.ui.components.TrainerChoice
+import app.ouilearn.ui.components.TrainerChoices
+import app.ouilearn.ui.components.TrainerHeading
+import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.keepsScrollArrowOff
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.AppServices
@@ -94,10 +109,17 @@ import app.ouilearn.ui.res.gender_add_rule_to_fsrs
 import app.ouilearn.ui.res.gender_add_to_fsrs
 import app.ouilearn.ui.res.gender_always
 import app.ouilearn.ui.res.gender_browse_ending
+import app.ouilearn.ui.res.gender_change_nouns
 import app.ouilearn.ui.res.gender_doubles
 import app.ouilearn.ui.res.gender_doubles_body
 import app.ouilearn.ui.res.gender_elision
 import app.ouilearn.ui.res.gender_elision_body
+import app.ouilearn.ui.res.gender_ending_always_f
+import app.ouilearn.ui.res.gender_ending_always_m
+import app.ouilearn.ui.res.gender_ending_today
+import app.ouilearn.ui.res.gender_ending_usually_f
+import app.ouilearn.ui.res.gender_ending_usually_m
+import app.ouilearn.ui.res.gender_ending_words
 import app.ouilearn.ui.res.gender_exceptions
 import app.ouilearn.ui.res.gender_feminine
 import app.ouilearn.ui.res.gender_feminine_endings
@@ -114,17 +136,16 @@ import app.ouilearn.ui.res.gender_mode_round_help
 import app.ouilearn.ui.res.gender_mode_title
 import app.ouilearn.ui.res.gender_sheet_exceptions
 import app.ouilearn.ui.res.gender_sheet_words
-import app.ouilearn.ui.res.gender_start
-import app.ouilearn.ui.res.gender_start_endings
-import app.ouilearn.ui.res.gender_start_infinite
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.gender_usually
 import app.ouilearn.ui.res.gender_verb_compounds
 import app.ouilearn.ui.res.gender_verb_compounds_body
 import app.ouilearn.ui.res.settings_gender_advanced
 import app.ouilearn.ui.res.settings_gender_advanced_help
-import app.ouilearn.ui.settings.SwitchRow
+import app.ouilearn.ui.res.trainer_or_one
+import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -193,7 +214,10 @@ internal suspend fun addExceptionToFsrs(container: AppServices, term: String, ge
     }
 }
 
-/** The lesson: endings that give the gender away, their exceptions, and the words that change meaning. */
+/**
+ * Le or la: what to practise, an ending a day, and the lesson with every ending that gives the gender
+ * away, its exceptions, and the words that change meaning.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GenderScreen(
@@ -214,121 +238,73 @@ fun GenderScreen(
         value = container.deck.trainers.allGenderWords(s)
     }
     val nounCards = lessonNounCards(bundled, settings?.region, inQueue)
-    var mode by rememberSaveable { mutableStateOf(GenderPracticeMode.Infinite) }
+    val chosen by container.genderSetup.practice.collectAsStateWithLifecycle()
+    val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
+    val practised = chosen != null || totals.genderRight > 0
+    val practice = chosen ?: GenderPractice.default(practised)
+    var changing by rememberSaveable { mutableStateOf(false) }
     var browsingEnding by rememberSaveable { mutableStateOf<String?>(null) }
     var addedRules by rememberSaveable { mutableStateOf("") }
     val addedRuleSet = remember(addedRules) { addedRules.split(',').filter { it.isNotEmpty() }.toSet() }
 
-    val startLabel = when (mode) {
-        GenderPracticeMode.Endings -> stringResource(Res.string.gender_start_endings)
-        GenderPracticeMode.Infinite -> stringResource(Res.string.gender_start_infinite)
-        GenderPracticeMode.Round -> stringResource(Res.string.gender_start)
+    val start = { which: GenderPractice -> onPractise(which == GenderPractice.Infinite, which == GenderPractice.Endings) }
+    val startChosen = {
+        container.genderSetup.choose(practice)
+        start(practice)
     }
-    val launchPractice = {
-        onPractise(mode == GenderPracticeMode.Infinite, mode == GenderPracticeMode.Endings)
-    }
+    val leave = { if (changing) changing = false else onBack() }
 
     PageScaffold(
         topBar = {
-            BackBar(stringResource(Res.string.gender_title), onBack) {
+            BackBar(stringResource(Res.string.gender_title), leave) {
                 app.ouilearn.ui.components.RewardsButton()
                 InfoButton(FeatureInfo.Gender)
             }
         },
     ) { padding ->
-        val cueScroll = rememberScrollState()
-        ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(cueScroll).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge)
-
-                Panel(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(
-                            stringResource(Res.string.gender_mode_title),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                        ModeOptionRow(
-                            title = stringResource(Res.string.gender_mode_infinite),
-                            summary = stringResource(Res.string.gender_mode_infinite_help),
-                            selected = mode == GenderPracticeMode.Infinite,
-                            onSelect = { mode = GenderPracticeMode.Infinite },
-                        )
-                        HorizontalDivider()
-                        ModeOptionRow(
-                            title = stringResource(Res.string.gender_mode_round),
-                            summary = stringResource(Res.string.gender_mode_round_help),
-                            selected = mode == GenderPracticeMode.Round,
-                            onSelect = { mode = GenderPracticeMode.Round },
-                        )
-                        HorizontalDivider()
-                        ModeOptionRow(
-                            title = stringResource(Res.string.gender_mode_endings),
-                            summary = stringResource(Res.string.gender_mode_endings_help),
-                            selected = mode == GenderPracticeMode.Endings,
-                            onSelect = { mode = GenderPracticeMode.Endings },
-                        )
+        val s = settings ?: return@PageScaffold
+        if (changing) {
+            CentredColumn(padding) {
+                SetupPage(ready = true, onStart = startChosen) {
+                    SetupTitle(stringResource(Res.string.gender_mode_title))
+                    GenderPractice.entries.forEach { which ->
+                        OptionRow(practiceName(which), practiceHelp(which), selected = which == practice) { container.genderSetup.choose(which) }
                     }
-                }
-
-                if (settings != null) {
-                    Panel(Modifier.fillMaxWidth()) {
-                        SwitchRow(
-                            stringResource(Res.string.settings_gender_advanced),
-                            advanced,
-                            { on -> container.scope.launch { container.settings.update { it.copy(genderAdvancedExceptions = on) } } },
-                            stringResource(Res.string.settings_gender_advanced_help),
-                        )
+                    SetupTitle(stringResource(Res.string.gender_change_nouns))
+                    SwitchOption(stringResource(Res.string.settings_gender_advanced), stringResource(Res.string.settings_gender_advanced_help), advanced) { on ->
+                        container.scope.launch { container.settings.update { it.copy(genderAdvancedExceptions = on) } }
                     }
-                }
-
-                Button(
-                    onClick = launchPractice,
-                    shapes = pressShapes(),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
-                ) {
-                    Text(startLabel)
-                }
-                if (file == null) return@Column
-
-                Section(stringResource(Res.string.gender_feminine_endings))
-                file.endings.filter { it.gender == NounGender.Feminine }.forEach { rule ->
-                    RuleRow(rule, onClick = { browsingEnding = rule.ending })
-                }
-                Section(stringResource(Res.string.gender_masculine_endings))
-                file.endings.filter { it.gender == NounGender.Masculine }.forEach { rule ->
-                    RuleRow(rule, onClick = { browsingEnding = rule.ending })
-                }
-
-                Section(stringResource(Res.string.gender_verb_compounds))
-                Text(stringResource(Res.string.gender_verb_compounds_body), style = MaterialTheme.typography.bodyMedium)
-
-                Section(stringResource(Res.string.gender_doubles))
-                Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium)
-                file.doubles.forEach { d ->
-                    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
-                        Text("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", style = MaterialTheme.typography.bodyLarge)
-                    }
-                    HorizontalDivider()
-                }
-
-                Section(stringResource(Res.string.gender_elision))
-                Text(stringResource(Res.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium)
-                Spacer(Modifier.height(8.dp))
-                OutlinedButton(
-                    onClick = launchPractice,
-                    shapes = pressShapes(),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
-                ) {
-                    Text(startLabel)
                 }
             }
+            return@PageScaffold
         }
+        TrainerPage(
+            padding,
+            card = {
+                TrainerCard(
+                    practiceName(practice), listOf(practiceHelp(practice)),
+                    choiceLabel(practised),
+                    onStart = startChosen,
+                    onChange = { changing = true },
+                    result = s.trainerResults[Trainer.Gender],
+                )
+            },
+            choices = { columns ->
+                TrainerHeading(stringResource(Res.string.trainer_or_one), top = if (columns) 0.dp else Spacing.m)
+                TrainerChoices(GenderPractice.entries.map { which -> TrainerChoice(practiceName(which), practiceHelp(which)) { start(which) } })
+            },
+            worth = {
+                val today = studyToday()
+                val rule = remember(file, today) { file?.let { GenderTrainer.endingOfTheDay(it, today) } }
+                if (rule != null) {
+                    TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words)) { browsingEnding = rule.ending }
+                    EndingPanel(rule, s)
+                }
+            },
+            rest = { columns -> if (file != null) Endings(file, columns) { browsingEnding = it } },
+        )
     }
+    app.ouilearn.ui.platform.BackHandler(enabled = changing) { leave() }
 
     val selectedRule = file?.endings?.firstOrNull { it.ending == browsingEnding }
     if (selectedRule != null) {
@@ -376,23 +352,95 @@ fun GenderScreen(
     }
 }
 
-private enum class GenderPracticeMode { Infinite, Round, Endings }
+@Composable
+private fun practiceName(practice: GenderPractice) = stringResource(
+    when (practice) {
+        GenderPractice.Infinite -> Res.string.gender_mode_infinite
+        GenderPractice.Round -> Res.string.gender_mode_round
+        GenderPractice.Endings -> Res.string.gender_mode_endings
+    },
+)
 
 @Composable
-private fun ModeOptionRow(title: String, summary: String, selected: Boolean, onSelect: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 48.dp)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onSelect)
-            .padding(vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun practiceHelp(practice: GenderPractice) = stringResource(
+    when (practice) {
+        GenderPractice.Infinite -> Res.string.gender_mode_infinite_help
+        GenderPractice.Round -> Res.string.gender_mode_round_help
+        GenderPractice.Endings -> Res.string.gender_mode_endings_help
+    },
+)
+
+/** One ending with its nouns and its exceptions. The speaker reads them all. */
+@Composable
+private fun EndingPanel(rule: EndingRule, settings: Settings) {
+    val container = appContainer()
+    val examples = rule.examples.map { GenderTrainer.withArticle(it, rule.gender) }
+    val exceptions = rule.exceptions.map { GenderTrainer.withArticle(it.term, it.gender) }
+    val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
+    NotePanel(
+        french = {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
+                Text("-${rule.ending}", style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current))
+                Text(
+                    stringResource(
+                        when {
+                            rule.gender == NounGender.Masculine && rule.strength == Strength.Always -> Res.string.gender_ending_always_m
+                            rule.gender == NounGender.Masculine -> Res.string.gender_ending_usually_m
+                            rule.strength == Strength.Always -> Res.string.gender_ending_always_f
+                            else -> Res.string.gender_ending_usually_f
+                        },
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        },
+        onListen = { container.speaker.speak((examples + exceptions).joinToString(". "), settings) },
     ) {
-        androidx.compose.material3.RadioButton(selected = selected, onClick = null)
-        Column(Modifier.weight(1f).padding(start = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = MaterialTheme.typography.titleSmall)
-            Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        FrenchText(examples.joinToString(", "), style, answered = true)
+        Text(stringResource(Res.string.gender_sheet_exceptions), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = Spacing.s))
+        FrenchText(exceptions.joinToString(", "), style.copy(color = MaterialTheme.colorScheme.primary), answered = true)
+    }
+}
+
+/** Every ending, the nouns made from a verb, the words with two genders, and what hides a gender. */
+@Composable
+private fun Endings(file: GenderFile, columns: Boolean, onBrowse: (String) -> Unit) {
+    val french = frenchUi()
+    @Composable
+    fun rules(gender: NounGender, modifier: Modifier = Modifier) {
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Section(stringResource(if (gender == NounGender.Feminine) Res.string.gender_feminine_endings else Res.string.gender_masculine_endings))
+            file.endings.filter { it.gender == gender }.forEach { rule -> RuleRow(rule, onClick = { onBrowse(rule.ending) }) }
         }
+    }
+    Column(Modifier.padding(top = Spacing.xl).widthIn(max = if (columns) Dp.Unspecified else ReadableWidth * readingScale()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge)
+        if (columns) {
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                rules(NounGender.Feminine, Modifier.weight(1f))
+                rules(NounGender.Masculine, Modifier.weight(1f))
+            }
+        } else {
+            rules(NounGender.Feminine)
+            rules(NounGender.Masculine)
+        }
+
+        Section(stringResource(Res.string.gender_verb_compounds))
+        Text(stringResource(Res.string.gender_verb_compounds_body), style = MaterialTheme.typography.bodyMedium)
+
+        Section(stringResource(Res.string.gender_doubles))
+        Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium)
+        file.doubles.forEach { d ->
+            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
+                Text("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", style = MaterialTheme.typography.bodyLarge)
+            }
+            HorizontalDivider()
+        }
+
+        Section(stringResource(Res.string.gender_elision))
+        Text(stringResource(Res.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -432,7 +480,7 @@ private fun RuleRow(rule: EndingRule, onClick: () -> Unit) {
                     Text(
                         stringResource(Res.string.gender_exceptions, rule.exceptions.joinToString(", ") { GenderTrainer.withArticle(it.term, it.gender) }),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                 }
             }
@@ -503,7 +551,7 @@ private fun EndingBrowseSheet(
                     Text(
                         stringResource(Res.string.gender_sheet_exceptions),
                         style = MaterialTheme.typography.titleSmall,
-                        color = MaterialTheme.colorScheme.tertiary,
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(top = 8.dp).semantics { heading() },
                     )
                 }
@@ -567,6 +615,7 @@ private fun QueueButton(queued: Boolean, onAdd: () -> Unit) {
         FilledTonalButton(
             onClick = onAdd,
             shapes = pressShapes(),
+            border = panelOutline(),
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
         ) {
             Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp))

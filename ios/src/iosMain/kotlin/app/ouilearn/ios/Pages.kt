@@ -58,10 +58,12 @@ import app.ouilearn.ui.OnboardingRoute
 import app.ouilearn.ui.PhrasebookRoute
 import app.ouilearn.ui.ProgressRoute
 import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SettingsRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
 import app.ouilearn.ui.TodayRoute
+import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.InterfaceLanguage
@@ -209,7 +211,7 @@ class Page internal constructor(internal val route: Any, private val pages: Page
         private set
 
     /** The page has a search field in its bar, which stays for as long as the page does. */
-    val hasSearch = route == BrowseRoute || route == SettingsRoute || route is LookUpRoute
+    val hasSearch = route == BrowseRoute || route == SearchRoute || route is WordsRoute || route == SettingsRoute || route is LookUpRoute
 
     /** The placeholder of the page's search field in the bar. */
     var searchPrompt = ""
@@ -257,7 +259,13 @@ class Page internal constructor(internal val route: Any, private val pages: Page
 
         override fun replace(route: Any) = pages.host?.replace(this@Page, Page(route, pages)) ?: Unit
 
-        override fun showTab(index: Int) = pages.host?.showTab(index) ?: Unit
+        override fun showTab(index: Int) = pages.host?.showTabStart(index) ?: Unit
+
+        override fun openSettings(folder: String) {
+            pages.settingsFolder = folder
+            pages.settingsResetTick++
+            pages.host?.showTabStart(tabRoutes.indexOf(SettingsRoute))
+        }
 
         override fun finishSetup() = pages.host?.finishSetup() ?: Unit
 
@@ -279,7 +287,10 @@ class Page internal constructor(internal val route: Any, private val pages: Page
     /** The page's tab was tapped while showing it: back to its top, as each tab does. */
     fun reselect() {
         reselectTick++
-        if (route == SettingsRoute) pages.settingsResetTick++
+        if (route == SettingsRoute) {
+            pages.settingsFolder = null
+            pages.settingsResetTick++
+        }
     }
 
     /** Closes the sheets and alerts over the page, as if the learner had closed each. */
@@ -386,6 +397,7 @@ class Pages internal constructor(private val services: IosContainer) {
     private val scope = MainScope()
     private var learnTab by mutableIntStateOf(0)
     internal var settingsResetTick by mutableIntStateOf(0)
+    internal var settingsFolder by mutableStateOf<String?>(null)
     private var fresh by mutableIntStateOf(0)
 
     /** The pages whose view controllers exist and haven't been let go. */
@@ -684,7 +696,7 @@ class Pages internal constructor(private val services: IosContainer) {
 
     @Composable
     private fun Route(page: Page) {
-        val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick)
+        val tabs = TabState(learnTab, { learnTab = it }, settingsResetTick, settingsFolder)
         RouteScreen(page.route, page.navigator, tabs)
     }
 

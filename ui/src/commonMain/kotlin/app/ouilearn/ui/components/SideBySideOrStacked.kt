@@ -22,13 +22,15 @@ import androidx.compose.ui.unit.dp
  * Buttons side by side at equal widths when every label fits on one line at that width, and one
  * above the other at full width when one doesn't. A plain Row with weights would break a long label
  * mid-word at large text sizes or in French. With [uneven], a long label may take some of a short
- * one's share before they stack.
+ * one's share before they stack. Without [fill], buttons side by side keep their own widths, for a
+ * page too wide to fill with two of them.
  */
 @Composable
 fun SideBySideOrStacked(
     modifier: Modifier = Modifier,
     spacing: Dp = 8.dp,
     uneven: Boolean = false,
+    fill: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     Layout(content, modifier) { measurables, constraints ->
@@ -39,6 +41,7 @@ fun SideBySideOrStacked(
         val natural = measurables.map { it.maxIntrinsicWidth(Constraints.Infinity) }
         val spare = width - gap * (count - 1) - natural.sum()
         val widths = when {
+            !fill -> natural.takeIf { spare >= 0 }
             natural.all { it <= share } -> natural.map { share }
             uneven && spare >= 0 -> natural.map { it + spare / count }
             else -> null

@@ -34,6 +34,7 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.core.app.ActivityScenario
 import androidx.work.testing.WorkManagerTestInitHelper
@@ -42,23 +43,30 @@ import app.ouilearn.OuiLearnApp
 import app.ouilearn.data.ThemeMode
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_done
+import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_next
-import app.ouilearn.ui.res.conj_change_setup
+import app.ouilearn.ui.res.browse_all_words
+import app.ouilearn.ui.res.browse_find_by
+import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.conj_show_answer
-import app.ouilearn.ui.res.conj_start
+import app.ouilearn.ui.res.conj_tenses_title
 import app.ouilearn.ui.res.conj_title
-import app.ouilearn.ui.res.entry_your_progress
 import app.ouilearn.ui.res.gender_feminine_endings
 import app.ouilearn.ui.res.gender_pick_m
-import app.ouilearn.ui.res.gender_start_infinite
 import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.grammar_in_texts
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.lesson_gap_prompt
 import app.ouilearn.ui.res.lesson_phrases
 import app.ouilearn.ui.res.lesson_start
-import app.ouilearn.ui.res.lessons_for_you
-import app.ouilearn.ui.res.mistakes_mix_title
-import app.ouilearn.ui.res.mistakes_practise_mix
+import app.ouilearn.ui.res.lessons_next
+import app.ouilearn.ui.res.lessons_start_next
+import app.ouilearn.ui.res.links_where_used
+import app.ouilearn.ui.res.listen_no_voice
+import app.ouilearn.ui.res.listen_stop
+import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.mistakes_practise_this
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_browse
@@ -74,17 +82,24 @@ import app.ouilearn.ui.res.onboarding_step_customize
 import app.ouilearn.ui.res.onboarding_topics
 import app.ouilearn.ui.res.phrase_levels_title
 import app.ouilearn.ui.res.phrase_linking_title
-import app.ouilearn.ui.res.phrase_loading
-import app.ouilearn.ui.res.phrasebook_practise
+import app.ouilearn.ui.res.practice_phrases
+import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.practise_reveal
+import app.ouilearn.ui.res.progress_history
+import app.ouilearn.ui.res.progress_lessons_reading
+import app.ouilearn.ui.res.progress_rule
 import app.ouilearn.ui.res.rate_easy
 import app.ouilearn.ui.res.rate_good
-import app.ouilearn.ui.res.reading_intro
+import app.ouilearn.ui.res.reading_level_shown
+import app.ouilearn.ui.res.reading_read_it
 import app.ouilearn.ui.res.reading_show_english
 import app.ouilearn.ui.res.routine_edit
+import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.sayit_tab_lessons
+import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
 import app.ouilearn.ui.res.sayit_tab_situations
+import app.ouilearn.ui.res.search_words
 import app.ouilearn.ui.res.selfcheck_open
 import app.ouilearn.ui.res.settings_about
 import app.ouilearn.ui.res.settings_appearance
@@ -92,18 +107,27 @@ import app.ouilearn.ui.res.settings_effects
 import app.ouilearn.ui.res.settings_general
 import app.ouilearn.ui.res.settings_study
 import app.ouilearn.ui.res.settings_theme
+import app.ouilearn.ui.res.share_empty_title
+import app.ouilearn.ui.res.share_in_words
+import app.ouilearn.ui.res.share_keep
+import app.ouilearn.ui.res.share_title
+import app.ouilearn.ui.res.stats_lessons
 import app.ouilearn.ui.res.stats_streak
 import app.ouilearn.ui.res.study_check
 import app.ouilearn.ui.res.study_show_answer
 import app.ouilearn.ui.res.study_wait_go
 import app.ouilearn.ui.res.study_wait_later
+import app.ouilearn.ui.res.today_done_title
+import app.ouilearn.ui.res.today_edit
+import app.ouilearn.ui.res.today_else
 import app.ouilearn.ui.res.today_goal_left
 import app.ouilearn.ui.res.today_goal_met
-import app.ouilearn.ui.res.today_keep_going
-import app.ouilearn.ui.res.today_steps_waiting
-import app.ouilearn.ui.res.today_study
-import app.ouilearn.ui.res.topics_study
+import app.ouilearn.ui.res.today_study_button
+import app.ouilearn.ui.res.topics_intro
+import app.ouilearn.ui.res.topics_practice_counts
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.trainer_change
+import app.ouilearn.ui.res.trainer_start
 import java.io.File
 import java.util.Locale
 import kotlinx.coroutines.runBlocking
@@ -142,6 +166,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
 
 
     companion object {
+        /** From this many lines on, a text that ends in an ellipsis is the start of a longer one. */
+        private const val EXCERPT_LINES = 3
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{0} font {1} {2} dark {3}")
         fun params(): List<Array<Any>> = listOf(
@@ -210,15 +237,16 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         ActivityScenario.launch(OuiLearnActivity::class.java).use { scenario ->
             scenario.onActivity { activity = it }
             checkConfiguration("app")
-            step("today") { compose.waitUntil(20_000) { studyButtonShown() }; capture("today"); scrollCapture("today", 2) }
-            step("topics") { click(Res.string.topics_title); waitFor(Res.string.topics_study); capture("topics"); scrollCapture("topics", 3); back() }
+            step("today") { compose.waitUntil(20_000) { studyButtonShown() && exists(Res.string.today_else) }; capture("today"); scrollCapture("today", 2) }
+            step("tiles on today") { tiles() }
+            step("topics") { topics() }
             step("le or la") { gender() }
             step("linking words") { phrases() }
             step("study") { study() }
             step("browse") { browse() }
             step("learn") { learn() }
-            step("progress") { click(Res.string.nav_progress); waitFor(Res.string.stats_streak); capture("progress"); scrollCapture("progress", 2) }
-            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
+            step("progress") { progress() }
+            step("routine") { click(Res.string.nav_progress); waitFor(Res.string.progress_rule); click(Res.string.routine_title); waitFor(Res.string.routine_edit); click(Res.string.routine_edit); capture("routine"); scrollCapture("routine", 2) }
             step("conjugation") { conjugation() }
             step("mistake drill") { mistakeDrill() }
             step("settings") { settings() }
@@ -285,13 +313,39 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("onboarding-appearance")
     }
 
+    /** Progress, the pages one tap down from it, and the picture of it to share. */
+    private fun progress() {
+        click(Res.string.nav_progress)
+        waitFor(Res.string.progress_rule)
+        capture("progress")
+        scrollCapture("progress", 2)
+        click(Res.string.progress_rule)
+        capture("progress-rule")
+        click(Res.string.progress_history)
+        waitFor(Res.string.stats_streak)
+        capture("progress-history")
+        scrollCapture("progress-history", 2)
+        back()
+        waitFor(Res.string.progress_lessons_reading)
+        click(Res.string.progress_lessons_reading)
+        waitFor(Res.string.stats_lessons)
+        capture("progress-lessons")
+        back()
+        waitFor(Res.string.share_title)
+        click(Res.string.share_title)
+        compose.waitUntil(20_000) { exists(Res.string.share_in_words) || exists(Res.string.share_empty_title) }
+        capture("share")
+        scrollCapture("share", 2)
+        tryClick(Res.string.share_keep)
+        capture("share-keep")
+    }
+
     private fun gender() {
         click(Res.string.gender_title)
         waitFor(Res.string.gender_feminine_endings)
         capture("gender-lesson")
         scrollCapture("gender-lesson", 3)
-        // Endless practice is the default mode, so its button is the one on screen.
-        click(Res.string.gender_start_infinite)
+        click(Res.string.trainer_start)
         waitFor(Res.string.gender_pick_m)
         capture("gender-question")
         click(Res.string.gender_pick_m)
@@ -300,19 +354,26 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         back()
     }
 
-    /** The Linking words trainer: its setup, a question, and the answer with its explanation. */
+    /** The Linking words trainer: its first page, every choice behind Change, a question, and the answer with its explanation. */
     private fun phrases() {
+        click(Res.string.nav_phrasebook)
+        click(Res.string.sayit_tab_practice)
+        waitFor(Res.string.phrase_linking_title)
         click(Res.string.phrase_linking_title)
-        compose.waitUntil(20_000) { exists(Res.string.phrase_levels_title) && exists(Res.string.conj_start) }
         // The first load builds the word finder that cuts the gaps, which is slow under Robolectric.
-        compose.waitUntil(180_000) { !exists(Res.string.phrase_loading) }
+        compose.waitUntil(180_000) { exists(Res.string.trainer_start) }
+        capture("phrases")
+        scrollCapture("phrases", 2)
+        click(Res.string.trainer_change)
+        waitFor(Res.string.phrase_levels_title)
         capture("phrases-setup")
         scrollCapture("phrases-setup", 2)
-        click(Res.string.conj_start)
-        waitFor(Res.string.conj_change_setup)
+        back()
+        click(Res.string.trainer_start)
+        waitFor(Res.string.action_close)
         capture("phrases-question")
-        // The choices are the buttons with text on them, apart from the one that goes back to the setup.
-        val skip = setOf(s(Res.string.conj_change_setup), s(Res.string.conj_show_answer))
+        // The choices are the buttons with text on them, apart from the one that gives the answer.
+        val skip = setOf(s(Res.string.conj_show_answer))
         val choice = hasClickAction() and SemanticsMatcher("a choice") { node ->
             node.config.getOrNull(SemanticsProperties.Role) == Role.Button &&
                 node.config.getOrNull(SemanticsProperties.Text)?.joinToString("")?.let { it.isNotBlank() && it !in skip } == true
@@ -325,29 +386,34 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         back()
     }
 
-    /** Conjugation: its setup and the first question, which is typed by default. */
+    /** Conjugation: its first page, every choice behind Change, and the first question, which is typed by default. */
     private fun conjugation() {
-        click(Res.string.nav_today)
+        click(Res.string.nav_phrasebook)
+        click(Res.string.sayit_tab_practice)
+        waitFor(Res.string.conj_title)
         click(Res.string.conj_title)
-        waitFor(Res.string.conj_start)
+        waitFor(Res.string.trainer_start)
+        capture("conjugation")
+        scrollCapture("conjugation", 3)
+        click(Res.string.trainer_change)
+        waitFor(Res.string.conj_tenses_title)
         capture("conjugation-setup")
         scrollCapture("conjugation-setup", 3)
-        click(Res.string.conj_start)
-        waitFor(Res.string.conj_change_setup)
+        back()
+        click(Res.string.trainer_start)
+        waitFor(Res.string.conj_show_answer)
         capture("conjugation-question")
     }
 
     /** A mixed drill from Common mistakes, opened from the Learn tab. */
     private fun mistakeDrill() {
         click(Res.string.nav_phrasebook)
-        click(Res.string.sayit_tab_situations)
-        waitFor(Res.string.phrasebook_practise)
-        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
-        idle()
+        click(Res.string.sayit_tab_practice)
+        waitFor(Res.string.mistakes_title)
         click(Res.string.mistakes_title)
-        waitFor(Res.string.mistakes_practise_mix)
-        click(Res.string.mistakes_practise_mix)
-        waitFor(Res.string.mistakes_mix_title)
+        waitFor(Res.string.trainer_start)
+        click(Res.string.trainer_start)
+        waitFor(Res.string.action_close)
         capture("mistake-drill")
         // The mix also has typed questions.
         if (exists(Res.string.study_check)) return
@@ -358,6 +424,24 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         compose.onAllNodes(choice).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
         capture("mistake-answer")
+    }
+
+    /** Today once the first days are over: the practice tiles, then the same while they can be moved. */
+    private fun tiles() {
+        val app = RuntimeEnvironment.getApplication() as OuiLearnApp
+        runBlocking { app.container.settings.update { it.copy(firstDays = false) } }
+        try {
+            compose.waitUntil(20_000) { exists(Res.string.today_edit) && exists(Res.string.today_else) }
+            capture("today-tiles")
+            scrollCapture("today-tiles", 2)
+            click(Res.string.today_edit)
+            capture("today-moving")
+            scrollCapture("today-moving", 2)
+            click(Res.string.action_done)
+        } finally {
+            // The settings outlive a run, and the next one starts with the page for the first days.
+            runBlocking { app.container.settings.update { it.copy(firstDays = true) } }
+        }
     }
 
     private fun study() {
@@ -393,11 +477,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         capture("study-end")
         scrollCapture("study-end", 1)
         click(Res.string.action_done)
-        waitFor(Res.string.today_keep_going)
-        settle {
-            shown(s(Res.string.today_goal_met)) &&
-                (1..4).none { shown(runBlocking { getPluralString(Res.plurals.today_steps_waiting, it, it) }) }
-        }
+        waitFor(Res.string.today_done_title)
         capture("today-done")
     }
 
@@ -426,18 +506,85 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
 
     private fun browse() {
         click(Res.string.nav_browse)
+        waitFor(Res.string.browse_home_search)
         capture("browse")
-        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("relou")
+        scrollCapture("browse", 1)
+        click(Res.string.browse_home_search)
+        compose.waitUntil(20_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+        // Found in every group, and the picture waits for the results.
+        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("subjonctif")
+        waitFor(Res.string.grammar_title)
+        capture("search")
+        scrollCapture("search", 3)
+        compose.onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("relou")
         idle()
-        capture("browse-search")
         val result = hasText("relou") and hasClickAction() and !hasSetTextAction()
         compose.waitUntil(20_000) { compose.onAllNodes(result).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
         compose.onAllNodes(result).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
-        waitFor(Res.string.entry_your_progress)
+        waitFor(Res.string.links_where_used)
         capture("entry")
         scrollCapture("entry", 4)
-        back()
+        backUntil(Res.string.browse_find_by)
+        click(Res.string.browse_all_words)
+        waitFor(Res.string.search_words)
+        // Meanings keep to one line in this list, so the words shown are some with short ones.
+        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("bientôt")
+        compose.waitUntil(20_000) { shown("à bientôt") }
+        capture("words")
+        backUntil(Res.string.browse_find_by)
+        click(Res.string.grammar_title)
+        val point = hasText("Imparfait") and hasClickAction()
+        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(point)
+        capture("grammar")
+        compose.onAllNodes(point).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        waitFor(Res.string.grammar_in_texts)
+        capture("grammar-point")
+        backUntil(Res.string.browse_find_by)
+        situations()
+    }
+
+    /** Situations, one of them, and one of its expressions. */
+    private fun situations() {
+        click(Res.string.sayit_tab_situations)
+        waitFor(Res.string.practice_situations)
+        capture("situations")
+        scrollCapture("situations", 2)
+        // A situation's page and the full page of one of its expressions. On a wide tablet both
+        // have their overview beside them, as the text and the lesson above do.
+        // Situations are filed under their kind, which opens on a click. A wide page has the first one open.
+        val kind = hasText(if (language.startsWith("fr")) "Salutations et politesse" else "Greetings and politeness") and hasClickAction()
+        val situation = hasText(if (language.startsWith("fr")) "Dire bonjour" else "Saying hello") and hasClickAction()
+        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(kind)
+        if (compose.onAllNodes(situation).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty()) {
+            compose.onAllNodes(kind).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            idle()
+        }
+        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(situation)
+        compose.onAllNodes(situation).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        val expression = hasText("bonjour") and hasClickAction()
+        compose.waitUntil(20_000) { compose.onAllNodes(expression).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
+        capture("situation")
+        scrollCapture("situation", 2)
+        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
+        idle()
+        compose.onAllNodes(expression).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        waitFor(Res.string.links_where_used)
+        capture("entry-page")
+        scrollCapture("entry-page", 4)
+        // The way into the drill sits at the top of the list, which opens there again.
+        backUntil(Res.string.browse_find_by)
+        click(Res.string.sayit_tab_situations)
+        waitFor(Res.string.practice_situations)
+        click(Res.string.practice_situations)
+        waitFor(Res.string.practise_reveal)
+        capture("practise")
+        click(Res.string.practise_reveal)
+        capture("practise-revealed")
+        backUntil(Res.string.browse_find_by)
     }
 
     private fun openText(title: String) {
@@ -449,34 +596,53 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         waitFor(Res.string.reading_show_english)
     }
 
+    private fun topics() {
+        click(Res.string.topics_title)
+        // A wide window has the first topic open beside the list, and no line above the list.
+        compose.waitUntil(20_000) { exists(Res.string.topics_intro) || exists(Res.string.topics_practice_counts) }
+        val wide = !exists(Res.string.topics_intro)
+        capture("topics")
+        val health = hasText(if (language.startsWith("fr")) "Santé" else "Health", substring = true) and hasClickAction()
+        compose.onAllNodes(health).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        waitFor(Res.string.topics_practice_counts)
+        capture("topic")
+        scrollCapture("topic", 1)
+        if (!wide) {
+            backUntil(Res.string.topics_intro)
+            scrollCapture("topics", 3)
+        }
+        back()
+    }
+
     private fun learn() {
         click(Res.string.nav_phrasebook)
         click(Res.string.sayit_tab_reading)
-        waitFor(Res.string.reading_intro)
+        waitFor(Res.string.reading_read_it)
         capture("reading")
         openText("Le corbeau et le renard")
         capture("reading-text")
         scrollCapture("reading-text", 2)
         back()
-        // A long read opens on its first page, with the page controls.
-        // The search looks through every level.
-        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasSetTextAction())
-        compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Parure")
+        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(0)
+        idle()
+        // A long read opens on its first page, with the page controls. The first ones are at higher levels.
+        val level = s(Res.string.reading_level_shown).substringBefore("%")
+        compose.onAllNodes(hasContentDescription(level, substring = true)).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        idle()
+        compose.onAllNodes(hasText("C1", substring = true) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         idle()
         openText("La Parure")
         capture("reading-long")
         scrollCapture("reading-long", 3)
         back()
         click(Res.string.sayit_tab_lessons)
-        waitFor(Res.string.lessons_for_you)
+        waitFor(Res.string.lessons_next)
         capture("lessons")
         scrollCapture("lessons", 3)
         compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
         idle()
-        // The first lesson picked for a new A1 learner.
-        val first = if (language.startsWith("fr")) "Dire bonjour et au revoir" else "Say hello and goodbye"
-        compose.onAllNodes(hasText(first) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
-        idle()
+        click(Res.string.lessons_start_next)
         waitFor(Res.string.lesson_phrases)
         capture("lesson")
         scrollCapture("lesson", 6)
@@ -492,39 +658,20 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         waitFor(Res.string.lesson_gap_prompt)
         capture("lesson-exercise")
         // Back from an exercise lands on the lesson's page first: go back until the tabs show.
-        backUntil(Res.string.sayit_tab_situations)
-        click(Res.string.sayit_tab_situations)
-        waitFor(Res.string.phrasebook_practise)
-        capture("situations")
-        scrollCapture("situations", 2)
-        // A situation's page and the full page of one of its expressions. On a wide tablet both
-        // have their overview beside them, as the text and the lesson above do.
-        // Situations are filed under their kind, which opens on a click.
-        val kind = hasText(if (language.startsWith("fr")) "Salutations et politesse" else "Greetings and politeness") and hasClickAction()
-        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(kind)
-        compose.onAllNodes(kind).onFirst().performSemanticsAction(SemanticsActions.OnClick)
-        idle()
-        val situation = hasText(if (language.startsWith("fr")) "Dire bonjour" else "Saying hello") and hasClickAction()
-        compose.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(situation)
-        compose.onAllNodes(situation).onFirst().performSemanticsAction(SemanticsActions.OnClick)
-        idle()
-        val expression = hasText("bonjour") and hasClickAction()
-        compose.waitUntil(20_000) { compose.onAllNodes(expression).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
-        capture("situation")
-        scrollCapture("situation", 2)
-        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
-        idle()
-        compose.onAllNodes(expression).onFirst().performSemanticsAction(SemanticsActions.OnClick)
-        idle()
-        waitFor(Res.string.entry_your_progress)
-        capture("entry-page")
-        scrollCapture("entry-page", 4)
-        backUntil(Res.string.sayit_tab_situations)
-        // The shortcuts sit at the top of a lazy list, so bring them back before clicking one.
-        compose.onAllNodes(hasScrollAction()).onFirst().performScrollToIndex(0)
-        idle()
+        backUntil(Res.string.sayit_tab_practice)
+        click(Res.string.sayit_tab_practice)
+        waitFor(Res.string.practice_phrases)
+        capture("practice")
+        click(Res.string.listen_to_text)
+        waitFor(Res.string.action_listen)
+        capture("listen")
+        click(Res.string.action_listen)
+        // With no voice here, the page can say so instead.
+        compose.waitUntil(20_000) { exists(Res.string.listen_stop) || exists(Res.string.listen_no_voice) }
+        capture("listening")
+        backUntil(Res.string.practice_phrases)
         click(Res.string.mistakes_title)
-        waitFor(Res.string.mistakes_practise_mix)
+        waitFor(Res.string.trainer_start)
         capture("mistakes")
         // One mistake's page: its title is French in both languages.
         val mistake = hasText("20 ans", substring = true) and hasClickAction()
@@ -535,14 +682,6 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         compose.waitUntil(20_000) { compose.onAllNodes(practise).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty() }
         capture("mistake")
         back()
-        back()
-        click(Res.string.nav_phrasebook)
-        waitFor(Res.string.phrasebook_practise)
-        click(Res.string.phrasebook_practise)
-        waitFor(Res.string.practise_reveal)
-        capture("practise")
-        click(Res.string.practise_reveal)
-        capture("practise-revealed")
         back()
     }
 
@@ -598,9 +737,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
 
     private fun s(id: StringResource) = runBlocking { getString(id) }
 
-    /** Today's Study button, which says how many cards: "Study 25 cards". */
-    private fun studyButton() =
-        hasText(runBlocking { getPluralString(Res.plurals.today_study, 2, 2) }.substringBefore("2"), substring = true) and hasClickAction()
+    private fun studyButton() = hasText(s(Res.string.today_study_button)) and hasClickAction()
 
     private fun studyButtonShown() = compose.onAllNodes(studyButton()).fetchSemanticsNodes(atLeastOneRootRequired = false).isNotEmpty()
 
@@ -698,7 +835,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             val problems = mutableListOf<String>()
             // Overflow flags are unreliable under Robolectric's fonts (every line reports it), so clipping
             // is judged from the screenshots; ellipses and words broken across lines are reliable.
-            if ((0 until r.lineCount).any { r.isLineEllipsized(it) }) problems += "ellipsized"
+            // The start of a text on Today fills the room there is, so its end is cut on purpose.
+            if (r.lineCount < EXCERPT_LINES && (0 until r.lineCount).any { r.isLineEllipsized(it) }) problems += "ellipsized"
             for (line in 0 until r.lineCount - 1) {
                 val end = r.getLineEnd(line)
                 if (end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()) {

@@ -72,6 +72,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.AnswerKeys
@@ -414,7 +415,7 @@ private fun SortButton(label: StringResource, help: StringResource, index: Int, 
         }
     }
     if (filled) {
-        FilledTonalButton(onClick = onClick, shapes = pressShapes(), contentPadding = pad, modifier = Modifier.heightIn(min = 64.dp), content = content)
+        FilledTonalButton(onClick = onClick, shapes = pressShapes(), border = panelOutline(), contentPadding = pad, modifier = Modifier.heightIn(min = 64.dp), content = content)
     } else {
         OutlinedButton(onClick = onClick, shapes = pressShapes(), contentPadding = pad, modifier = Modifier.heightIn(min = 64.dp), content = content)
     }

@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.ReminderSchedule.Slot
 import kotlinx.datetime.LocalDateTime
@@ -35,7 +36,7 @@ class ReminderScheduleTest {
     // 16 December 2026 is a Wednesday (ISO day 3).
     private val wednesday = StudyDay(4, zone).dayNumber(at("2026-12-16T12:00"))
 
-    private fun today(routine: Routine, counts: Map<RoutineKind, Int> = emptyMap()) =
+    private fun today(routine: Routine, counts: Map<RoutineStep, Int> = emptyMap()) =
         RoutineToday(routine, routine.status(counts, 3), wednesday, 3, emptySet(), 0)
 
     @Test
@@ -82,9 +83,9 @@ class ReminderScheduleTest {
         val routine = Routine(items = listOf(RoutineItem(RoutineKind.Reviews, 25), RoutineItem(RoutineKind.LeOuLa, 15)))
         val settings = Settings(routine = routine, dailyGoal = 25)
         val slot = Slot(at("2026-12-16T19:00"), wednesday, today = true)
-        val left = ReminderSchedule.says(slot, settings, today(routine, mapOf(RoutineKind.Reviews to 25, RoutineKind.LeOuLa to 5)), progress(), 0)
+        val left = ReminderSchedule.says(slot, settings, today(routine, mapOf(RoutineStep(RoutineKind.Reviews) to 25, RoutineStep(RoutineKind.LeOuLa) to 5)), progress(), 0)
         assertEquals(listOf(RoutineKind.LeOuLa to 10), (left as Says.RoutineLeft).items.map { it.item.kind to it.left })
-        val done = today(routine, mapOf(RoutineKind.Reviews to 25, RoutineKind.LeOuLa to 15))
+        val done = today(routine, mapOf(RoutineStep(RoutineKind.Reviews) to 25, RoutineStep(RoutineKind.LeOuLa) to 15))
         assertNull(ReminderSchedule.says(slot, settings, done, progress(), 0))
         // Until the routine has been read there is nothing to say.
         assertNull(ReminderSchedule.says(slot, settings, null, progress(due = 9), 0))
@@ -121,6 +122,41 @@ class ReminderScheduleTest {
         assertNull(ReminderSchedule.says(saturday, settings, today(routine), progress(), 40))
         val everyDay = settings.copy(routine = routine.copy(remindOnRoutineDaysOnly = false))
         assertEquals(Says.Due(40), ReminderSchedule.says(saturday, everyDay, today(routine), progress(), 40))
+    }
+
+    @Test
+    fun namedLessonsAreRemindedOfUntilTheyAreDone() {
+        val lesson = RoutineStep(RoutineKind.NamedLesson, "a2-doctor")
+        val named = Routine(days = setOf(3, 4), items = listOf(RoutineItem(lesson.kind, of = lesson.of)))
+        val settings = Settings(routine = named, dailyGoal = 20)
+        val slots = listOf(
+            Slot(at("2026-12-16T19:00"), wednesday, today = true),
+            Slot(at("2026-12-17T19:00"), wednesday + 1, today = false),
+            Slot(at("2026-12-18T19:00"), wednesday + 2, today = false),
+        )
+        fun says(done: Set<RoutineStep>, with: Settings = settings) = slots.map { slot ->
+            val today = RoutineToday(named, named.status(emptyMap(), 3, done), wednesday, 3, emptySet(), 0, done = done)
+            ReminderSchedule.says(slot, with, today, progress(due = 12), 30)
+        }
+        // On its days, and quiet on Friday.
+        assertEquals(listOf(1, 1, null), says(emptySet()).map { (it as? Says.RoutineLeft)?.items?.single()?.left })
+        // With nothing left to name, the reminders go by the cards, still on the learner's own days.
+        assertEquals(listOf(Says.Due(12), Says.Due(30), null), says(setOf(lesson)))
+        val everyDay = settings.copy(routine = named.copy(remindOnRoutineDaysOnly = false))
+        assertEquals(listOf(Says.Due(12), Says.Due(30), Says.Due(30)), says(setOf(lesson), everyDay))
+    }
+
+    @Test
+    fun aLaterDayHasOnlyItsOwnSteps() {
+        val routine = Routine(
+            items = listOf(RoutineItem(RoutineKind.LeOuLa, 15, days = setOf(3, 5)), RoutineItem(RoutineKind.Conjugation, 10, of = "Imparfait", days = setOf(4, 5))),
+        )
+        val settings = Settings(routine = routine)
+        fun steps(days: Int) = (ReminderSchedule.says(Slot(at("2026-12-16T19:00"), wednesday + days, today = false), settings, today(routine), progress(), 9) as? Says.RoutineLeft)
+            ?.items?.map { it.item.step.key }
+        assertEquals(listOf("Conjugation:Imparfait"), steps(1))
+        assertEquals(listOf("LeOuLa", "Conjugation:Imparfait"), steps(2))
+        assertEquals(null, steps(3))
     }
 
     @Test

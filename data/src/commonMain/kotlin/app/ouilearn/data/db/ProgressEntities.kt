@@ -26,6 +26,8 @@ data class LessonRecordEntity(
     val total: Int,
     val runs: Int,
     val lastRun: Long,
+    /** When the first run good enough to finish it ended. Null for one finished before version 7. */
+    val doneAt: Long? = null,
 )
 
 /** A lesson marked done or not done by hand, over what its runs say. */
@@ -33,6 +35,8 @@ data class LessonRecordEntity(
 data class LessonMarkEntity(
     @PrimaryKey val lessonId: String,
     val done: Boolean,
+    /** When it was marked. Null for one marked before version 7. */
+    val markedAt: Long? = null,
 )
 
 /**
@@ -49,6 +53,8 @@ data class GenderMissEntity(
 @Entity(tableName = "readings_done")
 data class ReadingDoneEntity(
     @PrimaryKey val readingId: String,
+    /** When it was marked as read. Null for texts read before version 7. */
+    val doneAt: Long? = null,
 )
 
 /** A text opened on the study day in activity_counts' `read_today_day`, so it counts once for the routine. */
@@ -69,6 +75,16 @@ data class RoutineDayEntity(
  */
 @Entity(tableName = "goal_days")
 data class GoalDayEntity(
+    @PrimaryKey val day: Long,
+)
+
+/**
+ * A study day (an epoch day) on which the routine asked for nothing, kept as it happened, so changing
+ * the routine later doesn't rewrite the routine's streak. Days up to activity_counts' `rest_checked`
+ * are complete.
+ */
+@Entity(tableName = "rest_days")
+data class RestDayEntity(
     @PrimaryKey val day: Long,
 )
 

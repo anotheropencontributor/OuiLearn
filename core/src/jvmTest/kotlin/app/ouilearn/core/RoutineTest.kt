@@ -11,11 +11,14 @@
 
 package app.ouilearn.core
 
+import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.LongGoal
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.goalProgress
 import app.ouilearn.core.routine.routineStreak
 import java.time.LocalDate
@@ -23,6 +26,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 class RoutineTest {
     @Test
@@ -80,16 +85,16 @@ class RoutineTest {
         assertEquals(listOf(50, 3), r.withLinked(dailyGoal = 50, newPerDay = 10, newLeft = 3).items.map { it.target })
         assertEquals(listOf(50, 10), r.withLinked(dailyGoal = 50, newPerDay = 10, newLeft = 30).items.map { it.target })
         val runOut = r.withLinked(dailyGoal = 1, newPerDay = 10, newLeft = 0)
-        assertTrue(runOut.status(mapOf(RoutineKind.Reviews to 1), isoDay = 2).complete)
+        assertTrue(runOut.status(mapOf(RoutineStep(RoutineKind.Reviews) to 1), isoDay = 2).complete)
     }
 
     @Test
     fun routineIsDoneOnlyOnARoutineDayWithEveryItemMet() {
         val r = Routine(days = setOf(1, 2, 3, 4, 5), items = listOf(RoutineItem(RoutineKind.LeOuLa, 25), RoutineItem(RoutineKind.Lessons, 1)))
-        val counts = mapOf(RoutineKind.LeOuLa to 30, RoutineKind.Lessons to 1)
+        val counts = mapOf(RoutineStep(RoutineKind.LeOuLa) to 30, RoutineStep(RoutineKind.Lessons) to 1)
         assertTrue(r.status(counts, isoDay = 2).complete)
         assertFalse(r.status(counts, isoDay = 6).complete)
-        val half = r.status(mapOf(RoutineKind.LeOuLa to 10), isoDay = 2)
+        val half = r.status(mapOf(RoutineStep(RoutineKind.LeOuLa) to 10), isoDay = 2)
         assertFalse(half.complete)
         assertEquals(listOf(15, 1), half.remaining.map { it.left })
         assertFalse(r.copy(enabled = false).status(counts, 2).complete)
@@ -97,16 +102,170 @@ class RoutineTest {
     }
 
     @Test
+    fun stepsCanNameATenseATopicALessonOrAText() {
+        val r = Routine(
+            name = "Weeks 3 and 4",
+            items = listOf(
+                RoutineItem(RoutineKind.Conjugation, 10, of = "PasseCompose", days = setOf(1, 3)),
+                RoutineItem(RoutineKind.Conjugation, 20, of = "Imparfait"),
+                RoutineItem(RoutineKind.Conjugation, 5),
+                RoutineItem(RoutineKind.Topic, 10, of = "tp-health"),
+                RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor"),
+                RoutineItem(RoutineKind.NamedText, of = "la-parure"),
+            ),
+        )
+        assertEquals(r, Routine.decode(r.encode()))
+        // A routine without any of this is written as it always was.
+        assertEquals("""{"days":[1,3],"items":[{"kind":"LeOuLa","target":15}]}""", Routine(days = setOf(1, 3), items = listOf(RoutineItem(RoutineKind.LeOuLa, 15))).encode())
+    }
+
+    @Test
+    fun stepsThatAskForNothingKnownAreLeftOut() {
+        val r = Routine.decode(
+            """{"name":"  Semaine\n 3\u202e \ud83d\ude00 ","items":[{"kind":"Conjugation","target":10,"of":"FutureTense"},{"kind":"Topic","target":900},""" +
+                """{"kind":"Topic","target":900,"of":" tp-food "},{"kind":"Topic","target":5,"of":"tp-food"},{"kind":"LeOuLa","target":10,"of":"x","days":[9,2]},""" +
+                """{"kind":"NamedText","target":7,"of":"candide","days":[8]}]}""",
+        )
+        assertEquals("Semaine 3", r.name)
+        assertEquals(
+            listOf(RoutineItem(RoutineKind.Topic, 200, "tp-food"), RoutineItem(RoutineKind.LeOuLa, 10, days = setOf(2)), RoutineItem(RoutineKind.NamedText, 1, "candide")),
+            r.items,
+        )
+        // Left with nothing, the routine starts from the usual step.
+        assertEquals(Routine.DEFAULT_ITEMS, Routine.decode("""{"items":[{"kind":"Conjugation","of":"FutureTense"}]}""").items)
+        assertEquals(emptyList(), Routine(items = emptyList()).sanitized().items)
+        assertEquals(Routine.MAX_ITEMS, Routine(items = (1..30).map { RoutineItem(RoutineKind.Topic, of = "t$it") }).sanitized().items.size)
+        assertEquals(Routine.MAX_NAME, Routine(name = "a".repeat(90)).sanitized().name!!.length)
+        assertEquals(null, Routine(name = "\u200b \n").sanitized().name)
+    }
+
+    /** Someone who goes back to 1.2.0 keeps what it knows: the one-tense step as plain Conjugation, asked on every routine day. */
+    @Test
+    fun version120ReadsARoutineWithNamedSteps() {
+        val r = Routine(
+            days = setOf(1, 3, 5),
+            name = "Weeks 3 and 4",
+            items = listOf(
+                RoutineItem(RoutineKind.Reviews, 40),
+                RoutineItem(RoutineKind.Conjugation, 10, of = "PasseCompose", days = setOf(1)),
+                RoutineItem(RoutineKind.Topic, 10, of = "tp-health"),
+                RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor"),
+            ),
+            goals = listOf(LongGoal(GoalKind.WordsKnown), LongGoal(GoalKind.Lessons)),
+        )
+        val old = Version120.decode(r.encode())!!
+        assertEquals(setOf(1, 3, 5), old.days)
+        assertEquals(listOf("Reviews" to 40, "Conjugation" to 10), old.items!!.map { it.kind to it.target })
+        assertEquals(listOf("Lessons"), old.goals.map { it.kind })
+        // With only steps it doesn't know, it falls back to its usual routine.
+        assertEquals(null, Version120.decode(Routine(items = listOf(RoutineItem(RoutineKind.Topic, of = "tp-health"))).encode())!!.items)
+    }
+
+    @Test
+    fun aDayCountsWhenAStepThatRepeatsFallsOnIt() {
+        val r = Routine(
+            days = setOf(2, 4),
+            items = listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = setOf(1)), RoutineItem(RoutineKind.Lessons, 1), RoutineItem(RoutineKind.NamedText, of = "candide")),
+        )
+        assertEquals(setOf(1, 2, 4), (1..7).filter(r::isRoutineDay).toSet())
+        val done = mapOf(RoutineStep(RoutineKind.LeOuLa) to 5)
+        assertTrue(r.status(done, isoDay = 1).complete)
+        assertFalse(r.status(done, isoDay = 2).complete)
+        assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.NamedText), r.status(done, isoDay = 1).items.map { it.item.kind })
+        // An empty routine is as it was: its days are routine days that are never done.
+        assertTrue(Routine(items = emptyList()).isRoutineDay(3))
+    }
+
+    @Test
+    fun aNamedLessonStaysUntilItIsDoneAndNeverHoldsUpTheDay() {
+        val lesson = RoutineStep(RoutineKind.NamedLesson, "a2-doctor")
+        val r = Routine(items = listOf(RoutineItem(RoutineKind.LeOuLa, 5), RoutineItem(RoutineKind.NamedLesson, of = "a2-doctor")))
+        val drilled = mapOf(RoutineStep(RoutineKind.LeOuLa) to 5)
+        val open = r.status(drilled, isoDay = 1)
+        assertTrue(open.complete)
+        assertEquals(listOf(lesson), open.remaining.map { it.item.step })
+        // Done today it keeps its place and its tick, and from tomorrow it is gone.
+        val today = r.status(drilled + (lesson to 1), isoDay = 1, done = setOf(lesson))
+        assertEquals(listOf(true, true), today.items.map { it.complete })
+        assertEquals(listOf(RoutineKind.LeOuLa), r.status(drilled, isoDay = 2, done = setOf(lesson)).items.map { it.item.kind })
+        // Marked not done again, it is asked for again.
+        assertEquals(1, r.status(drilled + (lesson to 1), isoDay = 1).remaining.size)
+        assertFalse(today.finished)
+    }
+
+    @Test
+    fun aRoutineOfOnlyNamedStepsIsFinishedAndNeverMissed() {
+        val steps = listOf(RoutineStep(RoutineKind.NamedLesson, "a"), RoutineStep(RoutineKind.NamedText, "b"))
+        val r = Routine(days = setOf(1, 2, 3), items = steps.map { RoutineItem(it.kind, of = it.of) })
+        assertTrue((1..7).none(r::isRoutineDay))
+        val open = r.status(emptyMap(), isoDay = 1, done = setOf(steps[0]))
+        assertFalse(open.finished || open.complete || open.routineDay)
+        assertTrue(open.reminds)
+        assertFalse(r.status(emptyMap(), isoDay = 5).reminds)
+        assertTrue(r.status(emptyMap(), isoDay = 1, done = steps.toSet()).finished)
+        assertFalse(r.copy(enabled = false).status(emptyMap(), isoDay = 1, done = steps.toSet()).finished)
+    }
+
+    @Test
+    fun renamedTopicsLessonsAndTextsAreFollowed() {
+        val ids = IdChanges(
+            topics = IdTable(renamed = mapOf("tp-old" to "tp-new")),
+            lessons = IdTable(renamed = mapOf("same" to "lesson-new")),
+            readings = IdTable(renamed = mapOf("same" to "text-new")),
+        )
+        val r = Routine(
+            items = listOf(
+                RoutineItem(RoutineKind.LeOuLa, 5), RoutineItem(RoutineKind.Topic, 10, "tp-old"), RoutineItem(RoutineKind.Topic, 20, "tp-new"),
+                RoutineItem(RoutineKind.NamedLesson, of = "same"), RoutineItem(RoutineKind.NamedText, of = "same"),
+            ),
+        )
+        assertEquals(listOf(null, "tp-new", "lesson-new", "text-new"), r.withCurrentIds(ids).items.map { it.of })
+        assertEquals(10, r.withCurrentIds(ids).items[1].target)
+    }
+
+    @Test
+    fun whatARoutineAsksForLeavesOutGoalsRemindersAndTheStudySettings() {
+        val r = Routine(items = listOf(RoutineItem(RoutineKind.Reviews, 20), RoutineItem(RoutineKind.LeOuLa, 5)))
+        assertTrue(r.asksTheSameAs(r.copy(name = "Mine", confetti = false, goals = listOf(LongGoal(GoalKind.Lessons)), items = r.items.reversed())))
+        assertTrue(r.asksTheSameAs(r.withLinked(dailyGoal = 5, newPerDay = 5)))
+        assertFalse(r.asksTheSameAs(r.copy(days = setOf(1))))
+        assertFalse(r.asksTheSameAs(r.copy(items = r.items.map { it.copy(target = 4) })))
+        assertFalse(r.asksTheSameAs(r.copy(enabled = false)))
+    }
+
+    /** How 1.2.0 reads a routine, kept as it was, since people can go back to it with a newer backup. */
+    private object Version120 {
+        @Serializable
+        data class Item(val kind: String, val target: Int? = null)
+
+        @Serializable
+        data class Read(val days: Set<Int> = (1..7).toSet(), val items: List<Item>? = null, val goals: List<Item> = emptyList())
+
+        private val KINDS = setOf(
+            "Reviews", "NewWords", "LeOuLa", "Conjugation", "Expressions", "Constructions", "LinkingWords", "Lessons", "Readings", "Mistakes", "Situations",
+        )
+        private val GOALS = setOf("CardsLearned", "StreakDays", "Lessons", "Readings", "Reviews", "RoutineDays")
+        private val json = Json { ignoreUnknownKeys = true }
+
+        fun decode(text: String): Read? = runCatching { json.decodeFromString(Read.serializer(), text) }.getOrNull()?.let { read ->
+            read.copy(items = read.items?.filter { it.kind in KINDS }?.distinctBy { it.kind }?.ifEmpty { null }, goals = read.goals.filter { it.kind in GOALS })
+        }
+    }
+
+    @Test
     fun restDaysNeitherCountNorBreakTheRun() {
-        val weekdays = setOf(1, 2, 3, 4, 5)
+        val weekend = { day: Long -> Routine.isoDayOf(day) > 5 }
         val mon = LocalDate.of(2026, 12, 7).toEpochDay()
         val done = setOf(mon - 3, mon) // the Friday before and Monday
-        assertEquals(2, routineStreak(done, today = mon, days = weekdays))
+        assertEquals(2, routineStreak(done, today = mon, isRest = weekend))
         // Tuesday, not done yet: the run up to Monday still counts.
-        assertEquals(2, routineStreak(done, today = mon + 1, days = weekdays))
+        assertEquals(2, routineStreak(done, today = mon + 1, isRest = weekend))
         // Wednesday: Tuesday was missed.
-        assertEquals(0, routineStreak(done, today = mon + 2, days = weekdays))
-        assertEquals(0, routineStreak(done, today = mon, days = emptySet()))
+        assertEquals(0, routineStreak(done, today = mon + 2, isRest = weekend))
+        assertEquals(0, routineStreak(done - mon, today = mon, isRest = { true }))
+        // Done today, and then the routine changed to one that rests today: the day still counts.
+        assertEquals(1, routineStreak(done, today = mon, isRest = { true }))
+        assertEquals(0, routineStreak(emptySet(), today = mon, isRest = weekend))
     }
 
     @Test

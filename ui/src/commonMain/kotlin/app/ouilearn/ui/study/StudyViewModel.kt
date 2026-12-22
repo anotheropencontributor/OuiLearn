@@ -20,9 +20,9 @@ import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.text.Homophones
 import app.ouilearn.core.text.SoundsLike
-import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.DeckRepository
@@ -42,6 +42,7 @@ import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.nowMillis
 import kotlin.time.Duration
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -115,6 +116,10 @@ class StudyViewModel(
     private val practiceChoice: Boolean? = null,
     /** Opened to keep going after the day's cards: when none of those is ready, the next batch starts at once. */
     private val startWithMore: Boolean = false,
+    /** Words to go through as free practice, whatever their state, instead of the day's cards. */
+    private val words: List<String> = emptyList(),
+    /** Told of each of the topic's words the first time it is answered in free practice, and of one taken back (-1). */
+    private val onPractised: (topic: String, words: Int) -> Unit = { _, _ -> },
 ) : ViewModel() {
     private val repo = study
     private val _state = MutableStateFlow(StudyUiState())
@@ -133,11 +138,20 @@ class StudyViewModel(
     private val spelledLikeAnother = HashSet<String>()
 
     /**
-     * Free practice of [topic]: the topic's cards in any state, graded only in memory. Again brings a
+     * Free practice of [topic] or of [words]: their cards in any state, graded only in memory. Again brings a
      * card back a few cards later. Ratings write no reviews, so when each word comes up stays the
      * same; marks from the menu and notes still save.
      */
     private var practice = false
+
+    /** Whether the session is the day's cards, and not those of a topic or chosen words. */
+    val ofTheDay: Boolean get() = topic == null && words.isEmpty()
+
+    /** The words answered in free practice so far, one for each answer. */
+    private val practised = mutableListOf<String>()
+
+    /** False once the session's words are gone over again, which have counted towards the topic already. */
+    private var countsForTopic = true
     private var shownAt = 0L
     private var cardCounter = 0L
     private var saving = false
@@ -156,10 +170,14 @@ class StudyViewModel(
             reviewedBefore = today.reviewedToday
             bestBefore = today.streak.best
             val settings = settingsRepo.current()
-            practice = topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
+            practice = words.isNotEmpty() || topic != null && (practiceChoice ?: !settings.topicPracticeCounts)
             _state.update { it.copy(settings = settings, practice = practice) }
             cards = SessionCards(practice)
-            val first = if (practice && topic != null) repo.practiceSession(settings, topic) else {
+            val first = if (words.isNotEmpty()) {
+                repo.practiceWords(settings, words)
+            } else if (practice && topic != null) {
+                repo.practiceSession(settings, topic)
+            } else {
                 val session = repo.buildSession(settings, topic, mode)
                 easierIds += session.easier
                 session.cards
@@ -182,7 +200,7 @@ class StudyViewModel(
             notes.putAll(deck.notesFor(unknown))
         }
         val fresh = added.filter { it.state == CardState.New }.map { it.entryId }.toSet()
-        if (fresh.isNotEmpty()) newWords += fresh - deck.knownAmong(fresh)
+        if (fresh.isNotEmpty()) newWords += fresh - deck.startedAmong(fresh)
         if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.answers.homophones()
         val heard = added.filter { it.direction == Direction.Listening }.mapNotNull { entries[it.entryId] }
         if (heard.isNotEmpty()) spelledLikeAnother += deck.answers.spelledLikeAnother(heard)
@@ -204,9 +222,31 @@ class StudyViewModel(
         return session.cards
     }
 
+    /**
+     * Goes over the words that slipped once more, as free practice: no review is saved. The session's
+     * end comes back after them, and [more] goes on with the day from there.
+     */
+    fun practiseSlipped() {
+        if (saving || !_state.value.finished) return
+        val slipped = cards.slipped(newWords)
+        if (slipped.isNotEmpty()) switchTo(practice = true, slipped)
+    }
+
+    /** Starts a new run of cards on the same page. The answers saved so far still count towards the day's goal. */
+    private fun switchTo(practice: Boolean, first: List<CardEntity>) {
+        if (!this.practice) reviewedBefore += _state.value.reviewed
+        this.practice = practice
+        practised.clear()
+        countsForTopic = false
+        cards = SessionCards(practice).apply { add(first) }
+        _state.update { it.copy(practice = practice, reviewed = 0) }
+        showNext()
+    }
+
     /** Adds the next batch to this session, at the learner's request, once the day's cards are done. */
     fun more() {
-        if (practice || topic != null) return
+        if (!ofTheDay) return
+        if (practice) switchTo(practice = false, emptyList())
         busy {
             if (admit(nextBatch()) == 0) _state.update { it.copy(noMore = true) }
             showNext()
@@ -305,6 +345,9 @@ class StudyViewModel(
 
     private fun practiceGrade(rating: Rating) {
         if (saving) return
+        val word = _state.value.card?.entryId
+        if (word != null && topic != null && countsForTopic && word !in practised) onPractised(topic, 1)
+        if (word != null) practised += word
         cards.practised(rating)
         _state.update { it.copy(reviewed = it.reviewed + 1) }
         showNext()
@@ -331,7 +374,10 @@ class StudyViewModel(
     fun undo() {
         if (saving) return
         if (practice) {
-            showAgain(cards.takeBackPractised() ?: return)
+            val back = cards.takeBackPractised() ?: return
+            practised.removeAt(practised.lastIndexOf(back.entryId))
+            if (topic != null && countsForTopic && back.entryId !in practised) onPractised(topic, -1)
+            showAgain(back)
             return
         }
         if (!cards.canUndo) return

@@ -73,7 +73,7 @@ class DeviceBackupAgent : BackupAgent() {
 
     internal companion object {
         const val SETTINGS = "datastore/settings.preferences_pb"
-        val PREFERENCES = listOf("lessons", "gender", "activity_progress", "conjugation_practice", "phrase_practice")
+        val PREFERENCES = listOf("lessons", "gender", "activity_progress", "conjugation_practice", "phrase_practice", "gender_practice")
         private const val WORK_DATABASE = "androidx.work.workdb"
         private const val FILE_OVERHEAD = 2_048L
         private const val MARGIN = 512 * 1_024L

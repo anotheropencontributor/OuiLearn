@@ -16,6 +16,7 @@ import app.ouilearn.core.backup.BackupLesson
 import app.ouilearn.core.progress.ProgressMerge
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class ProgressMergeTest {
     private fun card(
@@ -83,11 +84,32 @@ class ProgressMergeTest {
     }
 
     @Test
+    fun aNoteThatHoldsTheOtherStaysAlone() {
+        assertEquals("mine and older", ProgressMerge.note("mine and older", "older"))
+        assertEquals("mine and older", ProgressMerge.note("older", "mine and older"))
+        assertEquals("mine\n\nolder", ProgressMerge.note("mine\n\nolder", "older\n\nmine"))
+        assertEquals("mine\n\nolder", ProgressMerge.note(ProgressMerge.note("mine", "older"), "older"))
+        // A paragraph counts only as a whole: « a » is a word of its own here.
+        assertEquals("mal\n\nb\n\na\n\nb", ProgressMerge.note("mal\n\nb", "a\n\nb"))
+    }
+
+    @Test
     fun lessonsKeepTheBestRunAndCountEveryRun() {
         val merged = ProgressMerge.lesson(
             current = BackupLesson("a1-new", correct = 6, total = 10, runs = 2, lastRun = 50L),
             moved = BackupLesson("a1-old", correct = 9, total = 10, runs = 3, lastRun = 20L),
         )
         assertEquals(BackupLesson("a1-new", correct = 9, total = 10, runs = 5, lastRun = 50L), merged)
+    }
+
+    @Test
+    fun theFirstDateALessonWasDoneStays() {
+        fun lesson(correct: Int, doneAt: Long?) = BackupLesson("a1", correct, 10, doneAt = doneAt)
+        fun date(a: BackupLesson, b: BackupLesson) = ProgressMerge.lesson(a, b).doneAt.also { assertEquals(it, ProgressMerge.lesson(b, a).doneAt) }
+        assertEquals(4L, date(lesson(9, 4), lesson(10, 7)))
+        assertEquals(7L, date(lesson(3, null), lesson(10, 7)))
+        // Done before 2.0.0, so on a day nobody knows.
+        assertNull(date(lesson(9, null), lesson(10, 7)))
+        assertNull(date(lesson(3, null), lesson(4, null)))
     }
 }

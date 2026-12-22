@@ -656,4 +656,98 @@ class ConjugationDrillTest {
         assertEquals(ConjugationResult.Wrong, check(must, "j'ai du"))
         assertEquals(ConjugationResult.Correct, check(must, "j'ai dû"))
     }
+
+    private val few = listOf("parler" to "to speak", "finir" to "to finish", "venir" to "to come").map { (french, english) -> ConjugationVerb(french, french, english) }
+
+    /** Ten questions means ten new ones: a miss is asked again before the end, and only first tries score. */
+    @Test
+    fun aRoundEndsOnceItsQuestionsAndTheMissesAreAsked() {
+        val drill = ConjugationDrill(few, setOf(VerbTense.Present), ConjugationMode.Conjugate)
+        val session = ConjugationSession(drill, Random(3), length = 5)
+        var asked = 0
+        while (true) {
+            val question = session.next() ?: break
+            asked++
+            // The last two are missed, too late to come back three questions later.
+            session.record(question, correct = !question.firstTry || session.asked < 4)
+        }
+        assertTrue(session.complete)
+        assertEquals(7, asked)
+        assertEquals(5, session.asked)
+        assertEquals(3, session.right)
+        assertEquals(2, session.missed.size)
+    }
+
+    @Test
+    fun aRoundGoesOnFromWhatWasSaved() {
+        val drill = ConjugationDrill(few, setOf(VerbTense.Present, VerbTense.Imparfait), ConjugationMode.Translate, TranslationDirection.Both)
+        val session = ConjugationSession(drill, Random(8), length = 6)
+        repeat(3) { session.record(session.next()!!, correct = it != 1) }
+        session.next()
+        val back = assertNotNull(ConjugationSession.restore(drill, session.saved(), Random(1)))
+        assertEquals(session.current, back.current)
+        assertEquals(session.missed, back.missed)
+        assertEquals(session.saved(), back.saved())
+        back.record(back.current!!, correct = true)
+        while (true) back.record(back.next() ?: break, correct = true)
+        assertEquals(6, back.asked)
+        assertEquals(5, back.right)
+        // A verb that has gone from the cards can't be asked again.
+        assertEquals(null, ConjugationSession.restore(ConjugationDrill(few.take(1), setOf(VerbTense.PasseCompose), ConjugationMode.Conjugate), listOf("0,0,1,5", "true|gone|Present|0|false", "", "", "", "")))
+    }
+
+    /** One tense and three verbs make eighteen questions, so a round of ten has no need to ask one twice. */
+    @Test
+    fun aRoundAsksNoQuestionTwice() {
+        for (seed in 0..200) {
+            var drill = ConjugationDrill(few, setOf(VerbTense.Present), ConjugationMode.Conjugate)
+            var session = ConjugationSession(drill, Random(seed), length = 10)
+            val asked = ArrayList<String>()
+            while (true) {
+                val question = session.next() ?: break
+                asked += question.question.key
+                session.record(question, correct = true)
+                if (asked.size == 5) {
+                    drill = ConjugationDrill(few, setOf(VerbTense.Present), ConjugationMode.Conjugate)
+                    session = assertNotNull(ConjugationSession.restore(drill, session.saved(), Random(seed + 1)))
+                }
+            }
+            assertEquals(10, asked.toSet().size, "seed $seed: $asked")
+        }
+    }
+
+    /** « falloir » has one form in the présent, so the round has to ask it again, and each miss is one of its own. */
+    @Test
+    fun aRoundWithFewerFormsThanQuestionsStillEnds() {
+        val must = ConjugationVerb("falloir", "falloir", "to be necessary")
+        val session = ConjugationSession(ConjugationDrill(listOf(must), setOf(VerbTense.Present), ConjugationMode.Conjugate), Random(1), length = 4)
+        repeat(2) { session.record(session.next()!!, correct = false) }
+        session.overrule(session.current!!)
+        assertEquals(1, session.right)
+        assertEquals(1, session.missed.size)
+        while (true) session.record(session.next() ?: break, correct = true)
+        assertEquals(4, session.asked)
+        assertEquals(3, session.right)
+    }
+
+    /** A round of as many questions as a verb has forms asks each of them once. */
+    @Test
+    fun aVerbsFormsAreCountedAsTheyAreAsked() {
+        val counts = mapOf(
+            "finir" to setOf(VerbTense.Present, VerbTense.Imperatif) to 9,
+            "falloir" to setOf(VerbTense.Present, VerbTense.Imparfait) to 2,
+            "falloir" to setOf(VerbTense.Imperatif) to 0,
+            "advenir" to setOf(VerbTense.Present, VerbTense.Imperatif) to 2,
+            "renaître" to setOf(VerbTense.Present, VerbTense.PasseCompose) to 6,
+            "frire" to setOf(VerbTense.Present) to 3,
+        )
+        for ((asked, forms) in counts) {
+            val (verb, tenses) = asked
+            val drill = ConjugationDrill(listOf(ConjugationVerb(verb, verb, "to do")), tenses, ConjugationMode.Conjugate)
+            assertEquals(forms, drill.forms(), verb)
+            val session = ConjugationSession(drill, Random(3), length = forms.coerceAtLeast(1))
+            val keys = generateSequence { session.next()?.also { session.record(it, correct = true) } }.map { it.question.key }.toList()
+            assertEquals(forms, keys.toSet().size, "$verb: $keys")
+        }
+    }
 }

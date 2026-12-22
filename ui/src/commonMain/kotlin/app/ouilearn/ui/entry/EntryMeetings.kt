@@ -1,0 +1,207 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.entry
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import app.ouilearn.data.SentenceSource
+import app.ouilearn.data.Settings
+import app.ouilearn.data.WordMeetings
+import app.ouilearn.data.WordSentence
+import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.AppSheet
+import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.RelatedLinks
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.links_where_used
+import app.ouilearn.ui.res.word_add_sentence
+import app.ouilearn.ui.res.word_meet_above
+import app.ouilearn.ui.res.word_meet_everywhere
+import app.ouilearn.ui.res.word_meet_lesson
+import app.ouilearn.ui.res.word_meet_more_both
+import app.ouilearn.ui.res.word_meet_more_lessons
+import app.ouilearn.ui.res.word_meet_more_texts
+import app.ouilearn.ui.res.word_meet_none
+import app.ouilearn.ui.res.word_meet_text
+import app.ouilearn.ui.theme.ExampleStyle
+import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/** What **Where you'll meet it** knows about a word: its sentences, and the situations that use it. */
+data class EntryPlaces(val meetings: WordMeetings, val situations: List<EntryLink>)
+
+/**
+ * Sentences from lessons and texts the learner can already read, each with a way there, and a link to
+ * everything else that uses the word. [onAddSentence] is for a word of the learner's own that is in
+ * none of them and has no sentence yet; any other word that comes up nowhere shows nothing.
+ * [onOpenText] opens a text at the paragraph the sentence is in.
+ */
+@Composable
+internal fun EntryMeetings(
+    places: EntryPlaces,
+    settings: Settings,
+    onOpenLink: (AppLink) -> Unit,
+    onOpenText: (id: String, paragraph: Int) -> Unit,
+    onAddSentence: (() -> Unit)?,
+) {
+    val french = frenchUi()
+    val (meetings, situations) = places
+    val links = meetings.sources.map { it.link(french) } + situations.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) }
+    if (links.isEmpty() && onAddSentence == null) return
+    var listed by rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.padding(top = Spacing.s)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Text(stringResource(Res.string.links_where_used), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+            meetings.sentences.forEach {
+                Sentence(it, settings) {
+                    val paragraph = it.paragraph
+                    if (paragraph == null) onOpenLink(it.source.link(french)) else onOpenText(it.source.id, paragraph)
+                }
+            }
+            if (links.isEmpty()) {
+                Text(stringResource(Res.string.word_meet_none), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                FilledTonalButton(onClick = { onAddSentence?.invoke() }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(Res.string.word_add_sentence))
+                }
+            } else {
+                val above = situations.isEmpty() && meetings.sources.isNotEmpty() && meetings.sources.all { it.level > settings.startLevel }
+                if (above) Text(stringResource(Res.string.word_meet_above), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        // Nothing is left to open when every place gave a sentence that leads there.
+        if (links.size > meetings.sentences.size) {
+            TextButton(
+                onClick = { listed = true },
+                contentPadding = PaddingValues(0.dp),
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) { Text(moreLabel(meetings)) }
+        }
+    }
+    if (listed) {
+        PlacesSheet(links, onDismiss = { listed = false }) {
+            listed = false
+            onOpenLink(it)
+        }
+    }
+}
+
+@Composable
+private fun moreLabel(meetings: WordMeetings): String {
+    val lessons = meetings.more.count { it.lesson }
+    val texts = meetings.more.size - lessons
+    return when {
+        meetings.sentences.isEmpty() || meetings.more.isEmpty() -> stringResource(Res.string.word_meet_everywhere)
+        lessons == 0 -> pluralStringResource(Res.plurals.word_meet_more_texts, texts, texts)
+        texts == 0 -> pluralStringResource(Res.plurals.word_meet_more_lessons, lessons, lessons)
+        else -> stringResource(Res.string.word_meet_more_both, meetings.more.size)
+    }
+}
+
+private fun SentenceSource.link(french: Boolean) =
+    AppLink(if (lesson) LinkKind.Lesson else LinkKind.Reading, id, if (french) titleFr ?: title else title)
+
+/** A quote: a bar in the accent colour beside the French, its English, and where it comes from, which opens. */
+@Composable
+private fun Sentence(sentence: WordSentence, settings: Settings, onOpen: () -> Unit) {
+    val bar = MaterialTheme.colorScheme.primary
+    val shown = fr(sentence.fr)
+    val title = fr(if (frenchUi()) sentence.source.titleFr ?: sentence.source.title else sentence.source.title)
+    Column(
+        Modifier.fillMaxWidth().drawBehind { drawRect(bar, size = Size(3.dp.toPx(), size.height)) }.padding(start = Spacing.l),
+    ) {
+        FrenchText(
+            emphasised(shown, sentence, fr(sentence.fr.substring(sentence.start, sentence.end))),
+            ExampleStyle.copy(
+                fontFamily = LocalCardFont.current,
+                fontSize = ExampleStyle.fontSize * settings.cardTextScale,
+                lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
+            ),
+            answered = true,
+        )
+        // The English and the source are one target, tall enough to tap without spreading the lines.
+        Column(Modifier.clickable(role = Role.Button, onClick = onOpen).fillMaxWidth().heightIn(min = 48.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(en(sentence.en), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                stringResource(if (sentence.source.lesson) Res.string.word_meet_lesson else Res.string.word_meet_text, title),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+/**
+ * [shown] with the word in bold. Its place was found in the sentence as the deck has it, and spacing
+ * the punctuation for the screen moves the letters after it, so the same occurrence is looked for.
+ */
+internal fun emphasised(shown: String, sentence: WordSentence, word: String): AnnotatedString {
+    val asWritten = sentence.fr.substring(sentence.start, sentence.end)
+    var before = 0
+    var from = sentence.fr.indexOf(asWritten)
+    while (from in 0 until sentence.start) {
+        before++
+        from = sentence.fr.indexOf(asWritten, from + 1)
+    }
+    var at = shown.indexOf(word)
+    repeat(before) { if (at >= 0) at = shown.indexOf(word, at + 1) }
+    if (at < 0) return AnnotatedString(shown)
+    return AnnotatedString(shown, listOf(AnnotatedString.Range(SpanStyle(fontWeight = FontWeight.SemiBold), at, at + word.length)))
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PlacesSheet(links: List<AppLink>, onDismiss: () -> Unit, onOpen: (AppLink) -> Unit) {
+    AppSheet(onDismissRequest = onDismiss) {
+        val scroll = rememberScrollState()
+        ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerLow, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth().verticalScroll(scroll).padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
+                RelatedLinks(stringResource(Res.string.word_meet_everywhere), links, onOpen)
+            }
+        }
+    }
+}

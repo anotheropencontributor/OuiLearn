@@ -12,7 +12,9 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.reading.Reading
@@ -46,6 +48,7 @@ class IdRegistryTest {
             "entry" to decks.flatMap { d -> d.entries.map { it.id } }.toSet(),
             "topic" to decks.flatMap { d -> d.topics.map { it.id } }.toSet(),
             "lesson" to Lessons.parse(File(deckDir, "lessons.json").readText()).lessons.map { it.id }.toSet(),
+            "point" to GrammarPoints.parse(File(deckDir, "points.json").readText()).points.map { it.id }.toSet(),
             "reading" to Reading.parse(File(deckDir, "reading.json").readText()).texts.map { it.id }.toSet(),
         )
     }
@@ -55,6 +58,7 @@ class IdRegistryTest {
         "entry" -> changes.entries
         "lesson" -> changes.lessons
         "topic" -> changes.topics
+        "point" -> changes.points
         "reading" -> changes.readings
         else -> error("Unknown kind $kind in known_ids.txt")
     }
@@ -62,7 +66,7 @@ class IdRegistryTest {
     @Test
     fun theFileIsOneWeCanRead() {
         assertEquals(IdChanges.FORMAT, changes.format)
-        assertEquals(setOf("deck", "entry", "lesson", "reading", "topic"), known.keys)
+        assertEquals(setOf("deck", "entry", "lesson", "point", "reading", "topic"), known.keys)
     }
 
     @Test
@@ -114,6 +118,7 @@ class IdRegistryTest {
     @Test
     fun learnersOwnCardsAndDecksCantClash() {
         assertTrue(known.getValue("entry").none { it.startsWith("user-") }, "Entry IDs starting with user- are for the learner's own cards")
+        assertTrue(known.getValue("entry").none { it.startsWith(FREE_NOTE_PREFIX) }, "Entry IDs starting with note- are for the learner's free notes")
         assertTrue("custom" !in known.getValue("deck"), "The deck ID custom is for the learner's own cards")
     }
 

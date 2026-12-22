@@ -19,10 +19,13 @@
     <string name="routine_kind_lessons">Lessons finished</string>
     <string name="routine_kind_linking">Linking words, right answers</string>
     <string name="routine_kind_mistakes">Common mistakes rounds</string>
+    <string name="routine_kind_named_lesson">Lesson to finish</string>
+    <string name="routine_kind_named_text">Text to finish</string>
     <string name="routine_kind_new_words">New words</string>
     <string name="routine_kind_readings">Texts read</string>
     <string name="routine_kind_reviews">Flashcard reviews</string>
     <string name="routine_kind_situations">Situation phrases practised</string>
+    <string name="routine_kind_topic">Topic words practised</string>
     <string name="routine_reminder_item">%1$s: %2$d</string>
     <string name="routine_reminder_left">Still to do today: %1$s</string>
     <string name="shortcut_gender_long">Practise le or la</string>

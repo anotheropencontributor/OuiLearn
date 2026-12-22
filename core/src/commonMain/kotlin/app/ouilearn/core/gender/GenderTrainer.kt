@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.gender
 
+import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -122,6 +123,18 @@ object GenderTrainer {
         return Hint(rule, follows = rule.gender == gender)
     }
 
+    /** The ending of [day], with exceptions to learn. */
+    fun endingOfTheDay(file: GenderFile, day: Long): EndingRule? {
+        val shown = COMMON_ENDINGS.mapNotNull { ending -> file.endings.firstOrNull { it.ending == ending && it.exceptions.isNotEmpty() } }
+        return if (shown.isEmpty()) null else shown[day.mod(shown.size)]
+    }
+
+    /** The endings with exceptions that at least 50 nouns in the decks have, those with the most first. */
+    internal val COMMON_ENDINGS = listOf(
+        "ion", "ie", "eur", "té", "ment", "on", "age", "t", "teur", "s", "in", "ette", "i", "ure", "er", "l", "ance",
+        "ée", "ine", "ence", "ille", "is", "eau", "c", "ot", "an", "d", "ade", "um", "elle", "ière", "nte", "ent", "ise",
+    )
+
     /**
      * True for a noun made of a verb and what it acts on: le porte-monnaie, le lave-vaisselle,
      * l'essuie-glace. These are masculine, whatever the gender of the noun inside (la monnaie).
@@ -139,14 +152,15 @@ object GenderTrainer {
      * listed in [variableAdjectives], apart from the ones that name a thing (le plan, le feu). A
      * feminine noun spelled like an adjective names a thing (la rose, la fin), and so does a noun
      * spelled like a verb or an adverb (le dîner, le bien), unless it is in [SKIPPED_NOUNS] (le
-     * peu, la reum).
+     * peu, la reum). A noun French uses with no article (août, minuit) has no le or la to
+     * choose, and one it uses only with l' (l'est, l'anglais) can't show its gender without a wrong « un est ».
      */
     fun asks(entry: Entry, region: Region, variableAdjectives: Set<String>): Boolean {
         if (entry.type != EntryType.Word) return false
         if (entry.region != Region.All && entry.region != region && entry.variantFor(region) == null) return false
         if (entry.registerFor(region) in setOf(Register.Slang, Register.Vulgar)) return false
         if (entry.notes?.contains("also accepted", ignoreCase = true) == true) return false
-        if (entry.term in SKIPPED_NOUNS) return false
+        if (entry.term in SKIPPED_NOUNS || Articles.takesNone(entry) || Articles.hidesGender(entry, region)) return false
         return when (entry.genderFor(region)) {
             Gender.Masculine -> entry.term !in variableAdjectives || entry.term in THING_NOUNS
             Gender.Feminine -> true

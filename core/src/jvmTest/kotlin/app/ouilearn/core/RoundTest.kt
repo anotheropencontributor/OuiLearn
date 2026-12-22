@@ -68,11 +68,11 @@ class RoundTest {
         assertEquals(listOf(0, 1, 2, 0), round.order)
         assertEquals(1, round.right)
         assertEquals(listOf(0), round.missed)
-        // Twice, after a right answer, or on a question that came back, it changes nothing.
+        // Twice, or after a right answer, it changes nothing, and on a question that came back only that it was put right.
         assertEquals(round, round.overrule())
         val again = round.next().answer(true).next().answer(false)
         assertTrue(again.isRepeat)
-        assertEquals(again, again.overrule())
+        assertEquals(again.copy(putRight = listOf(0)), again.overrule())
     }
 
     @Test
@@ -104,5 +104,19 @@ class RoundTest {
             assertEquals(if (comeBackAfter == null) size else size + round.missed.size, asked.size)
             assertEquals(round.order, asked)
         }
+    }
+
+    @Test
+    fun aMissPutRightAtTheEndIsRemembered() {
+        var round = Round(3, Round.AT_THE_END).answer(false).next().answer(false).next().answer(true).next()
+        round = round.answer(true).next().answer(false)
+        assertEquals(listOf(0), round.putRight)
+        assertEquals(listOf(0, 1), round.missed)
+        assertEquals(1, round.right)
+        // Counting a repeat as right says it was put right, and the score stays.
+        round = round.overrule()
+        assertEquals(listOf(0, 1), round.putRight)
+        assertEquals(1, round.right)
+        assertEquals(5, round.length)
     }
 }

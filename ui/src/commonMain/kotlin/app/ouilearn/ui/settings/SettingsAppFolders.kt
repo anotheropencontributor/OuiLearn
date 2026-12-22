@@ -115,6 +115,8 @@ import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.settings_replay_tour_summary
 import app.ouilearn.ui.res.settings_report_buttons
 import app.ouilearn.ui.res.settings_report_buttons_help
+import app.ouilearn.ui.res.settings_small_tabs
+import app.ouilearn.ui.res.settings_small_tabs_help
 import app.ouilearn.ui.res.settings_tabs_text_size
 import app.ouilearn.ui.res.settings_tabs_text_size_help
 import app.ouilearn.ui.res.settings_text_size
@@ -177,7 +179,7 @@ internal fun AppearanceFolder(
     SliderRow(stringResource(Res.string.settings_ui_text_size), s.uiTextScale, 0.85f..1.4f, 10, { percent(it.toDouble()) }, scrollHint) { v ->
         update { it.copy(uiTextScale = (v * 100).roundToInt() / 100f) }
     }
-    // Only the tabs the app draws down the side have names to resize: a phone's are icons, and iOS draws its own.
+    // Only for the tabs the app draws down the side: a phone's have a size of their own, and iOS draws its own.
     if (app.ouilearn.ui.components.LocalWideLayout.current && app.ouilearn.ui.components.LocalNativeBar.current == null) {
         SwitchRow(
             stringResource(Res.string.settings_tabs_text_size),
@@ -205,6 +207,14 @@ internal fun AppearanceFolder(
     if (!app.ouilearn.ui.components.LocalWideLayout.current) {
         // The system's own tab bar stays where it is, so there the switch is about a long read's page controls alone.
         val systemTabs = app.ouilearn.ui.components.LocalNativeBar.current != null
+        if (!systemTabs) {
+            SwitchRow(
+                stringResource(Res.string.settings_small_tabs),
+                s.smallTabs,
+                { v -> update { it.copy(smallTabs = v) } },
+                stringResource(Res.string.settings_small_tabs_help),
+            )
+        }
         SwitchRow(
             stringResource(if (systemTabs) Res.string.settings_hide_page_controls else Res.string.settings_hide_tabs),
             s.hideTabsOnScroll,

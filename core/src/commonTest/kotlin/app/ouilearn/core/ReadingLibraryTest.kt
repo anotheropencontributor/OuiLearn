@@ -85,23 +85,6 @@ class ReadingLibraryTest {
     }
 
     @Test
-    fun searchIgnoresCaseAccentsAndApostrophes() {
-        assertEquals(listOf("poeme"), ids(ReadingFilter(query = "l'etranger")))
-        assertEquals(listOf("poeme"), ids(ReadingFilter(query = "letranger")))
-        assertEquals(listOf("poeme"), ids(ReadingFilter(query = "BAUDELAIRE")))
-        assertEquals(listOf("roman"), ids(ReadingFilter(query = "zola")))
-        assertEquals(listOf("essai"), ids(ReadingFilter(query = "essai in english")))
-        assertEquals(emptyList(), ids(ReadingFilter(query = "proust")))
-    }
-
-    @Test
-    fun aSearchTypedOrPastedAnyWayFindsTheText() {
-        for (query in listOf("l‘étranger", "lʼétranger", "l’e\u0301tranger", "l'\u00A0étranger", "\uFEFFl'étranger")) {
-            assertEquals(listOf("poeme"), ids(ReadingFilter(query = query)), "for « $query »")
-        }
-    }
-
-    @Test
     fun sortsByLengthAuthorAndYear() {
         assertEquals(listOf("poeme", "charte", "essai", "roman"), ids(ReadingFilter(level = Level.B2, sort = ReadingSort.Shortest)))
         assertEquals(listOf("poeme", "charte", "essai", "roman"), ids(ReadingFilter(level = Level.B2, sort = ReadingSort.Author)))
@@ -117,6 +100,17 @@ class ReadingLibraryTest {
         assertEquals(3, short.wordCount)
         assertEquals(1, short.minutes)
         assertEquals(100, long.wordCount)
+    }
+
+    @Test
+    fun aLongReadLeftLongAgoStaysAfterTheNewerOnes() {
+        fun unfinished(recent: List<String>, started: Set<String>, read: Set<String> = emptySet()) =
+            ReadingLibrary.unfinished(texts, recent, started, read).map { it.id }
+        assertEquals(listOf("essai", "poeme", "roman"), unfinished(listOf("essai", "poeme"), setOf("essai", "poeme", "roman", "fable")))
+        assertEquals(listOf("roman", "essai"), unfinished(listOf("roman", "essai"), setOf("roman", "essai")))
+        assertEquals(emptyList(), unfinished(emptyList(), setOf("roman", "fable"), read = setOf("roman")))
+        // A place kept for a text the app no longer has.
+        assertEquals(emptyList(), unfinished(listOf("gone"), setOf("gone")))
     }
 
     @Test
@@ -142,8 +136,8 @@ class ReadingLibraryTest {
     }
 
     @Test
-    fun theFilterCountLeavesOutLevelSearchAndSort() {
-        assertEquals(0, ReadingFilter(level = Level.C1, query = "x", sort = ReadingSort.Year).count)
+    fun theFilterCountLeavesOutLevelAndSort() {
+        assertEquals(0, ReadingFilter(level = Level.C1, sort = ReadingSort.Year).count)
         val busy = ReadingFilter(level = Level.C1, forms = setOf(ReadingForm.Poem, ReadingForm.Song), unreadOnly = true)
         assertEquals(2, busy.count)
         assertEquals(ReadingFilter(level = Level.C1), busy.cleared())

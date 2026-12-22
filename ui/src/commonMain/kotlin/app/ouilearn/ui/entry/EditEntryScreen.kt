@@ -25,7 +25,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -50,8 +49,10 @@ import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Register
+import app.ouilearn.ui.AskBeforeLeaving
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
@@ -141,6 +142,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
     val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     app.ouilearn.ui.platform.BackHandler(enabled = dirty && resumed) { confirmDiscard = true }
+    AskBeforeLeaving(enabled = dirty && resumed) { confirmDiscard = true }
 
     val frenchHint = androidx.compose.foundation.text.KeyboardOptions(
         hintLocales = androidx.compose.ui.text.intl.LocaleList(
@@ -247,24 +249,24 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
 
                 Label(stringResource(Res.string.edit_type))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    EntryType.categories.forEach { t -> FilterChip(type.category == t, { type = t }, { Text(typeLabel(t)) }) }
+                    EntryType.categories.forEach { t -> ChoiceChip(type.category == t, { type = t }, { Text(typeLabel(t)) }) }
                 }
                 if (type == EntryType.Word) {
                     Label(stringResource(Res.string.edit_gender))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(gender == null, { gender = null }, { Text(stringResource(Res.string.edit_gender_none)) })
+                        ChoiceChip(gender == null, { gender = null }, { Text(stringResource(Res.string.edit_gender_none)) })
                         listOf(Gender.Masculine, Gender.Feminine, Gender.Both).forEach { g ->
-                            FilterChip(gender == g, { gender = g }, { Text(genderLabel(g)) })
+                            ChoiceChip(gender == g, { gender = g }, { Text(genderLabel(g)) })
                         }
                     }
                 }
                 Label(stringResource(Res.string.edit_level))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Level.entries.forEach { l -> FilterChip(level == l, { level = l }, { Text(l.name) }) }
+                    Level.entries.forEach { l -> ChoiceChip(level == l, { level = l }, { Text(l.name) }, tick = true) }
                 }
                 Label(stringResource(Res.string.edit_register))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Register.entries.forEach { r -> FilterChip(register == r, { register = r }, { Text(registerLabel(r)) }) }
+                    Register.entries.forEach { r -> ChoiceChip(register == r, { register = r }, { Text(registerLabel(r)) }) }
                 }
                 OutlinedTextField(
                     value = exampleFrField,

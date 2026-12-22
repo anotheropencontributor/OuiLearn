@@ -23,10 +23,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -94,25 +94,26 @@ import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.ConnectedChoice
 import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.FocusWidth
-import app.ouilearn.ui.components.NativeBarButton
-import app.ouilearn.ui.components.ScreenBar
-import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.NativeBarButton
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewPlace
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.Unfold
+import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.centredPage
+import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isCommandPress
-import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.entry.ReportDialog
 import app.ouilearn.ui.entry.reportButtonsOn
 import app.ouilearn.ui.feedback.rememberFeedback
@@ -161,9 +162,11 @@ fun StudyScreen(
     onOpenEntry: (String) -> Unit,
     /** Opens another session in this one's place; true to start it with the next batch past the day's limits. */
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
+    /** Words to practise freely, joined by commas, instead of the day's cards. */
+    words: String? = null,
 ) {
-    val vm = appViewModel(key = "study-$topic-${mode.name}-$more") {
-        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more)
+    val vm = appViewModel(key = "study-$topic-${mode.name}-$more-${words.orEmpty()}") {
+        StudyViewModel(it.deck, it.deckReady, it.settings, it.sounds, it.speaker, it.stats, it.study, topic, mode, startWithMore = more, onPractised = it.activityProgress::recordTopicPractised, words = words?.split(',').orEmpty())
     }
     val state by vm.state.collectAsStateWithLifecycle()
     // A card has the session's overview beside it. The end of a session and the wait for a
@@ -299,7 +302,7 @@ private fun StudyPage(
                         add(NativeBarButton(stringResource(Res.string.flag_shaky_action), "exclamationmark.triangle", !state.saving, false, { vm.flag(Flag.Shaky) }))
                         add(NativeBarButton(stringResource(Res.string.flag_ignored_action), "eye.slash", !state.saving, false, { vm.flag(Flag.Ignored) }))
                         add(NativeBarButton(stringResource(Res.string.action_open_entry), "book", true, false, { state.entry?.let { onOpenEntry(it.id) } }))
-                        if (topic == null) {
+                        if (topic == null && !state.practice) {
                             add(NativeBarButton(stringResource(Res.string.settings_mix_easier), "", true, mix, { vm.setMixEasier(!mix) }))
                         }
                         if (fewButtons && reports && state.entry != null) {
@@ -334,10 +337,10 @@ private fun StudyPage(
                                 if (fewButtons) {
                                     MenuCheck(stringResource(Res.string.study_type_answers), state.typing) { menuOpen = false; vm.setTyping(!state.typing) }
                                 }
-                                if (topic == null) {
+                                if (topic == null && !state.practice) {
                                     MenuCheck(stringResource(Res.string.settings_mix_easier), mix) { menuOpen = false; vm.setMixEasier(!mix) }
                                 }
-                                if (fewButtons || topic == null) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
+                                if (fewButtons || topic == null && !state.practice) HorizontalDivider(Modifier.padding(vertical = Spacing.xs))
                                 listOf(Res.string.flag_mastered_action to Flag.Mastered, Res.string.flag_shaky_action to Flag.Shaky, Res.string.flag_ignored_action to Flag.Ignored).forEach { (label, flag) ->
                                     DropdownMenuItem(text = { Text(stringResource(label)) }, enabled = !state.saving, onClick = { menuOpen = false; vm.flag(flag) })
                                 }
@@ -414,8 +417,8 @@ private fun StudyPage(
             // The page's column, which tells the page where it is so the empty sides scroll the card too.
             Box(Modifier.centredPage()) {
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
-                // the day's limits. Topic sessions and free practice end as they are.
-                val plain = topic == null && !state.practice
+                // the day's limits. Topic sessions and chosen words end as they are.
+                val plain = vm.ofTheDay
                 val onward = if (plain && today != null) onwardFrom(mode, today, state.noMore) else Onward()
                 val onMore: () -> Unit = {
                     val elsewhere = onward.extraIn
@@ -441,6 +444,8 @@ private fun StudyPage(
                             onClose = onClose,
                             onNext = { onStudyMode(it, false) },
                             onMore = onMore,
+                            slipped = state.slippedWords.size,
+                            onPractise = vm::practiseSlipped,
                             words = { SessionWords(state, onOpenEntry) },
                         )
                     }

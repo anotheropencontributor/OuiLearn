@@ -21,12 +21,12 @@ import androidx.compose.material.icons.materialIcon
 import androidx.compose.material.icons.materialPath
 import androidx.compose.ui.graphics.vector.ImageVector
 
-public val Icons.Outlined.ChatBubbleOutline: ImageVector
+public val Icons.Outlined.Sms: ImageVector
     get() {
-        if (_chatBubbleOutline != null) {
-            return _chatBubbleOutline!!
+        if (_sms != null) {
+            return _sms!!
         }
-        _chatBubbleOutline = materialIcon(name = "Outlined.ChatBubbleOutline") {
+        _sms = materialIcon(name = "Outlined.Sms") {
             materialPath {
                 moveTo(20.0f, 2.0f)
                 lineTo(4.0f, 2.0f)
@@ -39,15 +39,30 @@ public val Icons.Outlined.ChatBubbleOutline: ImageVector
                 curveToRelative(0.0f, -1.1f, -0.9f, -2.0f, -2.0f, -2.0f)
                 close()
                 moveTo(20.0f, 16.0f)
-                lineTo(6.0f, 16.0f)
-                lineToRelative(-2.0f, 2.0f)
+                lineTo(5.17f, 16.0f)
+                lineTo(4.0f, 17.17f)
                 lineTo(4.0f, 4.0f)
                 horizontalLineToRelative(16.0f)
                 verticalLineToRelative(12.0f)
                 close()
+                moveTo(7.0f, 9.0f)
+                horizontalLineToRelative(2.0f)
+                verticalLineToRelative(2.0f)
+                lineTo(7.0f, 11.0f)
+                close()
+                moveTo(15.0f, 9.0f)
+                horizontalLineToRelative(2.0f)
+                verticalLineToRelative(2.0f)
+                horizontalLineToRelative(-2.0f)
+                close()
+                moveTo(11.0f, 9.0f)
+                horizontalLineToRelative(2.0f)
+                verticalLineToRelative(2.0f)
+                horizontalLineToRelative(-2.0f)
+                close()
             }
         }
-        return _chatBubbleOutline!!
+        return _sms!!
     }
 
-private var _chatBubbleOutline: ImageVector? = null
+private var _sms: ImageVector? = null

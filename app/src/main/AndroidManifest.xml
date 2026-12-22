@@ -93,6 +93,17 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Lets the app the learner shares their picture of progress with read that one file. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.shared"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/shared_files" />
+        </provider>
+
         <receiver
             android:name=".widget.TodayWidgetReceiver"
             android:exported="true"

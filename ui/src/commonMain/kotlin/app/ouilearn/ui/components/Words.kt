@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -38,6 +39,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -46,6 +48,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.getTextLayoutResult
@@ -59,8 +62,10 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Level
@@ -85,6 +90,7 @@ import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.word_action_meaning
 import app.ouilearn.ui.res.word_add
 import app.ouilearn.ui.res.word_added
+import app.ouilearn.ui.res.word_also_be
 import app.ouilearn.ui.res.word_form_in_text
 import app.ouilearn.ui.res.word_grammar
 import app.ouilearn.ui.res.word_in_this_text
@@ -118,9 +124,9 @@ import org.jetbrains.compose.resources.stringResource
  * ([word], or null for a name or a word OuiLearn doesn't have), and whether it gets the dashed
  * underline of a word to notice.
  */
-data class FoundWord(val start: Int, val end: Int, val surface: String, val word: MarkWord?, val underline: Boolean) {
+data class FoundWord(val start: Int, val end: Int, val surface: String, val word: MarkWord?, val underline: Boolean, val other: MarkWord? = null) {
     /** What opens when it is tapped: the word, or a stand-in that says OuiLearn doesn't have it. */
-    fun tapped(): MarkWord = word?.copy(surface = surface) ?: MarkWord(WordMarks.UNKNOWN_PREFIX + surface, surface, "", Level.C2, surface = surface)
+    fun tapped(): MarkWord = word?.copy(surface = surface, other = other) ?: MarkWord(WordMarks.UNKNOWN_PREFIX + surface, surface, "", Level.C2, surface = surface)
 }
 
 /**
@@ -184,7 +190,7 @@ class TextWords(
                     if (listed != null) {
                         Found(FoundWord(w.start, w.end, surface, cardFor(listed, w.word) ?: listed, underline = false), always = true)
                     } else {
-                        Found(FoundWord(w.start, w.end, surface, w.word, underline = false), always = false)
+                        Found(FoundWord(w.start, w.end, surface, w.word, underline = false, other = w.other), always = false)
                     }
                 }
             ).sortedBy { it.word.start }
@@ -362,6 +368,8 @@ data class WordSheetUi(
     val surface: String? = null,
     /** What the word means in the text being read, when its glossary says so. */
     val textNote: String? = null,
+    /** Another word the tapped form can be, with a sheet of its own. */
+    val other: MarkWord? = null,
 )
 
 private data class OpenText(val glossary: List<GlossaryItem> = emptyList(), val lines: List<String> = emptyList())
@@ -383,6 +391,9 @@ class WordTools(
     private val text = MutableStateFlow(OpenText())
     private var sheetJob: Job? = null
     private var learningId: String? = null
+
+    /** What the voice was last asked for here, as it reads it. */
+    private var asked: String? = null
     private val _marks = MutableStateFlow<WordMarks?>(null)
     val marks: StateFlow<WordMarks?> = _marks.asStateFlow()
     private val _sheet = MutableStateFlow<WordSheetUi?>(null)
@@ -404,7 +415,7 @@ class WordTools(
                         .also { words -> open.lines.forEach { words.of(Punctuation.display(it, shownIn)) } }
                 }
                 .flowOn(Dispatchers.Default)
-            combine(relevantSettings, textWords, deck.observeKnownIds()) { (from, underline), words, known ->
+            combine(relevantSettings, textWords, deck.observeStartedIds()) { (from, underline), words, known ->
                 WordMarks(words, from, known, underline)
             }.collect { _marks.value = it }
         }
@@ -424,7 +435,7 @@ class WordTools(
             word.id.startsWith(WordMarks.UNKNOWN_PREFIX) -> WordSheetUi(null, word.term, "", status = WordStatus.Unknown)
             word.grammar -> WordSheetUi(null, word.term, word.gloss, status = WordStatus.Grammar, note = word.note, surface = word.surface)
             else -> {
-                openEntry(word.id, word.surface, textNote = word.note)
+                openEntry(word.id, word.surface, textNote = word.note, other = word.other)
                 return
             }
         }
@@ -440,13 +451,21 @@ class WordTools(
     }
 
     /** [textNote] is what a text's glossary says the word means there, shown under the card's meaning. */
-    fun openEntry(id: String, surface: String? = null, textNote: String? = null) {
+    fun openEntry(id: String, surface: String? = null, textNote: String? = null, other: MarkWord? = null) {
         // A word tapped earlier, still loading, must not replace this one.
         sheetJob?.cancel()
-        sheetJob = scope.launch { showEntry(id, surface, textNote) }
+        sheetJob = scope.launch { showEntry(id, surface, textNote, other) }
     }
 
-    private suspend fun showEntry(id: String, surface: String?, textNote: String?) {
+    /** Shows the other word that the open one's form can be. Its sheet leads back to this one. */
+    fun openOther() {
+        val from = _sheet.value ?: return
+        val other = from.other ?: return
+        val back = from.entry?.let { MarkWord(it.id, from.term, from.gloss, it.level, it.pos) }
+        openEntry(other.id, from.surface, other = back)
+    }
+
+    private suspend fun showEntry(id: String, surface: String?, textNote: String?, other: MarkWord? = null) {
         val entry = deck.get(id) ?: return
         val region = settingsRepo.current().region
         val cards = study.cards(id)
@@ -460,6 +479,7 @@ class WordTools(
             statusOf(cards),
             surface = surface,
             textNote = textNote?.takeIf { it.isNotBlank() && it !in entry.en },
+            other = other,
         )
     }
 
@@ -520,7 +540,13 @@ class WordTools(
     }
 
     fun speak(text: String) {
+        asked = Speaker.speakable(text)
         scope.launch { speaker.speak(text, settingsRepo.current()) }
+    }
+
+    /** Stops the voice if it still reads what was asked for here, and leaves another page's alone. */
+    fun hush() {
+        if (asked != null && speaker.speaking.value == asked) speaker.stop()
     }
 
     companion object {
@@ -551,8 +577,19 @@ fun MarkedText(
     onWord: (MarkWord) -> Unit,
     modifier: Modifier = Modifier,
     color: Color = Color.Unspecified,
+) = MarkedText(remember(text) { AnnotatedString(text) }, words, style, onWord, modifier, color)
+
+/** The same for a sentence with a part in bold, such as the answer to a question. */
+@Composable
+fun MarkedText(
+    text: AnnotatedString,
+    words: WordMarks?,
+    style: TextStyle,
+    onWord: (MarkWord) -> Unit,
+    modifier: Modifier = Modifier,
+    color: Color = Color.Unspecified,
 ) {
-    val found = remember(text, words) { words?.find(text).orEmpty() }
+    val found = remember(text, words) { words?.find(text.text).orEmpty() }
     if (found.isEmpty()) {
         Text(text, modifier, color = color, style = style)
         return
@@ -579,7 +616,7 @@ fun MarkedText(
     val region = LocalRegion.current
     val meaningOf = stringResource(Res.string.word_action_meaning)
     val spoken = remember(text, region) {
-        AnnotatedString(text, SpanStyle(localeList = LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR")))
+        AnnotatedString(text.text, SpanStyle(localeList = LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR")))
     }
     val actions = remember(found, meaningOf) {
         found.sortedWith(compareBy({ !it.underline }, { it.word == null || it.word.grammar }, { it.word == null }, { it.start }))
@@ -631,6 +668,7 @@ fun WordSheet(
     onSpeak: (String) -> Unit,
     onOpenEntry: ((String) -> Unit)?,
     onMakeOwn: ((String) -> Unit)?,
+    onOpenOther: () -> Unit = {},
 ) {
     AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
         val cueScroll = androidx.compose.foundation.rememberScrollState()
@@ -664,6 +702,10 @@ fun WordSheet(
                         }
                     }
                 }
+                // What it means here comes before what it can mean elsewhere.
+                ui.textNote?.let { Text(stringResource(Res.string.word_in_this_text, en(it)), style = MaterialTheme.typography.titleMedium) }
+                if (ui.gloss.isNotBlank()) Text(en(ui.gloss), style = MaterialTheme.typography.bodyLarge)
+                ui.other?.let { OtherReading(it, onOpenOther) }
                 val entry = ui.entry
                 if (entry != null) {
                     val colors = MaterialTheme.colorScheme
@@ -675,9 +717,6 @@ fun WordSheet(
                         RegionTag(entry.regionFor(region))
                     }
                 }
-                // What it means here comes before what it can mean elsewhere.
-                ui.textNote?.let { Text(stringResource(Res.string.word_in_this_text, en(it)), style = MaterialTheme.typography.titleMedium) }
-                if (ui.gloss.isNotBlank()) Text(en(ui.gloss), style = MaterialTheme.typography.bodyLarge)
                 // A note is English with French in it, so it is spaced as French is.
                 ui.note?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 entry?.definition?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
@@ -725,6 +764,28 @@ fun WordSheet(
     }
 }
 
+/** The other word a form can be, « déplacer » under « déplacé », on a row that opens it. */
+@Composable
+private fun OtherReading(word: MarkWord, onOpen: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(stringResource(Res.string.word_also_be), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(MaterialTheme.shapes.small).clickable(role = Role.Button, onClick = onOpen),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(fontFamily = LocalCardFont.current, fontWeight = FontWeight.SemiBold)) { append(fr(word.term)) }
+                    append(" · ${en(word.gloss)}")
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Chevron()
+        }
+    }
+}
+
 /** The sheet for [tools], shown while a word is open. */
 @Composable
 fun WordSheetHost(tools: WordTools, sheet: WordSheetUi?, onOpenEntry: ((String) -> Unit)?, onMakeOwn: ((String) -> Unit)?) {
@@ -737,5 +798,6 @@ fun WordSheetHost(tools: WordTools, sheet: WordSheetUi?, onOpenEntry: ((String) 
         onSpeak = tools::speak,
         onOpenEntry = onOpenEntry?.let { go -> { id: String -> tools.close(); go(id) } },
         onMakeOwn = onMakeOwn?.let { go -> { term: String -> tools.close(); go(term) } },
+        onOpenOther = tools::openOther,
     )
 }

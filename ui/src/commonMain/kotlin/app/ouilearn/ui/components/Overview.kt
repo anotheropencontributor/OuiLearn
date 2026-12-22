@@ -357,6 +357,8 @@ fun OverviewBox(modifier: Modifier = Modifier, content: @Composable BoxScope.() 
  * A panel in the page's corner can stand level with what the page has at its foot, such as a row of
  * buttons: [level] gives the middle of that row, as a distance down from the top of the window, and
  * a panel short enough rises until its own middle is there. A taller one keeps to the corner.
+ *
+ * What is at the panel's own [foot] stays in view while the rest scrolls.
  */
 @Composable
 fun Overview(
@@ -364,6 +366,7 @@ fun Overview(
     modifier: Modifier = Modifier,
     readFirst: Boolean = true,
     level: () -> Float? = { null },
+    foot: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val switch = LocalOverviewSwitch.current
@@ -380,11 +383,12 @@ fun Overview(
         atStart -> Alignment.TopStart
         else -> Alignment.TopEnd
     }
-    val foot = remember { mutableFloatStateOf(0f) }
-    Box(modifier.fillMaxSize().onGloballyPositioned { foot.floatValue = it.boundsInRoot().bottom }, contentAlignment = place) {
+    val pageFoot = remember { mutableFloatStateOf(0f) }
+    Box(modifier.fillMaxSize().onGloballyPositioned { pageFoot.floatValue = it.boundsInRoot().bottom }, contentAlignment = place) {
         Surface(
             color = ground,
             shape = MaterialTheme.shapes.large,
+            border = panelOutline(),
             modifier = Modifier
                 .padding(
                     start = if (atStart) OVERVIEW_EDGE else OVERVIEW_GAP,
@@ -395,7 +399,7 @@ fun Overview(
                 .layout { measurable, constraints ->
                     val panel = measurable.measure(constraints)
                     layout(panel.width, panel.height) {
-                        val middle = foot.floatValue - OVERVIEW_EDGE.toPx() - panel.height / 2f
+                        val middle = pageFoot.floatValue - OVERVIEW_EDGE.toPx() - panel.height / 2f
                         val rise = level()?.takeIf { switch.corner }?.let { (middle - it).coerceAtLeast(0f) } ?: 0f
                         panel.place(0, -rise.roundToInt())
                     }
@@ -413,12 +417,15 @@ fun Overview(
                     traversalIndex = if (readFirst) -1f else 1f
                 },
         ) {
-            ScrollCueBox(scroll, ground, showArrow = false) {
-                Column(
-                    Modifier.fillMaxWidth().verticalScroll(scroll).padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.xl),
-                    content = content,
-                )
+            Column {
+                ScrollCueBox(scroll, ground, Modifier.weight(1f, fill = false), showArrow = false) {
+                    Column(
+                        Modifier.fillMaxWidth().verticalScroll(scroll).padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.xl),
+                        content = content,
+                    )
+                }
+                foot?.let { Box(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 20.dp)) { it() } }
             }
         }
     }
@@ -494,6 +501,7 @@ fun OverviewPlace(
     count: Int? = null,
     enabled: Boolean = true,
     role: Role = Role.Tab,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -508,7 +516,7 @@ fun OverviewPlace(
         color = ground,
         contentColor = if (enabled) ink else ink.copy(alpha = DISABLED_ALPHA),
         shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth().semantics { this.role = role },
+        modifier = modifier.fillMaxWidth().semantics { this.role = role },
     ) {
         // The padding is what a name that wraps keeps from the edges; one line is 48 dp tall either way.
         Row(

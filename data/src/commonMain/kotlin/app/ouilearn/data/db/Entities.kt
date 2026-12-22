@@ -108,11 +108,15 @@ data class EntryRow(
     val unlisted: Boolean,
     val flagRank: Int,
     val newCards: Int,
-    val learningCards: Int,
+    /** Cards that answers took past their first steps: in review, or being learned again. */
+    val learnedCards: Int,
     val totalCards: Int,
     /** Above 0 when the learner added the word on purpose, which also includes a word from the region they don't study. */
     val priority: Int = 0,
-)
+) {
+    /** The learner knows the word: the rule of [CardDao.knownAmong], for a row already read. */
+    val known: Boolean get() = flagRank == 2 || flagRank == 0 && learnedCards > 0
+}
 
 /** Reviews per quarter hour; [day] is the quarter-hour number since the epoch. Local days are worked out in Kotlin, where time zones are known. */
 data class DayCount(val day: Long, val count: Int, val millis: Long)
@@ -126,6 +130,9 @@ data class NoteEntity(@PrimaryKey val entryId: String, val text: String, val upd
 
 data class TermGloss(val id: String, val term: String, val gloss: String, val gender: String?)
 
+/** The learner's words at a glance, for the top of Browse: those begun but not known yet, known, and marked Not sure, and their own cards. */
+data class WordCounts(val learning: Int, val known: Int, val unsure: Int, val own: Int)
+
 /** An easier word in the list the learner picks from. */
 data class EasyWord(val id: String, val term: String, val gloss: String, val level: String)
 
@@ -137,11 +144,28 @@ data class MarkRow(val id: String, val term: String, val gloss: String, val leve
 
 data class TopicCount(val topic: String, val total: Int, val started: Int)
 
+/** How long an answer to a card took, and the state the card was in before it. */
+data class AnswerTime(val entryId: String, val direction: Direction, val reviewedAt: Long, val stateBefore: String, val durationMs: Long)
+
+/** How many [words] of [topic] were answered. */
+data class TopicWords(val topic: String, val words: Int)
+
 /** Entries started at a CEFR level, counting the core deck's expressions and idioms ([phrase]) apart from other words. */
 data class StartedCount(val level: String, val phrase: Boolean, val count: Int)
 
-/** Words started out of total words at a CEFR level, for the Progress screen. */
+/** Words started out of total words at a CEFR level. */
 data class LevelCount(val level: String, val total: Int, val started: Int)
+
+/**
+ * The words of a CEFR level: those [learned] in study, those [marked] I know it, those in their first
+ * steps ([learning]), and those marked Not sure ([unsure]).
+ */
+data class LevelProgress(val level: String, val total: Int, val learned: Int, val marked: Int, val learning: Int, val unsure: Int) {
+    val known: Int get() = learned + marked
+}
+
+/** A word the learner knows and when it was learned, as epoch milliseconds. */
+data class LearnedAt(val id: String, val at: Long)
 
 /** A word the learner keeps forgetting, with how many times it was answered "Again". */
 data class HardWord(val id: String, val term: String, val gloss: String, val misses: Int)

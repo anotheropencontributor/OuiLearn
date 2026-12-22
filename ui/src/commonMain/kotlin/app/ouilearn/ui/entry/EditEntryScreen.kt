@@ -12,14 +12,19 @@
 package app.ouilearn.ui.entry
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -43,13 +48,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Entry
@@ -69,14 +77,19 @@ import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.FrenchAccentBar
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalRegion
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TrainerColumnsWidth
+import app.ouilearn.ui.components.TwoColumnsMaxWidth
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.insertAccent
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.registerLabel
 import app.ouilearn.ui.components.tabLeavesField
@@ -116,7 +129,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The form for a card of the learner's own: a new one, or the one with [id]. The French and the English
  * are all a card needs, and a noun its gender. The rest is under **More details**, which is open from
- * the start on a card that has some, and with [forSentence], for a card that lacks an example.
+ * the start on a card that has some, and with [forSentence], for a card that lacks an example. A wide
+ * window shows it beside them instead, with nothing to open.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -297,11 +311,9 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             val _ = runCatching { first.requestFocus() }
         }
         val cueScroll = rememberScrollState()
-        ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()) {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(cueScroll).padding(Spacing.l),
-                verticalArrangement = Arrangement.spacedBy(Spacing.m),
-            ) {
+        BoxWithConstraints(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()) {
+            val columns = LocalWideLayout.current && maxWidth >= TrainerColumnsWidth * readingScale()
+            val needed: @Composable ColumnScope.() -> Unit = {
                 FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus), singleLine = true) {
                     termField = it
                     typeTerm(it.text)
@@ -312,7 +324,8 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                     supportingText = { Text(stringResource(Res.string.edit_english_help)) },
                 )
                 Unfold(type == EntryType.Word && (gender != null || TypedNoun.mayBe(term, english))) {
-                    Choices(stringResource(Res.string.edit_gender_ask)) {
+                    // Chips have room of their own above the next heading, which the hint over this one lacks.
+                    Choices(stringResource(Res.string.edit_gender_ask), Modifier.padding(top = Spacing.s)) {
                         listOf(
                             Gender.Masculine to Res.string.gender_masculine,
                             Gender.Feminine to Res.string.gender_feminine,
@@ -330,35 +343,57 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                         )
                     }
                 }
-                val filled = listOfNotNull(
-                    typeLabel(type),
-                    level.name,
-                    registerLabel(register).takeIf { register != Register.Neutral },
-                    regionLabel(usedIn).takeIf { usedIn != Region.All },
-                )
-                FoldRow(
-                    Icons.Outlined.Tune,
-                    stringResource(Res.string.edit_more),
-                    open = details,
-                    onToggle = { details = !details },
-                    detail = filled.joinToString(" · ").takeIf { !details },
-                ) {
-                    Choices(stringResource(Res.string.edit_type)) {
-                        EntryType.categories.forEach { t -> ChoiceChip(type.category == t, { type = t }, { Text(typeLabel(t)) }) }
+            }
+            val more: @Composable ColumnScope.() -> Unit = {
+                Choices(stringResource(Res.string.edit_type)) {
+                    EntryType.categories.forEach { t -> ChoiceChip(type.category == t, { type = t }, { Text(typeLabel(t)) }) }
+                }
+                Choices(stringResource(Res.string.edit_level)) { LevelChips(level, onPick = { level = it }, tick = false) }
+                Choices(stringResource(Res.string.edit_register)) {
+                    Register.entries.forEach { r -> ChoiceChip(register == r, { register = r }, { Text(registerLabel(r)) }) }
+                }
+                Choices(stringResource(Res.string.edit_region)) {
+                    Region.entries.forEach { r -> ChoiceChip(usedIn == r, { usedIn = r }, { Text(regionLabel(r)) }) }
+                }
+                FrenchField(exampleField, Res.string.edit_example_fr, frenchHint, Modifier.focusRequester(exampleFocus).tabLeavesField()) {
+                    exampleField = it
+                    exampleFr = it.text
+                }
+                OutlinedTextField(exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_example_en)) })
+                OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_notes)) })
+            }
+            ScrollCueBox(cueScroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxSize().verticalScroll(cueScroll), contentAlignment = Alignment.TopCenter) {
+                    if (columns) {
+                        Row(
+                            Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l),
+                            horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
+                        ) {
+                            // A screen reader reads one column to its end before the other.
+                            Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) { needed() }
+                            Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) { more() }
+                        }
+                    } else {
+                        Column(
+                            Modifier.widthIn(max = ReadableWidth * readingScale()).fillMaxWidth().padding(Spacing.l),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.m),
+                        ) {
+                            needed()
+                            val filled = listOfNotNull(
+                                typeLabel(type),
+                                level.name,
+                                registerLabel(register).takeIf { register != Register.Neutral },
+                                regionLabel(usedIn).takeIf { usedIn != Region.All },
+                            )
+                            FoldRow(
+                                Icons.Outlined.Tune,
+                                stringResource(Res.string.edit_more),
+                                open = details,
+                                onToggle = { details = !details },
+                                detail = filled.joinToString(" · ").takeIf { !details },
+                            ) { more() }
+                        }
                     }
-                    Choices(stringResource(Res.string.edit_level)) { LevelChips(level, onPick = { level = it }) }
-                    Choices(stringResource(Res.string.edit_register)) {
-                        Register.entries.forEach { r -> ChoiceChip(register == r, { register = r }, { Text(registerLabel(r)) }) }
-                    }
-                    Choices(stringResource(Res.string.edit_region)) {
-                        Region.entries.forEach { r -> ChoiceChip(usedIn == r, { usedIn = r }, { Text(regionLabel(r)) }) }
-                    }
-                    FrenchField(exampleField, Res.string.edit_example_fr, frenchHint, Modifier.focusRequester(exampleFocus).tabLeavesField()) {
-                        exampleField = it
-                        exampleFr = it.text
-                    }
-                    OutlinedTextField(exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_example_en)) })
-                    OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_notes)) })
                 }
             }
         }
@@ -406,9 +441,9 @@ private fun FrenchField(
 /** The [chips] of one choice under its name. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Choices(name: String, chips: @Composable () -> Unit) {
-    Column {
-        Text(name, Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+private fun Choices(name: String, modifier: Modifier = Modifier, chips: @Composable () -> Unit) {
+    Column(modifier) {
+        Text(name, Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) { chips() }
     }
 }

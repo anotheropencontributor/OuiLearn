@@ -52,7 +52,7 @@ import app.ouilearn.core.deck.Level
  * so they can't stand in a parent that asks for their natural size (`IntrinsicSize`).
  */
 @Composable
-fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = Modifier, maxWidth: Dp = 420.dp) {
+fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = Modifier, maxWidth: Dp = 420.dp, tick: Boolean = true) {
     val levels = Level.entries
     val style = MaterialTheme.typography.labelLarge
     // A line of a list has a set width, so it is loosened first for the row to be narrower.
@@ -60,11 +60,11 @@ fun LevelChips(selected: Level?, onPick: (Level) -> Unit, modifier: Modifier = M
         val share = (this.maxWidth - LEVEL_GAP * (levels.size - 1)) / levels.size
         val oneLine = labelsFit(levels.map { it.name }, share - LEVEL_PADDING * 2, style, min = style.fontSize)
         val inHalves = (this.maxWidth - LEVEL_GAP * (levels.size / 2 - 1)) / (levels.size / 2)
-        val tick = labelsFit(levels.map { it.name }, (if (oneLine) share else inHalves) - LEVEL_PADDING * 2 - TICK, style, min = style.fontSize)
+        val showTick = tick && labelsFit(levels.map { it.name }, (if (oneLine) share else inHalves) - LEVEL_PADDING * 2 - TICK, style, min = style.fontSize)
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             levels.chunked(if (oneLine) levels.size else levels.size / 2).forEach { line ->
                 Row(horizontalArrangement = Arrangement.spacedBy(LEVEL_GAP), verticalAlignment = Alignment.CenterVertically) {
-                    line.forEach { LevelChip(it, on = it == selected, tick, onPick, Modifier.weight(1f)) }
+                    line.forEach { LevelChip(it, on = it == selected, showTick, onPick, Modifier.weight(1f)) }
                 }
             }
         }

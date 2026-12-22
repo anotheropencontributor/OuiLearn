@@ -2340,7 +2340,9 @@
     <string name="phrase_day_expression">Une expression de votre niveau</string>
     <string name="phrase_day_construction">Une construction de votre niveau</string>
     <string name="phrase_day_linking">Un mot de liaison de votre niveau</string>
-    <string name="phrase_day_others">Deux autres</string>
+    <string name="phrase_day_another_expression">Une autre expression</string>
+    <string name="phrase_day_another_construction">Une autre construction</string>
+    <string name="phrase_day_another_linking">Un autre mot de liaison</string>
     <string name="phrase_day_open">En savoir plus</string>
     <string name="phrase_another_round">Une autre série</string>
     <string name="link_addition">Ajoute une idée</string>

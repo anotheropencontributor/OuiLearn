@@ -217,7 +217,7 @@ The page leads with the word, its meaning, and **Add to my cards**, or how its c
 `EditEntryScreen` makes a card of the learner's own, or changes one. It asks for the French and the English.
 
 - `TypedNoun` (core) reads the French as typed. When it may be a noun, the form also asks for its gender, because Le or la can't ask about a noun without one. « une », « la », and the like in front of it pick the gender, and the card is saved without the article, since `Articles` adds it where the card is shown. Without an answer the word is saved with no gender.
-- Type, level, formality label, region, example, and note are under **More details**. Its line sums up what they are set to. It opens by itself when one of them holds something, as when a card is changed.
+- Type, level, formality label, region, example, and note are under **More details**. Its line sums up what they are set to. It opens by itself when one of them holds something, as when a card is changed. A wide window shows them in a second column instead.
 
 ### My notes
 

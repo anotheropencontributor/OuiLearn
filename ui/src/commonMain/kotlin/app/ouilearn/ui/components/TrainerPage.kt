@@ -68,7 +68,8 @@ import org.jetbrains.compose.resources.stringResource
 /** From this width, a trainer's first page has its card and its yellow panel in one column and the single choices in another. */
 val TrainerColumnsWidth = 840.dp
 
-private val TRAINER_MAX_WIDTH = 1200.dp
+/** The widest that two columns side by side get. */
+val TwoColumnsMaxWidth = 1200.dp
 
 /**
  * A trainer's first page: the [card] that says what will be asked, single [choices] to start at once,
@@ -97,7 +98,7 @@ fun TrainerPage(
             Column(Modifier.fillMaxSize().verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (columns) {
                     Row(
-                        Modifier.widthIn(max = TRAINER_MAX_WIDTH * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s),
+                        Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
                     ) {
                         Column(Modifier.weight(1f).onSizeChanged { told(0, it.height) }) {
@@ -107,7 +108,7 @@ fun TrainerPage(
                         Column(Modifier.weight(1f).onSizeChanged { told(1, it.height) }) { choices(true) }
                     }
                     if (rest != null) {
-                        Column(Modifier.widthIn(max = TRAINER_MAX_WIDTH * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)) { rest(true) }
+                        Column(Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)) { rest(true) }
                     }
                 } else {
                     Column(Modifier.widthIn(max = ReadableWidth * readingScale()).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl)) {

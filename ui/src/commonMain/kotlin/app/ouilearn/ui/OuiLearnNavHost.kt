@@ -476,7 +476,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<StudyRoute>(fullWidth = true) { back -> page(back.toRoute<StudyRoute>(), back) }
                 screen<EntryRoute>(fullWidth = true) { back -> page(back.toRoute<EntryRoute>(), back) }
                 screen<GrammarWordRoute> { back -> page(back.toRoute<GrammarWordRoute>(), back) }
-                screen<EditRoute> { back -> page(back.toRoute<EditRoute>(), back) }
+                screen<EditRoute>(fullWidth = wide) { back -> page(back.toRoute<EditRoute>(), back) }
             }
 
             // The tabs keep the device's text size once the learner has asked for that: see TabsTextSize.

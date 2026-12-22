@@ -67,7 +67,10 @@ class NewCardTest {
         }
     }
 
-    /** « L’ » hides the gender, so the form asks, and the keyboard alone can answer. */
+    /**
+     * « L’ » hides the gender, so the form asks, and the keyboard alone can answer. A wide window
+     * shows the rest of the form beside it, with nothing to open.
+     */
     @Test
     fun theGenderIsAskedForAndPickedWithTheKeyboard() = withApp { app ->
         runDesktopComposeUiTest(width = 1440, height = 900) {
@@ -76,6 +79,7 @@ class NewCardTest {
             type("French", "l’abat-jour")
             type("English", "lampshade")
             waitFor("If it’s a noun, its gender")
+            assertTrue(shows("Formality (register)") && !shows("More details"))
             repeat(12) { if (onAllNodes(isFocused() and hasText("Masculine")).fetchSemanticsNodes().isEmpty()) press(Key.Tab) }
             press(Key.Spacebar)
             waitFor("On the card: un abat-jour")

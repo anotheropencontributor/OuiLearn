@@ -51,7 +51,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Your own cards
 
-- A new card asks for the French, the English, and a noun's gender. Type « une valise » and the gender is filled in. Everything else is under **More details**.
+- A new card asks for the French, the English, and a noun's gender. Type « une valise » and the gender is filled in. Everything else is under **More details**, or beside it on a wide window.
 
 ### Practice and lessons
 

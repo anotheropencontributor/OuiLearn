@@ -169,6 +169,8 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
     BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute -> if (wide) null else ReadableWidth
+    // The form for a card has two columns.
+    is EditRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
 

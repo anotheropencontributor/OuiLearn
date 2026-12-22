@@ -2282,7 +2282,9 @@
     <string name="phrase_day_expression">An expression at your level</string>
     <string name="phrase_day_construction">A construction at your level</string>
     <string name="phrase_day_linking">A linking word at your level</string>
-    <string name="phrase_day_others">Two more</string>
+    <string name="phrase_day_another_expression">Another expression</string>
+    <string name="phrase_day_another_construction">Another construction</string>
+    <string name="phrase_day_another_linking">Another linking word</string>
     <string name="phrase_day_open">See more</string>
     <string name="phrase_another_round">Another round</string>
     <string name="link_addition">Adds an idea</string>

@@ -176,7 +176,7 @@ Sorting easier words one by one works well for a few dozen, but a B2 learner can
 
 ### Making a card
 
-A learner who meets a word wants it in their cards before they forget it. So the form asks for the French and the English, and keeps the rest under **More details**. The gender stays in sight for a noun, because without it the app can't ask le or la. Someone who types « une valise » has already given it, and finds it picked.
+A learner who meets a word wants it in their cards before they forget it. So the form asks for the French and the English, and keeps the rest under **More details**. The gender stays in sight for a noun, because without it the app can't ask le or la. Someone who types « une valise » has already given it, and finds it picked. A wide window has room for the whole form, so the rest stands in a second column, already open.
 
 ### Appearance
 

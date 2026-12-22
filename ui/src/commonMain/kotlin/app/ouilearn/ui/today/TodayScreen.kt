@@ -88,7 +88,6 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.isPlainPress
-import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberEntrance
@@ -108,7 +107,6 @@ import app.ouilearn.ui.res.today_minute
 import app.ouilearn.ui.res.today_next
 import app.ouilearn.ui.res.today_practice
 import app.ouilearn.ui.res.today_practice_notes
-import app.ouilearn.ui.res.today_see_all
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.theme.ExampleStyle
@@ -348,9 +346,8 @@ internal fun TodayScreen(
                     val shown = TodayTiles.shown(saved, studying.settings.startLevel, count, notes = true)
                     val rows = (shown.size + columns - 1) / columns
                     PracticeSection(
-                        shown, board, width,
+                        shown, board,
                         onAdd = { addTile(shown, it) },
-                        onSeeAll = { onLearn(LearnSection.Practice) },
                         modifier = (if (growing) modifier.growsTo(highestTile * rows + HEADING) else modifier).entrance(rememberEntrance(3)),
                     ) {
                         val fill = growing || width == half
@@ -427,7 +424,7 @@ internal fun TodayScreen(
                                     else -> words
                                 }
                                 val left = below - (if (beneath.isEmpty()) 0.dp else WORDS_HEADING + WORD_ROW * ((beneath.size + 1) / 2))
-                                PracticeSection(shown, board, room, onAdd = { addTile(shown, it) }, first = true, modifier = Modifier.entrance(rememberEntrance(3))) {
+                                PracticeSection(shown, board, onAdd = { addTile(shown, it) }, first = true, modifier = Modifier.entrance(rememberEntrance(3))) {
                                     if (phone) tileBoard(shown, Modifier.fillMaxWidth(), 2, room, tileHeight, null)
                                     else FirstDays(
                                         reading = open?.let { text ->
@@ -510,11 +507,9 @@ private fun SectionHeading(text: String, buttons: @Composable RowScope.() -> Uni
 private fun PracticeSection(
     shown: List<TodayTile>,
     board: TileBoardState,
-    width: Dp,
     onAdd: (TodayTile) -> Unit,
     modifier: Modifier = Modifier,
     first: Boolean = false,
-    onSeeAll: (() -> Unit)? = null,
     tiles: @Composable ColumnScope.() -> Unit,
 ) {
     val heading = stringResource(
@@ -525,24 +520,16 @@ private fun PracticeSection(
             else -> Res.string.today_practice
         },
     )
-    val edit = stringResource(Res.string.today_edit)
-    val all = stringResource(Res.string.today_see_all)
-    // With large text the second button goes under the tiles rather than break a word.
-    val together = labelsFit(listOf("$heading $edit $all"), width - BUTTON_SIDE * 3, MaterialTheme.typography.titleMedium, min = MaterialTheme.typography.titleMedium.fontSize)
     Column(modifier) {
         SectionHeading(heading) {
             if (board.moving) {
                 AddTile(TodayTile.entries - shown.toSet(), onAdd)
                 TextButton(onClick = { board.moving = false }, shapes = pressShapes()) { Text(stringResource(Res.string.action_done)) }
             } else {
-                TextButton(onClick = { board.moving = true }, shapes = pressShapes()) { Text(edit) }
-                if (onSeeAll != null && together) TextButton(onClick = onSeeAll, shapes = pressShapes()) { Text(all) }
+                TextButton(onClick = { board.moving = true }, shapes = pressShapes()) { Text(stringResource(Res.string.today_edit)) }
             }
         }
         tiles()
-        if (onSeeAll != null && !together && !board.moving) {
-            TextButton(onClick = onSeeAll, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(all) }
-        }
     }
 }
 

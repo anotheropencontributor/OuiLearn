@@ -358,7 +358,6 @@ class TodayTest {
         runDesktopComposeUiTest(width = 412, height = 851) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             waitFor("When you have a minute")
-            assertFalse(shows("See all"))
             click("Edit")
             click("Done")
             assertEquals(emptyList(), tiles(app))

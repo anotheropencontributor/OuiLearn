@@ -221,7 +221,6 @@
     <string name="today_practice">Exercices</string>
     <string name="today_edit">Modifier</string>
     <string name="today_add">Ajouter</string>
-    <string name="today_see_all">Tout voir</string>
     <string name="today_move_earlier">Placer « %1$s » plus tôt</string>
     <string name="today_move_later">Placer « %1$s » plus loin</string>
     <string name="today_take_off">Retirer « %1$s » d’Aujourd’hui</string>

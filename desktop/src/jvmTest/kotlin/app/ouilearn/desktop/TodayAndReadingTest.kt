@@ -141,7 +141,7 @@ class TodayAndReadingTest {
 
     /** Learn comes back with the page it was left on, which covered the one the link names. */
     @Test
-    fun seeAllOpensPracticeWhateverLearnWasLeftOn() = withApp { app ->
+    fun thePracticePageOpensWhateverLearnWasLeftOn() = withApp { app ->
         app.container.readingPositions.save(NECKLACE, ReadingPosition(page = 1))
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
@@ -150,7 +150,9 @@ class TodayAndReadingTest {
             click("Continue")
             waitFor("Page 2 of 5")
             click("Today")
-            click("See all")
+            click("Search")
+            search("practice")
+            click("Practice")
             waitFor("A text read aloud, one paragraph at a time")
 
             // A half-written card is still there, though.
@@ -160,7 +162,9 @@ class TodayAndReadingTest {
             waitFor("Save")
             search("dépanneur")
             click("Today")
-            click("See all")
+            click("Search")
+            search("practice")
+            click("Practice")
             waitFor("dépanneur")
         }
     }

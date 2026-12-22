@@ -22,7 +22,9 @@ runs:
         cache-provider: basic
         cache-disabled: true
 
-    # Where Gradle keeps its downloads, and the workflow file's name without ".yml" for the key.
+    # Where Gradle keeps its downloads, and the workflow file's name without ".yml" for the key. The
+    # folder is an environment variable: inside another composite action, as for iOS, a step's outputs
+    # are gone by the time the cache is saved, and it then has no paths to save.
     # On Windows the builds run without a Gradle daemon: one left running after the last build
     # keeps its lock files from being read, and the cache below could not be saved.
     - id: gradle
@@ -30,7 +32,7 @@ runs:
       run: |
         home=${GRADLE_USER_HOME:-$HOME/.gradle}
         workflow=${GITHUB_WORKFLOW_REF%@*}
-        printf 'home=%s\n' "$home" >> "$GITHUB_OUTPUT"
+        printf 'GRADLE_USER_HOME=%s\n' "$home" >> "$GITHUB_ENV"
         printf 'workflow=%s\n' "$(basename "$workflow" .yml)" >> "$GITHUB_OUTPUT"
         if [ "$RUNNER_OS" = Windows ]; then
           mkdir -p "$home"
@@ -48,8 +50,8 @@ runs:
       if: inputs.gradle-cache == 'true' && github.ref == 'refs/heads/main'
       with:
         path: |
-          ${{ steps.gradle.outputs.home }}/caches
-          ${{ steps.gradle.outputs.home }}/wrapper
+          ${{ env.GRADLE_USER_HOME }}/caches
+          ${{ env.GRADLE_USER_HOME }}/wrapper
         key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle.outputs.workflow }}-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
         restore-keys: |
           gradle-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle.outputs.workflow }}-
@@ -59,8 +61,8 @@ runs:
       if: inputs.gradle-cache == 'restore' || (inputs.gradle-cache == 'true' && github.ref != 'refs/heads/main')
       with:
         path: |
-          ${{ steps.gradle.outputs.home }}/caches
-          ${{ steps.gradle.outputs.home }}/wrapper
+          ${{ env.GRADLE_USER_HOME }}/caches
+          ${{ env.GRADLE_USER_HOME }}/wrapper
         key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle.outputs.workflow }}-${{ hashFiles('**/*.gradle.kts', 'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
         restore-keys: |
           gradle-${{ runner.os }}-${{ runner.arch }}-${{ steps.gradle.outputs.workflow }}-

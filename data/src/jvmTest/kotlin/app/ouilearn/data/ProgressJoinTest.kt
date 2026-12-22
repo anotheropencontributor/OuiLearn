@@ -1,0 +1,114 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.EntryEntity
+import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.LessonMarkEntity
+import app.ouilearn.data.db.LessonRecordEntity
+import app.ouilearn.data.db.NoteEntity
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReviewEntity
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/** What was studied before a late restore joins the restored history, and neither loses anything. */
+class ProgressJoinTest {
+    private val restored = memoryDatabase()
+    private val later = memoryDatabase()
+
+    @After
+    fun tearDown() {
+        restored.close()
+        later.close()
+    }
+
+    private suspend fun OuiDatabase.review(id: String, at: Long) =
+        reviews().insert(ReviewEntity(entryId = id, direction = Direction.Recognition, reviewedAt = at, rating = 3, stateBefore = CardState.New, intervalMinutes = 10, durationMs = 900))
+
+    private suspend fun OuiDatabase.card(id: String) = cards().forEntry(id).single()
+
+    private fun studied(id: String, reps: Int, at: Long, stability: Double, flag: Flag = Flag.None) =
+        CardEntity(id, Direction.Recognition, CardState.Review, stability = stability, lastReview = at, reps = reps, flag = flag, introducedAt = at)
+
+    @Test
+    fun cardsAndReviewsOfBothAreKept() = runBlocking {
+        restored.cards().upsertAll(listOf(studied("both", 30, 100, 200.0), CardEntity("new", Direction.Recognition), studied("old", 5, 90, 20.0)))
+        restored.review("both", 100); restored.review("old", 90)
+        later.cards().upsertAll(listOf(studied("both", 1, 500, 2.0, Flag.Ignored), studied("new", 1, 510, 3.0), CardEntity("unknown", Direction.Recognition, priority = 1), CardEntity("untouched", Direction.Recognition)))
+        later.review("both", 500); later.review("new", 510)
+
+        restored.addProgressFrom(later)
+
+        assertEquals("the long history keeps its schedule, with the later mark", studied("both", 30, 100, 200.0, Flag.Ignored), restored.card("both"))
+        assertEquals(studied("new", 1, 510, 3.0), restored.card("new"))
+        assertEquals(studied("old", 5, 90, 20.0), restored.card("old"))
+        assertEquals(1, restored.card("unknown").priority)
+        assertEquals(listOf(90L, 100L, 500L, 510L), restored.reviews().all().map { it.reviewedAt })
+    }
+
+    @Test
+    fun notesOwnWordsAndLessonsOfBothAreKept() = runBlocking {
+        val own = EntryEntity("user-1", "custom", "Word", "A1", "papoter", "to chat", null, "All", null, "papoter", "{}", custom = true, updatedAt = 1)
+        later.entries().upsert(listOf(own))
+        later.cards().upsertAll(listOf(CardEntity("user-1", Direction.Recognition), CardEntity("user-1", Direction.Production)))
+        restored.notes().upsert(listOf(NoteEntity("a", "un", 1)))
+        later.notes().upsert(listOf(NoteEntity("a", "deux", 2), NoteEntity("b", "trois", 2)))
+        restored.progress().replaceLessons(listOf(LessonRecordEntity("l1", 9, 10, 3, 50)), listOf(LessonMarkEntity("l2", true)))
+        later.progress().replaceLessons(listOf(LessonRecordEntity("l1", 5, 10, 1, 60), LessonRecordEntity("l3", 7, 10, 1, 61)), listOf(LessonMarkEntity("l4", true)))
+
+        restored.addProgressFrom(later)
+
+        assertEquals(listOf(own), restored.entries().custom())
+        assertEquals(2, restored.cards().forEntry("user-1").size)
+        assertEquals(mapOf("a" to "un\n\ndeux", "b" to "trois"), restored.notes().all().associate { it.entryId to it.text })
+        assertEquals(setOf(LessonRecordEntity("l1", 9, 10, 4, 60), LessonRecordEntity("l3", 7, 10, 1, 61)), restored.progress().lessonRecords().toSet())
+        assertEquals(setOf("l2", "l4"), restored.progress().lessonMarks().map { it.lessonId }.toSet())
+    }
+
+    @Test
+    fun countsAddUpOnceHoweverOftenItRuns() = runBlocking {
+        val before = ActivityProgress.State(
+            totals = ActivityTotals(readingsDone = setOf("r1"), genderRight = 40, linkingRight = 2),
+            daily = DailyActivity(10, mapOf(RoutineKind.LeOuLa to 3)),
+            routineDays = setOf(9), goalDays = setOf(8, 9), goalChecked = 9,
+        )
+        val since = ActivityProgress.State(
+            totals = ActivityTotals(readingsDone = setOf("r2"), genderRight = 5, conjugationRight = 7),
+            daily = DailyActivity(20, mapOf(RoutineKind.Readings to 1)),
+            routineDays = setOf(20), goalDays = setOf(20), goalChecked = 19, readToday = setOf("r2"), readTodayDay = 20,
+        )
+        ActivityProgress.save(restored, before)
+        ActivityProgress.save(later, since)
+        restored.progress().replaceGenderMissed(with(GenderHistory) { listOf("x", "y").toRows() })
+        later.progress().replaceGenderMissed(with(GenderHistory) { listOf("z", "x").toRows() })
+        later.review("a", 1)
+
+        repeat(2) { restored.addProgressFrom(later) }
+
+        assertEquals(
+            before.copy(
+                totals = ActivityTotals(readingsDone = setOf("r1", "r2"), genderRight = 45, conjugationRight = 7, linkingRight = 2),
+                daily = since.daily, routineDays = setOf(9, 20), goalDays = setOf(8, 9, 20), readToday = setOf("r2"), readTodayDay = 20,
+            ),
+            ActivityProgress.read(restored),
+        )
+        assertEquals(listOf("y", "z", "x"), restored.progress().genderMissed().map { it.entryId })
+        assertEquals(1, restored.reviews().all().size)
+    }
+}

@@ -161,6 +161,45 @@ class DeviceBackupTest {
         assertEquals(before, contents())
     }
 
+    /** Studying went on without the restored history. Once that fits, it holds both. */
+    @Test
+    fun whatWasStudiedBeforeALateRestoreIsKept() {
+        withDatabase { it.study(1, 300) }
+        packed.pack()
+        removeDatabase()
+        // What Android restored stays packed while the disk is too full.
+        val restored = File(folder, "restored.zip")
+        assertTrue(packed.archive.renameTo(restored))
+        val archive = restored.readBytes()
+        restored.delete()
+        val earlier = context.getDatabasePath("before_restore.db")
+        val settings = SettingsRepository(context.settingsStore)
+        runBlocking { settings.record { it.copy(deckVersions = mapOf("core" to 38)) } }
+        // The app is stopped here, with its last answers in the log.
+        val old = File(context.cacheDir, "old").apply { mkdirs() }
+        withDatabase { db ->
+            db.study(1_000, 40)
+            listOf("", "-wal").forEach { File(file.path + it).copyTo(File(old, "db$it")) }
+        }
+        listOf("", "-wal").forEach { File(old, "db$it").copyTo(File(file.path + it), overwrite = true) }
+        restored.writeBytes(archive)
+
+        packed.beforeOpening()
+        assertTrue(earlier.exists())
+        // Stopped again before the archive could be deleted.
+        restored.writeBytes(archive)
+        withDatabase { db ->
+            assertEquals(300, db.reviews().all().size)
+            addEarlierProgress(context, db, settings)
+            assertEquals(340, db.reviews().all().size)
+            assertEquals(340, db.cards().all().size)
+            assertEquals(setOf("word-1", "word-1000"), db.notes().all().map { it.entryId }.toSet())
+        }
+        assertFalse(earlier.exists())
+        assertEquals("the restored decks can be older", emptyMap<String, Int>(), runBlocking { settings.current().deckVersions })
+        assertEquals(emptyList<String>(), folder.list()!!.toList())
+    }
+
     /** A backup cut short leaves its archive, which must not replace what was studied since. */
     @Test
     fun anArchiveLeftByABackupNeverReplacesTheDatabase() {

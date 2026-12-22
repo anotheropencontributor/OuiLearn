@@ -49,6 +49,9 @@ class PackedDatabase(context: Context) {
      */
     private val restored = File(folder, "restored.zip")
 
+    /** The database the app used until a late restore was unpacked. [addEarlierProgress] takes it in. */
+    private val earlier: File = context.getDatabasePath(EARLIER)
+
     /** Writes [archive] from the database as it is now, or returns null if that can't be done. */
     fun pack(): File? = try {
         inWorkFolder { copy ->
@@ -106,7 +109,7 @@ class PackedDatabase(context: Context) {
 
     /** Takes in the [archive] a restore has just written, in place of any database there. */
     fun restore() {
-        if (archive.renameTo(restored)) unpack()
+        if (archive.renameTo(restored)) unpack(late = false)
     }
 
     /**
@@ -117,10 +120,14 @@ class PackedDatabase(context: Context) {
         if (work.exists()) work.deleteRecursively()
         // A backup makes an archive only from a database, so without one it came from a restore.
         if (archive.exists() && (database.exists() || !archive.renameTo(restored))) archive.delete()
-        if (restored.exists()) unpack()
+        if (restored.exists()) unpack(late = true)
     }
 
-    private fun unpack() {
+    /**
+     * Puts the restored database in place. When that is [late], the app has been open without it, and
+     * the database that is there can hold new progress: it is set aside as [earlier].
+     */
+    private fun unpack(late: Boolean) {
         try {
             inWorkFolder { copy ->
                 ZipFile(restored).use { zip ->
@@ -129,6 +136,8 @@ class PackedDatabase(context: Context) {
                     open(copy).use { db -> indexes.readLines().filter { it.isNotBlank() }.forEach(db::execSQL) }
                 }
                 database.parentFile?.mkdirs()
+                // With one set aside already, this is the restored database, and the last try was cut short.
+                if (late && database.exists() && !earlier.exists()) setAside()
                 // The database being replaced must not leave changes that would be read into this one.
                 for (suffix in listOf(WAL, SHARED, JOURNAL)) File(database.path + suffix).delete()
                 if (!copy.renameTo(database)) throw IOException("Could not move the database into place")
@@ -138,6 +147,14 @@ class PackedDatabase(context: Context) {
             Log.e(TAG, "Could not unpack the restored database", e)
             // A damaged archive will never work. Anything else, such as a full disk, is tried again.
             if (e is ZipException || e is EOFException || e is SQLiteDatabaseCorruptException) restored.delete()
+        }
+    }
+
+    /** The database goes last, so if this is cut short, the next try still finds it and does the rest. */
+    private fun setAside() {
+        for (suffix in listOf(WAL, JOURNAL, "")) {
+            val from = File(database.path + suffix)
+            if (from.exists() && !from.renameTo(File(earlier.path + suffix))) throw IOException("Could not set the database aside")
         }
     }
 
@@ -170,16 +187,18 @@ class PackedDatabase(context: Context) {
     private fun SQLiteDatabase.texts(sql: String): List<Pair<String, String>> =
         rawQuery(sql, null).use { rows -> buildList { while (rows.moveToNext()) add(rows.getString(0) to rows.getString(1)) } }
 
-    private companion object {
+    internal companion object {
+        const val EARLIER = "before_restore.db"
+
         /** The backup rules name this folder too. */
-        const val FOLDER = "cloud_backup"
-        const val INDEXES = "indexes.sql"
-        const val COPY_TRIES = 5
+        private const val FOLDER = "cloud_backup"
+        private const val INDEXES = "indexes.sql"
+        private const val COPY_TRIES = 5
 
         /** What SQLite adds to the database's name for the files beside it. A phone with little memory uses the last one. */
-        const val WAL = "-wal"
-        const val SHARED = "-shm"
-        const val JOURNAL = "-journal"
-        const val TAG = "OuiLearn"
+        private const val WAL = "-wal"
+        private const val SHARED = "-shm"
+        private const val JOURNAL = "-journal"
+        private const val TAG = "OuiLearn"
     }
 }

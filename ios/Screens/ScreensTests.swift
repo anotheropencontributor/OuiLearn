@@ -254,7 +254,14 @@ final class ScreensTests: XCTestCase {
 
     private func openReading(_ words: String, title: String) {
         // The list's search opens the one search, whose field is in the bar.
-        guard tap(labelStartingWith: "Search") else { return }
+        for _ in 0..<10 where listSearch == nil { sleep(1) }
+        guard let search = listSearch else {
+            print("LAYOUTNOTE no search on the list of texts")
+            return
+        }
+        search.tap()
+        sleep(3)
+        defer { leaveSearch() }
         let field = app.searchFields.firstMatch
         guard field.waitForExistence(timeout: 5) else {
             print("LAYOUTNOTE no search field for the texts")
@@ -269,6 +276,8 @@ final class ScreensTests: XCTestCase {
         // Return puts the keyboard away, so the texts found show.
         app.typeText("\n")
         sleep(2)
+        // The first search reads every text and lesson, which takes a while on a busy simulator.
+        waitWhileLoading()
         let card = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@ AND elementType != %d", title, XCUIElement.ElementType.searchField.rawValue))
             .firstMatch
@@ -294,9 +303,32 @@ final class ScreensTests: XCTestCase {
         } else {
             print("LAYOUTNOTE no translation button")
         }
-        // Back to the search, and from there to the list.
-        for _ in 0..<2 {
-            app.navigationBars.buttons.firstMatch.tap()
+    }
+
+    /**
+     * The search over the list of texts. The tab bar's last button and the back button of a page
+     * opened from the search have the same name, so only a button under the bar and in the upper half counts.
+     */
+    private var listSearch: XCUIElement? {
+        let bar = app.navigationBars.firstMatch
+        let top = bar.exists ? bar.frame.maxY : 0
+        return app.buttons.matching(NSPredicate(format: "label == %@", "Search")).allElementsBoundByIndex
+            .first { $0.frame.minY >= top && $0.frame.midY < app.frame.midY }
+    }
+
+    /**
+     * Goes back to the list of texts, from the search or from a text opened there. While a search has
+     * words in it, its close button can stand in for the bar's back button.
+     */
+    private func leaveSearch() {
+        let close = app.buttons.matching(NSPredicate(format: "label ==[c] %@ OR label ==[c] %@", "close", "cancel")).firstMatch
+        for _ in 0..<4 where listSearch == nil {
+            let back = app.navigationBars.buttons.firstMatch
+            if close.exists {
+                close.tap()
+            } else if back.exists {
+                back.tap()
+            }
             sleep(2)
         }
     }

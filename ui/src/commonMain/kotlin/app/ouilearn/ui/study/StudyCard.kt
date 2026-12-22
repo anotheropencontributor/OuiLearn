@@ -1,0 +1,703 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.study
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
+import app.ouilearn.core.answer.Verdict
+import app.ouilearn.core.deck.Articles
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Register
+import app.ouilearn.core.srs.Rating
+import app.ouilearn.core.text.SoundsLike
+import app.ouilearn.data.Settings
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.components.EntryDetails
+import app.ouilearn.ui.components.FootOfPage
+import app.ouilearn.ui.components.Headword
+import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.headwordFor
+import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.LocalShowShortcuts
+import app.ouilearn.ui.components.RegionTag
+import app.ouilearn.ui.components.RegisterTag
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.ShortcutHint
+import app.ouilearn.ui.components.PosTag
+import app.ouilearn.ui.components.Tag
+import app.ouilearn.ui.components.cornerOverview
+import app.ouilearn.ui.components.formatInterval
+import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.spokenInterval
+import app.ouilearn.ui.components.tabletScreen
+import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.labelsFit
+import app.ouilearn.ui.components.sharedLabelSize
+import app.ouilearn.ui.components.typeLabel
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.action_open_entry
+import app.ouilearn.ui.res.action_save
+import app.ouilearn.ui.res.flag_ignored_action
+import app.ouilearn.ui.res.flag_mastered_action
+import app.ouilearn.ui.res.flag_shaky_action
+import app.ouilearn.ui.res.rate_spoken
+import app.ouilearn.ui.res.rate_suggested
+import app.ouilearn.ui.res.word_copy_french
+import app.ouilearn.ui.res.key_space
+import app.ouilearn.ui.res.note_hint
+import app.ouilearn.ui.res.rate_again
+import app.ouilearn.ui.res.rate_easy
+import app.ouilearn.ui.res.rate_good
+import app.ouilearn.ui.res.rate_hard
+import app.ouilearn.ui.res.section_my_note
+import app.ouilearn.ui.res.study_add_note
+import app.ouilearn.ui.res.study_easier_body
+import app.ouilearn.ui.res.study_easier_keep
+import app.ouilearn.ui.res.study_easier_label
+import app.ouilearn.ui.res.study_easier_stop
+import app.ouilearn.ui.res.study_easier_title
+import app.ouilearn.ui.res.study_edit_note
+import app.ouilearn.ui.res.study_in_french
+import app.ouilearn.ui.res.study_listening_play
+import app.ouilearn.ui.res.study_listening_homophone
+import app.ouilearn.ui.res.study_listening_prompt
+import app.ouilearn.ui.res.study_listening_show_word
+import app.ouilearn.ui.res.study_new_other
+import app.ouilearn.ui.res.study_new_word
+import app.ouilearn.ui.res.study_practice_label
+import app.ouilearn.ui.res.study_show_answer
+import app.ouilearn.ui.res.study_sounds_like
+import app.ouilearn.ui.theme.LocalAnimationSpeed
+import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.screenSpring
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The card's right-click menu on the desktop: the same marks as the ⋮ menu, the word's page, and,
+ * once the answer shows, the French to copy. Before that, copying could give the answer away.
+ */
+@Suppress("DEPRECATION")
+@Composable
+internal fun StudyCardMenu(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (String) -> Unit, content: @Composable () -> Unit) {
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    val mastered = stringResource(Res.string.flag_mastered_action)
+    val shaky = stringResource(Res.string.flag_shaky_action)
+    val ignored = stringResource(Res.string.flag_ignored_action)
+    val open = stringResource(Res.string.action_open_entry)
+    val copy = stringResource(Res.string.word_copy_french)
+    val current by androidx.compose.runtime.rememberUpdatedState(state)
+    app.ouilearn.ui.components.RightClickMenu(
+        actions = {
+            val entry = current.entry ?: return@RightClickMenu emptyList()
+            buildList {
+                add(app.ouilearn.ui.components.MenuAction(mastered) { vm.flag(Flag.Mastered) })
+                add(app.ouilearn.ui.components.MenuAction(shaky) { vm.flag(Flag.Shaky) })
+                add(app.ouilearn.ui.components.MenuAction(ignored) { vm.flag(Flag.Ignored) })
+                add(app.ouilearn.ui.components.MenuAction(open) { onOpenEntry(entry.id) })
+                if (current.revealed) {
+                    add(app.ouilearn.ui.components.MenuAction(copy) { clipboard.setText(androidx.compose.ui.text.AnnotatedString(entry.term)) })
+                }
+            }
+        },
+        content = content,
+    )
+}
+
+@Composable
+internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, underSwitch: Boolean, onFoot: (Float?) -> Unit) {
+    val entry = state.entry ?: return
+    val card = state.card ?: return
+    val settings = state.settings
+    val haptics = rememberHaptics(settings.haptics)
+    val animate = LocalAnimations.current
+    // With a keyboard, Space or Enter shows the answer and 1 to 4 grade it. While an answer is being
+    // typed the keys stay in the field.
+    KeyHandler { event ->
+        if (!event.isPlainPress()) return@KeyHandler false
+        if (!state.revealed) {
+            val show = !state.asksTyping && (event.key == Key.Spacebar || event.key == Key.Enter || event.key == Key.NumPadEnter)
+            if (show) vm.reveal()
+            return@KeyHandler show
+        }
+        val rating = when (event.key) {
+            Key.One, Key.NumPad1 -> Rating.Again
+            Key.Two, Key.NumPad2 -> Rating.Hard
+            Key.Three, Key.NumPad3 -> Rating.Good
+            Key.Four, Key.NumPad4 -> Rating.Easy
+            else -> return@KeyHandler false
+        }
+        if (state.saving) return@KeyHandler true
+        haptics.answer(rating != Rating.Again)
+        vm.grade(rating)
+        true
+    }
+    // A typed answer gets the same right-or-wrong vibration as an answer in a lesson, once: not
+    // again when the card comes back on screen after the word's page or a rotation.
+    val verdict = state.answer?.verdict
+    var buzzed by rememberSaveable(state.cardToken) { mutableStateOf(false) }
+    LaunchedEffect(card.entryId, card.direction, verdict) {
+        if (verdict != null && !buzzed) {
+            buzzed = true
+            haptics.answer(verdict.countsAsRight())
+        }
+    }
+    // Each card slides in once and starts at the top, also when the same card comes straight back;
+    // turning the device keeps it where it was.
+    var settled by rememberSaveable { mutableLongStateOf(-1L) }
+    val enter = remember(state.cardToken) { Animatable(if (animate && settled != state.cardToken) 0f else 1f) }
+    val scroll = rememberScrollState()
+    val motion = MaterialTheme.motionScheme
+    val speed = LocalAnimationSpeed.current
+    LaunchedEffect(state.cardToken) {
+        if (settled != state.cardToken) scroll.scrollTo(0)
+        settled = state.cardToken
+        enter.animateTo(1f, motion.defaultSpatialSpec())
+    }
+
+    Column(Modifier.fillMaxSize().imePadding()) {
+        ScrollCueBox(
+            state = scroll,
+            fadeColor = MaterialTheme.colorScheme.background,
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .graphicsLayer {
+                    alpha = enter.value.coerceIn(0f, 1f)
+                    translationX = (1f - enter.value) * 32.dp.toPx()
+                },
+        ) {
+            Column(
+                Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 20.dp, vertical = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                CardLead(state, scroll, least = if (afloat && underSwitch) 0.dp else if (state.easier) 8.dp else 24.dp)
+                if (state.easier) {
+                    EasierWordLabel(onKnown = { vm.flag(Flag.Mastered) }, onStop = { vm.setMixEasier(false) })
+                    Spacer(Modifier.height(8.dp))
+                }
+                if (state.practice) {
+                    // Said on every card, so a learner who forgot turning the setting off isn't surprised.
+                    Text(
+                        stringResource(Res.string.study_practice_label),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
+                if (state.newWord && !state.easier) {
+                    Tag(
+                        stringResource(if (entry.type == EntryType.Word) Res.string.study_new_word else Res.string.study_new_other),
+                        MaterialTheme.colorScheme.primaryContainer,
+                        MaterialTheme.colorScheme.onPrimaryContainer,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                }
+                when (card.direction) {
+                    Direction.Recognition -> Headword(entry, settings, vm::speak)
+                    Direction.Production -> ProductionPrompt(entry, settings)
+                    Direction.Listening -> ListeningPrompt(
+                        key = "${card.entryId}/${state.cardToken}",
+                        revealed = state.revealed,
+                        word = { Headword(entry, settings, vm::speak) },
+                        onPlay = { vm.speak(entry.headwordFor(settings)) },
+                        soundsLike = state.soundsLike,
+                        sameSpelling = state.sameSpelling,
+                        pos = entry.pos,
+                    )
+                }
+                Spacer(Modifier.height(24.dp))
+
+                if (state.asksTyping && !state.revealed) {
+                    TypedAnswer(state, vm)
+                }
+
+                AnimatedVisibility(
+                    visible = state.revealed,
+                    enter = if (animate) fadeIn(motion.defaultEffectsSpec()) + expandVertically(screenSpring(speed, IntSize.VisibilityThreshold)) else EnterTransition.None,
+                    exit = ExitTransition.None,
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        state.answer?.let {
+                            val matched = if (it.verdict == Verdict.MissingArticle) Articles.withArticle(entry, settings.region) else it.matched
+                            VerdictBanner(it.verdict, matched, state.typed, sentence = entry.termFor(settings.region).takeIf { entry.type == EntryType.Sentence }, accentsOnly = it.accentsOnly, typedWord = state.typedWord)
+                        }
+                        if (card.direction == Direction.Production) {
+                            Headword(entry, settings, vm::speak)
+                            Spacer(Modifier.height(16.dp))
+                        }
+                        EntryDetails(
+                            entry, settings, vm::speak, Modifier.fillMaxWidth(),
+                            note = state.note,
+                            // The card asked with the first ones.
+                            meanings = if (card.direction == Direction.Production) entry.en.drop(PROMPT_GLOSSES) else entry.en,
+                            centred = true,
+                            // The answer above already said it.
+                            differences = state.typedWord?.difference == null,
+                        )
+                        NoteButton(state.note, entry.id, vm::saveNote)
+                        Spacer(Modifier.height(16.dp))
+                    }
+                }
+            }
+        }
+
+        if (state.revealed || !state.asksTyping) {
+            val buttons: @Composable () -> Unit = {
+                if (!state.revealed) {
+                    Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                        Text(stringResource(Res.string.study_show_answer))
+                        ShortcutHint(
+                            stringResource(Res.string.key_space),
+                            Modifier.padding(start = 12.dp),
+                            color = LocalContentColor.current.copy(alpha = 0.75f),
+                        )
+                    }
+                } else {
+                    RatingBar(state) { rating ->
+                        haptics.answer(rating != Rating.Again)
+                        vm.grade(rating)
+                    }
+                }
+            }
+            if (afloat) {
+                // A phone on its side has little height for the card, so there the buttons keep the room the bar
+                // gave them. A window with the panel beside them keeps the margin the folded panel is level with.
+                val foot = if (tabletScreen() || cornerOverview()) FOOT_MARGIN else FOOT_MARGIN_SHORT
+                // A shaded bar under a column in the middle of the page stops short of the screen's
+                // edges and looks cut off. The buttons stand on the page, in line with the card's text.
+                // They stand a little clear of the foot, so the folded overview beside them can be level with
+                // them, and as clear of the card, which fades out above them when it is longer than the page.
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .padding(horizontal = 20.dp, vertical = foot)
+                        .onGloballyPositioned { onFoot(it.boundsInRoot().center.y) },
+                ) {
+                    buttons()
+                }
+                DisposableEffect(Unit) { onDispose { onFoot(null) } }
+            } else {
+                Surface(tonalElevation = 2.dp) {
+                    FootOfPage()
+                    Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(12.dp)) { buttons() }
+                }
+            }
+        }
+    }
+}
+
+/** How much of the page's height stands above a card that is waiting to be turned over. */
+private const val CARD_LEAD = 0.2f
+
+private val CARD_LEAD_MOST = 180.dp
+
+/**
+ * The room above a card's word. A card with only its question stands down the page, where the eyes
+ * rest, and moves up to the [least] room as its answer opens. One that is typed keeps to the top,
+ * clear of the keyboard.
+ */
+@Composable
+private fun CardLead(state: StudyUiState, scroll: ScrollState, least: Dp) {
+    val page = with(LocalDensity.current) { scroll.viewportSize.toDp() }
+    val target = if (state.revealed || state.asksTyping) least else maxOf(least, minOf(page * CARD_LEAD, CARD_LEAD_MOST))
+    val spec: AnimationSpec<Dp> = if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, Dp.VisibilityThreshold) else snap()
+    // The next card comes in at its place. One on screen moves as it is turned over, and as the panel beside it folds.
+    val lead = remember(state.cardToken) { Animatable(target, Dp.VectorConverter) }
+    LaunchedEffect(target) {
+        if (state.revealed || state.asksTyping) lead.animateTo(target, spec) else lead.snapTo(target)
+    }
+    Spacer(Modifier.height(lead.value))
+}
+
+/**
+ * Adds or changes the learner's note on the word once its answer is shown, the same note the word's
+ * page keeps. The note shows above, under "My note", as soon as it's saved.
+ */
+@Composable
+private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit) {
+    var open by rememberSaveable(entryId) { mutableStateOf(false) }
+    TextButton(onClick = { open = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+        Icon(Icons.Outlined.EditNote, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(if (note == null) Res.string.study_add_note else Res.string.study_edit_note))
+    }
+    if (open) {
+        var draft by rememberSaveable(entryId) { mutableStateOf(note.orEmpty()) }
+        val focus = remember { FocusRequester() }
+        LaunchedEffect(Unit) { val _ = runCatching { focus.requestFocus() } }
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(stringResource(Res.string.section_my_note)) },
+            text = {
+                OutlinedTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    modifier = Modifier.fillMaxWidth().focusRequester(focus),
+                    placeholder = { Text(stringResource(Res.string.note_hint)) },
+                    minLines = 3,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        open = false
+                        onSave(draft)
+                    },
+                    enabled = draft.trim() != note.orEmpty(),
+                ) { Text(stringResource(Res.string.action_save)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { open = false }) { Text(stringResource(Res.string.action_cancel)) }
+            },
+        )
+    }
+}
+
+/**
+ * The front of a listening card: the French is played when the card comes up, and again on the big
+ * button. Without sound (no French voice, or somewhere quiet) the learner can read the word instead;
+ * the meaning still waits for the answer. Once answered, the written word takes the button's place.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ListeningPrompt(
+    key: String,
+    revealed: Boolean,
+    word: @Composable () -> Unit,
+    onPlay: () -> Unit,
+    soundsLike: SoundsLike?,
+    sameSpelling: Boolean,
+    pos: String?,
+) {
+    var shown by rememberSaveable(key) { mutableStateOf(false) }
+    if (revealed || shown) {
+        word()
+        // Hearing « vert », the learner may have thought of « verre »: the answer names the others.
+        if (revealed && soundsLike != null && soundsLike.like.isNotEmpty()) {
+            Text(
+                stringResource(Res.string.study_sounds_like, soundsLike.like.map { fr(it) }.joinToString(", ")),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
+        return
+    }
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            stringResource(Res.string.study_listening_prompt),
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
+        // A word with a homophone can't be told by ear alone, and neither can « avoir » the noun from
+        // the verb, so the prompt says so and gives the part of speech to go on.
+        if (soundsLike != null || sameSpelling) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(Res.string.study_listening_homophone),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                )
+                pos?.let { PosTag(it) }
+            }
+        }
+        FilledTonalIconButton(onClick = onPlay, modifier = Modifier.size(88.dp)) {
+            Icon(
+                Icons.AutoMirrored.Outlined.VolumeUp,
+                contentDescription = stringResource(Res.string.study_listening_play),
+                modifier = Modifier.size(40.dp),
+            )
+        }
+        TextButton(onClick = { shown = true }, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(stringResource(Res.string.study_listening_show_word))
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ProductionPrompt(entry: Entry, settings: Settings) {
+    val style = MaterialTheme.typography.headlineMedium
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The first meanings only: a list that runs to a watering can's nozzle makes a guessing game.
+        // The rest are on the back with the answer.
+        Text(
+            entry.en.take(PROMPT_GLOSSES).joinToString("; ") { en(it) },
+            style = style.copy(
+                fontSize = style.fontSize * settings.cardTextScale,
+                lineHeight = style.lineHeight * settings.cardTextScale,
+            ),
+            textAlign = TextAlign.Center,
+        )
+        // A long part of speech (« loc. impersonnelle · impersonal phrase ») wraps rather than running off a phone.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                typeLabel(entry.type),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            // Says whether "patient" wants the noun or the adjective.
+            entry.pos?.let { PosTag(it) }
+            val register = entry.registerFor(settings.region)
+            if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
+            RegionTag(entry.regionFor(settings.region))
+        }
+        Text(
+            stringResource(Res.string.study_in_french),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+/** How many meanings an English to French card asks with. */
+internal const val PROMPT_GLOSSES = 2
+
+@Composable
+private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
+    val suggested = when (state.answer?.verdict) {
+        null -> null
+        Verdict.Correct, Verdict.SameSound -> Rating.Good
+        Verdict.CorrectWithAccentSlip, Verdict.Alternative, Verdict.SameEnglish, Verdict.Close, Verdict.MissingArticle -> Rating.Hard
+        Verdict.WrongGender, Verdict.Wrong -> Rating.Again
+    }
+    val keys = LocalShowShortcuts.current
+    val names = Rating.entries.map { rating ->
+        stringResource(
+            when (rating) {
+                Rating.Again -> Res.string.rate_again
+                Rating.Hard -> Res.string.rate_hard
+                Rating.Good -> Res.string.rate_good
+                Rating.Easy -> Res.string.rate_easy
+            },
+        )
+    }
+    val labels = Rating.entries.map { rating -> if (keys) "${rating.grade}  ${names[rating.ordinal]}" else names[rating.ordinal] }
+    // What a screen reader says for each button: the interval in words, not "3 d", and no key number.
+    val spoken = Rating.entries.map { rating ->
+        val interval = state.intervals[rating]?.takeIf { state.settings.showIntervals }
+        if (interval == null) names[rating.ordinal] else stringResource(Res.string.rate_spoken, names[rating.ordinal], spokenInterval(interval))
+    }
+    val suggestedLabel = stringResource(Res.string.rate_suggested)
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        // A long label (French, large text) shrinks rather than clips, and the other three shrink
+        // with it. At the largest system text sizes the four don't fit side by side even at their
+        // smallest, and the buttons go two and two.
+        val padding = ButtonDefaults.TextButtonContentPadding
+        val direction = LocalLayoutDirection.current
+        val style = MaterialTheme.typography.labelLarge
+        val width = maxWidth
+        fun room(inARow: Int): Dp =
+            (width - RATING_GAP * (inARow - 1)) / inARow - padding.calculateStartPadding(direction) - padding.calculateEndPadding(direction) - 1.dp
+        val inARow = if (labelsFit(labels, room(labels.size), style)) labels.size else 2
+        val labelSize = sharedLabelSize(labels, room(inARow), style)
+        Column(verticalArrangement = Arrangement.spacedBy(RATING_GAP)) {
+            Rating.entries.chunked(inARow).forEach { row ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(RATING_GAP)) {
+                    row.forEach { rating ->
+                        // The colour shows which rating the typed answer suggests; a screen reader is told in words.
+                        val isSuggested = rating == suggested
+                        val colors = if (isSuggested || (suggested == null && rating == Rating.Good)) {
+                            ButtonDefaults.buttonColors()
+                        } else if (rating == Rating.Again) {
+                            ButtonDefaults.filledTonalButtonColors(
+                                containerColor = MaterialTheme.colorScheme.errorContainer,
+                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
+                            )
+                        } else {
+                            ButtonDefaults.filledTonalButtonColors()
+                        }
+                        Button(
+                            onClick = { onRate(rating) },
+                            enabled = !state.saving,
+                            shapes = pressShapes(),
+                            colors = colors,
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics {
+                                if (isSuggested) stateDescription = suggestedLabel
+                            },
+                            contentPadding = padding,
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.clearAndSetSemantics { contentDescription = spoken[rating.ordinal] },
+                            ) {
+                                Text(labels[rating.ordinal], fontSize = labelSize, maxLines = 1)
+                                if (state.settings.showIntervals) {
+                                    state.intervals[rating]?.let {
+                                        Text(
+                                            formatInterval(it),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = Color.Unspecified,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private val RATING_GAP = 8.dp
+
+/** Above and below the buttons under the card where they stand on the page of a wide screen. */
+private val FOOT_MARGIN = 32.dp
+
+/** The same on a screen shorter than a tablet's, such as a phone on its side: the shaded bar's own padding. */
+private val FOOT_MARGIN_SHORT = 12.dp
+
+/**
+ * Marks a card that is an easier word mixed in to check the learner knows it. Tapping it explains
+ * why it's there and offers to stop mixing them in, without leaving the session.
+ */
+@Composable
+private fun EasierWordLabel(onKnown: () -> Unit, onStop: () -> Unit) {
+    var open by rememberSaveable { mutableStateOf(false) }
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+        androidx.compose.material3.AssistChip(
+            onClick = { open = true },
+            label = { Text(stringResource(Res.string.study_easier_label)) },
+            leadingIcon = {
+                Icon(
+                    Icons.Outlined.Info,
+                    contentDescription = null,
+                    modifier = Modifier.size(androidx.compose.material3.AssistChipDefaults.IconSize),
+                )
+            },
+        )
+        // Settles the word in both directions with one tap, without turning the card.
+        androidx.compose.material3.AssistChip(
+            onClick = onKnown,
+            label = { Text(stringResource(Res.string.flag_mastered_action)) },
+            leadingIcon = {
+                Icon(
+                    Icons.Outlined.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(androidx.compose.material3.AssistChipDefaults.IconSize),
+                )
+            },
+        )
+    }
+    if (open) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(stringResource(Res.string.study_easier_title)) },
+            text = { Text(stringResource(Res.string.study_easier_body)) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(onClick = { open = false }) { Text(stringResource(Res.string.study_easier_keep)) }
+            },
+            dismissButton = {
+                androidx.compose.material3.TextButton(onClick = { open = false; onStop() }) { Text(stringResource(Res.string.study_easier_stop)) }
+            },
+        )
+    }
+}

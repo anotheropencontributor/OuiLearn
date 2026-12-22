@@ -434,7 +434,7 @@ private fun FrenchField(
             singleLine = singleLine,
             keyboardOptions = keyboard,
         )
-        FrenchAccentBar(onInsert = { onChange(insertAccent(value, it)) })
+        FrenchAccentBar(onInsert = { onChange(insertAccent(value, it)) }, wrap = LocalWideLayout.current)
     }
 }
 

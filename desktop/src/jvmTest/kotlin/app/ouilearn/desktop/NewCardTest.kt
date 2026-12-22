@@ -78,6 +78,8 @@ class NewCardTest {
             click("Add a card")
             type("French", "l’abat-jour")
             type("English", "lampshade")
+            // The last of the accents is in sight too, under both French fields.
+            assertEquals(2, onAllNodes(hasText("œ")).fetchSemanticsNodes().size)
             waitFor("If it’s a noun, its gender")
             assertTrue(shows("Formality (register)") && !shows("More details"))
             repeat(12) { if (onAllNodes(isFocused() and hasText("Masculine")).fetchSemanticsNodes().isEmpty()) press(Key.Tab) }

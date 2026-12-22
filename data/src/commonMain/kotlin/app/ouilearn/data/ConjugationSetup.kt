@@ -24,7 +24,8 @@ import kotlinx.coroutines.flow.asStateFlow
  * How the learner last set up Conjugation practice: [typing] false means flip cards. Until they tick
  * or untick a tense ([tensesPicked]), the tenses follow their level: see [tensesFor]. [commonVerbs]
  * is null until the learner turns common verbs first on or off themselves; until then it also follows
- * their level (see [commonVerbsFirst]).
+ * their level (see [commonVerbsFirst]). [length] is how many questions a round has, [KEEP_GOING] for
+ * one without an end, and null until the first round (see [lengthFor]).
  */
 data class ConjugationChoices(
     val mode: ConjugationMode = ConjugationMode.Conjugate,
@@ -33,11 +34,23 @@ data class ConjugationChoices(
     val tenses: Set<VerbTense> = ConjugationDrill.DEFAULT_TENSES,
     val tensesPicked: Boolean = false,
     val commonVerbs: Boolean? = null,
+    val length: Int? = null,
 ) {
     fun tensesFor(level: Level): Set<VerbTense> = if (tensesPicked) tenses else ConjugationDrill.defaultTenses(level)
 
     /** Whether common verbs come first for a learner at [level]: their own choice, or on up to B1. */
     fun commonVerbsFirst(level: Level): Boolean = commonVerbs ?: (level <= ConjugationDrill.COMMON_BY_DEFAULT_UP_TO)
+
+    /**
+     * How many questions to ask. Practice had no end before rounds had a length, and stays that way
+     * for anyone who had [practised] then, until they choose.
+     */
+    fun lengthFor(practised: Boolean): Int = length ?: if (practised) KEEP_GOING else LENGTHS.first()
+
+    companion object {
+        const val KEEP_GOING = 0
+        val LENGTHS = listOf(10, 20, KEEP_GOING)
+    }
 }
 
 /**
@@ -61,9 +74,13 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
                 null -> remove(KEY_COMMON_VERBS)
                 else -> putString(KEY_COMMON_VERBS, if (next.commonVerbs) ON else OFF)
             }
+            putString(KEY_LENGTH, next.length?.toString())
         }
         _choices.value = next
     }
+
+    /** Whether the learner has ever set anything up here, or started a round. */
+    val isTouched: Boolean get() = prefs.string(KEY_MODE) != null
 
     fun clear(): Unit = locked(this) {
         prefs.edit { clear() }
@@ -88,6 +105,7 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
                 OFF -> false
                 else -> null
             },
+            length = prefs.string(KEY_LENGTH)?.toIntOrNull()?.takeIf { it in ConjugationChoices.LENGTHS },
         )
     }
 
@@ -98,6 +116,7 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
         const val KEY_TENSES = "tenses"
         const val KEY_TENSES_PICKED = "tenses_picked"
         const val KEY_COMMON_VERBS = "common_verbs"
+        const val KEY_LENGTH = "length"
         const val ON = "on"
         const val OFF = "off"
     }

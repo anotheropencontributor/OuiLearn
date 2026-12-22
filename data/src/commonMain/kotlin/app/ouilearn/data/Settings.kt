@@ -167,6 +167,8 @@ data class Settings(
     val routine: Routine = Routine(),
     val decks: Set<String> = setOf("core", "frequency"),
     val topics: Set<String> = emptySet(),
+    /** How the last round of each trainer went, for its first page. Set by the app; Settings has no row for it. */
+    val trainerResults: Map<Trainer, TrainerResult> = emptyMap(),
     val deckVersions: Map<String, Int> = emptyMap(),
 ) {
     val decksToStudy: List<String>

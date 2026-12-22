@@ -143,6 +143,7 @@ class SettingsRepositoryTest {
             railSide = RailSide.Right,
             hideTabsOnScroll = false,
             smallTabs = true,
+            trainerResults = mapOf(Trainer.Conjugation to TrainerResult(8, 10, 20444)),
             keyHints = false,
             tabsFollowTextSize = false,
             studyOverviewFolded = true,
@@ -216,5 +217,13 @@ class SettingsRepositoryTest {
         // A backup from before the setting is from someone who studied without it.
         assertEquals(false, read.genderWhenTyping)
         settings.reset()
+    }
+
+    @Test
+    fun aTrainerResultThatCannotBeReadIsLeftOut() = runBlocking {
+        settings.import(settings.export() + ("trainer_results" to "Juggling=1/2@20000;Gender=9/3@20001;Mistakes=3/0@20002;Expressions=x;Conjugation=4/10@99999999999;LinkingWords=6/10@20003"))
+        assertEquals(mapOf(Trainer.Gender to TrainerResult(3, 3, 20001), Trainer.LinkingWords to TrainerResult(6, 10, 20003)), settings.current().trainerResults)
+        settings.reset()
+        assertEquals(emptyMap<Trainer, TrainerResult>(), settings.current().trainerResults)
     }
 }

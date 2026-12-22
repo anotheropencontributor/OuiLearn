@@ -564,17 +564,20 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      * they are, and so is an ignored one, so calling it again changes nothing. Returns how many were
      * added.
      */
-    suspend fun addLessonSentences(lessons: Collection<String>): Int = addSentences(lessons)
+    suspend fun addLessonSentences(lessons: Collection<String>): Int = addSentences(lessons).size
+
+    /** [addLessonSentences] for one lesson, and which of its sentences joined, for its end page to show. */
+    suspend fun joinLessonSentences(lesson: String): List<String> = addSentences(listOf(lesson))
 
     /** [addLessonSentences] for the right sentences of the Common mistakes the learner got wrong. */
-    suspend fun addMistakeSentences(mistakes: Collection<String>): Int = addSentences(mistakes.map { MISTAKE_TAG + it })
+    suspend fun addMistakeSentences(mistakes: Collection<String>): Int = addSentences(mistakes.map { MISTAKE_TAG + it }).size
 
-    private suspend fun addSentences(sources: Collection<String>): Int = saver.save {
+    private suspend fun addSentences(sources: Collection<String>): List<String> = saver.save {
         db.writeTransaction {
             val ids = sources.flatMap { db.entries().sentencesOf(it) }
             val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
             for (id in fresh) db.cards().setPriority(id, 1)
-            fresh.size
+            fresh
         }
     }
 

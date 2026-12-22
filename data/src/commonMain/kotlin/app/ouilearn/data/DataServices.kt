@@ -50,6 +50,7 @@ interface DataServices {
     val triageHistory: TriageHistory
     val conjugationSetup: ConjugationSetup
     val phraseSetup: PhraseSetup
+    val genderSetup: GenderSetup
 
     /** Backups and exports, to files named the way the platform names them, as text: a content URI on Android. */
     val backups: BackupManager<String>

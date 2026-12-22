@@ -203,6 +203,12 @@ class SessionCards(private val practice: Boolean = false) {
         return met to answers.filter { it.again }.mapTo(LinkedHashSet()) { it.id } - met
     }
 
+    /** The cards of the words answered Again, without those in [new], for going over them once more. */
+    fun slipped(new: Set<String>): List<CardEntity> {
+        val (_, words) = words(new)
+        return answers.filter { it.again && it.id in words }.distinctBy { it.id }.map { it.card }
+    }
+
     private fun wait(card: CardEntity) {
         learning += card
         learning.sortBy { it.due }
@@ -213,7 +219,7 @@ class SessionCards(private val practice: Boolean = false) {
     private fun CardEntity.isSameCard(other: CardEntity) = entryId == other.entryId && direction == other.direction
 
     /** One answer of the session: which card it was for, and whether it was Again. */
-    private class Answered(card: CardEntity, val again: Boolean) {
+    private class Answered(val card: CardEntity, val again: Boolean) {
         val id: String = card.entryId
         val direction: Direction = card.direction
     }

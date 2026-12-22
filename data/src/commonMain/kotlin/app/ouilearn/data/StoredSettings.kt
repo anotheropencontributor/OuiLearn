@@ -135,6 +135,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     text("routine", { routine.encode() }) { copy(routine = Routine.decode(it)) },
     names("decks", { decks }) { stored -> if (stored.isEmpty()) this else copy(decks = stored) },
     names("topics", { topics }) { copy(topics = it) },
+    text("trainer_results", { TrainerResults.encode(trainerResults) }) { copy(trainerResults = TrainerResults.decode(it)) },
 )
 
 /** What belongs to this device rather than to the learner, so a backup leaves it out and a restore keeps it. */

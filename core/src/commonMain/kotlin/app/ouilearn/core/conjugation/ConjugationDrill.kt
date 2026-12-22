@@ -62,6 +62,9 @@ data class ConjugationQuestion(
     val sameMeaning: List<String> = emptyList(),
 ) {
     val key: String get() = "$verbId|${tense.name}|$person"
+
+    /** The question as text, for [ConjugationDrill.question] to ask it again after the app was closed. */
+    val saved: String get() = "$key|$answerInEnglish"
 }
 
 enum class ConjugationResult { Correct, AccentSlip, Wrong }
@@ -82,7 +85,7 @@ sealed interface ConjugationSlip {
 }
 
 /**
- * Builds questions for the endless conjugation practice from the learner's verbs and the tenses they
+ * Builds questions for conjugation practice from the learner's verbs and the tenses they
  * picked, and checks answers. Nothing here is saved: the drill is practice beside FSRS, not a second
  * review queue.
  */
@@ -110,11 +113,13 @@ class ConjugationDrill(
      * With [commonVerbsFirst], one question in [COMMON_EVERY] uses one of the [COMMON_TOP] most frequent
      * verbs, and the others come from verbs up to [COMMON_UP_TO]. A handful of irregular verbs make up
      * most of what people say, so they are worth far more practice than the thousands of rare ones.
+     *
+     * A question whose [ConjugationQuestion.key] is in [asked] is only asked again when others are hard to find.
      */
-    fun next(random: Random, recent: Set<String> = emptySet()): ConjugationQuestion? {
+    fun next(random: Random, recent: Set<String> = emptySet(), asked: Set<String> = emptySet()): ConjugationQuestion? {
         val topTurn = commonVerbsFirst && picks % COMMON_EVERY == 0
         picks++
-        repeat(MAX_TRIES) {
+        repeat(MAX_TRIES) { tries ->
             if (pool.isEmpty()) return null
             val candidates = when {
                 !commonVerbsFirst -> pool
@@ -123,7 +128,7 @@ class ConjugationDrill(
             }
             val index = minOf(random.nextInt(candidates.size), random.nextInt(candidates.size))
             val verb = candidates[index]
-            if (verb.id in recent && candidates.size > recent.size) return@repeat
+            if (verb.id in recent && candidates.size > recent.size && tries < TRIES_FOR_ANOTHER_VERB) return@repeat
             val table = tables.getOrPut(verb.id) { FrenchConjugator.conjugate(verb.infinitive) }
             if (table == null || (mode == ConjugationMode.Translate && englishFor(verb, VerbTense.Present, 0, table) == null)) {
                 pool.remove(verb)
@@ -142,27 +147,43 @@ class ConjugationDrill(
             val person = if (thirdOnly && lines.size == 6) THIRD_PERSONS[random.nextInt(THIRD_PERSONS.size)] else random.nextInt(lines.size)
             // A person the verb doesn't have, such as « nous » of « frire ».
             if (lines[person].form.isBlank()) return@repeat
-            val english = englishFor(verb, tense, person, table) ?: return@repeat
             val inEnglish = mode == ConjugationMode.Translate && when (direction) {
                 TranslationDirection.ToEnglish -> true
                 TranslationDirection.ToFrench -> false
                 TranslationDirection.Both -> random.nextBoolean()
             }
-            return ConjugationQuestion(
-                verbId = verb.id,
-                infinitive = table.infinitive,
-                gloss = verb.gloss,
-                tense = tense,
-                person = person,
-                subject = subjectLabel(lines[person].pronoun),
-                french = lines[person].spoken,
-                english = english,
-                answerInEnglish = inEnglish,
-                otherGlosses = if (inEnglish) otherGlosses(table.infinitive, tense, person, lines[person].form) else emptyList(),
-                sameMeaning = if (mode == ConjugationMode.Translate && !inEnglish) meanings.sharing(verb.gloss, table.infinitive) else emptyList(),
-            )
+            val question = ask(verb, table, tense, person, inEnglish) ?: return@repeat
+            if (question.key in asked && tries < TRIES_FOR_NEW) return@repeat
+            return question
         }
         return null
+    }
+
+    /** The question kept as [saved] ([ConjugationQuestion.saved]), or null when its verb isn't among this drill's any more. */
+    fun question(saved: String): ConjugationQuestion? {
+        val parts = saved.split('|').takeIf { it.size == 4 } ?: return null
+        val verb = pool.firstOrNull { it.id == parts[0] } ?: return null
+        val table = tables.getOrPut(verb.id) { FrenchConjugator.conjugate(verb.infinitive) } ?: return null
+        val tense = VerbTense.entries.firstOrNull { it.name == parts[1] } ?: return null
+        val person = parts[2].toIntOrNull()?.takeIf { table.tenses[tense]?.getOrNull(it)?.form?.isNotBlank() == true } ?: return null
+        return ask(verb, table, tense, person, inEnglish = parts[3].toBoolean())
+    }
+
+    private fun ask(verb: ConjugationVerb, table: VerbConjugation, tense: VerbTense, person: Int, inEnglish: Boolean): ConjugationQuestion? {
+        val line = table.tenses.getValue(tense)[person]
+        return ConjugationQuestion(
+            verbId = verb.id,
+            infinitive = table.infinitive,
+            gloss = verb.gloss,
+            tense = tense,
+            person = person,
+            subject = subjectLabel(line.pronoun),
+            french = line.spoken,
+            english = englishFor(verb, tense, person, table) ?: return null,
+            answerInEnglish = inEnglish,
+            otherGlosses = if (inEnglish) otherGlosses(table.infinitive, tense, person, line.form) else emptyList(),
+            sameMeaning = if (mode == ConjugationMode.Translate && !inEnglish) meanings.sharing(verb.gloss, table.infinitive) else emptyList(),
+        )
     }
 
     /** What else [form] can mean: the verb's other senses, and those of a verb with the same form, « je suis ». */
@@ -202,6 +223,10 @@ class ConjugationDrill(
             VerbTense.FuturAnterieur, VerbTense.Subjonctif, VerbTense.SubjonctifPasse,
         )
         private const val MAX_TRIES = 60
+
+        /** How many of them go to a verb not asked lately, and to a question not asked at all, before any will do. */
+        private const val TRIES_FOR_ANOTHER_VERB = 30
+        private const val TRIES_FOR_NEW = 50
         private val THIRD_PERSONS = listOf(2, 5)
 
         /** With common verbs first: how often a question uses one of the most frequent verbs. */
@@ -493,29 +518,67 @@ data class SessionQuestion(val question: ConjugationQuestion, val firstTry: Bool
 
 /**
  * The run of one practice session: questions answered wrong come back a few questions later, once,
- * and a verb is not asked twice in a row. Kept in memory only.
+ * and a verb is not asked twice in a row. With a [length], that many different questions are asked,
+ * and those still to come back are asked before the end. Without one it never ends.
+ *
+ * [saved] keeps it as text while the app is closed, and [restore] goes on from there.
  */
-class ConjugationSession(private val drill: ConjugationDrill, private val random: Random = Random.Default) {
+class ConjugationSession(
+    private val drill: ConjugationDrill,
+    private val random: Random = Random.Default,
+    private val length: Int? = null,
+) {
+    /** Questions answered, those that came back included. */
     var answered = 0
         private set
     var right = 0
         private set
+
+    /** Different questions asked so far, the one on screen included. */
+    var asked = 0
+        private set
+
+    /** The question on screen. */
+    var current: SessionQuestion? = null
+        private set
+
+    /** The questions answered wrong the first time, in order. */
+    val missed: List<ConjugationQuestion> get() = misses
+    private val misses = mutableListOf<ConjugationQuestion>()
     private val comeBack = ArrayDeque<Pair<Int, ConjugationQuestion>>()
     private val recentVerbs = ArrayDeque<String>()
 
+    /** What a round with a [length] has asked so far, by [ConjugationQuestion.key]. */
+    private val askedKeys = mutableSetOf<String>()
+
+    /** Every question of a round with a [length] has been asked: null from [next] is then its end, and not a lack of verbs. */
+    val complete: Boolean get() = length != null && asked >= length
+
     fun next(): SessionQuestion? {
-        comeBack.firstOrNull()?.takeIf { it.first <= answered }?.let {
-            comeBack.removeFirst()
-            return SessionQuestion(it.second, firstTry = false)
+        val waiting = comeBack.firstOrNull()?.takeIf { it.first <= answered || complete }
+        current = when {
+            waiting != null -> {
+                comeBack.removeFirst()
+                SessionQuestion(waiting.second, firstTry = false)
+            }
+            complete -> null
+            else -> drill.next(random, recentVerbs.toSet(), askedKeys)?.let { SessionQuestion(it, firstTry = true) }
         }
-        return drill.next(random, recentVerbs.toSet())?.let { SessionQuestion(it, firstTry = true) }
+        current?.takeIf { it.firstTry }?.let {
+            asked++
+            if (length != null) askedKeys += it.question.key
+        }
+        return current
     }
 
     /** A question that came back counts as answered but adds no point, and doesn't come back again. */
     fun record(question: SessionQuestion, correct: Boolean) {
         answered++
         if (correct && question.firstTry) right++
-        if (!correct && question.firstTry) comeBack.addLast(answered + COME_BACK_AFTER to question.question)
+        if (!correct && question.firstTry) {
+            misses += question.question
+            comeBack.addLast(answered + COME_BACK_AFTER to question.question)
+        }
         recentVerbs.addLast(question.question.verbId)
         while (recentVerbs.size > RECENT) recentVerbs.removeFirst()
     }
@@ -523,11 +586,47 @@ class ConjugationSession(private val drill: ConjugationDrill, private val random
     /** The learner says a wrong answer was right after all: it counts, and doesn't come back. */
     fun overrule(question: SessionQuestion) {
         if (!question.firstTry) return
-        if (comeBack.removeAll { it.second == question.question }) right++
+        // The last one: a drill with very few forms can have asked the same question before.
+        val at = comeBack.indexOfLast { it.second == question.question }
+        if (at < 0) return
+        comeBack.removeAt(at)
+        misses.removeAt(misses.lastIndexOf(question.question))
+        right++
     }
 
-    private companion object {
-        const val COME_BACK_AFTER = 3
-        const val RECENT = 4
+    fun saved(): List<String> = listOf(
+        listOf(answered, right, asked, length ?: 0).joinToString(","),
+        current?.let { "${it.firstTry}|${it.question.saved}" }.orEmpty(),
+        comeBack.joinToString("\n") { (due, question) -> "$due|${question.saved}" },
+        misses.joinToString("\n") { it.saved },
+        recentVerbs.joinToString("\n"),
+        askedKeys.joinToString("\n"),
+    )
+
+    companion object {
+        private const val COME_BACK_AFTER = 3
+        private const val RECENT = 4
+
+        /** The session [saved] kept, or null when [drill] can't ask its question any more. */
+        fun restore(drill: ConjugationDrill, saved: List<String>, random: Random = Random.Default): ConjugationSession? {
+            if (saved.size != 6) return null
+            val counts = saved[0].split(',').mapNotNull { it.toIntOrNull() }.takeIf { it.size == 4 } ?: return null
+            fun lines(text: String) = text.split('\n').filter { it.isNotEmpty() }
+            return ConjugationSession(drill, random, counts[3].takeIf { it > 0 }).apply {
+                answered = counts[0]
+                right = counts[1]
+                asked = counts[2]
+                if (saved[1].isNotEmpty()) {
+                    val question = drill.question(saved[1].substringAfter('|')) ?: return null
+                    current = SessionQuestion(question, firstTry = saved[1].substringBefore('|').toBoolean())
+                }
+                lines(saved[2]).forEach { line ->
+                    drill.question(line.substringAfter('|'))?.let { comeBack.addLast((line.substringBefore('|').toIntOrNull() ?: 0) to it) }
+                }
+                lines(saved[3]).mapNotNullTo(misses) { drill.question(it) }
+                recentVerbs.addAll(lines(saved[4]))
+                askedKeys.addAll(lines(saved[5]))
+            }
+        }
     }
 }

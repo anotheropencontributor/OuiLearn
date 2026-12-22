@@ -122,6 +122,18 @@ object GenderTrainer {
         return Hint(rule, follows = rule.gender == gender)
     }
 
+    /** The ending of [day], with exceptions to learn. */
+    fun endingOfTheDay(file: GenderFile, day: Long): EndingRule? {
+        val shown = COMMON_ENDINGS.mapNotNull { ending -> file.endings.firstOrNull { it.ending == ending && it.exceptions.isNotEmpty() } }
+        return if (shown.isEmpty()) null else shown[day.mod(shown.size)]
+    }
+
+    /** The endings with exceptions that at least 50 nouns in the decks have, those with the most first. */
+    internal val COMMON_ENDINGS = listOf(
+        "ion", "ie", "eur", "té", "ment", "on", "age", "t", "teur", "s", "in", "ette", "i", "ure", "er", "l", "ance",
+        "ée", "ine", "ence", "ille", "is", "eau", "c", "ot", "an", "d", "ade", "um", "elle", "ière", "nte", "ent", "ise",
+    )
+
     /**
      * True for a noun made of a verb and what it acts on: le porte-monnaie, le lave-vaisselle,
      * l'essuie-glace. These are masculine, whatever the gender of the noun inside (la monnaie).

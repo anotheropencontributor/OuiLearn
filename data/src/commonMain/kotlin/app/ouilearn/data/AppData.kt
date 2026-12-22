@@ -83,6 +83,7 @@ class AppData(
 
     override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
     override val phraseSetup = PhraseSetup(store(PHRASES))
+    override val genderSetup = GenderSetup(store(GENDER))
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY))
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val deckReady = MutableStateFlow(false)
@@ -180,6 +181,7 @@ class AppData(
         readingPositions.clear()
         conjugationSetup.clear()
         phraseSetup.clear()
+        genderSetup.clear()
     }
 
     override suspend fun retryUnsaved(): Boolean = writer.retry()
@@ -217,6 +219,7 @@ class AppData(
         const val TRIAGE = "triage"
         const val CONJUGATION = "conjugation_practice"
         const val PHRASES = "phrase_practice"
+        const val GENDER = "gender_practice"
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
 

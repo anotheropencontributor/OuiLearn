@@ -302,7 +302,6 @@ A card on Progress and one on Today show it, and both open its page, as the **Ro
 
 - `routineState` (`ui/today/RoutinePanel.kt`) decides what the card on Today says. Reviews and new words are no steps there, as the study panel covers them. The steps left today are listed, up to three, those still to do first. With them all done it says how many and the routine's streak. On a day without steps it names the next one (`nextStep`), and once every named lesson and text is done it offers to change the routine.
 - While steps are left, **Next for you** gives them its place, unless it holds an offer or a question. The card then takes one line, or lists the steps under it where the page has two columns.
-
 - `Routine` (kept in `Settings.routine` as JSON) holds the days of the week, the daily items, and up to four long-term goals. The daily items are reviews, new words, Le or la, conjugation, each phrase trainer, lessons, texts, Common mistakes, and Situations, each with a target.
 - A step (`RoutineItem`) can be narrower than its kind. In the setting it names a tense for Conjugation, or the topic, lesson, or text (`of`) for the kinds `Topic`, `NamedLesson`, and `NamedText`. A routine holds up to 12 steps, each once, and can have a name.
 - Each step that repeats has its days. A step on all the days of the routine follows `Routine.days`, and only one with fewer keeps its own (`RoutineItem.days`). `Routine.days` is always every day with a step on it, since that is all that 1.2.0 reads. A routine from before 2.0.0 has its days on every step, so nothing moves. A day without a step is a rest day.
@@ -443,9 +442,9 @@ Code: `ui/theme`, `ui/components/Motion.kt`.
 
 Code: `ui/components/Buttons.kt`, `ui/components/Chevron.kt`.
 
-- Every filled, tonal, and outlined button passes `pressShapes()`, so its corners tighten a step while pressed. Answer buttons in the drills take `answerColors`, which blends to the right or wrong colour.
+- Every filled, tonal, and outlined button passes `pressShapes()`, so its corners tighten a step while pressed. The answers to pick in a question are `AnswerChoice`s (`ui/components/QuestionPage.kt`), which blend to the look of a right, wrong, or unpicked answer.
 - A row that opens another page ends in the shared `Chevron`, which nudges towards it while the row is pressed. A clickable `Panel` provides its presses through `LocalRowPresses`, and other rows pass theirs.
-- `ConnectedChoices` is the connected button group for switching what a screen shows: Learn's sections, and the All, To review, and New switch at the top of a study session on a wide screen (a phone has the choice in the ⋮ menu). The chosen button is a little wider, on a spring, and alone shows its icon.
+- `ConnectedChoices` is the connected button group for switching what a screen shows: Learn's sections, and the switch between **All**, **Reviews**, and **New** at the top of a study session on a wide screen (a phone has the choice in the ⋮ menu). The chosen button is a little wider, on a spring, and alone shows its icon.
 - Every name is drawn at one size that fits the narrowest a button gets, so no name changes size when chosen. A count sits in smaller text under its name, so it never makes the names smaller. `ConnectedChoicesTest` checks the names keep the button size on a 360 dp phone. The group keeps to 560 dp on a wide screen.
 - Screen readers hear Learn's sections as tabs and the study modes as radio buttons, each with its count.
 

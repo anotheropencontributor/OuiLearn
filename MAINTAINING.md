@@ -254,4 +254,5 @@ When a change alters how something works, update the doc that describes it in th
 - [docs/PORTING.md](docs/PORTING.md) for how the code is shared between platforms
 - [docs/DESKTOP.md](docs/DESKTOP.md) and [docs/IOS.md](docs/IOS.md) for what differs on the desktop and on iPhone and iPad
 - [docs/INSTALL.md](docs/INSTALL.md) and [docs/INSTALL.fr.md](docs/INSTALL.fr.md), together, for installing, updating, and where progress is kept
+- [docs/TEACHERS.md](docs/TEACHERS.md) for what a teacher can use, such as finding a grammar point and sharing a routine
 - [ACCESSIBILITY.md](ACCESSIBILITY.md) and [PRIVACY.md](PRIVACY.md) for what they promise: a new permission, or a change to what is stored or supported, goes there too

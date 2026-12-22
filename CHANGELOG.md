@@ -86,6 +86,11 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Restoring a backup keeps the notes that aren't in it, and says how many. Before, it deleted every note first. If a note was changed on two devices, the newer text stays, or both.
 - When your device has no room left to open your progress, OuiLearn says so, tells you what to do, and opens once there is space. Before, it closed each time it started.
 
+### Help and guides
+
+- A new page, **Using OuiLearn with a teacher**, says what the app can add to a French class and what it can't do. About links to it.
+- The tour, About, and the install guide describe the app as it is now. The guide also says how to move your progress to a new device, and what to do if your device is full.
+
 ## 1.2.0 (versionCode 25)
 
 OuiLearn now helps you find what to do next. It offers a higher level once you've started most of yours, suggests lessons in an order that builds, and follows a passed lesson with practice on the same point. Every exercise shows its answer in the same place, and every round ends with what you missed. Numbers, times, and dates have word cards and new lessons, and there are about 180 more expressions. Typed answers are fairer, and similar words such as « temps » and « fois » are told apart. When your device is full, your progress is kept until it can be saved, and Android's own backup has room for a long history.

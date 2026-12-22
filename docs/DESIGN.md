@@ -240,6 +240,18 @@ The interface is in English, France French, or Québec French. The language is p
 
 Card meanings and explanations stay in English in every interface language, on purpose. The app is for English speakers, and a gloss in French would teach nothing at the levels where it matters. Topic and situation titles have French versions because they are part of the navigation. Another interface language needs its strings and one line of code ([MAINTAINING.md](../MAINTAINING.md#adding-an-interface-language)).
 
+### Finding something
+
+Learn is for what to do next, and Browse is for finding something. Its first page starts with the learner's own words, since those are what they look for most, and then has the ways to look something up: topics, grammar, situations, level, and all words.
+
+One search covers the whole app. A learner who types « imparfait » may want the lesson, the practice, or the word, and shouldn't have to know which part of the app has it. Words come first, because a search is most often for a word.
+
+Each point of grammar has a page, although the lessons are named after what they teach to say. Someone who has met object pronouns in a class or a book looks for them by that name, in French or in English. The page only gathers what is there already: the lessons, the common mistakes, the practice, and sentences from the texts.
+
+### Beside a class
+
+Many learners have a teacher as well, or a course book, so the parts of the app a class would use are easy to reach by name, and every lesson is open. There is nothing in the app just for teachers, though, and a routine never calls itself homework. Most people learn on their own, and a page about classes would only be in their way. What a teacher needs to know is in [TEACHERS.md](TEACHERS.md), which About links to.
+
 ### Setup and the tour
 
 Setup asks only what the first word needs, then teaches it:

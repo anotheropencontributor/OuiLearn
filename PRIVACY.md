@@ -15,6 +15,7 @@ Your study progress, your review history, your notes, your own cards, and your s
 - iPhone and iPad backup: iOS includes the app's folder, with your progress, notes, and settings, in the device's iCloud or computer backup, if you use one. An automatic backup folder you pick in iCloud Drive is synced by iOS. The Today widget reads the day's numbers from a file the app writes for it on the device.
 - Anki exports are saved where you choose, when you ask for one.
 - Pictures of your progress: **Share my progress** makes one when you open it, and it goes only where you send, copy, or save it. It has French words, the number of new words, and the lessons and texts you finished. It never has your name, level, or scores. On Android, the last one you shared stays in the app's cache until you share another or the system clears it.
+- Shared routines: **Share this routine** makes a message, and it goes only where you send or copy it. It has the routine's name, steps, and days. It never has your progress, goals, or notes.
 - Problem reports and suggestions: these buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, and the name and version of your system, so GitHub receives those when the page opens. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
 
 ## Permissions

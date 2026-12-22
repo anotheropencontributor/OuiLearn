@@ -1086,7 +1086,7 @@
     <string name="moved_title">A few things have moved</string>
     <string name="moved_body">Your cards, streak, and settings are as you left them.</string>
     <string name="moved_today">Today is shorter</string>
-    <string name="moved_today_line">Your cards, one next step, and your practice</string>
+    <string name="moved_today_line">Your cards, one next step, your practice, and My notes</string>
     <string name="moved_practice">All practice is in Learn</string>
     <string name="moved_practice_line">Conjugation, Expressions, and the rest</string>
     <string name="moved_situations">Situations are in Browse</string>

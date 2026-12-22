@@ -1083,7 +1083,7 @@
     <string name="moved_title">Ce qui a changé de place</string>
     <string name="moved_body">Vos cartes, votre série et vos réglages sont tels que vous les avez laissés.</string>
     <string name="moved_today">Aujourd’hui est plus court</string>
-    <string name="moved_today_line">Vos cartes, une prochaine étape et vos exercices</string>
+    <string name="moved_today_line">Vos cartes, une prochaine étape, vos exercices et Mes notes</string>
     <string name="moved_practice">Tous les exercices sont dans Apprendre</string>
     <string name="moved_practice_line">Conjugaison, Expressions et le reste</string>
     <string name="moved_situations">Les situations sont dans Parcourir</string>

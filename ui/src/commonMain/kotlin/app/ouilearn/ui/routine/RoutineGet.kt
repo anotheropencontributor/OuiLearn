@@ -231,12 +231,13 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
                         plan.items.forEachIndexed { i, item ->
                             if (i > 0) PlaceDivider()
                             val title = stepName(item.step, named.mapValues { it.value.title }).title
+                            // As it is now, or will be once the routine is used: a day that has passed means at once.
+                            val then = mine.items.firstOrNull { same && it.step == item.step } ?: item.resumedOn(day, left?.items?.firstOrNull { it.step == item.step })
                             StepLine(
                                 item.kind.stepIcon,
                                 title,
                                 stepDetail(item, named, mine = false, done = item.step in finished),
-                                // As it will be once the routine is used: a day that has passed means at once.
-                                days = itemDays(item.resumedOn(day, left?.items?.firstOrNull { it.step == item.step }), plan.days, day),
+                                days = itemDays(then, plan.days, day),
                             )
                             if (item.step in finished && !same) {
                                 val on = item.step in repeats

@@ -335,6 +335,12 @@ class RoutinePagesTest {
                 waitUntil { app.routine.items.lastOrNull()?.step == lesson.step }
                 assertEquals(today + maxOf(ahead, 0), app.routine.items.last().from)
             }
+            // Sent again for the week after, it is the routine they have, with the day it has there.
+            runDesktopComposeUiTest(width = 412, height = 1600) {
+                setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(from(if (ahead > 0) ahead else ahead + 7))), onLaunchHandled = {}) }
+                waitFor("This is the routine you have now.")
+                assertEquals(ahead > 0, shows("From $name"))
+            }
             runBlocking { app.container.settings.update { it.copy(routine = Routine(), savedRoutines = emptyList()) } }
         }
     }

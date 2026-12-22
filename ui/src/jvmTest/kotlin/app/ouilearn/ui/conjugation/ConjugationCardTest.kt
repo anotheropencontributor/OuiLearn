@@ -53,6 +53,7 @@ class ConjugationCardTest {
     private lateinit var db: OuiDatabase
     private lateinit var deck: DeckRepository
     private lateinit var vm: ConjugationViewModel
+    private lateinit var open: suspend () -> ConjugationViewModel
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private object NoAssets : AssetLoader {
@@ -73,16 +74,15 @@ class ConjugationCardTest {
         val verb = Entry(id = "v-parler", type = EntryType.Word, level = Level.A2, term = "parler", en = listOf("to speak"), pos = "verbe")
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = listOf(verb)))
         deck = DeckRepository(db, settings, ContentRepository(NoAssets))
-        vm = ConjugationViewModel(
-            Progress(db, scope).activity,
-            ConjugationSetup(FileKeyValueStore(File(folder, "conjugation.json").path)),
-            deck,
-            MutableStateFlow(true),
-            scope,
-            StudyRepository(db),
-        )
-        vm.loadVerbs(settings.current())
-        withTimeout(10_000) { while (vm.verbs.value == null) delay(20) }
+        val activity = Progress(db, scope).activity
+        val setup = ConjugationSetup(FileKeyValueStore(File(folder, "conjugation.json").path))
+        open = {
+            ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db)).also {
+                it.loadVerbs(settings.current())
+                withTimeout(10_000) { while (it.verbs.value == null) delay(20) }
+            }
+        }
+        vm = open()
     }
 
     @After
@@ -111,7 +111,7 @@ class ConjugationCardTest {
     }
 
     @Test
-    fun aQuestionThatComesBackIsNotCountedAgain() {
+    fun aQuestionThatComesBackIsNotCountedAgain() = runBlocking {
         vm.start()
         vm.selfGrade(false)
         assertEquals(0 to 1, vm.score.value)
@@ -126,6 +126,10 @@ class ConjugationCardTest {
         val before = vm.score.value
         vm.selfGrade(true)
         assertEquals(before, vm.score.value)
+        // The same after Android closed the app in the middle of the round.
+        val again = open()
+        again.restore(vm.saved())
+        assertEquals(before, again.score.value)
         vm.next()
         vm.selfGrade(true)
         assertEquals(before.first + 1 to before.second + 1, vm.score.value)

@@ -34,6 +34,8 @@ import androidx.sqlite.execSQL
         EntryEntity::class, CardEntity::class, ReviewEntity::class, EntryTopicEntity::class, NoteEntity::class,
         LessonRecordEntity::class, LessonMarkEntity::class, GenderMissEntity::class, ReadingDoneEntity::class,
         ReadingTodayEntity::class, RoutineDayEntity::class, ActivityCountEntity::class, GoalDayEntity::class,
+        RestDayEntity::class, FreeNoteEntity::class, NoteLinkEntity::class, NoteWordEntity::class,
+        NoteVersionEntity::class, DeletedNoteEntity::class,
     ],
     version = OuiDatabase.VERSION,
     exportSchema = true,
@@ -46,6 +48,8 @@ import androidx.sqlite.execSQL
         AutoMigration(from = 4, to = 5),
         // Drops the unused index on entries.searchText. No table changes.
         AutoMigration(from = 5, to = 6),
+        // Adds the tables of the learner's free notes, and rest_days. All start empty, and no table changes.
+        AutoMigration(from = 6, to = 7),
     ],
 )
 @ConstructedBy(OuiDatabaseConstructor::class)
@@ -55,10 +59,11 @@ abstract class OuiDatabase : RoomDatabase() {
     abstract fun reviews(): ReviewDao
     abstract fun topics(): TopicDao
     abstract fun notes(): NoteDao
+    abstract fun freeNotes(): FreeNoteDao
     abstract fun progress(): ProgressDao
 
     companion object {
-        const val VERSION = 6
+        const val VERSION = 7
         const val NAME = "ouilearn.db"
 
         /** Hand-written migrations, for changes Room cannot work out on its own (renames, data moves). */

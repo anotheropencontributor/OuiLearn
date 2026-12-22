@@ -50,6 +50,9 @@ interface ProgressDao {
     @Query("SELECT day FROM goal_days")
     fun observeGoalDays(): Flow<List<Long>>
 
+    @Query("SELECT day FROM rest_days")
+    suspend fun restDays(): List<Long>
+
     /** One of the named numbers in activity_counts, or null while it isn't set. */
     @Query("SELECT value FROM activity_counts WHERE name = :name")
     fun observeCount(name: String): Flow<Long?>
@@ -78,6 +81,9 @@ interface ProgressDao {
     @Insert
     suspend fun insertGoalDays(rows: List<GoalDayEntity>)
 
+    @Insert
+    suspend fun insertRestDays(rows: List<RestDayEntity>)
+
     @Query("DELETE FROM lesson_records")
     suspend fun clearLessonRecords()
 
@@ -102,6 +108,9 @@ interface ProgressDao {
     @Query("DELETE FROM goal_days")
     suspend fun clearGoalDays()
 
+    @Query("DELETE FROM rest_days")
+    suspend fun clearRestDays()
+
     @Transaction
     suspend fun replaceLessons(records: List<LessonRecordEntity>, marks: List<LessonMarkEntity>) {
         clearLessonRecords()
@@ -123,6 +132,7 @@ interface ProgressDao {
         readingsToday: List<ReadingTodayEntity>,
         routineDays: List<RoutineDayEntity>,
         goalDays: List<GoalDayEntity>,
+        restDays: List<RestDayEntity>,
     ) {
         clearActivityCounts()
         insertActivityCounts(counts)
@@ -134,5 +144,7 @@ interface ProgressDao {
         insertRoutineDays(routineDays)
         clearGoalDays()
         insertGoalDays(goalDays)
+        clearRestDays()
+        insertRestDays(restDays)
     }
 }

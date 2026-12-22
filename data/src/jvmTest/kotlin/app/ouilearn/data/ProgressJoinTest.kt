@@ -86,12 +86,12 @@ class ProgressJoinTest {
         val before = ActivityProgress.State(
             totals = ActivityTotals(readingsDone = setOf("r1"), genderRight = 40, linkingRight = 2),
             daily = DailyActivity(10, mapOf(RoutineKind.LeOuLa to 3)),
-            routineDays = setOf(9), goalDays = setOf(8, 9), goalChecked = 9,
+            routineDays = setOf(9), goalDays = setOf(8, 9), goalChecked = 9, restDays = setOf(7, 10), restChecked = 9,
         )
         val since = ActivityProgress.State(
             totals = ActivityTotals(readingsDone = setOf("r2"), genderRight = 5, conjugationRight = 7),
             daily = DailyActivity(20, mapOf(RoutineKind.Readings to 1)),
-            routineDays = setOf(20), goalDays = setOf(20), goalChecked = 19, readToday = setOf("r2"), readTodayDay = 20,
+            routineDays = setOf(20), goalDays = setOf(20), goalChecked = 19, restDays = setOf(18), restChecked = 19, readToday = setOf("r2"), readTodayDay = 20,
         )
         ActivityProgress.save(restored, before)
         ActivityProgress.save(later, since)
@@ -104,7 +104,7 @@ class ProgressJoinTest {
         assertEquals(
             before.copy(
                 totals = ActivityTotals(readingsDone = setOf("r1", "r2"), genderRight = 45, conjugationRight = 7, linkingRight = 2),
-                daily = since.daily, routineDays = setOf(9, 20), goalDays = setOf(8, 9, 20), readToday = setOf("r2"), readTodayDay = 20,
+                daily = since.daily, routineDays = setOf(9, 20), goalDays = setOf(8, 9, 20), restDays = setOf(7, 10, 18), readToday = setOf("r2"), readTodayDay = 20,
             ),
             ActivityProgress.read(restored),
         )

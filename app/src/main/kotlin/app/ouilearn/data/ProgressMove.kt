@@ -60,6 +60,7 @@ class ProgressMove(private val context: Context, private val db: OuiDatabase) {
                     routineDays = s.routineDays.map(::RoutineDayEntity),
                     // Filled from the reviews on the first study day, like every database from before them.
                     goalDays = emptyList(),
+                    restDays = emptyList(),
                 )
             }
         }

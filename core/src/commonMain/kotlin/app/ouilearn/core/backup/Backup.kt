@@ -148,4 +148,11 @@ data class BackupActivity(
     val goalDays: List<Long>? = null,
     /** The last study day [goalDays] is complete for; later days are worked out from the reviews. */
     val goalDaysThrough: Long? = null,
+    /**
+     * Study days (epoch days) on which the routine asked for nothing. Null while they haven't been
+     * worked out, as in every backup made before 2.0.0.
+     */
+    val restDays: List<Long>? = null,
+    /** The last study day [restDays] is complete for. The list can hold the day after it. */
+    val restDaysThrough: Long? = null,
 )

@@ -12,9 +12,13 @@
 package app.ouilearn.data
 
 import androidx.room.Room
+import androidx.sqlite.SQLiteConnection
+import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.FreeNoteEntity
+import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -31,9 +35,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * A database left by 1.0.0 (version 4) opens on the desktop and iOS driver with its progress, and
- * gains the table of days the goal was met. The app module's MigrationTest does the same on Android
- * for every version.
+ * A database left by an earlier version opens on the desktop and iOS driver with its progress, and
+ * gains the tables made since. The app module's MigrationTest does the same on Android for every
+ * version.
  */
 class DatabaseUpgradeTest {
     private val schemas = listOf(File("schemas"), File("data/schemas"))
@@ -41,29 +45,16 @@ class DatabaseUpgradeTest {
 
     @Test
     fun version4KeepsItsProgress() = runBlocking {
-        val file = File(tempDir(), OuiDatabase.NAME)
-        val schema = Json.parseToJsonElement(File(schemas, "4.json").readText()).jsonObject.getValue("database").jsonObject
-        BundledSQLiteDriver().open(file.absolutePath).apply {
-            for (entity in schema.getValue("entities").jsonArray.map { it.jsonObject }) {
-                val table = entity.string("tableName")
-                execSQL(entity.string("createSql").replace("\${TABLE_NAME}", table))
-                entity["indices"]?.jsonArray?.forEach { execSQL(it.jsonObject.string("createSql").replace("\${TABLE_NAME}", table)) }
-            }
-            schema.getValue("setupQueries").jsonArray.forEach { execSQL(it.jsonPrimitive.content) }
+        val file = databaseAt(4) {
             execSQL("INSERT INTO routine_days (day) VALUES (20500)")
             execSQL("INSERT INTO activity_counts (name, value) VALUES ('gender_right', 12)")
             execSQL(
                 "INSERT INTO reviews (entryId, direction, reviewedAt, rating, stateBefore, intervalMinutes, durationMs) " +
                     "VALUES ('chat', 'Recognition', 1000, 3, 'Review', 1440, 1000)",
             )
-            execSQL("PRAGMA user_version = 4")
-            close()
         }
 
-        val db = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(file.absolutePath))
-            .setDriver(BundledSQLiteDriver())
-            .setQueryCoroutineContext(Dispatchers.IO)
-            .build()
+        val db = fileDatabase(file)
         try {
             assertEquals(listOf(20500L), db.progress().routineDays())
             assertEquals(12L, db.progress().activityCounts().single { it.name == "gender_right" }.value)
@@ -76,15 +67,7 @@ class DatabaseUpgradeTest {
 
     @Test
     fun version5KeepsItsProgressAndLosesTheSearchIndex() = runBlocking {
-        val file = File(tempDir(), OuiDatabase.NAME)
-        val schema = Json.parseToJsonElement(File(schemas, "5.json").readText()).jsonObject.getValue("database").jsonObject
-        BundledSQLiteDriver().open(file.absolutePath).apply {
-            for (entity in schema.getValue("entities").jsonArray.map { it.jsonObject }) {
-                val table = entity.string("tableName")
-                execSQL(entity.string("createSql").replace("\${TABLE_NAME}", table))
-                entity["indices"]?.jsonArray?.forEach { execSQL(it.jsonObject.string("createSql").replace("\${TABLE_NAME}", table)) }
-            }
-            schema.getValue("setupQueries").jsonArray.forEach { execSQL(it.jsonPrimitive.content) }
+        val file = databaseAt(5) {
             execSQL(
                 "INSERT INTO entries (id, deck, type, level, term, gloss, gender, region, rank, searchText, json, custom, updatedAt) " +
                     "VALUES ('chat', 'frequency', 'Word', 'A1', 'chat', 'cat', 'Masculine', 'All', 900, 'chat | cat', '{}', 0, 1)",
@@ -98,14 +81,9 @@ class DatabaseUpgradeTest {
                     "VALUES ('chat', 'Recognition', 1000, 3, 'Review', 1440, 1000)",
             )
             execSQL("INSERT INTO goal_days (day) VALUES (20500)")
-            execSQL("PRAGMA user_version = 5")
-            close()
         }
 
-        val db = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(file.absolutePath))
-            .setDriver(BundledSQLiteDriver())
-            .setQueryCoroutineContext(Dispatchers.IO)
-            .build()
+        val db = fileDatabase(file)
         try {
             val card = db.cards().forEntry("chat").single()
             assertEquals(42.0, card.stability, 0.0)
@@ -122,6 +100,66 @@ class DatabaseUpgradeTest {
             close()
         }
         Unit
+    }
+
+    /** The first start after the update to 2.0.0, with everything the learner has in the tables of 1.2.0. */
+    @Test
+    fun version6KeepsItsNotesAndGainsEmptyTables() = runBlocking {
+        val file = databaseAt(6) {
+            execSQL("INSERT INTO notes (entryId, text, updatedAt) VALUES ('chat', '« chat » : pas de t', 1700), ('user-1', 'familier', 1800)")
+            execSQL("INSERT INTO goal_days (day) VALUES (20500)")
+        }
+        val db = fileDatabase(file)
+        try {
+            assertEquals(listOf(NoteEntity("chat", "« chat » : pas de t", 1700), NoteEntity("user-1", "familier", 1800)), db.notes().all())
+            assertEquals(listOf(20500L), db.progress().goalDays())
+            assertEquals(emptyList<Long>(), db.progress().restDays())
+            assertEquals(emptyList<FreeNoteEntity>(), db.freeNotes().all())
+            assertTrue(db.freeNotes().versions().isEmpty() && db.freeNotes().deleted().isEmpty())
+            assertTrue(db.freeNotes().links().isEmpty() && db.freeNotes().words().isEmpty())
+        } finally {
+            db.close()
+        }
+    }
+
+    /** The update needs a little room. Without it the app can't open its database, which must stay as it was. */
+    @Test
+    fun anUpdateOnAFullDiskLosesNothingAndIsTriedAgain() = runBlocking {
+        val file = databaseAt(6) { execSQL("INSERT INTO notes (entryId, text, updatedAt) VALUES ('chat', 'à revoir', 1700)") }
+        // SQLite refuses to make the file any longer, with the error it gives on a full disk.
+        val full = object : SQLiteDriver by BundledSQLiteDriver() {
+            override fun open(fileName: String) = BundledSQLiteDriver().open(fileName).also { it.execSQL("PRAGMA max_page_count = 1") }
+        }
+        val stuck = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(file.path)).setDriver(full).setQueryCoroutineContext(Dispatchers.IO).build()
+        val failure = runCatching { stuck.notes().all() }.exceptionOrNull()
+        stuck.close()
+        assertTrue("$failure", failure != null && ProgressWriter.isStorageFailure(failure))
+
+        val db = fileDatabase(file)
+        try {
+            assertEquals("à revoir", db.notes().all().single().text)
+            assertTrue(db.freeNotes().all().isEmpty())
+        } finally {
+            db.close()
+        }
+    }
+
+    /** A database as [version] of the schema left it, with what [fill] puts in. */
+    private fun databaseAt(version: Int, fill: SQLiteConnection.() -> Unit): File {
+        val file = File(tempDir(), OuiDatabase.NAME)
+        val schema = Json.parseToJsonElement(File(schemas, "$version.json").readText()).jsonObject.getValue("database").jsonObject
+        BundledSQLiteDriver().open(file.absolutePath).apply {
+            for (entity in schema.getValue("entities").jsonArray.map { it.jsonObject }) {
+                val table = entity.string("tableName")
+                execSQL(entity.string("createSql").replace("\${TABLE_NAME}", table))
+                entity["indices"]?.jsonArray?.forEach { execSQL(it.jsonObject.string("createSql").replace("\${TABLE_NAME}", table)) }
+            }
+            schema.getValue("setupQueries").jsonArray.forEach { execSQL(it.jsonPrimitive.content) }
+            fill()
+            execSQL("PRAGMA user_version = $version")
+            close()
+        }
+        return file
     }
 
     private fun JsonObject.string(key: String) = getValue(key).jsonPrimitive.content

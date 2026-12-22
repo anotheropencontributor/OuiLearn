@@ -66,6 +66,7 @@ class StoredNamesTest {
             ActivityProgress.toCounts(ActivityProgress.State()).keys.toList(),
         )
         assertEquals("goal_checked", ActivityProgress.GOAL_CHECKED)
+        assertEquals("rest_checked", ActivityProgress.REST_CHECKED)
     }
 
     @Test

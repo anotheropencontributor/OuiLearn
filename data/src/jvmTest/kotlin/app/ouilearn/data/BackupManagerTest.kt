@@ -43,6 +43,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -173,6 +174,32 @@ class BackupManagerTest {
         manager.export(file, null)
         val saved = BackupCodec().decode(file.readBytes(), null).activity
         assertEquals(BackupActivity(listOf("corbeau-renard-simple"), 1, 0, 0, 1), saved)
+    }
+
+    /** The rest days belong to the routine, so they come and go with it. The last one can be today, past the checked days. */
+    @Test
+    fun restDaysGoThroughABackup() = runBlocking {
+        deckReady.value = true
+        suspend fun set(state: ActivityProgress.State) = progress.replacing { ActivityProgress.save(db, state) }
+        val state = ActivityProgress.State(restDays = setOf(20_801, 20_808), restChecked = 20_807)
+        set(state)
+        assertFalse("days without anything to do are nothing to back up", manager.hasProgress())
+        val file = exported()
+        val saved = BackupCodec().decode(file.readBytes(), null).activity!!
+        assertEquals(listOf(20_801L, 20_808L) to 20_807L, saved.restDays to saved.restDaysThrough)
+
+        set(ActivityProgress.State(restDays = setOf(1), restChecked = 5))
+        manager.import(file, null)
+        assertEquals(state, ActivityProgress.read(db))
+        assertEquals(state, testProgress(db).also { it.load() }.activity.export().let { ActivityProgress.State(restDays = it.restDays!!.toSet(), restChecked = it.restDaysThrough!!) })
+
+        // One from 1.2.0 has none, and those here belonged to the routine that it replaces.
+        manager.import(backupFile(activity = BackupActivity()), null)
+        assertEquals(ActivityProgress.State(), ActivityProgress.read(db))
+        assertNull(activity.export().restDays)
+        set(state)
+        manager.reset()
+        assertEquals(emptyList<Long>(), db.progress().restDays())
     }
 
     @Test

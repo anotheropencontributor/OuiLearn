@@ -49,13 +49,14 @@ internal class KeptLists {
         /**
          * The list for [key], worked out by [make] in [context] if it isn't kept. Screens that open together
          * wait for the same one. It is kept before going back to the caller, so a page that closes
-         * meanwhile doesn't throw the work away.
+         * meanwhile doesn't throw the work away. One made as the cards changed goes to its caller only:
+         * the word finder is too big to stay in memory unread.
          */
         suspend fun get(key: Any? = null, context: CoroutineContext = Dispatchers.Default, make: suspend () -> T): T =
             find(key) ?: lock.withLock {
                 find(key) ?: withContext(context) {
                     val asOf = changes.load()
-                    make().also { held = Held(it, key, asOf) }
+                    make().also { if (asOf == changes.load()) held = Held(it, key, asOf) }
                 }
             }
 

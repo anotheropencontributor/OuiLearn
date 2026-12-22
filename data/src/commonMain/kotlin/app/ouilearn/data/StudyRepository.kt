@@ -152,11 +152,14 @@ class StudyRepository(private val db: OuiDatabase) {
         val easierIds = easier.map { it.entryId }.toSet()
         val freshLeft = newLeft - easier.size
         val random = settings.newCardOrder == NewCardOrder.Random
+        // Yesterday's words come back in the other direction ahead of every word not met yet, so on
+        // their own they would leave some days with hardly a new word. Each direction gets its turn.
+        val takesTurns = settings.staggerDirections && settings.directions == StudyDirections.Both
         var started: Map<String, Started>? = null
         suspend fun freshPart(only: String?, part: Int): List<CardEntity> {
             val limit = freshLeft * 2 + easierIds.size * 2 + busy.size
-            suspend fun read(sentences: Boolean) = db.cards().fresh(
-                directions = directions,
+            suspend fun read(sentences: Boolean, among: List<String> = directions) = db.cards().fresh(
+                directions = among,
                 levels = settings.levels.map { it.name },
                 types = settings.types.map { it.name },
                 regions = regions,
@@ -179,7 +182,11 @@ class StudyRepository(private val db: OuiDatabase) {
             // the same order.
             val crowded = settings.lessonCards && only == null && part != PART_PHRASES && rows.size >= limit && rows.any { it.priority > 0 }
             val words = if (crowded) read(sentences = false) else emptyList()
-            return (rows + words).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
+            // Turning listening cards on makes hundreds of cards of words already met, which could fill
+            // the query in the same way.
+            val allMet = takesTurns && rows.size >= limit && rows.count { it.direction == Direction.Recognition } < freshLeft
+            val unmet = if (allMet) read(settings.lessonCards, listOf(Direction.Recognition.name)) else emptyList()
+            return (rows + words + unmet).filter { it.entryId !in easierIds && it.entryId !in busy }.distinctBy { it.entryId }
         }
         // In random order each level is shuffled as a whole. Otherwise the frequency words and the
         // expressions and idioms are read apart, each in its own order, and mixed level by level.
@@ -197,9 +204,19 @@ class StudyRepository(private val db: OuiDatabase) {
                     (if (level < startLevel) 10 else 0) + level
             }
             val counts = started ?: startedByLevel().also { started = it }
-            return mixPhrases(words, phrases, settings.phraseEvery, ::group) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
+            // A beginner's first cards are « bonjour » and « merci », not « être » and « pas ».
+            val firstCards = if (settings.startLevel == Level.A1) ORDINARY_CARDS + Level.A1.ordinal else null
+            return mixPhrases(
+                words, phrases, settings.phraseEvery, ::group,
+                opening = { if (it == firstCards) OPENING_PHRASES else 0 },
+            ) { counts[Level.entries.getOrNull(it % 10)?.name] ?: Started(0, 0) }
         }
-        val usual = if (freshLeft == 0) emptyList() else freshCards(topic)
+        fun inTurns(cards: List<CardEntity>): List<CardEntity> {
+            if (!takesTurns) return cards
+            val (unmet, met) = cards.partition { it.direction == Direction.Recognition }
+            return takeTurns(unmet, met, metForEach = directions.size - 1)
+        }
+        val usual = if (freshLeft == 0) emptyList() else inTurns(freshCards(topic))
         // Words the learner added on purpose come first, as the sheet that adds them says, ahead of
         // the topics they chose to start with. Those fill the rest of today's new cards before
         // anything else, taking turns so each gets a share. Once all their words have been started,
@@ -217,7 +234,7 @@ class StudyRepository(private val db: OuiDatabase) {
             .take(freshLeft)
         val askedIds = asked.map { it.entryId }.toSet()
         val first = if (topic != null || freshLeft - asked.size <= 0) emptyList() else {
-            takeTurns(settings.firstTopics.filter { it in settings.topics }.sorted().map { freshCards(it) })
+            takeTurns(settings.firstTopics.filter { it in settings.topics }.sorted().map { inTurns(freshCards(it)) })
                 .filter { it.entryId !in askedIds }
                 .distinctBy { it.entryId }
                 .take(freshLeft - asked.size)
@@ -319,6 +336,19 @@ class StudyRepository(private val db: OuiDatabase) {
     /** The first item of each list, then the second of each, and so on, so several topics share the new cards evenly. */
     private fun <T> takeTurns(lists: List<List<T>>): List<T> =
         (0 until (lists.maxOfOrNull { it.size } ?: 0)).flatMap { i -> lists.mapNotNull { it.getOrNull(i) } }
+
+    /** One of [unmet], then [metForEach] of [met], and so on; when one list runs out, the rest of the other. */
+    private fun takeTurns(unmet: List<CardEntity>, met: List<CardEntity>, metForEach: Int): List<CardEntity> {
+        if (unmet.isEmpty() || met.isEmpty()) return unmet + met
+        val out = ArrayList<CardEntity>(unmet.size + met.size)
+        var m = 0
+        for (card in unmet) {
+            out += card
+            repeat(metForEach) { if (m < met.size) out += met[m++] }
+        }
+        while (m < met.size) out += met[m++]
+        return out
+    }
 
     private fun interleave(reviews: List<CardEntity>, fresh: List<CardEntity>): List<CardEntity> {
         if (fresh.isEmpty()) return reviews
@@ -558,6 +588,12 @@ class StudyRepository(private val db: OuiDatabase) {
         const val MASTERED_STABILITY = 180.0
         const val TOPIC_SESSION_NEW = 10
         const val PRACTICE_WORDS = 20
+
+        /** How many of the core deck's cards, phrases and numbers in turn, a new beginner meets before the first frequency word. */
+        const val OPENING_PHRASES = 8
+
+        /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
+        private const val ORDINARY_CARDS = 1100
 
         /** How many new cards past the day's allowance one "more" adds, and how many held-back reviews. */
         const val MORE_NEW = 5

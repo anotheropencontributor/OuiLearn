@@ -1,10 +1,10 @@
 # Privacy policy
 
-OuiLearn is copyright © 2026 Adil Amarsi and licensed under the GNU General Public License v3.0. It works offline and does not collect, send, or share any personal data. What you do in the app is saved only on your device, and in the backups described below.
+OuiLearn is copyright © 2026 Adil Amarsi and licensed under the GNU General Public License v3.0. It works offline and does not collect, send, or share any personal data. What you do in the app is saved only on your device and in the backups described below. It goes anywhere else only if you export it, share it, report a problem, or have it read aloud by a voice that uses the internet. Each is described below.
 
 ## Network access and tracking
 
-The Android app has no `INTERNET` permission in its manifest (`app/src/main/AndroidManifest.xml`). The desktop app and the iPhone and iPad app make no network connections. None of them has advertising, analytics, or tracking libraries. What you study, type, or set up stays on your device.
+The Android app has no `INTERNET` permission in its manifest (`app/src/main/AndroidManifest.xml`). The desktop app and the iPhone and iPad app make no network connections. None of them has advertising, analytics, or tracking libraries. OuiLearn sends nothing you study, type, or set up over the internet.
 
 ## What is stored, and where
 
@@ -14,8 +14,9 @@ Your study progress, your review history, your notes, your own cards, and your s
 - Android device backup: Android can include OuiLearn's progress, notes, and settings in the device backup it keeps in your Google account, and restore them on a new phone. Android does this, not OuiLearn, and you can turn it off in your device settings.
 - iPhone and iPad backup: iOS includes the app's folder, with your progress, notes, and settings, in the device's iCloud or computer backup, if you use one. An automatic backup folder you pick in iCloud Drive is synced by iOS. The Today widget reads the day's numbers from a file the app writes for it on the device.
 - Anki exports are saved where you choose, when you ask for one.
-- Pictures of your progress: **Share my progress** makes one when you open it, and it goes only where you send, copy, or save it. It has French words, the number of new words, and the lessons and texts you finished. It never has your name, level, or scores. On Android, the last one you shared stays in the app's cache until you share another or the system clears it.
-- Shared routines: **Share this routine** makes a message, and it goes only where you send or copy it. It has the routine's name, steps, and days. It never has your progress, goals, or notes.
+- Pictures of your progress: **Share my progress** makes one when you open it, and it goes only where you send, copy, or save it. It has the dates it covers, French words, how many words you learned or know, and the lessons and texts you finished. It can have the English meaning of one word. Words from your own cards are on it only if you choose them. It never has your name, level, or scores. The same facts can be copied as text, and on a phone or tablet that text goes along with the picture you share. On Android, the last picture you shared stays in the app's cache until you share another or the system clears it.
+- Shared routines: **Share this routine** makes a message, and it goes only where you send or copy it. It has the routine's name, its steps, and their days, once in words and once in a code that OuiLearn can read. It never has your progress, level, goals, or notes.
+- Reading aloud: OuiLearn gives the French to be read, which can come from your own cards, to the speech voice of your device. The voice belongs to your device or to a speech app you installed, and its own privacy policy applies. Some voices use the internet. You can choose another in your device settings.
 - Problem reports and suggestions: these buttons open a pre-filled issue on GitHub in your browser. Its address carries what you typed, the name of the card or page you are reporting, the app's version, and the name and version of your system, so GitHub receives those when the page opens. The issue is public once you submit it from your GitHub account. Until then, nothing is posted.
 
 ## Permissions

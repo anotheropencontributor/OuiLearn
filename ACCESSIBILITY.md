@@ -48,7 +48,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 
 ### Speech and typing
 
-- Nothing is timed. A question waits as long as you need.
+- No exercise is timed. A question waits as long as you need.
 - Text-to-speech uses the device's own engine, which usually works offline once a French voice is installed, with a France or Québec **Accent**, a **Speed** from 0.5× to 1.5×, and **Play automatically** set to **When the French appears**, **After showing the answer**, or **Never**.
 - **Listen** reads a whole text aloud, one paragraph at a time, with the current one highlighted and marked as selected. With a keyboard, L starts it from anywhere on the page and pauses it, the focus starts on **Pause**, and Esc closes the controls.
 - Cards are answered by flipping (**Flip and grade myself**) or by typing (**Type the answer**). The typing screens in Study, Lessons, Conjugation, the phrase trainers, and Common mistakes have a scrollable bar of French accents (`é è ê à â ç ù û ô î ï ë œ`), and so do My notes, with « and » added, and the screen for writing your own cards. The typing screens hide the soft keyboard once the answer is checked. **Strict accents** is off by default.

@@ -63,7 +63,8 @@ class DesktopSpeakerTest {
             speaker.speak("chien", Settings())
             waitFor { log.readLines().size == 3 }
             assertEquals(listOf("chat", "cancel", "chien"), log.readLines())
-            assertEquals("chien", speaker.speaking.value)
+            // The command can write its line before the app has marked the word.
+            waitFor { speaker.speaking.value == "chien" }
         } finally {
             speaker.stop()
         }

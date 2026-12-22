@@ -149,11 +149,12 @@ fun OnboardingScreen(onDone: () -> Unit) {
     val enabled = !leaving && !saving && !restore.busy
 
     // A backup opened from outside the app is the one to start from. Once a word has been studied here
-    // there is something to replace, so the file waits for Settings, which asks first.
+    // there is something to replace, so the file waits for Settings, which asks first. So does a second
+    // file, opened while the first is being read in.
     val opened = LocalOpenedBackup.current
-    LaunchedEffect(opened.file, page) {
+    LaunchedEffect(opened.file, page, restore.busy) {
         val file = opened.file ?: return@LaunchedEffect
-        if (leaving || page == Page.Word || page == Page.Pace) return@LaunchedEffect
+        if (leaving || restore.busy || page == Page.Word || page == Page.Pace) return@LaunchedEffect
         opened.file = null
         page = Page.Welcome
         restore.open(file)

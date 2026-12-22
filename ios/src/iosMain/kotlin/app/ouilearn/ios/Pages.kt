@@ -344,6 +344,8 @@ class Page internal constructor(internal val route: Any, private val pages: Page
     fun dispose() {
         pages.live -= this
         owner.viewModelStore.clear()
+        // A backup opened while the card was being written has waited for this.
+        if (route is EditRoute) pages.deliver()
     }
 
     /** What the screen publishes for the navigation bar. */
@@ -534,11 +536,15 @@ class Pages internal constructor(private val services: IosContainer) {
      * comes back into view. False when there is none to lose.
      */
     internal fun cardFirst(front: Page): Boolean {
+        val host = host ?: return false
         if (front.route is EditRoute) {
-            if (front.holdsBack) front.goBack()
-            return front.holdsBack
+            // Its close button asks if anything has changed, and closes the card if not. [Page.holdsBack]
+            // can't tell: it is false while the app comes back from Files with a backup to open.
+            front.goBack()
+            if (host.front() === front) return true
         }
-        return live.toList().any { it.route is EditRoute && host?.backTo(it) == true }
+        // The newest first, since going back to one closes those over it.
+        return live.toList().asReversed().any { it !== front && it.route is EditRoute && host.backTo(it) }
     }
 
     /** The pages and search wait for setup to be done; the list of shortcuts opens from anywhere. */
@@ -589,6 +595,12 @@ class Pages internal constructor(private val services: IosContainer) {
     private val openedBackup = OpenedBackup()
 
     /**
+     * A backup that was opened and that the pages don't know of yet. Settings stays composed behind the
+     * other tabs, so it would ask about the file over a half-written card as soon as it could see it.
+     */
+    private var waitingBackup: String? = null
+
+    /**
      * Opens what was asked for from outside the app: a study session, the le or la drill or a search,
      * for [text] if there is some, or for the widget and a reminder only the app. Links (`ouilearn://study`, `ouilearn://gender`,
      * `ouilearn://lookup?q=chat`), the actions under the app's icon and the Shortcuts actions all come
@@ -618,18 +630,28 @@ class Pages internal constructor(private val services: IosContainer) {
             files.contentsOfDirectoryAtPath(folder, null)?.filterIsInstance<String>().orEmpty()
                 .map { "$folder/$it" }.filter { it != path }.forEach { files.removeItemAtPath(it, null) }
         }
-        openedBackup.file = path
+        waitingBackup = path
         deliver()
+    }
+
+    private fun showBackup() {
+        openedBackup.file = waitingBackup ?: return
+        waitingBackup = null
     }
 
     internal fun deliver() {
         val host = host?.takeIf { started } ?: return
         val launch = asked
         asked = null
-        val front = host.front() ?: return
-        if (openedBackup.file != null) {
-            // It waits for Settings while there is a half-written card.
+        val front = host.front()
+        if (front == null) {
+            showBackup()
+            return
+        }
+        if (waitingBackup != null || openedBackup.file != null) {
+            // It waits until a half-written card is saved or closed.
             if (cardFirst(front)) return
+            showBackup()
             front.closePresented()
             host.showTabStart(tabRoutes.indexOf(SettingsRoute))
             return

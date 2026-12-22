@@ -184,6 +184,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var rootHasFocus by remember { mutableStateOf(false) }
     // How often the search was asked for while it was open already, which puts the cursor back in its field.
     var searchTicks by remember { mutableIntStateOf(0) }
+    val leaving = remember { LeaveQuestion() }
+    fun isOpen(tab: Tab) = runCatching { nav.getBackStackEntry(tab.route) }.isSuccess
     fun goToTab(tab: Tab) {
         if (nav.currentDestination?.let(tab.matches) == true) {
             if (tab.route == SettingsRoute) settingsResetTick++
@@ -191,13 +193,17 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             reselectTicks = reselectTicks.mapIndexed { j, n -> if (j == i) n + 1 else n }
             return
         }
+        // A page opened from another tab waits there until that tab is opened again. Any other would be
+        // gone, so a half-written card asks first, and one under the search comes back into view.
+        val waits = tabs.any { it !== tab && it.route != TodayRoute && isOpen(it) }
+        if (!waits && (leaving.ask() || nav.popBackStack<EditRoute>(inclusive = false))) return
         haptics.tick()
         if (tab.route == SettingsRoute) settingsResetTick++
         // The tab a page was opened from takes it back to that tab's own page.
         if (tab.route != TodayRoute && nav.popBackStack(tab.route, inclusive = false)) return
         // The search, or another page of Browse, opened over a different tab goes now, rather than being
         // what that tab comes back to.
-        if (runCatching { nav.getBackStackEntry(BrowseRoute) }.isFailure) {
+        if (!isOpen(tabs[TAB_BROWSE])) {
             while (nav.currentDestination?.let(::inBrowse) == true) if (!nav.popBackStack()) break
             if (nav.currentDestination?.let(tab.matches) == true) return
         }
@@ -348,6 +354,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         LocalSidebarPadding provides sidebarPadding,
         app.ouilearn.ui.components.LocalSidebar provides sidebar,
         LocalKeyHandlers provides keyHandlers,
+        LocalLeaveQuestion provides leaving,
         LocalPageKeys provides pageKeys,
         LocalShowShortcuts provides (hasHardwareKeyboard() && layoutSettings?.keyHints != false),
     ) {

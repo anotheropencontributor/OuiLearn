@@ -412,6 +412,7 @@ Code: `ui/components/WideLayout.kt`, `ui/Tabs.kt`.
   - Without the sidebar, the rail sits in an `AnimatedVisibility`. It slides out on the screen spring when a screen opens from a tab, and back in on return, keeping the tab it came from marked while it goes.
   - From 1200 dp (`SIDEBAR_SCREEN_DP`) the rail becomes a `Sidebar`. It has the tab names with their shortcuts, a button that opens the search with the cursor in its field, and today's progress and streak at the foot.
   - On a screen that isn't one of the five tabs, once setup is done, the sidebar folds to its icons (80 dp, `SIDEBAR_FOLDED`) with a short slide. `screen<T>` pads the screen by that width through `LocalSidebarPadding`. Tab screens are always padded by the open width, so nothing shifts while it moves.
+  - The tab a page was opened from goes back to that tab's own page. When that would drop a card with unsaved changes, the page asks first (`AskBeforeLeaving`). Another tab keeps the page for later.
   - Beside the sidebar (`LocalSidebar`), Today's goal shows the routine under it instead of the streak, which the sidebar already shows.
 - Page widths:
   - Every route goes through `screen<T>` (or `TabBox` for a tab), which wraps it in `PageColumn` (`ui/components/WideLayout.kt`). That gives the page at most 840 dp (`ReadableWidth`) for what it has under its top bar.

@@ -49,6 +49,7 @@ import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Register
+import app.ouilearn.ui.AskBeforeLeaving
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
@@ -141,6 +142,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, onDone: (String?) 
     val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     app.ouilearn.ui.platform.BackHandler(enabled = dirty && resumed) { confirmDiscard = true }
+    AskBeforeLeaving(enabled = dirty && resumed) { confirmDiscard = true }
 
     val frenchHint = androidx.compose.foundation.text.KeyboardOptions(
         hintLocales = androidx.compose.ui.text.intl.LocaleList(

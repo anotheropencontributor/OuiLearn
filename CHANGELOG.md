@@ -101,6 +101,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Page Down and Page Up scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or ⌘↑ and ⌘↓ on a Mac or an iPad). As in a web browser, they move the list you last clicked, or the page's main list, so a page with a panel beside it scrolls its text until you click the panel. The same keys work with a keyboard on an Android tablet or an iPad. In a text with pages in Reading, Page Down reads to the end of a page before it turns to the next one, and Page Up turns back to the end of the page before. The left and right arrows still turn the page at once. The list of keyboard shortcuts (Ctrl /) has them all.
 - On Fedora and other systems that install the `.rpm`, each update took OuiLearn out of the applications menu, so it no longer showed in the launcher or in KRunner. The `.rpm` now keeps it there, also when updating from 1.1.0. Where it is already missing, a command in the install guide puts it back.
 - On Linux, a word tapped while another was being read could stay silent, and a speech command that stopped early could close the app. Both are fixed.
+- Quitting OuiLearn while a page was still loading could end in a crash. Progress was already saved by then. It now quits normally.
 
 ### Setup
 
@@ -128,6 +129,8 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ### Study and backups
 
+- When your device is out of space, OuiLearn keeps the answer you just gave and says at the top of the page that it isn't saved yet, with **Try again**. The same goes for marks, notes, your own cards, settings, and results in lessons and trainers. Before, the app closed at your next answer.
+- Android's device backup now has room for a long history. Android leaves an app out of it past 25 MB, which used to happen after one to two years of daily study. OuiLearn now sends a compressed copy once your data no longer fits, with room for about 800,000 reviews.
 - The study calendar goes by the goal each day had. A new goal no longer changes which past days show as met. Its days are also larger, so they are easier to tap.
 - The days of a routine show a tick when they are picked.
 - Now and then, **Hard** showed a longer interval than **Good**, or **Good** a longer one than **Easy**, because each got its own small random shift. They now share one, so the buttons keep their order.
@@ -139,7 +142,6 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - Once every card in the levels, card types, and card sets you chose has been started, Today says so and where to add more, instead of saying that new cards come tomorrow.
 - With TalkBack, the rating buttons say in words when the card comes back ("in 3 days", not "3 d"), and which one a typed answer suggests.
 - A routine's **New words** item no longer asks for more new cards than are left, so the routine can still be done once you have started them all.
-- The note beside **Automatic backups** says that Android's device backup can leave OuiLearn out after a year or two of daily study, not years.
 - Large numbers, such as points, minutes studied, long streaks, and the results in Browse, are grouped by thousands (12,345 rather than 12345).
 - With a keyboard attached, the cursor is in the answer field at each typed question in lessons, Common mistakes, Conjugation, and the phrase trainers. Before, you had to click the field again after every question.
 - **Swipe gestures** also move Conjugation and the phrase trainers on to the next question once you have answered, as its description says. A swipe there used to do nothing, or leave the page.
@@ -157,6 +159,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 - When you protect a backup with a password, the dialog says when the two passwords don't match, and Enter confirms.
 - More buttons show their names under the mouse, and TalkBack finds more headings.
 - With the dark theme, the lists in Topics and under each ending in Le or la no longer stand on darker blocks.
+- In a long text, the page you opened first can be chosen again from the list of pages. Choosing it did nothing before.
 
 ## 1.1.0 (versionCode 24)
 

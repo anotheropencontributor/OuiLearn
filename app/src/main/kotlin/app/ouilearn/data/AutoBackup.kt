@@ -120,7 +120,7 @@ object AutoBackup {
                     earlier.filter { it.first != finalUri }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
                     AutoBackupSchedule.outdated(children(resolver, tree), LocalDate.now().toKotlinLocalDate()) { it.second }
                         .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
-                    container.settings.update { it.copy(lastAutoBackup = System.currentTimeMillis()) }
+                    container.settings.record { it.copy(lastAutoBackup = System.currentTimeMillis()) }
                     true
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e

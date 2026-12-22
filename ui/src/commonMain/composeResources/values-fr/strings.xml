@@ -895,7 +895,6 @@
     </plurals>
     <string name="auto_backup_failed">Impossible d’enregistrer dans ce dossier. Choisissez-le de nouveau.</string>
     <string name="auto_backup_kept">Rien à sauvegarder pour l’instant. Les sauvegardes déjà présentes dans ce dossier n’ont pas été modifiées.</string>
-    <string name="system_backup_note">La sauvegarde de l’appareil faite par Android n’inclut plus OuiLearn dès que l’application contient plus de 25 Mo, ce qu’une ou deux années d’étude quotidienne peuvent atteindre. Les sauvegardes automatiques n’ont pas cette limite.</string>
     <string name="store_backup_title">Gardez une copie de votre progression</string>
     <string name="store_backup_body">Cette copie de OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les Réglages, récupère tout.</string>
     <string name="store_backup_choose">Choisir un dossier</string>
@@ -1632,4 +1631,8 @@
     <string name="offer_known_dialog">La page suivante montre les %1$s mots qui restent, tous cochés. Décochez ceux que vous voulez apprendre, puis choisissez « Je les connais ». Les mots connus reviennent quand même tous les quelques mois.</string>
     <string name="offer_known_show">Voir les mots</string>
     <string name="offer_known_keep">Continuer à les vérifier</string>
+    <string name="unsaved_body">Pas encore enregistré. Votre appareil manque peut-être d’espace. Gardez OuiLearn ouvert.</string>
+    <string name="unsaved_still">Toujours pas enregistré. Libérez de l’espace sur votre appareil et, en attendant, gardez OuiLearn ouvert.</string>
+    <string name="unsaved_retry">Réessayer</string>
+    <string name="unsaved_saved">Enregistré</string>
 </resources>

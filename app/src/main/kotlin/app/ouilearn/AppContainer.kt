@@ -20,6 +20,8 @@ import app.ouilearn.data.AppData
 import app.ouilearn.data.AutoBackup
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.ProgressMove
+import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.addEarlierProgress
 import app.ouilearn.data.openDatabase
 import app.ouilearn.data.settingsStore
 import app.ouilearn.sound.AndroidSounds
@@ -60,9 +62,6 @@ class AppContainer private constructor(
     /** Writes today's automatic backup now; false when the folder can't be written to. */
     override suspend fun autoBackupNow(): Boolean = AutoBackup.run(context, this)
 
-    // Android's device backup leaves the app out once its data passes 25 MB.
-    override val systemBackupLimited = true
-
     /** Serializes backups against restore and reset so a backup never reads a half-replaced database. */
     suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
 
@@ -78,7 +77,10 @@ class AppContainer private constructor(
                 store = { name -> AndroidKeyValueStore(context, name) },
                 log = { message, error -> Log.e("OuiLearn", message, error) },
                 // An update from a version that kept progress in preferences files copies it into the database first.
-                beforeLoad = { ProgressMove(context, database).run() },
+                beforeLoad = {
+                    ProgressMove(context, database).run()
+                    addEarlierProgress(context, database, SettingsRepository(context.settingsStore))
+                },
             )
         }
 

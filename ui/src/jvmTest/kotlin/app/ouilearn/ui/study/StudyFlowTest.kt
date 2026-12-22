@@ -26,6 +26,7 @@ import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckInstaller
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Saver
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
@@ -44,6 +45,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
@@ -64,6 +66,7 @@ import org.junit.Test
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class StudyFlowTest {
+    private val main = UnconfinedTestDispatcher()
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var deck: DeckRepository
@@ -88,7 +91,7 @@ class StudyFlowTest {
 
     @Before
     fun setUp() = runBlocking {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
+        Dispatchers.setMain(main)
         db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -109,14 +112,10 @@ class StudyFlowTest {
         Dispatchers.resetMain()
     }
 
-    private suspend fun open(more: Boolean = false): StudyViewModel {
-        val vm = StudyViewModel(
-            deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db),
-            startWithMore = more,
-        )
-        vm.settled { !it.loading }
-        return vm
-    }
+    private fun viewModel(study: StudyRepository = StudyRepository(db), more: Boolean = false) =
+        StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), study, startWithMore = more)
+
+    private suspend fun open(more: Boolean = false): StudyViewModel = viewModel(more = more).also { vm -> vm.settled { !it.loading } }
 
     /** Waits for [condition], then a moment more, so the save that led to it has finished. */
     private suspend fun StudyViewModel.settled(condition: (StudyUiState) -> Boolean): StudyUiState {
@@ -132,6 +131,44 @@ class StudyFlowTest {
         reveal()
         grade(rating)
         return settled { it.card == null || it.cardToken != token }
+    }
+
+    /** Holds every save until it is opened, as a full disk does. */
+    private class Gate : Saver {
+        val open = MutableStateFlow(true)
+
+        override suspend fun <R> save(block: suspend (again: Boolean) -> R): R {
+            open.first { it }
+            return block(false)
+        }
+    }
+
+    /** While an answer can't be saved the card stays, a second tap does nothing, and no other session starts. */
+    @Test
+    fun anAnswerThatCantBeSavedKeepsItsCard() = runBlocking {
+        val gate = Gate()
+        val study = StudyRepository(db, gate)
+        val vm = viewModel(study)
+        val shown = vm.settled { !it.loading }
+        gate.open.value = false
+        vm.reveal()
+        vm.grade(Rating.Good)
+        assertFalse(vm.state.value.saving)
+        main.scheduler.advanceTimeBy(1_000)
+        assertEquals(shown.cardToken, vm.settled { it.saving }.cardToken)
+        vm.grade(Rating.Again)
+
+        val next = viewModel(study)
+        delay(300)
+        assertTrue(next.state.value.loading)
+
+        gate.open.value = true
+        val after = vm.settled { it.cardToken != shown.cardToken }
+        assertFalse(after.saving)
+        assertEquals(1, after.reviewed)
+        assertEquals(1, db.reviews().all().size)
+        val first = next.settled { !it.loading }.card
+        assertFalse(first?.entryId == shown.card?.entryId && first?.state == CardState.New)
     }
 
     /** The day's new cards, each answered once, so each is in a step that ends in ten minutes. */

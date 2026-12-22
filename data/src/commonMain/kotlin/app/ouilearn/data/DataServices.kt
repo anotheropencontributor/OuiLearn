@@ -51,6 +51,12 @@ interface DataServices {
     /** Backups and exports, to files named the way the platform names them, as text: a content URI on Android. */
     val backups: BackupManager<String>
 
+    /** True while a change the learner made couldn't be saved, on a full disk say. It is kept and tried again. */
+    val unsaved: StateFlow<Boolean>
+
+    /** Tries to save what is [unsaved] now. True if nothing is left to save. */
+    suspend fun retryUnsaved(): Boolean
+
     /** Replaces progress with the backup in [source]. */
     suspend fun restore(source: String, password: CharArray?)
 

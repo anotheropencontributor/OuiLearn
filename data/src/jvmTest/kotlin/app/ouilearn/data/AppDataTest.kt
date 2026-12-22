@@ -16,11 +16,16 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.data.db.NoteEntity
+import app.ouilearn.data.db.OuiDatabase
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -40,8 +45,8 @@ class AppDataTest {
     private val errors = mutableListOf<String>()
     private val data = open()
 
-    private fun open(assets: AssetLoader = SourceAssets(), beforeLoad: suspend () -> Unit = {}) = AppData(
-        database = memoryDatabase(),
+    private fun open(assets: AssetLoader = SourceAssets(), database: OuiDatabase = memoryDatabase(), beforeLoad: suspend () -> Unit = {}) = AppData(
+        database = database,
         settingsStore = testSettingsStore(),
         assets = assets,
         files = PathFiles,
@@ -51,8 +56,13 @@ class AppDataTest {
         beforeLoad = beforeLoad,
     )
 
+    private fun close(app: AppData) {
+        runBlocking { app.finish() }
+        app.database.close()
+    }
+
     @After
-    fun tearDown() = runBlocking { data.close() }
+    fun tearDown() = close(data)
 
     @Test
     fun startInstallsTheDecksAndSaysWhenTheyAreReady() = runBlocking {
@@ -101,7 +111,7 @@ class AppDataTest {
             app.start().join()
             assertEquals(versions, app.settings.current().deckVersions)
         } finally {
-            app.close()
+            close(app)
         }
     }
 
@@ -117,7 +127,7 @@ class AppDataTest {
             app.start().join()
             assertTrue(app.deckReady.value)
         } finally {
-            app.close()
+            close(app)
         }
     }
 
@@ -143,13 +153,32 @@ class AppDataTest {
     }
 
     @Test
+    fun quittingLeavesPagesReadingAndTheDatabaseFileWhole() = runBlocking {
+        val file = File(tempDir(), OuiDatabase.NAME)
+        val app = open(database = fileDatabase(file))
+        app.database.notes().upsert(listOf(NoteEntity("lx-etre-verb", "a note", 1L)))
+        val pages = List(4) { launch(Dispatchers.IO) { while (isActive) app.database.notes().all() } }
+        try {
+            app.finish()
+            // The file alone, without its log.
+            val copy = fileDatabase(file.copyTo(File(tempDir(), OuiDatabase.NAME)))
+            assertEquals("a note", copy.notes().all().single().text)
+            copy.close()
+            assertTrue(pages.all { it.isActive })
+        } finally {
+            pages.forEach { it.cancelAndJoin() }
+            close(app)
+        }
+    }
+
+    @Test
     fun progressIsReadBeforeTheContainerIsUsed() {
         var moved = false
         val other = open(beforeLoad = { moved = true })
         try {
             assertTrue(moved)
         } finally {
-            runBlocking { other.close() }
+            close(other)
         }
     }
 
@@ -215,12 +244,5 @@ class AppDataTest {
         }
         assertTrue("the restore ran while the backup held the data", withTimeout(30_000) { restore.await() })
         writer.join()
-    }
-
-    /** Backups as plain file paths, as the desktop names them. */
-    private object PathFiles : DocumentFiles<String> {
-        override fun readStart(file: String, limit: Int): ByteArray = File(file).inputStream().use { it.readNBytes(limit) }
-
-        override fun write(file: String, bytes: ByteArray) = File(file).writeBytes(bytes)
     }
 }

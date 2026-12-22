@@ -13,6 +13,8 @@
     <application
         android:name=".OuiLearnApp"
         android:allowBackup="true"
+        android:backupAgent=".data.DeviceBackupAgent"
+        android:fullBackupOnly="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -23,6 +25,12 @@
         android:enableOnBackInvokedCallback="false"
         android:theme="@style/Theme.OuiLearn"
         tools:targetApi="36">
+
+        <!-- Backs up and restores without starting the app, which would open the database while its
+             files are copied or replaced. From Android 16 the system decides unless this is set. -->
+        <property
+            android:name="android.app.backup.PROPERTY_USE_RESTRICTED_BACKUP_MODE"
+            android:value="true" />
 
         <!-- A new interface language is applied in place (OuiLearnActivity.onConfigurationChanged),
              so the screens change their words where they are instead of starting again. -->

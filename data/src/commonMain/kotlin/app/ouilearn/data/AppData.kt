@@ -14,6 +14,7 @@ package app.ouilearn.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.copyLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -49,22 +50,25 @@ class AppData(
     private val log: (message: String, error: Throwable) -> Unit,
     beforeLoad: suspend () -> Unit = {},
 ) : DataServices {
-    override val settings = SettingsRepository(settingsStore)
-
     override val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+    // Counts for the routine go by study day, which starts at the hour chosen in Settings.
+    val progress = Progress(database, scope) {
+        StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis())
+    }
+    private val writer = progress.writer
+    override val unsaved = writer.unsaved
+
+    override val settings = SettingsRepository(settingsStore, writer)
     override val content = ContentRepository(assets)
-    override val deck = DeckRepository(database, settings, content)
-    override val study = StudyRepository(database)
+    override val deck = DeckRepository(database, settings, content, writer)
+    override val study = StudyRepository(database, writer)
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))
 
     /** Keeps the latest settings warm, so a recreated screen has them from its first frame. */
     override val settingsState: StateFlow<Settings?> = settings.settings.stateIn(scope, SharingStarted.Eagerly, null)
 
-    // Counts for the routine go by study day, which starts at the hour chosen in Settings.
-    val progress = Progress(database, scope) {
-        StudyDay(settingsState.value?.dayStartHour ?: Settings().dayStartHour).dayNumber(nowMillis())
-    }
     override val genderHistory = progress.gender
     override val lessonProgress = progress.lessons
     override val activityProgress = progress.activity
@@ -177,6 +181,8 @@ class AppData(
         phraseSetup.clear()
     }
 
+    override suspend fun retryUnsaved(): Boolean = writer.retry()
+
     private val replacing = Mutex()
 
     /** Keeps a backup from reading the database while a restore or reset replaces it. */
@@ -190,10 +196,21 @@ class AppData(
         scope.async { replacing.withLock { block() } }.await()
     }
 
-    /** Lets the last progress saves finish, then closes the database, for an app that is quitting. */
-    suspend fun close() {
-        withTimeoutOrNull(CLOSE_WAIT_MILLIS) { progress.flush() }
-        database.close()
+    /**
+     * Lets the last progress saves finish and copies the log into the database file, for an app that
+     * is quitting. The database stays open: a page may still be reading, Room doesn't wait for it
+     * before closing, and SQLite then crashes.
+     */
+    suspend fun finish() {
+        withTimeoutOrNull(FINISH_WAIT_MILLIS) {
+            progress.flush()
+            try {
+                database.copyLog()
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                log("Could not copy the log into the database file", e)
+            }
+        }
     }
 
     companion object {
@@ -204,6 +221,6 @@ class AppData(
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
 
-        private const val CLOSE_WAIT_MILLIS = 3_000L
+        private const val FINISH_WAIT_MILLIS = 3_000L
     }
 }

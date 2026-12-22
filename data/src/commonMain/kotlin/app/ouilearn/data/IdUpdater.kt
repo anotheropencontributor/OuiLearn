@@ -56,7 +56,7 @@ class IdUpdater(
         lastActivity?.rename(ids)
         readingPositions?.rename(ids.readings)
         val current = settings.current()
-        if (current.withCurrentIds(ids) != current) settings.update { it.withCurrentIds(ids) }
+        if (current.withCurrentIds(ids) != current) settings.record { it.withCurrentIds(ids) }
     }
 
     private suspend fun moveEntries(table: IdTable) {

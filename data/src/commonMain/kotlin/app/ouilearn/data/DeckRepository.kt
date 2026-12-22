@@ -54,7 +54,6 @@ import kotlin.concurrent.atomics.plusAssign
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.Flow
@@ -84,6 +83,7 @@ class DeckRepository(
     private val db: OuiDatabase,
     private val settings: SettingsRepository,
     val content: ContentRepository,
+    private val saver: Saver = Saver.Once,
 ) {
     private val installer = DeckInstaller(db)
 
@@ -197,7 +197,7 @@ class DeckRepository(
         ids.chunked(QUERY_CHUNK).flatMap { db.notes().forEntries(it) }.associate { it.entryId to it.text }
 
     suspend fun saveNote(id: String, text: String) {
-        withContext(NonCancellable) {
+        saver.save {
             if (text.isBlank()) db.notes().delete(id) else db.writeTransaction {
                 // A note saved as its card is deleted would stay behind, in every backup, with no card.
                 if (db.entries().get(id) != null) db.notes().upsert(listOf(NoteEntity(id, text.trim(), nowMillis())))
@@ -216,7 +216,7 @@ class DeckRepository(
             if ((installed[file.id] ?: 0) >= file.version) continue
             installer.install(DeckParser.parse(content.deckJson(file)))
             invalidateCaches()
-            settings.update { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }
+            settings.record { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }
             if (settings.current().listeningCards) db.cards().addListeningCards()
             updated += file.id
         }
@@ -585,15 +585,15 @@ class DeckRepository(
             notes = entry.notes?.let(::composeAccents),
         )
         val listening = settings.current().listeningCards
-        withContext(NonCancellable) {
+        saver.save {
             db.writeTransaction {
                 db.entries().upsert(listOf(saved.toEntity(CUSTOM_DECK, custom = true, nowMillis())))
                 db.cards().insertIfMissing(DeckInstaller.newCards(id, listening))
             }
+            // After the change is saved, so a list built meanwhile can't be kept with the old cards.
+            // A card made from a tapped word is found in texts opened from now on.
+            invalidateCaches()
         }
-        // After the change is saved, so a list built meanwhile can't be kept with the old cards.
-        // A card made from a tapped word is found in texts opened from now on.
-        invalidateCaches()
         return id
     }
 
@@ -647,14 +647,14 @@ class DeckRepository(
     }
 
     suspend fun deleteCustom(id: String) {
-        withContext(NonCancellable) {
+        saver.save {
             db.writeTransaction {
                 db.cards().deleteFor(listOf(id))
                 db.entries().delete(listOf(id))
                 db.notes().delete(id)
             }
+            invalidateCaches()
         }
-        invalidateCaches()
     }
 
     companion object {

@@ -11,16 +11,12 @@
 
 package app.ouilearn.data
 
-import androidx.room.Room
 import androidx.room.useReaderConnection
 import androidx.room.useWriterConnection
-import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -38,10 +34,7 @@ class WalSizeTest {
     fun theLogShrinksAfterTheFirstInstall() = runBlocking {
         val file = File(tempDir(), OuiDatabase.NAME)
         val log = File(file.path + "-wal")
-        val db = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(file.absolutePath))
-            .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
-            .setQueryCoroutineContext(Dispatchers.IO)
-            .build()
+        val db = fileDatabase(file)
         try {
             assertTrue(db.entries().allIds().isEmpty())
             val writer = db.useWriterConnection { t -> t.usePrepared("PRAGMA journal_size_limit") { it.step(); it.getLong(0) } }

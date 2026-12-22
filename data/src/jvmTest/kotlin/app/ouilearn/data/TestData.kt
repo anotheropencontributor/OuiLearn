@@ -31,6 +31,13 @@ fun memoryDatabase(): OuiDatabase =
         .setQueryCoroutineContext(Dispatchers.IO)
         .build()
 
+/** A database in [file], opened as the desktop does. */
+fun fileDatabase(file: File): OuiDatabase =
+    OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(file.absolutePath))
+        .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
+        .setQueryCoroutineContext(Dispatchers.IO)
+        .build()
+
 /** The progress stores on [db], saving in the background as the app does. */
 fun testProgress(db: OuiDatabase, today: () -> Long = { todayEpochDay() }) =
     Progress(db, CoroutineScope(SupervisorJob() + Dispatchers.IO), today)
@@ -63,4 +70,11 @@ object PlainFiles : DocumentFiles<File> {
     override fun readStart(file: File, limit: Int): ByteArray = file.inputStream().use { it.readNBytes(limit) }
 
     override fun write(file: File, bytes: ByteArray) = file.writeBytes(bytes)
+}
+
+/** The same by path, as the desktop names them. */
+object PathFiles : DocumentFiles<String> {
+    override fun readStart(file: String, limit: Int): ByteArray = PlainFiles.readStart(File(file), limit)
+
+    override fun write(file: String, bytes: ByteArray) = PlainFiles.write(File(file), bytes)
 }

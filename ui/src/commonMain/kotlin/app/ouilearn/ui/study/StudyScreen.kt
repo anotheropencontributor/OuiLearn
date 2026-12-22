@@ -1173,6 +1173,7 @@ private fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, u
             Key.Four, Key.NumPad4 -> Rating.Easy
             else -> return@KeyHandler false
         }
+        if (state.saving) return@KeyHandler true
         haptics.answer(rating != Rating.Again)
         vm.grade(rating)
         true
@@ -1710,6 +1711,7 @@ private fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                         }
                         Button(
                             onClick = { onRate(rating) },
+                            enabled = !state.saving,
                             shapes = pressShapes(),
                             colors = colors,
                             modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics {

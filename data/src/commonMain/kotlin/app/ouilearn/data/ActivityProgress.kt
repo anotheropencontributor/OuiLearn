@@ -95,7 +95,34 @@ class ActivityProgress(
         val goalDays: Set<Long> = emptySet(),
         /** The last study day [goalDays] is complete for, once the reviews have been gone through. */
         val goalChecked: Long = Long.MIN_VALUE,
-    )
+    ) {
+        /**
+         * This and what was done in [later], a history of its own that began after it. [goalChecked]
+         * stays, so the days since are worked out from the reviews of both.
+         */
+        fun plus(later: State): State {
+            val a = totals
+            val b = later.totals
+            return copy(
+                totals = ActivityTotals(
+                    readingsDone = a.readingsDone + b.readingsDone,
+                    genderRight = a.genderRight + b.genderRight,
+                    mistakeDrills = a.mistakeDrills + b.mistakeDrills,
+                    situationDrills = a.situationDrills + b.situationDrills,
+                    conjugationRight = a.conjugationRight + b.conjugationRight,
+                    expressionsRight = a.expressionsRight + b.expressionsRight,
+                    constructionsRight = a.constructionsRight + b.constructionsRight,
+                    linkingRight = a.linkingRight + b.linkingRight,
+                ),
+                daily = if (later.daily.day >= daily.day) later.daily else daily,
+                routineDays = routineDays + later.routineDays,
+                celebratedDay = maxOf(celebratedDay, later.celebratedDay),
+                readToday = if (later.readTodayDay >= readTodayDay) later.readToday else readToday,
+                readTodayDay = maxOf(readTodayDay, later.readTodayDay),
+                goalDays = goalDays + later.goalDays,
+            )
+        }
+    }
 
     private var state = State()
 
@@ -299,25 +326,9 @@ class ActivityProgress(
         _routineDays.value = s.routineDays
     }
 
-    private suspend fun save(s: State) {
-        db.progress().replaceActivity(
-            counts = toCounts(s).map { (name, value) -> ActivityCountEntity(name, value) },
-            readingsDone = s.totals.readingsDone.map(::ReadingDoneEntity),
-            readingsToday = s.readToday.map(::ReadingTodayEntity),
-            routineDays = s.routineDays.map(::RoutineDayEntity),
-            goalDays = s.goalDays.map(::GoalDayEntity),
-        )
-    }
+    private suspend fun save(s: State) = save(db, s)
 
-    private suspend fun read(): State {
-        val dao = db.progress()
-        return fromCounts(
-            dao.activityCounts().associate { it.name to it.value },
-            readingsDone = dao.readingsDone().toSet(),
-            readToday = dao.readingsToday().toSet(),
-            routineDays = dao.routineDays().toSet(),
-        ).copy(goalDays = dao.goalDays().toSet())
-    }
+    private suspend fun read(): State = read(db)
 
     companion object {
         // Names in activity_counts. They are stored names (docs/DATA.md), the same as the keys of
@@ -334,6 +345,26 @@ class ActivityProgress(
         const val READ_TODAY_DAY = "read_today_day"
         const val CELEBRATED = "routine_celebrated"
         const val GOAL_CHECKED = "goal_checked"
+
+        internal suspend fun save(db: OuiDatabase, s: State) {
+            db.progress().replaceActivity(
+                counts = toCounts(s).map { (name, value) -> ActivityCountEntity(name, value) },
+                readingsDone = s.totals.readingsDone.map(::ReadingDoneEntity),
+                readingsToday = s.readToday.map(::ReadingTodayEntity),
+                routineDays = s.routineDays.map(::RoutineDayEntity),
+                goalDays = s.goalDays.map(::GoalDayEntity),
+            )
+        }
+
+        internal suspend fun read(db: OuiDatabase): State {
+            val dao = db.progress()
+            return fromCounts(
+                dao.activityCounts().associate { it.name to it.value },
+                readingsDone = dao.readingsDone().toSet(),
+                readToday = dao.readingsToday().toSet(),
+                routineDays = dao.routineDays().toSet(),
+            ).copy(goalDays = dao.goalDays().toSet())
+        }
 
         fun toCounts(s: State): Map<String, Long> = buildMap {
             put(GENDER, s.totals.genderRight.toLong())

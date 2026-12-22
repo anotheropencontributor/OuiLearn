@@ -89,7 +89,13 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 | `readings_done`, `readings_today`, `routine_days` | `readingId`, `day` | Texts read, texts opened today, and study days with the whole routine done |
 | `goal_days` | `day` | Study days on which the daily goal was met, as they happened (`ActivityProgress`) |
 
-The progress stores in the last five rows (`data/Progress.kt`) answer from memory. They save in the background through `ProgressWriter`, one save at a time and in order. A restore, a reset, or `IdUpdater` writes their tables inside its own transaction through `Progress.replacing`. That waits for earlier saves and reads the stores back afterwards.
+The progress stores in the last five rows (`data/Progress.kt`) answer from memory. They save in the background through `ProgressWriter`, one save at a time and in order.
+
+`ProgressWriter` is also the `Saver` that `StudyRepository`, `DeckRepository`, and `SettingsRepository` save the learner's changes through. It keeps a change that can't be saved and tries it again ([DATA.md](DATA.md#when-a-change-cant-be-saved)). A new kind of change goes through `saver.save` too. Its block may run a second time, so one that adds a row first looks whether it is there. What the app notes for itself, such as the time of the last backup, uses `SettingsRepository.record`, which fails at once instead.
+
+A restore, a reset, or `IdUpdater` writes the stores' tables inside its own transaction through `Progress.replacing`. That waits for earlier saves and reads the stores back afterwards.
+
+`RouteScreen` shows every page under `UnsavedNotice`, on every platform. The notice reads `DataServices.unsaved`, and its **Try again** calls `retryUnsaved`.
 
 Room runs as Kotlin Multiplatform code in `data`. KSP generates the database for each target (`kspAndroid`, `kspJvm`, and the two iOS ones), and `@ConstructedBy(OuiDatabaseConstructor::class)` points Room at the generated constructor on each one.
 

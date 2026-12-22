@@ -116,7 +116,7 @@ class BackupManager<F>(
         deckReady.first { it }
         // Cards, lesson scores and practice counts are replaced in one transaction, so a restore cut
         // short leaves the device's progress as it was.
-        progress.replacing {
+        progress.replacing(all = true) {
             db.writeTransaction {
                 db.reviews().deleteAll()
                 db.notes().deleteAll()
@@ -139,8 +139,11 @@ class BackupManager<F>(
             }
         }
         deck.invalidateCaches()
-        settings.import(backup.settings)
-        if (settings.current().listeningCards) db.cards().addListeningCards()
+        // The backup's cards are in by now, so its settings are kept and tried again if they can't be saved.
+        progress.writer.save {
+            settings.import(backup.settings)
+            if (settings.current().listeningCards) db.cards().addListeningCards()
+        }
     }
 
     /**
@@ -149,7 +152,7 @@ class BackupManager<F>(
      */
     suspend fun reset() = withContext(Dispatchers.IO) {
         deckReady.first { it }
-        progress.replacing {
+        progress.replacing(all = true) {
             db.writeTransaction {
                 db.reviews().deleteAll()
                 db.notes().deleteAll()
@@ -162,7 +165,7 @@ class BackupManager<F>(
             }
         }
         deck.invalidateCaches()
-        settings.reset()
+        progress.writer.save { settings.reset() }
     }
 
     suspend fun exportAnki(target: F, onlyStarted: Boolean) = withContext(Dispatchers.IO) {

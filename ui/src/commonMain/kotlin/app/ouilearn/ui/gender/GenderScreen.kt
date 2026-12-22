@@ -125,8 +125,10 @@ import app.ouilearn.ui.res.settings_gender_advanced
 import app.ouilearn.ui.res.settings_gender_advanced_help
 import app.ouilearn.ui.settings.SwitchRow
 import app.ouilearn.ui.theme.LocalCardFont
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -156,9 +158,9 @@ internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRul
         gender = if (rule.gender == NounGender.Masculine) Gender.Masculine else Gender.Feminine,
         notes = listOfNotNull(rule.note?.en, exceptions).joinToString(" ").ifEmpty { null },
     )
-    val id = container.deck.saveCustom(entry)
-    container.study.prioritise(id)
-    return id
+    return withContext(NonCancellable) {
+        container.deck.saveCustom(entry).also { container.study.prioritise(it) }
+    }
 }
 
 /** The cards for the lesson's own words: the exceptions, and the words that change meaning with their gender. */
@@ -186,9 +188,9 @@ internal suspend fun addExceptionToFsrs(container: AppServices, term: String, ge
         gender = if (gender == NounGender.Masculine) Gender.Masculine else Gender.Feminine,
         pos = "nom",
     )
-    val id = container.deck.saveCustom(entry)
-    container.study.prioritise(id)
-    return id
+    return withContext(NonCancellable) {
+        container.deck.saveCustom(entry).also { container.study.prioritise(it) }
+    }
 }
 
 /** The lesson: endings that give the gender away, their exceptions, and the words that change meaning. */

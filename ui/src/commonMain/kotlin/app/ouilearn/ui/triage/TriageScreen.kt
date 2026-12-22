@@ -100,6 +100,7 @@ import app.ouilearn.ui.res.triage_title
 import app.ouilearn.ui.res.triage_unsure
 import app.ouilearn.ui.res.triage_unsure_help
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -108,6 +109,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -164,13 +166,16 @@ class TriageViewModel(
         viewModelScope.launch {
             try {
                 val settings = _state.value.settings
-                when (choice) {
-                    Sort.Familiar -> study.setFlag(entry.id, Flag.Mastered, settings)
-                    Sort.Unsure -> study.setFlag(entry.id, Flag.Shaky, settings)
-                    Sort.Ignore -> study.setFlag(entry.id, Flag.Ignored, settings)
-                    Sort.Learn -> study.prioritise(entry.id)
+                // Undo must find the word also when the page closes while its mark is being saved.
+                withContext(NonCancellable) {
+                    when (choice) {
+                        Sort.Familiar -> study.setFlag(entry.id, Flag.Mastered, settings)
+                        Sort.Unsure -> study.setFlag(entry.id, Flag.Shaky, settings)
+                        Sort.Ignore -> study.setFlag(entry.id, Flag.Ignored, settings)
+                        Sort.Learn -> study.prioritise(entry.id)
+                    }
+                    history.push(entry.id, choice)
                 }
-                history.push(entry.id, choice)
                 _state.update {
                     it.copy(sorted = it.sorted + 1, counts = it.counts + (choice to (it.counts[choice] ?: 0) + 1))
                 }

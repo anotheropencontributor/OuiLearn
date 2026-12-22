@@ -21,7 +21,7 @@ import androidx.datastore.preferences.preferencesDataStore
 /**
  * The settings file on Android, `files/datastore/settings.preferences_pb`. One store per process:
  * DataStore refuses two on the same file. The name is part of the stored data (see docs/DATA.md),
- * and the Android backup rules include the folder.
+ * and the Android backup rules name the file.
  */
 val Context.settingsStore: DataStore<Preferences> by preferencesDataStore(
     name = "settings",

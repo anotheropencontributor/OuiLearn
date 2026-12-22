@@ -65,10 +65,10 @@ class DesktopContainer private constructor(
     /** Keeps a backup from reading the database while a restore or reset replaces it. */
     suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
 
-    /** Lets the last progress saves finish and closes the database, before the app quits. */
+    /** Stops reading aloud and lets the last progress saves finish, before the app quits. */
     fun close() {
         speaker.stop()
-        runBlocking { data.close() }
+        runBlocking { data.finish() }
     }
 
     private companion object {

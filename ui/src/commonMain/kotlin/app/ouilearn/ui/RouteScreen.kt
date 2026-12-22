@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.Dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
@@ -31,6 +32,7 @@ import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.UnsavedNotice
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.entry.EditEntryScreen
@@ -160,12 +162,16 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
 @Composable
 private fun Centred(page: @Composable () -> Unit) = CentredOverviewFrame(FocusWidth) { _, _ -> page() }
 
-/**
- * The page for [route], with [nav] for where it leads. Returns false for a route it doesn't show,
- * which the caller then shows itself.
- */
+/** The page for [route], with [nav] for where it leads, under a notice while a change couldn't be saved. */
 @Composable
-fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = noSwipe): Boolean {
+fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = noSwipe) {
+    val container = appContainer()
+    val unsaved by container.unsaved.collectAsStateWithLifecycle()
+    UnsavedNotice(unsaved, container::retryUnsaved) { RoutePage(route, nav, tabs, swipe) }
+}
+
+@Composable
+private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame) {
     val container = appContainer()
     val openLink = linkOpener(nav)
     fun showLearn(section: LearnSection) {
@@ -428,7 +434,6 @@ fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = 
             // A new card opens on its page once saved.
             if (saved != null && route.id == null) nav.replace(EntryRoute(saved)) else nav.close()
         }
-        else -> return false
+        else -> Unit
     }
-    return true
 }

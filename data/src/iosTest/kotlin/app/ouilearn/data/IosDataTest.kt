@@ -66,7 +66,8 @@ class IosDataTest {
 
     @AfterTest
     fun tearDown() {
-        runBlocking { data.close() }
+        runBlocking { data.finish() }
+        data.database.close()
         NSFileManager.defaultManager.removeItemAtPath(folder, null)
     }
 

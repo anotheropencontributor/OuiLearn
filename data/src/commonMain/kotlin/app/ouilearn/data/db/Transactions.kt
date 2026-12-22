@@ -23,3 +23,8 @@ import androidx.room.useWriterConnection
  */
 suspend fun <R> OuiDatabase.writeTransaction(block: suspend () -> R): R =
     useWriterConnection { it.immediateTransaction { block() } }
+
+/** Copies what the write-ahead log holds into the database file, as far as the pages reading it allow. */
+suspend fun OuiDatabase.copyLog() {
+    useWriterConnection { it.usePrepared("PRAGMA wal_checkpoint(PASSIVE)") { result -> result.step() } }
+}

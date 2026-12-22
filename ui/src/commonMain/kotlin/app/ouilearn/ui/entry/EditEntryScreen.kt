@@ -318,6 +318,10 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         val cueScroll = rememberScrollState()
         BoxWithConstraints(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()) {
             val columns = LocalWideLayout.current && maxWidth >= TrainerColumnsWidth * readingScale()
+            // A window made narrow folds the second column away, but not what is written in it.
+            LaunchedEffect(columns) {
+                if (!columns && (exampleFr.isNotBlank() || exampleEn.isNotBlank() || notes.isNotBlank())) details = true
+            }
             val needed: @Composable ColumnScope.() -> Unit = {
                 FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus), singleLine = true) {
                     termField = it

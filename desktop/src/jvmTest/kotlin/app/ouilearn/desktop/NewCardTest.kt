@@ -11,6 +11,12 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -28,6 +34,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -93,6 +100,19 @@ class NewCardTest {
             click("Save")
             waitUntil(timeoutMillis = 30_000) { own(app).isNotEmpty() }
             assertEquals("abat-jour" to Gender.Masculine, own(app).single().let { it.term to it.gender })
+        }
+    }
+
+    @Test
+    fun anExampleStaysInSightWhenTheWindowGetsNarrow() = withApp { app ->
+        var width by mutableStateOf(1440.dp)
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Box(Modifier.width(width)) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Add a card")
+            type("Example sentence (French)", "La girouette tourne.")
+            width = 412.dp
+            waitFor("More details")
+            waitFor("La girouette tourne.")
         }
     }
 

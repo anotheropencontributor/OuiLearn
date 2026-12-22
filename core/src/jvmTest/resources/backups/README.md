@@ -9,4 +9,6 @@ that release, and a test for what it adds. The encrypted one uses the password
 
 `1.0.1-gzipped.ouilearn` is `1.0.1.ouilearn` gzipped outside the app, so each platform is tested
 on gzip it didn't write itself. `1.1.0.ouilearn` is gzipped, since 1.1.0 gzips a backup without a
-password unless **Compress backups** is off. Its settings hold `compress_backups`.
+password unless **Compress backups** is off. Its settings hold `compress_backups`. `1.2.0.ouilearn`
+holds `strict_accents_search`, `gender_advanced_exceptions`, and `declined_offers`, and cards for
+« deux » and « et quart ».

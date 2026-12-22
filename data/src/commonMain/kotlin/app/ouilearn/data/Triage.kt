@@ -34,6 +34,19 @@ object Triage {
     } && (sort != Sort.Unsure || cards.any { it.flag == Flag.Shaky })
 }
 
+/**
+ * The mark a word has, from its cards: what `flagRank` says in a list. Not sure goes card by card, so
+ * the word no longer has it once one card has settled.
+ */
+fun List<CardEntity>.mark(): Flag = when {
+    any { it.flag == Flag.Ignored } -> Flag.Ignored
+    any { it.flag == Flag.Mastered } -> Flag.Mastered
+    any { it.flag == Flag.Shaky } && none { it.flag == Flag.None && it.reps > 0 && it.state in PAST_STEPS } -> Flag.Shaky
+    else -> Flag.None
+}
+
+private val PAST_STEPS = setOf(CardState.Review, CardState.Relearning)
+
 /** Something kept outside the database that names entries, and so follows them when their IDs change. */
 fun interface RenamesIds {
     fun rename(table: IdTable)

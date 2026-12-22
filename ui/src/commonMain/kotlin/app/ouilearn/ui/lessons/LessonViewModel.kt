@@ -54,7 +54,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 enum class LessonStage { Learn, Practise, Finished }
 
 /** A word the lesson uses, as the learner's region writes it. */
-data class LessonWord(val id: String, val term: String, val known: Boolean, val touched: Boolean)
+data class LessonWord(val id: String, val term: String, val started: Boolean, val known: Boolean, val touched: Boolean)
 
 data class LessonUi(
     val lesson: Lesson? = null,
@@ -109,8 +109,8 @@ class LessonViewModel(
     private val _state = MutableStateFlow(LessonUi())
     val state: StateFlow<LessonUi> = _state.asStateFlow()
     private var library: List<Lesson> = emptyList()
-    /** Of every lesson's words, the ones the learner knows: what to suggest after this lesson depends on them. */
-    private var knownWords: Set<String> = emptySet()
+    /** Of every lesson's words, the ones the learner has started: what to suggest after this lesson depends on them. */
+    private var startedWords: Set<String> = emptySet()
     val words = WordTools(deck, deckReady, settingsRepo, speaker, study, viewModelScope) { added ->
         _state.update { s -> s.copy(words = s.words.map { if (it.id == added) it.copy(touched = true) else it }) }
     }
@@ -145,10 +145,11 @@ class LessonViewModel(
         deckReady.first { it }
         val region = settingsRepo.current().region
         val entries = deck.getAll(lesson.words)
-        knownWords = deck.knownAmong(library.flatMapTo(HashSet()) { it.words })
+        startedWords = deck.startedAmong(library.flatMapTo(HashSet()) { it.words })
+        val known = deck.knownAmong(lesson.words)
         val touched = study.touchedAmong(lesson.words)
         val words = lesson.words.mapNotNull { wid ->
-            entries[wid]?.let { LessonWord(wid, it.shownTerm(region), wid in knownWords, wid in touched) }
+            entries[wid]?.let { LessonWord(wid, it.shownTerm(region), wid in startedWords, wid in known, wid in touched) }
         }
         _state.update { it.copy(words = words) }
     }
@@ -193,7 +194,7 @@ class LessonViewModel(
         activityProgress.recordLesson()
         val done = LessonProgress.done(lessonProgress.records.value, lessonProgress.marks.value)
         val next = Lessons.follow(library, lesson, s.settings.startLevel, done) { l ->
-            if (l.words.isEmpty()) 0f else l.words.count { it in knownWords }.toFloat() / l.words.size
+            if (l.words.isEmpty()) 0f else l.words.count { it in startedWords }.toFloat() / l.words.size
         }
         _state.update { it.copy(stage = LessonStage.Finished, newBest = newBest, next = next, sentencesAdded = 0) }
         sounds.play(Sound.Done, s.settings)

@@ -589,7 +589,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
      */
     suspend fun nextLevel(settings: Settings): NextLevel? {
         val scope = StudyScope(settings)
-        suspend fun count(level: Level) = db.cards().levelProgress(scope, level.name)
+        suspend fun count(level: Level) = db.cards().levelStarted(scope, level.name)
         fun mostlyStarted(count: LevelCount) = count.total > 0 && count.started >= count.total * MOST_OF_A_LEVEL
         val now = count(settings.startLevel)
         if (!mostlyStarted(now)) return null

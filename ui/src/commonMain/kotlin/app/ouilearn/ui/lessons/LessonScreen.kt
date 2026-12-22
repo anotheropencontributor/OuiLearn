@@ -395,8 +395,8 @@ private fun LearnPage(
                                     onClick = { onWordChip(w.id) },
                                     label = { Text(fr(w.term), modifier = Modifier.padding(vertical = 6.dp)) },
                                     // The tick alone says nothing to TalkBack.
-                                    modifier = if (w.known) Modifier.semantics { stateDescription = studied } else Modifier,
-                                    leadingIcon = if (w.known) {
+                                    modifier = if (w.started) Modifier.semantics { stateDescription = studied } else Modifier,
+                                    leadingIcon = if (w.started) {
                                         { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) }
                                     } else {
                                         null

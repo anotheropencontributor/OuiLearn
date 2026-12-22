@@ -102,11 +102,17 @@ enum class GoalKind {
 
     /** Days the whole routine was done. */
     RoutineDays,
+
+    /** Words the learner knows, each counted once whatever its cards. */
+    WordsKnown,
     ;
+
+    /** Goals on cards from earlier versions stay, but a new one counts words. */
+    val offered: Boolean get() = this != CardsLearned
 
     val suggested: Int
         get() = when (this) {
-            CardsLearned -> 1_000
+            CardsLearned, WordsKnown -> 1_000
             StreakDays -> 30
             Lessons -> 20
             Readings -> 10

@@ -66,9 +66,10 @@ fun EntryRow.status(): Status = when (flagRank) {
     2 -> Status.Mastered
     1 -> Status.Shaky
     else -> when {
-        learningCards > 0 -> Status.Learning
+        // Known by one of its cards, even while another is new or in its first steps.
+        known -> Status.Known
         newCards == totalCards -> Status.New
-        else -> Status.Known
+        else -> Status.Learning
     }
 }
 

@@ -94,7 +94,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.db.HardWord
-import app.ouilearn.data.db.LevelCount
+import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.WordMenu
@@ -267,6 +267,7 @@ fun StatsScreen(
                     GoalKind.Readings to activity.readingsDone.size,
                     GoalKind.Reviews to o.totalReviews,
                     GoalKind.RoutineDays to (routineToday?.doneDays?.size ?: 0),
+                    GoalKind.WordsKnown to o.wordsKnown,
                 )
                 RoutineCard(
                     today = routineToday,
@@ -864,9 +865,9 @@ private fun maturityLabel(m: Maturity) = stringResource(
     },
 )
 
-/** How many words have been started at each CEFR level. */
+/** How many words the learner knows at each CEFR level. */
 @Composable
-private fun LevelsCard(levels: List<LevelCount>, modifier: Modifier = Modifier) {
+private fun LevelsCard(levels: List<LevelProgress>, modifier: Modifier = Modifier) {
     val growth = rememberGrowth(durationMs = 800)
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     val fill = MaterialTheme.colorScheme.primary
@@ -874,12 +875,12 @@ private fun LevelsCard(levels: List<LevelCount>, modifier: Modifier = Modifier) 
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(Res.string.stats_by_level), style = MaterialTheme.typography.titleMedium)
             levels.forEach { row ->
-                val share = if (row.total > 0) (row.started.toFloat() / row.total).coerceIn(0f, 1f) else 0f
+                val share = if (row.total > 0) (row.known.toFloat() / row.total).coerceIn(0f, 1f) else 0f
                 Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                         Text(row.level, style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
                         Text(
-                            "${grouped(row.started)} / ${grouped(row.total)}",
+                            "${grouped(row.known)} / ${grouped(row.total)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

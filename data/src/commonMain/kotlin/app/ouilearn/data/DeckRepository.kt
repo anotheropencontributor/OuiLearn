@@ -87,12 +87,16 @@ class DeckRepository(
     suspend fun saveNote(id: String, text: String) = notes.saveOnWord(id, text)
 
     /**
-     * Every entry the learner has started or marked as known, kept up to date, so a word marked as
+     * Every word the learner has started or marked as known, kept up to date, so a word marked as
      * known on its page loses its underline at once.
      */
-    fun observeKnownIds(): Flow<Set<String>> = db.cards().observeKnownIds().map { it.toSet() }
+    fun observeStartedIds(): Flow<Set<String>> = db.cards().observeStartedIds().map { it.toSet() }
 
-    /** Which of these entries the learner has started or marked as known. */
+    /** Which of these words the learner has started or marked as known: those that are no longer new to them. */
+    suspend fun startedAmong(ids: Collection<String>): Set<String> =
+        ids.chunked(QUERY_CHUNK).flatMap { db.cards().startedAmong(it) }.toSet()
+
+    /** Which of these words the learner knows. Fewer than [startedAmong]: a word in its first steps isn't known yet. */
     suspend fun knownAmong(ids: Collection<String>): Set<String> =
         ids.chunked(QUERY_CHUNK).flatMap { db.cards().knownAmong(it) }.toSet()
 

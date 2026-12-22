@@ -143,7 +143,7 @@ interface EntryDao {
     @Query(
         """
         SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText, ($UNLISTED) AS unlisted,
-            COALESCE(a.flagRank, 0) AS flagRank, COALESCE(a.newCards, 0) AS newCards, COALESCE(a.learningCards, 0) AS learningCards,
+            COALESCE(a.flagRank, 0) AS flagRank, COALESCE(a.newCards, 0) AS newCards, COALESCE(a.learnedCards, 0) AS learnedCards,
             COALESCE(a.totalCards, 0) AS totalCards, COALESCE(a.priority, 0) AS priority
         FROM entries e LEFT JOIN ($CARD_SUMMARY) a ON a.entryId = e.id
         ORDER BY e.level, COALESCE(e.rank, 999999), e.term COLLATE NOCASE, e.id
@@ -152,18 +152,42 @@ interface EntryDao {
     fun observeRows(): Flow<List<EntryRow>>
 }
 
+/** True for a card that answers took past its first steps, forgotten since or not. */
+private const val PAST_STEPS = "(state IN ('Review', 'Relearning') AND reps > 0)"
+
 /**
- * Each entry's cards summed up for a list row: its strongest mark (ignored, mastered, shaky), how many
- * cards are new or in their steps, and its priority. Summing the cards on their own and joining the
- * result is quicker than grouping every entry joined with its cards.
+ * Each entry's cards summed up: its strongest mark (ignored, mastered, shaky), how many cards are new
+ * and how many are past their first steps, and its priority. Summing the cards on their own and
+ * joining the result is quicker than grouping every entry joined with its cards.
+ *
+ * A Not sure mark goes card by card, as each one settles, and the word has it until the first one does.
+ * A card in a direction the learner no longer studies would otherwise keep the mark for good.
+ *
+ * Marking a new word puts its cards in review at once, and they stay there when the mark is taken off.
+ * Such a card is past its first steps only once it has been answered.
  */
-private const val CARD_SUMMARY = """
-    SELECT entryId, MAX(CASE flag WHEN 'Ignored' THEN 3 WHEN 'Mastered' THEN 2 WHEN 'Shaky' THEN 1 ELSE 0 END) AS flagRank,
+private const val SUMMED_CARDS = """
+    SELECT entryId,
+        MAX(MAX(CASE flag WHEN 'Ignored' THEN 3 WHEN 'Mastered' THEN 2 ELSE 0 END),
+            CASE WHEN SUM(flag = 'Shaky') > 0 AND SUM(flag = 'None' AND $PAST_STEPS) = 0 THEN 1 ELSE 0 END) AS flagRank,
         SUM(CASE WHEN state = 'New' THEN 1 ELSE 0 END) AS newCards,
-        SUM(CASE WHEN state IN ('Learning', 'Relearning') THEN 1 ELSE 0 END) AS learningCards,
+        SUM(CASE WHEN $PAST_STEPS THEN 1 ELSE 0 END) AS learnedCards,
         COUNT(*) AS totalCards, MAX(priority) AS priority
-    FROM cards GROUP BY entryId
+    FROM cards
 """
+private const val CARD_SUMMARY = "$SUMMED_CARDS GROUP BY entryId"
+
+/**
+ * The one rule for a word the learner knows, over a [CARD_SUMMARY] called `a` (docs/STUDYING.md): it
+ * is marked I know it ([MARKED]), or one of its cards is past its first steps ([LEARNED]). Forgetting
+ * a card doesn't undo that, and a word marked Not sure or Ignored isn't known. Browse's list says the
+ * same with [EntryRow.known]. Words that have only been started have a rule of their own ([STARTED]).
+ */
+private const val LEARNED = "(a.flagRank = 0 AND a.learnedCards > 0)"
+private const val MARKED = "(a.flagRank = 2)"
+
+/** True when card `c` has been answered or sorted, so its word is no longer one the learner hasn't met. */
+private const val STARTED = "(c.state != 'New' OR c.flag = 'Mastered')"
 
 /**
  * True for an entry the decks keep out of every list (profanity, the letter a). It is stored in the
@@ -269,12 +293,16 @@ interface CardDao {
     )
     suspend fun addListeningCards()
 
-    /** Entries the learner has started studying or marked as known, among [ids]. */
-    @Query("SELECT DISTINCT entryId FROM cards WHERE entryId IN (:ids) AND (state != 'New' OR flag = 'Mastered')")
+    /** The words the learner knows, among [ids]. */
+    @Query("SELECT a.entryId FROM ($SUMMED_CARDS WHERE entryId IN (:ids) GROUP BY entryId) a WHERE $LEARNED OR $MARKED")
     suspend fun knownAmong(ids: List<String>): List<String>
 
-    @Query("SELECT DISTINCT entryId FROM cards WHERE state != 'New' OR flag = 'Mastered'")
-    fun observeKnownIds(): Flow<List<String>>
+    /** The words the learner has started studying or marked as known, among [ids]. */
+    @Query("SELECT DISTINCT c.entryId FROM cards c WHERE c.entryId IN (:ids) AND $STARTED")
+    suspend fun startedAmong(ids: List<String>): List<String>
+
+    @Query("SELECT DISTINCT c.entryId FROM cards c WHERE $STARTED")
+    fun observeStartedIds(): Flow<List<String>>
 
     /** Every easier word not sorted yet, light enough to list them all and pick by hand. */
     @Query(
@@ -596,32 +624,77 @@ interface CardDao {
     @Query("SELECT state, flag, stability FROM cards")
     fun observeMaturity(): Flow<List<CardMaturity>>
 
+    /**
+     * The words of each level for Progress: those of the learner's lists, and any other they have
+     * started or asked for, such as a topic's word or one from the other region.
+     */
     @Query(
         """
-        SELECT e.level AS level, COUNT(DISTINCT e.id) AS total,
-            COUNT(DISTINCT CASE WHEN c.state != 'New' OR c.flag = 'Mastered' THEN e.id END) AS started
-        FROM entries e
-        LEFT JOIN cards c ON c.entryId = e.id
-        WHERE e.region IN (:regions) AND e.deck != 'topics' AND e.type != 'Sentence'
-            AND (NOT ($UNLISTED) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
+        SELECT e.level AS level, COUNT(*) AS total, COALESCE(SUM($LEARNED), 0) AS learned, COALESCE(SUM($MARKED), 0) AS marked,
+            COALESCE(SUM(a.flagRank = 0 AND a.learnedCards = 0 AND a.newCards < a.totalCards), 0) AS learning,
+            COALESCE(SUM(a.flagRank = 1), 0) AS unsure
+        FROM entries e LEFT JOIN ($CARD_SUMMARY) a ON a.entryId = e.id
+        WHERE e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%')
+            AND ((e.region IN (:regions) AND e.deck != 'topics' AND NOT ($UNLISTED)) OR a.newCards < a.totalCards OR a.flagRank = 2 OR a.priority > 0)
         GROUP BY e.level
         ORDER BY e.level
         """
     )
-    fun observeLevelProgress(regions: List<String>): Flow<List<LevelCount>>
+    fun observeLevelProgress(regions: List<String>): Flow<List<LevelProgress>>
 
-    /** [observeLevelProgress] for one [level], read once and without going through the others. */
+    /**
+     * The words the learner knows whose first card got past its first steps from [since] up to, but
+     * not at, [until], and when. A review says what state its card was in before it, so the answer that
+     * took a card there is its last one to a new or learning card. A word that was reset belongs to the
+     * day it was learned again. Only words with such an answer in the time asked for (`met`) are gone
+     * through, so a week doesn't take as long as every year.
+     *
+     * A word marked I know it has no date, and neither has one that skipped the first steps by being
+     * sorted as Not sure, unless it had been learned before that.
+     */
+    @Query(
+        """
+        WITH met AS (
+            SELECT DISTINCT entryId FROM reviews
+            WHERE reviewedAt >= :since AND reviewedAt < :until AND stateBefore IN ('New', 'Learning')
+        )
+        SELECT w.id AS id, w.at AS at FROM (
+            SELECT r.entryId AS id, MIN(r.learnedAt) AS at
+            FROM (
+                SELECT entryId, direction, MAX(reviewedAt) AS learnedAt FROM reviews
+                WHERE entryId IN (SELECT entryId FROM met) AND stateBefore IN ('New', 'Learning') GROUP BY entryId, direction
+            ) r JOIN cards c ON c.entryId = r.entryId AND c.direction = r.direction
+            WHERE c.state IN ('Review', 'Relearning')
+            GROUP BY r.entryId
+        ) w JOIN entries e ON e.id = w.id
+            JOIN ($SUMMED_CARDS WHERE entryId IN (SELECT entryId FROM met) GROUP BY entryId) a ON a.entryId = w.id
+        WHERE w.at >= :since AND w.at < :until AND $LEARNED AND e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%')
+            AND NOT EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = w.id AND s.state IN ('Review', 'Relearning')
+                    AND NOT EXISTS (
+                        SELECT 1 FROM reviews r WHERE r.entryId = s.entryId AND r.direction = s.direction AND r.stateBefore IN ('New', 'Learning')
+                    )
+                    AND w.at > (
+                        SELECT COALESCE(MIN(r.reviewedAt), s.lastReview, 0) FROM reviews r WHERE r.entryId = s.entryId AND r.direction = s.direction
+                    )
+            )
+        ORDER BY w.at, w.id
+        """
+    )
+    fun observeLearned(since: Long, until: Long): Flow<List<LearnedAt>>
+
+    /** How many words of [level], in the learner's lists, they have started. This decides when to offer the next level. */
     @Query(
         """
         SELECT :level AS level, COUNT(DISTINCT e.id) AS total,
-            COUNT(DISTINCT CASE WHEN c.state != 'New' OR c.flag = 'Mastered' THEN e.id END) AS started
+            COUNT(DISTINCT CASE WHEN $STARTED THEN e.id END) AS started
         FROM entries e
         LEFT JOIN cards c ON c.entryId = e.id
         WHERE e.level = :level AND e.region IN (:regions) AND e.deck != 'topics' AND e.type != 'Sentence'
             AND (NOT ($UNLISTED) OR EXISTS (SELECT 1 FROM cards s WHERE s.entryId = e.id AND (s.state != 'New' OR s.flag = 'Mastered' OR s.priority > 0)))
         """
     )
-    suspend fun levelProgress(level: String, regions: List<String>): LevelCount
+    suspend fun levelStarted(level: String, regions: List<String>): LevelCount
 }
 
 data class CardMaturity(val state: String, val flag: String, val stability: Double)
@@ -776,16 +849,12 @@ interface TopicDao {
     @Query(
         """
         SELECT e.id, e.term, e.gloss, e.gender, e.level, e.type, e.region, e.custom, e.searchText, ($UNLISTED) AS unlisted,
-            COALESCE(MAX(CASE c.flag WHEN 'Ignored' THEN 3 WHEN 'Mastered' THEN 2 WHEN 'Shaky' THEN 1 ELSE 0 END), 0) AS flagRank,
-            COALESCE(SUM(CASE WHEN c.state = 'New' THEN 1 ELSE 0 END), 0) AS newCards,
-            COALESCE(SUM(CASE WHEN c.state IN ('Learning', 'Relearning') THEN 1 ELSE 0 END), 0) AS learningCards,
-            COUNT(c.entryId) AS totalCards,
-            COALESCE(MAX(c.priority), 0) AS priority
+            COALESCE(a.flagRank, 0) AS flagRank, COALESCE(a.newCards, 0) AS newCards, COALESCE(a.learnedCards, 0) AS learnedCards,
+            COALESCE(a.totalCards, 0) AS totalCards, COALESCE(a.priority, 0) AS priority
         FROM entry_topics t
         JOIN entries e ON e.id = t.entryId
-        LEFT JOIN cards c ON c.entryId = e.id
+        LEFT JOIN ($SUMMED_CARDS WHERE entryId IN (SELECT entryId FROM entry_topics WHERE topic = :topic) GROUP BY entryId) a ON a.entryId = e.id
         WHERE t.topic = :topic AND e.region IN (:regions)
-        GROUP BY e.id
         ORDER BY e.level, COALESCE(e.rank, 999999), e.term COLLATE NOCASE
         """
     )

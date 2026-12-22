@@ -182,7 +182,7 @@ class StudyViewModel(
             notes.putAll(deck.notesFor(unknown))
         }
         val fresh = added.filter { it.state == CardState.New }.map { it.entryId }.toSet()
-        if (fresh.isNotEmpty()) newWords += fresh - deck.knownAmong(fresh)
+        if (fresh.isNotEmpty()) newWords += fresh - deck.startedAmong(fresh)
         if (homophones == null && added.any { it.direction == Direction.Listening }) homophones = deck.answers.homophones()
         val heard = added.filter { it.direction == Direction.Listening }.mapNotNull { entries[it.entryId] }
         if (heard.isNotEmpty()) spelledLikeAnother += deck.answers.spelledLikeAnother(heard)

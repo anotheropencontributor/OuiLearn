@@ -404,7 +404,7 @@ class WordTools(
                         .also { words -> open.lines.forEach { words.of(Punctuation.display(it, shownIn)) } }
                 }
                 .flowOn(Dispatchers.Default)
-            combine(relevantSettings, textWords, deck.observeKnownIds()) { (from, underline), words, known ->
+            combine(relevantSettings, textWords, deck.observeStartedIds()) { (from, underline), words, known ->
                 WordMarks(words, from, known, underline)
             }.collect { _marks.value = it }
         }

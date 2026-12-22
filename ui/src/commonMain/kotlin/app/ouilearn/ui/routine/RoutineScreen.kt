@@ -143,7 +143,7 @@ private fun steps(kind: RoutineKind) = when (kind) {
 }
 
 private fun steps(kind: GoalKind) = when (kind) {
-    GoalKind.CardsLearned -> Steps(100, 20_000, 100)
+    GoalKind.CardsLearned, GoalKind.WordsKnown -> Steps(100, 20_000, 100)
     GoalKind.StreakDays -> Steps(5, 365, 5)
     GoalKind.Lessons -> Steps(5, 200, 5)
     GoalKind.Readings -> Steps(5, 200, 5)
@@ -242,7 +242,7 @@ fun RoutineScreen(onBack: () -> Unit) {
                         onRemove = { vm.routine { r -> r.copy(goals = r.goals.filterNot { it.kind == goal.kind }) } },
                     )
                 }
-                val freeGoals = GoalKind.entries.filter { kind -> routine.goals.none { it.kind == kind } }
+                val freeGoals = GoalKind.entries.filter { kind -> kind.offered && routine.goals.none { it.kind == kind } }
                 if (freeGoals.isNotEmpty() && routine.goals.size < Routine.MAX_GOALS) {
                     AddMenu(stringResource(Res.string.routine_add_goal), freeGoals.map { it to goalLabel(it) }) { kind ->
                         vm.routine { r -> r.copy(goals = r.goals + LongGoal(kind)) }

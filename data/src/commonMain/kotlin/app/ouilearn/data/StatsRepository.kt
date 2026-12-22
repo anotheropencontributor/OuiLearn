@@ -13,7 +13,7 @@ package app.ouilearn.data
 
 import app.ouilearn.data.db.DayCount
 import app.ouilearn.data.db.HardWord
-import app.ouilearn.data.db.LevelCount
+import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.datetime.DateTimeUnit
@@ -93,8 +93,16 @@ data class Overview(
     val goalDays: Set<LocalDate> = emptySet(),
     val dailyGoal: Int = 1,
     val hardWords: List<HardWord> = emptyList(),
-    val levels: List<LevelCount> = emptyList(),
-)
+    val levels: List<LevelProgress> = emptyList(),
+    /** Of [wordsKnown], those learned in the last [RECENT_DAYS][StatsRepository.RECENT_DAYS] study days, today included. */
+    val learnedLately: Int = 0,
+) {
+    /** Every word the learner knows, whatever its level. */
+    val wordsKnown: Int get() = levels.sumOf { it.known }
+}
+
+/** A word that became known by study on the study day [day]. */
+data class LearnedWord(val id: String, val day: LocalDate)
 
 enum class Maturity { New, Learning, Young, Mature, Shaky, Mastered, Ignored }
 
@@ -178,8 +186,23 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
             overview.copy(hardWords = hard)
         }.combine(db.cards().observeLevelProgress(scope)) { overview, levels ->
             overview.copy(levels = levels)
+        }.combine(learned(day, today.minus(RECENT_DAYS - 1, DateTimeUnit.DAY), today)) { overview, learned ->
+            overview.copy(learnedLately = learned.size)
         }
     }
+
+    /**
+     * The words the learner knows that became known by study on the study days [from] to [to], both
+     * included, in the order they did. Each belongs to one day only, the first on which one of its cards
+     * got past its first steps. Words marked I know it or sorted as Not sure have no such day.
+     */
+    fun learned(from: LocalDate, to: LocalDate): Flow<List<LearnedWord>> =
+        settings.settings.map { it.dayStartHour }.distinctUntilChanged().flatMapLatest { learned(StudyDay(it), from, to) }
+
+    private fun learned(day: StudyDay, from: LocalDate, to: LocalDate): Flow<List<LearnedWord>> =
+        db.cards().observeLearned(day.startOf(from), day.startOf(to.plus(1, DateTimeUnit.DAY)))
+            .map { rows -> rows.map { LearnedWord(it.id, day.date(it.at)) } }
+            .distinctUntilChanged()
 
     /** Whole weeks, starting on the locale's first day of the week, so the calendar's rows are weekdays. */
     private fun calendar(byDay: Map<Long, Int>, today: LocalDate): List<Pair<LocalDate, Int>> {
@@ -282,6 +305,7 @@ class StatsRepository(private val db: OuiDatabase, private val settings: Setting
         const val FORECAST_DAYS = 14
         const val CALENDAR_WEEKS = 18
         const val HARD_WORDS = 8
+        const val RECENT_DAYS = 7
         private const val DAY_CHECK_MS = 60_000L
     }
 }

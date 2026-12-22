@@ -103,7 +103,7 @@ class StoredNamesTest {
     /** Long-term goals are kept by name in the routine setting and in backups. */
     @Test
     fun routineGoals() = assertEquals(
-        listOf("CardsLearned", "StreakDays", "Lessons", "Readings", "Reviews", "RoutineDays"),
+        listOf("CardsLearned", "StreakDays", "Lessons", "Readings", "Reviews", "RoutineDays", "WordsKnown"),
         GoalKind.entries.map { it.name },
     )
 

@@ -83,7 +83,7 @@ Code: `ui/lessons`, `core/lessons`.
 
 `ContentRepository.lessons()` reads `lessons.json` once.
 
-- Suggestions: `LessonLibrary`, shared by the Lessons tab and Today, combines it with `LessonProgress` and `CardDao.knownAmong` (cards that are past New or mastered). From those it works out, for each lesson, the share of its words the learner already knows. `Lessons.suggest` then picks up to three lessons: at the learner's level first, then one below, then one above. Known words break ties, and finished lessons are left out.
+- Suggestions: `LessonLibrary`, shared by the Lessons tab and Today, combines it with `LessonProgress` and the words the learner has started. From those it works out, for each lesson, the share of its words that aren't new to the learner. `Lessons.suggest` then picks up to three lessons: at the learner's level first, then one below, then one above. Words already started break ties, and finished lessons are left out. A lesson's card says how many of its words the learner knows, which is a stricter count ([STUDYING.md](STUDYING.md#words-known-and-words-started)).
 - A lesson has a reading page and a practice round. The reading page has the idea, key phrases with audio, sections of examples, a conversation, and its words, which can be moved to the front of the new cards.
 - `Lessons.round` builds the practice round from the hand-written exercises. On "Practise again" it takes four of them plus up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example has no list of other right answers.
 - `Mistakes.check` checks the answers, so typed answers get the same accent leniency. A typed translation marked wrong has **Count it as right**, as in Common mistakes.

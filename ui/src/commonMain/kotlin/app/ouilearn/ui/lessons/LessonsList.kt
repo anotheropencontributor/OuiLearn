@@ -125,23 +125,25 @@ data class LessonsUi(
     val lessons: List<Lesson>,
     val records: Map<String, LessonRecord>,
     val settings: Settings,
-    /** How many of each lesson's words the learner already knows. */
+    /** How many of each lesson's words the learner already knows, which its card says. */
     val known: Map<String, Int>,
+    /** How many of each lesson's words the learner has started, which decides what fits them best. */
+    val started: Map<String, Int>,
     /** Lessons the learner marked done or not done by hand. */
     val marks: Map<String, Boolean> = emptyMap(),
 ) {
     /** The lessons that count as done, by a run or by hand. */
     val done: Set<String> = LessonProgress.done(records, marks)
 
-    fun knownShare(lesson: Lesson): Float =
-        if (lesson.words.isEmpty()) 0f else (known[lesson.id] ?: 0).toFloat() / lesson.words.size
+    fun startedShare(lesson: Lesson): Float =
+        if (lesson.words.isEmpty()) 0f else (started[lesson.id] ?: 0).toFloat() / lesson.words.size
 
     val suggested: List<Lesson>
-        get() = Lessons.suggest(lessons, settings.startLevel, done, ::knownShare)
+        get() = Lessons.suggest(lessons, settings.startLevel, done, ::startedShare)
 }
 
 /**
- * The library with the learner's progress and how many of each lesson's words they know. Shared by
+ * The library with the learner's progress and how many of each lesson's words they know or have started. Shared by
  * the lesson list and Today, which both show what fits the learner best.
  */
 class LessonLibrary(
@@ -152,23 +154,26 @@ class LessonLibrary(
     private val settingsRepo: SettingsRepository,
     private val scope: CoroutineScope,
 ) {
-    private val known = MutableStateFlow<Map<String, Int>?>(null)
+    private class Counts(val known: Map<String, Int>, val started: Map<String, Int>)
+
+    private val words = MutableStateFlow<Counts?>(null)
 
     val state: Flow<LessonsUi?> = combine(
-        known,
+        words,
         lessonProgress.records,
         lessonProgress.marks,
         settingsRepo.settings,
-    ) { k, records, marks, settings ->
-        k?.let { LessonsUi(content.lessons().lessons, records, settings, it, marks) }
+    ) { counts, records, marks, settings ->
+        counts?.let { LessonsUi(content.lessons().lessons, records, settings, it.known, it.started, marks) }
     }
 
     /** Words get studied between visits, so the counts are worked out again when a screen shows. */
     fun refresh() = scope.launch {
         deckReady.first { it }
         val lessons = content.lessons().lessons
-        val knownIds = deck.knownAmong(lessons.flatMap { it.words }.toSet())
-        known.value = lessons.associate { l -> l.id to l.words.count { it in knownIds } }
+        val ids = lessons.flatMapTo(HashSet()) { it.words }
+        fun perLesson(among: Set<String>) = lessons.associate { l -> l.id to l.words.count { it in among } }
+        words.value = Counts(perLesson(deck.knownAmong(ids)), perLesson(deck.startedAmong(ids)))
     }
 }
 

@@ -1484,6 +1484,7 @@
     <string name="routine_goal_readings">Texts read</string>
     <string name="routine_goal_reviews">Reviews in all</string>
     <string name="routine_goal_routine_days">Days the routine was done</string>
+    <string name="routine_goal_words">Words known</string>
     <string name="routine_screen_title">Routine</string>
     <string name="routine_enabled">Show my routine on Progress</string>
     <string name="routine_days">Days</string>

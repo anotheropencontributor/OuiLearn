@@ -108,11 +108,15 @@ data class EntryRow(
     val unlisted: Boolean,
     val flagRank: Int,
     val newCards: Int,
-    val learningCards: Int,
+    /** Cards that answers took past their first steps: in review, or being learned again. */
+    val learnedCards: Int,
     val totalCards: Int,
     /** Above 0 when the learner added the word on purpose, which also includes a word from the region they don't study. */
     val priority: Int = 0,
-)
+) {
+    /** The learner knows the word: the rule of [CardDao.knownAmong], for a row already read. */
+    val known: Boolean get() = flagRank == 2 || flagRank == 0 && learnedCards > 0
+}
 
 /** Reviews per quarter hour; [day] is the quarter-hour number since the epoch. Local days are worked out in Kotlin, where time zones are known. */
 data class DayCount(val day: Long, val count: Int, val millis: Long)
@@ -140,8 +144,19 @@ data class TopicCount(val topic: String, val total: Int, val started: Int)
 /** Entries started at a CEFR level, counting the core deck's expressions and idioms ([phrase]) apart from other words. */
 data class StartedCount(val level: String, val phrase: Boolean, val count: Int)
 
-/** Words started out of total words at a CEFR level, for the Progress screen. */
+/** Words started out of total words at a CEFR level. */
 data class LevelCount(val level: String, val total: Int, val started: Int)
+
+/**
+ * The words of a CEFR level: those [learned] in study, those [marked] I know it, those in their first
+ * steps ([learning]), and those marked Not sure ([unsure]).
+ */
+data class LevelProgress(val level: String, val total: Int, val learned: Int, val marked: Int, val learning: Int, val unsure: Int) {
+    val known: Int get() = learned + marked
+}
+
+/** A word the learner knows and when it was learned, as epoch milliseconds. */
+data class LearnedAt(val id: String, val at: Long)
 
 /** A word the learner keeps forgetting, with how many times it was answered "Again". */
 data class HardWord(val id: String, val term: String, val gloss: String, val misses: Int)

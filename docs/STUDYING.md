@@ -125,6 +125,24 @@ The learner ticks words, or uses **Select all** to take every word the search an
 
 Tapping a word outside its box opens its page, as in Browse. The list loads again on return, since the word may have been started or sorted there. Back on the sorting screen, words sorted in the list meanwhile are taken out of its queue (`TriageViewModel.dropSorted`).
 
+## Words known and words started
+
+The app asks two questions about a word that look alike and aren't the same.
+
+**Is it known?** It is once it is marked **I know it**, or once answers took one of its cards past its first steps (state `Review` or `Relearning`, and answered at least once). A word counts once however many cards it has, and forgetting a card later doesn't take it off. A word marked **Not sure** or **Ignored** isn't known. The rule is written once in SQL, beside `CARD_SUMMARY` in `Daos.kt`, and `EntryRow.known` says the same for a row already read. Everything that shows a number of words to the learner uses it:
+
+- the levels on Progress and the **Words known** goal (`CardDao.observeLevelProgress`, `Overview.wordsKnown`)
+- "You know 3 of 12 words" on a lesson (`DeckRepository.knownAmong`)
+- the status of a word in Browse (`EntryRow.status`)
+
+Sorting a word as Not sure puts a mark on each of its cards, and the mark goes card by card as they settle. The word counts as Not sure until the first of them has. A card in a direction the learner doesn't study, or no longer studies, never settles, and would otherwise keep the word out for good.
+
+Marking a new word puts its cards in review at once, and they stay there when the mark is taken off. The word is then being learned, and is known once it has been answered.
+
+`StatsRepository.learned` lists the words that became known by study on any run of study days, each with its day, and `Overview.learnedLately` counts those of the last seven. A word belongs to one day only: the first on which one of its cards got past its first steps. The day comes from the reviews, which say what state a card was in before each answer. A word marked **I know it** has no such day, and neither has one that skipped the first steps by being sorted as Not sure, so they aren't listed. A word that was reset belongs to the day it was learned again.
+
+**Has it been started?** It has once any of its cards isn't new or is marked **I know it**. That is a lower bar, and it decides what the app does rather than what it shows: which words are underlined, which lesson fits best, which words a lesson adds, what counts as a new word at the end of a session, and when to offer the next level (`DeckRepository.startedAmong`, `observeStartedIds`, and `CardDao.levelStarted`).
+
 ## Offers
 
 `StudyRepository.offer` returns the one thing worth suggesting now, or null:

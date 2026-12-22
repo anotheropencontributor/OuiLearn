@@ -83,6 +83,7 @@ import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import app.ouilearn.data.mark
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.ScreenBar
@@ -551,7 +552,7 @@ private fun EntryNote(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (B
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EntryFlags(state: EntryUi, vm: EntryViewModel) {
-    val flag = state.cards.firstOrNull()?.flag ?: Flag.None
+    val flag = state.cards.mark()
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FlagChip(stringResource(Res.string.status_mastered), flag == Flag.Mastered) { vm.flag(if (flag == Flag.Mastered) Flag.None else Flag.Mastered) }
         FlagChip(stringResource(Res.string.status_shaky), flag == Flag.Shaky) { vm.flag(if (flag == Flag.Shaky) Flag.None else Flag.Shaky) }

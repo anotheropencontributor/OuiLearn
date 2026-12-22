@@ -18,6 +18,9 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.notes.FREE_NOTE_PREFIX
+import app.ouilearn.core.notes.NoteKind
+import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.GoalKind
@@ -87,6 +90,14 @@ class StoredNamesTest {
             listOf("soutenu", "courant", "familier", "populaire", "vulgaire", "littéraire", "technique"),
             Register.serializer().serialNames(),
         )
+    }
+
+    /** Free notes and their links keep these names in the database and in backups. */
+    @Test
+    fun notes() {
+        assertEquals(listOf("Written", "Kept"), NoteKind.entries.map { it.name })
+        assertEquals(listOf("Lesson", "Reading", "Situation", "Mistake", "Entry", "Tense"), NoteLinkKind.entries.map { it.name })
+        assertEquals("note-", FREE_NOTE_PREFIX)
     }
 
     /** Long-term goals are kept by name in the routine setting and in backups. */

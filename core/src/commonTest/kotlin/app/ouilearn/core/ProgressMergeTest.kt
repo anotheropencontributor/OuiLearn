@@ -83,6 +83,16 @@ class ProgressMergeTest {
     }
 
     @Test
+    fun aNoteThatHoldsTheOtherStaysAlone() {
+        assertEquals("mine and older", ProgressMerge.note("mine and older", "older"))
+        assertEquals("mine and older", ProgressMerge.note("older", "mine and older"))
+        assertEquals("mine\n\nolder", ProgressMerge.note("mine\n\nolder", "older\n\nmine"))
+        assertEquals("mine\n\nolder", ProgressMerge.note(ProgressMerge.note("mine", "older"), "older"))
+        // A paragraph counts only as a whole: « a » is a word of its own here.
+        assertEquals("mal\n\nb\n\na\n\nb", ProgressMerge.note("mal\n\nb", "a\n\nb"))
+    }
+
+    @Test
     fun lessonsKeepTheBestRunAndCountEveryRun() {
         val merged = ProgressMerge.lesson(
             current = BackupLesson("a1-new", correct = 6, total = 10, runs = 2, lastRun = 50L),

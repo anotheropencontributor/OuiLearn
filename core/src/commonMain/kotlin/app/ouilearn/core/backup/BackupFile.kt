@@ -110,7 +110,7 @@ object BackupFile {
 
     /**
      * Reads a backup's JSON. Fields this version doesn't know are skipped and missing ones take their
-     * defaults, so newer and older backups of the same [Backup.VERSION] both load. A byte-order mark
+     * defaults, so newer and older backups of the same version both load. A byte-order mark
      * in front, left by a text editor that saved the file again, is skipped.
      */
     fun decodeJson(file: String): Backup {
@@ -132,7 +132,7 @@ object BackupFile {
             throw BackupException.Unsupported("Not an OuiLearn backup")
         }
         if (header.format != Backup.FORMAT || header.version < 1) throw BackupException.Unsupported("Not an OuiLearn backup")
-        if (header.version > Backup.VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
+        if (header.version > Backup.NEWEST_VERSION) throw BackupException.Unsupported("Made by a newer version of OuiLearn")
         return try {
             backup()
         } catch (e: SerializationException) {

@@ -13,6 +13,7 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.reading.Reading
@@ -114,6 +115,7 @@ class IdRegistryTest {
     @Test
     fun learnersOwnCardsAndDecksCantClash() {
         assertTrue(known.getValue("entry").none { it.startsWith("user-") }, "Entry IDs starting with user- are for the learner's own cards")
+        assertTrue(known.getValue("entry").none { it.startsWith(FREE_NOTE_PREFIX) }, "Entry IDs starting with note- are for the learner's free notes")
         assertTrue("custom" !in known.getValue("deck"), "The deck ID custom is for the learner's own cards")
     }
 

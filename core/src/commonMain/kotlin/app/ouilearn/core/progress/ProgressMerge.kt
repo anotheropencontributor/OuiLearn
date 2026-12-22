@@ -46,16 +46,31 @@ object ProgressMerge {
         )
     }
 
-    /** Both notes, the current one first, so nothing the learner wrote is lost. One if they match. */
+    /** Both notes, the current one first, so nothing the learner wrote is lost. One if it holds the other. */
     fun note(current: String, moved: String): String {
         val a = current.trim()
         val b = moved.trim()
         return when {
-            a.isEmpty() -> b
-            b.isEmpty() || a == b -> a
+            holds(a, b) -> a
+            holds(b, a) -> b
             else -> "$a\n\n$b"
         }
     }
+
+    /**
+     * Whether all of [short] is in [long]: as it is, or each of its paragraphs somewhere. Two devices
+     * that join the same two notes can have them the other way round.
+     */
+    fun holds(long: String, short: String): Boolean {
+        val wanted = short.trim()
+        if (wanted in long) return true
+        val paragraphs = long.paragraphs().toSet()
+        return wanted.paragraphs().all { it in paragraphs }
+    }
+
+    private fun String.paragraphs(): List<String> = split(EMPTY_LINE).map { it.trim() }.filter { it.isNotEmpty() }
+
+    private val EMPTY_LINE = Regex("""\n\s*\n""")
 
     /** The better best score of the two, every run of both, and the latest run. */
     fun lesson(current: BackupLesson, moved: BackupLesson): BackupLesson {

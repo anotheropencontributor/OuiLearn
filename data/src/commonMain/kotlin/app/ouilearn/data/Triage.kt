@@ -41,9 +41,18 @@ object Triage {
 fun List<CardEntity>.mark(): Flag = when {
     any { it.flag == Flag.Ignored } -> Flag.Ignored
     any { it.flag == Flag.Mastered } -> Flag.Mastered
-    any { it.flag == Flag.Shaky } && none { it.flag == Flag.None && it.reps > 0 && it.state in PAST_STEPS } -> Flag.Shaky
+    any { it.flag == Flag.Shaky } && none { it.flag == Flag.None && it.pastSteps } -> Flag.Shaky
     else -> Flag.None
 }
+
+/** Whether the learner knows the word these cards are of, by the one rule for that (docs/STUDYING.md). */
+fun List<CardEntity>.known(): Boolean = when (mark()) {
+    Flag.Mastered -> true
+    Flag.None -> any { it.pastSteps }
+    else -> false
+}
+
+private val CardEntity.pastSteps: Boolean get() = reps > 0 && state in PAST_STEPS
 
 private val PAST_STEPS = setOf(CardState.Review, CardState.Relearning)
 

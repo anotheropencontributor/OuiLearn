@@ -67,7 +67,10 @@ class KnownWordsTest {
         val known = rows.filter { it.known }.mapTo(HashSet()) { it.id }
         assertEquals(known, deck.knownAmong(rows.map { it.id }))
         val cards = db.cards().all().groupBy { it.entryId }
-        for (row in rows) assertEquals(row.id, row.flagRank, cards.getValue(row.id).mark().ordinal)
+        for (row in rows) {
+            assertEquals(row.id, row.flagRank, cards.getValue(row.id).mark().ordinal)
+            assertEquals(row.id, row.known, cards.getValue(row.id).known())
+        }
         assertEquals(known.size, db.cards().observeLevelProgress(scope).first().sumOf { it.known })
         assertTrue(deck.observeStartedIds().first().containsAll(known - ignored()))
         return known

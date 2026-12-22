@@ -402,6 +402,42 @@
     <string name="card_not_started">Not started</string>
     <string name="card_summary">Next review %1$s · reviews: %2$d · lapses: %3$d</string>
 
+    <!-- A word's page -->
+    <string name="word_in_cards">In my cards</string>
+    <string name="word_first_new">First among your new cards</string>
+    <string name="word_you_know">You know this one</string>
+    <string name="word_out_of_study">Stays out of study</string>
+    <plurals name="word_seen">
+        <item quantity="one">Seen once</item>
+        <item quantity="other">Seen %1$d times</item>
+    </plurals>
+    <string name="word_back_today">comes back today</string>
+    <string name="word_back_tomorrow">comes back tomorrow</string>
+    <string name="word_back_on">comes back on %1$s</string>
+    <string name="word_marks">Mark this word</string>
+    <string name="word_mark_known_help">Comes back every few months</string>
+    <string name="word_mark_unsure_help">Comes back within three days, then often until it settles</string>
+    <string name="word_mark_none">No mark</string>
+    <string name="word_mark_none_help">Comes back as your answers ask for</string>
+    <string name="word_meet_lesson">Lesson · %1$s</string>
+    <string name="word_meet_text">Text · %1$s</string>
+    <plurals name="word_meet_more_texts">
+        <item quantity="one">%1$d more text at your level</item>
+        <item quantity="other">%1$d more texts at your level</item>
+    </plurals>
+    <plurals name="word_meet_more_lessons">
+        <item quantity="one">%1$d more lesson at your level</item>
+        <item quantity="other">%1$d more lessons at your level</item>
+    </plurals>
+    <string name="word_meet_more_both">%1$d more lessons and texts at your level</string>
+    <string name="word_meet_everywhere">Everywhere you’ll meet it</string>
+    <string name="word_meet_above">Only in lessons and texts above your level for now.</string>
+    <string name="word_meet_none">Not in any lesson or text yet. A sentence of your own helps it stick.</string>
+    <string name="word_add_sentence">Add a sentence</string>
+    <string name="word_my_card">My card</string>
+    <string name="word_last_today">Last review today</string>
+    <string name="word_last_on">Last review on %1$s</string>
+
     <string name="edit_new_title">New card</string>
     <string name="edit_title">Edit card</string>
     <string name="edit_french">French</string>

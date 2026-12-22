@@ -14,8 +14,6 @@ package app.ouilearn.ui.entry
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,13 +27,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -52,85 +51,61 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Entry
-import app.ouilearn.core.deck.Region
-import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
-import app.ouilearn.data.StudyDay
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.CardEntity
-import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
-import app.ouilearn.data.mark
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
-import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.EntryDetails
+import app.ouilearn.ui.components.EntryMeaning
+import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.NotePanel
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
-import app.ouilearn.ui.components.OverviewGroup
 import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
-import app.ouilearn.ui.components.RelatedLinks
+import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.WordStatus
-import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.panelOutline
-import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.feedback.rememberFeedback
-import app.ouilearn.ui.frenchUi
-import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.Speaker
-import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_delete
 import app.ouilearn.ui.res.action_edit
 import app.ouilearn.ui.res.action_save
-import app.ouilearn.ui.res.card_not_started
-import app.ouilearn.ui.res.card_summary
-import app.ouilearn.ui.res.direction_en_fr
-import app.ouilearn.ui.res.direction_fr_en
-import app.ouilearn.ui.res.direction_listening
 import app.ouilearn.ui.res.entry_also_verb_form
 import app.ouilearn.ui.res.entry_delete_body
 import app.ouilearn.ui.res.entry_delete_title
-import app.ouilearn.ui.res.entry_exclude_again
-import app.ouilearn.ui.res.entry_excluded
-import app.ouilearn.ui.res.entry_excluded_included
-import app.ouilearn.ui.res.entry_excluded_paused
-import app.ouilearn.ui.res.entry_flags_help
-import app.ouilearn.ui.res.entry_include_word
 import app.ouilearn.ui.res.entry_participle_adjective
 import app.ouilearn.ui.res.entry_participle_adjective_noun
 import app.ouilearn.ui.res.entry_participle_from_verb
@@ -138,19 +113,12 @@ import app.ouilearn.ui.res.entry_participle_noun
 import app.ouilearn.ui.res.entry_reset
 import app.ouilearn.ui.res.entry_reset_body
 import app.ouilearn.ui.res.entry_reset_title
-import app.ouilearn.ui.res.entry_unlisted
-import app.ouilearn.ui.res.entry_unlisted_keep
-import app.ouilearn.ui.res.entry_unlisted_paused
-import app.ouilearn.ui.res.entry_your_progress
-import app.ouilearn.ui.res.links_where_used
 import app.ouilearn.ui.res.note_hint
 import app.ouilearn.ui.res.report_title
 import app.ouilearn.ui.res.section_my_note
-import app.ouilearn.ui.res.status_ignored
-import app.ouilearn.ui.res.status_mastered
-import app.ouilearn.ui.res.status_shaky
-import app.ouilearn.ui.res.word_add
-import app.ouilearn.ui.res.word_status_queued
+import app.ouilearn.ui.res.stats_reviews
+import app.ouilearn.ui.res.study_add_note
+import app.ouilearn.ui.res.study_edit_note
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -196,9 +164,9 @@ class EntryViewModel(
 
     val custom = id.startsWith(DeckRepository.CUSTOM_PREFIX)
 
-    /** Lessons, situations and texts where this word appears, for the links at the bottom. */
-    private val _links = MutableStateFlow<List<EntryLink>>(emptyList())
-    val links: StateFlow<List<EntryLink>> = _links.asStateFlow()
+    /** Where this word comes up, or null until that is known. */
+    private val _places = MutableStateFlow<EntryPlaces?>(null)
+    val places: StateFlow<EntryPlaces?> = _places.asStateFlow()
 
     /** Verb entries whose conjugated form matches this non-verb headword (e.g. est -> être). */
     private val _verbHomographs = MutableStateFlow<List<app.ouilearn.core.text.MarkWord>>(emptyList())
@@ -213,10 +181,8 @@ class EntryViewModel(
         viewModelScope.launch {
             deckReady.first { it }
             val entry = deck.get(id) ?: return@launch
-            val lessons = content.lessons().lessons.filter { id in it.words }
-            val situations = content.situations().filter { it.id in entry.uses }
+            val situations = content.situations().filter { it.id in entry.uses }.map { EntryLink(LinkKind.Situation, it.id, it.title, it.titleFr) }
             val marker = deck.finder.wordMarker()
-            val reading = content.reading().texts
             val isVerb = entry.pos.orEmpty().lowercase().startsWith("verb")
             val homographs = if (!isVerb && ' ' !in entry.term.trim()) {
                 withContext(Dispatchers.Default) {
@@ -230,11 +196,7 @@ class EntryViewModel(
             }
             _verbHomographs.value = homographs
             _participleLink.value = participleLink(entry)
-            val used = deck.finder.textUses().of(id).toSet()
-            val texts = reading.filter { it.id in used }
-            _links.value = lessons.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
-                situations.map { EntryLink(LinkKind.Situation, it.id, it.title, it.titleFr) } +
-                texts.map { EntryLink(LinkKind.Reading, it.id, it.title, it.title) }
+            _places.value = EntryPlaces(deck.finder.sentences.of(id, settingsRepo.current().startLevel), situations)
         }
     }
 
@@ -318,10 +280,9 @@ private fun EntryPage(
 ) {
     val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
-    val links by vm.links.collectAsStateWithLifecycle()
+    val places by vm.places.collectAsStateWithLifecycle()
     val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()
     val participleLink by vm.participleLink.collectAsStateWithLifecycle()
-    val french = frenchUi()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
     var reportOpen by rememberSaveable { mutableStateOf(false) }
@@ -385,7 +346,6 @@ private fun EntryPage(
     ) { padding ->
         val state = ui ?: return@PageScaffold
         val entry = state.entry ?: return@PageScaffold
-        val meets = links.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) }
         val cueScroll = rememberScrollState()
         OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().imePadding().overviewRoom(beside)) {
@@ -393,29 +353,30 @@ private fun EntryPage(
                     Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = 20.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    // With a mouse, everything above the note can be selected and copied.
+                    val narrow = !overviewShown(beside)
                     SelectableText {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth())
-                            if (verbHomographs.isNotEmpty()) {
-                                val summary = verbHomographs.map { w ->
-                                    if (w.gloss.isNotBlank()) "${fr(w.term)} (${en(w.gloss)})" else fr(w.term)
-                                }.joinToString(", ")
-                                androidx.compose.material3.Surface(
-                                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                                    shape = MaterialTheme.shapes.medium,
-                                    border = panelOutline(),
-                                    modifier = Modifier.fillMaxWidth(),
-                                ) {
-                                    Text(
-                                        stringResource(Res.string.entry_also_verb_form, summary),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                                    )
-                                }
-                            }
-                            EntryDetails(entry, state.settings, { vm.speak(it) })
+                            Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom)
+                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true)
+                        }
+                    }
+                    EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })
+                    EntryLeftOut(state, entry, onLearn = { vm.learn() }, onExclude = { vm.exclude() })
+                    var writing by rememberSaveable { mutableStateOf(false) }
+                    val noted = !state.note.isNullOrBlank()
+                    if (narrow && noted && !writing) MyNote(state.note.orEmpty(), onEdit = { writing = true })
+                    places?.let {
+                        val bare = vm.custom && entry.examples.isEmpty()
+                        // With a mouse, the text of the page can be selected and copied.
+                        SelectableText { EntryMeetings(it, state.settings, onOpenLink, onAddSentence = if (bare) ({ onEdit(id) }) else null) }
+                    }
+                    if (narrow) {
+                        EntryRows(state, vm, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
+                    }
+                    SelectableText {
+                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs)
+                            EntryDetails(entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false)
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
                             val headTerm = entry.termFor(state.settings.region)
                             val conjugation = remember(headTerm, entry.pos) {
@@ -433,12 +394,10 @@ private fun EntryPage(
                             }
                         }
                     }
-
-                    if (!overviewShown(beside)) EntryYours(state, entry, meets, vm, onNoteFocusChanged, onReset = { confirmReset = true }, onOpenLink)
                 }
             }
             Overview(beside, Modifier.imePadding(), readFirst = false) {
-                EntryOverview(state, entry, meets, vm, onNoteFocusChanged, onReset = { confirmReset = true }, onOpenLink)
+                EntryOverview(state, vm, onNoteFocusChanged, onReset = { confirmReset = true })
             }
         }
     }
@@ -479,52 +438,83 @@ private fun EntryPage(
 }
 
 /**
- * What is the learner's own on the word page: the note, the word's place in their study and where
- * they'll meet it. Down a narrow page it follows the word's details; on a wide one the same parts
- * make up the overview beside them (see [EntryOverview]).
+ * What is the learner's own on the word page: a note, and how its cards are doing. A wide page has
+ * them beside the text instead (see [EntryOverview]).
  */
 @Composable
-private fun EntryYours(
+private fun EntryRows(
     state: EntryUi,
-    entry: Entry,
-    links: List<AppLink>,
     vm: EntryViewModel,
+    writing: Boolean,
+    onWriting: (Boolean) -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     onReset: () -> Unit,
-    onOpenLink: (AppLink) -> Unit,
 ) {
-    SectionTitle(stringResource(Res.string.section_my_note))
-    EntryNote(state, vm, onNoteFocusChanged)
-    SectionTitle(stringResource(Res.string.entry_your_progress))
-    EntryFlags(state, vm)
-    EntryStudy(state, entry, vm)
-    EntryCards(state, onReset)
-    RelatedLinks(stringResource(Res.string.links_where_used), links, onOpenLink)
-}
-
-@Composable
-private fun EntryOverview(
-    state: EntryUi,
-    entry: Entry,
-    links: List<AppLink>,
-    vm: EntryViewModel,
-    onNoteFocusChanged: (Boolean) -> Unit,
-    onReset: () -> Unit,
-    onOpenLink: (AppLink) -> Unit,
-) {
-    OverviewSection(stringResource(Res.string.section_my_note)) { EntryNote(state, vm, onNoteFocusChanged) }
-    OverviewSection(stringResource(Res.string.entry_your_progress)) {
-        OverviewGroup {
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) { EntryFlags(state, vm) }
-            EntryStudy(state, entry, vm)
-            Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) { EntryCards(state, onReset) }
+    var reviews by rememberSaveable { mutableStateOf(false) }
+    val noted = !state.note.isNullOrBlank()
+    Column {
+        if (!noted || writing) {
+            FoldRow(
+                Icons.Outlined.EditNote,
+                stringResource(if (noted) Res.string.study_edit_note else Res.string.study_add_note),
+                open = writing,
+                onToggle = { onWriting(!writing) },
+            ) { EntryNote(state, vm, onNoteFocusChanged, onSaved = { onWriting(false) }) }
+            RowDivider()
+        }
+        val detail = lastReview(state.cards, state.settings.dayStartHour)
+        FoldRow(Icons.Outlined.History, stringResource(Res.string.stats_reviews), open = reviews, onToggle = { reviews = !reviews }, detail = detail.takeIf { !reviews }) {
+            EntryCards(state, onReset)
         }
     }
-    RelatedLinks(stringResource(Res.string.links_where_used), links, onOpenLink)
 }
 
 @Composable
-private fun EntryNote(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (Boolean) -> Unit) {
+private fun EntryOverview(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (Boolean) -> Unit, onReset: () -> Unit) {
+    OverviewSection(stringResource(Res.string.section_my_note)) { EntryNote(state, vm, onNoteFocusChanged) }
+    OverviewSection(stringResource(Res.string.stats_reviews)) {
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) { EntryCards(state, onReset) }
+    }
+}
+
+/** The learner's note, on the yellow of French worth keeping. */
+@Composable
+private fun MyNote(note: String, onEdit: () -> Unit) {
+    NotePanel(
+        french = {
+            Text(stringResource(Res.string.section_my_note), style = MaterialTheme.typography.titleMedium)
+            SelectableText { Text(note) }
+        },
+        pin = {
+            val label = stringResource(Res.string.study_edit_note)
+            Tip(label) {
+                IconButton(onClick = onEdit) { Icon(Icons.Outlined.Edit, contentDescription = label) }
+            }
+        },
+    )
+}
+
+/** « Also a form of être (to be) », for a word spelled like a verb's form. */
+@Composable
+private fun VerbForms(verbs: List<app.ouilearn.core.text.MarkWord>) {
+    val summary = verbs.map { w -> if (w.gloss.isNotBlank()) "${fr(w.term)} (${en(w.gloss)})" else fr(w.term) }.joinToString(", ")
+    androidx.compose.material3.Surface(
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        shape = MaterialTheme.shapes.medium,
+        border = panelOutline(),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            stringResource(Res.string.entry_also_verb_form, summary),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+        )
+    }
+}
+
+@Composable
+private fun EntryNote(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (Boolean) -> Unit, onSaved: () -> Unit = {}) {
     var draft by rememberSaveable(state.note) { mutableStateOf(state.note.orEmpty()) }
     val noteChanged = draft.trim() != state.note.orEmpty()
     // Leaving with Back doesn't always take the focus away first, so unsaved text is saved here too.
@@ -546,128 +536,9 @@ private fun EntryNote(state: EntryUi, vm: EntryViewModel, onNoteFocusChanged: (B
         TextButton(onClick = {
             draft = draft.trim()
             vm.saveNote(draft)
+            onSaved()
         }) { Text(stringResource(Res.string.action_save)) }
     }
-}
-
-/** The marks a learner can put on a word, with what each one does. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun EntryFlags(state: EntryUi, vm: EntryViewModel) {
-    val flag = state.cards.mark()
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FlagChip(stringResource(Res.string.status_mastered), flag == Flag.Mastered) { vm.flag(if (flag == Flag.Mastered) Flag.None else Flag.Mastered) }
-        FlagChip(stringResource(Res.string.status_shaky), flag == Flag.Shaky) { vm.flag(if (flag == Flag.Shaky) Flag.None else Flag.Shaky) }
-        FlagChip(stringResource(Res.string.status_ignored), flag == Flag.Ignored) { vm.flag(if (flag == Flag.Ignored) Flag.None else Flag.Ignored) }
-    }
-    Text(
-        stringResource(Res.string.entry_flags_help),
-        style = MaterialTheme.typography.bodySmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
-
-/** Whether the word is in the learner's cards, and the button that changes it. */
-@Composable
-private fun EntryStudy(state: EntryUi, entry: Entry, vm: EntryViewModel) {
-    if (WordTools.statusOf(state.cards) == WordStatus.New) {
-        Button(onClick = vm::learn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add), textAlign = TextAlign.Center) }
-    } else if (WordTools.statusOf(state.cards) == WordStatus.Queued) {
-        Text(stringResource(Res.string.word_status_queued), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
-    }
-    if (entry.unlisted && state.cards.none { it.priority > 0 }) {
-        val started = state.cards.any { it.state != CardState.New }
-        Text(
-            stringResource(if (started) Res.string.entry_unlisted_paused else Res.string.entry_unlisted),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (started) {
-            OutlinedButton(onClick = vm::learn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(stringResource(Res.string.entry_unlisted_keep), textAlign = TextAlign.Center)
-            }
-        }
-    }
-    // A word from the region the learner doesn't study stays out of new cards and reviews unless
-    // they include it here, which gives it a priority like Add to my cards does.
-    if (entry.region != Region.All && state.settings.regionsToStudy.none { it == entry.region }) {
-        val included = state.cards.any { it.priority > 0 }
-        val started = state.cards.any { it.state != CardState.New }
-        Text(
-            stringResource(
-                when {
-                    included -> Res.string.entry_excluded_included
-                    started -> Res.string.entry_excluded_paused
-                    else -> Res.string.entry_excluded
-                },
-                regionLabel(entry.region),
-            ),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        if (included) {
-            OutlinedButton(onClick = vm::exclude, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(stringResource(Res.string.entry_exclude_again), textAlign = TextAlign.Center)
-            }
-        } else if (started) {
-            OutlinedButton(onClick = vm::learn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Text(stringResource(Res.string.entry_include_word), textAlign = TextAlign.Center)
-            }
-        }
-    }
-}
-
-@Composable
-private fun EntryCards(state: EntryUi, onReset: () -> Unit) {
-    // A listening card shows only while listening cards are on, or once it has been studied.
-    state.cards
-        .filter { it.direction != Direction.Listening || state.settings.listeningCards || it.state != CardState.New }
-        .sortedBy { it.direction }
-        .forEach { CardSummary(it, state.settings.dayStartHour) }
-    if (state.cards.any { it.state != CardState.New || it.flag != Flag.None || it.priority > 0 }) {
-        OutlinedButton(onClick = onReset, shapes = pressShapes()) { Text(stringResource(Res.string.entry_reset)) }
-    }
-}
-
-@Composable
-private fun FlagChip(label: String, selected: Boolean, onClick: () -> Unit) {
-    ChoiceChip(selected = selected, onClick = onClick, label = { Text(label) })
-}
-
-@Composable
-private fun CardSummary(card: CardEntity, dayStartHour: Int) {
-    val direction = stringResource(
-        when (card.direction) {
-            Direction.Recognition -> Res.string.direction_fr_en
-            Direction.Production -> Res.string.direction_en_fr
-            Direction.Listening -> Res.string.direction_listening
-        },
-    )
-    val detail = when (card.state) {
-        CardState.New -> stringResource(Res.string.card_not_started)
-        else -> stringResource(
-            Res.string.card_summary,
-            // The study day the card comes up on: one due at 2 a.m. belongs to the evening before.
-            rememberDateFormatter(DateStyle.Medium)(StudyDay(dayStartHour).date(card.due)),
-            card.reps,
-            card.lapses,
-        )
-    }
-    Column {
-        Text(direction, style = MaterialTheme.typography.titleSmall)
-        Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
-}
-
-/** A heading on the word page, set like the headings of the word's details above it. */
-@Composable
-private fun SectionTitle(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 8.dp).semantics { heading() },
-    )
 }
 
 /**

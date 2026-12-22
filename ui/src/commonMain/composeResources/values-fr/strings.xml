@@ -353,6 +353,45 @@
     <string name="card_not_started">Pas encore commencée</string>
     <string name="card_summary">Prochaine révision le %1$s · révisions : %2$d · oublis : %3$d</string>
 
+    <!-- La page d’un mot -->
+    <string name="word_in_cards">Dans mes cartes</string>
+    <string name="word_first_new">En tête de vos nouvelles cartes</string>
+    <string name="word_you_know">Vous le connaissez</string>
+    <string name="word_out_of_study">Reste en dehors des révisions</string>
+    <plurals name="word_seen">
+        <item quantity="one">Vu une fois</item>
+        <item quantity="many">Vu %1$d fois</item>
+        <item quantity="other">Vu %1$d fois</item>
+    </plurals>
+    <string name="word_back_today">revient aujourd’hui</string>
+    <string name="word_back_tomorrow">revient demain</string>
+    <string name="word_back_on">revient le %1$s</string>
+    <string name="word_marks">Marquer ce mot</string>
+    <string name="word_mark_known_help">Revient tous les quelques mois</string>
+    <string name="word_mark_unsure_help">Revient d’ici trois jours, puis souvent jusqu’à ce qu’il soit ancré</string>
+    <string name="word_mark_none">Aucune marque</string>
+    <string name="word_mark_none_help">Revient au rythme de vos réponses</string>
+    <string name="word_meet_lesson">Leçon · %1$s</string>
+    <string name="word_meet_text">Texte · %1$s</string>
+    <plurals name="word_meet_more_texts">
+        <item quantity="one">%1$d autre texte à votre niveau</item>
+        <item quantity="many">%1$d autres textes à votre niveau</item>
+        <item quantity="other">%1$d autres textes à votre niveau</item>
+    </plurals>
+    <plurals name="word_meet_more_lessons">
+        <item quantity="one">%1$d autre leçon à votre niveau</item>
+        <item quantity="many">%1$d autres leçons à votre niveau</item>
+        <item quantity="other">%1$d autres leçons à votre niveau</item>
+    </plurals>
+    <string name="word_meet_more_both">%1$d autres leçons et textes à votre niveau</string>
+    <string name="word_meet_everywhere">Partout où vous le croiserez</string>
+    <string name="word_meet_above">Seulement dans des leçons et des textes au-dessus de votre niveau pour l’instant.</string>
+    <string name="word_meet_none">Dans aucune leçon ni aucun texte pour l’instant. Une phrase à vous aide à le retenir.</string>
+    <string name="word_add_sentence">Ajouter une phrase</string>
+    <string name="word_my_card">Ma carte</string>
+    <string name="word_last_today">Dernière révision aujourd’hui</string>
+    <string name="word_last_on">Dernière révision le %1$s</string>
+
     <string name="edit_new_title">Nouvelle carte</string>
     <string name="edit_title">Modifier la carte</string>
     <string name="edit_french">Français</string>

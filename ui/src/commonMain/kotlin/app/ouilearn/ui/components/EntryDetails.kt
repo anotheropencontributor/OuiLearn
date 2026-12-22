@@ -66,6 +66,7 @@ import app.ouilearn.ui.res.section_notes
 import app.ouilearn.ui.res.section_opposites
 import app.ouilearn.ui.res.section_other_ways
 import app.ouilearn.ui.res.section_regional
+import app.ouilearn.ui.res.word_my_card
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.HeadwordStyle
 import app.ouilearn.ui.theme.LocalCardFont
@@ -73,7 +74,7 @@ import app.ouilearn.ui.theme.SentenceStyle
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier) {
+fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false) {
     val term = entry.headwordFor(settings)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         val base = if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle
@@ -116,7 +117,7 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
                 }
             }
         }
-        EntryTags(entry, settings, centered = true)
+        EntryTags(entry, settings, centered = true, own = own)
     }
 }
 
@@ -133,7 +134,7 @@ private const val MIN_HEADWORD_SHRINK = 0.72f
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun EntryTags(entry: Entry, settings: Settings, centered: Boolean = false, modifier: Modifier = Modifier) {
+fun EntryTags(entry: Entry, settings: Settings, centered: Boolean = false, modifier: Modifier = Modifier, own: Boolean = false) {
     FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(6.dp, if (centered) Alignment.CenterHorizontally else Alignment.Start),
@@ -145,6 +146,7 @@ fun EntryTags(entry: Entry, settings: Settings, centered: Boolean = false, modif
         if (settings.showRegister && register != Register.Neutral) RegisterTag(register)
         RegionTag(entry.regionFor(settings.region))
         Tag(entry.level.name, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
+        if (own) Tag(stringResource(Res.string.word_my_card), MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -161,17 +163,11 @@ fun EntryDetails(
     centred: Boolean = false,
     /** Whether to say what tells the word apart from ones often mixed up with it. */
     differences: Boolean = true,
+    /** Whether to show the forms that can't be guessed, which go with the meaning. */
+    forms: Boolean = true,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Column(
-            Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            horizontalAlignment = if (centred) Alignment.CenterHorizontally else Alignment.Start,
-        ) {
-            val align = if (centred) TextAlign.Center else TextAlign.Start
-            if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
-            FormsLine(entry, settings, align)
-        }
+        if (forms || meanings.isNotEmpty()) EntryMeaning(entry, settings, Modifier.fillMaxWidth(), meanings, centred)
 
         if (!note.isNullOrBlank()) {
             Section(stringResource(Res.string.section_my_note)) {
@@ -263,6 +259,20 @@ fun EntryDetails(
         }
 
         if (differences) DifferencesSection(entry)
+    }
+}
+
+/** What the word means, and under it the forms that can't be guessed from the headword. */
+@Composable
+fun EntryMeaning(entry: Entry, settings: Settings, modifier: Modifier = Modifier, meanings: List<String> = entry.en, centred: Boolean = false) {
+    Column(
+        modifier,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalAlignment = if (centred) Alignment.CenterHorizontally else Alignment.Start,
+    ) {
+        val align = if (centred) TextAlign.Center else TextAlign.Start
+        if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
+        FormsLine(entry, settings, align)
     }
 }
 

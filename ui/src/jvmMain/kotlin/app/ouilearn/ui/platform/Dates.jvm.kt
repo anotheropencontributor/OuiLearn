@@ -52,6 +52,7 @@ actual fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String {
 internal fun dateFormatter(style: DateStyle, locale: Locale): (LocalDate) -> String {
     val formatter = when (style) {
         DateStyle.DayMonth -> DateTimeFormatter.ofPattern(dayMonthPattern(locale), locale)
+        DateStyle.DayFullMonth -> DateTimeFormatter.ofPattern(dayMonthPattern(locale, "MMMM"), locale)
         DateStyle.WeekdayDayMonth ->
             DateTimeFormatter.ofPattern((if (locale.language == "fr") "EEE " else "EEE, ") + dayMonthPattern(locale), locale)
         DateStyle.MonthYear -> DateTimeFormatter.ofPattern("LLLL yyyy", locale)
@@ -66,9 +67,9 @@ internal fun dateFormatter(style: DateStyle, locale: Locale): (LocalDate) -> Str
  * The day and month in the locale's own order, "Dec 21" in the US and « 21 déc. » in French, taken
  * from its full date. `DateTimeFormatter.ofLocalizedPattern` does this from Java 19, and the build takes 17.
  */
-private fun dayMonthPattern(locale: Locale): String {
+private fun dayMonthPattern(locale: Locale, month: String = "MMM"): String {
     val full = DateTimeFormatterBuilder.getLocalizedDateTimePattern(FormatStyle.MEDIUM, null, IsoChronology.INSTANCE, locale)
-    return if (full.indexOf('d') < full.indexOf('M')) "d MMM" else "MMM d"
+    return if (full.indexOf('d') < full.indexOf('M')) "d $month" else "$month d"
 }
 
 /**

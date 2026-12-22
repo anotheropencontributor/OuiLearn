@@ -64,6 +64,7 @@ actual fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String {
         formatter.timeZone = UTC
         when (style) {
             DateStyle.DayMonth -> formatter.setLocalizedDateFormatFromTemplate("MMMd")
+            DateStyle.DayFullMonth -> formatter.setLocalizedDateFormatFromTemplate("MMMMd")
             DateStyle.WeekdayDayMonth -> formatter.setLocalizedDateFormatFromTemplate("EEEMMMd")
             DateStyle.MonthYear -> formatter.setLocalizedDateFormatFromTemplate("LLLLyyyy")
             DateStyle.Medium -> {

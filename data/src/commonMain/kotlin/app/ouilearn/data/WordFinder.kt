@@ -28,6 +28,9 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     private val textUses = kept.list<WordUses>()
     private val lessonUses = kept.list<WordUses>()
 
+    /** Sentences for a word's page, from the same lessons and texts. */
+    val sentences = WordSentences(this, content)
+
     /**
      * Finds the words of running text, for tapping and underlining them in lessons, situations and
      * reading: every entry, the learner's own cards included, with its inflected forms from
@@ -54,8 +57,7 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     }
 
     /**
-     * The lessons whose examples use each word, the same way as [textUses]. Only a grammar word's
-     * page lists them, so a word card's page doesn't read every lesson too.
+     * The lessons whose examples use each word, the same way as [textUses].
      */
     suspend fun lessonUses(): WordUses = uses(lessonUses) {
         content.lessons().lessons.map { l -> l.id to l.examples.map { it.fr } }

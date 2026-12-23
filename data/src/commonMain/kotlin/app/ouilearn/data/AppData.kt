@@ -103,7 +103,7 @@ class AppData(
     override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
     override val phraseSetup = PhraseSetup(store(PHRASES))
     override val genderSetup = GenderSetup(store(GENDER))
-    override val lastActivity = LastActivityStore(store(LAST_ACTIVITY))
+    override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val deckReady = MutableStateFlow(false)
     override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log)

@@ -128,8 +128,9 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     /** The study day's number, and the next one's as soon as it starts. */
     private val day: Flow<Long> = settings.map { it.dayStartHour }.distinctUntilChanged().flatMapLatest { hour ->
         flow {
-            val day = StudyDay(hour)
             while (true) {
+                // Made again each time, as a trip changes the time zone.
+                val day = StudyDay(hour)
                 val now = nowMillis()
                 emit(day.dayNumber(now))
                 // In steps, as a coroutine's delay stops counting while the phone sleeps.

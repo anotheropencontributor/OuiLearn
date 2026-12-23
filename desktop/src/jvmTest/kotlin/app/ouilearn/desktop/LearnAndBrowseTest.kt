@@ -12,17 +12,22 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
@@ -182,6 +187,29 @@ class LearnAndBrowseTest {
             // A new search starts at the top again.
             search("routine")
             waitFor("Words")
+        }
+    }
+
+    /** The words wait for their page to be in place the first time only, so coming back finds the same rows. */
+    @Test
+    fun comingBackFromAWordKeepsThePlaceInAllWords() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("All words")
+            val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
+            // Four rows are only there once the words are, and not in the row of filters.
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(row).fetchSemanticsNodes().size > 4 }
+            onAllNodes(hasScrollToIndexAction()).onLast().performScrollToIndex(200)
+            waitForIdle()
+            fun rows() = onAllNodes(row).fetchSemanticsNodes().map { it.config.getOrNull(SemanticsProperties.Text)?.joinToString() to it.boundsInRoot.top }
+            val before = rows()
+            onAllNodes(row)[before.size / 2].performClick()
+            waitForIdle()
+            assertTrue(rows() != before, "a word is open")
+            onAllNodes(hasContentDescription("Back")).onFirst().performClick()
+            waitForIdle()
+            assertEquals(before, rows())
         }
     }
 

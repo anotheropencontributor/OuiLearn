@@ -224,8 +224,10 @@ internal fun List<KeptCourse>.hold(routine: Routine): Boolean {
 
 /** The one that has the name of [course]. */
 internal fun List<KeptCourse>.like(course: Course): KeptCourse? {
-    val name = course.name?.let(ReadingLibrary::normalise) ?: return null
-    return firstOrNull { it.course.name?.let(ReadingLibrary::normalise) == name }
+    // A message has a slash for a stroke in the name, which would end it there.
+    fun plain(name: String) = ReadingLibrary.normalise(name.replace('|', '/'))
+    val name = plain(course.name ?: return null)
+    return firstOrNull { kept -> kept.course.name?.let(::plain) == name }
 }
 
 /** Why each line of a pasted routine can't be used. The names it could have meant have their titles in the language of the app. */

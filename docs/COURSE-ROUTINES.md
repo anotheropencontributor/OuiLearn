@@ -1,0 +1,522 @@
+# OuiLearn course routines: a file for an AI assistant
+
+Teachers give this file to an AI assistant with a course outline, and get back a routine that OuiLearn can read. If you are a teacher, start with the teacher's guide. You don't need to read this file yourself.
+
+The rest is written for the assistant.
+
+## Your task
+
+Write a routine for OuiLearn, a free app for English speakers learning French, from the teacher's course outline. A routine says what a student practises in each week of the course, and on which days.
+
+1. Read the outline. If you can't tell when the course starts, how many weeks it has, or which weeks are off, ask before you write.
+2. For each week, choose lessons, texts, topics, and tenses from the lists at the end of this file. Match them to what the outline teaches that week, not to the student's level alone.
+3. Write the routine in one code block, in the form below.
+4. After the block, list anything in the outline that you found nothing for. The lists give only the main subject of a lesson, so say that you found nothing, not that OuiLearn has nothing. Don't fill the gap with something else: a week with only flashcards is fine.
+5. Tell the teacher that this is a draft for them to change, in OuiLearn or by asking you. Name the choices you were least sure of, so they know where to look first.
+
+Use only names from the lists, copied exactly. The app doesn't guess: it leaves out a line with a name it doesn't know, and tells the teacher why. The letters at the start of a name are not its level. The lesson `b1-future` is at A2, for example, so go by the heading it stands under.
+
+Don't put the names of students, or anything about them, in the routine.
+
+## The form
+
+```
+OuiLearn-routine:2:
+course | French 102, winter
+week 1 | 2027-01-11 | Daily life
+every day | flashcards
+Mon Wed Fri | conjugation | Present | 10
+Tue Thu | topic | daily | 10
+from Tue | lesson | a2-routine | Describe your day
+from Thu | text | mot-sur-le-frigo | Un mot sur le frigo
+week 2 | 2027-01-18 | The past with avoir
+every day | flashcards
+from Tue | lesson | a2-weekend | Tell what you did
+:end
+```
+
+- The first line and the last are always these.
+- `course` gives the course a name, up to 40 characters. Keep the same name in every version, since the app goes by it when a week changes.
+- `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`.
+- The lines under a week are its steps, one on each line, 12 at most. A week lasts until the next one starts.
+- A week with no steps is a week off.
+- Every line has its parts in this order, with `|` between them: when, what, which one, how much.
+
+### When
+
+- `every day` for a step that comes back daily.
+- `Mon Wed Fri` for a step that comes back on those days.
+- `from Tue` for a lesson or a text. It is asked for from that day until it is done.
+
+### What
+
+- Flashcards: `every day | flashcards`. The student's own daily goal says how many, so there is no number.
+- One tense: `Mon Wed | conjugation | Imparfait | 10`. The number is right answers, 5 to 30.
+- Words of a topic: `Tue Thu | topic | food | 10`. The number is words, 5 to 20.
+- One lesson: `from Tue | lesson | a2-went | Say where you went`.
+- One text: `from Thu | text | cabane-a-sucre | À la cabane à sucre`.
+- A text of the teacher's own: `from Thu | my text | Une fin de semaine à Québec`. Use this only for a text the teacher says they have added to OuiLearn, with exactly the title they give. Don't ask about it if they haven't mentioned one.
+- Noun genders: `Tue Thu | le or la | 10`. Right answers, 5 to 30.
+- Expressions and idioms: `Tue | expressions | 10`. Right answers, 5 to 20.
+- Constructions, such as *avoir beau*: `Tue | constructions | 10`. Right answers, 5 to 20.
+- Linking words: `Tue | linking words | 10`. Right answers, 5 to 20.
+- Common mistakes: `Wed | common mistakes | 1`. Rounds, 1 or 2.
+- Phrases for situations: `Wed | situations | 3`. Phrases, 1 to 5.
+
+The title after a lesson or a text is there for people to read. The app goes by the name before it.
+
+A lesson or a text that was in an earlier week counts as done. To ask for it again, before an exam for example, add `again` at the end: `from Mon | lesson | a2-went | Say where you went | again`.
+
+## What makes a good week
+
+- Keep it small: flashcards every day, one or two things that come back, and one or two lessons and texts in all, never more. If a week of the outline has more in it, choose what matters most and name the rest after the block. Students have homework as well.
+- Put a lesson on the day of the class that teaches it, or the day after. Put a text a day or two later.
+- Bring a tense back in the weeks after it is taught, with fewer days.
+- Give an exam week fewer steps, and nothing new. Leave a holiday without steps.
+- Texts have their number of words beside them. At A1 and A2, stay under 200.
+- If the outline follows a book, go by the grammar and themes of each unit. OuiLearn has nothing tied to a book.
+- Some texts are from Québec or about France, and are marked. Prefer those of the place the course is about.
+
+## If a routine comes back with errors
+
+The app gives each error with the number of its line, counted from `OuiLearn-routine:2:` as line 1. Correct those lines, keep the others as they are, and write the whole routine again. When a single week has changed, write only the first line, the `course` line, that week, and `:end`.
+
+## Grammar, and where it is taught
+
+Look here first for a point of grammar in the outline. Each line has the point, what it means, other names for it, its lessons, and its tenses.
+
+### Tenses
+
+- A1 | présent | what happens now, or in general | also: indicatif présent, present tense, verbes en -er, -er verbs, regular verbs, être, avoir, aller, faire, present continuous, present progressive, modal verbs, can, want to, en train de, pouvoir, vouloir, irregular verbs, verbes irréguliers, conjugation, conjugaison | lesson a1-verbs | conjugation Present
+- A1 | futur proche et passé récent | going to do, have just done | also: near future, recent past, aller + infinitif, venir de, futur périphrastique | lesson a2-plans | conjugation FuturProche, PasseRecent
+- A2 | passé composé | what happened: a finished action | also: past tense, perfect tense, participe passé, past participle, avoir + participe, j'ai fait | lesson a2-weekend | conjugation PasseCompose
+- A2 | passé composé avec être | je suis allé: the past of verbs of coming and going | also: past tense with être, être ou avoir, auxiliaire être, verbs of movement, verbes de mouvement, house of être, maison d'être, DR MRS VANDERTRAMP | lesson a2-went | conjugation PasseCompose
+- A2 | imparfait | how things were, or what used to happen | also: imperfect, imparfect, imparfet, past tense, was doing, indicatif imparfait | lesson b1-childhood | conjugation Imparfait
+- B1 | imparfait ou passé composé | the scene, or what happened next | also: passé composé ou imparfait, imparfait vs passé composé, passé composé vs imparfait, imperfect or perfect, past tenses, temps du passé, temps du récit, telling a story | lesson b1-story | conjugation Imparfait, PasseCompose
+- A2 | futur simple | what will happen | also: future tense, simple future, will do, quand + futur | lesson b1-future | conjugation FuturSimple
+- B1 | plus-que-parfait | what had already happened | also: pluperfect, past perfect, had done, past before the past | lesson b1-plus-que-parfait | conjugation PlusQueParfait
+- B2 | présent de narration | telling a past story in the present | also: narrative present, historic present, historical present, présent historique, telling a story, présent narratif | lesson b2-anecdote | conjugation Present
+- B2 | futur antérieur | what will have happened | also: future perfect, will have done, quand + futur antérieur | lesson b2-futur-anterieur | conjugation FuturAnterieur
+- B2 | passé simple | the past of novels and history books | also: simple past, past simple, past historic, literary past, literary tenses, temps littéraires, passé antérieur, past anterior | lesson c1-passe-simple | conjugation PasseSimple, PasseAnterieur
+
+### Moods
+
+- A1 | impératif | telling someone what to do | also: imperative, commands, orders, instructions, veuillez | lesson a1-imperative | conjugation Imperatif
+- B1 | conditionnel | would, could, should | also: conditionnel présent, conditional, conditionel, polite requests, politeness, politesse, je voudrais, tu devrais | lesson b1-advice | conjugation Conditionnel
+- B1 | hypothèse avec si (if sentences) | if I had the time, I would go | also: phrases hypothétiques, hypothetical, si + présent, si + imparfait, si clauses, if clauses, condition, subordonnée de condition, à condition que | lesson b1-if, b2-negotiate | conjugation Imparfait, Conditionnel
+- B2 | conditionnel passé | would have, could have, should have | also: past conditional, conditional perfect, regrets, reproches, j'aurais dû, si + plus-que-parfait | lesson b2-regrets | conjugation ConditionnelPasse
+- B2 | conditionnel journalistique | reported, but not confirmed | also: information non confirmée, information incertaine, journalistic conditional, news, reportedly, allegedly, rumours, conditionnel de la rumeur | lesson b2-news | conjugation Conditionnel, ConditionnelPasse
+- B1 | subjonctif présent | after il faut que, je veux que, and feelings | also: subjunctive, present subjunctive, subjonctive, pour que, avant que, sentiments, infinitif ou subjonctif | lesson b1-subjunctive, b1-feelings | conjugation Subjonctif
+- B1 | subjonctif ou indicatif | which one comes after que: doubt, or certainty | also: subjunctive or indicative, subjunctive vs indicative, indicatif ou subjonctif, doute, certitude, opinion, je ne pense pas que, wishes, souhaits | lesson b1-opinion, b2-doubt | conjugation Subjonctif
+- B2 | subjonctif passé | glad that you came: the action came first | also: past subjunctive, que j'aie fait, subjunctive | lesson b2-subjunctive-past | conjugation SubjonctifPasse
+- C1 | autres emplois du subjonctif | after the best, the only, whatever, and whoever | also: subjunctive, superlatif + subjonctif, subjonctif dans la relative, quoi que, qui que, où que, quel que soit, wherever | lesson c1-subjunctive | conjugation Subjonctif
+- C2 | subjonctif littéraire | qu'il fût, eût-il su: old forms still met in books | also: literary subjunctive, imperfect subjunctive, subjonctif imparfait, pluperfect subjunctive, subjonctif plus-que-parfait, conditionnel passé deuxième forme, ne fût-ce que | lesson c2-literary-subjunctive | conjugation SubjonctifImparfait, SubjonctifPlusQueParfait
+- B1 | gérondif | en faisant: while doing, by doing | also: gerund, -ing, en + participe présent, present participle, infinitif après une préposition, infinitive after a preposition | lesson b1-gerund
+- C1 | constructions participiales (participle clauses) | ayant fini, une fois arrivée: having done | also: participe présent, present participle, past participle, participe passé composé, subordonnée participiale, adjectif verbal, verbal adjective, propositions participiales, participe passé détaché | lesson c1-participles
+
+### Building with verbs
+
+- A1 | expressions avec avoir (expressions with avoir) | age, hunger, and pain: avoir, not être | also: avoir faim, avoir froid, avoir peur, avoir mal, j'ai mal à, j'ai vingt ans, hungry, to be hungry | lesson a1-family, a2-doctor
+- A1 | il y a | there is, there are | also: il n'y a pas de, présentatif | lesson a1-home
+- A1 | tournures impersonnelles (impersonal il) | il pleut, il est temps de: il means it, not he | also: verbes impersonnels, impersonal verbs, phrase impersonnelle, weather, il fait, il s'agit de, il est + adjectif, force est de, constructions impersonnelles, forme impersonnelle | lesson a1-weather, c1-persuade
+- A1 | faire de, jouer à, jouer de | sports, games, and instruments | also: playing sports, playing an instrument, loisirs, hobbies, jouer au, jouer du, faire du | lesson a1-free-time
+- A2 | verbes pronominaux (reflexive verbs) | se lever, s'habiller: to do it to oneself | also: verbe pronominal, verbes réfléchis, pronominal verbs, se laver, pronoms réfléchis, reflexive pronouns, réflexif | lesson a2-routine | conjugation Present, PasseCompose
+- A2 | il faut et devoir (must and have to) | what you must do, and don't have to do | also: obligation, interdiction, necessity, nécessité, être obligé de, must not | lesson a2-obligation
+- B2 | voix passive (passive voice) | it was made, it was done by | also: passif, forme passive, tournure passive, phrase passive, se faire | lesson b2-passive
+- B2 | faire + infinitif (faire + infinitive) | to have something done, to make someone do it | also: faire faire, faire causatif, causative faire, tournure factitive, factitif, se faire, laisser + infinitif, having something done | lesson b2-faire-faire
+- B2 | accord du participe passé (past participle agreement) | when to add -e or -s: les photos que j'ai prises | also: accord avec avoir, accord avec le COD, agreement with avoir | lesson b2-agreement | conjugation PasseCompose, PlusQueParfait
+
+### Articles, adjectives, and nouns
+
+- A1 | articles | a, the, some: un, le, du | also: articles définis, articles indéfinis, articles partitifs, definite article, indefinite article, partitive article, partitif, déterminants, déterminant défini, déterminant indéfini, gender, genre des noms, un une des, le la les, du de la des, any, des, masculine and feminine, masculin et féminin, élision, apostrophe | lesson a1-articles, a1-likes
+- A1 | nombres (numbers) | counting, prices, fractions, and first, second, third | also: chiffres, nombres cardinaux, nombres ordinaux, cardinal numbers, ordinal numbers, déterminants numéraux, adjectifs numéraux, compter, percentages, pourcentages | lesson a1-counting, a1-numbers, b1-numbers
+- A1 | articles contractés (contracted articles) | au, aux, du, des | also: contractions, déterminants contractés, à + le, de + le, au aux du des | lesson a1-au-du
+- A1 | expressions de quantité (quantities with de) | beaucoup de, un kilo de | also: quantity, adverbes de quantité, un peu de, trop de, how much, how many, partitif, déterminants quantitatifs | lesson a1-market
+- A1 | adjectifs (adjectives) | how they agree and where they go | also: accord des adjectifs, place des adjectifs, adjective agreement, adjective position, adjectifs qualificatifs, féminin, feminine, pluriel, plural, colours, couleurs, bel nouvel vieil, masculin, masculine | lesson a1-adjectives
+- A1 | possessifs et démonstratifs (possessives and ce, cette) | my, your, his, her, this, that | also: adjectifs possessifs, adjectifs démonstratifs, déterminants possessifs, déterminants démonstratifs, possessive adjectives, demonstrative adjectives, mon ma mes, son sa ses, leur leurs, ce cet cette ces, possession, à moi | lesson a2-possessives
+- A2 | comparatif et superlatif (comparative and superlative) | bigger, better, the best | also: comparaison, comparing, plus que, moins que, aussi que, meilleur, mieux, the most, comparison, bon ou bien, more than, less than | lesson a2-compare
+- B2 | nominalisation | nouns in place of verbs: la fermeture | also: nominalization, nominaliser, verb to noun, du verbe au nom, forme nominale, phrase nominale, formal style, style soutenu, headlines, suffixes | lesson c1-nominal
+
+### Pronouns
+
+- A1 | tu ou vous (tu or vous) | the two words for you | also: tu vs vous, tutoiement, vouvoiement, tutoyer, vouvoyer, formal and informal, formal you | lesson a1-greetings
+- A2 | c'est ou il est (c'est or il est) | it is, he is, she is | also: c'est vs il est, ce sont, elle est, présentatif, c'est un, il est + profession | lesson b1-cest-il-est
+- A2 | pronoms COD (direct object pronouns) | le, la, les: him, her, it, them | also: complément d'objet direct, complément direct, pronoms compléments, le la les, me te nous vous, personal pronouns, pronoms personnels | lesson a2-object-pronouns
+- A2 | pronoms COI (indirect object pronouns) | lui, leur: to him, to her, to them | also: complément d'objet indirect, complément indirect, pronoms compléments, lui leur, verbs with à, personal pronouns, pronoms personnels | lesson a2-phone
+- A2 | pronoms relatifs qui, que, où (relative pronouns) | who, that, where: qui, que, où | also: propositions relatives, subordonnée relative, relative clauses, ce qui, ce que, which, whom | lesson a2-relatives
+- B1 | pronoms y et en (y and en) | there, some, of it | also: pronoms adverbiaux, j'y vais, j'en ai, some of them, il y en a | lesson b1-y-en
+- B1 | ordre des pronoms (pronoun order) | two pronouns together: je te le donne | also: double pronoms, doubles pronoms, double object pronouns, place des pronoms, je le lui, object pronouns, double pronouns, order of pronouns | lesson b1-pronoun-order
+- B2 | pronoms relatifs dont, lequel (dont and lequel) | whose, of which, on which | also: pronoms relatifs composés, relative pronouns, auquel, duquel, laquelle, avec qui, ce dont | lesson b2-dont-lequel
+- B2 | pronoms possessifs (possessive pronouns) | mine, yours, theirs: le mien, le vôtre | also: la mienne, le tien, le nôtre, le leur, celui de, celle de, pronoms démonstratifs, demonstrative pronouns, celui-ci, celle-là | lesson c1-possessive-pronouns
+
+### Building sentences
+
+- A1 | interrogation (questions) | est-ce que, où, quand, combien | also: poser une question, asking questions, question words, mots interrogatifs, qu'est-ce que, quel, phrase interrogative, inversion, who, what, when, where, why, how, qui, quoi, pourquoi, comment | lesson a1-questions
+- A2 | négation (negation) | not, never, nothing, nobody, no longer | also: ne pas, ne jamais, ne rien, ne personne, ne plus, ne que, restriction, negative sentences, phrase négative, only, pas de, négatif | lesson a2-negation
+- B1 | interrogation indirecte (indirect questions) | I wonder if, I don't know what | also: questions indirectes, discours indirect, asking politely, demander si, je voudrais savoir, ce que, ce qui | lesson b1-indirect-questions
+- B2 | discours indirect (reported speech) | he said that: il a dit que | also: discours rapporté, indirect speech, style indirect, concordance des temps, sequence of tenses, reporting verbs, verbes introducteurs, direct speech, discours direct | lesson b2-reported, c1-reporting-verbs | conjugation Imparfait, PlusQueParfait, Conditionnel
+- B2 | mise en relief (adding emphasis) | it's you who, what I like is | also: emphase, cleft sentences, phrase emphatique, phrase clivée, dislocation, c'est qui, c'est que, ce qui c'est, mise en évidence | lesson c1-emphasis
+- B2 | particule interrogative -tu (Québec questions with -tu) | tu viens-tu: are you coming, in casual speech | also: tu interrogatif, c'est-tu, Quebec French, français québécois, spoken Québec French | lesson b2-quebec-speech
+- C2 | inversion du sujet (subject after the verb) | peut-être viendra-t-il: perhaps he will come | also: stylistic inversion, inversion complexe, sans doute, à peine, ainsi, word order | lesson c2-inversion
+- C2 | ne seul et ne explétif (ne without pas) | a formal ne that means not, or adds nothing | also: expletive ne, ne littéraire, literary ne, ne sans pas, negation, négation, avant que ne, ne guère | lesson c2-literary-ne
+
+### Time and place
+
+- A1 | prépositions devant les pays (in or to a country) | en France, au Canada, à Paris | also: countries, cities, villes, en au aux, noms de pays, aller en | lesson a1-introduce
+- A1 | l'heure (telling the time) | half past, quarter to: et demie, moins le quart | also: quelle heure est-il, what time is it, clock, hours, minutes, heures, 24-hour clock, midi, minuit | lesson a1-time, a2-times-dates
+- A1 | jours, mois et dates (days, months, and dates) | lundi, en mai, le 3 mai | also: la date, jours de la semaine, days of the week, mois de l'année, seasons, saisons, years, années, lundi ou le lundi | lesson a1-days
+- A1 | prépositions de lieu (prepositions of place) | next to, opposite, in, on, under | also: directions, où, where things are, à côté de, en face de, près de, dans, sur, sous | lesson a1-directions
+- A2 | depuis, il y a, pendant (for, since, and ago) | how long, how long ago, how soon | also: expression de la durée, duration, depuis combien de temps, prépositions de temps, ça fait que, en ou dans, marqueurs de temps, time expressions | lesson a2-how-long
+
+### Linking ideas
+
+- B1 | cause et conséquence (cause and result) | because, so, that's why | also: expression de la cause, expression de la conséquence, parce que, puisque, comme, car, grâce à, à cause de, donc, therefore, relations logiques | lesson b2-cause
+- B2 | connecteurs logiques (linking words) | first, however, therefore, indeed | also: connectors, linking phrases, mots de liaison, marqueurs de relation, organisateurs textuels, articulateurs, en effet, d'ailleurs, cependant, argument, conjunctions, conjonctions | lesson b2-debate, c1-connectors
+- B2 | expression du but (purpose) | in order to, so that: pour, afin de | also: pour + infinitif, pour que, afin que, de peur que, complément de but | lesson b2-purpose | conjugation Subjonctif
+- B2 | concession (although and even if) | bien que, même si, malgré, quand même | also: opposition, expression de la concession, despite, in spite of, even though, avoir beau, quoique, quand bien même | lesson b2-concession, c2-nuance | conjugation Subjonctif
+
+## Tenses, for `conjugation`
+
+- `Present` | présent | present
+- `PasseCompose` | passé composé | past, a finished action
+- `Imparfait` | imparfait | past, a scene or a habit
+- `FuturProche` | futur proche | near future
+- `FuturSimple` | futur simple | future
+- `PlusQueParfait` | plus-que-parfait | had done
+- `Conditionnel` | conditionnel | would do
+- `ConditionnelPasse` | conditionnel passé | would have done
+- `FuturAnterieur` | futur antérieur | will have done
+- `Subjonctif` | subjonctif | subjunctive
+- `SubjonctifPasse` | subjonctif passé | past subjunctive
+- `Imperatif` | impératif | orders and advice
+- `PasseRecent` | passé récent | have just done
+- `PasseSimple` | passé simple | past, in written stories
+- `PasseAnterieur` | passé antérieur | had done, in written stories
+- `SubjonctifImparfait` | subjonctif imparfait | imperfect subjunctive, in literary writing
+- `SubjonctifPlusQueParfait` | subjonctif plus-que-parfait | pluperfect subjunctive, in literary writing
+
+## Topics, for `topic`
+
+- `people` | Introducing yourself and others | Names, age, family, looks and personality.
+- `daily` | Daily life and routine | The time of day, the week, getting up, chores and habits.
+- `dates` | Dates, numbers and measures | Months, years, counting, amounts, weights and sizes.
+- `colours` | Colours and shapes | Colours, light and dark shades, shapes and sizes.
+- `town` | In town and finding the way | Places in town, asking the way and following directions.
+- `shopping` | Shopping and services | Shops, sizes, paying and returns, clothes, the post office and repairs.
+- `weather` | Weather and seasons | The forecast, rain and sun, heat and cold, and the four seasons.
+- `leisure` | Sport and free time | Sports, games, hobbies, going out and holidays.
+- `work` | Work and careers | Jobs, the office, meetings, contracts and job hunting.
+- `health` | Health and medicine | The body, symptoms and illnesses, seeing a doctor, the pharmacy and the hospital.
+- `travel` | Travel and transport | Trains, planes, hotels, directions and getting around.
+- `food` | Food and cooking | Meals, shopping for food, recipes and restaurants.
+- `housing` | Home and housing | Renting, moving, rooms and fixing things at home.
+- `money` | Money and banking | Bank accounts, payments, loans, budgets and taxes.
+- `law` | Law and paperwork | Paperwork, rights, the courts and official procedures.
+- `tech` | Technology and the internet | Phones, computers, apps, accounts and online life.
+- `environment` | Nature and the environment | Climate, pollution, recycling and the natural world.
+- `animals` | Animals | Pets, farm animals, wild animals, birds and insects.
+- `politics` | Politics and institutions | Elections, parliaments and government in France, Québec and Canada, and the words of political debate.
+- `emotions` | Feelings and relationships | Moods, emotions, friendship, love and conflict.
+- `education` | School and studies | School, university, exams and learning.
+- `slang` | Slang and modern expressions | Casual French heard among friends today, in France and Québec, with a note on how casual or edgy each one is.
+- `texting` | Texting, abbreviations and online life | Abbreviations, texting shortcuts, short forms like resto and RDV, and words for apps and social media.
+- `news` | In the news | Words that keep coming up in the news: the economy, work, health, migration, climate and technology.
+- `culture` | Arts and culture | Books, theatre, film, music, museums, and the words for talking about a story or a poem.
+
+## Lessons, for `lesson`
+
+Each has its title and what it teaches. A lesson can hold more than its line says.
+
+### A1 lessons
+
+- `a1-greetings` | Say hello and goodbye | Greet people and take your leave politely.
+- `a1-introduce` | Introduce yourself | Say your name, where you're from and where you live.
+- `a1-counting` | Count to sixty | Count to sixty and say how many there are.
+- `a1-articles` | A, the and some | Choose between un, le and du in front of a noun.
+- `a1-family` | Talk about your family | Say who is in your family and how old they are.
+- `a1-numbers` | Numbers and prices | Ask how much something costs and understand the answer.
+- `a1-cafe` | Order at a café | Order a drink and something to eat, then pay.
+- `a1-likes` | Say what you like | Talk about what you like, love and can't stand.
+- `a1-time` | Ask the time | Ask what time it is and say when things happen.
+- `a1-days` | Days and plans | Name the days and arrange when to meet.
+- `a1-au-du` | Au, du, aux | Join à and de with le and les: au cinéma, du bureau, aux États-Unis.
+- `a1-directions` | Find your way | Ask where a place is and follow simple directions.
+- `a1-home` | Describe your home | Say where you live and what's in your home.
+- `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
+- `a1-market` | Shop at the market | Ask for quantities of food and pay.
+- `a1-verbs` | Essential verbs in the present | Conjugate être, avoir, aller, faire and regular -er verbs in the present.
+- `a2-plans` | Talk about your plans | Say what you're going to do with the near future.
+- `a1-understand` | When you don't understand | Ask people to repeat, slow down, spell or explain a word.
+- `a1-free-time` | Talk about your free time | Say what you do in your free time and how often.
+- `a1-messages` | Send short messages | Write short texts to say you're late and to fix a time and a place.
+- `a1-questions` | Ask questions | Ask yes or no questions, and questions with où, quand, comment, combien and pourquoi.
+- `a1-imperative` | Tell someone what to do | Tell someone what to do, and what not to do.
+- `a1-adjectives` | Adjectives: agreement and place | Make an adjective agree with its noun and put it in the right place.
+- `a2-possessives` | Say whose it is | Use mon, ma, mes and ce, cette, ces correctly.
+
+### A2 lessons
+
+- `a2-weekend` | Tell what you did | Talk about your weekend with the passé composé.
+- `a2-went` | Say where you went | Use être in the past with verbs of movement.
+- `a2-routine` | Describe your day | Talk about your daily routine with reflexive verbs.
+- `a2-restaurant` | Eat at a restaurant | Book a table, order a meal and ask for what you need.
+- `a2-doctor` | See a doctor | Say what hurts and understand simple advice.
+- `a2-train` | Take the train | Buy a ticket and find your train.
+- `a2-times-dates` | Read timetables and write dates | Read times and dates on timetables, signs, and forms, and write them the French way.
+- `a2-hotel` | Check in at a hotel | Book a room, check in and ask about what's included.
+- `a2-invite` | Invite, accept, decline | Suggest an outing and answer an invitation.
+- `a2-clothes` | Buy clothes | Ask for a size, try things on and say what fits.
+- `b1-future` | Talk about the future | Use the futur simple for predictions and promises.
+- `a2-compare` | Compare things | Say what is bigger, better or the best.
+- `a2-phone` | Make a phone call | Call someone, ask for a person and leave a message.
+- `a2-describe-people` | Describe someone | Say what someone looks like and what they're like.
+- `b1-childhood` | Describe your childhood | Use the imparfait to describe how things used to be.
+- `a2-work-studies` | Talk about work and studies | Say what you do, where you work or study, and your hours.
+- `a2-housing` | Rent a flat | Ask about a flat to rent, the rent and what it includes.
+- `a2-celebrations` | Wishes and holidays | Wish people well for birthdays and holidays, and talk about how you celebrate.
+- `a2-object-pronouns` | Use le, la and les | Avoid repeating a noun with le, la, les, me, te, nous and vous.
+- `a2-relatives` | Link ideas with qui, que and où | Describe people, things and places with qui, que and où.
+- `a2-negation` | Say never, nothing, nobody | Say never, nothing, nobody, no longer and only.
+- `b1-cest-il-est` | C'est or il est? | Choose between c'est and il est, elle est, ils sont.
+- `a2-obligation` | Must, have to, don't have to | Say what you must do, what you mustn't do and what you don't have to do.
+- `a2-how-long` | How long: depuis, il y a, pendant, en, dans | Say how long something has lasted, how long ago it happened and when it will happen.
+
+### B1 lessons
+
+- `b1-story` | Tell a story | Combine the imparfait and the passé composé in a story.
+- `b1-opinion` | Give your opinion | Say what you think and ask others for their view.
+- `b1-agree` | Agree and disagree | Agree, disagree and partly agree without sounding rude.
+- `b2-cause` | Cause and consequence | Explain why things happen and what follows.
+- `b1-advice` | Give advice | Suggest what someone should do with the conditional.
+- `b1-complain` | Make a complaint | Explain a problem firmly and politely and ask for a solution.
+- `b1-interview` | Job interview | Present your experience and strengths in an interview.
+- `b1-subjunctive` | First steps with the subjunctive | Use the subjunctive after il faut que, je veux que, pour que and avant que.
+- `b1-feelings` | Express feelings | Say how you feel about something and why.
+- `b2-react` | React to news | React naturally to good, bad and surprising news.
+- `b1-if` | If I were… | Talk about imaginary situations with si + imparfait.
+- `b1-y-en` | Use y and en | Avoid repeating yourself with the pronouns y and en.
+- `b1-quebec` | Chat with Quebecers | Understand and use common Québec everyday expressions.
+- `b1-email` | Write a polite email | Open, structure and close a formal email.
+- `b1-coup` | Expressions with « coup » | Use the everyday « coup de… » expressions that French speakers reach for all the time.
+- `b1-travel-trouble` | Sort out travel problems | Explain a delay, a cancellation or lost luggage, and ask for a new ticket or a refund.
+- `b1-errands` | The bank, the post office and paperwork | Open an account, send a parcel and get through an appointment with a form.
+- `b1-recommend` | Recommend a film, a book or a series | Say what a film, a book or a series is about and whether it's worth it, without giving away the end.
+- `b1-numbers` | Talk about amounts and figures | Say big numbers, rough amounts, fractions, and percentages, and write them the French way.
+- `b1-pronoun-order` | Put two pronouns together | Use two pronouns together, as in je le lui donne and je t'en parle.
+- `b1-gerund` | Say how and while | Use en with an -ant form to say while, by and how.
+- `b1-indirect-questions` | Asking indirectly | Ask questions politely with je voudrais savoir, tu sais and je me demande, and report what you don't know.
+- `b1-plus-que-parfait` | What had already happened | Use the plus-que-parfait to go one step further back in the past.
+
+### B2 lessons
+
+- `b2-doubt` | Wishes, doubts and necessity | Use the subjunctive after wanting, doubting and needing.
+- `b2-debate` | Build an argument | Structure a point of view with connectors.
+- `b2-regrets` | Regrets and reproaches | Talk about what you should have done with the past conditional.
+- `b2-reported` | Report what someone said | Use reported speech and shift the tenses.
+- `b2-concession` | Concede a point | Say 'although' and 'even so' in several ways.
+- `b2-negotiate` | Negotiate | Make offers, set conditions and reach a compromise.
+- `b2-meetings` | Take part in a meeting | Open, follow and contribute to a work meeting.
+- `b2-hedge` | Soften what you say | Hedge, soften and avoid sounding blunt.
+- `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
+- `b2-casual` | Speak casually | Understand and use relaxed everyday spoken French.
+- `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.
+- `c1-passe-simple` | Read literary tenses | Recognise the passé simple and other tenses of written narrative.
+- `b2-animal-idioms` | Animal idioms | Understand and use the animal idioms French speakers use in everyday conversation.
+- `b2-sound-native` | Sound like a native | Drop the textbook phrasing and use the set phrases people actually say.
+- `c1-idioms` | Everyday idioms | Understand and use idioms that native speakers use daily.
+- `b2-news` | Follow and discuss the news | Understand how the news reports facts, rumours and sources, and talk about it.
+- `c1-nominal` | Write in a formal style | Turn verbs into nouns for concise, formal writing.
+- `b2-formal-letter` | Write a cover letter and a formal letter | Open, structure and close a formal letter, such as a job application.
+- `b2-quebec-speech` | Understand spoken Québec French | Follow casual Québec conversation: questions with tu, là, pis, faque and everyday familiar words.
+- `b2-dont-lequel` | Use dont and lequel | Link ideas with dont, lequel and its forms.
+- `c1-possessive-pronouns` | Say mine and yours in a debate | Compare views and things with le mien, le vôtre and celui de.
+- `b2-passive` | Use the passive | Use the passive, and the everyday ways French avoids it.
+- `b2-futur-anterieur` | Say what will have happened | Say what will be done by a point in the future, and guess about the past.
+- `b2-faire-faire` | Have something done | Say you have something done, or make someone do something.
+- `b2-subjunctive-past` | The past subjunctive | Use the past subjunctive for something already done, after feelings, doubts and bien que.
+- `b2-agreement` | Past participle agreement with avoir | Make a participle agree when its direct object comes before avoir.
+- `b2-purpose` | Saying why: purpose | Say what you do something for, with pour, afin de, de peur de, de façon à and en vue de.
+
+### C1 lessons
+
+- `c1-register` | Switch registers | Say the same thing formally, neutrally and casually.
+- `c1-persuade` | Persuade | Win people over with formal persuasive language.
+- `c1-presentation` | Give a presentation | Structure a talk and guide the audience through it.
+- `c1-feedback` | Give tactful criticism | Give critical feedback without offending.
+- `c1-irony` | Irony and understatement | Recognise what people mean when they don't say it.
+- `c1-connectors` | Advanced connectors | Link complex ideas with precise, formal connectors.
+- `c1-slang` | Understand slang and verlan | Follow conversations full of slang, verlan and youth language.
+- `c1-subjunctive` | Subtle uses of the subjunctive | Use the subjunctive after superlatives, concessive pronouns and relative clauses.
+- `c1-essay` | Write an argued essay | Set out a question, argue both sides and reach a nuanced conclusion in formal French.
+- `c1-official-language` | Read official letters | Understand and answer letters from administrations, landlords and companies.
+- `c1-reporting-verbs` | Report what people say, precisely | Choose the reporting verb that shows what you think of a claim: affirmer, prétendre, soutenir, nier, reconnaître.
+- `c1-participles` | Participle clauses | Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.
+
+### C2 lessons
+
+- `c2-nuance` | Argue with nuance | Concede, qualify and conclude like a careful writer: force est de constater, il n'en demeure pas moins, quand bien même.
+- `c2-press` | Read the press | Decode headlines, the names that stand for institutions and the ways the press avoids repeating itself.
+- `c2-legal` | Read a contract and the law | Understand the set phrases of contracts, terms and conditions and legal texts.
+- `c2-figures` | Use figures of speech | Recognise and use euphemism, hyperbole, litotes and oxymoron.
+- `c2-famous-lines` | Catch famous lines | Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.
+- `c2-precise-words` | Choose the precise word | Tell apart words that look alike, and avoid saying the same thing twice.
+- `c2-older-french` | Read older French | Read texts from the 16th to the 18th century: old spellings, old words and old negations.
+- `c2-literary-subjunctive` | The literary subjunctive | Understand the imperfect and pluperfect subjunctive on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.
+- `c2-inversion` | Stylistic inversion | Put the subject after the verb where careful French expects it: after peut-être, sans doute, à peine and aussi, after a quotation and in relative clauses.
+- `c2-literary-ne` | Ne on its own | Use ne without pas where careful French allows it, and recognise the ne that negates nothing.
+
+## Texts, for `text`
+
+Each has its title, its author, and its number of words. Some name the topics they go with. “Retold” means a story told again in easier French.
+
+### A1 texts
+
+- `texto-de-montreal` | Un texto de Montréal | OuiLearn | 60 | Québec
+- `mot-sur-le-frigo` | Un mot sur le frigo | OuiLearn | 60 | France
+- `petites-annonces` | Petites annonces | OuiLearn | 60 | France
+- `laitiere-simple` | La laitière et le pot au lait | Jean de La Fontaine, retold | 80
+- `grenouille-boeuf-simple` | La grenouille et le bœuf | Jean de La Fontaine, retold | 90
+- `corbeau-renard-simple` | Le corbeau et le renard | Jean de La Fontaine, retold | 90
+- `loup-cigogne-simple` | Le loup et la cigogne | Jean de La Fontaine, retold | 90
+- `chien-fromage-simple` | Le chien et le fromage | Marie de France, retold | 90
+- `cigale-fourmi-simple` | La cigale et la fourmi | Jean de La Fontaine, retold | 90
+- `soleil-mariage-simple` | Le soleil veut se marier | Marie de France, retold | 90
+- `poule-oeufs-or-simple` | La poule aux œufs d'or | Jean de La Fontaine, retold | 100
+- `lion-rat-simple` | Le lion et le rat | Jean de La Fontaine, retold | 100
+- `renard-bouc-simple` | Le renard et le bouc | Jean de La Fontaine, retold | 110
+- `poupee-cire-simple` | La poupée de cire | Comtesse de Ségur, retold | 110
+
+### A2 texts
+
+- `courriel-proprietaire` | Un courriel au propriétaire | OuiLearn | 80 | France
+- `carte-postale-bretagne` | Une carte postale de Bretagne | OuiLearn | 90 | France
+- `lievre-tortue-simple` | Le lièvre et la tortue | Jean de La Fontaine, retold | 110
+- `rat-ville-champs-simple` | Le rat de ville et le rat des champs | Jean de La Fontaine, retold | 110
+- `cabane-a-sucre` | À la cabane à sucre | OuiLearn | 120 | Québec
+- `laboureur-enfants-simple` | Le laboureur et ses enfants | Jean de La Fontaine, retold | 120
+- `renard-cigogne-simple` | Le renard et la cigogne | Jean de La Fontaine, retold | 130
+- `meunier-ane-simple` | Le meunier, son fils et l'âne | Jean de La Fontaine, retold | 130
+- `renart-anguilles-simple` | Renart et les anguilles | Anonyme, retold | 140
+- `petits-poissons-simple` | Les petits poissons | Comtesse de Ségur, retold | 160
+- `belle-cheveux-or-simple` | La Belle aux cheveux d'or | Madame d'Aulnoy, retold | 170
+- `souhaits-ridicules-simple` | Les souhaits ridicules | Charles Perrault, retold | 170
+- `cadichon-simple` | Cadichon au marché | Comtesse de Ségur, retold | 170
+- `belle-bois-dormant-simple` | La Belle au bois dormant | Charles Perrault, retold | 180
+- `chaperon-rouge-simple` | Le Petit Chaperon rouge | Charles Perrault, retold | 200
+- `prince-desir-simple` | Le Prince Désir | Jeanne-Marie Leprince de Beaumont, retold | 210
+
+### B1 texts
+
+- `loup-agneau-simple` | Le loup et l'agneau | Jean de La Fontaine, retold | 130
+- `chene-roseau-simple` | Le chêne et le roseau | Jean de La Fontaine, retold | 150
+- `cite-des-dames-simple` | La Cité des dames | Christine de Pizan, retold | 160 | goes with politics
+- `voitures-centre-ville` | Faut-il interdire les voitures en centre-ville ? | OuiLearn | 160 | France
+- `loup-chien-simple` | Le loup et le chien | Jean de La Fontaine, retold | 200
+- `chat-botte-simple` | Le Chat botté | Charles Perrault, retold | 200
+- `chevre-seguin-simple` | La chèvre de monsieur Seguin | Alphonse Daudet, retold | 200
+- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec
+- `bisclavret-simple` | Bisclavret | Marie de France, retold | 200
+- `oiseau-bleu-simple` | L'Oiseau bleu | Madame d'Aulnoy, retold | 220
+- `eveque-chandeliers-simple` | Les chandeliers de l'évêque | Victor Hugo, retold | 220
+- `ourson-simple` | Ourson | Comtesse de Ségur, retold | 220
+- `rose-latulipe-simple` | Rose Latulipe | Philippe Aubert de Gaspé fils, retold | 230 | Québec
+- `cendrillon-simple` | Cendrillon | Charles Perrault, retold | 240
+- `fees-simple` | Les fées | Charles Perrault, retold | 250
+- `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260
+- `belle-bete-simple` | La Belle et la Bête | Jeanne-Marie Leprince de Beaumont, retold | 260
+- `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec
+- `au-clair-de-la-lune` | Au clair de la lune | Chanson populaire | 70 | France
+- `sophie-poupee` | La poupée de cire | Comtesse de Ségur | 120 | France
+- `a-la-claire-fontaine` | À la claire fontaine | Chanson populaire | 220 | Québec
+
+### B2 texts
+
+- `lupin-arrestation-simple` | L'arrestation d'Arsène Lupin | Maurice Leblanc, retold | 270
+- `micromegas-simple` | Micromégas | Voltaire, retold | 270
+- `parure-simple` | La parure | Guy de Maupassant, retold | 270
+- `trois-mousquetaires-simple` | Trois duels pour un seul jour | Alexandre Dumas, retold | 280
+- `fantome-opera-simple` | Le Fantôme de l'Opéra | Gaston Leroux, retold | 290
+- `derniere-classe-simple` | La dernière classe | Alphonse Daudet, retold | 380
+- `chanson-d-automne` | Chanson d'automne | Paul Verlaine | 50
+- `roses-de-saadi` | Les Roses de Saadi | Marceline Desbordes-Valmore | 80
+- `il-pleure` | Il pleure dans mon cœur | Paul Verlaine | 80
+- `l-etranger` | L'Étranger | Charles Baudelaire | 100
+- `cigale-fourmi` | La Cigale et la Fourmi | Jean de La Fontaine | 110
+- `demain-des-laube` | Demain, dès l'aube… | Victor Hugo | 110
+- `vingt-mille-lieues` | Vingt mille lieues sous les mers (le début) | Jules Verne | 120
+- `soir-d-hiver` | Soir d'hiver | Émile Nelligan | 130 | Québec
+- `corbeau-renard` | Le Corbeau et le Renard | Jean de La Fontaine | 130
+- `lion-rat` | Le Lion et le Rat | Jean de La Fontaine | 140
+- `la-vie-profonde` | La Vie profonde | Anna de Noailles | 140 | goes with emotions
+- `hiver-blanc` | Hiver blanc | Fadette (Henriette Dessaulles) | 150 | Québec | goes with weather
+- `declaration-femme` | Déclaration des droits de la femme et de la citoyenne | Olympe de Gouges | 160 | France | goes with law, politics
+- `les-separes` | Les Séparés | Marceline Desbordes-Valmore | 180 | goes with emotions
+- `constitution-1958` | La Constitution de la Ve République | République française | 190 | France | goes with law, politics
+- `candide-jardin` | Il faut cultiver notre jardin | Voltaire | 200
+- `memoires-ane` | À mon petit maître | Comtesse de Ségur | 200 | goes with people
+- `loup-agneau` | Le Loup et l'Agneau | Jean de La Fontaine | 210
+- `charte-canadienne` | Charte canadienne des droits et libertés | Loi constitutionnelle de 1982 | 220 | Québec | goes with news
+- `chene-roseau` | Le Chêne et le Roseau | Jean de La Fontaine | 230
+- `lievre-tortue` | Le Lièvre et la Tortue | Jean de La Fontaine | 260
+- `louise-michel-proces` | Je ne veux pas me défendre | Louise Michel | 260 | France | goes with politics, law
+- `declaration-1789` | Déclaration des droits de l'homme et du citoyen | Assemblée nationale constituante | 300 | France | goes with law, politics
+- `belle-bete-souper` | Le souper de la Belle et de la Bête | Jeanne-Marie Leprince de Beaumont | 320 | goes with emotions
+- `sous-la-pluie` | Sous la pluie | Alain | 360 | France | goes with emotions, weather
+- `universite-laval` | Quand l'université Laval en fera-t-elle autant ? | Robertine Barry (Françoise) | 380 | Québec | goes with education, politics
+- `chevre-de-monsieur-seguin` | La Chèvre de M. Seguin | Alphonse Daudet | 2080
+
+### C1 texts
+
+- `zadig-destinee` | Zadig (l'ermite et la destinée) | Voltaire | 80
+- `vaisseau-d-or` | Le Vaisseau d'or | Émile Nelligan | 120 | Québec
+- `les-miserables-preface` | Les Misérables (préface) | Victor Hugo | 120
+- `dormeur-du-val` | Le Dormeur du val | Arthur Rimbaud | 120
+- `ma-boheme` | Ma Bohème | Arthur Rimbaud | 120
+- `roseau-pensant` | Le roseau pensant | Blaise Pascal | 120
+- `albatros` | L'Albatros | Charles Baudelaire | 130
+- `loi-1905` | La loi de séparation des Églises et de l'État | Parlement français | 130 | France | goes with law, politics
+- `enivrez-vous` | Enivrez-vous | Charles Baudelaire | 180
+- `contrat-social` | L'homme est né libre | Jean-Jacques Rousseau | 180 | goes with politics
+- `lettres-au-peuple` | Tu vas régner, ô peuple ! | George Sand | 210 | France | goes with politics
+- `maria-chapdelaine` | Maria Chapdelaine (le début) | Louis Hémon | 210 | Québec
+- `renan-nation` | Qu'est-ce qu'une nation ? | Ernest Renan | 210 | France | goes with politics
+- `hugo-misere` | Détruire la misère | Victor Hugo | 220 | France | goes with politics, money
+- `germinal-ouverture` | Germinal (le début) | Émile Zola | 220
+- `tyrannie-majorite` | La tyrannie de la majorité | Alexis de Tocqueville | 230 | France | goes with politics
+- `bergson-rire` | Le Rire | Henri Bergson | 230 | France | goes with emotions
+- `barbier-calomnie` | La calomnie | Beaumarchais | 260 | France
+- `esprit-des-lois` | Le pouvoir arrête le pouvoir | Montesquieu | 260 | France | goes with law, politics
+- `remarques-patriotiques` | Des maisons ouvertes dans l'hiver | Olympe de Gouges | 290 | France | goes with politics, money
+- `femme-reveille-toi` | Femme, réveille-toi | Olympe de Gouges | 310 | France | goes with politics, law
+- `monologue-figaro` | Le monologue de Figaro | Beaumarchais | 320 | France | goes with politics
+- `mare-au-diable` | Le laboureur | George Sand | 340 | France | goes with work, environment
+- `un-coeur-simple` | Un cœur simple | Gustave Flaubert | 360
+- `priere-a-dieu` | Prière à Dieu | Voltaire | 360 | goes with politics
+- `j-accuse` | J'accuse…! | Émile Zola | 360 | France | goes with politics, law
+- `au-voleur` | Au voleur ! | Molière | 390
+- `lingenu-lecture` | L'Ingénu (la lecture à la Bastille) | Voltaire | 400
+- `tirade-du-nez` | La tirade du nez | Edmond Rostand | 440
+- `union-ouvriere` | Jusqu'à présent, la femme n'a compté pour rien | Flora Tristan | 430 | France | goes with politics, work
+- `lettre-lauzun` | La chose la plus étonnante | Madame de Sévigné | 450 | France | goes with people
+- `angeline-montbrun` | Le métier de confidente | Laure Conan | 490 | Québec | goes with people
+- `conversations-emilie` | Jolie ou charmante ? | Louise d'Épinay | 570 | France | goes with people, education
+- `la-presse-parent` | La mission de la presse | Étienne Parent | 650 | Québec
+- `la-parure` | La Parure | Guy de Maupassant | 2860
+- `belle-aux-cheveux-d-or` | La Belle aux cheveux d'or | Madame d'Aulnoy | 5500 | France | goes with emotions
+
+### C2 texts
+
+- `je-vis-je-meurs` | Je vis, je meurs | Louise Labé | 110 | France | goes with emotions
+- `combray` | Longtemps, je me suis couché de bonne heure | Marcel Proust | 120
+- `servitude-volontaire` | Discours de la servitude volontaire | Étienne de La Boétie | 170 | France | goes with politics
+- `origine-inegalite` | Ceci est à moi | Jean-Jacques Rousseau | 180 | goes with politics, money
+- `egalite-hommes-femmes` | Égalité des hommes et des femmes | Marie de Gournay | 210 | France | goes with politics, people
+- `autorite-politique` | Autorité politique | Denis Diderot | 230 | France | goes with politics, law
+- `sido` | Sido revient de Paris | Colette | 340 | France | goes with people
+- `discours-methode` | Le bon sens | René Descartes | 340 | France
+- `morale-interet` | La morale fondée sur l'intérêt | Madame de Staël | 350 | France | goes with people, law
+- `la-grive` | La grive de Montboissier | François-René de Chateaubriand | 350
+- `la-madeleine` | La petite madeleine | Marcel Proust | 400
+- `esprit-de-conversation` | L'esprit de conversation | Madame de Staël | 400 | France | goes with people
+- `papineau-saint-laurent` | L'heure n'a pas sonné | Louis-Joseph Papineau | 470 | Québec
+- `princesse-de-cleves` | Mademoiselle de Chartres | Madame de La Fayette | 780 | France | goes with people

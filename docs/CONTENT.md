@@ -71,7 +71,8 @@ Card content and learner progress are kept apart. Decks are plain JSON in the AP
 2. Run `python3 tools/build_decks.py` before you commit. It builds the other files again in the right order, about three seconds in all. Each file that differs from the last commit, a hand-written one included, gets a higher version, in `index.json` too. `check_repo.py` fails while one is out of date. It can't tell for `forms.json`, `homophones.json`, and what `frequency.json` takes from Wiktionary, which need the downloads: there, `tools/deck_lock/` holds the reviewed values.
 3. Read what it lists. It records new ids in `tools/known_ids.txt` and names any id that left the content without an entry in `ids.json` (see below). It also names the reviewed values that changed, which `python3 tools/lock_deck.py --update` accepts.
 4. Run `./gradlew :core:jvmTest`. It fails on duplicate ids, blank fields, topics pointing at missing cards, a version mismatch, or ids that left without being renamed or retired.
-5. Release as usual (see [MAINTAINING.md](../MAINTAINING.md)).
+5. Run `python3 tools/build_course_routines.py`, which lists the content for people who write routines (see [COURSE-ROUTINES.md](#course-routinesmd)).
+6. Release as usual (see [MAINTAINING.md](../MAINTAINING.md)).
 
 On the learner's phone, the next start installs the new deck version. Changed cards get the new text and keep their history, and new cards appear as new. Cards removed from the deck only disappear if they were never studied, flagged, prioritised, or given a note. `DeckInstallerTest` checks this.
 
@@ -459,6 +460,10 @@ The listening card shows that another word sounds the same and its part of speec
 What tells words with the same English apart, in one or two sentences, for a learner who types one for the other. Edit it by hand. Each line has the ids of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
 
 Typing one of its words for another is a near miss when the two cards share an English meaning, or one lists the other as a synonym (*temps* and *fois*, *matin* and *matinée*). Otherwise the answer is wrong (*prêter* for *emprunter*). `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right. The line shows every time. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
+
+## COURSE-ROUTINES.md
+
+[COURSE-ROUTINES.md](COURSE-ROUTINES.md) lists every lesson, text, topic, and tense that a routine in weeks can name, after the rules for writing one. `tools/build_course_routines.py` makes it from the decks, the names of the tenses in the app, and `tools/course_routines/instructions.md`. Edit the instructions there, not in `docs`. Run the script after a change to the content, or CI fails while the file is out of date. A test in `CourseFormTest` reads every name and example in it.
 
 ## Data sources
 

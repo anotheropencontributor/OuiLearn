@@ -33,6 +33,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -806,6 +807,10 @@ class StudyRepositoryTest {
         assertTrue("other marks stay", db.cards().forEntry("w19").all { it.flag == Flag.Shaky })
         assertTrue("w20" in repo.observeInQueue().first())
     }
+
+    /** A page that asks as it is drawn would otherwise go through all the cards each time. */
+    @Test
+    fun everyPageFollowsTheSameQueue() = assertSame(repo.observeInQueue(), repo.observeInQueue())
 
     @Test
     fun prioritisingManyAtOnceMatchesOneByOne() = runBlocking {

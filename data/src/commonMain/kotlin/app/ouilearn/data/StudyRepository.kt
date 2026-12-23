@@ -780,7 +780,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /** Takes back [prioritise]: the word goes back to the usual filters, so a word from the other region is excluded again. */
     suspend fun unprioritise(entryId: String) = saver.save { db.cards().setPriority(entryId, 0) }
 
-    fun observeInQueue(): Flow<Set<String>> = db.cards().observeInQueue().map { it.toSet() }
+    /** Always the same flow: pages ask for it as they are drawn, and a new one each time would read the queue again. */
+    fun observeInQueue(): Flow<Set<String>> = inQueue
+
+    private val inQueue by lazy { db.cards().observeInQueue().map { it.toSet() } }
 
     suspend fun untriaged(settings: Settings, limit: Int = 50): List<String> =
         db.cards().untriaged(StudyScope(settings), limit)

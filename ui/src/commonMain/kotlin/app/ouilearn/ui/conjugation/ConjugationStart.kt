@@ -89,6 +89,7 @@ import app.ouilearn.ui.components.SetupTitle
 import app.ouilearn.ui.components.SwitchOption
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerHeading
+import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
@@ -194,8 +195,9 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
                 problem = if (verbs?.isEmpty() == true) stringResource(Res.string.conj_no_verbs) else null,
             )
         },
-        choices = { columns -> SingleTenses(level, columns, allTenses, { allTenses = !allTenses }, enabled = !verbs.isNullOrEmpty()) { vm.start(setOf(it)) } },
-        worth = { columns ->
+        choices = { layout -> SingleTenses(level, layout, allTenses, { allTenses = !allTenses }, enabled = !verbs.isNullOrEmpty()) { vm.start(setOf(it)) } },
+        worth = { layout ->
+            val columns = layout != TrainerLayout.One
             written?.let { verb ->
                 TrainerHeading(
                     stringResource(if (verb.own) Res.string.conj_verb_own else Res.string.conj_verb_common),
@@ -240,10 +242,13 @@ private fun directionName(direction: TranslationDirection): String = stringResou
 private fun lengthName(length: Int): String =
     if (length == ConjugationChoices.KEEP_GOING) stringResource(Res.string.conj_card_endless) else pluralStringResource(Res.plurals.phrase_round_size, length, length)
 
-/** One tense at a time: four on a phone and nine where there is room, and the rest on asking. */
+/** One tense at a time: four on a phone, nine where there is room, and the rest on asking. A large window has them all at once. */
 @Composable
-private fun SingleTenses(level: Level, columns: Boolean, all: Boolean, onAll: () -> Unit, enabled: Boolean, onStart: (VerbTense) -> Unit) {
+private fun SingleTenses(level: Level, layout: TrainerLayout, asked: Boolean, onAll: () -> Unit, enabled: Boolean, onStart: (VerbTense) -> Unit) {
     val wide = LocalWideLayout.current
+    val large = layout == TrainerLayout.Large
+    val columns = layout != TrainerLayout.One
+    val all = asked || large
     val order = TenseExample.order(level)
     val shown = if (all) order else order.take(if (wide) TENSES_WIDE else TENSES_NARROW)
     val more = if (all) stringResource(Res.string.conj_fewer_tenses) else stringResource(Res.string.conj_all_tenses, order.size)
@@ -259,9 +264,9 @@ private fun SingleTenses(level: Level, columns: Boolean, all: Boolean, onAll: ()
                 tenseLabel(tense),
             ) { if (enabled) onStart(tense) }
         },
-        columns = if (columns || !wide) 2 else 3,
+        columns = if (large) TENSES_ACROSS else if (columns || !wide) 2 else 3,
         minHeight = if (columns) 124.dp else 116.dp,
-        last = if (!columns) null else { place ->
+        last = if (!columns || large) null else { place ->
             OutlinedCard(onClick = onAll, modifier = place.semantics { role = Role.Button }, shape = MaterialTheme.shapes.large, colors = CardDefaults.outlinedCardColors(containerColor = MaterialTheme.colorScheme.background)) {
                 Column(Modifier.weight(1f).padding(Spacing.l), verticalArrangement = Arrangement.Center) {
                     Text(more, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
@@ -274,7 +279,8 @@ private fun SingleTenses(level: Level, columns: Boolean, all: Boolean, onAll: ()
 
 private const val TENSES_NARROW = 4
 private const val TENSES_WIDE = 9
-private val MOST_SPARE = 140.dp
+private const val TENSES_ACROSS = 3
+private val MOST_SPARE = 200.dp
 
 /**
  * [written] in [tense], a line for each person with what it means, or in [tense] and [second] side by

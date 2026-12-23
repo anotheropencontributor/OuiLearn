@@ -15,10 +15,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -76,6 +79,7 @@ import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -91,13 +95,16 @@ import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
 import app.ouilearn.ui.components.TrainerChoices
+import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
+import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.keepWithNext
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
@@ -255,55 +262,57 @@ fun GenderScreen(
     }
     val leave = { if (changing) changing = false else onBack() }
 
-    PageScaffold(
-        topBar = {
-            BackBar(stringResource(Res.string.gender_title), leave) {
-                app.ouilearn.ui.components.RewardsButton()
-                InfoButton(FeatureInfo.Gender)
-            }
-        },
-    ) { padding ->
-        val s = settings ?: return@PageScaffold
-        if (changing) {
-            CentredColumn(padding) {
-                SetupPage(ready = true, onStart = startChosen) {
-                    SetupTitle(stringResource(Res.string.gender_mode_title))
-                    GenderPractice.entries.forEach { which ->
-                        OptionRow(practiceName(which), practiceHelp(which), selected = which == practice) { container.genderSetup.choose(which) }
-                    }
-                    SetupTitle(stringResource(Res.string.gender_change_nouns))
-                    SwitchOption(stringResource(Res.string.settings_gender_advanced), stringResource(Res.string.settings_gender_advanced_help), advanced) { on ->
-                        container.scope.launch { container.settings.update { it.copy(genderAdvancedExceptions = on) } }
+    TrainerColumn(starts = !changing) {
+        PageScaffold(
+            topBar = {
+                BackBar(stringResource(Res.string.gender_title), leave) {
+                    app.ouilearn.ui.components.RewardsButton()
+                    InfoButton(FeatureInfo.Gender)
+                }
+            },
+        ) { padding ->
+            val s = settings ?: return@PageScaffold
+            if (changing) {
+                CentredColumn(padding) {
+                    SetupPage(ready = true, onStart = startChosen) {
+                        SetupTitle(stringResource(Res.string.gender_mode_title))
+                        GenderPractice.entries.forEach { which ->
+                            OptionRow(practiceName(which), practiceHelp(which), selected = which == practice) { container.genderSetup.choose(which) }
+                        }
+                        SetupTitle(stringResource(Res.string.gender_change_nouns))
+                        SwitchOption(stringResource(Res.string.settings_gender_advanced), stringResource(Res.string.settings_gender_advanced_help), advanced) { on ->
+                            container.scope.launch { container.settings.update { it.copy(genderAdvancedExceptions = on) } }
+                        }
                     }
                 }
+                return@PageScaffold
             }
-            return@PageScaffold
+            TrainerPage(
+                padding,
+                card = {
+                    TrainerCard(
+                        practiceName(practice), listOf(practiceHelp(practice)),
+                        choiceLabel(practised),
+                        onStart = startChosen,
+                        onChange = { changing = true },
+                        result = s.trainerResults[Trainer.Gender],
+                    )
+                },
+                choices = { layout ->
+                    TrainerHeading(stringResource(Res.string.trainer_or_one), top = if (layout == TrainerLayout.One) Spacing.m else 0.dp)
+                    TrainerChoices(GenderPractice.entries.map { which -> TrainerChoice(practiceName(which), practiceHelp(which)) { start(which) } })
+                },
+                worth = {
+                    val today = studyToday()
+                    val rule = remember(file, today) { file?.let { GenderTrainer.endingOfTheDay(it, today) } }
+                    if (rule != null) {
+                        TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words)) { browsingEnding = rule.ending }
+                        EndingPanel(rule, s)
+                    }
+                },
+                rest = { layout -> if (file != null) Endings(file, layout) { browsingEnding = it } },
+            )
         }
-        TrainerPage(
-            padding,
-            card = {
-                TrainerCard(
-                    practiceName(practice), listOf(practiceHelp(practice)),
-                    choiceLabel(practised),
-                    onStart = startChosen,
-                    onChange = { changing = true },
-                    result = s.trainerResults[Trainer.Gender],
-                )
-            },
-            choices = { columns ->
-                TrainerHeading(stringResource(Res.string.trainer_or_one), top = if (columns) 0.dp else Spacing.m)
-                TrainerChoices(GenderPractice.entries.map { which -> TrainerChoice(practiceName(which), practiceHelp(which)) { start(which) } })
-            },
-            worth = {
-                val today = studyToday()
-                val rule = remember(file, today) { file?.let { GenderTrainer.endingOfTheDay(it, today) } }
-                if (rule != null) {
-                    TrainerHeading(stringResource(Res.string.gender_ending_today), stringResource(Res.string.gender_ending_words)) { browsingEnding = rule.ending }
-                    EndingPanel(rule, s)
-                }
-            },
-            rest = { columns -> if (file != null) Endings(file, columns) { browsingEnding = it } },
-        )
     }
     app.ouilearn.ui.platform.BackHandler(enabled = changing) { leave() }
 
@@ -404,19 +413,29 @@ private fun EndingPanel(rule: EndingRule, settings: Settings) {
     }
 }
 
+/** The narrowest a column of the texts under the endings gets. */
+private val TEXT_WIDTH = 440.dp
+
 /** Every ending, the nouns made from a verb, the words with two genders, and what hides a gender. */
 @Composable
-private fun Endings(file: GenderFile, columns: Boolean, onBrowse: (String) -> Unit) {
+private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) -> Unit) {
     val french = frenchUi()
     @Composable
     fun rules(gender: NounGender, modifier: Modifier = Modifier) {
         Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Section(stringResource(if (gender == NounGender.Feminine) Res.string.gender_feminine_endings else Res.string.gender_masculine_endings))
-            file.endings.filter { it.gender == gender }.forEach { rule -> RuleRow(rule, onClick = { onBrowse(rule.ending) }) }
+            val across = if (layout == TrainerLayout.Large) 2 else 1
+            file.endings.filter { it.gender == gender }.chunked(across).forEach { rules ->
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    rules.forEach { rule -> RuleRow(rule, Modifier.weight(1f).fillMaxHeight(), onClick = { onBrowse(rule.ending) }) }
+                    repeat(across - rules.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
         }
     }
+    val columns = layout != TrainerLayout.One
     Column(Modifier.padding(top = Spacing.xl).widthIn(max = if (columns) Dp.Unspecified else ReadableWidth * readingScale()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.widthIn(max = ReadableWidth * readingScale()))
         if (columns) {
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
                 rules(NounGender.Feminine, Modifier.weight(1f))
@@ -427,21 +446,23 @@ private fun Endings(file: GenderFile, columns: Boolean, onBrowse: (String) -> Un
             rules(NounGender.Masculine)
         }
 
-        Section(stringResource(Res.string.gender_verb_compounds))
-        Text(stringResource(Res.string.gender_verb_compounds_body), style = MaterialTheme.typography.bodyMedium)
+        FlowColumns(minWidth = TEXT_WIDTH, most = 3, gap = Spacing.xxl, spacing = 12.dp) {
+            Section(stringResource(Res.string.gender_verb_compounds))
+            Text(stringResource(Res.string.gender_verb_compounds_body), style = MaterialTheme.typography.bodyMedium)
 
-        Section(stringResource(Res.string.gender_doubles))
-        Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium)
-        file.doubles.forEach { d ->
-            Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
-                Text("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", style = MaterialTheme.typography.bodyLarge)
+            Section(stringResource(Res.string.gender_doubles))
+            Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium)
+            file.doubles.forEach { d ->
+                Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
+                    Text("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", style = MaterialTheme.typography.bodyLarge)
+                }
+                HorizontalDivider()
             }
-            HorizontalDivider()
-        }
 
-        Section(stringResource(Res.string.gender_elision))
-        Text(stringResource(Res.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium)
+            Section(stringResource(Res.string.gender_elision))
+            Text(stringResource(Res.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium)
+        }
     }
 }
 
@@ -451,14 +472,14 @@ private fun Section(title: String) {
         title,
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(top = 12.dp).semantics { heading() },
+        modifier = Modifier.keepWithNext().padding(top = 12.dp).semantics { heading() },
     )
 }
 
 @Composable
-private fun RuleRow(rule: EndingRule, onClick: () -> Unit) {
+private fun RuleRow(rule: EndingRule, modifier: Modifier, onClick: () -> Unit) {
     val browse = stringResource(Res.string.gender_browse_ending)
-    Panel(onClick = onClick, modifier = Modifier.fillMaxWidth().semantics { onClick(label = browse, action = null) }) {
+    Panel(onClick = onClick, modifier = modifier.semantics { onClick(label = browse, action = null) }) {
         Row(
             Modifier.padding(Spacing.l),
             verticalAlignment = Alignment.CenterVertically,

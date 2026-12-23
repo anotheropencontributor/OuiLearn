@@ -2212,10 +2212,12 @@
     "to bring up an awkward subject bluntly"
    ],
    "register": "familier",
+   "region": "fr",
    "examples": [
     {
      "fr": "Il a mis les pieds dans le plat en parlant de son ex.",
-     "en": "He put his foot in it by mentioning her ex."
+     "en": "He put his foot in it by mentioning her ex.",
+     "region": "fr"
     }
    ],
    "synonyms": [
@@ -2289,7 +2291,9 @@
     {
      "term": "avoir un poil dans la main",
      "register": "familier",
-     "note": "Describes a lazy person in general."
+     "region": "fr",
+     "note": "Describes a lazy person in general.",
+     "card": "avoir-un-poil-dans-la-main"
     }
    ],
    "uses": [
@@ -2926,10 +2930,12 @@
     "to be lazy"
    ],
    "register": "familier",
+   "region": "fr",
    "examples": [
     {
      "fr": "Ton frère a un poil dans la main : il n'a rien fait de la journée.",
-     "en": "Your brother is bone idle: he hasn't done a thing all day."
+     "en": "Your brother is bone idle: he hasn't done a thing all day.",
+     "region": "fr"
     }
    ],
    "synonyms": [
@@ -13038,7 +13044,8 @@
    "examples": [
     {
      "fr": "Ce matin, j'ai la pêche !",
-     "en": "This morning I feel great!"
+     "en": "This morning I feel great!",
+     "region": "fr"
     }
    ],
    "synonyms": [
@@ -13047,6 +13054,7 @@
      "register": "familier"
     }
    ],
+   "region": "fr",
    "tags": [
     "food idioms"
    ]
@@ -13120,9 +13128,11 @@
    "examples": [
     {
      "fr": "Ce petit boulot met du beurre dans les épinards.",
-     "en": "This little job brings in some extra money."
+     "en": "This little job brings in some extra money.",
+     "region": "fr"
     }
    ],
+   "region": "fr",
    "tags": [
     "food idioms"
    ]

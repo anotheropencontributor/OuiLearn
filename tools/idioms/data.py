@@ -235,7 +235,7 @@ FAMILIES = {
     ],
     "food idioms": [
         ("avoir-la-peche", "expression", "B1", "avoir la pêche", "to be full of beans, to feel great",
-         "Ce matin, j'ai la pêche !", "This morning I feel great!", {"register": F, "synonyms": [{"term": "avoir la frite", "register": F}]}),
+         "Ce matin, j'ai la pêche !", "This morning I feel great!", {"register": F, "region": "fr", "synonyms": [{"term": "avoir la frite", "register": F}]}),
         ("raconter-des-salades", "expression", "B2", "raconter des salades", "to tell tall stories, to tell fibs",
          "Arrête de me raconter des salades.", "Stop telling me fibs.", {"register": F, "notes": "Telling lies or tall stories on purpose. Dire n'importe quoi is talking nonsense, not necessarily lying."}),
         ("tasse-de-the", "expression", "B1", "ce n'est pas ma tasse de thé", "it's not my cup of tea",
@@ -243,7 +243,7 @@ FAMILIES = {
         ("fin-des-haricots", "expression", "C1", "c'est la fin des haricots", "that's the end of everything; all is lost",
          "Si la voiture tombe en panne, c'est la fin des haricots.", "If the car breaks down, all is lost.", {"register": F}),
         ("beurre-dans-les-epinards", "expression", "C1", "mettre du beurre dans les épinards", "to make life a bit easier (with extra money)",
-         "Ce petit boulot met du beurre dans les épinards.", "This little job brings in some extra money.", {}),
+         "Ce petit boulot met du beurre dans les épinards.", "This little job brings in some extra money.", {"region": "fr"}),
         ("occupe-toi-de-tes-oignons", "expression", "B2", "occupe-toi de tes oignons", "mind your own business",
          "Ce n'est pas ton problème, occupe-toi de tes oignons !", "It's not your problem, mind your own business!", {"register": F,
           "synonyms": [{"term": "mêle-toi de tes oignons", "register": F}]}),

@@ -230,12 +230,43 @@ REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("p
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
              ("drugstore", "nom"), ("running", "nom")}
-# Said in France, not in Québec: Usito marks them as French and European usage (F/E). Wiktionary's
-# labels give no region, so without this they would be listed for both.
+# Said in France, not in Québec: Usito or the OQLF marks them as French and European usage (F/E), in
+# every meaning the card shows, and no Québec source uses them so. Neither marks « mail » and « meuf »,
+# which rest on other descriptions of Québec French. Wiktionary's labels give no region, so without
+# this they would be listed for both. A word with the mark on only some of its meanings stays out
+# (« basket », « moufle »), and so does one Québec's own media use (« parking », « pull », « shopping »).
 FRANCE_ONLY = {("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "nom"), ("toubib", "nom"),
-               ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom")}
+               ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom"),
+               ("flingue", "nom"), ("enfoiré", "nom"), ("salopard", "nom"), ("nichon", "nom"),
+               ("gonzesse", "nom"), ("tonton", "nom"), ("branleur", "nom"), ("emmerde", "nom"),
+               ("costard", "nom"), ("pépé", "nom"), ("tong", "nom"), ("bide", "nom"), ("jules", "nom"),
+               ("gnôle", "nom"), ("lèche", "nom"), ("mixeur", "nom"), ("bibine", "nom"),
+               ("mioche", "nom"), ("mouise", "nom"), ("tantine", "nom"), ("godasse", "nom"),
+               ("piaf", "nom"), ("titi", "nom"), ("plumard", "nom"), ("fayot", "nom"), ("beauf", "nom"),
+               ("pogne", "nom"), ("flemmard", "nom"), ("nem", "nom"), ("bosseur", "nom"),
+               ("pépée", "nom"), ("monospace", "nom"), ("footing", "nom"), ("feignant", "nom"),
+               ("craque", "nom"), ("coquard", "nom"), ("chiqué", "nom"), ("tif", "nom"),
+               ("malabar", "nom"), ("nénette", "nom"), ("dérouillée", "nom"), ("fixette", "nom"),
+               ("taulier", "nom"), ("charlot", "nom"), ("santiag", "nom"), ("placeur", "nom"),
+               ("moutard", "nom"), ("rouste", "nom"), ("troquet", "nom"), ("bidasse", "nom"),
+               ("caillasse", "nom"), ("gazole", "nom"), ("citronnade", "nom"), ("dancing", "nom"),
+               ("nurse", "nom"), ("groom", "nom"), ("gosse", "nom"), ("planton", "nom"),
+               ("mile", "nom"), ("yard", "nom"), ("tata", "nom"), ("came", "nom"), ("beigne", "nom"),
+               ("baraka", "nom"), ("loubard", "nom"), ("bonniche", "nom"), ("serpillière", "nom"),
+               ("sèche-linge", "nom"), ("lave-linge", "nom"), ("croche-pied", "nom"),
+               ("pressing", "nom"), ("pull-over", "nom"), ("camping-car", "nom"), ("roller", "nom"),
+               ("rocking-chair", "nom"), ("sponsor", "nom"), ("flyer", "nom"), ("chewing-gum", "nom"),
+               ("choper", "verbe"), ("cramer", "verbe"), ("camer", "verbe"), ("paumer", "verbe"),
+               ("rencarder", "verbe"), ("cafter", "verbe"), ("biler", "verbe"), ("pioncer", "verbe"),
+               ("fringuer", "verbe"), ("briquer", "verbe"), ("cafarder", "verbe"), ("boumer", "verbe"),
+               ("sponsoriser", "verbe"), ("réglo", "adjectif"), ("bosseur", "adjectif"),
+               ("camé", "adjectif"), ("ronchon", "adjectif"), ("lourdingue", "adjectif"),
+               ("fichtrement", "adverbe"), ("car", "nom"), ("nickel", "adjectif"), ("mail", "nom"),
+               ("meuf", "nom")}
 # Said in Québec only, though Wiktionary gives no region.
-QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe")}
+QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe"),
+               # Only the taffy is on the card.
+               ("tire", "nom")}
 # Lexique writes every lemma in lower case. These cards show their capital; ids and fixes keep the
 # lower-case lemma.
 CAPITALISED = {"noël": "Noël"}

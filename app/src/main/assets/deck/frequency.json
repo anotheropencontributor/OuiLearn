@@ -14301,7 +14301,7 @@
    "level": "B1",
    "term": "gosse",
    "en": [
-    "kid (France)"
+    "kid"
    ],
    "pos": "nom",
    "rank": 625,
@@ -14315,7 +14315,8 @@
     {
      "term": "enfant"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-patient-noun",
@@ -26701,7 +26702,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-majeste-noun",
@@ -27340,7 +27342,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-employe-noun",
@@ -44970,7 +44973,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-passeport-noun",
@@ -50745,7 +50749,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-girl-noun",
@@ -52701,7 +52706,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-offenser-verb",
@@ -60827,7 +60833,7 @@
    "level": "B2",
    "term": "tire",
    "en": [
-    "(Québec) maple taffy (tire d'érable)"
+    "maple taffy (tire d'érable)"
    ],
    "pos": "nom",
    "rank": 3099,
@@ -60840,7 +60846,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "qc"
   },
   {
    "id": "lx-grossesse-noun",
@@ -62183,7 +62190,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-damer-verb",
@@ -67993,7 +68001,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-barman-noun",
@@ -68033,7 +68042,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-juin-noun",
@@ -71871,7 +71881,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-mairie-noun",
@@ -73801,7 +73812,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-boxe-noun",
@@ -79382,7 +79394,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-perspective-noun",
@@ -83652,7 +83665,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-isole-adj",
@@ -86396,7 +86410,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-operationnel-adj",
@@ -93373,7 +93388,8 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "Also the grammar word « car »: because, for."
+   "notes": "Also the grammar word « car »: because, for.",
+   "region": "fr"
   },
   {
    "id": "lx-contagieux-adj",
@@ -94548,7 +94564,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-arche-noun",
@@ -97615,7 +97632,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-beneficier-verb",
@@ -101295,7 +101313,8 @@
      "term": "se droguer"
     }
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-pair-noun",
@@ -102365,7 +102384,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-controleur-noun",
@@ -108299,7 +108319,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-deformer-verb",
@@ -113803,7 +113824,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-penal-adj",
@@ -113927,7 +113949,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-brandy-noun",
@@ -122612,7 +122635,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-canette-noun",
@@ -124301,7 +124325,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-sous-entendre-verb",
@@ -124869,7 +124894,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-ouvertement-adv",
@@ -129500,7 +129526,8 @@
    "register": "familier",
    "accept": [
     "fiasco"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-irregulier-adj",
@@ -131068,7 +131095,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-poetique-adj",
@@ -132525,7 +132553,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-interrogation-noun",
@@ -137227,7 +137256,8 @@
    ],
    "crude": [
     "pimp"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-longuement-adv",
@@ -141952,7 +141982,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-suffoquer-verb",
@@ -145008,7 +145039,8 @@
    ],
    "accept": [
     "bang on"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-rainer-verb",
@@ -147024,7 +147056,8 @@
     {
      "term": "autocaravane"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-cupidite-noun",
@@ -153898,7 +153931,8 @@
    ],
    "accept": [
     "dancehall"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-emprisonnement-noun",
@@ -154553,7 +154587,8 @@
    "rank": 8491,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-affrontement-noun",
@@ -160164,7 +160199,8 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-irrefutable-adj",
@@ -160351,7 +160387,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-variable-noun",
@@ -165946,7 +165983,8 @@
    "accept": [
     "bootlicking",
     "brownnosing"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-meteore-noun",
@@ -175606,7 +175644,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-ideologie-noun",
@@ -176415,7 +176454,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-moelleux-adj",
@@ -185593,7 +185633,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-aumone-noun",
@@ -186871,7 +186912,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-triage-noun",
@@ -189260,7 +189302,8 @@
     "tumble dryer",
     "dryer",
     "clothes dryer"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-utilisable-adj",
@@ -189510,7 +189553,8 @@
    "accept": [
     "to inform",
     "to inquire"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-sauteur-noun",
@@ -191664,7 +191708,8 @@
    "accept": [
     "to rat",
     "to rat on"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-ceramique-noun",
@@ -197740,7 +197785,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-enchainement-noun",
@@ -199435,7 +199481,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-paralysant-adj",
@@ -204538,7 +204585,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-camescope-noun",
@@ -210031,7 +210079,8 @@
    ],
    "accept": [
     "to crash out"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-scintillant-adj",
@@ -215781,7 +215830,8 @@
    "accept": [
     "penury",
     "hardship"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-pige-noun",
@@ -216849,7 +216899,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-inhalation-noun",
@@ -217218,7 +217269,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-timidite-noun",
@@ -217455,7 +217507,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-guillemet-noun",
@@ -218561,7 +218614,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-aisselle-noun",
@@ -218638,7 +218692,8 @@
    "accept": [
     "wallop"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-collimateur-noun",
@@ -222389,7 +222444,8 @@
    ],
    "accept": [
     "street urchin"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-va-et-vient-noun",
@@ -227891,7 +227947,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-predicateur-noun",
@@ -233499,7 +233556,8 @@
    ],
    "accept": [
     "bootlicker"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-hirondeau-noun",
@@ -234059,7 +234117,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-be-adj",
@@ -234865,7 +234924,8 @@
    ],
    "accept": [
     "lemonade"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-craintif-adj",
@@ -236088,7 +236148,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-poulie-noun",
@@ -238595,7 +238656,8 @@
    ],
    "accept": [
     "idler"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-granit-noun",
@@ -248287,7 +248349,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-neurologie-noun",
@@ -251705,7 +251768,8 @@
    "feminine": [
     "bosseuse"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-calumet-noun",
@@ -253809,7 +253873,8 @@
    "feminine": [
     "camée"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-detroner-verb",
@@ -255303,7 +255368,8 @@
    ],
    "accept": [
     "washer"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-marmelade-noun",
@@ -257831,7 +257897,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-pointage-noun",
@@ -258041,7 +258108,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-cogneur-noun",
@@ -259327,7 +259395,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-racoler-verb",
@@ -261740,7 +261809,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-induction-noun",
@@ -262086,7 +262156,8 @@
    "feminine": [
     "feignante"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-fragmentation-noun",
@@ -262956,7 +263027,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-echine-noun",
@@ -263696,7 +263768,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-quebecois-adj",
@@ -265249,7 +265322,8 @@
    "feminine": [
     "ronchonne"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-shrapnel-noun",
@@ -266512,7 +266586,8 @@
     {
      "term": "affiche"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-fondant-adj",
@@ -266992,7 +267067,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-embouchure-noun",
@@ -274861,7 +274937,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-corner-noun",
@@ -276344,7 +276421,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-trefonds-noun",
@@ -279198,7 +279276,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-monocle-noun",
@@ -279938,7 +280017,8 @@
    "feminine": [
     "loubarde"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-moissonner-verb",
@@ -279986,7 +280066,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-normand-adj",
@@ -293379,7 +293460,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-devaluer-verb",
@@ -295956,7 +296038,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-visionnage-noun",
@@ -303819,7 +303902,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-flow-noun",
@@ -307576,7 +307660,8 @@
    "accept": [
     "to polish"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-affable-adj",
@@ -308095,7 +308180,8 @@
    "register": "familier",
    "accept": [
     "terribly"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-foncierement-adv",
@@ -308562,7 +308648,8 @@
    ],
    "feminine": [
     "taulière"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-taxidermie-noun",
@@ -313397,7 +313484,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-charme-adj",
@@ -316176,7 +316264,8 @@
      "term": "botte de cowboy"
     }
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-solutionner-verb",
@@ -319119,7 +319208,8 @@
    ],
    "feminine": [
     "placeuse"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-portillon-noun",
@@ -320489,7 +320579,8 @@
    "feminine": [
     "bosseuse"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-cadreur-noun",
@@ -321466,7 +321557,8 @@
    "register": "familier",
    "accept": [
     "to tattle"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-cafouillage-noun",
@@ -325762,7 +325854,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-opticien-noun",
@@ -327096,7 +327189,8 @@
    "accept": [
     "beating",
     "drubbing"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-scenique-adj",
@@ -329173,7 +329267,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-trottiner-verb",
@@ -330569,7 +330664,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-braderie-noun",
@@ -332457,7 +332553,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-porte-voix-noun",
@@ -332981,7 +333078,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-centre-adj",
@@ -334279,7 +334377,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-bivouaquer-verb",
@@ -336887,7 +336986,8 @@
     {
      "term": "croc-en-jambe"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-crooner-noun",
@@ -341457,7 +341557,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-maharaja-noun",
@@ -346069,7 +346170,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-gracieusete-noun",

@@ -826,7 +826,8 @@
     }
    ],
    "gender": "m",
-   "pos": "nom"
+   "pos": "nom",
+   "notes": "In Québec, the usual word is une entrevue d'emploi."
   },
   {
    "id": "tp-compte-rendu",
@@ -4319,6 +4320,7 @@
    ],
    "pos": "verbe",
    "register": "familier",
+   "region": "fr",
    "synonyms": [
     {
      "term": "réviser à fond"
@@ -4417,6 +4419,7 @@
      "en": "He left his school bag on the bus."
     }
    ],
+   "region": "fr",
    "notes": "In Québec, un cartable is a ring binder, and a school bag is un sac d'école."
   },
   {
@@ -4615,7 +4618,6 @@
     {
      "term": "glander",
      "register": "familier",
-     "region": "fr",
      "note": "Closer to 'to laze about'.",
      "card": "lx-glander-verb"
     }
@@ -5236,7 +5238,9 @@
    "synonyms": [
     {
      "term": "mdr",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr",
+     "card": "tp-mdr"
     }
    ]
   },
@@ -6351,7 +6355,8 @@
      "fr": "Le pays vise la neutralité carbone en 2050.",
      "en": "The country is aiming for net zero by 2050."
     }
-   ]
+   ],
+   "notes": "In Québec, the usual word is la carboneutralité."
   },
   {
    "id": "tp-transition-energetique",

@@ -228,7 +228,7 @@ cheval	nom	horse; (faire du cheval) horse riding
 lumière	nom	light
 peu	nom	a little, a bit (un peu); (le peu de) the little, the small amount of
 suite	nom	rest, continuation; sequel; result, consequence
-gosse	nom	kid (France)
+gosse	nom	kid
 dollar	nom	dollar (in Québec, the Canadian dollar)
 dîner	nom	dinner (France), lunch (Québec); evening meal
 déjeuner	nom	lunch (France); breakfast (Québec)
@@ -394,7 +394,7 @@ fiche	nom	form, card, sheet; plug
 # Cards whose frequency came from a much more common word spelled the same (tu as, il bouge), or whose first sense was a rare one.
 as	nom	ace (card); ace (expert)
 bouge	nom	hovel, dive, seedy bar
-tire	nom	(Québec) maple taffy (tire d'érable)
+tire	nom	maple taffy (tire d'érable)
 effrayé	adjectif	frightened, scared
 reçu	adjectif	received; accepted (être reçu à un examen: to pass an exam)
 masse	nom	mass; (une masse de) a lot of; sledgehammer

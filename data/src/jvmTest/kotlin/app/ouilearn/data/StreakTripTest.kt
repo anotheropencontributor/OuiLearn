@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.backup.BackupActivity
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
@@ -148,6 +149,63 @@ class StreakTripTest {
         app.sees { it.reviewed == 4 }
         dayStartsAt(8)
         app.sees { it.reviewed == 0 }
+        assertTrue(met)
+    }
+
+    /** The app was closed before it could save that the day was met, so it finds that out when it is opened again. */
+    @Test
+    fun aDayFoundMetOnOpeningStaysMetAfterATripWest() = runBlocking {
+        reviews(hour = 6)
+        val app = open(hour = 14)
+        app.sees { it.reviewed == 2 }
+        assertTrue(met)
+        dayStartsAt(8)
+        app.sees { it.reviewed == 0 }
+        assertTrue(met)
+    }
+
+    /** One review was today's before the trip and one came after it, so the goal of two was reached today. */
+    @Test
+    fun reviewsFromBeforeAndAfterATripEastKeepTheDayMet() = runBlocking {
+        reviews(hour = 1)
+        reviews(hour = 5, count = 1)
+        val app = open(hour = 14)
+        app.sees { it.reviewed == 1 }
+        dayStartsAt(0)
+        app.sees { it.reviewed == 3 }
+        reviews(hour = 13, count = 1)
+        app.sees { it.reviewed == 4 }
+        dayStartsAt(8)
+        app.sees { it.reviewed == 1 }
+        assertTrue(met)
+    }
+
+    @Test
+    fun aDayStudiedAtTheSecondStopOfATripStaysMet() = runBlocking {
+        reviews(hour = 3)
+        val app = open(hour = 14)
+        dayStartsAt(0)
+        app.sees { it.reviewed == 2 }
+        dayStartsAt(2)
+        app.sees { it.start == at(2) }
+        reviews(hour = 6)
+        app.sees { it.reviewed == 4 }
+        dayStartsAt(8)
+        app.sees { it.reviewed == 0 }
+        assertTrue(met)
+    }
+
+    /** A backup from a device with a lower goal has fewer reviews today, and they can come in after its days. */
+    @Test
+    fun aRestoredDayStaysMetWithFewerReviews() = runBlocking {
+        val app = open(hour = 14)
+        val last = reviews(hour = 13).last()
+        app.sees { it.reviewed == 2 }
+        assertTrue(met)
+        app.beforeRestore()
+        progress.replacing { progress.activity.replace(BackupActivity(goalDays = listOf(today), goalDaysThrough = today - 1)) }
+        db.reviews().delete(last)
+        app.sees { it.reviewed == 1 }
         assertTrue(met)
     }
 }

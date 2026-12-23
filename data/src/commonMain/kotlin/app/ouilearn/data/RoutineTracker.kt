@@ -176,10 +176,10 @@ class RoutineTracker(
 
     /**
      * A study [day] that began at [start], on which the reviews reached the [goal]. [moved] when they
-     * were there as soon as it became that day: last night's in a time zone further east, or with an
-     * earlier hour for a new day. [reviewed] is how many there were then.
+     * were there as soon as it became that day, and none has come since: last night's in a time zone
+     * further east, or with an earlier hour for a new day.
      */
-    private data class Met(val day: Long, val start: Long, val goal: Int, val reviewed: Int, val moved: Boolean) {
+    private data class Met(val day: Long, val start: Long, val goal: Int, val moved: Boolean) {
         /**
          * Whether [t] takes the day back. An undone review can take it below the goal it was met at. A
          * goal raised after that leaves it met, and so does a day that begins later since, in a time
@@ -188,9 +188,6 @@ class RoutineTracker(
          */
         fun takenBackBy(t: RoutineToday): Boolean =
             if (t.today == day) t.reviewed < goal && (moved || t.start == start) else moved && t.today < day
-
-        /** This at [t]: a day that [moved] is met like any other once the goal is reached again after the move. */
-        fun at(t: RoutineToday): Met = if (moved && t.today == day && t.start == start && t.reviewed >= reviewed + goal) copy(moved = false) else this
     }
 
     /** The day this run recorded as met. One recorded before stays, and a restore forgets it. */
@@ -203,14 +200,15 @@ class RoutineTracker(
     init {
         today.onEach { t ->
             if (t != null) {
-                val met = metAt
+                // One review after the trip is enough: which of the others were the day's own can't be told
+                // for sure, and a day too many is better than one lost.
+                val met = metAt?.let { if (it.moved && t.studiedSince(last)) it.copy(moved = false) else it }
+                metAt = met
                 if (met != null && met.takenBackBy(t)) {
                     metAt = null
                     activity.forgetGoalMet(met.day)
-                } else {
-                    metAt = met?.at(t)
                 }
-                if (t.goalMet && activity.recordGoalMet(t.today)) metAt = Met(t.today, t.start, t.goal, t.reviewed, moved = t.movedFrom(last))
+                if (t.goalMet && activity.recordGoalMet(t.today)) metAt = Met(t.today, t.start, t.goal, moved = t.movedFrom(last))
             }
             if (t != null && t.status.complete && t.today !in t.doneDays) {
                 activity.recordRoutineDone(t.today)
@@ -224,9 +222,18 @@ class RoutineTracker(
         }.launchIn(scope)
     }
 
-    /** Whether this day began before the one of [before] was over, as after a trip. Without one, the app was closed meanwhile. */
+    /**
+     * Whether this day began before the one of [before] was over, as after a trip. Without one the app
+     * was just opened, and the reviews can be of a day it was closed on before it saved that it was met.
+     */
     private fun RoutineToday.movedFrom(before: RoutineToday?): Boolean =
-        before == null || (today != before.today || start != before.start) && start < before.end
+        before != null && !sameDayAs(before) && start < before.end
+
+    /** Whether a review came in after [before], with no trip in between. */
+    private fun RoutineToday.studiedSince(before: RoutineToday?): Boolean =
+        before != null && sameDayAs(before) && reviewed > before.reviewed
+
+    private fun RoutineToday.sameDayAs(other: RoutineToday): Boolean = today == other.today && start == other.start
 
     /** Takes [RoutineItem.again] off a lesson or text that has now been done again, so it stays done tomorrow. */
     private suspend fun doneAgain(t: RoutineToday) {
@@ -239,6 +246,14 @@ class RoutineTracker(
             // The next answer or start of the app tries again.
             log("Could not note a step of the routine as done again", e)
         }
+    }
+
+    /**
+     * Call this before a restore. Its reviews can come in after its days, and fewer of them than today's
+     * goal was met with here would look like undone ones and take today off again.
+     */
+    fun beforeRestore() {
+        metAt = null
     }
 
     /**

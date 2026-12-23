@@ -177,6 +177,7 @@ class AppData(
      * from before the restore.
      */
     override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
+        routine.beforeRestore()
         val notesKept = backups.import(source, password)
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()

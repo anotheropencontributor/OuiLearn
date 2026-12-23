@@ -35,7 +35,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - Icons and buttons that do something have spoken labels in English, France French, and Québec French.
 - Switches, checkboxes, and radio options are whole rows with the matching role (`Switch`, `Checkbox`, `RadioButton`).
 - On a phone the tabs show their names. With **Small tabs** (Settings, Appearance), or at a text size where the names don't fit, they show icons only, and a long press or a mouse hover shows the name. Each is announced as a tab with its name either way.
-- After an answer, each word of the sentence that can be opened is an action TalkBack lists ("Meaning of…"), and a keyboard reaches each with Tab. None is there before the answer. On a computer, Tab also stops at each text that can be copied, and a screen reader reads it there.
+- After an answer, each word of the sentence that can be opened is an action TalkBack lists ("Meaning of…"), and a keyboard reaches each with Tab. None is there before the answer. In a lesson or a text on a computer, Tab also stops at each paragraph and example, and a screen reader reads it there.
 - Page titles and section titles are headings, and the feedback after an answer is a polite live region, so TalkBack says whether it was right.
 - The rating buttons in Study say in words when the card comes back, rather than the "3 d" they show, and the one a typed answer suggests is announced as suggested, not only coloured.
 - A level's bar on Progress is read as its numbers, such as "A2, 177 of 1,654, 1 being learned". The picture of progress to share is read as the words on it, and each word on it is a button.
@@ -72,6 +72,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - What Compose Multiplatform doesn't pass on to a computer's screen reader:
   - announcements, so whether an answer was right is on the page to read but isn't said by itself
   - actions such as "Meaning of…" and **Move earlier**. Tab goes to each word, and Enter opens it, but the word isn't named. **Edit** on Today does the same as the actions on tiles.
+  - which texts are headings
   - the order of a few pages, where the page is read before the bar at its top
 - On iPhone and iPad, VoiceOver has been checked through the simulator's accessibility tree and iOS's accessibility audit, not with VoiceOver on a device. VoiceOver gets at most five texts from one row, so the end of a longer one isn't read there.
 - TalkBack reads one summary for each chart, such as its total reviews, rather than each bar.
@@ -82,6 +83,7 @@ A pull request that adds or changes UI must:
 
 - give every icon or image that does something a localised `contentDescription` in English, France French, and Québec French, and hide decorative ones with `contentDescription = null` or `clearAndSetSemantics`
 - use `readAs`, not a `contentDescription`, where part of a row is read in other words than it shows, such as "8 expressions" for an 8. On a computer a description inside a row takes the place of the row's whole name.
+- wrap text to copy in `SelectableText`, with `parts = true` around a part of a page that has headings or buttons of its own. Without it, a screen reader on a computer reads the whole part as one text.
 - use `unfolds` for a row that folds, `heardAsTicked` for a chip that can be ticked, and `saysInstead` to replace what a Material control says. On a computer a `stateDescription` isn't read, and `clearAndSetSemantics` on a control hides that it has the keyboard focus.
 - use whole-row `toggleable` or `selectable` with the right `Role` for switches, checkboxes, and radio rows, and keep touch targets at least 48 × 48 dp
 - never rely on colour or a swipe alone to show something or to act

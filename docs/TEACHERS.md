@@ -55,7 +55,7 @@ A word that isn't in the app can become a card of the student's own. There is no
 - Text can be made larger in the app, on top of a phone's or tablet's own text size. There is a higher contrast setting, and animations can be turned off.
 - No exercise has a time limit.
 - With a keyboard, every answer to choose from has its own key.
-- The app works with TalkBack on Android and VoiceOver on a Mac.
+- The app works with TalkBack on Android and VoiceOver on a Mac. On a computer, a screen reader doesn't say by itself whether an answer was right, but the answer is there to read.
 
 Some things don't work yet. Screen readers on Linux, such as Orca, don't see the app at all. On Windows, a screen reader needs the Java Access Bridge turned on. The iPhone app hasn't been tried with VoiceOver on a real phone. [ACCESSIBILITY.md](../ACCESSIBILITY.md) has the full list.
 

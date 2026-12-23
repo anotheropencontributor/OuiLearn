@@ -468,7 +468,7 @@
     <string name="entry_participle_noun">Nom : %1$s. Le participe présent est %2$s.</string>
     <string name="entry_participle_adjective_noun">Adjectif et nom : %1$s. Le participe présent est %2$s.</string>
     <string name="entry_participle_from_verb">Du verbe %1$s, dont le participe présent est %2$s.</string>
-    <string name="rewards_sheet_intro">Points et étoiles facultatifs gagnés au fil de vos révisions, leçons et exercices. La répétition espacée reste le cœur de votre étude.</string>
+    <string name="rewards_sheet_intro">Points et étoiles facultatifs gagnés au fil de vos révisions, leçons et exercices. La répétition espacée reste le cœur de votre apprentissage.</string>
     <string name="rewards_row_reviews">Révisions de cartes (FSRS)</string>
     <plurals name="rewards_count_reviews">
         <item quantity="one">%1$d révision</item>
@@ -884,7 +884,7 @@
 
     <string name="settings_region_primary">Votre français</string>
     <string name="settings_show_other_region">Afficher les équivalents régionaux</string>
-    <string name="settings_show_other_region_help">Voir les équivalents du Québec et de France côte à côte sur chaque carte</string>
+    <string name="settings_show_other_region_help">Voir côte à côte, sur chaque carte, les équivalents employés au Québec et en France</string>
     <string name="settings_study_other_region">Étudier les cartes propres à l’autre région</string>
     <string name="settings_study_other_region_help">Inclure les mots et expressions propres à l’autre région. Sinon, ils restent dans Parcourir et les thèmes, marqués comme exclus, et vous pouvez inclure chacun depuis sa page.</string>
     <string name="settings_tts_unavailable">Les réglages de synthèse vocale ne sont pas disponibles sur cet appareil</string>
@@ -1073,7 +1073,7 @@
     <string name="setup_backup_busy">Restauration de votre sauvegarde</string>
     <string name="setup_france_summary">Vous verrez aussi des mots du Québec</string>
     <string name="setup_quebec_summary">Vous verrez aussi des mots de France</string>
-    <string name="setup_look">Le thème suit votre appareil. Vous pouvez le changer, ainsi que les couleurs, dans les réglages.</string>
+    <string name="setup_look">Le thème et l’orthographe anglaise suivent l’appareil. Ils se changent dans les réglages, comme les couleurs.</string>
     <string name="setup_level">Quel est votre niveau de français ?</string>
     <string name="setup_level_none">Je débute</string>
     <string name="setup_level_none_summary">A1 · commencez par bonjour et merci</string>
@@ -1290,7 +1290,7 @@
     <string name="report_title_topic">Signaler un problème sur ce thème</string>
     <string name="feedback_feature">Proposer une fonctionnalité</string>
     <string name="feedback_bug">Signaler un bug</string>
-    <string name="feedback_help">Ouvre la page des signalements du projet dans votre navigateur</string>
+    <string name="feedback_help">Ouvre la page des demandes et des signalements du projet dans votre navigateur</string>
     <string name="feedback_bug_title_hint">Résumé court du bug</string>
     <string name="feedback_bug_body_hint">Ce qui s’est passé et comment le reproduire</string>
     <string name="feedback_feature_title_hint">Résumé court de l’idée</string>
@@ -2279,7 +2279,7 @@
     <string name="routine_pick_text">Choisir un texte</string>
     <string name="routine_search_lessons">Chercher une leçon</string>
     <string name="routine_search_texts">Chercher un texte</string>
-    <string name="routine_full">Une routine peut contenir %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
+    <string name="routine_full">Une routine peut contenir jusqu’à %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
     <string name="routine_goals_none">Pour ce qui prend des mois, comme connaître 1\u00a0000 mots</string>
     <string name="routine_goals_hint">Vos objectifs restent les vôtres quand vous changez de routine.</string>
     <string name="routine_goal_so_far">%1$s\u00a0: %2$s sur %3$s</string>
@@ -2354,7 +2354,7 @@
     <string name="routines_unnamed">Routine sans nom</string>
     <string name="routines_more">Plus d’options : %1$s</string>
     <string name="routines_step_days">%1$s (%2$s)</string>
-    <string name="routines_full">Vous pouvez garder %1$d routines. Supprimez-en une pour en ajouter une autre.</string>
+    <string name="routines_full">Vous pouvez garder jusqu’à %1$d routines. Supprimez-en une pour en ajouter une autre.</string>
     <string name="routines_ready">Prêtes à l’emploi, niveau %1$s</string>
     <string name="routines_note">Vos objectifs, votre rappel et votre série restent les mêmes, quelle que soit la routine.</string>
     <string name="routine_ready_verbs">Des verbes tous les jours</string>
@@ -2448,7 +2448,7 @@
     <string name="link_topic">Introduit un sujet ou en change</string>
     <string name="link_choice">Propose un choix</string>
     <string name="info_expressions_body">Un entraînement sur les expressions de vos cartes, aux niveaux de votre choix. Une série demande ce que veut dire une expression, comment dire quelque chose en français, ou quelle expression complète un exemple. Les expressions comprennent les expressions idiomatiques, dont le sens n’est pas dans les mots (poser un lapin, ne pas venir au rendez-vous). Les expressions que vous avez ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
-    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes qu’elles demandent. Les questions ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes que chaque construction demande. Les questions ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce que veut dire un mot de liaison, lequel convient à une phrase ou quel est son rôle, et aucun des mauvais choix ne pourrait convenir. Elle reprend les mots de liaison de vos cartes, les plus courants de la liste de mots et les petits mots appris dans les leçons. Les questions ratées reviennent à la fin de la série. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="settings_types_help">Les expressions comprennent les expressions idiomatiques. Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant).</string>
     <plurals name="phrase_count">

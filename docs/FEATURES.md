@@ -368,6 +368,7 @@ Code: `StatsRepository`, `RoutineTracker`, `ActivityProgress`.
 A day counts for the streak when the reviews of that study day reached the daily goal as it was that day.
 
 - `RoutineTracker` records today in `goal_days` as soon as the reviews reach the goal. It takes the day off again if an undone review takes today back below the goal it was met at. A goal raised afterwards leaves it met.
+- A trip west, or a later hour for a new day, can give the morning's reviews to the day before. The day stays met. A trip east can give last night's reviews to the new day, which is then met at once. Going back takes it off again, unless the learner has reached the goal once more since the trip. `RoutineTracker` knows this until the app is closed.
 - At the start of each study day, and after a restore, `RoutineTracker.catchUpDays` goes through the days since the last check (`goal_checked` in `activity_counts`), with the goal as it is then. The first time, that is the whole review history. Afterwards it is only the days the app was not running at their end.
 - Checked days are never worked out again, so raising or lowering the goal leaves the past alone.
 - A last check later than yesterday goes back to yesterday, so today's reviews count. That happens with a clock that was ahead, or a backup from such a device. Recorded days stay, those after today included, since a clock that is behind now looks the same as one that was ahead.

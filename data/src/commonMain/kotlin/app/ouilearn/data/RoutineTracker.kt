@@ -60,6 +60,8 @@ data class RoutineToday(
     val restDays: RestDays = RestDays(),
     /** When [today] began, which a trip to another time zone moves. */
     val start: Long = 0,
+    /** When the next day begins. */
+    val end: Long = 0,
 ) {
     /** Today's reviews have reached the daily goal. */
     val goalMet: Boolean get() = reviewed >= goal
@@ -143,6 +145,7 @@ class RoutineTracker(
                 done = done,
                 restDays = rest,
                 start = start,
+                end = end,
             )
         }
     }
@@ -171,10 +174,26 @@ class RoutineTracker(
             .distinctUntilChanged()
     }
 
-    /** A study [day] that began at [start], on which the reviews reached the [goal]. */
-    private data class Met(val day: Long, val start: Long, val goal: Int)
+    /**
+     * A study [day] that began at [start], on which the reviews reached the [goal]. [moved] when they
+     * were there as soon as it became that day: last night's in a time zone further east, or with an
+     * earlier hour for a new day. [reviewed] is how many there were then.
+     */
+    private data class Met(val day: Long, val start: Long, val goal: Int, val reviewed: Int, val moved: Boolean) {
+        /**
+         * Whether [t] takes the day back. An undone review can take it below the goal it was met at. A
+         * goal raised after that leaves it met, and so does a day that begins later since, in a time
+         * zone further west say, where the morning's reviews are the day before's. A day met only
+         * because it [moved] goes when it moves back.
+         */
+        fun takenBackBy(t: RoutineToday): Boolean =
+            if (t.today == day) t.reviewed < goal && (moved || t.start == start) else moved && t.today < day
 
-    /** The day this run saw the goal met. A restore forgets it. */
+        /** This at [t]: a day that [moved] is met like any other once the goal is reached again after the move. */
+        fun at(t: RoutineToday): Met = if (moved && t.today == day && t.start == start && t.reviewed >= reviewed + goal) copy(moved = false) else this
+    }
+
+    /** The day this run recorded as met. One recorded before stays, and a restore forgets it. */
     @Volatile
     private var metAt: Met? = null
 
@@ -183,18 +202,15 @@ class RoutineTracker(
 
     init {
         today.onEach { t ->
-            if (t != null && t.goalMet) {
-                if (metAt?.day != t.today) metAt = Met(t.today, t.start, t.goal)
-                activity.recordGoalMet(t.today)
-            } else if (t != null) {
-                // An undone review can take today back below the goal it was met at; a goal raised
-                // after it was met leaves the day met. So does a day that begins later since, in a time
-                // zone further west say, where the morning's reviews are the day before's.
+            if (t != null) {
                 val met = metAt
-                if (met != null && met.day == t.today && met.start == t.start && t.reviewed < met.goal) {
+                if (met != null && met.takenBackBy(t)) {
                     metAt = null
-                    activity.forgetGoalMet(t.today)
+                    activity.forgetGoalMet(met.day)
+                } else {
+                    metAt = met?.at(t)
                 }
+                if (t.goalMet && activity.recordGoalMet(t.today)) metAt = Met(t.today, t.start, t.goal, t.reviewed, moved = t.movedFrom(last))
             }
             if (t != null && t.status.complete && t.today !in t.doneDays) {
                 activity.recordRoutineDone(t.today)
@@ -207,6 +223,10 @@ class RoutineTracker(
             if (t != null) doneAgain(t)
         }.launchIn(scope)
     }
+
+    /** Whether this day began before the one of [before] was over, as after a trip. Without one, the app was closed meanwhile. */
+    private fun RoutineToday.movedFrom(before: RoutineToday?): Boolean =
+        before == null || (today != before.today || start != before.start) && start < before.end
 
     /** Takes [RoutineItem.again] off a lesson or text that has now been done again, so it stays done tomorrow. */
     private suspend fun doneAgain(t: RoutineToday) {

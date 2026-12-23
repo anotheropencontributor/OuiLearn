@@ -183,13 +183,17 @@ class ActivityProgress(
         change { it.copy(routineDays = it.routineDays + day, restDays = it.restDays - day) }
     }
 
-    /** Today's daily goal is met: the day counts for the streak whatever the goal is changed to later. */
-    fun recordGoalMet(day: Long): Unit = locked(this) {
-        if (day in state.goalDays) return@locked
+    /**
+     * Today's daily goal is met: the day counts for the streak whatever the goal is changed to later.
+     * False when it was recorded already.
+     */
+    fun recordGoalMet(day: Long): Boolean = locked(this) {
+        if (day in state.goalDays) return@locked false
         change { it.copy(goalDays = it.goalDays + day) }
+        true
     }
 
-    /** An undone review took [day] back below the goal it was met at. */
+    /** An undone review took [day] back below the goal it was met at, or a trip did. */
     fun forgetGoalMet(day: Long): Unit = locked(this) {
         if (day !in state.goalDays) return@locked
         change { it.copy(goalDays = it.goalDays - day) }

@@ -71,6 +71,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -86,6 +87,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.ouilearn.data.RailSide
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.LargePageWidth
+import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ShortcutAction
 import app.ouilearn.ui.components.ShortcutSheet
 import app.ouilearn.ui.components.KeyHandlers
@@ -123,18 +126,19 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * A screen that keeps to a readable width on a wide layout ([PageColumn]), clear of the folded
- * sidebar when one shows beside it ([LocalSidebarPadding]). A screen that lays itself out for the
- * width sets [fullWidth].
+ * A screen that keeps to [width] on a wide layout ([PageColumn]), clear of the folded sidebar when
+ * one shows beside it ([LocalSidebarPadding]). A screen that lays itself out for the width sets
+ * [fullWidth].
  */
 private inline fun <reified T : Any> NavGraphBuilder.screen(
     fullWidth: Boolean = false,
+    width: Dp = ReadableWidth,
     noinline content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit,
 ) {
     composable<T> { back ->
         val beside = LocalSidebarPadding.current
         Box(Modifier.fillMaxSize().padding(beside).consumeWindowInsets(beside)) {
-            if (fullWidth) content(back) else PageColumn { content(back) }
+            if (fullWidth) content(back) else PageColumn(width) { content(back) }
         }
     }
 }
@@ -434,42 +438,42 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             ) {
                 screen<OnboardingRoute>(fullWidth = true) { back -> page(OnboardingRoute, back) }
                 screen<MovedRoute>(fullWidth = true) { back -> page(back.toRoute<MovedRoute>(), back) }
-                composable<TodayRoute> { back -> TabBox(tabFrame, reselectTicks[0], readable = false) { page(TodayRoute, back) } }
+                composable<TodayRoute> { back -> TabBox(tabFrame, reselectTicks[0]) { page(TodayRoute, back) } }
                 screen<GenderRoute>(fullWidth = true) { back -> page(GenderRoute, back) }
                 screen<ConjugationRoute>(fullWidth = true) { back -> page(back.toRoute<ConjugationRoute>(), back) }
                 screen<PhraseRoute>(fullWidth = true) { back -> page(back.toRoute<PhraseRoute>(), back) }
                 screen<GenderDrillRoute>(fullWidth = true) { back -> page(back.toRoute<GenderDrillRoute>(), back) }
-                screen<MistakesRoute> { back -> page(MistakesRoute, back) }
+                screen<MistakesRoute>(width = LargePageWidth) { back -> page(MistakesRoute, back) }
                 screen<MistakeRoute>(fullWidth = true) { back -> page(back.toRoute<MistakeRoute>(), back) }
                 screen<DrillRoute>(fullWidth = true) { back -> page(back.toRoute<DrillRoute>(), back) }
                 screen<TriageRoute>(fullWidth = true) { back -> page(TriageRoute, back) }
                 // Browse and its pages keep the whole width: with room, what is open stands beside the list.
-                composable<BrowseRoute> { back -> TabBox(tabFrame, reselectTicks[2], readable = false) { page(BrowseRoute, back) } }
-                composable<SearchRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(SearchRoute, back) } }
-                composable<WordsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(back.toRoute<WordsRoute>(), back) } }
-                composable<GrammarRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(GrammarRoute, back) } }
-                composable<SituationsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(SituationsRoute, back) } }
-                composable<TopicsRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(TopicsRoute, back) } }
-                composable<NotesRoute> { back -> TabBox(tabFrame, 0, readable = false) { page(NotesRoute, back) } }
+                composable<BrowseRoute> { back -> TabBox(tabFrame, reselectTicks[2]) { page(BrowseRoute, back) } }
+                composable<SearchRoute> { back -> TabBox(tabFrame, 0) { page(SearchRoute, back) } }
+                composable<WordsRoute> { back -> TabBox(tabFrame, 0) { page(back.toRoute<WordsRoute>(), back) } }
+                composable<GrammarRoute> { back -> TabBox(tabFrame, 0) { page(GrammarRoute, back) } }
+                composable<SituationsRoute> { back -> TabBox(tabFrame, 0) { page(SituationsRoute, back) } }
+                composable<TopicsRoute> { back -> TabBox(tabFrame, 0) { page(TopicsRoute, back) } }
+                composable<NotesRoute> { back -> TabBox(tabFrame, 0) { page(NotesRoute, back) } }
                 screen<NoteRoute> { back -> page(back.toRoute<NoteRoute>(), back) }
-                screen<TopicRoute> { back -> page(back.toRoute<TopicRoute>(), back) }
+                screen<TopicRoute>(width = LargePageWidth) { back -> page(back.toRoute<TopicRoute>(), back) }
                 screen<GrammarPointRoute> { back -> page(back.toRoute<GrammarPointRoute>(), back) }
                 screen<LookUpRoute>(fullWidth = wide) { back -> page(back.toRoute<LookUpRoute>(), back) }
-                composable<PhrasebookRoute> { back -> TabBox(tabFrame, reselectTicks[1]) { page(PhrasebookRoute, back) } }
+                composable<PhrasebookRoute> { back -> TabBox(tabFrame, reselectTicks[1], LargePageWidth) { page(PhrasebookRoute, back) } }
                 screen<ListenRoute>(fullWidth = wide) { back -> page(ListenRoute, back) }
                 screen<ReadingRoute>(fullWidth = true) { back -> page(back.toRoute<ReadingRoute>(), back) }
                 screen<LessonRoute>(fullWidth = true) { back -> page(back.toRoute<LessonRoute>(), back) }
-                screen<PickWordsRoute> { back -> page(back.toRoute<PickWordsRoute>(), back) }
+                screen<PickWordsRoute>(width = LargePageWidth) { back -> page(back.toRoute<PickWordsRoute>(), back) }
                 screen<SituationRoute>(fullWidth = true) { back -> page(back.toRoute<SituationRoute>(), back) }
                 screen<PractiseRoute>(fullWidth = true) { back -> page(PractiseRoute, back) }
-                composable<ProgressRoute> { back -> TabBox(tabFrame, reselectTicks[3], readable = false) { page(ProgressRoute, back) } }
+                composable<ProgressRoute> { back -> TabBox(tabFrame, reselectTicks[3]) { page(ProgressRoute, back) } }
                 screen<ProgressPartRoute>(fullWidth = true) { back -> page(back.toRoute<ProgressPartRoute>(), back) }
                 screen<ShareProgressRoute>(fullWidth = true) { back -> page(ShareProgressRoute, back) }
-                composable<SettingsRoute> { back -> TabBox(tabFrame, reselectTicks[4], readable = false) { page(SettingsRoute, back) } }
-                screen<AboutRoute> { back -> page(AboutRoute, back) }
+                composable<SettingsRoute> { back -> TabBox(tabFrame, reselectTicks[4]) { page(SettingsRoute, back) } }
+                screen<AboutRoute>(width = LargePageWidth) { back -> page(AboutRoute, back) }
                 screen<RoutineRoute>(fullWidth = wide) { back -> page(RoutineRoute, back) }
                 screen<RoutineStepRoute> { back -> page(back.toRoute<RoutineStepRoute>(), back) }
-                screen<RoutineAddRoute> { back -> page(RoutineAddRoute, back) }
+                screen<RoutineAddRoute>(width = LargePageWidth) { back -> page(RoutineAddRoute, back) }
                 screen<RoutinePartRoute> { back -> page(back.toRoute<RoutinePartRoute>(), back) }
                 screen<RoutineShareRoute> { back -> page(RoutineShareRoute, back) }
                 screen<RoutineGetRoute> { back -> page(back.toRoute<RoutineGetRoute>(), back) }

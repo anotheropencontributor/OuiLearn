@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -170,10 +171,10 @@ class SharedLookTest {
         }
     }
 
-    /** True when the strip along the window's far edge isn't one plain colour from top to bottom. */
+    /** True when the strip along the window's far edge isn't one plain colour from top to bottom, but for the last bit a fade over it can round away. */
     private fun DesktopComposeUiTest.barShown(): Boolean {
         val shot = onRoot().captureToImage().toPixelMap()
-        return (1425 until 1440).any { x -> (120 until 880).map { shot[x, it] }.toSet().size > 1 }
+        return (1425 until 1440).any { x -> (120 until 880).map { shot[x, it].luminance() }.let { it.max() - it.min() } > 0.02f }
     }
 
     /** Answers the question on the page, by choosing or by typing. The round has its own order. */

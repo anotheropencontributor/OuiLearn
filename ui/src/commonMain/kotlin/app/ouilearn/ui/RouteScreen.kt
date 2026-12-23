@@ -34,6 +34,7 @@ import app.ouilearn.ui.browse.wordsStart
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.CentredOverviewFrame
 import app.ouilearn.ui.components.FocusWidth
+import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.ReadableWidth
@@ -173,6 +174,8 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
     BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute -> if (wide) null else ReadableWidth
+    // These have more columns the wider the window.
+    PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, RoutineAddRoute, AboutRoute -> LargePageWidth
     // The forms for a card and for a text have two columns.
     is EditRoute, is OwnTextRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth

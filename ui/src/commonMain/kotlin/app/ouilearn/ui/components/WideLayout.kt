@@ -62,41 +62,53 @@ fun tabletScreen(): Boolean {
 val ReadableWidth = 840.dp
 
 /**
+ * The widest a page of panels, tiles, or lists gets. It fills a maximised window on most screens. On
+ * an ultra-wide one it stands in the middle, since the eye would have too far to travel across it.
+ */
+val LargePageWidth = 1840.dp
+
+/**
  * One thing at a time, such as a setup step, a card or a question with its answers, keeps to this
  * width on a wide layout, so answer buttons stay a size a thumb or an eye can take in at once.
  */
 val FocusWidth = 640.dp
 
 /**
- * The widest a page is under its top bar on a wide layout, set by [PageColumn] and kept by
- * [PageScaffold]. Unspecified where a page fills the screen or lays itself out for the width.
+ * The widest a page is on a wide layout, set by [PageColumn] and kept by [PageScaffold]. Unspecified
+ * where a page fills the screen or lays itself out for the width.
  */
 val LocalPageColumn = compositionLocalOf { Dp.Unspecified }
 
+/** The width of the page's top bar, where it is not [LocalPageColumn]. */
+private val LocalBarColumn = compositionLocalOf { Dp.Unspecified }
+
 /**
- * Gives a page at most [maxWidth] for what it has under its top bar on a wide layout. The page
- * itself takes the whole width: its [PageScaffold] runs the top bar across it, so Back and the
- * page's buttons stand at the edges as in a desktop window, and keeps the rest to a column in the
- * middle. Elsewhere the page fills the screen.
+ * Gives a page at most [maxWidth] on a wide layout. The page itself takes the whole width: its
+ * [PageScaffold] keeps what it holds to a column in the middle, with the title over the start of it
+ * and the page's buttons over its end. Elsewhere the page fills the screen. A page whose column
+ * changes its width while it is open gives its top bar a [bar] width of its own, so that the button
+ * that was pressed stays under the pointer.
  */
 @Composable
-fun PageColumn(maxWidth: Dp = ReadableWidth, content: @Composable () -> Unit) {
+fun PageColumn(maxWidth: Dp = ReadableWidth, bar: Dp = maxWidth, content: @Composable () -> Unit) {
     if (!LocalWideLayout.current) {
         content()
         return
     }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        CompositionLocalProvider(LocalPageColumn provides maxWidth, content = content)
+        CompositionLocalProvider(LocalPageColumn provides maxWidth, LocalBarColumn provides bar, content = content)
     }
 }
 
 /** What a page has beside its top bar, such as a row of sections under it, at the width of the page's column. */
 @Composable
-fun Modifier.pageColumn(): Modifier = fillMaxWidth().wrapContentWidth().widthIn(max = LocalPageColumn.current).fillMaxWidth()
+fun Modifier.pageColumn(): Modifier = column(LocalPageColumn.current)
+
+private fun Modifier.column(width: Dp): Modifier = fillMaxWidth().wrapContentWidth().widthIn(max = width).fillMaxWidth()
 
 /**
- * A page's Scaffold. The top bar takes the page's whole width. The content, the bottom bar and the
- * snackbar keep to the page's column ([LocalPageColumn]) in the middle of it. The empty page at the
+ * A page's Scaffold. The top bar, the content, the bottom bar and the snackbar keep to the page's
+ * column ([LocalPageColumn]) in the middle of it. The empty page at the
  * column's sides scrolls its main list, whose scrollbar stands at the page's far edge ([PageScroll]).
  *
  * A page shows no [bottomBar] with null, not with a bar that draws nothing. The Scaffold pads the
@@ -114,7 +126,7 @@ fun PageScaffold(
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = topBar,
+        topBar = { Box(Modifier.column(LocalBarColumn.current)) { topBar() } },
         bottomBar = { if (bottomBar != null) Box(Modifier.pageColumn()) { bottomBar() } },
         snackbarHost = { Box(Modifier.pageColumn()) { snackbarHost() } },
         floatingActionButton = floatingActionButton,
@@ -137,7 +149,7 @@ fun PageScaffold(
 
 /**
  * Centres [content] at no more than [maxWidth] on a wide layout; elsewhere it fills the screen.
- * For part of a page. A whole page takes [PageColumn], which leaves its top bar the full width.
+ * For part of a page. A whole page takes [PageColumn], which lines its top bar up with the rest.
  */
 @Composable
 fun Readable(maxWidth: Dp = ReadableWidth, content: @Composable () -> Unit) {

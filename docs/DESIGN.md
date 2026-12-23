@@ -156,6 +156,10 @@ Long texts, such as a whole short story by Maupassant, are read a page at a time
 
 Originals are copied word for word from a named printed edition (as transcribed on Wikisource). A tapped word goes into the same FSRS queue as everything else. A short text ends with two or three comprehension questions, each with the line that answers it, so reading is checked as well as done. The questions keep no score.
 
+A learner can also bring a text: a song, a message from a friend, or the page a class is reading. It stands in the library under a heading of its own and works like the others, with the same tap on a word, the same voice, and the same queue of cards. What the app says about its own texts it can't say about these, so each one is marked as not checked, and none is suggested, counted in a level, or quoted on a word's page. It is private like a note: it stays on the device until the learner sends it, and there is no button to report it.
+
+Texts travel as lines anyone can read and write, not as a code, because people write them by hand or with other programs. That means mistakes. So nothing is refused as a whole: the page names each line that can't be used, says why in plain words, and shows what the rest will look like. The errors can be copied to send back to whoever wrote it.
+
 Any text can be listened to. The voice reads one paragraph at a time and the page follows it, so a learner can read along, look away, or go back to a sentence they missed. The controls stay under the text and leave the words alone: while they are open, a tap picks the paragraph to hear, and closing them brings back the meanings. Slow is one button, because a voice that is right for a word is often too fast for a page. Hearing a text to its end counts as reading it.
 
 ### Tapping a word, and the underline
@@ -307,7 +311,7 @@ The app is a supplement to other ways of learning and doesn't assess anyone. So 
 
 ### Sharing a routine
 
-A routine can go from one learner to another, or to a second device, as a message with a code at its end. The message says in words what the routine asks for, so it is of use to someone without the app, and any app that sends text can carry it. The code holds the name, steps, and days alone. Nothing comes back to whoever sent it, and the app says what the message holds before it is sent.
+A routine can go from one learner to another, or to a second device, as a message with a code at its end. The message says in words what the routine asks for, so it is of use to someone without the app, and any app that sends text can carry it. The code holds the name, steps, and days alone. A text of the sender's own that the routine names goes along in full under it, since nobody could read it otherwise. Nothing comes back to whoever sent it, and the app says what the message holds before it is sent.
 
 A routine that arrives is shown before it changes anything. Using it leaves the level, the daily goal, new cards a day, the goals, and the streak as they were, and the routine it replaces is kept to go back to.
 

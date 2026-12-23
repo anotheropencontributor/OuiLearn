@@ -19,7 +19,7 @@ In texts, the English stays hidden until a student asks for it. Lessons show it 
 
 ## Suggesting a routine
 
-A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one topic, one lesson, or one text. A lesson or a text can wait for a day of the week, so it comes up on the Thursday you want it read. A routine has a name and up to 12 steps.
+A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one topic, one lesson, or one text, which can be one you added to Reading yourself. A lesson or a text can wait for a day of the week, so it comes up on the Thursday you want it read. A routine has a name and up to 12 steps.
 
 To send one:
 
@@ -36,7 +36,7 @@ A few things to know:
 
 - The code holds the routine, so editing the words of the message doesn't change it. Share it again after a change.
 - The message needs OuiLearn 2.0.0 or later.
-- A routine you share holds none of your own progress, goals, or notes.
+- A routine you share holds none of your own progress, goals, or notes. A text you added yourself goes along in full, so share only one you wrote or may copy.
 
 ## What comes back to you
 

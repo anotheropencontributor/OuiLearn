@@ -19,7 +19,7 @@ The tests that enforce this are listed at the end of the page.
 | Card state: FSRS memory, flag, priority, first study | `cards` table | `cards` | Yes |
 | Review history | `reviews` table | `reviews` | Yes |
 | The note on each word | `notes` table | `notes`, `noteDates` (from 2.0.0) | Yes |
-| Free notes, what they are linked to, and the words added to the cards from them | `free_notes`, `note_links`, `note_words` tables | `freeNotes` (from 2.0.0) | Yes, from 2.0.0 |
+| Free notes and the learner's own texts, what they are linked to, and the words added to the cards from them | `free_notes`, `note_links`, `note_words` tables | `freeNotes` (from 2.0.0) | Yes, from 2.0.0 |
 | Which versions of a note have been in a backup | `note_versions` table | `noteDates` and `freeNotes`, as `versions` | Yes, from 2.0.0 |
 | When a note was deleted | `deleted_notes` table | No | Yes, from 2.0.0 |
 | The learner's own cards | `entries` table, with `custom` set | `customEntries` | Yes |
@@ -218,6 +218,28 @@ A backup can hold another text of a note than the device it is restored on, and 
 - Links and words of both sides are kept.
 - The same backup restored twice changes nothing the second time.
 
+### The learner's own texts
+
+A text the learner adds to Reading is a free note of the kind `Text`, so it needed no new table and no new version of the backup. Everything above holds for it. `OwnTexts` (data) reads and writes them. My notes, its count, and the search of notes leave them out, but the message after a restore or **Take notes from a backup** counts them with the notes.
+
+The note's title is the title of the text. Its text has a line for the English title, the level, and the source, where there are any, and then the paragraphs:
+
+```
+title in English | A Weekend in Québec City
+level | A2
+from | Written for French 102
+fr | Samedi matin, notre classe a pris l’autobus pour Québec.
+en | On Saturday morning, our class took the bus to Québec City.
+```
+
+A line that starts with `|` goes on in the same paragraph. A line that means nothing to the reader is kept as French when a saved text is read, so a text joined from two devices or edited as a note in 2.0.0-beta.1 loses none of its words.
+
+A saved text has no number for its form, unlike a message. A later version that saves more with a text starts each such line with `+`, a word, and a stroke, as in `+ question | Où sont-ils ?`, and doesn't count on where it stands. 2.0.0-beta.2 keeps those lines after the paragraphs when the text is changed, and leaves them out of messages.
+
+The ID of the note (`note-…`) is also what marks the text as read, keeps the place in it, and names it in a routine. A text that arrives in a message gets a new one. Deleting a text takes its step out of the routines, and Undo puts back both. If a text was restored from a backup or deleted while its form was open, the form saves what it holds as a new text.
+
+2.0.0-beta.1 doesn't know the kind. It shows such a text in My notes, in the lines above, and keeps it through edits and backups. 1.2.0 refuses a backup with one, as it does any backup with free notes.
+
 ### Restoring, and taking only the notes
 
 A restore replaces all progress except notes. Notes that the backup doesn't have stay, and the message after it says how many. Notes deleted since the backup come back. The learner's own cards that the backup doesn't have go, as before, and a note on one of them becomes a free note under the card's word. If a later restore brings the card back with that note, the free one goes again, unless something was added to it.
@@ -235,7 +257,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Card state (`cards.state`, `reviews.stateBefore`, backups) | `New`, `Learning`, `Review`, `Relearning` |
 | Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
 | Direction | `Recognition`, `Production`, and `Listening` in the database; `fr_en`, `en_fr`, and `audio_fr` in backups |
-| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, and `Pasted` |
+| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, `Pasted`, and, from 2.0.0-beta.2, `Text` |
 | What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, and `Tense`. The target of a `Tense` is a name of `VerbTense` |
 | Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |
@@ -245,6 +267,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
 | Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` and `cards_split` (from 2.0.0) |
 | Codes of shared routines | `OuiLearn-routine:1:` and `:end`, the letter for each `RoutineKind`, and the order of the fields (`RoutineCode`). `RoutineCodeTest` pins them |
+| The learner's own texts (`free_notes.text`, backups, and shared messages) | `OuiLearn-text:1:` and `:end` around a message, and the words before the strokes: `title`, `title in English`, `level`, `from`, `fr`, and `en` (`OwnTextForm`). `OwnTextFormTest` pins them |
 | Routine items and goals (the `routine` and `saved_routines` settings, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays`. From 2.0.0 an item can also have `of` (a `VerbTense` or an ID), `days`, `again` (a lesson or text to do once more), and `from` (the epoch day a lesson or text is asked for), and the routine a `name`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
 | Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, `GenderPractice`, and `ActivityKind` |
 | Trainers in `trainer_results` (settings, backups) | The names of `Trainer`: `Conjugation`, `Gender`, `Expressions`, `Constructions`, `LinkingWords`, and `Mistakes` |
@@ -312,7 +335,7 @@ A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, 
 A **free note** has these fields:
 
 - `id`, `title`, and `text`
-- `kind`: `Written`, `Kept` for a sentence or a verb the learner kept, with the French as its title, or `Pasted` for a text shared from another app
+- `kind`: `Written`, `Kept` for a sentence or a verb the learner kept, with the French as its title, `Pasted` for a text shared from another app, or, from 2.0.0-beta.2, `Text` for a text of the learner's own in Reading, in the lines described under [The learner's own texts](#the-learners-own-texts)
 - `createdAt` and `updatedAt`, which are times
 - `versions`: the times of the earlier texts it grew from, as far as they have been in a backup
 - `links`: each with a `kind` and a `targetId`
@@ -380,6 +403,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |
 | `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |
 | `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |
+| `OwnTextFormTest` (core), `OwnTextsTest` (data), `OwnTextPagesTest` (desktop) | A text of the learner's own comes back as it was from its message and its note, a message with mistakes names each one, and deleting a text or using a routine that brings one can be undone |
 | `DatabaseUpgradeTest` (data) | A database from an earlier version opens on the desktop's driver with its progress, and one that can't be updated on a full disk stays as it was |
 | `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, and so do the encrypted layout and gzipped and compressed backups. Newer fields are skipped, and a newer format is refused |
 | `BackupManagerTest` (data) | A restore brings back everything and wipes the password, even when it fails. Notes that the backup doesn't have stay. An export finishes when its screen closes, and a long history restores quickly while a screen is open. Also **Compress backups** on and off, what counts as progress, and the setting names in backups |

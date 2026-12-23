@@ -164,6 +164,20 @@ The library, long reads, the text page, listening to a text, and what counts as 
   - It pauses when the page closes, the app goes to the background, or another sound starts, and plays on when an Android phone turns (`rememberIsRecreated`).
   - « […] », where a passage is left out, isn't read.
   - Without a French voice, the panel says how to add one, and the text stays open to read.
+
+#### The learner's own texts
+
+Code: `ui/reading/OwnTextScreen.kt`, `ShareTextScreen.kt`, `core/reading/OwnTextForm.kt`, `data/OwnTexts.kt`.
+
+- **Your texts** stands in the library above the level's texts while no filter is on, the last added first. The search of the app finds them by both titles. How they are kept is in [DATA.md](DATA.md#the-learners-own-texts).
+- A text of the learner's own is a `ReadingText` with `own` set, so the page, the listening, the places kept, and the marks are those of any text. It has no form, note, glossary, or questions, and the line at its end says that nobody checked its French. There is no report button, since a report would publish the text. Sharing is in the bar, and the rest is in the ⋮ menu.
+- It is left out of what the app picks or counts by itself: **Next at your level**, the level's numbers, example sentences on word pages, and the picture of progress. Today only offers to finish one that was begun.
+- `OwnTextScreen` adds and changes a text. Paragraphs are parted by empty lines, or are each a line when there are none, and lines that a PDF broke in the middle of a sentence are joined. A line that starts with `en |` is the English of the paragraph above, which the page says once there is a text. Without a title, a pasted heading becomes the title: a short first line with an empty line under it, not ended like a sentence. English under it is the title in English. Where there is no heading, the first words are the title and stay in the text too. The English title and the source can be given once the text is added, under **Change this text**.
+- A text can have 40,000 characters with its English, a title 100, and a source 200. A longer one can't be added, and the page gives both numbers. Nothing is cut without saying so.
+- On a wide window the text as it will look, or what is wrong with it, stands beside the form. On a phone it follows.
+- **Share this text** shows the whole message before it goes: how to use it, then the lines from `OuiLearn-text:1:` to `:end`. A message with a later number says that the app needs an update.
+- A message that arrives, pasted or shared from another app, is shown before anything is saved. If the learner has the same text, the page offers to open it. If they have one with the same title, they choose between replacing it, which has an Undo, and keeping both.
+- `PastedErrors` (`ui/components`) lists what couldn't be read: the line's number, the line, and the reason. It names the first 50 and counts the rest. **Copy the errors** copies them as text for whoever wrote the message, **Paste again** goes back to the field, and **Leave them out** carries on with the rest. A line that starts with a word the form doesn't have is always listed, and what was broken off it counts as the same line.
   - **Listen to a text** in Practice, or from its tile on Today (`ListenRoute`), is the same library, and a text opened from it starts to play (`ReadingRoute.listen`).
 - A text can end with **Did you understand?**: multiple-choice `ReadingQuestion`s, each answered on its own card. The card then shows the right choice and points to the line that gives it (`why`). The questions count for nothing. They are there to check understanding.
 
@@ -291,6 +305,7 @@ One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the 
 - Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. The page shows the first five, with a link to the rest in the word list.
 - `ContentSearch` finds what ships with the app: grammar points, lessons, practice, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
 - `SearchPlace` lists the pages and trainers it can find, with their other names. `PlaceLook` gives each an icon, a title, and what it opens, and `PlaceLookTest` checks that every one has a page.
+- The learner's own texts are found by their titles, with the other texts.
 - The learner's notes are found by any word in their title or text, with or without accents (`NoteSearch`).
 - A group with no result isn't shown. When nothing is found at all, the page offers to make the text the learner's own card.
 
@@ -324,7 +339,9 @@ A card on Progress and one on Today show it, and both open its page, as the **Ro
 - The letters for the kinds of step and the order of the fields never change, since messages stay in people's chats. `RoutineCodeTest` pins a whole code.
 - **Share this routine** puts the code at the end of a message that anyone can read. A phone opens its share menu (`rememberShareText`), and a computer copies the message. On a wide page the message stands beside the routine.
 - `RoutineGetScreen` reads a pasted message. It shows the routine before anything changes. The learner can use it, save it for later, or add its steps to their own, as many as there is room for. Lessons and texts they have done before are marked, and they choose whether to do them again.
-- On Android, a message shared or selected in another app opens there at once (`Launch.Routine`).
+- The learner's own texts that a routine names follow the code in the same message, in the order of their steps, and the page says so before it is sent. A step whose text was deleted is left out. A message of more than 100,000 characters can't be sent, since other apps cut or refuse one.
+- `OwnTexts.arriving` gives each step its text when the message comes in. A text the learner has already is used as it is, and one that is missing or incomplete leaves its step out and is counted on the page. New ones are added when the routine is used, saved, or added to theirs, and Undo takes them out again.
+- On Android, a message shared or selected in another app opens at once, a text on its own page and a routine here (`Launch.Received`). `OpenNotes` hands the message over whole. If Android closes the app while a very long one is open, only the routine's code comes back, and the page then says that the texts are missing.
 
 ### Streak
 

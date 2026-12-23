@@ -84,7 +84,7 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 | `reviews` | autoincrement | Every review: rating, time taken, state before, and resulting interval. Used for stats and streaks |
 | `entry_topics` | `topic`, `entryId` | Which entries belong to which topic, across all decks |
 | `notes` | `entryId` | The learner's own note on a card. Bundled cards can have one too; deck updates never touch it (`Notes`) |
-| `free_notes`, `note_links`, `note_words` | `id`, `noteId` | The learner's free notes, the pages they are linked to, and the words added to the cards from them |
+| `free_notes`, `note_links`, `note_words` | `id`, `noteId` | The learner's free notes, the texts they added to Reading (`OwnTexts`), the pages these are linked to, and the words added to the cards from them |
 | `note_versions`, `deleted_notes` | `noteId`, `id` | What a restore needs to know about notes of both kinds ([DATA.md](DATA.md#notes)) |
 | `lesson_records`, `lesson_marks` | `lessonId` | Each lesson's best run, and lessons marked done or not done by hand (`LessonProgress`) |
 | `gender_missed` | `entryId` | Nouns missed in Le or la, with `seq` for their order (`GenderHistory`) |

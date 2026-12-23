@@ -21,12 +21,12 @@ The beta kept its progress apart, so 2.0.0 opens on what you had in 1.2.0, or on
 
 1. In the beta, before you install 2.0.0, choose **Settings**, **Backups and data**, **Export backup**.
 2. Install 2.0.0. On a computer, quit the beta first. 2.0.0 takes its place. On Android, 2.0.0 goes over OuiLearn, beside **OuiLearn beta**.
-3. In 2.0.0, choose **I have a backup** on the first page of setup, or **Settings**, **Backups and data**, **Restore backup**, and pick the file. It replaces the progress in 2.0.0, but keeps notes that are only there.
+3. Restoring a backup replaces the progress in 2.0.0, but keeps notes that are only there. If you may want that progress again, for example because you also studied in 1.2.0, export a backup in 2.0.0 first. Then choose **I have a backup** on the first page of setup, or **Settings**, **Backups and data**, **Restore backup**, and pick the beta's file.
 4. Compare your streak and today's cards with the beta. On Android, you can then uninstall **OuiLearn beta**, which deletes its progress.
 
-- With OuiLearn from the Microsoft Store, wait until the Store has updated it to 2.0.0, which can take a few days. **About**, in Settings, shows the version. Then restore the backup there.
+- With OuiLearn from the Microsoft Store, wait until the Store has updated it to 2.0.0, which can take a few days. **About OuiLearn**, in Settings, shows the version. Then restore the backup there.
 - With the portable Windows version, copy the `data` folder of your 1.2.0 copy into the new `OuiLearn` folder if you want to carry on from 1.2.0. To carry on from the beta, restore its backup instead.
-- If you installed 2.0.0 on a computer without exporting, the beta's progress is still in its own folder. Install [beta.2](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v2.0.0-beta.2) again, export a backup there, and then install 2.0.0. On Windows, uninstall OuiLearn first, but never the Microsoft Store copy, whose progress goes with it. On Linux, use `sudo apt install --allow-downgrades` or `sudo dnf downgrade` with the beta's file. With the Flatpak, the usual command works. The portable version of the beta still opens from its own folder.
+- If you installed 2.0.0 on a computer without exporting, the beta's progress is still in its own folder. Install [beta.2](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v2.0.0-beta.2) again, export a backup there, and then install 2.0.0. On Windows, first uninstall the OuiLearn whose version is 2.0.0. If you also have the Microsoft Store copy, whose version has four numbers, keep it, since uninstalling it deletes its progress. On Linux, use `sudo apt install --allow-downgrades` or `sudo dnf downgrade` with the beta's file. With the Flatpak, the usual command works. The portable version of the beta still opens from its own folder.
 
 ### Setup
 
@@ -156,7 +156,7 @@ These are in the code. The app isn't on the App Store, and the file in the relea
 
 ### Guides
 
-- [A guide for teachers](docs/TEACHERS.md) says what the app can add to a French class and what it can't do. It shows how to find a grammar point, and how to turn a course outline into a routine for each week, with pictures. **About** links to it.
+- [A guide for teachers](docs/TEACHERS.md) says what the app can add to a French class and what it can't do. It shows how to find a grammar point, and how to turn a course outline into a routine for each week, with pictures. **About OuiLearn** links to it.
 - [A page for students](docs/STUDENTS.md) is ready for a teacher to send, and [docs/TEXTS.md](docs/TEXTS.md) explains how to write a text that OuiLearn can read.
 - The tour, About, and the install guide describe the app as it is now. The guide also says how to move your progress to a new device, and what to do if your device is full.
 

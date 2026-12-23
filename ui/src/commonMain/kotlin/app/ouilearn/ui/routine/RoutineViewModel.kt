@@ -272,9 +272,9 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
 
     private suspend fun readCode(text: String): SharedRoutine = when (val read = RoutineCode.read(text)) {
         is SharedRoutine.Read -> {
-            // A name with a link isn't taken from a message, but the learner's own routine keeps it.
+            // A name with a link isn't taken from a message, but the learner's own routine keeps it, and the week it is.
             val own = data.settings.current().savedRoutines.firstOrNull { RoutineCode.write(it) == text }
-            read.copy(routine = read.routine.copy(name = own?.name ?: read.routine.name).withCurrentIds(data.content.idChanges()))
+            read.copy(routine = read.routine.copy(name = own?.name ?: read.routine.name, course = own?.course, week = own?.week).withCurrentIds(data.content.idChanges()))
         }
         else -> read
     }

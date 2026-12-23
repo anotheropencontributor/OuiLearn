@@ -260,6 +260,30 @@ class CoursePagesTest {
     }
 
     @Test
+    fun aChangedWeekUsedAgainStillLeadsToTheNextOne() = withApp { app ->
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        val week = CourseWeek(1, monday - 7, "Before", listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = Routine.ALL_DAYS)))
+        val course = Course("French 102", listOf(week, week.copy(number = 2, start = monday, about = "Now")))
+        runBlocking {
+            val changed = week.toUse(course.name, app.container.courses.keep(course).id)
+            app.container.routines.use(changed.copy(items = changed.items + RoutineItem(RoutineKind.Mistakes, 1)))
+            app.container.routines.use(Routine(name = "Another"))
+        }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("French 102 · Week 1")
+            click("Use this routine")
+            waitFor { app.settings.routine.name == "French 102" }
+            assertEquals(1, app.settings.routine.week)
+            click("Back")
+            waitFor("Week 2 has started")
+        }
+    }
+
+    @Test
     fun aWeekWithItsLessonsDoneOffersOnlyOneThatHasCome() = withApp { app ->
         val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
         val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-went")

@@ -664,10 +664,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         onLaunchHandled()
     }
 
-    // What was shared before setup was done opens over Today, one each time the learner is there.
-    LaunchedEffect(destination, launch, onboarded, waiting, cameForToday) {
+    // What was shared before setup was done opens over Today, one each time the learner is there, and not
+    // before setup's last page is out of sight.
+    LaunchedEffect(destination, launch, onboarded, waiting, cameForToday, leavingSetup) {
         val next = waiting.firstOrNull() ?: return@LaunchedEffect
-        if (!onboarded || launch != null || cameForToday || !onToday()) return@LaunchedEffect
+        if (!onboarded || launch != null || cameForToday || leavingSetup || !onToday()) return@LaunchedEffect
         follow(Launch.of(next))
         container.waitingTexts.remove(next)
     }

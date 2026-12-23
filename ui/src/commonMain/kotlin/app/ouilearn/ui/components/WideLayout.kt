@@ -32,6 +32,8 @@ import androidx.compose.ui.layout.boundsInParent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
@@ -66,6 +68,9 @@ val ReadableWidth = 840.dp
  * an ultra-wide one it stands in the middle, since the eye would have too far to travel across it.
  */
 val LargePageWidth = 1840.dp
+
+/** For a column or a card beside another: a screen reader goes through all of it before the next, not across them line by line. */
+fun Modifier.readWhole(): Modifier = semantics { isTraversalGroup = true }
 
 /**
  * One thing at a time, such as a setup step, a card or a question with its answers, keeps to this

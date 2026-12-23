@@ -371,6 +371,29 @@ class OverviewTest {
     }
 
     /** On a phone on its side the question can take the whole page, and the answer opened below its edge. */
+    /** One under the other and in pairs, where a card also has to be as tall as the one beside it. */
+    @Test
+    fun largeTextFitsTheCardsOfASituation() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(uiTextScale = 1.4f) } }
+        for (width in listOf(360, 2080)) {
+            app.container.lessonProgress.mark("a1-greetings", done = false)
+            runDesktopComposeUiTest(width = width, height = 3600) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                click("Learn")
+                openLesson()
+                // A lesson links to its situations once it is done.
+                click("Mark as done")
+                waitFor("Saying hello", inList = true)
+                click("Saying hello")
+                val add = hasText("Add to my cards") and hasClickAction()
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(add).fetchSemanticsNodes().isNotEmpty() }
+                val buttons = onAllNodes(add).fetchSemanticsNodes()
+                assertTrue(buttons.size > 4, "only ${buttons.size} cards")
+                assertTrue(buttons.all { it.size.height >= 48 }, "cut short at $width: ${buttons.map { it.size }}")
+            }
+        }
+    }
+
     @Test
     fun aCardsAnswerComesIntoViewOnAShortWindow() = withApp { app ->
         runBlocking { app.container.settings.update { it.copy(directions = StudyDirections.EnglishToFrench, uiTextScale = 1.4f) } }

@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -55,12 +56,14 @@ import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.pairedColumns
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.res.situation_progress
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -281,10 +284,14 @@ private fun SituationPage(
                                 }
                             }
                         }
-                        items(s.entries.chunked(columns), key = { it.first().id }) { row ->
-                            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                row.forEach { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, Modifier.weight(1f).fillMaxHeight()) }
-                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                        if (columns == 1) {
+                            items(s.entries, key = { it.id }) { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, Modifier.fillMaxWidth()) }
+                        } else {
+                            val card = (this@BoxWithConstraints.maxWidth - 32.dp - 12.dp * (columns - 1)) / columns
+                            items(s.entries.chunked(columns), key = { it.first().id }) { row ->
+                                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    row.forEach { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, Modifier.width(card).fillMaxHeight().readWhole(), card) }
+                                }
                             }
                         }
                         if (s.lessons.isNotEmpty() && !panel) {
@@ -306,10 +313,13 @@ private fun SituationPage(
     }
 }
 
-/** One of the situation's expressions: how it is said, what it means, and other ways to say it. */
+/**
+ * One of the situation's expressions: how it is said, what it means, and other ways to say it. A card
+ * as tall as the one beside it needs its [width], or lines that wrap are left out of its height.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel, marks: WordMarks?, onOpenEntry: (String) -> Unit, modifier: Modifier) {
+private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel, marks: WordMarks?, onOpenEntry: (String) -> Unit, modifier: Modifier, width: Dp? = null) {
     Panel(onClick = { onOpenEntry(entry.id) }, modifier = modifier) {
         // The headword is level with its speaker, whose own room is the margin around it.
         Row(Modifier.padding(start = 16.dp, top = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
@@ -320,7 +330,7 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                 modifier = Modifier.weight(1f).padding(top = 12.dp),
             ) {
                 // Tags describe the word shown, which may be the learner's regional variant.
-                Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.width(IntrinsicSize.Max))
+                Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.flowItem(width?.minus(16.dp + 4.dp + 48.dp)))
                 if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
                     Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
                 }
@@ -339,11 +349,12 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium)
             val more = alternatives(entry, s.settings)
             if (more.isNotEmpty()) {
+                val room = width?.minus(32.dp)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     more.forEach { alt ->
-                        // Its tags go to the next line with it. Its whole width counts, or a card beside another comes out too short.
-                        FlowRow(modifier = Modifier.width(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                            Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        // Its tags go to the next line with it.
+                        FlowRow(modifier = Modifier.flowItem(room), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                            Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.flowItem(room))
                             alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
                             RegionTag(alt.region)
                         }
@@ -378,6 +389,13 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
         }
     }
 }
+
+/**
+ * What stands in a FlowRow of a card whose height is asked for before it is drawn. The FlowRow takes
+ * each item for as narrow as its longest word unless the item has a width: its text on one line, or
+ * all the [room] there is.
+ */
+private fun Modifier.flowItem(room: Dp?): Modifier = if (room == null) this else widthIn(max = room).width(IntrinsicSize.Max)
 
 /**
  * The overview beside a situation on a wide page: what it is for, how many of its expressions are

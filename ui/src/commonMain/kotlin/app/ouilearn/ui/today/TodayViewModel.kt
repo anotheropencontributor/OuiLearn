@@ -72,6 +72,8 @@ data class StepsUi(
     /** When each finished lesson was last done, by its ID. */
     val finished: Map<String, Long>,
     val texts: List<ReadingText>,
+    /** The texts the learner added. One left halfway is offered to finish, and none is ever suggested. */
+    val ownTexts: List<ReadingText>,
     val totals: ActivityTotals,
     val positions: Map<String, ReadingPosition>,
     /** The texts left halfway in the last two weeks, by ID, the one read last first. */
@@ -157,20 +159,24 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
 
     val steps: StateFlow<StepsUi?> = combine(
         combine(lessons.state, data.lessonProgress.finishedFlow(), ::Pair),
-        flow {
-            data.deckReady.first { it }
-            emit(data.content.reading().texts)
-        },
+        combine(
+            flow {
+                data.deckReady.first { it }
+                emit(data.content.reading().texts)
+            },
+            data.texts.observe(),
+            ::Pair,
+        ),
         combine(data.activityProgress.totals, data.readingPositions.current, ::Pair),
         combine(data.lastActivity.lesson, data.lastActivity.chosen, ::Pair),
         combine(day, offers.current, ::Pair),
-    ) { (lessons, finished), texts, (totals, positions), (_, chosen), (day, offer) ->
+    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen), (day, offer) ->
         lessons?.let {
             val unfinished = data.readingPositions.unfinished(totals.readingsDone)
             val left = data.lastActivity.leftLesson()
             val textDay = unfinished.firstOrNull()?.let(data.readingPositions::leftOn)
             StepsUi(
-                it, finished, texts, totals, positions, unfinished,
+                it, finished, texts, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
                 chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day,
             )

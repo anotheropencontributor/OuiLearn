@@ -202,7 +202,7 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
     val lessons = ui.lessons
     val read = ui.totals.readingsDone
     val level = lessons.settings.startLevel
-    val texts = ui.texts.associateBy { it.id }
+    val texts = (ui.texts + ui.ownTexts).associateBy { it.id }
     val unfinishedTexts = ui.unfinished.mapNotNull { id -> texts[id]?.takeIf { id !in read }?.let { Step.ToText(it, ui.positions[id]) } }
     val leftLesson = ui.leftLesson?.let { id -> lessons.lessons.firstOrNull { it.id == id && id !in lessons.done } }
     val unfinishedLesson = listOfNotNull(leftLesson?.let { Step.ToLesson(it, unfinished = true) })
@@ -338,21 +338,22 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
         }
         is Step.ToText -> {
             val text = step.text
-            val form = levelAndForm(text)
+            val own = text.own
+            val form = if (own != null) own.level?.name else levelAndForm(text)
             val minutes = readingTime(text, brief)
             if (step.short) return StepText(
                 Icons.Outlined.AutoStories,
-                listOf(stringResource(Res.string.today_text), form, pluralStringResource(Res.plurals.interval_spoken_minutes, text.minutes, text.minutes)).joinToString(" · "),
+                listOfNotNull(stringResource(Res.string.today_text), form, pluralStringResource(Res.plurals.interval_spoken_minutes, text.minutes, text.minutes)).joinToString(" · "),
                 fr(text.title),
                 stringResource(Res.string.today_back_text),
             )
             StepText(
                 Icons.Outlined.AutoStories,
-                if (step.at != null) "${stringResource(Res.string.today_unfinished)} · $form"
+                if (step.at != null) listOfNotNull(stringResource(Res.string.today_unfinished), form).joinToString(" · ")
                 else listOfNotNull(stringResource(Res.string.today_text), form, fr(text.author).takeIf { !short && text.kind != ReadingKind.Written }).joinToString(" · "),
                 fr(text.title),
                 // The title in English says most about a text. In a French app it is French already.
-                listOfNotNull(text.titleEn.takeIf { !french && it != text.title }, minutes).joinToString(" · ").takeIf { !short },
+                listOfNotNull(text.titleEn.takeIf { !french && it != text.title && it.isNotEmpty() }, minutes).joinToString(" · ").takeIf { !short },
             )
         }
         is Step.ToDrill -> {

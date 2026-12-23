@@ -459,8 +459,8 @@ internal fun PaleButton(text: String, modifier: Modifier = Modifier, enabled: Bo
     }
 
 @Composable
-internal fun Quiet(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = modifier)
+internal fun Quiet(text: String, modifier: Modifier = Modifier, align: TextAlign? = null) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = align, modifier = modifier)
 }
 
 @Composable

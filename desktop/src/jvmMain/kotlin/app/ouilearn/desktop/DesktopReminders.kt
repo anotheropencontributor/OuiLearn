@@ -68,7 +68,7 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
         val today = if (settings.routine.enabled) container.routine.now() else null
         val text = when (val says = ReminderSchedule.saysNow(settings, today, container.stats.today().first()) ?: return) {
             is Says.RoutineLeft -> {
-                val items = says.items.map { container.content.reminderItem(it, french = Locale.getDefault().language == "fr") }
+                val items = says.items.map { container.reminderItem(it, french = Locale.getDefault().language == "fr") }
                 getString(Res.string.routine_reminder_left, items.joinToString(", "))
             }
             is Says.Due -> getPluralString(Res.plurals.reminder_due, says.cards, says.cards)

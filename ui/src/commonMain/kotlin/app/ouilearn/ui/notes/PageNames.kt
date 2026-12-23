@@ -36,6 +36,7 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.db.FreeNoteEntity
+import app.ouilearn.data.isOwnText
 import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.LessonRoute
@@ -111,8 +112,8 @@ private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean):
     NoteLinkKind.Lesson -> data.content.lessons().lessons.firstOrNull { it.id == page.id }?.let {
         PageName(page, it.title(french), false, Icons.Outlined.School, Res.string.lesson_kind, LessonRoute(it.id, lookedAt = true), it.level, data.content.grammarPoints().of(it.id)?.name(french)?.replaceFirstChar(Char::lowercase))
     }
-    NoteLinkKind.Reading -> data.content.reading().texts.firstOrNull { it.id == page.id }?.let {
-        PageName(page, it.title, false, Icons.Outlined.AutoStories, Res.string.note_kind_text, ReadingRoute(it.id), it.level)
+    NoteLinkKind.Reading -> (if (isOwnText(page.id)) data.texts.get(page.id) else data.content.reading().texts.firstOrNull { it.id == page.id })?.let {
+        PageName(page, it.title, false, Icons.Outlined.AutoStories, Res.string.note_kind_text, ReadingRoute(it.id), if (it.own == null) it.level else it.own?.level)
     }
     NoteLinkKind.Situation -> data.content.situations().firstOrNull { it.id == page.id }?.let {
         PageName(page, it.title(french), false, Icons.Outlined.QuestionAnswer, Res.string.note_kind_situation, SituationRoute(it.id))

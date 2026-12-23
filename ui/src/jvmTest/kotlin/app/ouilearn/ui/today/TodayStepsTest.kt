@@ -70,10 +70,12 @@ class TodayStepsTest {
         chosen: LastActivity? = null,
         offer: Offer? = null,
         routine: Routine = Routine(),
+        own: List<ReadingText> = emptyList(),
     ) = StepsUi(
         lessons = LessonsUi(lessons, emptyMap(), Settings(startLevel = Level.A1, routine = routine), GrammarPoints(GrammarPointFile(1, emptyList(), emptyList())), emptyMap(), emptyMap(), done.associateWith { true }),
         finished = done.associateWith { 1L },
         texts = texts,
+        ownTexts = own,
         totals = ActivityTotals(readingsDone = read),
         positions = unfinished.associateWith { ReadingPosition(0, 2) },
         unfinished = unfinished,
@@ -92,6 +94,16 @@ class TodayStepsTest {
         assertEquals("tale", assertIs<Step.ToText>(todaySteps(ui(unfinished = left), wide = false).next).text.id)
         assertEquals("hello", assertIs<Step.ToLesson>(todaySteps(ui(), wide = false).next).lesson.id)
         assertIs<Step.ToText>(todaySteps(ui(day = TEXT_DAY), wide = false).next)
+    }
+
+    @Test
+    fun aTextOfTheLearnersOwnIsOnlyOfferedToFinish() {
+        val own = listOf(text("note-song"))
+        assertEquals("note-song", assertIs<Step.ToText>(todaySteps(ui(own = own, unfinished = listOf("note-song")), wide = false).next).text.id)
+        for (day in LESSON_DAY..LESSON_DAY + 20) {
+            val steps = todaySteps(ui(day = day, own = own), wide = false)
+            assertTrue((steps.others + steps.next).none { it is Step.ToText && it.text.id == "note-song" })
+        }
     }
 
     @Test

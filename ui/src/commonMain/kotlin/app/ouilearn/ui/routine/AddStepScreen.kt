@@ -75,6 +75,7 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.own_yours
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
@@ -180,7 +181,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, onClick: () -> Unit) {
     ) { if (kind.chosen) Chevron(presses = presses) else Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
-private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?)
+private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?, val own: Boolean = false)
 
 /** Which tense, topic, lesson, or text a step of [kind] asks for. Those in [taken] are in the routine already. */
 @Composable
@@ -205,8 +206,8 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
         val typed = query.trim()
         val shown = remember(all, taken, typed, shownLevel) {
             val search = BrowseSearch(typed, s.strictAccents)
-            // A search goes through every level, so a title typed whole is always found.
-            all.filter { it.step !in taken && if (typed.isEmpty()) it.level == null || it.level == shownLevel else search.matchesText(it.title) }
+            // A search goes through every level, so a title typed whole is always found. The learner's own texts are few, and always there.
+            all.filter { it.step !in taken && if (typed.isEmpty()) it.own || it.level == null || it.level == shownLevel else search.matchesText(it.title) }
         }
         Column(Modifier.padding(padding).fillMaxSize()) {
             if (kind.named) {
@@ -247,7 +248,7 @@ private fun ChoiceRow(choice: Choice, done: Boolean, level: Boolean, onClick: ()
     ) {
         Column(Modifier.weight(1f)) {
             Text(fr(choice.title), style = MaterialTheme.typography.titleMedium)
-            val detail = listOfNotNull(choice.level?.name?.takeIf { level }, choice.detail, finished).joinToString(" · ")
+            val detail = listOfNotNull(choice.detail.takeIf { choice.own }, choice.level?.name?.takeIf { level || choice.own }, choice.detail.takeIf { !choice.own }, finished).joinToString(" · ")
             if (detail.isNotEmpty()) Quiet(detail)
         }
         if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
@@ -256,17 +257,21 @@ private fun ChoiceRow(choice: Choice, done: Boolean, level: Boolean, onClick: ()
 
 @Composable
 private fun choices(kind: RoutineKind): List<Choice>? {
-    val content = appContainer().content
+    val data = appContainer()
+    val content = data.content
     val french = frenchUi()
     if (kind == RoutineKind.Conjugation) {
         return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_tenses), stringResource(Res.string.routine_all_tenses_detail), null)) +
             VerbTense.entries.map { Choice(RoutineStep(kind, it.name), tenseLabel(it), tenseHint(it)?.let { hint -> detailLine(hint) }, null) }
     }
+    val yours = stringResource(Res.string.own_yours)
     val found by produceState<List<Choice>?>(null, kind, french) {
         value = when (kind) {
             RoutineKind.Topic -> content.topics().map { Choice(RoutineStep(kind, it.id), it.title(french), null, null) }
             RoutineKind.NamedLesson -> content.lessons().lessons.map { Choice(RoutineStep(kind, it.id), it.title(french), null, it.level) }
-            else -> content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level) }
+            // The learner's own come first, and say so, as they are at no level or at one of the learner's choosing.
+            else -> data.texts.all().map { Choice(RoutineStep(kind, it.id), it.title, yours, it.own?.level, own = true) } +
+                content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level) }
         }
     }
     return found

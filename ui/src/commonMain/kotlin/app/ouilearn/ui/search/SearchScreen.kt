@@ -77,6 +77,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.notes.NoteSearch
+import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.search.ContentHits
 import app.ouilearn.core.search.ContentSearch
 import app.ouilearn.core.search.PracticeHit
@@ -133,6 +134,7 @@ import app.ouilearn.ui.res.browse_loading
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.links_conjugation_tenses
 import app.ouilearn.ui.res.notes_title
+import app.ouilearn.ui.res.own_yours
 import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
@@ -159,6 +161,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import org.jetbrains.compose.resources.StringResource
@@ -195,16 +198,15 @@ class SearchViewModel(
     private val deck: DeckRepository,
     settings: SettingsRepository,
     notes: Flow<List<NoteLine>>,
+    ownTexts: Flow<List<ReadingText>>,
 ) : ViewModel() {
     private class Library(val search: ContentSearch, val points: GrammarPoints)
 
-    private val library = flow {
+    private val library = ownTexts.map { own ->
         val points = content.grammarPoints()
-        emit(
-            Library(
-                ContentSearch(points, content.lessons().lessons, content.mistakes().mistakes, content.situations(), content.reading().texts),
-                points,
-            ),
+        Library(
+            ContentSearch(points, content.lessons().lessons, content.mistakes().mistakes, content.situations(), own + content.reading().texts),
+            points,
         )
     }
 
@@ -281,7 +283,7 @@ fun SearchScreen(
     var typed by rememberSaveable { mutableStateOf("") }
     val query = start.inBar ?: typed
     val words = appViewModel(key = "search-words") { BrowseViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, BrowseFilter(query = query)) }
-    val vm = appViewModel(key = "search") { SearchViewModel(words.results, it.content, it.deck, it.settings, it.noteLines()) }
+    val vm = appViewModel(key = "search") { SearchViewModel(words.results, it.content, it.deck, it.settings, it.noteLines(), it.texts.observe()) }
     LaunchedEffect(query) { words.query(query) }
     val ui by vm.state.collectAsStateWithLifecycle()
     // What shows beside the results, as the kind and id of a link.
@@ -544,7 +546,8 @@ private fun Results(
                         PlaceRow(
                             Icons.Outlined.AutoStories,
                             fr(text.title),
-                            listOf(text.level.name, fr(text.author)).filter { it.isNotBlank() }.joinToString(" · "),
+                            (text.own?.let { listOf(stringResource(Res.string.own_yours), it.level?.name.orEmpty()) } ?: listOf(text.level.name, fr(text.author)))
+                                .filter { it.isNotBlank() }.joinToString(" · "),
                             { onOpenLink(AppLink(LinkKind.Reading, text.id, text.title)) },
                         )
                     }

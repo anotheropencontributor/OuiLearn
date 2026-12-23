@@ -38,7 +38,7 @@ import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.AutoBackup
 import app.ouilearn.data.AutoBackupSchedule
-import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DataServices
 import app.ouilearn.data.ReminderSchedule
 import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.Settings
@@ -152,9 +152,9 @@ object Reminders {
     }
 
     /** As `reminderItem` words it for the other systems, from the strings Android has in the chosen language. */
-    private suspend fun item(context: Context, left: ItemStatus, content: ContentRepository): String {
+    private suspend fun item(context: Context, left: ItemStatus, data: DataServices): String {
         val step = left.item.step
-        val name = content.nameOf(step, french = context.resources.configuration.locales[0].language == "fr")
+        val name = data.nameOf(step, french = context.resources.configuration.locales[0].language == "fr")
         return when {
             name != null && step.kind == RoutineKind.NamedLesson -> context.getString(R.string.routine_line_lesson, name)
             name != null && step.kind == RoutineKind.NamedText -> context.getString(R.string.routine_line_text, name)
@@ -165,13 +165,13 @@ object Reminders {
     fun canNotify(context: Context) = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-    suspend fun show(appContext: Context, says: Says, content: ContentRepository) {
+    suspend fun show(appContext: Context, says: Says, data: DataServices) {
         // The application context keeps the language it started with; read the current choice.
         val context = AppLanguage.now(appContext)
         if (!canNotify(context)) return
         val text = when (says) {
             is Says.RoutineLeft -> {
-                val items = says.items.map { item(context, it, content) }
+                val items = says.items.map { item(context, it, data) }
                 context.getString(R.string.routine_reminder_left, items.joinToString(", "))
             }
             is Says.Due -> context.resources.getQuantityString(R.plurals.reminder_due, says.cards, says.cards)
@@ -215,7 +215,7 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
         val settings = container.settings.current()
         if (!settings.remindersEnabled) return Result.success()
         val today = if (settings.routine.enabled) container.routine.now() else null
-        ReminderSchedule.saysNow(settings, today, container.stats.today().first())?.let { Reminders.show(applicationContext, it, container.content) }
+        ReminderSchedule.saysNow(settings, today, container.stats.today().first())?.let { Reminders.show(applicationContext, it, container) }
         return Result.success()
     }
 }

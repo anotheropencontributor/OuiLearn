@@ -210,7 +210,7 @@ class RoutinePagesTest {
     @Test
     fun aRoutineSharedFromAnotherAppOpensAtOnceAndItsStepsCanBeAdded() = withApp { app ->
         val launch = Launch.shared("Regarde :\n${RoutineCode.write(trip)}")
-        assertTrue(launch is Launch.Routine)
+        assertTrue(launch is Launch.Received)
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = launch, onLaunchHandled = {}) }
             waitFor("New routine")
@@ -232,7 +232,7 @@ class RoutinePagesTest {
         val full = Routine(name = "Full", items = (tenses + RoutineKind.entries.filterNot { it.needsOf }.map { RoutineItem(it) }).take(Routine.MAX_ITEMS))
         app.uses(full)
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
             click("Do it again, Take the train")
             waitFor("A routine has room for 12 steps. Remove one to add another.")
             assertTrue(!shows("Add to mine"))
@@ -249,12 +249,12 @@ class RoutinePagesTest {
     fun whatIsLeftOutIsSaidAndTheSameRoutineOffersNothing() = withApp { app ->
         val more = trip.copy(items = trip.items + RoutineItem(RoutineKind.NamedText, 1, "a-text-of-later"))
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(more)), onLaunchHandled = {}) }
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(more)), onLaunchHandled = {}) }
             waitFor("1 step is left out, because this version of OuiLearn doesn’t have it. Update the app to get it.")
         }
         app.uses(trip)
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
             waitFor("This is the routine you have now.")
             assertTrue(!shows("Use this routine"))
             assertTrue(!shows("Add to mine"))
@@ -359,7 +359,7 @@ class RoutinePagesTest {
         for (ahead in listOf(2, -2)) {
             val name = names[Routine.isoDayOf(today + ahead) - 1]
             runDesktopComposeUiTest(width = 412, height = 1600) {
-                setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(from(ahead))), onLaunchHandled = {}) }
+                setContent { Screens(app, launch = Launch.Received(RoutineCode.write(from(ahead))), onLaunchHandled = {}) }
                 waitFor("Take the train")
                 assertEquals(ahead > 0, shows("From $name"))
                 click("Use this routine")
@@ -368,7 +368,7 @@ class RoutinePagesTest {
             }
             // Sent again for the week after, it is the routine they have, with the day it has there.
             runDesktopComposeUiTest(width = 412, height = 1600) {
-                setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(from(if (ahead > 0) ahead else ahead + 7))), onLaunchHandled = {}) }
+                setContent { Screens(app, launch = Launch.Received(RoutineCode.write(from(if (ahead > 0) ahead else ahead + 7))), onLaunchHandled = {}) }
                 waitFor("This is the routine you have now.")
                 assertEquals(ahead > 0, shows("From $name"))
             }
@@ -553,7 +553,7 @@ class RoutinePagesTest {
     fun withTwentySavedNothingIsLost() = withApp { app ->
         runBlocking { repeat(Routine.MAX_SAVED) { app.container.routines.save(Routine(name = "R$it")) } }
         runDesktopComposeUiTest(width = 412, height = 2400) {
-            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
             waitFor("My routines has room for 20. Delete one to make room for another.")
             assertTrue(!shows("Save for later"))
             onAllNodes(hasText("Use this routine")).onFirst().assertIsNotEnabled()
@@ -566,7 +566,7 @@ class RoutinePagesTest {
 
     @Test
     fun aReminderNamesWhatIsLeft() = withApp { app ->
-        fun says(french: Boolean) = runBlocking { trip.items.map { app.container.content.reminderItem(ItemStatus(it, 0), french) } }
+        fun says(french: Boolean) = runBlocking { trip.items.map { app.container.reminderItem(ItemStatus(it, 0), french) } }
         assertEquals(listOf("Flashcard reviews: 25", "Passé composé: 10", "Food and cooking: 10", "the lesson “Take the train”"), says(french = false))
         app.languages.setLanguage(AppLanguage.French)
         val french = says(french = true)
@@ -579,7 +579,7 @@ class RoutinePagesTest {
         for (tense in VerbTense.entries) {
             val item = RoutineItem(RoutineKind.Conjugation, 10, tense.name)
             assertEquals(item, item.sanitized())
-            assertTrue(runBlocking { app.container.content.reminderItem(ItemStatus(item, 0), french = false) }.endsWith(": 10"))
+            assertTrue(runBlocking { app.container.reminderItem(ItemStatus(item, 0), french = false) }.endsWith(": 10"))
         }
     }
 

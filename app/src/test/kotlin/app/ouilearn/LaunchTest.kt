@@ -13,6 +13,9 @@ package app.ouilearn
 
 import android.app.Application
 import android.content.Intent
+import app.ouilearn.core.reading.OwnParagraph
+import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
@@ -70,10 +73,21 @@ class LaunchTest {
         val routine = Routine(name = "Avant le voyage", items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)))
         val code = RoutineCode.write(routine)
         val message = "Regarde ma routine !\n\nAvant le voyage\n• Le or la?, 15\n\n$code\n\nÀ demain"
-        assertEquals(Launch.Routine(code), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, message)))
-        assertEquals(Launch.Routine(code), Launch.from(Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, code)))
+        assertEquals(Launch.Received(message), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, message)))
+        assertEquals(Launch.Received(code), Launch.from(Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, code)))
         // The app's name alone is no routine.
         assertEquals(Launch.LookUp("OuiLearn routine"), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, "OuiLearn routine")))
+    }
+
+    /** A text for Reading comes whole, however long, alone or after a routine. */
+    @Test
+    fun aSharedTextOpensWhole() {
+        val text = OwnText("Une fin de semaine", List(200) { OwnParagraph("Samedi matin, notre classe a pris l’autobus pour Québec, numéro $it.") })
+        val message = "Bonjour,\n\n${OwnTextForm.write(text)}\n\nÀ jeudi !"
+        assertEquals(Launch.Received(message), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, message)))
+        assertEquals(Launch.Received(message), Launch.from(Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, message)))
+        val routine = RoutineCode.write(Routine(items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)))) + "\n\n" + message
+        assertEquals(Launch.Received(routine), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, routine)))
     }
 
     @Test

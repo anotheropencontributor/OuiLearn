@@ -62,6 +62,7 @@ import app.ouilearn.ui.MovedRoute
 import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.OnboardingRoute
+import app.ouilearn.ui.OwnTextRoute
 import app.ouilearn.ui.PhrasebookRoute
 import app.ouilearn.ui.ProgressRoute
 import app.ouilearn.ui.RouteScreen
@@ -95,6 +96,7 @@ import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
 import app.ouilearn.ui.components.textSizePinch
 import app.ouilearn.ui.isTaskRoute
+import app.ouilearn.ui.receivedRoute
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.OpenNotes
 import app.ouilearn.ui.pageMaxWidth
@@ -344,8 +346,8 @@ class Page internal constructor(internal val route: Any, private val pages: Page
     fun dispose() {
         pages.live -= this
         owner.viewModelStore.clear()
-        // A backup opened while the card was being written has waited for this.
-        if (route is EditRoute) pages.deliver()
+        // A backup opened while the card or text was being written has waited for this.
+        if (route.isForm) pages.deliver()
     }
 
     /** What the screen publishes for the navigation bar. */
@@ -412,6 +414,9 @@ internal class PageOwner : ViewModelStoreOwner {
 /** The tabs, in order, with the SF Symbol each shows. */
 private val tabRoutes = listOf(TodayRoute, PhrasebookRoute, BrowseRoute, ProgressRoute, SettingsRoute)
 private val tabLabels = listOf(Res.string.nav_today, Res.string.nav_phrasebook, Res.string.nav_browse, Res.string.nav_progress, Res.string.nav_settings)
+
+/** Whether this is a page where a card or a text is written, which is lost if it is closed. */
+private val Any.isForm: Boolean get() = this is EditRoute || this is OwnTextRoute
 
 /** What the iPad's menu bar and the ⌘ keys offer: search, the five pages in the order of [tabRoutes], and the list of shortcuts. */
 private val MENU_ACTIONS = listOf(
@@ -531,20 +536,20 @@ class Pages internal constructor(private val services: IosContainer) {
     }
 
     /**
-     * Another tab, or Settings with a backup, would close the task over the tabs. A card being written
-     * there comes first: in [front] it asks about unsaved changes, and under the search or another page it
+     * Another tab, or Settings with a backup, would close the task over the tabs. A card or text being
+     * written there comes first: in [front] it asks about unsaved changes, and under the search or another page it
      * comes back into view. False when there is none to lose.
      */
     internal fun cardFirst(front: Page): Boolean {
         val host = host ?: return false
-        if (front.route is EditRoute) {
-            // Its close button asks if anything has changed, and closes the card if not. [Page.holdsBack]
+        if (front.route.isForm) {
+            // Its close button asks if anything has changed, and closes the page if not. [Page.holdsBack]
             // can't tell: it is false while the app comes back from Files with a backup to open.
             front.goBack()
             if (host.front() === front) return true
         }
         // The newest first, since going back to one closes those over it.
-        return live.toList().asReversed().any { it !== front && it.route is EditRoute && host.backTo(it) }
+        return live.toList().asReversed().any { it !== front && it.route.isForm && host.backTo(it) }
     }
 
     /** The pages and search wait for setup to be done; the list of shortcuts opens from anywhere. */
@@ -649,7 +654,7 @@ class Pages internal constructor(private val services: IosContainer) {
             return
         }
         if (waitingBackup != null || openedBackup.file != null) {
-            // It waits until a half-written card is saved or closed.
+            // It waits until a half-written card or text is saved or closed.
             if (cardFirst(front)) return
             showBackup()
             front.closePresented()
@@ -664,7 +669,7 @@ class Pages internal constructor(private val services: IosContainer) {
             is Launch.LookUp -> LookUpRoute(launch.text)
             Launch.Study -> StudyRoute()
             Launch.Gender -> GenderRoute
-            is Launch.Routine -> RoutineGetRoute(launch.code)
+            is Launch.Received -> receivedRoute(launch.message, openNotes)
             Launch.Search -> {
                 openSearch(host, front)
                 return
@@ -673,7 +678,8 @@ class Pages internal constructor(private val services: IosContainer) {
         }
         val there = front.route
         // Already there: a second study session or drill over the first would only be in the way.
-        if (there == route || (there is StudyRoute && route is StudyRoute) || (there is GenderDrillRoute && route == GenderRoute)) return
+        // A message is handed over beside its route, so a second one has the same.
+        if ((there == route && launch !is Launch.Received) || (there is StudyRoute && route is StudyRoute) || (there is GenderDrillRoute && route == GenderRoute)) return
         front.closePresented()
         if ((there is LookUpRoute && route is LookUpRoute) || (there is RoutineGetRoute && route is RoutineGetRoute)) host.replace(front, Page(route, this)) else host.open(front, Page(route, this))
     }

@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineKind
@@ -59,20 +60,35 @@ import app.ouilearn.ui.res.routine_share_body
 import app.ouilearn.ui.res.routine_share_copied
 import app.ouilearn.ui.res.routine_share_copy
 import app.ouilearn.ui.res.routine_share_how
+import app.ouilearn.ui.res.routine_share_long
 import app.ouilearn.ui.res.routine_share_privacy
+import app.ouilearn.ui.res.routine_share_texts
 import app.ouilearn.ui.res.routine_share_unnamed
 import app.ouilearn.ui.res.share_send
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** A message to send with how many of the learner's own [texts] are in it. */
+internal class ShareMessage(val text: String, val texts: Int = 0) {
+    /** More than an app may hand to another on Android, and than most take. */
+    val isTooLong: Boolean get() = text.length > MOST
+
+    private companion object {
+        const val MOST = 100_000
+    }
+}
+
 /**
- * The message that carries [routine]: its name, a line for each step that anyone can read, how to use
- * it, and the code. Null until the titles in it are read.
+ * The message that carries [whole]: its name, a line for each step that anyone can read, how to use
+ * it, the code, and after that the learner's own texts it asks for. Null until the titles in it are read.
  */
 @Composable
-private fun shareMessage(routine: Routine): String? {
-    val named = rememberNamed(routine) ?: return null
+private fun shareMessage(whole: Routine): ShareMessage? {
+    val named = rememberNamed(whole) ?: return null
+    // Nobody can do a step whose text is gone.
+    val routine = whole.copy(items = whole.items.filterNot { it.step.isOwnText && it.step !in named })
     val today = routineViewModel().today.collectAsStateWithLifecycle().value?.today ?: return null
     val days = routine.items.filterNot { it.kind.named }.map { it.days ?: routine.days }.distinct()
     val lines = routine.items.map { item ->
@@ -95,18 +111,36 @@ private fun shareMessage(routine: Routine): String? {
     val code = remember(routine, today) { RoutineCode.write(routine.sentOn(today)) }
     // Days that are the same for every step are said once, under the name.
     val heading = listOfNotNull(name, days.singleOrNull()?.let { stepDays(it) }).joinToString("\n")
-    return "$heading\n\n${lines.joinToString("\n")}\n\n$how\n\n$code"
+    val texts = routine.items.mapNotNull { named[it.step]?.own }
+    return ShareMessage((listOf(heading, lines.joinToString("\n"), how, code) + texts.map(OwnTextForm::write)).joinToString("\n\n"), texts.size)
 }
 
 /** The routine as a message to send, on a phone. */
 @Composable
 fun ShareRoutineScreen(onBack: () -> Unit) {
-    val vm = routineViewModel()
-    val settings by vm.settings.collectAsStateWithLifecycle()
+    val settings by routineViewModel().settings.collectAsStateWithLifecycle()
+    SharePage(stringResource(Res.string.routine_share), stringResource(Res.string.routine_share_body), settings?.let { shareMessage(it.routine) }, onBack, before = { TextsNotice(it) }) { Notices(it) }
+}
+
+/** That the learner's own texts are in the message, said over it, as it may be the longest part. */
+@Composable
+private fun TextsNotice(message: ShareMessage) {
+    if (message.texts > 0) Quiet(pluralStringResource(Res.plurals.routine_share_texts, message.texts, message.texts))
+}
+
+/** What to know before a routine is sent. */
+@Composable
+private fun Notices(message: ShareMessage) {
+    if (message.isTooLong) Text(stringResource(Res.string.routine_share_long), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+    Quiet(stringResource(Res.string.routine_share_privacy))
+}
+
+/** The whole of [shared], so that nothing is sent unseen, under [body] and what [before] adds to it and over the [notices], with the buttons to send it. */
+@Composable
+internal fun SharePage(title: String, body: String, shared: ShareMessage?, onBack: () -> Unit, before: @Composable (ShareMessage) -> Unit = {}, notices: @Composable (ShareMessage) -> Unit = {}) {
     val snackbar = remember { SnackbarHostState() }
-    PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_share), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
-        val s = settings ?: return@PageScaffold
-        val message = shareMessage(s.routine) ?: return@PageScaffold
+    PageScaffold(topBar = { BackBar(title, onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+        val message = shared ?: return@PageScaffold
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillMaxSize()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {
@@ -114,9 +148,10 @@ fun ShareRoutineScreen(onBack: () -> Unit) {
                     Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
                     verticalArrangement = Arrangement.spacedBy(Spacing.l),
                 ) {
-                    Text(stringResource(Res.string.routine_share_body), style = MaterialTheme.typography.bodyLarge)
-                    Panel(Modifier.fillMaxWidth()) { Message(message, Modifier.padding(Spacing.l)) }
-                    Quiet(stringResource(Res.string.routine_share_privacy))
+                    Text(body, style = MaterialTheme.typography.bodyLarge)
+                    before(message)
+                    Panel(Modifier.fillMaxWidth()) { Message(message.text, Modifier.padding(Spacing.l)) }
+                    notices(message)
                 }
             }
             SendButtons(message, snackbar, Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m))
@@ -133,11 +168,12 @@ internal fun SharePanel(routine: Routine, snackbar: SnackbarHostState, modifier:
             GroupHeading(stringResource(Res.string.routine_share))
             Text(stringResource(Res.string.routine_share_body), style = MaterialTheme.typography.bodyMedium)
             if (message == null) return@Column
+            TextsNotice(message)
             Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxWidth()) {
-                Message(message, Modifier.padding(Spacing.m))
+                Message(message.text, Modifier.padding(Spacing.m))
             }
             SendButtons(message, snackbar)
-            Quiet(stringResource(Res.string.routine_share_privacy))
+            Notices(message)
         }
     }
 }
@@ -148,13 +184,13 @@ private fun Message(message: String, modifier: Modifier) =
 
 /** **Share** and **Copy the message**, or on a computer the second alone. */
 @Composable
-private fun SendButtons(message: String, snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
+private fun SendButtons(message: ShareMessage, snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
     val share = rememberShareText()
     val clipboard = LocalClipboardManager.current
     val scope = rememberCoroutineScope()
     val copied = stringResource(Res.string.routine_share_copied)
     val copy = {
-        clipboard.setText(AnnotatedString(message))
+        clipboard.setText(AnnotatedString(message.text))
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
             snackbar.showSnackbar(copied)
@@ -164,10 +200,10 @@ private fun SendButtons(message: String, snackbar: SnackbarHostState, modifier: 
     SideBySideOrStacked(modifier) {
         val copyText = stringResource(Res.string.routine_share_copy)
         if (share == null) {
-            Button(onClick = copy, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(copyText) }
+            Button(onClick = copy, enabled = !message.isTooLong, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(copyText) }
         } else {
-            PaleButton(copyText, onClick = copy)
-            Button(onClick = { if (!share(message)) copy() }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.share_send)) }
+            PaleButton(copyText, enabled = !message.isTooLong, onClick = copy)
+            Button(onClick = { if (!share(message.text)) copy() }, enabled = !message.isTooLong, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.share_send)) }
         }
     }
 }

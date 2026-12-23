@@ -14,6 +14,7 @@ package app.ouilearn.ui.routine
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.GoalProgress
 import app.ouilearn.core.routine.Routine
@@ -50,6 +51,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.StringResource
 
 /** The routine's pages: they show [settings] and change them, each change saved at once. */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -143,15 +145,17 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
         data.scope.launch { data.routines.startOn(step, day) }
     }
 
-    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?) {
-        data.scope.launch {
-            val before = data.routines.use(plan, again)
-            if (before != null) notes?.say(Res.string.routine_used) { data.routines.undo(before) }
-        }
+    /** Uses [plan], with the [texts] that came with it. */
+    fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_used) { new ->
+        data.routines.use(new, again)?.let { before -> { data.routines.undo(before) } }
     }
 
-    fun save(plan: Routine, notes: OpenNotes?) {
-        data.scope.launch { if (data.routines.save(plan)) notes?.say(Res.string.routine_saved) { data.routines.delete(plan) } }
+    fun save(plan: Routine, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_saved) { new ->
+        if (data.routines.save(new)) ({ data.routines.delete(new) }) else null
+    }
+
+    private fun take(plan: Routine, texts: Map<RoutineStep, OwnText>, notes: OpenNotes?, said: StringResource, change: suspend (Routine) -> (suspend () -> Unit)?) {
+        data.scope.launch { data.texts.addWith(plan, texts, change)?.let { undo -> notes?.say(said, undo) } }
     }
 
     fun rename(saved: Routine, name: String) {
@@ -165,19 +169,24 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
         }
     }
 
-    fun addAll(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?) {
-        data.scope.launch {
-            val before = data.routines.add(plan, again)
-            notes?.say(Res.string.routine_added) { data.routines.undo(before) }
-        }
+    fun addAll(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_added) { new ->
+        val before = data.routines.add(new, again);
+        { data.routines.undo(before) }
     }
 
     fun carryOn() {
         data.scope.launch { data.routines.carryOn(done.value.orEmpty()) }
     }
 
-    /** What [text] holds, with its steps under their current IDs. */
-    suspend fun read(text: String): SharedRoutine = when (val read = withContext(Dispatchers.Default) { RoutineCode.read(text) }) {
+    /** What [text] holds, with its steps under their current IDs, and the texts that came with it. */
+    suspend fun read(text: String): GotRoutine = withContext(Dispatchers.Default) {
+        val read = readCode(text)
+        if (read !is SharedRoutine.Read) return@withContext GotRoutine(read)
+        val arriving = data.texts.arriving(read.routine, text)
+        GotRoutine(read.copy(routine = arriving.routine), arriving.texts, arriving.missing)
+    }
+
+    private suspend fun readCode(text: String): SharedRoutine = when (val read = RoutineCode.read(text)) {
         is SharedRoutine.Read -> {
             // A name with a link isn't taken from a message, but the learner's own routine keeps it.
             val own = data.settings.current().savedRoutines.firstOrNull { RoutineCode.write(it) == text }
@@ -186,6 +195,9 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
         else -> read
     }
 }
+
+/** What a message held: the routine, the [texts] of someone else that it asks for, and how many of those are [missing]. */
+class GotRoutine(val shared: SharedRoutine, val texts: Map<RoutineStep, OwnText> = emptyMap(), val missing: Int = 0)
 
 @Composable
 internal fun routineViewModel(): RoutineViewModel = appViewModel { RoutineViewModel(it) }

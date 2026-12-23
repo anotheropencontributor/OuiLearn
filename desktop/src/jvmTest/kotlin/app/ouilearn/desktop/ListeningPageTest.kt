@@ -220,7 +220,7 @@ class ListeningPageTest {
     @Test
     fun aPageThatGoesStopsItsOwnVoiceAndNotTheNextText() {
         fun open(id: String): Pair<ViewModelStore, ReadingViewModel> {
-            val vm = with(services) { ReadingViewModel(content, deck, deckReady, settings, speaker, study, id) }
+            val vm = with(services) { ReadingViewModel(content, deck, deckReady, settings, speaker, study, texts, id) }
             return ViewModelStore().apply { put("reading", vm) } to vm
         }
         fun waitForVoice(text: String?) = runBlocking { withTimeout(5_000) { voice.speaking.first { it == text } } }

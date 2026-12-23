@@ -80,6 +80,7 @@ import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.NoteRoute
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.OverviewPageWidth
 import app.ouilearn.ui.components.Tip
@@ -305,8 +306,29 @@ internal fun rememberNoteOpener(onOpen: (Any) -> Unit): (String) -> Unit {
  */
 @Composable
 fun WriteNoteButton(page: NotePage) {
-    val frame = LocalNoteFrame.current ?: return
-    val open = LocalOpenNotes.current ?: return
+    val beside = LocalNoteFrame.current?.let { it.place != NotePlace.OwnPage } ?: return
+    val (shown, press) = rememberWriteNote(page) ?: return
+    val label = stringResource(Res.string.note_label)
+    BarButton(label, "note.text", onClick = press, on = shown) {
+        Tip(label) {
+            if (beside) {
+                IconToggleButton(checked = shown, onCheckedChange = { press() }) { Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = label) }
+            } else {
+                IconButton(onClick = press) { Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = label) }
+            }
+        }
+    }
+}
+
+/** The same in the ⋮ menu of a page whose bar has no room for the button. */
+@Composable
+fun writeNoteItem(page: NotePage): MenuItem? = rememberWriteNote(page)?.let { (_, press) -> MenuItem(stringResource(Res.string.note_label), "note.text", press) }
+
+/** Whether the note is open beside [page], and what opens and closes it. */
+@Composable
+private fun rememberWriteNote(page: NotePage): Pair<Boolean, () -> Unit>? {
+    val frame = LocalNoteFrame.current ?: return null
+    val open = LocalOpenNotes.current ?: return null
     DisposableEffect(frame, page) {
         frame.page = page
         onDispose { if (frame.page == page) frame.page = null }
@@ -331,14 +353,5 @@ fun WriteNoteButton(page: NotePage) {
             }
         }
     }
-    val label = stringResource(Res.string.note_label)
-    BarButton(label, "note.text", onClick = press, on = shown) {
-        Tip(label) {
-            if (beside) {
-                IconToggleButton(checked = shown, onCheckedChange = { press() }) { Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = label) }
-            } else {
-                IconButton(onClick = press) { Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = label) }
-            }
-        }
-    }
+    return shown to press
 }

@@ -88,7 +88,7 @@ class ContentSearch(
         listOf(m.title) + points.forMistake(m.id).flatMap { listOfNotNull(it.name, it.nameEn) } + m.summary
     }
     private val situationNames = NameSearch(situations) { listOfNotNull(it.title, it.titleFr) }
-    private val textNames = NameSearch(texts) { listOf(it.title, it.titleEn, it.author) }
+    private val textNames = NameSearch(texts) { listOf(it.title, it.titleEn, it.author).filter(String::isNotEmpty) }
     private val tenseNames = NameSearch(VerbTense.entries.toList()) { TENSE_NAMES.getValue(it) }
     private val trainerNames = NameSearch(SearchPlace.entries.filter { it.trainer }) { it.names.toList() }
     private val placeNames = NameSearch(SearchPlace.entries.filter { !it.trainer }) { it.names.toList() }

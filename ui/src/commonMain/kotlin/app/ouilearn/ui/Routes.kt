@@ -68,8 +68,11 @@ import kotlinx.serialization.Serializable
 @Serializable data class RoutinePartRoute(val part: String)
 @Serializable object RoutineShareRoute
 
-/** A routine someone sent, from its [code], or first the page to paste the message in. [listed] is one opened from [RoutinesRoute]. */
-@Serializable data class RoutineGetRoute(val code: String? = null, val listed: Boolean = false)
+/**
+ * A routine someone sent, from its [code], or first the page to paste the message in. [listed] is one opened from
+ * [RoutinesRoute]. With [received] `OpenNotes` was handed the whole message, which can have texts in it.
+ */
+@Serializable data class RoutineGetRoute(val code: String? = null, val listed: Boolean = false, val received: Boolean = false)
 @Serializable object RoutinesRoute
 @Serializable object PhrasebookRoute
 @Serializable object PractiseRoute
@@ -87,6 +90,15 @@ import kotlinx.serialization.Serializable
  * stopped. With [listen] it is read aloud as it opens.
  */
 @Serializable data class ReadingRoute(val id: String, val paragraph: Int? = null, val listen: Boolean = false)
+
+/**
+ * The form for a text of the learner's own, new or [id]'s. With [received] it shows the message that
+ * `OpenNotes` was handed.
+ */
+@Serializable data class OwnTextRoute(val id: String? = null, val received: Boolean = false)
+
+/** The text [id] of the learner's own as a message to send. */
+@Serializable data class ShareTextRoute(val id: String)
 
 /** The texts, to pick one to listen to. */
 @Serializable object ListenRoute

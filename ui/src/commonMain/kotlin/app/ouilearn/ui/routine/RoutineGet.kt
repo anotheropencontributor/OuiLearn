@@ -35,6 +35,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,11 +47,15 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
+import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineKind
@@ -66,8 +71,11 @@ import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
+import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.mistakes.BackBar
@@ -84,6 +92,7 @@ import app.ouilearn.ui.res.routine_code_none
 import app.ouilearn.ui.res.routine_full
 import app.ouilearn.ui.res.routine_get_note
 import app.ouilearn.ui.res.routine_get_off
+import app.ouilearn.ui.res.routine_included
 import app.ouilearn.ui.res.routine_kept
 import app.ouilearn.ui.res.routine_left_out
 import app.ouilearn.ui.res.routine_new
@@ -98,6 +107,8 @@ import app.ouilearn.ui.res.routine_same
 import app.ouilearn.ui.res.routine_save_later
 import app.ouilearn.ui.res.routine_screen_title
 import app.ouilearn.ui.res.routine_share_unnamed
+import app.ouilearn.ui.res.routine_texts_come
+import app.ouilearn.ui.res.routine_texts_missing
 import app.ouilearn.ui.res.routine_use
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.theme.Spacing
@@ -105,45 +116,67 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** The message on the page. It can be longer than what Android lets a page save, as texts can come with a routine. */
+class RoutineMessage(message: String?) : ViewModel() {
+    var text by mutableStateOf(message.orEmpty())
+    var asked by mutableStateOf(message)
+
+    /** Of a very long message only the code is kept, and the routine then says that its texts are missing. */
+    internal fun kept(): List<String> = listOf(text, asked.orEmpty()).map { if (it.length <= SAVED) it else RoutineCode.find(it) ?: it.take(SAVED) }
+
+    internal fun restore(kept: List<String>) {
+        if (text.isNotEmpty()) return
+        text = kept[0]
+        asked = kept[1].ifEmpty { null }
+    }
+
+    private companion object {
+        const val SAVED = 10_000
+    }
+}
+
 /**
- * A routine someone sent. With a [code], which came as a shared text, it is shown at once. Without one the
- * learner pastes the message first. [onDone] leaves once the routine is used or its steps are added.
+ * A routine someone sent. With a [code], which came as a shared text, it is shown at once, and [received]
+ * says that its whole message was handed over too. Without one the learner pastes the message first.
+ * [onDone] leaves once the routine is used or its steps are added, and [onText] opens a message that
+ * holds a text for Reading and no routine.
  */
 @Composable
-fun RoutineGetScreen(code: String?, onBack: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit = onDone) {
+fun RoutineGetScreen(code: String?, onBack: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit = onDone, received: Boolean = false, onText: (String) -> Unit = {}) {
     val vm = routineViewModel()
-    var text by rememberSaveable { mutableStateOf(code.orEmpty()) }
-    var asked by rememberSaveable { mutableStateOf(code) }
-    val read by produceState<SharedRoutine?>(null, asked) { value = asked?.let { vm.read(it) } }
-    val found = read as? SharedRoutine.Read
-    if (found != null) {
-        val back = if (code != null) onBack else ({ asked = null })
+    val open = LocalOpenNotes.current
+    val message = appViewModel(key = "message-$code") { RoutineMessage((if (received) open?.takeReceived() else null) ?: code) }
+    rememberSaveable(saver = Saver<Unit, List<String>>(save = { message.kept() }, restore = { message.restore(it) })) { }
+    val asked = message.asked
+    val read by produceState<GotRoutine?>(null, asked) { value = asked?.let { vm.read(it) } }
+    val got = read
+    val found = got?.shared as? SharedRoutine.Read
+    if (got != null && found != null) {
+        val back = if (code != null) onBack else ({ message.asked = null })
         val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
         BackHandler(enabled = resumed && code == null, onBack = back)
-        Preview(found, vm, back, onDone, onSaved)
+        Preview(found, got.texts, got.missing, vm, back, onDone, onSaved)
         return
     }
     PasteScreen(
-        text,
+        message.text,
         onText = {
-            text = kept(it)
-            asked = null
+            message.text = it.take(LONGEST)
+            message.asked = null
         },
-        problem = when (read) {
+        problem = when (got?.shared) {
             SharedRoutine.None -> Res.string.routine_code_none
             SharedRoutine.Damaged -> Res.string.routine_code_damaged
             SharedRoutine.Newer -> Res.string.routine_code_newer
             else -> null
         },
-        onShow = { asked = kept(it) },
+        onShow = { if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) onText(it) else message.asked = it.take(LONGEST) },
         onBack = onBack,
     )
 }
 
-/** The page saves what is typed on it, and Android closes an app that saves too much. Of a very long text only the code is kept. */
-private fun kept(text: String): String = if (text.length <= LONGEST) text else RoutineCode.find(text) ?: text.take(LONGEST)
-
-private const val LONGEST = 20_000
+/** Room for a routine with as many texts as it can name. */
+private const val LONGEST = 600_000
 
 @Composable
 private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringResource?, onShow: (String) -> Unit, onBack: () -> Unit) {
@@ -192,7 +225,7 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
 }
 
 @Composable
-private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit) {
+private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>, missing: Int, vm: RoutineViewModel, onClose: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
@@ -217,11 +250,12 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
     }) { padding ->
         val s = settings ?: return@PageScaffold
         val finished = done ?: return@PageScaffold
-        val named = names ?: return@PageScaffold
+        val named = (names ?: return@PageScaffold) + texts.mapValues { (_, it) -> Named(fr(it.title), it.level, it) }
         val day = today?.today ?: return@PageScaffold
         // A topic, lesson, or text this version doesn't have can't be a step here.
         val plan = shared.routine.copy(items = shared.routine.items.filter { !it.kind.needsOf || it.step in named }).sanitized()
-        val leftOut = shared.unknown + shared.routine.items.size - plan.items.size
+        val leftOut = shared.unknown + shared.routine.items.size - plan.items.size - missing
+        val coming = plan.items.count { it.step in texts }
         val mine = s.routine
         val new = plan.items.count { item -> mine.items.none { it.step == item.step } }
         val room = Routine.MAX_ITEMS - mine.items.size
@@ -247,7 +281,9 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
                                 title,
                                 stepDetail(item, named, mine = false, done = item.step in finished),
                                 days = itemDays(then, plan.days, day),
-                            )
+                            ) {
+                                if (item.step in texts) Tag(stringResource(Res.string.routine_included), MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)
+                            }
                             if (item.step in finished && !same) {
                                 val on = item.step in repeats
                                 val label = stringResource(if (item.kind == RoutineKind.NamedLesson) Res.string.routine_again_lesson else Res.string.routine_again_text)
@@ -263,6 +299,8 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
                         }
                     }
                     Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                        if (coming > 0) Quiet(pluralStringResource(Res.plurals.routine_texts_come, coming, coming))
+                        if (missing > 0) Quiet(pluralStringResource(Res.plurals.routine_texts_missing, missing, missing))
                         if (leftOut > 0) Quiet(pluralStringResource(Res.plurals.routine_left_out, leftOut, leftOut))
                         if (same) {
                             Text(stringResource(Res.string.routine_same), style = MaterialTheme.typography.bodyLarge)
@@ -279,7 +317,7 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
                     val saves = saved == null && s.savedRoutines.size < Routine.MAX_SAVED
                     Button(
                         onClick = {
-                            vm.use(plan, repeats, notes)
+                            vm.use(plan, repeats, notes, texts)
                             onDone()
                         },
                         enabled = !full,
@@ -290,20 +328,20 @@ private fun Preview(shared: SharedRoutine.Read, vm: RoutineViewModel, onClose: (
                         SideBySideOrStacked {
                             if (adds) {
                                 PaleButton(stringResource(Res.string.routine_add_to_mine)) {
-                                    vm.addAll(plan, repeats, notes)
+                                    vm.addAll(plan, repeats, notes, texts)
                                     onDone()
                                 }
                             }
                             if (saves) {
                                 PaleButton(stringResource(Res.string.routine_save_later)) {
-                                    vm.save(plan, notes)
+                                    vm.save(plan, notes, texts)
                                     onSaved()
                                 }
                             }
                         }
                     }
                     if (new > room) Quiet(if (room > 0) pluralStringResource(Res.plurals.routine_room, room, room) else stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
-                    Quiet(if (full) stringResource(Res.string.routines_full, Routine.MAX_SAVED) else stringResource(Res.string.routine_kept))
+                    Quiet(if (full) stringResource(Res.string.routines_full, Routine.MAX_SAVED) else stringResource(Res.string.routine_kept), align = TextAlign.Center)
                 }
             }
         }

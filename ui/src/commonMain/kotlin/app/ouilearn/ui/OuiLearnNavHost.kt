@@ -200,9 +200,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             return
         }
         // A page opened from another tab waits there until that tab is opened again. Any other would be
-        // gone, so a half-written card asks first, and one under the search comes back into view.
+        // gone, so a half-written card or text asks first, and one under the search comes back into view.
         val waits = tabs.any { it !== tab && it.route != TodayRoute && isOpen(it) }
-        if (!waits && (leaving.ask() || nav.popBackStack<EditRoute>(inclusive = false))) return
+        if (!waits && (leaving.ask() || nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false))) return
         haptics.tick()
         if (tab.route == SettingsRoute) settingsResetTick++
         // The tab a page was opened from takes it back to that tab's own page.
@@ -325,8 +325,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         override fun showTab(index: Int) {
             goToTab(tabs[index])
             // A tab comes back with the page it was left on, such as a text in Learn, which would cover
-            // the one asked for. A half-written card stays.
-            if (runCatching { nav.getBackStackEntry<EditRoute>() }.isFailure) nav.popBackStack(tabs[index].route, inclusive = false)
+            // the one asked for. A half-written card or text stays.
+            val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess
+            if (!writing) nav.popBackStack(tabs[index].route, inclusive = false)
         }
 
         override fun openSettings(folder: String) {
@@ -477,6 +478,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<EntryRoute>(fullWidth = true) { back -> page(back.toRoute<EntryRoute>(), back) }
                 screen<GrammarWordRoute> { back -> page(back.toRoute<GrammarWordRoute>(), back) }
                 screen<EditRoute>(fullWidth = wide) { back -> page(back.toRoute<EditRoute>(), back) }
+                screen<OwnTextRoute>(fullWidth = wide) { back -> page(back.toRoute<OwnTextRoute>(), back) }
+                screen<ShareTextRoute> { back -> page(back.toRoute<ShareTextRoute>(), back) }
             }
 
             // The tabs keep the device's text size once the learner has asked for that: see TabsTextSize.
@@ -620,7 +623,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
                 Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
                 Launch.Shortcuts -> shortcutsOpen = true
-                is Launch.Routine -> nav.navigate(RoutineGetRoute(request.code)) {
+                is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {
                     if (nav.currentDestination?.hasRoute<RoutineGetRoute>() == true) popUpTo<RoutineGetRoute> { inclusive = true }
                 }
                 is Launch.Keep -> {

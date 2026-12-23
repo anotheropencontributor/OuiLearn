@@ -112,6 +112,7 @@ import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
@@ -329,6 +330,10 @@ internal fun TodayScreen(
                 // The short text can stand beside the board instead of on it. It keeps its place among the tiles then.
                 val tileBoard: @Composable (List<TodayTile>, Modifier, columns: Int, width: Dp, height: Dp, apart: TodayTile?) -> Unit = { shown, modifier, columns, width, height, apart ->
                     tiles?.let { ui ->
+                        LaunchedEffect(shown) {
+                            delay(SETTLED)
+                            vm.prepare(shown)
+                        }
                         TileBoard(
                             shown.filter { it != apart }, ui.copy(text = text), board, columns, width, height, studying.settings.haptics,
                             onOpen = { if (it is LearnSection) onLearn(it) else onOpen(it) },
@@ -594,6 +599,9 @@ private fun FirstDays(
         }
     }
 }
+
+/** How long Today is left alone before it reads what its tiles open, in milliseconds. */
+private const val SETTLED = 1_500L
 
 /** The heights a practice tile keeps to, and the line above the tiles. */
 private val LOWEST_TILE = 98.dp

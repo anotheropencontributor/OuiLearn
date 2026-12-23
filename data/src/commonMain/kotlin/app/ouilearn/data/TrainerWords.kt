@@ -49,6 +49,9 @@ class TrainerWords internal constructor(
     private val verbs = kept.list<Verbs>()
     private val situationEntries = kept.list<List<Entry>>()
 
+    /** What each phrase trainer asks about, for one region. */
+    private val phrases = PhraseKind.entries.associateWith { kept.list<List<PhraseItem>>() }
+
     /**
      * Masculine and feminine nouns at the learner's levels, without the other region's words, most
      * frequent first, as far as [GenderTrainer.asks] lets them in.
@@ -138,7 +141,10 @@ class TrainerWords internal constructor(
      * What the phrase trainer for [kind] can ask a learner in [region] about, at every level; the
      * screen picks the levels. Gaps in the examples are found with the same [WordFinder.wordMarker] as texts.
      */
-    suspend fun phraseItems(kind: PhraseKind, region: Region): List<PhraseItem> {
+    suspend fun phraseItems(kind: PhraseKind, region: Region): List<PhraseItem> =
+        phrases.getValue(kind).get(region) { readPhrases(kind, region) }
+
+    private suspend fun readPhrases(kind: PhraseKind, region: Region): List<PhraseItem> {
         val terms = if (kind == PhraseKind.LinkingWords) LinkingWords.words.keys.toList() else listOf("")
         val rows = withContext(Dispatchers.IO) { db.entries().phrases(kind.types.map { it.name }, terms) }
         val grammar = if (kind == PhraseKind.LinkingWords) {

@@ -29,6 +29,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.gender.NounGender
+import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
@@ -336,6 +337,27 @@ class DeckRepositoryTest {
         assertEquals("to have breakfast (Québec)", gloss(quebec))
         assertEquals(listOf("déjeuner"), deck.trainers.verbMeanings(france).sharing("to have lunch", "luncher"))
         assertEquals(emptyList<String>(), deck.trainers.verbMeanings(quebec).sharing("to have lunch", "luncher"))
+    }
+
+    @Test
+    fun aTrainersPhrasesAreKeptUntilTheDecksChange() = runBlocking {
+        fun phrase(type: EntryType, term: String, en: String) = Entry(id = term, type = type, level = Level.B1, term = term, en = listOf(en))
+        suspend fun install(version: Int, vararg phrases: Entry) {
+            DeckInstaller(db).install(Deck(id = "phrases", version = version, name = "Phrases", license = "CC BY-SA 4.0", entries = phrases.toList()))
+            deck.invalidateCaches()
+        }
+        suspend fun terms(kind: PhraseKind) = deck.trainers.phraseItems(kind, Region.France).map { it.term }
+        val bread = phrase(EntryType.Expression, "avoir du pain sur la planche", "to have a lot to do")
+        val vain = phrase(EntryType.Construction, "avoir beau", "no matter how")
+        install(1, bread, vain)
+        val first = deck.trainers.phraseItems(PhraseKind.Expressions, Region.France)
+        assertEquals(listOf(bread.term), first.map { it.term })
+        assertEquals("each trainer has its own", listOf(vain.term), terms(PhraseKind.Constructions))
+        assertSame(first, deck.trainers.phraseItems(PhraseKind.Expressions, Region.France))
+        assertNotSame("so has each region", first, deck.trainers.phraseItems(PhraseKind.Expressions, Region.Quebec))
+
+        install(2, bread, vain, phrase(EntryType.Idiom, "poser un lapin", "to stand someone up"))
+        assertEquals(listOf(bread.term, "poser un lapin"), terms(PhraseKind.Expressions))
     }
 
     @Test

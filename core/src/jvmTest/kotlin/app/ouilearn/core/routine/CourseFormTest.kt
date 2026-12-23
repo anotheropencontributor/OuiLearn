@@ -330,6 +330,28 @@ class CourseFormTest {
         assertEquals(listOf(5 to RoutineProblem.NoSuchDay("weekdays")), read.errors.map { it.line to it.problem })
     }
 
+    /** Without a stroke in it, such a line could also be the end of a long title. */
+    @Test
+    fun aWeekWithoutStrokesIsNoPartOfTheTitleAbove() {
+        for (line in listOf("Week 2: Food", "Week 2 - Food", "Weeks 2-3", "**Semaine 2 : la cuisine**")) {
+            val read = read("week 1", "from Tue | lesson | a2-went | Say where you went and what you did there", line, "Mon | topic | food | 5")
+            assertEquals(listOf(5 to RoutineProblem.NoWeekNumber), read.errors.map { it.line to it.problem }, line)
+            assertEquals(1, read.course!!.weeks.single().items.size, line)
+        }
+    }
+
+    @Test
+    fun noMixOfSignsStopsTheReader() {
+        val bits = listOf("|", "\\", "*", "`", "_", " ", "-", ":", "+", ">", "\u00A0", "#", "week 2", "week", "3", "every day", "from", "Tue", "again", "lesson", "a2-went", "2027-01-25", "course", "\n", "\n", "\n", "Say where you went and what you did there last weekend")
+        val random = Random(7)
+        repeat(3_000) {
+            val message = List(random.nextInt(1, 40)) { bits.random(random) }.joinToString("")
+            CourseForm.read("OuiLearn-routine:2:\n$message\n:end", names)
+            CourseForm.ofSaved("A", message)
+        }
+        assertEquals(emptyList(), read("week 1", "from Tue | lesson | a2-went | Say where you went and what you did there", "| \\ |").errors)
+    }
+
     @Test
     fun aDateAloneIsADateHoweverItIsWritten() {
         for (date in listOf("25/01/2027", "01/25", "January 25, 2027", "Jan. 25", "le 25 janvier", "1er février 2027", "25 Jan 2027")) {

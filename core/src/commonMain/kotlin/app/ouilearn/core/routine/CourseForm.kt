@@ -277,7 +277,7 @@ object CourseForm {
 
     /** Whether [line] can be the end of the title in [above], which has no stroke after it but the one before `again`. */
     private fun isRest(line: String, above: String): Boolean =
-        '|' !in line || partsOf(line).last().equals(AGAIN, ignoreCase = true) || (line.startsWith('|') && !above.startsWith('|'))
+        '|' !in line || partsOf(line).lastOrNull().equals(AGAIN, ignoreCase = true) || (line.startsWith('|') && !above.startsWith('|'))
 
     /**
      * What stands between the strokes of [line]. A table has one at each end too, and an assistant can
@@ -290,7 +290,7 @@ object CourseForm {
     private fun isStart(line: String): Boolean {
         val parts = partsOf(line)
         val first = parts.firstOrNull() ?: return false
-        return if (parts.size > 1) COURSE.matches(first) || WEEK.matches(first) || whenOf(first) != null else WEEK_ALONE.matches(first)
+        return if (parts.size > 1) COURSE.matches(first) || WEEK.matches(first) || whenOf(first) != null else WEEK_ALONE.containsMatchIn(first)
     }
 
     /** The days that [text] says, with whether they are the first ones: null days are every day. */
@@ -457,11 +457,13 @@ object CourseForm {
     private val BULLET = Regex("^(?:[•·▪◦‣\\uF0B7\\uF0A7]\\s*|(?:[-*–—§o]|#{1,6}|\\d{1,2}[.)])\\s+)")
 
     /** An empty line, or the one under the first of a table. */
-    private val RULE = Regex("[\\s|:*_=`–—-]*")
+    private val RULE = Regex("[\\s|:*_=`\\\\–—-]*")
     private const val MARKS = "*_`\\"
     private val COURSE = Regex("course", RegexOption.IGNORE_CASE)
     private val WEEK = Regex("(?:week|semaine)(?!\\p{L})\\s*(.*?)\\s*:?", RegexOption.IGNORE_CASE)
-    private val WEEK_ALONE = Regex("(?:week|semaine)\\s*\\d+\\s*:?", RegexOption.IGNORE_CASE)
+
+    /** The start of a week with no stroke after it. */
+    private val WEEK_ALONE = Regex("^(?:weeks?|semaines?)\\s*\\d", RegexOption.IGNORE_CASE)
     private val OTHER_WEEK = Regex("^(?:weeks?|semaines?)(?!\\p{L})", RegexOption.IGNORE_CASE)
     private val NUMBER = Regex("(\\d{1,6})(?:\\s.*)?")
     private val DATE_LIKE = Regex("\\d[-/.\\u2010-\\u2015]\\d{1,2}[-/.\\u2010-\\u2015]\\d")

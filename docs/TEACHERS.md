@@ -51,7 +51,7 @@ These routines are plain lines, such as `Tue Thu | topic | food | 10`. [COURSE-R
 
 If you change a week later, open it and choose **Share this week** in the menu (⋮). When students paste it, it replaces that week and leaves the others as they are. Keep the name of the routine the same, since the app goes by it.
 
-A student has one routine in use at a time, so one with two courses has to choose. In a week without steps, they keep the routine they have.
+A student has one routine in use at a time, so one with two courses has to choose. In a week without steps, they keep the routine they have, and a day of it they miss ends their days in a row.
 
 These messages need OuiLearn 2.0.0 or later as well.
 

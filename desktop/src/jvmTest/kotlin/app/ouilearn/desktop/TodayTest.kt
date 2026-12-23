@@ -347,11 +347,11 @@ class TodayTest {
         }
     }
 
-    /** In French the panel's name and all of this don't fit on the one line a phone has for them. */
+    /** It says so in place of the panel's name, since the two don't fit on the one line a phone has for them. */
     @Test
     fun theLineOverAnUnfinishedLessonIsNeverCut() = withApp({ it.copy(firstDays = false) }) { app ->
         app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
-        for ((language, line) in listOf(AppLanguage.French to "Pas encore terminé · Leçon · A1", AppLanguage.English to "Next for you · Not finished yet · Lesson · A1")) {
+        for ((language, line) in listOf(AppLanguage.French to "Pas encore terminé · Leçon · A1", AppLanguage.English to "Not finished yet · Lesson · A1")) {
             app.languages.setLanguage(language)
             runDesktopComposeUiTest(width = 360, height = 732) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
@@ -363,6 +363,45 @@ class TodayTest {
         runDesktopComposeUiTest(width = 360, height = 732) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             waitFor("La suite pour vous · Leçon · A1")
+        }
+    }
+
+    /** In the first days, with a word that comes back in a few minutes: the longest words the page has for its lines. */
+    @Test
+    fun theButtonsUnderAnUnfinishedLessonShareALineAndThePageStillFits() = withApp({ it.copy(firstDays = true) }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            app.container.study.grade(app.container.study.buildQueue(settings).first(), Rating.Again, settings, 1_000, System.currentTimeMillis())
+        }
+        app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
+        for ((language, names) in listOf(AppLanguage.English to listOf("Continue", "Something else", "When you have a minute"), AppLanguage.French to listOf("Reprendre", "Autre chose", "Quand vous avez une minute"))) {
+            app.languages.setLanguage(language)
+            runDesktopComposeUiTest(width = 360, height = 720) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                names.forEach { waitFor(it) }
+                waitForIdle()
+                val (first, second) = names.take(2).map { onNode(hasText(it) and hasClickAction()).fetchSemanticsNode().boundsInRoot }
+                assertEquals(first.center.y, second.center.y, 1f)
+                assertTrue(first.right < second.left)
+                assertEquals(0f, scrollRoom(), "the whole page fits in $language")
+            }
+        }
+    }
+
+    /** With text too large for one line, each button is as wide as the panel. */
+    @Test
+    fun buttonsTooLongForOneLineStandOneUnderTheOther() = withApp({ it.copy(firstDays = true) }) { app ->
+        app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
+        runBlocking { app.container.settings.update { it.copy(uiTextScale = 1.4f) } }
+        runDesktopComposeUiTest(width = 360, height = 1400) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            val (first, second) = listOf("Back to the lesson", "Something else").map {
+                waitFor(it)
+                onNode(hasText(it) and hasClickAction()).fetchSemanticsNode().boundsInRoot
+            }
+            assertEquals(first.width, second.width)
+            assertEquals(first.left, second.left)
+            assertTrue(first.bottom <= second.top)
         }
     }
 

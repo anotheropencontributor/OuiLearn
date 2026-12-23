@@ -267,7 +267,7 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                 }
                 StudyState.FirstWords -> Heading(
                     stringResource(Res.string.today_first_title),
-                    if (today.waiting > 0) pluralStringResource(Res.plurals.today_first_waiting, today.waiting, today.waiting, total)
+                    if (today.waiting > 0) pluralStringResource(Res.plurals.today_first_waiting, total, grouped(total), grouped(today.waiting))
                     else pluralStringResource(Res.plurals.today_first_line, total, grouped(total)),
                 )
                 StudyState.Ready -> Heading(pluralStringResource(Res.plurals.today_ready, total, grouped(total)), readyLine(ui))

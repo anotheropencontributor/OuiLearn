@@ -105,7 +105,6 @@ import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.today_continue
 import app.ouilearn.ui.res.today_edit
 import app.ouilearn.ui.res.today_minute
-import app.ouilearn.ui.res.today_next
 import app.ouilearn.ui.res.today_practice
 import app.ouilearn.ui.res.today_practice_notes
 import app.ouilearn.ui.res.today_taken_off
@@ -293,7 +292,7 @@ internal fun TodayScreen(
                             opening = opening,
                             short = layout == TodayLayout.Phone,
                             tight = tight,
-                            width = room - inset * 2,
+                            width = (if (beside) half else room) - inset * 2,
                         )
                     }
                 }
@@ -437,7 +436,7 @@ internal fun TodayScreen(
                                 }
                                 if (layout != TodayLayout.Phone && !stepsFirst && chosen?.next != null) {
                                     Column {
-                                        SectionHeading(stringResource(Res.string.today_next))
+                                        SectionHeading(stepLabel(chosen.next))
                                         nextPanel(Modifier)
                                     }
                                 }

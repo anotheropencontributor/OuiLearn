@@ -93,9 +93,9 @@
         <item quantity="other">%1$d mots sont prêts.</item>
     </plurals>
     <plurals name="today_first_waiting">
-        <item quantity="one">%1$d mot revient dans quelques minutes. Prêts maintenant : %2$d.</item>
-        <item quantity="many">%1$d mots reviennent dans quelques minutes. Prêts maintenant : %2$d.</item>
-        <item quantity="other">%1$d mots reviennent dans quelques minutes. Prêts maintenant : %2$d.</item>
+        <item quantity="one">%1$d mot prêt, et %2$d dans quelques minutes.</item>
+        <item quantity="many">%1$d mots prêts, et %2$d dans quelques minutes.</item>
+        <item quantity="other">%1$d mots prêts, et %2$d dans quelques minutes.</item>
     </plurals>
     <string name="today_first_note">Une pause ? Tout est enregistré.</string>
     <string name="today_goal_title">L’objectif du jour est atteint</string>

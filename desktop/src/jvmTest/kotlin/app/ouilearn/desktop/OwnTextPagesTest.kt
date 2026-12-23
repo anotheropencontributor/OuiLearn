@@ -264,7 +264,7 @@ class OwnTextPagesTest {
         app.container.readingPositions.save(id, ReadingPosition(0, 1), beside = false)
         runDesktopComposeUiTest(width = 412, height = 2400) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-            waitFor("Next for you · Not finished yet · A2")
+            waitFor("Not finished yet · Text · A2")
             waitFor("Une fin de semaine à Québec")
             openReading()
             click("Search")

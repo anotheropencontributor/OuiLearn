@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -58,6 +57,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -88,8 +88,10 @@ import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
@@ -99,6 +101,7 @@ import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.reading.label
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.gender_mode_round
 import app.ouilearn.ui.res.interval_spoken_minutes
 import app.ouilearn.ui.res.offer_known_body
@@ -290,8 +293,21 @@ internal val Step.route: Any?
         is Step.ToDrill -> drill.route
     }
 
-/** A step in words: a small line that says what it is, its [title], and a [line] about it. */
+/** The learner has begun it and not come to its end. */
+internal val Step.leftOpen: Boolean
+    get() = this is Step.ToLesson && unfinished || this is Step.ToText && at != null
+
+/** What the panel of [step] is called: **Next for you**, or **Not finished yet** in its place. */
+@Composable
+internal fun stepLabel(step: Step): String = stringResource(if (step.leftOpen) Res.string.today_unfinished else Res.string.today_next)
+
+/** A step in words: a small line that says what it is ([meta]), its [title], and a [line] about it. */
 private class StepText(val icon: ImageVector, val meta: String, val title: String, val line: String?)
+
+/** What [step] is, where the label of the panel doesn't say whether it was left unfinished. */
+@Composable
+private fun metaAlone(step: Step, text: StepText): String =
+    if (step.leftOpen) listOf(stringResource(Res.string.today_unfinished), text.meta).joinToString(" · ") else text.meta
 
 @Composable
 private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boolean = false): StepText {
@@ -327,7 +343,6 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
             StepText(
                 Icons.Outlined.School,
                 listOfNotNull(
-                    stringResource(Res.string.today_unfinished).takeIf { step.unfinished },
                     stringResource(Res.string.today_lesson),
                     lesson.level.name,
                     point.takeIf { !short },
@@ -349,8 +364,7 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
             )
             StepText(
                 Icons.Outlined.AutoStories,
-                if (step.at != null) listOfNotNull(stringResource(Res.string.today_unfinished), form).joinToString(" · ")
-                else listOfNotNull(stringResource(Res.string.today_text), form, fr(text.author).takeIf { !short && text.kind != ReadingKind.Written }).joinToString(" · "),
+                listOfNotNull(stringResource(Res.string.today_text), form, fr(text.author).takeIf { !short && step.at == null && text.kind != ReadingKind.Written }).joinToString(" · "),
                 fr(text.title),
                 // The title in English says most about a text. In a French app it is French already.
                 listOfNotNull(text.titleEn.takeIf { !french && it != text.title && it.isNotEmpty() }, minutes).joinToString(" · ").takeIf { !short },
@@ -416,9 +430,7 @@ internal fun NextPanel(
 ) {
     val large = largeText()
     val text = stepText(step, ui, brief = narrow || large, short = short)
-    // With slightly larger text the longer label would push the other button to a line of its own.
-    val brief = narrow && with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } > USUAL_LINE
-    val named = listOfNotNull(stringResource(Res.string.today_next).takeIf { headed || short }, text.meta.ifEmpty { null }).joinToString(" · ")
+    val named = listOfNotNull(stepLabel(step).takeIf { headed || short }, text.meta.ifEmpty { null }).joinToString(" · ")
     val small = MaterialTheme.typography.bodySmall
     // Where one line has to do and it is too long, what the step is says more than the panel's name.
     val meta = if (short && !large && text.meta.isNotEmpty() && !labelsFit(listOf(named), width, small, small.fontSize)) text.meta else named
@@ -456,23 +468,33 @@ internal fun NextPanel(
                 }
             } else if (headed) Spacer(Modifier.weight(1f))
             if (short) Gap(Spacing.s, Spacing.s, Spacing.l) else Spacer(Modifier.height(Spacing.m))
-            // On a narrow phone both buttons still go on one line, with less room inside and between them.
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(if (narrow) Spacing.xs else Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                val offer = (step as? Step.Offered)?.offer
-                StepButton(
-                    when (step) {
-                        is Step.Offered -> when (val made = step.offer) {
-                            is Offer.HigherLevel -> stringResource(Res.string.offer_level_move, made.next.to.name)
-                            is Offer.KnownWords -> stringResource(Res.string.offer_known_show)
-                        }
-                        Step.NewWait -> stringResource(Res.string.today_ask_new_yes)
-                        is Step.NewBack -> stringResource(Res.string.today_ask_back_yes)
-                        is Step.ToLesson -> stringResource(if (step.unfinished) Res.string.today_keep_lesson else if (brief) Res.string.trainer_start else Res.string.today_start_lesson)
-                        is Step.ToText -> stringResource(if (step.at != null) Res.string.today_keep_reading else Res.string.today_read)
-                        is Step.ToDrill -> stringResource(Res.string.today_practise)
-                    },
-                    side = if (narrow && !large) Spacing.l else Spacing.xl,
-                ) {
+            val offer = (step as? Step.Offered)?.offer
+            val asks = offer != null || step == Step.NewWait || step is Step.NewBack
+            val labels = when (step) {
+                is Step.Offered -> when (val made = step.offer) {
+                    is Offer.HigherLevel -> listOf(stringResource(Res.string.offer_level_move, made.next.to.name))
+                    is Offer.KnownWords -> listOf(stringResource(Res.string.offer_known_show))
+                }
+                Step.NewWait -> listOf(stringResource(Res.string.today_ask_new_yes))
+                is Step.NewBack -> listOf(stringResource(Res.string.today_ask_back_yes))
+                is Step.ToLesson ->
+                    if (step.unfinished) listOf(stringResource(Res.string.today_keep_lesson), stringResource(Res.string.action_continue))
+                    else listOf(stringResource(Res.string.today_start_lesson), stringResource(Res.string.trainer_start))
+                is Step.ToText ->
+                    if (step.at != null) listOf(stringResource(Res.string.today_keep_reading), stringResource(Res.string.action_continue))
+                    else listOf(stringResource(Res.string.today_read))
+                is Step.ToDrill -> listOf(stringResource(Res.string.today_practise))
+            }
+            val second = when {
+                offer is Offer.KnownWords -> stringResource(Res.string.offer_known_keep)
+                step == Step.NewWait -> stringResource(Res.string.today_ask_new_no)
+                asks -> stringResource(Res.string.today_not_yet)
+                others.isNotEmpty() -> stringResource(Res.string.today_else)
+                else -> null
+            }
+            val look = buttonsLook(labels, second, width, narrow)
+            SideBySideOrStacked(Modifier.fillMaxWidth(), spacing = look.gap, fill = false) {
+                StepButton(look.label, look.side) {
                     when (offer) {
                         is Offer.HigherLevel -> offers.moveUp(offer.next)
                         is Offer.KnownWords -> onKnownWords(offer.known.level.name)
@@ -483,7 +505,7 @@ internal fun NextPanel(
                         }
                     }
                 }
-                if (offer != null || step == Step.NewWait || step is Step.NewBack) {
+                if (second != null && asks) {
                     TextButton(
                         onClick = {
                             when {
@@ -493,24 +515,16 @@ internal fun NextPanel(
                             }
                         },
                         shapes = pressShapes(),
+                        contentPadding = PaddingValues(horizontal = look.secondSide),
                         modifier = Modifier.heightIn(min = 48.dp),
-                    ) {
-                        Text(
-                            stringResource(
-                                when (offer) {
-                                    is Offer.HigherLevel -> Res.string.today_not_yet
-                                    is Offer.KnownWords -> Res.string.offer_known_keep
-                                    null -> if (step == Step.NewWait) Res.string.today_ask_new_no else Res.string.today_not_yet
-                                },
-                            ),
-                        )
-                    }
-                } else if (others.isNotEmpty()) {
-                    // Large text puts it under the other button, where their labels line up.
-                    SomethingElse(others, ui, side = if (large) Spacing.xl else if (narrow) Spacing.m else Spacing.l, onChoose)
+                    ) { Text(second, textAlign = TextAlign.Center) }
+                } else if (second != null) {
+                    SomethingElse(second, others, ui, look.secondSide, onChoose)
                 }
             }
-            if (short) Gap(Spacing.m, Spacing.m, SHORT_INSET)
+            // Under the other button the second one has room of its own below its words.
+            if (short && look.stacked) Gap(Spacing.xs, Spacing.xs, Spacing.s)
+            else if (short) Gap(Spacing.m, Spacing.m, SHORT_INSET)
         }
     }
 }
@@ -520,6 +534,27 @@ private const val SMALLER_TITLE = 0.8f
 /** The most room over and under the words of the panel on a phone. */
 private val SHORT_INSET = 18.dp
 
+/** How the two buttons of the panel stand: the [label] of the first, the room at the sides of each, and the [gap] between them. */
+private class ButtonsLook(val label: String, val side: Dp, val secondSide: Dp, val gap: Dp, val stacked: Boolean)
+
+/**
+ * The first of [labels] that leaves room for the [second] button on the same line, [width] wide, with a
+ * little less room in and between the two where that helps, and always on a [narrow] phone. Where even
+ * the shortest doesn't, the buttons go one under the other, each as wide as the panel.
+ */
+@Composable
+private fun buttonsLook(labels: List<String>, second: String?, width: Dp, narrow: Boolean): ButtonsLook {
+    val style = MaterialTheme.typography.labelLarge
+    val firsts = labelWidths(labels, style)
+    val other = second?.let { labelWidths(listOf(it), style).single() } ?: 0.dp
+    val sides = listOfNotNull(Triple(Spacing.xl, Spacing.l, Spacing.s).takeIf { !narrow }, Triple(Spacing.l, Spacing.m, Spacing.xs))
+    for ((i, label) in labels.withIndex()) for ((side, secondSide, gap) in sides) {
+        // The measures are rounded, so each button gets a dp more.
+        if (second == null || firsts[i] + side * 2 + gap + other + secondSide * 2 + 2.dp <= width) return ButtonsLook(label, side, secondSide, gap, stacked = false)
+    }
+    return ButtonsLook(labels.first(), Spacing.l, Spacing.l, Spacing.xs, stacked = true)
+}
+
 @Composable
 private fun StepButton(label: String, side: Dp, onClick: () -> Unit) {
     FilledTonalButton(
@@ -528,16 +563,16 @@ private fun StepButton(label: String, side: Dp, onClick: () -> Unit) {
         border = panelOutline(),
         contentPadding = PaddingValues(horizontal = side),
         modifier = Modifier.heightIn(min = 48.dp),
-    ) { Text(label) }
+    ) { Text(label, textAlign = TextAlign.Center) }
 }
 
 /** The button that offers a lesson, a text, and a drill in place of the step shown. */
 @Composable
-private fun SomethingElse(others: List<Step>, ui: StepsUi, side: Dp, onChoose: (Step) -> Unit) {
+private fun SomethingElse(label: String, others: List<Step>, ui: StepsUi, side: Dp, onChoose: (Step) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    Box {
+    Box(propagateMinConstraints = true) {
         TextButton(onClick = { open = true }, shapes = pressShapes(), contentPadding = PaddingValues(horizontal = side), modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.today_else))
+            Text(label)
         }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }, shape = MaterialTheme.shapes.large) {
             others.forEach { step ->
@@ -546,7 +581,7 @@ private fun SomethingElse(others: List<Step>, ui: StepsUi, side: Dp, onChoose: (
                     text = {
                         Column(Modifier.widthIn(max = 280.dp).padding(vertical = Spacing.s)) {
                             Text(text.title, style = MaterialTheme.typography.titleSmall)
-                            Text(text.meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(metaAlone(step, text), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     },
                     leadingIcon = { Icon(text.icon, contentDescription = null) },
@@ -562,7 +597,7 @@ private fun SomethingElse(others: List<Step>, ui: StepsUi, side: Dp, onChoose: (
 internal fun ResumePanel(step: Step, ui: StepsUi, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
     val text = stepText(step, ui)
     val quote = (step as? Step.ToText)?.let { placeIn(it.text, it.at) }
-    TextPanel(text.icon, text.title, text.meta, quote, { step.route?.let(onOpen) }, modifier)
+    TextPanel(text.icon, text.title, metaAlone(step, text), quote, { step.route?.let(onOpen) }, modifier)
 }
 
 /** One very short text, for a first visit with a minute to spare: a line of it, or its first [lines] where there is room for more. */

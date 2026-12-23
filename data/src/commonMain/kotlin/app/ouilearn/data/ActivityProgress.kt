@@ -237,7 +237,8 @@ class ActivityProgress(
     suspend fun catchUpRestDays(today: Long, routine: Routine) = writer.exclusive {
         val saved = read()
         val after = saved.restChecked.takeIf { it != Long.MIN_VALUE }
-        if (after == today - 1) return@exclusive
+        // A day back is a trip west. The day that began before it comes again, and is what it was then.
+        if (after == today - 1 || after == today) return@exclusive
         // Before the first day done, the clock is wrong. Going by it would look at the whole history again.
         if ((saved.routineDays.minOrNull() ?: today) > today) return@exclusive
         fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day))

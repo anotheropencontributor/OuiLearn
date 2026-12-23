@@ -125,6 +125,34 @@ class RestDaysTest {
         }
     }
 
+    /** A computer that slept from Friday to Monday, and a new week chosen before the app has looked at the clock. */
+    @Test
+    fun aRoutineChangedOnWakingLeavesTheDaysSleptThroughAsTheyWere() = runBlocking {
+        val clock = MutableStateFlow(nowMillis())
+        withTracker(clock) { tracker, settings, today ->
+            val weekend = setOf(Routine.isoDayOf(today + 1), Routine.isoDayOf(today + 2))
+            settings.update { it.copy(routine = everyDay.copy(days = Routine.ALL_DAYS - weekend)) }
+            withTimeout(5_000) { tracker.today.first { it?.routine?.days?.size == 5 && it.restDays.checked == today - 1 } }
+            activity.recordRoutineDone(today)
+            clock.value += 3 * 24 * 3_600_000L
+            settings.update { it.copy(routine = everyDay) }
+            val now = withTimeout(5_000) { tracker.today.first { it?.today == today + 3 && it.routine.days == Routine.ALL_DAYS && it.restDays.checked == today + 2 } }!!
+            assertEquals(setOf(today + 1, today + 2), activity.restDays.value.days)
+            assertEquals(1, now.streak)
+        }
+    }
+
+    /** Tuesday rests, and the routine changes that day. A trip west makes it Monday again for a while. */
+    @Test
+    fun aRestDayStaysOneAfterATripWestAcrossMidnight() = runBlocking {
+        open(monday, threeDays)
+        open(monday + 1, threeDays)
+        activity.catchUpRestDays(monday, everyDay)
+        activity.catchUpRestDays(monday + 1, everyDay)
+        open(monday + 2, everyDay)
+        assertEquals(2, streak(monday + 2, everyDay))
+    }
+
     /** The routine in use until a restore says nothing about the days of the one it brings. */
     @Test
     fun aRestoreLeavesTheOldRoutinesRestDayBehind() = runBlocking {

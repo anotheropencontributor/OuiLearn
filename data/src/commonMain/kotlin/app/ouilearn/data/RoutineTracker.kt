@@ -99,7 +99,7 @@ class RoutineTracker(
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
     val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour, clock).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+        if (!s.onboarded) flowOf(null).also { inUse = null } else studyDays(s.dayStartHour, clock).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**
@@ -194,6 +194,14 @@ class RoutineTracker(
     @Volatile
     private var metAt: Met? = null
 
+    /**
+     * The routine as it was when the days were last looked at. A computer that slept over the weekend
+     * notices the new day only after a moment, and a routine changed before that says nothing about the
+     * days gone by. Null when nothing is known of them, as after a restore.
+     */
+    @Volatile
+    private var inUse: Routine? = null
+
     /** What [today] last said, to tell a routine that was just finished from one that was just changed. */
     private var last: RoutineToday? = null
 
@@ -250,10 +258,12 @@ class RoutineTracker(
 
     /**
      * Call this before a restore. Its reviews can come in after its days, and fewer of them than today's
-     * goal was met with here would look like undone ones and take today off again.
+     * goal was met with here would look like undone ones and take today off again. Nor do its days go
+     * by the routine that was in use here.
      */
     fun beforeRestore() {
         metAt = null
+        inUse = null
     }
 
     /**
@@ -262,7 +272,7 @@ class RoutineTracker(
      * running at their end. A restore calls it too, for a backup whose days have to be worked out.
      */
     suspend fun catchUpDays() {
-        metAt = null
+        beforeRestore()
         val s = settings.current()
         if (s.onboarded) catchUpDays(StudyDay(s.dayStartHour).dayNumber(clock()), s)
     }
@@ -278,7 +288,8 @@ class RoutineTracker(
     }
 
     private suspend fun catchUpDays(today: Long, s: Settings) {
-        activity.catchUpRestDays(today, s.routine)
+        activity.catchUpRestDays(today, inUse ?: s.routine)
+        inUse = s.routine
         val day = StudyDay(s.dayStartHour)
         val goal = s.dailyGoal.coerceAtLeast(1)
         activity.catchUpGoalDays(today) { after ->

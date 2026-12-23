@@ -827,6 +827,14 @@
    ],
    "gender": "m",
    "pos": "nom",
+   "variants": [
+    {
+     "term": "entrevue d'emploi",
+     "gender": "f",
+     "region": "qc",
+     "card": "qc-entrevue-d-emploi"
+    }
+   ],
    "notes": "In Québec, the usual word is une entrevue d'emploi."
   },
   {
@@ -4420,6 +4428,14 @@
     }
    ],
    "region": "fr",
+   "variants": [
+    {
+     "term": "sac d'école",
+     "gender": "m",
+     "region": "qc",
+     "card": "qc-sac-d-ecole"
+    }
+   ],
    "notes": "In Québec, un cartable is a ring binder, and a school bag is un sac d'école."
   },
   {
@@ -7441,6 +7457,7 @@
     "lx-parfumerie-noun",
     "lx-hypermarche-noun",
     "lx-pressing-noun",
+    "lx-nettoyeur-noun",
     "lx-laverie-noun",
     "lx-achat-noun",
     "lx-vente-noun",
@@ -7801,6 +7818,7 @@
     "lx-producteur-noun",
     "lx-commercant-noun",
     "lx-marchand-noun",
+    "qc-entrevue-d-emploi",
     "tp-salarie",
     "tp-cv",
     "tp-horaires",
@@ -8390,6 +8408,8 @@
     "lx-gobelet-noun",
     "lx-soucoupe-noun",
     "lx-couvercle-noun",
+    "lx-mixeur-noun",
+    "lx-melangeur-noun",
     "tp-chips",
     "tp-cafetiere",
     "tp-a-point",
@@ -8510,6 +8530,12 @@
     "lx-radiateur-noun",
     "lx-couette-noun",
     "lx-lave-vaisselle-noun",
+    "lx-lave-linge-noun",
+    "qc-laveuse",
+    "lx-seche-linge-noun",
+    "qc-secheuse",
+    "lx-serpilliere-noun",
+    "lx-vadrouille-noun",
     "lx-grille-pain-noun",
     "lx-penderie-noun",
     "lx-cintre-noun",
@@ -9209,6 +9235,7 @@
     "lx-questionnaire-noun",
     "lx-definition-noun",
     "lx-brouillon-noun",
+    "qc-sac-d-ecole",
     "tp-agrafeuse",
     "tp-devoirs",
     "tp-passer-un-examen",

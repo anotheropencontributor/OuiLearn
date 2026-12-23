@@ -150,7 +150,7 @@ TOPICS = [
             chemisier pantoufle sweat bermuda anorak tong slip sous-vêtement collier bracelet bague bijou montre tenue
             chandail espadrilles bonnet capuche lacet minijupe survêtement cuir laine coton tissu fringue habit uniforme
             tuque mitaine gougounes essayage bijouterie librairie poissonnerie pâtisserie quincaillerie parfumerie
-            hypermarché pressing laverie achat vente paquet emballage sachet""",
+            hypermarché pressing nettoyeur laverie achat vente paquet emballage sachet""",
         "entries": [
             W("soldes", "soldes", "A2", ["the sales"], "mpl", "nom",
               [X("Les soldes commencent mercredi.", "The sales start on Wednesday.")],
@@ -256,7 +256,8 @@ TOPICS = [
             journaliste secrétaire chauffeur ingénieur pompier photographe fermier jardinier mécanicien vétérinaire
             fleuriste réceptionniste bibliothécaire boulanger épicier programmeur serveuse garagiste menuisier opticien
             enseignant assistant architecte notaire traducteur artisan pâtissier agriculteur archéologue biologiste
-            dermatologue kiné libraire barman animateur présentateur producteur commerçant marchand:nom""",
+            dermatologue kiné libraire barman animateur présentateur producteur commerçant marchand:nom
+            #qc-entrevue-d-emploi""",
         "entries": [
             W("salarie", "salarié", "B1", ["employee", "salaried worker"], "m", "nom",
               [X("L'entreprise compte deux cents salariés.", "The company has two hundred employees.")],
@@ -302,7 +303,9 @@ TOPICS = [
               notes="Postuler à un poste means the same. Not « appliquer », which is to apply a rule, a method or a cream."),
             E("entretien-d-embauche", "un entretien d'embauche", "B1", ["a job interview"],
               [X("J'ai un entretien d'embauche jeudi matin.", "I have a job interview on Thursday morning.")],
-              type="word", gender="m", pos="nom", notes="In Québec, the usual word is une entrevue d'emploi."),
+              type="word", gender="m", pos="nom",
+              variants=[A("une entrevue d'emploi", region="qc", gender="f", card="qc-entrevue-d-emploi")],
+              notes="In Québec, the usual word is une entrevue d'emploi."),
             W("compte-rendu", "compte rendu", "B1", ["report", "minutes (of a meeting)"], "m", "nom",
               [X("Qui rédige le compte rendu de la réunion ?", "Who is writing up the minutes of the meeting?")]),
             W("remuneration", "rémunération", "B2", ["pay", "remuneration"], "f", "nom",
@@ -504,7 +507,7 @@ TOPICS = [
             gingembre betterave poivron asperge galette aubergine abricot artichaut courge pistache choucroute levure
             parmesan cacahouète basilic escalope groseille thym endive échalote merguez brunch apéritif tartine myrtille
             cuisson tranche marmite saladier passoire salière nappe couvert:nom bouilloire théière carafe gobelet soucoupe
-            couvercle""",
+            couvercle mixeur mélangeur""",
         "entries": [
             W("chips", "chips", "A2", ["crisps (UK), potato chips (US)"], "fpl", "nom",
               [X("On a acheté des chips et des boissons pour la soirée.", "We bought crisps and drinks for the party.")],
@@ -566,7 +569,8 @@ TOPICS = [
             repasser lessive linge toilette
             table salle clé tiroir drap oreiller couverture baignoire lavabo coussin buffet moquette parquet sofa horloge
             ampoule bougie gazon arrosoir matelas seau évier robinet interrupteur tabouret store radiateur couette
-            lave-vaisselle grille-pain penderie cintre séchoir lampadaire cheminée torchon tournevis marteau échelle
+            lave-vaisselle lave-linge laveuse sèche-linge sécheuse serpillière vadrouille
+            grille-pain penderie cintre séchoir lampadaire cheminée torchon tournevis marteau échelle
             ventilateur clim climatisation interphone sous-sol rangement repassage pelouse potager râteau""",
         "entries": [
             W("micro-ondes", "micro-ondes", "A2", ["microwave (oven)"], "m", "nom",
@@ -977,7 +981,8 @@ TOPICS = [
             dictionnaire vocabulaire alphabet verbe pronom adverbe adjectif voyelle syllabe phrase traduction trousse
             écolier lycéen collégien grammaire orthographe pluriel préfixe ponctuation majuscule apostrophe tiret
             paragraphe dissertation révision baccalauréat craie équerre instituteur réfectoire scolarité trimestre
-            prononciation abréviation argot résumé:nom questionnaire définition brouillon:nom""",
+            prononciation abréviation argot résumé:nom questionnaire définition brouillon:nom
+            #qc-sac-d-ecole""",
         "entries": [
             W("agrafeuse", "agrafeuse", "B1", ["stapler"], "f", "nom",
               [X("Tu peux me passer l'agrafeuse ?", "Can you pass me the stapler?")]),
@@ -1009,6 +1014,7 @@ TOPICS = [
               [X("Les enfants jouent dans la cour pendant la récréation.", "The children play in the yard at break.")], synonyms=[A("récré", "familier")], notes="Usually shortened to la récré."),
             W("cartable", "cartable", "A2", ["school bag, satchel"], "m", "nom",
               [X("Il a oublié son cartable dans le bus.", "He left his school bag on the bus.")], region="fr",
+              variants=[A("sac d'école", region="qc", gender="m", card="qc-sac-d-ecole")],
               notes="In Québec, un cartable is a ring binder, and a school bag is un sac d'école."),
         ],
     },

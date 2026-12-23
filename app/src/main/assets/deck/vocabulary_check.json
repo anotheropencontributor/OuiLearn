@@ -227,8 +227,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-conscient-adj",
-   "term": "conscient",
+   "id": "lx-ressortir-verb",
+   "term": "ressortir",
    "level": "B1"
   },
   {
@@ -277,8 +277,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-ronfler-verb",
-   "term": "ronfler",
+   "id": "lx-emballage-noun",
+   "term": "emballage",
    "level": "B1"
   },
   {
@@ -327,8 +327,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-ressusciter-verb",
-   "term": "ressusciter",
+   "id": "lx-trafiquer-verb",
+   "term": "trafiquer",
    "level": "B2"
   },
   {
@@ -347,13 +347,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-envoi-noun",
-   "term": "envoi",
+   "id": "lx-fortement-adv",
+   "term": "fortement",
    "level": "B2"
   },
   {
-   "id": "lx-lavage-noun",
-   "term": "lavage",
+   "id": "lx-glacer-verb",
+   "term": "glacer",
    "level": "B2"
   },
   {
@@ -372,8 +372,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-pondre-verb",
-   "term": "pondre",
+   "id": "lx-poussin-noun",
+   "term": "poussin",
    "level": "B2"
   },
   {
@@ -382,18 +382,18 @@
    "level": "B2"
   },
   {
-   "id": "lx-introuvable-adj",
-   "term": "introuvable",
+   "id": "lx-selectionner-verb",
+   "term": "sélectionner",
    "level": "B2"
   },
   {
-   "id": "lx-epuisant-adj",
-   "term": "épuisant",
+   "id": "lx-rangee-noun",
+   "term": "rangée",
    "level": "B2"
   },
   {
-   "id": "lx-tristement-adv",
-   "term": "tristement",
+   "id": "lx-eventail-noun",
+   "term": "éventail",
    "level": "B2"
   },
   {
@@ -437,8 +437,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-eclaire-adj",
-   "term": "éclairé",
+   "id": "lx-affichage-noun",
+   "term": "affichage",
    "level": "C1"
   },
   {
@@ -462,8 +462,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-gravure-noun",
-   "term": "gravure",
+   "id": "lx-retenu-adj",
+   "term": "retenu",
    "level": "C1"
   },
   {
@@ -567,8 +567,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-santal-noun",
-   "term": "santal",
+   "id": "lx-reveche-adj",
+   "term": "revêche",
    "level": "C2"
   },
   {
@@ -577,8 +577,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-foulure-noun",
-   "term": "foulure",
+   "id": "lx-grimpant-adj",
+   "term": "grimpant",
    "level": "C2"
   },
   {

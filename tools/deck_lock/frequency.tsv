@@ -11879,7 +11879,7 @@ lx-melancolie-noun	mélancolie	nom	C1	f					melancholy (sadness or depression)	c
 lx-melancolique-adj	mélancolique	adjectif	C1						melancholic			
 lx-melange-noun	mélange	nom	B1	m					mixture, blend			
 lx-melanger-verb	mélanger	verbe	A2						to mix, to mix up			
-lx-melangeur-noun	mélangeur	nom	C2	m					mixer (device) | mixer tap			
+lx-melangeur-noun	mélangeur	nom	B2	m					mixer (device) | (Québec) blender | mixer tap			
 lx-melanome-noun	mélanome	nom	C2	m					melanoma			
 lx-melasse-noun	mélasse	nom	C1	f					molasses, treacle | (informal) mess, fix			
 lx-melee-noun	mêlée	nom	C1	f					scrum (in rugby) | fray, scuffle, melee			
@@ -12710,7 +12710,7 @@ lx-nettement-adv	nettement	adverbe	C1						clearly, distinctly | much, markedly 
 lx-nettoyage-noun	nettoyage	nom	B1	m					cleaning			
 lx-nettoyant-noun	nettoyant	nom	C2	m					cleaner (product) | cleaning			
 lx-nettoyer-verb	nettoyer	verbe	A1						to clean | to wipe clean			
-lx-nettoyeur-noun	nettoyeur	nom	C1	mf	nettoyeuse				cleaner | (Québec) dry cleaner's			
+lx-nettoyeur-noun	nettoyeur	nom	B1	mf	nettoyeuse				cleaner | (Québec) dry cleaner's			
 lx-neuf-adj	neuf	adjectif	A2		neuve				new, brand new			Also the number « neuf »: nine.
 lx-neuneu-adj	neuneu	adjectif	C2			familier			(informal) daft, dim			
 lx-neural-adj	neural	adjectif	C1		neurale				neural			
@@ -19095,7 +19095,7 @@ lx-vacher-noun	vacher	nom	C2	mf	vachère				cowherd	cow-boy
 lx-vacherie-noun	vacherie	nom	C2	f		familier			(informal) nasty remark, dirty trick | nastiness			
 lx-vacillant-adj	vacillant	adjectif	C2		vacillante				flickering | unsteady, wobbly | wavering			
 lx-vaciller-verb	vaciller	verbe	C1						to sway, to totter, to wobble | to flicker (of a flame) | to waver			
-lx-vadrouille-noun	vadrouille	nom	C2	f					(informal, en vadrouille) out and about, wandering around | (Québec) mop	balai à franges | serpillière | faubert | balade		
+lx-vadrouille-noun	vadrouille	nom	B2	f					(informal, en vadrouille) out and about, wandering around | (Québec) mop	balai à franges | serpillière (region: fr) | balade		
 lx-vadrouiller-verb	vadrouiller	verbe	C2			familier			(informal) to roam around, to wander about	flâner		
 lx-vagabond-noun	vagabond	nom	B2	mf	vagabonde				vagrant, tramp			
 lx-vagabondage-noun	vagabondage	nom	C2	m					vagabondage			

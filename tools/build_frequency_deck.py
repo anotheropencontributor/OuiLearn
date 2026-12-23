@@ -1798,6 +1798,7 @@ SYNONYM_FIXES = {
     ("webcam", "cam"): {"term": "cam", "register": "familier"},
     ("alcootest", "balloune"): {"term": "balloune", "register": "familier", "region": "qc"},
     ("steward", "agent de bord"): {"term": "agent de bord", "region": "qc"},
+    ("vadrouille", "serpillière"): {"term": "serpillière", "region": "fr"},
     ("sèche-linge", "sécheuse"): {"term": "sécheuse", "region": "qc"},
     ("lave-linge", "laveuse"): {"term": "laveuse", "region": "qc"},
     ("basket-ball", "ballon-panier"): {"term": "ballon-panier", "region": "qc"},

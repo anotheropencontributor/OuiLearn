@@ -47,6 +47,22 @@ class WindowPlaceTest {
     }
 
     @Test
+    fun aSmallScreenKeepsRoomAroundARestoredWindow() {
+        val place = WindowPlace.DEFAULT.fitted(listOf(Rectangle(0, 0, 1366, 768)))
+        assertEquals(1229, place.width)
+        assertEquals(691, place.height)
+        assertEquals(WindowPlace.DEFAULT, WindowPlace.DEFAULT.fitted(listOf(Rectangle(0, 0, 1920, 1080))))
+    }
+
+    @Test
+    fun opensMaximisedOnlyUntilASmallerWindowIsKept() {
+        val store = FileKeyValueStore(File(Files.createTempDirectory("ouilearn").toFile(), "desktop.json").path)
+        assertEquals(true, WindowPlace.read(store).maximized)
+        WindowPlace(100, 80, 1200, 800, false).save(store)
+        assertEquals(false, WindowPlace.read(store).maximized)
+    }
+
+    @Test
     fun readsBackWhatItSaved() {
         val store = FileKeyValueStore(File(Files.createTempDirectory("ouilearn").toFile(), "desktop.json").path)
         assertEquals(WindowPlace.DEFAULT, WindowPlace.read(store))

@@ -122,6 +122,9 @@ import app.ouilearn.ui.components.steppedTextScale
 
 private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
 
+/** How long a window takes to leave full screen, in milliseconds. A Mac slides it back. */
+private val LEAVING_FULL_SCREEN = if (mac) 1000L else 300L
+
 /** Tray icons are for Linux (KDE) and Windows; macOS apps keep to the Dock. */
 private val trayAvailable = !mac && isTraySupported
 
@@ -346,11 +349,23 @@ private fun FrameWindowScope.AppMenu(
             Item(ShortcutAction.TextDefault) { onTextSize(0) }
             Separator()
             val fullScreen = AppShortcuts[ShortcutAction.FullScreen]
+            // Leaving full screen goes back to a maximised window if it came from one.
+            var before by remember { mutableStateOf(WindowPlacement.Floating) }
             CheckboxItem(
                 stringResource(fullScreen.label),
                 checked = state.placement == WindowPlacement.Fullscreen,
                 shortcut = fullScreen.menuKey(),
-                onCheckedChange = { on -> state.placement = if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating },
+                onCheckedChange = { on ->
+                    if (on) before = state.placement
+                    state.placement = if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating
+                    if (!on && before == WindowPlacement.Maximized) {
+                        scope.launch {
+                            // The system ignores this while the window is still leaving full screen.
+                            delay(LEAVING_FULL_SCREEN)
+                            state.placement = before
+                        }
+                    }
+                },
             )
             if (trayAvailable) {
                 CheckboxItem(stringResource(Res.string.desktop_show_in_tray), checked = trayOn, onCheckedChange = onTray)

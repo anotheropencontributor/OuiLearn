@@ -571,7 +571,7 @@
     <string name="note_unsaved">pas encore enregistrée</string>
     <string name="note_title_hint">Titre</string>
     <string name="note_text_hint">Écrivez ou collez ce que vous voulez</string>
-    <string name="note_word_hint">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
+    <string name="note_word_hint">Touchez un mot français pour voir ce qu’il veut dire</string>
     <string name="note_put_back">Remettre le texte</string>
     <string name="note_too_long">C’est trop long pour une note : rien n’a été ajouté. Une note contient jusqu’à %1$s caractères.</string>
     <string name="note_title_too_long">Un titre contient jusqu’à %1$s caractères. Le reste peut aller dans la note.</string>
@@ -2489,6 +2489,7 @@
     <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient où vous en êtes. Écouter lit un texte à voix haute, un paragraphe à la fois. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
+    <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
     <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
     <string name="listen_no_voice_help_click">Ajoutez-en une dans les réglages de l’ordinateur, ou installez eSpeak NG sous Linux, puis revenez. Tout le reste fonctionne sans elle.</string>
     <string name="settings_reminder_help_open">Seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>

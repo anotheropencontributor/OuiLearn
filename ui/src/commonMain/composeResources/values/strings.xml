@@ -585,7 +585,7 @@
     <string name="note_unsaved">not saved yet</string>
     <string name="note_title_hint">Title</string>
     <string name="note_text_hint">Write or paste anything</string>
-    <string name="note_word_hint">Put the cursor on a word to see what it means</string>
+    <string name="note_word_hint">Tap a French word to see what it means</string>
     <string name="note_put_back">Put the text back</string>
     <string name="note_too_long">That is too long for a note, so it wasn’t added. A note holds up to %1$s characters.</string>
     <string name="note_title_too_long">A title has up to %1$s characters. The rest can go in the note.</string>
@@ -2424,6 +2424,7 @@
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Click any word for its meaning, gender, and formality (register), and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
+    <string name="note_word_hint_click">Put the cursor on a word to see what it means</string>
     <string name="listen_tap_click">Click any paragraph to hear it from there</string>
     <string name="listen_no_voice_help_click">Add one in the computer’s settings, or install eSpeak NG on Linux, then come back. Everything else works without it.</string>
     <string name="settings_reminder_help_open">Only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>

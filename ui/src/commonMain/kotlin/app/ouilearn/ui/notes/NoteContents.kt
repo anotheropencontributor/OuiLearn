@@ -94,6 +94,7 @@ import app.ouilearn.ui.components.insertAccent
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.platform.rememberFullDay
@@ -332,7 +333,7 @@ private fun WordLine(editor: NoteEditor, onOpenWord: (String) -> Unit) {
     Surface(color = MaterialTheme.colorScheme.background, shape = MaterialTheme.shapes.medium, border = panelOutline(), modifier = Modifier.fillMaxWidth()) {
         if (word == null) {
             Box(Modifier.heightIn(min = WORD_LINE).padding(horizontal = Spacing.m, vertical = Spacing.s), contentAlignment = Alignment.CenterStart) {
-                Text(stringResource(Res.string.note_word_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(pointerWording(Res.string.note_word_hint)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             return@Surface
         }

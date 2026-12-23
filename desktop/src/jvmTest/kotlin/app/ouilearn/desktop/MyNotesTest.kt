@@ -12,12 +12,14 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -35,6 +37,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
@@ -284,6 +287,22 @@ class MyNotesTest {
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction() and hasText("un fauteuil aussi")).fetchSemanticsNodes().isNotEmpty() }
             click("Undo")
             waitUntil(timeoutMillis = 30_000) { free(app).size == 2 }
+        }
+    }
+
+    /** On a phone the note says to tap a word, so one tap in a note that was only opened to read is enough. */
+    @Test
+    fun oneTapShowsWhatAWordMeans() = withApp { app ->
+        runBlocking { app.container.deck.notes.add("Lundi", "étagère") }
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("My notes")
+            click("Lundi")
+            waitFor("Put the cursor on a word to see what it means")
+            onNode(hasSetTextAction() and hasText("étagère")).performTouchInput { click(Offset(30f, 30f)) }
+            waitFor("Add to my cards")
+            onNode(hasText("shelf", substring = true)).assertExists()
         }
     }
 

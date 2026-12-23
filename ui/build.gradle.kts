@@ -49,9 +49,6 @@ kotlin {
     }
 
     sourceSets {
-        all {
-            languageSettings.optIn("kotlin.time.ExperimentalTime")
-        }
         // The icons beyond material-icons-core that the app uses, copied by tools/copy_icons.py.
         commonMain.get().kotlin.srcDir("src/materialIcons/kotlin")
         commonMain.dependencies {

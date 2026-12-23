@@ -114,7 +114,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -599,7 +598,6 @@ private fun screens(): List<Rectangle> = try {
 }
 
 /** The window's icon (tools/make_desktop_icons.py). */
-@OptIn(ExperimentalResourceApi::class)
 private fun appIcon(): Painter {
     val bytes = DesktopApp::class.java.getResourceAsStream("/ouilearn.png")!!.use { it.readBytes() }
     return BitmapPainter(bytes.decodeToImageBitmap())

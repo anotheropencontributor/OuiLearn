@@ -37,7 +37,6 @@ import org.robolectric.annotation.Config
 class ManifestTest {
     private val context = RuntimeEnvironment.getApplication()
 
-    @Suppress("DEPRECATION")
     private val info = context.packageManager.getPackageInfo(
         context.packageName,
         PackageManager.GET_PERMISSIONS or PackageManager.GET_ACTIVITIES or PackageManager.GET_RECEIVERS or

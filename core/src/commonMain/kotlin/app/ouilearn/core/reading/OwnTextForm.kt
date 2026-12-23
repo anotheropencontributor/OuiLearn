@@ -359,7 +359,7 @@ object OwnTextForm {
     private val ENGLISH_LINE = Regex("""$ENGLISH\s*\|(.*)""", RegexOption.IGNORE_CASE)
 
     /** The first line, with what stands before it. Programs change a hyphen to a dash. */
-    private val BEGINS = Regex("""([>\s]{0,40})OuiLearn[^\p{L}\d:]{0,3}text\s?:\s?(\d+)\s?:""", RegexOption.IGNORE_CASE)
+    private val BEGINS = Regex("""([>\s]{0,40})OuiLearn[^\p{L}\d:]{0,3}text[\s\u00A0\u202F]?:[\s\u00A0\u202F]?(\d+)[\s\u00A0\u202F]?:""", RegexOption.IGNORE_CASE)
 
     private const val LONGEST_WORD = 30
     private const val FULL_LINE = 45

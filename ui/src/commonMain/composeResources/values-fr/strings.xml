@@ -2428,7 +2428,7 @@
     <string name="routine_error_step">«\u00a0%1$s\u00a0» n’est pas une étape. Une étape peut être %2$s.</string>
     <string name="routine_error_day">«\u00a0%1$s\u00a0» n’est pas un jour. Une étape commence par every day, par des jours comme Mon Wed Fri ou, pour une leçon ou un texte, par un premier jour comme from Tue.</string>
     <string name="routine_error_line">Cette ligne n’est pas complète. Il faut un «\u00a0|\u00a0» entre ses parties, comme dans every day | flashcards.</string>
-    <string name="routine_error_no_number">Il manque le nombre à la fin. Il peut aller de 1 à %1$d.</string>
+    <string name="routine_error_no_number">Il faut un seul nombre à la fin de cette étape, de 1 à %1$d.</string>
     <string name="routine_error_number">Le nombre peut aller de 1 à %1$d. Ici, c’est %2$d.</string>
     <string name="routine_error_no_need">Les cartes et les nouveaux mots ne prennent pas de nombre, car chaque personne a le sien. L’étape reste, sans le nombre.</string>
     <string name="routine_error_one_day">Une leçon ou un texte n’a qu’un premier jour, comme from Tue.</string>
@@ -2436,16 +2436,16 @@
     <string name="routine_error_step_twice">Cette étape est déjà dans la semaine, à la ligne %1$d.</string>
     <string name="routine_error_no_week">Cette étape vient avant la première semaine. Ajoutez une ligne au-dessus, comme week 1.</string>
     <string name="routine_error_steps">Une semaine peut compter jusqu’à %1$d étapes.</string>
-    <string name="routine_error_date">«\u00a0%1$s\u00a0» n’est pas une date. Écrivez l’année, le mois et le jour, comme dans 2027-01-11.</string>
+    <string name="routine_error_date">OuiLearn ne sait pas quel jour est «\u00a0%1$s\u00a0». Écrivez l’année, le mois et le jour, comme dans 2027-01-11.</string>
     <string name="routine_error_monday">Cette date n’est pas un lundi. Le lundi de cette semaine-là est le %1$s.</string>
     <string name="routine_error_early">Cette date ne vient pas après celle de la semaine précédente.</string>
-    <string name="routine_error_week_number">Cette semaine n’a pas de numéro. Écrivez week 1, week 2, etc.</string>
+    <string name="routine_error_week_number">Le numéro de cette semaine n’est pas clair. Commencez la ligne par week 1, week 2, etc., puis «\u00a0|\u00a0». Les étapes qui suivent sont aussi laissées de côté.</string>
     <string name="routine_error_week_order">La semaine %1$d vient après une semaine qui a le même numéro ou un numéro plus élevé. Ses étapes sont aussi laissées de côté.</string>
     <string name="routine_error_weeks">Une routine peut compter jusqu’à %1$d semaines.</string>
     <string name="routine_error_about_long">Le sujet d’une semaine peut compter jusqu’à %1$d caractères. Celui-ci en a %2$d\u00a0: la fin est coupée.</string>
     <string name="routine_error_name_long">Le nom peut compter jusqu’à %1$d caractères. Celui-ci en a %2$d\u00a0: la fin est coupée.</string>
     <string name="routine_error_no_name">Il manque le nom. Sous cette ligne, ajoutez «\u00a0course |\u00a0» et un nom.</string>
-    <string name="routine_error_no_end">La routine s’arrête ici sans «\u00a0:end\u00a0»\u00a0: la suite manque peut-être.</string>
+    <string name="routine_error_no_end">La routine s’arrête ici sans «\u00a0:end\u00a0». La fin de cette ligne ou les lignes suivantes manquent peut-être.</string>
     <string name="routine_error_no_weeks">Il n’y a aucune semaine dans cette routine.</string>
     <string name="routine_error_long">Cette routine est trop longue, avec %1$s caractères. Envoyez-la en deux parties qui portent le même nom.</string>
 

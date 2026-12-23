@@ -162,6 +162,10 @@ object CourseForm {
     private val KINDS = WORDS.entries.associate { (kind, word) -> word to kind } +
         mapOf("flashcard" to RoutineKind.Reviews, "expression" to RoutineKind.Expressions, "le ou la" to RoutineKind.LeOuLa, OWN_TEXT to RoutineKind.NamedText)
 
+    private const val MONTH = "(?:jan(?:uary|v(?:ier)?)?|feb(?:ruary)?|f[ée]v(?:r(?:ier)?)?|mar(?:ch|s)?|apr(?:il)?|avr(?:il)?|may|mai|june?|juin|july?|juil(?:let)?|" +
+        "aug(?:ust)?|ao[ûu]t|sept?(?:ember|embre)?|oct(?:ober|obre)?|nov(?:ember|embre)?|dec(?:ember)?|d[ée]c(?:embre)?)\\.?"
+
+    private val FRENCH_DAYS = listOf("lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche")
     private val DAYS = listOf("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
     /** [course] as a message to send, with titles from [names]. */
@@ -173,7 +177,7 @@ object CourseForm {
     private fun lines(course: Course, names: RoutineNames, saved: Boolean): String = buildList {
         course.name?.let { add("course | ${it.asPart()}") }
         for (week in course.weeks) {
-            add(listOfNotNull("week ${week.number}", week.start?.let(::dateText) ?: "".takeIf { week.about?.contains(DATE_LIKE) == true }, week.about?.asPart()).joinToString(" | "))
+            add(listOfNotNull("week ${week.number}", week.start?.let(::dateText) ?: "".takeIf { week.about?.let(::looksLikeDate) == true }, week.about?.asPart()).joinToString(" | "))
             week.items.mapTo(this) { line(it, names, saved) }
         }
         if (saved) addAll(course.later)
@@ -187,7 +191,8 @@ object CourseForm {
             if (days != null && item.kind.named) "from $days" else days ?: EVERY_DAY,
             if (own && !saved) OWN_TEXT else WORDS.getValue(item.kind),
             if (own && !saved) null else item.of,
-            title.takeIf { item.kind.named },
+            // In a note the ID says which one it is, and a title at the end that is the word itself would be read as it.
+            title.takeIf { item.kind.named && !(saved && it.equals(AGAIN, ignoreCase = true)) },
             if (item.kind.named || item.kind.linked) null else item.target.toString(),
             AGAIN.takeIf { item.again },
         ).joinToString(" | ")
@@ -217,7 +222,7 @@ object CourseForm {
         val part = part(message, begin)
         if (part.length > MOST_READ) return ReadCourse(null, listOf(PastedError(null, "", RoutineProblem.TooLong(part.length))))
         val all = pastedLines(part).map { if ('>' in begin.groupValues[1]) unquoted(it) else it }
-        val end = all.indexOfFirst(::isEndLine)
+        val end = all.indexOfFirst { isEndLine(it.trim('|', ' ')) }
         // Whatever a program has put behind the first line is read as one of its own.
         val first = BEGINS.replaceFirst(all.first(), "").takeIf { rest -> rest.any { it.isLetterOrDigit() } }.orEmpty()
         val lines = whole(listOf(first) + all.subList(1, if (end < 0) all.size else end))
@@ -249,16 +254,20 @@ object CourseForm {
 
     private class Line(val number: Int, val text: String)
 
-    /** The lines that aren't empty, each with the rest of it that an email program put on the next one. */
+    /**
+     * The lines that say something, each with the rest of it that an email program put on the next one.
+     * A line with strokes is one of its own even when it can't be read, or a wrong one would go
+     * unnoticed at the end of the one above.
+     */
     private fun whole(lines: List<String>): List<Line> {
         val out = ArrayList<Line>()
         var last = 0
         for ((i, line) in lines.withIndex()) {
-            val text = line.replace(BULLET, "")
+            val text = line.map { if (it.isWhitespace()) ' ' else it }.joinToString("").replace(BULLET, "")
             val above = out.lastOrNull()
             when {
-                text.isEmpty() -> {}
-                last >= FULL_LINE && above != null && !isStart(text) -> out[out.lastIndex] = Line(above.number, above.text + " " + text)
+                RULE.matches(text) -> {}
+                last >= FULL_LINE && above != null && !isStart(text) && isRest(text, above.text) -> out[out.lastIndex] = Line(above.number, above.text + " " + text)
                 else -> out += Line(i + 1, text)
             }
             last = line.length
@@ -266,19 +275,37 @@ object CourseForm {
         return out
     }
 
+    /** Whether [line] can be the end of the title in [above], which has no stroke after it but the one before `again`. */
+    private fun isRest(line: String, above: String): Boolean =
+        '|' !in line || partsOf(line).last().equals(AGAIN, ignoreCase = true) || (line.startsWith('|') && !above.startsWith('|'))
+
+    /**
+     * What stands between the strokes of [line]. A table has one at each end too, and an assistant can
+     * put marks around a word to make it bold.
+     */
+    private fun partsOf(line: String): List<String> =
+        line.removePrefix("|").split('|').map { it.trim { c -> c.isWhitespace() || c in MARKS } }.dropLastWhile { it.isEmpty() }
+
     /** Whether [line] starts as the ones of this form do. */
-    private fun isStart(line: String): Boolean =
-        if ('|' in line) line.substringBefore('|').trim().let { COURSE.matches(it) || WEEK.matches(it) || whenOf(it) != null } else WEEK_ALONE.matches(line)
+    private fun isStart(line: String): Boolean {
+        val parts = partsOf(line)
+        val first = parts.firstOrNull() ?: return false
+        return if (parts.size > 1) COURSE.matches(first) || WEEK.matches(first) || whenOf(first) != null else WEEK_ALONE.matches(first)
+    }
 
     /** The days that [text] says, with whether they are the first ones: null days are every day. */
     private fun whenOf(text: String): When? {
         val said = text.lowercase().replace(SPACES, " ").trim()
         if (said in ALWAYS) return When(null, from = false)
         val from = said.startsWith("from ")
-        val names = said.removePrefix("from ").split(BETWEEN_DAYS).filter { it.isNotEmpty() && it != "and" }
-        val days = names.map { name -> DAYS.indexOfFirst { name.length > 2 && it.startsWith(name.removeSuffix(".")) } + 1 }
+        val names = said.removePrefix("from ").split(BETWEEN_DAYS).filter { it.isNotEmpty() && it != "and" && it != "et" }
+        val days = names.map { dayOfWeek(it.removeSuffix(".")) }
         return if (days.isEmpty() || 0 in days) null else When(days.toSet(), from)
     }
+
+    /** From 1 for Monday, or 0 when [name] isn't a day in English or French. No short name of one is a day in the other. */
+    private fun dayOfWeek(name: String): Int =
+        if (name.length < 3) 0 else maxOf(DAYS.indexOfFirst { it.startsWith(name) || name == it + "s" }, FRENCH_DAYS.indexOfFirst { it.startsWith(name) || name == it + "s" }) + 1
 
     private class When(val days: Set<Int>?, val from: Boolean)
 
@@ -303,17 +330,23 @@ object CourseForm {
         }
 
         private fun read(line: Line) {
-            val parts = line.text.split('|').map { it.trim() }.dropLastWhile { it.isEmpty() }
+            // What is saved has no marks but those the learner wrote.
+            val parts = if (names == null) line.text.split('|').map { it.trim() }.dropLastWhile { it.isEmpty() } else partsOf(line.text)
             val first = parts.firstOrNull().orEmpty()
             val problem = when {
                 COURSE.matches(first) && parts.size > 1 -> course(parts.drop(1).joinToString(" "))
                 WEEK.matches(first) -> week(first, parts.drop(1), line)
+                isOtherWeek(first, parts) -> RoutineProblem.NoWeekNumber.also { skips = true }
                 parts.size < 2 -> RoutineProblem.NotALine.also { leaveOut() }
                 skips -> null
                 else -> step(first, parts.drop(1), line).also { if (it != null && it != RoutineProblem.NumberNotNeeded) leaveOut() }
             }
             if (problem != null) errors += PastedError(line.number, line.text, problem)
         }
+
+        /** Whether a line such as « Weeks 3-4 » or « Unit 3 » starts something new. Its steps mustn't go to the week above. */
+        private fun isOtherWeek(first: String, parts: List<String>): Boolean =
+            names != null && (OTHER_WEEK.containsMatchIn(first) || (first.any { it.isDigit() } && parts.size > 1 && parts[1].lowercase().replace(SPACES, " ") !in KINDS)) && whenOf(first) == null
 
         private fun leaveOut() {
             val week = weeks.lastOrNull()?.takeUnless { skips } ?: return
@@ -337,17 +370,19 @@ object CourseForm {
             }
             skips = problem != null
             if (number == null || problem != null) return problem
-            val dated = parts.firstOrNull()?.takeIf { DATE_LIKE.containsMatchIn(it) || parts.size > 1 }
+            val dated = parts.firstOrNull()?.takeIf { looksLikeDate(it) || parts.size > 1 }
             val about = parts.drop(if (dated == null) 0 else 1).joinToString(" ")
             val day = dated?.let(::dayOf)
             val before = weeks.lastOrNull { it.start != null }?.start
             val wrong = when {
                 dated.isNullOrEmpty() -> null
                 day == null -> RoutineProblem.NoSuchDate(dated)
+                names == null -> null
                 Routine.isoDayOf(day) != 1 -> RoutineProblem.NotMonday(day)
                 before != null && day <= before -> RoutineProblem.DateTooEarly
                 else -> null
             }
+            // A message can move one week past the next. What was saved keeps both dates.
             weeks += CourseWeek(number, day.takeIf { wrong == null }, Routine.plainName(about))
             stepLines.clear()
             // Both can be wrong with one line, and each has its own reason.
@@ -389,6 +424,10 @@ object CourseForm {
         }
     }
 
+    /** Whether [text], alone after the number of a week, is when it starts and not what it is about: « Unit 2.1 » isn't. */
+    private fun looksLikeDate(text: String): Boolean =
+        DATE_LIKE.containsMatchIn(text) || (text.none { it.isLetter() } && SHORT_DATE.containsMatchIn(text)) || WRITTEN_DATE.matches(text.lowercase())
+
     /** The epoch day of a [date] such as 2027-01-25, or null for one that doesn't exist. */
     internal fun dayOf(date: String): Long? {
         val (year, month, day) = DATE.matchEntire(date.trim())?.destructured?.let { (y, m, d) -> Triple(y.toInt(), m.toInt(), d.toInt()) } ?: return null
@@ -410,15 +449,26 @@ object CourseForm {
 
     private fun Int.twoDigits() = toString().padStart(2, '0')
 
-    private val ALWAYS = setOf(EVERY_DAY, "everyday", "each day", "daily")
+    private val ALWAYS = setOf(EVERY_DAY, "everyday", "each day", "daily", "tous les jours", "chaque jour")
     private val BETWEEN_DAYS = Regex("[\\s,;/&+]+")
     private val SPACES = Regex("\\s+")
-    private val BULLET = Regex("^[-*•]\\s+")
+
+    /** What lists have before each line, with the sign that Word uses, and the marks of a heading. */
+    private val BULLET = Regex("^(?:[•·▪◦‣\\uF0B7\\uF0A7]\\s*|(?:[-*–—§o]|#{1,6}|\\d{1,2}[.)])\\s+)")
+
+    /** An empty line, or the one under the first of a table. */
+    private val RULE = Regex("[\\s|:*_=`–—-]*")
+    private const val MARKS = "*_`\\"
     private val COURSE = Regex("course", RegexOption.IGNORE_CASE)
-    private val WEEK = Regex("week\\b\\s*(.*?)\\s*:?", RegexOption.IGNORE_CASE)
-    private val WEEK_ALONE = Regex("week\\s+\\d+\\s*:?", RegexOption.IGNORE_CASE)
+    private val WEEK = Regex("(?:week|semaine)(?!\\p{L})\\s*(.*?)\\s*:?", RegexOption.IGNORE_CASE)
+    private val WEEK_ALONE = Regex("(?:week|semaine)\\s*\\d+\\s*:?", RegexOption.IGNORE_CASE)
+    private val OTHER_WEEK = Regex("^(?:weeks?|semaines?)(?!\\p{L})", RegexOption.IGNORE_CASE)
     private val NUMBER = Regex("(\\d{1,6})(?:\\s.*)?")
-    private val DATE_LIKE = Regex("\\d[-/.\\u2010-\\u2015]\\d")
+    private val DATE_LIKE = Regex("\\d[-/.\\u2010-\\u2015]\\d{1,2}[-/.\\u2010-\\u2015]\\d")
+    private val SHORT_DATE = Regex("\\d[-/.\\u2010-\\u2015]\\d")
+
+    /** « January 25 », « 25 janvier 2027 », and the like. */
+    private val WRITTEN_DATE = Regex("(?:le |from )?(?:\\d{1,2}(?:st|nd|rd|th|er)? $MONTH|$MONTH \\d{1,2}(?:st|nd|rd|th)?)(?:,? \\d{4})?")
     private val DATE = Regex("(\\d{4})[-\\u2010-\\u2015](\\d{1,2})[-\\u2010-\\u2015](\\d{1,2})")
     private val YEARS = 2000..2199
     private const val DAYS_TO_1970 = 719_468L
@@ -430,8 +480,11 @@ object CourseForm {
     /** Far more than a routine can have, so that a message of any length is read in a moment. */
     private const val MOST_READ = 100_000
 
-    /** The first line, with what stands before it. Programs change a hyphen to a dash. */
     private val LATER = Regex("""^\+\s?\p{L}[^|]*\|""")
-    private val BEGINS = Regex("""([>\s]{0,40})OuiLearn[^\p{L}\d:]{0,3}routine\s?:\s?$FORM\s?:""", RegexOption.IGNORE_CASE)
-    private val NEXT = Regex("""[>\s]{0,40}OuiLearn[^\p{L}\d:]{0,3}(?:text|routine)\s?:\s?\d+\s?:""", RegexOption.IGNORE_CASE)
+
+    private const val SPACE = """\s\u00A0\u202F"""
+
+    /** The first line, with what stands before it. Programs change a hyphen to a dash, and French ones put a no-break space before a colon. */
+    private val BEGINS = Regex("""([>\s]{0,40})OuiLearn[^\p{L}\d:]{0,3}routine[$SPACE]?:[$SPACE]?$FORM[$SPACE]?:""", RegexOption.IGNORE_CASE)
+    private val NEXT = Regex("""[>\s]{0,40}OuiLearn[^\p{L}\d:]{0,3}(?:text|routine)[$SPACE]?:[$SPACE]?\d+[$SPACE]?:""", RegexOption.IGNORE_CASE)
 }

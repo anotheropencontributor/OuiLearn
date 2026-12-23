@@ -280,6 +280,84 @@ class CourseFormTest {
         assertEquals(false, "quiz" in CourseForm.write(course, names))
     }
 
+    /** Word, email, and French keyboards put no-break spaces where the form has plain ones. */
+    @Test
+    fun everyKindOfSpaceIsASpace() {
+        for (space in listOf("\u00A0", "\u202F", "\u2009")) {
+            val lines = listOf("OuiLearn-routine:2:", "course | A", "week 1 | 2027-01-25 | Le passé", "every day | flashcards", "Mon Wed | le or la | 10 answers", "from Tue | lesson | a2-went", ":end")
+            val read = CourseForm.read(lines.joinToString("\n") { it.replace(" ", space) }, names)
+            assertEquals(CourseForm.read(lines.joinToString("\n"), names), read)
+            assertEquals(emptyList(), read?.errors)
+        }
+        val french = "OuiLearn-routine\u00A0:2\u202F:\ncourse | A\nweek 1\n\u00A0:end"
+        assertEquals(ReadCourse(Course("A", listOf(CourseWeek(1)))), CourseForm.read(french, names))
+        assertEquals(SharedRoutine.InWeeks, RoutineCode.read(french))
+        assertEquals(french, CourseForm.only(french))
+    }
+
+    /** An assistant can answer with a list, a table, or words in bold. */
+    @Test
+    fun marksOfAListOrATableAreNoPartOfALine() {
+        val plain = read("week 1 | 2027-01-25 | Le passé", "every day | flashcards", "Mon | topic | food | 10")
+        for (mark in listOf("• ", "•", "·\t", "o\t", "\uF0B7\t", "– ", "- ", "1. ", "2) ", "### ")) {
+            assertEquals(plain, read("${mark}week 1 | 2027-01-25 | Le passé", "${mark}every day | flashcards", "${mark}Mon | topic | food | 10"), mark)
+        }
+        assertEquals(plain, read("**week 1 | 2027-01-25 | Le passé**", "*every day* | flashcards", "**Mon** | `topic` | `food` | 10"))
+        assertEquals(plain, read("| week 1 | 2027-01-25 | Le passé |", "| --- | --- | --- | --- |", "| every day | flashcards | | |", "| Mon | topic | food | 10 |"))
+        assertEquals(emptyList(), CourseForm.read("| OuiLearn-routine:2: |\n| course | A |\n| week 1 |\n| :end |", names)?.errors)
+        // What the learner wrote in a subject stays in what is saved.
+        val marked = Course("A", listOf(CourseWeek(1, about = "*si* et « que »")))
+        assertEquals(marked, CourseForm.ofSaved("A", CourseForm.saved(marked, names)))
+    }
+
+    @Test
+    fun daysAndWeeksCanBeInFrench() {
+        assertEquals(listOf(setOf(1, 3, 5), setOf(2), Routine.ALL_DAYS), steps("lun mer ven | le or la | 10", "Mardi | topic | food | 5", "Tous les jours | flashcards").map { it.days })
+        assertEquals(setOf(6, 7), steps("samedi et dim. | le or la | 10").single().days)
+        assertEquals(setOf(2, 4), steps("Tuesdays, Thursdays | le or la | 10").single().days)
+        assertEquals(listOf(1, 2), read("Semaine 1", "every day | flashcards", "semaine 2 | 2027-01-25").course!!.weeks.map { it.number })
+    }
+
+    /** Steps under a line that starts something else mustn't end up in the week above, or the line itself in a title. */
+    @Test
+    fun aWeekThatIsNotUnderstoodKeepsItsStepsOutOfTheOneBefore() {
+        for (line in listOf("Weeks 2-3 | 2027-01-25 | Food", "Unit 2 | Food", "2 | 2027-01-25 | Food", "Week 2 (Jan 25) | Food")) {
+            val read = read("week 1", "from Tue | lesson | a2-went | Say where you went and what you did there", line, "Mon | topic | food | 5")
+            assertEquals(listOf(5 to RoutineProblem.NoWeekNumber), read.errors.map { it.line to it.problem }, line)
+            assertEquals(1, read.course!!.weeks.single().items.size, line)
+        }
+        val read = read("week 1", "from Tue | lesson | a2-went | Say where you went and what you did there", "weekdays | le or la | 10")
+        assertEquals(listOf(5 to RoutineProblem.NoSuchDay("weekdays")), read.errors.map { it.line to it.problem })
+    }
+
+    @Test
+    fun aDateAloneIsADateHoweverItIsWritten() {
+        for (date in listOf("25/01/2027", "01/25", "January 25, 2027", "Jan. 25", "le 25 janvier", "1er février 2027", "25 Jan 2027")) {
+            assertEquals(listOf<RoutineProblem>(RoutineProblem.NoSuchDate(date)), read("week 1 | $date", "every day | flashcards").errors.map { it.problem })
+        }
+        for (about in listOf("Unité 2.1", "Unit 1-2: food", "Marché 2", "March 2027", "Le 14 juillet en France")) {
+            val read = read("week 1 | $about", "every day | flashcards")
+            assertEquals(emptyList(), read.errors)
+            assertEquals(about, read.course!!.weeks.single().about)
+        }
+    }
+
+    /** Two weeks can have one date once a message has moved the first. Neither is lost when the routine is saved. */
+    @Test
+    fun savedDatesStayAsTheyAre() {
+        val course = Course("A", listOf(CourseWeek(1, monday), CourseWeek(2, monday + 14), CourseWeek(3, monday + 14), CourseWeek(4, monday + 7)))
+        assertEquals(course, CourseForm.ofSaved("A", CourseForm.saved(course, names)))
+    }
+
+    @Test
+    fun aTextCanBeCalledAgain() {
+        val names = names(mapOf("Again" to "note-1", "?!" to "note-2"))
+        val course = Course("A", listOf(CourseWeek(1, items = listOf(RoutineItem(RoutineKind.NamedText, of = "note-1", days = setOf(1)), RoutineItem(RoutineKind.NamedText, of = "note-2", again = true)))))
+        assertEquals(course, CourseForm.ofSaved("A", CourseForm.saved(course, names)))
+        assertEquals(ReadCourse(course), CourseForm.read(CourseForm.write(course, names), names))
+        assertNull(names.findOwn("…"))
+    }
+
     @Test
     fun aSubjectThatLooksLikeADateStaysOne() {
         val course = Course("A", listOf(CourseWeek(1, about = "2027-01-25"), CourseWeek(2, about = "Unit 3-4 and 5")))

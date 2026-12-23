@@ -2362,7 +2362,7 @@
     <string name="routine_error_step">“%1$s” isn’t a step. A step can be %2$s.</string>
     <string name="routine_error_day">“%1$s” isn’t a day. A step starts with every day, with days such as Mon Wed Fri, or for a lesson or text with a first day such as from Tue.</string>
     <string name="routine_error_line">This line isn’t complete. It needs a “|” between its parts, as in every day | flashcards.</string>
-    <string name="routine_error_no_number">The number is missing at the end. It can be from 1 to %1$d.</string>
+    <string name="routine_error_no_number">This step needs one number at the end, from 1 to %1$d.</string>
     <string name="routine_error_number">The number can be from 1 to %1$d. This one is %2$d.</string>
     <string name="routine_error_no_need">Flashcards and new words take no number, as each learner has their own. The step stays, without the number.</string>
     <string name="routine_error_one_day">A lesson or text has only one first day, such as from Tue.</string>
@@ -2370,16 +2370,16 @@
     <string name="routine_error_step_twice">This step is in the week already, on line %1$d.</string>
     <string name="routine_error_no_week">This step comes before the first week. Add a line above it, such as week 1.</string>
     <string name="routine_error_steps">A week can have up to %1$d steps.</string>
-    <string name="routine_error_date">“%1$s” isn’t a date. Write the year, month, and day, as in 2027-01-11.</string>
+    <string name="routine_error_date">OuiLearn can’t tell which day “%1$s” is. Write the year, month, and day, as in 2027-01-11.</string>
     <string name="routine_error_monday">This date isn’t a Monday. The Monday of that week is %1$s.</string>
     <string name="routine_error_early">This date isn’t later than the one of the week before.</string>
-    <string name="routine_error_week_number">This week has no number. Write week 1, week 2, and so on.</string>
+    <string name="routine_error_week_number">The number of this week isn’t clear. Start the line with week 1, week 2, and so on, then “|”. The steps under it are left out too.</string>
     <string name="routine_error_week_order">Week %1$d comes after a week with the same number or a higher one. Its steps are left out too.</string>
     <string name="routine_error_weeks">A routine can have up to %1$d weeks.</string>
     <string name="routine_error_about_long">The subject of a week can have up to %1$d characters. This one has %2$d, so its end is cut off.</string>
     <string name="routine_error_name_long">The name can have up to %1$d characters. This one has %2$d, so its end is cut off.</string>
     <string name="routine_error_no_name">The name is missing. Under this line, add “course |” and a name.</string>
-    <string name="routine_error_no_end">The routine stops here without “:end”, so the rest of it may be missing.</string>
+    <string name="routine_error_no_end">The routine stops here without “:end”. The end of this line, or lines after it, may be missing.</string>
     <string name="routine_error_no_weeks">There’s no week in this routine.</string>
     <string name="routine_error_long">This routine is too long, with %1$s characters. Send it in two parts with the same name.</string>
 

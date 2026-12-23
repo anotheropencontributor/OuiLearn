@@ -170,6 +170,8 @@ internal fun TopicGrid(topics: List<Topic>, ui: TopicsUi, columns: Int, onOpen: 
         },
         columns = columns,
         nameLines = 2,
+        // As many as a tall phone shows. The others would hold the page up.
+        rows = 7,
     )
 }
 

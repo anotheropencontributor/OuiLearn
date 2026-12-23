@@ -72,15 +72,16 @@ data class Tile(
  * its lines and bars level at the bottom. A name may take [nameLines] lines. Where one would need
  * more, at a large text size or on a narrow page, there are fewer columns, and in the end each tile
  * takes the whole width. It measures the room first, so it can't stand in a parent that asks for its
- * natural size ([IntrinsicSize]).
+ * natural size ([IntrinsicSize]). While the page slides in, only the first [rows] are there.
  */
 @Composable
-fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2, nameLines: Int = 1) {
+fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2, nameLines: Int = 1, rows: Int = Int.MAX_VALUE) {
+    val there = if (slidIn()) Int.MAX_VALUE else rows
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val fit = tileFit(tiles, columns, nameLines)
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
             if (fit != null) {
-                tiles.chunked(fit.columns).forEach { row ->
+                tiles.chunked(fit.columns).take(there).forEach { row ->
                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
                         val bars = row.any { it.progress != null }
                         row.forEach { TileInGrid(it, fit, bars, Modifier.weight(1f).fillMaxHeight()) }
@@ -88,7 +89,7 @@ fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2,
                     }
                 }
             } else {
-                tiles.forEach { TileInRow(it) }
+                tiles.take(there).forEach { TileInRow(it) }
             }
         }
     }

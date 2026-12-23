@@ -18,6 +18,7 @@ import app.ouilearn.core.text.PastedError
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.text.isEndLine
 import app.ouilearn.core.text.pastedLines
+import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.text.startsLine
 import app.ouilearn.core.text.unquoted
 
@@ -231,7 +232,7 @@ object CourseForm {
         val end = endOf(all)
         // Whatever a program has put behind the first line is read as one of its own.
         val first = BEGINS.replaceFirst(all.first(), "").takeIf { rest -> rest.any { it.isLetterOrDigit() } }.orEmpty()
-        val lines = whole(listOf(first) + all.subList(1, if (end < 0) all.size else end).map { if (isEnd(it)) "" else it })
+        val lines = whole(listOf(first) + all.subList(1, if (end < 0) all.size else end).map { if (isEnd(it)) "" else it }, names)
         // Without an end, what a person or a program wrote under the routine isn't a part of it.
         val read = Reader(if (end >= 0) lines else lines.dropLastWhile { !isStart(it.text) }, names)
         val errors = read.errors.toMutableList()
@@ -254,21 +255,55 @@ object CourseForm {
 
     /**
      * Which of the [lines] of a message is the last of the routine, or -1 when it has none. Someone who adds
-     * a week can write it under the old `:end`, so one with steps after it isn't the last.
+     * a week can write it under the old `:end`, so one with steps after it isn't the last. Nor is one with a
+     * week after it and then another `:end`.
      */
     fun endOf(lines: List<String>): Int {
-        val lastStep = lines.indexOfLast { line -> line.removePrefix("|").split('|').let { it.size > 1 && it[1].asWord() in KINDS && whenOf(it[0]) != null } }
-        val ends = lines.indices.filter { isEnd(lines[it]) }
-        // What an assistant says about a step under the routine has a mark before it, so it isn't one.
-        return if (ends.isEmpty()) -1 else ends.firstOrNull { it > lastStep } ?: -1
+        val texts = lines.map { spaced(plainLine(it)) }
+        val ends = texts.indices.filter { isEnd(texts[it]) }
+        val first = ends.firstOrNull() ?: return -1
+        val above = texts.take(first).map { partsOf(it.replace(BULLET, "")) }
+        val inList = texts.subList(minOf(1, first), first).any { BULLET.containsMatchIn(it) && isStep(partsOf(it.replace(BULLET, ""))) }
+        val weeks = above.mapNotNull(::weekOf)
+        // Under a week that the routine doesn't have, a step can be one of another week again.
+        val newWeek = (first..texts.lastIndex).firstOrNull { i -> weekOf(partsOf(texts[i].replace(BULLET, ""))).let { it != null && it !in weeks } } ?: texts.size
+        val lastStep = (texts.lastIndex downTo first).firstOrNull { i ->
+            val step = partsOf(texts[i].replace(BULLET, ""))
+            isStep(step) && (inList || !BULLET.containsMatchIn(texts[i]) || isNew(step, if (i > newWeek) emptyList() else above))
+        } ?: -1
+        val end = ends.firstOrNull { it > lastStep } ?: return -1
+        val lastStart = (ends.last() downTo end).firstOrNull { isStart(texts[it].replace(BULLET, "")) } ?: end
+        return ends.first { it >= lastStart }
     }
+
+    private fun weekOf(parts: List<String>): Int? = parts.firstOrNull()?.let(WEEK::matchEntire)?.groupValues?.get(1)?.toIntOrNull()
+
+    private fun isStep(parts: List<String>) = parts.size > 1 && parts[1].asWord() in KINDS && whenOf(parts[0]) != null
+
+    /**
+     * Whether [step], in a list under a routine that is none itself, is one that somebody added. An assistant
+     * lists what it wasn't sure of there: steps that are [above] already, or with its reason in the last part.
+     */
+    private fun isNew(step: List<String>, above: List<List<String>>): Boolean {
+        val kind = KINDS.getValue(step[1].asWord())
+        if (!kind.named) return (if (kind.linked) step.size == 2 else step.last().all(Char::isDigit)) && above.none { it.withoutTitle() == step.withoutTitle() }
+        val of = step.getOrNull(2) ?: return false
+        val isName = step[1].asWord() == OWN_TEXT || of.all { it.isLetterOrDigit() || it == '-' }
+        return isName && above.none { it.size > 2 && KINDS[it[1].asWord()] == kind && of.startsWith(it[2], ignoreCase = true) }
+    }
+
+    /** The days, the word, the name, and the number of a step, as an assistant can quote it without the title. */
+    private fun List<String>.withoutTitle() = (take(3) + takeLast(1)).map { it.asWord() }
 
     /** How a second routine in [message] starts, after the [part] that is read. An older one in an answered email isn't news. */
     private fun another(message: String, part: String, begin: MatchResult): String? =
         BEGINS.findAll(message, begin.range.last + 1)
             .filter { '>' !in it.groupValues[1] && startsLine(message, it.range.first + it.groupValues[1].length) }
-            .map { part(message, it).trim() }.firstOrNull { it != part.trim() }
-            ?.let { pastedLines(it).filter(String::isNotEmpty).take(2).joinToString("\n") }
+            .map { linesUpToEnd(part(message, it)) }.firstOrNull { it.size > 1 && it != linesUpToEnd(part) }
+            ?.take(2)?.joinToString("\n")
+
+    private fun linesUpToEnd(part: String): List<String> =
+        pastedLines(part).let { lines -> endOf(lines).let { if (it < 0) lines else lines.take(it) } }.filter(String::isNotEmpty)
 
     /**
      * The routine called [name] that [saved] made these [lines] of. Its names were known when it was saved,
@@ -276,7 +311,7 @@ object CourseForm {
      */
     fun ofSaved(name: String, lines: String): Course =
         pastedLines(lines).partition(LATER::containsMatchIn).let { (later, known) ->
-            Course(name.ifBlank { null }, Reader(whole(known), names = null).weeks, later)
+            Course(name.ifBlank { null }, Reader(whole(known, names = null), names = null).weeks, later)
         }
 
     private class Line(val number: Int, val text: String)
@@ -284,17 +319,17 @@ object CourseForm {
     /**
      * The lines that say something, each with the rest of it that an email program put on the next one.
      * A line with strokes is one of its own even when it can't be read, or a wrong one would go
-     * unnoticed at the end of the one above.
+     * unnoticed at the end of the one above. So would one without strokes under a title that is all there.
      */
-    private fun whole(lines: List<String>): List<Line> {
+    private fun whole(lines: List<String>, names: RoutineNames?): List<Line> {
         val out = ArrayList<Line>()
         var last = 0
         for ((i, line) in lines.withIndex()) {
-            val text = line.map { if (it.isWhitespace()) ' ' else it }.joinToString("").replace(BULLET, "")
+            val text = spaced(line).replace(BULLET, "")
             val above = out.lastOrNull()
             when {
                 RULE.matches(text) -> {}
-                last >= FULL_LINE && above != null && !isStart(text) && isRest(text, above.text) -> out[out.lastIndex] = Line(above.number, above.text + " " + text)
+                last >= FULL_LINE && above != null && !isStart(text) && isRest(text, above.text, names) -> out[out.lastIndex] = Line(above.number, above.text + " " + text)
                 else -> out += Line(i + 1, text)
             }
             last = line.length
@@ -303,10 +338,18 @@ object CourseForm {
     }
 
     /** Whether [line] can be the end of the title in [above], which has no stroke after it but the one before `again`. */
-    private fun isRest(line: String, above: String): Boolean {
-        if ('|' !in line) return !isBareStep(line)
+    private fun isRest(line: String, above: String, names: RoutineNames?): Boolean {
+        if ('|' !in line) return line.none(Char::isLetterOrDigit) || (!isBareStep(line) && !isWhole(above, names))
         val parts = partsOf(line)
         return (parts.size <= 2 && parts.lastOrNull().equals(AGAIN, ignoreCase = true)) || (line.startsWith('|') && !above.startsWith('|'))
+    }
+
+    /** Whether [line] names a lesson or text and ends with its title, or with `again`, so that no more of it can come. */
+    private fun isWhole(line: String, names: RoutineNames?): Boolean {
+        val parts = partsOf(line)
+        val kind = parts.getOrNull(1)?.let { KINDS[it.asWord()] } ?: return false
+        if (names == null || !kind.named || parts.size < 4 || line.endsWith('|')) return false
+        return parts.last().equals(AGAIN, ignoreCase = true) || names.isTitle(kind, parts[2], parts.last())
     }
 
     /** Whether [line] is a step without its strokes, such as « every day flashcards ». Those of a table can be tabs. */
@@ -317,6 +360,9 @@ object CourseForm {
             KINDS.keys.any { rest == it || rest.startsWith("$it ") } && whenOf(words.take(n).joinToString(" ")) != null
         }
     }
+
+    /** [line] with nothing but plain spaces between its words. */
+    private fun spaced(line: String): String = line.map { if (it.isWhitespace()) ' ' else it }.joinToString("")
 
     private fun String.asWord() = lowercase().replace(SPACES, " ").trim()
 
@@ -438,8 +484,10 @@ object CourseForm {
             val week = weeks.lastOrNull() ?: return RoutineProblem.NoWeekYet
             if (!kind.named && days.from) return RoutineProblem.FromNotHere
             if (kind.named && (days.days?.size ?: 1) > 1) return RoutineProblem.OneDayOnly
-            val again = kind.named && parts.size > 2 && parts.last().equals(AGAIN, ignoreCase = true)
-            val rest = parts.drop(1).let { if (again) it.dropLast(1) else it }
+            val again = if (kind.named) parts.indexOfLast { it.equals(AGAIN, ignoreCase = true) }.takeIf { it > 1 } else null
+            val rest = parts.filterIndexed { i, _ -> i > 0 && i != again }
+            // Written behind the title, without a stroke.
+            val alsoAgain = names != null && kind.named && rest.size > 1 && rest.last().endsWith(" $AGAIN", ignoreCase = true) && names.isTitle(kind, rest[0], rest.last().dropLast(AGAIN.length))
             // A conjugation without a tense goes for any of them. One that has it after the number still has it.
             val which = if (kind == RoutineKind.Conjugation) rest.firstOrNull { !NUMBER.matches(it) } else rest.firstOrNull()?.takeIf { kind.needsOf }
             if (which?.isEmpty() ?: kind.needsOf) return RoutineProblem.NameMissing(kind)
@@ -456,13 +504,26 @@ object CourseForm {
                 if (amount == null) return RoutineProblem.NoNumber(kind.maxTarget)
                 if (amount !in 1..kind.maxTarget) return RoutineProblem.NumberOutOfRange(amount, kind.maxTarget)
             }
-            if (names != null && which == null) others.firstOrNull { it.any(Char::isLetterOrDigit) && !NUMBER.matches(it) }?.let { return RoutineProblem.NotUsed(it) }
-            val item = RoutineItem(kind, if (kind.linked || kind.named) kind.suggested else amount ?: kind.suggested, of, days.days ?: Routine.ALL_DAYS.takeIf { !kind.named }, again)
+            if (names != null && word != OWN_TEXT) others.firstOrNull { isLost(it, kind, of, amount, names) }?.let { return RoutineProblem.NotUsed(it) }
+            val item = RoutineItem(kind, if (kind.linked || kind.named) kind.suggested else amount ?: kind.suggested, of, days.days ?: Routine.ALL_DAYS.takeIf { !kind.named }, again != null || alsoAgain)
             stepLines[item.step]?.let { return RoutineProblem.StepTwice(it) }
             if (week.items.size >= Routine.MAX_ITEMS) return RoutineProblem.TooManySteps
             stepLines[item.step] = line.number
             weeks[weeks.lastIndex] = week.copy(items = week.items + item)
             return if (kind.linked && amount != null) RoutineProblem.NumberNotNeeded else null
+        }
+
+        /**
+         * Whether [part] says something that a step of [kind] for [of] and [amount] would be without: a second
+         * name or number, or anything beside a step that has no name. Other words can be a title, for people to read.
+         */
+        private fun isLost(part: String, kind: RoutineKind, of: String?, amount: Int?, names: RoutineNames): Boolean {
+            val number = NUMBER.matchEntire(part)?.groupValues?.get(1)?.toIntOrNull()
+            return when {
+                number != null && !kind.named -> !kind.linked && number != amount
+                of == null -> part.any(Char::isLetterOrDigit)
+                else -> names.find(kind, part).let { it != null && it != of }
+            }
         }
     }
 

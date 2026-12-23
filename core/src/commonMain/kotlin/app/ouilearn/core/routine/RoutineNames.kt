@@ -72,6 +72,10 @@ class RoutineNames(
     /** What the lesson, text, or topic of [step] is called, or null for one that isn't known. */
     fun titleOf(step: RoutineStep): String? = byId[step.kind]?.get(step.of?.lowercase())?.title ?: own.entries.firstOrNull { it.value == step.of }?.key
 
+    /** Whether [text] is the title of the lesson or text that [written] stands for. */
+    fun isTitle(kind: RoutineKind, written: String, text: String): Boolean =
+        find(kind, written)?.let { byId[kind]?.get(it.lowercase()) }?.let { plainTitle(it.title) == plainTitle(text) } == true
+
     /**
      * Up to three names that could have been meant by [written], which had [title] beside it, the closest
      * first. A slip in the name counts most, then its words: what it says it is about has to be most of what

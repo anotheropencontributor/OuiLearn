@@ -34,11 +34,14 @@ import org.robolectric.shadows.ShadowSystemClock
 @Config(sdk = [36], application = Application::class)
 class SteadyClockTest {
     /** How far the clock moves on, in milliseconds, for frames that come this many milliseconds after each other. */
-    private fun steps(vararg waits: Int): List<Long> {
+    private fun steps(vararg waits: Int, reading: () -> Boolean = { false }): List<Long> {
         var now = 1_000_000_000L
-        val clock = SteadyClock(object : MonotonicFrameClock {
-            override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R = onFrame(now)
-        })
+        val clock = SteadyClock(
+            object : MonotonicFrameClock {
+                override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R = onFrame(now)
+            },
+            reading,
+        )
         return runBlocking {
             var last = clock.withFrameNanos { it }
             waits.map { wait ->
@@ -72,6 +75,28 @@ class SteadyClockTest {
         val late = IntArray(10) { 100 }
         assertEquals(List(5) { 0L } + List(3) { 16L } + listOf(100L, 100L), afterACalm(*late))
         assertEquals("once it has caught up", listOf(8L, 16L), afterACalm(*late, 8, 50).takeLast(2))
+    }
+
+    /** Whether a page is reading in each frame, the first of which only starts the clock. */
+    private fun pageReads(vararg frames: Boolean): () -> Boolean {
+        val left = ArrayDeque(listOf(false) + frames.toList())
+        return { left.removeFirst() }
+    }
+
+    @Test
+    fun aSlideWaitsForWhatThePageReads() =
+        assertEquals(listOf(10L, 0L, 0L, 10L, 10L), steps(10, 10, 10, 10, 10, reading = pageReads(false, true, true, false, false)))
+
+    @Test
+    fun itWaitsNoLongerThanAThirdOfASecond() {
+        val reads = BooleanArray(40) { true }
+        assertEquals(List(30) { 0L } + List(10) { 10L }, steps(*IntArray(40) { 10 }, reading = pageReads(*reads)))
+    }
+
+    @Test
+    fun theNextPageGetsTheWholeWait() {
+        val reads = BooleanArray(40) { true } + false + BooleanArray(35) { true }
+        assertEquals(List(30) { 0L } + List(5) { 10L }, steps(*IntArray(76) { 10 }, reading = pageReads(*reads)).takeLast(35))
     }
 
     @Test

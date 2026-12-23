@@ -93,6 +93,7 @@ import app.ouilearn.data.NotePage
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.CentredOverviewFrame
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.Confetti
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndHeading
@@ -295,6 +296,7 @@ private fun LessonPage(
     val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     app.ouilearn.ui.platform.BackHandler(enabled = resumed && ui.stage == LessonStage.Practise) { vm.review() }
+    ComeInWith(ready = lesson != null)
     PageScaffold(
         modifier = swipes,
         topBar = {

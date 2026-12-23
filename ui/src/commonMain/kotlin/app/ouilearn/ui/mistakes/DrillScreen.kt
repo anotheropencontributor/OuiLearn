@@ -44,6 +44,7 @@ import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
@@ -129,6 +130,7 @@ fun DrillScreen(mistakeId: String?, onBack: () -> Unit, onOpenMistake: (String) 
     val taught by produceState<Set<String>?>(null) { value = container.content.lessons().lessons.flatMapTo(HashSet()) { it.mistakes } }
     val title = mistakeId?.let { id -> file?.mistakes?.firstOrNull { it.id == id }?.shownTitle() } ?: stringResource(Res.string.mistakes_mix_title)
 
+    ComeInWith(ready = file != null)
     PageScaffold(
         topBar = {
             val report = held?.value?.current?.let(drills::getOrNull)?.let { (mistake, drill) ->

@@ -58,6 +58,7 @@ import app.ouilearn.core.deck.SituationGroup
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -134,6 +135,7 @@ fun SituationsScreen(
     // Open folders, kept as one string so it survives rotation and process death. Null until one is pressed.
     var openIds by rememberSaveable { mutableStateOf<String?>(null) }
     var shown by rememberSaveable { mutableStateOf<String?>(null) }
+    ComeInWith(ready = book != null)
     PageScaffold(
         topBar = {
             BackBar(stringResource(Res.string.sayit_tab_situations), onBack) { InfoButton(FeatureInfo.Situations) }

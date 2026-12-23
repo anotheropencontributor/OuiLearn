@@ -66,6 +66,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MenuItem
@@ -127,6 +128,7 @@ fun CourseScreen(id: String, onBack: () -> Unit, open: CourseLinks, start: Int? 
     var picking by rememberSaveable { mutableStateOf(false) }
     var adding by rememberSaveable { mutableStateOf(false) }
     BackWhenGone(courses != null && kept == null, onBack)
+    ComeInWith(ready = kept != null && own != null && today != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val s = own
         val day = today?.today
@@ -253,6 +255,7 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
     val kept = courses?.firstOrNull { it.id == id }
     val week = kept?.course?.week(number)
     BackWhenGone(courses != null && week == null, onBack)
+    ComeInWith(ready = kept != null && own != null)
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_week, number), onBack) { if (kept != null && week != null) WeekActions(kept, week, vm, open.share) } }) { padding ->
         val s = own ?: return@PageScaffold
         if (kept == null || week == null) return@PageScaffold

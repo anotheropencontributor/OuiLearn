@@ -51,6 +51,7 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.Ask
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.KeyHandler
@@ -173,6 +174,7 @@ fun PractiseScreen(onBack: () -> Unit) {
     val drill by vm.state.collectAsStateWithLifecycle()
     // Nothing here is lost on leaving, so a swipe to the right goes back; once the answers show, a
     // swipe to the left brings another situation.
+    ComeInWith(ready = drill != null)
     PageScaffold(
         modifier = Modifier.sideSwipe(accepts = { it == Swipe.Previous || drill?.revealed == true }) { way ->
             if (way == Swipe.Previous) onBack() else vm.next()

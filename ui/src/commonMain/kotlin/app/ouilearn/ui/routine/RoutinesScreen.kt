@@ -58,6 +58,7 @@ import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.Settings
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PLACE_INSET
@@ -115,6 +116,7 @@ fun RoutinesScreen(onBack: () -> Unit, onOpen: (code: String) -> Unit, onCourse:
     val vm = routineViewModel()
     val settings by vm.settings.collectAsStateWithLifecycle()
     val courses by vm.courses.collectAsStateWithLifecycle()
+    ComeInWith(ready = settings != null && courses != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * readingScale()
         PageColumn(if (columns) WIDEST else ReadableWidth) {

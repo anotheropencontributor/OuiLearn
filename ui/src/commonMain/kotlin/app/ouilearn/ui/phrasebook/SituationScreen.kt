@@ -43,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.NotePage
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.Overview
@@ -240,6 +241,7 @@ private fun SituationPage(
     }
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
 
+    if (onBack != null) ComeInWith(ready = ui != null)
     PageScaffold(
         topBar = {
             BackBar(fr(ui?.situation?.title(french).orEmpty()), onBack) {

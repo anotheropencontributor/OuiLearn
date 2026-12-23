@@ -59,6 +59,7 @@ import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ChoiceKeyHint
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
@@ -188,6 +189,7 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     }
     val title = stringResource(Res.string.conj_title)
 
+    ComeInWith(ready = verbs != null)
     TrainerColumn(starts = !started && !changing) {
         PageScaffold(
             topBar = {

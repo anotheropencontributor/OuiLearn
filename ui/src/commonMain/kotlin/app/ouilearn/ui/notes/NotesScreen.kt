@@ -67,6 +67,7 @@ import app.ouilearn.data.StudyDay
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.NoteRoute
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -214,6 +215,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: (@Composabl
                 }
             }
         }
+        ComeInWith(ready = ui != null)
         PageScaffold(
             topBar = {
                 BackBar(stringResource(Res.string.notes_title), onBack) {

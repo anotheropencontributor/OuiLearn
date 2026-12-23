@@ -81,6 +81,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CentredColumn
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.FrenchText
@@ -275,6 +276,7 @@ fun GenderScreen(
     }
     val leave = { if (changing) changing = false else onBack() }
 
+    ComeInWith(ready = settings != null && file != null)
     TrainerColumn(starts = !changing) {
         PageScaffold(
             topBar = {

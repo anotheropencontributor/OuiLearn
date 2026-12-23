@@ -57,6 +57,7 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -117,6 +118,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
         vm.add(step)
         onAdded(step)
     }
+    ComeInWith(ready = settings != null)
     picking?.let { kind ->
         PageColumn { PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add) }
         return

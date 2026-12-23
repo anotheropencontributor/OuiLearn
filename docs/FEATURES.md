@@ -343,6 +343,23 @@ A card on Progress and one on Today show it, and both open its page, as the **Ro
 - `OwnTexts.arriving` gives each step its text when the message comes in. A text the learner has already is used as it is, and one that is missing or incomplete leaves its step out and is counted on the page. New ones are added when the routine is used, saved, or added to theirs, and Undo takes them out again.
 - On Android, a message shared or selected in another app opens at once, a text on its own page and a routine here (`Launch.Received`). `OpenNotes` hands the message over whole. If Android closes the app while a very long one is open, only the routine's code comes back, and the page then says that the texts are missing.
 
+#### Routines in weeks
+
+Code: `core/routine/Course.kt`, `core/routine/CourseForm.kt`, `data/Courses.kt`, `ui/routine/CourseScreen.kt`, `ui/routine/CourseGet.kt`.
+
+- A `Course` has a name and up to 40 weeks. Each `CourseWeek` has a number, up to 12 steps, and maybe the Monday it starts on and what it is about. A week without steps is a week off. The code says course, and the app always says routine.
+- The learner uses one week at a time. **Use week 3** makes it the routine in use like any other, with the ID of its course and its number (`Routine.course`, `Routine.week`). Today, reminders, and the streak know nothing of weeks. A week off can't be used, so the routine stays as it was.
+- The next week takes the place of the one in use, which isn't added to the 20 saved routines, since its course still has it. Only a week the learner changed on the routine page is saved, and only the last such week of each course (`Routines.after`).
+- `Course.next` picks the week that the pages offer. With dates it is the week of today, or else the next to come, and a Sunday counts with the week after it. Without dates, or after the last one, it is the week after the one in use.
+- When a week with a date has started and an earlier one is in use, the routine page says so and offers the new one. It never changes by itself.
+- A course stands first under **Saved** in **My routines** and opens on its weeks (`CourseScreen`). A week has a page with its steps, which are changed on the same pages as those of a routine, and each change is saved at once. Changing the week in use changes the routine as well, unless the learner had changed that. A wide window has the weeks, the open week, and the open step beside each other.
+- `CourseForm` reads and writes the lines of a message, from `OuiLearn-routine:2:` to `:end`. The numbers of a step are never above those that the step pages allow. Lines that an email broke in two are joined, and text around the message is ignored.
+- An unknown name is an error, never a guess. `RoutineNames.close` finds up to three names that come near it, by a slip in the letters, by the title written after it, or by the words in it.
+- `RoutineGetScreen` shows `PastedErrors` first when a line can't be used, and then the weeks without those lines. A wide window has the message itself beside them, with its lines numbered, to correct and check again.
+- Nothing is saved until the learner uses a week, saves the routine for later, or opens a week to change it. If they have one with the same name, the weeks in the message replace those with the same numbers, and the others stay. They can keep both instead.
+- `from Thu | my text | Une fin de semaine à Québec` names a text of the learner's own by its title. **Share this routine** puts those texts under the routine, as with a code. The app looks for the title in the message first, then in Reading.
+- `docs/COURSE-ROUTINES.md` explains the lines and lists every name they can have. `tools/build_course_routines.py` writes it from the content (see [CONTENT.md](CONTENT.md#course-routinesmd)).
+
 ### Streak
 
 Code: `StatsRepository`, `RoutineTracker`, `ActivityProgress`.

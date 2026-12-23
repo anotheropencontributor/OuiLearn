@@ -218,9 +218,25 @@ A backup can hold another text of a note than the device it is restored on, and 
 - Links and words of both sides are kept.
 - The same backup restored twice changes nothing the second time.
 
+### Routines in weeks
+
+A routine in weeks is a free note of the kind `Course`, for the same reasons as a text of the learner's own, below. `Courses` (data) reads and writes them. Its title is the name of the routine, and its text has a line for each week and one for each step:
+
+```
+week 3 | 2027-01-25 | The past with être
+every day | flashcards
+Mon Wed Fri | conjugation | PasseCompose | 10
+from Tue | lesson | a2-went | Say where you went
+from Thu | text | note-1b2c3d | Une fin de semaine à Québec
+```
+
+These are the lines of a message without its first and last ones and without the `course` line. A text of the learner's own goes by its ID here, and by its title in a message, where the word is `my text`. A step with a name the app no longer has stays in the note. A later version starts any other line with `+`, a word, and a stroke. This version keeps those lines at the end and leaves them out of messages.
+
+The week in use is in the `routine` setting like any routine, with `course` (the ID of the note) and `week` (its number). Deleting the course leaves that routine as it is. Earlier versions skip both. 2.0.0-beta.1 shows the note in My notes, in the lines above, and 1.2.0 refuses a backup with one.
+
 ### The learner's own texts
 
-A text the learner adds to Reading is a free note of the kind `Text`, so it needed no new table and no new version of the backup. Everything above holds for it. `OwnTexts` (data) reads and writes them. My notes, its count, and the search of notes leave them out, but the message after a restore or **Take notes from a backup** counts them with the notes.
+A text the learner adds to Reading is a free note of the kind `Text`, so it needed no new table and no new version of the backup. Everything above holds for it. `OwnTexts` (data) reads and writes them. My notes, its count, and the search of notes leave them out, as they do routines in weeks, but the message after a restore or **Take notes from a backup** counts them with the notes.
 
 The note's title is the title of the text. Its text has a line for the English title, the level, and the source, where there are any, and then the paragraphs:
 
@@ -267,8 +283,9 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Sorting history | `Learn`, `Unsure`, `Familiar`, `Ignore` |
 | Names in `activity_counts` | `gender_right`, `mistake_drills`, `situation_drills`, `conjugation_right`, `expressions_right`, `constructions_right`, `linking_right`, `day`, `day_` and a routine step (`day_LeOuLa`, and from 2.0.0 `day_Conjugation:Imparfait`, `day_Topic:`, `day_NamedLesson:`, or `day_NamedText:` and an ID), `read_today_day`, `routine_celebrated`: the keys of the preferences file they came from; `goal_checked` (from 1.0.1); and `rest_checked` and `cards_split` (from 2.0.0) |
 | Codes of shared routines | `OuiLearn-routine:1:` and `:end`, the letter for each `RoutineKind`, and the order of the fields (`RoutineCode`). `RoutineCodeTest` pins them |
+| Routines in weeks (`free_notes.text`, backups, and shared messages) | `OuiLearn-routine:2:` and `:end` around a message, and the words before and between the strokes: `course`, `week`, `every day`, `from`, `Mon` to `Sun`, `again`, `my text`, and the word for each `RoutineKind` (`CourseForm`). `CourseFormTest` pins them |
 | The learner's own texts (`free_notes.text`, backups, and shared messages) | `OuiLearn-text:1:` and `:end` around a message, and the words before the strokes: `title`, `title in English`, `level`, `from`, `fr`, and `en` (`OwnTextForm`). `OwnTextFormTest` pins them |
-| Routine items and goals (the `routine` and `saved_routines` settings, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays`. From 2.0.0 an item can also have `of` (a `VerbTense` or an ID), `days`, `again` (a lesson or text to do once more), and `from` (the epoch day a lesson or text is asked for), and the routine a `name`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
+| Routine items and goals (the `routine` and `saved_routines` settings, backups) | The names of `RoutineKind` and `GoalKind`, such as `LeOuLa` and `StreakDays`. From 2.0.0 an item can also have `of` (a `VerbTense` or an ID), `days`, `again` (a lesson or text to do once more), and `from` (the epoch day a lesson or text is asked for), and the routine a `name`. From 2.0.0-beta.2 it can also have `course` and `week`. Earlier versions skip those, and leave out items and goals of a kind they don't know |
 | Practice choices kept on the device, and what Today offers to continue | The names of `ConjugationMode`, `TranslationDirection`, `VerbTense`, `PhraseKind`, `PhraseExercise`, `GenderPractice`, and `ActivityKind` |
 | Trainers in `trainer_results` (settings, backups) | The names of `Trainer`: `Conjugation`, `Gender`, `Expressions`, `Constructions`, `LinkingWords`, and `Mistakes` |
 
@@ -335,7 +352,7 @@ A **lesson** has `id`, `correct` and `total` (the best run), `runs`, `lastRun`, 
 A **free note** has these fields:
 
 - `id`, `title`, and `text`
-- `kind`: `Written`, `Kept` for a sentence or a verb the learner kept, with the French as its title, `Pasted` for a text shared from another app, or, from 2.0.0-beta.2, `Text` for a text of the learner's own in Reading, in the lines described under [The learner's own texts](#the-learners-own-texts)
+- `kind`: `Written`, `Kept` for a sentence or a verb the learner kept, with the French as its title, `Pasted` for a text shared from another app, or, from 2.0.0-beta.2, `Text` for a text of the learner's own in Reading and `Course` for a routine in weeks, in the lines described under [The learner's own texts](#the-learners-own-texts) and [Routines in weeks](#routines-in-weeks)
 - `createdAt` and `updatedAt`, which are times
 - `versions`: the times of the earlier texts it grew from, as far as they have been in a backup
 - `links`: each with a `kind` and a `targetId`
@@ -403,6 +420,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |
 | `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |
 | `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |
+| `CourseFormTest` (core), `CoursesTest` (data), `CoursePagesTest` (desktop) | A routine in weeks comes back as it was from its message and its note, each wrong line is named, and using another week keeps the streak, the saved routines, and a week the learner changed |
 | `OwnTextFormTest` (core), `OwnTextsTest` (data), `OwnTextPagesTest` (desktop) | A text of the learner's own comes back as it was from its message and its note, a message with mistakes names each one, and deleting a text or using a routine that brings one can be undone |
 | `DatabaseUpgradeTest` (data) | A database from an earlier version opens on the desktop's driver with its progress, and one that can't be updated on a full disk stays as it was |
 | `BackupFormatTest` (core) | Backups from every version load, also behind a byte-order mark, and so do the encrypted layout and gzipped and compressed backups. Newer fields are skipped, and a newer format is refused |

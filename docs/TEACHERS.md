@@ -38,6 +38,23 @@ A few things to know:
 - The message needs OuiLearn 2.0.0 or later.
 - A routine you share holds none of your own progress, goals, or notes. A text you added yourself goes along in full, so share only one you wrote or may copy.
 
+## A routine for every week of a course
+
+One message can hold a routine for each week. Students paste it once and choose the week they are in. When a week with a date starts, the page of their routine offers it. Nothing changes by itself.
+
+These routines are plain lines, such as `Tue Thu | topic | food | 10`. [COURSE-ROUTINES.md](COURSE-ROUTINES.md) explains them and lists all the lessons, texts, topics, and tenses they can name. You can write the lines yourself, or give that file to an AI assistant with your course outline and ask for a draft. Take the students' names and anything else about them out of the outline first.
+
+1. Copy the whole answer, open your routine, and choose **Change**, then **Paste a routine**. A computer is easiest, since it shows the message and the errors side by side.
+2. If a line can't be used, the app says which one and why, and gives names that come close. Choose **Copy the errors** and send them back to whoever wrote the lines, or correct them yourself.
+3. Choose **Save for later**, then open the routine in **My routines**. Look at each week: whether the lessons match what you teach, whether the texts are short enough, and whether the dates are right. You can change, add, or take out any step.
+4. Choose **Share this routine** at the top.
+
+If you change a week later, open it and choose **Share this week** in the menu (⋮). When students paste it, it replaces that week and leaves the others as they are. Keep the name of the routine the same, since the app goes by it.
+
+A student has one routine in use at a time, so one with two courses has to choose. In a week without steps, they keep the routine they have.
+
+These messages need OuiLearn 2.0.0 or later as well.
+
 ## What comes back to you
 
 Nothing does. OuiLearn has no server, so you can't see who used a routine, or whether they did it. A student who wants you to know can tell you, or show you their screen.

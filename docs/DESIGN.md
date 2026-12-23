@@ -315,6 +315,14 @@ A routine can go from one learner to another, or to a second device, as a messag
 
 A routine that arrives is shown before it changes anything. Using it leaves the level, the daily goal, new cards a day, the goals, and the streak as they were, and the routine it replaces is kept to go back to.
 
+### Routines in weeks
+
+A course book or a class moves on every week, so a routine can have several weeks. The learner picks each new week, and the app only says when one has started. A plan that changed by itself could take away a lesson they were in the middle of.
+
+These routines are written in plain lines and not in a code, because people write them outside the app and correct them there. A slip in one line would otherwise lose the whole plan. The app names each line it can't use and keeps the rest. It offers names that come close and never picks one, since a wrong lesson would look right to whoever reads the plan.
+
+The pages say routine and week, never course or class. Someone who learns alone can plan a month with them.
+
 ### No server
 
 Feedback and card corrections open a pre-filled GitHub issue in the browser. There is no account, sync service, or analytics. The Android app doesn't request the INTERNET permission.

@@ -67,7 +67,7 @@ class RoutineNames(
     }
 
     /** The ID of the learner's text called [title]. */
-    fun findOwn(title: String): String? = plainTitle(title).let { wanted -> own.entries.firstOrNull { plainTitle(it.key) == wanted }?.value }
+    fun findOwn(title: String): String? = own[title] ?: plainTitle(title).ifEmpty { null }?.let { wanted -> own.entries.firstOrNull { plainTitle(it.key) == wanted }?.value }
 
     /** What the lesson, text, or topic of [step] is called, or null for one that isn't known. */
     fun titleOf(step: RoutineStep): String? = byId[step.kind]?.get(step.of?.lowercase())?.title ?: own.entries.firstOrNull { it.value == step.of }?.key

@@ -197,6 +197,33 @@ class CoursesTest {
         assertEquals(1, routine().items.size)
     }
 
+    /** A step that was too much for the learner doesn't come back because another of the week changed. */
+    @Test
+    fun aStepTheLearnerTookOutStaysOut() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        settings.update { it.copy(routine = it.routine.copy(items = it.routine.items.filterNot { item -> item.kind == RoutineKind.LeOuLa })) }
+        val conjugation = RoutineItem(RoutineKind.Conjugation, 10, "Present", days = setOf(1))
+        courses.change(id, 1) { it.copy(items = it.items + conjugation) }
+        assertEquals(listOf(RoutineKind.NamedLesson, RoutineKind.Conjugation), routine().items.map { it.kind })
+        assertEquals(3, courses.get(id)!!.week(1)!!.items.size)
+    }
+
+    /** Whoever gives a changed week a name of its own wants to keep it. */
+    @Test
+    fun aChangedWeekWithItsOwnNameStays() = runBlocking {
+        val id = courses.keep(sent).id
+        val change: (Settings) -> Settings = { it.copy(routine = it.routine.plusSteps(Routine(items = listOf(RoutineItem(RoutineKind.Expressions))))) }
+        use(id, 1)
+        settings.update(change)
+        use(id, 2)
+        routines.rename(saved().first(), "Ma semaine")
+        assertEquals(listOf("Ma semaine", "Moi"), saved().map { it.name })
+        settings.update(change)
+        use(id, 4)
+        assertEquals(listOf("French 102", "Ma semaine", "Moi"), saved().map { it.name })
+    }
+
     @Test
     fun aRoutineThatChangedIsPutInThePlaceOfTheOneItWas() = runBlocking {
         val id = courses.keep(sent).id
@@ -259,6 +286,23 @@ class CoursesTest {
         val (lines, sent) = courses.message(Course("Textes", listOf(CourseWeek(1, items = steps))))
         assertEquals("OuiLearn-routine:2:\ncourse | Textes\nweek 1\nevery day | my text | Un poème\n:end", lines)
         assertEquals(listOf(poem), sent)
+    }
+
+    /** Two of the learner's texts can have one title, and a message names a text by it. */
+    @Test
+    fun textsWithOneTitleStayApartInAMessage() = runBlocking {
+        val first = OwnText("Un poème", listOf(OwnParagraph("Un vers")))
+        val second = OwnText("Un poème", listOf(OwnParagraph("Un autre vers")))
+        val steps = listOf(texts.add(first), texts.add(second)).map { RoutineItem(RoutineKind.NamedText, of = it) }
+        val course = Course("Textes", listOf(CourseWeek(1, items = steps)))
+        val (lines, sent) = courses.message(course)
+        assertEquals(listOf(first, second.copy(title = "Un poème (2)")), sent)
+        val message = lines + sent.joinToString("") { "\n\n" + OwnTextForm.write(it) }
+        assertEquals("the texts that are here", course, courses.arriving(message)!!.read.course)
+        texts.all().forEach { texts.delete(it.id) }
+        val arriving = courses.arriving(message)!!
+        assertTrue(arriving.read.errors.isEmpty())
+        assertEquals(sent, arriving.read.course!!.weeks.single().items.map { arriving.texts[it.of] })
     }
 
     /** A topic that was renamed since is found under its new ID, as in the settings. */

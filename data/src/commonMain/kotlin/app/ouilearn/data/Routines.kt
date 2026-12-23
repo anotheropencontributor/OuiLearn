@@ -51,11 +51,14 @@ class Routines(
         return settings.current().savedRoutines.any { it.samePlanAs(plan) }
     }
 
-    /** Calls the saved routine [plan] by another [name]. */
+    /**
+     * Calls the saved routine [plan] by another [name]. A week of a course is then one of the learner's
+     * own, and the next changed week doesn't take its place.
+     */
     suspend fun rename(plan: Routine, name: String) = settings.update { s ->
-        val named = plan.copy(name = name).sanitized()
+        val named = plan.copy(name = name).sanitized().let { if (it.name == plan.name) it else it.copy(course = null, week = null) }
         if (s.savedRoutines.any { it.samePlanAs(named) }) s
-        else s.copy(savedRoutines = s.savedRoutines.map { if (it.samePlanAs(plan)) it.copy(name = named.name) else it })
+        else s.copy(savedRoutines = s.savedRoutines.map { if (it.samePlanAs(plan)) it.copy(name = named.name, course = named.course, week = named.week) else it })
     }
 
     /** Takes [plan] from the saved routines. Returns what puts it back where it was, if there is still room. */

@@ -86,7 +86,7 @@ class Courses internal constructor(
 
     /** The names a routine can use here and now. [sent] are the titles of texts that aren't here yet, with the IDs they go by. */
     suspend fun names(sent: Map<String, String> = emptyMap()): RoutineNames =
-        RoutineNames(content.lessons().lessons, content.grammarPoints(), content.reading().texts, content.topics(), texts.all().associate { it.title to it.id } + sent, content.idChanges())
+        RoutineNames(content.lessons().lessons, content.grammarPoints(), content.reading().texts, content.topics(), texts.all().asReversed().associate { it.title to it.id } + sent, content.idChanges())
 
     /** The first routine in weeks in [message], or null when there is none. The texts it names follow it in the message, or are here already. */
     suspend fun arriving(message: String): ArrivingCourse? {
@@ -110,8 +110,15 @@ class Courses internal constructor(
         val own = texts.all().associate { it.id to it.own }
         fun isMine(item: RoutineItem) = item.kind == RoutineKind.NamedText && isOwnText(item.of.orEmpty())
         val sent = course.copy(weeks = course.weeks.map { week -> week.copy(items = week.items.filter { !isMine(it) || own[it.of] != null }) })
-        val used = sent.weeks.flatMap { it.items }.filter(::isMine).map { it.of }.distinct()
-        return CourseForm.write(sent, names()) to used.mapNotNull { own[it] }
+        // A message names a text by its title, so a second one with the same title gets a number.
+        val titles = LinkedHashMap<String, String>()
+        val texts = sent.weeks.flatMap { it.items }.filter(::isMine).mapNotNull { it.of }.distinct().mapNotNull { id ->
+            val text = own[id] ?: return@mapNotNull null
+            val title = generateSequence(1) { it + 1 }.map { if (it == 1) text.title else "${text.title.take(OwnText.TITLE - 5)} ($it)" }.first { it !in titles }
+            titles[title] = id
+            text.copy(title = title)
+        }
+        return CourseForm.write(sent, names(titles)) to texts
     }
 
     /**
@@ -182,9 +189,9 @@ class Courses internal constructor(
         val mine = items.associateBy { it.step }
         val same = new.items.mapNotNullTo(HashSet()) { item -> item.step.takeIf { was[it] == item && new.start == old.start } }
         val items = plan.items.mapNotNull { item ->
-            // A lesson or text that is done and taken out doesn't come back.
-            if (item.kind.named && item.step in was && item.step !in mine) null
-            else if (item.step in same) mine[item.step]?.let { if (it.kind.named) it else item } ?: item
+            // What the learner took out doesn't come back, whether a lesson was done or a step was too much.
+            if (item.step in was && item.step !in mine) null
+            else if (item.step in same && item.kind.named) mine[item.step]
             else item.acceptedOn(today)
         }
         return if (items.isEmpty()) this else copy(items = items, days = plan.days, name = plan.name)

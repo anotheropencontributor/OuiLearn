@@ -42,7 +42,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -68,6 +68,7 @@ import app.ouilearn.ui.components.TileGrid
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
@@ -202,6 +203,7 @@ private fun TopicRow(topic: Topic, count: TopicCount?, bars: Boolean, inFocus: B
             .clip(MaterialTheme.shapes.medium)
             .then(if (open) Modifier.background(colors.secondaryContainer) else Modifier)
             .clickable(role = Role.Button, onClick = onClick)
+            .semantics { if (open) selected = true }
             .padding(horizontal = PLACE_INSET, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
     ) {
@@ -214,7 +216,7 @@ private fun TopicRow(topic: Topic, count: TopicCount?, bars: Boolean, inFocus: B
                     startedShort(count),
                     style = MaterialTheme.typography.bodySmall,
                     color = if (open) colors.onSecondaryContainer else colors.onSurfaceVariant,
-                    modifier = Modifier.semantics { contentDescription = spoken },
+                    modifier = Modifier.readAs(spoken),
                 )
             }
         }

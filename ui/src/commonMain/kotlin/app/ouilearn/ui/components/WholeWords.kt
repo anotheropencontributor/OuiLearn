@@ -54,7 +54,7 @@ class WholeWords(private val min: TextUnit, private val max: TextUnit) : TextAut
     }
 }
 
-private fun TextLayoutResult.splitsWord(text: String): Boolean =
+internal fun TextLayoutResult.splitsWord(text: String): Boolean =
     (0 until lineCount - 1).any { line ->
         val end = getLineEnd(line)
         end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()
@@ -115,6 +115,10 @@ private fun TextMeasurer.wrap(labels: List<String>, style: TextStyle, width: Flo
     }
 
 private val SMALLEST_LABEL = 10.sp
+
+/** The smallest a label gets where nothing else keeps its words whole. At the largest text sizes that is still about its usual size. */
+@Composable
+internal fun smallestLabel(): TextUnit = SMALLEST_LABEL * (1.4f / LocalDensity.current.fontScale).coerceIn(0.6f, 1f)
 
 private const val SHARED_STEP = 0.5f
 

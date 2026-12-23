@@ -68,7 +68,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -149,6 +148,7 @@ import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.reportItem
@@ -392,7 +392,7 @@ private fun LearnPage(
             item {
                 Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
                         SelectableText { Text(fr(lesson.tip), style = MaterialTheme.typography.bodyLarge) }
                     }
                 }
@@ -473,10 +473,11 @@ private fun LearnPage(
                                 AssistChip(
                                     onClick = { onWordChip(w.id) },
                                     label = { Text(fr(w.term), modifier = Modifier.padding(vertical = 6.dp)) },
-                                    // The tick alone says nothing to TalkBack.
-                                    modifier = if (w.started) Modifier.semantics { stateDescription = studied } else Modifier,
                                     leadingIcon = if (w.started) {
-                                        { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) }
+                                        {
+                                            // The tick alone says nothing to a screen reader.
+                                            Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize).readAs(studied))
+                                        }
                                     } else {
                                         null
                                     },

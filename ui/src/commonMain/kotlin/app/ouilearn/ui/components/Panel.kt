@@ -31,6 +31,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.LocalHighContrast
@@ -46,13 +49,16 @@ fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
     Card(modifier, shape = MaterialTheme.shapes.large, colors = panelColors(), border = panelOutline(), content = content)
 }
 
-/** A [Panel] that opens something when pressed. A [Chevron] in it moves with the press. [open] tints the one whose page is beside the list. */
+/** A [Panel] that opens something when pressed. A [Chevron] in it moves with the press. [open] tints the one whose page is beside the list, and a screen reader hears it as selected. */
 @Composable
 fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val presses = remember { MutableInteractionSource() }
     Card(
         onClick = onClick,
-        modifier = modifier,
+        modifier = modifier.semantics {
+            role = Role.Button
+            if (open) selected = true
+        },
         shape = MaterialTheme.shapes.large,
         colors = if (open) {
             CardDefaults.cardColors(MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.colorScheme.onSecondaryContainer)

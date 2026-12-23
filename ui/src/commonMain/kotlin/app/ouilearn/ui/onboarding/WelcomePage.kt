@@ -52,10 +52,12 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Region
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.appLanguageLabel
+import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.rememberLanguageSettings
@@ -97,6 +99,7 @@ internal fun WelcomePage(
                 AnnotatedString(stringResource(Res.string.onboarding_title), SpanStyle(localeList = LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR"))),
                 style = MaterialTheme.typography.headlineMedium,
                 modifier = Modifier.semantics { heading() },
+                autoSize = WholeWords(min = 20.sp, max = MaterialTheme.typography.headlineMedium.fontSize),
             )
             SetupLine(stringResource(Res.string.setup_body))
             SetupLink(Icons.Outlined.SettingsBackupRestore, stringResource(Res.string.setup_backup), enabled, Modifier.padding(top = Spacing.s), restore.pick)

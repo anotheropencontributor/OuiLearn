@@ -62,6 +62,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -97,6 +98,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.platform.rememberFullDay
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.note_label
 import app.ouilearn.ui.res.note_put_back
 import app.ouilearn.ui.res.note_saved
 import app.ouilearn.ui.res.note_text_hint
@@ -250,13 +252,14 @@ private fun TitleField(editor: NoteEditor, modifier: Modifier, onDone: () -> Uni
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false, imeAction = ImeAction.Next),
         keyboardActions = KeyboardActions(onNext = { onDone() }),
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-        decorationBox = { field -> Hinted(editor.title.text.isEmpty(), hint, style) { field() } },
+        decorationBox = { field -> Hinted(editor.title.text.isEmpty(), hint, name = hint, style) { field() } },
     )
 }
 
 @Composable
-private fun Hinted(empty: Boolean, hint: String, style: androidx.compose.ui.text.TextStyle, field: @Composable () -> Unit) {
-    Box {
+private fun Hinted(empty: Boolean, hint: String, name: String, style: androidx.compose.ui.text.TextStyle, field: @Composable () -> Unit) {
+    // Once something is written the hint is gone, and with it the field's name for a screen reader.
+    Box(if (empty) Modifier else Modifier.semantics { contentDescription = name }) {
         if (empty) Text(hint, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant)
         field()
     }
@@ -315,7 +318,7 @@ private fun TextField(editor: NoteEditor, viewport: Dp, minHeight: Dp, modifier:
         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
         visualTransformation = transformation,
         onTextLayout = { layout = it },
-        decorationBox = { field -> Hinted(editor.text.text.isEmpty() && editor.note.isRead, stringResource(Res.string.note_text_hint), style) { field() } },
+        decorationBox = { field -> Hinted(editor.text.text.isEmpty() && editor.note.isRead, stringResource(Res.string.note_text_hint), stringResource(Res.string.note_label), style) { field() } },
     )
 }
 

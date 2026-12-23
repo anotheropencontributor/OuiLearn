@@ -103,7 +103,7 @@ private fun LevelChip(level: Level, on: Boolean, kind: Role, tick: Boolean, onPi
         modifier = modifier.heightIn(min = 32.dp).semantics {
             role = kind
             selected = on
-        },
+        }.then(if (kind == Role.Checkbox) Modifier.heardAsTicked(on) else Modifier),
     ) {
         if (on && tick) Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.padding(end = 4.dp).size(TICK - 4.dp))
         Text(level.name, style = MaterialTheme.typography.labelLarge, softWrap = false)

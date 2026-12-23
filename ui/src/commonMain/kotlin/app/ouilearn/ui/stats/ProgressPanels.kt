@@ -57,7 +57,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -82,15 +81,15 @@ import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.labelWidths
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.rememberGrowth
+import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_slipping
-import app.ouilearn.ui.res.folder_collapsed
-import app.ouilearn.ui.res.folder_expanded
 import app.ouilearn.ui.res.progress_key_known
 import app.ouilearn.ui.res.progress_key_learning
 import app.ouilearn.ui.res.progress_lately
@@ -221,12 +220,11 @@ internal fun Beside(main: @Composable () -> Unit, side: @Composable () -> Unit) 
 /** A link in the main colour that opens and folds what is under it. */
 @Composable
 private fun TextLink(text: String, open: Boolean, onClick: () -> Unit) {
-    val state = stringResource(if (open) Res.string.folder_expanded else Res.string.folder_collapsed)
     TextButton(
         onClick = onClick,
         shape = MaterialTheme.shapes.extraSmall,
         contentPadding = PaddingValues(vertical = Spacing.s),
-        modifier = Modifier.heightIn(min = 48.dp).semantics { stateDescription = state },
+        modifier = Modifier.heightIn(min = 48.dp).unfolds(open, onClick),
     ) {
         Text(text, textAlign = TextAlign.Start)
     }
@@ -245,7 +243,7 @@ internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room:
     val share = stringResource(Res.string.progress_share, grouped(done), grouped(total))
     val spoken = "$level, $share" + if (learning > 0) ", " + stringResource(Res.string.progress_learning, grouped(learning)) else ""
     Row(
-        Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = spoken },
+        Modifier.fillMaxWidth().readAs(spoken),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {

@@ -74,6 +74,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -114,11 +116,13 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.rowColors
+import app.ouilearn.ui.components.saysInstead
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.mistakes.BackBar
@@ -326,7 +330,11 @@ fun WordListScreen(
                                                 modifier = Modifier.size(18.dp),
                                             )
                                         },
-                                        modifier = Modifier.semantics { contentDescription = sortDescription },
+                                        modifier = Modifier.saysInstead {
+                                            role = Role.DropdownList
+                                            contentDescription = sortDescription
+                                            onClick { showSort = true; true }
+                                        },
                                     )
                                     ChoiceMenu(
                                         expanded = showSort,
@@ -348,14 +356,16 @@ fun WordListScreen(
                             }
                             item {
                                 val count = filter.activeCount
+                                val filters = if (count > 0) stringResource(Res.string.browse_filters_count, count) else stringResource(Res.string.browse_filters)
                                 ChoiceChip(
                                     selected = count > 0,
                                     onClick = { showFilters = true },
-                                    label = {
-                                        Text(
-                                            if (count > 0) stringResource(Res.string.browse_filters_count, count)
-                                            else stringResource(Res.string.browse_filters),
-                                        )
+                                    label = { Text(filters) },
+                                    // It opens a sheet, and isn't ticked or cleared itself.
+                                    modifier = Modifier.saysInstead {
+                                        role = Role.Button
+                                        contentDescription = filters
+                                        onClick { showFilters = true; true }
                                     },
                                     leadingIcon = {
                                         Icon(
@@ -503,6 +513,7 @@ fun WordListScreen(
                             modifier = Modifier.weight(1f).fillMaxWidth(),
                             bottomInset = LocalTabBarClearance.current,
                         ) {
+                            val meaningLines = if (largeText()) 3 else 1
                             // French words in the card font, as on their pages.
                             val frenchRowStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
                             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(16.dp))) {
@@ -514,11 +525,11 @@ fun WordListScreen(
                                                 // Laid out like a card's row, and opens a page of its own like a card does.
                                                 ListItem(
                                                     content = { Text(fr(g.term), style = frenchRowStyle) },
-                                                    supportingContent = { Text(en(g.gloss), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                                                    supportingContent = { Text(en(g.gloss), maxLines = meaningLines, overflow = TextOverflow.Ellipsis) },
                                                     trailingContent = {
                                                         Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                                     },
-                                                    modifier = Modifier.clickable { if (onOpenGrammar != null) onOpenGrammar(g.term) else vm.words.open(g.copy(surface = null)) },
+                                                    modifier = Modifier.clickable(role = Role.Button) { if (onOpenGrammar != null) onOpenGrammar(g.term) else vm.words.open(g.copy(surface = null)) },
                                                 )
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                             }
@@ -550,7 +561,7 @@ fun WordListScreen(
                                                         // The verb's level and tags: a form of an excluded verb is excluded too.
                                                         trailingContent = { RowTags(item.row, settings) },
                                                         colors = rowColors(twoPane && item.key == selectedRow),
-                                                        modifier = Modifier.clickable { openEntry(item, item.entryId) },
+                                                        modifier = Modifier.clickable(role = Role.Button) { openEntry(item, item.entryId) },
                                                     )
                                                 }
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
@@ -572,7 +583,7 @@ fun WordListScreen(
                                                         },
                                                         supportingContent = {
                                                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                                Text(en(EnglishChoice.gloss(row.id, row.gloss)), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                                                Text(en(EnglishChoice.gloss(row.id, row.gloss)), maxLines = meaningLines, overflow = TextOverflow.Ellipsis)
                                                                 browseRow.matchedForm?.let { form ->
                                                                     Text(
                                                                         stringResource(Res.string.browse_matched_form, fr(form)),
@@ -584,7 +595,7 @@ fun WordListScreen(
                                                         },
                                                         trailingContent = { RowTags(row, settings) },
                                                         colors = rowColors(twoPane && item.key == selectedRow),
-                                                        modifier = Modifier.clickable { openEntry(item, row.id) },
+                                                        modifier = Modifier.clickable(role = Role.Button) { openEntry(item, row.id) },
                                                     )
                                                 }
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))

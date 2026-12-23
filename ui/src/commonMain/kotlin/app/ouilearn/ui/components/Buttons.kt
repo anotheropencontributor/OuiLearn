@@ -61,7 +61,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
@@ -210,7 +209,7 @@ fun ConnectedChoices(
         val nameSize = when {
             allIcons -> style.fontSize
             chosenIcon -> sharedLabelSize(names, besideIcon, style)
-            else -> sharedLabelSize(names, (maxWidth - ButtonGroupDefaults.ConnectedSpaceBetween * (choices.size - 1)) / choices.size - CHOICE_PADDING * 2 - 1.dp, style)
+            else -> sharedLabelSize(names, (maxWidth - ButtonGroupDefaults.ConnectedSpaceBetween * (choices.size - 1)) / choices.size - CHOICE_PADDING * 2 - 1.dp, style, min = smallestLabel())
         }
         val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else if (chosenIcon) CHOSEN_WIDTH else 1f
         Row(
@@ -241,7 +240,7 @@ fun ConnectedChoices(
                         .weight(width)
                         .heightIn(min = 48.dp)
                         // Read as chosen or not, rather than as switches that are on or off.
-                        .clearAndSetSemantics {
+                        .saysInstead {
                             this.role = role
                             this.selected = isChosen
                             contentDescription = spoken

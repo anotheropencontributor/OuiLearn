@@ -68,6 +68,8 @@ actual fun commandIsMeta(): Boolean = System.getProperty("os.name").orEmpty().st
 
 actual fun pointsWithMouse(): Boolean = true
 
+actual fun hearsStatesOnly(): Boolean = true
+
 actual fun bundlesSkia(): Boolean = true
 
 @Composable

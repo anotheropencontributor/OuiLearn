@@ -154,7 +154,7 @@ fun TrainerCard(
             lines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
             if (result != null) Text(lastResult(result), style = MaterialTheme.typography.bodyMedium)
             if (problem != null) Text(problem, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = Spacing.xs))
-            Row(Modifier.padding(top = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            SideBySideOrStacked(Modifier.padding(top = Spacing.m), fill = false) {
                 Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
                     Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
                 }
@@ -197,13 +197,14 @@ fun AppServices.keepResult(trainer: Trainer, right: Int, asked: Int) {
 /** A heading on a trainer's page, with a [link] at its end. */
 @Composable
 fun TrainerHeading(text: String, link: String? = null, top: Dp = Spacing.m, onLink: () -> Unit = {}) {
-    Row(
-        Modifier.fillMaxWidth().padding(top = top).heightIn(min = 48.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).padding(vertical = Spacing.s).semantics { heading() })
+    EndOrUnder(
         // Its words, and not its edge, stand over the end of what is under it.
-        if (link != null) TextButton(onClick = onLink, modifier = Modifier.offset(x = Spacing.s), contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) }
+        end = { if (link != null) TextButton(onClick = onLink, modifier = Modifier.offset(x = Spacing.s), contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) } },
+        modifier = Modifier.fillMaxWidth().padding(top = top).heightIn(min = 48.dp),
+        gap = 0.dp,
+        under = 0.dp,
+    ) {
+        Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = Spacing.s).semantics { heading() })
     }
 }
 

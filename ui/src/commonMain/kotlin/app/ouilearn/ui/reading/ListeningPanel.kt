@@ -58,6 +58,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -251,7 +252,7 @@ internal fun HeardParagraph(french: String, footnote: String?, english: String?,
             .clip(shape)
             .background(ground)
             .then(if (current && outline != null) Modifier.border(outline, shape) else Modifier)
-            .clickable(onClickLabel = stringResource(Res.string.listen_from_here), onClick = onClick)
+            .clickable(onClickLabel = stringResource(Res.string.listen_from_here), role = Role.Button, onClick = onClick)
             .semantics { selected = current }
             .padding(horizontal = HEARD_SIDE, vertical = HEARD_ABOVE),
         verticalArrangement = Arrangement.spacedBy(6.dp),

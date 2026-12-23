@@ -55,6 +55,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -396,7 +397,7 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
             modifier = Modifier.padding(4.dp).semantics { contentDescription = "$term, $meaning, ${word.level}" },
         )
         Row(
-            Modifier.weight(1f).heightIn(min = 48.dp).clickable(onClickLabel = stringResource(Res.string.action_open_entry), onClick = onOpen),
+            Modifier.weight(1f).heightIn(min = 48.dp).clickable(onClickLabel = stringResource(Res.string.action_open_entry), role = Role.Button, onClick = onOpen),
             verticalAlignment = Alignment.CenterVertically,
         ) {
         Spacer(Modifier.width(4.dp))

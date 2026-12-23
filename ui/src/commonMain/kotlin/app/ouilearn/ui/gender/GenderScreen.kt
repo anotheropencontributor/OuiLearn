@@ -49,8 +49,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -455,15 +457,15 @@ private fun Section(title: String) {
 
 @Composable
 private fun RuleRow(rule: EndingRule, onClick: () -> Unit) {
-    Panel(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    val browse = stringResource(Res.string.gender_browse_ending)
+    Panel(onClick = onClick, modifier = Modifier.fillMaxWidth().semantics { onClick(label = browse, action = null) }) {
         Row(
             Modifier.padding(Spacing.l),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text("-${rule.ending}", style = MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), fontWeight = FontWeight.Medium)
-                    Spacer(Modifier.width(12.dp))
                     Text(
                         stringResource(if (rule.strength == Strength.Always) Res.string.gender_always else Res.string.gender_usually),
                         style = MaterialTheme.typography.labelLarge,
@@ -484,7 +486,7 @@ private fun RuleRow(rule: EndingRule, onClick: () -> Unit) {
                 }
             }
             Spacer(Modifier.width(8.dp))
-            app.ouilearn.ui.components.Chevron(contentDescription = stringResource(Res.string.gender_browse_ending))
+            app.ouilearn.ui.components.Chevron()
         }
     }
 }
@@ -568,7 +570,7 @@ private fun EndingBrowseSheet(
                             }
                         },
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                        modifier = if (cardId != null) Modifier.clickable { onOpenEntry(cardId) } else Modifier,
+                        modifier = if (cardId != null) Modifier.clickable(role = Role.Button) { onOpenEntry(cardId) } else Modifier,
                     )
                     HorizontalDivider()
                 }
@@ -594,7 +596,7 @@ private fun EndingBrowseSheet(
                         QueueButton(queued = queued) { onAddWord(word.id) }
                     },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-                    modifier = Modifier.clickable { onOpenEntry(word.id) },
+                    modifier = Modifier.clickable(role = Role.Button) { onOpenEntry(word.id) },
                 )
                 HorizontalDivider()
             }

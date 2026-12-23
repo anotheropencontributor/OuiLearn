@@ -42,7 +42,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -51,6 +50,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.fr
@@ -62,7 +62,6 @@ import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
-import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_cards_daily
 import app.ouilearn.ui.res.routine_cards_on
@@ -221,8 +220,13 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
         Column(Modifier.padding(vertical = Spacing.xs)) {
             PressRow(actions.open, minHeight = ROW_HEIGHT) {
                 CardIcon(Icons.Outlined.EventRepeat)
-                Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f).semantics { heading() })
-                Text(progressText(state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                EndOrUnder(
+                    end = { Text(progressText(state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                    modifier = Modifier.weight(1f),
+                    under = 0.dp,
+                ) {
+                    Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+                }
                 Chevron()
             }
             state.shown.forEach { step ->
@@ -233,8 +237,7 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                         CardButton(stringResource(if (step.done > 0) Res.string.action_continue else Res.string.trainer_start), open)
                     }
                 } else {
-                    val said = stringResource(Res.string.action_done)
-                    PressRow(open, Modifier.semantics { if (step.complete) stateDescription = said }, minHeight = ROW_HEIGHT) {
+                    PressRow(open, minHeight = ROW_HEIGHT) {
                         StepText(step, titles, Modifier.weight(1f))
                         Chevron()
                     }
@@ -253,7 +256,7 @@ private fun StepText(status: ItemStatus, titles: Map<RoutineStep, String>, modif
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         StepMark(status.complete)
         Column {
-            Text(fr(name.title), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(fr(name.title), style = MaterialTheme.typography.titleSmall, color = if (status.complete) quiet else MaterialTheme.colorScheme.onSurface, maxLines = if (largeText()) 4 else 2, overflow = TextOverflow.Ellipsis)
             Detail(name.detail, count)
         }
     }

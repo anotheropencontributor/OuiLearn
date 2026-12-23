@@ -533,7 +533,10 @@ private fun MenuCheck(label: String, on: Boolean, onToggle: () -> Unit) {
         text = { Text(label) },
         trailingIcon = { androidx.compose.material3.Checkbox(checked = on, onCheckedChange = null) },
         onClick = onToggle,
-        modifier = Modifier.semantics { toggleableState = androidx.compose.ui.state.ToggleableState(on) },
+        modifier = Modifier.semantics {
+            role = Role.Checkbox
+            toggleableState = androidx.compose.ui.state.ToggleableState(on)
+        },
     )
 }
 

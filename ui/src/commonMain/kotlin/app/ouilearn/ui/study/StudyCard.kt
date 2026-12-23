@@ -86,8 +86,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -652,14 +650,14 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                             shapes = pressShapes(),
                             colors = colors,
                             border = if (main) null else panelOutline(),
-                            modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics {
-                                if (isSuggested) stateDescription = suggestedLabel
-                            },
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
                             contentPadding = padding,
                         ) {
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                modifier = Modifier.clearAndSetSemantics { contentDescription = spoken[rating.ordinal] },
+                                modifier = Modifier.clearAndSetSemantics {
+                                    contentDescription = if (isSuggested) "${spoken[rating.ordinal]}, $suggestedLabel" else spoken[rating.ordinal]
+                                },
                             ) {
                                 Text(labels[rating.ordinal], fontSize = labelSize, maxLines = 1)
                                 if (state.settings.showIntervals) {

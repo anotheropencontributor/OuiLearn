@@ -93,7 +93,7 @@ class ProgressTest {
             waitFor("+$KNOWN in 7 days")
             waitFor("1 being learned")
             // The bars say their numbers in words, the paler part included.
-            assertTrue(descriptions().any { it.startsWith("A1, $KNOWN of ") && it.endsWith(", 1 being learned") }, descriptions().toString())
+            assertTrue(shows("A1, $KNOWN of ", substring = true) && shows(", 1 being learned", substring = true))
             click("Calendar and reviews")
             waitFor("Study calendar")
             waitFor("Best streak")

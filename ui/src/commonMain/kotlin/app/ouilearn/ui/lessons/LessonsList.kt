@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.LayoutDirection
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalTabBarClearance
@@ -64,7 +65,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -97,10 +97,9 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.folder_collapsed
-import app.ouilearn.ui.res.folder_expanded
 import app.ouilearn.ui.res.learn_search
 import app.ouilearn.ui.res.lesson_stars
 import app.ouilearn.ui.res.lessons_done
@@ -273,18 +272,17 @@ private fun LazyListScope.cards(lessons: List<Lesson>, columns: Int, card: @Comp
 @Composable
 private fun LevelProgressLine(level: Level, done: Int, total: Int) {
     Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Text(
-                levelTitle(level),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f).semantics { heading() },
-            )
-            Text(
-                if (done == total && done > 0) stringResource(Res.string.lessons_level_complete)
-                else pluralStringResource(Res.plurals.lessons_level_progress, done, done, total),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        EndOrUnder(
+            end = {
+                Text(
+                    if (done == total && done > 0) stringResource(Res.string.lessons_level_complete)
+                    else pluralStringResource(Res.plurals.lessons_level_progress, done, done, total),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            },
+        ) {
+            Text(levelTitle(level), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         }
         LinearProgressIndicator(
             progress = { if (total == 0) 0f else done.toFloat() / total },
@@ -298,14 +296,13 @@ private fun LevelProgressLine(level: Level, done: Int, total: Int) {
 /** The level's finished lessons in one line, which opens and folds them away again. */
 @Composable
 private fun DoneFold(count: Int, open: Boolean, onToggle: () -> Unit) {
-    val state = stringResource(if (open) Res.string.folder_expanded else Res.string.folder_collapsed)
     Row(
         Modifier
             .bleed(PLACE_INSET)
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
             .clickable(role = Role.Button, onClick = onToggle)
-            .semantics { stateDescription = state }
+            .unfolds(open, onToggle)
             .heightIn(min = 48.dp)
             .padding(horizontal = PLACE_INSET),
         verticalAlignment = Alignment.CenterVertically,

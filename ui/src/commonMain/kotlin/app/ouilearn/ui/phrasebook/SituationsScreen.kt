@@ -45,9 +45,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -70,11 +70,11 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabPageBottom
+import app.ouilearn.ui.components.readAs
+import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.folder_collapsed
-import app.ouilearn.ui.res.folder_expanded
 import app.ouilearn.ui.res.phrasebook_expression_count
 import app.ouilearn.ui.res.phrasebook_folder_count
 import app.ouilearn.ui.res.phrasebook_intro
@@ -223,7 +223,7 @@ private fun Situations(
                                         "$count",
                                         style = MaterialTheme.typography.labelLarge,
                                         color = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.semantics { contentDescription = spoken },
+                                        modifier = Modifier.readAs(spoken),
                                     )
                                 }
                                 Spacer(Modifier.height(4.dp))
@@ -241,13 +241,12 @@ private const val OTHER = "other"
 
 @Composable
 private fun FolderHeader(title: String, count: Int, open: Boolean, onToggle: () -> Unit) {
-    val state = stringResource(if (open) Res.string.folder_expanded else Res.string.folder_collapsed)
     Surface(
         onClick = onToggle,
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainer,
         border = panelOutline(),
-        modifier = Modifier.fillMaxWidth().semantics { stateDescription = state },
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button }.unfolds(open, onToggle),
     ) {
         Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(

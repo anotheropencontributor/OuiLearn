@@ -89,6 +89,7 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MenuItem
@@ -313,18 +314,24 @@ private fun InUse(s: Settings, onChange: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     val saved = s.savedRoutines.size
     InUsePanel {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(s.routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
-            Text(
-                listOfNotNull(
-                    stringResource(if (s.routine.enabled) Res.string.routine_in_use else Res.string.routine_off),
-                    if (saved > 0) pluralStringResource(Res.plurals.routine_more_saved, saved, saved) else null,
-                ).joinToString(" · "),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-        TextButton(onClick = onChange, colors = ButtonDefaults.textButtonColors(contentColor = scheme.onPrimaryContainer), modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(Res.string.routine_change), style = MaterialTheme.typography.titleMedium)
+        EndOrUnder(
+            end = {
+                TextButton(onClick = onChange, colors = ButtonDefaults.textButtonColors(contentColor = scheme.onPrimaryContainer), modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(Res.string.routine_change), style = MaterialTheme.typography.titleMedium)
+                }
+            },
+            gap = 0.dp,
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(s.routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text(
+                    listOfNotNull(
+                        stringResource(if (s.routine.enabled) Res.string.routine_in_use else Res.string.routine_off),
+                        if (saved > 0) pluralStringResource(Res.plurals.routine_more_saved, saved, saved) else null,
+                    ).joinToString(" · "),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
         }
     }
 }

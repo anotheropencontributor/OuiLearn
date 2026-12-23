@@ -52,9 +52,11 @@ import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.label
+import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.routine_amount_answers
 import app.ouilearn.ui.res.routine_amount_lessons
 import app.ouilearn.ui.res.routine_amount_new
@@ -155,15 +157,16 @@ fun stepName(step: RoutineStep, titles: Map<RoutineStep, String>): StepName {
     }
 }
 
-/** The circle before a step, with a tick once it is [done]. A screen reader hears that from its row. */
+/** The circle before a step, with a tick once it is [done], which a screen reader hears as a word of its row. */
 @Composable
 fun StepMark(done: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
+    val said = stringResource(Res.string.action_done)
     Box(
         modifier.size(26.dp).then(if (done) Modifier.background(scheme.primary, CircleShape) else Modifier.border(2.dp, scheme.outlineVariant, CircleShape)),
         contentAlignment = Alignment.Center,
     ) {
-        if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(16.dp))
+        if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(16.dp).readAs(said))
     }
 }
 

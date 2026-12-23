@@ -12,14 +12,18 @@
 package app.ouilearn.ui.phrasebook
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -46,9 +50,11 @@ import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.OverviewGroup
 import app.ouilearn.ui.components.OverviewProgress
+import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
+import app.ouilearn.ui.components.pairedColumns
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
@@ -206,7 +212,7 @@ fun SituationScreen(
     onMakeOwn: (String) -> Unit = {},
     onOpenNote: (Any) -> Unit = {},
 ) {
-    OverviewFrame { beside -> SituationPage(id, beside, onBack, onOpenEntry, onOpenLesson, onMakeOwn, onOpenNote) }
+    OverviewFrame(paired = true) { beside -> SituationPage(id, beside, onBack, onOpenEntry, onOpenLesson, onMakeOwn, onOpenNote) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -251,110 +257,124 @@ private fun SituationPage(
         val panel = overviewShown(beside)
         OverviewBox(Modifier.padding(padding)) {
             LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
-                LazyColumn(
-                    Modifier.fillMaxSize(), state = cueList,
-                    // Beside the overview the first card starts level with it.
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = if (beside) 8.dp else 16.dp, bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    // Beside the overview, the list is the expressions alone.
-                    if (!beside) {
-                        item {
-                            Text(fr(s.situation.prompt(frenchUi())), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                    val toAdd = (s.untouched - s.queued).size
-                    if (toAdd > 1 && !beside) {
-                        item(key = "add-all") {
-                            OutlinedButton(onClick = vm::learnAll, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                                Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Spacer(Modifier.width(8.dp))
-                                Text(pluralStringResource(Res.plurals.situation_add_all, toAdd, toAdd))
+                BoxWithConstraints {
+                    val columns = pairedColumns(maxWidth)
+                    LazyColumn(
+                        Modifier.fillMaxSize(), state = cueList,
+                        // Beside the overview the first card starts level with it.
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = if (beside) 8.dp else 16.dp, bottom = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        // Beside the overview, the list is the expressions alone.
+                        if (!beside) {
+                            item {
+                                Text(fr(s.situation.prompt(frenchUi())), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
-                    }
-                    items(s.entries, key = { it.id }) { entry ->
-                        Panel(onClick = { onOpenEntry(entry.id) }, modifier = Modifier.fillMaxWidth()) {
-                            // The headword is level with its speaker, whose own room is the margin around it.
-                            Row(Modifier.padding(start = 16.dp, top = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                                    itemVerticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier.weight(1f).padding(top = 12.dp),
-                                ) {
-                                    // Tags describe the word shown, which may be the learner's regional variant.
-                                    Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
-                                    if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
-                                        Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
-                                    }
-                                    RegisterTag(entry.register)
-                                    RegionTag(entry.region)
-                                }
-                                Tip(stringResource(Res.string.action_listen)) {
-                                    IconButton(onClick = { vm.speak(entry.term) }) {
-                                        Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
-                                    }
-                                }
-                            }
-                            // The button has room of its own under its words.
-                            val button = entry.id in s.untouched && entry.id !in s.queued
-                            Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = if (button) 4.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium)
-                                val more = alternatives(entry, s.settings)
-                                if (more.isNotEmpty()) {
-                                    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                        more.forEach { alt ->
-                                            // Its tags go to the next line with it.
-                                            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                                                Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                                alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
-                                                RegionTag(alt.region)
-                                            }
-                                        }
-                                    }
-                                }
-                                entry.examples.firstOrNull()?.let {
-                                    MarkedText(
-                                        fr("« ${it.fr} »"),
-                                        marks,
-                                        MaterialTheme.typography.bodySmall,
-                                        onWord = vm.words::open,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                                when {
-                                    entry.id in s.queued -> Text(
-                                        stringResource(Res.string.word_status_queued),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = MaterialTheme.colorScheme.primary,
-                                    )
-                                    button -> TextButton(
-                                        onClick = { vm.learn(entry.id) },
-                                        contentPadding = PaddingValues(horizontal = 0.dp),
-                                    ) {
-                                        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
-                                        Spacer(Modifier.width(6.dp))
-                                        Text(stringResource(Res.string.word_add))
-                                    }
+                        val toAdd = (s.untouched - s.queued).size
+                        if (toAdd > 1 && !beside) {
+                            item(key = "add-all") {
+                                OutlinedButton(onClick = vm::learnAll, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(pluralStringResource(Res.plurals.situation_add_all, toAdd, toAdd))
                                 }
                             }
                         }
-                    }
-                    if (s.lessons.isNotEmpty() && !panel) {
-                        item {
-                            RelatedLinks(
-                                stringResource(Res.string.links_lessons),
-                                s.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
-                                { onOpenLesson(it.id) },
-                                Modifier.padding(top = 8.dp),
-                            )
+                        items(s.entries.chunked(columns), key = { it.first().id }) { row ->
+                            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                row.forEach { entry -> ExpressionCard(entry, s, vm, marks, onOpenEntry, Modifier.weight(1f).fillMaxHeight()) }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
                         }
+                        if (s.lessons.isNotEmpty() && !panel) {
+                            item {
+                                RelatedLinks(
+                                    stringResource(Res.string.links_lessons),
+                                    s.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) },
+                                    { onOpenLesson(it.id) },
+                                    Modifier.padding(top = 8.dp),
+                                )
+                            }
+                        }
+                        item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Situation, id), onOpenNote, Modifier.padding(top = 8.dp)) }
                     }
-                    item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Situation, id), onOpenNote, Modifier.padding(top = 8.dp)) }
                 }
             }
             Overview(beside) { SituationOverview(s, french, onLearnAll = vm::learnAll, onOpenLesson = onOpenLesson) }
+        }
+    }
+}
+
+/** One of the situation's expressions: how it is said, what it means, and other ways to say it. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel, marks: WordMarks?, onOpenEntry: (String) -> Unit, modifier: Modifier) {
+    Panel(onClick = { onOpenEntry(entry.id) }, modifier = modifier) {
+        // The headword is level with its speaker, whose own room is the margin around it.
+        Row(Modifier.padding(start = 16.dp, top = 4.dp, end = 4.dp), verticalAlignment = Alignment.Top) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.weight(1f).padding(top = 12.dp),
+            ) {
+                // Tags describe the word shown, which may be the learner's regional variant.
+                Text(fr(entry.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.width(IntrinsicSize.Max))
+                if (entry.level >= s.settings.startLevel && marks?.underline == true && entry.id in s.untouched) {
+                    Tag(entry.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
+                }
+                RegisterTag(entry.register)
+                RegionTag(entry.region)
+            }
+            Tip(stringResource(Res.string.action_listen)) {
+                IconButton(onClick = { vm.speak(entry.term) }) {
+                    Icon(Icons.AutoMirrored.Outlined.VolumeUp, contentDescription = stringResource(Res.string.action_listen))
+                }
+            }
+        }
+        // The button has room of its own under its words.
+        val button = entry.id in s.untouched && entry.id !in s.queued
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = if (button) 4.dp else 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(entry.en.joinToString("; ") { en(it) }, style = MaterialTheme.typography.bodyMedium)
+            val more = alternatives(entry, s.settings)
+            if (more.isNotEmpty()) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    more.forEach { alt ->
+                        // Its tags go to the next line with it. Its whole width counts, or a card beside another comes out too short.
+                        FlowRow(modifier = Modifier.width(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                            Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
+                            RegionTag(alt.region)
+                        }
+                    }
+                }
+            }
+            entry.examples.firstOrNull()?.let {
+                MarkedText(
+                    fr("« ${it.fr} »"),
+                    marks,
+                    MaterialTheme.typography.bodySmall,
+                    onWord = vm.words::open,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            when {
+                entry.id in s.queued -> Text(
+                    stringResource(Res.string.word_status_queued),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+                button -> TextButton(
+                    onClick = { vm.learn(entry.id) },
+                    contentPadding = PaddingValues(horizontal = 0.dp),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(Res.string.word_add))
+                }
+            }
         }
     }
 }

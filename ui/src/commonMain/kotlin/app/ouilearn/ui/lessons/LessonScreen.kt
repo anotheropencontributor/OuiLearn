@@ -15,6 +15,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -29,7 +30,9 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material.icons.Icons
@@ -104,6 +107,7 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalOverviewSwitch
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.MenuItem
@@ -121,6 +125,8 @@ import app.ouilearn.ui.components.OverviewPlace
 import app.ouilearn.ui.components.OverviewProgress
 import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.PairedGap
+import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.RoundBar
 import app.ouilearn.ui.components.RoundPlace
@@ -143,12 +149,14 @@ import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
+import app.ouilearn.ui.components.pairedColumns
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readAs
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.reportItem
@@ -237,7 +245,7 @@ fun LessonScreen(
         CentredOverviewFrame(FocusWidth) { _, _ -> LessonPage(vm, false, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote) }
     } else {
         read.SaveableStateProvider("read") {
-            OverviewFrame(overview = stage == LessonStage.Learn) { beside ->
+            OverviewFrame(overview = stage == LessonStage.Learn, paired = true) { beside ->
                 LessonPage(vm, beside, onBack, onOpenLesson, onOpenLink, onOpenEntry, onMakeOwn, onOpenNote)
             }
         }
@@ -379,151 +387,164 @@ private fun LearnPage(
     onOpenNote: (Any) -> Unit,
 ) {
     val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
-    val parts = lessonParts(lesson, ui, french, beside)
     val panel = overviewShown(beside)
-    LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
-        LazyColumn(
-            Modifier.fillMaxSize(), state = cueList,
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            // Beside the overview, the goal and the way into the questions are there.
-            if (!beside) item { LessonHead(lesson, ui, french) }
-            item {
-                Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
-                    Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
-                        SelectableText { Text(fr(lesson.tip), style = MaterialTheme.typography.bodyLarge) }
+    BoxWithConstraints {
+        // The page keeps its width while the overview opens and closes, so the columns do too.
+        val columns = pairedColumns(maxWidth - (if (beside) LocalOverviewSwitch.current?.room ?: 0.dp else 0.dp))
+        val parts = lessonParts(lesson, ui, french, beside, columns)
+        LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
+            val readable = Modifier.widthIn(max = ReadableWidth * readingScale())
+            fun LazyListScope.examples(lines: List<LessonLine>) = lines.chunked(columns).forEach { row ->
+                item {
+                    Row(horizontalArrangement = Arrangement.spacedBy(PairedGap)) {
+                        row.forEach { Box(Modifier.weight(1f)) { Example(it, onSpeak, marks, onWord, ui.settings.lessonTranslations) } }
+                        repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }
-            item {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    SectionTitle(stringResource(Res.string.lesson_phrases))
-                    Text(
-                        stringResource(pointerWording(Res.string.lesson_tap_hint)),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-            lesson.phrases.forEach { line -> item { Example(line, onSpeak, marks, onWord, ui.settings.lessonTranslations) } }
-            lesson.sections.forEach { section ->
+            LazyColumn(
+                Modifier.fillMaxSize(), state = cueList,
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                // Beside the overview, the goal and the way into the questions are there.
+                if (!beside) item { LessonHead(lesson, ui, french) }
                 item {
-                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        SectionTitle(fr(section.title(french)))
-                        SelectableText { Text(fr(section.text), style = MaterialTheme.typography.bodyMedium) }
-                    }
-                }
-                section.examples.forEach { line -> item { Example(line, onSpeak, marks, onWord, ui.settings.lessonTranslations) } }
-            }
-            if (lesson.dialogue.isNotEmpty()) {
-                item {
-                    // The button sits under the title: side by side, a long label squeezes the title at large font sizes.
-                    Column(Modifier.padding(top = 8.dp)) {
-                        SectionTitle(stringResource(Res.string.lesson_dialogue))
-                        val playing = ui.playingLine != null
-                        // Its icon, and not its edge, stands under the title.
-                        TextButton(onClick = onPlayConversation, modifier = Modifier.heightIn(min = 48.dp).offset(x = -8.dp), contentPadding = PaddingValues(horizontal = 8.dp)) {
-                            Icon(
-                                if (playing) Icons.Outlined.Stop else Icons.Outlined.PlayArrow,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                            Spacer(Modifier.width(6.dp))
-                            Text(stringResource(if (playing) Res.string.lesson_stop_conversation else Res.string.lesson_play_conversation))
+                    Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.large, border = panelOutline()) {
+                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(stringResource(Res.string.lesson_tip), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.semantics { heading() })
+                            SelectableText { Text(fr(lesson.tip), style = MaterialTheme.typography.bodyLarge, modifier = readable) }
                         }
                     }
                 }
                 item {
-                    Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.large, border = panelOutline()) {
-                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            lesson.dialogue.forEachIndexed { i, line ->
-                                val current = ui.playingLine == i
-                                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(
-                                        fr(line.speaker),
-                                        style = MaterialTheme.typography.labelMedium,
-                                        color = if (current) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
-                                        fontWeight = if (current) FontWeight.Bold else null,
-                                    )
-                                    Example(LessonLine(line.fr, line.en), onSpeak, marks, onWord, ui.settings.lessonTranslations)
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        SectionTitle(stringResource(Res.string.lesson_phrases))
+                        Text(
+                            stringResource(pointerWording(Res.string.lesson_tap_hint)),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                examples(lesson.phrases)
+                lesson.sections.forEach { section ->
+                    item {
+                        Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            SectionTitle(fr(section.title(french)))
+                            SelectableText { Text(fr(section.text), style = MaterialTheme.typography.bodyMedium, modifier = readable) }
+                        }
+                    }
+                    examples(section.examples)
+                }
+                if (lesson.dialogue.isNotEmpty()) {
+                    item {
+                        // The button sits under the title: side by side, a long label squeezes the title at large font sizes.
+                        Column(Modifier.padding(top = 8.dp)) {
+                            SectionTitle(stringResource(Res.string.lesson_dialogue))
+                            val playing = ui.playingLine != null
+                            // Its icon, and not its edge, stands under the title.
+                            TextButton(onClick = onPlayConversation, modifier = Modifier.heightIn(min = 48.dp).offset(x = -8.dp), contentPadding = PaddingValues(horizontal = 8.dp)) {
+                                Icon(
+                                    if (playing) Icons.Outlined.Stop else Icons.Outlined.PlayArrow,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                Text(stringResource(if (playing) Res.string.lesson_stop_conversation else Res.string.lesson_play_conversation))
+                            }
+                        }
+                    }
+                    item {
+                        Surface(color = MaterialTheme.colorScheme.surfaceContainerLow, shape = MaterialTheme.shapes.large, border = panelOutline()) {
+                            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                lesson.dialogue.forEachIndexed { i, line ->
+                                    val current = ui.playingLine == i
+                                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(
+                                            fr(line.speaker),
+                                            style = MaterialTheme.typography.labelMedium,
+                                            color = if (current) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
+                                            fontWeight = if (current) FontWeight.Bold else null,
+                                        )
+                                        Example(LessonLine(line.fr, line.en), onSpeak, marks, onWord, ui.settings.lessonTranslations)
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            }
-            if (ui.words.isNotEmpty()) {
-                item {
-                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        SectionTitle(stringResource(Res.string.lesson_words))
-                        val known = ui.words.count { it.known }
-                        // The overview has it beside its bar.
-                        if (known > 0 && !panel) {
-                            Text(
-                                pluralStringResource(Res.plurals.lessons_known_words, known, known, ui.words.size),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-                        val studied = stringResource(Res.string.lesson_word_studied)
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                            ui.words.forEach { w ->
-                                AssistChip(
-                                    onClick = { onWordChip(w.id) },
-                                    label = { Text(fr(w.term), modifier = Modifier.padding(vertical = 6.dp)) },
-                                    leadingIcon = if (w.started) {
-                                        {
-                                            // The tick alone says nothing to a screen reader.
-                                            Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize).readAs(studied))
-                                        }
-                                    } else {
-                                        null
-                                    },
+                if (ui.words.isNotEmpty()) {
+                    item {
+                        Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            SectionTitle(stringResource(Res.string.lesson_words))
+                            val known = ui.words.count { it.known }
+                            // The overview has it beside its bar.
+                            if (known > 0 && !panel) {
+                                Text(
+                                    pluralStringResource(Res.plurals.lessons_known_words, known, known, ui.words.size),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary,
                                 )
                             }
+                            val studied = stringResource(Res.string.lesson_word_studied)
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                ui.words.forEach { w ->
+                                    AssistChip(
+                                        onClick = { onWordChip(w.id) },
+                                        label = { Text(fr(w.term), modifier = Modifier.padding(vertical = 6.dp)) },
+                                        leadingIcon = if (w.started) {
+                                            {
+                                                // The tick alone says nothing to a screen reader.
+                                                Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize).readAs(studied))
+                                            }
+                                        } else {
+                                            null
+                                        },
+                                    )
+                                }
+                            }
+                            Text(stringResource(Res.string.lesson_words_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            WordsButton(ui, onLearnWords)
                         }
-                        Text(stringResource(Res.string.lesson_words_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        WordsButton(ui, onLearnWords)
                     }
                 }
-            }
-            if (lesson.exercises.isNotEmpty()) {
-                item {
-                    Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        val count = lesson.exercises.size
-                        Button(
-                            onClick = { onStart(false) },
-                            shapes = pressShapes(),
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
-                        ) {
-                            Text(pluralStringResource(Res.plurals.lesson_start, count, count))
-                        }
-                        if (ui.record != null) {
-                            OutlinedButton(
-                                onClick = { onStart(true) },
+                if (lesson.exercises.isNotEmpty()) {
+                    item {
+                        Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            val count = lesson.exercises.size
+                            Button(
+                                onClick = { onStart(false) },
                                 shapes = pressShapes(),
                                 modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
                             ) {
-                                Text(stringResource(Res.string.lesson_more))
+                                Text(pluralStringResource(Res.plurals.lesson_start, count, count))
+                            }
+                            if (ui.record != null) {
+                                OutlinedButton(
+                                    onClick = { onStart(true) },
+                                    shapes = pressShapes(),
+                                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).keepsScrollArrowOff(),
+                                ) {
+                                    Text(stringResource(Res.string.lesson_more))
+                                }
                             }
                         }
                     }
                 }
-            }
-            if (ui.before.isNotEmpty() || (ui.done && hasLinks(ui))) {
-                item {
-                    Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        RelatedLinks(stringResource(Res.string.grammar_builds_on), ui.before.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
-                        if (ui.done) LessonLinks(ui, french, onOpenLink)
+                if (ui.before.isNotEmpty() || (ui.done && hasLinks(ui))) {
+                    item {
+                        Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                            RelatedLinks(stringResource(Res.string.grammar_builds_on), ui.before.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
+                            if (ui.done) LessonLinks(ui, french, onOpenLink)
+                        }
                     }
                 }
+                item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Lesson, lesson.id), onOpenNote, Modifier.padding(top = 8.dp)) }
             }
-            item(key = "notes") { NotesOnPage(NotePage(NoteLinkKind.Lesson, lesson.id), onOpenNote, Modifier.padding(top = 8.dp)) }
         }
+        Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onLearnWords) }
     }
-    Overview(beside) { LessonOverview(lesson, ui, french, parts, cueList, onStart, onLearnWords) }
 }
 
 private fun hasLinks(ui: LessonUi): Boolean =
@@ -562,16 +583,17 @@ private class LessonPart(val title: String, val item: Int)
 
 /** The parts of [LearnPage] in order; it must count the items the way the page lays them out. */
 @Composable
-private fun lessonParts(lesson: Lesson, ui: LessonUi, french: Boolean, beside: Boolean): List<LessonPart> {
+private fun lessonParts(lesson: Lesson, ui: LessonUi, french: Boolean, beside: Boolean, columns: Int): List<LessonPart> {
+    fun rows(lines: List<LessonLine>) = (lines.size + columns - 1) / columns
     val parts = mutableListOf<LessonPart>()
     var item = if (beside) 0 else 1
     parts += LessonPart(stringResource(Res.string.lesson_tip), item)
     item += 1
     parts += LessonPart(stringResource(Res.string.lesson_phrases), item)
-    item += 1 + lesson.phrases.size
+    item += 1 + rows(lesson.phrases)
     lesson.sections.forEach { section ->
         parts += LessonPart(fr(section.title(french)), item)
-        item += 1 + section.examples.size
+        item += 1 + rows(section.examples)
     }
     if (lesson.dialogue.isNotEmpty()) {
         parts += LessonPart(stringResource(Res.string.lesson_dialogue), item)

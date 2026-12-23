@@ -352,7 +352,7 @@ QUESTIONS = {
         ("Pourquoi est-ce que Mathilde pleure en recevant l'invitation ?", "Why does Mathilde cry when the invitation comes?",
          ["Elle n'a rien à se mettre.", "Elle ne veut pas aller au bal.", "Son mari ne peut pas venir."],
          "Elle n'a rien à se mettre.",
-         "« Elle n'avait rien à se mettre », so her husband gives up his rifle money for a dress."),
+         "« Elle n'avait rien à se mettre », so her husband gives up his gun money for a dress."),
         ("Comment les Loisel paient-ils le nouveau collier ?", "How do the Loisels pay for the new necklace?",
          ["en empruntant, puis en travaillant dix ans", "avec l'argent du fusil", "Mme Forestier les aide."],
          "en empruntant, puis en travaillant dix ans",

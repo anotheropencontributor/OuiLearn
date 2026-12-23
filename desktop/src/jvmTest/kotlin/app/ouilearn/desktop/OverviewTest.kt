@@ -38,27 +38,19 @@ import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.data.StudyDirections
-import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
-import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /**
  * The overview beside a page that is read: on a wide window a text and a lesson show theirs in a
  * panel, the text column leaves out what the panel holds, and the page's own list stays the first
  * thing that scrolls. On a narrow window the page is as on a phone.
  */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class OverviewTest {
     private val text = "Petites annonces"
     private val about = "About this text"
@@ -371,6 +363,29 @@ class OverviewTest {
     }
 
     /** On a phone on its side the question can take the whole page, and the answer opened below its edge. */
+    /** One under the other and in pairs, where a card also has to be as tall as the one beside it. */
+    @Test
+    fun largeTextFitsTheCardsOfASituation() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(uiTextScale = 1.4f) } }
+        for (width in listOf(360, 2080)) {
+            app.container.lessonProgress.mark("a1-greetings", done = false)
+            runDesktopComposeUiTest(width = width, height = 3600) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                click("Learn")
+                openLesson()
+                // A lesson links to its situations once it is done.
+                click("Mark as done")
+                waitFor("Saying hello", inList = true)
+                click("Saying hello")
+                val add = hasText("Add to my cards") and hasClickAction()
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(add).fetchSemanticsNodes().isNotEmpty() }
+                val buttons = onAllNodes(add).fetchSemanticsNodes()
+                assertTrue(buttons.size > 4, "only ${buttons.size} cards")
+                assertTrue(buttons.all { it.size.height >= 48 }, "cut short at $width: ${buttons.map { it.size }}")
+            }
+        }
+    }
+
     @Test
     fun aCardsAnswerComesIntoViewOnAShortWindow() = withApp { app ->
         runBlocking { app.container.settings.update { it.copy(directions = StudyDirections.EnglishToFrench, uiTextScale = 1.4f) } }
@@ -447,28 +462,5 @@ class OverviewTest {
         click("Start the lesson")
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp(test = test)
 }

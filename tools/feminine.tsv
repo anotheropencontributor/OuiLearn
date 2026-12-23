@@ -30,6 +30,7 @@ lx-adorateur-noun	adoratrice	# adorateur
 lx-affranchi-noun	affranchie	# affranchi
 lx-agent-noun	agente	# agent
 lx-agitateur-noun	agitatrice	# agitateur
+lx-agresseur-noun	agresseuse	# agresseur
 lx-agriculteur-noun	agricultrice	# agriculteur
 lx-aide-soignant-noun	aide-soignante	# aide-soignant
 lx-aieul-noun	aïeule	# aïeul
@@ -82,6 +83,7 @@ lx-bagarreur-noun	bagarreuse	# bagarreur
 lx-bagnard-noun	bagnarde	# bagnard
 lx-baigneur-noun	baigneuse	# baigneur
 lx-bailleur-noun	bailleresse	# bailleur
+lx-balayeur-noun	balayeuse	# balayeur
 lx-balourd-noun	balourde	# balourd
 lx-bambin-noun	bambine	# bambin
 lx-banlieusard-noun	banlieusarde	# banlieusard
@@ -141,6 +143,7 @@ lx-camionneur-noun	camionneuse	# camionneur
 lx-campeur-noun	campeuse	# campeur
 lx-candidat-noun	candidate	# candidat
 lx-caporal-chef-noun	caporale-cheffe	# caporal-chef
+lx-caporal-noun	caporale	# caporal
 lx-carabinier-noun	carabinière	# carabinier
 lx-cascadeur-noun	cascadeuse	# cascadeur
 lx-casseur-noun	casseuse	# casseur
@@ -184,10 +187,12 @@ lx-colistier-noun	colistière	# colistier
 lx-collaborateur-noun	collaboratrice	# collaborateur
 lx-collectionneur-noun	collectionneuse	# collectionneur
 lx-collegien-noun	collégienne	# collégien
+lx-colonel-noun	colonelle	# colonel
 lx-colonial-noun	coloniale	# colonial
 lx-colporteur-noun	colporteuse	# colporteur
 lx-combattant-noun	combattante	# combattant
 lx-comedien-noun	comédienne	# comédien
+lx-commandant-noun	commandante	# commandant
 lx-commentateur-noun	commentatrice	# commentateur
 lx-commercant-noun	commerçante	# commerçant
 lx-commis-noun	commise	# commis
@@ -320,6 +325,7 @@ lx-elu-noun	élue	# élu
 lx-emeutier-noun	émeutière	# émeutier
 lx-emigrant-noun	émigrante	# émigrant
 lx-emigre-noun	émigrée	# émigré
+lx-emmerdeur-noun	emmerdeuse	# emmerdeur
 lx-employe-noun	employée	# employé
 lx-employeur-noun	employeuse	# employeur
 lx-empoisonneur-noun	empoisonneuse	# empoisonneur
@@ -356,6 +362,7 @@ lx-exorbite-adj	exorbitée	# exorbité
 lx-expatrie-noun	expatriée	# expatrié
 lx-expediteur-noun	expéditrice	# expéditeur
 lx-expert-comptable-noun	experte-comptable	# expert-comptable
+lx-expert-noun	experte	# expert
 lx-exploiteur-noun	exploiteuse	# exploiteur
 lx-explorateur-noun	exploratrice	# explorateur
 lx-exposant-noun	exposante	# exposant
@@ -388,6 +395,7 @@ lx-fornicateur-noun	fornicatrice	# fornicateur
 lx-fossoyeur-noun	fossoyeuse	# fossoyeur
 lx-fou-noun	folle	# fou
 lx-fouineur-noun	fouineuse	# fouineur
+lx-fournisseur-noun	fournisseuse	# fournisseur
 lx-franc-macon-noun	franc-maçonne	# franc-maçon
 lx-frangin-noun	frangine	# frangin
 lx-frappeur-noun	frappeuse	# frappeur
@@ -405,6 +413,7 @@ lx-gamin-noun	gamine	# gamin
 lx-garant-noun	garante	# garant
 lx-gardien-noun	gardienne	# gardien
 lx-gele-adj	gelée	# gelé
+lx-general-noun	générale	# général
 lx-geneticien-noun	généticienne	# généticien
 lx-geneur-noun	gêneuse	# gêneur
 lx-geniteur-noun	génitrice	# géniteur
@@ -416,6 +425,7 @@ lx-glouton-noun	gloutonne	# glouton
 lx-golfeur-noun	golfeuse	# golfeur
 lx-gondolier-noun	gondolière	# gondolier
 lx-gouteur-noun	goûteuse	# goûteur
+lx-gouverneur-noun	gouverneure	# gouverneur
 lx-graveur-noun	graveuse	# graveur
 lx-gredin-noun	gredine	# gredin
 lx-greffier-noun	greffière	# greffier
@@ -439,6 +449,7 @@ lx-hockeyeur-noun	hockeyeuse	# hockeyeur
 lx-horloger-noun	horlogère	# horloger
 lx-hotelier-noun	hôtelière	# hôtelier
 lx-huguenot-noun	huguenote	# huguenot
+lx-hurleur-noun	hurleuse	# hurleur
 lx-hypnotiseur-noun	hypnotiseuse	# hypnotiseur
 lx-idiot-noun	idiote	# idiot
 lx-illustrateur-noun	illustratrice	# illustrateur
@@ -499,6 +510,7 @@ lx-legislateur-noun	législatrice	# législateur
 lx-lepreux-noun	lépreuse	# lépreux
 lx-licencie-noun	licenciée	# licencié
 lx-lieutenant-colonel-noun	lieutenante-colonelle	# lieutenant-colonel
+lx-lieutenant-noun	lieutenante	# lieutenant
 lx-lion-noun	lionne	# lion
 lx-livreur-noun	livreuse	# livreur
 lx-logeur-noun	logeuse	# logeur
@@ -538,12 +550,14 @@ lx-masseur-noun	masseuse	# masseur
 lx-mathematicien-noun	mathématicienne	# mathématicien
 lx-matheux-noun	matheuse	# matheux
 lx-mecanicien-noun	mécanicienne	# mécanicien
+lx-mechant-noun	méchante	# méchant
 lx-mecreant-noun	mécréante	# mécréant
 lx-mediateur-noun	médiatrice	# médiateur
 lx-mendiant-noun	mendiante	# mendiant
 lx-meneur-noun	meneuse	# meneur
 lx-menteur-noun	menteuse	# menteur
 lx-menuisier-noun	menuisière	# menuisier
+lx-merdeux-noun	merdeuse	# merdeux
 lx-messager-noun	messagère	# messager
 lx-metayer-noun	métayère	# métayer
 lx-metis-noun	métisse	# métis
@@ -588,6 +602,7 @@ lx-obsede-noun	obsédée	# obsédé
 lx-observateur-noun	observatrice	# observateur
 lx-obstetricien-noun	obstétricienne	# obstétricien
 lx-occupant-noun	occupante	# occupant
+lx-officier-noun	officière	# officier
 lx-ogre-noun	ogresse	# ogre
 lx-operateur-noun	opératrice	# opérateur
 lx-opposant-noun	opposante	# opposant
@@ -657,6 +672,7 @@ lx-politicien-noun	politicienne	# politicien
 lx-pollueur-noun	pollueuse	# pollueur
 lx-pompier-noun	pompière	# pompier
 lx-porcher-noun	porchère	# porcher
+lx-porteur-noun	porteuse	# porteur
 lx-poseur-noun	poseuse	# poseur
 lx-postier-noun	postière	# postier
 lx-postulant-noun	postulante	# postulant
@@ -699,6 +715,7 @@ lx-protecteur-noun	protectrice	# protecteur
 lx-protege-noun	protégée	# protégé
 lx-proviseur-noun	proviseure	# proviseur
 lx-provocateur-noun	provocatrice	# provocateur
+lx-prussien-noun	prussienne	# prussien
 lx-puritain-noun	puritaine	# puritain
 lx-quaker-noun	quakeresse	# quaker
 lx-rabatteur-noun	rabatteuse	# rabatteur
@@ -760,12 +777,14 @@ lx-scelerat-noun	scélérate	# scélérat
 lx-seducteur-noun	séductrice	# séducteur
 lx-semeur-noun	semeuse	# semeur
 lx-senateur-noun	sénatrice	# sénateur
+lx-sergent-noun	sergente	# sergent
 lx-serrurier-noun	serrurière	# serrurier
 lx-servant-noun	servante	# servant
 lx-skateur-noun	skateuse	# skateur
 lx-skieur-noun	skieuse	# skieur
 lx-soignant-noun	soignante	# soignant
 lx-soigneur-noun	soigneuse	# soigneur
+lx-soldat-noun	soldate	# soldat
 lx-sommelier-noun	sommelière	# sommelier
 lx-sondeur-noun	sondeuse	# sondeur
 lx-sonneur-noun	sonneuse	# sonneur
@@ -848,6 +867,7 @@ lx-tricheur-noun	tricheuse	# tricheur
 lx-trouillard-noun	trouillarde	# trouillard
 lx-truand-noun	truande	# truand
 lx-tsar-noun	tsarine	# tsar
+lx-tueur-noun	tueuse	# tueur
 lx-tuteur-noun	tutrice	# tuteur
 lx-usager-noun	usagère	# usager
 lx-usurier-noun	usurière	# usurier
@@ -861,6 +881,7 @@ lx-vantard-noun	vantarde	# vantard
 lx-vaurien-noun	vaurienne	# vaurien
 lx-veinard-noun	veinarde	# veinard
 lx-vendeur-noun	vendeuse	# vendeur
+lx-vendu-noun	vendue	# vendu
 lx-verificateur-noun	vérificatrice	# vérificateur
 lx-vice-chancelier-noun	vice-chancelière	# vice-chancelier
 lx-vice-president-noun	vice-présidente	# vice-président
@@ -869,6 +890,7 @@ lx-videur-noun	videuse	# videur
 lx-vieux-noun	vieille	# vieux
 lx-vigneron-noun	vigneronne	# vigneron
 lx-villageois-noun	villageoise	# villageois
+lx-violeur-noun	violeuse	# violeur
 lx-visiteur-noun	visiteuse	# visiteur
 lx-vitrier-noun	vitrière	# vitrier
 lx-voisin-noun	voisine	# voisin
@@ -912,5 +934,6 @@ tp-sans-papiers		# sans-papiers
 tp-sculpteur	sculptrice	# sculpteur
 tp-soulage	soulagée	# soulagé
 tp-style	stylée	# stylé
+tp-supporter	supportrice	# supporter
 tp-vegan	végane	# végan
 un-one	une	# un

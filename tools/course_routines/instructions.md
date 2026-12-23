@@ -1,0 +1,82 @@
+# OuiLearn course routines: a file for an AI assistant
+
+Teachers give this file to an AI assistant with a course outline, and get back a routine that OuiLearn can read. If you are a teacher, start with the teacher's guide. You don't need to read this file yourself.
+
+The rest is written for the assistant.
+
+## Your task
+
+Write a routine for OuiLearn, a free app for English speakers learning French, from the teacher's course outline. A routine says what a student practises in each week of the course, and on which days.
+
+1. Read the outline. If you can't tell when the course starts, how many weeks it has, or which weeks are off, ask before you write.
+2. For each week, choose lessons, texts, topics, and tenses from the lists at the end of this file. Match them to what the outline teaches that week, not to the student's level alone.
+3. Write the routine in one code block, in the form below.
+4. After the block, list anything in the outline that you found nothing for. The lists give only the main subject of a lesson, so say that you found nothing, not that OuiLearn has nothing. Don't fill the gap with something else: a week with only flashcards is fine.
+5. Tell the teacher that this is a draft for them to change, in OuiLearn or by asking you. Name the choices you were least sure of, so they know where to look first.
+
+Use only names from the lists, copied exactly. The app doesn't guess: it leaves out a line with a name it doesn't know, and tells the teacher why. The letters at the start of a name are not its level. The lesson `b1-future` is at A2, for example, so go by the heading it stands under.
+
+Don't put the names of students, or anything about them, in the routine.
+
+## The form
+
+```
+OuiLearn-routine:2:
+course | French 102, winter
+week 1 | 2027-01-11 | Daily life
+every day | flashcards
+Mon Wed Fri | conjugation | Present | 10
+Tue Thu | topic | daily | 10
+from Tue | lesson | a2-routine | Describe your day
+from Thu | text | mot-sur-le-frigo | Un mot sur le frigo
+week 2 | 2027-01-18 | The past with avoir
+every day | flashcards
+from Tue | lesson | a2-weekend | Tell what you did
+:end
+```
+
+- The first line and the last are always these.
+- `course` gives the course a name, up to 40 characters. Keep the same name in every version, since the app goes by it when a week changes.
+- `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`.
+- The lines under a week are its steps, one on each line, 12 at most. A week lasts until the next one starts.
+- A week with no steps is a week off.
+- Every line has its parts in this order, with `|` between them: when, what, which one, how much.
+
+### When
+
+- `every day` for a step that comes back daily.
+- `Mon Wed Fri` for a step that comes back on those days.
+- `from Tue` for a lesson or a text. It is asked for from that day until it is done.
+
+### What
+
+- Flashcards: `every day | flashcards`. The student's own daily goal says how many, so there is no number.
+- One tense: `Mon Wed | conjugation | Imparfait | 10`. The number is right answers, 5 to 30.
+- Words of a topic: `Tue Thu | topic | food | 10`. The number is words, 5 to 20.
+- One lesson: `from Tue | lesson | a2-went | Say where you went`.
+- One text: `from Thu | text | cabane-a-sucre | À la cabane à sucre`.
+- A text of the teacher's own: `from Thu | my text | Une fin de semaine à Québec`. Use this only for a text the teacher says they have added to OuiLearn, with exactly the title they give. Don't ask about it if they haven't mentioned one.
+- Noun genders: `Tue Thu | le or la | 10`. Right answers, 5 to 30.
+- Expressions and idioms: `Tue | expressions | 10`. Right answers, 5 to 20.
+- Constructions, such as *avoir beau*: `Tue | constructions | 10`. Right answers, 5 to 20.
+- Linking words: `Tue | linking words | 10`. Right answers, 5 to 20.
+- Common mistakes: `Wed | common mistakes | 1`. Rounds, 1 or 2.
+- Phrases for situations: `Wed | situations | 3`. Phrases, 1 to 5.
+
+The title after a lesson or a text is there for people to read. The app goes by the name before it.
+
+A lesson or a text that was in an earlier week counts as done. To ask for it again, before an exam for example, add `again` at the end: `from Mon | lesson | a2-went | Say where you went | again`.
+
+## What makes a good week
+
+- Keep it small: flashcards every day, one or two things that come back, and one or two lessons and texts in all, never more. If a week of the outline has more in it, choose what matters most and name the rest after the block. Students have homework as well.
+- Put a lesson on the day of the class that teaches it, or the day after. Put a text a day or two later.
+- Bring a tense back in the weeks after it is taught, with fewer days.
+- Give an exam week fewer steps, and nothing new. Leave a holiday without steps.
+- Texts have their number of words beside them. At A1 and A2, stay under 200.
+- If the outline follows a book, go by the grammar and themes of each unit. OuiLearn has nothing tied to a book.
+- Some texts are from Québec or about France, and are marked. Prefer those of the place the course is about.
+
+## If a routine comes back with errors
+
+The app gives each error with the number of its line, counted from `OuiLearn-routine:2:` as line 1. Correct those lines, keep the others as they are, and write the whole routine again. When a single week has changed, write only the first line, the `course` line, that week, and `:end`.

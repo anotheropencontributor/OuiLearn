@@ -72,13 +72,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -113,6 +112,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.platform.PictureSharing
 import app.ouilearn.ui.platform.rememberCreateDocument
 import app.ouilearn.ui.platform.rememberPictureSharing
+import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.platform.toPng
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
@@ -357,7 +357,7 @@ private fun Parts(shared: SharedPeriod, parts: Set<SharePart>, side: Arrangement
 /** The message that goes with the picture, to read or copy on its own. */
 @Composable
 private fun InWords(words: String, snackbar: SnackbarHostState) {
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val copied = stringResource(Res.string.share_words_copied)
     Panel(Modifier.fillMaxWidth()) {
@@ -366,8 +366,9 @@ private fun InWords(words: String, snackbar: SnackbarHostState) {
             Text(words, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = Spacing.xs))
             TextButton(
                 onClick = {
-                    clipboard.setText(AnnotatedString(words))
-                    scope.launch { snackbar.showSnackbar(copied) }
+                    scope.launch {
+                        if (clipboard.setText(words)) snackbar.showSnackbar(copied)
+                    }
                 },
                 contentPadding = PaddingValues(end = 24.dp),
                 modifier = Modifier.heightIn(min = 48.dp),

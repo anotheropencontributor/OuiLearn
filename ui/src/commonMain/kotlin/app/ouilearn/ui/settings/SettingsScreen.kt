@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Settings
@@ -547,14 +548,14 @@ fun SettingsScreen(
                                 leadingContent = { Icon(folder.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                                 content = { Text(stringResource(folder.title)) },
                                 supportingContent = { Text(stringResource(folder.summary)) },
-                                modifier = Modifier.clickable { openName = folder.name },
+                                modifier = Modifier.clickable(role = Role.Button) { openName = folder.name },
                             )
                             if (folder == SettingsFolder.General) {
                                 ListItem(
                                     leadingContent = { Icon(Icons.Outlined.EventRepeat, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
                                     content = { Text(stringResource(Res.string.settings_routine)) },
                                     supportingContent = { Text(stringResource(Res.string.settings_routine_summary)) },
-                                    modifier = Modifier.clickable(onClick = onRoutine),
+                                    modifier = Modifier.clickable(role = Role.Button, onClick = onRoutine),
                                 )
                             }
                         }
@@ -686,7 +687,7 @@ internal class SettingsNav(val query: String, val open: SettingsFolder?, val mat
 
 /** From this width Settings lists its folders beside the open one. */
 private val TWO_PANE_WIDTH = 840.dp
-private val TWO_PANE_MAX_WIDTH = 1200.dp
+private val TWO_PANE_MAX_WIDTH = 1360.dp
 private val FOLDER_LIST_WIDTH = 320.dp
 
 /** A folder in the list beside the open one, marked while it is open. */

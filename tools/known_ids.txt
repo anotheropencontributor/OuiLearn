@@ -21782,11 +21782,13 @@ entry qc-debarbouillette
 entry qc-dispendieux
 entry qc-ecoeurant
 entry qc-en-arriere
+entry qc-entrevue-d-emploi
 entry qc-espadrilles
 entry qc-etre-de-bonne-heure
 entry qc-faire-l-epicerie
 entry qc-frette
 entry qc-gougounes
+entry qc-laveuse
 entry qc-maringouin
 entry qc-parler-a-travers-son-chapeau
 entry qc-pate-chinois
@@ -21794,6 +21796,8 @@ entry qc-placoter
 entry qc-poudrerie
 entry qc-poutine
 entry qc-prendre-une-marche
+entry qc-sac-d-ecole
+entry qc-secheuse
 entry qc-sloche
 entry qc-tannant
 entry qc-toune

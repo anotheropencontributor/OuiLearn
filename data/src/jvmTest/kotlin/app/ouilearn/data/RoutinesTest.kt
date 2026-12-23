@@ -31,11 +31,11 @@ import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -52,8 +52,12 @@ class RoutinesTest {
     private lateinit var settings: SettingsRepository
     private lateinit var progress: Progress
     private lateinit var routines: Routines
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val day = StudyDay(4)
+
+    /** One thing at a time and in order: a test that waited for a day goes on after the tracker has dealt with it. */
+    private val inOrder = Dispatchers.IO.limitedParallelism(1)
+    private val scope = CoroutineScope(SupervisorJob() + inOrder)
+    private val hour = farHour()
+    private val day = StudyDay(hour)
     private var ahead = 0L
     private fun now() = nowMillis() + ahead
     private fun today() = day.dayNumber(now())
@@ -69,14 +73,14 @@ class RoutinesTest {
     fun setUp() = runBlocking {
         db = memoryDatabase()
         settings = SettingsRepository(testSettingsStore())
-        settings.update { it.copy(onboarded = true, dayStartHour = 4) }
+        settings.update { it.copy(onboarded = true, dayStartHour = hour) }
         progress = testProgress(db) { today() }
         routines = Routines(settings, progress.activity, ::now)
     }
 
     @After
     fun tearDown() = runBlocking {
-        scope.cancel()
+        scope.coroutineContext.job.cancelAndJoin()
         progress.flush()
         db.close()
     }
@@ -228,16 +232,15 @@ class RoutinesTest {
     }
 
     @Test
-    fun aRoutineAlreadyDoneIsNoMomentToCelebrate() = runBlocking {
+    fun aRoutineAlreadyDoneIsNoMomentToCelebrate() = runBlocking(inOrder) {
         val parties = AtomicInteger()
         progress.activity.recordGenderRight()
         val tracker = tracker()
         tracker.completed.onEach { parties.incrementAndGet() }.launchIn(scope)
         withTimeout(5_000) { tracker.today.first { it != null } }
-        delay(150)
         routines.use(shared)
-        withTimeout(5_000) { tracker.today.first { it != null && it.status.complete } }
-        delay(150)
+        // The day is noted before a party, so one would have come by now.
+        withTimeout(5_000) { tracker.today.first { it != null && it.today in it.doneDays } }
         assertEquals(0, parties.get())
         assertEquals(setOf(today()), progress.activity.routineDays.value)
     }

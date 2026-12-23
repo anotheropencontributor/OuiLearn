@@ -78,12 +78,10 @@ data class GrammarQuote(val id: String, val quote: String, val paragraph: Int) {
         }
         return (if (fromStart) "" else "… ") + quote + ending
     }
-
-    private companion object {
-        const val SENTENCE_ENDS = ".!?…"
-        const val STARTS_AFTER = SENTENCE_ENDS + "«»\"“”:—–-]"
-    }
 }
+
+private const val SENTENCE_ENDS = ".!?…"
+private const val STARTS_AFTER = SENTENCE_ENDS + "«»\"“”:—–-]"
 
 @Serializable
 data class GrammarGroup(val id: String, val title: String, @SerialName("title_fr") val titleFr: String) {

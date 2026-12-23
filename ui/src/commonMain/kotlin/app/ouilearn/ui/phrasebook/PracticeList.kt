@@ -12,13 +12,16 @@
 package app.ouilearn.ui.phrasebook
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -32,6 +35,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -42,18 +49,25 @@ import app.ouilearn.core.search.SearchPlace
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.LessonProgress
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.TILE_GAP
+import app.ouilearn.ui.components.Tile
+import app.ouilearn.ui.components.TileInColumn
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.practiceLinks
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.grammar_title
@@ -96,11 +110,28 @@ fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPa
         modifier = modifier.fillMaxSize(),
         bottomInset = LocalTabBarClearance.current,
     ) {
-        Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(contentPadding), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-            shown.suggested?.let { Suggested(it, onOpenLink) }
-            Group(Res.string.grammar_title, GRAMMAR, onOpen)
-            Group(Res.string.practice_listening, LISTENING, onOpen)
-            Group(Res.string.practice_phrases, PHRASES, onOpen)
+        BoxWithConstraints {
+            val tiles = LocalWideLayout.current && !largeText() && maxWidth >= TILES_FROM
+            // What the window leaves two rows of tiles, under the suggestion and their headings.
+            val tall = ((maxHeight - AROUND_THE_TILES) / 2).coerceIn(LOWEST_TILE, HIGHEST_TILE)
+            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(contentPadding), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                shown.suggested?.let { Suggested(it, onOpenLink) }
+                if (tiles) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+                        TileGroup(Res.string.grammar_title, GRAMMAR, tall, onOpen, Modifier.weight(1f))
+                        TileGroup(Res.string.practice_listening, LISTENING, tall, onOpen, Modifier.width((this@BoxWithConstraints.maxWidth - Spacing.l * 2 - TILE_GAP * 3) / 4))
+                    }
+                    TileGroup(Res.string.practice_phrases, PHRASES, tall, onOpen)
+                } else {
+                    // Side by side only where they would not all be in sight, or they leave the lower half empty.
+                    val most = if (this@BoxWithConstraints.maxHeight >= ONE_COLUMN_FROM) 1 else 2
+                    FlowColumns(minWidth = GROUP_WIDTH, most = most, gap = Spacing.xxl, spacing = Spacing.xl) {
+                        part { Group(Res.string.grammar_title, GRAMMAR, onOpen) }
+                        part { Group(Res.string.practice_listening, LISTENING, onOpen) }
+                        part { Group(Res.string.practice_phrases, PHRASES, onOpen) }
+                    }
+                }
+            }
         }
     }
 }
@@ -115,7 +146,7 @@ private fun Suggested(lesson: Lesson, onOpenLink: (AppLink) -> Unit) {
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(colors.secondaryContainer, colors.onSecondaryContainer),
         border = panelOutline(),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
     ) {
         Row(Modifier.padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -137,6 +168,32 @@ private fun Group(title: StringResource, places: List<SearchPlace>, onOpen: (Any
                 if (i > 0) PlaceDivider()
                 val look = place.look
                 PlaceRow(look.icon, stringResource(look.title), look.line?.let { stringResource(it) }, { onOpen(look.opens) })
+            }
+        }
+    }
+}
+
+/** The narrowest a group of rows gets beside another. */
+private val GROUP_WIDTH = 340.dp
+
+/** From this height the groups fill the page one under the other. */
+private val ONE_COLUMN_FROM = 800.dp
+
+/** From this width everything to practise with is a tile, four to a row. */
+private val TILES_FROM = 1100.dp
+private val LOWEST_TILE = 112.dp
+private val HIGHEST_TILE = 220.dp
+private val AROUND_THE_TILES = 250.dp
+
+/** [places] as tiles side by side, each [height] tall. */
+@Composable
+private fun TileGroup(title: StringResource, places: List<SearchPlace>, height: Dp, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.readWhole()) {
+        GroupHeading(stringResource(title), Modifier.padding(bottom = Spacing.m))
+        Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+            places.forEach { place ->
+                val look = place.look
+                TileInColumn(Tile(look.icon, stringResource(look.title), look.line?.let { stringResource(it) }) { onOpen(look.opens) }, Modifier.weight(1f).height(height), lines = 2)
             }
         }
     }

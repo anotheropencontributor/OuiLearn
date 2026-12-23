@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -61,6 +60,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.OpenBook
@@ -75,10 +75,13 @@ import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
+import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.progress_days_this_month
 import app.ouilearn.ui.res.progress_goal_streak
@@ -190,6 +193,49 @@ fun StatsScreen(
         }
     }
 
+    val pages: @Composable (Overview) -> Unit = { o ->
+        Column(Modifier.entrance(rememberEntrance(if (LocalWideLayout.current) 5 else 3))) {
+            val month = o.daily.lastOrNull()?.first
+            val studied = o.calendar.count { (day, reviews) -> reviews > 0 && day.year == month?.year && day.month == month.month }
+            PageRow(
+                Icons.Outlined.CalendarMonth,
+                stringResource(Res.string.progress_history),
+                onClick = { onOpenPart(ProgressPart.History) },
+                detail = listOfNotNull(
+                    pluralStringResource(Res.plurals.progress_days_this_month, studied, studied),
+                    // The routine's card shows its own streak then, and the goal's still counts.
+                    o.streak.current.takeIf { it > 0 && routine?.let { r -> r.routine.enabled && !r.followsGoal(it) } == true }
+                        ?.let { pluralStringResource(Res.plurals.progress_goal_streak, it, it) },
+                ).joinToString(" · "),
+            )
+            RowDivider()
+            val lessonsDone = lessons.sumOf { it.done }
+            val textsRead = texts.sumOf { it.done }
+            PageRow(
+                OpenBook,
+                stringResource(Res.string.progress_lessons_reading),
+                onClick = { onOpenPart(ProgressPart.LessonsAndReading) },
+                detail = pluralStringResource(Res.plurals.progress_lessons_done, lessonsDone, lessonsDone) + " · " +
+                    pluralStringResource(Res.plurals.progress_texts_read, textsRead, textsRead),
+            )
+            if (routine?.routine?.enabled == false) {
+                RowDivider()
+                PageRow(Icons.Outlined.EventRepeat, stringResource(Res.string.routine_setup_action), onClick = onEditRoutine, detail = stringResource(Res.string.routine_setup_title))
+            }
+        }
+    }
+    val slippingWords: @Composable (Settings) -> Unit = { s ->
+        val words = slipping.orEmpty()
+        if (words.isNotEmpty()) {
+            SlippingPanel(words, s, onOpenEntry, onPractise = { onPractise(words.map { it.id }) }, Modifier.entrance(rememberEntrance(2)))
+        }
+    }
+    val lessonShares: @Composable () -> Unit = {
+        SharesPanel(stringResource(Res.string.stats_lessons), lessons, onOpen = { onOpenStep(RoutineStep(RoutineKind.Lessons)) }, Modifier.entrance(rememberEntrance(3)))
+    }
+    val calendar: @Composable (Overview) -> Unit = { o -> CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3))) }
+    val lastDays: @Composable (Overview) -> Unit = { o -> LastDaysCard(o, Modifier.entrance(rememberEntrance(4))) }
+
     ProgressFrame(
         bar = {
             val title = stringResource(Res.string.nav_progress)
@@ -210,63 +256,51 @@ fun StatsScreen(
             val s = settings ?: return@ProgressFrame
             KnownPanel(o, s.startLevel, Modifier.entrance(rememberEntrance(0)))
             if (twoColumns) {
-                CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
-                LastDaysCard(o, Modifier.entrance(rememberEntrance(4)))
+                calendar(o)
+                lastDays(o)
             }
         },
         right = { twoColumns ->
             val o = data ?: return@ProgressFrame
             val s = settings ?: return@ProgressFrame
             routineOrWeek(o)
-            val words = slipping.orEmpty()
-            if (words.isNotEmpty()) {
-                SlippingPanel(words, s, onOpenEntry, onPractise = { onPractise(words.map { it.id }) }, Modifier.entrance(rememberEntrance(2)))
-            }
+            slippingWords(s)
             // Here it fills the column to about the height of the one on the left.
-            if (twoColumns) {
-                SharesPanel(stringResource(Res.string.stats_lessons), lessons, onOpen = { onOpenStep(RoutineStep(RoutineKind.Lessons)) }, Modifier.entrance(rememberEntrance(3)))
-            }
+            if (twoColumns) lessonShares()
             // A phone has these one tap down; a larger page has the room.
             if (LocalWideLayout.current && !twoColumns) {
-                CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(3)))
-                LastDaysCard(o, Modifier.entrance(rememberEntrance(4)))
+                calendar(o)
+                lastDays(o)
             }
-            Column(Modifier.entrance(rememberEntrance(if (LocalWideLayout.current) 5 else 3))) {
-                val month = o.daily.lastOrNull()?.first
-                val studied = o.calendar.count { (day, reviews) -> reviews > 0 && day.year == month?.year && day.month == month.month }
-                PageRow(
-                    Icons.Outlined.CalendarMonth,
-                    stringResource(Res.string.progress_history),
-                    onClick = { onOpenPart(ProgressPart.History) },
-                    detail = listOfNotNull(
-                        pluralStringResource(Res.plurals.progress_days_this_month, studied, studied),
-                        // The routine's card shows its own streak then, and the goal's still counts.
-                        o.streak.current.takeIf { it > 0 && routine?.let { r -> r.routine.enabled && !r.followsGoal(it) } == true }
-                            ?.let { pluralStringResource(Res.plurals.progress_goal_streak, it, it) },
-                    ).joinToString(" · "),
-                )
-                RowDivider()
-                val lessonsDone = lessons.sumOf { it.done }
-                val textsRead = texts.sumOf { it.done }
-                PageRow(
-                    OpenBook,
-                    stringResource(Res.string.progress_lessons_reading),
-                    onClick = { onOpenPart(ProgressPart.LessonsAndReading) },
-                    detail = pluralStringResource(Res.plurals.progress_lessons_done, lessonsDone, lessonsDone) + " · " +
-                        pluralStringResource(Res.plurals.progress_texts_read, textsRead, textsRead),
-                )
-                if (routine?.routine?.enabled == false) {
-                    RowDivider()
-                    PageRow(Icons.Outlined.EventRepeat, stringResource(Res.string.routine_setup_action), onClick = onEditRoutine, detail = stringResource(Res.string.routine_setup_title))
-                }
-            }
+            pages(o)
         },
+        three = listOf(
+            column@{
+                val o = data ?: return@column
+                val s = settings ?: return@column
+                KnownPanel(o, s.startLevel, Modifier.entrance(rememberEntrance(0)))
+                lastDays(o)
+                ForecastCard(o)
+            },
+            column@{
+                routineOrWeek(data ?: return@column)
+                lessonShares()
+                SharesPanel(stringResource(Res.string.info_reading_title), texts, onOpen = { onOpenStep(RoutineStep(RoutineKind.Readings)) }, Modifier.entrance(rememberEntrance(4)))
+            },
+            column@{
+                val o = data ?: return@column
+                calendar(o)
+                slippingWords(settings ?: return@column)
+                pages(o)
+            },
+        ),
     )
 }
 
 /**
- * What Progress and its pages stand in: [left] over [right] on a phone, and two columns where there is
- * room for both. [tab] is for the page the tab opens, which clears the tab bar at its foot.
+ * What Progress and its pages stand in: [left] over [right] on a phone, two columns where there is
+ * room for both, and [three] in a large window, whether they are [ready] or not, so that the title
+ * doesn't move once they are. [tab] is for the page the tab opens, which clears the tab bar at its foot.
  */
 @Composable
 internal fun ProgressFrame(
@@ -275,9 +309,11 @@ internal fun ProgressFrame(
     ready: Boolean,
     left: @Composable ColumnScope.(twoColumns: Boolean) -> Unit,
     right: (@Composable ColumnScope.(twoColumns: Boolean) -> Unit)? = null,
+    three: List<@Composable ColumnScope.() -> Unit>? = null,
 ) = BoxWithConstraints(Modifier.fillMaxSize()) {
+    val threeColumns = three.takeIf { LocalWideLayout.current && maxWidth >= THREE_COLUMN_WIDTH * readingScale() }
     val twoColumns = right != null && LocalWideLayout.current && maxWidth >= TWO_COLUMN_WIDTH
-    PageColumn(if (twoColumns) TWO_COLUMN_MAX_WIDTH else ReadableWidth) {
+    PageColumn(if (threeColumns != null) LargePageWidth else if (twoColumns) TWO_COLUMN_MAX_WIDTH * readingScale() else ReadableWidth) {
         PageScaffold(topBar = bar) { padding ->
             if (!ready) return@PageScaffold
             val scroll = rememberScrollState()
@@ -296,10 +332,14 @@ internal fun ProgressFrame(
                         .padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = if (tab) tabPageBottom(16.dp) else 16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
-                    if (twoColumns) {
+                    if (threeColumns != null) {
                         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { left(true) }
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { right(true) }
+                            threeColumns.forEach { column -> Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { column() } }
+                        }
+                    } else if (twoColumns) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
+                            Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { left(true) }
+                            Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { right(true) }
                         }
                     } else {
                         left(false)
@@ -311,6 +351,7 @@ internal fun ProgressFrame(
     }
 }
 
-/** From this width Progress shows two columns. */
+/** From these widths Progress shows two columns, and three. */
 private val TWO_COLUMN_WIDTH = 840.dp
+private val THREE_COLUMN_WIDTH = 1280.dp
 private val TWO_COLUMN_MAX_WIDTH = 1200.dp

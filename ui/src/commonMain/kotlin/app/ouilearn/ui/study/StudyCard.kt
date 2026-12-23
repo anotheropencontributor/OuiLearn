@@ -68,6 +68,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -82,13 +83,11 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -134,6 +133,7 @@ import app.ouilearn.ui.components.sharedLabelSize
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteTooLong
+import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_open_entry
@@ -173,16 +173,17 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.screenSpring
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The card's right-click menu on the desktop: the same marks as the ⋮ menu, the word's page, and,
  * once the answer shows, the French to copy. Before that, copying could give the answer away.
  */
-@Suppress("DEPRECATION")
 @Composable
 internal fun StudyCardMenu(state: StudyUiState, vm: StudyViewModel, onOpenEntry: (String) -> Unit, content: @Composable () -> Unit) {
-    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val mastered = stringResource(Res.string.flag_mastered_action)
     val shaky = stringResource(Res.string.flag_shaky_action)
     val ignored = stringResource(Res.string.flag_ignored_action)
@@ -198,7 +199,7 @@ internal fun StudyCardMenu(state: StudyUiState, vm: StudyViewModel, onOpenEntry:
                 add(app.ouilearn.ui.components.MenuAction(ignored) { vm.flag(Flag.Ignored) })
                 add(app.ouilearn.ui.components.MenuAction(open) { onOpenEntry(entry.id) })
                 if (current.revealed) {
-                    add(app.ouilearn.ui.components.MenuAction(copy) { clipboard.setText(androidx.compose.ui.text.AnnotatedString(entry.term)) })
+                    add(app.ouilearn.ui.components.MenuAction(copy) { scope.launch { val _ = clipboard.setText(entry.term) } })
                 }
             }
         },
@@ -652,14 +653,14 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                             shapes = pressShapes(),
                             colors = colors,
                             border = if (main) null else panelOutline(),
-                            modifier = Modifier.weight(1f).heightIn(min = 56.dp).semantics {
-                                if (isSuggested) stateDescription = suggestedLabel
-                            },
+                            modifier = Modifier.weight(1f).heightIn(min = 56.dp),
                             contentPadding = padding,
                         ) {
                             Column(
                                 horizontalAlignment = Alignment.CenterHorizontally,
-                                modifier = Modifier.clearAndSetSemantics { contentDescription = spoken[rating.ordinal] },
+                                modifier = Modifier.clearAndSetSemantics {
+                                    contentDescription = if (isSuggested) "${spoken[rating.ordinal]}, $suggestedLabel" else spoken[rating.ordinal]
+                                },
                             ) {
                                 Text(labels[rating.ordinal], fontSize = labelSize, maxLines = 1)
                                 if (state.settings.showIntervals) {

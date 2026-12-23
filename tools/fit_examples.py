@@ -72,6 +72,13 @@ DROP = {
     ("critiquer", "Cette décision a entraîné de nombreuses critiques."),
     # The colour as a noun, which has no card of its own.
     ("vert", "Tu préfères le vert ou le bleu ?"),
+    # Too crude for the app's age rating, even on a card only a search finds.
+    ("bite", "Il a souri quand j'ai mis la main entre ses cuisses et je me suis mise à frotter sa grosse bite."),
+    ("niquer", "J'ai envie de la niquer."),
+    ("masturber", "Elle aime se masturber."),
+    ("masturber", "Il se masturbe depuis deux heures."),
+    ("merde", "C’est de la pure merde qui sort de mon cul."),
+    ("pute", "Aller aux putes"),
 }
 
 

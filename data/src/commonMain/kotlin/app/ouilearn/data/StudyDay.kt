@@ -79,14 +79,15 @@ class StudyDay(dayStartHour: Int, private val zone: TimeZone = TimeZone.currentS
  * out in the time zone the device is in at each check, so it follows a learner who travels.
  */
 internal fun studyDays(dayStartHour: Int, clock: () -> Long): Flow<Pair<Long, Long>> = flow {
-    var last = Long.MIN_VALUE
+    // Both: across the date line another day can begin at the same moment, as in Samoa and American Samoa.
+    var last: Pair<Long, Long>? = null
     while (true) {
         val day = StudyDay(dayStartHour)
         val now = clock()
-        val start = day.start(now)
-        if (start != last) {
-            last = start
-            emit(day.dayNumber(now) to start)
+        val current = day.dayNumber(now) to day.start(now)
+        if (current != last) {
+            last = current
+            emit(current)
         }
         // A delay stops counting while the phone sleeps, so look at the clock every minute.
         delay(CHECK_MS)

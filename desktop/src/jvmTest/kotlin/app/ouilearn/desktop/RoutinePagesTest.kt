@@ -12,8 +12,11 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.ClipboardManager
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.Clipboard
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -29,7 +32,8 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
-import androidx.compose.ui.text.AnnotatedString
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
@@ -41,21 +45,18 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.routine.reminderItem
-import java.nio.file.Files
-import java.util.Locale
+import java.awt.datatransfer.ClipboardOwner
+import java.awt.datatransfer.DataFlavor
+import java.awt.datatransfer.StringSelection
+import java.awt.datatransfer.Transferable
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** The routine's own pages, and a routine sent from one learner to another, in the whole app. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalComposeUiApi::class)
 class RoutinePagesTest {
     private val trip = Routine(
         name = "Avant le voyage",
@@ -82,20 +83,20 @@ class RoutinePagesTest {
             click("Conjugation")
             click("Imparfait")
             waitFor("A step in your routine")
-            waitUntil { app.routine.items.size == 2 }
+            waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.Conjugation, 20, "Imparfait"), app.routine.items.last())
             click("Increase, Right answers")
-            waitUntil { app.routine.items.last().target == 25 }
+            waitFor { app.routine.items.last().target == 25 }
             // Another tense keeps the amount and the place.
             click("Change")
             click("Subjonctif")
-            waitUntil { app.routine.items.last() == RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif") }
+            waitFor { app.routine.items.last() == RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif") }
             waitFor("Subjonctif")
             click("Remove this step")
             waitFor("Step removed")
-            waitUntil { app.routine.items.size == 1 }
+            waitFor { app.routine.items.size == 1 }
             click("Undo")
-            waitUntil { app.routine.items.size == 2 }
+            waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif"), app.routine.items.last())
         }
     }
@@ -108,7 +109,7 @@ class RoutinePagesTest {
             click("Routine")
             click("Flashcards")
             click("Increase, Daily goal")
-            waitUntil { runBlocking { app.container.settings.current() }.dailyGoal == 30 }
+            waitFor { runBlocking { app.container.settings.current() }.dailyGoal == 30 }
             click("Back")
             waitFor("Daily goal: 30 reviews")
         }
@@ -126,24 +127,58 @@ class RoutinePagesTest {
             click("One lesson")
             waitFor("Finished")
             click(lesson.title)
-            waitUntil { app.routine.items.size == 2 }
+            waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.NamedLesson, 1, lesson.id, again = true), app.routine.items.last())
             waitFor("${lesson.level.name} · until it’s finished")
         }
     }
 
+    /** Esc takes a page's own step back before it leaves the page. */
+    @Test
+    fun escGoesBackOneStepAtATime() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            // The app's window sends Esc here, and a test has no window.
+            val back = DirectNavigationEventInput()
+            setContent {
+                val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
+                DisposableEffect(dispatcher) {
+                    dispatcher.addInput(back)
+                    onDispose { dispatcher.removeInput(back) }
+                }
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            fun esc() = runOnIdle { back.backCompleted() }
+            click("Settings")
+            click("Appearance")
+            waitFor { !shows("Card direction, answers, and daily limits") }
+            esc()
+            waitFor("Card direction, answers, and daily limits")
+            click("Routine")
+            click("Add a step")
+            click("Conjugation")
+            waitFor("Imparfait")
+            esc()
+            waitFor("One lesson")
+            assertTrue(!shows("Imparfait"))
+            esc()
+            waitFor("Share this routine")
+            esc()
+            waitFor("Card direction, answers, and daily limits")
+        }
+    }
+
     @Test
     fun pasteSaysWhenThereIsNothingToPaste() = withApp { app ->
-        val clipboard = object : ClipboardManager {
-            var copied: AnnotatedString? = null
-            override fun getText() = copied
-            override fun setText(annotatedString: AnnotatedString) {
-                copied = annotatedString
+        val clipboard = object : Clipboard {
+            var copied: ClipEntry? = null
+            override suspend fun getClipEntry() = copied
+            override suspend fun setClipEntry(clipEntry: ClipEntry?) {
+                copied = clipEntry
             }
         }
         val nothing = "There’s no text to paste. Copy the message first."
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { CompositionLocalProvider(LocalClipboardManager provides clipboard) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            setContent { CompositionLocalProvider(LocalClipboard provides clipboard) { Screens(app, launch = null, onLaunchHandled = {}) } }
             click("Settings")
             click("Routine")
             click("Change")
@@ -151,8 +186,8 @@ class RoutinePagesTest {
             click("Paste")
             waitFor(nothing)
             onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bon")
-            waitUntil { !shows(nothing) }
-            clipboard.copied = AnnotatedString("Bonjour")
+            waitFor { !shows(nothing) }
+            clipboard.copied = ClipEntry(StringSelection("Bonjour"))
             click("Paste")
             waitFor("There’s no routine in this text. Copy the whole message, down to “:end”.")
             assertTrue(!shows(nothing))
@@ -198,10 +233,10 @@ class RoutinePagesTest {
             waitFor("Your own daily goal")
             click("Use this routine")
             waitFor("Routine changed")
-            waitUntil { app.routine.name == "Avant le voyage" }
+            waitFor { app.routine.name == "Avant le voyage" }
             assertTrue(app.routine.samePlanAs(trip))
             click("Undo")
-            waitUntil { app.routine.name == "Mine" }
+            waitFor { app.routine.name == "Mine" }
             assertEquals(mine.items, app.routine.items)
             assertEquals(emptyList(), runBlocking { app.container.settings.current() }.savedRoutines)
         }
@@ -210,7 +245,7 @@ class RoutinePagesTest {
     @Test
     fun aRoutineSharedFromAnotherAppOpensAtOnceAndItsStepsCanBeAdded() = withApp { app ->
         val launch = Launch.shared("Regarde :\n${RoutineCode.write(trip)}")
-        assertTrue(launch is Launch.Routine)
+        assertTrue(launch is Launch.Received)
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = launch, onLaunchHandled = {}) }
             waitFor("New routine")
@@ -218,7 +253,7 @@ class RoutinePagesTest {
             click("Add to mine")
             waitFor("Steps added to your routine")
             waitFor("Show my routine")
-            waitUntil { app.routine.items.size == 4 }
+            waitFor { app.routine.items.size == 4 }
             // The steps that repeat keep the days they were sent with, and the learner's own stays on every day.
             assertEquals(listOf(null, setOf(1, 3, 5), setOf(1, 3, 5), null), app.routine.items.map { it.days })
             assertEquals(Routine.ALL_DAYS, app.routine.days)
@@ -232,12 +267,12 @@ class RoutinePagesTest {
         val full = Routine(name = "Full", items = (tenses + RoutineKind.entries.filterNot { it.needsOf }.map { RoutineItem(it) }).take(Routine.MAX_ITEMS))
         app.uses(full)
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
             click("Do it again, Take the train")
             waitFor("A routine has room for 12 steps. Remove one to add another.")
             assertTrue(!shows("Add to mine"))
             click("Use this routine")
-            waitUntil { app.routine.items.any { it.again } }
+            waitFor { app.routine.items.any { it.again } }
             waitFor("Show my routine")
             click("More options")
             click("Rename")
@@ -249,12 +284,12 @@ class RoutinePagesTest {
     fun whatIsLeftOutIsSaidAndTheSameRoutineOffersNothing() = withApp { app ->
         val more = trip.copy(items = trip.items + RoutineItem(RoutineKind.NamedText, 1, "a-text-of-later"))
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(more)), onLaunchHandled = {}) }
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(more)), onLaunchHandled = {}) }
             waitFor("1 step is left out, because this version of OuiLearn doesn’t have it. Update the app to get it.")
         }
         app.uses(trip)
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
             waitFor("This is the routine you have now.")
             assertTrue(!shows("Use this routine"))
             assertTrue(!shows("Add to mine"))
@@ -273,7 +308,7 @@ class RoutinePagesTest {
             waitFor("You have finished every lesson and text in this routine.")
             waitFor("Change to “Mine”")
             click("Carry on with the rest")
-            waitUntil { app.routine.items.none { it.kind.named } }
+            waitFor { app.routine.items.none { it.kind.named } }
             assertEquals(3, app.routine.items.size)
         }
     }
@@ -291,16 +326,17 @@ class RoutinePagesTest {
             click("Tuesday")
             click("Monday")
             waitFor("Tuesday, Wednesday, and Friday")
-            waitUntil { days(RoutineKind.Conjugation) == setOf(2, 3, 5) }
+            waitFor { days(RoutineKind.Conjugation) == setOf(2, 3, 5) }
             assertEquals(setOf(1, 3, 5), days(RoutineKind.Reviews))
             assertEquals(setOf(1, 2, 3, 5), app.routine.days)
             click("Tuesday")
             click("Wednesday")
+            waitFor { days(RoutineKind.Conjugation) == setOf(5) }
             // The last day stays.
             click("Friday")
-            waitUntil { days(RoutineKind.Conjugation) == setOf(5) }
+            waitFor { days(RoutineKind.Conjugation) == setOf(5) }
             click("Every day")
-            waitUntil { days(RoutineKind.Conjugation) == Routine.ALL_DAYS }
+            waitFor { days(RoutineKind.Conjugation) == Routine.ALL_DAYS }
             click("Back")
             waitFor("Mon, Wed, Fri")
         }
@@ -318,9 +354,9 @@ class RoutinePagesTest {
             click("Flashcards")
             click("Remove this step")
             waitFor("Step removed")
-            waitUntil { app.routine.days == setOf(2, 4) }
+            waitFor { app.routine.days == setOf(2, 4) }
             click("Undo")
-            waitUntil { app.routine.items.size == 2 }
+            waitFor { app.routine.items.size == 2 }
             assertEquals(listOf(Routine.ALL_DAYS, setOf(2, 4)), app.routine.items.map { app.routine.daysOf(it) })
         }
     }
@@ -359,16 +395,16 @@ class RoutinePagesTest {
         for (ahead in listOf(2, -2)) {
             val name = names[Routine.isoDayOf(today + ahead) - 1]
             runDesktopComposeUiTest(width = 412, height = 1600) {
-                setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(from(ahead))), onLaunchHandled = {}) }
+                setContent { Screens(app, launch = Launch.Received(RoutineCode.write(from(ahead))), onLaunchHandled = {}) }
                 waitFor("Take the train")
                 assertEquals(ahead > 0, shows("From $name"))
                 click("Use this routine")
-                waitUntil { app.routine.items.lastOrNull()?.step == lesson.step }
+                waitFor { app.routine.items.lastOrNull()?.step == lesson.step }
                 assertEquals(today + maxOf(ahead, 0), app.routine.items.last().from)
             }
             // Sent again for the week after, it is the routine they have, with the day it has there.
             runDesktopComposeUiTest(width = 412, height = 1600) {
-                setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(from(if (ahead > 0) ahead else ahead + 7))), onLaunchHandled = {}) }
+                setContent { Screens(app, launch = Launch.Received(RoutineCode.write(from(if (ahead > 0) ahead else ahead + 7))), onLaunchHandled = {}) }
                 waitFor("This is the routine you have now.")
                 assertEquals(ahead > 0, shows("From $name"))
             }
@@ -384,14 +420,14 @@ class RoutinePagesTest {
             click("Settings")
             click("Routine")
             waitFor("Take the train")
-            waitUntil { onAllNodes(hasContentDescription("Tuesday") and hasClickAction()).fetchSemanticsNodes().size == 3 }
+            waitFor { onAllNodes(hasContentDescription("Tuesday") and hasClickAction()).fetchSemanticsNodes().size == 3 }
             // The first is that of the flashcards.
             click("Tuesday")
-            waitUntil { app.routine.daysOf(app.routine.items.first()) == setOf(1, 2, 3, 5) }
+            waitFor { app.routine.daysOf(app.routine.items.first()) == setOf(1, 2, 3, 5) }
             assertEquals(setOf(1, 3, 5), app.routine.daysOf(app.routine.items[1]))
             click("Right away")
             click("From Monday")
-            waitUntil { app.routine.items.last().days == setOf(1) }
+            waitFor { app.routine.items.last().days == setOf(1) }
         }
     }
 
@@ -414,7 +450,7 @@ class RoutinePagesTest {
             waitFor("Take the train")
             click("Remove this step")
             waitFor("Copy the message")
-            waitUntil { app.routine.items.none { it.kind == RoutineKind.Conjugation } }
+            waitFor { app.routine.items.none { it.kind == RoutineKind.Conjugation } }
             click("Add a step")
             click("Common mistakes")
             // The new one is open beside the routine too.
@@ -480,6 +516,40 @@ class RoutinePagesTest {
         }
     }
 
+    /** On Windows, another program can hold the clipboard for a moment. */
+    @Test
+    fun copyingSaysSoOnlyWhenItWorked() = withApp { app ->
+        app.uses(trip)
+        var busy = true
+        var tries = 0
+        val system = object : java.awt.datatransfer.Clipboard("test") {
+            override fun setContents(contents: Transferable?, owner: ClipboardOwner?) {
+                tries++
+                check(!busy)
+                super.setContents(contents, owner)
+            }
+        }
+        val clipboard = object : Clipboard {
+            @Suppress("OVERRIDE_DEPRECATION")
+            override val nativeClipboard = system
+            override suspend fun getClipEntry(): ClipEntry? = null
+            override suspend fun setClipEntry(clipEntry: ClipEntry?) = Unit
+        }
+        runDesktopComposeUiTest(width = 800, height = 1280) {
+            setContent { CompositionLocalProvider(LocalClipboard provides clipboard) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Settings")
+            click("Routine")
+            click("Copy the message")
+            waitFor { tries == 1 }
+            waitForIdle()
+            assertTrue(!shows("Message copied"))
+            busy = false
+            click("Copy the message")
+            waitFor("Message copied")
+            assertTrue("OuiLearn-routine:" in system.getData(DataFlavor.stringFlavor) as String)
+        }
+    }
+
     @Test
     fun routinesAreSavedUsedRenamedAndDeleted() = withApp { app ->
         app.uses(Routine(name = "Mine", items = listOf(RoutineItem(RoutineKind.LeOuLa, 5))))
@@ -495,10 +565,10 @@ class RoutinePagesTest {
             waitFor("New routine")
             waitFor("Mon, Wed, Fri")
             click("Save for later")
-            waitUntil { saved() == listOf("Three texts a week") }
+            waitFor { saved() == listOf("Three texts a week") }
             click("Verbs every day")
             click("Use this routine")
-            waitUntil { app.routine.name == "Verbs every day" }
+            waitFor { app.routine.name == "Verbs every day" }
             assertEquals(listOf("Mine", "Three texts a week"), saved())
             // Two taps to go back.
             click("Mine")
@@ -506,7 +576,7 @@ class RoutinePagesTest {
             assertTrue(!shows("Save for later"))
             assertTrue(!shows("New routine"))
             click("Use this routine")
-            waitUntil { app.routine.name == "Mine" }
+            waitFor { app.routine.name == "Mine" }
             assertEquals(listOf("Verbs every day", "Three texts a week"), saved())
 
             click("More for Verbs every day")
@@ -515,13 +585,13 @@ class RoutinePagesTest {
             field.performTextClearance()
             field.performTextInput("Evenings")
             click("Save")
-            waitUntil { saved() == listOf("Evenings", "Three texts a week") }
+            waitFor { saved() == listOf("Evenings", "Three texts a week") }
             click("More for Evenings")
             click("Delete")
             waitFor("Routine deleted")
-            waitUntil { saved() == listOf("Three texts a week") }
+            waitFor { saved() == listOf("Three texts a week") }
             click("Undo")
-            waitUntil { saved() == listOf("Evenings", "Three texts a week") }
+            waitFor { saved() == listOf("Evenings", "Three texts a week") }
         }
     }
 
@@ -544,7 +614,7 @@ class RoutinePagesTest {
             waitFor("Use this routine")
             assertTrue(!shows("Save for later"))
             click("Use this routine")
-            waitUntil { app.routine.name == name }
+            waitFor { app.routine.name == name }
             assertEquals(listOf<String?>(null), runBlocking { app.container.settings.current() }.savedRoutines.map { it.name })
         }
     }
@@ -553,20 +623,20 @@ class RoutinePagesTest {
     fun withTwentySavedNothingIsLost() = withApp { app ->
         runBlocking { repeat(Routine.MAX_SAVED) { app.container.routines.save(Routine(name = "R$it")) } }
         runDesktopComposeUiTest(width = 412, height = 2400) {
-            setContent { Screens(app, launch = Launch.Routine(RoutineCode.write(trip)), onLaunchHandled = {}) }
+            setContent { Screens(app, launch = Launch.Received(RoutineCode.write(trip)), onLaunchHandled = {}) }
             waitFor("My routines has room for 20. Delete one to make room for another.")
             assertTrue(!shows("Save for later"))
             onAllNodes(hasText("Use this routine")).onFirst().assertIsNotEnabled()
             // Its steps can still be added.
             click("Add to mine")
-            waitUntil { app.routine.items.size == 4 }
+            waitFor { app.routine.items.size == 4 }
             assertEquals(20, runBlocking { app.container.settings.current() }.savedRoutines.size)
         }
     }
 
     @Test
     fun aReminderNamesWhatIsLeft() = withApp { app ->
-        fun says(french: Boolean) = runBlocking { trip.items.map { app.container.content.reminderItem(ItemStatus(it, 0), french) } }
+        fun says(french: Boolean) = runBlocking { trip.items.map { app.container.reminderItem(ItemStatus(it, 0), french) } }
         assertEquals(listOf("Flashcard reviews: 25", "Passé composé: 10", "Food and cooking: 10", "the lesson “Take the train”"), says(french = false))
         app.languages.setLanguage(AppLanguage.French)
         val french = says(french = true)
@@ -579,7 +649,7 @@ class RoutinePagesTest {
         for (tense in VerbTense.entries) {
             val item = RoutineItem(RoutineKind.Conjugation, 10, tense.name)
             assertEquals(item, item.sanitized())
-            assertTrue(runBlocking { app.container.content.reminderItem(ItemStatus(item, 0), french = false) }.endsWith(": 10"))
+            assertTrue(runBlocking { app.container.reminderItem(ItemStatus(item, 0), french = false) }.endsWith(": 10"))
         }
     }
 
@@ -591,7 +661,7 @@ class RoutinePagesTest {
     private fun DesktopComposeUiTest.shows(text: String): Boolean =
         onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitUntil(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
+    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction()
@@ -600,29 +670,5 @@ class RoutinePagesTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.languages.setEnglish(EnglishChoice.UK) {}
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp(english = EnglishChoice.UK, test = test)
 }

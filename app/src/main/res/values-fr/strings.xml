@@ -35,8 +35,8 @@
     <string name="shortcut_gender_long">S’entraîner au genre des noms</string>
     <string name="shortcut_lookup">Rechercher</string>
     <string name="shortcut_lookup_long">Rechercher un mot</string>
-    <string name="shortcut_study">Réviser</string>
-    <string name="shortcut_study_long">Commencer à réviser</string>
+    <string name="shortcut_study">Étudier</string>
+    <string name="shortcut_study_long">Commencer à étudier</string>
     <plurals name="streak_days">
         <item quantity="one">Série de %1$d jour</item>
         <item quantity="many">Série de %1$d jours</item>
@@ -50,6 +50,6 @@
     <string name="widget_name">Cartes du jour</string>
     <string name="widget_preview_goal">Aujourd’hui : 12 sur 30 · Série de 5 jours</string>
     <string name="widget_setup">Ouvrez OuiLearn pour le configurer</string>
-    <string name="widget_to_study">à réviser aujourd’hui</string>
-    <string name="widget_to_study_short">à réviser</string>
+    <string name="widget_to_study">à étudier aujourd’hui</string>
+    <string name="widget_to_study_short">à étudier</string>
 </resources>

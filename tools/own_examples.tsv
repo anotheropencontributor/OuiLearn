@@ -46,6 +46,8 @@ lx-air-noun	l'air de la mer	sea air
 lx-allemand-adj	J’ai acheté une voiture allemande.	I've bought a German car.
 lx-allemand-adj	Elle est allemande.	She is German.
 lx-aller-noun	un aller simple pour Nice	a single ticket to Nice
+lx-aller-verb	Je vais au magasin.	I'm going to the shop.
+lx-aller-verb	On y va.	Let's go.
 lx-allumer-verb	Tu peux allumer la lumière ?	Can you turn on the light?
 lx-allumer-verb	Elle a allumé une bougie.	She lit a candle.
 lx-allusion-noun	Il a fait allusion à son âge.	He made an allusion to his age.
@@ -65,6 +67,7 @@ lx-apprendre-verb	J'apprends le français.	I'm learning French.
 lx-apprendre-verb	Elle m'a appris à nager.	She taught me to swim.
 lx-apprentissage-noun	l'apprentissage du français	learning French
 lx-apprentissage-noun	Il est en apprentissage chez un boulanger.	He's doing an apprenticeship with a baker.
+lx-aprem-noun	Bon aprèm !	Have a good afternoon!
 lx-argent-noun	Je n'ai pas d'argent sur moi.	I have no money on me.
 lx-argument-noun	C'est un bon argument.	That's a good argument.
 lx-argument-noun	Son principal argument de vente, c'est le prix.	Its main selling point is the price.
@@ -103,6 +106,7 @@ lx-battement-noun	des battements de cœur	heartbeats
 lx-bavard-adj	Ma voisine est très bavarde.	My neighbour is very chatty.
 lx-bazar-noun	Quel bazar dans ta chambre !	What a mess in your room!
 lx-bidon-adj	C'est une excuse bidon.	It's a phoney excuse.
+lx-bien-adv	Il joue vraiment bien au football.	He plays football really well.
 lx-bienvenu-noun	Vous êtes le bienvenu.	You're welcome here.
 lx-bienvenu-noun	Vous serez toujours les bienvenus ici.	You will always be welcome here.
 lx-bilan-noun	Il est temps de faire le bilan.	It's time to make an assessment.
@@ -111,7 +115,7 @@ lx-billet-noun	Vous avez un billet de dix euros ?	Do you have a ten-euro note?
 lx-biologique-adj	des légumes biologiques	organic vegetables
 lx-bizarre-adj	C'est bizarre.	That's odd.
 lx-bizarre-adj	J'ai entendu un bruit bizarre.	I heard a strange noise.
-lx-bla-bla-noun	Son discours, c'est un blabla prétentieux pour présenter des banalités.	His speech is just pretentious waffle, dressing up platitudes.
+lx-bla-bla-noun	Son discours, c'est un bla-bla prétentieux pour présenter des banalités.	His speech is just pretentious waffle, dressing up platitudes.
 lx-blanc-noun	Le blanc est ma couleur préférée.	White is my favourite colour.
 lx-blanchir-verb	Ses cheveux ont blanchi.	His hair has turned white.
 lx-blanchir-verb	La neige a blanchi les toits.	The snow has whitened the roofs.
@@ -150,6 +154,7 @@ lx-camp-noun	On a monté le camp près du lac.	We set up camp near the lake.
 lx-capital-adj	C'est une étape capitale.	It's a crucial step.
 lx-caractere-noun	Il a un caractère difficile.	He has a difficult personality.
 lx-caractere-noun	caractère chinois	Chinese character
+lx-carambolage-noun	Les carambolages sont des accidents typiques d'une vitesse excessive et d'un trafic dense. On en voit surtout sur les autoroutes.	Pile-ups are typical of excessive speed and heavy traffic. They happen most often on motorways.
 lx-caravane-noun	On a passé l'été dans une caravane.	We spent the summer in a caravan.
 lx-carrement-adv	Il est carrément en colère.	He's really angry.
 lx-cas-noun	Dans ce cas, je reste.	In that case, I'm staying.
@@ -297,6 +302,7 @@ lx-croire-verb	Je ne te crois pas.	I don't believe you.
 lx-croire-verb	Je crois que c'est vrai.	I believe that it is true.
 lx-croiser-verb	Il croise les bras.	He folds his arms.
 lx-croiser-verb	Je l'ai croisé dans la rue ce matin.	I bumped into him in the street this morning.
+lx-croisiere-noun	faire une croisière	to go on a cruise
 lx-cueillir-verb	On a cueilli des pommes.	We picked some apples.
 lx-cuisine-noun	Papa est dans la cuisine.	Dad is in the kitchen.
 lx-cuisine-noun	J'adore la cuisine italienne.	I love Italian cooking.
@@ -400,6 +406,7 @@ lx-drole-adj	C'est très drôle !	That's very funny!
 lx-drole-adj	Elle est vraiment drôle.	She's really funny.
 lx-durer-verb	Un match de football dure 90 minutes.	A football match lasts 90 minutes.
 lx-durer-verb	Ça va durer longtemps ?	Is it going to last long?
+lx-dynamique-adj	une équipe dynamique	a dynamic team
 lx-eau-noun	Un verre d'eau, s'il vous plaît.	A glass of water, please.
 lx-eau-noun	L'eau est froide.	The water is cold.
 lx-ecart-noun	Il y a dix ans d'écart entre eux.	There's a ten-year gap between them.
@@ -426,6 +433,7 @@ lx-embaucher-verb	L'usine embauche.	The factory is hiring.
 lx-embrouiller-verb	Tu m'embrouilles avec tes explications !	You're confusing me with your explanations!
 lx-embuscade-noun	Les soldats sont tombés dans une embuscade.	The soldiers fell into an ambush.
 lx-emission-noun	C'est mon émission préférée.	It's my favourite programme.
+lx-emmerde-noun	Il va avoir des emmerdes.	He's going to get into trouble.
 lx-emploi-noun	Il cherche un emploi.	He's looking for a job.
 lx-emprunter-verb	Je peux emprunter ton vélo ?	Can I borrow your bike?
 lx-emprunter-verb	J'ai emprunté un livre à la bibliothèque.	I borrowed a book from the library.
@@ -460,6 +468,7 @@ lx-epicerie-noun	Il y a une épicerie au coin de la rue.	There's a grocery shop 
 lx-epinard-noun	Je déteste les épinards.	I hate spinach.
 lx-epoque-noun	À cette époque, je vivais à Lyon.	At that time, I was living in Lyon.
 lx-eprouver-verb	Elle éprouve beaucoup de joie.	She feels great joy.
+lx-erable-noun	Le sirop d'érable est récolté dans les forêts du nord-est de l'Amérique du Nord, particulièrement au Québec.	Maple syrup is harvested in the forests of north-eastern North America, particularly in Québec.
 lx-erreur-noun	C'est une erreur.	It's a mistake.
 lx-erreur-noun	Il y a une erreur dans l'addition.	There's an error in the bill.
 lx-esclavage-noun	l'abolition de l'esclavage	the abolition of slavery
@@ -509,9 +518,11 @@ lx-familial-adj	une réunion familiale	a family gathering
 lx-fantoche-noun	gouvernement fantoche	puppet government
 lx-fantoche-noun	un État fantoche	a puppet state
 lx-fantome-noun	Tu crois aux fantômes ?	Do you believe in ghosts?
+lx-fastoche-adj	L'exo était super fastoche.	The exercise was dead easy.
 lx-fatigue-noun	Je tombe de fatigue.	I'm dropping with tiredness.
 lx-faute-noun	une faute d'orthographe	a spelling mistake
 lx-faute-noun	C'est ma faute.	It's my fault.
+lx-fecal-adj	des matières fécales	faecal matter
 lx-feu-adj	Elle était la sœur de feu Jean Dupont.	She was the sister of the late Jean Dupont.
 lx-feu-noun	Le feu est rouge, arrête-toi.	The traffic light is red, stop.
 lx-feu-noun	On a fait un feu sur la plage.	We made a fire on the beach.
@@ -550,6 +561,8 @@ lx-fourchette-noun	Pourriez-vous m'apporter une fourchette ?	Could you bring me 
 lx-fourchette-noun	Il manque une fourchette sur la table.	There's a fork missing on the table.
 lx-fourmi-noun	Une fourmi m'a piqué.	An ant bit me.
 lx-fourmi-noun	J'ai des fourmis dans les jambes.	I have pins and needles in my legs.
+lx-foutu-adj	T'es foutu, mec !	You're screwed, mate!
+lx-foutu-adj	Mon ordi est foutu, je dois en acheter un nouveau.	My computer is done for, I have to buy a new one.
 lx-fragile-adj	Attention, c'est fragile !	Careful, it's fragile!
 lx-frais-adj	Ces légumes sont très frais.	These vegetables are very fresh.
 lx-frais-adj	une boisson bien fraîche	a nice cool drink
@@ -629,11 +642,13 @@ lx-imposer-verb	Je ne veux pas t'imposer mon choix.	I don't want to impose my ch
 lx-impossible-adj	C'est impossible !	That's impossible!
 lx-impossible-adj	Cet enfant est impossible !	This kid is unbearable!
 lx-incendier-verb	La voiture a été incendiée.	The car was set on fire.
+lx-incestueux-adj	une relation incestueuse	an incestuous relationship
 lx-incorrect-adj	La réponse est incorrecte.	The answer is incorrect.
 lx-inculper-verb	Il a été inculpé de vol.	He has been charged with theft.
 lx-information-noun	Je cherche des informations sur les horaires.	I'm looking for information about the timetable.
 lx-information-noun	C'est une information importante.	That's an important piece of information.
 lx-informer-verb	Je vous informerai demain.	I'll inform you tomorrow.
+lx-initiale-noun	Il a signé de ses initiales.	He signed with his initials.
 lx-inondation-noun	La pluie a provoqué des inondations.	The rain caused floods.
 lx-inspirer-verb	Inspirez, puis expirez.	Breathe in, then breathe out.
 lx-inspirer-verb	Ce voyage m'a inspiré.	That trip inspired me.
@@ -720,6 +735,8 @@ lx-malade-adj	Je suis malade.	I'm ill.
 lx-malade-adj	Elle est si malade qu’elle ne peut pas venir.	She is so ill that she cannot come.
 lx-malheur-noun	Un malheur n'arrive jamais seul.	Misfortune never comes alone.
 lx-malle-noun	une vieille malle au grenier	an old trunk in the attic
+lx-maman-noun	Au revoir, maman, je t'appelle demain.	Bye, Mum, I'll call you tomorrow.
+lx-maman-noun	Ne pleure pas, mon chéri, maman est là.	Don't cry, sweetie. Mummy's here.
 lx-manger-noun	Le manger est bon dans cette boulangerie.	The food is good in this bakery.
 lx-manger-verb	Qu'est-ce qu'on mange ce soir ?	What are we eating this evening?
 lx-manger-verb	J'ai mangé de la viande à midi.	I ate some meat for lunch.
@@ -741,6 +758,8 @@ lx-maudit-adj	Mario est un maudit bon joueur.	Mario is a darn good player.	qc
 lx-media-noun	les médias sociaux	social media
 lx-medicament-noun	Ce médicament se prend avant le repas.	This medicine is taken before meals.
 lx-medieval-adj	le latin médiéval	medieval Latin
+lx-melangeur-noun	Mets les fraises et le yogourt dans le mélangeur.	Put the strawberries and yogurt in the blender.	qc
+lx-melangeur-noun	Le plombier a changé le mélangeur de l'évier.	The plumber replaced the mixer tap on the sink.
 lx-membre-noun	un membre de la famille	a family member
 lx-membre-noun	Elle est membre du club.	She's a member of the club.
 lx-meme-adv	Même les enfants le savent.	Even children know that.
@@ -778,10 +797,13 @@ lx-natation-noun	La natation est bonne pour la santé.	Swimming is good for heal
 lx-nature-adj	un yaourt nature	a plain yoghurt
 lx-naturel-adj	C'est un produit naturel.	It's a natural product.
 lx-naturel-adj	C'est tout à fait naturel.	It's perfectly natural.
+lx-navet-noun	Quel navet, ce film !	That film was such a turkey!
 lx-negatif-noun	les négatifs d'une photo	the negatives of a photo
 lx-neiger-verb	Il neige.	It's snowing.
 lx-neiger-verb	Il va neiger demain.	It's going to snow tomorrow.
 lx-nettoyer-verb	Je nettoie la cuisine le samedi.	I clean the kitchen on Saturdays.
+lx-nettoyeur-noun	Il travaille comme nettoyeur dans un hôpital.	He works as a cleaner in a hospital.
+lx-nettoyeur-noun	J'ai porté mon manteau chez le nettoyeur.	I took my coat to the dry cleaner's.	qc
 lx-nid-noun	un nid d'oiseau	a bird's nest
 lx-niveau-noun	Quel est ton niveau en français ?	What's your level in French?
 lx-niveau-noun	Le niveau de l'eau a monté.	The water level has risen.
@@ -886,6 +908,7 @@ lx-perturber-verb	La grève perturbe les transports.	The strike is disrupting tr
 lx-perturber-verb	Le bruit me perturbe quand je travaille.	Noise disturbs me when I'm working.
 lx-peser-verb	Je pèse 80 kilos.	I weigh 80 kilos.
 lx-petard-noun	Les enfants lancent des pétards.	The children are throwing firecrackers.
+lx-petiot-adj	Quand je t'ai connu, tu étais encore tout petiot.	When I first knew you, you were still tiny.
 lx-petri-adj	Ce type est pétri d'orgueil.	This guy is full of himself.
 lx-petrin-noun	On est dans le pétrin.	We're in a mess.
 lx-peu-noun	Je parle un peu français.	I speak a little French.
@@ -919,6 +942,8 @@ lx-pneu-noun	J'ai un pneu crevé.	I have a flat tyre.
 lx-poele-noun	Fais chauffer l'huile dans la poêle.	Heat the oil in the frying pan.
 lx-poignarder-verb	La victime a été poignardée.	The victim was stabbed.
 lx-point-adv	Je ne le connais point.	I do not know him.
+lx-pointe-adj	une noire pointée	a dotted crotchet (a dotted quarter note)
+lx-pointe-adj	une blanche pointée	a dotted minim (a dotted half note)
 lx-pointer-verb	Il a pointé la lampe vers la porte.	He pointed the torch at the door.
 lx-pointer-verb	Elle pointe à huit heures tous les matins.	She clocks in at eight every morning.
 lx-pointu-adj	un couteau pointu	a sharp knife
@@ -937,6 +962,8 @@ lx-pont-noun	On traverse le pont à pied.	We cross the bridge on foot.
 lx-populaire-adj	une chanson très populaire	a very popular song
 lx-portee-noun	Garde ton téléphone à portée de main.	Keep your phone within reach.
 lx-pot-noun	un pot de confiture	a jar of jam
+lx-poulain-noun	La poulinière a mis bas un beau poulain.	The mare gave birth to a pretty foal.
+lx-poulain-noun	Le jeune boxeur est le poulain d'un ancien champion.	The young boxer is the protégé of a former champion.
 lx-pourquoi-adv	Pourquoi as-tu fait ça ?	Why did you do that?
 lx-pourquoi-adv	Pourquoi est-ce que tu pleures ?	Why are you crying?
 lx-poussiere-noun	Il y a de la poussière partout.	There's dust everywhere.
@@ -952,6 +979,8 @@ lx-premier-adj	C'est la première rue à droite.	It's the first street on the ri
 lx-prendre-verb	Prends ma main.	Take my hand.
 lx-prendre-verb	Prenez la première rue à gauche.	Take the first street on the left.
 lx-preoccuper-verb	Sa santé me préoccupe.	Her health worries me.
+lx-pres-adv	J'habite tout près.	I live close by.
+lx-pres-adv	J'habite près de l'épicerie.	I live close to the grocer's.
 lx-present-adj	Tout le monde était présent.	Everyone was present.
 lx-present-noun	Il faut vivre dans le présent.	You have to live in the present.
 lx-presentation-noun	une courte présentation	a short presentation
@@ -967,6 +996,8 @@ lx-principal-adj	la rue principale	the main street
 lx-principal-adj	C'est le problème principal.	That's the main problem.
 lx-prix-noun	Quel est le prix de ce sac ?	What's the price of this bag?
 lx-prix-noun	Elle a gagné le premier prix.	She won first prize.
+lx-proche-adj	L'épicerie est proche.	The grocer's is close by.
+lx-proche-adj	L'épicerie est proche de la boulangerie.	The grocer's is close to the bakery.
 lx-professeur-noun	Mon professeur de français est très sympa.	My French teacher is very nice.
 lx-professeur-noun	Elle est professeure de musique.	She's a music teacher.
 lx-profond-adj	Attention, l'eau est profonde.	Careful, the water is deep.
@@ -1024,6 +1055,7 @@ lx-reduire-verb	Il faut réduire les dépenses.	We need to cut spending.
 lx-reference-noun	un ouvrage de référence	a reference book
 lx-reflechir-verb	J'ai besoin de réfléchir.	I need to think.
 lx-reflechir-verb	Réfléchis bien avant de répondre.	Think carefully before you answer.
+lx-refugier-verb	Ils se sont réfugiés sous un arbre pendant l'orage.	They took shelter under a tree during the storm.
 lx-refus-noun	un refus catégorique	a flat refusal
 lx-regaler-verb	On s'est régalés !	We had a great meal!
 lx-regard-noun	Elle m'a jeté un regard.	She gave me a look.
@@ -1171,6 +1203,8 @@ lx-simple-adj	C'est très simple.	It's very simple.
 lx-simple-adj	un aller simple pour Lyon	a single ticket to Lyon
 lx-sirop-noun	sirop d'érable	maple syrup
 lx-sirop-noun	un sirop pour la toux	a cough mixture
+lx-skateboard-noun	Le skateboard est l'une de ses activités favorites.	Skateboarding is one of his favourite activities.
+lx-skateboard-noun	Ce magasin a vendu énormément de skateboards l'année passée.	This shop sold a huge number of skateboards last year.
 lx-ski-noun	On fait du ski chaque hiver.	We go skiing every winter.
 lx-social-adj	un réseau social	a social network
 lx-social-adj	la vie sociale	social life
@@ -1248,8 +1282,13 @@ lx-tenter-verb	Ce gâteau me tente.	This cake is tempting me.
 lx-terminer-verb	J'ai terminé mon travail.	I've finished my work.
 lx-terminer-verb	Le cours se termine à midi.	The class ends at noon.
 lx-terrain-noun	un terrain de football	a football pitch
+lx-terrien-adj	propriété terrienne	landholding
+lx-terrien-adj	C'est un propriétaire terrien.	He is a landowner.
+lx-territorial-adj	Le rouge-gorge est un oiseau territorial.	The robin is a territorial bird.
 lx-tete-noun	J'ai mal à la tête.	I have a headache.
 lx-theme-noun	le thème du film	the theme of the film
+lx-tiede-adj	de l'eau tiède	lukewarm water
+lx-tiede-adj	un vent tiède	a mild wind
 lx-tir-noun	Quel beau tir !	What a great shot!
 lx-tomber-verb	Elle est tombée dans l'escalier.	She fell on the stairs.
 lx-tomber-verb	Attention, tu vas tomber !	Careful, you're going to fall!
@@ -1296,6 +1335,8 @@ lx-utiliser-verb	Je peux utiliser ton téléphone ?	Can I use your phone?
 lx-utilite-noun	Ce guide m'a été d'une grande utilité.	This guide was of great use to me.
 lx-vacance-noun	Je pars en vacances demain.	I'm going on holiday tomorrow.
 lx-vacance-noun	Bonnes vacances !	Have a good holiday!
+lx-vadrouille-noun	Elle est toujours en vadrouille.	She's always out and about.
+lx-vadrouille-noun	J'ai passé la vadrouille dans la cuisine.	I ran the mop over the kitchen floor.	qc
 lx-vaincre-verb	Elle a vaincu sa peur.	She overcame her fear.
 lx-valeur-noun	Ce tableau a beaucoup de valeur.	This painting has great value.
 lx-valoir-verb	Ça vaut combien ?	How much is it worth?

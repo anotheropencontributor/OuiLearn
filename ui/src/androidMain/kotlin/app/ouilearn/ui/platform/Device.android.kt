@@ -132,6 +132,8 @@ actual fun commandIsMeta(): Boolean = false
 
 actual fun pointsWithMouse(): Boolean = false
 
+actual fun hearsStatesOnly(): Boolean = false
+
 actual fun bundlesSkia(): Boolean = false
 
 @Composable

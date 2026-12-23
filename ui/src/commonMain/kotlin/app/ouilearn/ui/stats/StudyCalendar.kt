@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
@@ -43,13 +44,20 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.DayNameStyle
@@ -66,6 +74,7 @@ import app.ouilearn.ui.res.stats_days_studied
 import app.ouilearn.ui.res.stats_next_month
 import app.ouilearn.ui.res.stats_prev_month
 import app.ouilearn.ui.res.stats_tap_day_hint
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
@@ -114,9 +123,11 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
 
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(Res.string.stats_calendar), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            EndOrUnder(
+                end = { Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                gap = Spacing.xs,
+            ) {
+                Text(stringResource(Res.string.stats_calendar), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             }
             Row(
                 Modifier.fillMaxWidth(),
@@ -132,7 +143,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                         contentDescription = stringResource(Res.string.stats_prev_month),
                     )
                 }
-                Text(monthTitle, style = MaterialTheme.typography.titleSmall)
+                Text(monthTitle, style = MaterialTheme.typography.titleSmall, autoSize = WholeWords(min = 9.sp, max = MaterialTheme.typography.titleSmall.fontSize), textAlign = TextAlign.Center, modifier = Modifier.weight(1f))
                 IconButton(
                     onClick = { monthOffset += 1 },
                     enabled = canNext,
@@ -184,6 +195,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                 val borderColor = when {
                                     isSelected -> MaterialTheme.colorScheme.tertiary
                                     isToday -> MaterialTheme.colorScheme.primary
+                                    studied && !goalMet -> MaterialTheme.colorScheme.outline
                                     else -> Color.Transparent
                                 }
                                 val dayDesc = "${detailFormatter(date)}, ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}" +
@@ -194,11 +206,14 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                         .height(48.dp)
                                         .clip(CircleShape)
                                         .then(
-                                            if (!isFuture) Modifier.clickable {
+                                            if (!isFuture) Modifier.clickable(role = Role.Button) {
                                                 selectedDate = if (selectedDate == date) null else date
                                             } else Modifier,
                                         )
-                                        .semantics { contentDescription = dayDesc },
+                                        .semantics {
+                                            contentDescription = dayDesc
+                                            if (isSelected) selected = true
+                                        },
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Box(
@@ -208,7 +223,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                             .background(bg)
                                             .then(
                                                 if (borderColor != Color.Transparent) {
-                                                    Modifier.border(if (isSelected) 2.dp else 1.5.dp, borderColor, CircleShape)
+                                                    Modifier.border(if (isSelected) 2.dp else if (isToday) 1.5.dp else STUDIED_RING, borderColor, CircleShape)
                                                 } else Modifier,
                                             ),
                                         contentAlignment = Alignment.Center,
@@ -217,6 +232,10 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                             "$dayNum",
                                             style = MaterialTheme.typography.labelMedium,
                                             color = fg,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            // At the largest text sizes the second digit fell outside the circle.
+                                            autoSize = if (largeText()) TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize) else null,
                                         )
                                     }
                                 }
@@ -248,7 +267,10 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Spacer(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape))
+                        Spacer(
+                            Modifier.size(10.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
+                                .border(STUDIED_RING, MaterialTheme.colorScheme.outline, CircleShape),
+                        )
                         Text(stringResource(Res.string.stats_calendar_studied), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -260,6 +282,9 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
         }
     }
 }
+
+/** The ring of a day with some study. Its pale fill hardly shows on the panel by itself. */
+private val STUDIED_RING = 1.dp
 
 /** The first day of [date]'s month, which stands for the month in the calendar. */
 private fun monthOf(date: LocalDate): LocalDate = LocalDate(date.year, date.month, 1)

@@ -11,12 +11,16 @@
 
 package app.ouilearn.data
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.IOException
+import androidx.datastore.preferences.core.Preferences
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -35,6 +39,15 @@ class SettingsRepositoryTest {
         assertEquals(0.99f, stored.desiredRetention)
         assertEquals(emptySet<String>(), stored.firstTopics)
         settings.reset()
+    }
+
+    @Test
+    fun settingsThatCannotBeReadOpenAPageOnTheDefaults() = runBlocking {
+        val broken = SettingsRepository(object : DataStore<Preferences> {
+            override val data = flow<Preferences> { throw IOException("damaged") }
+            override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences) = throw IOException("damaged")
+        })
+        assertEquals(Settings(), broken.currentOrDefaults())
     }
 
     @Test

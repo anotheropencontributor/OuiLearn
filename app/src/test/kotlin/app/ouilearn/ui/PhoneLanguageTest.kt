@@ -25,8 +25,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.ouilearn.ui.components.InterfaceLanguage
+import app.ouilearn.ui.platform.DayNameStyle
+import app.ouilearn.ui.platform.dayName
 import java.util.Locale
 import java.util.concurrent.TimeUnit
+import kotlinx.datetime.DayOfWeek
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -126,12 +129,18 @@ class PhoneLanguageTest {
         val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
         var tag by mutableStateOf("en-GB")
         var french: Boolean? = null
-        activity.setContent { InterfaceLanguage(tag) { french = frenchUi() } }
+        var tuesday: String? = null
+        activity.setContent {
+            InterfaceLanguage(tag) {
+                french = frenchUi()
+                tuesday = dayName(DayOfWeek.TUESDAY, DayNameStyle.Full)
+            }
+        }
         settle()
-        assertEquals(false, french)
+        assertEquals(false to "Tuesday", french to tuesday)
         tag = "fr-FR"
         settle()
-        assertEquals(true, french)
+        assertEquals(true to "mardi", french to tuesday)
     }
 
     private fun settle() = shadowOf(Looper.getMainLooper()).idleFor(200, TimeUnit.MILLISECONDS)

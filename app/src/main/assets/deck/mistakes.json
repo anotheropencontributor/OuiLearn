@@ -1,5 +1,5 @@
 {
- "version": 13,
+ "version": 14,
  "categories": [
   {
    "id": "calques",
@@ -3680,7 +3680,7 @@
    "level": "B1",
    "title": "La personne à qui j'ai parlé",
    "summary": "French never ends a clause on a preposition.",
-   "explanation": "English can say 'the person I spoke to' or 'the friend I work with'. French moves the preposition in front: « la personne à qui j'ai parlé », « l'ami avec qui je travaille », « la ville dont je viens ». « La personne que j'ai parlé à » isn't French. You may hear « la fille que je sors avec » in casual Québec speech, but it isn't the standard.",
+   "explanation": "English can say 'the person I spoke to' or 'the friend I work with'. French moves the preposition in front: « la personne à qui j'ai parlé », « l'ami avec qui je travaille », « la ville d'où je viens ». « La personne que j'ai parlé à » isn't French. You may hear « la fille que je sors avec » in casual Québec speech, but it isn't the standard.",
    "examples": [
     {
      "wrong": "L'ami que je travaille avec.",
@@ -4980,7 +4980,7 @@
    "level": "C2",
    "title": "Conjecture or conjoncture?",
    "summary": "A conjecture is a guess; the conjoncture is the situation.",
-   "explanation": "« Une conjecture » is a guess or a hypothesis: « se perdre en conjectures ». « La conjoncture » is the state of affairs at a given moment, especially the economy: « la conjoncture économique ». The two differ by one letter, and swapping them is a slip readers notice.",
+   "explanation": "« Une conjecture » is a guess or a hypothesis: « se perdre en conjectures ». « La conjoncture » is the state of affairs at a given moment, especially the economy: « la conjoncture économique ». The two look alike, and swapping them is a slip readers notice.",
    "examples": [
     {
      "wrong": "La conjecture économique ne permet pas d'investir.",

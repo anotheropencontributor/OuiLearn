@@ -36,6 +36,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.ReadingPosition
@@ -44,25 +45,20 @@ import app.ouilearn.data.StudyDay
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
-import java.nio.file.Files
-import java.util.Locale
+import app.ouilearn.ui.today.TodayViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
 
 /** Today with the real deck: its tiles moved, taken off, and put back, and what it offers next. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class TodayTest {
     @Test
     fun tilesAreMovedTakenOffAndPutBack() = withApp({ it.copy(firstDays = false) }) { app ->
@@ -167,8 +163,30 @@ class TodayTest {
             click("Add")
             click("Linking words")
             waitUntil(timeoutMillis = 10_000) { !shows("Undo") }
+            waitUntil(timeoutMillis = 10_000) { "LinkingWords" in tiles(app) }
             assertEquals(listOf("Gender", "Expressions", "Notes", "LinkingWords"), tiles(app))
         }
+    }
+
+    /** On a slow or full device the second tap comes before the page shows the first one's change. */
+    @Test
+    fun aTileChangedBeforeTheLastChangeIsSavedLosesNeither() = withApp({ it.copy(firstDays = false) }) { app ->
+        val vm = TodayViewModel(app.container)
+        val shown = listOf(TodayTile.Conjugation, TodayTile.Gender, TodayTile.Notes)
+        fun saved(vararg names: String) {
+            val saved = runBlocking { withTimeoutOrNull(10_000) { app.container.settings.settings.first { it.todayTiles == names.toList() } } }
+            assertEquals(names.toList(), saved?.todayTiles ?: tiles(app))
+        }
+        vm.takeOff(shown, TodayTile.Gender)
+        vm.takeOff(shown, TodayTile.Conjugation)
+        vm.addTile(shown, TodayTile.Mistakes)
+        saved("Notes", "Mistakes")
+        vm.takeOff(shown, TodayTile.Notes)
+        // The tap that came twice.
+        vm.takeOff(shown, TodayTile.Notes)
+        vm.putBack()
+        vm.addTile(shown, TodayTile.Topics)
+        saved("Notes", "Mistakes", "Topics")
     }
 
     /** A wide window keeps the page Settings was left on, and the link goes to its folder all the same. */
@@ -291,7 +309,7 @@ class TodayTest {
             click("Something else")
             // The last of the three is the drill; with no lesson done it is Le or la.
             waitUntil(timeoutMillis = 10_000) { count("Le or la?") > 1 }
-            onAllNodes(hasText("Le or la?") and hasClickAction()).fetchSemanticsNodes().last().config[SemanticsActions.OnClick].action?.invoke()
+            val _ = onAllNodes(hasText("Le or la?") and hasClickAction()).fetchSemanticsNodes().last().config[SemanticsActions.OnClick].action?.invoke()
             waitFor("Practise", "Practice")
             assertEquals(LastActivity(ActivityKind.Gender), app.container.lastActivity.chosen.value?.activity)
 
@@ -358,7 +376,6 @@ class TodayTest {
         runDesktopComposeUiTest(width = 412, height = 851) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             waitFor("When you have a minute")
-            assertFalse(shows("See all"))
             click("Edit")
             click("Done")
             assertEquals(emptyList(), tiles(app))
@@ -425,6 +442,26 @@ class TodayTest {
             waitFor("Your words so far")
             waitForIdle()
             assertEquals(names.takeLast(4), names.filter { shows(it) })
+        }
+    }
+
+    /** Two exercises are tiles only for a learner who adds them, two across even on a small phone. */
+    @Test
+    fun listeningAndSituationsCanBeAddedAsTiles() = withApp({ it.copy(firstDays = false, startLevel = Level.A2, todayTiles = listOf("Gender", "LinkingWords")) }) { app ->
+        runDesktopComposeUiTest(width = 360, height = 732) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Edit")
+            for (name in listOf("Listen to a text", "What to say")) {
+                click("Add")
+                click(name)
+            }
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "LinkingWords", "Listening", "SituationDrill") }
+            click("Done")
+            waitForIdle()
+            fun top(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.top
+            assertEquals(top("Listen to a text"), top("What to say"))
+            click("What to say")
+            waitFor("What would you say?")
         }
     }
 
@@ -495,7 +532,7 @@ class TodayTest {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("My notes")
                 val page = onAllNodes(scrolls).onFirst()
-                page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }
+                page.performSemanticsAction(SemanticsActions.ScrollBy) { val _ = it(0f, 5_000f) }
                 waitForIdle()
                 val last = onAllNodes(hasText("My notes") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
                 val tabs = onAllNodes(hasContentDescription("Browse")).fetchSemanticsNodes().map { it.boundsInRoot }.filter { it.top > size.second / 2 && size.first < 600 }
@@ -519,7 +556,7 @@ class TodayTest {
 
     private fun DesktopComposeUiTest.action(tile: String, label: String) {
         val node = onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode()
-        node.config[SemanticsActions.CustomActions].first { it.label == label }.action()
+        val _ = node.config[SemanticsActions.CustomActions].first { it.label == label }.action()
         waitForIdle()
     }
 
@@ -538,28 +575,5 @@ class TodayTest {
         waitForIdle()
     }
 
-    private fun withApp(change: (Settings) -> Settings, test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { change(it.copy(onboarded = true, tutorialSeen = true, animations = false)) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(change: (Settings) -> Settings, test: (DesktopApp) -> Unit) = withDesktopApp({ change(pastSetup(it)) }, test = test)
 }

@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,12 +44,16 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ouilearn.data.Maturity
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.grouped
@@ -64,6 +69,8 @@ import app.ouilearn.ui.res.status_learning
 import app.ouilearn.ui.res.status_mastered
 import app.ouilearn.ui.res.status_new
 import app.ouilearn.ui.res.status_shaky
+import app.ouilearn.ui.theme.Spacing
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -71,13 +78,13 @@ import org.jetbrains.compose.resources.stringResource
 internal fun Figure(label: String, value: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val content: @Composable () -> Unit = {
         Column(Modifier.padding(12.dp)) {
-            Text(value, style = MaterialTheme.typography.headlineSmall)
+            Text(value, style = MaterialTheme.typography.headlineSmall, maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = MaterialTheme.typography.headlineSmall.fontSize))
             Text(
                 label,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 // Three tiles share a row: at large text a long word shrinks rather than splitting.
-                autoSize = WholeWords(min = 9.sp, max = MaterialTheme.typography.bodySmall.fontSize),
+                autoSize = WholeWords(min = 5.sp, max = MaterialTheme.typography.bodySmall.fontSize),
             )
         }
     }
@@ -124,18 +131,22 @@ internal fun ChartCard(
 
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                val readout = selected?.let { idx ->
-                    val label = labels.getOrNull(idx).orEmpty()
-                    val count = values.getOrElse(idx) { 0 }
-                    "$label · ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}"
-                } ?: summary
-                Text(
-                    readout,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = if (selected != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            EndOrUnder(
+                end = {
+                    val readout = selected?.let { idx ->
+                        val label = labels.getOrNull(idx).orEmpty()
+                        val count = values.getOrElse(idx) { 0 }
+                        "$label · ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}"
+                    } ?: summary
+                    Text(
+                        readout,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (selected != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                },
+                gap = Spacing.xs,
+            ) {
+                Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             }
             Row(Modifier.fillMaxWidth().height(132.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Y-axis scale labels aligned with the top, middle, and bottom gridlines.
@@ -198,16 +209,7 @@ internal fun ChartCard(
                     }
                 }
             }
-            Row(
-                Modifier.fillMaxWidth().padding(start = 36.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(startLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (midLabel.isNotEmpty()) {
-                    Text(midLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Text(endLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            ChartEnds(startLabel, midLabel, endLabel, Modifier.padding(start = 36.dp))
             if (goalLine != null && goalLine > 0) {
                 Text(
                     stringResource(Res.string.stats_goal_line_legend, goalLine),
@@ -220,6 +222,26 @@ internal fun ChartCard(
     }
 }
 
+/** The labels under a chart: its two ends, and its [middle] where the three have room beside each other. */
+@Composable
+private fun ChartEnds(start: String, middle: String, end: String, modifier: Modifier) {
+    Layout(
+        content = {
+            listOf(start, middle, end).forEach { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        },
+        modifier = modifier,
+    ) { labels, constraints ->
+        val width = constraints.maxWidth
+        val (first, mid, last) = labels.map { it.measure(Constraints(maxWidth = width)) }
+        val spare = width - first.width - mid.width - last.width
+        layout(width, maxOf(first.height, last.height)) {
+            first.placeRelative(0, 0)
+            if (spare >= Spacing.s.roundToPx() * 2) mid.placeRelative((first.width + spare / 2f).roundToInt(), 0)
+            last.placeRelative(width - last.width, 0)
+        }
+    }
+}
+
 /** How the cards are spread across stages, as one bar and a list with a colour key. */
 @Composable
 internal fun CardsCard(counts: Map<Maturity, Int>, modifier: Modifier = Modifier) {
@@ -228,7 +250,7 @@ internal fun CardsCard(counts: Map<Maturity, Int>, modifier: Modifier = Modifier
     val growth = rememberGrowth(durationMs = 800)
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(stringResource(Res.string.stats_cards), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(Res.string.stats_cards), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             if (total > 0) {
                 Canvas(
                     Modifier
@@ -252,7 +274,7 @@ internal fun CardsCard(counts: Map<Maturity, Int>, modifier: Modifier = Modifier
                 }
             }
             Maturity.entries.forEach { m ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.size(10.dp).background(colors.getValue(m), CircleShape))
                     Spacer(Modifier.width(10.dp))
                     Text(maturityLabel(m), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)

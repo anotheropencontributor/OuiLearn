@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 49,
+ "version": 50,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -108,7 +108,7 @@
    "examples": [
     {
      "fr": "Je vais au magasin.",
-     "en": "I'm going to the store."
+     "en": "I'm going to the shop."
     },
     {
      "fr": "On y va.",
@@ -260,7 +260,7 @@
    "examples": [
     {
      "fr": "Il joue vraiment bien au football.",
-     "en": "He plays soccer really well."
+     "en": "He plays football really well."
     }
    ],
    "tags": [
@@ -2850,19 +2850,20 @@
    "level": "A1",
    "term": "maman",
    "en": [
-    "mummy, mommy, mom, mum"
+    "mum",
+    "mummy, mommy"
    ],
    "pos": "nom",
    "rank": 116,
    "gender": "f",
    "examples": [
     {
-     "fr": "Au revoir, maman, je t’appelle demain.",
-     "en": "Bye, Mom, I’ll call you tomorrow."
+     "fr": "Au revoir, maman, je t'appelle demain.",
+     "en": "Bye, Mum, I'll call you tomorrow."
     },
     {
-     "fr": "Pleure pas, mon chéri, maman est là.",
-     "en": "Don't cry, sweetie; Mommy’s here."
+     "fr": "Ne pleure pas, mon chéri, maman est là.",
+     "en": "Don't cry, sweetie. Mummy's here."
     }
    ],
    "tags": [
@@ -3217,7 +3218,7 @@
    "pos": "nom",
    "rank": 130,
    "gender": "m",
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
      "fr": "Quel mec a volé mon pantalon ?",
@@ -3414,10 +3415,12 @@
    ],
    "synonyms": [
     {
-     "term": "bagnole"
+     "term": "bagnole",
+     "register": "familier"
     },
     {
-     "term": "caisse"
+     "term": "caisse",
+     "register": "familier"
     },
     {
      "term": "char",
@@ -4746,8 +4749,8 @@
    "level": "A2",
    "term": "sembler",
    "en": [
-    "to seem, to resemble, to look like",
-    "to appear, to seem, to look"
+    "to seem, to appear",
+    "to look"
    ],
    "pos": "verbe",
    "rank": 195,
@@ -7880,10 +7883,6 @@
     {
      "fr": "J’ai marché dans une merde de chien.",
      "en": "I stepped in dog shit."
-    },
-    {
-     "fr": "C’est de la pure merde qui sort de mon cul.",
-     "en": "It's pure shit that comes out from my ass."
     }
    ],
    "tags": [
@@ -8777,7 +8776,7 @@
    "en": [
     "error, mistake",
     "fault, blame",
-    "wrong, misdemeanor"
+    "wrongdoing, misdemeanour"
    ],
    "pos": "nom",
    "rank": 368,
@@ -13446,9 +13445,12 @@
    ],
    "pos": "nom",
    "rank": 586,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "tueuse"
    ]
   },
   {
@@ -14237,9 +14239,12 @@
    ],
    "pos": "nom",
    "rank": 622,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "soldate"
    ]
   },
   {
@@ -14296,7 +14301,7 @@
    "level": "B1",
    "term": "gosse",
    "en": [
-    "kid (France)"
+    "kid"
    ],
    "pos": "nom",
    "rank": 625,
@@ -14310,7 +14315,8 @@
     {
      "term": "enfant"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-patient-noun",
@@ -14883,9 +14889,12 @@
    ],
    "pos": "nom",
    "rank": 652,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "générale"
    ]
   },
   {
@@ -15888,12 +15897,6 @@
    "rank": 701,
    "gender": "f",
    "register": "vulgaire",
-   "examples": [
-    {
-     "fr": "Aller aux putes",
-     "en": "To get oneself a whore"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -15959,11 +15962,11 @@
    "examples": [
     {
      "fr": "L'épicerie est proche.",
-     "en": "The grocery store is close by."
+     "en": "The grocer's is close by."
     },
     {
      "fr": "L'épicerie est proche de la boulangerie.",
-     "en": "The grocery store is close to the bakery."
+     "en": "The grocer's is close to the bakery."
     }
    ],
    "synonyms": [
@@ -16660,11 +16663,11 @@
    "examples": [
     {
      "fr": "J'habite tout près.",
-     "en": "I live just nearby."
+     "en": "I live close by."
     },
     {
      "fr": "J'habite près de l'épicerie.",
-     "en": "I live close to the grocery store."
+     "en": "I live close to the grocer's."
     }
    ],
    "tags": [
@@ -16682,7 +16685,7 @@
    ],
    "pos": "nom",
    "rank": 739,
-   "gender": "m",
+   "gender": "mf",
    "synonyms": [
     {
      "term": "adjoint"
@@ -16690,6 +16693,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "lieutenante"
    ]
   },
   {
@@ -18536,9 +18542,12 @@
    ],
    "pos": "nom",
    "rank": 830,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "officière"
    ]
   },
   {
@@ -19283,9 +19292,12 @@
    ],
    "pos": "nom",
    "rank": 867,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "colonelle"
    ]
   },
   {
@@ -19634,7 +19646,7 @@
    ],
    "pos": "adjectif",
    "rank": 885,
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
      "fr": "Ce truc me rend dingue !",
@@ -20645,7 +20657,7 @@
    "pos": "nom",
    "rank": 936,
    "gender": "m",
-   "register": "populaire",
+   "register": "familier",
    "synonyms": [
     {
      "term": "argent"
@@ -21161,7 +21173,7 @@
    "level": "A2",
    "term": "vidéo",
    "en": [
-    "video (television show, movie)"
+    "video"
    ],
    "pos": "nom",
    "rank": 962,
@@ -21177,6 +21189,7 @@
    "term": "pression",
    "en": [
     "pressure",
+    "draught beer (une pression)",
     "popper (UK), snap (US) (fastener)"
    ],
    "pos": "nom",
@@ -21857,7 +21870,7 @@
    "term": "série",
    "en": [
     "series",
-    "serial, television program in installments"
+    "serial, television programme in instalments"
    ],
    "pos": "nom",
    "rank": 996,
@@ -22744,9 +22757,12 @@
    ],
    "pos": "nom",
    "rank": 1043,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "commandante"
    ]
   },
   {
@@ -26686,7 +26702,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-majeste-noun",
@@ -27325,7 +27342,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-employe-noun",
@@ -30202,12 +30220,12 @@
    "register": "familier",
    "examples": [
     {
-     "fr": "T’es foutu, mec !",
-     "en": "You’re fucked, man!"
+     "fr": "T'es foutu, mec !",
+     "en": "You're screwed, mate!"
     },
     {
-     "fr": "Mon ordi est foutu, je dois en acheter un nouveau mais j'ai plus un rond.",
-     "en": "My computer's fucked or knackered (UK); I need to buy a new one but I'm broke."
+     "fr": "Mon ordi est foutu, je dois en acheter un nouveau.",
+     "en": "My computer is done for, I have to buy a new one."
     }
    ],
    "tags": [
@@ -30444,7 +30462,7 @@
    ],
    "pos": "verbe",
    "rank": 1433,
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ],
@@ -30519,9 +30537,10 @@
    "level": "B1",
    "term": "éclater",
    "en": [
-    "to burst; to break, to shatter",
+    "to burst",
+    "to break, to shatter",
     "to boom (make a loud noise)",
-    "to appear"
+    "to break out (of a war, a storm)"
    ],
    "pos": "verbe",
    "rank": 1438,
@@ -31306,7 +31325,7 @@
    "level": "A2",
    "term": "personnage",
    "en": [
-    "character (in a play, program, film)",
+    "character (in a play, programme, film)",
     "person"
    ],
    "pos": "nom",
@@ -32128,13 +32147,16 @@
    "en": [
     "flea",
     "chip (electronics), silicon chip",
-    "bullet"
+    "bullet point"
    ],
    "pos": "nom",
    "rank": 1518,
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "bullet"
    ]
   },
   {
@@ -32723,9 +32745,12 @@
    ],
    "pos": "nom",
    "rank": 1549,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "sergente"
    ]
   },
   {
@@ -33560,7 +33585,7 @@
    "level": "A2",
    "term": "période",
    "en": [
-    "period; as in interval of time",
+    "period (of time)",
     "era"
    ],
    "pos": "nom",
@@ -35499,9 +35524,12 @@
    ],
    "pos": "nom",
    "rank": 1700,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "gouverneure"
    ]
   },
   {
@@ -35555,8 +35583,9 @@
    "level": "B1",
    "term": "plaque",
    "en": [
-    "sheet, plate (of metal)",
+    "plate, sheet (of metal)",
     "slab (of marble)",
+    "number plate (UK), license plate (US)",
     "plaque (bacteria on teeth)"
    ],
    "pos": "nom",
@@ -36029,7 +36058,7 @@
    "pos": "nom",
    "rank": 1727,
    "gender": "f",
-   "register": "populaire",
+   "register": "familier",
    "synonyms": [
     {
      "term": "meuf"
@@ -36420,12 +36449,6 @@
    "rank": 1747,
    "gender": "f",
    "register": "vulgaire",
-   "examples": [
-    {
-     "fr": "Il a souri quand j'ai mis la main entre ses cuisses et je me suis mise à frotter sa grosse bite.",
-     "en": "He smiled when I put my hand between his thighs and started to rub his big cock."
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -37302,7 +37325,7 @@
    ],
    "synonyms": [
     {
-     "term": "boite à ordures"
+     "term": "boîte à ordures"
     }
    ],
    "accept": [
@@ -38585,7 +38608,7 @@
    ],
    "pos": "verbe",
    "rank": 1861,
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ]
@@ -38884,7 +38907,7 @@
    ],
    "pos": "nom",
    "rank": 1880,
-   "gender": "m",
+   "gender": "mf",
    "examples": [
     {
      "fr": "C'est un expert en vin.",
@@ -38893,6 +38916,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "experte"
    ]
   },
   {
@@ -39569,7 +39595,7 @@
    "term": "cage",
    "en": [
     "cage",
-    "area, penalty area"
+    "goal (in football, hockey)"
    ],
    "pos": "nom",
    "rank": 1915,
@@ -39589,7 +39615,7 @@
    ],
    "pos": "nom",
    "rank": 1916,
-   "gender": "m",
+   "gender": "mf",
    "antonyms": [
     {
      "term": "gentil"
@@ -39597,6 +39623,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "méchante"
    ]
   },
   {
@@ -40053,7 +40082,8 @@
    "gender": "mf",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-tasse-noun",
@@ -42361,8 +42391,8 @@
    "level": "B1",
    "term": "audience",
    "en": [
-    "audience, viewer",
-    "hearing"
+    "audience",
+    "hearing (in court)"
    ],
    "pos": "nom",
    "rank": 2068,
@@ -44411,7 +44441,7 @@
    "level": "A1",
    "term": "foot",
    "en": [
-    "association football; football, soccer",
+    "football, soccer",
     "footy"
    ],
    "pos": "nom",
@@ -44430,6 +44460,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "association football"
    ]
   },
   {
@@ -44940,7 +44973,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-passeport-noun",
@@ -46810,6 +46844,7 @@
    "level": "B2",
    "term": "van",
    "en": [
+    "van",
     "horsebox, horse trailer"
    ],
    "pos": "nom",
@@ -47596,7 +47631,7 @@
    "level": "B1",
    "term": "pneu",
    "en": [
-    "tyre, tire"
+    "tyre"
    ],
    "pos": "nom",
    "rank": 2359,
@@ -50714,7 +50749,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-girl-noun",
@@ -51231,15 +51267,13 @@
    "level": "B1",
    "term": "amoureux",
    "en": [
-    "lover"
+    "boyfriend, girlfriend, sweetheart",
+    "lover (of nature, of art)"
    ],
    "pos": "nom",
    "rank": 2559,
    "gender": "mf",
    "synonyms": [
-    {
-     "term": "amant"
-    },
     {
      "term": "copain"
     }
@@ -52672,7 +52706,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-offenser-verb",
@@ -58587,8 +58622,8 @@
    "term": "flotte",
    "en": [
     "fleet",
-    "water",
-    "rain"
+    "(informal) water",
+    "(informal) rain"
    ],
    "pos": "nom",
    "rank": 2972,
@@ -60798,7 +60833,7 @@
    "level": "B2",
    "term": "tire",
    "en": [
-    "(Québec) maple taffy (tire d'érable)"
+    "maple taffy (tire d'érable)"
    ],
    "pos": "nom",
    "rank": 3099,
@@ -60811,7 +60846,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "qc"
   },
   {
    "id": "lx-grossesse-noun",
@@ -62154,7 +62190,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-damer-verb",
@@ -63637,7 +63674,7 @@
    "level": "A2",
    "term": "moustache",
    "en": [
-    "moustache, mustache",
+    "moustache",
     "whisker (of a cat)"
    ],
    "pos": "nom",
@@ -63932,7 +63969,7 @@
    "pos": "nom",
    "rank": 3276,
    "gender": "mf",
-   "register": "populaire",
+   "register": "familier",
    "synonyms": [
     {
      "term": "taré"
@@ -65283,7 +65320,7 @@
   {
    "id": "lx-gentil-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C2",
    "term": "gentil",
    "en": [
     "gentile"
@@ -67964,7 +68001,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-barman-noun",
@@ -68004,7 +68042,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-juin-noun",
@@ -68141,9 +68180,12 @@
    ],
    "pos": "nom",
    "rank": 3513,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "caporale"
    ]
   },
   {
@@ -69345,7 +69387,7 @@
    ],
    "pos": "adjectif",
    "rank": 3585,
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ]
@@ -71838,7 +71880,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-mairie-noun",
@@ -72611,7 +72655,7 @@
      "term": "séance tenante"
     },
     {
-     "term": "sur le champ"
+     "term": "sur-le-champ"
     }
    ],
    "tags": [
@@ -72858,8 +72902,9 @@
    "level": "A2",
    "term": "gilet",
    "en": [
-    "waistcoat, vest",
-    "sweater"
+    "waistcoat (UK), vest (US)",
+    "cardigan",
+    "(Québec) top, sweater"
    ],
    "pos": "nom",
    "rank": 3787,
@@ -73503,11 +73548,12 @@
    "level": "B2",
    "term": "agresseur",
    "en": [
+    "attacker, assailant",
     "aggressor"
    ],
    "pos": "nom",
    "rank": 3824,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
    ],
@@ -73518,6 +73564,9 @@
     {
      "term": "attaquant"
     }
+   ],
+   "feminine": [
+    "agresseuse"
    ]
   },
   {
@@ -73763,7 +73812,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-boxe-noun",
@@ -76414,9 +76464,12 @@
    ],
    "pos": "nom",
    "rank": 3989,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "violeuse"
    ]
   },
   {
@@ -78178,7 +78231,7 @@
    "term": "calendrier",
    "en": [
     "calendar",
-    "program, schedule"
+    "programme, schedule"
    ],
    "pos": "nom",
    "rank": 4095,
@@ -78250,7 +78303,8 @@
      "fr": "Il m'a demandé de payer son billet ? Il a du culot !",
      "en": "He asked me to pay for his ticket? He's got a nerve!"
     }
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-negliger-verb",
@@ -78305,14 +78359,12 @@
    "pos": "nom",
    "rank": 4101,
    "gender": "m",
-   "register": "familier",
    "tags": [
     "fréquence"
    ],
    "synonyms": [
     {
-     "term": "grand-père",
-     "register": "soutenu"
+     "term": "grand-père"
     }
    ]
   },
@@ -78852,7 +78904,8 @@
    "rank": 4132,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-prescrire-verb",
@@ -79337,11 +79390,12 @@
    "pos": "nom",
    "rank": 4161,
    "gender": "f",
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-perspective-noun",
@@ -79368,7 +79422,7 @@
   {
    "id": "lx-dit-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C2",
    "term": "dit",
    "en": [
     "saying",
@@ -79633,7 +79687,7 @@
    ],
    "pos": "adverbe",
    "rank": 4177,
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
      "fr": "Il est vachement beau.",
@@ -80801,12 +80855,6 @@
    "pos": "verbe",
    "rank": 4243,
    "register": "vulgaire",
-   "examples": [
-    {
-     "fr": "J'ai envie de la niquer.",
-     "en": "I want to fuck her."
-    }
-   ],
    "synonyms": [
     {
      "term": "baiser"
@@ -80875,7 +80923,7 @@
    "examples": [
     {
      "fr": "faire une croisière",
-     "en": "go on a cruise"
+     "en": "to go on a cruise"
     }
    ],
    "tags": [
@@ -81422,7 +81470,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-cafard-noun",
@@ -81620,8 +81669,7 @@
    "term": "fontaine",
    "en": [
     "fountain",
-    "cistern (domestic); tank (of a flush toilet)",
-    "standpipe"
+    "spring (of water)"
    ],
    "pos": "nom",
    "rank": 4288,
@@ -82316,7 +82364,8 @@
    "level": "B1",
    "term": "stage",
    "en": [
-    "internship",
+    "internship, work placement",
+    "training course",
     "probation, induction"
    ],
    "pos": "nom",
@@ -83616,7 +83665,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-isole-adj",
@@ -83678,7 +83728,7 @@
    ],
    "pos": "adjectif",
    "rank": 4404,
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
      "fr": "C'est une excuse bidon.",
@@ -84041,9 +84091,12 @@
    ],
    "pos": "nom",
    "rank": 4427,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "fournisseuse"
    ]
   },
   {
@@ -86357,7 +86410,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-operationnel-adj",
@@ -90288,7 +90342,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-credible-adj",
@@ -93333,7 +93388,8 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "Also the grammar word « car »: because, for."
+   "notes": "Also the grammar word « car »: because, for.",
+   "region": "fr"
   },
   {
    "id": "lx-contagieux-adj",
@@ -94375,9 +94431,12 @@
    ],
    "pos": "nom",
    "rank": 5035,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "porteuse"
    ]
   },
   {
@@ -94505,7 +94564,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-arche-noun",
@@ -95760,7 +95820,7 @@
    "term": "lard",
    "en": [
     "bacon, streaky bacon",
-    "fat, lard"
+    "pork fat"
    ],
    "pos": "nom",
    "rank": 5109,
@@ -97572,7 +97632,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-beneficier-verb",
@@ -97779,7 +97840,7 @@
   {
    "id": "lx-superbe-noun",
    "type": "word",
-   "level": "B2",
+   "level": "C2",
    "term": "superbe",
    "en": [
     "(literary) pride, arrogance, haughtiness"
@@ -101252,7 +101313,8 @@
      "term": "se droguer"
     }
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-pair-noun",
@@ -102170,9 +102232,12 @@
    ],
    "pos": "nom",
    "rank": 5485,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "vendue"
    ]
   },
   {
@@ -102307,8 +102372,8 @@
    "register": "populaire",
    "examples": [
     {
-     "fr": "Il va avoir des emmerdes",
-     "en": "He's going to get in trouble"
+     "fr": "Il va avoir des emmerdes.",
+     "en": "He's going to get into trouble."
     }
    ],
    "synonyms": [
@@ -102319,7 +102384,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "region": "fr"
   },
   {
    "id": "lx-controleur-noun",
@@ -103022,8 +103088,8 @@
    "rank": 5535,
    "examples": [
     {
-     "fr": "Les familles riches de la métropole auront eu le temps de fuir et de venir se réfugier dans leurs colonies.",
-     "en": "The rich families of the city will have had time to flee and take refuge in their colonies."
+     "fr": "Ils se sont réfugiés sous un arbre pendant l'orage.",
+     "en": "They took shelter under a tree during the storm."
     }
    ],
    "tags": [
@@ -104094,7 +104160,7 @@
    "level": "C1",
    "term": "indistinct",
    "en": [
-    "not distinct; not easily distinguishable"
+    "indistinct, blurred"
    ],
    "pos": "adjectif",
    "rank": 5594,
@@ -104263,7 +104329,7 @@
    "level": "C1",
    "term": "révolutionnaire",
    "en": [
-    "of a revolution (in government); revolutionary",
+    "revolutionary",
     "groundbreaking"
    ],
    "pos": "adjectif",
@@ -104526,8 +104592,8 @@
    "gender": "f",
    "examples": [
     {
-     "fr": "Les initiales de son nom sont PQ.",
-     "en": "The initials of his name are PQ."
+     "fr": "Il a signé de ses initiales.",
+     "en": "He signed with his initials."
     }
    ],
    "tags": [
@@ -105608,16 +105674,6 @@
    ],
    "pos": "verbe",
    "rank": 5677,
-   "examples": [
-    {
-     "fr": "Elle aime se masturber.",
-     "en": "She likes to masturbate."
-    },
-    {
-     "fr": "Il se masturbe depuis deux heures.",
-     "en": "He's been masturbating for two hours."
-    }
-   ],
    "tags": [
     "fréquence"
    ],
@@ -107801,7 +107857,7 @@
    "level": "B1",
    "term": "moule",
    "en": [
-    "mould (UK), mold (US)",
+    "mould",
     "matrix",
     "(cake) tin (UK), pan (US)"
    ],
@@ -108263,7 +108319,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-deformer-verb",
@@ -110925,7 +110982,7 @@
    "level": "C1",
    "term": "favorable",
    "en": [
-    "favourable, favorable"
+    "favourable"
    ],
    "pos": "adjectif",
    "rank": 5975,
@@ -111398,8 +111455,8 @@
      "en": "landholding"
     },
     {
-     "fr": "C'est un propriétaire terrien",
-     "en": "He is a landowner"
+     "fr": "C'est un propriétaire terrien.",
+     "en": "He is a landowner."
     }
    ],
    "synonyms": [
@@ -111515,7 +111572,7 @@
    ],
    "pos": "nom",
    "rank": 6013,
-   "gender": "m",
+   "gender": "mf",
    "register": "vulgaire",
    "examples": [
     {
@@ -111526,7 +111583,10 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "feminine": [
+    "merdeuse"
+   ]
   },
   {
    "id": "lx-partenariat-noun",
@@ -112422,7 +112482,7 @@
    ],
    "pos": "nom",
    "rank": 6066,
-   "gender": "m",
+   "gender": "mf",
    "register": "vulgaire",
    "tags": [
     "fréquence"
@@ -112432,6 +112492,9 @@
     {
      "term": "chieur"
     }
+   ],
+   "feminine": [
+    "emmerdeuse"
    ]
   },
   {
@@ -113102,7 +113165,7 @@
    "level": "A2",
    "term": "avant-hier",
    "en": [
-    "two days ago; the day before yesterday"
+    "the day before yesterday, two days ago"
    ],
    "pos": "adverbe",
    "rank": 6105,
@@ -113761,7 +113824,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-penal-adj",
@@ -113885,7 +113949,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-brandy-noun",
@@ -114295,7 +114360,8 @@
    ],
    "accept": [
     "expo"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-escroquerie-noun",
@@ -114558,8 +114624,7 @@
    "gender": "m",
    "synonyms": [
     {
-     "term": "canapé",
-     "region": "fr"
+     "term": "canapé"
     },
     {
      "term": "sofa"
@@ -115524,7 +115589,7 @@
    "level": "A2",
    "term": "scooter",
    "en": [
-    "scooter"
+    "scooter, motor scooter"
    ],
    "pos": "nom",
    "rank": 6245,
@@ -116487,7 +116552,7 @@
    "level": "C1",
    "term": "artefact",
    "en": [
-    "artefact, artifact"
+    "artefact"
    ],
    "pos": "nom",
    "rank": 6301,
@@ -119221,7 +119286,7 @@
    "level": "C1",
    "term": "pédophile",
    "en": [
-    "pedophile, paedophile"
+    "paedophile"
    ],
    "pos": "nom",
    "rank": 6450,
@@ -121532,8 +121597,7 @@
    "level": "B1",
    "term": "capuche",
    "en": [
-    "hood (headwear)",
-    "hoodie"
+    "hood (of a coat)"
    ],
    "pos": "nom",
    "rank": 6581,
@@ -121890,7 +121954,7 @@
    "level": "C1",
    "term": "médiocre",
    "en": [
-    "poor, unsatisfactory"
+    "mediocre, poor"
    ],
    "pos": "adjectif",
    "rank": 6604,
@@ -122571,7 +122635,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-canette-noun",
@@ -124259,7 +124324,9 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-sous-entendre-verb",
@@ -124827,7 +124894,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-ouvertement-adv",
@@ -129458,7 +129526,8 @@
    "register": "familier",
    "accept": [
     "fiasco"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-irregulier-adj",
@@ -131026,7 +131095,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-poetique-adj",
@@ -132483,7 +132553,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-interrogation-noun",
@@ -135532,7 +135603,7 @@
    ],
    "pos": "verbe",
    "rank": 7384,
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ]
@@ -136285,7 +136356,7 @@
    "term": "patiner",
    "en": [
     "to ice-skate",
-    "to falter"
+    "to spin (of wheels)"
    ],
    "pos": "verbe",
    "rank": 7427,
@@ -137185,7 +137256,8 @@
    ],
    "crude": [
     "pimp"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-longuement-adv",
@@ -138358,8 +138430,8 @@
    "rank": 7549,
    "examples": [
     {
-     "fr": "une figure dynamique",
-     "en": "a dynamic pose"
+     "fr": "une équipe dynamique",
+     "en": "a dynamic team"
     }
    ],
    "antonyms": [
@@ -141050,13 +141122,11 @@
     },
     {
      "term": "bagnole",
-     "register": "familier",
-     "region": "fr"
+     "register": "familier"
     },
     {
      "term": "caisse",
-     "register": "familier",
-     "region": "fr"
+     "register": "familier"
     },
     {
      "term": "char",
@@ -141080,7 +141150,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "register": "populaire"
   },
   {
    "id": "lx-educatif-adj",
@@ -141911,7 +141982,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-suffoquer-verb",
@@ -144967,7 +145039,8 @@
    ],
    "accept": [
     "bang on"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-rainer-verb",
@@ -146232,7 +146305,8 @@
    "tags": [
     "fréquence"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "register": "familier"
   },
   {
    "id": "lx-gag-noun",
@@ -146691,7 +146765,7 @@
    "examples": [
     {
      "fr": "Quel navet, ce film !",
-     "en": "That movie was such a turkey!"
+     "en": "That film was such a turkey!"
     }
    ],
    "tags": [
@@ -146982,7 +147056,8 @@
     {
      "term": "autocaravane"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-cupidite-noun",
@@ -147723,7 +147798,7 @@
   {
    "id": "lx-nettoyeur-noun",
    "type": "word",
-   "level": "C1",
+   "level": "B1",
    "term": "nettoyeur",
    "en": [
     "cleaner",
@@ -147740,6 +147815,17 @@
    ],
    "accept": [
     "dry cleaner"
+   ],
+   "examples": [
+    {
+     "fr": "Il travaille comme nettoyeur dans un hôpital.",
+     "en": "He works as a cleaner in a hospital."
+    },
+    {
+     "fr": "J'ai porté mon manteau chez le nettoyeur.",
+     "en": "I took my coat to the dry cleaner's.",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -152860,7 +152946,7 @@
    ],
    "pos": "nom",
    "rank": 8396,
-   "gender": "mf",
+   "gender": "m",
    "tags": [
     "fréquence"
    ]
@@ -153067,7 +153153,7 @@
    "examples": [
     {
      "fr": "Le sirop d'érable est récolté dans les forêts du nord-est de l'Amérique du Nord, particulièrement au Québec.",
-     "en": "Maple syrup is harvested in the forests of the northeast of North America, particularly in Quebec."
+     "en": "Maple syrup is harvested in the forests of north-eastern North America, particularly in Québec."
     }
    ],
    "tags": [
@@ -153097,7 +153183,8 @@
    "level": "B1",
    "term": "tiède",
    "en": [
-    "tepid, lukewarm"
+    "tepid, lukewarm",
+    "warm, mild"
    ],
    "pos": "adjectif",
    "rank": 8410,
@@ -153108,7 +153195,7 @@
     },
     {
      "fr": "un vent tiède",
-     "en": "a lukewarm wind"
+     "en": "a mild wind"
     }
    ],
    "tags": [
@@ -153776,7 +153863,7 @@
    "gender": "m",
    "examples": [
     {
-     "fr": "Son discours, c'est un blabla prétentieux pour présenter des banalités.",
+     "fr": "Son discours, c'est un bla-bla prétentieux pour présenter des banalités.",
      "en": "His speech is just pretentious waffle, dressing up platitudes."
     }
    ],
@@ -153855,7 +153942,8 @@
    ],
    "accept": [
     "dancehall"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-emprisonnement-noun",
@@ -154510,7 +154598,8 @@
    "rank": 8491,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-affrontement-noun",
@@ -154564,8 +154653,8 @@
      "en": "The mare gave birth to a pretty foal."
     },
     {
-     "fr": "Il affirma que Kadyrov est un poulain de Poutine.",
-     "en": "He stated that Kadyrov is Putin's protégé."
+     "fr": "Le jeune boxeur est le poulain d'un ancien champion.",
+     "en": "The young boxer is the protégé of a former champion."
     }
    ],
    "tags": [
@@ -159229,7 +159318,8 @@
    "level": "C1",
    "term": "sagement",
    "en": [
-    "wisely, sagely"
+    "quietly, like a good child",
+    "wisely, sensibly"
    ],
    "pos": "adverbe",
    "rank": 8778,
@@ -160120,7 +160210,8 @@
    "register": "populaire",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-irrefutable-adj",
@@ -160307,7 +160398,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-variable-noun",
@@ -165895,14 +165987,15 @@
    "pos": "nom",
    "rank": 9188,
    "gender": "f",
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ],
    "accept": [
     "bootlicking",
     "brownnosing"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-meteore-noun",
@@ -166043,7 +166136,7 @@
      "term": "se noircir"
     },
     {
-     "term": "se souler"
+     "term": "se soûler"
     }
    ]
   },
@@ -167626,7 +167719,7 @@
    ],
    "pos": "nom",
    "rank": 9295,
-   "gender": "m",
+   "gender": "f",
    "register": "familier",
    "tags": [
     "fréquence"
@@ -172207,7 +172300,7 @@
    "pos": "nom",
    "rank": 9566,
    "gender": "m",
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
      "fr": "un gros pif",
@@ -175457,7 +175550,7 @@
    ],
    "pos": "verbe",
    "rank": 9764,
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
      "fr": "Je ne peux pas le blairer.",
@@ -175562,7 +175655,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-ideologie-noun",
@@ -176371,7 +176465,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-moelleux-adj",
@@ -177680,11 +177775,11 @@
    "examples": [
     {
      "fr": "Le skateboard est l'une de ses activités favorites.",
-     "en": "Skateboarding is one of his favorite activities."
+     "en": "Skateboarding is one of his favourite activities."
     },
     {
      "fr": "Ce magasin a vendu énormément de skateboards l'année passée.",
-     "en": "This store sold a huge number of skateboards last year."
+     "en": "This shop sold a huge number of skateboards last year."
     }
    ],
    "synonyms": [
@@ -185549,7 +185644,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-aumone-noun",
@@ -186827,7 +186923,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-triage-noun",
@@ -189216,7 +189313,8 @@
     "tumble dryer",
     "dryer",
     "clothes dryer"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-utilisable-adj",
@@ -189466,7 +189564,8 @@
    "accept": [
     "to inform",
     "to inquire"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-sauteur-noun",
@@ -191620,7 +191719,8 @@
    "accept": [
     "to rat",
     "to rat on"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-ceramique-noun",
@@ -196487,7 +196587,7 @@
    "level": "C1",
    "term": "pactole",
    "en": [
-    "(informal) fortune, jackpot, gold mine"
+    "jackpot, gold mine, fortune"
    ],
    "pos": "nom",
    "rank": 11039,
@@ -197696,7 +197796,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-enchainement-noun",
@@ -199391,7 +199492,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-paralysant-adj",
@@ -201230,8 +201332,8 @@
    "rank": 11328,
    "examples": [
     {
-     "fr": "Le Méliphage festonné est un oiseau territorial.",
-     "en": "The Western spinebill is a territorial bird."
+     "fr": "Le rouge-gorge est un oiseau territorial.",
+     "en": "The robin is a territorial bird."
     }
    ],
    "tags": [
@@ -204494,7 +204596,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-camescope-noun",
@@ -205470,8 +205573,8 @@
    "register": "familier",
    "examples": [
     {
-     "fr": "L'exo était super fastoche",
-     "en": "The exercise was super easy"
+     "fr": "L'exo était super fastoche.",
+     "en": "The exercise was dead easy."
     }
    ],
    "tags": [
@@ -208525,7 +208628,7 @@
   {
    "id": "lx-phone-noun",
    "type": "word",
-   "level": "C1",
+   "level": "C2",
    "term": "phone",
    "en": [
     "phon (unit of loudness)"
@@ -209975,7 +210078,7 @@
    ],
    "pos": "verbe",
    "rank": 11853,
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
      "fr": "Elle a pioncé pendant toute la durée du cours.",
@@ -209987,7 +210090,8 @@
    ],
    "accept": [
     "to crash out"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-scintillant-adj",
@@ -210382,7 +210486,7 @@
    ],
    "pos": "verbe",
    "rank": 11876,
-   "register": "populaire",
+   "register": "familier",
    "synonyms": [
     {
      "term": "tuer"
@@ -212150,7 +212254,7 @@
    ],
    "pos": "verbe",
    "rank": 11985,
-   "register": "populaire",
+   "register": "familier",
    "examples": [
     {
      "fr": "Aboule le fric !",
@@ -213242,8 +213346,8 @@
    "level": "C2",
    "term": "enjamber",
    "en": [
-    "to straddle",
-    "to step over, to stride",
+    "to step over, to straddle",
+    "to span (of a bridge)",
     "to make an enjambment"
    ],
    "pos": "verbe",
@@ -215737,7 +215841,8 @@
    "accept": [
     "penury",
     "hardship"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-pige-noun",
@@ -216805,7 +216910,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-inhalation-noun",
@@ -217174,7 +217280,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-timidite-noun",
@@ -217411,7 +217518,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-guillemet-noun",
@@ -218517,7 +218625,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-aisselle-noun",
@@ -218594,7 +218703,8 @@
    "accept": [
     "wallop"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-collimateur-noun",
@@ -219607,7 +219717,7 @@
     },
     {
      "fr": "une blanche pointée",
-     "en": "a dotted half-note"
+     "en": "a dotted minim (a dotted half note)"
     }
    ],
    "tags": [
@@ -222345,7 +222455,8 @@
    ],
    "accept": [
     "street urchin"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-va-et-vient-noun",
@@ -222767,8 +222878,8 @@
    "level": "C2",
    "term": "tactile",
    "en": [
-    "tactile",
-    "haptic"
+    "tactile, haptic",
+    "touch (un écran tactile: a touchscreen)"
    ],
    "pos": "adjectif",
    "rank": 12637,
@@ -223048,7 +223159,8 @@
    "level": "C2",
    "term": "carabinier",
    "en": [
-    "carabineer"
+    "carabiniere (Italian police officer)",
+    "(historical) carabineer"
    ],
    "pos": "nom",
    "rank": 12657,
@@ -227300,9 +227412,12 @@
    ],
    "pos": "nom",
    "rank": 12914,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "balayeuse"
    ]
   },
   {
@@ -227843,7 +227958,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-predicateur-noun",
@@ -232858,7 +232974,8 @@
    "level": "C2",
    "term": "légionnaire",
    "en": [
-    "legionary"
+    "legionnaire (of the French Foreign Legion)",
+    "legionary (Roman soldier)"
    ],
    "pos": "nom",
    "rank": 13248,
@@ -233450,7 +233567,8 @@
    ],
    "accept": [
     "bootlicker"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-hirondeau-noun",
@@ -234010,7 +234128,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-be-adj",
@@ -234816,7 +234935,8 @@
    ],
    "accept": [
     "lemonade"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-craintif-adj",
@@ -236036,10 +236156,11 @@
    "pos": "nom",
    "rank": 13443,
    "gender": "f",
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-poulie-noun",
@@ -237145,7 +237266,7 @@
    "level": "C2",
    "term": "habitable",
    "en": [
-    "habitable, inhabitable"
+    "habitable, fit to live in"
    ],
    "pos": "adjectif",
    "rank": 13512,
@@ -237196,8 +237317,9 @@
    "level": "C2",
    "term": "machiniste",
    "en": [
-    "machine operator, machinist",
-    "grip"
+    "stagehand, grip",
+    "bus driver",
+    "machine operator"
    ],
    "pos": "nom",
    "rank": 13515,
@@ -238545,7 +238667,8 @@
    ],
    "accept": [
     "idler"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-granit-noun",
@@ -240326,7 +240449,7 @@
   {
    "id": "lx-vadrouille-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "vadrouille",
    "en": [
     "(informal, en vadrouille) out and about, wandering around",
@@ -240340,10 +240463,8 @@
      "term": "balai à franges"
     },
     {
-     "term": "serpillière"
-    },
-    {
-     "term": "faubert"
+     "term": "serpillière",
+     "region": "fr"
     },
     {
      "term": "balade"
@@ -240351,6 +240472,17 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Elle est toujours en vadrouille.",
+     "en": "She's always out and about."
+    },
+    {
+     "fr": "J'ai passé la vadrouille dans la cuisine.",
+     "en": "I ran the mop over the kitchen floor.",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -241419,7 +241551,7 @@
    "level": "C2",
    "term": "pinson",
    "en": [
-    "finch"
+    "chaffinch, finch"
    ],
    "pos": "nom",
    "rank": 13773,
@@ -245436,7 +245568,8 @@
    "rank": 14017,
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier"
   },
   {
    "id": "lx-pane-adj",
@@ -248236,7 +248369,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-neurologie-noun",
@@ -248290,7 +248424,7 @@
    "level": "C2",
    "term": "prunier",
    "en": [
-    "plum, plum tree"
+    "plum tree"
    ],
    "pos": "nom",
    "rank": 14199,
@@ -248418,7 +248552,7 @@
    "pos": "nom",
    "rank": 14206,
    "gender": "mf",
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ],
@@ -250144,13 +250278,16 @@
    "level": "C2",
    "term": "mixer",
    "en": [
-    "mixer (machine for mixing)"
+    "blender, food processor"
    ],
    "pos": "nom",
    "rank": 14313,
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "mixer"
    ]
   },
   {
@@ -250446,7 +250583,7 @@
    "examples": [
     {
      "fr": "Les carambolages sont des accidents typiques d'une vitesse excessive et d'un trafic dense. On en voit surtout sur les autoroutes.",
-     "en": "Pile-ups are the product of excessive speed and high traffic density. They happen most often on highways."
+     "en": "Pile-ups are typical of excessive speed and heavy traffic. They happen most often on motorways."
     }
    ],
    "tags": [
@@ -251651,7 +251788,8 @@
    "feminine": [
     "bosseuse"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-calumet-noun",
@@ -251831,14 +251969,14 @@
    "level": "C2",
    "term": "fécal",
    "en": [
-    "feces; fecal"
+    "faecal"
    ],
    "pos": "adjectif",
    "rank": 14423,
    "examples": [
     {
      "fr": "des matières fécales",
-     "en": "fecal matter"
+     "en": "faecal matter"
     }
    ],
    "tags": [
@@ -253755,7 +253893,8 @@
    "feminine": [
     "camée"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-detroner-verb",
@@ -254011,7 +254150,7 @@
    "term": "malléable",
    "en": [
     "malleable",
-    "malleable, easily influenced"
+    "easily influenced"
    ],
    "pos": "adjectif",
    "rank": 14556,
@@ -254492,13 +254631,17 @@
    "level": "C2",
    "term": "tam-tam",
    "en": [
-    "tam-tam"
+    "tom-tom, African drum",
+    "gong"
    ],
    "pos": "nom",
    "rank": 14587,
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "accept": [
+    "tam-tam"
    ]
   },
   {
@@ -255245,7 +255388,8 @@
    ],
    "accept": [
     "washer"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-marmelade-noun",
@@ -257773,7 +257917,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-pointage-noun",
@@ -257982,7 +258127,9 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-cogneur-noun",
@@ -259241,7 +259388,7 @@
    "level": "C2",
    "term": "mille-pattes",
    "en": [
-    "millipede (elongated arthropods)"
+    "millipede, centipede"
    ],
    "pos": "nom",
    "rank": 14879,
@@ -259268,7 +259415,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-racoler-verb",
@@ -261377,7 +261525,8 @@
    ],
    "accept": [
     "to deceive"
-   ]
+   ],
+   "register": "populaire"
   },
   {
    "id": "lx-centenaire-noun",
@@ -261438,9 +261587,12 @@
    ],
    "pos": "nom",
    "rank": 15014,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "prussienne"
    ]
   },
   {
@@ -261677,7 +261829,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-induction-noun",
@@ -262023,7 +262176,8 @@
    "feminine": [
     "feignante"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-fragmentation-noun",
@@ -262608,7 +262762,7 @@
    ],
    "pos": "nom",
    "rank": 15087,
-   "gender": "mf",
+   "gender": "m",
    "tags": [
     "fréquence"
    ]
@@ -262893,7 +263047,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-echine-noun",
@@ -263633,7 +263788,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-quebecois-adj",
@@ -265185,7 +265341,9 @@
    ],
    "feminine": [
     "ronchonne"
-   ]
+   ],
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-shrapnel-noun",
@@ -266448,7 +266606,8 @@
     {
      "term": "affiche"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-fondant-adj",
@@ -266890,7 +267049,7 @@
    "pos": "nom",
    "rank": 15356,
    "gender": "m",
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ]
@@ -266928,7 +267087,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-embouchure-noun",
@@ -274797,7 +274957,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-corner-noun",
@@ -275950,8 +276111,8 @@
    "level": "C2",
    "term": "fumoir",
    "en": [
-    "smokehouse, smokery (space used to smoke food)",
-    "smoking room"
+    "smoking room",
+    "smokehouse (for food)"
    ],
    "pos": "nom",
    "rank": 15928,
@@ -276280,7 +276441,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-trefonds-noun",
@@ -277893,7 +278055,7 @@
    "level": "C2",
    "term": "moulure",
    "en": [
-    "moulding (UK), molding (US)"
+    "moulding"
    ],
    "pos": "nom",
    "rank": 16049,
@@ -279134,7 +279296,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-monocle-noun",
@@ -279874,7 +280037,8 @@
    "feminine": [
     "loubarde"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-moissonner-verb",
@@ -279919,10 +280083,11 @@
    "pos": "nom",
    "rank": 16173,
    "gender": "f",
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-normand-adj",
@@ -280106,7 +280271,7 @@
    "level": "A2",
    "term": "trottinette",
    "en": [
-    "scooter"
+    "scooter, kick scooter"
    ],
    "pos": "nom",
    "rank": 16185,
@@ -280127,12 +280292,8 @@
    "rank": 16186,
    "examples": [
     {
-     "fr": "une mère incestueuse",
-     "en": "an incestuous mother"
-    },
-    {
-     "fr": "des jumeaux incestueux",
-     "en": "incestuous twins"
+     "fr": "une relation incestueuse",
+     "en": "an incestuous relationship"
     }
    ],
    "tags": [
@@ -282138,7 +282299,7 @@
    "examples": [
     {
      "fr": "Bon aprèm !",
-     "en": "Good afternoon!"
+     "en": "Have a good afternoon!"
     }
    ],
    "synonyms": [
@@ -290468,9 +290629,12 @@
    ],
    "pos": "nom",
    "rank": 16817,
-   "gender": "m",
+   "gender": "mf",
    "tags": [
     "fréquence"
+   ],
+   "feminine": [
+    "hurleuse"
    ]
   },
   {
@@ -292285,7 +292449,8 @@
    "level": "C2",
    "term": "trentenaire",
    "en": [
-    "thirty years old"
+    "thirty-something, in one's thirties",
+    "lasting thirty years"
    ],
    "pos": "adjectif",
    "rank": 16928,
@@ -293315,7 +293480,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-devaluer-verb",
@@ -295892,7 +296058,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-visionnage-noun",
@@ -298439,7 +298606,7 @@
    "level": "C2",
    "term": "coupole",
    "en": [
-    "cupola"
+    "dome, cupola"
    ],
    "pos": "nom",
    "rank": 17312,
@@ -299799,7 +299966,8 @@
    "level": "C2",
    "term": "escarre",
    "en": [
-    "eschar, bedsore"
+    "bedsore, pressure sore",
+    "eschar"
    ],
    "pos": "nom",
    "rank": 17399,
@@ -303754,7 +303922,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-flow-noun",
@@ -306235,8 +306404,8 @@
    "rank": 17806,
    "examples": [
     {
-     "fr": "La dernière fois que je te voyais, tu n'étais qu'un petiot garçon. Maintenant, c'est toi qui me dépasses d'au moins cinq à six têtes, quoi !",
-     "en": "The last time I saw you, you were just a tiny boy. But now you’re at least, like five or six heads taller than I am."
+     "fr": "Quand je t'ai connu, tu étais encore tout petiot.",
+     "en": "When I first knew you, you were still tiny."
     }
    ],
    "tags": [
@@ -307510,7 +307679,9 @@
    ],
    "accept": [
     "to polish"
-   ]
+   ],
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-affable-adj",
@@ -308029,7 +308200,8 @@
    "register": "familier",
    "accept": [
     "terribly"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-foncierement-adv",
@@ -308496,7 +308668,8 @@
    ],
    "feminine": [
     "taulière"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-taxidermie-noun",
@@ -310237,10 +310410,11 @@
   {
    "id": "lx-melangeur-noun",
    "type": "word",
-   "level": "C2",
+   "level": "B2",
    "term": "mélangeur",
    "en": [
     "mixer (device)",
+    "(Québec) blender",
     "mixer tap"
    ],
    "pos": "nom",
@@ -310248,6 +310422,17 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "examples": [
+    {
+     "fr": "Mets les fraises et le yogourt dans le mélangeur.",
+     "en": "Put the strawberries and yogurt in the blender.",
+     "region": "qc"
+    },
+    {
+     "fr": "Le plombier a changé le mélangeur de l'évier.",
+     "en": "The plumber replaced the mixer tap on the sink."
+    }
    ]
   },
   {
@@ -313328,10 +313513,11 @@
    "pos": "nom",
    "rank": 18238,
    "gender": "m",
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-charme-adj",
@@ -316109,7 +316295,9 @@
     {
      "term": "botte de cowboy"
     }
-   ]
+   ],
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-solutionner-verb",
@@ -318222,7 +318410,7 @@
    "pos": "nom",
    "rank": 18539,
    "gender": "f",
-   "register": "populaire",
+   "register": "familier",
    "tags": [
     "fréquence"
    ],
@@ -319052,7 +319240,8 @@
    ],
    "feminine": [
     "placeuse"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-portillon-noun",
@@ -320422,7 +320611,8 @@
    "feminine": [
     "bosseuse"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-cadreur-noun",
@@ -321399,7 +321589,8 @@
    "register": "familier",
    "accept": [
     "to tattle"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-cafouillage-noun",
@@ -325659,7 +325850,7 @@
    "level": "C2",
    "term": "magnétiser",
    "en": [
-    "to magnetise (UK), to magnetize (US)"
+    "to magnetise"
    ],
    "pos": "verbe",
    "rank": 18992,
@@ -325695,7 +325886,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-opticien-noun",
@@ -327029,7 +327221,8 @@
    "accept": [
     "beating",
     "drubbing"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-scenique-adj",
@@ -329106,7 +329299,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-trottiner-verb",
@@ -330502,7 +330696,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-braderie-noun",
@@ -332390,7 +332585,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-porte-voix-noun",
@@ -332914,7 +333110,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-centre-adj",
@@ -334212,7 +334409,8 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-bivouaquer-verb",
@@ -336820,7 +337018,8 @@
     {
      "term": "croc-en-jambe"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-crooner-noun",
@@ -341390,7 +341589,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-maharaja-noun",
@@ -346002,7 +346202,8 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-gracieusete-noun",

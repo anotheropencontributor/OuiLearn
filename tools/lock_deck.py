@@ -180,7 +180,7 @@ def differences() -> list[tuple[str, str]]:
 # Tables in build_frequency_deck.py keyed by a card's word, and by its word and part of speech.
 LEMMA_TABLES = ["MAIN_GENDER", "EITHER_GENDER", "USUAL_GENDER", "PRONOMINAL", "H_ASPIRE", "NO_NOTE",
                 "NO_SYNONYMS", "NO_EXAMPLES", "PLURAL_NOTES", "WARNING_NOTES"]
-LEMMA_POS_TABLES = ["NO_REGISTER", "REGISTER_FIXES", "NO_REGION"]
+LEMMA_POS_TABLES = ["NO_REGISTER", "REGISTER_FIXES", "NO_REGION", "FRANCE_ONLY", "QUEBEC_ONLY"]
 # Tables in build_forms.py that send a form to a card, or keep it from one.
 FORM_TABLES = ["PLURALS", "USUAL_FIRST", "OWN_LEMMA_FORMS", "NOT_FORMS"]
 

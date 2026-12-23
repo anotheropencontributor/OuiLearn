@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -43,22 +44,15 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.AppLanguage
-import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** What every page shares: words to tap once a question is answered, the way to a mistake's rule and back, the names under a phone's tabs, and a computer's scroll bar. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class SharedLookTest {
     private val mistake = "J’ai 20 ans"
     private val rule = "See the rule and its lesson"
@@ -97,7 +91,7 @@ class SharedLookTest {
             assertEquals(words, wordsToTap())
 
             // A look at a word is no answer: the same question is there, and Enter still goes on.
-            wordActions().first().action()
+            val _ = wordActions().first().action()
             waitFor("Open the word")
             onAllNodes(hasContentDescription("Close sheet")).onFirst().performSemanticsAction(SemanticsActions.OnClick)
             waitUntil(timeoutMillis = 10_000) { !shows("Open the word") }
@@ -170,10 +164,10 @@ class SharedLookTest {
         }
     }
 
-    /** True when the strip along the window's far edge isn't one plain colour from top to bottom. */
+    /** True when the strip along the window's far edge isn't one plain colour from top to bottom, but for the last bit a fade over it can round away. */
     private fun DesktopComposeUiTest.barShown(): Boolean {
         val shot = onRoot().captureToImage().toPixelMap()
-        return (1425 until 1440).any { x -> (120 until 880).map { shot[x, it] }.toSet().size > 1 }
+        return (1425 until 1440).any { x -> (120 until 880).map { shot[x, it].luminance() }.let { it.max() - it.min() } > 0.02f }
     }
 
     /** Answers the question on the page, by choosing or by typing. The round has its own order. */
@@ -226,28 +220,5 @@ class SharedLookTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp(test = test)
 }

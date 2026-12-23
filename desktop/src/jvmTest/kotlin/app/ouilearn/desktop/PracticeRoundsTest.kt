@@ -14,12 +14,15 @@ package app.ouilearn.desktop
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.requestFocus
 import app.ouilearn.core.deck.Entry
@@ -37,6 +40,7 @@ import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.gender.GenderDrillScreen
+import app.ouilearn.ui.gender.GenderScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ReadingScreen
@@ -134,6 +138,23 @@ class PracticeRoundsTest : RoundTests() {
             press("Another round")
             waitForIdle()
             assertTrue(shows("1 of ${endings.size}"))
+        }
+    }
+
+    @Test
+    fun leOrLaShowsEveryEndingAndEachHasItsNouns() {
+        val file = runBlocking { container.content.genderFile() }.withExceptions(advanced = false)
+        val nouns = runBlocking {
+            container.deckReady.first { it }
+            container.deck.trainers.allGenderWords(container.settings.current())
+        }.filter { it.level < Level.C1 && GenderTrainer.hint(file, it.term, it.gender)?.let { hint -> hint.follows && hint.rule.ending == "ette" } == true }
+        play({ GenderScreen(onBack = {}, onPractise = { _, _ -> }) }) {
+            fun allThere() = texts().let { on -> file.endings.all { "-${it.ending}" in on } && file.doubles.all { d -> on.any { it.startsWith("la ${d.term} · ") } } }
+            waitUntil(timeoutMillis = 30_000) { allThere() }
+            leaveAndComeBack()
+            waitUntil(timeoutMillis = 30_000) { allThere() }
+            onNode(hasText("-ette") and hasClickAction()).performScrollTo().performClick()
+            waitUntil(timeoutMillis = 30_000) { shows("${nouns.size} words ending in -ette") }
         }
     }
 

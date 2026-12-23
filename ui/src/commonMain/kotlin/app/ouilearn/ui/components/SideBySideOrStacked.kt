@@ -12,11 +12,13 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.ouilearn.ui.theme.Spacing
 
 /**
  * Buttons side by side at equal widths when every label fits on one line at that width, and one
@@ -64,6 +66,44 @@ fun SideBySideOrStacked(
             layout(width, total) {
                 var y = 0
                 placeables.forEach { it.placeRelative(0, y); y += it.height + gap }
+            }
+        }
+    }
+}
+
+/**
+ * [end] at the end of [main]'s line, or under it from the start where that would leave [main] less
+ * than its longest word. At large text sizes on a phone, a heading beside a count or a button was
+ * otherwise broken in the middle of its words. With [oneLine], [end] goes under it as soon as [main]
+ * would need a second line beside it.
+ */
+@Composable
+fun EndOrUnder(
+    end: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    gap: Dp = Spacing.m,
+    under: Dp = Spacing.xs,
+    alignment: Alignment.Vertical = Alignment.CenterVertically,
+    oneLine: Boolean = false,
+    main: @Composable () -> Unit,
+) {
+    Layout(listOf(main, end), modifier) { (mains, ends), constraints ->
+        val width = constraints.maxWidth
+        val side = ends.firstOrNull()
+        val room = if (side == null) width else width - gap.roundToPx() - side.maxIntrinsicWidth(Constraints.Infinity)
+        val beside = side == null || mains.first().run { if (oneLine) maxIntrinsicWidth(Constraints.Infinity) else minIntrinsicWidth(Constraints.Infinity) } <= room
+        val first = mains.first().measure(if (beside) Constraints(minWidth = room, maxWidth = room) else Constraints(maxWidth = width))
+        val last = side?.measure(Constraints(maxWidth = width))
+        if (beside) {
+            val height = maxOf(first.height, last?.height ?: 0, constraints.minHeight)
+            layout(width, height) {
+                first.placeRelative(0, alignment.align(first.height, height))
+                last?.placeRelative(width - last.width, alignment.align(last.height, height))
+            }
+        } else {
+            layout(width, first.height + under.roundToPx() + (last?.height ?: 0)) {
+                first.placeRelative(0, 0)
+                last?.placeRelative(0, first.height + under.roundToPx())
             }
         }
     }

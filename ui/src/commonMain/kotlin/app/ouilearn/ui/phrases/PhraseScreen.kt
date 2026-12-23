@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
@@ -41,6 +42,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -100,7 +102,9 @@ import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerChoice
 import app.ouilearn.ui.components.TrainerChoices
+import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TrainerHeading
+import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.appContainer
@@ -115,6 +119,7 @@ import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.missedHeading
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.setupItem
@@ -587,41 +592,43 @@ fun PhraseScreen(
         changing = true
     }
 
-    PageScaffold(
-        topBar = {
-            if (started) {
-                val round by vm.round.collectAsStateWithLifecycle()
-                val report = asked?.let { q ->
-                    reportItem(
-                        "Phrases",
-                        "${q.item.term} (${q.exercise.name}): ${q.example?.fr ?: q.item.meaning}",
-                        "${kind.name}|${q.item.id}|${q.exercise.name}",
-                        Res.string.report_title_question,
-                        CardProblem.forQuestions,
+    TrainerColumn(starts = !started && !changing) {
+        PageScaffold(
+            topBar = {
+                if (started) {
+                    val round by vm.round.collectAsStateWithLifecycle()
+                    val report = asked?.let { q ->
+                        reportItem(
+                            "Phrases",
+                            "${q.item.term} (${q.exercise.name}): ${q.example?.fr ?: q.item.meaning}",
+                            "${kind.name}|${q.item.id}|${q.exercise.name}",
+                            Res.string.report_title_question,
+                            CardProblem.forQuestions,
+                        )
+                    }
+                    RoundBar(
+                        stringResource(kind.title),
+                        onClose = leave,
+                        place = if (results != null) null else RoundPlace.Question(round.index + 1, round.length),
+                        menu = listOfNotNull(setupItem(change), report, rewardsItem(), infoItem(kind.info)),
                     )
+                } else {
+                    BackBar(stringResource(kind.title), onBack = leave) { InfoButton(kind.info) }
                 }
-                RoundBar(
-                    stringResource(kind.title),
-                    onClose = leave,
-                    place = if (results != null) null else RoundPlace.Question(round.index + 1, round.length),
-                    menu = listOfNotNull(setupItem(change), report, rewardsItem(), infoItem(kind.info)),
-                )
-            } else {
-                BackBar(stringResource(kind.title), onBack = leave) { InfoButton(kind.info) }
+            },
+        ) { padding ->
+            val s = settings ?: return@PageScaffold
+            if (!started && !changing) {
+                Start(vm, kind, padding, s, onChange = { changing = true }, open)
+                return@PageScaffold
             }
-        },
-    ) { padding ->
-        val s = settings ?: return@PageScaffold
-        if (!started && !changing) {
-            Start(vm, kind, padding, s, onChange = { changing = true }, open)
-            return@PageScaffold
-        }
-        val done = results
-        CentredColumn(padding, Modifier.imePadding(), overview = if (started && done == null) { { QuestionStatus(vm, change) } } else null) {
-            when {
-                !started -> Setup(vm, kind)
-                done != null -> Results(vm, done, s, open, onDone = leave)
-                else -> Question(vm, s, open)
+            val done = results
+            CentredColumn(padding, Modifier.imePadding(), overview = if (started && done == null) { { QuestionStatus(vm, change) } } else null) {
+                when {
+                    !started -> Setup(vm, kind)
+                    done != null -> Results(vm, done, s, open, onDone = leave)
+                    else -> Question(vm, s, open)
+                }
             }
         }
     }
@@ -665,6 +672,17 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
     val today = studyToday()
     val phrases = remember(items, level, today) { phrasesOfTheDay(items.orEmpty(), level, today) }
     val every = choices.exercises.size == PhraseChoices.exercisesFor(kind).size
+    val questions: @Composable (Dp) -> Unit = { top ->
+        if (askable.isNotEmpty()) {
+            TrainerHeading(stringResource(Res.string.phrase_one_kind), top = top)
+            TrainerChoices(
+                askable.map { exercise ->
+                    val (name, help) = exerciseLabel(exercise)
+                    TrainerChoice(stringResource(name), stringResource(if (exercise == PhraseExercise.Function) Res.string.phrase_ex_function_row else help)) { vm.start(exercise) }
+                },
+            )
+        }
+    }
     TrainerPage(
         padding,
         card = {
@@ -695,21 +713,28 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
                 problem = if (items != null && !ready) stringResource(Res.string.phrase_not_enough) else null,
             )
         },
-        choices = { columns ->
-            if (askable.isNotEmpty()) {
-                TrainerHeading(stringResource(Res.string.phrase_one_kind), top = if (columns) 0.dp else Spacing.m)
-                TrainerChoices(
-                    askable.map { exercise ->
-                        val (name, help) = exerciseLabel(exercise)
-                        TrainerChoice(stringResource(name), stringResource(if (exercise == PhraseExercise.Function) Res.string.phrase_ex_function_row else help)) { vm.start(exercise) }
-                    },
-                )
+        choices = { layout ->
+            if (layout == TrainerLayout.Large) {
+                // Two columns of phrases, each as long as its own phrases make it.
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                    repeat(2) { column ->
+                        Column(Modifier.weight(1f).readWhole()) {
+                            phrases.filterIndexed { i, _ -> i % 2 == column }.forEachIndexed { i, item ->
+                                PhraseOfTheDay(item, kind, another = column + i > 0, settings, onOpen, top = if (i == 0) 0.dp else Spacing.m)
+                            }
+                        }
+                    }
+                }
+                return@TrainerPage
             }
+            val columns = layout == TrainerLayout.Two
+            questions(if (columns) 0.dp else Spacing.m)
             // The questions are shorter than the card with two phrases under it, so the third evens the columns out.
-            if (columns) phrases.drop(2).forEach { PhraseOfTheDay(it, kind, another = true, settings, onOpen) }
+            if (columns) phrases.drop(2).take(1).forEach { PhraseOfTheDay(it, kind, another = true, settings, onOpen) }
         },
-        worth = { columns ->
-            phrases.take(if (columns) 2 else 1).forEachIndexed { i, item -> PhraseOfTheDay(item, kind, another = i > 0, settings, onOpen) }
+        worth = { layout ->
+            if (layout == TrainerLayout.Large) questions(Spacing.m)
+            else phrases.take(if (layout == TrainerLayout.Two) 2 else 1).forEachIndexed { i, item -> PhraseOfTheDay(item, kind, another = i > 0, settings, onOpen) }
         },
     )
 }
@@ -732,22 +757,27 @@ internal fun phrasesOfTheDay(items: List<PhraseItem>, level: Level, day: Long): 
     // In an order of its own, since the deck lists its phrases by subject.
     val order = shown.filter { it.level == near }.sortedBy { it.id }.shuffled(Random(DAY_SEED))
     val count = minOf(PHRASES_A_DAY, order.size)
-    return List(count) { order[(day + it * (order.size / count)).mod(order.size)] }
+    val step = order.size / count
+    // The first three are the same on any page, and those only a large window shows come from between them.
+    val places = List(count) { it * step } + List(count) { it * step + step / 2 } + List(count) { it * step + step / 4 }
+    return places.map { order[(day + it).mod(order.size)] }.distinct().take(MOST_PHRASES)
 }
 
+/** How many phrases a page in two columns shows, and how many a large window does. */
 private const val PHRASES_A_DAY = 3
+private const val MOST_PHRASES = 8
 
 private const val DAY_SEED = 1
 
 /** One of the day's phrases under its heading, with the way to its card. */
 @Composable
-private fun PhraseOfTheDay(item: PhraseItem, kind: PhraseKind, another: Boolean, settings: Settings, onOpen: (PhraseItem) -> Unit) {
+private fun PhraseOfTheDay(item: PhraseItem, kind: PhraseKind, another: Boolean, settings: Settings, onOpen: (PhraseItem) -> Unit, top: Dp = Spacing.m) {
     val heading = when (kind) {
         PhraseKind.Expressions -> if (another) Res.string.phrase_day_another_expression else Res.string.phrase_day_expression
         PhraseKind.Constructions -> if (another) Res.string.phrase_day_another_construction else Res.string.phrase_day_construction
         PhraseKind.LinkingWords -> if (another) Res.string.phrase_day_another_linking else Res.string.phrase_day_linking
     }
-    TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open)) { onOpen(item) }
+    TrainerHeading(stringResource(heading), stringResource(Res.string.phrase_day_open), top) { onOpen(item) }
     PhrasePanel(item, settings)
 }
 

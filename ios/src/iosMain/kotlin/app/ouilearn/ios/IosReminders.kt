@@ -112,7 +112,7 @@ class IosReminders(private val container: IosContainer) {
 
     private suspend fun words(says: Says): String = when (says) {
         is Says.RoutineLeft -> {
-            val items = says.items.map { container.content.reminderItem(it, french = IosLanguage.shown.startsWith("fr")) }
+            val items = says.items.map { container.reminderItem(it, french = IosLanguage.shown.startsWith("fr")) }
             getString(Res.string.routine_reminder_left, items.joinToString(", "))
         }
         is Says.Due -> getPluralString(Res.plurals.reminder_due, says.cards, says.cards)

@@ -23,7 +23,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
@@ -46,14 +45,15 @@ class GoalStreakTest {
     private lateinit var progress: Progress
     private lateinit var stats: StatsRepository
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val day = StudyDay(4)
+    private val hour = farHour()
+    private val day = StudyDay(hour)
     private val today get() = day.date(nowMillis())
 
     @Before
     fun setUp() = runBlocking {
         db = memoryDatabase()
         settings = SettingsRepository(testSettingsStore())
-        settings.update { it.copy(onboarded = true, dayStartHour = 4, dailyGoal = 2) }
+        settings.update { it.copy(onboarded = true, dayStartHour = hour, dailyGoal = 2) }
         progress = testProgress(db) { day.dayNumber(nowMillis()) }
         stats = StatsRepository(db, settings)
     }
@@ -61,7 +61,7 @@ class GoalStreakTest {
     // Progress is written in the background; closing the database under a write crashes SQLite.
     @After
     fun tearDown() = runBlocking {
-        scope.cancel()
+        scope.coroutineContext.job.cancelAndJoin()
         progress.flush()
         db.close()
     }
@@ -151,12 +151,7 @@ class GoalStreakTest {
         (40 downTo 31).forEach { reviews(it, 2) }
         reviews(30, 1)
         (12 downTo 1).forEach { reviews(it, 3) }
-        // Caught up by a tracker that then stops: one left running could still see the goal of 2
-        // when today's two reviews come in, and record today before the goal of 3 reaches it.
-        val once = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-        RoutineTracker(db, settings, progress.activity, progress.lessons, once).catchUpDays()
-        progress.flush()
-        once.cancel()
+        catchUp()
         settings.update { it.copy(dailyGoal = 3) }
         reviews(0, 2)
         val today = stats.today().first().streak

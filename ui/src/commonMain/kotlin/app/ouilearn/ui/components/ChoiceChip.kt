@@ -43,7 +43,7 @@ fun ChoiceChip(
         selected = selected,
         onClick = onClick,
         label = label,
-        modifier = modifier,
+        modifier = modifier.heardAsTicked(selected),
         leadingIcon = leadingIcon ?: if (tick && selected) {
             { Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
         } else {

@@ -13,7 +13,6 @@ package app.ouilearn.core.backup
 
 import app.ouilearn.core.deck.Entry
 import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 
 /**
@@ -58,15 +57,12 @@ data class Backup(
     val lessonMarks: Map<String, Boolean> = emptyMap(),
     // Written only once there are any, so other backups read exactly as before.
     /** When each of the [lessonMarks] was made. Those made before 2.0.0 aren't in it. */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val lessonMarkDates: Map<String, Long> = emptyMap(),
     /** When each of the [notes] was last changed, by entry ID. Missing from backups made before 2.0.0. */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val noteDates: Map<String, BackupNoteDate> = emptyMap(),
     /** The learner's notes that aren't on one word. A backup with any has [VERSION_WITH_FREE_NOTES]. */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val freeNotes: List<BackupNote> = emptyList(),
 ) {
@@ -193,15 +189,12 @@ data class BackupActivity(
     // The phrase trainers' counts are written only once there is one, so a backup from a learner
     // who never used them reads exactly as before.
     /** Right answers in the Expressions and idioms trainer, first try only. */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val expressionsRight: Int = 0,
     /** Right answers in the Constructions trainer, first try only. */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val constructionsRight: Int = 0,
     /** Right answers in the Linking words trainer, first try only. */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val linkingRight: Int = 0,
     /**
@@ -219,14 +212,12 @@ data class BackupActivity(
     /** The last study day [restDays] is complete for. The list can hold the day after it. */
     val restDaysThrough: Long? = null,
     /** When each of [readingsDone] was marked as read. Those read before 2.0.0 aren't in it. */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val readingDates: Map<String, Long> = emptyMap(),
     /**
      * Whether progress on a word that shared a card with another region's word has been copied to its
      * own card. False in every backup made before 2.0.0, so a restore copies it then.
      */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val cardsSplit: Boolean = false,
 )

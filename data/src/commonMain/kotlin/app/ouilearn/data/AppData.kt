@@ -67,6 +67,8 @@ class AppData(
     override val content = ContentRepository(assets)
     override val deck = DeckRepository(database, settings, content, writer)
     override val drafts = NoteDrafts(deck.notes, scope)
+    override val texts = OwnTexts(deck.notes, settings)
+    override val courses = Courses(deck.notes, texts, content, settings)
     override val study = StudyRepository(database, writer)
     override val stats = StatsRepository(database, settings)
     override val triageHistory = TriageHistory(store(TRIAGE))
@@ -101,11 +103,11 @@ class AppData(
     override val conjugationSetup = ConjugationSetup(store(CONJUGATION))
     override val phraseSetup = PhraseSetup(store(PHRASES))
     override val genderSetup = GenderSetup(store(GENDER))
-    override val lastActivity = LastActivityStore(store(LAST_ACTIVITY))
+    override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val deckReady = MutableStateFlow(false)
     override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log)
-    override val routines = Routines(settings, activityProgress)
+    override val routines = Routines(settings, activityProgress, weekOf = courses::weekOf)
     private val breaks = BreakTracker(StudyRepository(database), settings, scope, log)
     override val share = ShareRepository(stats, settings, lessonProgress, activityProgress, content)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
@@ -175,6 +177,7 @@ class AppData(
      * from before the restore.
      */
     override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
+        routine.beforeRestore()
         val notesKept = backups.import(source, password)
         // A backup from an older version can use IDs that have been renamed since.
         ids.update()

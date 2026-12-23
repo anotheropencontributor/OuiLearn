@@ -1,0 +1,105 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core.routine
+
+/**
+ * A routine that changes from week to week, such as one made for a course. It is kept whole beside the
+ * learner's own routines, and the learner uses one week of it at a time. [name] is null when it has none.
+ */
+data class Course(
+    val name: String?,
+    val weeks: List<CourseWeek>,
+    /** Lines that a later version of the app saved with it. This one can only keep them. */
+    val later: List<String> = emptyList(),
+) {
+    /** Whether it is [other], apart from what only a later version of the app knows of. */
+    fun isSameAs(other: Course): Boolean = copy(later = other.later) == other
+
+    /** The week that [day] is in, by the dates the weeks start on. */
+    fun weekAt(day: Long): CourseWeek? = weeks.firstOrNull { it.start != null && day - it.start in 0..6 }
+
+    /**
+     * The week to use on [today], when [inUse] is the number of the one in use. With dates it is the week
+     * of that day, or else the next to come. Sunday counts with the week after it, as for a routine that
+     * arrives on one. Without dates, or once the last has passed, it is the week after the one in use.
+     */
+    fun next(today: Long, inUse: Int?): CourseWeek? {
+        val day = if (Routine.isoDayOf(today) == 7) today + 1 else today
+        return weekAt(day) ?: weekAt(today)
+            ?: weeks.firstOrNull { it.start != null && it.start > day }
+            ?: inUse?.let { number -> after(number).firstOrNull() ?: weeks.firstOrNull { it.number == number } }
+            ?: weeks.firstOrNull { it.items.isNotEmpty() }
+    }
+
+    /** The weeks after [number] that have steps. */
+    fun after(number: Int): List<CourseWeek> = weeks.filter { it.number > number && it.items.isNotEmpty() }
+
+    /** The week that has started by [today], when it comes after the one [inUse] and has steps. */
+    fun started(today: Long, inUse: Int): CourseWeek? = weekAt(today)?.takeIf { it in after(inUse) }
+
+    fun week(number: Int): CourseWeek? = weeks.firstOrNull { it.number == number }
+
+    /** This with [week] in the place of the one with its number. */
+    fun with(week: CourseWeek): Course = copy(weeks = weeks.map { if (it.number == week.number) week else it })
+
+    /** This with the weeks of [newer], a later message of the same course that can have only some of them. */
+    fun updatedBy(newer: Course): Course {
+        val changed = newer.weeks.associateBy { it.number }
+        return Course(newer.name ?: name, (weeks.filter { it.number !in changed } + newer.weeks).sortedBy { it.number }.take(MAX_WEEKS), later)
+    }
+
+    /** This without [step] in any week. */
+    fun without(step: RoutineStep): Course = copy(weeks = weeks.map { week -> week.copy(items = week.items.filterNot { it.step == step }) })
+
+    companion object {
+        const val MAX_WEEKS = 40
+    }
+}
+
+/**
+ * One week of a [Course]: its [number], the Monday it starts on as an epoch day, what it is [about], and
+ * its steps. Each step that repeats says its days. A lesson or text has the day of the week it is asked
+ * for from, or none for the start of the week. A week without steps is a week off.
+ */
+data class CourseWeek(val number: Int, val start: Long? = null, val about: String? = null, val items: List<RoutineItem> = emptyList()) {
+    /** The steps as a routine called [name], for the pages that show and change one. */
+    fun routine(name: String?): Routine = Routine(items = items, name = name).sanitized()
+
+    /** This week with the steps of [routine]. */
+    fun with(routine: Routine): CourseWeek =
+        copy(items = routine.items.map { if (it.kind.named) it.copy(from = null) else it.copy(days = routine.daysOf(it)) })
+
+    /**
+     * The routine to use for this week, with the dates that its lessons and texts wait for. [course] is the
+     * ID the course is kept under.
+     */
+    fun toUse(name: String?, course: String): Routine {
+        val dated = routine(name)
+        return dated.copy(
+            items = dated.items.map { item -> if (item.kind.named && start != null) item.copy(from = item.days?.singleOrNull()?.let { start + it - 1 }) else item },
+            course = course,
+            week = number,
+        )
+    }
+
+    /**
+     * Whether everything [routine] asks for is in this week, as much and on the same days. A lesson that
+     * was done and taken out since doesn't count as a change.
+     */
+    fun has(routine: Routine): Boolean {
+        val own = routine(null)
+        return routine.items.all { item ->
+            val held = own.items.firstOrNull { it.step == item.step }
+            held != null && (item.kind.named || (own.daysOf(held) == routine.daysOf(item) && (item.kind.linked || held.target == item.target)))
+        }
+    }
+}

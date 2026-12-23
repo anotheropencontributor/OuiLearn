@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalFontFamilyResolver
+import androidx.compose.ui.platform.LocalLocaleList
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
@@ -366,10 +367,11 @@ fun rememberSharePicture(content: ShareContent, colors: ShareColors): SharePictu
     val type = MaterialTheme.typography
     val card = LocalCardFont.current
     val resolver = LocalFontFamilyResolver.current
+    val languages = LocalLocaleList.current
     val icons = ShareIcons(rememberVectorPainter(Icons.Outlined.School), rememberVectorPainter(OpenBook))
-    return remember(content, colors, type, card, resolver) {
+    return remember(content, colors, type, card, resolver, languages) {
         // Its own density, so the text size and the screen of the learner don't change the picture.
-        val measurer = TextMeasurer(resolver, Density(1f), LayoutDirection.Ltr, cacheSize = 0)
+        val measurer = TextMeasurer(resolver, languages, Density(1f), LayoutDirection.Ltr, cacheSize = 0)
         val fonts = ShareFonts(type.titleLarge.fontFamily ?: FontFamily.Serif, type.bodyMedium.fontFamily ?: FontFamily.SansSerif, card)
         SharePicture(content, colors, fonts, icons, measurer)
     }

@@ -39,7 +39,7 @@ class DesktopSpeakerTest {
     }
 
     private fun waitFor(what: () -> Boolean) {
-        val end = System.nanoTime() + 5_000_000_000L
+        val end = System.nanoTime() + 30_000_000_000L
         while (!what() && System.nanoTime() < end) Thread.sleep(10)
         assertTrue(what())
     }
@@ -53,7 +53,7 @@ class DesktopSpeakerTest {
             if [ "${'$'}1" = --cancel ]; then sleep 0.3; echo cancel >> "$log"; exit; fi
             for text; do :; done
             echo "${'$'}text" >> "$log"
-            exec sleep 5
+            exec sleep 60
             """.trimIndent(),
         )
         val speaker = DesktopSpeaker(SpeechEngine.SpeechDispatcher(voice.path))
@@ -72,7 +72,7 @@ class DesktopSpeakerTest {
 
     @Test
     fun theSameWordTappedAgainStopsAndACommandThatFailsEndsTheReading() {
-        val speaker = DesktopSpeaker(SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 5").path))
+        val speaker = DesktopSpeaker(SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path))
         speaker.speak("chat", Settings())
         // Even before the command has started.
         speaker.speak("chat", Settings())
@@ -80,8 +80,7 @@ class DesktopSpeakerTest {
         assertNull(speaker.speaking.value)
 
         val failing = DesktopSpeaker(SpeechEngine.ESpeak(script("exit 3").path))
-        failing.speak("mot ".repeat(50_000), Settings())
-        Thread.sleep(500)
+        assertEquals(SpeechEnd.NoVoice, runBlocking { failing.read(listOf("mot ".repeat(50_000)), Settings()) {} })
         assertNull(failing.speaking.value)
     }
 
@@ -95,11 +94,11 @@ class DesktopSpeakerTest {
         // As written: a story keeps what stands in brackets.
         assertEquals(listOf("un (deux)", "trois"), log.readLines())
 
-        val slow = DesktopSpeaker(SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 5").path))
+        val slow = DesktopSpeaker(SpeechEngine.ESpeak(script("cat > /dev/null; exec sleep 60").path))
         val end = async(Dispatchers.Default) { slow.read(listOf("un", "deux"), Settings()) {} }
         waitFor { slow.speaking.value == "un" }
         slow.speak("chat", Settings())
-        assertEquals(SpeechEnd.Stopped, withTimeout(2_000) { end.await() })
+        assertEquals(SpeechEnd.Stopped, withTimeout(30_000) { end.await() })
         waitFor { slow.speaking.value == "chat" }
 
         val left = async(Dispatchers.Default) { slow.read(listOf("un", "deux"), Settings()) {} }

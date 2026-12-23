@@ -12,12 +12,14 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -35,6 +37,7 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
@@ -53,7 +56,6 @@ import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.SettingsRepository
-import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalDesktopLanguage
 import app.ouilearn.ui.Navigator
@@ -72,7 +74,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.note_deleted
 import java.io.File
 import java.nio.file.Files
-import java.util.Locale
 import java.util.concurrent.CopyOnWriteArraySet
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -83,7 +84,6 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.FlowCollector
@@ -91,12 +91,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
 /** My notes in the app: written beside a lesson, on a word, kept with a pin, shared from outside, and taken from a backup. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class MyNotesTest {
     private val dir: File = Files.createTempDirectory("ouilearn").toFile()
 
@@ -287,6 +285,22 @@ class MyNotesTest {
         }
     }
 
+    /** On a phone the note says to tap a word, so one tap in a note that was only opened to read is enough. */
+    @Test
+    fun oneTapShowsWhatAWordMeans() = withApp { app ->
+        runBlocking { app.container.deck.notes.add("Lundi", "étagère") }
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("My notes")
+            click("Lundi")
+            waitFor("Put the cursor on a word to see what it means")
+            onNode(hasSetTextAction() and hasText("étagère")).performTouchInput { click(Offset(30f, 30f)) }
+            waitFor("Add to my cards")
+            onNode(hasText("shelf", substring = true)).assertExists()
+        }
+    }
+
     /** Tab goes on to the line with the word, and Esc back to the page. */
     @Test
     fun theKeyboardGetsOutOfANote() = withApp { app ->
@@ -403,6 +417,15 @@ class MyNotesTest {
             waitFor("Practice and notes")
             assertEquals(listOf("Gender", "Conjugation", "Notes"), runBlocking { app.container.settings.current() }.todayTiles)
         }
+    }
+
+    /** Tiles that only a newer version has don't show, so Today has the usual ones, My notes among them. */
+    @Test
+    fun theTileIsNotOfferedBesideTheUsualOnes() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(todayTiles = listOf("Horoscope")) } }
+        val notes = OpenNotes(app.container)
+        runBlocking { notes.offerTile() }
+        assertNull(notes.message.value)
     }
 
     /** With no room to keep that the tile was offered, the offer waits for a later note, and the app goes on. */
@@ -540,6 +563,29 @@ class MyNotesTest {
         }
     }
 
+    @Test
+    fun notesInABackupWithAPasswordWaitForTheRightOne() = withApp { app ->
+        val data = app.container
+        val backup = File(dir, "locked.ouilearn")
+        runBlocking {
+            data.deck.notes.add("On the phone", "un mot")
+            data.backups.export(backup.path, "bonjour".toCharArray())
+            data.backups.reset()
+            val taking = TakeNotesViewModel(data)
+
+            taking.picked(backup.path)
+            assertEquals(Taking.Password(backup.path, wrong = false), taking.settled())
+            val typed = "bonsoir".toCharArray()
+            taking.unlock(backup.path, typed)
+            assertEquals(Taking.Password(backup.path, wrong = true), taking.settled { it is Taking.Password && it.wrong })
+            assertTrue(typed.all { it == ' ' }, "the password doesn't stay in memory")
+            taking.unlock(backup.path, "bonjour".toCharArray())
+            taking.take(assertIs<Taking.Ask>(taking.settled { it is Taking.Ask }))
+            taking.settled { it is Taking.Taken }
+            assertEquals(listOf("On the phone"), free(app).map { it.title })
+        }
+    }
+
     /** The lesson a note was written with is opened to be read again, not to be finished. */
     @Test
     fun aLessonOpenedFromANoteKeepsTheOneLeftHalfway() = withApp { app ->
@@ -612,36 +658,13 @@ class MyNotesTest {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
         fun shown() = onAllNodes(button).fetchSemanticsNodes().isNotEmpty()
         waitUntil(name, timeoutMillis = 30_000) {
-            if (!shown()) runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) }
+            if (!shown()) { val _ = runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) } }
             shown()
         }
-        runCatching { onAllNodes(button).onFirst().performScrollTo() }
+        val _ = runCatching { onAllNodes(button).onFirst().performScrollTo() }
         onAllNodes(button).onFirst().performClick()
         waitForIdle()
     }
 
-    private fun withApp(dir: File = this.dir, test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(dir, "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false, firstDays = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(dir: File = this.dir, test: (DesktopApp) -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, folder = dir, test = test)
 }

@@ -86,9 +86,6 @@ kotlin {
     }
 
     sourceSets {
-        all {
-            languageSettings.optIn("kotlin.time.ExperimentalTime")
-        }
         jvmMain {
             // The same decks and sounds the Android app ships, from where it keeps them.
             resources.srcDir("../app/src/main/assets")
@@ -106,6 +103,7 @@ kotlin {
             implementation(kotlin("test"))
             implementation(libs.junit)
             implementation(libs.jb.compose.ui.test.junit4)
+            implementation(libs.jb.navigationevent.compose)
             implementation(libs.kotlinx.coroutines.test)
         }
     }

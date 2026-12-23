@@ -126,9 +126,7 @@ class ListeningPageTest {
 
     @AfterTest
     fun tearDown() {
-        // The database stays open: the page can still be reading from it, and closing it then crashes the test process.
-        // What it reads comes back on the main thread, which must not change under it.
-        Thread.sleep(500)
+        container.quit()
         Locale.setDefault(before)
         Dispatchers.resetMain()
     }
@@ -220,7 +218,7 @@ class ListeningPageTest {
     @Test
     fun aPageThatGoesStopsItsOwnVoiceAndNotTheNextText() {
         fun open(id: String): Pair<ViewModelStore, ReadingViewModel> {
-            val vm = with(services) { ReadingViewModel(content, deck, deckReady, settings, speaker, study, id) }
+            val vm = with(services) { ReadingViewModel(content, deck, deckReady, settings, speaker, study, texts, id) }
             return ViewModelStore().apply { put("reading", vm) } to vm
         }
         fun waitForVoice(text: String?) = runBlocking { withTimeout(5_000) { voice.speaking.first { it == text } } }

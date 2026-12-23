@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -5344,7 +5344,7 @@
     },
     {
      "fr": "Un soir, son mari est rentré tout fier avec une invitation à un bal au ministère. Au lieu de se réjouir, elle s'est mise à pleurer : elle n'avait rien à se mettre. Il a donc sacrifié l'argent qu'il gardait pour s'acheter un fusil, et elle a pu commander une belle robe.",
-     "en": "One evening her husband came home very proud with an invitation to a ball at the ministry. Instead of being glad, she started to cry: she had nothing to wear. So he gave up the money he had been saving to buy himself a rifle, and she was able to order a beautiful dress."
+     "en": "One evening her husband came home very proud with an invitation to a ball at the ministry. Instead of being glad, she started to cry: she had nothing to wear. So he gave up the money he had been saving to buy himself a gun, and she was able to order a beautiful dress."
     },
     {
      "fr": "Mais il lui manquait encore un bijou. Elle est allée voir une amie riche, Mme Forestier, qui lui a prêté une magnifique rivière de diamants. Au bal, Mathilde a eu un immense succès : tous les hommes voulaient danser avec elle.",
@@ -5406,7 +5406,7 @@
       "Son mari ne peut pas venir."
      ],
      "answer": "Elle n'a rien à se mettre.",
-     "why": "« Elle n'avait rien à se mettre », so her husband gives up his rifle money for a dress."
+     "why": "« Elle n'avait rien à se mettre », so her husband gives up his gun money for a dress."
     },
     {
      "question": "Comment les Loisel paient-ils le nouveau collier ?",

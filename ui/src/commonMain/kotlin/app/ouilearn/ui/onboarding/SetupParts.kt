@@ -73,6 +73,7 @@ import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ShortcutHint
+import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_enter
@@ -223,7 +224,7 @@ internal fun SetupNote(text: String, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun SetupHeading(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = setupTitle, modifier = modifier.semantics { heading() })
+    Text(text, style = setupTitle, modifier = modifier.semantics { heading() }, autoSize = WholeWords(min = 20.sp, max = setupTitle.fontSize))
 }
 
 @Composable

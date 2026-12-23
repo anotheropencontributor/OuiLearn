@@ -11,7 +11,7 @@ ksp = "2.3.16"
 coroutines = "1.11.0"
 serialization = "1.13.0"
 composeBom = "2026.12.00"
-activity = "1.13.0"
+activity = "1.13.1"
 coreKtx = "1.20.0"
 lifecycle = "2.11.1"
 navigation = "2.10.2"
@@ -21,12 +21,13 @@ work = "2.12.0"
 junit = "4.13.2"
 robolectric = "4.18.1"
 datetime = "0.8.0"
-sqlite = "2.6.0"
+sqlite = "2.6.2"
 composeMultiplatform = "1.13.0"
 composeMultiplatformIcons = "1.7.3"
-# Multiplatform lifecycle and navigation; on Android they resolve to the androidx ones above.
+# Multiplatform lifecycle, navigation, and back key; on Android they resolve to the androidx ones above.
 jbLifecycle = "2.11.0"
 jbNavigation = "2.10.0"
+jbNavigationEvent = "1.1.0"
 # D-Bus for the desktop app's Linux notifications, so a click on one comes back to the app.
 dbusJava = "5.2.2"
 
@@ -41,13 +42,12 @@ androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-ru
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
-androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastore" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
-androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
 androidx-work-testing = { module = "androidx.work:work-testing", version.ref = "work" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 compose-ui = { module = "androidx.compose.ui:ui" }
@@ -66,7 +66,7 @@ jb-compose-material3 = { module = "org.jetbrains.compose.material3:material3", v
 # Only the core icons: the others the app uses are copied into ui/src/materialIcons by tools/copy_icons.py.
 jb-compose-material-icons = { module = "org.jetbrains.compose.material:material-icons-core", version.ref = "composeMultiplatformIcons" }
 jb-compose-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
-jb-compose-ui-backhandler = { module = "org.jetbrains.compose.ui:ui-backhandler", version.ref = "composeMultiplatform" }
+jb-navigationevent-compose = { module = "org.jetbrains.androidx.navigationevent:navigationevent-compose", version.ref = "jbNavigationEvent" }
 jb-compose-ui-test-junit4 = { module = "org.jetbrains.compose.ui:ui-test-junit4", version.ref = "composeMultiplatform" }
 kotlinx-coroutines-swing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "coroutines" }
 jb-lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "jbLifecycle" }

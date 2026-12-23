@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.reading.Reading
 import app.ouilearn.core.reading.ReadingKind
+import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.GrammarWord
 import app.ouilearn.core.text.GrammarWords
@@ -1045,14 +1046,22 @@ class WordMarkerTest {
         val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
         val reading = Reading.parse(File(deckDir, "reading.json").readText()).texts.associateBy { it.id }
 
+        val decks = WordMarker(baseWords, forms, grammar)
+        fun glossaryOf(text: ReadingText) =
+            WordMarker(text.glossary.map { MarkWord("glossary:${it.term}", it.term, it.en, Level.C2) }, forms, emptyList())
+
+        /** The words of [passage], and whether the decks or the text's own [glossary] know each. */
+        fun words(passage: String, glossary: WordMarker): List<Pair<String, Boolean>> {
+            val own = glossary.marks(passage)
+            return decks.tappable(passage).map { word ->
+                word.text to (word.word != null || own.any { it.start < word.end && word.start < it.end })
+            }
+        }
+
         fun resolvedIn(textId: String): Set<String> {
             val text = reading.getValue(textId)
-            val glossary = text.glossary.map { MarkWord("glossary:${it.term}", it.term, it.en, Level.C2) }
-            val marker = WordMarker(baseWords + glossary, forms, grammar)
-            return text.paragraphs.flatMap { marker.tappable(it.fr) }
-                .filter { it.word != null }
-                .map { it.text }
-                .toSet()
+            val glossary = glossaryOf(text)
+            return text.paragraphs.flatMap { words(it.fr, glossary) }.filter { it.second }.map { it.first }.toSet()
         }
 
         val corbeau = resolvedIn("corbeau-renard")
@@ -1107,11 +1116,10 @@ class WordMarkerTest {
         val uncovered = mutableListOf<String>()
         val deadGloss = mutableListOf<String>()
         for (text in reading.values) {
-            val glossary = text.glossary.map { MarkWord("glossary:${it.term}", it.term, it.en, Level.C2) }
-            val glossOnly = WordMarker(glossary, forms, emptyList())
+            val glossary = glossaryOf(text)
             // Footnotes (a modern spelling, a translation of a regional line) are tappable too.
             val passages = text.paragraphs.flatMap { listOfNotNull(it.fr, it.footnote) }
-            val matchedGlossIds = passages.flatMap { glossOnly.marks(it) }.map { it.word.id }.toSet()
+            val matchedGlossIds = passages.flatMap { glossary.marks(it) }.map { it.word.id }.toSet()
             val joinedLower = (listOf(text.title) + passages)
                 .joinToString("\n").lowercase().replace('’', '\'')
             for (g in text.glossary) {
@@ -1129,15 +1137,11 @@ class WordMarkerTest {
                     }
                 }
             }
-            val marker = WordMarker(baseWords + glossary, forms, grammar)
-            val allTokens = passages.flatMap { marker.tappable(it) }
-            for (tok in allTokens) {
-                if (tok.word == null) {
-                    val lower = tok.text.lowercase()
-                    if (lower !in properNouns && lower.length > 1) {
-                        uncovered += "${text.id}: '${tok.text}'"
-                    }
-                }
+            // Found by reading the list under the text, not by a tap: « exécration » in « avoir en exécration ».
+            val listed = text.glossary.flatMap { it.term.lowercase().split(' ') }.toSet()
+            for ((word, known) in passages.flatMap { words(it, glossary) }) {
+                val lower = word.lowercase()
+                if (!known && lower.length > 1 && lower !in properNouns && lower !in listed) uncovered += "${text.id}: '$word'"
             }
         }
         assertTrue(deadGloss.isEmpty(), "Unused reading glossary terms (${deadGloss.size}):\n${deadGloss.joinToString("\n")}")

@@ -88,7 +88,7 @@ class ContentSearch(
         listOf(m.title) + points.forMistake(m.id).flatMap { listOfNotNull(it.name, it.nameEn) } + m.summary
     }
     private val situationNames = NameSearch(situations) { listOfNotNull(it.title, it.titleFr) }
-    private val textNames = NameSearch(texts) { listOf(it.title, it.titleEn, it.author) }
+    private val textNames = NameSearch(texts) { listOf(it.title, it.titleEn, it.author).filter(String::isNotEmpty) }
     private val tenseNames = NameSearch(VerbTense.entries.toList()) { TENSE_NAMES.getValue(it) }
     private val trainerNames = NameSearch(SearchPlace.entries.filter { it.trainer }) { it.names.toList() }
     private val placeNames = NameSearch(SearchPlace.entries.filter { !it.trainer }) { it.names.toList() }
@@ -108,10 +108,11 @@ class ContentSearch(
         )
     }
 
-    private companion object {
-        const val SHORTEST_NAME = 3
+    companion object {
+        private const val SHORTEST_NAME = 3
 
-        val TENSE_NAMES: Map<VerbTense, List<String>> = mapOf(
+        /** What each tense goes by, first its name in French. */
+        internal val TENSE_NAMES: Map<VerbTense, List<String>> = mapOf(
             VerbTense.Present to listOf("Présent", "present tense"),
             VerbTense.PasseCompose to listOf("Passé composé", "past tense", "perfect tense"),
             VerbTense.Imparfait to listOf("Imparfait", "imperfect", "past tense"),

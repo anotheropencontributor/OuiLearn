@@ -43,6 +43,9 @@ val TWO_PANE_WIDTH = 840.dp
 /** The list's width beside what is open, enough for a word, its meaning and its level. */
 val LIST_PANE_WIDTH = 400.dp
 
+/** The widest a page of rows or a note gets beside its list. Only an ultra-wide window has more room. */
+val BesideListWidth = 1280.dp
+
 /**
  * A list, and on a wide window what is [open] from it on the right, or [nothing] in words while
  * nothing is. [list] is told whether it has the page beside it: then a press shows the item there,

@@ -18,6 +18,8 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -39,12 +41,12 @@ fun BarTitle(text: String) {
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         // Two lines of large text are taller than the bar, which then grows to them: this keeps them off its edges.
-        modifier = Modifier.padding(vertical = 4.dp),
+        modifier = Modifier.padding(vertical = 4.dp).semantics { heading() },
         autoSize = OneLineFirst(min = 17.sp, max = if (max.isSpecified) max else 22.sp),
     )
 }
 
-/** The largest size from [max] down to [min] that fits on one line, or else the largest that fits on two. */
+/** The largest size from [max] down to [min] that fits on one line, or else the largest that fits on two without breaking a word. */
 private class OneLineFirst(private val min: TextUnit, private val max: TextUnit) : TextAutoSize {
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
         val sizes = generateSequence(max.value) { it - STEP }.takeWhile { it >= min.value }.toList()
@@ -52,6 +54,8 @@ private class OneLineFirst(private val min: TextUnit, private val max: TextUnit)
             val layout = performLayout(constraints, text, size.sp)
             layout.lineCount == 1 && !layout.hasVisualOverflow
         }?.let { return it.sp }
+        val whole = sizes + generateSequence(min.value - STEP) { it - STEP }.takeWhile { it >= min.value * WHOLE_WORDS }
+        whole.firstOrNull { size -> performLayout(constraints, text, size.sp).let { !it.hasVisualOverflow && !it.splitsWord(text.text) } }?.let { return it.sp }
         sizes.firstOrNull { size -> !performLayout(constraints, text, size.sp).hasVisualOverflow }?.let { return it.sp }
         return min
     }
@@ -62,5 +66,8 @@ private class OneLineFirst(private val min: TextUnit, private val max: TextUnit)
 
     private companion object {
         const val STEP = 0.5f
+
+        /** How far under the smallest size a title goes so as not to break a word, which only large text asks for. */
+        const val WHOLE_WORDS = 0.6f
     }
 }

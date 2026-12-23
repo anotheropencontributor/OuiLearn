@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 16,
+ "version": 17,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -5699,7 +5699,6 @@
    "en": [
     "Shall we go shopping on Saturday?"
    ],
-   "register": "familier",
    "region": "qc",
    "tags": [
     "b1-quebec"
@@ -5794,7 +5793,6 @@
    "en": [
     "Have a good weekend!"
    ],
-   "register": "familier",
    "region": "qc",
    "tags": [
     "b1-quebec"
@@ -9772,7 +9770,7 @@
    "en": [
     "That's insane!"
    ],
-   "register": "populaire",
+   "register": "familier",
    "region": "fr",
    "notes": "Verlan of « fou ». Young, casual.",
    "tags": [
@@ -9788,7 +9786,7 @@
    "en": [
     "He's a pain, that guy."
    ],
-   "register": "populaire",
+   "register": "familier",
    "region": "fr",
    "notes": "From « lourd ». Casual.",
    "tags": [
@@ -9804,7 +9802,7 @@
    "en": [
     "That's weird."
    ],
-   "register": "populaire",
+   "register": "familier",
    "region": "fr",
    "notes": "From « louche ». Widely used.",
    "tags": [
@@ -9852,7 +9850,7 @@
    "en": [
     "It's doing my head in."
    ],
-   "register": "populaire",
+   "register": "familier",
    "region": "fr",
    "synonyms": [
     {

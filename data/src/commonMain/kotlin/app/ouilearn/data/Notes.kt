@@ -28,12 +28,15 @@ import app.ouilearn.data.db.NoteWordEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.writeTransaction
 import kotlin.uuid.Uuid
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 
@@ -80,8 +83,12 @@ class Notes internal constructor(
     private val saver: Saver,
     private val idChanges: suspend () -> IdChanges,
 ) {
-    /** The free notes, the last changed first. */
-    fun observeFree(): Flow<List<FreeNoteEntity>> = db.freeNotes().observeAll()
+    /** The free notes, the last changed first. The learner's own texts are in [OwnTexts], and routines in weeks in [Courses]. */
+    fun observeFree(): Flow<List<FreeNoteEntity>> = db.freeNotes().observeAllBut(listOf(NoteKind.Text.name, NoteKind.Course.name))
+
+    internal fun observeTexts(): Flow<List<FreeNoteEntity>> = db.freeNotes().observeOf(NoteKind.Text.name)
+
+    internal fun observeCourses(): Flow<List<FreeNoteEntity>> = db.freeNotes().observeOf(NoteKind.Course.name)
 
     fun observeFree(id: String): Flow<FreeNoteEntity?> = db.freeNotes().observe(id)
 
@@ -111,6 +118,14 @@ class Notes internal constructor(
 
     /** The notes on words that wait to be saved, by entry ID: a page opened meanwhile shows these and not the older ones. */
     val unsavedOnWords: StateFlow<Map<String, String>> = _unsavedOnWords.asStateFlow()
+
+    /**
+     * The note on a word as the learner left it, also while it waits to be saved. Once it is saved the
+     * database is asked again: what it told before is the note from before, or none.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun observeOnWord(entryId: String): Flow<String?> = unsavedOnWords.map { it[entryId] }.distinctUntilChanged()
+        .flatMapLatest { unsaved -> if (unsaved != null) flowOf(unsaved.ifEmpty { null }) else db.notes().observe(entryId) }
 
     /** Saves the note on a word, or deletes it if [text] is blank, and returns what [undo] needs to put the old one back. */
     suspend fun saveOnWord(entryId: String, text: String): NoteChange? {

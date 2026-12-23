@@ -82,6 +82,7 @@ import app.ouilearn.ui.components.RuleLink
 import app.ouilearn.ui.components.ShowAnswer
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.TrainerColumn
 import app.ouilearn.ui.components.TypedAnswer
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
@@ -187,46 +188,48 @@ fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, on
     }
     val title = stringResource(Res.string.conj_title)
 
-    PageScaffold(
-        topBar = {
-            if (started) {
-                val score by vm.score.collectAsStateWithLifecycle()
-                val place by vm.place.collectAsStateWithLifecycle()
-                val report = asked?.question?.let { q ->
-                    reportItem(
-                        "Conjugation",
-                        "${q.infinitive}, ${q.tense.name}, ${q.subject} → ${q.french} (${q.english})",
-                        q.key,
-                        Res.string.report_title_question,
-                        CardProblem.forQuestions,
+    TrainerColumn(starts = !started && !changing) {
+        PageScaffold(
+            topBar = {
+                if (started) {
+                    val score by vm.score.collectAsStateWithLifecycle()
+                    val place by vm.place.collectAsStateWithLifecycle()
+                    val report = asked?.question?.let { q ->
+                        reportItem(
+                            "Conjugation",
+                            "${q.infinitive}, ${q.tense.name}, ${q.subject} → ${q.french} (${q.english})",
+                            q.key,
+                            Res.string.report_title_question,
+                            CardProblem.forQuestions,
+                        )
+                    }
+                    val setup = setupItem {
+                        vm.stop()
+                        changing = true
+                    }
+                    RoundBar(
+                        title,
+                        onClose = leave,
+                        place = if (end != null) null else place?.let { RoundPlace.Question(it.first, it.second) } ?: RoundPlace.Score(score.first, score.second),
+                        menu = listOfNotNull(setup, report, rewardsItem(), infoItem(FeatureInfo.Conjugation)),
                     )
+                } else {
+                    BackBar(title, onBack = leave) { InfoButton(FeatureInfo.Conjugation) }
                 }
-                val setup = setupItem {
-                    vm.stop()
-                    changing = true
-                }
-                RoundBar(
-                    title,
-                    onClose = leave,
-                    place = if (end != null) null else place?.let { RoundPlace.Question(it.first, it.second) } ?: RoundPlace.Score(score.first, score.second),
-                    menu = listOfNotNull(setup, report, rewardsItem(), infoItem(FeatureInfo.Conjugation)),
-                )
-            } else {
-                BackBar(title, onBack = leave) { InfoButton(FeatureInfo.Conjugation) }
+            },
+        ) { padding ->
+            val s = settings ?: return@PageScaffold
+            if (!started && !changing) {
+                ConjugationStart(vm, padding, s, onChange = { changing = true }, onOpenEntry)
+                return@PageScaffold
             }
-        },
-    ) { padding ->
-        val s = settings ?: return@PageScaffold
-        if (!started && !changing) {
-            ConjugationStart(vm, padding, s, onChange = { changing = true }, onOpenEntry)
-            return@PageScaffold
-        }
-        CentredColumn(padding, Modifier.imePadding(), overview = if (started && end == null) { { DrillStatus(vm, onSetup = { vm.stop(); changing = true }) } } else null) {
-            val done = end
-            when {
-                !started -> ConjugationSetupPage(vm)
-                done != null -> Finished(vm, done, s, onOpenEntry, onDone = leave)
-                else -> Drill(vm, s, onOpenEntry, onOpenLesson)
+            CentredColumn(padding, Modifier.imePadding(), overview = if (started && end == null) { { DrillStatus(vm, onSetup = { vm.stop(); changing = true }) } } else null) {
+                val done = end
+                when {
+                    !started -> ConjugationSetupPage(vm)
+                    done != null -> Finished(vm, done, s, onOpenEntry, onDone = leave)
+                    else -> Drill(vm, s, onOpenEntry, onOpenLesson)
+                }
             }
         }
     }

@@ -68,8 +68,14 @@ import org.jetbrains.compose.resources.stringResource
 /** From this width, a trainer's first page has its card and its yellow panel in one column and the single choices in another. */
 val TrainerColumnsWidth = 840.dp
 
+/** From this width the single choices have the larger part of the page, in several columns of their own. */
+private val TRAINER_LARGE_WIDTH = 1400.dp
+
 /** The widest that two columns side by side get. */
 val TwoColumnsMaxWidth = 1200.dp
+
+/** How a trainer's first page stands: in [One] column, in [Two], or in two in a [Large] window, whose second is much the wider. */
+enum class TrainerLayout { One, Two, Large }
 
 /**
  * A trainer's first page: the [card] that says what will be asked, single [choices] to start at once,
@@ -80,9 +86,9 @@ val TwoColumnsMaxWidth = 1200.dp
 fun TrainerPage(
     padding: PaddingValues,
     card: @Composable () -> Unit,
-    choices: @Composable ColumnScope.(columns: Boolean) -> Unit,
-    worth: @Composable ColumnScope.(columns: Boolean) -> Unit,
-    rest: (@Composable ColumnScope.(columns: Boolean) -> Unit)? = null,
+    choices: @Composable ColumnScope.(TrainerLayout) -> Unit,
+    worth: @Composable ColumnScope.(TrainerLayout) -> Unit,
+    rest: (@Composable ColumnScope.(TrainerLayout) -> Unit)? = null,
     onHeights: (left: Int, right: Int) -> Unit = { _, _ -> },
 ) {
     QuietAfterwards()
@@ -93,35 +99,47 @@ fun TrainerPage(
         if (heights.all { it > 0 }) onHeights(heights[0], heights[1])
     }
     BoxWithConstraints(Modifier.padding(padding).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        val columns = LocalWideLayout.current && maxWidth >= TrainerColumnsWidth * readingScale()
+        val shape = when {
+            !LocalWideLayout.current || maxWidth < TrainerColumnsWidth * readingScale() -> TrainerLayout.One
+            maxWidth < TRAINER_LARGE_WIDTH * readingScale() -> TrainerLayout.Two
+            else -> TrainerLayout.Large
+        }
         ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (columns) {
+                if (shape != TrainerLayout.One) {
                     Row(
-                        Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s),
+                        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
                     ) {
-                        Column(Modifier.weight(1f).onSizeChanged { told(0, it.height) }) {
+                        Column(Modifier.weight(1f).readWhole().onSizeChanged { told(0, it.height) }) {
                             card()
-                            worth(true)
+                            worth(shape)
                         }
-                        Column(Modifier.weight(1f).onSizeChanged { told(1, it.height) }) { choices(true) }
+                        Column(Modifier.weight(if (shape == TrainerLayout.Large) LARGE_SHARE else 1f).readWhole().onSizeChanged { told(1, it.height) }) { choices(shape) }
                     }
                     if (rest != null) {
-                        Column(Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)) { rest(true) }
+                        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)) { rest(shape) }
                     }
                 } else {
                     Column(Modifier.widthIn(max = ReadableWidth * readingScale()).fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = Spacing.s, bottom = Spacing.xl)) {
                         card()
-                        choices(false)
-                        worth(false)
-                        rest?.invoke(this, false)
+                        choices(shape)
+                        worth(shape)
+                        rest?.invoke(this, shape)
                     }
                 }
             }
         }
     }
 }
+
+/** The choices' part of a large window, beside one part for the card. */
+private const val LARGE_SHARE = 1.6f
+
+/** The column of a trainer's page: the whole of a large window while it [starts], and nothing to keep to in a round, which centres itself. */
+@Composable
+fun TrainerColumn(starts: Boolean, content: @Composable () -> Unit) =
+    PageColumn(if (starts) LargePageWidth * readingScale() else Dp.Unspecified, content = content)
 
 /** Stops the voice when the page is left: a verb in every person or an ending's exceptions take a while to read. */
 @Composable
@@ -154,7 +172,7 @@ fun TrainerCard(
             lines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
             if (result != null) Text(lastResult(result), style = MaterialTheme.typography.bodyMedium)
             if (problem != null) Text(problem, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = Spacing.xs))
-            Row(Modifier.padding(top = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+            SideBySideOrStacked(Modifier.padding(top = Spacing.m), fill = false) {
                 Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
                     Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
                 }
@@ -197,13 +215,14 @@ fun AppServices.keepResult(trainer: Trainer, right: Int, asked: Int) {
 /** A heading on a trainer's page, with a [link] at its end. */
 @Composable
 fun TrainerHeading(text: String, link: String? = null, top: Dp = Spacing.m, onLink: () -> Unit = {}) {
-    Row(
-        Modifier.fillMaxWidth().padding(top = top).heightIn(min = 48.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).padding(vertical = Spacing.s).semantics { heading() })
+    EndOrUnder(
         // Its words, and not its edge, stand over the end of what is under it.
-        if (link != null) TextButton(onClick = onLink, modifier = Modifier.offset(x = Spacing.s), contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) }
+        end = { if (link != null) TextButton(onClick = onLink, modifier = Modifier.offset(x = Spacing.s), contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) } },
+        modifier = Modifier.fillMaxWidth().padding(top = top).heightIn(min = 48.dp),
+        gap = 0.dp,
+        under = 0.dp,
+    ) {
+        Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = Spacing.s).semantics { heading() })
     }
 }
 

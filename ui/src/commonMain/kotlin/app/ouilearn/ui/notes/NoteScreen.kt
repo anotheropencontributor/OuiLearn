@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
@@ -48,6 +50,7 @@ import app.ouilearn.data.StudyDay
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.NoteRoute
 import app.ouilearn.ui.StudyRoute
+import app.ouilearn.ui.components.BesideListWidth
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MenuItem
@@ -121,7 +124,7 @@ internal fun NotePane(start: NoteStart, write: Boolean, onOpen: (Any) -> Unit, o
     val open = LocalOpenNotes.current ?: return
     val vm = appViewModel(key = start.id) { NoteViewModel(open, start, null, write) }
     LaunchedEffect(vm.editor.note.isDeleted) { if (vm.editor.note.isDeleted) onDeleted() }
-    Box(Modifier.fillMaxSize().imePadding().padding(Spacing.l)) {
+    Box(Modifier.fillMaxSize().imePadding().padding(Spacing.l).wrapContentWidth().widthIn(max = BesideListWidth)) {
         NotePanelOf(vm.editor, onOpen, buttons = { NoteMenu(vm.editor, open) })
     }
 }

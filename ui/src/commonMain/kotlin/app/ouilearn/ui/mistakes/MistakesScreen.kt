@@ -13,6 +13,8 @@ package app.ouilearn.ui.mistakes
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -46,6 +48,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -58,6 +61,7 @@ import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.mistakes.MistakeFile
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.NotePage
+import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
@@ -65,11 +69,13 @@ import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
@@ -85,6 +91,8 @@ import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readWhole
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
@@ -156,42 +164,28 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
         val data = file ?: return@PageScaffold
         val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
         LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
-            LazyColumn(
-                Modifier.fillMaxSize(), state = cueList,
-                contentPadding = PaddingValues(vertical = 8.dp),
-            ) {
-                item {
-                    Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                        Text(
-                            stringResource(Res.string.mistakes_intro),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        TrainerCard(
-                            pluralStringResource(Res.plurals.mistakes_card, MIX_SIZE, MIX_SIZE),
-                            listOf(stringResource(Res.string.mistakes_card_line)),
-                            choiceLabel(practised = false),
-                            onStart = onPractiseMix,
-                            onChange = null,
-                            result = settings?.trainerResults?.get(Trainer.Mistakes),
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        // Gender is the most common mistake of all, so its trainer is one tap away here too.
-                        TrainerChoices(listOf(TrainerChoice(stringResource(Res.string.gender_title), stringResource(Res.string.mistakes_gender_line), onGender)))
-                    }
-                }
-                data.categories.forEach { category ->
-                    item(key = "c-${category.id}") {
-                        Text(
-                            category.title,
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 4.dp).semantics { heading() },
-                        )
-                    }
-                    items(data.mistakes.filter { it.category == category.id }, key = { it.id }) { m ->
-                        MistakeRow(m) { onOpen(m.id) }
+            BoxWithConstraints {
+                val columns = if (LocalWideLayout.current && maxWidth > ReadableWidth) (maxWidth / (MISTAKE_WIDTH * readingScale())).toInt().coerceIn(1, MOST_COLUMNS) else 1
+                LazyColumn(
+                    Modifier.fillMaxSize(), state = cueList,
+                    contentPadding = PaddingValues(vertical = 8.dp),
+                ) {
+                    item { MistakesTop(settings, columns, onPractiseMix, onGender) }
+                    data.categories.forEach { category ->
+                        item(key = "c-${category.id}") {
+                            Text(
+                                category.title,
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 4.dp).semantics { heading() },
+                            )
+                        }
+                        items(data.mistakes.filter { it.category == category.id }.chunked(columns), key = { it.first().id }) { row ->
+                            Row {
+                                row.forEach { m -> MistakeRow(m, Modifier.weight(1f).readWhole()) { onOpen(m.id) } }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
                     }
                 }
             }
@@ -199,10 +193,55 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
     }
 }
 
+/** The narrowest a mistake gets beside another on a wide layout. */
+private val MISTAKE_WIDTH = 400.dp
+private const val MOST_COLUMNS = 4
+
+/** What the page is for, a mix of questions, and the way to the gender trainer, the last two side by side where there are [columns]. */
 @Composable
-private fun MistakeRow(m: Mistake, onClick: () -> Unit) {
+private fun MistakesTop(settings: Settings?, columns: Int, onPractiseMix: () -> Unit, onGender: () -> Unit) {
+    val mix: @Composable () -> Unit = {
+        TrainerCard(
+            pluralStringResource(Res.plurals.mistakes_card, MIX_SIZE, MIX_SIZE),
+            listOf(stringResource(Res.string.mistakes_card_line)),
+            choiceLabel(practised = false),
+            onStart = onPractiseMix,
+            onChange = null,
+            result = settings?.trainerResults?.get(Trainer.Mistakes),
+        )
+    }
+    // Gender is the most common mistake of all, so its trainer is one tap away here too.
+    val gender: @Composable () -> Unit = {
+        TrainerChoices(listOf(TrainerChoice(stringResource(Res.string.gender_title), stringResource(Res.string.mistakes_gender_line), onGender)))
+    }
+    val intro: @Composable () -> Unit = {
+        Text(
+            stringResource(Res.string.mistakes_intro),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    if (columns > 1) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            intro()
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Box(Modifier.weight(1f)) { mix() }
+                Box(Modifier.weight(1f)) { gender() }
+            }
+        }
+    } else {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            intro()
+            mix()
+            gender()
+        }
+    }
+}
+
+@Composable
+private fun MistakeRow(m: Mistake, modifier: Modifier, onClick: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
+        modifier.clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {

@@ -266,6 +266,10 @@ class EntryViewModel(
     val unsavedNote: StateFlow<String?> = deck.notes.unsavedOnWords.map { it[id] }
         .stateIn(viewModelScope, SharingStarted.Eagerly, deck.notes.unsavedOnWords.value[id])
 
+    /** The note to show; null until it is read. */
+    val shownNote: StateFlow<String?> = deck.notes.observeOnWord(id).map { it.orEmpty() }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, deck.notes.unsavedOnWords.value[id])
+
     /** The note as the page's field last gave it. The field can go before it has noted that itself. */
     var givenNote: String? = null
         private set
@@ -410,7 +414,7 @@ private fun EntryPage(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     val narrow = !overviewShown(beside)
-                    SelectableText {
+                    SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom)
                             EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true)
@@ -420,8 +424,8 @@ private fun EntryPage(
                     EntryLeftOut(state, entry, onLearn = { vm.learn() }, onExclude = { vm.exclude() })
                     var writing by rememberSaveable { mutableStateOf(false) }
                     // One that waits for room on the device shows as written, not as it was before.
-                    val unsaved by vm.unsavedNote.collectAsStateWithLifecycle()
-                    val note = unsaved ?: state.note.orEmpty()
+                    val shown by vm.shownNote.collectAsStateWithLifecycle()
+                    val note = shown ?: state.note.orEmpty()
                     val noted = note.isNotBlank()
                     val notes by vm.fromNotes.collectAsStateWithLifecycle()
                     if (narrow && noted && !writing) {
@@ -435,14 +439,14 @@ private fun EntryPage(
                     places?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
                         // With a mouse, the text of the page can be selected and copied.
-                        SelectableText {
+                        SelectableText(parts = true) {
                             EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
                         }
                     }
                     if (narrow) {
                         EntryRows(state, vm, noted, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
                     }
-                    SelectableText {
+                    SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs)
                             EntryDetails(

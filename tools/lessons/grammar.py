@@ -545,7 +545,7 @@ A2 = [
             reply("Tu veux quelque chose ?", "Do you want anything?", ["Non, rien, merci.", "Non, personne, merci.", "Non, jamais, merci."],
                   "Non, rien, merci.", "No, nothing, thanks.", "Something is answered with nothing: « rien »."),
             build("Je n'ai jamais pris l'avion.", "I've never flown.", extra=["pas"]),
-            build("Elle ne mange que des légumes.", "She only eats vegetables.", extra=["seulement"]),
+            build("Elle ne mange que des légumes.", "She only eats vegetables.", extra=["pas"]),
             translate("I don't know anyone here.", "Je ne connais personne ici.", accept=["Je connais personne ici."]),
             translate("She doesn't live here any more.", "Elle n'habite plus ici.", accept=["Elle habite plus ici.", "Elle ne vit plus ici."]),
         ],

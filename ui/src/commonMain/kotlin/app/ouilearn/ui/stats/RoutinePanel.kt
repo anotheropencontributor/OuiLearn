@@ -41,7 +41,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.GoalProgress
 import app.ouilearn.core.routine.ItemStatus
@@ -54,7 +53,6 @@ import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_edit
 import app.ouilearn.ui.res.celebrate_streak
 import app.ouilearn.ui.res.progress_share
@@ -177,8 +175,7 @@ internal fun StreakLine(text: String) = Row(verticalAlignment = Alignment.Center
 @Composable
 private fun StepRow(status: ItemStatus, name: StepName, muted: Boolean, onOpen: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
-    val done = stringResource(Res.string.action_done)
-    PressRow(onOpen, Modifier.semantics { if (status.complete) stateDescription = done }, minHeight = ROW_HEIGHT) {
+    PressRow(onOpen, minHeight = ROW_HEIGHT) {
         StepMark(status.complete)
         // A detail without room beside its title goes below it whole, so a tense is never cut in two.
         val title = @Composable {

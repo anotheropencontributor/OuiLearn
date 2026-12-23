@@ -58,6 +58,10 @@ data class RoutineToday(
     /** The lessons and texts the routine names that are done, today or before. */
     val done: Set<RoutineStep> = emptySet(),
     val restDays: RestDays = RestDays(),
+    /** When [today] began, which a trip to another time zone moves. */
+    val start: Long = 0,
+    /** When the next day begins. */
+    val end: Long = 0,
 ) {
     /** Today's reviews have reached the daily goal. */
     val goalMet: Boolean get() = reviewed >= goal
@@ -95,7 +99,7 @@ class RoutineTracker(
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
     val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null) else studyDays(s.dayStartHour, clock).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+        if (!s.onboarded) flowOf(null).also { inUse = null } else studyDays(s.dayStartHour, clock).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**
@@ -140,6 +144,8 @@ class RoutineTracker(
                 goal = s.dailyGoal.coerceAtLeast(1),
                 done = done,
                 restDays = rest,
+                start = start,
+                end = end,
             )
         }
     }
@@ -168,26 +174,49 @@ class RoutineTracker(
             .distinctUntilChanged()
     }
 
-    /** The day this run saw the goal met, and the goal it was met at. A restore forgets it. */
+    /**
+     * A study [day] that began at [start], on which the reviews reached the [goal]. [moved] when they
+     * were there as soon as it became that day, and none has come since: last night's in a time zone
+     * further east, or with an earlier hour for a new day.
+     */
+    private data class Met(val day: Long, val start: Long, val goal: Int, val moved: Boolean) {
+        /**
+         * Whether [t] takes the day back. An undone review can take it below the goal it was met at. A
+         * goal raised after that leaves it met, and so does a day that begins later since, in a time
+         * zone further west say, where the morning's reviews are the day before's. A day met only
+         * because it [moved] goes when it moves back.
+         */
+        fun takenBackBy(t: RoutineToday): Boolean =
+            if (t.today == day) t.reviewed < goal && (moved || t.start == start) else moved && t.today < day
+    }
+
+    /** The day this run recorded as met. One recorded before stays, and a restore forgets it. */
     @Volatile
-    private var metAt: Pair<Long, Int>? = null
+    private var metAt: Met? = null
+
+    /**
+     * The routine as it was when the days were last looked at. A computer that slept over the weekend
+     * notices the new day only after a moment, and a routine changed before that says nothing about the
+     * days gone by. Null when nothing is known of them, as after a restore.
+     */
+    @Volatile
+    private var inUse: Routine? = null
 
     /** What [today] last said, to tell a routine that was just finished from one that was just changed. */
     private var last: RoutineToday? = null
 
     init {
         today.onEach { t ->
-            if (t != null && t.goalMet) {
-                if (metAt?.first != t.today) metAt = t.today to t.goal
-                activity.recordGoalMet(t.today)
-            } else if (t != null) {
-                // An undone review can take today back below the goal it was met at; a goal raised
-                // after it was met leaves the day met.
-                val (day, goal) = metAt ?: (Long.MIN_VALUE to 0)
-                if (day == t.today && t.reviewed < goal) {
+            if (t != null) {
+                // One review after the trip is enough: which of the others were the day's own can't be told
+                // for sure, and a day too many is better than one lost.
+                val met = metAt?.let { if (it.moved && t.studiedSince(last)) it.copy(moved = false) else it }
+                metAt = met
+                if (met != null && met.takenBackBy(t)) {
                     metAt = null
-                    activity.forgetGoalMet(t.today)
+                    activity.forgetGoalMet(met.day)
                 }
+                if (t.goalMet && activity.recordGoalMet(t.today)) metAt = Met(t.today, t.start, t.goal, moved = t.movedFrom(last))
             }
             if (t != null && t.status.complete && t.today !in t.doneDays) {
                 activity.recordRoutineDone(t.today)
@@ -200,6 +229,19 @@ class RoutineTracker(
             if (t != null) doneAgain(t)
         }.launchIn(scope)
     }
+
+    /**
+     * Whether this day began before the one of [before] was over, as after a trip. Without one the app
+     * was just opened, and the reviews can be of a day it was closed on before it saved that it was met.
+     */
+    private fun RoutineToday.movedFrom(before: RoutineToday?): Boolean =
+        before != null && !sameDayAs(before) && start < before.end
+
+    /** Whether a review came in after [before], with no trip in between. */
+    private fun RoutineToday.studiedSince(before: RoutineToday?): Boolean =
+        before != null && sameDayAs(before) && reviewed > before.reviewed
+
+    private fun RoutineToday.sameDayAs(other: RoutineToday): Boolean = today == other.today && start == other.start
 
     /** Takes [RoutineItem.again] off a lesson or text that has now been done again, so it stays done tomorrow. */
     private suspend fun doneAgain(t: RoutineToday) {
@@ -215,12 +257,22 @@ class RoutineTracker(
     }
 
     /**
+     * Call this before a restore. Its reviews can come in after its days, and fewer of them than today's
+     * goal was met with here would look like undone ones and take today off again. Nor do its days go
+     * by the routine that was in use here.
+     */
+    fun beforeRestore() {
+        metAt = null
+        inUse = null
+    }
+
+    /**
      * Records the days before today on which the daily goal was met, and the routine's rest days,
      * that the app hasn't recorded yet: the whole history the first time, then the days it wasn't
      * running at their end. A restore calls it too, for a backup whose days have to be worked out.
      */
     suspend fun catchUpDays() {
-        metAt = null
+        beforeRestore()
         val s = settings.current()
         if (s.onboarded) catchUpDays(StudyDay(s.dayStartHour).dayNumber(clock()), s)
     }
@@ -236,7 +288,8 @@ class RoutineTracker(
     }
 
     private suspend fun catchUpDays(today: Long, s: Settings) {
-        activity.catchUpRestDays(today, s.routine)
+        activity.catchUpRestDays(today, inUse ?: s.routine)
+        inUse = s.routine
         val day = StudyDay(s.dayStartHour)
         val goal = s.dailyGoal.coerceAtLeast(1)
         activity.catchUpGoalDays(today) { after ->

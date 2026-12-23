@@ -75,6 +75,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
@@ -153,9 +154,9 @@ internal val LocalSidebarPadding = staticCompositionLocalOf { PaddingValues() }
  */
 internal class TabFrame(val padding: PaddingValues, val clearance: Dp, val scroll: NestedScrollConnection?, val drop: () -> Float, val room: TabScrollRoom?)
 
-/** A tab's screen in its [frame]; [readable] keeps it to a readable width on a wide layout. */
+/** A tab's screen in its [frame]. On a wide layout it keeps to [width], unless it lays itself out for the width of the window. */
 @Composable
-internal fun TabBox(frame: TabFrame, reselect: Int, readable: Boolean = true, content: @Composable () -> Unit) {
+internal fun TabBox(frame: TabFrame, reselect: Int, width: Dp = Dp.Unspecified, content: @Composable () -> Unit) {
     CompositionLocalProvider(
         app.ouilearn.ui.components.LocalTabReselect provides reselect,
         LocalTabBarClearance provides frame.clearance,
@@ -171,7 +172,7 @@ internal fun TabBox(frame: TabFrame, reselect: Int, readable: Boolean = true, co
                 .then(if (frame.clearance > 0.dp) Modifier.consumeWindowInsets(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom)) else Modifier)
                 .then(if (frame.scroll != null) Modifier.nestedScroll(frame.scroll) else Modifier),
         ) {
-            if (readable) PageColumn(content = content) else content()
+            if (width.isSpecified) PageColumn(width, content = content) else content()
         }
     }
 }

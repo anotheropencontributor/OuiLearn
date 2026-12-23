@@ -71,8 +71,8 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
 
     /** Builds both indexes now: see [WordMarker.prepareLookup]. */
     fun prepare() {
-        foldedKeys.value
-        sortedFormKeys.value
+        val _ = foldedKeys.value
+        val _ = sortedFormKeys.value
     }
 
     /** What [query] can mean: see [WordMarker.lookup]. */

@@ -14,11 +14,13 @@ package app.ouilearn.ui.platform
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
+import app.ouilearn.ui.components.interfaceLocale
 import java.util.TimeZone
 
 // The desktop has no notification permission and no settings screens to open; these keep the shared
@@ -68,6 +70,8 @@ actual fun commandIsMeta(): Boolean = System.getProperty("os.name").orEmpty().st
 
 actual fun pointsWithMouse(): Boolean = true
 
+actual fun hearsStatesOnly(): Boolean = true
+
 actual fun bundlesSkia(): Boolean = true
 
 @Composable
@@ -84,10 +88,9 @@ actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDe
 // Compose Multiplatform hears Esc as the back key on the desktop, and the screens' own handlers
 // (closing a panel before leaving, asking before a lesson is left half done) come before the
 // navigation's, as they do on Android.
-@OptIn(ExperimentalComposeUiApi::class)
-@Suppress("DEPRECATION")
 @Composable
-actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) = androidx.compose.ui.backhandler.BackHandler(enabled, onBack)
+actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) =
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = enabled, onBackCompleted = onBack)
 
 @Composable
 actual fun rememberSystemBack(): (() -> Unit)? = null
@@ -100,4 +103,4 @@ actual fun phoneInCanada(): Boolean {
 }
 
 @Composable
-actual fun interfaceInCanada(): Boolean = LocalLocale.current.region == "CA"
+actual fun interfaceInCanada(): Boolean = interfaceLocale().region == "CA"

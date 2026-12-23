@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "groups": [
   {
    "id": "tenses",
@@ -592,6 +592,7 @@
    "search": [
     "phrases hypothétiques",
     "hypothetical",
+    "si + présent",
     "si + imparfait",
     "si clauses",
     "if clauses",

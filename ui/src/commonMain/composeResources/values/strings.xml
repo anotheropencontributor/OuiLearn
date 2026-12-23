@@ -191,7 +191,6 @@
     <string name="today_practice">Practice</string>
     <string name="today_edit">Edit</string>
     <string name="today_add">Add</string>
-    <string name="today_see_all">See all</string>
     <string name="today_move_earlier">Move %1$s earlier</string>
     <string name="today_move_later">Move %1$s later</string>
     <string name="today_take_off">Take %1$s off Today</string>
@@ -209,6 +208,9 @@
     <string name="today_tile_topics">Pick what to learn</string>
     <string name="today_practice_notes">Practice and notes</string>
     <string name="today_tile_notes">Write your first one</string>
+    <string name="today_tile_listening">Texts read aloud</string>
+    <string name="today_tile_say">What to say</string>
+    <string name="today_tile_situations">Find the expression</string>
     <string name="today_short_text">Short text</string>
     <string name="today_minute">When you have a minute</string>
     <string name="today_your_words">Your words so far</string>
@@ -583,7 +585,7 @@
     <string name="note_unsaved">not saved yet</string>
     <string name="note_title_hint">Title</string>
     <string name="note_text_hint">Write or paste anything</string>
-    <string name="note_word_hint">Put the cursor on a word to see what it means</string>
+    <string name="note_word_hint">Tap a French word to see what it means</string>
     <string name="note_put_back">Put the text back</string>
     <string name="note_too_long">That is too long for a note, so it wasn’t added. A note holds up to %1$s characters.</string>
     <string name="note_title_too_long">A title has up to %1$s characters. The rest can go in the note.</string>
@@ -1459,7 +1461,7 @@
     <string name="gender_verb_compounds_body">They are masculine, whatever the noun after the verb: le porte-monnaie (la monnaie), le lave-vaisselle (la vaisselle). La garde-robe is an exception.</string>
     <string name="gender_doubles">Same word, two genders</string>
     <string name="gender_doubles_body">These words change meaning with their gender.</string>
-    <string name="gender_elision">Before a vowel or h</string>
+    <string name="gender_elision">Before a vowel or a silent h</string>
     <string name="gender_elision_body">Le and la both become l’ (l’arbre, l’heure), which hides the gender. Learn these nouns with un or une instead: un arbre, une heure.</string>
     <string name="gender_masculine">Masculine</string>
     <string name="gender_feminine">Feminine</string>
@@ -1806,6 +1808,87 @@
     <string name="reading_byline_written">Written for OuiLearn</string>
     <string name="reading_source_written">Written for OuiLearn. The text and its English translation: CC BY-SA 4.0.</string>
     <string name="reading_source_open">%1$s, %2$s (%3$d). A French official text, reused under Etalab’s Licence Ouverte 2.0. Source: %4$s. English translation written for OuiLearn: CC BY-SA 4.0.</string>
+    <string name="own_texts">Your texts</string>
+    <string name="own_add">Add a text</string>
+    <string name="own_none">Add French you want to read, such as a song or a message.</string>
+    <string name="own_yours">One of your texts</string>
+    <string name="own_no_level">No level</string>
+    <string name="own_with_english">with English</string>
+    <string name="own_field">The text</string>
+    <string name="own_field_help">Paste or write any French. A message from someone else works too.</string>
+    <string name="own_field_english">To give a paragraph its English, start a line under it with “en |”.</string>
+    <string name="own_title">Title (optional)</string>
+    <string name="own_title_en">Title in English (optional)</string>
+    <string name="own_from">Where it comes from (optional)</string>
+    <string name="own_preview">Your text shows here as you write.</string>
+    <string name="own_level">Level (optional)</string>
+    <string name="own_add_button">Add to Reading</string>
+    <string name="own_stays">It stays on this device until you share it.</string>
+    <string name="own_show">Show the text</string>
+    <string name="own_too_long">This text has %1$s characters, English included. The most is %2$s.</string>
+    <string name="own_new">New text</string>
+    <string name="own_change">Change this text</string>
+    <string name="own_delete">Delete this text</string>
+    <string name="own_deleted">Text deleted</string>
+    <string name="own_unchecked">OuiLearn hasn’t checked the French in this text.</string>
+    <string name="own_source">You added this text. OuiLearn hasn’t checked its French.</string>
+    <string name="own_discard">What you wrote on this page has not been saved.</string>
+    <string name="own_same_title">You already have a text with this title.</string>
+    <string name="own_replace">Replace the old one</string>
+    <string name="own_replaced">Old text replaced</string>
+    <string name="own_keep_both">Keep both</string>
+    <string name="own_same">You already have this text.</string>
+    <string name="own_open">Open it</string>
+    <string name="own_newer">This text needs a newer version of OuiLearn. Update the app, then open the message again.</string>
+    <string name="own_share">Share this text</string>
+    <string name="own_share_body">Send it to someone, or to your other device.</string>
+    <string name="own_share_rights">Share only a text you wrote or may copy.</string>
+    <string name="own_share_how">To read it in OuiLearn, copy this whole message. Then open Learn, Reading, Add a text, and paste it there.</string>
+    <plurals name="own_paragraphs">
+        <item quantity="one">%1$d paragraph</item>
+        <item quantity="other">%1$d paragraphs</item>
+    </plurals>
+    <string name="own_error_level">%1$s isn’t a level. The levels are A1, A2, B1, B2, C1, and C2.</string>
+    <string name="own_error_word">OuiLearn doesn’t know the word “%1$s”. A line can start with title, title in English, level, from, fr, or en, or be a paragraph in French.</string>
+    <string name="own_error_twice">There’s a “%1$s” line above already. Only that one is used.</string>
+    <string name="own_error_line_long">“%1$s” can have up to %3$d characters. This one has %2$d.</string>
+    <string name="own_error_english">This is English with no French above it. Each “en” line goes under its paragraph.</string>
+    <string name="own_error_title">The title is missing. Under this line, add “title |” and the title in French.</string>
+    <string name="own_error_end">The text stops here without “:end”, so the rest of it may be missing.</string>
+    <string name="own_error_french">There’s no paragraph in French.</string>
+    <plurals name="own_error_more">
+        <item quantity="one">There is %1$s more after these.</item>
+        <item quantity="other">There are %1$s more after these.</item>
+    </plurals>
+    <plurals name="errors_count">
+        <item quantity="one">%1$d thing to correct</item>
+        <item quantity="other">%1$d things to correct</item>
+    </plurals>
+    <string name="errors_line">Line %1$d</string>
+    <string name="errors_copy">Copy the errors</string>
+    <string name="errors_copied">Errors copied</string>
+    <string name="errors_paste_again">Paste again</string>
+    <string name="errors_leave_out">Leave them out</string>
+    <string name="errors_rest">What the rest says</string>
+    <plurals name="errors_copy_text">
+        <item quantity="one">OuiLearn couldn’t use %1$d thing in this text. Line 1 is “OuiLearn-text:1:”.</item>
+        <item quantity="other">OuiLearn couldn’t use %1$d things in this text. Line 1 is “OuiLearn-text:1:”.</item>
+    </plurals>
+    <string name="errors_copy_end">The other lines are fine. Correct these, and send the whole text again.</string>
+    <string name="routine_included">Included</string>
+    <plurals name="routine_texts_come">
+        <item quantity="one">One text comes with this routine. It’s added to Reading, under Your texts. OuiLearn hasn’t checked its French.</item>
+        <item quantity="other">%1$d texts come with this routine. They’re added to Reading, under Your texts. OuiLearn hasn’t checked their French.</item>
+    </plurals>
+    <plurals name="routine_texts_missing">
+        <item quantity="one">One text of this routine isn’t in the message, or part of it is missing, so its step is left out. Ask for the whole message again.</item>
+        <item quantity="other">%1$d texts of this routine aren’t in the message, or part of them is missing, so their steps are left out. Ask for the whole message again.</item>
+    </plurals>
+    <plurals name="routine_share_texts">
+        <item quantity="one">Your text goes along in full. Share only a text you wrote or may copy.</item>
+        <item quantity="other">Your %1$d texts go along in full. Share only texts you wrote or may copy.</item>
+    </plurals>
+    <string name="routine_share_long">Together, the texts in this routine are too long for one message. Take one out, or share the texts on their own.</string>
     <string name="reading_continue">Continue reading</string>
     <string name="reading_next_up">Next at your level</string>
     <string name="reading_page_of">Page %1$d of %2$d</string>
@@ -2033,7 +2116,7 @@
     </plurals>
     <string name="routine_nothing_today">Nothing today</string>
     <string name="routine_cards_today">Flashcards today</string>
-    <string name="routine_next_on">%1$s on %2$s</string>
+    <string name="routine_next_on">%2$s: %1$s</string>
     <string name="routine_finished">Every step is finished</string>
     <string name="routine_step_cards">Flashcards</string>
     <string name="routine_add_goal">Add a goal</string>
@@ -2147,9 +2230,10 @@
     <string name="routine_reminder_days">On routine days, when something is left</string>
     <string name="routine_reminder_every">Every day, when something is left</string>
     <string name="routine_named_done">You have finished every lesson and text in this routine.</string>
+    <string name="routine_named_done_week">You have finished every lesson and text in this week.</string>
     <string name="routine_carry_on">Carry on with the rest</string>
     <string name="routine_share">Share this routine</string>
-    <string name="routine_share_body">Send it to a friend, or to your other device.</string>
+    <string name="routine_share_body">Send it to someone, or to your other device.</string>
     <string name="routine_share_copy">Copy the message</string>
     <string name="routine_share_copied">Message copied</string>
     <string name="routine_share_privacy">It holds only what you see here, never your progress, goals, or notes.</string>
@@ -2220,6 +2304,86 @@
     <string name="routine_save_later">Save for later</string>
     <string name="routine_saved">Saved in My routines</string>
     <string name="routine_deleted">Routine deleted</string>
+    <plurals name="routine_weeks_from">
+        <item quantity="one">%1$d week from %2$s</item>
+        <item quantity="other">%1$d weeks from %2$s</item>
+    </plurals>
+    <plurals name="routine_weeks_count">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <string name="routine_weeks_open">Open a week to see its steps or change them.</string>
+    <string name="routine_week">Week %1$d</string>
+    <string name="routine_week_about">Week %1$d: %2$s</string>
+    <string name="routine_week_from">From %1$s</string>
+    <string name="routine_week_off">No steps, a week off</string>
+    <string name="routine_this_week">This week</string>
+    <string name="routine_use_week">Use week %1$d</string>
+    <string name="routine_week_used">Week %1$d is in use.</string>
+    <string name="routine_week_started">Week %1$d has started</string>
+    <string name="routine_weeks_stay">It stays in My routines, so you can use another week later.</string>
+    <string name="routine_weeks_have">You already have a routine with this name. These weeks replace the same weeks in it, and the others stay.</string>
+    <string name="routine_weeks_same">You already have this routine.</string>
+    <string name="routine_week_changes">Changes are saved. Share the routine again to send them.</string>
+    <string name="routine_week_share">Share this week</string>
+    <string name="routine_week_subject">Change the subject</string>
+    <string name="routine_week_subject_field">What the week is about</string>
+    <string name="routine_step_in_week">Week %1$d of “%2$s”</string>
+    <string name="routine_step_in_week_unnamed">A step in week %1$d</string>
+    <string name="routine_week_again_lesson">Do it again if it’s already finished</string>
+    <string name="routine_week_again_text">Read it again if it’s already read</string>
+    <string name="routine_week_first_none">It’s on the list from the start of the week. Choose a day if it should wait until then.</string>
+    <string name="routine_week_cards">Everyone who uses this week keeps their own daily goal and number of new cards.</string>
+    <string name="routine_weeks_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. You can change the lines below before you paste them.</string>
+    <string name="routine_check_again">Check again</string>
+    <plurals name="routine_lines_left">
+        <item quantity="one">%1$d line left out</item>
+        <item quantity="other">%1$d lines left out</item>
+    </plurals>
+    <string name="routine_errors_rest">What the rest says</string>
+    <plurals name="routine_errors_copy">
+        <item quantity="one">OuiLearn found %1$d thing to correct in this routine. Line 1 is “OuiLearn-routine:2:”.</item>
+        <item quantity="other">OuiLearn found %1$d things to correct in this routine. Line 1 is “OuiLearn-routine:2:”.</item>
+    </plurals>
+    <string name="routine_errors_copy_end">The other lines are fine. Correct these, and send the whole routine again.</string>
+    <string name="routine_errors_send">Send the errors to whoever wrote this, then paste the new one.</string>
+    <string name="routine_errors_send_or">Send them to whoever wrote this, or correct the lines on the left and check again.</string>
+    <string name="routine_error_lesson">No lesson has the name %1$s.</string>
+    <string name="routine_error_text">No text has the name %1$s.</string>
+    <string name="routine_error_topic">No topic has the name %1$s.</string>
+    <string name="routine_error_tense">No tense has the name %1$s.</string>
+    <string name="routine_error_none_close">None is close.</string>
+    <plurals name="routine_error_closest">
+        <item quantity="one">The closest is:</item>
+        <item quantity="other">The closest are:</item>
+    </plurals>
+    <string name="routine_error_own_text">The text “%1$s” isn’t in this message, and you have none with that title. Copy the whole message, with the texts under the routine.</string>
+    <string name="routine_error_no_name_after">The name is missing after “%1$s |”.</string>
+    <string name="routine_error_step">“%1$s” isn’t a step. A step can be %2$s.</string>
+    <string name="routine_error_day">“%1$s” isn’t a day. A step starts with every day, with days such as Mon Wed Fri, or for a lesson or text with a first day such as from Tue.</string>
+    <string name="routine_error_line">This line isn’t complete. It needs a “|” between its parts, as in every day | flashcards.</string>
+    <string name="routine_error_no_number">This step needs one number at the end, from 1 to %1$d.</string>
+    <string name="routine_error_number">The number can be from 1 to %1$d. This one is %2$d.</string>
+    <string name="routine_error_not_used">OuiLearn can’t use “%1$s” in this step.</string>
+    <string name="routine_error_no_need">Flashcards and new words take no number, as each learner has their own. The step stays, without the number.</string>
+    <string name="routine_error_one_day">A lesson or text has only one first day, such as from Tue.</string>
+    <string name="routine_error_from">Only a lesson or text can have “from”. This step repeats, so write its days alone.</string>
+    <string name="routine_error_step_twice">This step is in the week already, on line %1$d.</string>
+    <string name="routine_error_no_week">This step comes before the first week. Add a line above it, such as week 1.</string>
+    <string name="routine_error_steps">A week can have up to %1$d steps.</string>
+    <string name="routine_error_date">OuiLearn can’t tell which day “%1$s” is. Write the year, month, and day, as in 2027-01-11.</string>
+    <string name="routine_error_monday">This date isn’t a Monday. The Monday of that week is %1$s.</string>
+    <string name="routine_error_early">This date isn’t later than the one of the week before.</string>
+    <string name="routine_error_week_number">The number of this week isn’t clear. Start the line with week 1, week 2, and so on, then “|”. The steps under it are left out too.</string>
+    <string name="routine_error_week_order">Week %1$d comes after a week with the same number or a higher one. Its steps are left out too.</string>
+    <string name="routine_error_weeks">A routine can have up to %1$d weeks.</string>
+    <string name="routine_error_about_long">The subject of a week can have up to %1$d characters. This one has %2$d, so its end is cut off.</string>
+    <string name="routine_error_name_long">The name can have up to %1$d characters. This one has %2$d, so its end is cut off.</string>
+    <string name="routine_error_no_name">The name is missing. Under this line, add “course |” and a name.</string>
+    <string name="routine_error_no_end">The routine stops here without “:end”. The end of this line, or lines after it, may be missing.</string>
+    <string name="routine_error_no_weeks">There’s no week in this routine.</string>
+    <string name="routine_error_another">There’s another routine in this message. Only the first is read, so paste the other one by itself.</string>
+    <string name="routine_error_long">This routine is too long, with %1$s characters. Send it in two parts with the same name.</string>
 
     <!-- Phrase trainers -->
     <string name="phrase_expressions_title">Expressions and idioms</string>
@@ -2341,6 +2505,7 @@
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Click any word for its meaning, gender, and formality (register), and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
+    <string name="note_word_hint_click">Put the cursor on a word to see what it means</string>
     <string name="listen_tap_click">Click any paragraph to hear it from there</string>
     <string name="listen_no_voice_help_click">Add one in the computer’s settings, or install eSpeak NG on Linux, then come back. Everything else works without it.</string>
     <string name="settings_reminder_help_open">Only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>

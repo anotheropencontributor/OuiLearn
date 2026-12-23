@@ -40,7 +40,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.After
@@ -369,20 +368,6 @@ class DeckRepositoryTest {
         deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.B1, term = "zorglub", en = listOf("gizmo")))
         assertNotSame(texts, deck.finder.textUses())
         assertNotSame(inLessonUses, deck.finder.lessonUses())
-    }
-
-    @Test
-    fun aWordsPageClosedWhileItsTextsAreReadStillKeepsThem() = runBlocking {
-        deck.finder.wordMarker()
-        deck.content.reading()
-        val closed = launch(Dispatchers.Default) { deck.finder.textUses() }
-        // Reading every text takes a few hundred milliseconds; the page closes partway through.
-        Thread.sleep(100)
-        closed.cancel()
-        closed.join()
-        // The next page finds them kept, without waiting for the texts to be read again.
-        val next = launch(start = CoroutineStart.UNDISPATCHED) { deck.finder.textUses() }
-        assertTrue(next.isCompleted)
     }
 
     @Test

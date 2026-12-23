@@ -99,7 +99,7 @@ LESSONS = [
             reply("Tu es pour ou contre ?", "Are you for or against?",
                   ["Plutôt pour, mais avec des nuances.", "Pour par contre.", "Contre de plus."], "Plutôt pour, mais avec des nuances.",
                   "Mostly for it, with a few reservations.", "The others use connectors with nothing to connect."),
-            build("De plus, il faut tenir compte du temps de trajet.", "What's more, we need to take travel time into account.", extra=["en"]),
+            build("De plus, il faut tenir compte du temps de trajet.", "What's more, we need to take travel time into account.", extra=["que"]),
             build("Bref, les avantages l'emportent sur les inconvénients.", "In short, the advantages outweigh the drawbacks.", extra=["avant"]),
             translate("In short, it's a good idea.", "Bref, c'est une bonne idée.",
                       accept=["En bref, c'est une bonne idée.", "En somme, c'est une bonne idée.", "En résumé, c'est une bonne idée.",
@@ -550,7 +550,7 @@ LESSONS = [
                   ["Ouais, carrément !", "Je vous en prie.", "Veuillez agréer."], "Ouais, carrément !",
                   "Yeah, definitely!", "Between friends, a casual answer fits; the others are formal written French."),
             build("T'inquiète, ça va aller.", "Don't worry, it'll be fine.", extra=["inquiètes"]),
-            build("Il est sympa, ton pote.", "Your mate's nice.", extra=["ami"]),
+            build("Il est sympa, ton pote.", "Your mate's nice.", extra=["ta"]),
             translate("What's this thing?", "C'est quoi, ce truc ?", accept=["C'est quoi ce truc ?", "Qu'est-ce que c'est, ce truc ?", "Qu'est-ce que c'est que ce truc ?"]),
         ],
         more=[

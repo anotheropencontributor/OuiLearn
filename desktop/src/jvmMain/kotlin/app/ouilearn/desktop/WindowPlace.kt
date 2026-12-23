@@ -22,17 +22,26 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
     /**
      * This place made to fit the [screens] there are now: at least the minimum size, no bigger than
      * the largest screen, and centred again when its title bar wouldn't be on any of them (a monitor
-     * unplugged since, say), so the window can always be grabbed.
+     * unplugged since, say), so the window can always be grabbed. A window that opens centred leaves
+     * some of the screen around it, so that a maximised one is seen to get smaller when it is restored.
      */
     fun fitted(screens: List<Rectangle>): WindowPlace {
         val largest = screens.maxByOrNull { it.width.toLong() * it.height }
         val w = width.coerceAtMost(largest?.width ?: width).coerceAtLeast(MIN_WIDTH)
         val h = height.coerceAtMost(largest?.height ?: height).coerceAtLeast(MIN_HEIGHT)
-        if (x == null || y == null) return copy(width = w, height = h)
+        if (x == null || y == null) return centred(w, h, largest)
         val titleBar = Rectangle(x + GRAB, y, (w - 2 * GRAB).coerceAtLeast(1), TITLE_BAR)
         val reachable = screens.any { it.intersects(titleBar) }
-        return if (reachable) copy(width = w, height = h) else WindowPlace(null, null, w, h, maximized)
+        return if (reachable) copy(width = w, height = h) else centred(w, h, largest)
     }
+
+    private fun centred(width: Int, height: Int, screen: Rectangle?) = WindowPlace(
+        null,
+        null,
+        width.coerceAtMost(screen?.run { this.width * CENTRED_TENTHS / 10 } ?: width).coerceAtLeast(MIN_WIDTH),
+        height.coerceAtMost(screen?.run { this.height * CENTRED_TENTHS / 10 } ?: height).coerceAtLeast(MIN_HEIGHT),
+        maximized,
+    )
 
     fun save(store: KeyValueStore) = store.edit {
         if (x != null && y != null) {
@@ -48,8 +57,11 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
         /** The smallest window, wide enough that the desktop always has the side rail rather than a phone's tab bar. */
         const val MIN_WIDTH = 760
         const val MIN_HEIGHT = 560
-        val DEFAULT = WindowPlace(null, null, 1280, 820, false)
 
+        /** The first start fills the screen, and this is the size the window is restored to. */
+        val DEFAULT = WindowPlace(null, null, 1280, 820, true)
+
+        private const val CENTRED_TENTHS = 9
         private const val TITLE_BAR = 32
         private const val GRAB = 48
         private const val KEY_X = "window_x"

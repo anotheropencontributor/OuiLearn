@@ -250,7 +250,7 @@ class BundledDeckTest {
 
     /**
      * A word both regions say isn't marked as France's on a Québec card (« moustique » on that of
-     * maringouin). The word list's cards carry no region, so only hand-written ones can be compared.
+     * maringouin). Most of the word list's cards carry no region, so only hand-written ones are compared.
      */
     @Test
     fun anAlternativeHasTheRegionOfItsCard() {

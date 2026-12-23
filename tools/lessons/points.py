@@ -134,7 +134,7 @@ GROUPS = [
                      ("voitures-centre-ville", "L'air serait plus propre, les rues moins bruyantes, et les enfants pourraient marcher sans danger.")]),
         point("hypothese-si", "hypothèse avec si", "if sentences",
               hint="if I had the time, I would go",
-              search=["phrases hypothétiques", "hypothetical", "si + imparfait", "si clauses", "if clauses", "condition", "subordonnée de condition",
+              search=["phrases hypothétiques", "hypothetical", "si + présent", "si + imparfait", "si clauses", "if clauses", "condition", "subordonnée de condition",
                       "à condition que", "if", "si"],
               lessons=["b1-if", "b2-negotiate"], also=["b1-future", "b2-regrets", "c2-nuance"], mistakes=["si-imparfait"],
               tenses=["Imparfait", "Conditionnel"],

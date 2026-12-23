@@ -206,6 +206,9 @@ NOT_FORMS = {
     # « une fausse note » is the adjective; the noun « un faux » (a forgery) has no feminine.
     "fausse": "lx-faux-noun",
     "bleue": "lx-bleu-noun",
+    # « une laveuse » is a washing machine in Québec, with a card of its own, before it is a woman who washes.
+    "laveuse": "lx-laveur-noun",
+    "laveuses": "lx-laveur-noun",
     "marie": "lx-mari-noun",
     "scoute": "lx-ecouter-verb",
     "pétasses": "lx-peter-verb",

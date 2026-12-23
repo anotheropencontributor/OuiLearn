@@ -49,9 +49,6 @@ kotlin {
     }
 
     sourceSets {
-        all {
-            languageSettings.optIn("kotlin.time.ExperimentalTime")
-        }
         // The icons beyond material-icons-core that the app uses, copied by tools/copy_icons.py.
         commonMain.get().kotlin.srcDir("src/materialIcons/kotlin")
         commonMain.dependencies {
@@ -72,11 +69,11 @@ kotlin {
             implementation(libs.androidx.activity.compose)
         }
         jvmMain.dependencies {
-            implementation(libs.jb.compose.ui.backhandler)
+            implementation(libs.jb.navigationevent.compose)
         }
         if (iosTargets) {
             iosMain.dependencies {
-                implementation(libs.jb.compose.ui.backhandler)
+                implementation(libs.jb.navigationevent.compose)
             }
         }
         // The view models run on the plain JVM in tests, on the same SQLite as the data tests.

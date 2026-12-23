@@ -22,10 +22,10 @@ import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -40,6 +40,7 @@ class RestDaysTest {
     private lateinit var db: OuiDatabase
     private lateinit var progress: Progress
     private val activity get() = progress.activity
+    private val hour = farHour()
 
     // 7 December 2026, a Monday.
     private val monday = 20_794L
@@ -114,7 +115,6 @@ class RestDaysTest {
             for (days in listOf(Routine.ALL_DAYS - weekday, Routine.ALL_DAYS)) {
                 settings.update { it.copy(routine = everyDay.copy(days = days)) }
                 withTimeout(5_000) { tracker.today.first { it?.routine?.days == days } }
-                delay(50)
             }
             assertFalse(today in activity.restDays.value.days)
             // Left as it is until the next day, it is a rest day.
@@ -123,6 +123,34 @@ class RestDaysTest {
             tracker.catchUpDays()
             assertTrue(today in activity.restDays.value.days)
         }
+    }
+
+    /** A computer that slept from Friday to Monday, and a new week chosen before the app has looked at the clock. */
+    @Test
+    fun aRoutineChangedOnWakingLeavesTheDaysSleptThroughAsTheyWere() = runBlocking {
+        val clock = MutableStateFlow(nowMillis())
+        withTracker(clock) { tracker, settings, today ->
+            val weekend = setOf(Routine.isoDayOf(today + 1), Routine.isoDayOf(today + 2))
+            settings.update { it.copy(routine = everyDay.copy(days = Routine.ALL_DAYS - weekend)) }
+            withTimeout(5_000) { tracker.today.first { it?.routine?.days?.size == 5 && it.restDays.checked == today - 1 } }
+            activity.recordRoutineDone(today)
+            clock.value += 3 * 24 * 3_600_000L
+            settings.update { it.copy(routine = everyDay) }
+            val now = withTimeout(5_000) { tracker.today.first { it?.today == today + 3 && it.routine.days == Routine.ALL_DAYS && it.restDays.checked == today + 2 } }!!
+            assertEquals(setOf(today + 1, today + 2), activity.restDays.value.days)
+            assertEquals(1, now.streak)
+        }
+    }
+
+    /** Tuesday rests, and the routine changes that day. A trip west makes it Monday again for a while. */
+    @Test
+    fun aRestDayStaysOneAfterATripWestAcrossMidnight() = runBlocking {
+        open(monday, threeDays)
+        open(monday + 1, threeDays)
+        activity.catchUpRestDays(monday, everyDay)
+        activity.catchUpRestDays(monday + 1, everyDay)
+        open(monday + 2, everyDay)
+        assertEquals(2, streak(monday + 2, everyDay))
     }
 
     /** The routine in use until a restore says nothing about the days of the one it brings. */
@@ -134,7 +162,6 @@ class RestDaysTest {
             // The progress comes first and the settings after it, as in BackupManager.
             progress.replacing { activity.replace(BackupActivity(routineDays = listOf(today - 1), restDays = emptyList(), restDaysThrough = today - 1)) }
             withTimeout(5_000) { tracker.today.first { it?.doneDays == setOf(today - 1) } }
-            delay(50)
             settings.update { it.copy(routine = everyDay) }
             tracker.catchUpDays()
             assertEquals(emptySet<Long>(), activity.restDays.value.days)
@@ -157,10 +184,10 @@ class RestDaysTest {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
             val settings = SettingsRepository(testSettingsStore())
-            settings.update { it.copy(onboarded = true, dayStartHour = 4) }
-            block(RoutineTracker(db, settings, activity, progress.lessons, scope, clock = { clock.value }), settings, StudyDay(4).dayNumber(clock.value))
+            settings.update { it.copy(onboarded = true, dayStartHour = hour) }
+            block(RoutineTracker(db, settings, activity, progress.lessons, scope, clock = { clock.value }), settings, StudyDay(hour).dayNumber(clock.value))
         } finally {
-            scope.cancel()
+            scope.coroutineContext.job.cancelAndJoin()
         }
     }
 
@@ -315,10 +342,10 @@ class RestDaysTest {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         try {
             val settings = SettingsRepository(testSettingsStore())
-            val today = StudyDay(4).dayNumber(nowMillis())
+            val today = StudyDay(hour).dayNumber(nowMillis())
             val yesterday = Routine.isoDayOf(today - 1)
             val others = Routine.ALL_DAYS - yesterday - Routine.isoDayOf(today)
-            settings.update { it.copy(onboarded = true, dayStartHour = 4, routine = everyDay.copy(days = others)) }
+            settings.update { it.copy(onboarded = true, dayStartHour = hour, routine = everyDay.copy(days = others)) }
             progress.replacing { activity.replace(BackupActivity(routineDays = (today - 6..today - 2).toList())) }
             val tracker = RoutineTracker(db, settings, activity, progress.lessons, scope)
             withTimeout(5_000) { tracker.today.first { it != null && today in it.restDays.days } }
@@ -330,7 +357,7 @@ class RestDaysTest {
             assertTrue(changed.isRoutineDay(today) && changed.isRoutineDay(today + 1))
             assertEquals(listOf(RoutineStep(RoutineKind.LeOuLa)), changed.status.remaining.map { it.item.step })
         } finally {
-            scope.cancel()
+            scope.coroutineContext.job.cancelAndJoin()
         }
     }
 }

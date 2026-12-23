@@ -14,7 +14,6 @@ package app.ouilearn.ui.notes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -68,6 +67,7 @@ import app.ouilearn.data.StudyDay
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.NoteRoute
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.ListBesidePage
@@ -319,15 +319,17 @@ private fun NoteCardText(line: NoteLine, search: NoteSearch?, small: Boolean) {
     Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
         val start = search?.line(line.text) ?: noteStart(line.text, between = "\n")
         val title = line.title.ifBlank { start }
-        Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        EndOrUnder(
+            end = { Text(noteDay(line.changed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp)) },
+            under = 0.dp,
+            alignment = Alignment.Top,
+        ) {
             Text(
                 if (line.french) fr(title) else title,
                 style = if (small) MaterialTheme.typography.titleMedium else ExampleStyle.copy(fontFamily = LocalCardFont.current, fontWeight = FontWeight.SemiBold),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
             )
-            Text(noteDay(line.changed), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 3.dp))
         }
         if (line.title.isNotBlank() && start.isNotEmpty()) {
             Text(start, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)

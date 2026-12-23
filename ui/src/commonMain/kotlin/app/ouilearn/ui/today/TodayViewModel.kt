@@ -72,6 +72,8 @@ data class StepsUi(
     /** When each finished lesson was last done, by its ID. */
     val finished: Map<String, Long>,
     val texts: List<ReadingText>,
+    /** The texts the learner added. One left halfway is offered to finish, and none is ever suggested. */
+    val ownTexts: List<ReadingText>,
     val totals: ActivityTotals,
     val positions: Map<String, ReadingPosition>,
     /** The texts left halfway in the last two weeks, by ID, the one read last first. */
@@ -126,8 +128,9 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     /** The study day's number, and the next one's as soon as it starts. */
     private val day: Flow<Long> = settings.map { it.dayStartHour }.distinctUntilChanged().flatMapLatest { hour ->
         flow {
-            val day = StudyDay(hour)
             while (true) {
+                // Made again each time, as a trip changes the time zone.
+                val day = StudyDay(hour)
                 val now = nowMillis()
                 emit(day.dayNumber(now))
                 // In steps, as a coroutine's delay stops counting while the phone sleeps.
@@ -157,20 +160,24 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
 
     val steps: StateFlow<StepsUi?> = combine(
         combine(lessons.state, data.lessonProgress.finishedFlow(), ::Pair),
-        flow {
-            data.deckReady.first { it }
-            emit(data.content.reading().texts)
-        },
+        combine(
+            flow {
+                data.deckReady.first { it }
+                emit(data.content.reading().texts)
+            },
+            data.texts.observe(),
+            ::Pair,
+        ),
         combine(data.activityProgress.totals, data.readingPositions.current, ::Pair),
         combine(data.lastActivity.lesson, data.lastActivity.chosen, ::Pair),
         combine(day, offers.current, ::Pair),
-    ) { (lessons, finished), texts, (totals, positions), (_, chosen), (day, offer) ->
+    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen), (day, offer) ->
         lessons?.let {
             val unfinished = data.readingPositions.unfinished(totals.readingsDone)
             val left = data.lastActivity.leftLesson()
             val textDay = unfinished.firstOrNull()?.let(data.readingPositions::leftOn)
             StepsUi(
-                it, finished, texts, totals, positions, unfinished,
+                it, finished, texts, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
                 chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day,
             )
@@ -223,8 +230,22 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     /** Saves [tiles] as the learner's own, in that order. */
     fun saveTiles(tiles: List<TodayTile>) = keepTiles { TodayTiles.saved(tiles, it) }
 
-    /** Puts back the tiles as they were [saved]. */
-    fun restoreTiles(saved: List<String>) = keepTiles { saved }
+    /**
+     * Takes [tile] off the learner's tiles, which are the ones [shown] until they change one. This and
+     * [addTile] start from the change before, which may still wait to be saved and so to be shown.
+     */
+    fun takeOff(shown: List<TodayTile>, tile: TodayTile) = keepTiles {
+        val tiles = TodayTiles.own(it).ifEmpty { shown }
+        if (tile in tiles) beforeTakingOff = it
+        TodayTiles.saved(tiles - tile, it)
+    }
+
+    fun addTile(shown: List<TodayTile>, tile: TodayTile) = keepTiles { TodayTiles.saved(TodayTiles.own(it).ifEmpty { shown } - tile + tile, it) }
+
+    /** Puts back the tile taken off last, where it was. */
+    fun putBack() = keepTiles { beforeTakingOff }
+
+    private var beforeTakingOff = emptyList<String>()
 
     private fun keepTiles(change: (List<String>) -> List<String>) {
         viewModelScope.launch { data.settings.update { it.copy(todayTiles = change(it.todayTiles)) } }

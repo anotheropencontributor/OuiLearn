@@ -441,7 +441,7 @@ _LESSONS = [
                   "It's cold.",
                   "Weather uses « il fait ». « J'ai froid » is how you feel, « il est froid » describes an object."),
             build("Il fait très froid ce matin.", "It's very cold this morning.", extra=["est"]),
-            build("Il y a du soleil.", "It's sunny.", extra=["fait"]),
+            build("Il y a du soleil.", "It's sunny.", extra=["est"]),
             translate("It's snowing.", "Il neige."),
         ],
     ),
@@ -1200,7 +1200,7 @@ LESSONS = extend(_LESSONS, {
                 "How your body feels takes « avoir »: « j'ai chaud »."),
             gap("Demain, il ___ pleuvoir.", "Tomorrow it's going to rain.", ["va", "fait", "est"], "va",
                 "« Il va » + infinitive talks about what's coming."),
-            build("Il y a du vent aujourd'hui.", "It's windy today.", extra=["fait"]),
+            build("Il y a du vent aujourd'hui.", "It's windy today.", extra=["est"]),
         ],
     ),
     "a1-market": (

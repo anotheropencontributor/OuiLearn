@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -65,6 +66,7 @@ fun PlaceRow(
             .clip(MaterialTheme.shapes.medium)
             .then(if (open) Modifier.background(colors.secondaryContainer) else Modifier)
             .clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick)
+            .semantics { if (open) selected = true }
             .heightIn(min = 56.dp)
             .padding(horizontal = PLACE_INSET, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -74,12 +76,15 @@ fun PlaceRow(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(name, style = if (french) ExampleStyle.copy(fontFamily = LocalCardFont.current) else MaterialTheme.typography.titleSmall)
             if (!line.isNullOrEmpty()) {
-                Text(line, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = lines, overflow = TextOverflow.Ellipsis)
+                Text(line, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = if (largeText()) maxOf(lines, LARGE_LINES) else lines, overflow = TextOverflow.Ellipsis)
             }
         }
         Chevron(presses = presses)
     }
 }
+
+/** Large text takes twice the lines or more, so a line that is whole at the usual size isn't cut short. */
+private const val LARGE_LINES = 5
 
 /** How far a [PlaceRow] keeps what it holds from its edges, so a press shows around it. A page takes as much off its own margin. */
 val PLACE_INSET = 8.dp

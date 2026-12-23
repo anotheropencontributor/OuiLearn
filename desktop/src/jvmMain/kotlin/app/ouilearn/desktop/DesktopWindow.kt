@@ -109,11 +109,11 @@ import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
 import kotlin.math.sign
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -121,6 +121,9 @@ import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.steppedTextScale
 
 private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
+
+/** How long a window takes to leave full screen, in milliseconds. A Mac slides it back. */
+private val LEAVING_FULL_SCREEN = if (mac) 1000L else 300L
 
 /** Tray icons are for Linux (KDE) and Windows; macOS apps keep to the Dock. */
 private val trayAvailable = !mac && isTraySupported
@@ -346,11 +349,26 @@ private fun FrameWindowScope.AppMenu(
             Item(ShortcutAction.TextDefault) { onTextSize(0) }
             Separator()
             val fullScreen = AppShortcuts[ShortcutAction.FullScreen]
+            // Leaving full screen goes back to a maximised window if it came from one.
+            var before by remember { mutableStateOf(WindowPlacement.Floating) }
+            var goingBack by remember { mutableStateOf<Job?>(null) }
             CheckboxItem(
                 stringResource(fullScreen.label),
                 checked = state.placement == WindowPlacement.Fullscreen,
                 shortcut = fullScreen.menuKey(),
-                onCheckedChange = { on -> state.placement = if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating },
+                onCheckedChange = { on ->
+                    // Pressed again before the window is maximised once more, it still came from a maximised one.
+                    if (on && goingBack?.isActive != true) before = state.placement
+                    goingBack?.cancel()
+                    state.placement = if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating
+                    if (!on && before == WindowPlacement.Maximized) {
+                        goingBack = scope.launch {
+                            // The system ignores this while the window is still leaving full screen.
+                            delay(LEAVING_FULL_SCREEN)
+                            state.placement = before
+                        }
+                    }
+                },
             )
             if (trayAvailable) {
                 CheckboxItem(stringResource(Res.string.desktop_show_in_tray), checked = trayOn, onCheckedChange = onTray)
@@ -580,7 +598,6 @@ private fun screens(): List<Rectangle> = try {
 }
 
 /** The window's icon (tools/make_desktop_icons.py). */
-@OptIn(ExperimentalResourceApi::class)
 private fun appIcon(): Painter {
     val bytes = DesktopApp::class.java.getResourceAsStream("/ouilearn.png")!!.use { it.readBytes() }
     return BitmapPainter(bytes.decodeToImageBitmap())

@@ -20,11 +20,16 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -41,6 +46,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.Tune
@@ -63,6 +69,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -84,6 +93,7 @@ import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.core.reading.ReadingTheme
 import app.ouilearn.core.reading.from
 import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.OwnTexts
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.components.AppSheet
@@ -117,6 +127,9 @@ import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.browse_filters_count
 import app.ouilearn.ui.res.lessons_your_level
 import app.ouilearn.ui.res.listen_unfinished
+import app.ouilearn.ui.res.own_add
+import app.ouilearn.ui.res.own_none
+import app.ouilearn.ui.res.own_texts
 import app.ouilearn.ui.res.reading_card_original
 import app.ouilearn.ui.res.reading_card_retold
 import app.ouilearn.ui.res.reading_card_written
@@ -177,6 +190,7 @@ import app.ouilearn.ui.theme.animSpring
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -184,11 +198,18 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-data class ReadingListUi(val texts: List<ReadingText> = emptyList(), val level: Level = Level.A1, val region: Region = Region.France)
+data class ReadingListUi(
+    val texts: List<ReadingText> = emptyList(),
+    val level: Level = Level.A1,
+    val region: Region = Region.France,
+    /** The texts the learner added, the last one first. */
+    val own: List<ReadingText> = emptyList(),
+)
 
 class ReadingListViewModel(
     private val content: ContentRepository,
     private val settingsRepo: SettingsRepository,
+    private val ownTexts: OwnTexts,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ReadingListUi())
     val state: StateFlow<ReadingListUi> = _state.asStateFlow()
@@ -196,9 +217,9 @@ class ReadingListViewModel(
     init {
         viewModelScope.launch {
             val texts = content.reading().texts
-            settingsRepo.settings.map { it.startLevel to it.region }.distinctUntilChanged().collect { (level, region) ->
-                _state.value = ReadingListUi(texts, level, region)
-            }
+            combine(settingsRepo.settings.map { it.startLevel to it.region }.distinctUntilChanged(), ownTexts.observe()) { (level, region), own ->
+                ReadingListUi(texts, level, region, own)
+            }.collect { _state.value = it }
         }
     }
 }
@@ -207,11 +228,12 @@ class ReadingListViewModel(
  * The texts to read, one level at a time, narrowed by filters, with the one to go on with first: one
  * left halfway, or the next at the learner's level. On a wide screen the texts sit side by side, and
  * from desktop widths the filters stay open in a column of their own. With [listen] the page is about
- * hearing them, and says so on its button.
+ * hearing them, and says so on its button. The learner's own texts stand above the app's, and
+ * [onAdd] adds one.
  */
 @Composable
-fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier, listen: Boolean = false) {
-    val vm = appViewModel { ReadingListViewModel(it.content, it.settings) }
+fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier, listen: Boolean = false, onAdd: (() -> Unit)? = null) {
+    val vm = appViewModel { ReadingListViewModel(it.content, it.settings, it.texts) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val container = appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
@@ -226,24 +248,28 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
 
     val atLevel = remember(ui.texts, shownLevel) { ui.texts.filter { it.level.name == shownLevel } }
     val browsing = filter.count == 0
-    val unfinished = remember(ui.texts, positions, read) {
-        ReadingLibrary.unfinished(ui.texts, container.readingPositions.unfinished(read), positions.keys, read)
+    val unfinished = remember(ui.texts, ui.own, positions, read) {
+        ReadingLibrary.unfinished(ui.own + ui.texts, container.readingPositions.unfinished(read), positions.keys, read)
     }
     val next = ReadingLibrary.next(ui.texts, ui.level, read, ui.region)?.takeIf { it.level.name == shownLevel }
     val first = if (browsing) unfinished.firstOrNull() ?: next else null
     var allUnfinished by rememberSaveable { mutableStateOf(false) }
     val others = if (browsing) unfinished.drop(1).let { if (allUnfinished) it else it.take(UNFINISHED_ROWS) } else emptyList()
     // What stands above isn't in the list a second time.
-    val shown = remember(ui.texts, filter, read, first, others) {
-        val above = (others + listOfNotNull(first)).map { it.id }.toSet()
-        ReadingLibrary.apply(ui.texts, filter, read).filter { it.id !in above }
-    }
+    val above = remember(first, others) { (others + listOfNotNull(first)).mapTo(HashSet()) { it.id } }
+    val shown = remember(ui.texts, filter, read, above) { ReadingLibrary.apply(ui.texts, filter, read).filter { it.id !in above } }
+    // The filters are about the app's texts, of which much more is known.
+    val own = if (browsing) ui.own.filter { it.id !in above } else emptyList()
     var filtersOpen by rememberSaveable { mutableStateOf(false) }
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val wide = LocalWideLayout.current
         // From desktop widths the filters stay open beside the list.
         val side = wide && maxWidth >= SIDE_FILTERS_FROM
+        val direction = LocalLayoutDirection.current
+        val listWidth = maxWidth - (if (side) SIDE_FILTERS_WIDTH else 0.dp) - contentPadding.calculateStartPadding(direction) - contentPadding.calculateEndPadding(direction)
+        // As many as GridCells.Adaptive fits.
+        val columns = if (wide) ((listWidth + CARD_GAP) / (CARD_MIN_WIDTH + CARD_GAP)).toInt().coerceAtLeast(1) else 1
         Row(Modifier.fillMaxSize()) {
             if (side) {
                 val sideScroll = rememberScrollState()
@@ -278,8 +304,8 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                     state = listState,
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = contentPadding,
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(CARD_GAP),
+                    horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
                 ) {
                     item(key = TOP_ROW, span = FullLine) {
                         Row(motion(), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
@@ -306,6 +332,16 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                                         Text(pluralStringResource(Res.plurals.reading_more_unfinished, rest, rest))
                                     }
                                 }
+                            }
+                        }
+                    }
+                    if (browsing && (own.isNotEmpty() || onAdd != null)) {
+                        item(key = OWN_ROW, span = FullLine) { OwnHeader(ui.own.isEmpty(), onAdd, motion()) }
+                        // Their cards differ more than the others, so a row of them is given one height.
+                        items(own.chunked(columns), key = { it.first().id }, span = { FullLine() }) { row ->
+                            Row(motion().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
+                                for (text in row) ReadingCard(text, read = text.id in read, position = positions[text.id], Modifier.weight(1f).fillMaxHeight()) { onOpen(text.id) }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
                     }
@@ -337,6 +373,7 @@ private const val UNFINISHED_ROWS = 2
 
 /** The narrowest a text's card gets in the grid on a wide layout. */
 private val CARD_MIN_WIDTH = 300.dp
+private val CARD_GAP = 12.dp
 
 /** From this width the filters stay open in a column beside the texts. */
 private val SIDE_FILTERS_FROM = 960.dp
@@ -346,6 +383,7 @@ private val FullLine: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(
 
 // Keys of the library's fixed rows; texts are keyed by their ids, which have no colon.
 private const val TOP_ROW = "row:top"
+private const val OWN_ROW = "row:own"
 private const val LEVEL_ROW = "row:level"
 
 /** The level the list shows, which opens a menu of all six. */
@@ -425,7 +463,7 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, listen: Boo
                     style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
                     modifier = Modifier.semantics { heading() },
                 )
-                Text(en(text.titleEn), style = MaterialTheme.typography.bodyLarge)
+                if (text.titleEn.isNotEmpty()) Text(en(text.titleEn), style = MaterialTheme.typography.bodyLarge)
             }
             Text(
                 if (position != null) placeIn(text, position) else "${stringResource(text.form.label)} · ${cardMeta(text)}",
@@ -456,6 +494,32 @@ private fun placeIn(text: ReadingText, position: ReadingPosition): String {
 private fun steps(text: ReadingText, position: ReadingPosition): Pair<Int, Int> {
     val of = if (text.paged) text.pages.size else text.paragraphs.size
     return ((if (text.paged) position.page else position.paragraph) + 1).coerceIn(1, of) to of
+}
+
+/** The heading over the learner's own texts, with the button to add one, and what it is for while there is [none]. */
+@Composable
+private fun OwnHeader(none: Boolean, onAdd: (() -> Unit)?, modifier: Modifier) {
+    Column(modifier.fillMaxWidth().padding(top = Spacing.s)) {
+        // The button is taller than the heading. What that adds under the row is taken off, so the texts stand as close as in the other groups.
+        val extra = with(LocalDensity.current) { if (onAdd == null) 0.dp else ((48.dp - MaterialTheme.typography.titleMedium.lineHeight.toDp()) / 2).coerceAtLeast(0.dp) }
+        Row(
+            Modifier.fillMaxWidth().layout { measurable, constraints ->
+                val row = measurable.measure(constraints)
+                layout(row.width, (row.height - extra.roundToPx()).coerceAtLeast(0)) { row.place(0, 0) }
+            },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
+        ) {
+            GroupHeading(stringResource(Res.string.own_texts), Modifier.weight(1f))
+            if (onAdd != null) {
+                TextButton(onClick = onAdd, shape = MaterialTheme.shapes.extraSmall, contentPadding = PaddingValues(start = Spacing.s), modifier = Modifier.heightIn(min = 48.dp)) {
+                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.padding(end = Spacing.s).size(20.dp))
+                    Text(stringResource(Res.string.own_add))
+                }
+            }
+        }
+        if (none) Text(stringResource(Res.string.own_none), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }
 
 /** What the level stands for, and how many of its texts are read, or how many the filters let through. */
@@ -544,14 +608,15 @@ private fun <T> Group(title: StringResource, options: List<T>, chosen: Set<T>, l
  * that shows how far in, and one not started nothing.
  */
 @Composable
-private fun ReadingCard(text: ReadingText, read: Boolean, position: ReadingPosition?, onClick: () -> Unit) {
+private fun ReadingCard(text: ReadingText, read: Boolean, position: ReadingPosition?, modifier: Modifier = Modifier.fillMaxWidth(), onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
-    Panel(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    Panel(onClick = onClick, modifier = modifier) {
         Row(Modifier.padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(fr(text.title), style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
-                Text(en(text.titleEn), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
-                @OptIn(ExperimentalLayoutApi::class)
+                if (text.titleEn.isNotEmpty()) Text(en(text.titleEn), style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+                if (text.own != null) Text(ownMeta(text), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, modifier = Modifier.padding(top = 4.dp))
+                else @OptIn(ExperimentalLayoutApi::class)
                 FlowRow(
                     modifier = Modifier.padding(top = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),

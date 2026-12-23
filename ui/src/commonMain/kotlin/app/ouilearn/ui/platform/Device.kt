@@ -77,6 +77,12 @@ expect fun commandIsMeta(): Boolean
 /** True where people point with a mouse rather than a finger, so the help says click, not tap. */
 expect fun pointsWithMouse(): Boolean
 
+/**
+ * True where Compose passes a screen reader only the states the system knows, such as ticked or
+ * expanded, and not a `stateDescription` or a chip's `selected`: on a computer.
+ */
+expect fun hearsStatesOnly(): Boolean
+
 /** True where the app carries Compose's own drawing library (Skia) and SQLite, which Android has in the system. */
 expect fun bundlesSkia(): Boolean
 

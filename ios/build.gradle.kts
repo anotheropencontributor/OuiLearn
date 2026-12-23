@@ -40,7 +40,6 @@ kotlin {
         all {
             languageSettings.optIn("kotlinx.cinterop.ExperimentalForeignApi")
             languageSettings.optIn("kotlinx.cinterop.BetaInteropApi")
-            languageSettings.optIn("kotlin.time.ExperimentalTime")
             languageSettings.optIn("androidx.compose.ui.ExperimentalComposeUiApi")
         }
         iosMain.dependencies {

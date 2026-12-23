@@ -21,15 +21,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import app.ouilearn.ui.components.LocalNativeBar
+import app.ouilearn.ui.components.interfaceLocale
 import platform.Foundation.NSLocale
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
@@ -49,7 +51,6 @@ import platform.UIKit.UIAccessibilityVoiceOverStatusDidChangeNotification
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenNotificationSettingsURLString
 import platform.UIKit.UIDevice
-import platform.UIKit.UIScreen
 import platform.UIKit.UIUserInterfaceStyle
 import platform.UserNotifications.UNAuthorizationOptionAlert
 import platform.UserNotifications.UNAuthorizationOptionSound
@@ -149,6 +150,8 @@ actual fun commandIsMeta(): Boolean = true
 
 actual fun pointsWithMouse(): Boolean = false
 
+actual fun hearsStatesOnly(): Boolean = false
+
 actual fun bundlesSkia(): Boolean = true
 
 @Composable
@@ -169,7 +172,8 @@ actual fun deviceInDarkTheme(): Boolean {
     val shown = isSystemInDarkTheme()
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     return remember(shown, lifecycle) {
-        UIScreen.mainScreen.traitCollection.userInterfaceStyle == UIUserInterfaceStyle.UIUserInterfaceStyleDark
+        val screen = appWindow()?.windowScene?.screen
+        if (screen == null) shown else screen.traitCollection.userInterfaceStyle == UIUserInterfaceStyle.UIUserInterfaceStyleDark
     }
 }
 
@@ -178,13 +182,11 @@ actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDe
 // Compose Multiplatform hears the edge swipe as back on iOS while a screen has a back step of its
 // own. Every page on a stack stays composed there, so only the page in front may take the swipe,
 // and its navigation bar is told, so that its back button takes the same step.
-@OptIn(ExperimentalComposeUiApi::class)
-@Suppress("DEPRECATION")
 @Composable
 actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) {
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val active = enabled && lifecycle.isAtLeast(Lifecycle.State.RESUMED)
-    androidx.compose.ui.backhandler.BackHandler(active, onBack)
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = active, onBackCompleted = onBack)
     val bar = LocalNativeBar.current
     if (bar != null && active) {
         DisposableEffect(bar) {
@@ -209,7 +211,7 @@ actual fun phoneInCanada(): Boolean {
 }
 
 @Composable
-actual fun interfaceInCanada(): Boolean = LocalLocale.current.region == "CA"
+actual fun interfaceInCanada(): Boolean = interfaceLocale().region == "CA"
 
 /** The region of a language tag such as "fr-CA" or "fr-Latn-CA", or "" without one. */
 internal object LanguageRegion {

@@ -183,13 +183,17 @@ class ActivityProgress(
         change { it.copy(routineDays = it.routineDays + day, restDays = it.restDays - day) }
     }
 
-    /** Today's daily goal is met: the day counts for the streak whatever the goal is changed to later. */
-    fun recordGoalMet(day: Long): Unit = locked(this) {
-        if (day in state.goalDays) return@locked
+    /**
+     * Today's daily goal is met: the day counts for the streak whatever the goal is changed to later.
+     * False when it was recorded already.
+     */
+    fun recordGoalMet(day: Long): Boolean = locked(this) {
+        if (day in state.goalDays) return@locked false
         change { it.copy(goalDays = it.goalDays + day) }
+        true
     }
 
-    /** An undone review took [day] back below the goal it was met at. */
+    /** An undone review took [day] back below the goal it was met at, or a trip did. */
     fun forgetGoalMet(day: Long): Unit = locked(this) {
         if (day !in state.goalDays) return@locked
         change { it.copy(goalDays = it.goalDays - day) }
@@ -233,7 +237,8 @@ class ActivityProgress(
     suspend fun catchUpRestDays(today: Long, routine: Routine) = writer.exclusive {
         val saved = read()
         val after = saved.restChecked.takeIf { it != Long.MIN_VALUE }
-        if (after == today - 1) return@exclusive
+        // A day back is a trip west. The day that began before it comes again, and is what it was then.
+        if (after == today - 1 || after == today) return@exclusive
         // Before the first day done, the clock is wrong. Going by it would look at the whole history again.
         if ((saved.routineDays.minOrNull() ?: today) > today) return@exclusive
         fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day))

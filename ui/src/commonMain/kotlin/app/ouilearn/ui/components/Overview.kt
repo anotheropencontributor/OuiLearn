@@ -93,6 +93,10 @@ import org.jetbrains.compose.resources.stringResource
 /** A page that is read shows its overview beside the text once the page is this wide. */
 val OverviewPageWidth = 940.dp
 
+/** The widest a page gets beside its overview when what it holds can stand in two columns, and the width from which it does. */
+private val PAIRED_WIDTH = 1440.dp
+private val PAIRED_FROM = 1040.dp
+
 private val OVERVIEW_WIDTH = 328.dp
 
 /** The narrowest a panel gets where it takes the room beside a column in the middle of the page. */
@@ -118,18 +122,22 @@ private const val OPEN_THRESHOLD = 0.001f
  * With bigger text the page takes more of the window (see [readingScale]): the text first, then
  * the panel with what room is left, so neither is squeezed for the other.
  *
+ * A page of short things, such as phrases or cards, is [paired]: a large window gives it room for two
+ * of them side by side, and the page asks [pairedColumns] how many to put there.
+ *
  * The [OverviewButton] in the page's top bar sets the panel aside: the frame closes to the text,
  * which comes to the middle, and the page asks [overviewShown] for what to keep at its end. That
  * lasts for the visit and is not kept, so the next page opens with its overview again.
  */
 @Composable
-fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, page: @Composable (beside: Boolean) -> Unit) {
+fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, paired: Boolean = false, page: @Composable (beside: Boolean) -> Unit) {
     var shown by rememberSaveable { mutableStateOf(true) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         // A note beside the page has the overview's room.
         val beside = overview && !LocalNoteBeside.current && LocalWideLayout.current && maxWidth >= OverviewPageWidth
         val scale = readingScale()
-        val text = textWidth * scale
+        val left = maxWidth - OVERVIEW_WIDTH - OVERVIEW_EDGE - OVERVIEW_GAP
+        val text = if (paired && left >= PAIRED_FROM * scale) minOf(left, PAIRED_WIDTH * scale) else textWidth * scale
         val panel = (maxWidth - text - OVERVIEW_EDGE - OVERVIEW_GAP).coerceIn(OVERVIEW_WIDTH, OVERVIEW_WIDTH * scale)
         val open = animateFloatAsState(
             if (beside && shown) 1f else 0f,
@@ -138,10 +146,17 @@ fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, page:
         )
         val switch = if (beside) remember(shown, panel) { OverviewSwitch(shown, panel, open) { shown = !shown } } else null
         CompositionLocalProvider(LocalOverviewSwitch provides switch) {
-            PageColumn(if (switch != null) text + switch.room else ReadableWidth) { page(beside) }
+            PageColumn(if (switch != null) text + switch.room else ReadableWidth, bar = if (switch != null) text + switch.full else ReadableWidth) { page(beside) }
         }
     }
 }
+
+/** How many short things stand side by side in a [paired][OverviewFrame] page that is this [width]. */
+@Composable
+fun pairedColumns(width: Dp): Int = if (LocalWideLayout.current && width >= PAIRED_FROM * readingScale()) 2 else 1
+
+/** Between two of them, wide enough for the speaker of the first not to seem the second's. */
+val PairedGap = 28.dp
 
 /**
  * The frame of a page whose one column belongs in the middle of the screen, as a flashcard does.

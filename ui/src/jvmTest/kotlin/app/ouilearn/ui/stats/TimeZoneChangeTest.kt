@@ -27,14 +27,21 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import java.io.File
 import java.nio.file.Files
+import java.time.LocalTime
+import java.time.ZoneOffset
 import java.util.TimeZone
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -66,22 +73,25 @@ class TimeZoneChangeTest {
     }
 
     /**
-     * Settings in UTC with the day starting at 4, and one review between the start of today in UTC
-     * and in UTC+14, so it counts in only one of them. Returns how many reviews today has in UTC.
+     * Settings in UTC, and one review between the start of today in UTC and in UTC+14, so it counts in
+     * UTC only. The day began 17 hours ago in one and 7 in the other, and ends in neither soon.
      */
-    private suspend fun setUp(settings: SettingsRepository): Int {
+    private suspend fun setUp(settings: SettingsRepository) {
         TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
-        settings.update { it.copy(onboarded = true, dayStartHour = 4) }
-        val now = System.currentTimeMillis()
-        val utcStart = StudyDay(4, kotlinx.datetime.TimeZone.UTC).start(now)
-        val islandsStart = StudyDay(4, kotlinx.datetime.TimeZone.of("Pacific/Kiritimati")).start(now)
+        val hour = (LocalTime.now(ZoneOffset.UTC).hour + 7) % 24
+        settings.update { it.copy(onboarded = true, dayStartHour = hour) }
         db.reviews().insert(
             ReviewEntity(
-                entryId = "w1", direction = Direction.Recognition, reviewedAt = minOf(utcStart, islandsStart), rating = 3,
+                entryId = "w1", direction = Direction.Recognition, reviewedAt = StudyDay(hour, kotlinx.datetime.TimeZone.UTC).start(System.currentTimeMillis()), rating = 3,
                 stateBefore = CardState.Review, intervalMinutes = 1_440, durationMs = 1_000,
             ),
         )
-        return if (utcStart < islandsStart) 1 else 0
+    }
+
+    /** Waits at the end for what still reads the database, so that it can close. */
+    private fun test(body: suspend TestScope.() -> Unit) = runTest {
+        body()
+        backgroundScope.coroutineContext.job.cancelAndJoin()
     }
 
     private fun settings(): SettingsRepository {
@@ -90,35 +100,59 @@ class TimeZoneChangeTest {
     }
 
     @Test
-    fun todayMovesToTheStudyDayOfTheNewTimeZone() = runTest {
+    fun todayMovesToTheStudyDayOfTheNewTimeZone() = test {
         val settings = settings()
-        val inUtc = setUp(settings)
+        setUp(settings)
 
         var latest: TodayProgress? = null
         backgroundScope.launch { StatsRepository(db, settings).today().collect { latest = it } }
         until { latest != null }
-        assertEquals(inUtc, latest?.reviewedToday)
+        assertEquals(1, latest?.reviewedToday)
 
         TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Kiritimati"))
         advanceTimeBy(61_000)
-        until { latest?.reviewedToday != inUtc }
-        assertTrue("Today still counts the old time zone's day", latest?.reviewedToday == 1 - inUtc)
+        until { latest?.reviewedToday != 1 }
+        assertTrue("Today still counts the old time zone's day", latest?.reviewedToday == 0)
     }
 
     @Test
-    fun theRoutineMovesToTheStudyDayOfTheNewTimeZone() = runTest {
+    fun theRoutineMovesToTheStudyDayOfTheNewTimeZone() = test {
         val settings = settings()
-        val inUtc = setUp(settings)
+        setUp(settings)
         val progress = Progress(db, backgroundScope)
         progress.load()
         val routine = RoutineTracker(db, settings, progress.activity, progress.lessons, backgroundScope)
         fun reviews() = routine.today.value?.status?.items?.single { it.item.kind == RoutineKind.Reviews }?.done
         until { reviews() != null }
-        assertEquals(inUtc, reviews())
+        assertEquals(1, reviews())
 
         TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Kiritimati"))
         advanceTimeBy(61_000)
-        until { reviews() != inUtc }
-        assertTrue("The routine still counts the old time zone's day", reviews() == 1 - inUtc)
+        until { reviews() != 1 }
+        assertTrue("The routine still counts the old time zone's day", reviews() == 0)
+    }
+
+    /** Samoa and American Samoa begin their days at the same moment, a date apart. */
+    @Test
+    fun theDayFollowsAFlightAcrossTheDateLine() = runTest {
+        val settings = settings()
+        settings.update { it.copy(onboarded = true, dayStartHour = 4) }
+        TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Apia"))
+        val progress = Progress(db, backgroundScope)
+        progress.load()
+        val routine = RoutineTracker(db, settings, progress.activity, progress.lessons, backgroundScope)
+        var calendar: List<LocalDate>? = null
+        backgroundScope.launch { StatsRepository(db, settings).overview().collect { o -> calendar = o.calendar.map { it.first } } }
+        until { routine.today.value != null && calendar != null }
+        val inSamoa = StudyDay(4).date(System.currentTimeMillis())
+        assertEquals(inSamoa.toEpochDays(), routine.today.value?.today)
+        assertEquals(inSamoa, calendar?.last())
+
+        TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Pago_Pago"))
+        advanceTimeBy(61_000)
+        val before = inSamoa.minus(1, DateTimeUnit.DAY)
+        until { routine.today.value?.today == before.toEpochDays() && calendar?.last() == before }
+        assertEquals(before.toEpochDays(), routine.today.value?.today)
+        assertEquals(before, calendar?.last())
     }
 }

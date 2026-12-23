@@ -28,8 +28,17 @@ import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.notes.NoteLinkKind
+import app.ouilearn.core.reading.OwnParagraph
+import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.Course
+import app.ouilearn.core.routine.CourseWeek
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -38,9 +47,11 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.GZIPOutputStream
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -125,6 +136,27 @@ class BackupManagerTest {
      * an open screen's change triggers were in place: 50,000 reviews took 20 seconds, 250,000 more
      * than ten minutes. The limit here is far above what a restore in chunks takes.
      */
+    /** A lesson's sentences go out only once they are cards. */
+    @Test
+    fun theFileForAnkiHasEveryWordOrTheOnesStarted() = runBlocking {
+        fun entry(id: String, type: EntryType = EntryType.Word) = Entry(id = id, type = type, level = Level.A1, term = id, en = listOf("the $id"))
+        val entries = listOf(entry("bus"), entry("train"), entry("passed", EntryType.Sentence), entry("waiting", EntryType.Sentence))
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        deck.own.save(entry("").copy(term = "papoter", en = listOf("to chat")))
+        val now = System.currentTimeMillis()
+        val card = CardEntity("bus", Direction.Recognition, state = CardState.Review, step = 0, stability = 3.0, difficulty = 5.0, due = now, lastReview = now, reps = 1, lapses = 0)
+        db.cards().upsertAll(listOf(card, card.copy(entryId = "passed")))
+        deckReady.value = true
+
+        suspend fun exported(onlyStarted: Boolean): Set<String> {
+            val file = File.createTempFile("words", ".txt", tempDir())
+            manager.exportAnki(file, onlyStarted)
+            return file.readLines().filterNot { it.startsWith("#") }.map { it.substringBefore('\t') }.toSet()
+        }
+        assertEquals(setOf("bus", "train", "passed", "papoter"), exported(onlyStarted = false))
+        assertEquals(setOf("bus", "passed"), exported(onlyStarted = true))
+    }
+
     @Test
     fun aLongHistoryRestoresQuicklyWhileAScreenIsOpen() = runBlocking {
         // A database file, in write-ahead log mode as on every platform: one in memory doesn't slow down.
@@ -148,7 +180,7 @@ class BackupManagerTest {
         val started = System.nanoTime()
         manager.import(file, null)
         val seconds = (System.nanoTime() - started) / 1e9
-        watching.cancel()
+        watching.cancelAndJoin()
         assertEquals(count, db.reviews().all().size)
         progress.flush()
         db.close()
@@ -325,8 +357,7 @@ class BackupManagerTest {
     fun aBackupIsFinishedWhenTheScreenThatAskedForItCloses() = runBlocking {
         val file = File.createTempFile("export", ".ouilearn", tempDir())
         // The decks aren't ready, so the export is still waiting when its caller is cancelled.
-        val export = launch { manager.export(file, null) }
-        delay(200)
+        val export = launch(start = CoroutineStart.UNDISPATCHED) { manager.export(file, null) }
         export.cancel()
         deckReady.value = true
         export.join()
@@ -529,6 +560,58 @@ class BackupManagerTest {
         assertEquals(2, taken.added)
         assertEquals(mapOf("bus" to "un"), notes())
         assertTrue("only the notes come over", db.cards().forEntry("bus").all { it.reps == 7 })
+    }
+
+    /** A text goes with the notes, and with nothing but the notes. 1.2.0 refuses a file of version 2, so none can be lost there unseen. */
+    @Test
+    fun ownTextsGoThroughABackup() = runBlocking {
+        deckReady.value = true
+        val texts = OwnTexts(deck.notes, settings)
+        val text = OwnText("Une chanson", listOf(OwnParagraph("Un vers\nUn autre", "A line\nAnother"), OwnParagraph("La fin.")), "A Song", Level.B1, "Un ami")
+        val id = texts.add(text)
+        activity.markReading(id, true)
+        settings.update { it.copy(routine = it.routine.plusSteps(Routine(items = listOf(RoutineItem(RoutineKind.NamedText, of = id))))) }
+        progress.flush()
+        val file = exported()
+        assertEquals(2, decoded(file).version)
+        assertEquals("Text", decoded(file).freeNotes.single().kind)
+
+        manager.reset()
+        assertEquals(emptyList<ReadingText>(), texts.all())
+        assertEquals(0, manager.import(file, null))
+        assertEquals(text, texts.get(id)?.own)
+        assertTrue(id in activity.totals.value.readingsDone)
+        assertTrue(settings.current().routine.items.any { it.of == id })
+
+        // One added since stays, and the notes alone bring the text too.
+        val other = texts.add(text.copy(title = "Une autre"))
+        assertEquals(1, manager.import(file, null))
+        assertEquals(setOf(id, other), texts.all().map { it.id }.toSet())
+        manager.reset()
+        assertEquals(1, deck.notes.take(manager.readNotes(file, null)).added)
+        assertEquals(text, texts.all().single().own)
+    }
+
+    /** A routine in weeks goes with the notes, and the week in use still knows which one it is. */
+    @Test
+    fun aRoutineInWeeksGoesThroughABackup() = runBlocking {
+        deckReady.value = true
+        val content = ContentRepository(SourceAssets())
+        val courses = Courses(deck.notes, OwnTexts(deck.notes, settings), content, settings)
+        val course = Course("Hiver", listOf(CourseWeek(1, about = "Food", items = listOf(RoutineItem(RoutineKind.LeOuLa, 10, days = setOf(1, 3)))), CourseWeek(2)))
+        val id = courses.keep(course).id
+        val routines = Routines(settings, activity, weekOf = courses::weekOf)
+        routines.use(course.weeks.first().toUse(course.name, id))
+        progress.flush()
+        val file = exported()
+        assertEquals("Course", decoded(file).freeNotes.single().kind)
+
+        manager.reset()
+        assertEquals(emptyList<KeptCourse>(), courses.all())
+        assertEquals(0, manager.import(file, null))
+        assertEquals(listOf(KeptCourse(id, course)), courses.all())
+        assertEquals(id to 1, settings.current().routine.let { it.course to it.week })
+        assertTrue(routines.isHeld(settings.current().routine))
     }
 
     @Test

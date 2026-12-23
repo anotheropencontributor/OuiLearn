@@ -68,6 +68,14 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
     /** A text shared from another app, until the learner says whether to make a note of it. */
     var shared by mutableStateOf<String?>(null)
 
+    private var received: String? = null
+
+    /** Hands a [message] with a text or a routine to the page that shows it. It can be longer than what the address of a page may hold. */
+    fun receive(message: String) { received = message }
+
+    /** The message handed over last, once. */
+    fun takeReceived(): String? = received.also { received = null }
+
     private val _message = MutableStateFlow<NoteMessage?>(null)
     val message: StateFlow<NoteMessage?> = _message.asStateFlow()
 
@@ -158,7 +166,7 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
     /** Someone whose tiles on Today are their own is offered one for My notes, once, after the first note. */
     suspend fun offerTile() {
         val settings = data.settings.current()
-        if (settings.notesTileOffered || settings.todayTiles.isEmpty() || TodayTile.Notes.name in settings.todayTiles) return
+        if (settings.notesTileOffered || TodayTiles.own(settings.todayTiles).isEmpty() || TodayTile.Notes.name in settings.todayTiles) return
         try {
             data.settings.record { it.copy(notesTileOffered = true) }
         } catch (_: IOException) {

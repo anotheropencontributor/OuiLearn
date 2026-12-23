@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 39,
+ "version": 40,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2212,10 +2212,12 @@
     "to bring up an awkward subject bluntly"
    ],
    "register": "familier",
+   "region": "fr",
    "examples": [
     {
      "fr": "Il a mis les pieds dans le plat en parlant de son ex.",
-     "en": "He put his foot in it by mentioning her ex."
+     "en": "He put his foot in it by mentioning her ex.",
+     "region": "fr"
     }
    ],
    "synonyms": [
@@ -2289,7 +2291,9 @@
     {
      "term": "avoir un poil dans la main",
      "register": "familier",
-     "note": "Describes a lazy person in general."
+     "region": "fr",
+     "note": "Describes a lazy person in general.",
+     "card": "avoir-un-poil-dans-la-main"
     }
    ],
    "uses": [
@@ -2344,7 +2348,7 @@
    "synonyms": [
     {
      "term": "embêter qqn",
-     "register": "courant"
+     "register": "familier"
     },
     {
      "term": "agacer qqn",
@@ -2926,10 +2930,12 @@
     "to be lazy"
    ],
    "register": "familier",
+   "region": "fr",
    "examples": [
     {
      "fr": "Ton frère a un poil dans la main : il n'a rien fait de la journée.",
-     "en": "Your brother is bone idle: he hasn't done a thing all day."
+     "en": "Your brother is bone idle: he hasn't done a thing all day.",
+     "region": "fr"
     }
    ],
    "synonyms": [
@@ -3077,9 +3083,6 @@
     },
     {
      "term": "à la dernière minute"
-    },
-    {
-     "term": "sur-le-champ"
     }
    ]
   },
@@ -4284,7 +4287,7 @@
    "variants": [
     {
      "term": "embêter",
-     "register": "courant",
+     "register": "familier",
      "card": "lx-embeter-verb"
     },
     {
@@ -9611,7 +9614,7 @@
    ],
    "examples": [
     {
-     "fr": "Combien coûte ce pull ?",
+     "fr": "Ce pull, combien ça coûte ?",
      "en": "How much is this jumper?"
     }
    ],
@@ -10179,7 +10182,7 @@
    "register": "familier",
    "region": "fr",
    "en": [
-    "mum, mom (verlan for mère)"
+    "mum (verlan for mère)"
    ],
    "variants": [
     {
@@ -13041,7 +13044,8 @@
    "examples": [
     {
      "fr": "Ce matin, j'ai la pêche !",
-     "en": "This morning I feel great!"
+     "en": "This morning I feel great!",
+     "region": "fr"
     }
    ],
    "synonyms": [
@@ -13050,6 +13054,7 @@
      "register": "familier"
     }
    ],
+   "region": "fr",
    "tags": [
     "food idioms"
    ]
@@ -13123,9 +13128,11 @@
    "examples": [
     {
      "fr": "Ce petit boulot met du beurre dans les épinards.",
-     "en": "This little job brings in some extra money."
+     "en": "This little job brings in some extra money.",
+     "region": "fr"
     }
    ],
+   "region": "fr",
    "tags": [
     "food idioms"
    ]
@@ -15513,7 +15520,7 @@
    "pos": "conjonction",
    "examples": [
     {
-     "fr": "Une fois que tu as fini, appelle-moi.",
+     "fr": "Une fois que tu auras fini, appelle-moi.",
      "en": "Once you've finished, call me."
     }
    ],
@@ -20270,7 +20277,7 @@
    "examples": [
     {
      "fr": "Le cas échéant, nous vous rembourserons la différence.",
-     "en": "If need be, we will refund you the difference."
+     "en": "Where applicable, we will refund you the difference."
     }
    ],
    "synonyms": [
@@ -21878,6 +21885,7 @@
      "en": "They've stopped talking to each other: there's trouble brewing."
     }
    ],
+   "notes": "In Québec it can also mean that something isn't going as planned.",
    "tags": [
     "weather and colour idioms"
    ]
@@ -25286,6 +25294,122 @@
     }
    ],
    "notes": "Québec also says « l'heure d'été », less often. Winter time is « l'heure normale » or « l'heure d'hiver » in Québec, and « l'heure d'hiver » in France. « À une heure avancée de la nuit » means late at night, everywhere."
+  },
+  {
+   "id": "qc-sac-d-ecole",
+   "type": "word",
+   "level": "A2",
+   "term": "sac d'école",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "school bag"
+   ],
+   "variants": [
+    {
+     "term": "cartable",
+     "gender": "m",
+     "region": "fr",
+     "card": "tp-cartable"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "As-tu mis tes cahiers dans ton sac d'école ?",
+     "en": "Have you put your notebooks in your school bag?"
+    }
+   ]
+  },
+  {
+   "id": "qc-laveuse",
+   "type": "word",
+   "level": "B1",
+   "term": "laveuse",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "washing machine"
+   ],
+   "variants": [
+    {
+     "term": "lave-linge",
+     "gender": "m",
+     "region": "fr",
+     "card": "lx-lave-linge-noun"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "machine à laver",
+     "gender": "f"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Peux-tu mettre les serviettes dans la laveuse ?",
+     "en": "Can you put the towels in the washing machine?"
+    }
+   ],
+   "accept": [
+    "washer"
+   ]
+  },
+  {
+   "id": "qc-secheuse",
+   "type": "word",
+   "level": "B1",
+   "term": "sécheuse",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "tumble dryer, clothes dryer"
+   ],
+   "variants": [
+    {
+     "term": "sèche-linge",
+     "gender": "m",
+     "region": "fr",
+     "card": "lx-seche-linge-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Mon chandail a rétréci dans la sécheuse.",
+     "en": "My sweater shrank in the dryer."
+    }
+   ],
+   "accept": [
+    "dryer",
+    "tumble drier"
+   ]
+  },
+  {
+   "id": "qc-entrevue-d-emploi",
+   "type": "word",
+   "level": "B1",
+   "term": "entrevue d'emploi",
+   "pos": "nom",
+   "gender": "f",
+   "region": "qc",
+   "en": [
+    "job interview"
+   ],
+   "variants": [
+    {
+     "term": "entretien d'embauche",
+     "gender": "m",
+     "card": "tp-entretien-d-embauche"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle a une entrevue d'emploi lundi à Québec.",
+     "en": "She has a job interview in Québec City on Monday."
+    }
+   ]
   },
   {
    "id": "heure-d-ete",

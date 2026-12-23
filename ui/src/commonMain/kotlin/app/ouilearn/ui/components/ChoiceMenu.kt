@@ -73,7 +73,8 @@ fun <T> ChoiceMenu(
         val keyboard = LocalInputModeManager.current.inputMode == InputMode.Keyboard
         val chosen = remember { FocusRequester() }
         val chosenInView = remember { BringIntoViewRequester() }
-        // A long list opens on the choice in use, and the keys start from it.
+        // A long list opens on the choice in use, and the keys start from it, or from the first with none in use.
+        val start = options.indexOf(selected).coerceAtLeast(0)
         LaunchedEffect(Unit) {
             withFrameNanos {}
             chosenInView.bringIntoView()
@@ -117,7 +118,7 @@ fun <T> ChoiceMenu(
                     ),
                     // The role is a radio button; this says which one is on.
                     modifier = Modifier
-                        .then(if (option == selected) Modifier.focusRequester(chosen).bringIntoViewRequester(chosenInView) else Modifier)
+                        .then(if (i == start) Modifier.focusRequester(chosen).bringIntoViewRequester(chosenInView) else Modifier)
                         .semantics { this.selected = option == selected },
                 )
             }

@@ -12,7 +12,6 @@
 package app.ouilearn.core.deck
 
 import kotlinx.serialization.EncodeDefault
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -108,7 +107,6 @@ data class Alternative(
     val note: String? = null,
     val gender: Gender? = null,
     /** Written only when there is one, like [Entry.unlisted]. */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val card: String? = null,
 )
@@ -139,7 +137,6 @@ data class Entry(
      * that aren't words to learn, such as the letter a. Written only when true, so backups and the
      * stored JSON of every other entry stay as they were.
      */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val unlisted: Boolean = false,
     /**
@@ -147,7 +144,6 @@ data class Entry(
      * auteure on auteur), most usual first. Such a card has the gender [Gender.Both]: the masculine
      * term takes le, the feminine la. Written only when there is one, like [unlisted].
      */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val feminine: List<String> = emptyList(),
     /**
@@ -155,7 +151,6 @@ data class Entry(
      * cunnilingus"). The card shows them; the sheet a tap opens in a lesson or text leaves them out
      * ([tapMeanings]). Written only when there is one, like [unlisted].
      */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val crude: List<String> = emptyList(),
     /**
@@ -163,7 +158,6 @@ data class Entry(
      * that the card words more exactly ("van" on fourgonnette, "small van"). They are written in the
      * notation of [en]. Written only when there is one, like [unlisted].
      */
-    @OptIn(ExperimentalSerializationApi::class)
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val accept: List<String> = emptyList(),
 ) {

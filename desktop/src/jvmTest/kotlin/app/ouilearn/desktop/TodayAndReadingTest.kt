@@ -11,6 +11,7 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
@@ -19,30 +20,21 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.ReadingPosition
-import app.ouilearn.ui.AppLanguage
-import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** Today, the texts, and the topics together: each way from one to the other, and what is kept on the way. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class TodayAndReadingTest {
     /** A tab keeps the page it was left on, so the same text can be open in Learn and from Today. */
     @Test
@@ -141,7 +133,7 @@ class TodayAndReadingTest {
 
     /** Learn comes back with the page it was left on, which covered the one the link names. */
     @Test
-    fun seeAllOpensPracticeWhateverLearnWasLeftOn() = withApp { app ->
+    fun thePracticePageOpensWhateverLearnWasLeftOn() = withApp { app ->
         app.container.readingPositions.save(NECKLACE, ReadingPosition(page = 1))
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
@@ -150,7 +142,9 @@ class TodayAndReadingTest {
             click("Continue")
             waitFor("Page 2 of 5")
             click("Today")
-            click("See all")
+            click("Search")
+            search("practice")
+            click("Practice")
             waitFor("A text read aloud, one paragraph at a time")
 
             // A half-written card is still there, though.
@@ -160,7 +154,9 @@ class TodayAndReadingTest {
             waitFor("Save")
             search("dépanneur")
             click("Today")
-            click("See all")
+            click("Search")
+            search("practice")
+            click("Practice")
             waitFor("dépanneur")
         }
     }
@@ -194,37 +190,15 @@ class TodayAndReadingTest {
         val button = (hasContentDescription(name) or hasText(name, substring)) and hasClickAction() and !hasSetTextAction()
         fun shown() = onAllNodes(button).fetchSemanticsNodes().isNotEmpty()
         waitUntil(timeoutMillis = 30_000) {
-            if (!shown()) runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) }
+            if (!shown()) { val _ = runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) } }
             shown()
         }
-        onAllNodes(button).onFirst().performClick()
+        // Not a tap at a place: Today still fills in, which can move the button away in between.
+        onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false, firstDays = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, test = test)
 
     private companion object {
         /** « La Parure », by Maupassant. */

@@ -13,10 +13,9 @@ package app.ouilearn
 
 import android.app.AlarmManager
 import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.content.Intent
-import android.content.pm.ActivityInfo
-import android.content.pm.ApplicationInfo
-import android.content.pm.ResolveInfo
+import android.content.IntentFilter
 import android.database.sqlite.SQLiteDiskIOException
 import android.database.sqlite.SQLiteFullException
 import android.provider.Settings
@@ -108,17 +107,15 @@ class DeviceFullTest {
     @Test
     fun offersTheStorageSettingsWhereThePhoneHasThem() {
         val page = Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS)
-        val settings = ActivityInfo().apply {
-            packageName = "com.android.settings"
-            name = "com.android.settings.Storage"
-            applicationInfo = ApplicationInfo().apply { packageName = "com.android.settings" }
-        }
+        val settings = ComponentName("com.android.settings", "com.android.settings.Storage")
         ActivityScenario.launch(OuiLearnActivity::class.java).use {
             compose.waitUntil(10_000) { shows("Your device is full") }
             compose.onNodeWithText("Open storage settings").assertDoesNotExist()
         }
-        @Suppress("DEPRECATION")
-        shadowOf(app.packageManager).addResolveInfoForIntent(page, ResolveInfo().apply { activityInfo = settings })
+        shadowOf(app.packageManager).run {
+            val _ = addActivityIfNotPresent(settings)
+            addIntentFilterForActivity(settings, IntentFilter(page.action).apply { addCategory(Intent.CATEGORY_DEFAULT) })
+        }
         ActivityScenario.launch(OuiLearnActivity::class.java).use {
             compose.waitUntil(10_000) { shows("Open storage settings") }
             compose.onNodeWithText("Open storage settings").performClick()
@@ -134,7 +131,7 @@ class DeviceFullTest {
         assertEquals(ListenableWorker.Result.success(), TestListenableWorkerBuilder<RealignWorker>(app).build().doWork())
         assertEquals(ListenableWorker.Result.failure(), TestListenableWorkerBuilder<AutoBackupWorker>(app).build().doWork())
         TodayWidget.update(app, AppWidgetManager.getInstance(app), intArrayOf(1))
-        assertNotNull(shadowOf(app.getSystemService(AlarmManager::class.java)).nextScheduledAlarm)
+        assertNotNull(shadowOf(app.getSystemService(AlarmManager::class.java)).peekNextScheduledAlarm())
         assertNull(app.opened.value)
 
         app.full = false

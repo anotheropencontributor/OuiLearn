@@ -71,7 +71,8 @@ Card content and learner progress are kept apart. Decks are plain JSON in the AP
 2. Run `python3 tools/build_decks.py` before you commit. It builds the other files again in the right order, about three seconds in all. Each file that differs from the last commit, a hand-written one included, gets a higher version, in `index.json` too. `check_repo.py` fails while one is out of date. It can't tell for `forms.json`, `homophones.json`, and what `frequency.json` takes from Wiktionary, which need the downloads: there, `tools/deck_lock/` holds the reviewed values.
 3. Read what it lists. It records new ids in `tools/known_ids.txt` and names any id that left the content without an entry in `ids.json` (see below). It also names the reviewed values that changed, which `python3 tools/lock_deck.py --update` accepts.
 4. Run `./gradlew :core:jvmTest`. It fails on duplicate ids, blank fields, topics pointing at missing cards, a version mismatch, or ids that left without being renamed or retired.
-5. Release as usual (see [MAINTAINING.md](../MAINTAINING.md)).
+5. Run `python3 tools/build_course_routines.py`, which lists the content for people who write routines (see [COURSE-ROUTINES.md](#course-routinesmd)).
+6. Release as usual (see [MAINTAINING.md](../MAINTAINING.md)).
 
 On the learner's phone, the next start installs the new deck version. Changed cards get the new text and keep their history, and new cards appear as new. Cards removed from the deck only disappear if they were never studied, flagged, prioritised, or given a note. `DeckInstallerTest` checks this.
 
@@ -111,7 +112,7 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 Meanings and labels:
 
 - A sense that Wiktionary lists first but learners rarely need is moved back by a row in `tools/frequency_fixes.tsv`, as for *cependant* (however, before meanwhile).
-- The register and region labels still come from Wiktionary's first senses, so a card can carry a label its meanings don't deserve (*chef* was literary, *gérant* a Québec word). Such cards are listed in `NO_REGISTER` and `NO_REGION` at the top of the script. Wiktionary gives no region to familiar words said only in France (*mec*, *pote*), so `FRANCE_ONLY` marks the ones Usito labels as French and European usage, and `QUEBEC_ONLY` marks the few said only in Québec that it leaves unlabelled (*carter*).
+- The register and region labels still come from Wiktionary's first senses, so a card can carry a label its meanings don't deserve (*chef* was literary, *gérant* a Québec word). Such cards are listed in `NO_REGISTER` and `NO_REGION` at the top of the script. Wiktionary gives no region to words said only in France (*mec*, *serpillière*), so `FRANCE_ONLY` marks the ones Usito or the OQLF gives as French and European usage in every meaning on the card. A word that Québec also says stays unlabelled, because a labelled card isn't offered to someone who studies only Québec's words. In the same way, `QUEBEC_ONLY` marks the few said only in Québec that it leaves unlabelled (*carter*).
 - A word with no label, or with a weaker one than it deserves today, gets its label from `REGISTER_FIXES` (*meuf*, *clope*).
 - `apply_frequency_fixes.py` writes these meanings and labels into `frequency.json` without the downloads, together with the genders in `EITHER_GENDER` below.
 - The same script prunes synonyms. On A1 to B2 cards, a one-word synonym stays only if it is a listed card of its own, and slang synonyms go from cards without a label. Wiktionary gathers synonyms from every sense of a word, and typed answers accept them.
@@ -459,6 +460,10 @@ The listening card shows that another word sounds the same and its part of speec
 What tells words with the same English apart, in one or two sentences, for a learner who types one for the other. Edit it by hand. Each line has the ids of its `words` and the `text`, which names every one of them between « ». A pair of words is in one line only (`BundledDeckTest` checks this).
 
 Typing one of its words for another is a near miss when the two cards share an English meaning, or one lists the other as a synonym (*temps* and *fois*, *matin* and *matinée*). Otherwise the answer is wrong (*prêter* for *emprunter*). `either` gives the exceptions, for each card the others that say the same in most sentences (*endroit* and *lieu*), spelled as they are typed: those count as right. The line shows every time. Words that need no line, such as *débuter* and *commencer*, don't belong here. Check the difference in a dictionary or on the OQLF's site first.
+
+## COURSE-ROUTINES.md
+
+[COURSE-ROUTINES.md](COURSE-ROUTINES.md) lists every lesson, text, topic, and tense that a routine in weeks can name, after the rules for writing one. `tools/build_course_routines.py` makes it from the decks, the names of the tenses in the app, and `tools/course_routines/instructions.md`. Edit the instructions there, not in `docs`. Run the script after a change to the content, or CI fails while the file is out of date. A test in `CourseFormTest` reads every name and example in it.
 
 ## Data sources
 

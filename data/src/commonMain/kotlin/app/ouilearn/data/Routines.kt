@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineStep
@@ -20,7 +21,13 @@ import app.ouilearn.core.routine.RoutineStep
  * learner's goals, reminders, level, daily goal, and new words a day stay, and so do the days already
  * done. The routine that was in use is kept, to go back to.
  */
-class Routines(private val settings: SettingsRepository, private val activity: ActivityProgress, private val clock: () -> Long = ::nowMillis) {
+class Routines(
+    private val settings: SettingsRepository,
+    private val activity: ActivityProgress,
+    private val clock: () -> Long = ::nowMillis,
+    /** The week that a routine is of, while the course it comes from is there. */
+    private val weekOf: suspend (Routine) -> CourseWeek? = { null },
+) {
     /**
      * Uses [plan] from now on, a new one or one of those saved, which is as it was left. The lessons
      * and texts in [again] are done already, and are to be done once more. Returns the settings before,
@@ -28,11 +35,15 @@ class Routines(private val settings: SettingsRepository, private val activity: A
      */
     suspend fun use(plan: Routine, again: Set<RoutineStep> = emptySet()): Settings? {
         val before = settings.current()
-        if (!before.hasRoomToUse(plan)) return null
+        val held = isHeld(before.routine)
+        if (!before.hasRoomToUse(plan, held)) return null
         val new = plan.asking(again, before)
-        settings.update { it.usingRoutine(new) ?: it }
+        settings.update { it.usingRoutine(new, held) ?: it }
         return before
     }
+
+    /** Whether [routine] is a week of a course as it is there, so that nothing is lost when another takes its place. */
+    suspend fun isHeld(routine: Routine): Boolean = weekOf(routine)?.has(routine) == true
 
     /** Keeps [plan] besides the routine in use. False when there is no room for it. */
     suspend fun save(plan: Routine): Boolean {
@@ -40,11 +51,14 @@ class Routines(private val settings: SettingsRepository, private val activity: A
         return settings.current().savedRoutines.any { it.samePlanAs(plan) }
     }
 
-    /** Calls the saved routine [plan] by another [name]. */
+    /**
+     * Calls the saved routine [plan] by another [name]. A week of a course is then one of the learner's
+     * own, and the next changed week doesn't take its place.
+     */
     suspend fun rename(plan: Routine, name: String) = settings.update { s ->
-        val named = plan.copy(name = name).sanitized()
+        val named = plan.copy(name = name).sanitized().let { if (it.name == plan.name) it else it.copy(course = null, week = null) }
         if (s.savedRoutines.any { it.samePlanAs(named) }) s
-        else s.copy(savedRoutines = s.savedRoutines.map { if (it.samePlanAs(plan)) it.copy(name = named.name) else it })
+        else s.copy(savedRoutines = s.savedRoutines.map { if (it.samePlanAs(plan)) it.copy(name = named.name, course = named.course, week = named.week) else it })
     }
 
     /** Takes [plan] from the saved routines. Returns what puts it back where it was, if there is still room. */
@@ -111,17 +125,23 @@ class Routines(private val settings: SettingsRepository, private val activity: A
 /**
  * These settings with [plan] as the routine, and the one before it first among the saved ones, where
  * [plan] isn't any more. Null when that makes too many. Saving this twice changes nothing more.
+ *
+ * The one before isn't saved when it is [held] by the course it is a week of. A week that the learner
+ * changed is, but only the last of a course, or a course would fill the saved routines.
  */
-internal fun Settings.usingRoutine(plan: Routine): Settings? {
+internal fun Settings.usingRoutine(plan: Routine, held: Boolean = false): Settings? {
     if (routine.enabled && routine.samePlanAs(plan)) return copy(routine = routine.using(plan))
-    val others = savedRoutines.filterNot { it.samePlanAs(plan) || it.samePlanAs(routine) }
-    val saved = if (routine.items.isEmpty() || routine.samePlanAs(plan)) others else listOf(routine.plan()) + others
+    val leaves = held || routine.items.isEmpty() || routine.samePlanAs(plan)
+    val others = savedRoutines.filterNot {
+        it.samePlanAs(plan) || it.samePlanAs(routine) || (!leaves && it.course != null && it.course == routine.course && plan.course == routine.course)
+    }
+    val saved = if (leaves) others else listOf(routine.plan()) + others
     if (saved.size > Routine.MAX_SAVED) return null
     return copy(routine = routine.using(plan), savedRoutines = saved)
 }
 
-/** Whether the routine in use can be kept when [plan] takes its place. */
-fun Settings.hasRoomToUse(plan: Routine): Boolean = usingRoutine(plan) != null
+/** Whether [plan] can take the place of the routine in use, which is kept too unless its course holds it. */
+fun Settings.hasRoomToUse(plan: Routine, held: Boolean = false): Boolean = usingRoutine(plan, held) != null
 
 /** These settings with [plan] first among the saved routines, unless it is there or there is no room. */
 internal fun Settings.savingRoutine(plan: Routine): Settings =

@@ -39,15 +39,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
-import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.folder_collapsed
-import app.ouilearn.ui.res.folder_expanded
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import org.jetbrains.compose.resources.stringResource
 
 /** A row of a page that leads to another one: an [icon], a [title], a line of [detail], and the [Chevron]. */
 @Composable
@@ -69,14 +63,13 @@ fun FoldRow(
     detail: String? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val state = stringResource(if (open) Res.string.folder_expanded else Res.string.folder_collapsed)
     val turn = animateFloatAsState(
         if (open) 180f else 0f,
         if (LocalAnimations.current) MaterialTheme.motionScheme.fastSpatialSpec() else snap(),
         label = "fold",
     )
     Column(modifier) {
-        RowBody(icon, title, detail, Modifier.clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onToggle).semantics { stateDescription = state }) {
+        RowBody(icon, title, detail, Modifier.clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onToggle).unfolds(open, onToggle)) {
             Icon(
                 Icons.Outlined.ExpandMore,
                 contentDescription = null,

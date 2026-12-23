@@ -114,7 +114,7 @@ private fun showMenu(controller: UIViewController, actions: List<MenuAction>, ca
 }
 
 @Composable
-actual fun SelectableText(content: @Composable () -> Unit) = content()
+actual fun SelectableText(parts: Boolean, content: @Composable () -> Unit) = content()
 
 /** Where the visible part of a scrolling area sits, as fractions of the whole: start and length. */
 private class Thumb(val start: Float, val length: Float)

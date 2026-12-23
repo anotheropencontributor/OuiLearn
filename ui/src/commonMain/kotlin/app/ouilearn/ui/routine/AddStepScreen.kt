@@ -57,10 +57,12 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ScrollCueBox
@@ -75,11 +77,14 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.own_yours
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_any_lesson
 import app.ouilearn.ui.res.routine_any_text
+import app.ouilearn.ui.res.routine_detail_own_goal
+import app.ouilearn.ui.res.routine_detail_own_new
 import app.ouilearn.ui.res.routine_full
 import app.ouilearn.ui.res.routine_group_read
 import app.ouilearn.ui.res.routine_lesson_finished
@@ -100,10 +105,10 @@ import app.ouilearn.ui.res.search_none
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** What a routine can ask for, in groups. [onAdded] opens the page of the new step, where its amount can be changed. */
+/** What a routine or a [week] of one can ask for, in groups. [onAdded] opens the page of the new step, where its amount can be changed. */
 @Composable
-fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
-    val vm = routineViewModel()
+fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null) {
+    val vm = routineViewModel(week)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf<RoutineKind?>(null) }
@@ -113,7 +118,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
         onAdded(step)
     }
     picking?.let { kind ->
-        PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add)
+        PageColumn { PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add) }
         return
     }
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_add_step), onBack) }) { padding ->
@@ -125,16 +130,20 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
                     Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
                     return@Column
                 }
-                var first = true
-                GROUPS.forEach { (heading, kinds) ->
-                    val free = kinds.filter { it.chosen || RoutineStep(it) !in taken }
-                    if (free.isEmpty()) return@forEach
-                    GroupHeading(stringResource(heading), Modifier.padding(top = if (first) 0.dp else Spacing.xl, bottom = Spacing.xs))
-                    first = false
-                    Column(Modifier.bleed(PLACE_INSET)) {
-                        free.forEachIndexed { i, kind ->
-                            if (i > 0) PlaceDivider()
-                            AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                FlowColumns(minWidth = GROUP_WIDTH, most = GROUPS.size, gap = Spacing.xxl, spacing = Spacing.xl) {
+                    GROUPS.forEach { (heading, kinds) ->
+                        val free = kinds.filter { it.chosen || RoutineStep(it) !in taken }
+                        if (free.isEmpty()) return@forEach
+                        part {
+                            Column {
+                                GroupHeading(stringResource(heading), Modifier.padding(bottom = Spacing.xs))
+                                Column(Modifier.bleed(PLACE_INSET)) {
+                                    free.forEachIndexed { i, kind ->
+                                        if (i > 0) PlaceDivider()
+                                        AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested, mine = week == null) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -142,6 +151,9 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
         }
     }
 }
+
+/** The narrowest a group gets beside another. */
+private val GROUP_WIDTH = 400.dp
 
 /** Asks which tense, topic, lesson, or text before it is added. */
 private val RoutineKind.chosen: Boolean get() = this == RoutineKind.Conjugation || needsOf
@@ -156,7 +168,7 @@ private val GROUPS = listOf(
 )
 
 @Composable
-private fun AddRow(kind: RoutineKind, amount: Int, onClick: () -> Unit) {
+private fun AddRow(kind: RoutineKind, amount: Int, mine: Boolean, onClick: () -> Unit) {
     val title = when (kind) {
         RoutineKind.Reviews -> kindLabel(kind)
         RoutineKind.Topic -> stringResource(Res.string.routine_one_topic)
@@ -169,6 +181,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, onClick: () -> Unit) {
     val detail = when {
         kind == RoutineKind.Conjugation -> stringResource(Res.string.routine_pick_tense)
         kind.chosen -> stringResource(Res.string.routine_one_you_choose)
+        !mine && kind.linked -> stringResource(if (kind == RoutineKind.Reviews) Res.string.routine_detail_own_goal else Res.string.routine_detail_own_new)
         else -> amountText(kind, amount).orEmpty()
     }
     val presses = remember { MutableInteractionSource() }
@@ -180,7 +193,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, onClick: () -> Unit) {
     ) { if (kind.chosen) Chevron(presses = presses) else Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
 }
 
-private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?)
+private data class Choice(val step: RoutineStep, val title: String, val detail: String?, val level: Level?, val own: Boolean = false)
 
 /** Which tense, topic, lesson, or text a step of [kind] asks for. Those in [taken] are in the routine already. */
 @Composable
@@ -205,8 +218,8 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
         val typed = query.trim()
         val shown = remember(all, taken, typed, shownLevel) {
             val search = BrowseSearch(typed, s.strictAccents)
-            // A search goes through every level, so a title typed whole is always found.
-            all.filter { it.step !in taken && if (typed.isEmpty()) it.level == null || it.level == shownLevel else search.matchesText(it.title) }
+            // A search goes through every level, so a title typed whole is always found. The learner's own texts are few, and always there.
+            all.filter { it.step !in taken && if (typed.isEmpty()) it.own || it.level == null || it.level == shownLevel else search.matchesText(it.title) }
         }
         Column(Modifier.padding(padding).fillMaxSize()) {
             if (kind.named) {
@@ -247,7 +260,7 @@ private fun ChoiceRow(choice: Choice, done: Boolean, level: Boolean, onClick: ()
     ) {
         Column(Modifier.weight(1f)) {
             Text(fr(choice.title), style = MaterialTheme.typography.titleMedium)
-            val detail = listOfNotNull(choice.level?.name?.takeIf { level }, choice.detail, finished).joinToString(" · ")
+            val detail = listOfNotNull(choice.detail.takeIf { choice.own }, choice.level?.name?.takeIf { level || choice.own }, choice.detail.takeIf { !choice.own }, finished).joinToString(" · ")
             if (detail.isNotEmpty()) Quiet(detail)
         }
         if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
@@ -256,17 +269,21 @@ private fun ChoiceRow(choice: Choice, done: Boolean, level: Boolean, onClick: ()
 
 @Composable
 private fun choices(kind: RoutineKind): List<Choice>? {
-    val content = appContainer().content
+    val data = appContainer()
+    val content = data.content
     val french = frenchUi()
     if (kind == RoutineKind.Conjugation) {
         return listOf(Choice(RoutineStep(kind), stringResource(Res.string.routine_all_tenses), stringResource(Res.string.routine_all_tenses_detail), null)) +
             VerbTense.entries.map { Choice(RoutineStep(kind, it.name), tenseLabel(it), tenseHint(it)?.let { hint -> detailLine(hint) }, null) }
     }
+    val yours = stringResource(Res.string.own_yours)
     val found by produceState<List<Choice>?>(null, kind, french) {
         value = when (kind) {
             RoutineKind.Topic -> content.topics().map { Choice(RoutineStep(kind, it.id), it.title(french), null, null) }
             RoutineKind.NamedLesson -> content.lessons().lessons.map { Choice(RoutineStep(kind, it.id), it.title(french), null, it.level) }
-            else -> content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level) }
+            // The learner's own come first, and say so, as they are at no level or at one of the learner's choosing.
+            else -> data.texts.all().map { Choice(RoutineStep(kind, it.id), it.title, yours, it.own?.level, own = true) } +
+                content.reading().texts.map { Choice(RoutineStep(kind, it.id), it.title, null, it.level) }
         }
     }
     return found

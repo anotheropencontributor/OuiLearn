@@ -39,6 +39,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.FilledTonalButton
@@ -100,10 +101,12 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.NotePage
+import app.ouilearn.data.OwnTexts
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.ReadingPositions
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.isOwnText
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AppLink
@@ -116,6 +119,8 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.MarkedText
+import app.ouilearn.ui.components.MenuItem
+import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
@@ -158,8 +163,10 @@ import app.ouilearn.ui.components.verdictInk
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
+import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.WriteNoteButton
+import app.ouilearn.ui.notes.writeNoteItem
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.hasHardwareKeyboard
@@ -173,6 +180,11 @@ import app.ouilearn.ui.res.lesson_next
 import app.ouilearn.ui.res.links_go_further
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
+import app.ouilearn.ui.res.own_change
+import app.ouilearn.ui.res.own_delete
+import app.ouilearn.ui.res.own_deleted
+import app.ouilearn.ui.res.own_share
+import app.ouilearn.ui.res.own_source
 import app.ouilearn.ui.res.reading_about
 import app.ouilearn.ui.res.reading_byline_original
 import app.ouilearn.ui.res.reading_byline_retold
@@ -209,6 +221,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -262,6 +275,8 @@ data class ReadingUi(
     val topics: List<Topic> = emptyList(),
     /** The texts at this one's level, in the library's order, to offer the next one at the end. */
     val levelTexts: List<ReadingText> = emptyList(),
+    /** A text of the learner's own was deleted while it was open. */
+    val gone: Boolean = false,
 )
 
 class ReadingViewModel(
@@ -271,6 +286,7 @@ class ReadingViewModel(
     private val settingsRepo: SettingsRepository,
     speaker: Speaker,
     private val study: StudyRepository,
+    private val ownTexts: OwnTexts,
     id: String,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ReadingUi())
@@ -279,7 +295,13 @@ class ReadingViewModel(
     val listening = Listening(speaker, settingsRepo, viewModelScope)
 
     init {
-        viewModelScope.launch {
+        if (isOwnText(id)) viewModelScope.launch {
+            // It can be changed, or deleted, while its page waits behind another.
+            ownTexts.observe().map { texts -> texts.firstOrNull { it.id == id } }.distinctUntilChanged().collect { text ->
+                if (text != null) words.setText(emptyList(), text.paragraphs.map { it.fr })
+                _state.update { it.copy(text = text ?: it.text, gone = text == null) }
+            }
+        } else viewModelScope.launch {
             val text = content.reading().texts.firstOrNull { it.id == id } ?: return@launch
             words.setText(text.glossary, text.paragraphs.flatMap { listOfNotNull(it.fr, it.footnote) })
             val lessons = content.lessons().lessons.filter { it.id in text.lessons }
@@ -309,8 +331,12 @@ fun ReadingScreen(
     paragraph: Int? = null,
     listen: Boolean = false,
     onOpenNote: (Any) -> Unit = {},
+    onChange: () -> Unit = {},
+    onShare: () -> Unit = {},
 ) {
-    OverviewFrame(textWidth = READER_WIDTH) { beside -> ReadingPage(id, paragraph, listen, beside, onBack, onOpenEntry, onMakeOwn, onOpenLink, onOpenReading, onOpenNote) }
+    OverviewFrame(textWidth = READER_WIDTH) { beside ->
+        ReadingPage(id, paragraph, listen, beside, onBack, onOpenEntry, onMakeOwn, onOpenLink, onOpenReading, onOpenNote, onChange, onShare)
+    }
 }
 
 /** The text, with its overview [beside] it on a page wide enough, where the text column leaves out what the overview shows. */
@@ -326,6 +352,8 @@ private fun ReadingPage(
     onOpenLink: (AppLink) -> Unit,
     onOpenReading: (String) -> Unit,
     onOpenNote: (Any) -> Unit,
+    onChange: () -> Unit,
+    onShare: () -> Unit,
 ) {
     val container = app.ouilearn.ui.components.appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
@@ -338,7 +366,7 @@ private fun ReadingPage(
         if (done) positions.forget(id)
         container.activityProgress.markReading(id, done)
     }
-    val vm = appViewModel(key = "reading-$id") { ReadingViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, id) }
+    val vm = appViewModel(key = "reading-$id") { ReadingViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, it.texts, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val marks by vm.words.marks.collectAsStateWithLifecycle()
     val sheet by vm.words.sheet.collectAsStateWithLifecycle()
@@ -408,16 +436,20 @@ private fun ReadingPage(
         }
     }
     BackHandler(enabled = heard != null) { vm.listening.close() }
+    // A text deleted from another window, or by a backup that was restored, closes its page.
+    LaunchedEffect(ui.gone) { if (ui.gone) onBack() }
 
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
     PageScaffold(
         topBar = {
             BackBar(if (heard?.quiet == false && !beside && titleGone) ui.text?.let { fr(it.title) }.orEmpty() else "", onBack) {
+                val own = ui.text?.own
                 // Beside the title of a text being read aloud there is no room for it.
-                if (heard?.quiet != false || beside) WriteNoteButton(NotePage(NoteLinkKind.Reading, id))
+                if ((own == null && heard?.quiet != false) || beside) WriteNoteButton(NotePage(NoteLinkKind.Reading, id))
                 OverviewButton()
                 val englishLabel = stringResource(Res.string.reading_show_english)
-                BarButton(englishLabel, "translate", onClick = { english = !english }, on = english) {
+                // A text of the learner's own often has no English to show.
+                if (own == null || own.hasEnglish) BarButton(englishLabel, "translate", onClick = { english = !english }, on = english) {
                     Tip(englishLabel) {
                         IconToggleButton(checked = english, onCheckedChange = { english = it }) {
                             Icon(Icons.Outlined.Translate, contentDescription = englishLabel)
@@ -425,7 +457,8 @@ private fun ReadingPage(
                     }
                 }
                 // Beside the title there is room for one button, the one that helps to follow the voice.
-                if (heard?.quiet != false || beside) {
+                if (own != null && (heard?.quiet != false || beside)) OwnButtons(id, read, beside, ::markRead, onChange, onShare)
+                else if (heard?.quiet != false || beside) {
                     val readLabel = stringResource(Res.string.reading_read)
                     BarButton(readLabel, if (read) "checkmark.circle.fill" else "checkmark.circle", onClick = { markRead(!read) }, on = read) {
                         Tip(readLabel) {
@@ -775,7 +808,7 @@ private fun ReadingPage(
                                     endOfText(
                                         text = text,
                                         read = read,
-                                        next = nextUnread(ui.levelTexts, id, totals.readingsDone),
+                                        next = if (text.own != null) null else nextUnread(ui.levelTexts, id, totals.readingsDone),
                                         links = ui.lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) } +
                                             ui.topics.map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
                                         onMarkRead = ::markRead,
@@ -827,6 +860,32 @@ private fun ReadingPage(
             }
         }
     }
+}
+
+/** What can be done with a text of the learner's own. It has nothing to report to the people who make the app. */
+@Composable
+private fun OwnButtons(id: String, read: Boolean, beside: Boolean, onMarkRead: (Boolean) -> Unit, onChange: () -> Unit, onShare: () -> Unit) {
+    val container = app.ouilearn.ui.components.appContainer()
+    val open = LocalOpenNotes.current
+    val share = stringResource(Res.string.own_share)
+    BarButton(share, "square.and.arrow.up", onClick = onShare) {
+        Tip(share) { IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, contentDescription = share) } }
+    }
+    // A wide bar has the button itself.
+    val writeNote = if (beside) null else writeNoteItem(NotePage(NoteLinkKind.Reading, id))
+    MoreButton(
+        listOfNotNull(
+            writeNote,
+            MenuItem(stringResource(if (read) Res.string.reading_mark_unread else Res.string.reading_mark_read), if (read) "checkmark.circle.fill" else "checkmark.circle") { onMarkRead(!read) },
+            MenuItem(stringResource(Res.string.own_change), "pencil", onChange),
+            MenuItem(stringResource(Res.string.own_delete), "trash") {
+                container.scope.launch {
+                    val undo = container.texts.delete(id)
+                    open?.say(Res.string.own_deleted, undo)
+                }
+            },
+        ),
+    )
 }
 
 private val PAGE_KEYS = listOf(ShortcutAction.NextPage, ShortcutAction.PreviousPage)
@@ -925,6 +984,7 @@ private fun WordHint() {
 
 @Composable
 private fun TextHead(text: ReadingText) {
+    if (text.own != null) return SelectableText { OwnTextHead(text) }
     SelectableText {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
@@ -1014,7 +1074,7 @@ private fun ParagraphRow(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (showEnglish) {
+                    if (showEnglish && english.isNotEmpty()) {
                         Text(en(english), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
@@ -1112,6 +1172,7 @@ private fun SourceNote(text: ReadingText) {
         HorizontalDivider()
         val work = fr(text.work)
         val line = when {
+            text.own != null -> stringResource(Res.string.own_source)
             text.kind == ReadingKind.Written -> stringResource(Res.string.reading_source_written)
             text.kind == ReadingKind.Retold -> stringResource(Res.string.reading_source_retold, fr(text.author), work, text.year)
             text.law -> stringResource(Res.string.reading_source_law, fr(text.author), work, text.year)

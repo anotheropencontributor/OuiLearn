@@ -72,7 +72,7 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # The gender Wiktionary or Lexique gives here is not the one the dictionaries give.
                 "arc-en-ciel": "m", "nord-est": "m", "acétylène": "m", "félon": "m", "patch": "m", "croco": "m",
                 "postiche": "m", "mycose": "f", "insatisfaction": "f", "mégatonne": "f", "mob": "f", "asse": "f",
-                "samba": "f", "superbe": "f",
+                "samba": "f", "superbe": "f", "réa": "f", "quadrille": "m",
                 # Plural only, so « les » or « des » and never « un » or « une ».
                 "fiançailles": "fpl", "ténèbres": "fpl", "mœurs": "fpl", "entrailles": "fpl", "obsèques": "fpl",
                 "prémices": "fpl", "vêpres": "fpl", "annales": "fpl", "arrhes": "fpl",
@@ -80,7 +80,8 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # One gender in use, though Lexique or Wiktionary gives both or the other.
                 "graphique": "m", "pseudonyme": "m", "brownie": "m", "sitcom": "f", "récup": "f", "caniche": "m",
                 "doberman": "m", "hybride": "m", "quinoa": "m", "synopsis": "m", "miso": "m", "typhoïde": "f",
-                "party": "m", "sévices": "mpl", "das": "m", "abdos": "mpl", "affres": "fpl"}
+                "party": "m", "sévices": "mpl", "das": "m", "abdos": "mpl", "affres": "fpl",
+                "disco": "m", "quadrille": "m"}
 # Wiktionary labels its first sense, and the card shows other meanings (tools/frequency_fixes.tsv) or
 # the label is wrong for them: « chef » is literary as "head" of a body, not as "boss".
 NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), ("cependant", "adverbe"),
@@ -97,7 +98,7 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("sombrer", "verbe"), ("pernicieux", "adjectif"), ("habitacle", "nom"), ("dandiner", "verbe"),
                ("glisse", "nom"), ("rechigner", "verbe"), ("bouché", "adjectif"), ("volley", "nom"), ("milord", "nom"),
                ("nuée", "nom"), ("nonne", "nom"), ("mère-grand", "nom"), ("mobylette", "nom"),
-               ("craquant", "adjectif"), ("loque", "nom")}
+               ("craquant", "adjectif"), ("loque", "nom"), ("papi", "nom")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("pareil", "adverbe"): "familier",
                   # Familiar in the dictionaries; Wiktionary has no label, or calls it slang.
@@ -164,7 +165,8 @@ REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("p
                   ("puceau", "adjectif"): "familier", ("der", "nom"): "familier", ("gourer", "verbe"): "familier",
                   ("joke", "nom"): "familier", ("fauché", "adjectif"): "familier", ("nickel", "adjectif"): "familier",
                   ("check", "nom"): "familier", ("bouille", "nom"): "familier", ("taffe", "nom"): "familier",
-                  ("déglinguer", "verbe"): "familier",
+                  ("déglinguer", "verbe"): "familier", ("came", "nom"): "familier", ("boum", "nom"): "familier",
+                  ("bonniche", "nom"): "familier",
                   # C1 and C2 words whose meaning says informal or literary, and that the dictionaries label.
                   ("baby", "nom"): "familier", ("torcher", "verbe"): "familier", ("topo", "nom"): "familier",
                   ("cartonner", "verbe"): "familier", ("bobo", "nom"): "familier", ("dégommer", "verbe"): "familier",
@@ -203,6 +205,22 @@ REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("p
                   ("resquiller", "verbe"): "familier", ("vacherie", "nom"): "familier",
                   ("potasser", "verbe"): "familier", ("pépère", "nom"): "familier", ("pipelet", "nom"): "familier",
                   ("abdos", "nom"): "familier",
+                  # Familiar in Usito, Le Robert, or Larousse; Wiktionary calls them slang or has no label.
+                  ("mec", "nom"): "familier", ("nana", "nom"): "familier", ("fric", "nom"): "familier",
+                  ("cinglé", "nom"): "familier", ("charlot", "nom"): "familier", ("cinoche", "nom"): "familier",
+                  ("gonzesse", "nom"): "familier", ("nénette", "nom"): "familier", ("pogne", "nom"): "familier",
+                  ("lèche", "nom"): "familier", ("pif", "nom"): "familier", ("tambouille", "nom"): "familier",
+                  ("bouffeur", "nom"): "familier", ("culot", "nom"): "familier", ("boss", "nom"): "familier",
+                  ("expo", "nom"): "familier", ("couillon", "nom"): "populaire",
+                  ("pépé", "nom"): "familier", ("tronche", "nom"): "familier", ("santiag", "nom"): "familier",
+                  ("dingue", "adjectif"): "familier", ("bidon", "adjectif"): "familier",
+                  ("accro", "adjectif"): "familier", ("homo", "adjectif"): "familier",
+                  ("ronchon", "adjectif"): "familier", ("vachement", "adverbe"): "familier",
+                  ("foutrement", "adverbe"): "familier",
+                  ("piger", "verbe"): "familier", ("flipper", "verbe"): "familier", ("glander", "verbe"): "familier",
+                  ("pioncer", "verbe"): "familier", ("abouler", "verbe"): "familier",
+                  ("blairer", "verbe"): "familier", ("zigouiller", "verbe"): "familier",
+                  ("lambiner", "verbe"): "familier", ("briquer", "verbe"): "familier", ("biter", "verbe"): "populaire",
                   ("recru", "adjectif"): "littéraire", ("muser", "verbe"): "littéraire",
                   ("geôle", "nom"): "littéraire", ("preux", "adjectif"): "littéraire",
                   ("courroucer", "verbe"): "littéraire", ("laurer", "verbe"): "littéraire",
@@ -212,12 +230,43 @@ REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("p
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
              ("drugstore", "nom"), ("running", "nom")}
-# Said in France, not in Québec: Usito marks them as French and European usage (F/E). Wiktionary's
-# labels give no region, so without this they would be listed for both.
+# Said in France, not in Québec: Usito or the OQLF marks them as French and European usage (F/E), in
+# every meaning the card shows, and no Québec source uses them so. Neither marks « mail » and « meuf »,
+# which rest on other descriptions of Québec French. Wiktionary's labels give no region, so without
+# this they would be listed for both. A word with the mark on only some of its meanings stays out
+# (« basket », « moufle »), and so does one Québec's own media use (« parking », « pull », « shopping »).
 FRANCE_ONLY = {("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "nom"), ("toubib", "nom"),
-               ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom")}
+               ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom"),
+               ("flingue", "nom"), ("enfoiré", "nom"), ("salopard", "nom"), ("nichon", "nom"),
+               ("gonzesse", "nom"), ("tonton", "nom"), ("branleur", "nom"), ("emmerde", "nom"),
+               ("costard", "nom"), ("pépé", "nom"), ("tong", "nom"), ("bide", "nom"), ("jules", "nom"),
+               ("gnôle", "nom"), ("lèche", "nom"), ("mixeur", "nom"), ("bibine", "nom"),
+               ("mioche", "nom"), ("mouise", "nom"), ("tantine", "nom"), ("godasse", "nom"),
+               ("piaf", "nom"), ("titi", "nom"), ("plumard", "nom"), ("fayot", "nom"), ("beauf", "nom"),
+               ("pogne", "nom"), ("flemmard", "nom"), ("nem", "nom"), ("bosseur", "nom"),
+               ("pépée", "nom"), ("monospace", "nom"), ("footing", "nom"), ("feignant", "nom"),
+               ("craque", "nom"), ("coquard", "nom"), ("chiqué", "nom"), ("tif", "nom"),
+               ("malabar", "nom"), ("nénette", "nom"), ("dérouillée", "nom"), ("fixette", "nom"),
+               ("taulier", "nom"), ("charlot", "nom"), ("santiag", "nom"), ("placeur", "nom"),
+               ("moutard", "nom"), ("rouste", "nom"), ("troquet", "nom"), ("bidasse", "nom"),
+               ("caillasse", "nom"), ("gazole", "nom"), ("citronnade", "nom"), ("dancing", "nom"),
+               ("nurse", "nom"), ("groom", "nom"), ("gosse", "nom"), ("planton", "nom"),
+               ("mile", "nom"), ("yard", "nom"), ("tata", "nom"), ("came", "nom"), ("beigne", "nom"),
+               ("baraka", "nom"), ("loubard", "nom"), ("bonniche", "nom"), ("serpillière", "nom"),
+               ("sèche-linge", "nom"), ("lave-linge", "nom"), ("croche-pied", "nom"),
+               ("pressing", "nom"), ("pull-over", "nom"), ("camping-car", "nom"), ("roller", "nom"),
+               ("rocking-chair", "nom"), ("sponsor", "nom"), ("flyer", "nom"), ("chewing-gum", "nom"),
+               ("choper", "verbe"), ("cramer", "verbe"), ("camer", "verbe"), ("paumer", "verbe"),
+               ("rencarder", "verbe"), ("cafter", "verbe"), ("biler", "verbe"), ("pioncer", "verbe"),
+               ("fringuer", "verbe"), ("briquer", "verbe"), ("cafarder", "verbe"), ("boumer", "verbe"),
+               ("sponsoriser", "verbe"), ("réglo", "adjectif"), ("bosseur", "adjectif"),
+               ("camé", "adjectif"), ("ronchon", "adjectif"), ("lourdingue", "adjectif"),
+               ("fichtrement", "adverbe"), ("car", "nom"), ("nickel", "adjectif"), ("mail", "nom"),
+               ("meuf", "nom")}
 # Said in Québec only, though Wiktionary gives no region.
-QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe")}
+QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe"),
+               # Only the taffy is on the card.
+               ("tire", "nom")}
 # Lexique writes every lemma in lower case. These cards show their capital; ids and fixes keep the
 # lower-case lemma.
 CAPITALISED = {"noël": "Noël"}
@@ -691,6 +740,9 @@ SYNONYM_FIXES = {
     ("gland", "balane, balanus"): None,
     ("lieu", "anus mundi"): None,
     ("tong", "slache"): None,
+    ("papi", "grand-père"): {"term": "grand-père"},
+    # The card is about a boyfriend or girlfriend.
+    ("amoureux", "amant"): None,
     ("tong", "tapette"): None,
     ("vue", "visionnement"): None,
     ("pétard", "péteux"): None,
@@ -1669,6 +1721,14 @@ SYNONYM_FIXES = {
     ("cloud", "le nuage"): {"term": "nuage"},
     ("labeur", "travail"): {"term": "travail"},
     ("automobile", "auto"): {"term": "auto"},
+    ("automobile", "bagnole"): {"term": "bagnole", "register": "familier"},
+    ("automobile", "caisse"): {"term": "caisse", "register": "familier"},
+    ("voiture", "bagnole"): {"term": "bagnole", "register": "familier"},
+    ("voiture", "caisse"): {"term": "caisse", "register": "familier"},
+    ("divan", "canapé"): {"term": "canapé"},
+    ("poubelle", "boite à ordures"): {"term": "boîte à ordures"},
+    ("aussitôt", "sur le champ"): {"term": "sur-le-champ"},
+    ("enivrer", "se souler"): {"term": "se soûler"},
     ("automobile", "char"): {"term": "char", "register": "familier", "region": "qc"},
     ("mouffette", "bête-puante"): {"term": "bête puante", "region": "qc"},
     ("immonde", "dégueulasse"): {"term": "dégueulasse", "register": "populaire"},
@@ -1738,6 +1798,7 @@ SYNONYM_FIXES = {
     ("webcam", "cam"): {"term": "cam", "register": "familier"},
     ("alcootest", "balloune"): {"term": "balloune", "register": "familier", "region": "qc"},
     ("steward", "agent de bord"): {"term": "agent de bord", "region": "qc"},
+    ("vadrouille", "serpillière"): {"term": "serpillière", "region": "fr"},
     ("sèche-linge", "sécheuse"): {"term": "sécheuse", "region": "qc"},
     ("lave-linge", "laveuse"): {"term": "laveuse", "region": "qc"},
     ("basket-ball", "ballon-panier"): {"term": "ballon-panier", "region": "qc"},

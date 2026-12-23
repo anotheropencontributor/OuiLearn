@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
@@ -45,14 +46,17 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.core.text.VerbTense
-import app.ouilearn.data.ContentRepository
+import app.ouilearn.data.DataServices
+import app.ouilearn.data.isOwnText
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.label
+import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.routine_amount_answers
 import app.ouilearn.ui.res.routine_amount_lessons
 import app.ouilearn.ui.res.routine_amount_new
@@ -69,9 +73,9 @@ import app.ouilearn.ui.res.routine_done_text
 import app.ouilearn.ui.res.routine_lesson_finished
 import app.ouilearn.ui.res.routine_line_lesson
 import app.ouilearn.ui.res.routine_line_text
-import app.ouilearn.ui.res.routine_text_read
 import app.ouilearn.ui.res.routine_reminder_item
 import app.ouilearn.ui.res.routine_step_cards
+import app.ouilearn.ui.res.routine_text_read
 import app.ouilearn.ui.res.routine_topic
 import app.ouilearn.ui.res.routine_until_finished
 import app.ouilearn.ui.res.routine_until_read
@@ -88,37 +92,44 @@ data class StepName(val title: String, val detail: String? = null)
 
 /** What the app knows of a topic, a lesson, or a text that a step names. */
 @Immutable
-data class Named(val title: String, val level: Level? = null)
+data class Named(val title: String, val level: Level? = null, val own: OwnText? = null)
 
 /** The topics, lessons, and texts that [routine] names, without those no longer in the app. Null until they are read. */
 @Composable
 fun rememberNamed(routine: Routine): Map<RoutineStep, Named>? {
-    val content = appContainer().content
+    val data = appContainer()
     val french = frenchUi()
     val steps = remember(routine.items) { routine.items.map { it.step }.filter { it.kind.needsOf } }
     val named by produceState<Map<RoutineStep, Named>?>(if (steps.isEmpty()) emptyMap() else null, steps, french) {
-        value = content.named(steps, french)
+        if (steps.none { it.isOwnText }) value = data.named(steps, french)
+        // A text of the learner's own can be given another title meanwhile.
+        else data.texts.observe().collect { value = data.named(steps, french) }
     }
     return named?.mapValues { (_, it) -> it.copy(title = fr(it.title)) }
 }
 
-private suspend fun ContentRepository.named(steps: List<RoutineStep>, french: Boolean): Map<RoutineStep, Named> = buildMap {
+/** Whether this asks for a text that the learner added, or someone who sent the routine. */
+internal val RoutineStep.isOwnText: Boolean get() = kind == RoutineKind.NamedText && isOwnText(of.orEmpty())
+
+private suspend fun DataServices.named(steps: List<RoutineStep>, french: Boolean): Map<RoutineStep, Named> = buildMap {
     for (step in steps) named(step, french)?.let { put(step, it) }
 }
 
-private suspend fun ContentRepository.named(step: RoutineStep, french: Boolean): Named? = when (step.kind) {
-    RoutineKind.Topic -> topics().firstOrNull { it.id == step.of }?.let { Named(it.title(french)) }
-    RoutineKind.NamedLesson -> lessons().lessons.firstOrNull { it.id == step.of }?.let { Named(it.title(french), it.level) }
-    RoutineKind.NamedText -> reading().texts.firstOrNull { it.id == step.of }?.let { Named(it.title, it.level) }
+private suspend fun DataServices.named(step: RoutineStep, french: Boolean): Named? = when (step.kind) {
+    RoutineKind.Topic -> content.topics().firstOrNull { it.id == step.of }?.let { Named(it.title(french)) }
+    RoutineKind.NamedLesson -> content.lessons().lessons.firstOrNull { it.id == step.of }?.let { Named(it.title(french), it.level) }
+    RoutineKind.NamedText ->
+        if (step.isOwnText) texts.get(step.of.orEmpty())?.let { Named(it.title, it.own?.level, it.own) }
+        else content.reading().texts.firstOrNull { it.id == step.of }?.let { Named(it.title, it.level) }
     else -> null
 }
 
 /** What narrows [step], for a reminder to name it by: its tense, topic, lesson, or text. Null for any other step. */
-suspend fun ContentRepository.nameOf(step: RoutineStep, french: Boolean): String? =
+suspend fun DataServices.nameOf(step: RoutineStep, french: Boolean): String? =
     if (step.kind == RoutineKind.Conjugation) VerbTense.entries.firstOrNull { it.name == step.of }?.let { getString(it.label) } else named(step, french)?.title?.let(Punctuation::typographic)
 
 /** A step in a reminder, with how much of it is left. */
-suspend fun ContentRepository.reminderItem(left: ItemStatus, french: Boolean): String {
+suspend fun DataServices.reminderItem(left: ItemStatus, french: Boolean): String {
     val step = left.item.step
     val name = nameOf(step, french)
     return when {
@@ -146,15 +157,16 @@ fun stepName(step: RoutineStep, titles: Map<RoutineStep, String>): StepName {
     }
 }
 
-/** The circle before a step, with a tick once it is [done]. A screen reader hears that from its row. */
+/** The circle before a step, with a tick once it is [done], which a screen reader hears as a word of its row. */
 @Composable
 fun StepMark(done: Boolean, modifier: Modifier = Modifier) {
     val scheme = MaterialTheme.colorScheme
+    val said = stringResource(Res.string.action_done)
     Box(
         modifier.size(26.dp).then(if (done) Modifier.background(scheme.primary, CircleShape) else Modifier.border(2.dp, scheme.outlineVariant, CircleShape)),
         contentAlignment = Alignment.Center,
     ) {
-        if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(16.dp))
+        if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(16.dp).readAs(said))
     }
 }
 

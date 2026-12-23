@@ -33,6 +33,9 @@ import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.notes_title
+import app.ouilearn.ui.res.own_add
+import app.ouilearn.ui.res.own_change
+import app.ouilearn.ui.res.own_share
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
@@ -74,6 +77,7 @@ internal fun windowTitle(destination: NavDestination?): String {
         destination.hasRoute<SituationsRoute>() || destination.hasRoute<SituationRoute>() -> Res.string.info_situations_title
         destination.hasRoute<PractiseRoute>() -> Res.string.practice_situations
         destination.hasRoute<RoutineRoute>() || destination.hasRoute<RoutineStepRoute>() || destination.hasRoute<RoutineAddRoute>() ||
+            destination.hasRoute<CourseRoute>() || destination.hasRoute<CourseWeekRoute>() || destination.hasRoute<ShareCourseRoute>() ||
             destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() || destination.hasRoute<RoutinesRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
         destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title
@@ -99,6 +103,8 @@ internal fun argumentTitle(entry: NavBackStackEntry?): String? {
             app.ouilearn.core.phrases.PhraseKind.LinkingWords.name -> Res.string.phrase_linking_title
             else -> Res.string.phrase_expressions_title
         }
+        destination.hasRoute<OwnTextRoute>() -> if (entry.toRoute<OwnTextRoute>().id == null) Res.string.own_add else Res.string.own_change
+        destination.hasRoute<ShareTextRoute>() -> Res.string.own_share
         destination.hasRoute<EditRoute>() -> if (entry.toRoute<EditRoute>().id == null) Res.string.edit_new_title else Res.string.edit_title
         else -> return null
     }

@@ -13,7 +13,6 @@ package app.ouilearn.ui.share
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalLocale
 import app.ouilearn.data.SharePeriod
 import app.ouilearn.data.ShareSpan
 import app.ouilearn.ui.EnglishChoice
@@ -21,6 +20,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.inWords
+import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.rememberDateFormatter
@@ -132,7 +132,7 @@ internal fun dates(period: SharePeriod, today: LocalDate): String {
     val to = period.to
     val whole = write(to)
     val dayFirst = whole.first().isDigit()
-    val french = LocalLocale.current.language == "fr"
+    val french = interfaceLocale().language == "fr"
     fun day(date: LocalDate) = if (french && date.day == 1) "1er" else date.day.toString()
     val year = if (to.year == today.year) "" else if (dayFirst) " ${to.year}" else ", ${to.year}"
     return when {

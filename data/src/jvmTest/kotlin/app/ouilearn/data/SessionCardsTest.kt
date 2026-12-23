@@ -166,7 +166,7 @@ class SessionCardsTest {
             session.takeBack(session.lastStep()!!)
             val mark = session.lastStep()
             assertTrue(mark is SessionCards.Step.Mark)
-            assertEquals(untouched.current, session.takeBack(mark!!))
+            assertEquals(untouched.current, session.takeBack(mark))
             assertEquals(untouched.left, session.left)
             assertEquals(untouched.words(new = setOf("b")), session.words(new = setOf("b")))
             assertTrue(session.canUndo, "the answer before the mark can still go back")

@@ -84,7 +84,7 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 | `reviews` | autoincrement | Every review: rating, time taken, state before, and resulting interval. Used for stats and streaks |
 | `entry_topics` | `topic`, `entryId` | Which entries belong to which topic, across all decks |
 | `notes` | `entryId` | The learner's own note on a card. Bundled cards can have one too; deck updates never touch it (`Notes`) |
-| `free_notes`, `note_links`, `note_words` | `id`, `noteId` | The learner's free notes, the pages they are linked to, and the words added to the cards from them |
+| `free_notes`, `note_links`, `note_words` | `id`, `noteId` | The learner's free notes, the texts they added to Reading (`OwnTexts`), their routines in weeks (`Courses`), the pages these are linked to, and the words added to the cards from them |
 | `note_versions`, `deleted_notes` | `noteId`, `id` | What a restore needs to know about notes of both kinds ([DATA.md](DATA.md#notes)) |
 | `lesson_records`, `lesson_marks` | `lessonId` | Each lesson's best run, and lessons marked done or not done by hand (`LessonProgress`) |
 | `gender_missed` | `entryId` | Nouns missed in Le or la, with `seq` for their order (`GenderHistory`) |
@@ -162,7 +162,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
-| [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `data/Routines`, `ui/routine` |
+| [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `data/Routines`, `data/Courses`, `ui/routine` |
 | [Streak](FEATURES.md#streak) | `StatsRepository`, `RoutineTracker`, `ActivityProgress` |
 | [Progress](FEATURES.md#progress) | `ui/stats` |
 | [Sharing progress](FEATURES.md#sharing-progress) | `ui/share`, `data/SharedProgress.kt` |
@@ -209,6 +209,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 
 1. The quick checks:
    - the generated Québec, Android, and iOS strings are current (`build_quebec_strings.py --check`, `build_android_strings.py --check`, `build_ios_strings.py --check`)
+   - the list of names for routines in weeks is current (`build_course_routines.py --check`)
    - every sound has a licence entry (`check_assets.py`)
    - every source file has its notice (`license_headers.py --check`)
    - the repository rules hold (`check_repo.py`)

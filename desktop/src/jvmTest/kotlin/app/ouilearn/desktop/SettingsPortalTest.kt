@@ -51,12 +51,8 @@ class SettingsPortalTest {
         override fun getObjectPath(): String = SettingsPortal.OBJECT_PATH
     }
 
-    /** What the portal answers for a setting it doesn't have, by its D-Bus error name. */
-    private class NotFound(message: String) : DBusExecutionException(message) {
-        init {
-            type = "org.freedesktop.portal.Error.NotFound"
-        }
-    }
+    /** What the portal answers for a setting it doesn't have. */
+    private class NotFound(message: String) : DBusExecutionException(message)
 
     private lateinit var daemon: EmbeddedDBusDaemon
     private lateinit var service: DBusConnection

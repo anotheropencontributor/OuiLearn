@@ -51,6 +51,7 @@ import androidx.datastore.core.IOException
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FocusWidth
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.PageScaffold
@@ -183,14 +184,21 @@ private fun Moved(icon: ImageVector, name: String, line: String, onOpen: (() -> 
         horizontalArrangement = Arrangement.spacedBy(Spacing.l),
     ) {
         Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(24.dp))
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(name, style = MaterialTheme.typography.titleSmall)
-            Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        if (onOpen != null) {
-            val spoken = stringResource(Res.string.moved_open_spoken, name)
-            FilledTonalButton(onClick = onOpen, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken }) {
-                Text(stringResource(Res.string.moved_open))
+        EndOrUnder(
+            end = {
+                if (onOpen != null) {
+                    val spoken = stringResource(Res.string.moved_open_spoken, name)
+                    FilledTonalButton(onClick = onOpen, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = spoken }) {
+                        Text(stringResource(Res.string.moved_open))
+                    }
+                }
+            },
+            modifier = Modifier.weight(1f),
+            gap = Spacing.l,
+        ) {
+            Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(name, style = MaterialTheme.typography.titleSmall)
+                Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }

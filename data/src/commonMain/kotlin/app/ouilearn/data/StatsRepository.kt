@@ -345,7 +345,9 @@ class StatsRepository(
      */
     private fun <T> withDay(block: (Settings, Long) -> Flow<T>): Flow<T> = settings.settings.flatMapLatest { s ->
         flow {
-            var start = StudyDay(s.dayStartHour).start(nowMillis())
+            // Both, for the date line, as in [studyDays].
+            fun dayOf(time: Long) = StudyDay(s.dayStartHour).let { it.dayNumber(time) to it.start(time) }
+            var shown = dayOf(nowMillis())
             emit(nowMillis())
             while (true) {
                 // A coroutine's delay stops counting while the phone sleeps, so check the clock every
@@ -355,9 +357,9 @@ class StatsRepository(
                 val before = nowMillis()
                 delay((StudyDay(s.dayStartHour).end(before) - before + 1_000).coerceIn(1_000, DAY_CHECK_MS))
                 val now = nowMillis()
-                val current = StudyDay(s.dayStartHour).start(now)
-                if (current != start) {
-                    start = current
+                val current = dayOf(now)
+                if (current != shown) {
+                    shown = current
                     emit(now)
                 }
             }

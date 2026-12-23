@@ -47,6 +47,10 @@ SLUG_WORDS = 6
 # The lessons whose phrases belong to one region or register, so the card says so.
 REGION = {"b1-quebec": "qc", "b2-quebec-speech": "qc", "c1-slang": "fr"}
 REGISTER = {"b1-quebec": "familier", "b2-quebec-speech": "familier", "b2-casual": "familier", "c1-slang": "populaire", "c2-older-french": "littéraire"}
+# Phrases of those lessons that are less marked than the rest.
+PHRASE_REGISTER = {"ls-b1-quebec-on-va-magasiner-samedi": None, "ls-b1-quebec-bonne-fin-de-semaine": None,
+                   "ls-c1-slang-c-est-ouf": "familier", "ls-c1-slang-il-est-relou-lui": "familier",
+                   "ls-c1-slang-c-est-chelou-ce-truc": "familier", "ls-c1-slang-ca-me-saoule": "familier"}
 
 
 def slug(text):
@@ -107,8 +111,9 @@ def entries():
         for phrase in lesson.get("phrases", []):
             eid = unique(f"ls-{lid}-{slug(phrase['fr'])}", seen)
             entry = {"id": eid, "type": "sentence", "level": lesson["level"], "term": phrase["fr"], "en": [phrase["en"]]}
-            if lid in REGISTER:
-                entry["register"] = REGISTER[lid]
+            register = PHRASE_REGISTER.get(eid, REGISTER.get(lid))
+            if register:
+                entry["register"] = register
             if lid in REGION:
                 entry["region"] = REGION[lid]
             others = [a for a in accepted.get(phrase["fr"], []) if a != phrase["fr"]]

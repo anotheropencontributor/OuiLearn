@@ -13,7 +13,7 @@ package app.ouilearn.ui.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalLocale
+import app.ouilearn.ui.components.interfaceLocale
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.isoDayNumber
@@ -46,7 +46,7 @@ actual fun dayName(day: DayOfWeek, style: DayNameStyle): String {
 
 @Composable
 actual fun weekStart(): DayOfWeek {
-    val locale = interfaceLocale()
+    val locale = locale()
     return remember(locale) {
         val calendar = NSCalendar(calendarIdentifier = NSCalendarIdentifierGregorian)
         calendar.locale = locale
@@ -57,7 +57,7 @@ actual fun weekStart(): DayOfWeek {
 
 @Composable
 actual fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String {
-    val locale = interfaceLocale()
+    val locale = locale()
     return remember(style, locale) {
         val formatter = NSDateFormatter()
         formatter.locale = locale
@@ -90,7 +90,7 @@ actual fun is24HourClock(): Boolean = remember {
 
 @Composable
 actual fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String {
-    val locale = interfaceLocale()
+    val locale = locale()
     return remember(is24Hour, locale) {
         val formatter = NSDateFormatter()
         formatter.locale = locale
@@ -108,7 +108,7 @@ actual fun rememberTimeFormatter(is24Hour: Boolean): (minutes: Int) -> String {
 
 @Composable
 actual fun percent(fraction: Double): String {
-    val locale = interfaceLocale()
+    val locale = locale()
     val formatter = remember(locale) {
         NSNumberFormatter().apply {
             numberStyle = NSNumberFormatterPercentStyle
@@ -122,13 +122,13 @@ private val UTC = NSTimeZone.timeZoneForSecondsFromGMT(0)
 
 /** The locale the interface is shown in, as Foundation's formatters take it. */
 @Composable
-private fun interfaceLocale(): NSLocale {
-    val tag = LocalLocale.current.toLanguageTag()
+private fun locale(): NSLocale {
+    val tag = interfaceLocale().toLanguageTag()
     return remember(tag) { NSLocale(localeIdentifier = tag) }
 }
 
 @Composable
 private fun rememberFormatter(): NSDateFormatter {
-    val locale = interfaceLocale()
+    val locale = locale()
     return remember(locale) { NSDateFormatter().apply { this.locale = locale } }
 }

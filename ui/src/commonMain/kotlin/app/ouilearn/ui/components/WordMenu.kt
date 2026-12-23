@@ -12,10 +12,11 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalClipboard
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.Flag
+import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.flag_ignored_action
@@ -55,11 +56,11 @@ fun EntryRow.menuState(queued: Boolean = false): WordMenuState = WordMenuState(
  * mark it as known well, set it aside or bring it back, and copy its French. They do what the same
  * buttons on the word's page do, through the one review queue.
  */
-@Suppress("DEPRECATION")
 @Composable
 fun WordMenu(word: () -> WordMenuState?, onOpen: () -> Unit, content: @Composable () -> Unit) {
     val container = appContainer()
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     val open = stringResource(Res.string.action_open_entry)
     val addToCards = stringResource(Res.string.word_add)
     val mastered = stringResource(Res.string.flag_mastered_action)
@@ -84,7 +85,7 @@ fun WordMenu(word: () -> WordMenuState?, onOpen: () -> Unit, content: @Composabl
                         add(MenuAction(ignore) { flag(w.id, Flag.Ignored) })
                     }
                 }
-                add(MenuAction(copy) { clipboard.setText(AnnotatedString(w.french)) })
+                add(MenuAction(copy) { scope.launch { val _ = clipboard.setText(w.french) } })
             }
         },
         content = content,

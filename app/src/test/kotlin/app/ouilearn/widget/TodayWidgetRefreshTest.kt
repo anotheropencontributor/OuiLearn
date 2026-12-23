@@ -58,8 +58,9 @@ class TodayWidgetRefreshTest {
         TodayWidget.scheduleNext(app, 4, now)
         val alarms = shadowOf(app.getSystemService(AlarmManager::class.java))
         val alarm = alarms.scheduledAlarms.single()
-        assertEquals(AlarmManager.RTC, alarm.type)
+        assertEquals(AlarmManager.RTC, alarm.getType())
         assertEquals(dayStart, alarm.triggerAtMs)
+        @Suppress("DEPRECATION")
         val intent = shadowOf(alarm.operation).savedIntent
         assertEquals(TodayWidget.ACTION_REFRESH, intent.action)
         assertEquals(ComponentName(app, TodayWidgetReceiver::class.java), intent.component)
@@ -69,6 +70,6 @@ class TodayWidgetRefreshTest {
         assertEquals(1, alarms.scheduledAlarms.size)
 
         TodayWidget.cancelRefresh(app)
-        assertNull(alarms.nextScheduledAlarm)
+        assertNull(alarms.peekNextScheduledAlarm())
     }
 }

@@ -44,7 +44,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -255,7 +254,7 @@ enum class InfoSlider(
         title = Res.string.settings_speech_rate,
         range = 0.5f..1.5f,
         steps = 9,
-        format = { oneDecimal(it.toDouble(), LocalLocale.current.language == "fr") + "×" },
+        format = { oneDecimal(it.toDouble(), interfaceLocale().language == "fr") + "×" },
         get = { it.speechRate },
         set = { s, v -> s.copy(speechRate = (kotlin.math.round(v * 10) / 10f).coerceIn(0.5f, 1.5f)) },
     ),

@@ -164,7 +164,7 @@ fun ActionRow(title: String, summary: String? = null, onClick: () -> Unit) {
         content = { Text(title) },
         colors = RowColors,
         supportingContent = summary?.let { { Text(it) } },
-        modifier = Modifier.clickable(onClick = onClick),
+        modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
     )
 }
 
@@ -185,7 +185,7 @@ fun <T> ChoiceRow(
         content = { Text(title) },
         colors = RowColors,
         supportingContent = { Text(current) },
-        modifier = Modifier.clickable { open = true },
+        modifier = Modifier.clickable(role = Role.Button) { open = true },
     )
     if (open) {
         AlertDialog(

@@ -29,28 +29,28 @@ import app.ouilearn.data.Progress
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 /** What Conjugation keeps of a question: a card at its verb's level, and its place in the score. */
-@OptIn(ExperimentalCoroutinesApi::class)
 class ConjugationCardTest {
+    @get:Rule
+    val main = MainThread()
     private lateinit var db: OuiDatabase
     private lateinit var deck: DeckRepository
     private lateinit var vm: ConjugationViewModel
@@ -65,7 +65,6 @@ class ConjugationCardTest {
 
     @Before
     fun setUp() = runBlocking {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
         db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -80,7 +79,7 @@ class ConjugationCardTest {
         val activity = Progress(db, scope).activity
         val setup = ConjugationSetup(FileKeyValueStore(File(folder, "conjugation.json").path))
         open = {
-            ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db), { finished++ }) { _, _ -> kept++ }.also {
+            main.model(ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db), { finished++ }) { _, _ -> kept++ }).also {
                 it.loadVerbs(settings.current())
                 withTimeout(10_000) { while (it.verbs.value == null) delay(20) }
             }
@@ -89,14 +88,14 @@ class ConjugationCardTest {
     }
 
     @After
-    fun tearDown() {
-        scope.cancel()
+    fun tearDown() = runBlocking {
+        main.stopModels()
+        scope.coroutineContext.job.cancelAndJoin()
         db.close()
-        Dispatchers.resetMain()
     }
 
     @Test
-    fun aCardFromAVerbOutsideTheLearnersLevelsKeepsTheVerbsLevel() = runBlocking {
+    fun aCardFromAVerbOutsideTheLearnersLevelsKeepsTheVerbsLevel() = runBlocking(Dispatchers.Main) {
         vm.start()
         val question = vm.asked.value!!.question
         assertEquals("v-parler", question.verbId)
@@ -115,7 +114,7 @@ class ConjugationCardTest {
 
     /** Today opens the trainer with the tenses of a lesson, and that round is done too. */
     @Test
-    fun aRoundOfOneTenseIsFinishedButLeavesTheLastResult() = runBlocking {
+    fun aRoundOfOneTenseIsFinishedButLeavesTheLastResult() = runBlocking(Dispatchers.Main) {
         vm.start(setOf(VerbTense.Present))
         while (vm.end.value == null) {
             assertEquals(0, finished)
@@ -127,7 +126,7 @@ class ConjugationCardTest {
     }
 
     @Test
-    fun aQuestionThatComesBackIsNotCountedAgain() = runBlocking {
+    fun aQuestionThatComesBackIsNotCountedAgain() = runBlocking(Dispatchers.Main) {
         vm.start()
         vm.selfGrade(false)
         assertEquals(0 to 1, vm.score.value)

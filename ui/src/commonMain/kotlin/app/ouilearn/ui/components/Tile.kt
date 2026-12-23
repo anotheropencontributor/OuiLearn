@@ -72,15 +72,16 @@ data class Tile(
  * its lines and bars level at the bottom. A name may take [nameLines] lines. Where one would need
  * more, at a large text size or on a narrow page, there are fewer columns, and in the end each tile
  * takes the whole width. It measures the room first, so it can't stand in a parent that asks for its
- * natural size ([IntrinsicSize]).
+ * natural size ([IntrinsicSize]). While the page slides in, only the first [rows] are there.
  */
 @Composable
-fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2, nameLines: Int = 1) {
+fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2, nameLines: Int = 1, rows: Int = Int.MAX_VALUE) {
+    val there = if (slidIn()) Int.MAX_VALUE else rows
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val fit = tileFit(tiles, columns, nameLines)
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
             if (fit != null) {
-                tiles.chunked(fit.columns).forEach { row ->
+                tiles.chunked(fit.columns).take(there).forEach { row ->
                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
                         val bars = row.any { it.progress != null }
                         row.forEach { TileInGrid(it, fit, bars, Modifier.weight(1f).fillMaxHeight()) }
@@ -88,7 +89,7 @@ fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2,
                     }
                 }
             } else {
-                tiles.forEach { TileInRow(it) }
+                tiles.take(there).forEach { TileInRow(it) }
             }
         }
     }
@@ -151,20 +152,24 @@ private fun BoxWithConstraintsScope.tileFit(tiles: List<Tile>, columns: Int, nam
     val names = tiles.map { it.name }
     val chosen = tiles.mapNotNull { it.chosen }
     val inset = if (nameLines == 1) Spacing.l else Spacing.m
-    return tileFits(columns, nameLines, inset, style.fontSize).firstOrNull { fit ->
+    return tileFits(tiles.size, columns, nameLines, inset, style.fontSize).firstOrNull { fit ->
         val room = (maxWidth - TILE_GAP * (fit.columns - 1)) / fit.columns - inset * 2
         labelsFit(names, room, style, min = fit.nameSize, lines = nameLines) &&
             labelsFit(chosen, room - TILE_ICON - Spacing.s, small, min = small.fontSize)
     }
 }
 
-private fun tileFits(columns: Int, nameLines: Int, inset: Dp, size: TextUnit): List<TileFit> =
-    (columns downTo minOf(columns, 2)).map { TileFit(it, nameLines, inset, size) } +
+/** What to try for [count] tiles, best first. In a wide grid, no tile is left alone in the last row. */
+private fun tileFits(count: Int, columns: Int, nameLines: Int, inset: Dp, size: TextUnit): List<TileFit> =
+    (columns downTo minOf(columns, 2)).filter { it <= NARROW_GRID || count % it != 1 }.map { TileFit(it, nameLines, inset, size) } +
         if (nameLines == 1) emptyList() else listOf(0.95f, 0.9f, 0.83f).map { TileFit(2, nameLines, inset, size * it) }
 
 /** Between two tiles, across and down. */
 internal val TILE_GAP = 10.dp
 private val TILE_ICON = 32.dp
+
+/** A grid of up to this many columns keeps them, even with a tile alone at its end. */
+private const val NARROW_GRID = 4
 private val TILE_BAR = 4.dp
 
 /** Whether text is well above its usual size, by the app's setting or the device's. */
@@ -231,7 +236,7 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
             TileIcon(tile)
             Column(Modifier.weight(1f)) {
                 tile.chosen?.let { Text(it, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold) }
-                Text(tile.name, style = MaterialTheme.typography.titleSmall)
+                Text(tile.name, style = MaterialTheme.typography.titleSmall, autoSize = WholeWords(min = 10.sp, max = MaterialTheme.typography.titleSmall.fontSize))
                 tile.line?.let { TileLine(tile, it, maxLines = Int.MAX_VALUE) }
                 if (tile.progress != null) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
             }
@@ -249,7 +254,7 @@ private fun TileLine(tile: Tile, line: String, maxLines: Int, minLines: Int = 1)
         maxLines = maxLines,
         minLines = minLines,
         overflow = TextOverflow.Ellipsis,
-        modifier = if (tile.spoken == line) Modifier else Modifier.semantics { contentDescription = tile.spoken.orEmpty() },
+        modifier = if (tile.spoken == line) Modifier else Modifier.readAs(tile.spoken.orEmpty()),
     )
 }
 

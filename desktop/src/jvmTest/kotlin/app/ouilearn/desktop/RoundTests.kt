@@ -74,8 +74,7 @@ abstract class RoundTests {
 
     @AfterTest
     fun tearDown() {
-        // The database stays open: an end page can still be reading from it, and closing it then crashes the test process.
-        container.speaker.stop()
+        container.quit()
         Locale.setDefault(before)
         Dispatchers.resetMain()
     }

@@ -131,7 +131,7 @@
         <item quantity="many">%1$d mots reviennent plus tard aujourd’hui</item>
         <item quantity="other">%1$d mots reviennent plus tard aujourd’hui</item>
     </plurals>
-    <string name="today_steps_line">Ensuite, les cartes du jour seront finies.</string>
+    <string name="today_steps_line">Ensuite, les cartes du jour seront terminées.</string>
     <string name="today_steps_note">Le bouton affichera « Étudier » dès qu’ils seront prêts.</string>
     <plurals name="today_max_title">
         <item quantity="one">%1$d révision faite</item>
@@ -200,7 +200,7 @@
     </plurals>
     <string name="today_next">La suite pour vous</string>
     <string name="today_else">Autre chose</string>
-    <string name="today_unfinished">Pas encore fini</string>
+    <string name="today_unfinished">Pas encore terminé</string>
     <string name="today_lesson">Leçon</string>
     <string name="today_text">Texte</string>
     <string name="today_level_form">%2$s %1$s</string>
@@ -221,7 +221,6 @@
     <string name="today_practice">Exercices</string>
     <string name="today_edit">Modifier</string>
     <string name="today_add">Ajouter</string>
-    <string name="today_see_all">Tout voir</string>
     <string name="today_move_earlier">Placer « %1$s » plus tôt</string>
     <string name="today_move_later">Placer « %1$s » plus loin</string>
     <string name="today_take_off">Retirer « %1$s » d’Aujourd’hui</string>
@@ -238,9 +237,12 @@
         <item quantity="many">Vérifier %1$d mots</item>
         <item quantity="other">Vérifier %1$d mots</item>
     </plurals>
-    <string name="today_tile_topics">Mots par sujet</string>
+    <string name="today_tile_topics">Mots par thème</string>
     <string name="today_practice_notes">Exercices et notes</string>
     <string name="today_tile_notes">Écrivez la première</string>
+    <string name="today_tile_listening">Lecture à voix haute</string>
+    <string name="today_tile_say">Que diriez-vous ?</string>
+    <string name="today_tile_situations">Trouvez l’expression</string>
     <string name="today_short_text">Texte court</string>
     <string name="today_minute">Quand vous avez une minute</string>
     <string name="today_your_words">Vos mots jusqu’ici</string>
@@ -466,7 +468,7 @@
     <string name="entry_participle_noun">Nom : %1$s. Le participe présent est %2$s.</string>
     <string name="entry_participle_adjective_noun">Adjectif et nom : %1$s. Le participe présent est %2$s.</string>
     <string name="entry_participle_from_verb">Du verbe %1$s, dont le participe présent est %2$s.</string>
-    <string name="rewards_sheet_intro">Points et étoiles facultatifs gagnés au fil de vos révisions, leçons et exercices. La répétition espacée reste votre file principale.</string>
+    <string name="rewards_sheet_intro">Points et étoiles facultatifs gagnés au fil de vos révisions, leçons et exercices. La répétition espacée reste le cœur de votre apprentissage.</string>
     <string name="rewards_row_reviews">Révisions de cartes (FSRS)</string>
     <plurals name="rewards_count_reviews">
         <item quantity="one">%1$d révision</item>
@@ -545,7 +547,7 @@
     <string name="entry_include">Inclure</string>
     <string name="entry_include_word_named">Inclure %1$s</string>
     <string name="entry_include_word">Inclure ce mot</string>
-    <string name="entry_exclude_again">L’exclure à nouveau</string>
+    <string name="entry_exclude_again">L’exclure de nouveau</string>
     <string name="entry_excluded">Région : %1$s. Vous n’étudiez que les mots régionaux de votre région, donc celui-ci est exclu de vos nouvelles cartes. Ajoutez-le pour l’apprendre quand même.</string>
     <string name="entry_excluded_paused">Région : %1$s. Vous n’étudiez que les mots régionaux de votre région, donc les révisions de celui-ci sont en pause. Votre progression est conservée.</string>
     <string name="entry_excluded_included">Région : %1$s. Vous avez inclus ce mot, donc vous l’apprenez et le révisez même si vous n’étudiez que les mots régionaux de votre région.</string>
@@ -569,7 +571,7 @@
     <string name="note_unsaved">pas encore enregistrée</string>
     <string name="note_title_hint">Titre</string>
     <string name="note_text_hint">Écrivez ou collez ce que vous voulez</string>
-    <string name="note_word_hint">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
+    <string name="note_word_hint">Touchez un mot français pour voir ce qu’il veut dire</string>
     <string name="note_put_back">Remettre le texte</string>
     <string name="note_too_long">C’est trop long pour une note : rien n’a été ajouté. Une note contient jusqu’à %1$s caractères.</string>
     <string name="note_title_too_long">Un titre contient jusqu’à %1$s caractères. Le reste peut aller dans la note.</string>
@@ -697,7 +699,7 @@
     <string name="edit_type">Type</string>
     <string name="edit_gender_ask">Si c’est un nom, son genre</string>
     <string name="edit_gender_both">Les deux</string>
-    <string name="edit_gender_help">Avec un genre, la carte montre un ou une, et Le ou la ? peut vous interroger dessus.</string>
+    <string name="edit_gender_help">Si vous indiquez un genre, la carte montre un ou une, et « Le ou la ? » peut vous interroger sur ce nom.</string>
     <string name="edit_gender_shown">Sur la carte : %1$s</string>
     <string name="edit_more">Plus de détails</string>
     <string name="edit_level">Niveau</string>
@@ -706,7 +708,7 @@
     <string name="edit_example_fr">Phrase d’exemple (français)</string>
     <string name="edit_example_en">Traduction de l’exemple</string>
     <string name="edit_notes">Notes</string>
-    <string name="edit_discard_title">Abandonner les modifications ?</string>
+    <string name="edit_discard_title">Abandonner les modifications ?</string>
     <string name="edit_discard_body">Vos modifications de cette carte n’ont pas été enregistrées.</string>
     <string name="action_discard">Abandonner</string>
 
@@ -767,9 +769,9 @@
     <string name="progress_streak_none">Atteignez votre objectif pour commencer une série</string>
     <string name="progress_history">Calendrier et révisions</string>
     <plurals name="progress_days_this_month">
-        <item quantity="one">%1$d jour de révision ce mois-ci</item>
-        <item quantity="many">%1$d jours de révision ce mois-ci</item>
-        <item quantity="other">%1$d jours de révision ce mois-ci</item>
+        <item quantity="one">%1$d jour d’étude ce mois-ci</item>
+        <item quantity="many">%1$d jours d’étude ce mois-ci</item>
+        <item quantity="other">%1$d jours d’étude ce mois-ci</item>
     </plurals>
     <plurals name="progress_goal_streak">
         <item quantity="one">objectif atteint %1$d jour d’affilée</item>
@@ -882,14 +884,14 @@
 
     <string name="settings_region_primary">Votre français</string>
     <string name="settings_show_other_region">Afficher les équivalents régionaux</string>
-    <string name="settings_show_other_region_help">Voir les équivalents québécois et français côte à côte sur chaque carte</string>
+    <string name="settings_show_other_region_help">Voir côte à côte, sur chaque carte, les équivalents employés au Québec et en France</string>
     <string name="settings_study_other_region">Étudier les cartes propres à l’autre région</string>
     <string name="settings_study_other_region_help">Inclure les mots et expressions propres à l’autre région. Sinon, ils restent dans Parcourir et les thèmes, marqués comme exclus, et vous pouvez inclure chacun depuis sa page.</string>
     <string name="settings_tts_unavailable">Les réglages de synthèse vocale ne sont pas disponibles sur cet appareil</string>
     <string name="settings_study">Étude</string>
     <string name="settings_directions">Sens des cartes</string>
     <string name="settings_stagger">Voir le français d’abord</string>
-    <string name="settings_stagger_help">La carte anglais → français d’un mot attend le lendemain de votre première rencontre avec le français</string>
+    <string name="settings_stagger_help">La carte anglais → français d’un mot n’arrive que le lendemain du jour où vous avez vu ce mot en français pour la première fois</string>
     <string name="settings_listening_cards">Cartes d’écoute</string>
     <string name="settings_listening_cards_help">Écoutez un mot ou une phrase déjà rencontrés, puis retrouvez leur sens, ou écrivez ce que vous entendez si vous répondez en tapant. La carte d’écoute d’un mot arrive un autre jour que sa première carte. Il faut une voix française sur l’appareil.</string>
     <string name="settings_answer_mode">Façon de répondre</string>
@@ -907,7 +909,7 @@
     <string name="settings_max_reviews">Révisions maximum par jour</string>
     <string name="settings_daily_goal">Objectif quotidien</string>
     <string name="settings_retention">Taux de rappel visé</string>
-    <string name="settings_retention_help">Vos chances de vous souvenir d’une carte quand elle revient. Plus c’est haut, plus il y a de révisions.</string>
+    <string name="settings_retention_help">Vos chances de vous souvenir d’une carte quand elle revient. Plus le taux est élevé, plus il y a de révisions.</string>
     <string name="settings_study_days">Compter le temps en jours d’étude</string>
     <string name="settings_study_days_help">Une révision hier soir et une autre ce matin comptent comme un jour d’écart. Quand c’est désactivé, ce sont les heures exactes qui comptent, et les cartes étudiées tard le soir reviennent un peu plus tôt.</string>
     <string name="settings_pause_new">Suspendre les nouvelles cartes quand des révisions attendent</string>
@@ -972,7 +974,7 @@
     <string name="settings_about">Aide et à propos</string>
     <string name="settings_general">Général</string>
     <string name="settings_folder_general">Langue, votre français, rappels et gestes</string>
-    <string name="settings_effects">Mouvement et vibrations</string>
+    <string name="settings_effects">Animations et vibrations</string>
     <string name="settings_motion">Animations</string>
     <string name="settings_folder_effects">Vibrations, animations et célébrations</string>
     <string name="settings_folder_motion">Animations et célébrations</string>
@@ -1071,7 +1073,7 @@
     <string name="setup_backup_busy">Restauration de votre sauvegarde</string>
     <string name="setup_france_summary">Vous verrez aussi des mots du Québec</string>
     <string name="setup_quebec_summary">Vous verrez aussi des mots de France</string>
-    <string name="setup_look">Le thème suit votre appareil. Vous pouvez le changer, ainsi que les couleurs, dans les réglages.</string>
+    <string name="setup_look">Le thème et l’orthographe anglaise suivent l’appareil. Ils se changent dans les réglages, comme les couleurs.</string>
     <string name="setup_level">Quel est votre niveau de français ?</string>
     <string name="setup_level_none">Je débute</string>
     <string name="setup_level_none_summary">A1 · commencez par bonjour et merci</string>
@@ -1092,13 +1094,13 @@
     <string name="setup_done_soon">« %1$s » revient dans quelques minutes. Chaque fois que vous vous en souvenez, l’attente s’allonge.</string>
     <string name="setup_done_later">« %1$s » revient dans %2$s. Chaque fois que vous vous en souvenez, l’attente s’allonge.</string>
     <string name="setup_pace">Combien par jour ?</string>
-    <string name="setup_remind">Me le rappeler chaque jour</string>
+    <string name="setup_remind">M’envoyer un rappel chaque jour</string>
     <string name="setup_remind_at">À %1$s, seulement si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="setup_remind_open">À %1$s quand OuiLearn est ouvert, seulement si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="setup_go">Aller à Aujourd’hui</string>
     <string name="moved_title">Ce qui a changé de place</string>
     <string name="moved_body">Vos cartes, votre série et vos réglages sont tels que vous les avez laissés.</string>
-    <string name="moved_today">Aujourd’hui est plus court</string>
+    <string name="moved_today">La page Aujourd’hui est plus courte</string>
     <string name="moved_today_line">Vos cartes, une prochaine étape, vos exercices et Mes notes</string>
     <string name="moved_practice">Tous les exercices sont dans Apprendre</string>
     <string name="moved_practice_line">Conjugaison, Expressions et le reste</string>
@@ -1106,7 +1108,7 @@
     <string name="moved_situations_line">L’exercice est dans Apprendre, sous S’entraîner</string>
     <string name="moved_search">Une seule recherche pour tout</string>
     <string name="moved_search_line">Mots, leçons, grammaire et textes</string>
-    <string name="moved_progress">Progrès compte les mots que vous connaissez</string>
+    <string name="moved_progress">La page Progrès compte les mots connus</string>
     <string name="moved_progress_line">Et non les cartes : le nombre peut donc être différent</string>
     <string name="moved_progress_fewer">%1$s sur les %2$s que vous avez commencés. Rien n’a été supprimé.</string>
     <string name="moved_open">Ouvrir</string>
@@ -1160,9 +1162,9 @@
     <string name="round_answered">Réponses : %1$d</string>
     <string name="study_overview_fold">N’afficher que l’objectif quotidien</string>
     <string name="study_goal_folded">Objectif : %1$s</string>
-    <string name="settings_hide_tabs">Masquer les onglets en défilant</string>
+    <string name="settings_hide_tabs">Masquer les onglets pendant le défilement</string>
     <string name="settings_hide_tabs_help">Les onglets en bas d’un écran de téléphone, et les boutons de page d’une lecture longue, s’écartent quand vous faites défiler vers le bas et reviennent quand vous remontez ou arrivez à la fin. Avec TalkBack ou un clavier, ils restent toujours affichés.</string>
-    <string name="settings_hide_page_controls">Masquer les boutons de page en défilant</string>
+    <string name="settings_hide_page_controls">Masquer les boutons de page pendant le défilement</string>
     <string name="settings_hide_page_controls_help">Les boutons de page d’une lecture longue s’écartent quand vous faites défiler vers le bas et reviennent quand vous remontez ou arrivez à la fin. Avec VoiceOver ou un clavier, ils restent toujours affichés.</string>
     <string name="rail_side_left">Gauche</string>
     <string name="rail_side_right">Droite</string>
@@ -1215,7 +1217,7 @@
     <string name="topics_focused">Choisi</string>
     <string name="topics_study">S’entraîner</string>
     <string name="topics_practice_counts">Compter comme révisions</string>
-    <string name="topics_practice_counts_on">Vos réponses changent quand chaque mot revient en révision</string>
+    <string name="topics_practice_counts_on">Vos réponses décident du moment où chaque mot revient en révision</string>
     <string name="topics_free_note">Pratique libre : ne change pas vos révisions</string>
     <string name="topics_how">Comment ajouter ses mots à vos nouvelles cartes ?</string>
     <string name="topics_stop">Retirer ce thème</string>
@@ -1263,7 +1265,7 @@
 
     <string name="report_title">Signaler un problème sur cette carte</string>
     <string name="report_comment">Que faudrait-il changer ? (facultatif)</string>
-    <string name="report_privacy">Cela ouvre un ticket prérempli sur GitHub dans votre navigateur. Rien n’est publié tant que vous ne le soumettez pas. Vous pouvez écrire en français ou en anglais.</string>
+    <string name="report_privacy">Cela ouvre un signalement prérempli sur GitHub dans votre navigateur. Rien n’est publié tant que vous ne le soumettez pas. Vous pouvez écrire en français ou en anglais.</string>
     <string name="report_github_account">Les signalements passent par GitHub : il vous faut un compte GitHub gratuit pour en envoyer un. GitHub vous demande de vous connecter ou de créer un compte avant de publier votre signalement.</string>
     <string name="report_send">Continuer sur GitHub</string>
     <string name="problem_translation">La traduction est fausse</string>
@@ -1288,7 +1290,7 @@
     <string name="report_title_topic">Signaler un problème sur ce thème</string>
     <string name="feedback_feature">Proposer une fonctionnalité</string>
     <string name="feedback_bug">Signaler un bug</string>
-    <string name="feedback_help">Ouvre le suivi des tickets du projet dans votre navigateur</string>
+    <string name="feedback_help">Ouvre la page des demandes et des signalements du projet dans votre navigateur</string>
     <string name="feedback_bug_title_hint">Résumé court du bug</string>
     <string name="feedback_bug_body_hint">Ce qui s’est passé et comment le reproduire</string>
     <string name="feedback_feature_title_hint">Résumé court de l’idée</string>
@@ -1332,7 +1334,7 @@
         <item quantity="many">S’entraîner sur ces %1$d mots</item>
         <item quantity="other">S’entraîner sur ces %1$d mots</item>
     </plurals>
-    <string name="study_practise_slipped_note">S’entraîner dessus n’enregistre aucune révision.</string>
+    <string name="study_practise_slipped_note">Cet entraînement n’enregistre aucune révision.</string>
     <string name="study_easier_label">Mot plus facile</string>
     <string name="study_easier_title">Un mot plus facile</string>
     <string name="study_easier_body">Ce mot est sous votre niveau. Quelques-uns sont mêlés chaque jour à vos nouvelles cartes, pour vérifier que vous les connaissez. « Je connais » le marque tout de suite comme connu. Vous pouvez arrêter les mots plus faciles ici, depuis le menu pendant la révision ou dans les réglages.</string>
@@ -1344,7 +1346,7 @@
     <string name="folder_expanded">Ouvert</string>
     <string name="folder_collapsed">Fermé</string>
     <string name="about_author">Créé par %1$s</string>
-    <string name="settings_search">Rechercher un réglage</string>
+    <string name="settings_search">Chercher un réglage</string>
     <string name="settings_search_clear">Effacer la recherche</string>
     <string name="settings_search_none">Aucun réglage ne correspond à « %1$s ».</string>
     <string name="settings_limits">Limites quotidiennes</string>
@@ -1387,7 +1389,7 @@
     <string name="auto_backup_failed">Impossible d’enregistrer dans ce dossier. Choisissez-le de nouveau.</string>
     <string name="auto_backup_kept">Rien à sauvegarder pour l’instant. Les sauvegardes déjà présentes dans ce dossier n’ont pas été modifiées.</string>
     <string name="store_backup_title">Gardez une copie de votre progression</string>
-    <string name="store_backup_body">Cette copie de OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les Réglages, récupère tout.</string>
+    <string name="store_backup_body">Cette copie de OuiLearn vient du Microsoft Store. Quand elle est désinstallée, Windows supprime votre progression avec elle, et OuiLearn ne peut pas vous prévenir à ce moment-là.\n\nLes sauvegardes automatiques enregistrent une copie chaque jour dans le dossier de votre choix, par exemple Documents, qui reste en place quand l’application est supprimée. « Restaurer une sauvegarde », dans les réglages, récupère tout.</string>
     <string name="store_backup_choose">Choisir un dossier</string>
     <string name="store_backup_later">Plus tard</string>
     <string name="store_backup_note">Désinstaller cette copie du Microsoft Store supprime sa progression. Laissez les sauvegardes automatiques activées, ou exportez d’abord une sauvegarde.</string>
@@ -1475,7 +1477,7 @@
     <string name="gender_verb_compounds_body">Ils sont masculins, quel que soit le nom après le verbe : le porte-monnaie (la monnaie), le lave-vaisselle (la vaisselle). La garde-robe fait exception.</string>
     <string name="gender_doubles">Un mot, deux genres</string>
     <string name="gender_doubles_body">Ces mots changent de sens selon leur genre.</string>
-    <string name="gender_elision">Devant une voyelle ou un h</string>
+    <string name="gender_elision">Devant une voyelle ou un h muet</string>
     <string name="gender_elision_body">Le et la deviennent tous les deux l’ (l’arbre, l’heure), ce qui cache le genre. Apprenez ces noms avec un ou une : un arbre, une heure.</string>
     <string name="gender_masculine">Masculin</string>
     <string name="gender_feminine">Féminin</string>
@@ -1535,7 +1537,7 @@
         <item quantity="other">Masquer les %1$d leçons terminées</item>
     </plurals>
     <string name="sayit_tab_practice">S’entraîner</string>
-    <string name="practice_suggested">Va avec une leçon terminée</string>
+    <string name="practice_suggested">En lien avec une leçon terminée</string>
     <string name="practice_phrases">Expressions et phrases</string>
     <string name="practice_gender_line">Le genre, par terminaison et exception</string>
     <string name="practice_conjugation_line">Passé composé, imparfait et 15 autres</string>
@@ -1579,17 +1581,17 @@
     <string name="grammar_builds_on">S’appuie sur</string>
     <string name="grammar_in_texts">Dans les textes</string>
     <string name="grammar_also">Aussi dans</string>
-    <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée a de quoi s’entraîner, elle vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
+    <string name="info_practice_body">Des questions sur un seul point à la fois : le genre des noms, les terminaisons des verbes, les erreurs fréquentes, les expressions, les mots de liaison et quoi dire dans une situation. Vous pouvez aussi écouter un texte entier. Quand une leçon terminée propose un entraînement, il vient en premier.\n\nCes exercices sont en plus. Vos révisions et vos nouvelles cartes sont dans Aujourd’hui.</string>
     <string name="info_grammar_body">Tous les points de grammaire des leçons, à tous les niveaux. Chacun a une page avec ses leçons, celles sur lesquelles elles s’appuient, les erreurs fréquentes, de quoi s’entraîner et des phrases tirées des textes. Ouvrez une phrase pour lire la suite.</string>
-    <string name="shortcut_study">Réviser</string>
-    <string name="shortcut_study_long">Commencer à réviser</string>
+    <string name="shortcut_study">Étudier</string>
+    <string name="shortcut_study_long">Commencer à étudier</string>
     <string name="shortcut_lookup">Rechercher</string>
     <string name="shortcut_lookup_long">Rechercher un mot</string>
     <string name="shortcut_gender_long">S’entraîner au genre des noms</string>
     <string name="widget_name">Cartes du jour</string>
     <string name="widget_description">Les cartes qu’il reste aujourd’hui, votre objectif du jour et votre série</string>
-    <string name="widget_to_study">à réviser aujourd’hui</string>
-    <string name="widget_to_study_short">à réviser</string>
+    <string name="widget_to_study">à étudier aujourd’hui</string>
+    <string name="widget_to_study_short">à étudier</string>
     <string name="widget_done">C’est tout pour aujourd’hui</string>
     <string name="widget_setup">Ouvrez OuiLearn pour le configurer</string>
     <string name="widget_goal">Aujourd’hui : %1$d sur %2$d</string>
@@ -1597,15 +1599,15 @@
     <string name="widget_breakdown">À revoir : %1$d · Nouvelles cartes : %2$d</string>
 
     <!-- Progress: study calendar and hard words -->
-    <string name="stats_calendar">Calendrier de révision</string>
+    <string name="stats_calendar">Calendrier d’étude</string>
     <plurals name="stats_days_studied">
-        <item quantity="one">%1$d jour de révision</item>
-        <item quantity="many">%1$d jours de révision</item>
-        <item quantity="other">%1$d jours de révision</item>
+        <item quantity="one">%1$d jour d’étude</item>
+        <item quantity="many">%1$d jours d’étude</item>
+        <item quantity="other">%1$d jours d’étude</item>
     </plurals>
     <string name="stats_prev_month">Mois précédent</string>
     <string name="stats_next_month">Mois suivant</string>
-    <string name="stats_calendar_studied">Révisé</string>
+    <string name="stats_calendar_studied">Étudié</string>
     <string name="stats_calendar_goal_met">Objectif atteint</string>
     <!-- 0.3.0: lessons and the easier-word list -->
     <string name="sayit_tab_lessons">Leçons</string>
@@ -1646,7 +1648,7 @@
     <string name="lesson_build_tap">Touchez les mots ci-dessous pour construire la phrase.</string>
     <string name="lesson_build_clear">Recommencer</string>
     <string name="lesson_new_best">Nouveau record</string>
-    <string name="lesson_not_done_yet">Quatre bonnes réponses sur cinq terminent la leçon.</string>
+    <string name="lesson_not_done_yet">Il faut quatre bonnes réponses sur cinq pour terminer la leçon.</string>
     <string name="lesson_next">Ensuite : %1$s</string>
     <string name="lesson_practise_step">S’entraîner : %1$s</string>
     <string name="lesson_practise_tense">S’entraîner : %1$s</string>
@@ -1845,6 +1847,94 @@
     <string name="reading_byline_written">Écrit pour OuiLearn</string>
     <string name="reading_source_written">Écrit pour OuiLearn. Le texte et sa traduction anglaise sont sous licence CC BY-SA 4.0.</string>
     <string name="reading_source_open">%1$s, %2$s (%3$d). Texte officiel français, réutilisé sous la Licence Ouverte 2.0 d’Etalab. Source : %4$s. Traduction anglaise écrite pour OuiLearn, sous licence CC BY-SA 4.0.</string>
+    <string name="own_texts">Vos textes</string>
+    <string name="own_add">Ajouter un texte</string>
+    <string name="own_none">Ajoutez un texte en français que vous voulez lire, comme une chanson ou un message.</string>
+    <string name="own_yours">Un de vos textes</string>
+    <string name="own_no_level">Sans niveau</string>
+    <string name="own_with_english">avec traduction</string>
+    <string name="own_field">Le texte</string>
+    <string name="own_field_help">Collez ou écrivez un texte en français. Un message que vous avez reçu convient aussi.</string>
+    <string name="own_field_english">Pour ajouter la traduction en anglais d’un paragraphe, commencez une ligne en dessous par « en | ».</string>
+    <string name="own_title">Titre (facultatif)</string>
+    <string name="own_title_en">Titre en anglais (facultatif)</string>
+    <string name="own_from">Provenance (facultative)</string>
+    <string name="own_preview">Votre texte s’affiche ici à mesure que vous l’écrivez.</string>
+    <string name="own_level">Niveau (facultatif)</string>
+    <string name="own_add_button">Ajouter à Lecture</string>
+    <string name="own_stays">Il reste sur cet appareil tant que vous ne le partagez pas.</string>
+    <string name="own_show">Voir le texte</string>
+    <string name="own_too_long">Ce texte compte %1$s caractères, anglais compris. Le maximum est de %2$s.</string>
+    <string name="own_new">Nouveau texte</string>
+    <string name="own_change">Modifier ce texte</string>
+    <string name="own_delete">Supprimer ce texte</string>
+    <string name="own_deleted">Texte supprimé</string>
+    <string name="own_unchecked">OuiLearn n’a pas vérifié le français de ce texte.</string>
+    <string name="own_source">Vous avez ajouté ce texte. OuiLearn n’en a pas vérifié le français.</string>
+    <string name="own_discard">Ce que vous avez écrit sur cette page n’a pas été enregistré.</string>
+    <string name="own_same_title">Vous avez déjà un texte qui porte ce titre.</string>
+    <string name="own_replace">Remplacer l’ancien</string>
+    <string name="own_replaced">Ancien texte remplacé</string>
+    <string name="own_keep_both">Garder les deux</string>
+    <string name="own_same">Vous avez déjà ce texte.</string>
+    <string name="own_open">L’ouvrir</string>
+    <string name="own_newer">Ce texte nécessite une version plus récente de OuiLearn. Mettez l’application à jour, puis ouvrez de nouveau le message.</string>
+    <string name="own_share">Partager ce texte</string>
+    <string name="own_share_body">Envoyez-le à quelqu’un ou à votre autre appareil.</string>
+    <string name="own_share_rights">Ne partagez qu’un texte que vous avez écrit ou que vous avez le droit de copier.</string>
+    <string name="own_share_how">Pour le lire dans OuiLearn, copiez tout ce message. Ouvrez ensuite Apprendre, Lecture, Ajouter un texte, et collez-le.</string>
+    <plurals name="own_paragraphs">
+        <item quantity="one">%1$d paragraphe</item>
+        <item quantity="many">%1$d paragraphes</item>
+        <item quantity="other">%1$d paragraphes</item>
+    </plurals>
+    <string name="own_error_level">%1$s n’est pas un niveau. Les niveaux sont A1, A2, B1, B2, C1 et C2.</string>
+    <string name="own_error_word">OuiLearn ne connaît pas le mot « %1$s ». Une ligne peut commencer par title, title in English, level, from, fr ou en, ou être un paragraphe en français.</string>
+    <string name="own_error_twice">Il y a déjà une ligne « %1$s » plus haut. Seule celle-là est utilisée.</string>
+    <string name="own_error_line_long">« %1$s » peut compter jusqu’à %3$d caractères. Ici, il y en a %2$d.</string>
+    <string name="own_error_english">Cette ligne en anglais n’a pas de français au-dessus. Chaque ligne « en » va sous son paragraphe.</string>
+    <string name="own_error_title">Il manque le titre. Sous cette ligne, ajoutez « title | » et le titre en français.</string>
+    <string name="own_error_end">Le texte s’arrête ici sans « :end » : la suite manque peut-être.</string>
+    <string name="own_error_french">Il n’y a aucun paragraphe en français.</string>
+    <plurals name="own_error_more">
+        <item quantity="one">Il y en a encore %1$s plus loin.</item>
+        <item quantity="many">Il y en a encore %1$s plus loin.</item>
+        <item quantity="other">Il y en a encore %1$s plus loin.</item>
+    </plurals>
+    <plurals name="errors_count">
+        <item quantity="one">%1$d chose à corriger</item>
+        <item quantity="many">%1$d choses à corriger</item>
+        <item quantity="other">%1$d choses à corriger</item>
+    </plurals>
+    <string name="errors_line">Ligne %1$d</string>
+    <string name="errors_copy">Copier les erreurs</string>
+    <string name="errors_copied">Erreurs copiées</string>
+    <string name="errors_paste_again">Coller de nouveau</string>
+    <string name="errors_leave_out">Les laisser de côté</string>
+    <string name="errors_rest">Le reste du texte</string>
+    <plurals name="errors_copy_text">
+        <item quantity="one">OuiLearn n’a pas pu utiliser %1$d élément de ce texte. La ligne 1 est « OuiLearn-text:1: ».</item>
+        <item quantity="many">OuiLearn n’a pas pu utiliser %1$d éléments de ce texte. La ligne 1 est « OuiLearn-text:1: ».</item>
+        <item quantity="other">OuiLearn n’a pas pu utiliser %1$d éléments de ce texte. La ligne 1 est « OuiLearn-text:1: ».</item>
+    </plurals>
+    <string name="errors_copy_end">Les autres lignes sont bonnes. Corrigez celles-ci et renvoyez tout le texte.</string>
+    <string name="routine_included">Inclus</string>
+    <plurals name="routine_texts_come">
+        <item quantity="one">Un texte accompagne cette routine. Il sera ajouté à Lecture, sous Vos textes. OuiLearn n’en a pas vérifié le français.</item>
+        <item quantity="many">%1$d textes accompagnent cette routine. Ils seront ajoutés à Lecture, sous Vos textes. OuiLearn n’en a pas vérifié le français.</item>
+        <item quantity="other">%1$d textes accompagnent cette routine. Ils seront ajoutés à Lecture, sous Vos textes. OuiLearn n’en a pas vérifié le français.</item>
+    </plurals>
+    <plurals name="routine_texts_missing">
+        <item quantity="one">Un texte de cette routine n’est pas dans le message, ou il en manque une partie. Son étape est donc laissée de côté. Demandez de nouveau le message entier.</item>
+        <item quantity="many">%1$d textes de cette routine ne sont pas dans le message, ou il en manque une partie. Leurs étapes sont donc laissées de côté. Demandez de nouveau le message entier.</item>
+        <item quantity="other">%1$d textes de cette routine ne sont pas dans le message, ou il en manque une partie. Leurs étapes sont donc laissées de côté. Demandez de nouveau le message entier.</item>
+    </plurals>
+    <plurals name="routine_share_texts">
+        <item quantity="one">Votre texte est envoyé en entier avec la routine. Ne partagez qu’un texte que vous avez écrit ou que vous avez le droit de copier.</item>
+        <item quantity="many">Vos %1$d textes sont envoyés en entier avec la routine. Ne partagez que des textes que vous avez écrits ou que vous avez le droit de copier.</item>
+        <item quantity="other">Vos %1$d textes sont envoyés en entier avec la routine. Ne partagez que des textes que vous avez écrits ou que vous avez le droit de copier.</item>
+    </plurals>
+    <string name="routine_share_long">Ensemble, les textes de cette routine sont trop longs pour un seul message. Retirez-en un, ou partagez les textes séparément.</string>
     <string name="reading_continue">Reprendre la lecture</string>
     <string name="reading_next_up">À lire ensuite à votre niveau</string>
     <string name="reading_page_of">Page %1$d sur %2$d</string>
@@ -1912,7 +2002,7 @@
     </plurals>
     <string name="listen_to_text">Écouter un texte</string>
     <string name="listen_unfinished">Pas encore terminé</string>
-    <string name="listen_tap">Touchez un paragraphe pour l’écouter</string>
+    <string name="listen_tap">Touchez un paragraphe pour écouter à partir de là</string>
     <string name="listen_from_here">Écouter à partir d’ici</string>
     <string name="listen_whole">Écouter tout le texte</string>
     <string name="listen_slow">Lent</string>
@@ -1964,7 +2054,7 @@
     <string name="conj_form_added">Carte créée</string>
     <string name="conj_none_left">Plus de questions avec ces temps. Essayez-en d’autres.</string>
     <string name="info_conj_title">Conjugaison</string>
-    <string name="info_conj_body">Un entraînement aux formes des verbes, dans les temps de votre choix, avec les verbes de vos niveaux, les plus courants d’abord. Une série compte 10 ou 20 questions, ou continue jusqu’à ce que vous arrêtiez. Les questions manquées reviennent quelques questions plus loin. Une réponse tapée fausse est expliquée quand c’est possible : autre temps, autre sujet ou autre auxiliaire. En traduction, tous les sens de la fiche du verbe comptent, tout comme un autre verbe de même sens. Rien ici ne change vos révisions : ajoutez un verbe, ou l’une de ses formes, pour l’étudier en répétition espacée. Toutes les 20 bonnes réponses du premier coup rapportent une étoile.</string>
+    <string name="info_conj_body">Un entraînement aux formes des verbes, dans les temps de votre choix, avec les verbes de vos niveaux, les plus courants d’abord. Une série compte 10 ou 20 questions, ou continue jusqu’à ce que vous arrêtiez. Les questions ratées reviennent quelques questions plus loin. Une réponse tapée fausse est expliquée quand c’est possible : autre temps, autre sujet ou autre auxiliaire. En traduction, tous les sens de la fiche du verbe comptent, tout comme un autre verbe de même sens. Rien ici ne change vos révisions : ajoutez un verbe, ou l’une de ses formes, pour l’étudier en répétition espacée. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="tense_present_help">je parle · maintenant, ou en général</string>
     <string name="tense_passe_compose_help">j’ai parlé · une action passée et terminée</string>
     <string name="tense_imparfait_help">je parlais · une habitude ou un décor dans le passé</string>
@@ -2077,7 +2167,7 @@
     </plurals>
     <string name="routine_nothing_today">Rien aujourd’hui</string>
     <string name="routine_cards_today">Cartes aujourd’hui</string>
-    <string name="routine_next_on">%1$s %2$s</string>
+    <string name="routine_next_on">%2$s\u00a0: %1$s</string>
     <string name="routine_finished">Toutes les étapes sont terminées</string>
     <string name="routine_step_cards">Cartes</string>
     <string name="routine_add_goal">Ajouter un objectif</string>
@@ -2187,18 +2277,19 @@
     <string name="routine_pick_topic">Choisir un thème</string>
     <string name="routine_pick_lesson">Choisir une leçon</string>
     <string name="routine_pick_text">Choisir un texte</string>
-    <string name="routine_search_lessons">Rechercher une leçon</string>
-    <string name="routine_search_texts">Rechercher un texte</string>
-    <string name="routine_full">Une routine a de la place pour %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
+    <string name="routine_search_lessons">Chercher une leçon</string>
+    <string name="routine_search_texts">Chercher un texte</string>
+    <string name="routine_full">Une routine peut contenir jusqu’à %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
     <string name="routine_goals_none">Pour ce qui prend des mois, comme connaître 1\u00a0000 mots</string>
     <string name="routine_goals_hint">Vos objectifs restent les vôtres quand vous changez de routine.</string>
     <string name="routine_goal_so_far">%1$s\u00a0: %2$s sur %3$s</string>
     <string name="routine_reminder">Rappel</string>
     <string name="routine_reminder_at">Rappel à %1$s</string>
     <string name="routine_reminder_off">Désactivé</string>
-    <string name="routine_reminder_days">Les jours de routine, s’il reste quelque chose</string>
-    <string name="routine_reminder_every">Tous les jours, s’il reste quelque chose</string>
+    <string name="routine_reminder_days">Les jours de routine, s’il reste quelque chose à faire</string>
+    <string name="routine_reminder_every">Tous les jours, s’il reste quelque chose à faire</string>
     <string name="routine_named_done">Vous avez terminé les leçons et les textes de cette routine.</string>
+    <string name="routine_named_done_week">Vous avez terminé les leçons et les textes de cette semaine.</string>
     <string name="routine_carry_on">Continuer avec le reste</string>
     <string name="routine_share">Partager cette routine</string>
     <string name="routine_share_body">Envoyez-la à quelqu’un ou à votre autre appareil.</string>
@@ -2238,17 +2329,17 @@
         <item quantity="other">%1$d étapes sont laissées de côté, car cette version de OuiLearn ne les a pas. Mettez l’application à jour pour les obtenir.</item>
     </plurals>
     <plurals name="routine_room">
-        <item quantity="one">La vôtre a encore de la place pour %1$d étape.</item>
-        <item quantity="many">La vôtre a encore de la place pour %1$d étapes.</item>
-        <item quantity="other">La vôtre a encore de la place pour %1$d étapes.</item>
+        <item quantity="one">Vous pouvez encore ajouter %1$d étape à la vôtre.</item>
+        <item quantity="many">Vous pouvez encore ajouter %1$d étapes à la vôtre.</item>
+        <item quantity="other">Vous pouvez encore ajouter %1$d étapes à la vôtre.</item>
     </plurals>
     <string name="routine_used">Routine changée</string>
     <string name="routine_added">Étapes ajoutées à votre routine</string>
     <string name="routine_from">À partir de %1$s</string>
     <string name="routine_right_away">Dès maintenant</string>
     <string name="routine_first_day">Premier jour</string>
-    <string name="routine_first_day_none">L’étape est sur votre liste. Choisissez un jour si elle doit attendre jusque-là.</string>
-    <string name="routine_first_day_waits">L’étape arrivera sur votre liste %1$s.</string>
+    <string name="routine_first_day_none">L’étape est dans votre liste. Choisissez un jour si elle doit attendre jusque-là.</string>
+    <string name="routine_first_day_waits">L’étape arrivera dans votre liste %1$s.</string>
     <string name="routine_days_named">Les jours de votre rappel, jusqu’à ce que chaque leçon et chaque texte soit terminé</string>
     <plurals name="routine_more_saved">
         <item quantity="one">%1$d autre gardée</item>
@@ -2264,7 +2355,7 @@
     <string name="routines_unnamed">Routine sans nom</string>
     <string name="routines_more">Plus d’options : %1$s</string>
     <string name="routines_step_days">%1$s (%2$s)</string>
-    <string name="routines_full">Mes routines a de la place pour %1$d routines. Supprimez-en une pour en ajouter une autre.</string>
+    <string name="routines_full">Vous pouvez garder jusqu’à %1$d routines. Supprimez-en une pour en ajouter une autre.</string>
     <string name="routines_ready">Prêtes à l’emploi, niveau %1$s</string>
     <string name="routines_note">Vos objectifs, votre rappel et votre série restent les mêmes, quelle que soit la routine.</string>
     <string name="routine_ready_verbs">Des verbes tous les jours</string>
@@ -2274,6 +2365,91 @@
     <string name="routine_save_later">Garder pour plus tard</string>
     <string name="routine_saved">Gardée dans Mes routines</string>
     <string name="routine_deleted">Routine supprimée</string>
+    <plurals name="routine_weeks_from">
+        <item quantity="one">%1$d semaine à partir du %2$s</item>
+        <item quantity="many">%1$d semaines à partir du %2$s</item>
+        <item quantity="other">%1$d semaines à partir du %2$s</item>
+    </plurals>
+    <plurals name="routine_weeks_count">
+        <item quantity="one">%1$d semaine</item>
+        <item quantity="many">%1$d semaines</item>
+        <item quantity="other">%1$d semaines</item>
+    </plurals>
+    <string name="routine_weeks_open">Ouvrez une semaine pour voir ses étapes ou les modifier.</string>
+    <string name="routine_week">Semaine %1$d</string>
+    <string name="routine_week_about">Semaine %1$d\u00a0: %2$s</string>
+    <string name="routine_week_from">À partir du %1$s</string>
+    <string name="routine_week_off">Aucune étape, semaine de pause</string>
+    <string name="routine_this_week">Cette semaine</string>
+    <string name="routine_use_week">Utiliser la semaine %1$d</string>
+    <string name="routine_week_used">Vous utilisez la semaine %1$d.</string>
+    <string name="routine_week_started">La semaine %1$d a commencé</string>
+    <string name="routine_weeks_stay">Elle reste dans Mes routines\u00a0: vous pourrez utiliser une autre semaine plus tard.</string>
+    <string name="routine_weeks_have">Vous avez déjà une routine qui porte ce nom. Ces semaines y remplacent celles qui ont les mêmes numéros, et les autres restent.</string>
+    <string name="routine_weeks_same">Vous avez déjà cette routine.</string>
+    <string name="routine_week_changes">Les modifications sont enregistrées. Partagez de nouveau la routine pour les envoyer.</string>
+    <string name="routine_week_share">Partager cette semaine</string>
+    <string name="routine_week_subject">Modifier le sujet</string>
+    <string name="routine_week_subject_field">Sujet de la semaine</string>
+    <string name="routine_step_in_week">Semaine %1$d de «\u00a0%2$s\u00a0»</string>
+    <string name="routine_step_in_week_unnamed">Une étape de la semaine %1$d</string>
+    <string name="routine_week_again_lesson">La refaire si elle est déjà terminée</string>
+    <string name="routine_week_again_text">Le relire s’il est déjà lu</string>
+    <string name="routine_week_first_none">L’étape est sur la liste dès le début de la semaine. Choisissez un jour si elle doit attendre jusque-là.</string>
+    <string name="routine_week_cards">Chaque personne qui utilise cette semaine garde son propre objectif quotidien et son nombre de nouvelles cartes.</string>
+    <string name="routine_weeks_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Vous pouvez modifier les lignes ci-dessous avant de les coller.</string>
+    <string name="routine_check_again">Vérifier de nouveau</string>
+    <plurals name="routine_lines_left">
+        <item quantity="one">%1$d ligne laissée de côté</item>
+        <item quantity="many">%1$d lignes laissées de côté</item>
+        <item quantity="other">%1$d lignes laissées de côté</item>
+    </plurals>
+    <string name="routine_errors_rest">Le reste de la routine</string>
+    <plurals name="routine_errors_copy">
+        <item quantity="one">OuiLearn a trouvé %1$d chose à corriger dans cette routine. La ligne 1 est «\u00a0OuiLearn-routine:2:\u00a0».</item>
+        <item quantity="many">OuiLearn a trouvé %1$d choses à corriger dans cette routine. La ligne 1 est «\u00a0OuiLearn-routine:2:\u00a0».</item>
+        <item quantity="other">OuiLearn a trouvé %1$d choses à corriger dans cette routine. La ligne 1 est «\u00a0OuiLearn-routine:2:\u00a0».</item>
+    </plurals>
+    <string name="routine_errors_copy_end">Les autres lignes sont bonnes. Corrigez celles-ci et renvoyez toute la routine.</string>
+    <string name="routine_errors_send">Envoyez les erreurs à la personne qui a écrit cette routine, puis collez la nouvelle version.</string>
+    <string name="routine_errors_send_or">Envoyez-les à la personne qui a écrit cette routine, ou corrigez les lignes à gauche et vérifiez de nouveau.</string>
+    <string name="routine_error_lesson">Aucune leçon ne porte le nom %1$s.</string>
+    <string name="routine_error_text">Aucun texte ne porte le nom %1$s.</string>
+    <string name="routine_error_topic">Aucun thème ne porte le nom %1$s.</string>
+    <string name="routine_error_tense">Aucun temps ne porte le nom %1$s.</string>
+    <string name="routine_error_none_close">Aucun nom ne s’en approche.</string>
+    <plurals name="routine_error_closest">
+        <item quantity="one">Le nom le plus proche\u00a0:</item>
+        <item quantity="many">Les noms les plus proches\u00a0:</item>
+        <item quantity="other">Les noms les plus proches\u00a0:</item>
+    </plurals>
+    <string name="routine_error_own_text">Le texte «\u00a0%1$s\u00a0» n’est pas dans ce message, et vous n’en avez aucun qui porte ce titre. Copiez tout le message, avec les textes sous la routine.</string>
+    <string name="routine_error_no_name_after">Il manque le nom après «\u00a0%1$s |\u00a0».</string>
+    <string name="routine_error_step">«\u00a0%1$s\u00a0» n’est pas une étape. Une étape peut être %2$s.</string>
+    <string name="routine_error_day">«\u00a0%1$s\u00a0» n’est pas un jour. Une étape commence par every day, par des jours comme Mon Wed Fri ou, pour une leçon ou un texte, par un premier jour comme from Tue.</string>
+    <string name="routine_error_line">Cette ligne n’est pas complète. Il faut un «\u00a0|\u00a0» entre ses parties, comme dans every day | flashcards.</string>
+    <string name="routine_error_no_number">Il faut un seul nombre à la fin de cette étape, de 1 à %1$d.</string>
+    <string name="routine_error_number">Le nombre peut aller de 1 à %1$d. Ici, c’est %2$d.</string>
+    <string name="routine_error_not_used">OuiLearn ne peut pas utiliser «\u00a0%1$s\u00a0» dans cette étape.</string>
+    <string name="routine_error_no_need">Les cartes et les nouveaux mots ne prennent pas de nombre, car chaque personne a le sien. L’étape reste, sans le nombre.</string>
+    <string name="routine_error_one_day">Une leçon ou un texte n’a qu’un premier jour, comme from Tue.</string>
+    <string name="routine_error_from">«\u00a0from\u00a0» ne va qu’avec une leçon ou un texte. Cette étape se répète\u00a0: écrivez seulement ses jours.</string>
+    <string name="routine_error_step_twice">Cette étape est déjà dans la semaine, à la ligne %1$d.</string>
+    <string name="routine_error_no_week">Cette étape vient avant la première semaine. Ajoutez une ligne au-dessus, comme week 1.</string>
+    <string name="routine_error_steps">Une semaine peut compter jusqu’à %1$d étapes.</string>
+    <string name="routine_error_date">OuiLearn ne sait pas quel jour est «\u00a0%1$s\u00a0». Écrivez l’année, le mois et le jour, comme dans 2027-01-11.</string>
+    <string name="routine_error_monday">Cette date n’est pas un lundi. Le lundi de cette semaine-là est le %1$s.</string>
+    <string name="routine_error_early">Cette date ne vient pas après celle de la semaine précédente.</string>
+    <string name="routine_error_week_number">Le numéro de cette semaine n’est pas clair. Commencez la ligne par week 1, week 2, etc., puis «\u00a0|\u00a0». Les étapes qui suivent sont aussi laissées de côté.</string>
+    <string name="routine_error_week_order">La semaine %1$d vient après une semaine qui a le même numéro ou un numéro plus élevé. Ses étapes sont aussi laissées de côté.</string>
+    <string name="routine_error_weeks">Une routine peut compter jusqu’à %1$d semaines.</string>
+    <string name="routine_error_about_long">Le sujet d’une semaine peut compter jusqu’à %1$d caractères. Celui-ci en a %2$d\u00a0: la fin est coupée.</string>
+    <string name="routine_error_name_long">Le nom peut compter jusqu’à %1$d caractères. Celui-ci en a %2$d\u00a0: la fin est coupée.</string>
+    <string name="routine_error_no_name">Il manque le nom. Sous cette ligne, ajoutez «\u00a0course |\u00a0» et un nom.</string>
+    <string name="routine_error_no_end">La routine s’arrête ici sans «\u00a0:end\u00a0». La fin de cette ligne ou les lignes suivantes manquent peut-être.</string>
+    <string name="routine_error_no_weeks">Il n’y a aucune semaine dans cette routine.</string>
+    <string name="routine_error_another">Il y a une autre routine dans ce message. Seule la première est lue\u00a0: collez l’autre à part.</string>
+    <string name="routine_error_long">Cette routine est trop longue, avec %1$s caractères. Envoyez-la en deux parties qui portent le même nom.</string>
 
     <!-- Phrase trainers -->
     <string name="phrase_expressions_title">Expressions</string>
@@ -2287,12 +2463,12 @@
     <string name="phrase_ex_gap">Phrase à trous</string>
     <string name="phrase_ex_gap_help">Un exemple dont on a retiré l’expression</string>
     <string name="phrase_ex_function">Le rôle</string>
-    <string name="phrase_ex_function_help">Choisissez son rôle dans la phrase : ajouter une idée, donner une cause, opposer… Décoché au départ à partir de B2.</string>
+    <string name="phrase_ex_function_help">Choisissez son rôle dans la phrase : ajouter une idée, donner une cause, opposer… Décoché au départ à partir du B2.</string>
     <string name="phrase_gaps_title">Trous</string>
     <string name="phrase_gaps_choose">Choisir parmi quatre</string>
     <string name="phrase_gaps_choose_help">Choisissez les mots manquants parmi quatre expressions</string>
     <string name="phrase_gaps_type">Taper les mots manquants</string>
-    <string name="phrase_gaps_type_help">Écrivez-les comme la phrase le demande : les formes des verbes et les accords comptent. Un synonyme de la carte compte aussi. Choisi au départ à partir de B2.</string>
+    <string name="phrase_gaps_type_help">Écrivez-les comme la phrase le demande : les formes des verbes et les accords comptent. Un synonyme de la carte compte aussi. Choisi au départ à partir du B2.</string>
     <string name="phrase_levels_title">Niveaux</string>
     <string name="phrase_levels_help">Choisissez-en au moins un. Tant que vous n’y touchez pas, ils suivent votre niveau : le vôtre et celui d’en dessous.</string>
     <string name="phrase_levels_for">Reprendre les niveaux de %1$s</string>
@@ -2355,11 +2531,11 @@
     <string name="link_time">Situe dans le temps ou ordonne</string>
     <string name="link_conclusion">Résume ou conclut</string>
     <string name="link_rephrasing">Précise, reformule ou donne un exemple</string>
-    <string name="link_topic">Introduit ou change de sujet</string>
+    <string name="link_topic">Introduit un sujet ou en change</string>
     <string name="link_choice">Propose un choix</string>
-    <string name="info_expressions_body">Un entraînement sur les expressions de vos cartes, aux niveaux de votre choix. Une série demande ce que veut dire une expression, comment dire quelque chose en français, ou quelle expression complète un exemple. Les expressions comprennent les expressions idiomatiques, dont le sens n’est pas dans les mots (poser un lapin, ne pas venir au rendez-vous). Les expressions manquées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Toutes les 20 bonnes réponses du premier coup rapportent une étoile.</string>
-    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les trous entraîne les formes qu’elles demandent. Les questions manquées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Toutes les 20 bonnes réponses du premier coup rapportent une étoile.</string>
-    <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce que veut dire un mot de liaison, lequel convient à une phrase ou quel est son rôle, et les mauvais choix ne conviennent jamais aussi. Elle reprend les mots de liaison de vos cartes, les plus courants de la liste de mots et les petits mots appris dans les leçons. Les questions manquées reviennent à la fin de la série. Rien ici ne change vos révisions. Toutes les 20 bonnes réponses du premier coup rapportent une étoile.</string>
+    <string name="info_expressions_body">Un entraînement sur les expressions de vos cartes, aux niveaux de votre choix. Une série demande ce que veut dire une expression, comment dire quelque chose en français, ou quelle expression complète un exemple. Les expressions comprennent les expressions idiomatiques, dont le sens n’est pas dans les mots (poser un lapin, ne pas venir au rendez-vous). Les expressions que vous avez ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes que chaque construction demande. Les questions ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce que veut dire un mot de liaison, lequel convient à une phrase ou quel est son rôle, et aucun des mauvais choix ne pourrait convenir. Elle reprend les mots de liaison de vos cartes, les plus courants de la liste de mots et les petits mots appris dans les leçons. Les questions ratées reviennent à la fin de la série. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="settings_types_help">Les expressions comprennent les expressions idiomatiques. Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant).</string>
     <plurals name="phrase_count">
         <item quantity="one">%1$d expression</item>
@@ -2399,7 +2575,8 @@
     <string name="info_situations_body_click">Plusieurs façons de dire la même chose, du plus soutenu au plus familier, classées selon ce que vous voulez faire : remercier, exprimer un désaccord, changer de sujet. Cliquez sur une expression pour l’ouvrir ou ajoutez-la à vos nouvelles cartes. L’exercice décrit un moment : cherchez ce que vous diriez, puis comparez avec les expressions qui conviennent.</string>
     <string name="info_reading_body_click">Des récits, des poèmes, des discours, des essais et des lois que chacun peut partager, du A1 au C2. Les premiers niveaux proposent des adaptations en français simple et des textes du quotidien écrits pour OuiLearn ; à partir du B2, et pour quelques textes courts au B1, vous lisez les originaux. Les textes longs se lisent page par page, et Lecture retient où vous en êtes. Écouter lit un texte à voix haute, un paragraphe à la fois. Cliquez sur un mot pour voir son sens, son genre et son registre, et ajoutez-le à vos nouvelles cartes. Le bouton de traduction affiche l’anglais sous chaque paragraphe.</string>
     <string name="reading_tap_hint_click">Cliquez sur un mot pour voir son sens, et sur le haut-parleur pour écouter un paragraphe.</string>
-    <string name="listen_tap_click">Cliquez sur un paragraphe pour l’écouter</string>
+    <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
+    <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
     <string name="listen_no_voice_help_click">Ajoutez-en une dans les réglages de l’ordinateur, ou installez eSpeak NG sous Linux, puis revenez. Tout le reste fonctionne sans elle.</string>
     <string name="settings_reminder_help_open">Seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="shortcuts_title">Raccourcis clavier</string>
@@ -2441,7 +2618,7 @@
     <string name="settings_reminder_help_ahead">Envoyé seulement si l’objectif n’est pas atteint et que des cartes attendent. Les rappels s’arrêtent après deux semaines sans ouvrir OuiLearn.</string>
     <string name="backup_file_kind">Sauvegarde OuiLearn</string>
     <string name="photos_reason">OuiLearn ajoute à vos photos l’image que vous enregistrez. Vos autres photos lui restent invisibles.</string>
-    <string name="siri_study">Réviser avec %1$s</string>
+    <string name="siri_study">Étudier avec %1$s</string>
     <string name="siri_lookup">Rechercher un mot dans %1$s</string>
     <string name="settings_app_icon_help_told">L’icône sur l’écran d’accueil. iOS affiche un message chaque fois qu’elle change.</string>
 

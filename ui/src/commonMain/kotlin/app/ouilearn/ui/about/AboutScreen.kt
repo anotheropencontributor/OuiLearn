@@ -11,7 +11,6 @@
 
 package app.ouilearn.ui.about
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
@@ -81,6 +81,7 @@ import app.ouilearn.ui.res.licence_cc_by_sa
 import app.ouilearn.ui.res.licence_mit
 import app.ouilearn.ui.res.licence_ofl
 import app.ouilearn.ui.res.licence_public_domain
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -128,11 +129,18 @@ private val DESKTOP_CREDITS
 
 private const val AUTHOR = "Adil Amarsi"
 
+/** The narrowest that columns of text stand side by side here. */
+private val COLUMN_WIDTH = 440.dp
+private val COLUMN_GAP = 40.dp
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
     val version = appVersion()
-    val linkStyle = TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary))
+    val linkStyle = TextLinkStyles(
+        SpanStyle(color = MaterialTheme.colorScheme.primary),
+        focusedStyle = SpanStyle(background = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
+    )
 
     PageScaffold(
         topBar = {
@@ -155,54 +163,63 @@ fun AboutScreen(onBack: () -> Unit) {
     ) { padding ->
         val cueScroll = rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(cueScroll).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+            val openUrl: (String) -> Unit = { url -> val _ = runCatching { uriHandler.openUri(url) } }
+            FlowColumns(
+                minWidth = COLUMN_WIDTH,
+                modifier = Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = Spacing.l, vertical = 20.dp),
+                most = 3,
+                gap = COLUMN_GAP,
+                spacing = 12.dp,
             ) {
-                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                val openUrl: (String) -> Unit = { url -> val _ = runCatching { uriHandler.openUri(url) } }
-                Text("${stringResource(Res.string.app_name)} $version", style = MaterialTheme.typography.headlineSmall)
-                Text(stringResource(Res.string.about_author, AUTHOR), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(Res.string.about_body), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    buildAnnotatedString {
-                        append(stringResource(Res.string.about_source))
-                        append(" ")
-                        withLink(LinkAnnotation.Url(SOURCE_URL, linkStyle) { openUrl(SOURCE_URL) }) { append(wrapping(SOURCE_URL)) }
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium)
-                val teacher = stringResource(Res.string.about_teacher)
-                Text(
-                    buildAnnotatedString {
-                        withLink(LinkAnnotation.Url(TEACHER_URL, linkStyle) { openUrl(TEACHER_URL) }) { append(teacher) }
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                part { Text("${stringResource(Res.string.app_name)} $version", style = MaterialTheme.typography.headlineSmall) }
+                part { Text(stringResource(Res.string.about_author, AUTHOR), style = MaterialTheme.typography.titleMedium) }
+                part { Text(stringResource(Res.string.about_body), style = MaterialTheme.typography.bodyLarge) }
+                part {
+                    Text(
+                        buildAnnotatedString {
+                            append(stringResource(Res.string.about_source))
+                            append(" ")
+                            withLink(LinkAnnotation.Url(SOURCE_URL, linkStyle) { openUrl(SOURCE_URL) }) { append(wrapping(SOURCE_URL)) }
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                part { Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium) }
+                part {
+                    val teacher = stringResource(Res.string.about_teacher)
+                    Text(
+                        buildAnnotatedString {
+                            withLink(LinkAnnotation.Url(TEACHER_URL, linkStyle) { openUrl(TEACHER_URL) }) { append(teacher) }
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
 
-                HorizontalDivider()
-                Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                Text(stringResource(Res.string.about_content_body), style = MaterialTheme.typography.bodyMedium)
+                part(keptWithNext = true) { HorizontalDivider() }
+                part(keptWithNext = true) { Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
+                part { Text(stringResource(Res.string.about_content_body), style = MaterialTheme.typography.bodyMedium) }
 
-                HorizontalDivider()
-                Text(stringResource(Res.string.about_ai_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                Text(stringResource(Res.string.about_ai_body, AUTHOR), style = MaterialTheme.typography.bodyMedium)
+                part(keptWithNext = true) { HorizontalDivider() }
+                part(keptWithNext = true) { Text(stringResource(Res.string.about_ai_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
+                part { Text(stringResource(Res.string.about_ai_body, AUTHOR), style = MaterialTheme.typography.bodyMedium) }
 
-                HorizontalDivider()
-                Text(stringResource(Res.string.about_credits), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                part(keptWithNext = true) { HorizontalDivider() }
+                part(keptWithNext = true) { Text(stringResource(Res.string.about_credits), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
                 CREDITS.forEach { credit ->
-                    Column {
-                        Text(stringResource(credit.name), style = MaterialTheme.typography.bodyMedium)
-                        val license = stringResource(credit.license)
-                        Text(
-                            buildAnnotatedString {
-                                append("$license · ")
-                                withLink(LinkAnnotation.Url(credit.url, linkStyle) { openUrl(credit.url) }) { append(wrapping(credit.url)) }
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    part {
+                        Column {
+                            Text(stringResource(credit.name), style = MaterialTheme.typography.bodyMedium)
+                            val license = stringResource(credit.license)
+                            Text(
+                                buildAnnotatedString {
+                                    append("$license · ")
+                                    withLink(LinkAnnotation.Url(credit.url, linkStyle) { openUrl(credit.url) }) { append(wrapping(credit.url)) }
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }

@@ -19,7 +19,7 @@ In texts, the English stays hidden until a student asks for it. Lessons show it 
 
 ## Suggesting a routine
 
-A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one topic, one lesson, or one text. A lesson or a text can wait for a day of the week, so it comes up on the Thursday you want it read. A routine has a name and up to 12 steps.
+A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one topic, one lesson, or one text, which can be one you added to Reading yourself. A lesson or a text can wait for a day of the week, so it comes up on the Thursday you want it read. A routine has a name and up to 12 steps.
 
 To send one:
 
@@ -36,7 +36,24 @@ A few things to know:
 
 - The code holds the routine, so editing the words of the message doesn't change it. Share it again after a change.
 - The message needs OuiLearn 2.0.0 or later.
-- A routine you share holds none of your own progress, goals, or notes.
+- A routine you share holds none of your own progress, goals, or notes. A text you added yourself goes along in full, so share only one you wrote or may copy.
+
+## A routine for every week of a course
+
+One message can hold a routine for each week. Students paste it once and choose the week they are in. When a week with a date starts, Today says so, and the page of their routine offers it. Nothing changes by itself.
+
+These routines are plain lines, such as `Tue Thu | topic | food | 10`. [COURSE-ROUTINES.md](COURSE-ROUTINES.md) explains them and lists all the lessons, texts, topics, and tenses they can name. You can write the lines yourself, or give that file to an AI assistant with your course outline and ask for a draft. Take the students' names and anything else about them out of the outline first.
+
+1. Copy the whole answer, open your routine, and choose **Change**, then **Paste a routine**. A computer is easiest, since it shows the message and the errors side by side.
+2. If a line can't be used, the app says which one and why, and gives names that come close. Choose **Copy the errors** and send them back to whoever wrote the lines, or correct them yourself.
+3. Choose **Save for later**, then open the routine in **My routines**. Look at each week: whether the lessons match what you teach, whether the texts are short enough, and whether the dates are right. You can change, add, or take out any step.
+4. Choose **Share this routine** at the top.
+
+If you change a week later, open it and choose **Share this week** in the menu (⋮). When students paste it, it replaces that week and leaves the others as they are. Keep the name of the routine the same, since the app goes by it.
+
+A student has one routine in use at a time, so one with two courses has to choose. In a week without steps, they keep the routine they have, and a day of it they miss ends their days in a row.
+
+These messages need OuiLearn 2.0.0 or later as well.
 
 ## What comes back to you
 
@@ -52,10 +69,10 @@ A word that isn't in the app can become a card of the student's own. There is no
 
 ## Accessibility
 
-- Text can be made larger, on its own or with the device's own text size. There is a higher contrast setting, and animations can be turned off.
+- Text can be made larger in the app, on top of a phone's or tablet's own text size. There is a higher contrast setting, and animations can be turned off.
 - No exercise has a time limit.
 - With a keyboard, every answer to choose from has its own key.
-- The app works with TalkBack on Android and VoiceOver on a Mac.
+- The app works with TalkBack on Android and VoiceOver on a Mac. On a computer, a screen reader doesn't say by itself whether an answer was right, but the answer is there to read.
 
 Some things don't work yet. Screen readers on Linux, such as Orca, don't see the app at all. On Windows, a screen reader needs the Java Access Bridge turned on. The iPhone app hasn't been tried with VoiceOver on a real phone. [ACCESSIBILITY.md](../ACCESSIBILITY.md) has the full list.
 

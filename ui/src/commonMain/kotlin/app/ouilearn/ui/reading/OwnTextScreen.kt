@@ -1,0 +1,652 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.ui.reading
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.OwnTextForm
+import app.ouilearn.core.reading.ReadingLibrary
+import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.reading.SharedText
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.text.plainLine
+import app.ouilearn.data.DataServices
+import app.ouilearn.ui.AskBeforeLeaving
+import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ConfirmDialog
+import app.ouilearn.ui.components.ErrorButtons
+import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.LocalRegion
+import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.PageColumn
+import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PastedErrors
+import app.ouilearn.ui.components.ReadableWidth
+import app.ouilearn.ui.components.ScreenBar
+import app.ouilearn.ui.components.ScrollCueBox
+import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.errorsAsText
+import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.tabLeavesField
+import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.action_discard
+import app.ouilearn.ui.res.action_save
+import app.ouilearn.ui.res.edit_discard_title
+import app.ouilearn.ui.res.errors_copy_text
+import app.ouilearn.ui.res.errors_count
+import app.ouilearn.ui.res.errors_rest
+import app.ouilearn.ui.res.own_add
+import app.ouilearn.ui.res.own_add_button
+import app.ouilearn.ui.res.own_change
+import app.ouilearn.ui.res.own_discard
+import app.ouilearn.ui.res.own_field
+import app.ouilearn.ui.res.own_field_english
+import app.ouilearn.ui.res.own_field_help
+import app.ouilearn.ui.res.own_from
+import app.ouilearn.ui.res.own_keep_both
+import app.ouilearn.ui.res.own_level
+import app.ouilearn.ui.res.own_new
+import app.ouilearn.ui.res.own_newer
+import app.ouilearn.ui.res.own_open
+import app.ouilearn.ui.res.own_paragraphs
+import app.ouilearn.ui.res.own_preview
+import app.ouilearn.ui.res.own_replace
+import app.ouilearn.ui.res.own_replaced
+import app.ouilearn.ui.res.own_same
+import app.ouilearn.ui.res.own_same_title
+import app.ouilearn.ui.res.own_show
+import app.ouilearn.ui.res.own_stays
+import app.ouilearn.ui.res.own_title
+import app.ouilearn.ui.res.own_title_en
+import app.ouilearn.ui.res.own_too_long
+import app.ouilearn.ui.res.own_unchecked
+import app.ouilearn.ui.res.routine_paste_show
+import app.ouilearn.ui.routine.PaleButton
+import app.ouilearn.ui.routine.Quiet
+import app.ouilearn.ui.theme.LocalCardFont
+import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.pluralStringResource
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * What the page for a text of the learner's own holds: a new one, the text [id] to change, or a
+ * [received] message. It outlives a window that is turned or resized, which a saved state as long as
+ * a text can be wouldn't.
+ */
+class OwnTextViewModel(private val data: DataServices, private val id: String?, received: String?) : ViewModel() {
+    var field by mutableStateOf(received.orEmpty())
+        private set
+    var title by mutableStateOf("")
+    var titleEn by mutableStateOf("")
+    var from by mutableStateOf("")
+    var level by mutableStateOf<Level?>(null)
+
+    /** Whether the message in the field is shown as what it says, on a page too narrow to have both. */
+    var shown by mutableStateOf(received != null)
+
+    /** Whether the lines that can't be used are to be left out. */
+    var leftOut by mutableStateOf(false)
+
+    /** The text as it was before it is changed, which is nothing for a new one. */
+    var before by mutableStateOf<OwnText?>(null)
+        private set
+    var ready by mutableStateOf(id == null)
+        private set
+    private var saving = false
+
+    /** The message that the fields were filled from last. */
+    private var filled: OwnText? = null
+
+    /** The message in the field, when it is one. */
+    val message: SharedText? by derivedStateOf { if (id == null && OwnTextForm.isIn(field)) OwnTextForm.read(field) else null }
+
+    /** Whether the field has a message with a routine, which has a page of its own. */
+    val isRoutine: Boolean by derivedStateOf { id == null && RoutineCode.isIn(field) }
+
+    /** The text as the page has it, or null while there is none that can be saved. */
+    val text: OwnText? by derivedStateOf {
+        val sent = message
+        when {
+            sent is SharedText.Read -> sent.text?.let { it.copy(title = plainLine(title).ifEmpty { it.title }, level = level) }
+            sent != null -> null
+            else -> written.takeIf { it.isNotEmpty() }?.let { paragraphs ->
+                OwnText(
+                    plainLine(title).ifEmpty { titleFound }, paragraphs,
+                    plainLine(titleEn).ifEmpty { heading?.en }, level, plainLine(from).ifEmpty { null }, before?.later.orEmpty(),
+                )
+            }
+        }
+    }
+
+    /** The heading of what was pasted, which is the title while the learner gives none, and then isn't in the text too. */
+    private val heading by derivedStateOf { if (id == null && plainLine(title).isEmpty()) OwnTextForm.headingOf(field) else null }
+
+    private val written by derivedStateOf { OwnTextForm.ofField(field, joined = id == null).let { if (heading != null) it.drop(1) else it } }
+
+    /** What it would take to save the text, when that is more than a text can have. */
+    val tooLong: Int? by derivedStateOf { if (message != null) null else text?.let { OwnTextForm.saved(it).length }?.takeIf { it > OwnText.LENGTH } }
+
+    /** The title used when the learner gives none. */
+    val titleFound: String by derivedStateOf { if (message == null) heading?.fr ?: OwnText.titleOf(written) else "" }
+
+    val changed: Boolean by derivedStateOf { if (id == null) field.isNotBlank() || title.isNotBlank() else ready && text != before }
+
+    init {
+        fill()
+        if (id != null) {
+            viewModelScope.launch {
+                val old = data.texts.get(id)?.own
+                if (old != null && !ready) {
+                    field = OwnTextForm.toField(old)
+                    title = old.title
+                    titleEn = old.titleEn.orEmpty()
+                    from = old.from.orEmpty()
+                    level = old.level
+                }
+                before = old
+                ready = true
+            }
+        }
+    }
+
+    fun write(text: String) {
+        field = text.take(LONGEST)
+        leftOut = false
+        fill()
+    }
+
+    /** The title and level of a message go to their fields, where they can be changed. A change there stays until the message has others. */
+    private fun fill() {
+        val sent = (message as? SharedText.Read)?.text ?: return
+        if (sent.title != filled?.title) title = sent.title
+        if (filled == null || sent.level != filled?.level) level = sent.level
+        filled = sent
+    }
+
+    /** Back to an empty page, to paste a message again. */
+    fun again() {
+        shown = false
+        field = ""
+        title = ""
+        level = null
+        leftOut = false
+        filled = null
+    }
+
+    /** The learner's own text that has the title of [text], the same one if there is one. */
+    suspend fun like(text: OwnText): ReadingText? {
+        val name = ReadingLibrary.normalise(text.title)
+        val named = data.texts.all().filter { ReadingLibrary.normalise(it.title) == name }
+        return named.firstOrNull { it.own?.isSameAs(text) == true } ?: named.firstOrNull()
+    }
+
+    /** Saves [text], in place of [old] if there is one and it is still [was], and calls [then] with its ID. A second press does nothing. */
+    fun save(text: OwnText, old: String? = id, was: OwnText? = before, then: (String) -> Unit) {
+        if (saving) return
+        saving = true
+        viewModelScope.launch {
+            try {
+                // It is saved whole also when the page closes meanwhile.
+                val saved = withContext(NonCancellable) { if (old == null) data.texts.add(text) else data.texts.change(old, text, was) }
+                then(saved)
+            } catch (e: Throwable) {
+                saving = false
+                throw e
+            }
+        }
+    }
+
+    /** What the system may close the app with. Android refuses to keep more than this for a page. */
+    internal fun kept(): List<String> = if (field.length > SAVED) emptyList() else listOf(field, title, titleEn, from, level?.name.orEmpty(), shown.toString(), leftOut.toString())
+
+    internal fun restore(kept: List<String>) {
+        // The window was only turned, and all of it is still here.
+        if (kept.size < 7 || field.isNotEmpty()) return
+        field = kept[0]
+        title = kept[1]
+        titleEn = kept[2]
+        from = kept[3]
+        level = Level.entries.firstOrNull { it.name == kept[4] }
+        shown = kept[5].toBoolean()
+        leftOut = kept[6].toBoolean()
+        filled = (message as? SharedText.Read)?.text
+        ready = true
+        if (id != null) viewModelScope.launch { before = data.texts.get(id)?.own }
+    }
+
+    private companion object {
+        const val SAVED = 20_000
+
+        /** More than any message with one text has. Longer ones would only be slow to say so. */
+        const val LONGEST = 300_000
+    }
+}
+
+/**
+ * The page to add a text to Reading, or to change the text [id]. With [received] it opens with a text
+ * that came as a message from another app. On a wide page what is written stands beside how it will look.
+ * [onDone] has the ID of the text that was saved, and [onRoutine] opens a message that is a routine.
+ */
+@Composable
+fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (String) -> Unit, onRoutine: (String) -> Unit) {
+    val open = LocalOpenNotes.current
+    val vm = appViewModel(key = "own-text-$id") { OwnTextViewModel(it, id, if (received) open?.takeReceived() else null) }
+    rememberSaveable(saver = Saver<Unit, List<String>>(save = { vm.kept() }, restore = { vm.restore(it) })) { }
+    var discard by rememberSaveable { mutableStateOf(false) }
+    val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+    val result = vm.shown && vm.message != null
+    // A message opened from another app can be opened from there again.
+    val asks = vm.changed && !(received && result)
+    val close = {
+        when {
+            result && !received -> vm.shown = false
+            asks -> discard = true
+            else -> onClose()
+        }
+    }
+    BackHandler(enabled = resumed && (asks || (result && !received)), onBack = close)
+    AskBeforeLeaving(enabled = asks && resumed) { discard = true }
+    if (result) PageColumn(ReadableWidth) { ReceivedPage(vm, close, onDone) } else FormPage(vm, id, close, onDone, onRoutine)
+    if (discard) {
+        ConfirmDialog(
+            title = stringResource(Res.string.edit_discard_title),
+            text = stringResource(Res.string.own_discard),
+            confirm = stringResource(Res.string.action_discard),
+            cancel = stringResource(Res.string.action_cancel),
+            onConfirm = {
+                discard = false
+                onClose()
+            },
+            onCancel = { discard = false },
+            destructive = true,
+        )
+    }
+}
+
+/** The bar of a page that is closed rather than left. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun CloseBar(title: String, onClose: () -> Unit) {
+    ScreenBar(title, {}, onClose) { actions ->
+        TopAppBar(
+            title = { BarTitle(title) },
+            actions = actions,
+            navigationIcon = {
+                val close = stringResource(Res.string.action_close)
+                Tip(close) { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, contentDescription = close) } }
+            },
+        )
+    }
+}
+
+@Composable
+private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onDone: (String) -> Unit, onRoutine: (String) -> Unit) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val columns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * readingScale()
+        PageColumn(if (columns) WIDEST else ReadableWidth) {
+            PageScaffold(topBar = { CloseBar(stringResource(if (id == null) Res.string.own_add else Res.string.own_change), onClose) }) { padding ->
+                if (!vm.ready) return@PageScaffold
+                val modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
+                if (columns) {
+                    Row(modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                        // A screen reader reads one column to its end before the other.
+                        val scroll = rememberScrollState()
+                        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
+                            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(top = Spacing.s, bottom = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
+                                Fields(vm, lines = WIDE_LINES)
+                            }
+                        }
+                        Beside(vm, id, onDone, onRoutine, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true })
+                    }
+                } else {
+                    val scroll = rememberScrollState()
+                    Column(modifier) {
+                        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
+                            Column(
+                                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
+                                verticalArrangement = Arrangement.spacedBy(Spacing.l),
+                            ) { Fields(vm, lines = NARROW_LINES) }
+                        }
+                        Foot {
+                            FormButton(vm, id, Modifier.fillMaxWidth(), onDone, onRoutine)
+                            if (id == null) Quiet(stringResource(Res.string.own_stays), align = TextAlign.Center)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** What stands at the foot of the page, under what scrolls. */
+@Composable
+internal fun Foot(content: @Composable ColumnScope.() -> Unit) = Column(
+    Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(Spacing.s),
+    content = content,
+)
+
+/** Saves the text, or on a narrow page shows what the message in the field says first. */
+@Composable
+private fun FormButton(vm: OwnTextViewModel, id: String?, modifier: Modifier, onDone: (String) -> Unit, onRoutine: (String) -> Unit) {
+    val routine = vm.isRoutine
+    val message = vm.message != null
+    val text = vm.text
+    Button(
+        onClick = {
+            when {
+                routine -> onRoutine(vm.field)
+                message -> vm.shown = true
+                text != null -> vm.save(text, then = onDone)
+            }
+        },
+        enabled = routine || message || (text != null && vm.tooLong == null && (id == null || vm.changed)),
+        shapes = pressShapes(),
+        modifier = modifier.heightIn(min = 48.dp),
+    ) {
+        Text(
+            stringResource(
+                when {
+                    routine -> Res.string.routine_paste_show
+                    message -> Res.string.own_show
+                    id != null -> Res.string.action_save
+                    else -> Res.string.own_add_button
+                },
+            ),
+            textAlign = TextAlign.Center,
+        )
+    }
+}
+
+@Composable
+private fun Fields(vm: OwnTextViewModel, lines: Int) {
+    val french = KeyboardOptions(hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"))
+    val long = vm.tooLong
+    OutlinedTextField(
+        value = vm.field,
+        onValueChange = vm::write,
+        label = { Text(stringResource(Res.string.own_field)) },
+        textStyle = if (vm.message == null) MaterialTheme.typography.bodyLarge.copy(fontFamily = LocalCardFont.current) else MaterialTheme.typography.bodyLarge,
+        isError = long != null,
+        supportingText = {
+            Text(
+                when {
+                    long != null -> stringResource(Res.string.own_too_long, grouped(long), grouped(OwnText.LENGTH))
+                    vm.message == null && vm.text != null && !vm.isRoutine -> stringResource(Res.string.own_field_english)
+                    else -> stringResource(Res.string.own_field_help)
+                },
+            )
+        },
+        keyboardOptions = french,
+        minLines = lines,
+        maxLines = lines + 2,
+        modifier = Modifier.fillMaxWidth().tabLeavesField(),
+    )
+    val found = vm.titleFound
+    OutlinedTextField(
+        value = vm.title,
+        onValueChange = { vm.title = it.take(OwnText.TITLE) },
+        label = { Text(stringResource(Res.string.own_title)) },
+        // The title it gets if the learner writes none.
+        placeholder = if (found.isEmpty()) null else ({ Text(fr(found), maxLines = 1) }),
+        keyboardOptions = french,
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    // A new text stays short to fill in. These can be added to it later.
+    if (vm.before != null) {
+        OutlinedTextField(vm.titleEn, { vm.titleEn = it.take(OwnText.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_title_en)) }, singleLine = true)
+        OutlinedTextField(vm.from, { vm.from = it.take(OwnText.FROM) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.own_from)) }, singleLine = true)
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+        Text(stringResource(Res.string.own_level), Modifier.semantics { heading() }, style = MaterialTheme.typography.labelLarge)
+        // A second press takes the level back.
+        LevelChips(vm.level, onPick = { vm.level = it.takeIf { vm.level != it } }, maxWidth = ReadableWidth, tick = false)
+    }
+}
+
+/** How the text will look, or what is wrong with the message, beside the form. */
+@Composable
+private fun Beside(vm: OwnTextViewModel, id: String?, onDone: (String) -> Unit, onRoutine: (String) -> Unit, modifier: Modifier) {
+    val message = vm.message
+    Column(modifier) {
+        when {
+            message is SharedText.Read -> Result(vm, message, panel = true, onDone = onDone, onAgain = null)
+            message == SharedText.Newer -> Quiet(stringResource(Res.string.own_newer), Modifier.padding(Spacing.l))
+            else -> {
+                val text = vm.text
+                val list = rememberLazyListState()
+                Panel(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+                    if (text != null && !vm.isRoutine) {
+                        LazyScrollCueBox(list, MaterialTheme.colorScheme.surfaceContainerLow, Modifier.weight(1f, fill = false)) {
+                            LazyColumn(state = list, contentPadding = PaddingValues(Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { ownTextPreview(text) }
+                        }
+                    }
+                    if (text == null) Quiet(stringResource(Res.string.own_preview), Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.xl))
+                    PanelFoot(if (id != null) null else stringResource(if (vm.field.isBlank()) Res.string.own_stays else Res.string.own_unchecked)) { FormButton(vm, id, Modifier, onDone, onRoutine) }
+                }
+            }
+        }
+    }
+}
+
+/** The button of a panel with what is said beside it, or under it where there is no room. */
+@Composable
+private fun PanelFoot(said: String?, button: @Composable () -> Unit) {
+    Row(Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.m, bottom = Spacing.xl), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
+        button()
+        if (said != null) Quiet(said, Modifier.weight(1f))
+    }
+}
+
+/** The page of a text that came as a message. */
+@Composable
+private fun ReceivedPage(vm: OwnTextViewModel, onClose: () -> Unit, onDone: (String) -> Unit) {
+    val snackbar = remember { SnackbarHostState() }
+    PageScaffold(topBar = { CloseBar(stringResource(Res.string.own_new), onClose) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+        Column(Modifier.padding(padding).fillMaxSize()) {
+            when (val message = vm.message) {
+                is SharedText.Read -> Result(vm, message, panel = false, onDone = onDone, onAgain = vm::again, onClose = onClose, snackbar = snackbar)
+                else -> Text(stringResource(Res.string.own_newer), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyLarge)
+            }
+        }
+    }
+}
+
+/**
+ * What [message] says, with the buttons to add it, or what is wrong with it. It fills the page, or
+ * with [panel] stands beside the form, where the message can be corrected.
+ */
+@Composable
+private fun ColumnScope.Result(
+    vm: OwnTextViewModel,
+    message: SharedText.Read,
+    panel: Boolean,
+    onDone: (String) -> Unit,
+    onAgain: (() -> Unit)?,
+    onClose: (() -> Unit)? = null,
+    snackbar: SnackbarHostState? = null,
+) {
+    val text = vm.text
+    val wrong = message.errors.isNotEmpty() && !vm.leftOut
+    val list = rememberLazyListState()
+    LaunchedEffect(wrong) { list.scrollToItem(0) }
+    val inside = PaddingValues(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl)
+    val errors = shownErrors(message.errors)
+    val fade = if (panel && !wrong) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.background
+    val content: LazyListScope.() -> Unit = {
+        if (wrong) {
+            item(key = "errors") {
+                Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    if (text != null && !panel) {
+                        Column {
+                            Text(fr(text.title), style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current), modifier = Modifier.semantics { heading() })
+                            Quiet(pluralStringResource(Res.plurals.own_paragraphs, text.paragraphs.size, text.paragraphs.size))
+                        }
+                    }
+                    Text(pluralStringResource(Res.plurals.errors_count, message.wrong, message.wrong), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = if (text != null && !panel) Spacing.s else 0.dp).semantics { heading() })
+                    PastedErrors(errors)
+                    if (text != null) Text(stringResource(Res.string.errors_rest), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = Spacing.m).semantics { heading() })
+                }
+            }
+        }
+        if (text != null) ownTextPreview(text)
+    }
+    val buttons: @Composable () -> Unit = {
+        if (wrong) ErrorButtons(errorsAsText(pluralStringResource(Res.plurals.errors_copy_text, message.wrong, message.wrong), errors), snackbar, onLeaveOut = if (text == null) null else ({ vm.leftOut = true }), onAgain = onAgain)
+        else if (text != null) AddButtons(vm, text, panel, onDone, onClose)
+    }
+    if (panel && !wrong) {
+        Panel(Modifier.fillMaxWidth().weight(1f, fill = false)) {
+            LazyScrollCueBox(list, fade, Modifier.weight(1f, fill = false)) {
+                LazyColumn(state = list, contentPadding = PaddingValues(Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m), content = content)
+            }
+            buttons()
+        }
+    } else {
+        LazyScrollCueBox(list, fade, Modifier.weight(1f).fillMaxWidth()) {
+            LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = inside, verticalArrangement = Arrangement.spacedBy(Spacing.m), content = content)
+        }
+        Foot { buttons() }
+    }
+}
+
+/** Adds [text], or asks what to do when the learner has one with its title already. */
+@Composable
+private fun AddButtons(vm: OwnTextViewModel, text: OwnText, panel: Boolean, onDone: (String) -> Unit, onClose: (() -> Unit)?) {
+    // Null until it is known, so that no text is added twice by a quick press.
+    val like by produceState<List<ReadingText>?>(null, text) { value = listOfNotNull(vm.like(text)) }
+    val old = (like ?: return).firstOrNull()
+    val same = old?.own?.isSameAs(text) == true
+    val open = LocalOpenNotes.current
+    val texts = appContainer().texts
+    val said = stringResource(
+        when {
+            old == null -> Res.string.own_unchecked
+            same -> Res.string.own_same
+            else -> Res.string.own_same_title
+        },
+    )
+    val main: @Composable (Modifier) -> Unit = { modifier ->
+        Button(
+            onClick = {
+                when {
+                    old == null -> vm.save(text, then = onDone)
+                    same -> onDone(old.id)
+                    else -> vm.save(text, old.id, old.own) { id ->
+                        // One that was changed meanwhile is still there, beside this one.
+                        if (id == old.id) open?.say(Res.string.own_replaced) { old.own?.let { texts.change(id, it, text) } }
+                        onDone(id)
+                    }
+                }
+            },
+            shapes = pressShapes(),
+            modifier = modifier.heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(if (old == null) Res.string.own_add_button else if (same) Res.string.own_open else Res.string.own_replace), textAlign = TextAlign.Center)
+        }
+    }
+    val second: @Composable () -> Unit = {
+        if (old != null && !same) PaleButton(stringResource(Res.string.own_keep_both), Modifier.then(if (panel) Modifier else Modifier.fillMaxWidth())) { vm.save(text, null, then = onDone) }
+        else if (onClose != null) PaleButton(stringResource(Res.string.action_close), Modifier.fillMaxWidth(), onClick = onClose)
+    }
+    if (panel) {
+        Column(Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.m, bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            Quiet(said)
+            SideBySideOrStacked(fill = false) {
+                main(Modifier)
+                second()
+            }
+        }
+    } else {
+        Quiet(said, Modifier.fillMaxWidth().padding(bottom = Spacing.s))
+        main(Modifier.fillMaxWidth())
+        second()
+    }
+}
+
+private val WIDEST = 1_200.dp
+private const val NARROW_LINES = 10
+private const val WIDE_LINES = 16

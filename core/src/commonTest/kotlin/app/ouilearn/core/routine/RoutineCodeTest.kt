@@ -133,9 +133,27 @@ class RoutineCodeTest {
         assertEquals(SharedRoutine.None, RoutineCode.read(""))
         assertEquals(SharedRoutine.None, RoutineCode.read("bonjour"))
         assertEquals(SharedRoutine.None, RoutineCode.read("My OuiLearn routine: verbs every day"))
-        assertEquals(SharedRoutine.Newer, RoutineCode.read("OuiLearn-routine:2:abc:end"))
+        assertEquals(SharedRoutine.Newer, RoutineCode.read("OuiLearn-routine:3:abc:end"))
+        // A later form can have colons and spaces in it, no end, or more letters than this one ever has.
+        for (later in listOf("OuiLearn-routine:3:\nname | Week 3: the past\n:end", "OuiLearn-routine:3:\nname | Week 3", "OuiLearn-routine:12:${"x".repeat(9_000)}", "> OuiLearn-routine:4: a.b:c")) {
+            assertEquals(SharedRoutine.Newer, RoutineCode.read(later), later)
+            assertEquals(SharedRoutine.Newer, RoutineCode.read(RoutineCode.find(later)!!), later)
+        }
+        assertEquals(SharedRoutine.Damaged, RoutineCode.read("OuiLearn-routine:1"))
         assertFalse(RoutineCode.isIn("the end"))
         assertTrue(RoutineCode.isIn("> OuiLearn-routine:1:abc"))
+    }
+
+    /** The second form is lines for [CourseForm], which a page can't be opened with: [RoutineCode.find] says only that they are there. */
+    @Test
+    fun aRoutineInWeeksIsToldApart() {
+        val lines = "OuiLearn-routine:2:\ncourse | French 102\nweek 1\n:end"
+        for (message in listOf(lines, "Hi!\n\n> OuiLearn–routine:2:\n> course | French 102", "$lines\n\n${RoutineCode.write(weeks)}")) {
+            assertEquals(SharedRoutine.InWeeks, RoutineCode.read(message), message)
+            assertEquals("OuiLearn-routine:2:", RoutineCode.find(message))
+        }
+        // The newest message of a thread is at its top.
+        assertEquals("Verbs", read("${RoutineCode.write(weeks.copy(name = "Verbs"))}\n> $lines").name)
     }
 
     /** A thread of emails holds an old code under the new one, and a broken one doesn't hide a whole one. */
@@ -156,7 +174,7 @@ class RoutineCodeTest {
     fun theCodeAloneSaysTheSameAsTheMessage() {
         val whole = RoutineCode.write(weeks)
         val broken = whole.replaceRange(25, 26, if (whole[25] == 'x') "y" else "x")
-        val newer = "OuiLearn-routine:2:abc:end"
+        val newer = "OuiLearn-routine:3:abc:end"
         for (message in listOf(whole, "$broken\n$whole", "$newer $whole", "$newer\n$broken", "$broken\n$newer", whole.dropLast(9), "${whole.take(60)}\n\n$whole")) {
             assertEquals(RoutineCode.read(message), RoutineCode.read(RoutineCode.find(message)!!), message)
         }
@@ -172,7 +190,12 @@ class RoutineCodeTest {
             assertEquals(SharedRoutine.Damaged, RoutineCode.read(code))
         }
         val many = "OuiLearn-routine:1:${"z".repeat(3_900)}:end\n".repeat(2_000)
-        val took = measureTime { assertEquals(SharedRoutine.Damaged, RoutineCode.read(many)) }
+        val blanks = "> ".repeat(400_000)
+        val took = measureTime {
+            assertEquals(SharedRoutine.Damaged, RoutineCode.read(many))
+            assertFalse(CourseForm.isIn(blanks))
+            assertEquals(19 + blanks.length, CourseForm.only("OuiLearn-routine:2:$blanks")!!.length)
+        }
         assertTrue(took < 20.seconds, "$took")
     }
 

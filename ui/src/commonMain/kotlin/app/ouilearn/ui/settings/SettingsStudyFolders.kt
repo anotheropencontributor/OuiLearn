@@ -19,7 +19,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -39,6 +38,7 @@ import app.ouilearn.ui.LanguageSettings
 import app.ouilearn.ui.appLanguageLabel
 import app.ouilearn.ui.components.ReminderTimesRow
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.interfaceLocale
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.oneDecimal
 import app.ouilearn.ui.components.pointerWording
@@ -522,7 +522,7 @@ internal fun PronunciationFolder(
         VoiceAccent.entries,
         { voiceLabel(it, s.region) },
     ) { a -> vm.update { it.copy(voiceAccent = a) } }
-    val french = LocalLocale.current.language == "fr"
+    val french = interfaceLocale().language == "fr"
     SliderRow(stringResource(Res.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { oneDecimal(it.toDouble(), french) + "×" }) { v ->
         vm.update { it.copy(speechRate = (v * 10).roundToInt() / 10f) }
     }

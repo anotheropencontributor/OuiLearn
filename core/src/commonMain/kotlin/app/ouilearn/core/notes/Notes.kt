@@ -25,6 +25,15 @@ enum class NoteKind {
 
     /** A text the learner pasted or shared, from a course say. It is theirs to change like any other. */
     Pasted,
+
+    /**
+     * A text the learner added to Reading. It is a note only in how it is saved, in the lines that
+     * `OwnTextForm` writes, and is never among the learner's notes.
+     */
+    Text,
+
+    /** A routine in weeks, saved in the lines that `CourseForm` writes, and never among the learner's notes either. */
+    Course,
 }
 
 /** What a free note can be linked to. Stored by name, so never rename one. A target is a content ID, or a `VerbTense` by name. */

@@ -15,6 +15,7 @@ import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.VisibilityThreshold
@@ -121,6 +122,7 @@ import app.ouilearn.ui.theme.tabsTextScale
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.theme.effectsSpring
 import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -151,6 +153,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val destination = entry?.destination
+    // Setup is still in sight while Today takes its place.
+    val visible by nav.visibleEntries.collectAsStateWithLifecycle()
+    val leavingSetup = destination?.hasRoute<OnboardingRoute>() == false && visible.any { it.destination.hasRoute<OnboardingRoute>() }
     // A word looked up from another app opens straight on the search, without Today showing first.
     val start = remember {
         when {
@@ -547,6 +552,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             } else if (showBar && !wide) {
                 val drop = tabsAway
+                val fade = remember { Animatable(if (leavingSetup && animate) 0f else 1f) }
+                LaunchedEffect(Unit) { fade.animateTo(1f, effectsSpring(speed)) }
                 val dropBy = with(density) { (pill.height + PILL_GAP + navBottom + 8.dp).toPx() }
                 TabPill(
                     tabs = tabs.mapIndexed { i, tab -> PillTab(tabNames[i], tab.icon, tab.selectedIcon) },
@@ -558,7 +565,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         .align(Alignment.BottomCenter)
                         .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                         .padding(bottom = PILL_GAP)
-                        .graphicsLayer { translationY = drop.value * dropBy }
+                        .graphicsLayer {
+                            translationY = drop.value * dropBy
+                            alpha = fade.value
+                        }
                         // Out of sight, it is out of reach for switch access too until a scroll up brings it back.
                         .then(if (drop.value == 1f) Modifier.clearAndSetSemantics {} else Modifier),
                 )
@@ -572,7 +582,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null && !opensWaiting) {
+            if (onboarded && !leavingSetup && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null && !opensWaiting) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }

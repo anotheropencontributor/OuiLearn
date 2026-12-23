@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -3303,7 +3303,7 @@
      "en": "It's sunny.",
      "answer": "Il y a du soleil.",
      "extra": [
-      "fait"
+      "est"
      ]
     },
     {
@@ -3340,7 +3340,7 @@
      "en": "It's windy today.",
      "answer": "Il y a du vent aujourd'hui.",
      "extra": [
-      "fait"
+      "est"
      ]
     }
    ],
@@ -8199,7 +8199,7 @@
        "en": "I got his voicemail."
       },
       {
-       "fr": "Envoie-moi un texto quand tu arrives.",
+       "fr": "Envoie-moi un texto quand tu arriveras.",
        "en": "Text me when you arrive."
       },
       {
@@ -8291,7 +8291,7 @@
      "en": "I'd like to speak to Mrs Leroy.",
      "answer": "Je voudrais parler à Madame Leroy.",
      "extra": [
-      "avec"
+      "au"
      ]
     },
     {
@@ -8492,7 +8492,7 @@
      "en": "He wears glasses.",
      "answer": "Il porte des lunettes.",
      "extra": [
-      "a"
+      "est"
      ]
     },
     {
@@ -9972,7 +9972,7 @@
      "en": "She only eats vegetables.",
      "answer": "Elle ne mange que des légumes.",
      "extra": [
-      "seulement"
+      "pas"
      ]
     },
     {
@@ -11247,7 +11247,7 @@
     },
     {
      "type": "reply",
-     "line": "Les enfants ont trop d'écrans.",
+     "line": "Les enfants passent trop de temps devant les écrans.",
      "line_en": "Children spend too much time on screens.",
      "choices": [
       "C'est vrai, mais ça dépend des familles.",
@@ -13627,7 +13627,7 @@
      "en": "I'm writing to you about my application.",
      "answer": "Je vous écris au sujet de ma candidature.",
      "extra": [
-      "pour"
+      "sur"
      ]
     },
     {
@@ -16051,7 +16051,7 @@
      "en": "What's more, we need to take travel time into account.",
      "answer": "De plus, il faut tenir compte du temps de trajet.",
      "extra": [
-      "en"
+      "que"
      ]
     },
     {
@@ -17731,7 +17731,7 @@
      "en": "Your mate's nice.",
      "answer": "Il est sympa, ton pote.",
      "extra": [
-      "ami"
+      "ta"
      ]
     },
     {
@@ -21607,7 +21607,7 @@
      "en": "Hurry up, we'll miss the train!",
      "answer": "On se grouille, on va rater le train !",
      "extra": [
-      "hâte"
+      "grouiller"
      ]
     },
     {
@@ -22020,7 +22020,7 @@
      "en": "Thank you for your attention.",
      "answer": "Je vous remercie de votre attention.",
      "extra": [
-      "pour"
+      "à"
      ]
     },
     {
@@ -22417,7 +22417,7 @@
      "en": "That's a clever idea of yours.",
      "answer": "Ce n'est pas bête, ton idée.",
      "extra": [
-      "idiot"
+      "malin"
      ]
     },
     {
@@ -22850,7 +22850,7 @@
      "en": "That's weird.",
      "answer": "C'est chelou, ce truc.",
      "extra": [
-      "louche"
+      "relou"
      ]
     },
     {
@@ -23063,7 +23063,7 @@
      "en": "You're the only person who can help me.",
      "answer": "Tu es la seule personne qui puisse m'aider.",
      "extra": [
-      "peut"
+      "puissent"
      ]
     },
     {
@@ -23705,7 +23705,7 @@
      "en": "The director admitted a mistake.",
      "answer": "Le directeur a reconnu une erreur.",
      "extra": [
-      "avoué"
+      "nié"
      ]
     },
     {
@@ -25235,8 +25235,8 @@
     },
     {
      "type": "build",
-     "en": "A distinguished specialist was consulted.",
-     "answer": "Un éminent spécialiste a été consulté.",
+     "en": "Your distinguished colleague was consulted.",
+     "answer": "Votre éminent collègue a été consulté.",
      "extra": [
       "imminent"
      ]
@@ -25433,8 +25433,8 @@
     },
     {
      "type": "build",
-     "en": "Long ago there was a forest here.",
-     "answer": "Il y avait jadis une forêt ici.",
+     "en": "Long ago a forest covered the valley.",
+     "answer": "Jadis, une forêt couvrait la vallée.",
      "extra": [
       "moult"
      ]

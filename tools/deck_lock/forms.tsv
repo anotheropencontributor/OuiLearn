@@ -515,6 +515,7 @@ arrivent	lx-arriver-verb
 arriver	
 arrivera	lx-arriver-verb
 arriverai	lx-arriver-verb
+arriveras	lx-arriver-verb
 arriverez	lx-arriver-verb
 arriverons	lx-arriver-verb
 arrives	lx-arriver-verb
@@ -1946,6 +1947,7 @@ couvert	lx-couvrir-verb lx-couvert-noun lx-couvert-adj
 couverte	lx-couvrir-verb lx-couvert-adj
 couverts	lx-couvrir-verb lx-couvert-noun lx-couvert-adj
 couvertures	lx-couverture-noun
+couvrait	lx-couvrir-verb
 couvre	lx-couvrir-verb
 couvrent	lx-couvrir-verb
 couvrir	
@@ -5014,6 +5016,7 @@ nier
 nique	lx-niquer-verb
 niqué	lx-niquer-verb
 niveau	
+nié	lx-nier-verb
 noble	
 nobles	lx-noble-adj
 noblesse	

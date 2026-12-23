@@ -192,9 +192,8 @@ private fun SendButtons(message: ShareMessage, snackbar: SnackbarHostState, modi
     val copied = stringResource(Res.string.routine_share_copied)
     val copy = {
         scope.launch {
-            clipboard.setText(message.text)
             snackbar.currentSnackbarData?.dismiss()
-            snackbar.showSnackbar(copied)
+            if (clipboard.setText(message.text)) snackbar.showSnackbar(copied)
         }
         Unit
     }

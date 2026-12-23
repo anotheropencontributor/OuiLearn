@@ -611,9 +611,8 @@ private fun ErrorButtons(errors: List<ShownError>, count: Int, snackbar: Snackba
     val copy = @Composable { Button(
         onClick = {
             scope.launch {
-                clipboard.setText(all)
-                done = true
-                if (snackbar != null) {
+                done = clipboard.setText(all)
+                if (done && snackbar != null) {
                     snackbar.currentSnackbarData?.dismiss()
                     snackbar.showSnackbar(copied)
                 }

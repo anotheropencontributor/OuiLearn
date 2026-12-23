@@ -45,7 +45,10 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.routine.reminderItem
+import java.awt.datatransfer.ClipboardOwner
+import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
+import java.awt.datatransfer.Transferable
 import java.nio.file.Files
 import java.util.Locale
 import kotlin.test.Test
@@ -516,6 +519,40 @@ class RoutinePagesTest {
             click("Routine")
             waitFor("Confetti when the routine is done")
             waitFor("Copy the message")
+        }
+    }
+
+    /** On Windows, another program can hold the clipboard for a moment. */
+    @Test
+    fun copyingSaysSoOnlyWhenItWorked() = withApp { app ->
+        app.uses(trip)
+        var busy = true
+        var tries = 0
+        val system = object : java.awt.datatransfer.Clipboard("test") {
+            override fun setContents(contents: Transferable?, owner: ClipboardOwner?) {
+                tries++
+                check(!busy)
+                super.setContents(contents, owner)
+            }
+        }
+        val clipboard = object : Clipboard {
+            @Suppress("OVERRIDE_DEPRECATION")
+            override val nativeClipboard = system
+            override suspend fun getClipEntry(): ClipEntry? = null
+            override suspend fun setClipEntry(clipEntry: ClipEntry?) = Unit
+        }
+        runDesktopComposeUiTest(width = 800, height = 1280) {
+            setContent { CompositionLocalProvider(LocalClipboard provides clipboard) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            click("Settings")
+            click("Routine")
+            click("Copy the message")
+            waitUntil { tries == 1 }
+            waitForIdle()
+            assertTrue(!shows("Message copied"))
+            busy = false
+            click("Copy the message")
+            waitFor("Message copied")
+            assertTrue("OuiLearn-routine:" in system.getData(DataFlavor.stringFlavor) as String)
         }
     }
 

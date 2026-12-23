@@ -367,8 +367,7 @@ private fun InWords(words: String, snackbar: SnackbarHostState) {
             TextButton(
                 onClick = {
                     scope.launch {
-                        clipboard.setText(words)
-                        snackbar.showSnackbar(copied)
+                        if (clipboard.setText(words)) snackbar.showSnackbar(copied)
                     }
                 },
                 contentPadding = PaddingValues(end = 24.dp),

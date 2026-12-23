@@ -16,7 +16,10 @@ import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 
 @OptIn(ExperimentalComposeUiApi::class)
-actual suspend fun Clipboard.setText(text: String) = setClipEntry(ClipEntry.withPlainText(text))
+actual suspend fun Clipboard.setText(text: String): Boolean {
+    setClipEntry(ClipEntry.withPlainText(text))
+    return true
+}
 
 @OptIn(ExperimentalComposeUiApi::class)
 actual suspend fun Clipboard.text(): String? = getClipEntry()?.getPlainText()

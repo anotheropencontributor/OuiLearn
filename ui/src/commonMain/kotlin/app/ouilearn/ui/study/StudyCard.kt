@@ -199,7 +199,7 @@ internal fun StudyCardMenu(state: StudyUiState, vm: StudyViewModel, onOpenEntry:
                 add(app.ouilearn.ui.components.MenuAction(ignored) { vm.flag(Flag.Ignored) })
                 add(app.ouilearn.ui.components.MenuAction(open) { onOpenEntry(entry.id) })
                 if (current.revealed) {
-                    add(app.ouilearn.ui.components.MenuAction(copy) { scope.launch { clipboard.setText(entry.term) } })
+                    add(app.ouilearn.ui.components.MenuAction(copy) { scope.launch { val _ = clipboard.setText(entry.term) } })
                 }
             }
         },

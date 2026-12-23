@@ -85,7 +85,7 @@ fun WordMenu(word: () -> WordMenuState?, onOpen: () -> Unit, content: @Composabl
                         add(MenuAction(ignore) { flag(w.id, Flag.Ignored) })
                     }
                 }
-                add(MenuAction(copy) { scope.launch { clipboard.setText(w.french) } })
+                add(MenuAction(copy) { scope.launch { val _ = clipboard.setText(w.french) } })
             }
         },
         content = content,

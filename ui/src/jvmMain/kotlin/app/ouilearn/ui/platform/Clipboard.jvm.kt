@@ -12,16 +12,25 @@
 package app.ouilearn.ui.platform
 
 import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.asAwtTransferable
+import androidx.compose.ui.platform.awtClipboard
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
 import java.awt.datatransfer.UnsupportedFlavorException
 import java.io.IOException
 
+// Compose's setClipEntry doesn't tell whether the text got there.
 @OptIn(ExperimentalComposeUiApi::class)
-actual suspend fun Clipboard.setText(text: String) = setClipEntry(ClipEntry(StringSelection(text)))
+actual suspend fun Clipboard.setText(text: String): Boolean {
+    val system = awtClipboard ?: return false
+    return try {
+        system.setContents(StringSelection(text), null)
+        true
+    } catch (_: IllegalStateException) {
+        false
+    }
+}
 
 @OptIn(ExperimentalComposeUiApi::class)
 actual suspend fun Clipboard.text(): String? = try {

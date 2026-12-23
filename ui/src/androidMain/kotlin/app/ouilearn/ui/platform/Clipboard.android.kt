@@ -15,7 +15,10 @@ import android.content.ClipData
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
 
-actual suspend fun Clipboard.setText(text: String) = setClipEntry(ClipEntry(ClipData.newPlainText("plain text", text)))
+actual suspend fun Clipboard.setText(text: String): Boolean {
+    setClipEntry(ClipEntry(ClipData.newPlainText("plain text", text)))
+    return true
+}
 
 actual suspend fun Clipboard.text(): String? =
     getClipEntry()?.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString()

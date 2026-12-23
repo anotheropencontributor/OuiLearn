@@ -108,10 +108,11 @@ class ContentSearch(
         )
     }
 
-    private companion object {
-        const val SHORTEST_NAME = 3
+    companion object {
+        private const val SHORTEST_NAME = 3
 
-        val TENSE_NAMES: Map<VerbTense, List<String>> = mapOf(
+        /** What each tense goes by, first its name in French. */
+        internal val TENSE_NAMES: Map<VerbTense, List<String>> = mapOf(
             VerbTense.Present to listOf("Présent", "present tense"),
             VerbTense.PasseCompose to listOf("Passé composé", "past tense", "perfect tense"),
             VerbTense.Imparfait to listOf("Imparfait", "imperfect", "past tense"),

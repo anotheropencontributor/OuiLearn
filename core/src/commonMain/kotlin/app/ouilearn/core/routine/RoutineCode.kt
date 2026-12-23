@@ -16,6 +16,9 @@ sealed interface SharedRoutine {
     /** A routine's name, steps, and days. [unknown] steps were left out, as a later version of the app knows them. */
     data class Read(val routine: Routine, val unknown: Int = 0) : SharedRoutine
 
+    /** The routine is in weeks, as lines that [CourseForm] reads. */
+    data object InWeeks : SharedRoutine
+
     /** There is a code, but some of it is missing or was changed. */
     data object Damaged : SharedRoutine
 
@@ -90,17 +93,23 @@ object RoutineCode {
     /** The code in [text] that [read] goes by, alone, for a page to be opened with. It is never longer than a code can be. */
     fun find(text: String): String? {
         val plain = plain(text)
+        // Lines can't be read without the signs between their parts, so of those it has only the start.
+        if (isInWeeks(plain)) return "$START${CourseForm.FORM}:"
         val code = best(plain)?.first ?: BEGINS.find(plain)?.let { plain.substring(it.range.first) } ?: return null
         return START + code.drop(PLAIN_START.length).take(MAX_LENGTH)
     }
 
     fun read(text: String): SharedRoutine {
         val plain = plain(text)
+        if (isInWeeks(plain)) return if (CourseForm.isIn(text)) SharedRoutine.InWeeks else SharedRoutine.Damaged
         best(plain)?.let { return it.second }
         // Only the first form is known to be one word of letters and digits with an end.
         val form = BEGINS.find(plain)?.groupValues?.get(1) ?: return SharedRoutine.None
         return if (form == FORM) SharedRoutine.Damaged else SharedRoutine.Newer
     }
+
+    /** Whether the newest routine of [plain] is in the form of [CourseForm]. */
+    private fun isInWeeks(plain: String) = BEGINS.find(plain)?.groupValues?.get(1) == CourseForm.FORM
 
     /**
      * The first code of [plain] that can be read, with what it holds, or the first of all when none can.

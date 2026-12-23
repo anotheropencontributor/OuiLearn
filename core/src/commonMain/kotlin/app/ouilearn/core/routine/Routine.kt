@@ -265,6 +265,9 @@ data class Routine(
     val confetti: Boolean = true,
     /** What the learner, or whoever made it, calls it. */
     val name: String? = null,
+    /** The ID of the [Course] whose [week] this is, or null for any other routine. */
+    val course: String? = null,
+    val week: Int? = null,
 ) {
     /**
      * Whether a step that repeats falls on this day, which makes it count for the streak. Any other
@@ -307,10 +310,10 @@ data class Routine(
     fun samePlanAs(other: Routine): Boolean = name == other.name && plan().asksTheSameAs(other.plan())
 
     /**
-     * What of this can be kept for later or sent to someone: its name, steps, and days. The goals, the
+     * What of this can be kept for later or sent to someone: its name, steps, and days, and the week of a course it is. The goals, the
      * reminders, the confetti, and the switch belong to the learner, whichever routine is in use.
      */
-    fun plan(): Routine = Routine(days = days, items = items, name = name)
+    fun plan(): Routine = Routine(days = days, items = items, name = name, course = course, week = week)
 
     /**
      * [plan] as it is sent on [today]. The date of a lesson or text goes along while it is still to
@@ -321,7 +324,7 @@ data class Routine(
     }
 
     /** This learner's routine with the name, steps, and days of [plan]. Using one switches the routine on. */
-    fun using(plan: Routine): Routine = copy(enabled = true, days = plan.days, items = plan.items, name = plan.name)
+    fun using(plan: Routine): Routine = copy(enabled = true, days = plan.days, items = plan.items, name = plan.name, course = plan.course, week = plan.week)
 
     /**
      * The same routine with the steps of [plan] that it doesn't have yet, as many as there is room for,
@@ -333,6 +336,8 @@ data class Routine(
             items = items + new.map { if (it.kind.named) it else it.copy(days = plan.daysOf(it)) },
         ).settled()
     }
+
+    private val isOfCourse: Boolean get() = course != null && course.length <= MAX_COURSE_ID && week != null && week > 0
 
     /** The lessons and texts this names. */
     val named: Set<RoutineStep> get() = items.filter { it.kind.named }.mapTo(LinkedHashSet()) { it.step }
@@ -363,6 +368,8 @@ data class Routine(
         items = items.mapNotNull { it.sanitized() }.distinctBy { it.step }.take(MAX_ITEMS),
         goals = goals.distinctBy { it.kind }.take(MAX_GOALS).map { it.copy(target = it.target.coerceIn(1, it.kind.maxTarget)) },
         name = name?.let(::plainName),
+        course = course.takeIf { isOfCourse },
+        week = week.takeIf { isOfCourse },
     ).settled()
 
     /**
@@ -410,6 +417,7 @@ data class Routine(
         const val MAX_GOALS = 4
         const val MAX_ITEMS = 12
         const val MAX_NAME = 40
+        private const val MAX_COURSE_ID = 100
 
         /** How many routines are kept besides the one in use. */
         const val MAX_SAVED = 20
@@ -461,7 +469,7 @@ data class Routine(
         private fun JsonElement.kind(): String? = ((this as? JsonObject)?.get("kind") as? JsonPrimitive)?.takeIf { it.isString }?.content
 
         /** On one line, without emoji or the invisible characters that can turn or hide text around them. */
-        internal fun plainName(name: String): String? = name
+        fun plainName(name: String): String? = name
             .map { if (it.isWhitespace()) ' ' else it }
             .filterNot { it.isISOControl() || it.isSurrogate() || it.category == CharCategory.FORMAT }
             .joinToString("")

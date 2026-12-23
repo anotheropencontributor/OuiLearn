@@ -14,7 +14,10 @@ package app.ouilearn.core.reading
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.reading.OwnText.Companion.shortened
 import app.ouilearn.core.text.PastedError
+import app.ouilearn.core.text.isEndLine
 import app.ouilearn.core.text.pastedLines
+import app.ouilearn.core.text.startsLine
+import app.ouilearn.core.text.unquoted
 
 /** What is wrong with a line of a text in the form, or with all of it. */
 sealed interface TextProblem {
@@ -132,7 +135,7 @@ object OwnTextForm {
     /** The texts in [message], such as those a routine names, at most [most]. */
     fun readAll(message: String, most: Int): List<SharedText> {
         // A text or the errors sent back about one can name the first line in a sentence.
-        val starts = BEGINS.findAll(message).filter { it.startsLine(message) }.take(most + 1).toList()
+        val starts = BEGINS.findAll(message).filter { startsLine(message, it.range.first + it.groupValues[1].length) }.take(most + 1).toList()
             .ifEmpty { BEGINS.findAll(message).take(most + 1).toList() }
         return starts.take(most).mapIndexed { i, start ->
             val from = start.range.first + start.groupValues[1].length
@@ -141,22 +144,12 @@ object OwnTextForm {
         }
     }
 
-    /** Whether nothing stands before this in its line but marks such as a quote or a bullet. */
-    private fun MatchResult.startsLine(message: String): Boolean {
-        for (i in range.first + groupValues[1].length - 1 downTo 0) {
-            val c = message[i]
-            if (c == '\n' || c == '\r') return true
-            if (c == '|' || c.isLetterOrDigit()) return false
-        }
-        return true
-    }
-
     /** [part] of a message from the first line of a text on. In an answer to an email [quoted] is what stands before each line. */
     private fun readOne(part: String, quoted: String): SharedText {
         // Far more than a text can have, so that a message of any length is read in a moment.
         val whole = part.length <= MOST_READ
-        val all = pastedLines(part.take(MOST_READ)).map { if ('>' in quoted) it.replace(QUOTE, "").trim() else it }
-        val end = all.indexOfFirst { it.isEnd() }
+        val all = pastedLines(part.take(MOST_READ)).map { if ('>' in quoted) unquoted(it) else it }
+        val end = all.indexOfFirst(::isEndLine)
         // Whatever a program has put behind the first line is read as one of its own.
         val first = BEGINS.replaceFirst(all.first(), "").takeIf { rest -> rest.any { it.isLetterOrDigit() } }.orEmpty()
         val read = Reader(listOf(first) + all.subList(1, if (end < 0) all.size else end), keepAll = false)
@@ -173,7 +166,7 @@ object OwnTextForm {
         }
         if (paragraphs.isEmpty()) errors += PastedError(null, "", TextProblem.NoFrench)
         // An error of a line and a missing end can be on the same one.
-        val named = errors.sortedBy { it.line ?: 0 }.take(MOST_ERRORS).map { it.copy(at = it.at.shortened(MOST_AT)) }
+        val named = errors.sortedBy { it.line ?: 0 }.take(PastedError.MOST).map { it.copy(at = it.at.shortened(PastedError.MOST_AT)) }
         val more = if (errors.size > named.size) listOf(PastedError(null, "", TextProblem.More(errors.size - named.size))) else emptyList()
         return SharedText.Read(text.takeIf { paragraphs.isNotEmpty() }, named + more)
     }
@@ -237,8 +230,6 @@ object OwnTextForm {
     /** Whether [next] is the same sentence as the line before it, broken only because the page was full. */
     private fun goesOn(line: String, next: String): Boolean =
         line.length >= FULL_LINE && next.first().isLowerCase() && (line.last().isLetterOrDigit() || line.last() in ",'’)»") && !ENGLISH_LINE.matches(line)
-
-    private fun String.isEnd() = '|' !in this && length <= END.length + 8 && filter { it.isLetterOrDigit() || it == ':' }.lowercase() == END
 
     /** Reads the lines between the first and the last. With [keepAll] what can't be used is French, instead of an error. */
     private class Reader(lines: List<String>, private val keepAll: Boolean) {
@@ -365,7 +356,6 @@ object OwnTextForm {
     private val WORDS = HEADERS + FRENCH + ENGLISH
     private val SPACES = Regex("\\s+")
     private val LATER = Regex("""^\+\s?\p{L}[^|]*\|""")
-    private val QUOTE = Regex("^(?:>\\s*)+")
     private val ENGLISH_LINE = Regex("""$ENGLISH\s*\|(.*)""", RegexOption.IGNORE_CASE)
 
     /** The first line, with what stands before it. Programs change a hyphen to a dash. */
@@ -374,10 +364,4 @@ object OwnTextForm {
     private const val LONGEST_WORD = 30
     private const val FULL_LINE = 45
     private const val MOST_READ = 200_000
-
-    /** A table pasted by mistake has an error in each line. More than this is no help, and slow to show. */
-    private const val MOST_ERRORS = 50
-
-    /** Enough of a line to find it by. */
-    private const val MOST_AT = 300
 }

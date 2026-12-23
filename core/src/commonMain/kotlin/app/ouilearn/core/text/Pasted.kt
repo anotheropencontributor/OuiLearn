@@ -15,13 +15,41 @@ package app.ouilearn.core.text
  * A line of a text someone pasted that the app can't use, with its number and why. [line] is null for
  * something about the whole text. [at] is the line as it was written.
  */
-data class PastedError<out P>(val line: Int?, val at: String, val problem: P)
+data class PastedError<out P>(val line: Int?, val at: String, val problem: P) {
+    companion object {
+        /** A table pasted by mistake has an error in each line. More than this is no help, and slow to show. */
+        internal const val MOST = 50
+
+        /** Enough of a line to find it by. */
+        internal const val MOST_AT = 300
+    }
+}
 
 /**
  * What the lines of a message are to the app: no zero-width or direction marks, and one kind of line end.
  * Word ends some lines with a vertical tab, and a PDF its pages with a form feed.
  */
-fun pastedLines(message: String): List<String> = message.replace(LINE_END, "\n").split('\n').map(::plainLine)
+fun pastedLines(message: String): List<String> = withLineEnds(message).split('\n').map(::plainLine)
+
+/** [message] with one kind of line end, so that its lines have the same numbers everywhere. */
+fun withLineEnds(message: String): String = message.replace(LINE_END, "\n")
+
+/** Whether [line] is the `:end` of a text or a routine, whatever a program put around it. */
+fun isEndLine(line: String): Boolean =
+    '|' !in line && line.length <= END.length + 8 && line.filter { it.isLetterOrDigit() || it == ':' }.lowercase() == END
+
+/** Whether nothing stands before [at] in its line of [message] but marks such as a quote or a bullet. */
+internal fun startsLine(message: String, at: Int): Boolean {
+    for (i in at - 1 downTo 0) {
+        val c = message[i]
+        if (c == '\n' || c == '\r') return true
+        if (c == '|' || c.isLetterOrDigit()) return false
+    }
+    return true
+}
+
+/** [line] without the marks an answer to an email puts before each one. */
+internal fun unquoted(line: String): String = line.replace(QUOTE, "").trim()
 
 /**
  * [text] without what can't be seen and changes how the rest is shown or found: control characters,
@@ -47,6 +75,7 @@ fun plainLine(text: String): String {
     return out.toString().trim()
 }
 
+private const val END = ":end"
 private val LINE_END = Regex("""(?:\r\n|\n)\u000C?|[\r\u000B\u000C\u0085\u2028\u2029]""")
-
+private val QUOTE = Regex("^(?:>\\s*)+")
 private val UNSEEN = setOf('\u200B', '\u200E', '\u200F', '\u2060', '\uFEFF', '\u00AD', '\u061C') + ('\u202A'..'\u202E') + ('\u2066'..'\u2069')

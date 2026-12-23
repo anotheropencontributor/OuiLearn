@@ -361,6 +361,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                     )
                     Row(
                         Modifier.fillMaxWidth().heightIn(min = 48.dp).toggleable(value = ui.settings.mixEasierWords, role = Role.Switch, onValueChange = vm::setMix),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(stringResource(Res.string.triage_mix), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))

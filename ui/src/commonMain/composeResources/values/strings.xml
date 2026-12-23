@@ -1461,7 +1461,7 @@
     <string name="gender_verb_compounds_body">They are masculine, whatever the noun after the verb: le porte-monnaie (la monnaie), le lave-vaisselle (la vaisselle). La garde-robe is an exception.</string>
     <string name="gender_doubles">Same word, two genders</string>
     <string name="gender_doubles_body">These words change meaning with their gender.</string>
-    <string name="gender_elision">Before a vowel or h</string>
+    <string name="gender_elision">Before a vowel or a silent h</string>
     <string name="gender_elision_body">Le and la both become l’ (l’arbre, l’heure), which hides the gender. Learn these nouns with un or une instead: un arbre, une heure.</string>
     <string name="gender_masculine">Masculine</string>
     <string name="gender_feminine">Feminine</string>

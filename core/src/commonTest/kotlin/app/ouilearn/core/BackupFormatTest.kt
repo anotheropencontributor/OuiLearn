@@ -21,7 +21,14 @@ import app.ouilearn.core.backup.BackupNoteDate
 import app.ouilearn.core.backup.BackupNoteLink
 import app.ouilearn.core.backup.BackupNoteWord
 import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.notes.NoteKind
+import app.ouilearn.core.reading.OwnParagraph
+import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.OwnTextForm
+import app.ouilearn.core.routine.CourseForm
+import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -112,7 +119,7 @@ class BackupFormatTest {
         val activity = assertNotNull(backup.activity)
         assertEquals(listOf(20434L, 20435L), activity.routineDays)
         assertEquals(25, activity.conjugationRight)
-        val routine = app.ouilearn.core.routine.Routine.decode(assertNotNull(backup.settings["routine"]))
+        val routine = Routine.decode(assertNotNull(backup.settings["routine"]))
         assertEquals(setOf(1, 2, 3, 4, 5), routine.days)
         assertEquals(3, routine.items.size)
         assertEquals(mapOf("a1-cafe" to false, "a1-bonjour" to true), backup.lessonMarks)
@@ -130,7 +137,7 @@ class BackupFormatTest {
         assertEquals(listOf(12, 3, 21), listOf(activity.expressionsRight, activity.constructionsRight, activity.linkingRight))
         assertEquals("true", backup.settings["listening_cards"])
         assertEquals("false", backup.settings["gender_when_typing"])
-        val routine = app.ouilearn.core.routine.Routine.decode(assertNotNull(backup.settings["routine"]))
+        val routine = Routine.decode(assertNotNull(backup.settings["routine"]))
         assertEquals(
             listOf(RoutineKind.Reviews, RoutineKind.Expressions, RoutineKind.LinkingWords),
             routine.items.map { it.kind },
@@ -197,6 +204,24 @@ class BackupFormatTest {
         assertEquals(listOf(20804L, 20808L), activity.restDays)
         assertEquals(20807L, activity.restDaysThrough)
         assertEquals(mapOf("corbeau-renard-simple" to 1_797_890_000_000), activity.readingDates)
+    }
+
+    /** A text of the learner's own and a routine in weeks are free notes of their own kinds. */
+    @Test
+    fun backupsFrom200Beta2LoadWithTheLearnersTextsAndRoutinesInWeeks() {
+        val backup = read("2.0.0-beta.2.ouilearn")
+        assertEquals(2, backup.version)
+        assertEquals(setOf("Text", "Course", "Written", "Kept"), backup.freeNotes.map { it.kind }.toSet())
+        val text = backup.freeNotes.single { it.kind == NoteKind.Text.name }
+        val paragraphs = listOf(OwnParagraph("Où sont les enfants ?", "Where are the children?"), OwnParagraph("Ils jouent au parc."))
+        assertEquals(OwnText("Au parc", paragraphs, "At the park", Level.A1, "Mme Roy"), OwnTextForm.ofSaved(text.title, text.text))
+        val note = backup.freeNotes.single { it.kind == NoteKind.Course.name }
+        val course = CourseForm.ofSaved(note.title, note.text)
+        assertEquals(listOf(1 to 20_829L, 2 to 20_836L), course.weeks.map { it.number to it.start })
+        assertEquals(listOf("Food", "A week off"), course.weeks.map { it.about })
+        assertEquals(listOf(RoutineKind.LeOuLa to null, RoutineKind.NamedText to text.id), course.week(1)?.items?.map { it.kind to it.of })
+        val routine = Routine.decode(assertNotNull(backup.settings["routine"]))
+        assertEquals(note.id to 1, routine.course to routine.week)
     }
 
     /** One without free notes keeps the format that every version since 0.1.0 reads. */

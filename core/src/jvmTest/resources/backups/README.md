@@ -15,3 +15,6 @@ holds `strict_accents_search`, `gender_advanced_exceptions`, and `declined_offer
 
 `2.0.0-notes.ouilearn` has free notes, so its `version` is 2 and versions before 2.0.0 refuse it. It
 is plain JSON.
+
+`2.0.0-beta.2.ouilearn` has a text of the learner's own and a routine in weeks with its first week in
+use, which are free notes of the kinds `Text` and `Course`. It is plain JSON too.

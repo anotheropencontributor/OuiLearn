@@ -378,12 +378,13 @@ data class Routine(
      * day ends, so the list doesn't get shorter while the learner works through it. One done before is
      * left out, unless the step asks for it [again][RoutineItem.again]. One that [waits][RoutineItem.waits]
      * on [day], the epoch day this is, is left out until its day comes. It is then a step of that day, and
-     * of that day of each week until it is done, even when nothing that repeats falls on it.
+     * of that day of each week until it is done, even when nothing that repeats falls on it. One to do
+     * again isn't done by a look at the text before that day.
      */
     fun status(counts: Map<RoutineStep, Int>, isoDay: Int, done: Set<RoutineStep> = emptySet(), day: Long = Long.MAX_VALUE): RoutineStatus {
         val (named, repeating) = items.partition { it.kind.named }
         val routineDay = enabled && isRoutineDay(isoDay)
-        fun isDone(item: RoutineItem) = item.step in done && (!item.again || (counts[item.step] ?: 0) > 0)
+        fun isDone(item: RoutineItem) = item.step in done && (!item.again || ((counts[item.step] ?: 0) > 0 && !item.waits(day)))
         fun isListed(item: RoutineItem) = if (isDone(item)) (counts[item.step] ?: 0) > 0 else !item.waits(day)
         val namedToday = named.any { (isoDay in it.days.orEmpty() || it.from == day) && isListed(it) }
         // On a rest day the steps still show for whoever wants to do them anyway, unless they have days of

@@ -86,4 +86,17 @@ class RoutineStateTest {
         val again = Routine(items = listOf(cards, lesson.copy(again = true)))
         assertIs<RoutineState.StepsLeft>(state(again, done = setOf(lesson.step)))
     }
+
+    /** Opening a short text shows its end, which reads it. Before its day that can't be what the routine asks for. */
+    @Test
+    fun aTextToReadAgainOnADayIsNotDoneBeforeIt() {
+        val text = RoutineItem(RoutineKind.NamedText, of = "candide", days = setOf(5), from = 3)
+        val read = mapOf(text.step to 1)
+        val again = Routine(items = listOf(cards, text.copy(again = true)))
+        assertEquals(listOf(cards.step), again.status(read, isoDay = 2, done = setOf(text.step), day = 0).items.map { it.item.step })
+        assertEquals(false, again.status(emptyMap(), isoDay = 5, done = setOf(text.step), day = 3).items.last().complete)
+        assertEquals(true, again.status(read, isoDay = 5, done = setOf(text.step), day = 3).items.last().complete)
+        // One to read for the first time can be done early.
+        assertEquals(true, Routine(items = listOf(cards, text)).status(read, isoDay = 2, done = setOf(text.step), day = 0).items.last().complete)
+    }
 }

@@ -283,6 +283,23 @@ class CoursePagesTest {
         }
     }
 
+    /** Beside a long name, the news of a new week left it a column three words high. */
+    @Test
+    fun theNewWeekGoesUnderALongName() = withApp { app ->
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        val week = CourseWeek(1, monday - 7, "Before", listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = Routine.ALL_DAYS), RoutineItem(RoutineKind.Mistakes, 1, days = Routine.ALL_DAYS)))
+        val name = "French 102, Tuesday evenings"
+        val course = Course(name, listOf(week, week.copy(number = 2, start = monday, about = "Now")))
+        runBlocking { app.container.routines.use(week.toUse(name, app.container.courses.keep(course).id)) }
+        runDesktopComposeUiTest(width = 360, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Week 2 has started")
+            fun bounds(text: String) = onAllNodes(hasText(text), useUnmergedTree = true).fetchSemanticsNodes().first().boundsInRoot
+            assertTrue(bounds("Week 2 has started").top >= bounds(name).bottom)
+            assertTrue(bounds(name).height < 30f)
+        }
+    }
+
     @Test
     fun aWeekWithItsLessonsDoneOffersOnlyOneThatHasCome() = withApp { app ->
         val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }

@@ -74,7 +74,8 @@ fun SideBySideOrStacked(
 /**
  * [end] at the end of [main]'s line, or under it from the start where that would leave [main] less
  * than its longest word. At large text sizes on a phone, a heading beside a count or a button was
- * otherwise broken in the middle of its words.
+ * otherwise broken in the middle of its words. With [oneLine], [end] goes under it as soon as [main]
+ * would need a second line beside it.
  */
 @Composable
 fun EndOrUnder(
@@ -83,13 +84,14 @@ fun EndOrUnder(
     gap: Dp = Spacing.m,
     under: Dp = Spacing.xs,
     alignment: Alignment.Vertical = Alignment.CenterVertically,
+    oneLine: Boolean = false,
     main: @Composable () -> Unit,
 ) {
     Layout(listOf(main, end), modifier) { (mains, ends), constraints ->
         val width = constraints.maxWidth
         val side = ends.firstOrNull()
         val room = if (side == null) width else width - gap.roundToPx() - side.maxIntrinsicWidth(Constraints.Infinity)
-        val beside = side == null || mains.first().minIntrinsicWidth(Constraints.Infinity) <= room
+        val beside = side == null || mains.first().run { if (oneLine) maxIntrinsicWidth(Constraints.Infinity) else minIntrinsicWidth(Constraints.Infinity) } <= room
         val first = mains.first().measure(if (beside) Constraints(minWidth = room, maxWidth = room) else Constraints(maxWidth = width))
         val last = side?.measure(Constraints(maxWidth = width))
         if (beside) {

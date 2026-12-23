@@ -247,6 +247,7 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
                     end = { Text(started?.let { stringResource(Res.string.routine_week_started, it) } ?: progressText(state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
                     modifier = Modifier.weight(1f),
                     under = 0.dp,
+                    oneLine = true,
                 ) {
                     Text(name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
                 }

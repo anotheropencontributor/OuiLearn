@@ -2116,7 +2116,7 @@
     </plurals>
     <string name="routine_nothing_today">Nothing today</string>
     <string name="routine_cards_today">Flashcards today</string>
-    <string name="routine_next_on">%1$s on %2$s</string>
+    <string name="routine_next_on">%2$s: %1$s</string>
     <string name="routine_finished">Every step is finished</string>
     <string name="routine_step_cards">Flashcards</string>
     <string name="routine_add_goal">Add a goal</string>

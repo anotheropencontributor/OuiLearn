@@ -2167,7 +2167,7 @@
     </plurals>
     <string name="routine_nothing_today">Rien aujourd’hui</string>
     <string name="routine_cards_today">Cartes aujourd’hui</string>
-    <string name="routine_next_on">%1$s %2$s</string>
+    <string name="routine_next_on">%2$s\u00a0: %1$s</string>
     <string name="routine_finished">Toutes les étapes sont terminées</string>
     <string name="routine_step_cards">Cartes</string>
     <string name="routine_add_goal">Ajouter un objectif</string>

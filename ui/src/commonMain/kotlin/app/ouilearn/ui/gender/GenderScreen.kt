@@ -43,12 +43,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -108,6 +111,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
+import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
@@ -154,10 +158,12 @@ import app.ouilearn.ui.res.trainer_or_one
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -240,10 +246,17 @@ fun GenderScreen(
     val advanced = settings?.genderAdvancedExceptionsOn == true
     val file = remember(bundled, advanced) { bundled?.withExceptions(advanced) }
     val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
-    val allNouns by produceState<List<GenderQuestion>>(emptyList(), settings?.region) {
+    // Every noun by the ending it follows, ready before the sheet of an ending asks for its own.
+    val nouns by produceState(emptyMap<String, List<GenderQuestion>>(), settings?.region, file, advanced) {
         val s = settings ?: return@produceState
+        if (file == null) return@produceState
         container.deckReady.first { it }
-        value = container.deck.trainers.allGenderWords(s)
+        val all = container.deck.trainers.allGenderWords(s)
+        value = withContext(Dispatchers.Default) {
+            // The C1 and C2 nouns come with the rarer exceptions, so the sheet matches the lesson.
+            all.filter { advanced || it.level < Level.C1 }
+                .groupBy { q -> GenderTrainer.hint(file, q.term, q.gender)?.takeIf { it.follows }?.rule?.ending.orEmpty() }
+        }
     }
     val nounCards = lessonNounCards(bundled, inQueue)
     val chosen by container.genderSetup.practice.collectAsStateWithLifecycle()
@@ -318,19 +331,11 @@ fun GenderScreen(
 
     val selectedRule = file?.endings?.firstOrNull { it.ending == browsingEnding }
     if (selectedRule != null) {
-        // The C1 and C2 nouns come with the rarer exceptions, so the sheet matches the lesson.
-        val matchingWords = remember(selectedRule, file, allNouns, advanced) {
-            allNouns.filter { q ->
-                if (!advanced && q.level >= Level.C1) return@filter false
-                val hint = GenderTrainer.hint(file, q.term, q.gender)
-                hint != null && hint.rule.ending == selectedRule.ending && hint.follows
-            }
-        }
         val ruleAdded = selectedRule.ending in addedRuleSet
         AppSheet(onDismissRequest = { browsingEnding = null }) {
             EndingBrowseSheet(
                 rule = selectedRule,
-                words = matchingWords,
+                words = nouns[selectedRule.ending].orEmpty(),
                 cards = nounCards,
                 inQueue = inQueue,
                 french = french,
@@ -420,35 +425,51 @@ private val TEXT_WIDTH = 440.dp
 @Composable
 private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) -> Unit) {
     val french = frenchUi()
+    val columns = layout != TrainerLayout.One
+    val across = if (layout == TrainerLayout.Large) 2 else 1
+    // All of them at once would hold the page up as it slides in, so they wait for that and then come a
+    // few in each frame, from the top. Back on the page they are all there, or it would lose its place.
+    var shown by rememberSaveable { mutableIntStateOf(0) }
+    val rules = remember(file) { file.endings.groupBy { it.gender } }
+    val feminine = rules[NounGender.Feminine].orEmpty()
+    val masculine = rules[NounGender.Masculine].orEmpty()
+    val rows = if (columns) 2 * maxOf(feminine.size, masculine.size) else feminine.size + masculine.size
+    val slidIn = slidIn()
+    LaunchedEffect(slidIn) {
+        while (slidIn && shown < rows + file.doubles.size) {
+            withFrameNanos {}
+            shown += 2 * across
+        }
+        if (slidIn) shown = Int.MAX_VALUE
+    }
     @Composable
-    fun rules(gender: NounGender, modifier: Modifier = Modifier) {
+    fun Rules(title: StringResource, rules: List<EndingRule>, modifier: Modifier = Modifier) {
         Column(modifier.readWhole(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Section(stringResource(if (gender == NounGender.Feminine) Res.string.gender_feminine_endings else Res.string.gender_masculine_endings))
-            val across = if (layout == TrainerLayout.Large) 2 else 1
-            file.endings.filter { it.gender == gender }.chunked(across).forEach { rules ->
+            Section(stringResource(title))
+            rules.chunked(across).forEach { row ->
                 if (across == 1) {
-                    RuleRow(rules.single(), Modifier.fillMaxWidth(), onClick = { onBrowse(rules.single().ending) })
+                    RuleRow(row.single(), Modifier.fillMaxWidth(), onClick = { onBrowse(row.single().ending) })
                     return@forEach
                 }
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    rules.forEach { rule -> RuleRow(rule, Modifier.weight(1f).fillMaxHeight(), onClick = { onBrowse(rule.ending) }) }
-                    repeat(across - rules.size) { Spacer(Modifier.weight(1f)) }
+                    row.forEach { rule -> RuleRow(rule, Modifier.weight(1f).fillMaxHeight(), onClick = { onBrowse(rule.ending) }) }
+                    repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
     }
-    val columns = layout != TrainerLayout.One
     Column(Modifier.padding(top = Spacing.xl).widthIn(max = if (columns) Dp.Unspecified else ReadableWidth * readingScale()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.widthIn(max = ReadableWidth * readingScale()))
         if (columns) {
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                rules(NounGender.Feminine, Modifier.weight(1f))
-                rules(NounGender.Masculine, Modifier.weight(1f))
+                Rules(Res.string.gender_feminine_endings, feminine.take(shown / 2), Modifier.weight(1f))
+                Rules(Res.string.gender_masculine_endings, masculine.take(shown / 2), Modifier.weight(1f))
             }
         } else {
-            rules(NounGender.Feminine)
-            rules(NounGender.Masculine)
+            Rules(Res.string.gender_feminine_endings, feminine.take(shown))
+            if (shown > feminine.size) Rules(Res.string.gender_masculine_endings, masculine.take(shown - feminine.size))
         }
+        if (shown < rows) return@Column
 
         FlowColumns(minWidth = TEXT_WIDTH, most = 3, gap = Spacing.xxl, spacing = 12.dp) {
             part(keptWithNext = true) { Section(stringResource(Res.string.gender_verb_compounds)) }
@@ -456,7 +477,7 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
 
             part(keptWithNext = true) { Section(stringResource(Res.string.gender_doubles)) }
             part { Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium) }
-            file.doubles.forEach { d ->
+            file.doubles.take(shown - rows).forEach { d ->
                 part(keptWithNext = true) {
                     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
@@ -465,6 +486,7 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
                 }
                 part { HorizontalDivider() }
             }
+            if (shown < rows + file.doubles.size) return@FlowColumns
 
             part(keptWithNext = true) { Section(stringResource(Res.string.gender_elision)) }
             part { Text(stringResource(Res.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium) }

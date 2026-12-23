@@ -38,11 +38,15 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.animMs
 import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Material's emphasized decelerate curve: quick to start, gentle to land. */
 val EmphasizedDecelerateEasing = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
@@ -68,6 +72,23 @@ fun rememberEntrance(index: Int): State<Float> {
     }
     return progress.asState()
 }
+
+/**
+ * Whether the page has slid in, so that what is further down on a long one can wait until then. On
+ * coming back it is true from the start. A window without the focus never says so, hence the limit.
+ */
+@Composable
+fun slidIn(): Boolean {
+    var done by rememberSaveable { mutableStateOf(false) }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(lifecycle) {
+        withTimeoutOrNull(SLIDE_LIMIT_MS) { lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) } }
+        done = true
+    }
+    return done
+}
+
+private const val SLIDE_LIMIT_MS = 2_000L
 
 /**
  * Something new arriving in place, such as the next question or the feedback on an answer: from 0

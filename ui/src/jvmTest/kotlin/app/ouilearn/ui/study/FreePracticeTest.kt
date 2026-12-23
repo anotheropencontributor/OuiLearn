@@ -31,36 +31,38 @@ import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
+import app.ouilearn.ui.settled
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 /**
  * Free topic practice leaves reviews and scheduling alone, but what the learner asks for on
  * purpose, a mark from the ⋮ menu or a note, is saved as it is anywhere else.
  */
-@OptIn(ExperimentalCoroutinesApi::class)
 class FreePracticeTest {
+    @get:Rule
+    val main = MainThread()
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var vm: StudyViewModel
@@ -87,8 +89,7 @@ class FreePracticeTest {
     }
 
     @Before
-    fun setUp() = runBlocking {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
+    fun setUp(): Unit = runBlocking(Dispatchers.Main) {
         db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -100,7 +101,7 @@ class FreePracticeTest {
         val topic = Topic(id = "tp-food", title = "Food", summary = "Food", entries = entries.map { it.id })
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries, topics = listOf(topic)))
         vm = session()
-        withTimeout(10_000) { while (vm.state.value.card == null) delay(20) }
+        vm.settled { it.card != null }
     }
 
     /** The topic words the routine was told of. */
@@ -108,35 +109,36 @@ class FreePracticeTest {
 
     private fun session(): StudyViewModel {
         val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
-        return StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = "tp-food") { topic, words ->
+        return main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = "tp-food") { topic, words ->
             assertEquals("tp-food", topic)
             practised += words
-        }
+        })
     }
 
     @After
-    fun tearDown() {
+    fun tearDown() = runBlocking {
+        main.stopModels()
         db.close()
-        Dispatchers.resetMain()
     }
 
-    private suspend fun settle() {
-        // The view model saves on its own scope; give the database a moment, then read it back.
-        delay(300)
-    }
+    private suspend fun StudyViewModel.settled(condition: (StudyUiState) -> Boolean): StudyUiState = state.settled(condition)
+
+    /** Time for something that mustn't happen. */
+    private suspend fun aMoment() = delay(300)
 
     @Test
-    fun isFreePracticeAndRatingsWriteNothing() = runBlocking {
+    fun isFreePracticeAndRatingsWriteNothing() = runBlocking(Dispatchers.Main) {
         assertTrue(vm.state.value.practice)
         vm.reveal()
         vm.grade(Rating.Good)
-        settle()
+        // What it had begun to save is saved once it has stopped.
+        main.stopModels()
         assertEquals(emptyList<Any>(), db.cards().touched())
     }
 
     /** No review says that these words were answered, so the routine's topic step has to be told. */
     @Test
-    fun theRoutineHearsOfEachWordOnce() = runBlocking {
+    fun theRoutineHearsOfEachWordOnce() = runBlocking(Dispatchers.Main) {
         val first = vm.state.value.card!!.entryId
         fun answer(rating: Rating) {
             vm.reveal()
@@ -157,7 +159,7 @@ class FreePracticeTest {
 
     /** On a full device the note a card comes back with is the one just written, not the older one still stored. */
     @Test
-    fun aNoteThatWaitsToBeSavedStaysOnItsCard() = runBlocking {
+    fun aNoteThatWaitsToBeSavedStaysOnItsCard() = runBlocking(Dispatchers.Main) {
         val room = CompletableDeferred<Unit>()
         val full = object : Saver {
             override suspend fun <R> save(block: suspend (again: Boolean) -> R): R {
@@ -166,55 +168,59 @@ class FreePracticeTest {
             }
         }
         val deck = DeckRepository(db, settings, ContentRepository(NoAssets), full)
-        val practice = StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), words = listOf("w1", "w2"))
-        withTimeout(10_000) { while (practice.state.value.card == null) delay(20) }
+        val practice = main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), words = listOf("w1", "w2")))
+        practice.settled { it.card != null }
         practice.saveNote("au marché")
         practice.reveal()
         practice.grade(Rating.Again)
         practice.reveal()
         practice.grade(Rating.Good)
         assertEquals("w1", practice.state.value.card!!.entryId)
-        settle()
+        aMoment()
         assertEquals("au marché", practice.state.value.note)
+        val shown = mutableSetOf<String?>()
+        val watching = launch { practice.state.collect { shown += it.note } }
         room.complete(Unit)
-        settle()
-        assertEquals("au marché", practice.state.value.note)
-        assertEquals("au marché", deck.notesFor(listOf("w1"))["w1"])
+        withTimeout(10_000) { while (deck.notesFor(listOf("w1"))["w1"] != "au marché") delay(20) }
+        aMoment()
+        watching.cancelAndJoin()
+        assertEquals("the note stays while it goes from waiting to saved", setOf<String?>("au marché"), shown)
     }
 
     /** Practise these on Progress: the words asked for, in their order, whatever their state. */
     @Test
-    fun chosenWordsArePractisedWithoutReviews() = runBlocking {
+    fun chosenWordsArePractisedWithoutReviews() = runBlocking(Dispatchers.Main) {
         StudyRepository(db).setFlag("w2", Flag.Ignored, settings.current())
         val before = db.cards().touched()
         val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
-        val practice = StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = null, words = listOf("w5", "w2", "w3", "gone"))
-        withTimeout(10_000) { while (practice.state.value.card == null) delay(20) }
+        val practice = main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), topic = null, words = listOf("w5", "w2", "w3", "gone")))
+        practice.settled { it.card != null }
         assertTrue(practice.state.value.practice)
         assertEquals(2, practice.state.value.remaining)
         assertEquals("w5", practice.state.value.card!!.entryId)
         repeat(2) {
+            val token = practice.state.value.cardToken
             practice.reveal()
             practice.grade(Rating.Good)
-            settle()
+            practice.settled { s -> s.finished || s.cardToken != token }
         }
         assertTrue(practice.state.value.finished)
         assertEquals(before, db.cards().touched())
         assertEquals(0, practised)
         // They end there, and don't run on into the day's cards.
         practice.more()
-        settle()
+        aMoment()
         assertTrue(practice.state.value.finished)
     }
 
     /** Practising the slipped words again at the end is the same words, so the topic's step stays where it was. */
     @Test
-    fun goingOverTheSlippedWordsCountsNoneTwice() = runBlocking {
+    fun goingOverTheSlippedWordsCountsNoneTwice() = runBlocking(Dispatchers.Main) {
         // A word met for the first time never slips, so these were studied before.
         val study = StudyRepository(db)
         for (card in study.practiceSession(settings.current(), "tp-food")) study.grade(card, Rating.Good, settings.current(), 1_000)
         val again = session()
-        withTimeout(10_000) { while (again.state.value.card == null) delay(20) }
+        again.settled { it.card != null }
         fun answer(rating: Rating) {
             again.reveal()
             again.grade(rating)
@@ -232,49 +238,48 @@ class FreePracticeTest {
     }
 
     @Test
-    fun aMarkFromTheMenuIsSaved() = runBlocking {
-        val id = vm.state.value.card!!.entryId
+    fun aMarkFromTheMenuIsSaved() = runBlocking(Dispatchers.Main) {
+        val shown = vm.state.value
+        val id = shown.card!!.entryId
         vm.flag(Flag.Mastered)
-        settle()
+        vm.settled { it.cardToken != shown.cardToken }
         assertTrue(db.cards().touched().filter { it.entryId == id }.all { it.flag == Flag.Mastered })
         assertTrue(db.cards().touched().any { it.entryId == id })
     }
 
     @Test
-    fun aMarkCanBeTakenBack() = runBlocking {
+    fun aMarkCanBeTakenBack() = runBlocking(Dispatchers.Main) {
         val shown = vm.state.value
         vm.flag(Flag.Ignored)
-        settle()
-        assertEquals(shown.remaining - 1, vm.state.value.remaining)
+        val next = vm.settled { it.cardToken != shown.cardToken }
+        assertEquals(shown.remaining - 1, next.remaining)
         vm.undo()
-        settle()
-        assertEquals(shown.card, vm.state.value.card)
+        assertEquals(shown.card, vm.settled { it.cardToken != next.cardToken }.card)
         assertEquals(shown.remaining, vm.state.value.remaining)
         assertEquals(emptyList<Any>(), db.cards().touched())
         assertFalse(vm.state.value.canUndo)
     }
 
     @Test
-    fun masteredWordsArePractisedEvenWhenTheyArentReviewed() = runBlocking {
+    fun masteredWordsArePractisedEvenWhenTheyArentReviewed(): Unit = runBlocking(Dispatchers.Main) {
         settings.update { it.copy(reviewMastered = false) }
         StudyRepository(db).setFlagAll((1..6).map { "w$it" }, Flag.Mastered, settings.current())
         val practice = session()
-        withTimeout(10_000) { while (practice.state.value.loading) delay(20) }
-        settle()
+        practice.settled { !it.loading }
+        aMoment()
         // Each card was dropped as it came up, so the session ended before it began.
         assertFalse(practice.state.value.finished)
         assertEquals(6, practice.state.value.remaining)
         practice.reveal()
         practice.grade(Rating.Good)
-        settle()
-        assertEquals(5, practice.state.value.remaining)
+        practice.settled { it.remaining == 5 }
     }
 
     @Test
-    fun aNoteIsSaved() = runBlocking {
+    fun aNoteIsSaved() = runBlocking(Dispatchers.Main) {
         val id = vm.state.value.entry!!.id
         vm.saveNote("au marché")
-        settle()
-        assertEquals(mapOf(id to "au marché"), DeckRepository(db, settings, ContentRepository(NoAssets)).notesFor(listOf(id)))
+        val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
+        withTimeout(10_000) { while (deck.notesFor(listOf(id)) != mapOf(id to "au marché")) delay(20) }
     }
 }

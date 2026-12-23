@@ -58,6 +58,8 @@ data class RoutineToday(
     /** The lessons and texts the routine names that are done, today or before. */
     val done: Set<RoutineStep> = emptySet(),
     val restDays: RestDays = RestDays(),
+    /** When [today] began, which a trip to another time zone moves. */
+    val start: Long = 0,
 ) {
     /** Today's reviews have reached the daily goal. */
     val goalMet: Boolean get() = reviewed >= goal
@@ -140,6 +142,7 @@ class RoutineTracker(
                 goal = s.dailyGoal.coerceAtLeast(1),
                 done = done,
                 restDays = rest,
+                start = start,
             )
         }
     }
@@ -168,9 +171,12 @@ class RoutineTracker(
             .distinctUntilChanged()
     }
 
-    /** The day this run saw the goal met, and the goal it was met at. A restore forgets it. */
+    /** A study [day] that began at [start], on which the reviews reached the [goal]. */
+    private data class Met(val day: Long, val start: Long, val goal: Int)
+
+    /** The day this run saw the goal met. A restore forgets it. */
     @Volatile
-    private var metAt: Pair<Long, Int>? = null
+    private var metAt: Met? = null
 
     /** What [today] last said, to tell a routine that was just finished from one that was just changed. */
     private var last: RoutineToday? = null
@@ -178,13 +184,14 @@ class RoutineTracker(
     init {
         today.onEach { t ->
             if (t != null && t.goalMet) {
-                if (metAt?.first != t.today) metAt = t.today to t.goal
+                if (metAt?.day != t.today) metAt = Met(t.today, t.start, t.goal)
                 activity.recordGoalMet(t.today)
             } else if (t != null) {
                 // An undone review can take today back below the goal it was met at; a goal raised
-                // after it was met leaves the day met.
-                val (day, goal) = metAt ?: (Long.MIN_VALUE to 0)
-                if (day == t.today && t.reviewed < goal) {
+                // after it was met leaves the day met. So does a day that begins later since, in a time
+                // zone further west say, where the morning's reviews are the day before's.
+                val met = metAt
+                if (met != null && met.day == t.today && met.start == t.start && t.reviewed < met.goal) {
                     metAt = null
                     activity.forgetGoalMet(t.today)
                 }

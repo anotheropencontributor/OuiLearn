@@ -25,6 +25,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -241,6 +242,22 @@ class GoalStreakTest {
         db.reviews().delete(last)
         assertTrue(recorded(false))
         assertFalse(streak().goalMetToday)
+    }
+
+    /** Reviews from 6 AM in Paris were at midnight in Montréal, the evening before. A later start of the day does the same. */
+    @Test
+    fun aTripWestLeavesTheDayMet() = runBlocking {
+        catchUp()
+        reviews(0, 2)
+        val afternoon = day.startOf(today) + 10 * 3_600_000L
+        val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = { afternoon })
+        assertTrue(recorded(true))
+        settings.update { it.copy(dayStartHour = 10) }
+        withTimeout(5_000) { tracker.today.first { it?.reviewed == 0 } }
+        // The tracker looks at it a moment later.
+        delay(200)
+        progress.flush()
+        assertTrue(recorded(true))
     }
 
     @Test

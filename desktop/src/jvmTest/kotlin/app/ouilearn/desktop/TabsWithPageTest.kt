@@ -1,0 +1,64 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/** The floating tabs of a phone as a page opens over their tab, and on the way back. */
+@OptIn(ExperimentalTestApi::class)
+class TabsWithPageTest {
+    @Test
+    fun theTabsLeaveAndComeBackWithThePage() = withDesktopApp({ pastSetup(it).copy(animations = true, firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            val browse = (hasText("Browse") or hasContentDescription("Browse")) and hasClickAction()
+            val tile = (hasText("Le or la?") or hasContentDescription("Le or la?")) and hasClickAction()
+            waitUntil(timeoutMillis = 30_000) { listOf(browse, tile).all { onAllNodes(it).fetchSemanticsNodes().isNotEmpty() } }
+            waitForIdle()
+            fun top() = onNode(browse).getBoundsInRoot().top
+            val place = top()
+
+            mainClock.autoAdvance = false
+            onNode(tile).performClick()
+            waitUntil(timeoutMillis = 30_000) {
+                mainClock.advanceTimeByFrame()
+                onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().isNotEmpty()
+            }
+            assertEquals(place, top(), "nothing has moved yet")
+            mainClock.advanceTimeBy(100)
+            assertTrue(top() > place, "they go as the page comes in")
+            mainClock.autoAdvance = true
+            waitForIdle()
+            assertTrue(onAllNodes(browse).fetchSemanticsNodes().isEmpty(), "the page has the whole screen")
+
+            mainClock.autoAdvance = false
+            onNode(hasContentDescription("Back")).performClick()
+            waitUntil(timeoutMillis = 30_000) {
+                mainClock.advanceTimeByFrame()
+                onAllNodes(browse).fetchSemanticsNodes().isNotEmpty()
+            }
+            assertTrue(top() > place, "they come back up")
+            mainClock.autoAdvance = true
+            waitForIdle()
+            assertEquals(place, top())
+        }
+    }
+}

@@ -15,7 +15,6 @@ import androidx.compose.animation.AnimatedContentScope
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.VisibilityThreshold
@@ -123,7 +122,6 @@ import app.ouilearn.ui.theme.tabsTextScale
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.effectsSpring
 import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -281,11 +279,17 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
     }
     LaunchedEffect(entry?.id, hideTabsOnScroll) { tabScroll.show() }
+    // They also leave and come back with the page of their tab. The page that opens over it can wait a
+    // moment until it is built, and the tabs would be gone before anything else had moved.
     val tabsAway = animateFloatAsState(
-        if (hideTabsOnScroll && tabScroll.hidden) 1f else 0f,
+        if ((!wide && destination != null && !showBar) || (hideTabsOnScroll && tabScroll.hidden)) 1f else 0f,
         if (animate) screenSpring(speed) else snap(),
         label = "tabs away",
     )
+    val tabsGone by remember { derivedStateOf { tabsAway.value == 1f } }
+    // While the tabs slide away, the one the page was opened from stays marked. Below 0 until one was open.
+    var lastTab by remember { mutableIntStateOf(tabNow) }
+    SideEffect { if (tabNow >= 0) lastTab = tabNow }
     val pillReach = with(density) { (pill.height + PILL_GAP + PILL_BREATHING).toPx() }
     val tabFrame = TabFrame(
         padding = tabBarPadding,
@@ -521,8 +525,6 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             }
             if (wide && !sidebarShown) {
-                var railTab by remember { mutableIntStateOf(tabNow) }
-                SideEffect { if (tabNow >= 0) railTab = tabNow }
                 // The rail slides away under a screen opened from a tab and back when returning, rather
                 // than vanishing the moment the new screen starts to come in.
                 AnimatedVisibility(
@@ -542,8 +544,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         ) {
                             Spacer(Modifier.weight(1f))
                             tabs.forEachIndexed { i, tab ->
-                                // While it slides away, the tab it came from stays marked.
-                                val selected = i == railTab
+                                val selected = i == lastTab
                                 NavigationRailItem(
                                     selected = selected,
                                     onClick = { goToTab(tab) },
@@ -555,14 +556,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         }
                     }
                 }
-            } else if (showBar && !wide) {
-                val drop = tabsAway
-                val fade = remember { Animatable(if (leavingSetup && animate) 0f else 1f) }
-                LaunchedEffect(Unit) { fade.animateTo(1f, effectsSpring(speed)) }
+            } else if (!wide && (showBar || (animate && !tabsGone && lastTab >= 0))) {
                 val dropBy = with(density) { (pill.height + PILL_GAP + navBottom + 8.dp).toPx() }
                 TabPill(
                     tabs = tabs.mapIndexed { i, tab -> PillTab(tabNames[i], tab.icon, tab.selectedIcon) },
-                    selected = tabNow,
+                    selected = if (showBar) tabNow else lastTab,
                     onSelect = { goToTab(tabs[it]) },
                     size = pill,
                     highContrast = layoutSettings?.highContrast == true,
@@ -570,12 +568,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         .align(Alignment.BottomCenter)
                         .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                         .padding(bottom = PILL_GAP)
-                        .graphicsLayer {
-                            translationY = drop.value * dropBy
-                            alpha = fade.value
-                        }
+                        .graphicsLayer { translationY = tabsAway.value * dropBy }
                         // Out of sight, it is out of reach for switch access too until a scroll up brings it back.
-                        .then(if (drop.value == 1f) Modifier.clearAndSetSemantics {} else Modifier),
+                        .then(if (tabsGone) Modifier.clearAndSetSemantics {} else Modifier),
                 )
             }
 

@@ -15,12 +15,12 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import app.ouilearn.ui.components.interfaceLocale
 import java.util.TimeZone
 
 // The desktop has no notification permission and no settings screens to open; these keep the shared
@@ -103,4 +103,4 @@ actual fun phoneInCanada(): Boolean {
 }
 
 @Composable
-actual fun interfaceInCanada(): Boolean = LocalLocale.current.region == "CA"
+actual fun interfaceInCanada(): Boolean = interfaceLocale().region == "CA"

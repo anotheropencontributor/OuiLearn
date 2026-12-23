@@ -11,6 +11,10 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -22,6 +26,12 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.components.InterfaceLanguage
+import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.platform.DayNameStyle
+import app.ouilearn.ui.platform.dayName
+import app.ouilearn.ui.platform.rememberDayAndMonth
+import app.ouilearn.ui.platform.weekStart
 import java.io.File
 import java.nio.file.Files
 import java.util.Locale
@@ -29,13 +39,15 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
+import kotlinx.datetime.DayOfWeek
+import kotlinx.datetime.LocalDate
 
 /**
  * The desktop app from a fresh data folder: the decks install from the bundled files into the
@@ -72,6 +84,26 @@ class DesktopAppTest {
             }
         } finally {
             app.container.quit()
+            Locale.setDefault(before)
+        }
+    }
+
+    /** The window keeps the locale it opened in, which the dates and numbers must not go by. */
+    @Test
+    fun datesAndNumbersFollowTheLanguage() {
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.UK)
+            runComposeUiTest {
+                var tag by mutableStateOf("en-GB")
+                setContent { InterfaceLanguage(tag) { Text("${dayName(DayOfWeek.TUESDAY, DayNameStyle.Full)} ${rememberDayAndMonth()(LocalDate(2027, 1, 1))} ${grouped(1714)} ${weekStart()}") } }
+                onNodeWithText("Tuesday 1 January 1,714 MONDAY").assertExists()
+                Locale.setDefault(Locale.CANADA_FRENCH)
+                tag = "fr-CA"
+                waitForIdle()
+                onNodeWithText("mardi 1er janvier 1\u202F714 SUNDAY").assertExists()
+            }
+        } finally {
             Locale.setDefault(before)
         }
     }

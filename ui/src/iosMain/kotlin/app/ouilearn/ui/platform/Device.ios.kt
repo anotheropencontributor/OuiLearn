@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
@@ -32,6 +31,7 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import app.ouilearn.ui.components.LocalNativeBar
+import app.ouilearn.ui.components.interfaceLocale
 import platform.Foundation.NSLocale
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
@@ -211,7 +211,7 @@ actual fun phoneInCanada(): Boolean {
 }
 
 @Composable
-actual fun interfaceInCanada(): Boolean = LocalLocale.current.region == "CA"
+actual fun interfaceInCanada(): Boolean = interfaceLocale().region == "CA"
 
 /** The region of a language tag such as "fr-CA" or "fr-Latn-CA", or "" without one. */
 internal object LanguageRegion {

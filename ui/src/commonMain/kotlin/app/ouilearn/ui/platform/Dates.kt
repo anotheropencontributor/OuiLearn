@@ -13,7 +13,7 @@ package app.ouilearn.ui.platform
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalLocale
+import app.ouilearn.ui.components.interfaceLocale
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 
@@ -68,7 +68,7 @@ fun rememberShortDayAndMonth(): (LocalDate) -> String = rememberFirst(DateStyle.
 @Composable
 private fun rememberFirst(style: DateStyle): (LocalDate) -> String {
     val write = rememberDateFormatter(style)
-    val french = LocalLocale.current.language == "fr"
+    val french = interfaceLocale().language == "fr"
     return remember(write, french) {
         { date -> if (french && date.day == 1) write(date).replaceFirst(FIRST, "1er ") else write(date) }
     }
@@ -80,7 +80,7 @@ private val FIRST = Regex("^1\\s")
 @Composable
 fun rememberFullDay(): (LocalDate) -> String {
     val write = rememberDateFormatter(DateStyle.FullDay)
-    val french = LocalLocale.current.language == "fr"
+    val french = interfaceLocale().language == "fr"
     return remember(write, french) {
         { date ->
             val text = write(date).replaceFirstChar { it.uppercaseChar() }

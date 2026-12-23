@@ -12,7 +12,6 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalLocale
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.interval_days
 import app.ouilearn.ui.res.interval_hours
@@ -67,7 +66,7 @@ fun spokenInterval(interval: Duration): String {
 
 /** [value] with one decimal, written with the decimal comma in French ("1,5") and a point otherwise. */
 @Composable
-private fun oneDecimal(value: Double): String = oneDecimal(value, LocalLocale.current.language == "fr")
+private fun oneDecimal(value: Double): String = oneDecimal(value, interfaceLocale().language == "fr")
 
 /** [value] with one decimal: "1,5" when [french], "1.5" otherwise. */
 fun oneDecimal(value: Double, french: Boolean): String {
@@ -77,7 +76,7 @@ fun oneDecimal(value: Double, french: Boolean): String {
 
 /** A count with its thousands set apart, as the interface language writes them: "1,714", « 1 714 ». */
 @Composable
-fun grouped(count: Int): String = grouped(count, LocalLocale.current.language == "fr")
+fun grouped(count: Int): String = grouped(count, interfaceLocale().language == "fr")
 
 /** [count] in groups of three digits: a comma between them, or a narrow no-break space when [french]. */
 fun grouped(count: Int, french: Boolean): String {

@@ -16,7 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalLocale
+import app.ouilearn.ui.components.interfaceLocale
 import java.text.NumberFormat
 import java.time.LocalTime
 import java.time.chrono.IsoChronology
@@ -148,4 +148,4 @@ actual fun percent(fraction: Double): String = NumberFormat.getPercentInstance()
 
 /** The locale the interface is shown in, as Java's formatters take it. */
 @Composable
-private fun locale(): Locale = Locale.forLanguageTag(LocalLocale.current.toLanguageTag())
+private fun locale(): Locale = Locale.forLanguageTag(interfaceLocale().toLanguageTag())

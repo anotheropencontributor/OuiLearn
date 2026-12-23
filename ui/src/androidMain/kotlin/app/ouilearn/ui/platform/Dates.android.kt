@@ -15,7 +15,7 @@ import android.text.format.DateFormat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLocale
+import app.ouilearn.ui.components.interfaceLocale
 import java.text.NumberFormat
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -28,7 +28,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.isoDayNumber
 
 @Composable
-private fun locale(): Locale = LocalLocale.current.platformLocale
+private fun locale(): Locale = interfaceLocale().platformLocale
 
 @Composable
 actual fun dayName(day: DayOfWeek, style: DayNameStyle): String {

@@ -15,12 +15,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.platform.LocalLocale
+import androidx.compose.ui.text.intl.Locale
 import org.jetbrains.compose.resources.ExperimentalResourceApi
 import org.jetbrains.compose.resources.LocalResourceReader
 import org.jetbrains.compose.resources.ResourceReader
 
 /** The interface language's tag, such as "fr-CA", once the platform has said which it is. */
 val LocalInterfaceLanguage = staticCompositionLocalOf { "" }
+
+/**
+ * The locale of the interface, for the dates and numbers in it. The language the screens were given goes
+ * first: the platform's own keeps the one the app started in.
+ */
+@Composable
+fun interfaceLocale(): Locale {
+    val tag = LocalInterfaceLanguage.current
+    return if (tag.isEmpty()) LocalLocale.current else remember(tag) { Locale(tag) }
+}
 
 /**
  * Shows [content] in the interface language [tag]. When the learner picks another language, every

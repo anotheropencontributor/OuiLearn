@@ -106,6 +106,7 @@ kotlin {
             implementation(kotlin("test"))
             implementation(libs.junit)
             implementation(libs.jb.compose.ui.test.junit4)
+            implementation(libs.jb.navigationevent.compose)
             implementation(libs.kotlinx.coroutines.test)
         }
     }

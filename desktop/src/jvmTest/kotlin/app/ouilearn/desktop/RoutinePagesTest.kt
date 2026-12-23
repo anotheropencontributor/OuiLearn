@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.ClipEntry
 import androidx.compose.ui.platform.Clipboard
@@ -31,6 +32,8 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
@@ -131,6 +134,40 @@ class RoutinePagesTest {
             waitUntil { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.NamedLesson, 1, lesson.id, again = true), app.routine.items.last())
             waitFor("${lesson.level.name} · until it’s finished")
+        }
+    }
+
+    /** Esc takes a page's own step back before it leaves the page. */
+    @Test
+    fun escGoesBackOneStepAtATime() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            // The app's window sends Esc here, and a test has no window.
+            val back = DirectNavigationEventInput()
+            setContent {
+                val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
+                DisposableEffect(dispatcher) {
+                    dispatcher.addInput(back)
+                    onDispose { dispatcher.removeInput(back) }
+                }
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            fun esc() = runOnIdle { back.backCompleted() }
+            click("Settings")
+            click("Appearance")
+            waitUntil { !shows("Card direction, answers, and daily limits") }
+            esc()
+            waitFor("Card direction, answers, and daily limits")
+            click("Routine")
+            click("Add a step")
+            click("Conjugation")
+            waitFor("Imparfait")
+            esc()
+            waitFor("One lesson")
+            assertTrue(!shows("Imparfait"))
+            esc()
+            waitFor("Share this routine")
+            esc()
+            waitFor("Card direction, answers, and daily limits")
         }
     }
 

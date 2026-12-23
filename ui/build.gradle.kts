@@ -72,11 +72,11 @@ kotlin {
             implementation(libs.androidx.activity.compose)
         }
         jvmMain.dependencies {
-            implementation(libs.jb.compose.ui.backhandler)
+            implementation(libs.jb.navigationevent.compose)
         }
         if (iosTargets) {
             iosMain.dependencies {
-                implementation(libs.jb.compose.ui.backhandler)
+                implementation(libs.jb.navigationevent.compose)
             }
         }
         // The view models run on the plain JVM in tests, on the same SQLite as the data tests.

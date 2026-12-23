@@ -21,7 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -29,6 +28,9 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import app.ouilearn.ui.components.LocalNativeBar
 import platform.Foundation.NSLocale
 import platform.Foundation.NSNotificationCenter
@@ -180,13 +182,11 @@ actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDe
 // Compose Multiplatform hears the edge swipe as back on iOS while a screen has a back step of its
 // own. Every page on a stack stays composed there, so only the page in front may take the swipe,
 // and its navigation bar is told, so that its back button takes the same step.
-@OptIn(ExperimentalComposeUiApi::class)
-@Suppress("DEPRECATION")
 @Composable
 actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) {
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val active = enabled && lifecycle.isAtLeast(Lifecycle.State.RESUMED)
-    androidx.compose.ui.backhandler.BackHandler(active, onBack)
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = active, onBackCompleted = onBack)
     val bar = LocalNativeBar.current
     if (bar != null && active) {
         DisposableEffect(bar) {

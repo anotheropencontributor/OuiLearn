@@ -14,11 +14,13 @@ package app.ouilearn.ui.platform
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import java.util.TimeZone
 
 // The desktop has no notification permission and no settings screens to open; these keep the shared
@@ -86,10 +88,9 @@ actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDe
 // Compose Multiplatform hears Esc as the back key on the desktop, and the screens' own handlers
 // (closing a panel before leaving, asking before a lesson is left half done) come before the
 // navigation's, as they do on Android.
-@OptIn(ExperimentalComposeUiApi::class)
-@Suppress("DEPRECATION")
 @Composable
-actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) = androidx.compose.ui.backhandler.BackHandler(enabled, onBack)
+actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) =
+    NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = enabled, onBackCompleted = onBack)
 
 @Composable
 actual fun rememberSystemBack(): (() -> Unit)? = null

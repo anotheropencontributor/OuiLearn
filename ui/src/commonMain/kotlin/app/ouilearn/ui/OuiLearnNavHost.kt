@@ -583,9 +583,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            if (onboarded && !leavingSetup && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null && !opensWaiting) {
+            // Its end can take a while to save, or fail on a full device. It must not start again each time a tab comes back.
+            var toured by rememberSaveable { mutableStateOf(false) }
+            LaunchedEffect(liveSettings?.tutorialSeen) { if (liveSettings?.tutorialSeen == true) toured = false }
+            if (onboarded && !leavingSetup && !toured && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null && !opensWaiting) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
+                        toured = true
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
                     },
                     onShowTab = { idx ->

@@ -758,13 +758,19 @@ class Pages internal constructor(private val services: IosContainer) {
         Themed { settings ->
             RoutineCelebration()
             val waiting by services.waitingTexts.current.collectAsState()
-            val tour = settings.onboarded && settings.movedSeen && !movedShows && !setupShows && !settings.tutorialSeen && waiting.isEmpty() && !sharedShows
+            // The tour's end can take a while to save, or fail on a full device. This layer must let touches through meanwhile.
+            var toured by remember { mutableStateOf(false) }
+            LaunchedEffect(settings.tutorialSeen) { if (settings.tutorialSeen) toured = false }
+            val tour = !toured && settings.onboarded && settings.movedSeen && !movedShows && !setupShows && !settings.tutorialSeen && waiting.isEmpty() && !sharedShows
             LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
             if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
             if (tour) {
                 val scope = rememberCoroutineScope()
                 TutorialDialog(
-                    onDone = { scope.launch { services.settings.update { it.copy(tutorialSeen = true) } } },
+                    onDone = {
+                        toured = true
+                        scope.launch { services.settings.update { it.copy(tutorialSeen = true) } }
+                    },
                     onShowTab = { host?.showTab(it) },
                     tabOrder = tabBarOrder,
                     swipesBetweenTabs = false,

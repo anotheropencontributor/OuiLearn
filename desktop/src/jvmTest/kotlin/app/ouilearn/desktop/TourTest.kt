@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.tutorial.TutorialDialog
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -89,6 +90,28 @@ class TourTest {
                 assertTrue(onAllNodes(hasText("About OuiLearn")).fetchSemanticsNodes().isNotEmpty(), "after $frames frames")
                 assertTrue(onAllNodes(hasContentDescription("Skip the tour")).fetchSemanticsNodes().isEmpty(), "the tour waits")
             }
+        }
+    }
+
+    /** On a full device the end of the tour can't be saved, and it must not start again each time Today comes back. */
+    @Test
+    fun theTourStaysOverOnAFullDevice() = withDesktopApp({ pastSetup(it).copy(tutorialSeen = false, animations = false, firstDays = false) }) { app ->
+        // Settings are written to a file of this name first, so none can be saved while a folder has it. With
+        // something in it, the folder stays when saving is tried again.
+        assertTrue(File(app.folder, "settings.preferences_pb.tmp/full").mkdirs())
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            var launch by mutableStateOf<Launch?>(null)
+            setContent { Screens(app, launch, onLaunchHandled = { launch = null }) }
+            val skip = hasContentDescription("Skip the tour")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(skip).fetchSemanticsNodes().isNotEmpty() }
+            onNode(skip).performClick()
+            waitForIdle()
+            launch = Launch.About
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("About OuiLearn")).fetchSemanticsNodes().isNotEmpty() }
+            onNode(hasContentDescription("Back")).performClick()
+            waitForIdle()
+            assertTrue(onAllNodes(hasText("About OuiLearn")).fetchSemanticsNodes().isEmpty(), "back on Today")
+            assertTrue(onAllNodes(skip).fetchSemanticsNodes().isEmpty(), "the tour is over")
         }
     }
 }

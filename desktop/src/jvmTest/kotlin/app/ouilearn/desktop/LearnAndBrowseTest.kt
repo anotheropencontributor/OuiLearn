@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -30,6 +31,7 @@ import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.ReadingPosition
+import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.NativeBar
@@ -246,12 +248,14 @@ class LearnAndBrowseTest {
         }
     }
 
-    /** With only one kind of words so far, or one topic left over, nothing stands beside an empty half. */
+    /** With only one kind of words so far, or one topic left over, nothing stands beside an empty half. Three kinds share a row. */
     @Test
     fun aTileAloneTakesTheWholeWidth() = withApp { app ->
-        runBlocking {
+        val (_, known, unsure) = runBlocking {
             val settings = app.container.settings.current()
-            app.container.study.grade(app.container.study.buildQueue(settings).first(), Rating.Good, settings, 1_000, System.currentTimeMillis())
+            val cards = app.container.study.buildQueue(settings)
+            app.container.study.grade(cards.first(), Rating.Good, settings, 1_000, System.currentTimeMillis())
+            cards.map { it.entryId }.distinct()
         }
         runDesktopComposeUiTest(width = 360, height = 1000) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
@@ -259,6 +263,18 @@ class LearnAndBrowseTest {
             click("Browse")
             waitFor("Learning")
             assertEquals(width("My notes"), width("Learning"))
+            onNode(hasText("Learning") and hasClickAction()).assertTextContains("1 word")
+            runBlocking {
+                val settings = app.container.settings.current()
+                app.container.study.setFlag(known, Flag.Mastered, settings)
+                app.container.study.setFlag(unsure, Flag.Shaky, settings)
+            }
+            waitFor("Not sure")
+            waitFor("Known")
+            fun tile(text: String) = onAllNodes(hasText(text) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            waitForIdle()
+            assertEquals(1, listOf("Learning", "Known", "Not sure").map { tile(it).top }.distinct().size)
+            assertEquals(tile("My notes").right, tile("Not sure").right, 1f)
             click("Topics")
             waitFor("Open one to see its words")
             onAllNodes(hasText("Arts and culture") and hasClickAction()).onFirst().performScrollTo()

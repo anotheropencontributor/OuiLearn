@@ -71,7 +71,7 @@ class DesktopAppTest {
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("How much French do you know?").fetchSemanticsNodes().isNotEmpty() }
             }
         } finally {
-            app.container.close()
+            app.container.quit()
             Locale.setDefault(before)
         }
     }
@@ -106,7 +106,7 @@ class DesktopAppTest {
                 assertTrue(onAllNodesWithText(lesson).fetchSemanticsNodes().isEmpty())
             }
         } finally {
-            app.container.close()
+            app.container.quit()
             Locale.setDefault(before)
             Dispatchers.resetMain()
         }
@@ -138,7 +138,7 @@ class DesktopAppTest {
             assertEquals(true, app.container.backupOffer?.answered?.value)
             assertTrue(FileKeyValueStore(File(folder, "backup_offer.json").path).boolean("answered", false))
         } finally {
-            app.container.close()
+            app.container.quit()
             Locale.setDefault(before)
             Dispatchers.resetMain()
         }
@@ -150,7 +150,7 @@ class DesktopAppTest {
         try {
             assertNull(container.backupOffer)
         } finally {
-            container.close()
+            container.quit()
         }
     }
 }

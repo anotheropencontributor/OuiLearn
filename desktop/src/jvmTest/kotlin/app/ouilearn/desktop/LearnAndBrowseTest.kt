@@ -29,26 +29,18 @@ import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.data.ReadingPosition
-import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.NativeBar
 import app.ouilearn.ui.components.NativeBarButton
-import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** The one search, the pages it opens, and the way back from each. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class LearnAndBrowseTest {
     private val hint = "Search words, lessons, and texts"
     private val pick = "Pick a result to see it here."
@@ -302,30 +294,7 @@ class LearnAndBrowseTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp(test = test)
 
     private companion object {
         /** « La Parure », by Maupassant. */

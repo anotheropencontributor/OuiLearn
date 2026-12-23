@@ -56,7 +56,6 @@ import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.SettingsRepository
-import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalDesktopLanguage
 import app.ouilearn.ui.Navigator
@@ -75,7 +74,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.note_deleted
 import java.io.File
 import java.nio.file.Files
-import java.util.Locale
 import java.util.concurrent.CopyOnWriteArraySet
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -86,7 +84,6 @@ import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.ExperimentalForInheritanceCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.FlowCollector
@@ -94,12 +91,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
 /** My notes in the app: written beside a lesson, on a word, kept with a pin, shared from outside, and taken from a backup. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class MyNotesTest {
     private val dir: File = Files.createTempDirectory("ouilearn").toFile()
 
@@ -568,6 +563,29 @@ class MyNotesTest {
         }
     }
 
+    @Test
+    fun notesInABackupWithAPasswordWaitForTheRightOne() = withApp { app ->
+        val data = app.container
+        val backup = File(dir, "locked.ouilearn")
+        runBlocking {
+            data.deck.notes.add("On the phone", "un mot")
+            data.backups.export(backup.path, "bonjour".toCharArray())
+            data.backups.reset()
+            val taking = TakeNotesViewModel(data)
+
+            taking.picked(backup.path)
+            assertEquals(Taking.Password(backup.path, wrong = false), taking.settled())
+            val typed = "bonsoir".toCharArray()
+            taking.unlock(backup.path, typed)
+            assertEquals(Taking.Password(backup.path, wrong = true), taking.settled { it is Taking.Password && it.wrong })
+            assertTrue(typed.all { it == ' ' }, "the password doesn't stay in memory")
+            taking.unlock(backup.path, "bonjour".toCharArray())
+            taking.take(assertIs<Taking.Ask>(taking.settled { it is Taking.Ask }))
+            taking.settled { it is Taking.Taken }
+            assertEquals(listOf("On the phone"), free(app).map { it.title })
+        }
+    }
+
     /** The lesson a note was written with is opened to be read again, not to be finished. */
     @Test
     fun aLessonOpenedFromANoteKeepsTheOneLeftHalfway() = withApp { app ->
@@ -648,28 +666,5 @@ class MyNotesTest {
         waitForIdle()
     }
 
-    private fun withApp(dir: File = this.dir, test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(dir, "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false, firstDays = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(dir: File = this.dir, test: (DesktopApp) -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, folder = dir, test = test)
 }

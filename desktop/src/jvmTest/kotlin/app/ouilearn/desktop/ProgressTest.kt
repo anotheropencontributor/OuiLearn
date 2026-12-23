@@ -46,23 +46,17 @@ import app.ouilearn.ui.share.SharePicture
 import app.ouilearn.ui.share.ShareViewModel
 import app.ouilearn.ui.share.rememberSharePicture
 import java.nio.ByteBuffer
-import java.nio.file.Files
-import java.util.Locale
 import javax.imageio.ImageIO
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.isoDayNumber
 
 /** Progress, its pages, and the picture to share, in the whole app. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class ProgressTest {
     /** A learner of today: twenty words known, one still being learned, and a lesson done. */
     private fun learn(app: DesktopApp) = runBlocking {
@@ -386,31 +380,7 @@ class ProgressTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.languages.setEnglish(EnglishChoice.UK) {}
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp(english = EnglishChoice.UK, test = test)
 
     private companion object {
         const val KNOWN = 20

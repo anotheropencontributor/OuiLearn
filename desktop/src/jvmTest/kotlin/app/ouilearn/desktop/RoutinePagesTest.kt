@@ -49,21 +49,14 @@ import java.awt.datatransfer.ClipboardOwner
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.StringSelection
 import java.awt.datatransfer.Transferable
-import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** The routine's own pages, and a routine sent from one learner to another, in the whole app. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalComposeUiApi::class)
 class RoutinePagesTest {
     private val trip = Routine(
         name = "Avant le voyage",
@@ -90,20 +83,20 @@ class RoutinePagesTest {
             click("Conjugation")
             click("Imparfait")
             waitFor("A step in your routine")
-            waitUntil { app.routine.items.size == 2 }
+            waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.Conjugation, 20, "Imparfait"), app.routine.items.last())
             click("Increase, Right answers")
-            waitUntil { app.routine.items.last().target == 25 }
+            waitFor { app.routine.items.last().target == 25 }
             // Another tense keeps the amount and the place.
             click("Change")
             click("Subjonctif")
-            waitUntil { app.routine.items.last() == RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif") }
+            waitFor { app.routine.items.last() == RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif") }
             waitFor("Subjonctif")
             click("Remove this step")
             waitFor("Step removed")
-            waitUntil { app.routine.items.size == 1 }
+            waitFor { app.routine.items.size == 1 }
             click("Undo")
-            waitUntil { app.routine.items.size == 2 }
+            waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.Conjugation, 25, "Subjonctif"), app.routine.items.last())
         }
     }
@@ -116,7 +109,7 @@ class RoutinePagesTest {
             click("Routine")
             click("Flashcards")
             click("Increase, Daily goal")
-            waitUntil { runBlocking { app.container.settings.current() }.dailyGoal == 30 }
+            waitFor { runBlocking { app.container.settings.current() }.dailyGoal == 30 }
             click("Back")
             waitFor("Daily goal: 30 reviews")
         }
@@ -134,7 +127,7 @@ class RoutinePagesTest {
             click("One lesson")
             waitFor("Finished")
             click(lesson.title)
-            waitUntil { app.routine.items.size == 2 }
+            waitFor { app.routine.items.size == 2 }
             assertEquals(RoutineItem(RoutineKind.NamedLesson, 1, lesson.id, again = true), app.routine.items.last())
             waitFor("${lesson.level.name} · until it’s finished")
         }
@@ -157,7 +150,7 @@ class RoutinePagesTest {
             fun esc() = runOnIdle { back.backCompleted() }
             click("Settings")
             click("Appearance")
-            waitUntil { !shows("Card direction, answers, and daily limits") }
+            waitFor { !shows("Card direction, answers, and daily limits") }
             esc()
             waitFor("Card direction, answers, and daily limits")
             click("Routine")
@@ -193,7 +186,7 @@ class RoutinePagesTest {
             click("Paste")
             waitFor(nothing)
             onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bon")
-            waitUntil { !shows(nothing) }
+            waitFor { !shows(nothing) }
             clipboard.copied = ClipEntry(StringSelection("Bonjour"))
             click("Paste")
             waitFor("There’s no routine in this text. Copy the whole message, down to “:end”.")
@@ -240,10 +233,10 @@ class RoutinePagesTest {
             waitFor("Your own daily goal")
             click("Use this routine")
             waitFor("Routine changed")
-            waitUntil { app.routine.name == "Avant le voyage" }
+            waitFor { app.routine.name == "Avant le voyage" }
             assertTrue(app.routine.samePlanAs(trip))
             click("Undo")
-            waitUntil { app.routine.name == "Mine" }
+            waitFor { app.routine.name == "Mine" }
             assertEquals(mine.items, app.routine.items)
             assertEquals(emptyList(), runBlocking { app.container.settings.current() }.savedRoutines)
         }
@@ -260,7 +253,7 @@ class RoutinePagesTest {
             click("Add to mine")
             waitFor("Steps added to your routine")
             waitFor("Show my routine")
-            waitUntil { app.routine.items.size == 4 }
+            waitFor { app.routine.items.size == 4 }
             // The steps that repeat keep the days they were sent with, and the learner's own stays on every day.
             assertEquals(listOf(null, setOf(1, 3, 5), setOf(1, 3, 5), null), app.routine.items.map { it.days })
             assertEquals(Routine.ALL_DAYS, app.routine.days)
@@ -279,7 +272,7 @@ class RoutinePagesTest {
             waitFor("A routine has room for 12 steps. Remove one to add another.")
             assertTrue(!shows("Add to mine"))
             click("Use this routine")
-            waitUntil { app.routine.items.any { it.again } }
+            waitFor { app.routine.items.any { it.again } }
             waitFor("Show my routine")
             click("More options")
             click("Rename")
@@ -315,7 +308,7 @@ class RoutinePagesTest {
             waitFor("You have finished every lesson and text in this routine.")
             waitFor("Change to “Mine”")
             click("Carry on with the rest")
-            waitUntil { app.routine.items.none { it.kind.named } }
+            waitFor { app.routine.items.none { it.kind.named } }
             assertEquals(3, app.routine.items.size)
         }
     }
@@ -333,16 +326,17 @@ class RoutinePagesTest {
             click("Tuesday")
             click("Monday")
             waitFor("Tuesday, Wednesday, and Friday")
-            waitUntil { days(RoutineKind.Conjugation) == setOf(2, 3, 5) }
+            waitFor { days(RoutineKind.Conjugation) == setOf(2, 3, 5) }
             assertEquals(setOf(1, 3, 5), days(RoutineKind.Reviews))
             assertEquals(setOf(1, 2, 3, 5), app.routine.days)
             click("Tuesday")
             click("Wednesday")
+            waitFor { days(RoutineKind.Conjugation) == setOf(5) }
             // The last day stays.
             click("Friday")
-            waitUntil { days(RoutineKind.Conjugation) == setOf(5) }
+            waitFor { days(RoutineKind.Conjugation) == setOf(5) }
             click("Every day")
-            waitUntil { days(RoutineKind.Conjugation) == Routine.ALL_DAYS }
+            waitFor { days(RoutineKind.Conjugation) == Routine.ALL_DAYS }
             click("Back")
             waitFor("Mon, Wed, Fri")
         }
@@ -360,9 +354,9 @@ class RoutinePagesTest {
             click("Flashcards")
             click("Remove this step")
             waitFor("Step removed")
-            waitUntil { app.routine.days == setOf(2, 4) }
+            waitFor { app.routine.days == setOf(2, 4) }
             click("Undo")
-            waitUntil { app.routine.items.size == 2 }
+            waitFor { app.routine.items.size == 2 }
             assertEquals(listOf(Routine.ALL_DAYS, setOf(2, 4)), app.routine.items.map { app.routine.daysOf(it) })
         }
     }
@@ -405,7 +399,7 @@ class RoutinePagesTest {
                 waitFor("Take the train")
                 assertEquals(ahead > 0, shows("From $name"))
                 click("Use this routine")
-                waitUntil { app.routine.items.lastOrNull()?.step == lesson.step }
+                waitFor { app.routine.items.lastOrNull()?.step == lesson.step }
                 assertEquals(today + maxOf(ahead, 0), app.routine.items.last().from)
             }
             // Sent again for the week after, it is the routine they have, with the day it has there.
@@ -426,14 +420,14 @@ class RoutinePagesTest {
             click("Settings")
             click("Routine")
             waitFor("Take the train")
-            waitUntil { onAllNodes(hasContentDescription("Tuesday") and hasClickAction()).fetchSemanticsNodes().size == 3 }
+            waitFor { onAllNodes(hasContentDescription("Tuesday") and hasClickAction()).fetchSemanticsNodes().size == 3 }
             // The first is that of the flashcards.
             click("Tuesday")
-            waitUntil { app.routine.daysOf(app.routine.items.first()) == setOf(1, 2, 3, 5) }
+            waitFor { app.routine.daysOf(app.routine.items.first()) == setOf(1, 2, 3, 5) }
             assertEquals(setOf(1, 3, 5), app.routine.daysOf(app.routine.items[1]))
             click("Right away")
             click("From Monday")
-            waitUntil { app.routine.items.last().days == setOf(1) }
+            waitFor { app.routine.items.last().days == setOf(1) }
         }
     }
 
@@ -456,7 +450,7 @@ class RoutinePagesTest {
             waitFor("Take the train")
             click("Remove this step")
             waitFor("Copy the message")
-            waitUntil { app.routine.items.none { it.kind == RoutineKind.Conjugation } }
+            waitFor { app.routine.items.none { it.kind == RoutineKind.Conjugation } }
             click("Add a step")
             click("Common mistakes")
             // The new one is open beside the routine too.
@@ -546,7 +540,7 @@ class RoutinePagesTest {
             click("Settings")
             click("Routine")
             click("Copy the message")
-            waitUntil { tries == 1 }
+            waitFor { tries == 1 }
             waitForIdle()
             assertTrue(!shows("Message copied"))
             busy = false
@@ -571,10 +565,10 @@ class RoutinePagesTest {
             waitFor("New routine")
             waitFor("Mon, Wed, Fri")
             click("Save for later")
-            waitUntil { saved() == listOf("Three texts a week") }
+            waitFor { saved() == listOf("Three texts a week") }
             click("Verbs every day")
             click("Use this routine")
-            waitUntil { app.routine.name == "Verbs every day" }
+            waitFor { app.routine.name == "Verbs every day" }
             assertEquals(listOf("Mine", "Three texts a week"), saved())
             // Two taps to go back.
             click("Mine")
@@ -582,7 +576,7 @@ class RoutinePagesTest {
             assertTrue(!shows("Save for later"))
             assertTrue(!shows("New routine"))
             click("Use this routine")
-            waitUntil { app.routine.name == "Mine" }
+            waitFor { app.routine.name == "Mine" }
             assertEquals(listOf("Verbs every day", "Three texts a week"), saved())
 
             click("More for Verbs every day")
@@ -591,13 +585,13 @@ class RoutinePagesTest {
             field.performTextClearance()
             field.performTextInput("Evenings")
             click("Save")
-            waitUntil { saved() == listOf("Evenings", "Three texts a week") }
+            waitFor { saved() == listOf("Evenings", "Three texts a week") }
             click("More for Evenings")
             click("Delete")
             waitFor("Routine deleted")
-            waitUntil { saved() == listOf("Three texts a week") }
+            waitFor { saved() == listOf("Three texts a week") }
             click("Undo")
-            waitUntil { saved() == listOf("Evenings", "Three texts a week") }
+            waitFor { saved() == listOf("Evenings", "Three texts a week") }
         }
     }
 
@@ -620,7 +614,7 @@ class RoutinePagesTest {
             waitFor("Use this routine")
             assertTrue(!shows("Save for later"))
             click("Use this routine")
-            waitUntil { app.routine.name == name }
+            waitFor { app.routine.name == name }
             assertEquals(listOf<String?>(null), runBlocking { app.container.settings.current() }.savedRoutines.map { it.name })
         }
     }
@@ -635,7 +629,7 @@ class RoutinePagesTest {
             onAllNodes(hasText("Use this routine")).onFirst().assertIsNotEnabled()
             // Its steps can still be added.
             click("Add to mine")
-            waitUntil { app.routine.items.size == 4 }
+            waitFor { app.routine.items.size == 4 }
             assertEquals(20, runBlocking { app.container.settings.current() }.savedRoutines.size)
         }
     }
@@ -667,7 +661,7 @@ class RoutinePagesTest {
     private fun DesktopComposeUiTest.shows(text: String): Boolean =
         onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitUntil(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
+    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction()
@@ -676,29 +670,5 @@ class RoutinePagesTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.languages.setEnglish(EnglishChoice.UK) {}
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp(english = EnglishChoice.UK, test = test)
 }

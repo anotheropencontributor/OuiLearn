@@ -36,6 +36,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.core.today.TodayTile
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.ReadingPosition
@@ -44,25 +45,20 @@ import app.ouilearn.data.StudyDay
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
-import java.nio.file.Files
-import java.util.Locale
+import app.ouilearn.ui.today.TodayViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
 
 /** Today with the real deck: its tiles moved, taken off, and put back, and what it offers next. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class TodayTest {
     @Test
     fun tilesAreMovedTakenOffAndPutBack() = withApp({ it.copy(firstDays = false) }) { app ->
@@ -167,8 +163,30 @@ class TodayTest {
             click("Add")
             click("Linking words")
             waitUntil(timeoutMillis = 10_000) { !shows("Undo") }
+            waitUntil(timeoutMillis = 10_000) { "LinkingWords" in tiles(app) }
             assertEquals(listOf("Gender", "Expressions", "Notes", "LinkingWords"), tiles(app))
         }
+    }
+
+    /** On a slow or full device the second tap comes before the page shows the first one's change. */
+    @Test
+    fun aTileChangedBeforeTheLastChangeIsSavedLosesNeither() = withApp({ it.copy(firstDays = false) }) { app ->
+        val vm = TodayViewModel(app.container)
+        val shown = listOf(TodayTile.Conjugation, TodayTile.Gender, TodayTile.Notes)
+        fun saved(vararg names: String) {
+            val saved = runBlocking { withTimeoutOrNull(10_000) { app.container.settings.settings.first { it.todayTiles == names.toList() } } }
+            assertEquals(names.toList(), saved?.todayTiles ?: tiles(app))
+        }
+        vm.takeOff(shown, TodayTile.Gender)
+        vm.takeOff(shown, TodayTile.Conjugation)
+        vm.addTile(shown, TodayTile.Mistakes)
+        saved("Notes", "Mistakes")
+        vm.takeOff(shown, TodayTile.Notes)
+        // The tap that came twice.
+        vm.takeOff(shown, TodayTile.Notes)
+        vm.putBack()
+        vm.addTile(shown, TodayTile.Topics)
+        saved("Notes", "Mistakes", "Topics")
     }
 
     /** A wide window keeps the page Settings was left on, and the link goes to its folder all the same. */
@@ -557,28 +575,5 @@ class TodayTest {
         waitForIdle()
     }
 
-    private fun withApp(change: (Settings) -> Settings, test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { change(it.copy(onboarded = true, tutorialSeen = true, animations = false)) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(change: (Settings) -> Settings, test: (DesktopApp) -> Unit) = withDesktopApp({ change(pastSetup(it)) }, test = test)
 }

@@ -44,22 +44,14 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.srs.Rating
-import app.ouilearn.ui.AppLanguage
-import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** The form for a card of the learner's own. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class NewCardTest {
     @Test
     fun theArticleGivesTheGenderAndTheRestStaysFolded() = withApp { app ->
@@ -70,8 +62,7 @@ class NewCardTest {
             type("English", "weathervane")
             waitFor("On the card: une girouette")
             assertTrue(!shows("Notes"))
-            click("Save")
-            waitUntil(timeoutMillis = 30_000) { own(app).isNotEmpty() }
+            save()
             val card = own(app).single()
             assertEquals("girouette", card.term)
             assertEquals(Gender.Feminine, card.gender)
@@ -97,8 +88,7 @@ class NewCardTest {
             repeat(12) { if (onAllNodes(isFocused() and hasText("Masculine")).fetchSemanticsNodes().isEmpty()) press(Key.Tab) }
             press(Key.Spacebar)
             waitFor("On the card: un abat-jour")
-            click("Save")
-            waitUntil(timeoutMillis = 30_000) { own(app).isNotEmpty() }
+            save()
             assertEquals("abat-jour" to Gender.Masculine, own(app).single().let { it.term to it.gender })
         }
     }
@@ -133,8 +123,7 @@ class NewCardTest {
             click("Both")
             waitUntil(timeoutMillis = 30_000) { !shows("If it’s a noun, its gender") }
             type("English", "most")
-            click("Save")
-            waitUntil(timeoutMillis = 30_000) { own(app).isNotEmpty() }
+            save()
             assertEquals("la plupart" to null, own(app).single().let { it.term to it.gender })
         }
     }
@@ -201,6 +190,12 @@ class NewCardTest {
         }
     }
 
+    /** The saved card opens on its page, which has to be there before the app of the test goes. */
+    private fun DesktopComposeUiTest.save() {
+        click("Save")
+        waitFor("Edit")
+    }
+
     private fun own(app: DesktopApp) = runBlocking { app.container.deck.own.all() }
 
     private fun DesktopComposeUiTest.type(field: String, text: String) {
@@ -227,28 +222,5 @@ class NewCardTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp(test = test)
 }

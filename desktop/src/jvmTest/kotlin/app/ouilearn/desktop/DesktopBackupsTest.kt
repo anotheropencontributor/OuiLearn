@@ -63,7 +63,7 @@ class DesktopBackupsTest {
                 assertEquals(listOf(today.name), folder.list().orEmpty().toList())
             }
         } finally {
-            container.close()
+            container.quit()
         }
     }
 
@@ -87,7 +87,7 @@ class DesktopBackupsTest {
                 assertTrue(container.autoBackups.run())
             }
         } finally {
-            container.close()
+            container.quit()
         }
         normal.forEach { assertEquals("normal ${it.name}", it.readText()) }
         // The beta wrote today's and let its own eighth go.

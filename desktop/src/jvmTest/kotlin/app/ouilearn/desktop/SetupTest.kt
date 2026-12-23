@@ -32,28 +32,22 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.Settings
-import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.platform.LocalOpenDialog
 import app.ouilearn.ui.platform.LocalOpenedBackup
 import app.ouilearn.ui.platform.OpenedBackup
 import java.io.File
 import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
 /** Setup from the first page to Today, and the page about what has moved for people who knew the app before 2.0.0. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class SetupTest {
     /** What Skip leaves when nothing was chosen. The deck's own versions are the app's business. */
     private fun skipped(app: DesktopApp) = Settings(
@@ -355,7 +349,7 @@ class SetupTest {
             learn(before, 3)
             learn(before, 1, Rating.Easy)
         }
-        before.container.close()
+        before.container.quit()
         val copy = Files.createTempDirectory("ouilearn").toFile()
         before.folder.copyRecursively(copy, overwrite = true)
         val app = DesktopApp(copy, "test")
@@ -374,8 +368,7 @@ class SetupTest {
                 waitUntil(timeoutMillis = 60_000) { shows("1 of the 4 you’ve started", substring = true) }
             }
         } finally {
-            Thread.sleep(500)
-            app.container.close()
+            app.container.quit()
         }
     }
 
@@ -502,7 +495,7 @@ class SetupTest {
 
     private fun settings(app: DesktopApp) = runBlocking { app.container.settings.current() }
 
-    private fun reviews(app: DesktopApp) = runBlocking { app.container.stats.today().first().reviewedToday }
+    private fun reviews(app: DesktopApp) = runBlocking { app.container.stats.overview().first().totalReviews }
 
     private suspend fun learn(app: DesktopApp, cards: Int, rating: Rating = Rating.Again) {
         val settings = app.container.settings.current()
@@ -547,28 +540,6 @@ class SetupTest {
     }
 
     /** A fresh start: the deck is ready, and setup isn't done. */
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(animations = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    /** The day starts at its usual hour: what setup saves is compared with the defaults. */
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp({ it.copy(animations = false, dayStartHour = Settings().dayStartHour) }, test = test)
 }

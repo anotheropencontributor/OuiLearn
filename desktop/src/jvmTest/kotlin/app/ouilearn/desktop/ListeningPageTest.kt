@@ -126,9 +126,7 @@ class ListeningPageTest {
 
     @AfterTest
     fun tearDown() {
-        // The database stays open: the page can still be reading from it, and closing it then crashes the test process.
-        // What it reads comes back on the main thread, which must not change under it.
-        Thread.sleep(500)
+        container.quit()
         Locale.setDefault(before)
         Dispatchers.resetMain()
     }

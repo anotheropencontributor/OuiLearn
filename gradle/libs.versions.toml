@@ -11,7 +11,7 @@ ksp = "2.3.16"
 coroutines = "1.11.0"
 serialization = "1.13.0"
 composeBom = "2026.12.00"
-activity = "1.13.0"
+activity = "1.13.1"
 coreKtx = "1.20.0"
 lifecycle = "2.11.1"
 navigation = "2.10.2"
@@ -21,7 +21,7 @@ work = "2.12.0"
 junit = "4.13.2"
 robolectric = "4.18.1"
 datetime = "0.8.0"
-sqlite = "2.6.0"
+sqlite = "2.6.2"
 composeMultiplatform = "1.13.0"
 composeMultiplatformIcons = "1.7.3"
 # Multiplatform lifecycle, navigation, and back key; on Android they resolve to the androidx ones above.
@@ -42,13 +42,12 @@ androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-ru
 androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigation" }
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
-androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 androidx-datastore-preferences-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "datastore" }
 androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "datetime" }
 androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "datastore" }
-androidx-work-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "work" }
+androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "work" }
 androidx-work-testing = { module = "androidx.work:work-testing", version.ref = "work" }
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 compose-ui = { module = "androidx.compose.ui:ui" }

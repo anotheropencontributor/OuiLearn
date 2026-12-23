@@ -47,7 +47,7 @@ class TodayCountsTest {
     fun setUp() = runBlocking {
         db = memoryDatabase()
         settings = SettingsRepository(testSettingsStore())
-        settings.update { it.copy(onboarded = true, newPerDay = 10) }
+        settings.update { it.copy(onboarded = true, newPerDay = 10, dayStartHour = farHour()) }
         stats = StatsRepository(db, settings)
         val entries = (1..60).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A2, term = "mot$it", en = listOf("word $it")) }
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))

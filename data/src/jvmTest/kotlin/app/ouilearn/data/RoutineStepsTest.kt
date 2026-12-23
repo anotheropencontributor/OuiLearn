@@ -32,11 +32,11 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -51,8 +51,12 @@ class RoutineStepsTest {
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var progress: Progress
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val day = StudyDay(4)
+
+    /** One thing at a time and in order: a test that waited for a day goes on after the tracker has dealt with it. */
+    private val inOrder = Dispatchers.IO.limitedParallelism(1)
+    private val scope = CoroutineScope(SupervisorJob() + inOrder)
+    private val hour = farHour()
+    private val day = StudyDay(hour)
     private var ahead = 0L
     private fun now() = nowMillis() + ahead
     private val parties = AtomicInteger()
@@ -61,7 +65,7 @@ class RoutineStepsTest {
     fun setUp() = runBlocking {
         db = memoryDatabase()
         settings = SettingsRepository(testSettingsStore())
-        settings.update { it.copy(onboarded = true, dayStartHour = 4) }
+        settings.update { it.copy(onboarded = true, dayStartHour = hour) }
         progress = testProgress(db) { day.dayNumber(now()) }
         val words = (1..6).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A1, term = "mot$it", en = listOf("word $it")) }
         val topic = Topic(id = "tp-food", title = "Food", summary = "Food", entries = listOf("w1", "w2", "w3"))
@@ -70,7 +74,7 @@ class RoutineStepsTest {
 
     @After
     fun tearDown() = runBlocking {
-        scope.cancel()
+        scope.coroutineContext.job.cancelAndJoin()
         progress.flush()
         db.close()
     }
@@ -160,16 +164,14 @@ class RoutineStepsTest {
     }
 
     private suspend fun RoutineTracker.settled(what: (RoutineToday) -> Boolean): RoutineToday {
-        val t = withTimeout(5_000) { today.first { it != null && what(it) } }!!
-        // The tracker acts on the same value in its own collector, and the party is announced from there.
-        delay(150)
-        return t
+        // A finished day has settled once it is noted, which comes before its party.
+        return withTimeout(5_000) { today.first { it != null && what(it) && (!it.status.complete || it.today in it.doneDays) } }!!
     }
 
     @Test
-    fun finishingARoutineIsCelebratedAndSwitchingToADoneOneIsNot() = runBlocking {
+    fun finishingARoutineIsCelebratedAndSwitchingToADoneOneIsNot() = runBlocking(inOrder) {
         use(RoutineItem(RoutineKind.LeOuLa, 5))
-        val firstRun = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val firstRun = CoroutineScope(SupervisorJob() + inOrder)
         val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, firstRun, clock = ::now)
         tracker.completed.onEach { parties.incrementAndGet() }.launchIn(scope)
         tracker.settled { true }
@@ -180,7 +182,7 @@ class RoutineStepsTest {
         val today = tracker.settled { it.status.complete }.today
         assertEquals(0, parties.get())
         assertEquals(setOf(today), progress.activity.routineDays.value)
-        firstRun.cancel()
+        firstRun.coroutineContext.job.cancelAndJoin()
 
         ahead += DAY
         use(RoutineItem(RoutineKind.LeOuLa, 1))
@@ -188,13 +190,13 @@ class RoutineStepsTest {
         next.completed.onEach { parties.incrementAndGet() }.launchIn(scope)
         next.settled { it.today == today + 1 }
         progress.activity.recordGenderRight()
-        next.settled { it.status.complete && it.today in it.doneDays }
+        next.settled { it.status.complete }
         assertEquals(1, parties.get())
     }
 
     /** A new goal, name, or reminder time isn't another routine, so finishing the day right after still counts as finishing it. */
     @Test
-    fun aNewNameDoesNotStopTheParty() = runBlocking {
+    fun aNewNameDoesNotStopTheParty() = runBlocking(inOrder) {
         use(RoutineItem(RoutineKind.LeOuLa, 1))
         val tracker = tracker()
         tracker.completed.onEach { parties.incrementAndGet() }.launchIn(scope)

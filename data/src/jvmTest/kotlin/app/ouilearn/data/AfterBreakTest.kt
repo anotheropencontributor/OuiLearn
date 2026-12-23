@@ -29,7 +29,6 @@ import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import java.io.File
-import java.time.LocalTime
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -54,8 +53,7 @@ class AfterBreakTest {
     private lateinit var repo: StudyRepository
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    /** The study day starts twelve hours from now, so no test crosses into the next one. */
-    private val hour = (LocalTime.now().hour + 12) % 24
+    private val hour = farHour()
     private val now = nowMillis()
     private val settings = Settings(onboarded = true, dailyGoal = GOAL, newPerDay = 4, dayStartHour = hour, routine = Routine(enabled = false))
 
@@ -577,7 +575,7 @@ class AfterBreakTest {
             assertEquals(true, app.settings.current().newWaitAfterBreak)
         } finally {
             app.finish()
-            Thread.sleep(200)
+            app.scope.coroutineContext.job.cancelAndJoin()
             app.database.close()
         }
     }

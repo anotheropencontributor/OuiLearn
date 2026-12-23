@@ -15,8 +15,13 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
 class KeptListsTest {
@@ -57,6 +62,22 @@ class KeptListsTest {
         }
         go.complete(Unit)
         assertEquals(List(5) { "1" }, asked.awaitAll())
+    }
+
+    /** The next page finds the list ready, though the one that asked for it closed before it was done. */
+    @Test
+    fun aListIsKeptWhenThePageThatAskedForItCloses() = runBlocking {
+        val started = CompletableDeferred<Unit>()
+        val page = launch(Dispatchers.Default) {
+            list.get {
+                started.complete(Unit)
+                while (currentCoroutineContext().isActive) Thread.sleep(1)
+                "made"
+            }
+        }
+        started.await()
+        page.cancelAndJoin()
+        assertEquals("made", list.current())
     }
 
     @Test

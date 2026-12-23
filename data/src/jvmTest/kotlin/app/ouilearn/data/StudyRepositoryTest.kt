@@ -26,7 +26,6 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import java.time.LocalDate
-import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -1058,9 +1057,9 @@ class StudyRepositoryTest {
         (1..5).forEach { makeReview("w$it", Direction.Recognition, now - day) }
         makeReview("w6", Direction.Recognition, now + 60_000, CardState.Learning)
         val store = SettingsRepository(testSettingsStore())
-        // The day starts twelve hours from now, so the card in its step a minute ahead stays in today.
+        // The card in its step a minute ahead stays in today.
         store.update {
-            it.copy(newPerDay = 0, maxReviewsPerDay = 3, pauseNewWhenBehind = false, dayStartHour = (LocalTime.now().hour + 12) % 24)
+            it.copy(newPerDay = 0, maxReviewsPerDay = 3, pauseNewWhenBehind = false, dayStartHour = farHour())
         }
         val today = StatsRepository(db, store).today().first()
         // The widget and the reminder keep counting the card in its step; a session shows three now.

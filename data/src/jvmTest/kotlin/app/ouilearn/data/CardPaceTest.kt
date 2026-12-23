@@ -91,7 +91,7 @@ class CardPaceTest {
 
     @Test
     fun theDaysBeforeTodayAreTheOnesThatCount() = runBlocking {
-        settings.update { it.copy(onboarded = true, newPerDay = 2) }
+        settings.update { it.copy(onboarded = true, newPerDay = 2, dayStartHour = farHour()) }
         val stats = StatsRepository(db, settings)
         val entries = (1..40).map { Entry(id = "w$it", type = EntryType.Word, level = Level.A1, term = "mot$it", en = listOf("word $it")) }
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))

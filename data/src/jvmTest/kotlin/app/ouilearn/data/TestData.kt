@@ -19,6 +19,7 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
 import java.nio.file.Files
+import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
@@ -41,6 +42,12 @@ fun fileDatabase(file: File): OuiDatabase =
 /** The progress stores on [db], saving in the background as the app does. */
 fun testProgress(db: OuiDatabase, today: () -> Long = { todayEpochDay() }) =
     Progress(db, CoroutineScope(SupervisorJob() + Dispatchers.IO), today)
+
+/**
+ * An hour of the day that is twelve hours away. A test that goes by the real clock starts its study
+ * day then, so that the day doesn't change while it runs and the first hours of it are over.
+ */
+fun farHour(): Int = (LocalTime.now().hour + 12) % 24
 
 /** A folder that is deleted when the JVM exits. */
 fun tempDir(): File = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }

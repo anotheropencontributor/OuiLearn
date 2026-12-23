@@ -271,4 +271,5 @@ Some other points:
   - a pinned Gradle wrapper checksum
   - native libraries packaged unstripped (`packaging.jniLibs.keepDebugSymbols`), so the APK is the same with or without an Android NDK on the build machine
 - `app/proguard-rules.pro` keeps the signature of `FlowKt__LimitKt.emitAbort`, which R8 otherwise narrowed in some runs and not others. The release build fails if that rule keeps nothing, which R8's `seeds.txt` shows.
+- `app/src/main/baseline-prof.txt` names the app's own code as what Android compiles ahead of time (a baseline profile); the libraries bring theirs. Gradle packs the compiled profile in `assets/dexopt`, where Google Play and the app itself read it. The task `installProfileRelease` packs it once more in `assets/art-profile`, where newer Android versions (seen on Android 17) look as they install an app from anywhere else. Those compile the app's code before its first start. Older ones do it overnight, on the charger.
 - The workflows pin each action to a commit. Dependabot opens monthly grouped updates for them and for the Gradle libraries. The rest of the upkeep is in [MAINTAINING.md](../MAINTAINING.md).

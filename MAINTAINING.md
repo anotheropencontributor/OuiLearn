@@ -93,7 +93,7 @@ Some things Dependabot does not handle well:
 | What | Where | How to check |
 | --- | --- | --- |
 | Gradle wrapper | `gradle/wrapper/gradle-wrapper.properties` | [gradle.org/releases](https://gradle.org/releases/). Run `./gradlew wrapper --gradle-version X --gradle-distribution-sha256-sum <sha>` so the checksum stays pinned. |
-| Android Gradle Plugin | `gradle/libs.versions.toml` (`agp`) | [AGP release notes](https://developer.android.com/build/releases/gradle-plugin). Major versions can change the DSL; read the migration notes. |
+| Android Gradle Plugin | `gradle/libs.versions.toml` (`agp`) | [AGP release notes](https://developer.android.com/build/releases/gradle-plugin). Major versions can change the DSL; read the migration notes. `installProfileRelease` in `app/build.gradle.kts` uses the plugin's own profile classes, which an update can move. If they are gone and nothing takes their place, the task can be dropped: the app then only starts slower until the first night. |
 | Kotlin and KSP | `kotlin`, `ksp` in the catalog | Since KSP 2.3.0, KSP has its own version numbers and works with any Kotlin from 2.2 on, so the two can be updated separately. The multiplatform plugin that builds `core` shares the `kotlin` version. |
 | Compose BOM | `composeBom` | One version pins all Compose libraries. Watch for deprecations in the build log. |
 | Robolectric | `robolectric` | Needed for app unit tests; new Android versions need a newer Robolectric. |

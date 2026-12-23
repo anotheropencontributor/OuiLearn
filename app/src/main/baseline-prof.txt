@@ -1,0 +1,4 @@
+# The app's own code, for Android to compile ahead of time (a baseline profile). R8 takes the names
+# through its own renaming. The libraries bring profiles of their own.
+HSPLapp/ouilearn/**->**(**)**
+Lapp/ouilearn/**;

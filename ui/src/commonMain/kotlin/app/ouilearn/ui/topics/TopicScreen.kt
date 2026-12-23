@@ -231,7 +231,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
         val shown = ui ?: return@PageScaffold
         val list = rememberLazyListState()
         BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
-            val columns = if (maxWidth / LocalDensity.current.fontScale >= TWO_COLUMNS) 2 else 1
+            val columns = ((maxWidth / LocalDensity.current.fontScale + COLUMN_GAP) / COLUMN_WIDTH).toInt().coerceIn(1, MOST_COLUMNS)
             LazyScrollCueBox(
                 state = list,
                 fadeColor = MaterialTheme.colorScheme.background,
@@ -274,8 +274,9 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
     }
 }
 
-/** From this width, at the default text size, the words stand in two columns. */
-private val TWO_COLUMNS = 560.dp
+/** The narrowest a column of words gets beside another at the default text size, with the gap after it. */
+private val COLUMN_WIDTH = 296.dp
+private const val MOST_COLUMNS = 5
 private val COLUMN_GAP = 32.dp
 
 /** How many words **Add the next** adds: about a day's worth. */

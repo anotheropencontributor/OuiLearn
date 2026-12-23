@@ -14,12 +14,16 @@ package app.ouilearn.ui.triage
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
@@ -88,6 +92,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
@@ -334,53 +339,68 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
             }
             val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
             LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-                LazyColumn(Modifier.fillMaxSize(), state = cueList, contentPadding = PaddingValues(bottom = 24.dp)) {
-                    item {
-                        Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            val intro = if (known != null && level == known) stringResource(Res.string.pick_intro_known, known) else stringResource(Res.string.pick_intro)
-                            Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            OutlinedTextField(
-                                value = query,
-                                onValueChange = { query = it },
-                                leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
-                                label = { Text(stringResource(Res.string.pick_search)) },
-                                singleLine = true,
-                                shape = MaterialTheme.shapes.medium,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
-                            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                ChoiceChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
-                                levels.forEach { l -> ChoiceChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
-                            }
-                            if (shown.isNotEmpty()) {
-                                TextButton(
-                                    onClick = { vm.select(shown.map { it.id }) },
-                                    // Its words, and not its edge, stand under what is over it.
-                                    modifier = Modifier.offset(x = -Spacing.s),
-                                    contentPadding = PaddingValues(horizontal = Spacing.s),
-                                ) { Text(stringResource(Res.string.pick_select_all)) }
-                            }
-                        }
-                    }
-                    if (shown.isEmpty()) {
+                BoxWithConstraints {
+                    val columns = if (LocalWideLayout.current) (maxWidth / (WORD_WIDTH * readingScale())).toInt().coerceIn(1, MOST_COLUMNS) else 1
+                    LazyColumn(Modifier.fillMaxSize(), state = cueList, contentPadding = PaddingValues(bottom = 24.dp)) {
                         item {
-                            Text(
-                                stringResource(if (ui.words.isEmpty()) Res.string.pick_empty else Res.string.pick_none_found),
-                                style = MaterialTheme.typography.bodyLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(16.dp),
-                            )
+                            Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                val intro = if (known != null && level == known) stringResource(Res.string.pick_intro_known, known) else stringResource(Res.string.pick_intro)
+                                Text(intro, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                OutlinedTextField(
+                                    value = query,
+                                    onValueChange = { query = it },
+                                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                                    label = { Text(stringResource(Res.string.pick_search)) },
+                                    singleLine = true,
+                                    shape = MaterialTheme.shapes.medium,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    ChoiceChip(selected = level.isEmpty(), onClick = { level = "" }, label = { Text(stringResource(Res.string.pick_all_levels)) })
+                                    levels.forEach { l -> ChoiceChip(selected = level == l, onClick = { level = l }, label = { Text(l) }) }
+                                }
+                                if (shown.isNotEmpty()) {
+                                    TextButton(
+                                        onClick = { vm.select(shown.map { it.id }) },
+                                        // Its words, and not its edge, stand under what is over it.
+                                        modifier = Modifier.offset(x = -Spacing.s),
+                                        contentPadding = PaddingValues(horizontal = Spacing.s),
+                                    ) { Text(stringResource(Res.string.pick_select_all)) }
+                                }
+                            }
                         }
-                    }
-                    items(shown, key = { it.id }) { w ->
-                        WordRow(w, w.id in ui.selected, onToggle = { vm.toggle(w.id) }, onOpen = { opened = true; onOpenEntry(w.id) })
-                        HorizontalDivider(Modifier.padding(start = 64.dp, end = 16.dp))
+                        if (shown.isEmpty()) {
+                            item {
+                                Text(
+                                    stringResource(if (ui.words.isEmpty()) Res.string.pick_empty else Res.string.pick_none_found),
+                                    style = MaterialTheme.typography.bodyLarge,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(16.dp),
+                                )
+                            }
+                        }
+                        items(shown.chunked(columns), key = { it.first().id }) { row ->
+                            Row(Modifier.height(IntrinsicSize.Min)) {
+                                row.forEach { w ->
+                                    Column(Modifier.weight(1f).fillMaxHeight()) {
+                                        WordRow(w, w.id in ui.selected, onToggle = { vm.toggle(w.id) }, onOpen = { opened = true; onOpenEntry(w.id) })
+                                        Spacer(Modifier.weight(1f))
+                                        HorizontalDivider(Modifier.padding(start = 64.dp, end = 16.dp))
+                                    }
+                                }
+                                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                            }
+                        }
                     }
                 }
             }
         }
     }
 }
+
+/** The narrowest a word gets beside another on a wide layout. */
+private val WORD_WIDTH = 340.dp
+private const val MOST_COLUMNS = 5
 
 @Composable
 private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onOpen: () -> Unit) {

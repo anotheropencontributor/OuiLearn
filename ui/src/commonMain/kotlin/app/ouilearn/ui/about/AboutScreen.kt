@@ -11,7 +11,6 @@
 
 package app.ouilearn.ui.about
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -37,10 +36,12 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.keepWithNext
 import app.ouilearn.ui.platform.appVersion
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_ai_body
@@ -81,6 +82,7 @@ import app.ouilearn.ui.res.licence_cc_by_sa
 import app.ouilearn.ui.res.licence_mit
 import app.ouilearn.ui.res.licence_ofl
 import app.ouilearn.ui.res.licence_public_domain
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -128,6 +130,10 @@ private val DESKTOP_CREDITS
 
 private const val AUTHOR = "Adil Amarsi"
 
+/** The narrowest that columns of text stand side by side here. */
+private val COLUMN_WIDTH = 440.dp
+private val COLUMN_GAP = 40.dp
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
@@ -158,9 +164,12 @@ fun AboutScreen(onBack: () -> Unit) {
     ) { padding ->
         val cueScroll = rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(cueScroll).padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+            FlowColumns(
+                minWidth = COLUMN_WIDTH,
+                modifier = Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = Spacing.l, vertical = 20.dp),
+                most = 3,
+                gap = COLUMN_GAP,
+                spacing = 12.dp,
             ) {
                 val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
                 val openUrl: (String) -> Unit = { url -> val _ = runCatching { uriHandler.openUri(url) } }
@@ -184,16 +193,16 @@ fun AboutScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
 
-                HorizontalDivider()
-                Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                HorizontalDivider(Modifier.keepWithNext())
+                Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.keepWithNext().semantics { heading() })
                 Text(stringResource(Res.string.about_content_body), style = MaterialTheme.typography.bodyMedium)
 
-                HorizontalDivider()
-                Text(stringResource(Res.string.about_ai_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                HorizontalDivider(Modifier.keepWithNext())
+                Text(stringResource(Res.string.about_ai_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.keepWithNext().semantics { heading() })
                 Text(stringResource(Res.string.about_ai_body, AUTHOR), style = MaterialTheme.typography.bodyMedium)
 
-                HorizontalDivider()
-                Text(stringResource(Res.string.about_credits), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
+                HorizontalDivider(Modifier.keepWithNext())
+                Text(stringResource(Res.string.about_credits), style = MaterialTheme.typography.titleMedium, modifier = Modifier.keepWithNext().semantics { heading() })
                 CREDITS.forEach { credit ->
                     Column {
                         Text(stringResource(credit.name), style = MaterialTheme.typography.bodyMedium)

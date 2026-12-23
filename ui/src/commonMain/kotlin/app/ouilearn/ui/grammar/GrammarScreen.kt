@@ -28,6 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import app.ouilearn.core.lessons.GrammarPoints
+import app.ouilearn.ui.components.BesideListWidth
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.InfoButton
@@ -35,6 +36,7 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.ListBesidePage
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
@@ -60,7 +62,7 @@ fun GrammarScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composabl
         // The first point opens beside the list, so that half of the window is never empty.
         val open = shown ?: all.byGroup().first().second.first().id
         Box(Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize()) {
-            ListBesidePage(open, pane) { beside ->
+            ListBesidePage(open, { PageColumn(BesideListWidth) { pane(it) } }) { beside ->
                 PointList(all, open.takeIf { beside }) { if (beside) shown = it else onOpen(it) }
             }
         }

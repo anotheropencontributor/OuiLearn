@@ -687,7 +687,7 @@ internal class SettingsNav(val query: String, val open: SettingsFolder?, val mat
 
 /** From this width Settings lists its folders beside the open one. */
 private val TWO_PANE_WIDTH = 840.dp
-private val TWO_PANE_MAX_WIDTH = 1200.dp
+private val TWO_PANE_MAX_WIDTH = 1360.dp
 private val FOLDER_LIST_WIDTH = 320.dp
 
 /** A folder in the list beside the open one, marked while it is open. */

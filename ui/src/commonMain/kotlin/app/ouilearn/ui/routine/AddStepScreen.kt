@@ -57,10 +57,12 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ScrollCueBox
@@ -114,7 +116,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
         onAdded(step)
     }
     picking?.let { kind ->
-        PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add)
+        PageColumn { PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add) }
         return
     }
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_add_step), onBack) }) { padding ->
@@ -126,16 +128,18 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
                     Quiet(stringResource(Res.string.routine_full, Routine.MAX_ITEMS))
                     return@Column
                 }
-                var first = true
-                GROUPS.forEach { (heading, kinds) ->
-                    val free = kinds.filter { it.chosen || RoutineStep(it) !in taken }
-                    if (free.isEmpty()) return@forEach
-                    GroupHeading(stringResource(heading), Modifier.padding(top = if (first) 0.dp else Spacing.xl, bottom = Spacing.xs))
-                    first = false
-                    Column(Modifier.bleed(PLACE_INSET)) {
-                        free.forEachIndexed { i, kind ->
-                            if (i > 0) PlaceDivider()
-                            AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                FlowColumns(minWidth = GROUP_WIDTH, most = GROUPS.size, gap = Spacing.xxl, spacing = Spacing.xl) {
+                    GROUPS.forEach { (heading, kinds) ->
+                        val free = kinds.filter { it.chosen || RoutineStep(it) !in taken }
+                        if (free.isEmpty()) return@forEach
+                        Column {
+                            GroupHeading(stringResource(heading), Modifier.padding(bottom = Spacing.xs))
+                            Column(Modifier.bleed(PLACE_INSET)) {
+                                free.forEachIndexed { i, kind ->
+                                    if (i > 0) PlaceDivider()
+                                    AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                                }
+                            }
                         }
                     }
                 }
@@ -143,6 +147,9 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
         }
     }
 }
+
+/** The narrowest a group gets beside another. */
+private val GROUP_WIDTH = 400.dp
 
 /** Asks which tense, topic, lesson, or text before it is added. */
 private val RoutineKind.chosen: Boolean get() = this == RoutineKind.Conjugation || needsOf

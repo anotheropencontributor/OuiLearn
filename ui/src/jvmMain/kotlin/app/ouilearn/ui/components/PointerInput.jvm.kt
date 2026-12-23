@@ -65,7 +65,7 @@ actual fun RightClickMenu(actions: () -> List<MenuAction>, content: @Composable 
 }
 
 @Composable
-actual fun SelectableText(content: @Composable () -> Unit) = SelectionContainer(content = content)
+actual fun SelectableText(content: @Composable () -> Unit) = SelectionContainer(Modifier.selectableTextStop(), content = content)
 
 private val ScrollbarModifier = Modifier.fillMaxHeight().padding(vertical = 4.dp, horizontal = 2.dp)
 

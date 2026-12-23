@@ -46,6 +46,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.selectableTextStop
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberShareText
@@ -180,7 +181,7 @@ internal fun SharePanel(routine: Routine, snackbar: SnackbarHostState, modifier:
 
 @Composable
 private fun Message(message: String, modifier: Modifier) =
-    SelectionContainer(modifier) { Text(message, style = MaterialTheme.typography.bodyMedium) }
+    SelectionContainer(modifier.selectableTextStop()) { Text(message, style = MaterialTheme.typography.bodyMedium) }
 
 /** **Share** and **Copy the message**, or on a computer the second alone. */
 @Composable

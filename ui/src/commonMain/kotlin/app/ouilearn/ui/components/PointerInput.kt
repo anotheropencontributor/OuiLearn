@@ -12,10 +12,26 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.PointerEventType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 
 /** One line of a right-click menu. */
 class MenuAction(val label: String, val onClick: () -> Unit)
@@ -41,3 +57,24 @@ internal expect fun BoxScope.Scrollbar(state: LazyListState)
 
 @Composable
 expect fun BoxScope.Scrollbar(state: LazyGridState)
+
+/**
+ * For a container of text that can be selected. It is a stop for Tab by nature, but one that showed
+ * nothing and said nothing. Below the end of a lazy list it was also gone again as soon as it had
+ * the focus, and Tab started over from the top of the page. Here the stop is an ordinary one, which
+ * stays, comes into view, shows, and has its text read. The container itself is left to the mouse,
+ * for copying.
+ */
+@Composable
+fun Modifier.selectableTextStop(): Modifier {
+    var pressed by remember { mutableStateOf(false) }
+    var stoppedAt by remember { mutableStateOf(false) }
+    val tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+    return onFocusChanged { stoppedAt = it.isFocused }
+        .drawBehind { if (stoppedAt) drawRoundRect(tint, cornerRadius = CornerRadius(4.dp.toPx())) }
+        .semantics(mergeDescendants = true) {}
+        .focusable()
+        .pointerInput(Unit) { awaitPointerEventScope { while (true) { if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) pressed = true } } }
+        .onFocusChanged { if (!it.hasFocus) pressed = false }
+        .focusProperties { canFocus = pressed }
+}

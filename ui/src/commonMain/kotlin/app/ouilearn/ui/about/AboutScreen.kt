@@ -132,7 +132,10 @@ private const val AUTHOR = "Adil Amarsi"
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
     val version = appVersion()
-    val linkStyle = TextLinkStyles(SpanStyle(color = MaterialTheme.colorScheme.primary))
+    val linkStyle = TextLinkStyles(
+        SpanStyle(color = MaterialTheme.colorScheme.primary),
+        focusedStyle = SpanStyle(background = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)),
+    )
 
     PageScaffold(
         topBar = {

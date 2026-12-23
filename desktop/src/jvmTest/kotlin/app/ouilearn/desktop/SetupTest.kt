@@ -16,9 +16,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -607,6 +611,26 @@ class SetupTest {
             click("Close")
             waitFor("Skip the tour")
             assertEquals(emptyList(), app.container.waitingTexts.current.value)
+        }
+    }
+
+    @Test
+    fun theFirstPageSaysThatSomethingSharedWaits() = withApp { app ->
+        val line = "What you shared will open once setup is done."
+        var launch by mutableStateOf<Launch?>(null)
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            waitFor("Bienvenue")
+            waitForIdle()
+            assertFalse(shows(line))
+            launch = Launch.Study
+            waitUntil(timeoutMillis = 10_000) { launch == null }
+            waitForIdle()
+            assertFalse(shows(line), "nothing was shared")
+            launch = Launch.shared(sharedRoutine)
+            waitFor(line)
+            // It came while the page was open, so a screen reader says it.
+            onAllNodes(named(line)).onFirst().assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
         }
     }
 

@@ -1069,6 +1069,7 @@
     <string name="selfcheck_apply">Passer au niveau %1$s</string>
     <string name="setup_skip">Passer</string>
     <string name="setup_body">Apprenez des mots français, quelques minutes par jour. Chacun revient juste avant que vous ne l’oubliiez.</string>
+    <string name="setup_shared">Ce que vous avez partagé s’ouvrira une fois la configuration terminée.</string>
     <string name="setup_backup">J’ai une sauvegarde</string>
     <string name="setup_backup_busy">Restauration de votre sauvegarde</string>
     <string name="setup_france_summary">Vous verrez aussi des mots du Québec</string>

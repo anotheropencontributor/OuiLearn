@@ -358,6 +358,31 @@ class TodayTest {
         fits(AppLanguage.French, "Quand vous avez une minute", listOf(360 to 720, 412 to 820))
     }
 
+    /** What the page leaves goes to its gaps, so it ends just above the tabs and nothing stands close for no reason. */
+    @Test
+    fun aPhoneSharesOutTheHeightItHasLeft() = withApp({ it.copy(startLevel = Level.B2) }) { app ->
+        fun DesktopComposeUiTest.leftOver(): Float {
+            val tabs = onAllNodes(hasContentDescription("Browse") or hasText("Browse")).fetchSemanticsNodes().minOf { it.boundsInRoot.top }
+            return tabs - onAllNodes((hasText("Le or la?") or hasText("Conjugation")) and hasClickAction()).fetchSemanticsNodes().maxOf { it.boundsInRoot.bottom }
+        }
+        for ((width, height) in listOf(360 to 700, 360 to 720, 360 to 732, 393 to 780)) runDesktopComposeUiTest(width = width, height = height) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            waitForIdle()
+            assertEquals(0f, scrollRoom(), "$width by $height")
+            assertTrue(leftOver() in 12f..26f, "$width by $height leaves ${leftOver()} dp")
+
+            // Without the routine there is more to share out, and the gaps take what they may of it.
+            val routine = onAllNodes(hasText("Your routine")).onFirst().fetchSemanticsNode().boundsInRoot
+            runBlocking { app.container.settings.update { it.copy(routine = Routine(enabled = false)) } }
+            waitUntil(timeoutMillis = 10_000) { !shows("Your routine") }
+            waitForIdle()
+            assertEquals(0f, scrollRoom(), "$width by $height without the routine")
+            assertTrue(leftOver() < 26f + routine.height, "$width by $height leaves ${leftOver()} dp without the routine")
+            runBlocking { app.container.settings.update { it.copy(routine = Routine()) } }
+        }
+    }
+
     @Test
     fun theFirstDaysFitAWideWindow() = withApp({ it }) { app ->
         for ((width, height) in listOf(1280 to 720, 1280 to 800, 800 to 1232)) {

@@ -223,8 +223,9 @@ internal fun TodayScreen(
                 val taller = with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } - USUAL_LINE
                 val above = high - LocalTabBarClearance.current - taller * LINES_ON_A_PHONE
                 val room = maxWidth - Spacing.l * 2
-                val gap = if (layout == TodayLayout.Phone) PHONE_HEADING_GAP else SECTION_GAP
-                // A phone that would only just hold the page gets a little less room between and inside the panels.
+                val phone = layout == TodayLayout.Phone
+                val gap = if (phone) PHONE_HEADING_GAP else SECTION_GAP
+                // A phone that would only just hold the page leaves out what it can do without, and has lower tiles.
                 val twoRows = above >= TWO_ROWS
                 val tight = layout == TodayLayout.Phone && above < (if (twoRows) ROOMY_TWO_ROWS else ROOMY_ONE_ROW)
                 val inset = if (layout == TodayLayout.Wide) Spacing.xl else Spacing.l
@@ -303,7 +304,6 @@ internal fun TodayScreen(
                                 width = if (columnsBelow || beside && stepsFirst) half else room,
                                 RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = { onOpen(RoutineAddRoute()) }),
                                 modifier.entrance(rememberEntrance(1)),
-                                tight = tight,
                                 started = startedWeek(today, courses),
                             )
                         }
@@ -356,7 +356,7 @@ internal fun TodayScreen(
                             modifier = (if (growing) modifier.growsTo(highestTile * rows + HEADING) else modifier).entrance(rememberEntrance(3)),
                         ) {
                             val fill = growing || width == half
-                            tileBoard(shown, if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else Modifier.fillMaxWidth(), columns, width, if (growing) LOWEST_TILE else tileHeight, null)
+                            tileBoard(shown, if (fill) Modifier.fillMaxWidth().weight(1f, fill = true) else if (phone) Modifier.fillMaxWidth().roomyHeight(0.dp, 0.dp, TILE_GIVES * rows) else Modifier.fillMaxWidth(), columns, width, if (growing) LOWEST_TILE else tileHeight, null)
                         }
                     }
                 }
@@ -369,6 +369,22 @@ internal fun TodayScreen(
                             ResumePanel(resume, ui, onOpen)
                         }
                     }
+                }
+
+                val onFirstDays = if (!phone) TodayTiles.ON_A_PHONE + 1 else if (!twoRows || largeText()) 2 else TodayTiles.ON_A_PHONE
+
+                // About how high what is still to load will be.
+                val card = routine == null && studying.settings.routine.enabled
+                val loading = when {
+                    steps != null && tiles != null -> 0
+                    early -> TodayTiles.own(saved).size.takeIf { it > 0 } ?: onFirstDays
+                    else -> TodayTiles.shown(saved, studying.settings.startLevel, TodayTiles.ON_A_PHONE, notes = true).size
+                }
+                val awaited = { share: Float ->
+                    val rows = (loading + 1) / 2
+                    (if (card) RoomToSpare.between(68.dp, ROUTINE_CARD, 92.dp, share) else 0.dp) +
+                        (if (steps == null) RoomToSpare.between(NEXT_ON_A_PHONE, NEXT_ON_A_PHONE + 4.dp, NEXT_ON_A_PHONE + 32.dp, share) else 0.dp) +
+                        (if (rows > 0) HEADING - TILE_GAP + (LOWEST_TILE + TILE_GAP + RoomToSpare.between(0.dp, 0.dp, TILE_GIVES, share)) * rows else 0.dp)
                 }
 
                 val scroll = rememberScrollState()
@@ -390,7 +406,9 @@ internal fun TodayScreen(
                             .padding(top = Spacing.xs, bottom = bottom),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        GrowingColumn(window - Spacing.xs - bottom, gap, Modifier.fillMaxWidth()) {
+                        // On a phone what is left goes to the gaps. Anywhere else the tiles take it.
+                        val spare = rememberRoomToSpare().takeIf { phone }
+                        GrowingColumn(window - Spacing.xs - bottom, gap, Modifier.fillMaxWidth(), spare, awaited, scrolling = if (tight) 0f else RoomToSpare.HALFWAY) {
                             if (beside) {
                                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
                                     studyPanel(Modifier.weight(1f).fillMaxHeight())
@@ -398,10 +416,19 @@ internal fun TodayScreen(
                                     else if (steps == null) Spacer(Modifier.weight(1f)) else nextPanel(Modifier.weight(1f).fillMaxHeight())
                                 }
                             } else {
-                                Column(verticalArrangement = Arrangement.spacedBy(if (tight) Spacing.s else SECTION_GAP)) {
+                                Column {
                                     studyPanel(Modifier)
-                                    routineCard(Modifier)
-                                    if (layout == TodayLayout.Phone && !stepsFirst) nextPanel(Modifier)
+                                    if (routineNow != null) {
+                                        Gap(Spacing.s, SECTION_GAP, Spacing.l)
+                                        routineCard(Modifier)
+                                    }
+                                    if (phone) {
+                                        if (!stepsFirst && chosen?.next != null) {
+                                            Gap(Spacing.s, SECTION_GAP, Spacing.l)
+                                            nextPanel(Modifier)
+                                        }
+                                        Gap(0.dp, 0.dp, Spacing.s)
+                                    }
                                 }
                                 if (layout != TodayLayout.Phone && !stepsFirst && chosen?.next != null) {
                                     Column {
@@ -413,11 +440,9 @@ internal fun TodayScreen(
                             if (beside && !stepsFirst && !columnsBelow) routineCard(Modifier)
                             val firstSteps: @Composable () -> Unit = {
                                 if (tiles != null) {
-                                    val phone = layout == TodayLayout.Phone
                                     // On a phone one text is enough. A wide window has the start of the short one, beside the four tiles.
                                     val first = if (text != null && !(phone && next is Step.ToText)) TodayTile.ShortText else TodayTile.Expressions
-                                    val count = if (!phone) TodayTiles.ON_A_PHONE + 1 else if (!twoRows || largeText()) 2 else TodayTiles.ON_A_PHONE
-                                    val shown = TodayTiles.own(saved).ifEmpty { TodayTiles.forFirstDays(count, first) }
+                                    val shown = TodayTiles.own(saved).ifEmpty { TodayTiles.forFirstDays(onFirstDays, first) }
                                     val open = text.takeIf { !phone && TodayTile.ShortText in shown }
                                     val alongside = layout == TodayLayout.Wide && open != null && shown.size > 1
                                     // What the panels above leave on a wide window. The list of words takes only the rows that fit whole.
@@ -430,7 +455,7 @@ internal fun TodayScreen(
                                     }
                                     val left = below - (if (beneath.isEmpty()) 0.dp else WORDS_HEADING + WORD_ROW * ((beneath.size + 1) / 2))
                                     PracticeSection(shown, board, onAdd = { addTile(shown, it) }, first = true, modifier = Modifier.entrance(rememberEntrance(3))) {
-                                        if (phone) tileBoard(shown, Modifier.fillMaxWidth(), 2, room, tileHeight, null)
+                                        if (phone) tileBoard(shown, Modifier.fillMaxWidth().roomyHeight(0.dp, 0.dp, TILE_GIVES * ((shown.size + 1) / 2)), 2, room, tileHeight, null)
                                         else FirstDays(
                                             reading = open?.let { text ->
                                                 { modifier ->
@@ -615,10 +640,16 @@ private const val LINES_ON_A_PHONE = 14
 /** The routine's card on one line, with the gap above it. */
 private val ROUTINE_CARD = 80.dp
 
+/** **Next for you** on a phone with a title on one line, and the gap above it, both at their smallest. */
+private val NEXT_ON_A_PHONE = 140.dp
+
+/** How much taller a row of tiles gets on a phone with room to spare. */
+private val TILE_GIVES = 16.dp
+
 /** A phone narrower than this is a small one. */
 private val NARROW = 380.dp
 
-/** Between two cards, and before a part of the page. */
+/** Between two parts of the page. */
 private val SECTION_GAP = 12.dp
 
 /** Before a heading on a phone, whose line has room of its own. */

@@ -422,7 +422,8 @@ internal fun NextPanel(
     Panel(modifier.fillMaxWidth()) {
         // In a scrolling page a weight would leave no height at all, so only the panel beside another spreads.
         val spread = if (headed) Modifier.weight(1f) else Modifier
-        Column(spread.padding(horizontal = inset, vertical = if (tight) Spacing.m else inset)) {
+        Column(spread.padding(horizontal = inset, vertical = if (short) 0.dp else inset)) {
+            if (short) Gap(Spacing.m, Spacing.m, SHORT_INSET)
             if (meta.isNotEmpty()) {
                 Text(
                     meta,
@@ -431,7 +432,7 @@ internal fun NextPanel(
                     maxLines = if (short && !large) 1 else Int.MAX_VALUE,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(if (short) Spacing.xs else Spacing.s))
+                if (short) Gap(Spacing.xs, Spacing.xs, Spacing.s) else Spacer(Modifier.height(Spacing.s))
             }
             // Where every line counts, a name a little too long for one is set a little smaller.
             val usual = MaterialTheme.typography.titleLarge
@@ -451,7 +452,7 @@ internal fun NextPanel(
                     if (lines > 0) Quote(wholeWords(quoteFrom(reading, lines, whole = lines > 1), lines, maxWidth), lines)
                 }
             } else if (headed) Spacer(Modifier.weight(1f))
-            Spacer(Modifier.height(if (short) Spacing.s else Spacing.m))
+            if (short) Gap(Spacing.s, Spacing.s, Spacing.l) else Spacer(Modifier.height(Spacing.m))
             // On a narrow phone both buttons still go on one line, with less room inside and between them.
             FlowRow(horizontalArrangement = Arrangement.spacedBy(if (narrow) Spacing.xs else Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 val offer = (step as? Step.Offered)?.offer
@@ -506,11 +507,15 @@ internal fun NextPanel(
                     SomethingElse(others, ui, side = if (large) Spacing.xl else if (narrow) Spacing.m else Spacing.l, onChoose)
                 }
             }
+            if (short) Gap(Spacing.m, Spacing.m, SHORT_INSET)
         }
     }
 }
 
 private const val SMALLER_TITLE = 0.8f
+
+/** The most room over and under the words of the panel on a phone. */
+private val SHORT_INSET = 18.dp
 
 @Composable
 private fun StepButton(label: String, side: Dp, onClick: () -> Unit) {

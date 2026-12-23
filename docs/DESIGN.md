@@ -87,7 +87,7 @@ A new learner sees less. For the first six study days, or until they have done t
 
 Once the day's cards are done, the panel turns grey and lists words that keep slipping, with a button to practise them. **Learn 5 more** stays beside it, so the end of the day's cards is never a closed door.
 
-The page fits on a phone of regular size without scrolling. To leave room for that and for the routine, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. Where the page would only just fit, its panels stand a little closer, since the bars at the top and bottom of the screen differ from phone to phone. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
+The page fits on a phone of regular size without scrolling. To leave room for that and for the routine, a phone puts the words **Next for you** in the panel's first line and leaves out the line about the text or lesson. What a phone still has left goes first to where the page is tightest: between the panels, under the title, and around the routine's button. After that the other gaps and the tiles grow, each up to a limit. Where the page only just fits, its panels stand close together. The page measures this itself, since the bars at the top and bottom of the screen differ from phone to phone. If its content changes, the gaps move to their new size on a spring. On a small phone or with large text the page scrolls, and a fade at the bottom shows that there is more.
 
 ### Topic focus
 

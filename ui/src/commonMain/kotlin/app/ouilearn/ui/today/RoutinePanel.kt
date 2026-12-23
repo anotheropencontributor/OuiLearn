@@ -112,7 +112,6 @@ internal sealed interface RoutineState {
 }
 
 private const val MOST_STEPS = 3
-private val ROW_HEIGHT = 50.dp
 
 /** The width of the arrow at the end of a row. */
 private val CHEVRON = 24.dp
@@ -167,10 +166,10 @@ private fun crowded(width: Dp): Boolean = largeText() && width < maxOf(440.dp, 3
 /**
  * The learner's routine on Today: one line about it, or with [listed] the steps left today, each
  * opening what it asks for, on a card [width] wide. The rest of the routine is on its page, which the card
- * opens, and so is the new week that has [started]. [tight] is for a phone with no height to spare.
+ * opens, and so is the new week that has [started].
  */
 @Composable
-internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, tight: Boolean = false, started: Int? = null) {
+internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean, width: Dp, actions: RoutineActions, modifier: Modifier = Modifier, started: Int? = null) {
     val name = routine.name ?: stringResource(Res.string.routine_title)
     val titles = rememberStepTitles(routine)
     if (listed && state is RoutineState.StepsLeft) {
@@ -207,8 +206,8 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
     val under = crowded(width)
     Panel(actions.open, modifier.fillMaxWidth()) {
         Row(
-            Modifier.heightIn(min = if (tight) 60.dp else 68.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l)
-                .padding(vertical = if (tight) 6.dp else Spacing.s),
+            Modifier.roomyHeight(60.dp, 68.dp, 76.dp).padding(start = Spacing.l, end = if (button != null && !under) Spacing.m else Spacing.l)
+                .padding(vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
@@ -239,9 +238,11 @@ private fun weekStarted(week: Int, line: String?, style: TextStyle, room: Dp): S
 private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<RoutineStep, String>, width: Dp, actions: RoutineActions, modifier: Modifier, started: Int?) {
     val first = state.shown.first()
     val large = crowded(width)
+    val row = Modifier.roomyHeight(48.dp, 50.dp, 52.dp)
     Panel(modifier.fillMaxWidth()) {
-        Column(Modifier.padding(vertical = Spacing.xs)) {
-            PressRow(actions.open, minHeight = ROW_HEIGHT) {
+        Column {
+            Gap(0.dp, Spacing.xs, Spacing.s)
+            PressRow(actions.open, row, minHeight = 48.dp) {
                 CardIcon(Icons.Outlined.EventRepeat)
                 EndOrUnder(
                     end = { Text(started?.let { stringResource(Res.string.routine_week_started, it) } ?: progressText(state), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) },
@@ -256,17 +257,18 @@ private fun StepsPanel(name: String, state: RoutineState.StepsLeft, titles: Map<
             state.shown.forEach { step ->
                 val open = { actions.openStep(step.item.step) }
                 if (step == first && !large) {
-                    Row(Modifier.heightIn(min = ROW_HEIGHT).padding(start = Spacing.l, end = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    Row(row.padding(start = Spacing.l, end = Spacing.m), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
                         StepText(step, titles, Modifier.weight(1f).semantics(mergeDescendants = true) {})
                         CardButton(stringResource(if (step.done > 0) Res.string.action_continue else Res.string.trainer_start), open)
                     }
                 } else {
-                    PressRow(open, minHeight = ROW_HEIGHT) {
+                    PressRow(open, row, minHeight = 48.dp) {
                         StepText(step, titles, Modifier.weight(1f))
                         Chevron()
                     }
                 }
             }
+            Gap(0.dp, Spacing.xs, Spacing.s)
         }
     }
 }

@@ -109,6 +109,7 @@ import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
 import kotlin.math.sign
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -351,15 +352,18 @@ private fun FrameWindowScope.AppMenu(
             val fullScreen = AppShortcuts[ShortcutAction.FullScreen]
             // Leaving full screen goes back to a maximised window if it came from one.
             var before by remember { mutableStateOf(WindowPlacement.Floating) }
+            var goingBack by remember { mutableStateOf<Job?>(null) }
             CheckboxItem(
                 stringResource(fullScreen.label),
                 checked = state.placement == WindowPlacement.Fullscreen,
                 shortcut = fullScreen.menuKey(),
                 onCheckedChange = { on ->
-                    if (on) before = state.placement
+                    // Pressed again before the window is maximised once more, it still came from a maximised one.
+                    if (on && goingBack?.isActive != true) before = state.placement
+                    goingBack?.cancel()
                     state.placement = if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating
                     if (!on && before == WindowPlacement.Maximized) {
-                        scope.launch {
+                        goingBack = scope.launch {
                             // The system ignores this while the window is still leaving full screen.
                             delay(LEAVING_FULL_SCREEN)
                             state.placement = before

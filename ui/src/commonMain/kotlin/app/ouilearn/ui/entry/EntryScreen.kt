@@ -410,7 +410,7 @@ private fun EntryPage(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
                     val narrow = !overviewShown(beside)
-                    SelectableText {
+                    SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom)
                             EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true)
@@ -435,14 +435,14 @@ private fun EntryPage(
                     places?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
                         // With a mouse, the text of the page can be selected and copied.
-                        SelectableText {
+                        SelectableText(parts = true) {
                             EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
                         }
                     }
                     if (narrow) {
                         EntryRows(state, vm, noted, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
                     }
-                    SelectableText {
+                    SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs)
                             EntryDetails(

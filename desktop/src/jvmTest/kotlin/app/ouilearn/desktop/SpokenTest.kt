@@ -34,6 +34,8 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -99,8 +101,39 @@ class SpokenTest {
         }
     }
 
+    /** Part of a page read as one text would lose its headings, and its buttons would come after everything they belong to. */
     @Test
-    fun aTextIsStillSelectedWithTheMouseAndCopied() = runComposeUiTest {
+    fun aWholePartOfAPageKeepsItsTextsApart() = runComposeUiTest {
+        setContent {
+            Column {
+                TextButton(onClick = {}) { Text("Back") }
+                SelectableText(parts = true) {
+                    Column {
+                        Text("Examples", Modifier.semantics { heading() })
+                        Text("Prends ma main.")
+                        TextButton(onClick = {}) { Text("Listen") }
+                    }
+                }
+                SelectableText(parts = true) {}
+                TextButton(onClick = {}) { Text("Next") }
+            }
+        }
+        for (text in listOf("Examples", "Prends ma main.")) {
+            assertEquals(listOf(text), onNodeWithText(text).fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text })
+        }
+        for (name in listOf("Back", "Listen", "Next")) {
+            tab()
+            onNodeWithText(name).assertIsFocused()
+        }
+    }
+
+    @Test
+    fun aTextIsStillSelectedWithTheMouseAndCopied() = copies(parts = false)
+
+    @Test
+    fun aTextInAPartOfAPageIsSelectedWithTheMouseAndCopied() = copies(parts = true)
+
+    private fun copies(parts: Boolean) = runComposeUiTest {
         var copied: ClipEntry? = null
         val clipboard = object : Clipboard {
             override suspend fun getClipEntry() = copied
@@ -109,7 +142,7 @@ class SpokenTest {
         }
         setContent {
             CompositionLocalProvider(LocalClipboard provides clipboard) {
-                SelectableText { Text("Bonjour", Modifier.testTag("text")) }
+                SelectableText(parts) { Text("Bonjour", Modifier.testTag("text")) }
             }
         }
         onNodeWithTag("text", useUnmergedTree = true).performMouseInput {

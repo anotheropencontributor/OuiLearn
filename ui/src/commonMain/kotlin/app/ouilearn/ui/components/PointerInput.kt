@@ -44,9 +44,12 @@ class MenuAction(val label: String, val onClick: () -> Unit)
 @Composable
 expect fun RightClickMenu(actions: () -> List<MenuAction>, content: @Composable () -> Unit)
 
-/** On the desktop, the text in [content] can be selected with the mouse and copied. */
+/**
+ * On the desktop, the text in [content] can be selected with the mouse and copied. With [parts],
+ * [content] is a whole part of a page, with headings and buttons of its own (see [selectableTextStop]).
+ */
 @Composable
-expect fun SelectableText(content: @Composable () -> Unit)
+expect fun SelectableText(parts: Boolean = false, content: @Composable () -> Unit)
 
 /** On the desktop, a scrollbar to drag at the end of a scrolling area; nothing elsewhere. */
 @Composable
@@ -64,17 +67,29 @@ expect fun BoxScope.Scrollbar(state: LazyGridState)
  * the focus, and Tab started over from the top of the page. Here the stop is an ordinary one, which
  * stays, comes into view, shows, and has its text read. The container itself is left to the mouse,
  * for copying.
+ *
+ * With [parts] there is no stop: Tab goes to the buttons inside, and a screen reader reads each text
+ * and heading by itself. As one stop they would be one long text, with the buttons after it.
  */
 @Composable
-fun Modifier.selectableTextStop(): Modifier {
+fun Modifier.selectableTextStop(parts: Boolean = false): Modifier {
     var pressed by remember { mutableStateOf(false) }
-    var stoppedAt by remember { mutableStateOf(false) }
-    val tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-    return onFocusChanged { stoppedAt = it.isFocused }
-        .drawBehind { if (stoppedAt) drawRoundRect(tint, cornerRadius = CornerRadius(4.dp.toPx())) }
-        .semantics(mergeDescendants = true) {}
-        .focusable()
+    val stop = if (parts) this else textStop { pressed = false }
+    return stop
         .pointerInput(Unit) { awaitPointerEventScope { while (true) { if (awaitPointerEvent(PointerEventPass.Initial).type == PointerEventType.Press) pressed = true } } }
         .onFocusChanged { if (!it.hasFocus) pressed = false }
         .focusProperties { canFocus = pressed }
+}
+
+@Composable
+private fun Modifier.textStop(onStop: () -> Unit): Modifier {
+    var stoppedAt by remember { mutableStateOf(false) }
+    val tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+    return onFocusChanged {
+        stoppedAt = it.isFocused
+        if (it.isFocused) onStop()
+    }
+        .drawBehind { if (stoppedAt) drawRoundRect(tint, cornerRadius = CornerRadius(4.dp.toPx())) }
+        .semantics(mergeDescendants = true) {}
+        .focusable()
 }

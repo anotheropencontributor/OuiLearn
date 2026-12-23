@@ -24,7 +24,7 @@ import androidx.compose.runtime.Composable
 actual fun RightClickMenu(actions: () -> List<MenuAction>, content: @Composable () -> Unit) = content()
 
 @Composable
-actual fun SelectableText(content: @Composable () -> Unit) = content()
+actual fun SelectableText(parts: Boolean, content: @Composable () -> Unit) = content()
 
 @Composable
 internal actual fun BoxScope.Scrollbar(state: ScrollState) = Unit

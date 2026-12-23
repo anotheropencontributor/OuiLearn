@@ -393,8 +393,8 @@ internal sealed interface Opening {
  * The next step in its panel. [headed] puts **Next for you** in its small line, on a wide window where
  * the panel stands beside the study panel with no heading of its own; it then spreads over the height
  * it is given, with its buttons at the foot. [opening] adds the first lines of a text.
- * [short] puts it there too, on a phone, and leaves out what the page has no height for. [tight] is for
- * a phone with no height to spare, where the panel is [width] wide inside.
+ * [short] puts it there too, on a phone, where it fits, and leaves out what the page has no height for.
+ * [tight] is for a phone with no height to spare. The panel is [width] wide inside.
  */
 @Composable
 internal fun NextPanel(
@@ -418,7 +418,10 @@ internal fun NextPanel(
     val text = stepText(step, ui, brief = narrow || large, short = short)
     // With slightly larger text the longer label would push the other button to a line of its own.
     val brief = narrow && with(LocalDensity.current) { MaterialTheme.typography.titleSmall.lineHeight.toDp() } > USUAL_LINE
-    val meta = listOfNotNull(stringResource(Res.string.today_next).takeIf { headed || short }, text.meta.ifEmpty { null }).joinToString(" · ")
+    val named = listOfNotNull(stringResource(Res.string.today_next).takeIf { headed || short }, text.meta.ifEmpty { null }).joinToString(" · ")
+    val small = MaterialTheme.typography.bodySmall
+    // Where one line has to do and it is too long, what the step is says more than the panel's name.
+    val meta = if (short && !large && text.meta.isNotEmpty() && !labelsFit(listOf(named), width, small, small.fontSize)) text.meta else named
     Panel(modifier.fillMaxWidth()) {
         // In a scrolling page a weight would leave no height at all, so only the panel beside another spreads.
         val spread = if (headed) Modifier.weight(1f) else Modifier
@@ -427,7 +430,7 @@ internal fun NextPanel(
             if (meta.isNotEmpty()) {
                 Text(
                     meta,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = small,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = if (short && !large) 1 else Int.MAX_VALUE,
                     overflow = TextOverflow.Ellipsis,

@@ -347,6 +347,25 @@ class TodayTest {
         }
     }
 
+    /** In French the panel's name and all of this don't fit on the one line a phone has for them. */
+    @Test
+    fun theLineOverAnUnfinishedLessonIsNeverCut() = withApp({ it.copy(firstDays = false) }) { app ->
+        app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
+        for ((language, line) in listOf(AppLanguage.French to "Pas encore terminé · Leçon · A1", AppLanguage.English to "Next for you · Not finished yet · Lesson · A1")) {
+            app.languages.setLanguage(language)
+            runDesktopComposeUiTest(width = 360, height = 732) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor(line)
+            }
+        }
+        app.languages.setLanguage(AppLanguage.French)
+        app.container.lessonProgress.mark("a1-greetings", true)
+        runDesktopComposeUiTest(width = 360, height = 732) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("La suite pour vous · Leçon · A1")
+        }
+    }
+
     @Test
     fun whatIsPickedInsteadStaysAndEnterStartsTheCards() = withApp({ it.copy(firstDays = false) }) { app ->
         runDesktopComposeUiTest(width = 412, height = 867) {

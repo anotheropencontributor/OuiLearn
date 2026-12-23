@@ -52,7 +52,7 @@ A word that isn't in the app can become a card of the student's own. There is no
 
 ## Accessibility
 
-- Text can be made larger, on its own or with the device's own text size. There is a higher contrast setting, and animations can be turned off.
+- Text can be made larger in the app, on top of a phone's or tablet's own text size. There is a higher contrast setting, and animations can be turned off.
 - No exercise has a time limit.
 - With a keyboard, every answer to choose from has its own key.
 - The app works with TalkBack on Android and VoiceOver on a Mac.

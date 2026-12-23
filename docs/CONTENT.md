@@ -465,6 +465,8 @@ Typing one of its words for another is a near miss when the two cards share an E
 
 [COURSE-ROUTINES.md](COURSE-ROUTINES.md) lists every lesson, text, topic, and tense that a routine in weeks can name, after the rules for writing one. `tools/build_course_routines.py` makes it from the decks, the names of the tenses in the app, and `tools/course_routines/instructions.md`. Edit the instructions there, not in `docs`. Run the script after a change to the content, or CI fails while the file is out of date. A test in `CourseFormTest` reads every name and example in it.
 
+[TEXTS.md](TEXTS.md) does the same job for a text of the teacher's own. It is written by hand, since it lists no content, and another test there reads its example.
+
 ## Data sources
 
 Only freely licensed data can be bundled, and every source is credited in `NOTICE.md`. The frequency deck is built from two:

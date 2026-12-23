@@ -1,83 +1,211 @@
 # Using OuiLearn with a teacher
 
-This page is for people who teach French and wonder what OuiLearn can add. The app goes with a class, a tutor, or a book. It gives students words to review, texts to read, and practice between lessons.
+This guide is for people who teach French. It says what OuiLearn can add to a class, how to plan a routine for one week or a whole course, and what to send your students.
 
-It isn't a way to assess anyone. It has no class list, and it doesn't correct free writing or listen to anyone speak. The stars it gives for a lesson are for the student alone, and nothing they do in it is sent to you.
+## Contents
 
-The app is for English speakers from beginner to advanced (CEFR levels A1–C2). It is free, with no account, ads, or tracking, and it works offline on Android, Windows, macOS, and Linux. It can't be installed on an iPhone or iPad. [INSTALL.md](INSTALL.md) has the steps for each device. It is meant for people aged 13 and over, since some of the texts deal with war, death, and injustice.
+1. [What OuiLearn is](#what-ouilearn-is)
+2. [Installing it](#installing-it)
+3. [Finding what you teach](#finding-what-you-teach)
+4. [A routine for one week](#a-routine-for-one-week)
+5. [Routines from your course outline](#routines-from-your-course-outline)
+6. [During the term](#during-the-term)
+7. [Adding your own texts](#adding-your-own-texts)
+8. [What comes back to you](#what-comes-back-to-you)
+9. [Accessibility](#accessibility)
+10. [Using the content in class](#using-the-content-in-class)
+11. [What to send your students](#what-to-send-your-students)
 
-## Finding what you are teaching
+## What OuiLearn is
 
-Every lesson, text, and exercise is open from the start, whatever level a student picked. The app's own suggestions go by that level and by what the student has done, so they may not follow the order of your course. A routine, described below, can name the lessons you want.
+OuiLearn is a free app for English speakers learning French, from beginner to advanced (CEFR levels A1–C2). It works offline, with no account, ads, or tracking. It goes with a class, a tutor, or a book, and gives students something to do between lessons.
 
-- **Grammar**, in Browse, lists more than 60 points of grammar from all levels. Each has a page with the lessons that teach it and, where there are any, common mistakes, practice, and sentences from the texts. Tenses have their French names.
-- The search finds lessons, texts, authors, and points of grammar, as well as words. It takes "object pronouns" as well as "COD" or "imparfait". It is at the top of Learn and Browse.
-- **Conjugation** asks only the tenses that are picked. The trainers for expressions, constructions, and linking words can be set to any levels.
-- **Topics** has 25 word lists, such as health, travel, and texting. Each can be practised on its own.
+<p>
+<img src="images/guides/today-phone.png" width="230" alt="Today on a phone: 21 cards to study, then a routine named French 102, winter, with a text to read, verbs, and a lesson">
+<img src="images/guides/today-computer.png" width="600" alt="Today on a computer: the cards and the routine side by side, with tiles for practice under them">
+</p>
 
-In texts, the English stays hidden until a student asks for it. Lessons show it under each French sentence, unless the student turns off **English under lesson sentences** in Settings. Each text has questions, a glossary, and a note about where it comes from, and the app can read it aloud. The words a student looks up can go into their own flashcards, and so can the key sentences of a lesson they pass.
+| Page | What is there |
+| --- | --- |
+| Today | The cards to review, the student's routine, and practice |
+| Learn | 100+ short lessons, 100+ texts to read, and practice for verbs, genders, listening, and expressions |
+| Browse | The dictionary, 25 topics, and more than 60 points of grammar |
+| Progress | Words known, days studied, and finished lessons and texts |
+| Settings | The language of the app, the French to learn, reminders, and accessibility |
 
-## Suggesting a routine
+The flashcards are the core. Each word comes back shortly before the student would forget it (spaced repetition).
 
-A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one topic, one lesson, or one text, which can be one you added to Reading yourself. A lesson or a text can wait for a day of the week, so it comes up on the Thursday you want it read. A routine has a name and up to 12 steps.
+It isn't a way to assess anyone. It has no class list, and it doesn't correct free writing or listen to anyone speak. It is meant for people aged 13 and over, since some of the texts deal with war, death, and injustice.
 
-To send one:
+## Installing it
 
-1. In OuiLearn on your own device, open your routine from Today or Progress and choose **Change**, then **New routine**. The one you had stays in **My routines**, which keeps up to 20.
-2. Add the steps. To name the routine, choose **Rename** in the menu at the top (⋮).
-3. Choose **Share this routine**. This makes a message that lists the steps in plain words, with a code at its end. On a computer, **Copy the message** puts it on the clipboard.
-4. Send it the way you usually write to your students.
+| Device | Where to get it |
+| --- | --- |
+| Android phone or tablet | The `.apk` file on the [Releases page](https://github.com/anotheropencontributor/OuiLearn/releases) |
+| Windows | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5) |
+| Mac with Apple silicon, Linux | The file for that system on the Releases page |
+| iPhone, iPad | Not available |
 
-To use it, a student copies the whole message, opens their routine, and chooses **Change**, then **Paste a routine**. On Android they can also share the message to OuiLearn. The app shows the routine before anything changes. They can use it, save it for later, or add its steps to the routine they have.
+[INSTALL.md](INSTALL.md) has the steps for each one, also [in French](INSTALL.fr.md). On school computers, ask the people who look after them first. On Windows, the portable version runs without being installed.
 
-It stays a suggestion. The student's level, daily goal, and new cards a day don't change, and their earlier routine is kept. Lessons and texts they have already done are marked, and they decide whether to do them again. The words of the message are in the language of your app, but each student sees the steps in the language of theirs.
+Routines and texts that you send need OuiLearn 2.0.0 or later. **About OuiLearn**, in Settings, shows which version a device has.
 
-A few things to know:
+Before you plan homework around the app, ask who in the class has only an iPhone.
 
-- The code holds the routine, so editing the words of the message doesn't change it. Share it again after a change.
-- The message needs OuiLearn 2.0.0 or later.
-- A routine you share holds none of your own progress, goals, or notes. A text you added yourself goes along in full, so share only one you wrote or may copy.
+## Finding what you teach
 
-## A routine for every week of a course
+Every lesson, text, and exercise is open from the start, whatever level a student picked. The app's own suggestions go by that level, so they may not follow the order of your course. A routine can name the lessons you want.
 
-One message can hold a routine for each week. Students paste it once and choose the week they are in. When a week with a date starts, Today says so, and the page of their routine offers it. Nothing changes by itself.
+- **Grammar**, in Browse, lists points of grammar from all levels. Each has a page with the lessons that teach it and, where there are any, common mistakes, practice, and sentences from the texts. Tenses have their French names.
+- The search at the top of Learn and Browse finds lessons, texts, authors, and grammar as well as words. It takes "object pronouns" as well as "COD" or "imparfait".
+- **Topics** has word lists such as health, travel, and texting. Each can be practised on its own.
+- **Conjugation** asks only the tenses that are picked. The practice for expressions, constructions, and linking words can be set to any levels.
 
-These routines are plain lines, such as `Tue Thu | topic | food | 10`. [COURSE-ROUTINES.md](COURSE-ROUTINES.md) explains them and lists all the lessons, texts, topics, and tenses they can name. You can write the lines yourself, or give that file to an AI assistant with your course outline and ask for a draft. Take the students' names and anything else about them out of the outline first.
+In texts, the English stays hidden until a student asks for it. Lessons show it under each French sentence, unless the student turns off **English under lesson sentences** in Settings. Each text has questions, a glossary, and a note about where it comes from, and the app can read it aloud.
 
-1. Copy the whole answer, open your routine, and choose **Change**, then **Paste a routine**. A computer is easiest, since it shows the message and the errors side by side.
-2. If a line can't be used, the app says which one and why, and gives names that come close. Choose **Copy the errors** and send them back to whoever wrote the lines, or correct them yourself.
-3. Choose **Save for later**, then open the routine in **My routines**. Look at each week: whether the lessons match what you teach, whether the texts are short enough, and whether the dates are right. You can change, add, or take out any step.
-4. Choose **Share this routine** at the top.
+![The page of Grammar for the passé composé on a computer, with its lesson, what it builds on, three common mistakes, and practice](images/guides/grammar-computer.png)
 
-If you change a week later, open it and choose **Share this week** in the menu (⋮). When students paste it, it replaces that week and leaves the others as they are. Keep the name of the routine the same, since the app goes by it.
+## A routine for one week
 
-A student has one routine in use at a time, so one with two courses has to choose. In a week without steps, they keep the routine they have, and a day of it they miss ends their days in a row.
+A routine is a plan for the week. Each step says what to practise, how much, and on which days. A step can be flashcards, one tense, one topic, one lesson, or one text, among others. A routine can hold up to 12 steps, but three or four are enough beside homework.
 
-These messages need OuiLearn 2.0.0 or later as well.
+1. Open your routine from Today or Progress, and choose **Change**, then **New routine**. The one you had stays in **My routines**, which keeps up to 20.
+2. Choose **Add a step** for each thing you want. A lesson or a text can wait for a day, so it comes up on the Thursday you want it read.
+3. To name the routine, choose **Rename** in the menu at the top (⋮).
+4. Choose **Share this routine**, and send the message the way you usually write to your students. On a computer, choose **Copy the message** first.
+
+<img src="images/guides/routine-phone.png" width="300" alt="A routine named Before the quiz on a phone, with four steps: flashcards every day, the passé composé on three days, a lesson, and a text from Thursday">
+
+The message lists the steps in plain words, with a code at its end. The code holds the routine, so changing the words doesn't change it. Share it again after a change. It has none of your own progress, goals, or notes in it.
+
+## Routines from your course outline
+
+One message can hold a routine for each week of your course. Students paste it once and choose the week they are in.
+
+These routines are plain lines, such as `Tue Thu | topic | food | 10`. You can type them yourself, but it is quicker to have an AI assistant write a draft from your course outline. You then change the draft until it suits your class, and share it.
+
+### 1. Ask for a draft
+
+Give the assistant two files: your course outline, and [COURSE-ROUTINES.md](COURSE-ROUTINES.md). To save the second one, open it and choose **Download raw file**, the arrow above the text. It explains the form and lists everything a routine can name. Then write something like this:
+
+> Here are my course outline and the instructions for OuiLearn. Write the routines for my course. It starts on January 11, 2027, with classes on Tuesdays and Thursdays. My students are at A2 and have about fifteen minutes a day. We use Québec French. Leave the reading week empty.
+
+It may ask you something first, such as the date the course starts.
+
+Take the students' names, marks, and email addresses out of the outline first, along with anything about their health or needs. The assistant doesn't need them. Your school may also have rules about which assistants you can use, and whether you can give them course material.
+
+### 2. Paste it
+
+Copy the assistant's whole answer. In OuiLearn, open your routine and choose **Change**, then **Paste a routine**. You see the weeks before anything changes.
+
+A computer is easiest for this, since it shows the message and the errors side by side.
+
+### 3. Read the errors, if there are any
+
+Assistants sometimes make up the name of a lesson, or stop before the end. The app checks every line against what it has, and it never guesses. It shows each line it couldn't use, says why, and gives the closest names if there are any.
+
+<p>
+<img src="images/guides/errors-computer.png" width="600" alt="Three things to correct in a pasted routine on a computer: the message with its lines numbered, each error with the closest names, and the weeks as far as they can be read">
+<img src="images/guides/errors-phone.png" width="230" alt="The same three errors on a phone, with the buttons Copy the errors, Paste again, and Leave them out">
+</p>
+
+| What it says | What to do |
+| --- | --- |
+| No lesson, text, topic, or tense has that name | Pick one of the closest names, or ask for something else. The app may have nothing on that subject. If the name is in COURSE-ROUTINES.md, update OuiLearn |
+| The date isn't a Monday, or isn't later than the one of the week before | Give the right date. The app names the Monday of that week |
+| The number isn't one this step can have | Give one in the range that the error names |
+| A week can have up to 12 steps | Take some out |
+| The routine stops without `:end` | The answer was cut short. Ask the assistant for the routine in two parts with the same name, and paste one after the other |
+
+Choose **Copy the errors** and paste them into the same conversation. Ask for the whole routine again, then choose **Paste again** for the new one. On a computer you can also correct a line yourself and choose **Check again**. **Leave them out** goes on without those lines.
+
+### 4. Edit the draft
+
+Choose **Save for later**, then open the routine in **My routines**. It stays there, so you can come back to it, and nothing reaches your students until you share it.
+
+Under its answer, the assistant lists what it found nothing for, and the choices it was least sure of. Start there. Search the app before you give up on something, since a lesson can teach more than its title says.
+
+A routine with no errors is one the app can read. That doesn't make it right for your class. Open each week and look for:
+
+- lessons that match what you teach that week
+- tenses your students have already met
+- texts of a length they can manage
+- the right dates, with holidays left empty
+- little or nothing new in an exam week
+
+To change a step, open it. You can pick another lesson, text, topic, or tense, change the days or the amount, or remove the step. **Add a step** is under the others. Your changes are saved as you make them.
+
+![Week 3 of a course on a computer, with the weeks on the left, the steps of week 3 in the middle, and the tense, the amount, and the days of one step on the right](images/guides/change-a-step-computer.png)
+
+### 5. Share it
+
+Open the routine and choose **Share this routine** at the top. The message has your changes in it. You don't have to use the routine yourself.
+
+## During the term
+
+| What happens | What to do |
+| --- | --- |
+| A new week starts | Today says so. Students open their routine there and choose **Use week 4**. The steps of the week before then leave their list, done or not, and they can go back to that week in **My routines** |
+| You change a week | Change it in **My routines**, and choose **Share this week** in the menu (⋮). When students paste it, it replaces that week and leaves the others. Keep the routine's name the same, since the app goes by it |
+| The class falls behind | Tell students which week to use. Nothing changes until they choose it |
+| A student joins late | Send the same message |
+| A student has two courses | They use the routine of one, and add the most important steps of the other to it. One routine is in use at a time |
+| There is a holiday | Leave the week without steps. Students keep the routine they have, and a day of it they miss ends their days in a row |
+| You teach the course again next year | Ask for the same routines with new dates |
+
+A routine stays a suggestion. A student's level, daily goal, and new cards a day don't change, and their earlier routine is kept. Lessons and texts they have already done are marked as done. Each student sees the steps in the language of their own app.
+
+A routine can't choose between France and Québec French. If your course teaches one of them, ask students to set it in Settings, under **Your French**.
+
+## Adding your own texts
+
+You can add a text of your own to Reading, and share it with your class.
+
+1. In Learn, open **Reading** and choose **Add a text**.
+2. Paste or write the French. Give it a title and a level if you like.
+3. Choose **Add to Reading**.
+4. Open the text and choose **Share this text**. Students paste the message in **Add a text** too.
+
+![Adding a text on a computer, with the message on the left and the text as students will see it on the right](images/guides/add-a-text-computer.png)
+
+Students can tap its words, hear it read aloud, add words to their cards, and mark it as read. A step of a routine can ask for it. When you share that routine, the text goes with it, so students need to copy the whole message.
+
+An AI assistant can add an English translation, or write a short text around the words of your unit. Give it [TEXTS.md](TEXTS.md), which explains the form, and paste what it writes into **Add a text**. If a line can't be used, the app says which one and why.
+
+- Read the French before you share it. OuiLearn doesn't check it, and tells students so.
+- Share only what you wrote, or what you may copy. A page from a textbook or a news article usually isn't yours to send.
+- Leave out students' names and anything personal.
 
 ## What comes back to you
 
-Nothing does. OuiLearn has no server, so you can't see who used a routine, or whether they did it. A student who wants you to know can tell you, or show you their screen.
+Nothing does. OuiLearn has no server, so you can't see who used a routine or whether they did it.
 
-**Share my progress**, at the top of Progress, makes a picture of a week, a month, a year, or everything so far, with words learned and finished lessons and texts. The picture is the student's own to share. They choose what is on it, and it has no level, score, or streak. Don't ask for it as proof of homework. A lesson can be marked as done and a text as read without studying either.
+**Share my progress**, at the top of Progress, makes a picture of words learned and finished lessons and texts. It has no level, score, or streak, and the student chooses what is on it. Don't ask for it as proof of homework. A lesson can be marked as done and a text as read without studying either.
 
-## Notes from class
-
-A student can write a note beside any lesson, text, or word, for example a rule from class. The note's French words can be looked up and added to their cards. All of it is in **My notes**.
-
-A word that isn't in the app can become a card of the student's own. There is no way to send a set of cards to a whole class. A backup can't do it, because restoring one replaces the student's progress.
+Students can write notes beside a lesson, a text, or a word, and find them all in **My notes**. A word that isn't in the app can become a card of their own. There is no way to send a set of cards to a whole class. A backup can't do it, because restoring one replaces the student's progress.
 
 ## Accessibility
 
-- Text can be made larger in the app, on top of a phone's or tablet's own text size. There is a higher contrast setting, and animations can be turned off.
+- Text can be made larger in the app, on top of a phone's or tablet's own text size.
+- **Higher contrast** and a dark theme are in Settings, and animations can be turned off.
 - No exercise has a time limit.
-- With a keyboard, every answer to choose from has its own key.
-- The app works with TalkBack on Android and VoiceOver on a Mac. On a computer, a screen reader doesn't say by itself whether an answer was right, but the answer is there to read.
+- With a keyboard, every answer to choose from has its own key, and Tab reaches every button and link on a page.
+- The app works with TalkBack on Android. VoiceOver on a Mac reads the pages, and so do screen readers on Windows once the Java Access Bridge is turned on. On a computer they don't say by themselves whether an answer was right, but the answer is there to read.
 
-Some things don't work yet. Screen readers on Linux, such as Orca, don't see the app at all. On Windows, a screen reader needs the Java Access Bridge turned on. The iPhone app hasn't been tried with VoiceOver on a real phone. [ACCESSIBILITY.md](../ACCESSIBILITY.md) has the full list.
+![One lesson on a phone, four times: as it comes, with the largest text, with higher contrast, and in the dark theme](images/guides/lesson-four-ways.png)
+
+Screen readers on Linux, such as Orca, don't see the app at all. [ACCESSIBILITY.md](../ACCESSIBILITY.md) has the full list of what works and what doesn't yet.
 
 ## Using the content in class
 
 The cards, the lessons, and the texts and translations written for OuiLearn are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). You can print or adapt them if you credit OuiLearn and share your version under the same licence. The original texts in Reading are in the public domain, with two exceptions that the [README](../README.md#licences-and-credits) names.
 
 If you find a mistake, use the report button on the card, lesson, or text, or [open an issue](https://github.com/anotheropencontributor/OuiLearn/issues). Both need a free GitHub account.
+
+## What to send your students
+
+Send [the students' guide](STUDENTS.md), which is one page, together with the message for your routine. Ask them to finish setup before they add the routine. Tell them three things the guide can't know:
+
+- the level to choose at setup
+- whether to choose France or Québec French
+- whether the routine is homework or a suggestion

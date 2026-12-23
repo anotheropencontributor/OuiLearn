@@ -27,7 +27,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 - Large screens. Tablets and desktop windows get wide layouts, with an overview beside texts, lessons, and word pages, and a small panel in the corner while you study or practise. You can pinch, or hold Ctrl (⌘ on a Mac) and scroll, to change the text size from any page.
 - Accessibility. The app works with TalkBack, VoiceOver, and Windows screen readers (through the Java Access Bridge), but not with Linux ones. With a keyboard, every answer has its own key. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
 
-[docs/DESIGN.md](docs/DESIGN.md) describes each of these in full. If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what the app can add to a class and what it can't do.
+[docs/DESIGN.md](docs/DESIGN.md) describes each of these in full. If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what the app can add to a class, how to plan a routine for a whole course, and what to send your students.
 
 ## Installing
 
@@ -82,7 +82,8 @@ To move to another phone or to a computer, use **Settings → Backups and data �
 ## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md): what changed in each version
-- [docs/TEACHERS.md](docs/TEACHERS.md): using OuiLearn with a teacher, for example finding a grammar point or sharing a routine
+- [docs/TEACHERS.md](docs/TEACHERS.md): the guide for teachers, from finding a grammar point to routines made from a course outline
+- [docs/STUDENTS.md](docs/STUDENTS.md): one page for teachers to send to their students
 - [docs/DESIGN.md](docs/DESIGN.md): what the app is for, what each part of it does, and why
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): a map of the code, with the modules, the database, CI, and releases
 - [docs/STUDYING.md](docs/STUDYING.md): how a study session is put together

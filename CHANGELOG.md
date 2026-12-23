@@ -126,6 +126,7 @@ The beta kept its progress apart, so 2.0.0 opens on what you had in 1.2.0, or on
 
 ### Look
 
+- On Android, pages move in smoothly, also the first time you open them. They used to skip part of the way while they were being built.
 - The app icon has a bolder, darker line with three dots, so it is easier to see at small sizes. The icon in your wallpaper's colours and Android's one-colour icon have it too. **Original** stays as it was.
 - On an Android phone, the tabs show their names. **Small tabs** (Settings, Appearance) brings back the icons alone.
 - In French, some help texts and settings are clearer, and Study, Search, and topics have the same name everywhere.

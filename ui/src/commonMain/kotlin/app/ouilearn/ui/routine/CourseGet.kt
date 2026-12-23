@@ -78,6 +78,7 @@ import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ShownError
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.errorButtonsStack
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
@@ -126,6 +127,8 @@ internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: Routine
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val scale = readingScale()
         val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * scale
+        // Three buttons one above the other leave a small screen too little for the errors with a note under them.
+        val noteBelow = noteScrolls() || errorButtonsStack(maxWidth)
         val columns = beside && maxWidth >= THREE_PANE_WIDTH * scale
         PageColumn(if (beside) WIDEST else ReadableWidth) {
             PageScaffold(topBar = { CloseBar(stringResource(Res.string.routine_new), onClose) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
@@ -136,11 +139,11 @@ internal fun CourseGet(message: RoutineMessage, got: ArrivingCourse, vm: Routine
                             read.course?.let { CourseHeading(it, opens = false) }
                             ErrorList(errors, read.wrong, Modifier.padding(top = if (read.course == null) 0.dp else Spacing.l))
                             Rest(read, vm, Modifier.padding(top = Spacing.xl))
-                            ScrolledNote(stringResource(Res.string.routine_errors_send))
+                            ScrolledNote(stringResource(Res.string.routine_errors_send), noteBelow)
                         }
                         Foot {
                             ErrorButtons(all, snackbar, onLeaveOut = leaveOut, onAgain = message::again)
-                            FootNote(stringResource(Res.string.routine_errors_send))
+                            FootNote(stringResource(Res.string.routine_errors_send), noteBelow)
                         }
                     }
                 } else {

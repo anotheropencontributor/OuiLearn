@@ -36,9 +36,15 @@ data class Course(
         val day = if (Routine.isoDayOf(today) == 7) today + 1 else today
         return weekAt(day) ?: weekAt(today)
             ?: weeks.firstOrNull { it.start != null && it.start > day }
-            ?: inUse?.let { number -> weeks.firstOrNull { it.number > number } ?: weeks.firstOrNull { it.number == number } }
+            ?: inUse?.let { number -> after(number).firstOrNull() ?: weeks.firstOrNull { it.number == number } }
             ?: weeks.firstOrNull { it.items.isNotEmpty() }
     }
+
+    /** The weeks after [number] that have steps. */
+    fun after(number: Int): List<CourseWeek> = weeks.filter { it.number > number && it.items.isNotEmpty() }
+
+    /** The week that has started by [today], when it comes after the one [inUse] and has steps. */
+    fun started(today: Long, inUse: Int): CourseWeek? = weekAt(today)?.takeIf { it in after(inUse) }
 
     fun week(number: Int): CourseWeek? = weeks.firstOrNull { it.number == number }
 

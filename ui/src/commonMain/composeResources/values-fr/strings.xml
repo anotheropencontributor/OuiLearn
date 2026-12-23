@@ -2289,6 +2289,7 @@
     <string name="routine_reminder_days">Les jours de routine, s’il reste quelque chose à faire</string>
     <string name="routine_reminder_every">Tous les jours, s’il reste quelque chose à faire</string>
     <string name="routine_named_done">Vous avez terminé les leçons et les textes de cette routine.</string>
+    <string name="routine_named_done_week">Vous avez terminé les leçons et les textes de cette semaine.</string>
     <string name="routine_carry_on">Continuer avec le reste</string>
     <string name="routine_share">Partager cette routine</string>
     <string name="routine_share_body">Envoyez-la à quelqu’un ou à votre autre appareil.</string>
@@ -2381,9 +2382,9 @@
     <string name="routine_week_off">Aucune étape, semaine de pause</string>
     <string name="routine_this_week">Cette semaine</string>
     <string name="routine_use_week">Utiliser la semaine %1$d</string>
-    <string name="routine_week_used">La semaine %1$d est en cours.</string>
+    <string name="routine_week_used">Vous utilisez la semaine %1$d.</string>
     <string name="routine_week_started">La semaine %1$d a commencé</string>
-    <string name="routine_weeks_stay">Elle reste dans Mes routines, pour utiliser une autre semaine plus tard.</string>
+    <string name="routine_weeks_stay">Elle reste dans Mes routines\u00a0: vous pourrez utiliser une autre semaine plus tard.</string>
     <string name="routine_weeks_have">Vous avez déjà une routine qui porte ce nom. Ces semaines y remplacent celles qui ont les mêmes numéros, et les autres restent.</string>
     <string name="routine_weeks_same">Vous avez déjà cette routine.</string>
     <string name="routine_week_changes">Les modifications sont enregistrées. Partagez de nouveau la routine pour les envoyer.</string>
@@ -2396,7 +2397,7 @@
     <string name="routine_week_again_text">Le relire s’il est déjà lu</string>
     <string name="routine_week_first_none">L’étape est sur la liste dès le début de la semaine. Choisissez un jour si elle doit attendre jusque-là.</string>
     <string name="routine_week_cards">Chaque personne qui utilise cette semaine garde son propre objectif quotidien et son nombre de nouvelles cartes.</string>
-    <string name="routine_weeks_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Les lignes ci-dessous peuvent d’abord être modifiées.</string>
+    <string name="routine_weeks_share_how">Pour l’utiliser, copiez tout ce message. Dans OuiLearn, ouvrez votre routine depuis Aujourd’hui ou Progrès, puis Changer, Coller une routine. Vous pouvez modifier les lignes ci-dessous avant de les coller.</string>
     <string name="routine_check_again">Vérifier de nouveau</string>
     <plurals name="routine_lines_left">
         <item quantity="one">%1$d ligne laissée de côté</item>

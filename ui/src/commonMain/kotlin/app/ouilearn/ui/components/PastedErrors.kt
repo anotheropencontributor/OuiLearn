@@ -22,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -38,12 +39,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.KnownName
 import app.ouilearn.ui.platform.setText
@@ -155,6 +160,16 @@ internal fun ErrorButtons(all: String, snackbar: SnackbarHostState?, onLeaveOut:
             leaveOut()
         }
     }
+}
+
+/** Whether the two ways on in [ErrorButtons] stand one above the other on a page [width] wide, with a margin on both sides. */
+@Composable
+internal fun errorButtonsStack(width: Dp): Boolean {
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val longest = listOf(stringResource(Res.string.errors_paste_again), stringResource(Res.string.errors_leave_out)).maxOf { measurer.measure(it, style, softWrap = false).size.width }
+    val share = (width - Spacing.l * 2 - Spacing.s) / 2 - ButtonDefaults.ContentPadding.let { it.calculateLeftPadding(LayoutDirection.Ltr) + it.calculateRightPadding(LayoutDirection.Ltr) }
+    return with(LocalDensity.current) { longest.toDp() } > share
 }
 
 /** Enough to know a line by. The rest of a long paragraph would only push the reason away. */

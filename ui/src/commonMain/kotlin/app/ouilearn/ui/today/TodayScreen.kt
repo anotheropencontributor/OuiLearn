@@ -112,6 +112,7 @@ import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
@@ -152,6 +153,8 @@ internal fun TodayScreen(
     val slipping by vm.slipping.collectAsStateWithLifecycle()
     val words by vm.words.collectAsStateWithLifecycle()
     val routine by container.routine.today.collectAsStateWithLifecycle()
+    val inWeeks = routine?.routine?.course != null
+    val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     LaunchedEffect(Unit) { vm.refresh() }
 
     val board = remember { TileBoardState() }
@@ -301,6 +304,7 @@ internal fun TodayScreen(
                                 RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = { onOpen(RoutineAddRoute()) }),
                                 modifier.entrance(rememberEntrance(1)),
                                 tight = tight,
+                                started = startedWeek(today, courses),
                             )
                         }
                     }

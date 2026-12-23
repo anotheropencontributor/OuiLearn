@@ -248,6 +248,7 @@ class CoursePagesTest {
         runBlocking { app.container.routines.use(dated.toUse(course.name, id)) }
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitUntil { texts().any { it.startsWith("Week 2 has started") } }
             click("Settings")
             click("Routine")
             waitFor("Week 1: Before")
@@ -266,6 +267,34 @@ class CoursePagesTest {
             assertEquals(2, app.settings.routine.week)
             click("Undo")
             waitUntil { app.courses.size == 1 }
+        }
+    }
+
+    @Test
+    fun aWeekWithItsLessonsDoneOffersOnlyOneThatHasCome() = withApp { app ->
+        val monday = runBlocking { app.container.routine.now()!!.today }.let { it - Routine.isoDayOf(it) + 1 }
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a2-went")
+        val week = CourseWeek(1, monday, "Now", listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = Routine.ALL_DAYS), lesson))
+        val dated = Course("Dated", listOf(week, week.copy(number = 2, start = monday + 7)))
+        val undated = Course("Undated", dated.weeks.map { it.copy(start = null) })
+        val ids = runBlocking {
+            app.container.lessonProgress.mark("a2-went", true)
+            listOf(dated, undated).map { app.container.courses.keep(it).id }
+        }
+        val finished = "You have finished every lesson and text in this week."
+        runBlocking { app.container.routines.use(dated.weeks[0].toUse("Dated", ids[0])) }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            waitFor("Week 1: Now")
+            waitUntil { texts().any { it.endsWith("finished") } }
+            assertTrue(!shows(finished) && !shows("Carry on with the rest"))
+            runBlocking { app.container.routines.use(undated.weeks[0].toUse("Undated", ids[1])) }
+            waitFor(finished)
+            click("Use week 2")
+            waitUntil { app.settings.routine.week == 2 }
+            waitFor("You have finished every lesson and text in this routine.")
         }
     }
 

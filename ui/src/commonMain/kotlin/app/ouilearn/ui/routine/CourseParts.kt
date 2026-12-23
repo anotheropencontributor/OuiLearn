@@ -112,10 +112,17 @@ import org.jetbrains.compose.resources.stringResource
 internal fun weekTitle(week: CourseWeek): String =
     week.about?.let { fr(stringResource(Res.string.routine_week_about, week.number, it)) } ?: stringResource(Res.string.routine_week, week.number)
 
+/** Writes a day and its month so that a line never ends between them. */
+@Composable
+private fun rememberWholeDate(): (LocalDate) -> String {
+    val write = rememberDayAndMonth()
+    return remember(write) { { write(it).replace(' ', '\u00a0') } }
+}
+
 /** "12 weeks from January 11", or without a date only how many there are. */
 @Composable
 internal fun weeksText(course: Course): String {
-    val write = rememberDayAndMonth()
+    val write = rememberWholeDate()
     val count = course.weeks.size
     val start = course.weeks.first().start
     return if (start == null) pluralStringResource(Res.plurals.routine_weeks_count, count, count)
@@ -125,7 +132,7 @@ internal fun weeksText(course: Course): String {
 /** "From January 25", for a week with a date. */
 @Composable
 internal fun weekStart(week: CourseWeek): String? {
-    val write = rememberDayAndMonth()
+    val write = rememberWholeDate()
     return week.start?.let { stringResource(Res.string.routine_week_from, write(LocalDate.fromEpochDays(it))) }
 }
 
@@ -179,17 +186,20 @@ private fun WeekRow(title: String, detail: String, tag: String?, shown: Boolean,
     }
 }
 
-/** What is said under the buttons of a page. In very large text it stands at the end of what scrolls instead, or it would leave no room for that. */
+/** What is said under the buttons of a page. In very large text it [scrolls] at the end of the page instead, or it would leave no room for that. */
 @Composable
-internal fun FootNote(text: String) {
-    if (readingScale() < NOTE_SCROLLS) Quiet(text, align = TextAlign.Center)
+internal fun FootNote(text: String, scrolls: Boolean = noteScrolls()) {
+    if (!scrolls) Quiet(text, align = TextAlign.Center)
 }
 
 /** The same [text] where it is when [FootNote] leaves it out. */
 @Composable
-internal fun ScrolledNote(text: String) {
-    if (readingScale() >= NOTE_SCROLLS) Quiet(text, Modifier.padding(top = Spacing.l))
+internal fun ScrolledNote(text: String, scrolls: Boolean = noteScrolls()) {
+    if (scrolls) Quiet(text, Modifier.padding(top = Spacing.l))
 }
+
+@Composable
+internal fun noteScrolls(): Boolean = readingScale() >= NOTE_SCROLLS
 
 private const val NOTE_SCROLLS = 1.5f
 

@@ -366,8 +366,19 @@ class CourseFormTest {
         assertEquals(4, next(90, inUse = 4))
         assertEquals(1, dated.weekAt(monday + 13)?.number)
         assertNull(dated.weekAt(monday + 35))
-        val undated = Course("B", listOf(CourseWeek(1), CourseWeek(2, items = step), CourseWeek(4, items = step)))
+        val undated = Course("B", listOf(CourseWeek(1), CourseWeek(2, items = step), CourseWeek(3), CourseWeek(4, items = step)))
         assertEquals(listOf(2, 4, 4), listOf(null, 2, 4).map { undated.next(monday, it)?.number })
+    }
+
+    @Test
+    fun aWeekHasStartedOnceItsDateHasComeAndItAsksForSomething() {
+        val step = listOf(RoutineItem(RoutineKind.Reviews))
+        val course = Course("A", listOf(1, 2, 3, 4).map { CourseWeek(it, monday + 7 * it, items = if (it == 3) emptyList() else step) })
+        fun started(day: Long, inUse: Int) = course.started(monday + day, inUse)?.number
+        assertEquals(listOf(null, 2, 2, null, 4, null), listOf(13L, 14L, 20L, 21L, 28L, 35L).map { started(it, 1) })
+        assertNull(started(14, inUse = 2))
+        assertNull(started(14, inUse = 4), "one chosen early")
+        assertNull(Course("B", listOf(CourseWeek(1, items = step), CourseWeek(2, items = step))).started(monday, 1))
     }
 
     @Test

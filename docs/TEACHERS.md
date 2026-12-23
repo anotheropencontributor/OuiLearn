@@ -40,7 +40,7 @@ A few things to know:
 
 ## A routine for every week of a course
 
-One message can hold a routine for each week. Students paste it once and choose the week they are in. When a week with a date starts, the page of their routine offers it. Nothing changes by itself.
+One message can hold a routine for each week. Students paste it once and choose the week they are in. When a week with a date starts, Today says so, and the page of their routine offers it. Nothing changes by itself.
 
 These routines are plain lines, such as `Tue Thu | topic | food | 10`. [COURSE-ROUTINES.md](COURSE-ROUTINES.md) explains them and lists all the lessons, texts, topics, and tenses they can name. You can write the lines yourself, or give that file to an AI assistant with your course outline and ask for a draft. Take the students' names and anything else about them out of the outline first.
 

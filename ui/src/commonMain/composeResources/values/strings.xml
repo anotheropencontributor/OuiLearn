@@ -2230,9 +2230,10 @@
     <string name="routine_reminder_days">On routine days, when something is left</string>
     <string name="routine_reminder_every">Every day, when something is left</string>
     <string name="routine_named_done">You have finished every lesson and text in this routine.</string>
+    <string name="routine_named_done_week">You have finished every lesson and text in this week.</string>
     <string name="routine_carry_on">Carry on with the rest</string>
     <string name="routine_share">Share this routine</string>
-    <string name="routine_share_body">Send it to a friend, or to your other device.</string>
+    <string name="routine_share_body">Send it to someone, or to your other device.</string>
     <string name="routine_share_copy">Copy the message</string>
     <string name="routine_share_copied">Message copied</string>
     <string name="routine_share_privacy">It holds only what you see here, never your progress, goals, or notes.</string>
@@ -2320,7 +2321,7 @@
     <string name="routine_use_week">Use week %1$d</string>
     <string name="routine_week_used">Week %1$d is in use.</string>
     <string name="routine_week_started">Week %1$d has started</string>
-    <string name="routine_weeks_stay">It stays in My routines, to use another week later.</string>
+    <string name="routine_weeks_stay">It stays in My routines, so you can use another week later.</string>
     <string name="routine_weeks_have">You already have a routine with this name. These weeks replace the same weeks in it, and the others stay.</string>
     <string name="routine_weeks_same">You already have this routine.</string>
     <string name="routine_week_changes">Changes are saved. Share the routine again to send them.</string>
@@ -2333,7 +2334,7 @@
     <string name="routine_week_again_text">Read it again if it’s already read</string>
     <string name="routine_week_first_none">It’s on the list from the start of the week. Choose a day if it should wait until then.</string>
     <string name="routine_week_cards">Everyone who uses this week keeps their own daily goal and number of new cards.</string>
-    <string name="routine_weeks_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. The lines below can be changed first.</string>
+    <string name="routine_weeks_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. You can change the lines below before you paste them.</string>
     <string name="routine_check_again">Check again</string>
     <plurals name="routine_lines_left">
         <item quantity="one">%1$d line left out</item>

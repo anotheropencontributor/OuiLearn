@@ -138,6 +138,7 @@ import app.ouilearn.ui.res.routine_in_use
 import app.ouilearn.ui.res.routine_more_saved
 import app.ouilearn.ui.res.routine_name
 import app.ouilearn.ui.res.routine_named_done
+import app.ouilearn.ui.res.routine_named_done_week
 import app.ouilearn.ui.res.routine_off
 import app.ouilearn.ui.res.routine_paste
 import app.ouilearn.ui.res.routine_reminder
@@ -431,8 +432,8 @@ private class WeekInUse(val kept: KeptCourse, val week: CourseWeek, val next: Co
 private fun weekInUse(s: Settings, courses: List<KeptCourse>, today: Long?): WeekInUse? {
     val kept = courses.firstOrNull { it.id == s.routine.course } ?: return null
     val week = s.routine.week?.let(kept.course::week) ?: return null
-    val later = { it: CourseWeek? -> it?.takeIf { other -> other.number > week.number && other.items.isNotEmpty() && s.routine.enabled } }
-    return WeekInUse(kept, week, later(today?.let { kept.course.next(it, week.number) }), later(today?.let(kept.course::weekAt)))
+    if (today == null || !s.routine.enabled) return WeekInUse(kept, week, null, null)
+    return WeekInUse(kept, week, kept.course.next(today, week.number)?.takeIf { it in kept.course.after(week.number) }, kept.course.started(today, week.number))
 }
 
 @Composable
@@ -456,18 +457,22 @@ private fun WeekStarted(s: Settings, kept: KeptCourse, week: CourseWeek, vm: Rou
     }
 }
 
-/** Once every lesson and text of the routine is done: over to its next [week] or the first saved one, or on with what repeats. Returns whether it shows. */
+/**
+ * Once every lesson and text of the routine is done: over to its next [week] or the first saved one, or on
+ * with what repeats. While a later week is still to come there is nothing to choose. Returns whether it shows.
+ */
 @Composable
 private fun AllDone(s: Settings, done: Set<RoutineStep>, week: WeekInUse?, vm: RoutineViewModel): Boolean {
     val named = s.routine.items.filter { it.kind.named }
     if (named.isEmpty() || named.any { it.again || it.step !in done }) return false
     val after = week?.next
+    if (week != null && after == null && week.kept.course.after(week.week.number).isNotEmpty()) return false
     val next = s.savedRoutines.firstOrNull().takeIf { week == null }
     val notes = LocalOpenNotes.current
     val goesOn = named.size < s.routine.items.size
     Panel(Modifier.fillMaxWidth().padding(top = Spacing.m)) {
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Text(stringResource(Res.string.routine_named_done), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(if (after == null) Res.string.routine_named_done else Res.string.routine_named_done_week), style = MaterialTheme.typography.bodyLarge)
             if (after != null || next != null || goesOn) {
                 SideBySideOrStacked(fill = false) {
                     if (after != null) UseNextWeek(s, week.kept, after, vm)

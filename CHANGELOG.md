@@ -2,6 +2,129 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.0.0-beta.2 (versionCode 27)
+
+The second test version of 2.0.0. You can add French texts of your own to Reading, use a routine that changes from week to week, and fill a large window. Like beta.1, it keeps its own progress and never opens or changes what OuiLearn 1.2.0 saved, so you can try it and go back.
+
+### If you have beta.1
+
+Install this version over it, the way you installed beta.1. Your progress, notes, routine, and settings stay. On a computer, quit OuiLearn first, since it may still be open in the tray. With the portable Windows version, copy the whole `data-beta` folder from the old `OuiLearn` folder into the new one before you open it.
+
+### Try the beta
+
+1. In OuiLearn 1.2.0, choose **Settings**, **Backups and data**, **Export backup**. Keep the file until 2.0.0 is out.
+2. On a computer, quit OuiLearn. It may still be open in the tray after you close its window.
+3. Install the beta. On Android it is a second app, **OuiLearn beta**. On a computer it takes the place of OuiLearn, except beside the Microsoft Store copy or the portable Windows version, and it opens on setup because its progress is in a folder of its own.
+4. On the first page, choose **I have a backup** and pick the file.
+5. From then on, study in only one of the two, and turn off reminders in the other. Neither sees what you do in the other.
+
+If you have OuiLearn from the Microsoft Store, try the portable version of the beta. An installed beta has the same name as the Store copy, and uninstalling the wrong one deletes your progress.
+
+Automatic backups are off in the beta until you turn them on. The names of its backup files start with `ouilearn-beta-`, so they never replace those of 1.2.0, even in the same folder.
+
+### Go back to 1.2.0
+
+You go back to the progress you had before the beta. To take along what you did in the beta, export a backup there first. Once the beta is replaced or uninstalled, you can't export one any more, and on Android uninstalling it deletes what it saved.
+
+Then quit the beta. On a computer, you also need the file from the [1.2.0 release](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v1.2.0).
+
+| Device | What to do |
+| --- | --- |
+| Android | Uninstall **OuiLearn beta**. OuiLearn is as you left it. |
+| Windows, `.msi` | Uninstall OuiLearn in **Settings**, **Apps**, **Installed apps**, then install the 1.2.0 `.msi`. If you also have the Microsoft Store copy, uninstall only the OuiLearn with version 1.99.2. |
+| Windows, portable version | Open your old copy. If you unzipped the beta over it, unzip the 1.2.0 `.zip` over it in the same way. |
+| macOS | Open the 1.2.0 `.dmg`, drag OuiLearn onto Applications, and choose **Replace**. |
+| Linux, Flatpak | `flatpak install --user ./OuiLearn-Linux-v1.2.0.flatpak` replaces the beta. Don't uninstall it with its data, which would delete the progress of both. |
+| Debian, Ubuntu | `sudo apt install --allow-downgrades ./OuiLearn-Linux-v1.2.0-amd64.deb` |
+| Fedora | `sudo dnf downgrade ./OuiLearn-Linux-v1.2.0-x86_64.rpm` |
+
+If you exported a backup in the beta, restore it in 1.2.0. It replaces the progress there and leaves out routine steps and goals that 1.2.0 doesn't have.
+
+1.2.0 can't read a backup that has one of these in it:
+
+- a note you wrote in **My notes** or beside a lesson or text, or something you kept there
+- a text you added to Reading
+- a routine in weeks
+
+It then refuses the file and changes nothing. If you delete them in the beta and export again, it can read the new file. Notes on words are fine.
+
+### Go on to 2.0.0
+
+The finished 2.0.0 will carry on from your progress in 1.2.0. To carry on from the beta instead, export a backup in the beta before you install 2.0.0, and restore it in 2.0.0. On Android, you can then uninstall **OuiLearn beta**.
+
+### What to try
+
+- Add a text in Reading, tap its words, listen to it, and send it to yourself on another device.
+- Paste a routine with two or three weeks, change a step, and move on to the next week. [docs/COURSE-ROUTINES.md](docs/COURSE-ROUTINES.md) has examples to copy.
+- On a computer, maximise the window and open the five tabs, a lesson, and a situation. Then go through a page with the Tab key alone.
+- On a phone, open **Le or la?** and Topics from Today, just after a start and again later. They should slide in without a pause.
+- Use the largest text, or a screen reader if you know one.
+- If you travel, check that your streak and today's cards are right after you land.
+- Make a backup in the beta and restore it there.
+
+If something is wrong, use the report button on the card, lesson, or text, or [open an issue](https://github.com/anotheropencontributor/OuiLearn/issues).
+
+What follows is what changed since beta.1. What else is new since 1.2.0 is under [2.0.0-beta.1](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v2.0.0-beta.1).
+
+### Texts of your own
+
+- Reading has a place for texts you bring yourself, such as a song, a message, or something for a class. Choose **Add a text** under **Your texts**, paste or write the French, and give it a title and a level if you like. You can tap its words, listen to it, write notes beside it, and make it a step of your routine.
+- A text can have the English under each paragraph. On a line of its own under the French, start with `en |`.
+- **Share this text** makes a message that anyone can add to their own OuiLearn. The message can also be written by hand. When something in it can't be used, the app names each line, says why, and shows the rest.
+- When you share a routine with one of your texts in it, the text goes along in the same message.
+- Your texts are in your backups, and they stay on your device until you share them. The app marks them as not checked. If one reaches beta.1 in a backup, it is kept there and shows in **My notes**.
+
+### Routines in weeks
+
+- A routine can have several weeks, each with its own steps and, if you like, a start date and a subject. You use one week at a time, and Today says when a new one has started. Your days in a row carry on from one week to the next.
+- You write such a routine in plain lines and paste it like any other. **Save for later** keeps it in **My routines** without using it. [docs/COURSE-ROUTINES.md](docs/COURSE-ROUTINES.md) explains the lines and lists every lesson, text, topic, and tense a routine can name.
+- When a line can't be used, the app gives its number, says why, and lists the names that come close. You can copy the errors, leave those lines out, or correct them there on a wide window.
+- Open a week to change its steps or its subject. **Share this routine** sends all the weeks, and **Share this week** only one. When a message has the name of a routine you have, its weeks replace the same ones.
+- A routine code from a later version of OuiLearn always says that the app needs an update. Some said that part of the code was missing.
+
+### Large windows
+
+- On a computer, OuiLearn opens maximised the first time, with the taskbar or the Dock still in sight. After that it opens as you left it, so if you used beta.1, maximise it once. Leaving full screen goes back to a maximised window if it was maximised before.
+- Pages make use of a maximised window. Today, Learn, and Progress fill it, Browse shows every topic, Conjugation shows every tense, and the phrases of a lesson and the expressions of a situation stand in pairs. Texts to read keep to a comfortable width.
+- A page's title lines up with what is under it.
+
+### Today and practice
+
+- **Listen to a text** and **What would you say?** can be tiles on Today. **See all** is gone from there, since the same page is in Learn, under **Practice**.
+- **Le or la?** and Topics open without a pause, and the rounds of the phrase trainers start sooner.
+- Two quick changes to the tiles are both kept, and **Undo** puts back the tile you took off last.
+- On a phone or tablet, the hint in a note now says to tap a French word.
+
+### Accessibility
+
+- On a computer, the Tab key reaches every button and link on a page and marks where it stops. It used to go back to the top partway down a lesson.
+- Screen readers on a computer read the full names of rows and tiles, and say which filters are ticked, which rows are unfolded, and which steps of a routine are done.
+- Page titles and the titles of cards are headings for screen readers on phones and tablets, and more rows are announced as buttons.
+- At the largest text sizes, words are no longer broken in two or cut off in titles, tiles, the study calendar, and charts.
+- In the study calendar, days with some study below the goal have a thin ring, so they are easier to see.
+- With animations off, a tapped tab goes straight back to the top of its page.
+
+### Words, lessons, and texts
+
+- Added everyday Québec words for home, school, and work. A few other words used every day in Québec now come at an easier level.
+- More words said only in France, and one said only in Québec, carry their region label. If you turned off **Study region-specific cards**, cards you had started that now belong to the other region are paused. Your progress is kept, and **Include this word** on a card's page starts its reviews again.
+- Fixed some inaccuracies in word cards and their examples, topic cards, lessons, Common mistakes, grammar notes, and reading texts. Some lesson exercises offered a word that made a second right sentence, which was then marked wrong.
+- More nouns for people show their feminine beside the masculine.
+- A search for “si + présent” finds the lessons on sentences with *si*.
+- In French, some help texts and settings are clearer, and Study, Search, and topics have the same name everywhere.
+
+### Fixed
+
+- A trip to a time zone further west, or a later hour for **New day starts at**, no longer takes back a day of your streak whose goal you had met. A trip further east and back on the same evening no longer counts the next day before you have studied.
+- Rest days stay rest days when you change your routine just after your device wakes up, or on the day of a trip west.
+- Today follows the time zone you are in while the app stays open, and changes to the new date within a minute after a flight across the date line.
+- After you change the app's language, dates, days of the week, and numbers follow at once. They used to keep the old language until you opened the app again.
+- A lesson you leave after midnight belongs to the same day as a text, so Today suggests the one you left last.
+- A note you write on a card no longer disappears for a moment as it is saved.
+- On Android, a text or routine shared from another app arrives whole, however long the message is.
+- OuiLearn says that a message or a list of errors was copied only when it was.
+- On a word you haven't marked yet, the arrow keys work in the menu that marks it.
+
 ## 2.0.0-beta.1 (versionCode 26)
 
 The first test version of 2.0.0. It keeps its own progress and never opens or changes what OuiLearn 1.2.0 saved, so you can try it and go back.

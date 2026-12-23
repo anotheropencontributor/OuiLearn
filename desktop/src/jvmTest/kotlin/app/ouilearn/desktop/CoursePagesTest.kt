@@ -174,6 +174,8 @@ class CoursePagesTest {
             waitFor { app.course.week(1)!!.items.size == 4 }
             click("Remove this step")
             waitFor { app.course.week(1)!!.items.size == 3 }
+            // Before this shows, Undo is still the one for saving the routine.
+            waitFor("Step removed")
             click("Undo")
             waitFor { app.course.week(1)!!.items.size == 4 }
             waitFor("Daily life")

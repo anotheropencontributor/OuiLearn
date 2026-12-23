@@ -177,7 +177,7 @@ class SetupTest {
             waitFor("Something else", "Study")
             waitForIdle()
             assertFalse(shows("Skip the tour"))
-            assertTrue(settings(app).tutorialSeen)
+            waitUntil(timeoutMillis = 10_000) { settings(app).tutorialSeen }
         }
     }
 
@@ -395,6 +395,7 @@ class SetupTest {
             assertFalse(settings(app).movedSeen)
             click("Close")
             waitFor("A few things have moved")
+            waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
         }
 
         runBlocking { app.container.settings.update { it.copy(movedSeen = false) } }
@@ -408,6 +409,7 @@ class SetupTest {
             waitFor("Lessons")
             click("Today")
             waitFor("A few things have moved")
+            waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
         }
 
         runBlocking { app.container.settings.update { it.copy(movedSeen = false) } }

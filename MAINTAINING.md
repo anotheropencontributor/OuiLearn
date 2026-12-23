@@ -218,7 +218,7 @@ Each icon's colours are the `launcher_*` colours in `app/src/main/res/values/col
 
 The monochrome layer, for Android's themed icons, is the bubble with the line and dots cut out. The default and wallpaper icons share one traced outline, kept in `MONOCHROME`, and the original red icon has its own, `ORIGINAL_MONOCHROME`. After changing `REVIEWS` or `BUBBLE`, run `python3 tools/make_icon.py --trace` (which needs shapely), and put the path it prints there.
 
-`python3 tools/make_feature_graphic.py` draws Google Play's feature graphics, the Microsoft Store's hero art, and its tile icon. The pictures have the line with four dots. The tile is the desktop icon at 300 px, so run the script after `make_desktop_icons.py`.
+`python3 tools/make_feature_graphic.py` draws Google Play's feature graphics and the Microsoft Store's hero, poster, and box art and tile icon. The pictures have the icon's line with three dots. The tile is the desktop icon at 300 px, so run the script after `make_desktop_icons.py`.
 
 The desktop app's icons come from the same shapes. `python3 tools/make_desktop_icons.py` (which needs `rsvg-convert`, from librsvg) writes two designs as SVGs in `desktop/packaging/icons`:
 

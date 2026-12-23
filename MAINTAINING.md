@@ -49,7 +49,7 @@ A beta, such as 2.0.0-beta.1, is for changes that the last finished version can'
 - Only a beta of a new major version (X.0.0) has an installer number of its own. `InstallerVersionTest` fails for any other pre-release, whose number would be the finished version's.
 - The Store copy and an installed beta have the same name on Windows, and uninstalling the Store copy deletes its progress. So the steps in the changelog send people with the Store copy to the portable version.
 - Each beta has a higher `versionCode` than the one before, and so does the release that follows. A fix release of the older version made in between needs a higher one too.
-- The changelog entry of a beta says how to try it and how to go back. The entries of all the betas become one for the finished version.
+- The changelog entry of a beta says how to try it and how to go back. The entries of all the betas become one for the finished version, which says how to bring a beta's progress over.
 
 ### Signing keys
 

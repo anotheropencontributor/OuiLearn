@@ -274,7 +274,7 @@ The database and settings store the Kotlin names of these enums, and backups sto
 | Card state (`cards.state`, `reviews.stateBefore`, backups) | `New`, `Learning`, `Review`, `Relearning` |
 | Flag (`cards.flag`, backups) | `None`, `Shaky`, `Mastered`, `Ignored` |
 | Direction | `Recognition`, `Production`, and `Listening` in the database; `fr_en`, `en_fr`, and `audio_fr` in backups |
-| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, `Pasted`, and, from 2.0.0-beta.2, `Text` |
+| Kind of free note (`free_notes.kind`, backups) | The names of `NoteKind`: `Written`, `Kept`, `Pasted`, and, from 2.0.0-beta.2, `Text` and `Course` |
 | What a free note is linked to (`note_links.kind`, backups) | The names of `NoteLinkKind`: `Lesson`, `Reading`, `Situation`, `Mistake`, `Entry`, and `Tense`. The target of a `Tense` is a name of `VerbTense` |
 | Rating (`reviews.rating`, backups) | 1 Again, 2 Hard, 3 Good, 4 Easy |
 | Level, type, region, and gender (`entries` columns, settings) | The Kotlin names, such as `B2`, `Word`, `Quebec`, `Feminine` |

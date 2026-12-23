@@ -50,17 +50,28 @@ class SteadyClockTest {
         }
     }
 
+    /** A quarter of a second of ordinary frames, and what the clock does after them. */
+    private fun afterACalm(vararg waits: Int): List<Long> = steps(*IntArray(25) { 10 }, *waits).drop(25)
+
     @Test
     fun framesInTimeCountInFull() = assertEquals(listOf(8L, 8L, 17L, 17L), steps(8, 8, 17, 17))
 
     @Test
-    fun aLateFrameCountsAsOne() = assertEquals(listOf(8L, 16L, 16L, 8L), steps(8, 200, 33, 8))
+    fun whatStartsWaitsForTheLateFrames() = assertEquals(listOf(0L, 0L, 0L, 8L, 8L), afterACalm(300, 120, 40, 8, 8))
+
+    @Test
+    fun aLateFrameCountsAsOneAfterHalfASecondOfWaiting() {
+        val waiting = IntArray(5) { 100 }
+        assertEquals(List(5) { 0L } + listOf(16L, 8L, 16L), afterACalm(*waiting, 60, 8, 60))
+        assertEquals("after a calm", 0L, afterACalm(*waiting, 60, *IntArray(25) { 8 }, 60).last())
+        assertEquals("after a rest", 0L, afterACalm(*waiting, 60, 8, 3_000).last())
+    }
 
     @Test
     fun aPhoneThatIsAlwaysLateGetsTheRealTime() {
-        val late = IntArray(10) { 50 }
-        assertEquals(listOf(8L) + List(8) { 16L } + listOf(50L, 50L), steps(8, *late))
-        assertEquals("once it has caught up", listOf(8L, 16L), steps(8, *late, 8, 50).takeLast(2))
+        val late = IntArray(10) { 100 }
+        assertEquals(List(5) { 0L } + List(3) { 16L } + listOf(100L, 100L), afterACalm(*late))
+        assertEquals("once it has caught up", listOf(8L, 16L), afterACalm(*late, 8, 50).takeLast(2))
     }
 
     @Test
@@ -75,6 +86,6 @@ class SteadyClockTest {
             }
         }
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
-        assertTrue("$passed", passed in 1..20_000_000L)
+        assertTrue("$passed", passed in 0..20_000_000L)
     }
 }

@@ -22,6 +22,9 @@ import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
  * at the start. By the real time, an animation leaps over what a late frame held up, which here was
  * most of the slide. By this one it goes on from where it was.
  *
+ * What has just started waits where it is, for up to [STILL], so a page is built before it comes in
+ * rather than with its edge showing. A frame that is late after that counts as an ordinary one.
+ *
  * On a phone where every frame is late, that would be slow motion, so after [MOST_HELD] in a row
  * the real time counts again.
  */
@@ -30,14 +33,29 @@ internal class SteadyClock(private val clock: MonotonicFrameClock) : MonotonicFr
     private var steady = 0L
     private var late = 0
 
+    /** How long the animations have waited since they last ran without a late frame for [CALM], and for how long they have now. */
+    private var still = 0L
+    private var calm = 0L
+
     override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R = clock.withFrameNanos { onFrame(at(it)) }
 
     /** Every animation asks in the same frame, and all get the same answer. */
     private fun at(frame: Long): Long {
         if (frame == real) return steady
         val passed = frame - real
-        late = if (passed > LATE) late + 1 else 0
-        steady += if (late in 1..MOST_HELD) STEP else passed
+        if (passed > LATE) late++ else late = 0
+        calm = if (late == 0) calm + passed else 0
+        // After so long without a frame, nothing was moving.
+        if (calm >= CALM || passed >= IDLE) still = 0
+        steady += when {
+            late !in 1..MOST_HELD -> passed
+            still < STILL -> {
+                // The first frame after a shorter rest looks late too, so none counts for more than this.
+                still += passed.coerceAtMost(LONGEST)
+                0
+            }
+            else -> STEP
+        }
         real = frame
         return steady
     }
@@ -47,6 +65,10 @@ internal class SteadyClock(private val clock: MonotonicFrameClock) : MonotonicFr
         const val STEP = 16_666_667L
         const val LATE = 25_000_000L
         const val MOST_HELD = 8
+        const val STILL = 500_000_000L
+        const val LONGEST = 100_000_000L
+        const val CALM = 200_000_000L
+        const val IDLE = 500_000_000L
     }
 }
 

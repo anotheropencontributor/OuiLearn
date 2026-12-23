@@ -21,7 +21,7 @@ This guide is for people who teach French. It says what OuiLearn can add to a cl
 OuiLearn is a free app for English speakers learning French, from beginner to advanced (CEFR levels A1–C2). It works offline, with no account, ads, or tracking. It goes with a class, a tutor, or a book, and gives students something to do between lessons.
 
 <p>
-<img src="images/guides/today-phone.png" width="230" alt="Today on a phone: 21 cards to study, then a routine named French 102, winter, with a text to read, verbs, and a lesson">
+<img src="images/guides/today-phone.png" width="230" alt="Today on a phone: the cards to study, then a routine named French 102, winter, with a text to read, verbs, and a lesson">
 <img src="images/guides/today-computer.png" width="600" alt="Today on a computer: the cards and the routine side by side, with tiles for practice under them">
 </p>
 

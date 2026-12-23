@@ -35,7 +35,7 @@ If the app can't read the message, copy it again from the first line to the last
 Open Today. Do your flashcards first, then the steps of your routine. Some come back on certain days, and a lesson or a text stays until you finish it.
 
 <p>
-<img src="images/guides/today-phone.png" width="230" alt="Today on a phone: 21 cards to study, then a routine named French 102, winter, with a text to read, verbs, and a lesson">
+<img src="images/guides/today-phone.png" width="230" alt="Today on a phone: the cards to study, then a routine named French 102, winter, with a text to read, verbs, and a lesson">
 <img src="images/guides/today-computer.png" width="600" alt="Today on a computer: the cards and the routine side by side, with tiles for practice under them">
 </p>
 

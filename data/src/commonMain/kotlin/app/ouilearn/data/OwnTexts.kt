@@ -92,7 +92,7 @@ class OwnTexts internal constructor(private val notes: Notes, private val settin
         val change = notes.delete(setOf(id))
         return {
             notes.undo(change)
-            courses.zip(without) { old, new -> if (notes.get(old.id)?.text == new.text) notes.edit(old.id, old.title, old.text) }
+            courses.zip(without).forEach { (old, new) -> if (notes.get(old.id)?.text == new.text) notes.edit(old.id, old.title, old.text) }
             settings.update { now ->
                 now.copy(
                     routine = now.routine.withAgain(step, before.routine),

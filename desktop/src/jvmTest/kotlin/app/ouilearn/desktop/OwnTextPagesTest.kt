@@ -11,6 +11,8 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -34,24 +36,16 @@ import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.data.ReadingPosition
-import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
-import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** The learner's own texts in the whole app: added, changed, shared, received, and carried by a routine. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class OwnTextPagesTest {
     private val weekend = OwnText(
         title = "Une fin de semaine à Québec",
@@ -90,7 +84,7 @@ class OwnTextPagesTest {
 
             click("More options")
             click("Mark as read")
-            waitUntil { added.id in app.container.activityProgress.totals.value.readingsDone }
+            waitFor { added.id in app.container.activityProgress.totals.value.readingsDone }
 
             click("More options")
             click("Change this text")
@@ -176,21 +170,23 @@ class OwnTextPagesTest {
             assertEquals(id, app.texts.single().id)
             waitFor("Old text replaced")
             click("Undo")
-            waitUntil { app.texts.single().own == weekend }
+            waitFor { app.texts.single().own == weekend }
         }
     }
 
     @Test
     fun whatIsWrongIsSaidLineByLine() = withApp { app ->
         val wrong = OwnTextForm.write(weekend).replace("level | A2", "level | B3").replace("fr | ", "").replace("\n:end", "\npicture | the old town")
+        val clipboard = HeldText()
         runDesktopComposeUiTest(width = 412, height = 2000) {
-            setContent { Screens(app, launch = Launch.shared(wrong), onLaunchHandled = {}) }
+            setContent { CompositionLocalProvider(LocalClipboard provides clipboard) { Screens(app, launch = Launch.shared(wrong), onLaunchHandled = {}) } }
             waitFor("3 things to correct")
             waitFor("level | B3")
             waitFor("B3 isn’t a level. The levels are A1, A2, B1, B2, C1, and C2.")
             waitFor("What the rest says")
             click("Copy the errors")
             waitFor("Errors copied")
+            assertTrue("level | B3" in clipboard.text, clipboard.text)
             click("Leave them out")
             click("Add to Reading")
             waitFor("You added this text. OuiLearn hasn’t checked its French.")
@@ -249,8 +245,8 @@ class OwnTextPagesTest {
                 assertEquals(week(text.id).items, app.settings.routine.items)
                 // Nothing of it stays when it is undone.
                 click("Undo")
-                waitUntil { app.settings.routine.name != "Week 3" }
-                waitUntil { app.texts.isEmpty() }
+                waitFor { app.settings.routine.name != "Week 3" }
+                waitFor { app.texts.isEmpty() }
             }
             // The code alone, as beta.1 or a cut message leaves it.
             runDesktopComposeUiTest(width = 412, height = 2400) {
@@ -318,7 +314,7 @@ class OwnTextPagesTest {
     private fun DesktopComposeUiTest.shows(text: String): Boolean =
         onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitUntil(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
+    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
@@ -327,29 +323,5 @@ class OwnTextPagesTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.languages.setEnglish(EnglishChoice.UK) {}
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false, firstDays = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, EnglishChoice.UK, test = test)
 }

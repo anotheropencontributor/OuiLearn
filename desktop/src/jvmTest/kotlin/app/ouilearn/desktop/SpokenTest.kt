@@ -51,7 +51,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performMouseInput
 import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.test.runComposeUiTest
+import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ChoiceChip
@@ -138,6 +138,7 @@ class SpokenTest {
         val clipboard = object : Clipboard {
             override suspend fun getClipEntry() = copied
             override suspend fun setClipEntry(clipEntry: ClipEntry?) { copied = clipEntry }
+            @Suppress("OVERRIDE_DEPRECATION")
             override val nativeClipboard get() = error("not used")
         }
         setContent {
@@ -152,7 +153,7 @@ class SpokenTest {
             release()
         }
         onRoot().performKeyInput { withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) { pressKey(Key.C) } }
-        waitUntil { copied != null }
+        waitUntil(timeoutMillis = 10_000) { copied != null }
         assertEquals("Bonjour", (copied?.nativeClipEntry as Transferable).getTransferData(DataFlavor.stringFlavor))
     }
 

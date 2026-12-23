@@ -92,7 +92,7 @@ class CourseFormTest {
                     RoutineItem(RoutineKind.NamedText, of = "cabane-a-sucre", days = setOf(4), again = true),
                 ),
             ),
-            read.course!!.weeks.single(),
+            read.course.weeks.single(),
         )
     }
 

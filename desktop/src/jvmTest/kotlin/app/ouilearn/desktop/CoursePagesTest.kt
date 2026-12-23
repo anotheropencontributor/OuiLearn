@@ -12,8 +12,6 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.ClipEntry
-import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -34,25 +32,16 @@ import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
-import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
-import java.awt.datatransfer.DataFlavor
-import java.nio.file.Files
-import java.util.Locale
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
-import kotlinx.coroutines.withTimeout
 
 /** A routine that changes from week to week in the whole app: pasted, corrected, kept, changed, used, and sent again. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class CoursePagesTest {
     private val DesktopApp.courses get() = runBlocking { container.courses.all() }
     private val DesktopApp.course get() = courses.single().course
@@ -91,7 +80,7 @@ class CoursePagesTest {
             assertTrue(onAllNodes(hasText("Week 1: Daily life") and hasClickAction()).fetchSemanticsNodes().isEmpty())
             assertTrue(!shows("Use week 1"))
             click("Copy the errors")
-            val copied = clipboard.nativeClipboard.getData(DataFlavor.stringFlavor) as String
+            val copied = clipboard.text
             for (part in listOf("Line 1 is “OuiLearn-routine:2:”", "Line 6: from Tue | lesson | a2-rutine", "a2-routine (Describe your day)", "food (Food and cooking)", "send the whole routine again")) assertTrue(part in copied, copied)
             assertEquals(emptyList(), app.courses)
 
@@ -99,11 +88,11 @@ class CoursePagesTest {
             waitFor("2 steps, 1 line left out")
             click("Use week 1")
             waitFor("Routine changed")
-            waitUntil { app.settings.routine.week == 1 }
+            waitFor { app.settings.routine.week == 1 }
             assertEquals(listOf(RoutineKind.Reviews, RoutineKind.Conjugation), app.settings.routine.items.map { it.kind })
             assertEquals(listOf(1, 2, 3), app.course.weeks.map { it.number })
             click("Undo")
-            waitUntil { app.settings.routine.week == null && app.courses.isEmpty() }
+            waitFor { app.settings.routine.week == null && app.courses.isEmpty() }
         }
     }
 
@@ -119,7 +108,7 @@ class CoursePagesTest {
             click("Save for later")
             waitFor("My routines")
             waitFor("3 weeks")
-            waitUntil { app.courses.size == 1 }
+            waitFor { app.courses.size == 1 }
             assertEquals(null, app.settings.routine.week)
             click("French 102")
             click("Week 2: The past")
@@ -148,13 +137,13 @@ class CoursePagesTest {
             waitFor("Week 1: Daily life")
             click("Food and cooking")
             click("Increase, Words")
-            waitUntil { app.course.week(2)!!.items.last().target == 15 }
+            waitFor { app.course.week(2)!!.items.last().target == 15 }
             click("Week 1: Daily life")
             click("Add a step")
             click("Le or la?")
-            waitUntil { app.course.week(1)!!.items.size == 4 }
+            waitFor { app.course.week(1)!!.items.size == 4 }
             click("Remove this step")
-            waitUntil { app.course.week(1)!!.items.size == 3 }
+            waitFor { app.course.week(1)!!.items.size == 3 }
         }
     }
 
@@ -169,7 +158,7 @@ class CoursePagesTest {
             waitFor("Week 1 of “French 102”")
             click("Friday")
             click("Do it again if it’s already finished")
-            waitUntil { app.course.week(1)!!.items.last().let { it.days == setOf(5) && it.again } }
+            waitFor { app.course.week(1)!!.items.last().let { it.days == setOf(5) && it.again } }
             click("Back")
             waitFor("From Friday")
             click("Flashcards")
@@ -179,14 +168,14 @@ class CoursePagesTest {
             click("Back")
             click("Add a step")
             click("One text")
-            waitUntil { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+            waitFor { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
             onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("mot sur le")
             click("Un mot sur le frigo")
-            waitUntil { app.course.week(1)!!.items.size == 4 }
+            waitFor { app.course.week(1)!!.items.size == 4 }
             click("Remove this step")
-            waitUntil { app.course.week(1)!!.items.size == 3 }
+            waitFor { app.course.week(1)!!.items.size == 3 }
             click("Undo")
-            waitUntil { app.course.week(1)!!.items.size == 4 }
+            waitFor { app.course.week(1)!!.items.size == 4 }
             waitFor("Daily life")
             click("More options")
             click("Change the subject")
@@ -197,7 +186,7 @@ class CoursePagesTest {
             assertEquals(null, app.settings.routine.week)
             click("Use week 1")
             waitFor("Week 1 is in use.")
-            waitUntil { app.settings.routine.week == 1 }
+            waitFor { app.settings.routine.week == 1 }
             assertEquals(4, app.settings.routine.items.size)
             click("More options")
             click("Share this week")
@@ -221,7 +210,7 @@ class CoursePagesTest {
             setContent { Screens(app, launch = Launch.Received(later), onLaunchHandled = {}) }
             waitFor("You already have a routine with this name. These weeks replace the same weeks in it, and the others stay.")
             click("Save for later")
-            waitUntil { app.course.week(2)?.about == "The past again" }
+            waitFor { app.course.week(2)?.about == "The past again" }
             waitFor("My routines")
             assertEquals(listOf(1, 2, 3), app.course.weeks.map { it.number })
         }
@@ -234,7 +223,7 @@ class CoursePagesTest {
             setContent { Screens(app, launch = Launch.Received(message), onLaunchHandled = {}) }
             click("Keep both")
             click("Save for later")
-            waitUntil { app.courses.size == 2 }
+            waitFor { app.courses.size == 2 }
             waitFor("My routines")
         }
     }
@@ -248,25 +237,25 @@ class CoursePagesTest {
         runBlocking { app.container.routines.use(dated.toUse(course.name, id)) }
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-            waitUntil { texts().any { it.startsWith("Week 2 has started") } }
+            waitFor { texts().any { it.startsWith("Week 2 has started") } }
             click("Settings")
             click("Routine")
             waitFor("Week 1: Before")
             waitFor("Week 2 has started")
             click("Use week 2")
-            waitUntil { app.settings.routine.week == 2 }
+            waitFor { app.settings.routine.week == 2 }
             waitFor("Week 2: Now")
-            waitUntil { !shows("Week 2 has started") }
+            waitFor { !shows("Week 2 has started") }
             // The course has the first week, so it isn't kept a second time.
             assertTrue(app.settings.savedRoutines.none { it.course == id })
             click("Week 2: Now")
             click("More options")
             click("Delete")
             waitFor("Routine deleted")
-            waitUntil { app.courses.isEmpty() }
+            waitFor { app.courses.isEmpty() }
             assertEquals(2, app.settings.routine.week)
             click("Undo")
-            waitUntil { app.courses.size == 1 }
+            waitFor { app.courses.size == 1 }
         }
     }
 
@@ -288,22 +277,14 @@ class CoursePagesTest {
             click("Settings")
             click("Routine")
             waitFor("Week 1: Now")
-            waitUntil { texts().any { it.endsWith("finished") } }
+            waitFor { texts().any { it.endsWith("finished") } }
             assertTrue(!shows(finished) && !shows("Carry on with the rest"))
             runBlocking { app.container.routines.use(undated.weeks[0].toUse("Undated", ids[1])) }
             waitFor(finished)
             click("Use week 2")
-            waitUntil { app.settings.routine.week == 2 }
+            waitFor { app.settings.routine.week == 2 }
             waitFor("You have finished every lesson and text in this routine.")
         }
-    }
-
-    /** A clipboard apart from the computer's. */
-    private class HeldText : Clipboard {
-        @Suppress("OVERRIDE_DEPRECATION")
-        override val nativeClipboard = java.awt.datatransfer.Clipboard("test")
-        override suspend fun getClipEntry(): ClipEntry? = null
-        override suspend fun setClipEntry(clipEntry: ClipEntry?) = Unit
     }
 
     private fun DesktopComposeUiTest.paste(message: String) {
@@ -335,7 +316,7 @@ class CoursePagesTest {
     private fun DesktopComposeUiTest.shows(text: String): Boolean =
         onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitUntil(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
+    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
@@ -344,29 +325,5 @@ class CoursePagesTest {
         waitForIdle()
     }
 
-    private fun withApp(test: (DesktopApp) -> Unit) {
-        // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
-        // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
-        val before = Locale.getDefault()
-        val app = DesktopApp(Files.createTempDirectory("ouilearn").toFile(), "test")
-        try {
-            app.languages.defaultOnFirstSetup()
-            app.languages.setLanguage(AppLanguage.English)
-            app.languages.setEnglish(EnglishChoice.UK) {}
-            app.start()
-            runBlocking {
-                withTimeout(180_000) { app.container.deckReady.first { it } }
-                app.container.settings.update { it.copy(onboarded = true, tutorialSeen = true, animations = false, firstDays = false) }
-            }
-            test(app)
-        } finally {
-            // The page just left may still have a query running on another thread, and SQLite
-            // crashes the whole test run when its database closes under one.
-            Thread.sleep(500)
-            app.container.close()
-            Locale.setDefault(before)
-            Dispatchers.resetMain()
-        }
-    }
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, EnglishChoice.UK, test = test)
 }

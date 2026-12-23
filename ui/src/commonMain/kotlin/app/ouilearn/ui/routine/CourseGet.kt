@@ -259,7 +259,7 @@ private fun CoursePreview(
             if (uses || !same) {
                 Foot {
                     val room = next == null || s.hasRoomToUse(next.toUse(sent.name, onto?.id.orEmpty()), all.hold(s.routine))
-                    if (uses && next != null) {
+                    if (uses) {
                         Button(
                             onClick = {
                                 if (!pressed) {
@@ -355,7 +355,7 @@ private fun MessageLines(message: RoutineMessage, wrong: Set<Int>) {
                 visualTransformation = VisualTransformation.None,
                 interactionSource = presses,
                 label = label,
-                contentPadding = OutlinedTextFieldDefaults.contentPadding(start = Spacing.m + GUTTER * readingScale(), end = Spacing.m),
+                contentPadding = OutlinedTextFieldDefaults.contentPaddingWithoutLabel(start = Spacing.m + GUTTER * readingScale(), end = Spacing.m),
             )
         },
     )

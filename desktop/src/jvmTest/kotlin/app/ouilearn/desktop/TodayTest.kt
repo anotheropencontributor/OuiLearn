@@ -291,7 +291,7 @@ class TodayTest {
             click("Something else")
             // The last of the three is the drill; with no lesson done it is Le or la.
             waitUntil(timeoutMillis = 10_000) { count("Le or la?") > 1 }
-            onAllNodes(hasText("Le or la?") and hasClickAction()).fetchSemanticsNodes().last().config[SemanticsActions.OnClick].action?.invoke()
+            val _ = onAllNodes(hasText("Le or la?") and hasClickAction()).fetchSemanticsNodes().last().config[SemanticsActions.OnClick].action?.invoke()
             waitFor("Practise", "Practice")
             assertEquals(LastActivity(ActivityKind.Gender), app.container.lastActivity.chosen.value?.activity)
 
@@ -514,7 +514,7 @@ class TodayTest {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("My notes")
                 val page = onAllNodes(scrolls).onFirst()
-                page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 5_000f) }
+                page.performSemanticsAction(SemanticsActions.ScrollBy) { val _ = it(0f, 5_000f) }
                 waitForIdle()
                 val last = onAllNodes(hasText("My notes") and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
                 val tabs = onAllNodes(hasContentDescription("Browse")).fetchSemanticsNodes().map { it.boundsInRoot }.filter { it.top > size.second / 2 && size.first < 600 }
@@ -538,7 +538,7 @@ class TodayTest {
 
     private fun DesktopComposeUiTest.action(tile: String, label: String) {
         val node = onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode()
-        node.config[SemanticsActions.CustomActions].first { it.label == label }.action()
+        val _ = node.config[SemanticsActions.CustomActions].first { it.label == label }.action()
         waitForIdle()
     }
 

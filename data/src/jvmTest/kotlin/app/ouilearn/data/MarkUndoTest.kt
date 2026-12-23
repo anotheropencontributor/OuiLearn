@@ -104,7 +104,7 @@ class MarkUndoTest {
             db,
             object : Saver {
                 override suspend fun <R> save(block: suspend (again: Boolean) -> R): R {
-                    block(false)
+                    val _ = block(false)
                     return block(true)
                 }
             },

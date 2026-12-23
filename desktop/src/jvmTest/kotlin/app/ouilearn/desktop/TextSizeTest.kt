@@ -125,7 +125,7 @@ class TextSizeTest {
             scale = size
             waitForIdle()
             val laidOut = mutableListOf<TextLayoutResult>()
-            onNodeWithText("un jardin").performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(laidOut) }
+            onNodeWithText("un jardin").performSemanticsAction(SemanticsActions.GetTextLayoutResult) { val _ = it(laidOut) }
             assertEquals("un jardin".length, laidOut.single().getLineEnd(0), "at $size")
         }
     }

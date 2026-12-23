@@ -78,10 +78,10 @@ class RegionalWordsTest {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
         fun shown() = onAllNodes(button).fetchSemanticsNodes().isNotEmpty()
         waitUntil(name, timeoutMillis = 30_000) {
-            if (!shown()) runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) }
+            if (!shown()) { val _ = runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) } }
             shown()
         }
-        runCatching { onAllNodes(button).onFirst().performScrollTo() }
+        val _ = runCatching { onAllNodes(button).onFirst().performScrollTo() }
         onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }

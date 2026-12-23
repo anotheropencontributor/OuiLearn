@@ -295,7 +295,7 @@ class LearnAndBrowseTest {
         val button = (hasContentDescription(name) or hasText(name, substring)) and hasClickAction() and !hasSetTextAction()
         fun shown() = onAllNodes(button).fetchSemanticsNodes().isNotEmpty()
         waitUntil(timeoutMillis = 30_000) {
-            if (!shown()) runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) }
+            if (!shown()) { val _ = runCatching { onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(button) } }
             shown()
         }
         onAllNodes(button).onFirst().performClick()

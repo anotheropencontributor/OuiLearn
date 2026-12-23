@@ -222,7 +222,7 @@ class NewCardTest {
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
         waitUntil(name, timeoutMillis = 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        runCatching { onAllNodes(button).onFirst().performScrollTo() }
+        val _ = runCatching { onAllNodes(button).onFirst().performScrollTo() }
         onAllNodes(button).onFirst().performClick()
         waitForIdle()
     }

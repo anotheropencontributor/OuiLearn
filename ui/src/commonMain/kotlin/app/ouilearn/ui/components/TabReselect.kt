@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
+import app.ouilearn.ui.theme.LocalAnimations
 
 /**
  * Goes up by one each time the learner taps the tab they are already on. A tab's screen reads it
@@ -30,8 +31,10 @@ val LocalTabReselect = compositionLocalOf { 0 }
 fun ScrollToTopOnReselect(state: LazyListState) {
     val tick = LocalTabReselect.current
     val shownWith = remember { tick }
+    val animate = LocalAnimations.current
     LaunchedEffect(tick) {
-        if (tick != shownWith) state.animateScrollToItem(0)
+        if (tick == shownWith) return@LaunchedEffect
+        if (animate) state.animateScrollToItem(0) else state.scrollToItem(0)
     }
 }
 
@@ -40,8 +43,10 @@ fun ScrollToTopOnReselect(state: LazyListState) {
 fun ScrollToTopOnReselect(state: LazyGridState) {
     val tick = LocalTabReselect.current
     val shownWith = remember { tick }
+    val animate = LocalAnimations.current
     LaunchedEffect(tick) {
-        if (tick != shownWith) state.animateScrollToItem(0)
+        if (tick == shownWith) return@LaunchedEffect
+        if (animate) state.animateScrollToItem(0) else state.scrollToItem(0)
     }
 }
 
@@ -50,7 +55,9 @@ fun ScrollToTopOnReselect(state: LazyGridState) {
 fun ScrollToTopOnReselect(state: ScrollState) {
     val tick = LocalTabReselect.current
     val shownWith = remember { tick }
+    val animate = LocalAnimations.current
     LaunchedEffect(tick) {
-        if (tick != shownWith) state.animateScrollTo(0)
+        if (tick == shownWith) return@LaunchedEffect
+        if (animate) state.animateScrollTo(0) else state.scrollTo(0)
     }
 }

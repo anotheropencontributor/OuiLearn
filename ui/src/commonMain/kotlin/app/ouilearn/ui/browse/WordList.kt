@@ -249,7 +249,8 @@ fun WordListScreen(
             selectedRow = pick.first.key
             val visible = listState.layoutInfo.visibleItemsInfo
             if (visible.none { it.index == index && it.offset >= 0 && it.offset + it.size <= listState.layoutInfo.viewportEndOffset }) {
-                scope.launch { listState.animateScrollToItem((index - 2).coerceAtLeast(0)) }
+                val to = (index - 2).coerceAtLeast(0)
+                scope.launch { if (animate) listState.animateScrollToItem(to) else listState.scrollToItem(to) }
             }
             return true
         }

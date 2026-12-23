@@ -313,7 +313,7 @@ internal fun TodayScreen(
                 val text = steps?.let { ui -> remember(ui, next) { shortText(ui.texts, ui, next) } }
                 val saved = studying.settings.todayTiles
                 val takeOff = { shown: List<TodayTile>, tile: TodayTile ->
-                    vm.saveTiles(shown - tile)
+                    vm.takeOff(shown, tile)
                     scope.launch {
                         val name = getString(tile.title)
                         snackbar.currentSnackbarData?.dismiss()
@@ -322,7 +322,7 @@ internal fun TodayScreen(
                             getString(Res.string.action_undo),
                             duration = undoFor,
                         )
-                        if (undone == SnackbarResult.ActionPerformed) vm.restoreTiles(saved)
+                        if (undone == SnackbarResult.ActionPerformed) vm.putBack()
                     }
                     Unit
                 }
@@ -344,7 +344,7 @@ internal fun TodayScreen(
                 }
                 val addTile = { shown: List<TodayTile>, tile: TodayTile ->
                     snackbar.currentSnackbarData?.dismiss()
-                    vm.saveTiles(shown + tile)
+                    vm.addTile(shown, tile)
                 }
                 val practice: @Composable (Modifier, columns: Int, width: Dp, count: Int) -> Unit = { modifier, columns, width, count ->
                     if (tiles != null) {

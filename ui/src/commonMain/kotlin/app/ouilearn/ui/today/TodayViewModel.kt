@@ -230,8 +230,22 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     /** Saves [tiles] as the learner's own, in that order. */
     fun saveTiles(tiles: List<TodayTile>) = keepTiles { TodayTiles.saved(tiles, it) }
 
-    /** Puts back the tiles as they were [saved]. */
-    fun restoreTiles(saved: List<String>) = keepTiles { saved }
+    /**
+     * Takes [tile] off the learner's tiles, which are the ones [shown] until they change one. This and
+     * [addTile] start from the change before, which may still wait to be saved and so to be shown.
+     */
+    fun takeOff(shown: List<TodayTile>, tile: TodayTile) = keepTiles {
+        val tiles = TodayTiles.own(it).ifEmpty { shown }
+        if (tile in tiles) beforeTakingOff = it
+        TodayTiles.saved(tiles - tile, it)
+    }
+
+    fun addTile(shown: List<TodayTile>, tile: TodayTile) = keepTiles { TodayTiles.saved(TodayTiles.own(it).ifEmpty { shown } - tile + tile, it) }
+
+    /** Puts back the tile taken off last, where it was. */
+    fun putBack() = keepTiles { beforeTakingOff }
+
+    private var beforeTakingOff = emptyList<String>()
 
     private fun keepTiles(change: (List<String>) -> List<String>) {
         viewModelScope.launch { data.settings.update { it.copy(todayTiles = change(it.todayTiles)) } }

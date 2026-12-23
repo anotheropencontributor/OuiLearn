@@ -51,7 +51,6 @@ import platform.UIKit.UIAccessibilityVoiceOverStatusDidChangeNotification
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenNotificationSettingsURLString
 import platform.UIKit.UIDevice
-import platform.UIKit.UIScreen
 import platform.UIKit.UIUserInterfaceStyle
 import platform.UserNotifications.UNAuthorizationOptionAlert
 import platform.UserNotifications.UNAuthorizationOptionSound
@@ -173,7 +172,8 @@ actual fun deviceInDarkTheme(): Boolean {
     val shown = isSystemInDarkTheme()
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     return remember(shown, lifecycle) {
-        UIScreen.mainScreen.traitCollection.userInterfaceStyle == UIUserInterfaceStyle.UIUserInterfaceStyleDark
+        val screen = appWindow()?.windowScene?.screen
+        if (screen == null) shown else screen.traitCollection.userInterfaceStyle == UIUserInterfaceStyle.UIUserInterfaceStyleDark
     }
 }
 

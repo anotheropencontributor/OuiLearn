@@ -48,6 +48,17 @@ internal fun startsLine(message: String, at: Int): Boolean {
     return true
 }
 
+/**
+ * The quote marks and blanks right before [at] in [message], where a text or a routine starts. A pattern
+ * that began with them would go through every run of blanks again from each of its characters, which
+ * takes minutes on an iPhone for a message with millions of them.
+ */
+internal fun marksBefore(message: String, at: Int): String {
+    var from = at
+    while (from > 0 && at - from < MOST_MARKS && message[from - 1] in MARKS) from--
+    return message.substring(from, at)
+}
+
 /** [line] without the marks an answer to an email puts before each one. */
 internal fun unquoted(line: String): String = line.replace(QUOTE, "").trim()
 
@@ -76,6 +87,8 @@ fun plainLine(text: String): String {
 }
 
 private const val END = ":end"
+private const val MOST_MARKS = 40
+private const val MARKS = "> \t\n\u000B\u000C\r"
 private val LINE_END = Regex("""(?:\r\n|\n)\u000C?|[\r\u000B\u000C\u0085\u2028\u2029]""")
 private val QUOTE = Regex("^(?:>\\s*)+")
 private val UNSEEN = setOf('\u200B', '\u200E', '\u200F', '\u2060', '\uFEFF', '\u00AD', '\u061C') + ('\u202A'..'\u202E') + ('\u2066'..'\u2069')

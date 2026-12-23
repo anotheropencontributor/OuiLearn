@@ -17,6 +17,7 @@ import app.ouilearn.core.reading.OwnText.Companion.shortened
 import app.ouilearn.core.text.PastedError
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.core.text.isEndLine
+import app.ouilearn.core.text.marksBefore
 import app.ouilearn.core.text.pastedLines
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.text.startsLine
@@ -216,19 +217,22 @@ object CourseForm {
 
     /** Where the routine starts. The errors that were sent back about one name its first line in a sentence. */
     private fun begin(message: String): MatchResult? =
-        BEGINS.findAll(message).firstOrNull { startsLine(message, it.range.first + it.groupValues[1].length) } ?: BEGINS.find(message)
+        BEGINS.findAll(message).firstOrNull { startsLine(message, it.range.first) } ?: BEGINS.find(message)
 
     private fun part(message: String, begin: MatchResult): String {
-        val from = begin.range.first + begin.groupValues[1].length
-        return message.substring(from, NEXT.find(message, begin.range.last + 1)?.range?.first ?: message.length)
+        val next = NEXT.find(message, begin.range.last + 1)?.range?.first
+        return message.substring(begin.range.first, next?.let { it - marksBefore(message, it).length } ?: message.length)
     }
+
+    private fun isQuoted(message: String, begin: MatchResult) = '>' in marksBefore(message, begin.range.first)
 
     /** The first routine in [message], or null when there is none. */
     fun read(message: String, names: RoutineNames): ReadCourse? {
         val begin = begin(message) ?: return null
         val part = part(message, begin)
         if (part.length > MOST_READ) return ReadCourse(null, listOf(PastedError(null, "", RoutineProblem.TooLong(part.length))))
-        val all = pastedLines(part).map { if ('>' in begin.groupValues[1]) unquoted(it) else it }
+        val quoted = isQuoted(message, begin)
+        val all = pastedLines(part).map { if (quoted) unquoted(it) else it }
         val end = endOf(all)
         // Whatever a program has put behind the first line is read as one of its own.
         val first = BEGINS.replaceFirst(all.first(), "").takeIf { rest -> rest.any { it.isLetterOrDigit() } }.orEmpty()
@@ -298,7 +302,7 @@ object CourseForm {
     /** How a second routine in [message] starts, after the [part] that is read. An older one in an answered email isn't news. */
     private fun another(message: String, part: String, begin: MatchResult): String? =
         BEGINS.findAll(message, begin.range.last + 1)
-            .filter { '>' !in it.groupValues[1] && startsLine(message, it.range.first + it.groupValues[1].length) }
+            .filter { !isQuoted(message, it) && startsLine(message, it.range.first) }
             .map { linesUpToEnd(part(message, it)) }.firstOrNull { it.size > 1 && it != linesUpToEnd(part) }
             ?.take(2)?.joinToString("\n")
 
@@ -592,7 +596,7 @@ object CourseForm {
 
     private const val SPACE = """\s\u00A0\u202F"""
 
-    /** The first line, with what stands before it. Programs change a hyphen to a dash, and French ones put a no-break space before a colon. */
-    private val BEGINS = Regex("""([>\s]{0,40})OuiLearn[^\p{L}\d:]{0,3}routine[$SPACE]?:[$SPACE]?$FORM[$SPACE]?:""", RegexOption.IGNORE_CASE)
-    private val NEXT = Regex("""[>\s]{0,40}OuiLearn[^\p{L}\d:]{0,3}(?:text|routine)[$SPACE]?:[$SPACE]?\d+[$SPACE]?:""", RegexOption.IGNORE_CASE)
+    /** The first line. Programs change a hyphen to a dash, and French ones put a no-break space before a colon. */
+    private val BEGINS = Regex("""OuiLearn[^\p{L}\d:]{0,3}routine[$SPACE]?:[$SPACE]?$FORM[$SPACE]?:""", RegexOption.IGNORE_CASE)
+    private val NEXT = Regex("""OuiLearn[^\p{L}\d:]{0,3}(?:text|routine)[$SPACE]?:[$SPACE]?\d+[$SPACE]?:""", RegexOption.IGNORE_CASE)
 }

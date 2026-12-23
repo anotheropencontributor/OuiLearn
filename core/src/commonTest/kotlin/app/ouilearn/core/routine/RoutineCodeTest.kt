@@ -190,7 +190,12 @@ class RoutineCodeTest {
             assertEquals(SharedRoutine.Damaged, RoutineCode.read(code))
         }
         val many = "OuiLearn-routine:1:${"z".repeat(3_900)}:end\n".repeat(2_000)
-        val took = measureTime { assertEquals(SharedRoutine.Damaged, RoutineCode.read(many)) }
+        val blanks = "> ".repeat(400_000)
+        val took = measureTime {
+            assertEquals(SharedRoutine.Damaged, RoutineCode.read(many))
+            assertFalse(CourseForm.isIn(blanks))
+            assertEquals(19 + blanks.length, CourseForm.only("OuiLearn-routine:2:$blanks")!!.length)
+        }
         assertTrue(took < 20.seconds, "$took")
     }
 

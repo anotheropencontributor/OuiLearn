@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.reading.OwnText.Companion.shortened
 import app.ouilearn.core.text.PastedError
 import app.ouilearn.core.text.isEndLine
+import app.ouilearn.core.text.marksBefore
 import app.ouilearn.core.text.pastedLines
 import app.ouilearn.core.text.startsLine
 import app.ouilearn.core.text.unquoted
@@ -135,12 +136,12 @@ object OwnTextForm {
     /** The texts in [message], such as those a routine names, at most [most]. */
     fun readAll(message: String, most: Int): List<SharedText> {
         // A text or the errors sent back about one can name the first line in a sentence.
-        val starts = BEGINS.findAll(message).filter { startsLine(message, it.range.first + it.groupValues[1].length) }.take(most + 1).toList()
+        val starts = BEGINS.findAll(message).filter { startsLine(message, it.range.first) }.take(most + 1).toList()
             .ifEmpty { BEGINS.findAll(message).take(most + 1).toList() }
         return starts.take(most).mapIndexed { i, start ->
-            val from = start.range.first + start.groupValues[1].length
-            if (start.groupValues[2] != FORM) SharedText.Newer
-            else readOne(message.substring(from, starts.getOrNull(i + 1)?.range?.first ?: message.length), start.groupValues[1])
+            val from = start.range.first
+            val end = starts.getOrNull(i + 1)?.range?.first?.let { it - marksBefore(message, it).length } ?: message.length
+            if (start.groupValues[1] != FORM) SharedText.Newer else readOne(message.substring(from, end), marksBefore(message, from))
         }
     }
 
@@ -358,8 +359,8 @@ object OwnTextForm {
     private val LATER = Regex("""^\+\s?\p{L}[^|]*\|""")
     private val ENGLISH_LINE = Regex("""$ENGLISH\s*\|(.*)""", RegexOption.IGNORE_CASE)
 
-    /** The first line, with what stands before it. Programs change a hyphen to a dash. */
-    private val BEGINS = Regex("""([>\s]{0,40})OuiLearn[^\p{L}\d:]{0,3}text[\s\u00A0\u202F]?:[\s\u00A0\u202F]?(\d+)[\s\u00A0\u202F]?:""", RegexOption.IGNORE_CASE)
+    /** The first line. Programs change a hyphen to a dash. */
+    private val BEGINS = Regex("""OuiLearn[^\p{L}\d:]{0,3}text[\s\u00A0\u202F]?:[\s\u00A0\u202F]?(\d+)[\s\u00A0\u202F]?:""", RegexOption.IGNORE_CASE)
 
     private const val LONGEST_WORD = 30
     private const val FULL_LINE = 45

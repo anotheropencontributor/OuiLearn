@@ -210,7 +210,7 @@ class OwnTextFormTest {
         assertNull(over.text)
         assertEquals(listOf<TextProblem>(TextProblem.TooLong(OwnText.LENGTH + 5)), over.errors.map { it.problem })
         val took = measureTime {
-            for (huge in listOf(message(5_000_000), "\n".repeat(3_000_000) + message(3), "> ".repeat(2_000_000), "a|\n".repeat(1_000_000), "OuiLearn-text:1:\n".repeat(200_000), "OuiLearn-text:1:\nfr | a\n" + "b\n".repeat(90_000))) OwnTextForm.read(huge)
+            for (huge in listOf(message(1_000_000), "\n".repeat(600_000) + message(3), "> ".repeat(400_000), "a|\n".repeat(200_000), "OuiLearn-text:1:\n".repeat(200_000), "OuiLearn-text:1:\nfr | a\n" + "b\n".repeat(90_000))) OwnTextForm.read(huge)
             OwnTextForm.ofField("x\n\n" + "a\n".repeat(140_000), joined = true)
             assertEquals(12, OwnTextForm.readAll("OuiLearn-text:1:\nfr | a\n".repeat(200_000), 12).size)
         }

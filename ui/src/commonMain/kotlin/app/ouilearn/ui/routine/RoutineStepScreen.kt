@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.paneTitle
@@ -97,12 +98,18 @@ import app.ouilearn.ui.res.routine_lesson_finished
 import app.ouilearn.ui.res.routine_right_away
 import app.ouilearn.ui.res.routine_step_in
 import app.ouilearn.ui.res.routine_step_in_unnamed
+import app.ouilearn.ui.res.routine_step_in_week
+import app.ouilearn.ui.res.routine_step_in_week_unnamed
 import app.ouilearn.ui.res.routine_step_remove
 import app.ouilearn.ui.res.routine_tense
 import app.ouilearn.ui.res.routine_text_read
 import app.ouilearn.ui.res.routine_topic
 import app.ouilearn.ui.res.routine_until_finished
 import app.ouilearn.ui.res.routine_until_read
+import app.ouilearn.ui.res.routine_week_again_lesson
+import app.ouilearn.ui.res.routine_week_again_text
+import app.ouilearn.ui.res.routine_week_cards
+import app.ouilearn.ui.res.routine_week_first_none
 import app.ouilearn.ui.res.settings_daily_goal
 import app.ouilearn.ui.res.settings_new_per_day
 import app.ouilearn.ui.res.today_lesson
@@ -112,10 +119,10 @@ import kotlinx.datetime.DayOfWeek
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** One step of the routine: what it asks for, how much of it, and what counts. */
+/** One step of the routine, or of a [week] that is kept: what it asks for, how much of it, and what counts. */
 @Composable
-fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit) {
-    val vm = routineViewModel()
+fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = null) {
+    val vm = routineViewModel(week)
     // Choosing another tense or lesson makes it another step, on the same page.
     var key by rememberSaveable { mutableStateOf(start.key) }
     var picking by rememberSaveable { mutableStateOf(false) }
@@ -150,11 +157,19 @@ fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit) {
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
                 verticalArrangement = Arrangement.spacedBy(Spacing.xl),
             ) {
-                Quiet(s.routine.name?.let { stringResource(Res.string.routine_step_in, it) } ?: stringResource(Res.string.routine_step_in_unnamed))
+                Quiet(stepPlace(s.routine.name, week))
                 StepParts(s, step, vm, inPanel = false) { picking = true }
             }
         }
     }
+}
+
+/** The routine that a step is in, or the week of it. */
+@Composable
+private fun stepPlace(name: String?, week: WeekOf?): String = when {
+    week != null -> if (name != null) fr(stringResource(Res.string.routine_step_in_week, week.week, name)) else stringResource(Res.string.routine_step_in_week_unnamed, week.week)
+    name != null -> stringResource(Res.string.routine_step_in, name)
+    else -> stringResource(Res.string.routine_step_in_unnamed)
 }
 
 /** The step that is open beside the routine on a wide page. */
@@ -175,6 +190,7 @@ internal fun StepPanel(s: Settings, step: RoutineStep, vm: RoutineViewModel, onP
                 val close = stringResource(Res.string.action_close)
                 Tip(close) { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, contentDescription = close) } }
             }
+            vm.week?.let { Quiet(stepPlace(s.routine.name, it)) }
             StepParts(s, step, vm, inPanel = true, onPick)
         }
     }
@@ -211,18 +227,26 @@ private fun StepParts(s: Settings, step: RoutineStep, vm: RoutineViewModel, inPa
     val item = itemOf(s, step)
     val named = rememberNamed(Routine(items = listOf(item)))
     if (step.kind == RoutineKind.Conjugation || step.kind.needsOf) {
-        What(step, named?.get(step), finished = done?.let { step in it && !item.again } == true, inPanel, onChange = onPick)
+        What(step, named?.get(step), finished = vm.week == null && done?.let { step in it && !item.again } == true, inPanel, onChange = onPick)
     }
+    // The daily goal and the new cards a day are the learner's own, whatever the week.
+    val theirs = vm.week != null && step.kind.linked
     if (!step.kind.named) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            GroupHeading(stringResource(Res.string.routine_how_much))
-            Amount(amountLabel(step.kind), stringResource(Res.string.routine_each_day).takeIf { !step.kind.linked }, item.target, stepper(step.kind)) { vm.nudge(step, it) }
+        if (!theirs) {
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                GroupHeading(stringResource(Res.string.routine_how_much))
+                Amount(amountLabel(step.kind), stringResource(Res.string.routine_each_day).takeIf { !step.kind.linked }, item.target, stepper(step.kind)) { vm.nudge(step, it) }
+            }
         }
         StepDays(s.routine.daysOf(item), onToggle = { vm.toggleDay(step, it) }, onAll = { vm.everyDay(step) })
+    } else if (vm.week != null) {
+        FirstDay(item.days?.singleOrNull(), Res.string.routine_week_first_none) { vm.startOn(step, it) }
+        val again = if (step.kind == RoutineKind.NamedLesson) Res.string.routine_week_again_lesson else Res.string.routine_week_again_text
+        SwitchRow(stringResource(again), item.again) { vm.again(step, it) }
     } else if (item.again || step !in done.orEmpty()) {
-        FirstDay(today?.let { item.waitsFor(it.today) }) { vm.startOn(step, it) }
+        FirstDay(today?.let { item.waitsFor(it.today) }, Res.string.routine_first_day_none) { vm.startOn(step, it) }
     }
-    Part(inPanel) { Text(stringResource(about(step, s.autoMarkReadings)), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyLarge) }
+    Part(inPanel) { Text(stringResource(if (theirs) Res.string.routine_week_cards else about(step, s.autoMarkReadings)), Modifier.padding(Spacing.l), style = MaterialTheme.typography.bodyLarge) }
 }
 
 /** A panel, or on another panel a sheet in the colour of the page. */
@@ -240,15 +264,15 @@ private fun StepDays(days: Set<Int>, onToggle: (Int) -> Unit, onAll: () -> Unit)
     }
 }
 
-/** The [day] that a lesson or text waits for, or null when it is asked for already. */
+/** The [day] that a lesson or text waits for, or null when it is asked for at once, as [none] says. */
 @Composable
-private fun FirstDay(day: Int?, onPick: (Int?) -> Unit) = DaysPart(
+private fun FirstDay(day: Int?, none: StringResource, onPick: (Int?) -> Unit) = DaysPart(
     Res.string.routine_first_day,
     Res.string.routine_right_away.takeIf { day != null },
     onReset = { onPick(null) },
     days = setOfNotNull(day),
     onDay = { onPick(it.takeIf { picked -> picked != day }) },
-    said = if (day == null) stringResource(Res.string.routine_first_day_none) else fr(stringResource(Res.string.routine_first_day_waits, dayName(DayOfWeek(day), DayNameStyle.Full))),
+    said = if (day == null) stringResource(none) else fr(stringResource(Res.string.routine_first_day_waits, dayName(DayOfWeek(day), DayNameStyle.Full))),
 )
 
 @Composable

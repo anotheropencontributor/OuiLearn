@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -34,7 +33,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -52,13 +50,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -83,6 +79,7 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.ui.AskBeforeLeaving
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ConfirmDialog
+import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalRegion
@@ -94,7 +91,6 @@ import app.ouilearn.ui.components.PastedErrors
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.ShownError
 import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
@@ -108,19 +104,14 @@ import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
-import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.edit_discard_title
-import app.ouilearn.ui.res.errors_copied
-import app.ouilearn.ui.res.errors_copy
 import app.ouilearn.ui.res.errors_copy_text
 import app.ouilearn.ui.res.errors_count
-import app.ouilearn.ui.res.errors_leave_out
-import app.ouilearn.ui.res.errors_paste_again
 import app.ouilearn.ui.res.errors_rest
 import app.ouilearn.ui.res.own_add
 import app.ouilearn.ui.res.own_add_button
@@ -353,9 +344,10 @@ fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (
     }
 }
 
+/** The bar of a page that is closed rather than left. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun CloseBar(title: String, onClose: () -> Unit) {
+internal fun CloseBar(title: String, onClose: () -> Unit) {
     ScreenBar(title, {}, onClose) { actions ->
         TopAppBar(
             title = { BarTitle(title) },
@@ -409,7 +401,7 @@ private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onD
 
 /** What stands at the foot of the page, under what scrolls. */
 @Composable
-private fun Foot(content: @Composable ColumnScope.() -> Unit) = Column(
+internal fun Foot(content: @Composable ColumnScope.() -> Unit) = Column(
     Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(Spacing.s),
@@ -583,7 +575,7 @@ private fun ColumnScope.Result(
         if (text != null) ownTextPreview(text)
     }
     val buttons: @Composable () -> Unit = {
-        if (wrong) ErrorButtons(errors, message.wrong, snackbar, onLeaveOut = if (text == null) null else ({ vm.leftOut = true }), onAgain = onAgain)
+        if (wrong) ErrorButtons(errorsAsText(pluralStringResource(Res.plurals.errors_copy_text, message.wrong, message.wrong), errors), snackbar, onLeaveOut = if (text == null) null else ({ vm.leftOut = true }), onAgain = onAgain)
         else if (text != null) AddButtons(vm, text, panel, onDone, onClose)
     }
     if (panel && !wrong) {
@@ -598,40 +590,6 @@ private fun ColumnScope.Result(
             LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = inside, verticalArrangement = Arrangement.spacedBy(Spacing.m), content = content)
         }
         Foot { buttons() }
-    }
-}
-
-@Composable
-private fun ErrorButtons(errors: List<ShownError>, count: Int, snackbar: SnackbarHostState?, onLeaveOut: (() -> Unit)?, onAgain: (() -> Unit)?) {
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
-    val all = errorsAsText(pluralStringResource(Res.plurals.errors_copy_text, count, count), errors)
-    val copied = stringResource(Res.string.errors_copied)
-    var done by remember(all) { mutableStateOf(false) }
-    val copy = @Composable { Button(
-        onClick = {
-            scope.launch {
-                done = clipboard.setText(all)
-                if (done && snackbar != null) {
-                    snackbar.currentSnackbarData?.dismiss()
-                    snackbar.showSnackbar(copied)
-                }
-            }
-        },
-        shapes = pressShapes(),
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-    ) {
-        Icon(Icons.Outlined.ContentCopy, contentDescription = null, modifier = Modifier.padding(end = Spacing.s).size(18.dp))
-        Text(if (done && snackbar == null) copied else stringResource(Res.string.errors_copy))
-    } }
-    val leaveOut = @Composable { if (onLeaveOut != null) PaleButton(stringResource(Res.string.errors_leave_out), onClick = onLeaveOut) }
-    if (onAgain == null) SideBySideOrStacked { copy(); leaveOut() }
-    else {
-        copy()
-        SideBySideOrStacked {
-            PaleButton(stringResource(Res.string.errors_paste_again), onClick = onAgain)
-            leaveOut()
-        }
     }
 }
 

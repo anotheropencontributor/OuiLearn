@@ -72,6 +72,9 @@ import app.ouilearn.ui.reading.OwnTextScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import app.ouilearn.ui.reading.ShareTextScreen
 import app.ouilearn.ui.routine.AddStepScreen
+import app.ouilearn.ui.routine.CourseLinks
+import app.ouilearn.ui.routine.CourseScreen
+import app.ouilearn.ui.routine.CourseWeekScreen
 import app.ouilearn.ui.routine.RoutineGetScreen
 import app.ouilearn.ui.routine.RoutineLinks
 import app.ouilearn.ui.routine.RoutinePart
@@ -79,7 +82,9 @@ import app.ouilearn.ui.routine.RoutinePartScreen
 import app.ouilearn.ui.routine.RoutineScreen
 import app.ouilearn.ui.routine.RoutineStepPage
 import app.ouilearn.ui.routine.RoutinesScreen
+import app.ouilearn.ui.routine.ShareCourseScreen
 import app.ouilearn.ui.routine.ShareRoutineScreen
+import app.ouilearn.ui.routine.WeekOf
 import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
@@ -173,9 +178,9 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
     is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
-    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute -> if (wide) null else ReadableWidth
+    BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
-    PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, RoutineAddRoute, AboutRoute -> LargePageWidth
+    PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute -> LargePageWidth
     // The forms for a card and for a text have two columns.
     is EditRoute, is OwnTextRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
@@ -190,11 +195,19 @@ fun receivedRoute(message: String, notes: OpenNotes?): Any {
 
 private fun routineLinks(nav: Navigator) = RoutineLinks(
     step = { nav.open(RoutineStepRoute(it.key)) },
-    add = { nav.open(RoutineAddRoute) },
+    add = { nav.open(RoutineAddRoute()) },
     part = { nav.open(RoutinePartRoute(it.name)) },
     share = { nav.open(RoutineShareRoute) },
     paste = { nav.open(RoutineGetRoute()) },
     all = { nav.open(RoutinesRoute) },
+    course = { nav.open(CourseRoute(it)) },
+)
+
+private fun courseLinks(id: String, nav: Navigator) = CourseLinks(
+    week = { nav.open(CourseWeekRoute(id, it)) },
+    step = { week, step -> nav.open(RoutineStepRoute(step.key, id, week)) },
+    add = { nav.open(RoutineAddRoute(id, it)) },
+    share = { nav.open(ShareCourseRoute(id, it)) },
 )
 
 private fun phraseKind(route: PhraseRoute) = PhraseKind.entries.firstOrNull { it.name == route.kind } ?: PhraseKind.Expressions
@@ -547,7 +560,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onEditRoutine = { nav.open(RoutineRoute) },
-            onAddStep = { nav.open(RoutineAddRoute) },
+            onAddStep = { nav.open(RoutineAddRoute()) },
             onOpenStep = { openStep(it) },
             onOpenPart = { nav.open(ProgressPartRoute(it.name)) },
             onPractise = { nav.open(StudyRoute(words = it.joinToString(","))) },
@@ -579,8 +592,29 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         )
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
         RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }, open = routineLinks(nav)) }
-        is RoutineStepRoute -> swipe(true) { RoutineStep.ofKey(route.step)?.let { RoutineStepPage(it, onBack = { nav.close() }, open = routineLinks(nav)) } }
-        RoutineAddRoute -> swipe(true) { AddStepScreen(onBack = { nav.close() }, onAdded = { nav.replace(RoutineStepRoute(it.key)) }) }
+        is RoutineStepRoute -> swipe(true) {
+            val step = RoutineStep.ofKey(route.step) ?: return@swipe
+            if (route.course == null || route.week == null) RoutineStepPage(step, onBack = { nav.close() }, open = routineLinks(nav))
+            else CourseWeekScreen(route.course, route.week, onBack = { nav.close() }, onClose = { nav.close() }, open = courseLinks(route.course, nav), step = step)
+        }
+        is RoutineAddRoute -> swipe(true) {
+            AddStepScreen(
+                onBack = { nav.close() },
+                onAdded = { nav.replace(RoutineStepRoute(it.key, route.course, route.week)) },
+                week = route.course?.let { id -> route.week?.let { WeekOf(id, it) } },
+            )
+        }
+        is CourseRoute -> swipe(true) { CourseScreen(route.id, onBack = { nav.close() }, open = courseLinks(route.id, nav)) }
+        is CourseWeekRoute -> swipe(!route.first) {
+            CourseWeekScreen(
+                route.id,
+                route.week,
+                onBack = { if (route.first) nav.replace(CourseRoute(route.id)) else nav.close() },
+                onClose = { nav.close() },
+                open = courseLinks(route.id, nav),
+            )
+        }
+        is ShareCourseRoute -> swipe(true) { ShareCourseScreen(route.id, route.week, onBack = { nav.close() }) }
         is RoutinePartRoute -> swipe(true) { RoutinePartScreen(RoutinePart.valueOf(route.part), onBack = { nav.close() }) }
         RoutineShareRoute -> swipe(true) { ShareRoutineScreen(onBack = { nav.close() }) }
         is RoutineGetRoute -> swipe(true) {
@@ -592,11 +626,12 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onDone = { if (shared) nav.replace(RoutineRoute) else nav.close() },
                 onSaved = { if (shared) nav.replace(RoutinesRoute) else nav.close() },
                 received = route.received,
+                onOpen = { id, week -> nav.replace(CourseWeekRoute(id, week, first = true)) },
                 onText = { nav.replace(receivedRoute(it, openNotes)) },
             )
         }
         RoutinesRoute -> swipe(true) {
-            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onPaste = { nav.open(RoutineGetRoute()) })
+            RoutinesScreen(onBack = { nav.close() }, onOpen = { nav.open(RoutineGetRoute(it, listed = true)) }, onCourse = { nav.open(CourseRoute(it)) }, onPaste = { nav.open(RoutineGetRoute()) })
         }
         is StudyRoute -> {
             val mode = StudyMode.entries.firstOrNull { it.name == route.mode } ?: StudyMode.All

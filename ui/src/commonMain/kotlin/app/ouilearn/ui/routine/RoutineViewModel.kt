@@ -15,15 +15,20 @@ import androidx.compose.runtime.Composable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.routine.Course
+import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.GoalProgress
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.SharedRoutine
 import app.ouilearn.core.routine.goalProgress
+import app.ouilearn.data.ArrivingCourse
 import app.ouilearn.data.DataServices
+import app.ouilearn.data.KeptCourse
 import app.ouilearn.data.LessonProgress
 import app.ouilearn.data.Maturity
 import app.ouilearn.data.Overview
@@ -39,6 +44,7 @@ import app.ouilearn.ui.res.routine_step_removed
 import app.ouilearn.ui.res.routine_used
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -53,11 +59,26 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.StringResource
 
-/** The routine's pages: they show [settings] and change them, each change saved at once. */
+/** One [week] of the routine in weeks that is kept under the ID [course]. */
+data class WeekOf(val course: String, val week: Int)
+
+/**
+ * The routine's pages: they show [settings] and change them, each change saved at once. With a [week]
+ * the same pages show and change that week, which stands in [settings] as the routine.
+ */
 @OptIn(ExperimentalCoroutinesApi::class)
-class RoutineViewModel(private val data: DataServices) : ViewModel() {
-    val settings: StateFlow<Settings?> = data.settings.settings
+class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null) : ViewModel() {
+    /** The learner's own settings, whichever week the page is about. */
+    val own: StateFlow<Settings?> = data.settings.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** The routines in weeks, the last added first. Null until they are read. */
+    val courses: StateFlow<List<KeptCourse>?> = data.courses.observe()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    val settings: StateFlow<Settings?> = if (week == null) own else combine(data.settings.settings, data.courses.observe()) { s, all ->
+        all.firstOrNull { it.id == week.course }?.course?.let { course -> course.week(week.week)?.let { s.copy(routine = it.routine(course.name)) } }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** The lessons passed and the texts read, whatever the routine asks for. Null until they are read. */
     val done: StateFlow<Set<RoutineStep>?> =
@@ -82,17 +103,25 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
         data.scope.launch { data.settings.update(transform) }
     }
 
-    fun routine(transform: (Routine) -> Routine) = update { it.copy(routine = transform(it.routine)) }
+    fun routine(transform: (Routine) -> Routine) {
+        data.scope.launch { change(transform) }
+    }
+
+    private suspend fun change(transform: (Routine) -> Routine) {
+        if (week == null) data.settings.update { it.copy(routine = transform(it.routine)) } else data.courses.change(week.course, week.week, transform)
+    }
 
     /** One more or one less of what [step] asks for. Reviews and new cards are the daily goal and new cards a day. */
-    fun nudge(step: RoutineStep, up: Boolean) = update { s ->
+    fun nudge(step: RoutineStep, up: Boolean) {
         val by = stepper(step.kind)
         when (step.kind) {
-            RoutineKind.Reviews -> s.copy(dailyGoal = by.next(s.dailyGoal, up))
-            RoutineKind.NewWords -> s.copy(newPerDay = by.next(s.newPerDay, up))
-            else -> s.copy(routine = s.routine.copy(items = s.routine.items.map { if (it.step == step) it.copy(target = by.next(it.target, up)) else it }))
+            RoutineKind.Reviews -> update { it.copy(dailyGoal = by.next(it.dailyGoal, up)) }
+            RoutineKind.NewWords -> update { it.copy(newPerDay = by.next(it.newPerDay, up)) }
+            else -> item(step) { it.copy(target = by.next(it.target, up)) }
         }
     }
+
+    private fun item(step: RoutineStep, change: (RoutineItem) -> RoutineItem) = routine { r -> r.copy(items = r.items.map { if (it.step == step) change(it) else it }) }
 
     fun nudge(goal: GoalKind, up: Boolean) = routine { r ->
         r.copy(goals = r.goals.map { if (it.kind == goal) it.copy(target = stepper(goal).next(it.target, up)) else it })
@@ -100,34 +129,31 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
 
     /** Adds [step] at the end. A lesson or text done already is one to do once more. */
     fun add(step: RoutineStep) {
+        // Whoever uses a week has done other lessons than the one who writes it.
+        if (week != null) return routine { it.plusSteps(Routine(days = it.days, items = listOf(RoutineItem(step.kind, of = step.of)))) }
         val again = step in done.value.orEmpty()
         data.scope.launch { data.routines.add(step, again) }
     }
 
     /** Has the step [old] ask for [new] instead, in the same place, as often and on the same days. */
     fun replace(old: RoutineStep, new: RoutineStep) {
-        val again = new in done.value.orEmpty()
+        val again = week == null && new in done.value.orEmpty()
         data.scope.launch {
             if (again) data.activityProgress.forgetToday(setOf(new))
-            data.settings.update { s ->
-                s.copy(routine = s.routine.copy(items = s.routine.items.map { if (it.step == old) it.copy(of = new.of, again = again) else it }))
-            }
+            change { r -> r.copy(items = r.items.map { if (it.step == old) it.copy(of = new.of, again = again) else it }) }
         }
     }
 
     /** Takes [step] out, with a line that can put it back where it was. */
     fun remove(step: RoutineStep, notes: OpenNotes?) {
         data.scope.launch {
-            val before = data.settings.current().routine
+            var before = Routine()
+            change { r -> r.copy(items = r.items.filterNot { it.step == step }).also { before = r } }
             val at = before.items.indexOfFirst { it.step == step }.takeIf { it >= 0 } ?: return@launch
             // With its days written out, as the days of the routine can be fewer without it.
             val removed = before.items[at].let { if (it.kind.named) it else it.copy(days = before.daysOf(it)) }
-            data.settings.update { s -> s.copy(routine = s.routine.copy(items = s.routine.items.filterNot { it.step == step })) }
             notes?.say(Res.string.routine_step_removed) {
-                data.settings.update { s ->
-                    val now = s.routine.items
-                    if (now.any { it.step == step }) s else s.copy(routine = s.routine.copy(items = now.take(at) + removed + now.drop(at)))
-                }
+                change { r -> if (r.items.any { it.step == step }) r else r.copy(items = r.items.take(at) + removed + r.items.drop(at)) }
             }
         }
     }
@@ -142,8 +168,65 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
 
     /** Asks for a lesson or text from the next [day] on, or right away without one. */
     fun startOn(step: RoutineStep, day: Int?) {
+        if (week != null) return item(step) { it.copy(days = day?.let(::setOf)) }
         data.scope.launch { data.routines.startOn(step, day) }
     }
+
+    /** Whether a week asks for the lesson or text [step] also of someone who has done it. */
+    fun again(step: RoutineStep, on: Boolean) = item(step) { it.copy(again = on) }
+
+    /** Uses [week] of [kept]. */
+    fun useWeek(kept: KeptCourse, week: CourseWeek, notes: OpenNotes?) {
+        data.scope.launch { start(kept.id, kept.course.name, week)?.let { undo -> notes?.say(Res.string.routine_used, undo) } }
+    }
+
+    private suspend fun start(id: String, name: String?, week: CourseWeek): (suspend () -> Unit)? {
+        val plan = week.toUse(name, id)
+        val before = data.routines.use(plan, plan.items.filter { it.again }.mapTo(HashSet()) { it.step }) ?: return null
+        return { data.routines.undo(before) }
+    }
+
+    /** Keeps [course] with the [texts] it came with, in place of the one [onto], and uses the week [number] of it. */
+    fun useSent(course: Course, texts: Map<String, OwnText>, onto: String?, number: Int, notes: OpenNotes?) {
+        data.scope.launch {
+            val kept = data.courses.keep(course, texts, onto)
+            // What came can have fewer steps than the week it is put into.
+            val week = kept.course.week(number)
+            val back = week?.let { start(kept.id, kept.course.name, it) }
+            notes?.say(if (back == null) Res.string.routine_saved else Res.string.routine_used) {
+                back?.invoke()
+                kept.undo()
+            }
+        }
+    }
+
+    /** Keeps [course] as [useSent] does, and calls [then] with its ID. */
+    fun saveSent(course: Course, texts: Map<String, OwnText>, onto: String?, notes: OpenNotes?, then: (String) -> Unit) {
+        viewModelScope.launch {
+            // It is saved whole also when the page closes meanwhile.
+            val kept = withContext(NonCancellable) { data.courses.keep(course, texts, onto) }
+            notes?.say(Res.string.routine_saved) { kept.undo() }
+            then(kept.id)
+        }
+    }
+
+    fun renameCourse(id: String, name: String) {
+        data.scope.launch { data.courses.rename(id, name) }
+    }
+
+    fun describe(week: WeekOf, about: String) {
+        data.scope.launch { data.courses.describe(week.course, week.week, about) }
+    }
+
+    fun deleteCourse(id: String, notes: OpenNotes?) {
+        data.scope.launch {
+            val undo = data.courses.delete(id)
+            notes?.say(Res.string.routine_deleted) { undo() }
+        }
+    }
+
+    /** [kept] as a message to send, or one [week] of it, with the learner's own texts it asks for. */
+    suspend fun message(kept: Course): Pair<String, List<OwnText>> = withContext(Dispatchers.Default) { data.courses.message(kept) }
 
     /** Uses [plan], with the [texts] that came with it. */
     fun use(plan: Routine, again: Set<RoutineStep>, notes: OpenNotes?, texts: Map<RoutineStep, OwnText> = emptyMap()) = take(plan, texts, notes, Res.string.routine_used) { new ->
@@ -181,6 +264,7 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
     /** What [text] holds, with its steps under their current IDs, and the texts that came with it. */
     suspend fun read(text: String): GotRoutine = withContext(Dispatchers.Default) {
         val read = readCode(text)
+        if (read == SharedRoutine.InWeeks) data.courses.arriving(text)?.let { return@withContext GotRoutine(read, course = it) }
         if (read !is SharedRoutine.Read) return@withContext GotRoutine(read)
         val arriving = data.texts.arriving(read.routine, text)
         GotRoutine(read.copy(routine = arriving.routine), arriving.texts, arriving.missing)
@@ -196,11 +280,12 @@ class RoutineViewModel(private val data: DataServices) : ViewModel() {
     }
 }
 
-/** What a message held: the routine, the [texts] of someone else that it asks for, and how many of those are [missing]. */
-class GotRoutine(val shared: SharedRoutine, val texts: Map<RoutineStep, OwnText> = emptyMap(), val missing: Int = 0)
+/** What a message held: the routine, the [texts] of someone else that it asks for, and how many of those are [missing]. One in weeks is a [course]. */
+class GotRoutine(val shared: SharedRoutine, val texts: Map<RoutineStep, OwnText> = emptyMap(), val missing: Int = 0, val course: ArrivingCourse? = null)
 
 @Composable
-internal fun routineViewModel(): RoutineViewModel = appViewModel { RoutineViewModel(it) }
+internal fun routineViewModel(week: WeekOf? = null): RoutineViewModel =
+    if (week == null) appViewModel { RoutineViewModel(it) } else appViewModel(key = "week-${week.week}-${week.course}") { RoutineViewModel(it, week) }
 
 /** How far each kind of long-term goal is. */
 internal fun goalValues(o: Overview, lessonsDone: Int, textsRead: Int, routineDays: Int): Map<GoalKind, Int> = mapOf(

@@ -125,13 +125,13 @@ fun ShareRoutineScreen(onBack: () -> Unit) {
 
 /** That the learner's own texts are in the message, said over it, as it may be the longest part. */
 @Composable
-private fun TextsNotice(message: ShareMessage) {
+internal fun TextsNotice(message: ShareMessage) {
     if (message.texts > 0) Quiet(pluralStringResource(Res.plurals.routine_share_texts, message.texts, message.texts))
 }
 
 /** What to know before a routine is sent. */
 @Composable
-private fun Notices(message: ShareMessage) {
+internal fun Notices(message: ShareMessage) {
     if (message.isTooLong) Text(stringResource(Res.string.routine_share_long), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
     Quiet(stringResource(Res.string.routine_share_privacy))
 }

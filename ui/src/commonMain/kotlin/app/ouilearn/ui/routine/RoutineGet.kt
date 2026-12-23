@@ -57,18 +57,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.OwnTextForm
+import app.ouilearn.core.routine.CourseForm
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.SharedRoutine
+import app.ouilearn.core.text.withLineEnds
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PlaceDivider
+import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SideBySideOrStacked
@@ -121,65 +125,125 @@ import org.jetbrains.compose.resources.stringResource
 
 /** The message on the page. It can be longer than what Android lets a page save, as texts can come with a routine. */
 class RoutineMessage(message: String?) : ViewModel() {
-    var text by mutableStateOf(message.orEmpty())
-    var asked by mutableStateOf(message)
+    /** What the learner sees and can change. */
+    var text by mutableStateOf(message.orEmpty().let(::withLineEnds))
 
-    /** Of a very long message only the code is kept, and the routine then says that its texts are missing. */
-    internal fun kept(): List<String> = listOf(text, asked.orEmpty()).map { if (it.length <= SAVED) it else RoutineCode.find(it) ?: it.take(SAVED) }
+    /** What the page says something about, or null while the message is still to be pasted. */
+    var asked by mutableStateOf(message?.let(::withLineEnds))
+        private set
+
+    /** The message whose wrong lines are to be left out. */
+    private var without by mutableStateOf<String?>(null)
+    val isLeftOut: Boolean get() = asked != null && without == asked
+
+    fun write(message: String) {
+        text = withLineEnds(message.take(LONGEST))
+        asked = null
+    }
+
+    /** Changes the message without asking about it yet. */
+    fun correct(message: String) {
+        text = withLineEnds(message.take(LONGEST))
+    }
+
+    fun check(message: String = text) {
+        asked = withLineEnds(message.take(LONGEST))
+    }
+
+    fun leaveOut() {
+        without = asked
+    }
+
+    /** Back to the page where it is pasted, with what is there. */
+    fun close() {
+        asked = null
+    }
+
+    /** Back to an empty page, to paste a message again. */
+    fun again() = write("")
+
+    /** Of a very long message only the routine is kept, which then says that its texts are missing. */
+    internal fun kept(): List<String> {
+        val written = short(text)
+        val shown = asked?.let(::short).orEmpty()
+        // Both are most often the same, and together they could be more than Android keeps.
+        return listOf(written, if (shown == written) SAME else shown, isLeftOut.toString())
+    }
+
+    private fun short(message: String) = when {
+        message.length <= SAVED -> message
+        CourseForm.isIn(message) -> CourseForm.only(message)?.takeIf { it.length <= SAVED_LINES }.orEmpty()
+        else -> RoutineCode.find(message) ?: message.take(SAVED)
+    }
 
     internal fun restore(kept: List<String>) {
-        if (text.isNotEmpty()) return
+        if (text.isNotEmpty() || kept.size < 3) return
         text = kept[0]
-        asked = kept[1].ifEmpty { null }
+        asked = kept[1].let { if (it == SAME) text else it }.ifEmpty { null }
+        if (kept[2].toBoolean()) without = asked
     }
 
     private companion object {
         const val SAVED = 10_000
+
+        /** A routine in weeks is all lines, with no short code to find it by. */
+        const val SAVED_LINES = 40_000
+        const val SAME = "="
+
+        /** Room for a routine with as many texts as it can name. */
+        const val LONGEST = 600_000
     }
 }
 
 /**
  * A routine someone sent. With a [code], which came as a shared text, it is shown at once, and [received]
  * says that its whole message was handed over too. Without one the learner pastes the message first.
- * [onDone] leaves once the routine is used or its steps are added, and [onText] opens a message that
- * holds a text for Reading and no routine.
+ * [onDone] leaves once the routine is used or its steps are added, [onOpen] opens a week of one in weeks
+ * that was kept, and [onText] opens a message that holds a text for Reading and no routine.
  */
 @Composable
-fun RoutineGetScreen(code: String?, onBack: () -> Unit, onDone: () -> Unit, onSaved: () -> Unit = onDone, received: Boolean = false, onText: (String) -> Unit = {}) {
+fun RoutineGetScreen(
+    code: String?,
+    onBack: () -> Unit,
+    onDone: () -> Unit,
+    onSaved: () -> Unit = onDone,
+    received: Boolean = false,
+    onOpen: (id: String, week: Int) -> Unit = { _, _ -> },
+    onText: (String) -> Unit = {},
+) {
     val vm = routineViewModel()
     val open = LocalOpenNotes.current
-    val message = appViewModel(key = "message-$code") { RoutineMessage((if (received) open?.takeReceived() else null) ?: code) }
+    // The code of a routine in weeks is only its start, which says nothing without the message.
+    val message = appViewModel(key = "message-$code") { RoutineMessage((if (received) open?.takeReceived() else null) ?: code?.takeUnless(CourseForm::isIn)) }
     rememberSaveable(saver = Saver<Unit, List<String>>(save = { message.kept() }, restore = { message.restore(it) })) { }
     val asked = message.asked
     val read by produceState<GotRoutine?>(null, asked) { value = asked?.let { vm.read(it) } }
     val got = read
     val found = got?.shared as? SharedRoutine.Read
-    if (got != null && found != null) {
-        val back = if (code != null) onBack else ({ message.asked = null })
+    val course = got?.course
+    if (asked != null && got != null && (found != null || course != null)) {
+        val back = if (code != null) onBack else message::close
         val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
         BackHandler(enabled = resumed && code == null, onBack = back)
-        Preview(found, got.texts, got.missing, vm, back, onDone, onSaved)
+        if (course != null) CourseGet(message, course, vm, back, onDone, onSaved, onOpen)
+        else if (found != null) PageColumn(ReadableWidth) { Preview(found, got.texts, got.missing, vm, back, onDone, onSaved) }
         return
     }
-    PasteScreen(
-        message.text,
-        onText = {
-            message.text = it.take(LONGEST)
-            message.asked = null
-        },
-        problem = when (got?.shared) {
-            SharedRoutine.None -> Res.string.routine_code_none
-            SharedRoutine.Damaged -> Res.string.routine_code_damaged
-            SharedRoutine.Newer -> Res.string.routine_code_newer
-            else -> null
-        },
-        onShow = { if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) onText(it) else message.asked = it.take(LONGEST) },
-        onBack = onBack,
-    )
+    PageColumn(ReadableWidth) {
+        PasteScreen(
+            message.text,
+            onText = message::write,
+            problem = when (got?.shared) {
+                SharedRoutine.None -> Res.string.routine_code_none
+                SharedRoutine.Damaged -> Res.string.routine_code_damaged
+                SharedRoutine.Newer -> Res.string.routine_code_newer
+                else -> null
+            },
+            onShow = { if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) onText(it) else message.check(it) },
+            onBack = onBack,
+        )
+    }
 }
-
-/** Room for a routine with as many texts as it can name. */
-private const val LONGEST = 600_000
 
 @Composable
 private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringResource?, onShow: (String) -> Unit, onBack: () -> Unit) {
@@ -235,6 +299,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
+    val courses by vm.courses.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
     val names = rememberNamed(shared.routine)
     // Null until the learner chooses: a saved routine can have steps that were still to be done again.
@@ -270,7 +335,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
         val left = saved ?: mine.takeIf { it.samePlanAs(plan) }
         val again = chosen ?: left?.items.orEmpty().filter { it.again }.map { it.step.key }
         val repeats = again.mapNotNullTo(HashSet()) { RoutineStep.ofKey(it) }
-        val full = !s.hasRoomToUse(plan)
+        val full = !s.hasRoomToUse(plan, courses.orEmpty().hold(mine))
         val scroll = rememberScrollState()
         Column(Modifier.padding(padding).fillMaxSize()) {
             ScrollCueBox(state = scroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.weight(1f).fillMaxWidth()) {

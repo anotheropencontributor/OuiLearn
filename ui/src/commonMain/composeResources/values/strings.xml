@@ -2303,6 +2303,84 @@
     <string name="routine_save_later">Save for later</string>
     <string name="routine_saved">Saved in My routines</string>
     <string name="routine_deleted">Routine deleted</string>
+    <plurals name="routine_weeks_from">
+        <item quantity="one">%1$d week from %2$s</item>
+        <item quantity="other">%1$d weeks from %2$s</item>
+    </plurals>
+    <plurals name="routine_weeks_count">
+        <item quantity="one">%1$d week</item>
+        <item quantity="other">%1$d weeks</item>
+    </plurals>
+    <string name="routine_weeks_open">Open a week to see its steps or change them.</string>
+    <string name="routine_week">Week %1$d</string>
+    <string name="routine_week_about">Week %1$d: %2$s</string>
+    <string name="routine_week_from">From %1$s</string>
+    <string name="routine_week_off">No steps, a week off</string>
+    <string name="routine_this_week">This week</string>
+    <string name="routine_use_week">Use week %1$d</string>
+    <string name="routine_week_used">Week %1$d is in use.</string>
+    <string name="routine_week_started">Week %1$d has started</string>
+    <string name="routine_weeks_stay">It stays in My routines, to use another week later.</string>
+    <string name="routine_weeks_have">You already have a routine with this name. These weeks replace the same weeks in it, and the others stay.</string>
+    <string name="routine_weeks_same">You already have this routine.</string>
+    <string name="routine_week_changes">Changes are saved. Share the routine again to send them.</string>
+    <string name="routine_week_share">Share this week</string>
+    <string name="routine_week_subject">Change the subject</string>
+    <string name="routine_week_subject_field">What the week is about</string>
+    <string name="routine_step_in_week">Week %1$d of “%2$s”</string>
+    <string name="routine_step_in_week_unnamed">A step in week %1$d</string>
+    <string name="routine_week_again_lesson">Do it again if it’s already finished</string>
+    <string name="routine_week_again_text">Read it again if it’s already read</string>
+    <string name="routine_week_first_none">It’s on the list from the start of the week. Choose a day if it should wait until then.</string>
+    <string name="routine_week_cards">Everyone who uses this week keeps their own daily goal and number of new cards.</string>
+    <string name="routine_weeks_share_how">To use it, copy this whole message. In OuiLearn, open your routine from Today or Progress, then Change, Paste a routine. The lines below can be changed first.</string>
+    <string name="routine_check_again">Check again</string>
+    <plurals name="routine_lines_left">
+        <item quantity="one">%1$d line left out</item>
+        <item quantity="other">%1$d lines left out</item>
+    </plurals>
+    <string name="routine_errors_rest">What the rest says</string>
+    <plurals name="routine_errors_copy">
+        <item quantity="one">OuiLearn found %1$d thing to correct in this routine. Line 1 is “OuiLearn-routine:2:”.</item>
+        <item quantity="other">OuiLearn found %1$d things to correct in this routine. Line 1 is “OuiLearn-routine:2:”.</item>
+    </plurals>
+    <string name="routine_errors_copy_end">The other lines are fine. Correct these, and send the whole routine again.</string>
+    <string name="routine_errors_send">Send the errors to whoever wrote this, then paste the new one.</string>
+    <string name="routine_errors_send_or">Send them to whoever wrote this, or correct the lines on the left and check again.</string>
+    <string name="routine_error_lesson">No lesson has the name %1$s.</string>
+    <string name="routine_error_text">No text has the name %1$s.</string>
+    <string name="routine_error_topic">No topic has the name %1$s.</string>
+    <string name="routine_error_tense">No tense has the name %1$s.</string>
+    <string name="routine_error_none_close">None is close.</string>
+    <plurals name="routine_error_closest">
+        <item quantity="one">The closest is:</item>
+        <item quantity="other">The closest are:</item>
+    </plurals>
+    <string name="routine_error_own_text">The text “%1$s” isn’t in this message, and you have none with that title. Copy the whole message, with the texts under the routine.</string>
+    <string name="routine_error_no_name_after">The name is missing after “%1$s |”.</string>
+    <string name="routine_error_step">“%1$s” isn’t a step. A step can be %2$s.</string>
+    <string name="routine_error_day">“%1$s” isn’t a day. A step starts with every day, with days such as Mon Wed Fri, or for a lesson or text with a first day such as from Tue.</string>
+    <string name="routine_error_line">This line isn’t complete. It needs a “|” between its parts, as in every day | flashcards.</string>
+    <string name="routine_error_no_number">The number is missing at the end. It can be from 1 to %1$d.</string>
+    <string name="routine_error_number">The number can be from 1 to %1$d. This one is %2$d.</string>
+    <string name="routine_error_no_need">Flashcards and new words take no number, as each learner has their own. The step stays, without the number.</string>
+    <string name="routine_error_one_day">A lesson or text has only one first day, such as from Tue.</string>
+    <string name="routine_error_from">Only a lesson or text can have “from”. This step repeats, so write its days alone.</string>
+    <string name="routine_error_step_twice">This step is in the week already, on line %1$d.</string>
+    <string name="routine_error_no_week">This step comes before the first week. Add a line above it, such as week 1.</string>
+    <string name="routine_error_steps">A week can have up to %1$d steps.</string>
+    <string name="routine_error_date">“%1$s” isn’t a date. Write the year, month, and day, as in 2027-01-11.</string>
+    <string name="routine_error_monday">This date isn’t a Monday. The Monday of that week is %1$s.</string>
+    <string name="routine_error_early">This date isn’t later than the one of the week before.</string>
+    <string name="routine_error_week_number">This week has no number. Write week 1, week 2, and so on.</string>
+    <string name="routine_error_week_order">Week %1$d comes after a week with the same number or a higher one. Its steps are left out too.</string>
+    <string name="routine_error_weeks">A routine can have up to %1$d weeks.</string>
+    <string name="routine_error_about_long">The subject of a week can have up to %1$d characters. This one has %2$d, so its end is cut off.</string>
+    <string name="routine_error_name_long">The name can have up to %1$d characters. This one has %2$d, so its end is cut off.</string>
+    <string name="routine_error_no_name">The name is missing. Under this line, add “course |” and a name.</string>
+    <string name="routine_error_no_end">The routine stops here without “:end”, so the rest of it may be missing.</string>
+    <string name="routine_error_no_weeks">There’s no week in this routine.</string>
+    <string name="routine_error_long">This routine is too long, with %1$s characters. Send it in two parts with the same name.</string>
 
     <!-- Phrase trainers -->
     <string name="phrase_expressions_title">Expressions and idioms</string>

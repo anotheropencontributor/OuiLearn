@@ -298,7 +298,7 @@ internal fun TodayScreen(
                             RoutinePanel(
                                 today.routine, routineNow, listed = stepsListed,
                                 width = if (columnsBelow || beside && stepsFirst) half else room,
-                                RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = { onOpen(RoutineAddRoute) }),
+                                RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = { onOpen(RoutineAddRoute()) }),
                                 modifier.entrance(rememberEntrance(1)),
                                 tight = tight,
                             )

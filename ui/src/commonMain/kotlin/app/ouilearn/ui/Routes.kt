@@ -60,9 +60,18 @@ import kotlinx.serialization.Serializable
 @Serializable object AboutRoute
 @Serializable object RoutineRoute
 
-/** The step of the routine with this [key][app.ouilearn.core.routine.RoutineStep.key]. */
-@Serializable data class RoutineStepRoute(val step: String)
-@Serializable object RoutineAddRoute
+/** The step of the routine with this [key][app.ouilearn.core.routine.RoutineStep.key], or of a [week] of the routine in weeks with the ID [course]. */
+@Serializable data class RoutineStepRoute(val step: String, val course: String? = null, val week: Int? = null)
+@Serializable data class RoutineAddRoute(val course: String? = null, val week: Int? = null)
+
+/** The routine in weeks with this [id]. */
+@Serializable data class CourseRoute(val id: String)
+
+/** One [week] of it. With [first] it was opened right after the routine was kept, so the page with all the weeks isn't under it. */
+@Serializable data class CourseWeekRoute(val id: String, val week: Int, val first: Boolean = false)
+
+/** The message that shares it, or one [week] of it. */
+@Serializable data class ShareCourseRoute(val id: String, val week: Int? = null)
 
 /** [part] is the name of a `RoutinePart`: the goals or the reminder. */
 @Serializable data class RoutinePartRoute(val part: String)

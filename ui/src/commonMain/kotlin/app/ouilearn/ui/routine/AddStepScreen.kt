@@ -83,6 +83,8 @@ import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_any_lesson
 import app.ouilearn.ui.res.routine_any_text
+import app.ouilearn.ui.res.routine_detail_own_goal
+import app.ouilearn.ui.res.routine_detail_own_new
 import app.ouilearn.ui.res.routine_full
 import app.ouilearn.ui.res.routine_group_read
 import app.ouilearn.ui.res.routine_lesson_finished
@@ -103,10 +105,10 @@ import app.ouilearn.ui.res.search_none
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** What a routine can ask for, in groups. [onAdded] opens the page of the new step, where its amount can be changed. */
+/** What a routine or a [week] of one can ask for, in groups. [onAdded] opens the page of the new step, where its amount can be changed. */
 @Composable
-fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
-    val vm = routineViewModel()
+fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: WeekOf? = null) {
+    val vm = routineViewModel(week)
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     var picking by rememberSaveable { mutableStateOf<RoutineKind?>(null) }
@@ -138,7 +140,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
                                 Column(Modifier.bleed(PLACE_INSET)) {
                                     free.forEachIndexed { i, kind ->
                                         if (i > 0) PlaceDivider()
-                                        AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                                        AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested, mine = week == null) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
                                     }
                                 }
                             }
@@ -166,7 +168,7 @@ private val GROUPS = listOf(
 )
 
 @Composable
-private fun AddRow(kind: RoutineKind, amount: Int, onClick: () -> Unit) {
+private fun AddRow(kind: RoutineKind, amount: Int, mine: Boolean, onClick: () -> Unit) {
     val title = when (kind) {
         RoutineKind.Reviews -> kindLabel(kind)
         RoutineKind.Topic -> stringResource(Res.string.routine_one_topic)
@@ -179,6 +181,7 @@ private fun AddRow(kind: RoutineKind, amount: Int, onClick: () -> Unit) {
     val detail = when {
         kind == RoutineKind.Conjugation -> stringResource(Res.string.routine_pick_tense)
         kind.chosen -> stringResource(Res.string.routine_one_you_choose)
+        !mine && kind.linked -> stringResource(if (kind == RoutineKind.Reviews) Res.string.routine_detail_own_goal else Res.string.routine_detail_own_new)
         else -> amountText(kind, amount).orEmpty()
     }
     val presses = remember { MutableInteractionSource() }

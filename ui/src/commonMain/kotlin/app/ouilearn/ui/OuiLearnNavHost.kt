@@ -472,11 +472,14 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 composable<SettingsRoute> { back -> TabBox(tabFrame, reselectTicks[4]) { page(SettingsRoute, back) } }
                 screen<AboutRoute>(width = LargePageWidth) { back -> page(AboutRoute, back) }
                 screen<RoutineRoute>(fullWidth = wide) { back -> page(RoutineRoute, back) }
-                screen<RoutineStepRoute> { back -> page(back.toRoute<RoutineStepRoute>(), back) }
-                screen<RoutineAddRoute>(width = LargePageWidth) { back -> page(RoutineAddRoute, back) }
+                screen<RoutineStepRoute>(fullWidth = wide) { back -> page(back.toRoute<RoutineStepRoute>(), back) }
+                screen<RoutineAddRoute>(width = LargePageWidth) { back -> page(back.toRoute<RoutineAddRoute>(), back) }
+                screen<CourseRoute>(fullWidth = wide) { back -> page(back.toRoute<CourseRoute>(), back) }
+                screen<CourseWeekRoute>(fullWidth = wide) { back -> page(back.toRoute<CourseWeekRoute>(), back) }
+                screen<ShareCourseRoute> { back -> page(back.toRoute<ShareCourseRoute>(), back) }
                 screen<RoutinePartRoute> { back -> page(back.toRoute<RoutinePartRoute>(), back) }
                 screen<RoutineShareRoute> { back -> page(RoutineShareRoute, back) }
-                screen<RoutineGetRoute> { back -> page(back.toRoute<RoutineGetRoute>(), back) }
+                screen<RoutineGetRoute>(fullWidth = wide) { back -> page(back.toRoute<RoutineGetRoute>(), back) }
                 screen<RoutinesRoute> { back -> page(RoutinesRoute, back) }
                 screen<StudyRoute>(fullWidth = true) { back -> page(back.toRoute<StudyRoute>(), back) }
                 screen<EntryRoute>(fullWidth = true) { back -> page(back.toRoute<EntryRoute>(), back) }

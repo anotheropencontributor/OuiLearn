@@ -34,6 +34,9 @@ interface DataServices {
 
     /** The texts the learner added to Reading. */
     val texts: OwnTexts
+
+    /** The routines that change from week to week. */
+    val courses: Courses
     val study: StudyRepository
     val stats: StatsRepository
     val activityProgress: ActivityProgress

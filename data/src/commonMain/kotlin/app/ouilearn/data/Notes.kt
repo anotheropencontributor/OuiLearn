@@ -80,10 +80,12 @@ class Notes internal constructor(
     private val saver: Saver,
     private val idChanges: suspend () -> IdChanges,
 ) {
-    /** The free notes, the last changed first. The learner's own texts are in [OwnTexts]. */
-    fun observeFree(): Flow<List<FreeNoteEntity>> = db.freeNotes().observeAllBut(NoteKind.Text.name)
+    /** The free notes, the last changed first. The learner's own texts are in [OwnTexts], and routines in weeks in [Courses]. */
+    fun observeFree(): Flow<List<FreeNoteEntity>> = db.freeNotes().observeAllBut(listOf(NoteKind.Text.name, NoteKind.Course.name))
 
     internal fun observeTexts(): Flow<List<FreeNoteEntity>> = db.freeNotes().observeOf(NoteKind.Text.name)
+
+    internal fun observeCourses(): Flow<List<FreeNoteEntity>> = db.freeNotes().observeOf(NoteKind.Course.name)
 
     fun observeFree(id: String): Flow<FreeNoteEntity?> = db.freeNotes().observe(id)
 

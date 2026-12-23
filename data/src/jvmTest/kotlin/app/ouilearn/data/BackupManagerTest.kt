@@ -31,6 +31,8 @@ import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.ReadingText
+import app.ouilearn.core.routine.Course
+import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
@@ -565,6 +567,28 @@ class BackupManagerTest {
         manager.reset()
         assertEquals(1, deck.notes.take(manager.readNotes(file, null)).added)
         assertEquals(text, texts.all().single().own)
+    }
+
+    /** A routine in weeks goes with the notes, and the week in use still knows which one it is. */
+    @Test
+    fun aRoutineInWeeksGoesThroughABackup() = runBlocking {
+        deckReady.value = true
+        val content = ContentRepository(SourceAssets())
+        val courses = Courses(deck.notes, OwnTexts(deck.notes, settings), content, settings)
+        val course = Course("Hiver", listOf(CourseWeek(1, about = "Food", items = listOf(RoutineItem(RoutineKind.LeOuLa, 10, days = setOf(1, 3)))), CourseWeek(2)))
+        val id = courses.keep(course).id
+        val routines = Routines(settings, activity, weekOf = courses::weekOf)
+        routines.use(course.weeks.first().toUse(course.name, id))
+        progress.flush()
+        val file = exported()
+        assertEquals("Course", decoded(file).freeNotes.single().kind)
+
+        manager.reset()
+        assertEquals(emptyList<KeptCourse>(), courses.all())
+        assertEquals(0, manager.import(file, null))
+        assertEquals(listOf(KeptCourse(id, course)), courses.all())
+        assertEquals(id to 1, settings.current().routine.let { it.course to it.week })
+        assertTrue(routines.isHeld(settings.current().routine))
     }
 
     @Test

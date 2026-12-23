@@ -62,9 +62,9 @@ data class DeletedNoteEntity(@PrimaryKey val id: String, val deletedAt: Long)
 /** Free notes, and what goes with a note of either kind. Notes on words are in [NoteDao]. */
 @Dao
 interface FreeNoteDao {
-    /** Every free note that isn't of the kind [but], the last changed first. */
-    @Query("SELECT * FROM free_notes WHERE kind != :but ORDER BY updatedAt DESC, id")
-    fun observeAllBut(but: String): Flow<List<FreeNoteEntity>>
+    /** Every free note that isn't of one of the kinds in [but], the last changed first. */
+    @Query("SELECT * FROM free_notes WHERE kind NOT IN (:but) ORDER BY updatedAt DESC, id")
+    fun observeAllBut(but: List<String>): Flow<List<FreeNoteEntity>>
 
     /** Those of [kind], the last made first. */
     @Query("SELECT * FROM free_notes WHERE kind = :kind ORDER BY createdAt DESC, id")

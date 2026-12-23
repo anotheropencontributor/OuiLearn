@@ -1,0 +1,275 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data
+
+import app.ouilearn.core.notes.NoteKind
+import app.ouilearn.core.progress.IdChanges
+import app.ouilearn.core.reading.OwnParagraph
+import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.OwnTextForm
+import app.ouilearn.core.routine.Course
+import app.ouilearn.core.routine.CourseForm
+import app.ouilearn.core.routine.CourseWeek
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.routine.RoutineProblem
+import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.routineStreak
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+/** A routine in weeks must cost the learner no more than any other: no streak, no routine of their own, no step done. */
+class CoursesTest {
+    private val db = memoryDatabase()
+    private val settings = SettingsRepository(testSettingsStore())
+    private val notes = Notes(db, Saver.Once) { IdChanges() }
+    private val texts = OwnTexts(notes, settings)
+
+    /** Monday, in the first of the weeks below. */
+    private val monday = 20_465L
+    private var today = monday
+    private fun now() = (today * 24 + 12) * 3_600_000L
+    private val courses = Courses(notes, texts, ContentRepository(SourceAssets()), settings, ::now)
+    private val activity by lazy { testProgress(db) { today }.activity }
+    private val routines by lazy { Routines(settings, activity, ::now, courses::weekOf) }
+
+    private val weekdays = setOf(1, 2, 3, 4, 5)
+    private val gender = RoutineItem(RoutineKind.LeOuLa, 10, days = weekdays)
+    private val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a1-cafe", days = setOf(3))
+    private val sent = Course(
+        "French 102",
+        listOf(
+            CourseWeek(1, monday, "Food", listOf(gender, lesson)),
+            CourseWeek(2, monday + 7, null, listOf(gender.copy(target = 20), RoutineItem(RoutineKind.Mistakes, 1, days = setOf(6)))),
+            CourseWeek(3, monday + 14, "A week off"),
+            CourseWeek(4, monday + 21, "Past", listOf(RoutineItem(RoutineKind.Conjugation, 15, "PasseCompose", days = Routine.ALL_DAYS))),
+        ),
+    )
+    private val mine = Routine(name = "Moi", items = listOf(RoutineItem(RoutineKind.Reviews), RoutineItem(RoutineKind.Situations)))
+
+    @Before
+    fun setUp() = runBlocking { settings.update { it.copy(onboarded = true, dayStartHour = 4, routine = mine) } }
+
+    @After
+    fun tearDown() = db.close()
+
+    private suspend fun use(id: String, number: Int) = courses.get(id)!!.let { routines.use(it.week(number)!!.toUse(it.name, id)) }
+    private suspend fun routine() = settings.current().routine
+    private suspend fun saved() = settings.current().savedRoutines
+
+    @Test
+    fun aCourseIsKeptAsItWasAndIsNoNoteOrText() = runBlocking {
+        val note = notes.add("Cours", "le subjonctif")
+        val id = courses.keep(sent).id
+        assertEquals(sent, courses.get(id))
+        assertEquals(listOf(KeptCourse(id, sent)), courses.all())
+        assertEquals(listOf(note), notes.observeFree().first().map { it.id })
+        assertTrue(texts.all().isEmpty())
+        // My notes in 2.0.0-beta.1 shows it like this.
+        val row = db.readNotes(setOf(id)).free.single()
+        assertEquals("Course" to "French 102", row.kind to row.title)
+        assertTrue(row.text, "\nweek 1 | 2026-01-12 | Food\nMon Tue Wed Thu Fri | le or la | 10\nfrom Wed | lesson | a1-cafe" in "\n${row.text}")
+    }
+
+    @Test
+    fun aNewWeekTakesThePlaceOfTheLastOne() = runBlocking {
+        val id = courses.keep(sent).id
+        for (week in listOf(1, 2, 4, 1, 2)) {
+            assertNotNull(use(id, week))
+            assertEquals(id to week, routine().let { it.course to it.week })
+            assertEquals("only the learner's own routine is kept", listOf("Moi"), saved().map { it.name })
+        }
+        // The learner's own comes back whole, and the week stays in the course.
+        routines.use(saved().single())
+        assertEquals(mine.items to null, routine().let { it.items to it.course })
+        assertTrue(saved().isEmpty())
+    }
+
+    @Test
+    fun aWeekTheLearnerChangedIsKeptOnce() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        settings.update { it.copy(routine = it.routine.plusSteps(Routine(items = listOf(RoutineItem(RoutineKind.Expressions))))) }
+        val before = use(id, 2)!!
+        assertEquals(listOf(1, null), saved().map { it.week })
+        assertTrue(saved().first().items.any { it.kind == RoutineKind.Expressions })
+        settings.update { it.copy(routine = it.routine.withDays(RoutineStep(RoutineKind.Mistakes), setOf(7))) }
+        use(id, 4)
+        assertEquals("the last one the learner changed", listOf(2, null), saved().map { it.week })
+        routines.undo(before)
+        assertEquals(1 to listOf<Int?>(null), routine().week to saved().map { it.week })
+        // Without its course it is a routine like any other.
+        use(id, 4)
+        courses.delete(id)
+        routines.use(mine.copy(name = "Autre"))
+        assertEquals(listOf<Int?>(4, 1, null), saved().map { it.week })
+    }
+
+    /** Someone with as many saved routines as there can be goes from week to week all the same. */
+    @Test
+    fun aCourseWorksWhereNothingMoreCanBeSaved() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        val full = (1..Routine.MAX_SAVED).map { mine.copy(name = "R$it") }
+        settings.update { it.copy(savedRoutines = full) }
+        assertNotNull(use(id, 2))
+        assertEquals(2 to full.size, routine().week to saved().size)
+        settings.update { it.copy(routine = it.routine.withDays(RoutineStep(RoutineKind.Mistakes), setOf(7))) }
+        assertNull("the learner's change would be lost", use(id, 4))
+        assertEquals(2, routine().week)
+    }
+
+    /** What was done today counts in the next week too, and so do the days in a row. */
+    @Test
+    fun aNewWeekKeepsWhatWasDone() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        suspend fun streak(): Int {
+            val now = routine()
+            return routineStreak(activity.routineDays.value, today) { activity.restDays.value.isRest(it, now) }
+        }
+        for (day in monday..monday + 6) {
+            today = day
+            activity.catchUpRestDays(day, routine())
+            if (routine().isRoutineDay(Routine.isoDayOf(day))) activity.recordRoutineDone(day)
+        }
+        assertEquals(5, streak())
+        // Week 2 asks for something on Saturdays, but this Saturday was a rest day when it came.
+        today = monday + 7
+        activity.catchUpRestDays(today, routine())
+        use(id, 2)
+        assertEquals(5, streak())
+        activity.recordRoutineDone(today)
+        assertEquals(6, streak())
+        use(id, 4)
+        use(id, 1)
+        assertEquals("changing back and forth costs nothing", 6, streak())
+    }
+
+    @Test
+    fun aChangedWeekGoesIntoTheRoutineInUse() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        assertEquals("the date of the week and its day", monday + 2, routine().items.last().from)
+        val conjugation = RoutineItem(RoutineKind.Conjugation, 10, "Present", days = setOf(1))
+        courses.change(id, 1) { week -> week.copy(items = week.items.map { if (it.kind == RoutineKind.LeOuLa) it.copy(target = 15) else it } + conjugation) }
+        assertEquals(listOf(15, 1, 10), routine().items.map { it.target })
+        assertEquals("no other step moved", monday + 2, routine().items[1].from)
+        assertEquals(3, courses.get(id)!!.week(1)!!.items.size)
+        assertEquals("the other weeks", sent.weeks.drop(1), courses.get(id)!!.weeks.drop(1))
+        assertTrue(routines.isHeld(routine()))
+
+        // A lesson that is done and taken out stays out. One added to the week comes in.
+        routines.carryOn(setOf(lesson.step))
+        assertTrue(routines.isHeld(routine()))
+        val text = RoutineItem(RoutineKind.NamedText, of = "candide")
+        courses.change(id, 1) { it.copy(items = it.items + text) }
+        assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.Conjugation, RoutineKind.NamedText), routine().items.map { it.kind })
+
+        // The learner's own changes win, and another week leaves the routine alone.
+        routines.add(RoutineStep(RoutineKind.Expressions), again = false)
+        val own = routine()
+        courses.change(id, 1) { it.copy(items = it.items.drop(1)) }
+        courses.change(id, 2) { it.copy(items = it.items.drop(1)) }
+        assertEquals(own, routine())
+        assertFalse(routines.isHeld(own))
+        // A week off leaves the learner with what they had.
+        use(id, 4)
+        courses.change(id, 4) { it.copy(items = emptyList()) }
+        assertEquals(1, routine().items.size)
+    }
+
+    @Test
+    fun aRoutineThatChangedIsPutInThePlaceOfTheOneItWas() = runBlocking {
+        val id = courses.keep(sent).id
+        use(id, 1)
+        val later = sent.updatedBy(Course(sent.name, listOf(CourseWeek(1, monday, "Food", listOf(gender.copy(target = 30), lesson)))))
+        val kept = courses.keep(later, onto = id)
+        assertEquals(id, kept.id)
+        assertEquals(30 to later, routine().items.first().target to courses.all().single().course)
+        kept.undo()
+        assertEquals(10 to sent, routine().items.first().target to courses.all().single().course)
+        // One that isn't there any more becomes a new one.
+        val back = courses.delete(id)
+        assertTrue(courses.all().isEmpty())
+        val other = courses.keep(later, onto = id)
+        assertEquals(listOf(other.id), courses.all().map { it.id })
+        back()
+        assertEquals(sent, courses.get(id))
+        courses.rename(id, " Winter ")
+        assertEquals("Winter", courses.get(id)!!.name)
+        assertEquals("Winter", routine().name)
+    }
+
+    @Test
+    fun textsComeAndGoWithTheirCourse() = runBlocking {
+        val poem = OwnText("Un poème", listOf(OwnParagraph("Un vers")))
+        val song = OwnText("Une chanson", listOf(OwnParagraph("La la la")))
+        val here = texts.add(poem)
+        val lines = "OuiLearn-routine:2:\ncourse | Textes\nweek 1\nfrom Tue | my text | Un poème\nfrom Wed | my text | Une chanson\nweek 2\nfrom Mon | my text | Une chanson\nfrom Tue | my text | Perdu\n:end"
+        // A text with a wrong line may have lost more, so it doesn't count.
+        val broken = courses.arriving("$lines\n\n" + OwnTextForm.write(song).replace("fr |", "level | B3\nfr |"))!!
+        assertEquals(listOf("Une chanson", "Une chanson", "Perdu").map { RoutineProblem.NoSuchOwnText(it) }, broken.read.errors.map { it.problem })
+        val arriving = courses.arriving("$lines\n\n${OwnTextForm.write(song)}\n\n${OwnTextForm.write(OwnText("Autre", song.paragraphs))}")!!
+        assertEquals(listOf(RoutineProblem.NoSuchOwnText("Perdu")), arriving.read.errors.map { it.problem })
+        assertEquals("only the one that a step asks for and that isn't here", listOf(song), arriving.texts.values.toList())
+        val step = arriving.read.course!!.weeks[1].items.single().step
+        assertEquals("Une chanson", arriving.names.titleOf(step))
+
+        val kept = courses.keep(arriving.read.course!!, arriving.texts)
+        val new = texts.all().first().id
+        assertEquals(listOf(here, new, new), courses.get(kept.id)!!.weeks.flatMap { week -> week.items.map { it.of } })
+        assertTrue("a second time nothing is new", courses.arriving("$lines\n\n${OwnTextForm.write(song)}")!!.texts.isEmpty())
+
+        use(kept.id, 1)
+        val back = texts.delete(new)
+        assertEquals(listOf(listOf(here), emptyList()), courses.get(kept.id)!!.weeks.map { week -> week.items.map { it.of } })
+        assertEquals(listOf(here), routine().items.map { it.of })
+        back()
+        assertEquals(kept.course, courses.get(kept.id))
+        assertEquals(listOf(here, new), routine().items.map { it.of })
+        kept.undo()
+        assertEquals(listOf(here), texts.all().map { it.id })
+        assertNull(courses.arriving("Bonjour"))
+        assertNull(CourseForm.only("OuiLearn-routine:1:AAAA"))
+    }
+
+    @Test
+    fun aMessageLeavesOutTheStepsOfADeletedText() = runBlocking {
+        val poem = OwnText("Un poème", listOf(OwnParagraph("Un vers")))
+        val steps = listOf(texts.add(poem), "note-gone").map { RoutineItem(RoutineKind.NamedText, of = it) }
+        val (lines, sent) = courses.message(Course("Textes", listOf(CourseWeek(1, items = steps))))
+        assertEquals("OuiLearn-routine:2:\ncourse | Textes\nweek 1\nevery day | my text | Un poème\n:end", lines)
+        assertEquals(listOf(poem), sent)
+    }
+
+    /** A topic that was renamed since is found under its new ID, as in the settings. */
+    @Test
+    fun aRenamedTopicIsFound() = runBlocking {
+        val renamed = object : AssetLoader {
+            override fun read(path: String) = if (path == "deck/ids.json") """{"topics": {"renamed": {"cuisine": "food"}}}""" else SourceAssets().read(path)
+        }
+        val courses = Courses(notes, texts, ContentRepository(renamed), settings)
+        val id = notes.add("Vieux", "week 1\nevery day | topic | cuisine | 10", NoteKind.Course)
+        val now = Course("Vieux", listOf(CourseWeek(1, items = listOf(RoutineItem(RoutineKind.Topic, 10, "food", Routine.ALL_DAYS)))))
+        assertEquals(now to now, courses.get(id) to courses.all().single().course)
+    }
+}

@@ -347,7 +347,9 @@ class PhraseDrill(
         PhraseExercise.Meaning, PhraseExercise.InFrench -> item.meanings.isNotEmpty() && enoughDistractors(item)
     }
 
-    private fun enoughDistractors(item: PhraseItem) = pool.count { !clashes(item, it) } >= CHOICES - 1
+    /** Stops at the third: this is asked of every phrase and kind of question tried for a round. */
+    private fun enoughDistractors(item: PhraseItem) =
+        pool.asSequence().filter { !clashes(item, it) }.take(CHOICES - 1).count() == CHOICES - 1
 
     /**
      * Three phrases that can't also be right, the closest in level first. Where the choices are

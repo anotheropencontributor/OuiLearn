@@ -75,6 +75,7 @@ import app.ouilearn.ui.components.OverviewBox
 import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
@@ -90,6 +91,7 @@ import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
@@ -163,7 +165,7 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
         val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
         LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
             BoxWithConstraints {
-                val columns = if (LocalWideLayout.current) (maxWidth / (MISTAKE_WIDTH * readingScale())).toInt().coerceIn(1, MOST_COLUMNS) else 1
+                val columns = if (LocalWideLayout.current && maxWidth > ReadableWidth) (maxWidth / (MISTAKE_WIDTH * readingScale())).toInt().coerceIn(1, MOST_COLUMNS) else 1
                 LazyColumn(
                     Modifier.fillMaxSize(), state = cueList,
                     contentPadding = PaddingValues(vertical = 8.dp),
@@ -180,7 +182,7 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
                         }
                         items(data.mistakes.filter { it.category == category.id }.chunked(columns), key = { it.first().id }) { row ->
                             Row {
-                                row.forEach { m -> MistakeRow(m, Modifier.weight(1f)) { onOpen(m.id) } }
+                                row.forEach { m -> MistakeRow(m, Modifier.weight(1f).readWhole()) { onOpen(m.id) } }
                                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }

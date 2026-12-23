@@ -87,11 +87,13 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
@@ -340,7 +342,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
             val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
             LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                 BoxWithConstraints {
-                    val columns = if (LocalWideLayout.current) (maxWidth / (WORD_WIDTH * readingScale())).toInt().coerceIn(1, MOST_COLUMNS) else 1
+                    val columns = if (LocalWideLayout.current && maxWidth > ReadableWidth) (maxWidth / (WORD_WIDTH * readingScale())).toInt().coerceIn(1, MOST_COLUMNS) else 1
                     LazyColumn(Modifier.fillMaxSize(), state = cueList, contentPadding = PaddingValues(bottom = 24.dp)) {
                         item {
                             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -380,11 +382,11 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
                             }
                         }
                         items(shown.chunked(columns), key = { it.first().id }) { row ->
-                            Row(Modifier.height(IntrinsicSize.Min)) {
+                            Row(if (columns > 1) Modifier.height(IntrinsicSize.Min) else Modifier) {
                                 row.forEach { w ->
-                                    Column(Modifier.weight(1f).fillMaxHeight()) {
+                                    Column(Modifier.weight(1f).then(if (columns > 1) Modifier.fillMaxHeight().readWhole() else Modifier)) {
                                         WordRow(w, w.id in ui.selected, onToggle = { vm.toggle(w.id) }, onOpen = { opened = true; onOpenEntry(w.id) })
-                                        Spacer(Modifier.weight(1f))
+                                        if (columns > 1) Spacer(Modifier.weight(1f))
                                         HorizontalDivider(Modifier.padding(start = 64.dp, end = 16.dp))
                                     }
                                 }

@@ -119,6 +119,7 @@ import app.ouilearn.ui.components.keepResult
 import app.ouilearn.ui.components.missedHeading
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.rewardsItem
 import app.ouilearn.ui.components.setupItem
@@ -717,7 +718,7 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
                 // Two columns of phrases, each as long as its own phrases make it.
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
                     repeat(2) { column ->
-                        Column(Modifier.weight(1f)) {
+                        Column(Modifier.weight(1f).readWhole()) {
                             phrases.filterIndexed { i, _ -> i % 2 == column }.forEachIndexed { i, item ->
                                 PhraseOfTheDay(item, kind, another = column + i > 0, settings, onOpen, top = if (i == 0) 0.dp else Spacing.m)
                             }

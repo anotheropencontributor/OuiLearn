@@ -104,9 +104,9 @@ import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.keepWithNext
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.studyToday
 import app.ouilearn.ui.frenchUi
@@ -422,10 +422,14 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
     val french = frenchUi()
     @Composable
     fun rules(gender: NounGender, modifier: Modifier = Modifier) {
-        Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(modifier.readWhole(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Section(stringResource(if (gender == NounGender.Feminine) Res.string.gender_feminine_endings else Res.string.gender_masculine_endings))
             val across = if (layout == TrainerLayout.Large) 2 else 1
             file.endings.filter { it.gender == gender }.chunked(across).forEach { rules ->
+                if (across == 1) {
+                    RuleRow(rules.single(), Modifier.fillMaxWidth(), onClick = { onBrowse(rules.single().ending) })
+                    return@forEach
+                }
                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     rules.forEach { rule -> RuleRow(rule, Modifier.weight(1f).fillMaxHeight(), onClick = { onBrowse(rule.ending) }) }
                     repeat(across - rules.size) { Spacer(Modifier.weight(1f)) }
@@ -447,21 +451,23 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
         }
 
         FlowColumns(minWidth = TEXT_WIDTH, most = 3, gap = Spacing.xxl, spacing = 12.dp) {
-            Section(stringResource(Res.string.gender_verb_compounds))
-            Text(stringResource(Res.string.gender_verb_compounds_body), style = MaterialTheme.typography.bodyMedium)
+            part(keptWithNext = true) { Section(stringResource(Res.string.gender_verb_compounds)) }
+            part { Text(stringResource(Res.string.gender_verb_compounds_body), style = MaterialTheme.typography.bodyMedium) }
 
-            Section(stringResource(Res.string.gender_doubles))
-            Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium)
+            part(keptWithNext = true) { Section(stringResource(Res.string.gender_doubles)) }
+            part { Text(stringResource(Res.string.gender_doubles_body), style = MaterialTheme.typography.bodyMedium) }
             file.doubles.forEach { d ->
-                Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
-                    Text("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", style = MaterialTheme.typography.bodyLarge)
+                part(keptWithNext = true) {
+                    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text("le ${d.term} · ${if (french) fr(d.masculine.fr) else en(d.masculine.en)}", style = MaterialTheme.typography.bodyLarge)
+                        Text("la ${d.term} · ${if (french) fr(d.feminine.fr) else en(d.feminine.en)}", style = MaterialTheme.typography.bodyLarge)
+                    }
                 }
-                HorizontalDivider()
+                part { HorizontalDivider() }
             }
 
-            Section(stringResource(Res.string.gender_elision))
-            Text(stringResource(Res.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium)
+            part(keptWithNext = true) { Section(stringResource(Res.string.gender_elision)) }
+            part { Text(stringResource(Res.string.gender_elision_body), style = MaterialTheme.typography.bodyMedium) }
         }
     }
 }
@@ -472,7 +478,7 @@ private fun Section(title: String) {
         title,
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.keepWithNext().padding(top = 12.dp).semantics { heading() },
+        modifier = Modifier.padding(top = 12.dp).semantics { heading() },
     )
 }
 

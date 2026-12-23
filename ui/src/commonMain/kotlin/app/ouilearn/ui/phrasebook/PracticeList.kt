@@ -67,6 +67,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.practiceLinks
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.grammar_title
@@ -122,10 +123,12 @@ fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPa
                     }
                     TileGroup(Res.string.practice_phrases, PHRASES, tall, onOpen)
                 } else {
-                    FlowColumns(minWidth = GROUP_WIDTH, gap = Spacing.xxl, spacing = Spacing.xl) {
-                        Group(Res.string.grammar_title, GRAMMAR, onOpen)
-                        Group(Res.string.practice_listening, LISTENING, onOpen)
-                        Group(Res.string.practice_phrases, PHRASES, onOpen)
+                    // Side by side only where they would not all be in sight, or they leave the lower half empty.
+                    val most = if (this@BoxWithConstraints.maxHeight >= ONE_COLUMN_FROM) 1 else 2
+                    FlowColumns(minWidth = GROUP_WIDTH, most = most, gap = Spacing.xxl, spacing = Spacing.xl) {
+                        part { Group(Res.string.grammar_title, GRAMMAR, onOpen) }
+                        part { Group(Res.string.practice_listening, LISTENING, onOpen) }
+                        part { Group(Res.string.practice_phrases, PHRASES, onOpen) }
                     }
                 }
             }
@@ -173,6 +176,9 @@ private fun Group(title: StringResource, places: List<SearchPlace>, onOpen: (Any
 /** The narrowest a group of rows gets beside another. */
 private val GROUP_WIDTH = 340.dp
 
+/** From this height the groups fill the page one under the other. */
+private val ONE_COLUMN_FROM = 800.dp
+
 /** From this width everything to practise with is a tile, four to a row. */
 private val TILES_FROM = 1100.dp
 private val LOWEST_TILE = 112.dp
@@ -182,7 +188,7 @@ private val AROUND_THE_TILES = 250.dp
 /** [places] as tiles side by side, each [height] tall. */
 @Composable
 private fun TileGroup(title: StringResource, places: List<SearchPlace>, height: Dp, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier) {
+    Column(modifier.readWhole()) {
         GroupHeading(stringResource(title), Modifier.padding(bottom = Spacing.m))
         Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
             places.forEach { place ->

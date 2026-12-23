@@ -125,19 +125,21 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
                 ForecastCard(o)
                 CardsCard(o.counts, Modifier.entrance(rememberEntrance(4)))
             }
-        }, three = o?.let {
-            listOf(
-                { CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0))) },
-                {
+        }, three = listOf(
+            { if (o != null) CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0))) },
+            {
+                if (o != null) {
                     Figures(o)
                     CardsCard(o.counts, Modifier.entrance(rememberEntrance(4)))
-                },
-                {
+                }
+            },
+            {
+                if (o != null) {
                     LastDaysCard(o, Modifier.entrance(rememberEntrance(2)))
                     ForecastCard(o)
-                },
-            )
-        })
+                }
+            },
+        ))
         ProgressPart.LessonsAndReading -> {
             val lessons by vm.lessons.collectAsStateWithLifecycle()
             val texts by vm.texts.collectAsStateWithLifecycle()

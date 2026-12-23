@@ -156,6 +156,7 @@ import app.ouilearn.ui.components.practiceLinks
 import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readAs
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
@@ -397,7 +398,7 @@ private fun LearnPage(
             fun LazyListScope.examples(lines: List<LessonLine>) = lines.chunked(columns).forEach { row ->
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(PairedGap)) {
-                        row.forEach { Box(Modifier.weight(1f)) { Example(it, onSpeak, marks, onWord, ui.settings.lessonTranslations) } }
+                        row.forEach { Box(Modifier.weight(1f).readWhole()) { Example(it, onSpeak, marks, onWord, ui.settings.lessonTranslations) } }
                         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }

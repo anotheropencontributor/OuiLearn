@@ -111,11 +111,11 @@ fun TrainerPage(
                         Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.s),
                         horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
                     ) {
-                        Column(Modifier.weight(1f).onSizeChanged { told(0, it.height) }) {
+                        Column(Modifier.weight(1f).readWhole().onSizeChanged { told(0, it.height) }) {
                             card()
                             worth(shape)
                         }
-                        Column(Modifier.weight(if (shape == TrainerLayout.Large) LARGE_SHARE else 1f).onSizeChanged { told(1, it.height) }) { choices(shape) }
+                        Column(Modifier.weight(if (shape == TrainerLayout.Large) LARGE_SHARE else 1f).readWhole().onSizeChanged { told(1, it.height) }) { choices(shape) }
                     }
                     if (rest != null) {
                         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)) { rest(shape) }

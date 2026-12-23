@@ -75,6 +75,7 @@ import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.entrance
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.tabPageBottom
@@ -273,33 +274,33 @@ fun StatsScreen(
             }
             pages(o)
         },
-        three = data?.let { o ->
-            settings?.let { s ->
-                listOf(
-                    {
-                        KnownPanel(o, s.startLevel, Modifier.entrance(rememberEntrance(0)))
-                        lastDays(o)
-                        ForecastCard(o)
-                    },
-                    {
-                        routineOrWeek(o)
-                        lessonShares()
-                        SharesPanel(stringResource(Res.string.info_reading_title), texts, onOpen = { onOpenStep(RoutineStep(RoutineKind.Readings)) }, Modifier.entrance(rememberEntrance(4)))
-                    },
-                    {
-                        calendar(o)
-                        slippingWords(s)
-                        pages(o)
-                    },
-                )
-            }
-        },
+        three = listOf(
+            column@{
+                val o = data ?: return@column
+                val s = settings ?: return@column
+                KnownPanel(o, s.startLevel, Modifier.entrance(rememberEntrance(0)))
+                lastDays(o)
+                ForecastCard(o)
+            },
+            column@{
+                routineOrWeek(data ?: return@column)
+                lessonShares()
+                SharesPanel(stringResource(Res.string.info_reading_title), texts, onOpen = { onOpenStep(RoutineStep(RoutineKind.Readings)) }, Modifier.entrance(rememberEntrance(4)))
+            },
+            column@{
+                val o = data ?: return@column
+                calendar(o)
+                slippingWords(settings ?: return@column)
+                pages(o)
+            },
+        ),
     )
 }
 
 /**
  * What Progress and its pages stand in: [left] over [right] on a phone, two columns where there is
- * room for both, and [three] in a large window. [tab] is for the page the tab opens, which clears the tab bar at its foot.
+ * room for both, and [three] in a large window, whether they are [ready] or not, so that the title
+ * doesn't move once they are. [tab] is for the page the tab opens, which clears the tab bar at its foot.
  */
 @Composable
 internal fun ProgressFrame(
@@ -312,7 +313,7 @@ internal fun ProgressFrame(
 ) = BoxWithConstraints(Modifier.fillMaxSize()) {
     val threeColumns = three.takeIf { LocalWideLayout.current && maxWidth >= THREE_COLUMN_WIDTH * readingScale() }
     val twoColumns = right != null && LocalWideLayout.current && maxWidth >= TWO_COLUMN_WIDTH
-    PageColumn(if (threeColumns != null) LargePageWidth else if (twoColumns) TWO_COLUMN_MAX_WIDTH else ReadableWidth) {
+    PageColumn(if (threeColumns != null) LargePageWidth else if (twoColumns) TWO_COLUMN_MAX_WIDTH * readingScale() else ReadableWidth) {
         PageScaffold(topBar = bar) { padding ->
             if (!ready) return@PageScaffold
             val scroll = rememberScrollState()
@@ -333,12 +334,12 @@ internal fun ProgressFrame(
                 ) {
                     if (threeColumns != null) {
                         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
-                            threeColumns.forEach { column -> Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { column() } }
+                            threeColumns.forEach { column -> Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { column() } }
                         }
                     } else if (twoColumns) {
                         Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { left(true) }
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { right(true) }
+                            Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { left(true) }
+                            Column(Modifier.weight(1f).readWhole(), verticalArrangement = Arrangement.spacedBy(16.dp)) { right(true) }
                         }
                     } else {
                         left(false)

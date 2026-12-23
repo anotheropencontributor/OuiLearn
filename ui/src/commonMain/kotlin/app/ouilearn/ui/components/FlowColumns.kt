@@ -11,30 +11,34 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.Layout
-import androidx.compose.ui.layout.Measurable
-import androidx.compose.ui.layout.ParentDataModifier
+import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.Spacing
 
-/** Keeps a heading in a [FlowColumns] in the same column as what comes after it. */
-fun Modifier.keepWithNext(): Modifier = then(KeepWithNext)
+/** The parts of a [FlowColumns], in the order they are read. */
+class FlowParts internal constructor() {
+    internal class Part(val keptWithNext: Boolean, val content: @Composable () -> Unit)
 
-private object KeepWithNext : ParentDataModifier {
-    override fun Density.modifyParentData(parentData: Any?): Any = KeepWithNext
+    internal val parts = mutableListOf<Part>()
+
+    /** A heading is [keptWithNext], so that it doesn't end a column. */
+    fun part(keptWithNext: Boolean = false, content: @Composable () -> Unit) {
+        parts += Part(keptWithNext, content)
+    }
 }
 
-private val Measurable.keptWithNext: Boolean get() = parentData === KeepWithNext
-
 /**
- * Its children one under the other, going on at the top of the next column as the text of a newspaper
- * does. There are as many columns of at least [minWidth] as fit, [most] of them at the most, and they
- * end about level. A screen reader goes down each column in turn. With one column it is a plain list.
+ * Parts one under the other, going on at the top of the next column as the text of a newspaper does.
+ * There are as many columns of at least [minWidth] as fit, [most] of them at the most, and they end
+ * about level. A screen reader goes down each column in turn. With one column it is a plain list.
  */
 @Composable
 fun FlowColumns(
@@ -43,15 +47,24 @@ fun FlowColumns(
     most: Int = 2,
     gap: Dp = Spacing.xl,
     spacing: Dp = 0.dp,
-    content: @Composable () -> Unit,
+    content: FlowParts.() -> Unit,
 ) {
-    Layout(content, modifier) { measurables, constraints ->
+    val parts = FlowParts().apply(content).parts
+    Layout(
+        content = {
+            // Android's screen reader goes by where things stand unless it is told the order.
+            parts.forEachIndexed { i, part ->
+                Box(Modifier.semantics { isTraversalGroup = true; traversalIndex = i.toFloat() }) { part.content() }
+            }
+        },
+        modifier = modifier.readWhole(),
+    ) { measurables, constraints ->
         val across = gap.roundToPx()
         val down = spacing.roundToPx()
         val columns = ((constraints.maxWidth + across) / (minWidth.roundToPx() + across)).coerceIn(1, most)
         val width = (constraints.maxWidth - across * (columns - 1)) / columns
         val children = measurables.map { it.measure(Constraints(minWidth = 0, maxWidth = width)) }
-        val starts = columnStarts(children.map { it.height }, measurables.map { it.keptWithNext }, columns, down)
+        val starts = columnStarts(children.map { it.height }, parts.map { it.keptWithNext }, columns, down)
         val heights = starts.mapIndexed { i, from -> stackHeight(children.subList(from, starts.getOrElse(i + 1) { children.size }).map { it.height }, down) }
         layout(constraints.maxWidth, (heights.maxOrNull() ?: 0).coerceAtLeast(constraints.minHeight)) {
             starts.forEachIndexed { i, from ->

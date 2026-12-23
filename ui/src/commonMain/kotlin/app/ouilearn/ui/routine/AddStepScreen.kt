@@ -132,12 +132,14 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit) {
                     GROUPS.forEach { (heading, kinds) ->
                         val free = kinds.filter { it.chosen || RoutineStep(it) !in taken }
                         if (free.isEmpty()) return@forEach
-                        Column {
-                            GroupHeading(stringResource(heading), Modifier.padding(bottom = Spacing.xs))
-                            Column(Modifier.bleed(PLACE_INSET)) {
-                                free.forEachIndexed { i, kind ->
-                                    if (i > 0) PlaceDivider()
-                                    AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                        part {
+                            Column {
+                                GroupHeading(stringResource(heading), Modifier.padding(bottom = Spacing.xs))
+                                Column(Modifier.bleed(PLACE_INSET)) {
+                                    free.forEachIndexed { i, kind ->
+                                        if (i > 0) PlaceDivider()
+                                        AddRow(kind, if (kind == RoutineKind.Reviews) settings?.dailyGoal ?: 0 else if (kind == RoutineKind.NewWords) settings?.newPerDay ?: 0 else kind.suggested) { if (kind.chosen) picking = kind else add(RoutineStep(kind)) }
+                                    }
                                 }
                             }
                         }

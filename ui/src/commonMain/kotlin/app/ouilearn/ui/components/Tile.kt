@@ -151,20 +151,24 @@ private fun BoxWithConstraintsScope.tileFit(tiles: List<Tile>, columns: Int, nam
     val names = tiles.map { it.name }
     val chosen = tiles.mapNotNull { it.chosen }
     val inset = if (nameLines == 1) Spacing.l else Spacing.m
-    return tileFits(columns, nameLines, inset, style.fontSize).firstOrNull { fit ->
+    return tileFits(tiles.size, columns, nameLines, inset, style.fontSize).firstOrNull { fit ->
         val room = (maxWidth - TILE_GAP * (fit.columns - 1)) / fit.columns - inset * 2
         labelsFit(names, room, style, min = fit.nameSize, lines = nameLines) &&
             labelsFit(chosen, room - TILE_ICON - Spacing.s, small, min = small.fontSize)
     }
 }
 
-private fun tileFits(columns: Int, nameLines: Int, inset: Dp, size: TextUnit): List<TileFit> =
-    (columns downTo minOf(columns, 2)).map { TileFit(it, nameLines, inset, size) } +
+/** What to try for [count] tiles, best first. In a wide grid, no tile is left alone in the last row. */
+private fun tileFits(count: Int, columns: Int, nameLines: Int, inset: Dp, size: TextUnit): List<TileFit> =
+    (columns downTo minOf(columns, 2)).filter { it <= NARROW_GRID || count % it != 1 }.map { TileFit(it, nameLines, inset, size) } +
         if (nameLines == 1) emptyList() else listOf(0.95f, 0.9f, 0.83f).map { TileFit(2, nameLines, inset, size * it) }
 
 /** Between two tiles, across and down. */
 internal val TILE_GAP = 10.dp
 private val TILE_ICON = 32.dp
+
+/** A grid of up to this many columns keeps them, even with a tile alone at its end. */
+private const val NARROW_GRID = 4
 private val TILE_BAR = 4.dp
 
 /** Whether text is well above its usual size, by the app's setting or the device's. */

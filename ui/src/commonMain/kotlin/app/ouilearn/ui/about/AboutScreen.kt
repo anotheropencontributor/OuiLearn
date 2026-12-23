@@ -41,7 +41,6 @@ import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.Tip
-import app.ouilearn.ui.components.keepWithNext
 import app.ouilearn.ui.platform.appVersion
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_ai_body
@@ -164,6 +163,8 @@ fun AboutScreen(onBack: () -> Unit) {
     ) { padding ->
         val cueScroll = rememberScrollState()
         ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.padding(padding).fillMaxSize()) {
+            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+            val openUrl: (String) -> Unit = { url -> val _ = runCatching { uriHandler.openUri(url) } }
             FlowColumns(
                 minWidth = COLUMN_WIDTH,
                 modifier = Modifier.fillMaxSize().verticalScroll(cueScroll).padding(horizontal = Spacing.l, vertical = 20.dp),
@@ -171,50 +172,54 @@ fun AboutScreen(onBack: () -> Unit) {
                 gap = COLUMN_GAP,
                 spacing = 12.dp,
             ) {
-                val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-                val openUrl: (String) -> Unit = { url -> val _ = runCatching { uriHandler.openUri(url) } }
-                Text("${stringResource(Res.string.app_name)} $version", style = MaterialTheme.typography.headlineSmall)
-                Text(stringResource(Res.string.about_author, AUTHOR), style = MaterialTheme.typography.titleMedium)
-                Text(stringResource(Res.string.about_body), style = MaterialTheme.typography.bodyLarge)
-                Text(
-                    buildAnnotatedString {
-                        append(stringResource(Res.string.about_source))
-                        append(" ")
-                        withLink(LinkAnnotation.Url(SOURCE_URL, linkStyle) { openUrl(SOURCE_URL) }) { append(wrapping(SOURCE_URL)) }
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium)
-                val teacher = stringResource(Res.string.about_teacher)
-                Text(
-                    buildAnnotatedString {
-                        withLink(LinkAnnotation.Url(TEACHER_URL, linkStyle) { openUrl(TEACHER_URL) }) { append(teacher) }
-                    },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                part { Text("${stringResource(Res.string.app_name)} $version", style = MaterialTheme.typography.headlineSmall) }
+                part { Text(stringResource(Res.string.about_author, AUTHOR), style = MaterialTheme.typography.titleMedium) }
+                part { Text(stringResource(Res.string.about_body), style = MaterialTheme.typography.bodyLarge) }
+                part {
+                    Text(
+                        buildAnnotatedString {
+                            append(stringResource(Res.string.about_source))
+                            append(" ")
+                            withLink(LinkAnnotation.Url(SOURCE_URL, linkStyle) { openUrl(SOURCE_URL) }) { append(wrapping(SOURCE_URL)) }
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                part { Text(stringResource(Res.string.about_privacy), style = MaterialTheme.typography.bodyMedium) }
+                part {
+                    val teacher = stringResource(Res.string.about_teacher)
+                    Text(
+                        buildAnnotatedString {
+                            withLink(LinkAnnotation.Url(TEACHER_URL, linkStyle) { openUrl(TEACHER_URL) }) { append(teacher) }
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
 
-                HorizontalDivider(Modifier.keepWithNext())
-                Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.keepWithNext().semantics { heading() })
-                Text(stringResource(Res.string.about_content_body), style = MaterialTheme.typography.bodyMedium)
+                part(keptWithNext = true) { HorizontalDivider() }
+                part(keptWithNext = true) { Text(stringResource(Res.string.about_content_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
+                part { Text(stringResource(Res.string.about_content_body), style = MaterialTheme.typography.bodyMedium) }
 
-                HorizontalDivider(Modifier.keepWithNext())
-                Text(stringResource(Res.string.about_ai_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.keepWithNext().semantics { heading() })
-                Text(stringResource(Res.string.about_ai_body, AUTHOR), style = MaterialTheme.typography.bodyMedium)
+                part(keptWithNext = true) { HorizontalDivider() }
+                part(keptWithNext = true) { Text(stringResource(Res.string.about_ai_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
+                part { Text(stringResource(Res.string.about_ai_body, AUTHOR), style = MaterialTheme.typography.bodyMedium) }
 
-                HorizontalDivider(Modifier.keepWithNext())
-                Text(stringResource(Res.string.about_credits), style = MaterialTheme.typography.titleMedium, modifier = Modifier.keepWithNext().semantics { heading() })
+                part(keptWithNext = true) { HorizontalDivider() }
+                part(keptWithNext = true) { Text(stringResource(Res.string.about_credits), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() }) }
                 CREDITS.forEach { credit ->
-                    Column {
-                        Text(stringResource(credit.name), style = MaterialTheme.typography.bodyMedium)
-                        val license = stringResource(credit.license)
-                        Text(
-                            buildAnnotatedString {
-                                append("$license · ")
-                                withLink(LinkAnnotation.Url(credit.url, linkStyle) { openUrl(credit.url) }) { append(wrapping(credit.url)) }
-                            },
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                    part {
+                        Column {
+                            Text(stringResource(credit.name), style = MaterialTheme.typography.bodyMedium)
+                            val license = stringResource(credit.license)
+                            Text(
+                                buildAnnotatedString {
+                                    append("$license · ")
+                                    withLink(LinkAnnotation.Url(credit.url, linkStyle) { openUrl(credit.url) }) { append(wrapping(credit.url)) }
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }

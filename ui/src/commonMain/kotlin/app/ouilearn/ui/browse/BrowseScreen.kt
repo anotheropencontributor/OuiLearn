@@ -103,6 +103,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.labelWidths
+import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_all_words
@@ -204,6 +205,8 @@ fun BrowseScreen(
     val topicsVm = appViewModel { TopicsViewModel(it.content, it.deck, it.settings) }
     val ui by vm.state.collectAsStateWithLifecycle()
     var typed by rememberSaveable { mutableStateOf("") }
+    // The topics in focus come first, as on their own page, and stay where they are while it is open.
+    var topicsInFront by rememberSaveable { mutableStateOf<List<String>?>(null) }
     val hint = stringResource(Res.string.browse_home_search)
     PageColumn(LargePageWidth) {
         PageScaffold(
@@ -226,9 +229,8 @@ fun BrowseScreen(
                 // A phone on its side is wide too, but has no height for a list.
                 val meanings = LocalWideLayout.current && maxHeight >= LIST_HEIGHT
                 val large = twoColumns && meanings && maxWidth >= LARGE
-                val topicsUi by topicsVm.state.collectAsStateWithLifecycle()
-                // Read before the page shows, for the same reason.
-                if (large && topicsUi == null) return@BoxWithConstraints
+                // Counted only for a window that shows them, and before the page does, for the same reason.
+                val topicsUi = if (large) topicsVm.state.collectAsStateWithLifecycle().value ?: return@BoxWithConstraints else null
                 val scroll = rememberScrollState()
                 ScrollToTopOnReselect(scroll)
                 ScrollCueBox(
@@ -248,26 +250,26 @@ fun BrowseScreen(
                             if (!inBar) SearchDoor(hint, onSearch)
                             val learned = WordGroup.entries.any { it.count(shown.counts) > 0 } || shown.slipping.isNotEmpty()
                             // A large window has the room for every topic, so nothing leads to them.
-                            val topics = if (large) topicsUi else null
                             if (twoColumns && (learned || large)) {
                                 Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP)) {
                                     val column = Modifier.weight(1f)
-                                    Column(column, verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                                    Column(column.readWhole(), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
                                         YourWords(shown, onOpen)
                                         if (!large) Slipping(shown.slipping, meanings, onOpenEntry)
                                     }
-                                    if (large && shown.slipping.isNotEmpty()) Column(column) { Slipping(shown.slipping.take(SLIPPING_BESIDE), meanings, onOpenEntry) }
-                                    FindBy(shown, onOpen, column, topics = topics == null)
+                                    if (large && shown.slipping.isNotEmpty()) Column(column.readWhole()) { Slipping(shown.slipping.take(SLIPPING_BESIDE), meanings, onOpenEntry) }
+                                    FindBy(shown, onOpen, column.readWhole(), topics = topicsUi == null)
                                 }
                             } else {
                                 YourWords(shown, onOpen)
                                 Slipping(shown.slipping, meanings, onOpenEntry)
-                                FindBy(shown, onOpen, topics = topics == null)
+                                FindBy(shown, onOpen, topics = topicsUi == null)
                             }
-                            if (topics != null) {
+                            if (topicsUi != null) {
+                                val inFront = topicsInFront ?: topicsUi.inFocus.toList().also { topicsInFront = it }
                                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                                     GroupHeading(stringResource(Res.string.topics_title))
-                                    TopicGrid(topics.topics, topics, columns = (this@BoxWithConstraints.maxWidth / TOPIC_WIDTH).toInt().coerceIn(4, 9)) { onOpen(TopicRoute(it)) }
+                                    TopicGrid(topicsUi.topics.sortedBy { it.id !in inFront }, topicsUi, columns = (this@BoxWithConstraints.maxWidth / TOPIC_WIDTH).toInt().coerceIn(4, 9)) { onOpen(TopicRoute(it)) }
                                 }
                             }
                         }

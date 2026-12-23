@@ -268,6 +268,13 @@ internal class TileBoardState {
         at = finger - Offset(grip.x * grid.width(index), grip.y)
     }
 
+    /**
+     * The place the held tile is over. It goes by a tile as wide as those of the first row, whatever width
+     * the held one has just now: a place found from that would change as soon as the tile took it, and the
+     * tile would jump back and forth.
+     */
+    internal fun over(): Int = grid.nearest(finger - Offset(grip.x * grid.width(0), grip.y))
+
     /** No tile is held any more. */
     internal fun letGo() {
         held = null
@@ -297,7 +304,7 @@ internal data class Grid(val count: Int = 0, val columns: Int = 1, val across: I
         point.x >= corner.x && point.x < corner.x + width(i) && point.y >= corner.y && point.y < corner.y + height
     }
 
-    /** The cell nearest to a tile whose top left corner is at [corner]. In a wider cell it can be anywhere along it. */
+    /** The cell nearest to a tile as wide as the first cell whose top left corner is at [corner]. In a wider cell it can be anywhere along it. */
     fun nearest(corner: Offset): Int = (0 until count).minBy { i ->
         val start = place(i)
         val end = start.x + width(i) - width(0)
@@ -367,7 +374,7 @@ internal fun TileBoard(
         val held = state.held ?: return
         val now = state.order ?: return
         state.drag(now.indexOf(held), by)
-        val to = state.grid.nearest(state.at)
+        val to = state.over()
         if (now.indexOf(held) != to) {
             state.order = now.minus(held).toMutableList().apply { add(to, held) }
             state.settle(to)

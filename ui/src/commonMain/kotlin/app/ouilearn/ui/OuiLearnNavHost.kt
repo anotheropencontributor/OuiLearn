@@ -194,6 +194,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var searchTicks by remember { mutableIntStateOf(0) }
     val leaving = remember { LeaveQuestion() }
     val openNotes = rememberOpenNotes()
+    // The widget or a reminder opened the app, or a question stands over Today, so no page opens over it by itself.
+    var cameForToday by rememberSaveable { mutableStateOf(false) }
+    val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
+    val opensWaiting = waiting.isNotEmpty() && !cameForToday
     fun isOpen(tab: Tab) = runCatching { nav.getBackStackEntry(tab.route) }.isSuccess
     fun goToTab(tab: Tab) {
         settingsFolder = null
@@ -562,13 +566,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
             val liveSettings by container.settingsState.collectAsStateWithLifecycle()
             val scope = androidx.compose.runtime.rememberCoroutineScope()
-            // The tour and the offer of backups below wait for its answer.
+            // The tour and the offer of backups below wait for its answer, and for what was shared before setup.
             KeepTextDialog(openNotes) { nav.navigate(NoteRoute(it)) }
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null) {
+            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null && !opensWaiting) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
@@ -586,7 +590,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             // daily backups, once: nothing can warn at the moment it is uninstalled.
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
-                if (onboarded && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null) {
+                if (onboarded && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null && !opensWaiting) {
                     app.ouilearn.ui.settings.BackupOfferDialog(offer)
                 }
             }
@@ -594,53 +598,68 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     }
 
     // Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves.
-    // Whatever they opened the app for comes first.
-    var cameForToday by rememberSaveable { mutableStateOf(false) }
+    // Whatever they opened the app for, or shared with it before setup, comes first.
     // When it can't be saved that the page was seen, it must not come back each time Today does.
     var movedOpened by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(destination, launch, layoutSettings?.movedSeen) {
+    // Asked of the navigation itself, since the page a request has just opened may not have reached the state above.
+    fun onToday() = nav.currentDestination?.hasRoute<TodayRoute>() == true
+    LaunchedEffect(destination, launch, layoutSettings?.movedSeen, waiting) {
         if (layoutSettings?.movedSeen == true) movedOpened = false
         if (destination?.hasRoute<TodayRoute>() != true) {
             if (destination != null) cameForToday = false
-        } else if (launch == null && !cameForToday && layoutSettings?.onboarded == true && !layoutSettings.movedSeen && !movedOpened) {
+        } else if (launch == null && waiting.isEmpty() && onToday() && !cameForToday && layoutSettings?.onboarded == true && !layoutSettings.movedSeen && !movedOpened) {
             movedOpened = true
             nav.navigate(MovedRoute()) { launchSingleTop = true }
         }
     }
 
+    fun follow(request: Launch) {
+        when (request) {
+            Launch.Today -> cameForToday = true
+            is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
+                if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
+            }
+            Launch.Search -> nav.navigate(LookUpRoute("")) {
+                if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
+            }
+            Launch.Study -> nav.navigate(StudyRoute()) { launchSingleTop = true }
+            Launch.Gender -> nav.navigate(GenderRoute) { launchSingleTop = true }
+            Launch.Find -> openSearch()
+            is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
+            Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
+            Launch.Shortcuts -> shortcutsOpen = true
+            is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {
+                if (nav.currentDestination?.hasRoute<RoutineGetRoute>() == true) popUpTo<RoutineGetRoute> { inclusive = true }
+            }
+            is Launch.Keep -> {
+                openNotes.shared = request.text
+                // The question stands over the page that is open.
+                if (onToday()) cameForToday = true
+            }
+        }
+    }
+
     // A word selected in another app, a launcher shortcut or the widget: open it once the screens
-    // exist. Before setup is finished there is nothing to open, so the request is dropped.
+    // exist. Before setup is finished there is nothing to open. A text that was shared then waits.
     LaunchedEffect(launch, onboarded) {
         val request = launch ?: return@LaunchedEffect
         if (openedAtStart) {
             // Already open: it was the first screen.
             openedAtStart = false
         } else if (onboarded && nav.currentDestination?.hasRoute<OnboardingRoute>() != true) {
-            when (request) {
-                Launch.Today -> cameForToday = true
-                is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
-                    if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
-                }
-                Launch.Search -> nav.navigate(LookUpRoute("")) {
-                    if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
-                }
-                Launch.Study -> nav.navigate(StudyRoute()) { launchSingleTop = true }
-                Launch.Gender -> nav.navigate(GenderRoute) { launchSingleTop = true }
-                Launch.Find -> openSearch()
-                is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
-                Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
-                Launch.Shortcuts -> shortcutsOpen = true
-                is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {
-                    if (nav.currentDestination?.hasRoute<RoutineGetRoute>() == true) popUpTo<RoutineGetRoute> { inclusive = true }
-                }
-                is Launch.Keep -> {
-                    openNotes.shared = request.text
-                    // The question stands over the page that is open.
-                    if (nav.currentDestination?.hasRoute<TodayRoute>() == true) cameForToday = true
-                }
-            }
+            follow(request)
+        } else {
+            request.waiting()?.let(container.waitingTexts::add)
         }
         onLaunchHandled()
+    }
+
+    // What was shared before setup was done opens over Today, one each time the learner is there.
+    LaunchedEffect(destination, launch, onboarded, waiting, cameForToday) {
+        val next = waiting.firstOrNull() ?: return@LaunchedEffect
+        if (!onboarded || launch != null || cameForToday || !onToday()) return@LaunchedEffect
+        follow(Launch.of(next))
+        container.waitingTexts.remove(next)
     }
 }
 

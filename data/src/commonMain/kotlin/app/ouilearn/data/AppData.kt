@@ -105,6 +105,7 @@ class AppData(
     override val genderSetup = GenderSetup(store(GENDER))
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
+    override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
     override val deckReady = MutableStateFlow(false)
     override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log)
     override val routines = Routines(settings, activityProgress, weekOf = courses::weekOf)
@@ -221,6 +222,7 @@ class AppData(
         conjugationSetup.clear()
         phraseSetup.clear()
         genderSetup.clear()
+        waitingTexts.clear()
     }
 
     override suspend fun retryUnsaved(): Boolean = writer.retry()
@@ -263,6 +265,7 @@ class AppData(
         const val GENDER = "gender_practice"
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
+        const val WAITING_TEXTS = "waiting_texts"
 
         private const val FINISH_WAIT_MILLIS = 3_000L
     }

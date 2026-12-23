@@ -13,6 +13,8 @@ package app.ouilearn.ui
 
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.data.SharedKind
+import app.ouilearn.data.WaitingText
 
 /**
  * Where the app was asked to open: a word selected or shared in another app, a launcher shortcut,
@@ -47,6 +49,14 @@ sealed interface Launch {
     /** The list of keyboard shortcuts. */
     data object Shortcuts : Launch
 
+    /** This as it waits for setup to be done, or null when nothing was shared that would be lost. */
+    fun waiting(): WaitingText? = when (this) {
+        is Received -> WaitingText(SharedKind.Message, message)
+        is Keep -> WaitingText(SharedKind.Note, text)
+        is LookUp -> WaitingText(SharedKind.LookUp, text)
+        else -> null
+    }
+
     companion object {
         /** On the widget's and a reminder's own intent, which otherwise opens the app as its icon does. */
         const val EXTRA_TODAY = "app.ouilearn.extra.TODAY"
@@ -56,6 +66,13 @@ sealed interface Launch {
 
         /** Longest selection worth searching for: more than this is a paragraph, not a word to look up. */
         const val MAX_LOOKUP = 80
+
+        /** What opens [shared] once setup is done. */
+        fun of(shared: WaitingText): Launch = when (shared.kind) {
+            SharedKind.Message -> Received(shared.text)
+            SharedKind.Note -> Keep(shared.text)
+            SharedKind.LookUp -> LookUp(shared.text)
+        }
 
         /** What to open for [text] selected or shared in another app: a search for it, or an empty one. */
         fun lookUp(text: CharSequence?): Launch {

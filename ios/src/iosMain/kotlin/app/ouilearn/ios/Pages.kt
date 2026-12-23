@@ -609,8 +609,8 @@ class Pages internal constructor(private val services: IosContainer) {
      * Opens what was asked for from outside the app: a study session, the le or la drill or a search,
      * for [text] if there is some, or for the widget and a reminder only the app. Links (`ouilearn://study`, `ouilearn://gender`,
      * `ouilearn://lookup?q=chat`), the actions under the app's icon and the Shortcuts actions all come
-     * here. Asked before the pages exist, it waits for them; before setup is done there is nothing to
-     * open, as on Android.
+     * here. Asked before the pages exist, it waits for them. Before setup is done there is nothing to
+     * open, and only a text waits, as on Android.
      */
     fun follow(place: String, text: String?) {
         asked = when (place) {
@@ -650,6 +650,7 @@ class Pages internal constructor(private val services: IosContainer) {
         asked = null
         val front = host.front()
         if (front == null) {
+            launch?.waiting()?.let(services.waitingTexts::add)
             showBackup()
             return
         }
@@ -693,20 +694,38 @@ class Pages internal constructor(private val services: IosContainer) {
     /** It is open, so the tour waits. */
     private var movedShows by mutableStateOf(false)
 
+    /** What was shared before setup was done is open, so the tour waits until the learner is back on Today. */
+    private var sharedShows by mutableStateOf(false)
+
     /** Setup is on the page after the first word, when the app already counts as set up. The tour waits for it too. */
     private var setupShows by mutableStateOf(false)
 
-    /** Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves. */
+    /**
+     * What opens by itself over Today, [page]: what was shared before setup was done, and then once, for
+     * someone who knew the app before 2.0.0, what has moved. Both wait until they come to Today themselves.
+     */
     @Composable
-    private fun MovedOnce(page: Page) {
+    private fun OverToday(page: Page) {
         val settings by services.settingsState.collectAsState()
+        val waiting by services.waitingTexts.current.collectAsState()
         val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
         val shows = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
         val waits = settings?.let { it.onboarded && !it.movedSeen } == true
-        LaunchedEffect(shows, waits) {
+        LaunchedEffect(shows, waits, waiting) {
             val host = host ?: return@LaunchedEffect
             if (settings?.movedSeen == true) movedOpened = false
-            if (shows && waits && !movedOpened && asked == null && !cameForToday && host.front() === page) {
+            if (!shows || host.front() !== page) return@LaunchedEffect
+            sharedShows = false
+            if (asked != null || cameForToday) return@LaunchedEffect
+            val next = waiting.firstOrNull()
+            if (next != null) {
+                // A backup that was opened comes first, and Settings asks about it.
+                if (waitingBackup != null || openedBackup.file != null) return@LaunchedEffect
+                sharedShows = true
+                asked = Launch.of(next)
+                deliver()
+                services.waitingTexts.remove(next)
+            } else if (waits && !movedOpened) {
                 movedOpened = true
                 host.open(page, Page(MovedRoute(), this@Pages))
             }
@@ -738,7 +757,8 @@ class Pages internal constructor(private val services: IosContainer) {
     fun overlay(): UIViewController = ComposeUIViewController(configure = { opaque = false }) {
         Themed { settings ->
             RoutineCelebration()
-            val tour = settings.onboarded && settings.movedSeen && !movedShows && !setupShows && !settings.tutorialSeen
+            val waiting by services.waitingTexts.current.collectAsState()
+            val tour = settings.onboarded && settings.movedSeen && !movedShows && !setupShows && !settings.tutorialSeen && waiting.isEmpty() && !sharedShows
             LaunchedEffect(tour, shortcutsShown) { onOverlayTouches?.invoke(tour || shortcutsShown) }
             if (shortcutsShown) ShortcutSheet(onDismiss = { shortcutsShown = false })
             if (tour) {
@@ -828,7 +848,7 @@ class Pages internal constructor(private val services: IosContainer) {
 
     @Composable
     private fun Route(page: Page) {
-        if (page.route == TodayRoute) MovedOnce(page)
+        if (page.route == TodayRoute) OverToday(page)
         if (page.route is MovedRoute) {
             DisposableEffect(Unit) {
                 movedShows = true

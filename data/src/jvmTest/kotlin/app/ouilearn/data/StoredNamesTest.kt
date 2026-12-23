@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -24,12 +25,19 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS),
     )
 
     @Test
     fun readingPositionsKeys() = assertEquals(listOf("positions", "days"), listOf(ReadingPositions.KEY, ReadingPositions.KEY_DAYS))
+
+    @Test
+    fun waitingTexts() {
+        assertEquals("texts", WaitingTexts.KEY)
+        assertEquals(listOf("Message", "Note", "LookUp"), SharedKind.entries.map { it.name })
+        assertEquals("""[{"kind":"LookUp","text":"chat"}]""", Json.encodeToString(listOf(WaitingText(SharedKind.LookUp, "chat"))))
+    }
 
     @Test
     fun lastActivityKeys() = assertEquals(

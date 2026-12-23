@@ -116,9 +116,9 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
-import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.rowColors
@@ -513,7 +513,8 @@ fun WordListScreen(
                             modifier = Modifier.weight(1f).fillMaxWidth(),
                             bottomInset = LocalTabBarClearance.current,
                         ) {
-                            val meaningLines = if (largeText()) 3 else 1
+                            // Text only a little larger keeps the rows one height, as at the usual size.
+                            val meaningLines = if (readingScale() >= 1.5f) 3 else 1
                             // French words in the card font, as on their pages.
                             val frenchRowStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
                             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(16.dp))) {

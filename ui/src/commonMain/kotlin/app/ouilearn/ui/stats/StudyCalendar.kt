@@ -57,6 +57,7 @@ import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.DayNameStyle
@@ -233,7 +234,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                             maxLines = 1,
                                             softWrap = false,
                                             // At the largest text sizes the second digit fell outside the circle.
-                                            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
+                                            autoSize = if (largeText()) TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize) else null,
                                         )
                                     }
                                 }

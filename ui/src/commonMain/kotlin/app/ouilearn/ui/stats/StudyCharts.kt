@@ -44,10 +44,12 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.ouilearn.data.Maturity
@@ -55,7 +57,6 @@ import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.grouped
-import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.rememberGrowth
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.maturity_mature
@@ -69,6 +70,7 @@ import app.ouilearn.ui.res.status_mastered
 import app.ouilearn.ui.res.status_new
 import app.ouilearn.ui.res.status_shaky
 import app.ouilearn.ui.theme.Spacing
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -207,17 +209,7 @@ internal fun ChartCard(
                     }
                 }
             }
-            Row(
-                Modifier.fillMaxWidth().padding(start = 36.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(startLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                // At the largest text sizes there is room for the two ends alone.
-                if (midLabel.isNotEmpty() && readingScale() < 1.5f) {
-                    Text(midLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Text(endLabel, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
+            ChartEnds(startLabel, midLabel, endLabel, Modifier.padding(start = 36.dp))
             if (goalLine != null && goalLine > 0) {
                 Text(
                     stringResource(Res.string.stats_goal_line_legend, goalLine),
@@ -226,6 +218,26 @@ internal fun ChartCard(
                     modifier = Modifier.padding(start = 36.dp),
                 )
             }
+        }
+    }
+}
+
+/** The labels under a chart: its two ends, and its [middle] where the three have room beside each other. */
+@Composable
+private fun ChartEnds(start: String, middle: String, end: String, modifier: Modifier) {
+    Layout(
+        content = {
+            listOf(start, middle, end).forEach { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        },
+        modifier = modifier,
+    ) { labels, constraints ->
+        val width = constraints.maxWidth
+        val (first, mid, last) = labels.map { it.measure(Constraints(maxWidth = width)) }
+        val spare = width - first.width - mid.width - last.width
+        layout(width, maxOf(first.height, last.height)) {
+            first.placeRelative(0, 0)
+            if (spare >= Spacing.s.roundToPx() * 2) mid.placeRelative((first.width + spare / 2f).roundToInt(), 0)
+            last.placeRelative(width - last.width, 0)
         }
     }
 }

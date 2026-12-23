@@ -102,7 +102,7 @@ fun rewardsItem(): MenuItem? {
 @Composable
 fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
     val container = appContainer()
-    val overview by container.stats.overview().collectAsStateWithLifecycle(null)
+    val overview by remember { container.stats.overview() }.collectAsStateWithLifecycle(null)
     val records by container.lessonProgress.records.collectAsStateWithLifecycle()
     val activity by container.activityProgress.totals.collectAsStateWithLifecycle()
     val settings by container.settings.settings.collectAsStateWithLifecycle(null)

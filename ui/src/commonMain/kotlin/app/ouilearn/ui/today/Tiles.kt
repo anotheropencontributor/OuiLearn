@@ -247,6 +247,27 @@ internal class TileBoardState {
     internal var at by mutableStateOf(Offset.Zero)
     internal var grid by mutableStateOf(Grid())
 
+    /** Where the finger is, and where on the tile it holds it: how far along, as a part of its width, and how far down. */
+    private var finger = Offset.Zero
+    private var grip = Offset.Zero
+
+    internal fun lift(index: Int, finger: Offset) {
+        val corner = grid.place(index)
+        this.finger = finger
+        grip = Offset((finger.x - corner.x) / grid.width(index), finger.y - corner.y)
+        settle(index)
+    }
+
+    internal fun drag(index: Int, by: Offset) {
+        finger += by
+        settle(index)
+    }
+
+    /** Puts the held tile under the finger, which stays on it when the place [index] is wider or narrower than its last. */
+    internal fun settle(index: Int) {
+        at = finger - Offset(grip.x * grid.width(index), grip.y)
+    }
+
     /** No tile is held any more. */
     internal fun letGo() {
         held = null
@@ -255,29 +276,40 @@ internal class TileBoardState {
 }
 
 /**
- * The cells of the board, all the same size. Each of the first [spare] gaps is a pixel wider, so the
- * last tile of a row ends where the panels do.
+ * The [count] cells of the board, [columns] in a row that is [across] wide. The last row is shared by the
+ * cells that are left. Each of the first gaps of a row can be a pixel wider, so its last tile ends where
+ * the panels do.
  */
-internal data class Grid(val columns: Int = 1, val width: Int = 0, val height: Int = 0, val gap: Int = 0, val spare: Int = 0) {
-    fun place(index: Int) = (index % columns).let { column ->
-        IntOffset(column * (width + gap) + minOf(column, spare), (index / columns) * (height + gap))
+internal data class Grid(val count: Int = 0, val columns: Int = 1, val across: Int = 0, val height: Int = 0, val gap: Int = 0) {
+    private fun inRowOf(index: Int) = minOf(columns, count - index / columns * columns)
+
+    fun width(index: Int) = inRowOf(index).let { (across - gap * (it - 1)) / it }
+
+    fun place(index: Int): IntOffset {
+        val column = index % columns
+        val spare = inRowOf(index).let { (across - gap * (it - 1)) % it }
+        return IntOffset(column * (width(index) + gap) + minOf(column, spare), (index / columns) * (height + gap))
     }
 
     /** The cell under [point], or null between cells. */
-    fun cellAt(point: Offset, count: Int): Int? = (0 until count).firstOrNull { i ->
+    fun cellAt(point: Offset): Int? = (0 until count).firstOrNull { i ->
         val corner = place(i)
-        point.x >= corner.x && point.x < corner.x + width && point.y >= corner.y && point.y < corner.y + height
+        point.x >= corner.x && point.x < corner.x + width(i) && point.y >= corner.y && point.y < corner.y + height
     }
 
-    /** The cell nearest to a tile whose top left corner is at [corner]. */
-    fun nearest(corner: Offset, count: Int): Int = (0 until count).minBy { (place(it).toOffset() - corner).getDistanceSquared() }
-
-    private fun IntOffset.toOffset() = Offset(x.toFloat(), y.toFloat())
+    /** The cell nearest to a tile whose top left corner is at [corner]. In a wider cell it can be anywhere along it. */
+    fun nearest(corner: Offset): Int = (0 until count).minBy { i ->
+        val start = place(i)
+        val end = start.x + width(i) - width(0)
+        val x = corner.x.coerceIn(start.x.toFloat(), maxOf(start.x, end).toFloat())
+        (Offset(x, start.y.toFloat()) - corner).getDistanceSquared()
+    }
 }
 
 /**
- * The practice tiles, [columns] in a row, or fewer when a name would need a second line in [width]: two,
- * and with large text one under the other. In columns each is at least [tileHeight] high. Holding a tile lifts it, and from then on every tile can be dragged, taken off with its minus,
+ * The practice tiles, [columns] in a row, or one fewer when that would leave a tile alone in the last of
+ * them. When a name would need a second line in [width] there are two, and with large text they are one
+ * under the other. What is left at the end shares its row. In columns each is at least [tileHeight] high. Holding a tile lifts it, and from then on every tile can be dragged, taken off with its minus,
  * or moved from its menu until the learner is done. A mouse can also drag a tile by its handle at once,
  * and right-click it for the menu. A screen reader has the same moves as actions of each tile.
  */
@@ -300,9 +332,10 @@ internal fun TileBoard(
     val style = MaterialTheme.typography.titleSmall
     val names = named.map { it.second.name }
     val large = largeText()
+    val even = if (columns > PHONE_COLUMNS && names.size > 1 && names.size % columns == 1) columns - 1 else columns
     // As many across as fit. On a narrow phone two do with a little less room at their sides, unless the text is large.
     val (inRow, inset) = listOfNotNull(
-        columns to if (columns > PHONE_COLUMNS) Spacing.m else Spacing.l,
+        even to if (even > PHONE_COLUMNS) Spacing.m else Spacing.l,
         PHONE_COLUMNS to Spacing.l,
         (PHONE_COLUMNS to Spacing.m).takeIf { !large },
     )
@@ -323,9 +356,9 @@ internal fun TileBoard(
     val outline = MaterialTheme.colorScheme.outline
     val corner = Spacing.l
 
-    fun lift(tile: TodayTile) {
+    fun lift(tile: TodayTile, finger: Offset) {
         state.order = currentTiles
-        state.at = state.grid.place(currentTiles.indexOf(tile)).let { Offset(it.x.toFloat(), it.y.toFloat()) }
+        state.lift(currentTiles.indexOf(tile), finger)
         state.held = tile
         feel.confirm()
     }
@@ -333,10 +366,11 @@ internal fun TileBoard(
     fun drag(by: Offset) {
         val held = state.held ?: return
         val now = state.order ?: return
-        state.at += by
-        val to = state.grid.nearest(state.at, now.size)
+        state.drag(now.indexOf(held), by)
+        val to = state.grid.nearest(state.at)
         if (now.indexOf(held) != to) {
             state.order = now.minus(held).toMutableList().apply { add(to, held) }
+            state.settle(to)
             feel.tick()
         }
     }
@@ -354,11 +388,11 @@ internal fun TileBoard(
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
             // The right button opens the tile's menu, however long it is held.
             if (currentEvent.buttons.isSecondaryPressed) return@awaitEachGesture
-            val index = state.grid.cellAt(down.position, currentTiles.size) ?: return@awaitEachGesture
-            val tile = currentTiles[index]
+            val index = state.grid.cellAt(down.position) ?: return@awaitEachGesture
+            val tile = currentTiles.getOrNull(index) ?: return@awaitEachGesture
             val inTile = down.position - state.grid.place(index).let { Offset(it.x.toFloat(), it.y.toFloat()) }
             if (state.moving && inTile.x < badge && inTile.y < badge) return@awaitEachGesture
-            val atHandle = down.type == PointerType.Mouse && inTile.x > state.grid.width - handle && inTile.y < handle
+            val atHandle = down.type == PointerType.Mouse && inTile.x > state.grid.width(index) - handle && inTile.y < handle
             var last = down.position
             if (state.moving || atHandle) {
                 // A tap goes to the tile; it is lifted once the finger has moved.
@@ -381,7 +415,7 @@ internal fun TileBoard(
                 if (!heldLong) return@awaitEachGesture
                 state.moving = true
             }
-            lift(tile)
+            lift(tile, down.position)
             try {
                 while (true) {
                     val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id }
@@ -407,12 +441,13 @@ internal fun TileBoard(
             .then(gestures)
             .drawBehind {
                 val held = state.held ?: return@drawBehind
-                val place = state.grid.place((state.order ?: return@drawBehind).indexOf(held))
+                val index = (state.order ?: return@drawBehind).indexOf(held)
+                val place = state.grid.place(index)
                 val line = 1.5.dp.toPx()
                 drawRoundRect(
                     outline,
                     topLeft = Offset(place.x + line / 2, place.y + line / 2),
-                    size = Size(state.grid.width - line, state.grid.height - line),
+                    size = Size(state.grid.width(index) - line, state.grid.height - line),
                     cornerRadius = CornerRadius(corner.toPx()),
                     style = Stroke(line, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 5.dp.toPx()))),
                 )
@@ -444,8 +479,8 @@ internal fun TileBoard(
         val natural = measurables.maxOfOrNull { it.minIntrinsicHeight(cell) } ?: 0
         val spread = if (rows == 0) 0 else (constraints.minHeight - gap * (rows - 1)) / rows
         val height = maxOf(natural, spread, if (inColumns) tileHeight.roundToPx() else 0)
-        val placeables = measurables.map { it.measure(Constraints.fixed(cell, height)) }
-        val grid = Grid(inRow, cell, height, gap, spare = (across - gap * (inRow - 1)) % inRow)
+        val grid = Grid(measurables.size, inRow, across, height, gap)
+        val placeables = measurables.mapIndexed { i, tile -> tile.measure(Constraints.fixed(grid.width(i), height)) }
         layout(across, (height * rows + gap * (rows - 1)).coerceAtLeast(0)) {
             state.grid = grid
             placeables.forEachIndexed { i, tile -> tile.place(grid.place(i)) }

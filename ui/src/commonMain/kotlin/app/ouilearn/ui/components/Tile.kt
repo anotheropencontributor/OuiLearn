@@ -69,9 +69,9 @@ data class Tile(
 
 /**
  * [tiles] in rows of [columns], each row as tall as its tallest, with its names level at the top and
- * its lines and bars level at the bottom. A name may take [nameLines] lines. Where one would need
- * more, at a large text size or on a narrow page, there are fewer columns, and in the end each tile
- * takes the whole width. It measures the room first, so it can't stand in a parent that asks for its
+ * its lines and bars level at the bottom. One left alone at the end takes the whole width. A name may
+ * take [nameLines] lines. Where one would need more, at a large text size or on a narrow page, there
+ * are fewer columns, and in the end each tile takes the whole width. It measures the room first, so it can't stand in a parent that asks for its
  * natural size ([IntrinsicSize]). While the page slides in, only the first [rows] are there.
  */
 @Composable
@@ -82,6 +82,10 @@ fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2,
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
             if (fit != null) {
                 tiles.chunked(fit.columns).take(there).forEach { row ->
+                    if (row.size == 1 && fit.columns > 1) {
+                        TileInRow(row.single())
+                        return@forEach
+                    }
                     Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
                         val bars = row.any { it.progress != null }
                         row.forEach { TileInGrid(it, fit, bars, Modifier.weight(1f).fillMaxHeight()) }
@@ -100,8 +104,9 @@ fun TileGrid(tiles: List<Tile>, modifier: Modifier = Modifier, columns: Int = 2,
 data class ExampleTile(val french: String, val means: String, val name: String, val onClick: () -> Unit)
 
 /**
- * [tiles] in rows of [columns], as [TileGrid] has them. Where an example or a name needs a second
- * line, each tile takes the whole width; side by side they are at least [minHeight] tall. [last] is one more place at the end of the grid.
+ * [tiles] in rows of [columns], the last row shared by those that are left. Where an example or a name
+ * needs a second line, each tile takes the whole width; side by side they are at least [minHeight]
+ * tall. [last] is one more place at the end of the grid.
  */
 @Composable
 fun ExampleTileGrid(tiles: List<ExampleTile>, columns: Int, modifier: Modifier = Modifier, minHeight: Dp = 0.dp, last: (@Composable (Modifier) -> Unit)? = null) {
@@ -119,7 +124,6 @@ fun ExampleTileGrid(tiles: List<ExampleTile>, columns: Int, modifier: Modifier =
             places.chunked(across).forEach { row ->
                 Row(Modifier.heightIn(min = least).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
                     row.forEach { it(Modifier.weight(1f).fillMaxHeight()) }
-                    repeat(across - row.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }

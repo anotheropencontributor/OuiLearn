@@ -101,6 +101,52 @@ class TodayTest {
         }
     }
 
+    /** The last of three fills its row, and is held and let go anywhere along it. */
+    @Test
+    fun aTileAloneInItsRowFillsIt() = withApp({ it.copy(firstDays = false, todayTiles = listOf("Conjugation", "Gender", "Expressions")) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Expressions")
+            waitForIdle()
+            fun box(tile: String) = onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            fun drag(from: Offset, to: Offset) {
+                onAllNodes(isRoot()).onFirst().performTouchInput {
+                    down(from)
+                    advanceEventTime(800)
+                    repeat(8) { moveBy((to - from) / 8f) }
+                    up()
+                }
+                waitForIdle()
+            }
+            assertEquals(box("Conjugation").left, box("Expressions").left)
+            assertEquals(box("Le or la?").right, box("Expressions").right)
+
+            // Held by its right end, it goes to the place on the right.
+            val end = Offset(place("Le or la?").x, place("Expressions").y)
+            drag(end, place("Le or la?"))
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Conjugation", "Expressions", "Gender") }
+            assertEquals(box("Expressions").right, box("Le or la?").right)
+
+            // Straight down from the right is far enough too.
+            drag(place("Expressions"), end)
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Conjugation", "Gender", "Expressions") }
+        }
+    }
+
+    /** On a computer five tiles are three and two, not four and one. */
+    @Test
+    fun aWideWindowLeavesNoTileAlone() = withApp({ it.copy(firstDays = false, todayTiles = listOf("Conjugation", "Gender", "Expressions", "Notes", "Topics")) }) { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("My notes")
+            waitForIdle()
+            fun box(tile: String) = onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(box("My notes").top > box("Expressions").top)
+            assertEquals(box("My notes").top, box("Topics").top)
+            assertEquals(box("Expressions").right, box("Topics").right)
+        }
+    }
+
     /** Its page dates the last review by the answers given. Marking the word is no review. */
     @Test
     fun aWordStillSlippingOpensItsPage() = withApp({ it.copy(firstDays = false) }) { app ->

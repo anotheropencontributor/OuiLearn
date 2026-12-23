@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -360,8 +359,9 @@ private fun NotesDoor(onClick: () -> Unit) {
 
 /**
  * How many words each of [counts] has, all of them set the same way: the number and its name on one
- * line, with an icon where every tile has room for it. Where text is too large for one line the name
- * goes under the number, and where it is too large for that too, the tiles go one under the other.
+ * line, with an icon where every tile has room for it. The last of an odd number has a row to itself.
+ * Where text is too large for one line the name goes under the number, and where it is too large for
+ * that too, the tiles go one under the other.
  */
 @Composable
 private fun CountTiles(counts: List<Pair<WordGroup, Int>>, onOpen: (WordGroup) -> Unit) {
@@ -380,8 +380,6 @@ private fun CountTiles(counts: List<Pair<WordGroup, Int>>, onOpen: (WordGroup) -
             counts.chunked(columns).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
                     row.forEach { (group, count) -> CountTile(group, count, oneLine, icons, inset, Modifier.weight(1f)) { onOpen(group) } }
-                    // One of an odd number keeps the width of the others.
-                    if (row.size < columns) Spacer(Modifier.weight(1f))
                 }
             }
         }

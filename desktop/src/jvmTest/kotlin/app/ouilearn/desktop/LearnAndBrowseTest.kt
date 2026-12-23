@@ -28,6 +28,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.LocalNativeBar
@@ -242,6 +243,26 @@ class LearnAndBrowseTest {
             click("Back")
             waitFor("Open one to see its words")
             waitFor("In focus")
+        }
+    }
+
+    /** With only one kind of words so far, or one topic left over, nothing stands beside an empty half. */
+    @Test
+    fun aTileAloneTakesTheWholeWidth() = withApp { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            app.container.study.grade(app.container.study.buildQueue(settings).first(), Rating.Good, settings, 1_000, System.currentTimeMillis())
+        }
+        runDesktopComposeUiTest(width = 360, height = 1000) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun width(text: String) = onAllNodes(hasText(text) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.width
+            click("Browse")
+            waitFor("Learning")
+            assertEquals(width("My notes"), width("Learning"))
+            click("Topics")
+            waitFor("Open one to see its words")
+            onAllNodes(hasText("Arts and culture") and hasClickAction()).onFirst().performScrollTo()
+            assertTrue(width("Arts and culture") > 1.9f * width("Animals"))
         }
     }
 

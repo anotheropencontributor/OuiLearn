@@ -51,6 +51,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -154,8 +155,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val entry by nav.currentBackStackEntryAsState()
     val destination = entry?.destination
     // Setup is still in sight while Today takes its place.
-    val visible by nav.visibleEntries.collectAsStateWithLifecycle()
-    val leavingSetup = destination?.hasRoute<OnboardingRoute>() == false && visible.any { it.destination.hasRoute<OnboardingRoute>() }
+    val visible = nav.visibleEntries.collectAsStateWithLifecycle()
+    val leavingSetup by remember {
+        derivedStateOf {
+            entry?.destination?.hasRoute<OnboardingRoute>() == false && visible.value.any { it.destination.hasRoute<OnboardingRoute>() }
+        }
+    }
     // A word looked up from another app opens straight on the search, without Today showing first.
     val start = remember {
         when {
@@ -600,7 +605,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             // daily backups, once: nothing can warn at the moment it is uninstalled.
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
-                if (onboarded && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null && !opensWaiting) {
+                if (onboarded && !leavingSetup && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null && !opensWaiting) {
                     app.ouilearn.ui.settings.BackupOfferDialog(offer)
                 }
             }
@@ -613,11 +618,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var movedOpened by rememberSaveable { mutableStateOf(false) }
     // Asked of the navigation itself, since the page a request has just opened may not have reached the state above.
     fun onToday() = nav.currentDestination?.hasRoute<TodayRoute>() == true
-    LaunchedEffect(destination, launch, layoutSettings?.movedSeen, waiting) {
+    LaunchedEffect(destination, launch, layoutSettings?.movedSeen, waiting, leavingSetup) {
         if (layoutSettings?.movedSeen == true) movedOpened = false
         if (destination?.hasRoute<TodayRoute>() != true) {
             if (destination != null) cameForToday = false
-        } else if (launch == null && waiting.isEmpty() && onToday() && !cameForToday && layoutSettings?.onboarded == true && !layoutSettings.movedSeen && !movedOpened) {
+        } else if (launch == null && !leavingSetup && waiting.isEmpty() && onToday() && !cameForToday && layoutSettings?.onboarded == true && !layoutSettings.movedSeen && !movedOpened) {
             movedOpened = true
             nav.navigate(MovedRoute()) { launchSingleTop = true }
         }

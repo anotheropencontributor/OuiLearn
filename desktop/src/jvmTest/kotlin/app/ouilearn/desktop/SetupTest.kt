@@ -555,6 +555,26 @@ class SetupTest {
         }
     }
 
+    /** With animations, setup's last page stays in sight for a moment, and the shared text and the tour wait for it. */
+    @Test
+    fun whatIsSharedBeforeSetupOpensAfterItWithAnimationsToo() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(animations = true) } }
+        var launch by mutableStateOf<Launch?>(Launch.shared(sharedText))
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            waitFor("Bienvenue")
+            waitUntil(timeoutMillis = 10_000) { launch == null }
+            click("Skip")
+            waitFor("Une fin de semaine")
+            waitForIdle()
+            assertFalse(shows("Skip the tour"), "the tour waits")
+            assertFalse(shows("Bienvenue"), "setup has gone")
+            click("Close")
+            waitFor("Skip the tour")
+            assertEquals(emptyList(), app.container.waitingTexts.current.value)
+        }
+    }
+
     @Test
     fun whatWasSharedWaitsWhenTheAppIsClosedPartwayThroughSetup() = withApp { app ->
         var launch by mutableStateOf<Launch?>(Launch.shared(sharedRoutine))

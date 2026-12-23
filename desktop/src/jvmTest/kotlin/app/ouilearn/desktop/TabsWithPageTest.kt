@@ -11,6 +11,12 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.hasClickAction
@@ -18,6 +24,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.IntSize
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -59,6 +66,35 @@ class TabsWithPageTest {
             mainClock.autoAdvance = true
             waitForIdle()
             assertEquals(place, top())
+        }
+    }
+
+    /** A wide window has no floating tabs. Made narrower on a page, it must not show them leave. */
+    @Test
+    fun aWindowMadeNarrowOnAPageShowsNoTabs() = withDesktopApp({ pastSetup(it).copy(animations = true, firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 700, height = 867) {
+            var width by mutableIntStateOf(700)
+            setContent {
+                val window = LocalWindowInfo.current
+                val resized = object : WindowInfo by window {
+                    override val containerSize get() = IntSize(width, 867)
+                }
+                CompositionLocalProvider(LocalWindowInfo provides resized) { Screens(app, launch = null, onLaunchHandled = {}) }
+            }
+            val browse = (hasText("Browse") or hasContentDescription("Browse")) and hasClickAction()
+            val tile = (hasText("Le or la?") or hasContentDescription("Le or la?")) and hasClickAction()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(tile).fetchSemanticsNodes().isNotEmpty() }
+            onNode(tile).performClick()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+            assertTrue(onAllNodes(browse).fetchSemanticsNodes().isEmpty(), "the page has no tabs beside it")
+
+            mainClock.autoAdvance = false
+            width = 412
+            repeat(3) {
+                mainClock.advanceTimeByFrame()
+                assertTrue(onAllNodes(browse).fetchSemanticsNodes().isEmpty(), "nor below it")
+            }
         }
     }
 }

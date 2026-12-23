@@ -280,9 +280,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     }
     LaunchedEffect(entry?.id, hideTabsOnScroll) { tabScroll.show() }
     // They also leave and come back with the page of their tab. The page that opens over it can wait a
-    // moment until it is built, and the tabs would be gone before anything else had moved.
+    // moment until it is built, and the tabs would be gone before anything else had moved. A wide window
+    // follows this too, or the tabs would show and leave again when it is made narrow on a page.
     val tabsAway = animateFloatAsState(
-        if ((!wide && destination != null && !showBar) || (hideTabsOnScroll && tabScroll.hidden)) 1f else 0f,
+        if ((destination != null && !showBar) || (hideTabsOnScroll && tabScroll.hidden)) 1f else 0f,
         if (animate) screenSpring(speed) else snap(),
         label = "tabs away",
     )
@@ -296,7 +297,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         clearance = if (wide) 0.dp else tabClearance,
         scroll = if (hideTabsOnScroll) tabScroll else null,
         room = if (hideTabsOnScroll) tabRoom else null,
-        drop = { tabsAway.value * pillReach },
+        drop = { if (wide) 0f else tabsAway.value * pillReach },
     )
     // On a tab, a sideways swipe moves to the next tab or the one before, like the bar below.
     val swipeTabs = if (tabPage < 0) Modifier else Modifier.sideSwipe(

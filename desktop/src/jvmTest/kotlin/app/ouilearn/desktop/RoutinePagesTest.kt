@@ -12,8 +12,10 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.ClipboardManager
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.Clipboard
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -29,7 +31,6 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
-import androidx.compose.ui.text.AnnotatedString
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.routine.ItemStatus
 import app.ouilearn.core.routine.Routine
@@ -41,6 +42,7 @@ import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.routine.reminderItem
+import java.awt.datatransfer.StringSelection
 import java.nio.file.Files
 import java.util.Locale
 import kotlin.test.Test
@@ -55,7 +57,7 @@ import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
 /** The routine's own pages, and a routine sent from one learner to another, in the whole app. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class, ExperimentalComposeUiApi::class)
 class RoutinePagesTest {
     private val trip = Routine(
         name = "Avant le voyage",
@@ -134,16 +136,16 @@ class RoutinePagesTest {
 
     @Test
     fun pasteSaysWhenThereIsNothingToPaste() = withApp { app ->
-        val clipboard = object : ClipboardManager {
-            var copied: AnnotatedString? = null
-            override fun getText() = copied
-            override fun setText(annotatedString: AnnotatedString) {
-                copied = annotatedString
+        val clipboard = object : Clipboard {
+            var copied: ClipEntry? = null
+            override suspend fun getClipEntry() = copied
+            override suspend fun setClipEntry(clipEntry: ClipEntry?) {
+                copied = clipEntry
             }
         }
         val nothing = "There’s no text to paste. Copy the message first."
         runDesktopComposeUiTest(width = 412, height = 1600) {
-            setContent { CompositionLocalProvider(LocalClipboardManager provides clipboard) { Screens(app, launch = null, onLaunchHandled = {}) } }
+            setContent { CompositionLocalProvider(LocalClipboard provides clipboard) { Screens(app, launch = null, onLaunchHandled = {}) } }
             click("Settings")
             click("Routine")
             click("Change")
@@ -152,7 +154,7 @@ class RoutinePagesTest {
             waitFor(nothing)
             onAllNodes(hasSetTextAction()).onFirst().performTextInput("Bon")
             waitUntil { !shows(nothing) }
-            clipboard.copied = AnnotatedString("Bonjour")
+            clipboard.copied = ClipEntry(StringSelection("Bonjour"))
             click("Paste")
             waitFor("There’s no routine in this text. Copy the whole message, down to “:end”.")
             assertTrue(!shows(nothing))

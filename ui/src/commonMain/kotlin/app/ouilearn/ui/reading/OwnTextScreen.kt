@@ -58,11 +58,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -109,6 +108,7 @@ import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
@@ -603,17 +603,17 @@ private fun ColumnScope.Result(
 
 @Composable
 private fun ErrorButtons(errors: List<ShownError>, count: Int, snackbar: SnackbarHostState?, onLeaveOut: (() -> Unit)?, onAgain: (() -> Unit)?) {
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val all = errorsAsText(pluralStringResource(Res.plurals.errors_copy_text, count, count), errors)
     val copied = stringResource(Res.string.errors_copied)
     var done by remember(all) { mutableStateOf(false) }
     val copy = @Composable { Button(
         onClick = {
-            clipboard.setText(AnnotatedString(all))
-            done = true
-            if (snackbar != null) {
-                scope.launch {
+            scope.launch {
+                clipboard.setText(all)
+                done = true
+                if (snackbar != null) {
                     snackbar.currentSnackbarData?.dismiss()
                     snackbar.showSnackbar(copied)
                 }

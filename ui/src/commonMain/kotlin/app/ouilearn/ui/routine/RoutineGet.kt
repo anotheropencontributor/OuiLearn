@@ -35,12 +35,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -81,6 +82,7 @@ import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.text
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.routine_add_to_mine
@@ -112,6 +114,7 @@ import app.ouilearn.ui.res.routine_texts_missing
 import app.ouilearn.ui.res.routine_use
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -180,7 +183,8 @@ private const val LONGEST = 600_000
 
 @Composable
 private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringResource?, onShow: (String) -> Unit, onBack: () -> Unit) {
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
     var nothing by remember { mutableStateOf(false) }
     val said = if (nothing) Res.string.routine_paste_empty else problem
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_paste), onBack) }) { padding ->
@@ -208,11 +212,13 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
                 )
                 SideBySideOrStacked {
                     PaleButton(stringResource(Res.string.routine_paste_button)) {
-                        val copied = clipboard.getText()?.text.orEmpty()
-                        nothing = copied.isBlank()
-                        if (!nothing) {
-                            onText(copied)
-                            onShow(copied)
+                        scope.launch {
+                            val copied = clipboard.text().orEmpty()
+                            nothing = copied.isBlank()
+                            if (!nothing) {
+                                onText(copied)
+                                onShow(copied)
+                            }
                         }
                     }
                     Button(onClick = { nothing = false; onShow(text) }, enabled = text.isNotBlank(), shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {

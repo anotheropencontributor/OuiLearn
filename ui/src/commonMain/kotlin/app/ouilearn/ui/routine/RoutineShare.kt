@@ -31,8 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.reading.OwnTextForm
@@ -50,6 +49,7 @@ import app.ouilearn.ui.components.selectableTextStop
 import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberShareText
+import app.ouilearn.ui.platform.setText
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.routine_line
 import app.ouilearn.ui.res.routine_line_lesson
@@ -187,12 +187,12 @@ private fun Message(message: String, modifier: Modifier) =
 @Composable
 private fun SendButtons(message: ShareMessage, snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
     val share = rememberShareText()
-    val clipboard = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     val copied = stringResource(Res.string.routine_share_copied)
     val copy = {
-        clipboard.setText(AnnotatedString(message.text))
         scope.launch {
+            clipboard.setText(message.text)
             snackbar.currentSnackbarData?.dismiss()
             snackbar.showSnackbar(copied)
         }

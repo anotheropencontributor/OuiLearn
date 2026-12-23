@@ -46,6 +46,9 @@ sealed interface RoutineProblem {
 
     data class NumberOutOfRange(val number: Int, val most: Int) : RoutineProblem
 
+    /** The step has no place for [part], which could have meant something, so it is left out. */
+    data class NotUsed(val part: String) : RoutineProblem
+
     /** Flashcards and new words are as many as the learner chose, so the line has no number. The step is kept. */
     data object NumberNotNeeded : RoutineProblem
 
@@ -95,6 +98,9 @@ sealed interface RoutineProblem {
 
     /** Not one week. Nothing is left to use. */
     data object NoWeeks : RoutineProblem
+
+    /** There is another routine after this one, and only the first is read. */
+    data object AnotherRoutine : RoutineProblem
 
     /** The whole routine has [length] characters. Nothing of it can be used. */
     data class TooLong(val length: Int) : RoutineProblem
@@ -222,10 +228,10 @@ object CourseForm {
         val part = part(message, begin)
         if (part.length > MOST_READ) return ReadCourse(null, listOf(PastedError(null, "", RoutineProblem.TooLong(part.length))))
         val all = pastedLines(part).map { if ('>' in begin.groupValues[1]) unquoted(it) else it }
-        val end = all.indexOfFirst { isEndLine(it.trim('|', ' ')) }
+        val end = endOf(all)
         // Whatever a program has put behind the first line is read as one of its own.
         val first = BEGINS.replaceFirst(all.first(), "").takeIf { rest -> rest.any { it.isLetterOrDigit() } }.orEmpty()
-        val lines = whole(listOf(first) + all.subList(1, if (end < 0) all.size else end))
+        val lines = whole(listOf(first) + all.subList(1, if (end < 0) all.size else end).map { if (isEnd(it)) "" else it })
         // Without an end, what a person or a program wrote under the routine isn't a part of it.
         val read = Reader(if (end >= 0) lines else lines.dropLastWhile { !isStart(it.text) }, names)
         val errors = read.errors.toMutableList()
@@ -236,12 +242,33 @@ object CourseForm {
             errors += PastedError(last.number, last.text, RoutineProblem.NoEnd)
         }
         if (course.weeks.isEmpty()) errors += PastedError(null, "", RoutineProblem.NoWeeks)
+        another(message, part, begin)?.let { errors += PastedError(null, it, RoutineProblem.AnotherRoutine) }
         val length = saved(course, names).length
         if (length > NoteLimits.TEXT) return ReadCourse(null, listOf(PastedError(null, "", RoutineProblem.TooLong(length))))
         val named = errors.sortedBy { it.line ?: 0 }.take(PastedError.MOST).map { it.copy(at = it.at.shortened(PastedError.MOST_AT)) }
         val more = if (errors.size > named.size) listOf(PastedError(null, "", RoutineProblem.More(errors.size - named.size))) else emptyList()
         return ReadCourse(course.takeIf { it.weeks.isNotEmpty() }, named + more, read.leftOut)
     }
+
+    private fun isEnd(line: String) = isEndLine(line.trim('|', ' '))
+
+    /**
+     * Which of the [lines] of a message is the last of the routine, or -1 when it has none. Someone who adds
+     * a week can write it under the old `:end`, so one with steps after it isn't the last.
+     */
+    fun endOf(lines: List<String>): Int {
+        val lastStep = lines.indexOfLast { line -> line.removePrefix("|").split('|').let { it.size > 1 && it[1].asWord() in KINDS && whenOf(it[0]) != null } }
+        val ends = lines.indices.filter { isEnd(lines[it]) }
+        // What an assistant says about a step under the routine has a mark before it, so it isn't one.
+        return if (ends.isEmpty()) -1 else ends.firstOrNull { it > lastStep } ?: -1
+    }
+
+    /** How a second routine in [message] starts, after the [part] that is read. An older one in an answered email isn't news. */
+    private fun another(message: String, part: String, begin: MatchResult): String? =
+        BEGINS.findAll(message, begin.range.last + 1)
+            .filter { '>' !in it.groupValues[1] && startsLine(message, it.range.first + it.groupValues[1].length) }
+            .map { part(message, it).trim() }.firstOrNull { it != part.trim() }
+            ?.let { pastedLines(it).filter(String::isNotEmpty).take(2).joinToString("\n") }
 
     /**
      * The routine called [name] that [saved] made these [lines] of. Its names were known when it was saved,
@@ -276,8 +303,22 @@ object CourseForm {
     }
 
     /** Whether [line] can be the end of the title in [above], which has no stroke after it but the one before `again`. */
-    private fun isRest(line: String, above: String): Boolean =
-        '|' !in line || partsOf(line).lastOrNull().equals(AGAIN, ignoreCase = true) || (line.startsWith('|') && !above.startsWith('|'))
+    private fun isRest(line: String, above: String): Boolean {
+        if ('|' !in line) return !isBareStep(line)
+        val parts = partsOf(line)
+        return (parts.size <= 2 && parts.lastOrNull().equals(AGAIN, ignoreCase = true)) || (line.startsWith('|') && !above.startsWith('|'))
+    }
+
+    /** Whether [line] is a step without its strokes, such as « every day flashcards ». Those of a table can be tabs. */
+    private fun isBareStep(line: String): Boolean {
+        val words = line.asWord().split(' ')
+        return (1..minOf(words.size - 1, MOST_DAY_WORDS)).any { n ->
+            val rest = words.drop(n).joinToString(" ")
+            KINDS.keys.any { rest == it || rest.startsWith("$it ") } && whenOf(words.take(n).joinToString(" ")) != null
+        }
+    }
+
+    private fun String.asWord() = lowercase().replace(SPACES, " ").trim()
 
     /**
      * What stands between the strokes of [line]. A table has one at each end too, and an assistant can
@@ -295,7 +336,7 @@ object CourseForm {
 
     /** The days that [text] says, with whether they are the first ones: null days are every day. */
     private fun whenOf(text: String): When? {
-        val said = text.lowercase().replace(SPACES, " ").trim()
+        val said = text.asWord()
         if (said in ALWAYS) return When(null, from = false)
         val from = said.startsWith("from ")
         val names = said.removePrefix("from ").split(BETWEEN_DAYS).filter { it.isNotEmpty() && it != "and" && it != "et" }
@@ -346,7 +387,7 @@ object CourseForm {
 
         /** Whether a line such as « Weeks 3-4 » or « Unit 3 » starts something new. Its steps mustn't go to the week above. */
         private fun isOtherWeek(first: String, parts: List<String>): Boolean =
-            names != null && (OTHER_WEEK.containsMatchIn(first) || (first.any { it.isDigit() } && parts.size > 1 && parts[1].lowercase().replace(SPACES, " ") !in KINDS)) && whenOf(first) == null
+            names != null && (OTHER_WEEK.containsMatchIn(first) || (first.any { it.isDigit() } && parts.size > 1 && parts[1].asWord() !in KINDS)) && whenOf(first) == null
 
         private fun leaveOut() {
             val week = weeks.lastOrNull()?.takeUnless { skips } ?: return
@@ -392,16 +433,16 @@ object CourseForm {
 
         private fun step(first: String, parts: List<String>, line: Line): RoutineProblem? {
             val days = whenOf(first) ?: return RoutineProblem.NoSuchDay(first)
-            val word = parts[0].lowercase().replace(SPACES, " ")
+            val word = parts[0].asWord()
             val kind = KINDS[word] ?: return RoutineProblem.NoSuchStep(parts[0])
             val week = weeks.lastOrNull() ?: return RoutineProblem.NoWeekYet
             if (!kind.named && days.from) return RoutineProblem.FromNotHere
             if (kind.named && (days.days?.size ?: 1) > 1) return RoutineProblem.OneDayOnly
             val again = kind.named && parts.size > 2 && parts.last().equals(AGAIN, ignoreCase = true)
             val rest = parts.drop(1).let { if (again) it.dropLast(1) else it }
-            // A conjugation without a tense goes for any of them.
-            val which = rest.firstOrNull()?.takeIf { kind.needsOf || (kind == RoutineKind.Conjugation && !NUMBER.matches(it)) }
-            if (which.isNullOrEmpty() && kind.needsOf) return RoutineProblem.NameMissing(kind)
+            // A conjugation without a tense goes for any of them. One that has it after the number still has it.
+            val which = if (kind == RoutineKind.Conjugation) rest.firstOrNull { !NUMBER.matches(it) } else rest.firstOrNull()?.takeIf { kind.needsOf }
+            if (which?.isEmpty() ?: kind.needsOf) return RoutineProblem.NameMissing(kind)
             val of = which?.let { written ->
                 when {
                     names == null -> if (kind == RoutineKind.Conjugation) written.takeIf { VerbTense.entries.any { tense -> tense.name == it } } ?: return null else written
@@ -409,12 +450,13 @@ object CourseForm {
                     else -> names.find(kind, written) ?: return RoutineProblem.NoSuchName(kind, written, if (errors.size < PastedError.MOST) names.close(kind, written, rest.getOrNull(1)) else emptyList())
                 }
             }
-            val numbers = rest.drop(if (which == null) 0 else 1).mapNotNull { NUMBER.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }
-            val amount = numbers.firstOrNull()
+            val others = if (which == null) rest else rest - which
+            val amount = others.firstNotNullOfOrNull { NUMBER.matchEntire(it)?.groupValues?.get(1)?.toIntOrNull() }
             if (!kind.named && !kind.linked) {
                 if (amount == null) return RoutineProblem.NoNumber(kind.maxTarget)
                 if (amount !in 1..kind.maxTarget) return RoutineProblem.NumberOutOfRange(amount, kind.maxTarget)
             }
+            if (names != null && which == null) others.firstOrNull { it.any(Char::isLetterOrDigit) && !NUMBER.matches(it) }?.let { return RoutineProblem.NotUsed(it) }
             val item = RoutineItem(kind, if (kind.linked || kind.named) kind.suggested else amount ?: kind.suggested, of, days.days ?: Routine.ALL_DAYS.takeIf { !kind.named }, again)
             stepLines[item.step]?.let { return RoutineProblem.StepTwice(it) }
             if (week.items.size >= Routine.MAX_ITEMS) return RoutineProblem.TooManySteps
@@ -463,7 +505,7 @@ object CourseForm {
     private val WEEK = Regex("(?:week|semaine)(?!\\p{L})\\s*(.*?)\\s*:?", RegexOption.IGNORE_CASE)
 
     /** The start of a week with no stroke after it. */
-    private val WEEK_ALONE = Regex("^(?:weeks?|semaines?)\\s*\\d", RegexOption.IGNORE_CASE)
+    private val WEEK_ALONE = Regex("^(?:weeks?|semaines?)(?!\\p{L}).*\\d", RegexOption.IGNORE_CASE)
     private val OTHER_WEEK = Regex("^(?:weeks?|semaines?)(?!\\p{L})", RegexOption.IGNORE_CASE)
     private val NUMBER = Regex("(\\d{1,6})(?:\\s.*)?")
     private val DATE_LIKE = Regex("\\d[-/.\\u2010-\\u2015]\\d{1,2}[-/.\\u2010-\\u2015]\\d")
@@ -475,6 +517,9 @@ object CourseForm {
     private val YEARS = 2000..2199
     private const val DAYS_TO_1970 = 719_468L
     private const val MOST_WEEK = 99
+
+    /** « from », « and », and seven days with a comma after each. */
+    private const val MOST_DAY_WORDS = 9
 
     /** Email programs break lines a little later than this. */
     private const val FULL_LINE = 55

@@ -2430,6 +2430,7 @@
     <string name="routine_error_line">Cette ligne n’est pas complète. Il faut un «\u00a0|\u00a0» entre ses parties, comme dans every day | flashcards.</string>
     <string name="routine_error_no_number">Il faut un seul nombre à la fin de cette étape, de 1 à %1$d.</string>
     <string name="routine_error_number">Le nombre peut aller de 1 à %1$d. Ici, c’est %2$d.</string>
+    <string name="routine_error_not_used">OuiLearn ne peut pas utiliser «\u00a0%1$s\u00a0» dans cette étape.</string>
     <string name="routine_error_no_need">Les cartes et les nouveaux mots ne prennent pas de nombre, car chaque personne a le sien. L’étape reste, sans le nombre.</string>
     <string name="routine_error_one_day">Une leçon ou un texte n’a qu’un premier jour, comme from Tue.</string>
     <string name="routine_error_from">«\u00a0from\u00a0» ne va qu’avec une leçon ou un texte. Cette étape se répète\u00a0: écrivez seulement ses jours.</string>
@@ -2447,6 +2448,7 @@
     <string name="routine_error_no_name">Il manque le nom. Sous cette ligne, ajoutez «\u00a0course |\u00a0» et un nom.</string>
     <string name="routine_error_no_end">La routine s’arrête ici sans «\u00a0:end\u00a0». La fin de cette ligne ou les lignes suivantes manquent peut-être.</string>
     <string name="routine_error_no_weeks">Il n’y a aucune semaine dans cette routine.</string>
+    <string name="routine_error_another">Il y a une autre routine dans ce message. Seule la première est lue\u00a0: collez l’autre à part.</string>
     <string name="routine_error_long">Cette routine est trop longue, avec %1$s caractères. Envoyez-la en deux parties qui portent le même nom.</string>
 
     <!-- Phrase trainers -->

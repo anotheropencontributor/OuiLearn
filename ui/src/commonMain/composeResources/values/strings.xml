@@ -2364,6 +2364,7 @@
     <string name="routine_error_line">This line isn’t complete. It needs a “|” between its parts, as in every day | flashcards.</string>
     <string name="routine_error_no_number">This step needs one number at the end, from 1 to %1$d.</string>
     <string name="routine_error_number">The number can be from 1 to %1$d. This one is %2$d.</string>
+    <string name="routine_error_not_used">OuiLearn can’t use “%1$s” in this step.</string>
     <string name="routine_error_no_need">Flashcards and new words take no number, as each learner has their own. The step stays, without the number.</string>
     <string name="routine_error_one_day">A lesson or text has only one first day, such as from Tue.</string>
     <string name="routine_error_from">Only a lesson or text can have “from”. This step repeats, so write its days alone.</string>
@@ -2381,6 +2382,7 @@
     <string name="routine_error_no_name">The name is missing. Under this line, add “course |” and a name.</string>
     <string name="routine_error_no_end">The routine stops here without “:end”. The end of this line, or lines after it, may be missing.</string>
     <string name="routine_error_no_weeks">There’s no week in this routine.</string>
+    <string name="routine_error_another">There’s another routine in this message. Only the first is read, so paste the other one by itself.</string>
     <string name="routine_error_long">This routine is too long, with %1$s characters. Send it in two parts with the same name.</string>
 
     <!-- Phrase trainers -->

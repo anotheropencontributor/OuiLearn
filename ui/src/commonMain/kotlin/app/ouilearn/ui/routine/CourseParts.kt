@@ -62,6 +62,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.own_error_more
 import app.ouilearn.ui.res.own_error_twice
 import app.ouilearn.ui.res.routine_error_about_long
+import app.ouilearn.ui.res.routine_error_another
 import app.ouilearn.ui.res.routine_error_closest
 import app.ouilearn.ui.res.routine_error_date
 import app.ouilearn.ui.res.routine_error_day
@@ -80,6 +81,7 @@ import app.ouilearn.ui.res.routine_error_no_number
 import app.ouilearn.ui.res.routine_error_no_week
 import app.ouilearn.ui.res.routine_error_no_weeks
 import app.ouilearn.ui.res.routine_error_none_close
+import app.ouilearn.ui.res.routine_error_not_used
 import app.ouilearn.ui.res.routine_error_number
 import app.ouilearn.ui.res.routine_error_one_day
 import app.ouilearn.ui.res.routine_error_own_text
@@ -258,6 +260,7 @@ private fun reason(problem: RoutineProblem): String = when (problem) {
     RoutineProblem.NotALine -> stringResource(Res.string.routine_error_line)
     is RoutineProblem.NoNumber -> stringResource(Res.string.routine_error_no_number, problem.most)
     is RoutineProblem.NumberOutOfRange -> stringResource(Res.string.routine_error_number, problem.most, problem.number)
+    is RoutineProblem.NotUsed -> stringResource(Res.string.routine_error_not_used, problem.part.quoted())
     RoutineProblem.NumberNotNeeded -> stringResource(Res.string.routine_error_no_need)
     RoutineProblem.OneDayOnly -> stringResource(Res.string.routine_error_one_day)
     RoutineProblem.FromNotHere -> stringResource(Res.string.routine_error_from)
@@ -276,6 +279,7 @@ private fun reason(problem: RoutineProblem): String = when (problem) {
     RoutineProblem.NoName -> stringResource(Res.string.routine_error_no_name)
     RoutineProblem.NoEnd -> stringResource(Res.string.routine_error_no_end)
     RoutineProblem.NoWeeks -> stringResource(Res.string.routine_error_no_weeks)
+    RoutineProblem.AnotherRoutine -> stringResource(Res.string.routine_error_another)
     is RoutineProblem.TooLong -> stringResource(Res.string.routine_error_long, grouped(problem.length))
     is RoutineProblem.More -> pluralStringResource(Res.plurals.own_error_more, problem.count, grouped(problem.count))
 }

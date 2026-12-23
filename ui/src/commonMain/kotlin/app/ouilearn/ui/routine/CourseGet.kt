@@ -63,7 +63,6 @@ import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseForm
 import app.ouilearn.core.routine.ReadCourse
 import app.ouilearn.core.routine.Routine
-import app.ouilearn.core.text.isEndLine
 import app.ouilearn.data.ArrivingCourse
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.ChoiceChip
@@ -369,10 +368,11 @@ private fun linesOf(message: String): List<MessageLine> {
     val routine = CourseForm.only(message) ?: return emptyList()
     var at = message.indexOf(routine)
     val out = ArrayList<MessageLine>()
-    for (line in routine.split('\n')) {
+    val lines = routine.split('\n')
+    val end = CourseForm.endOf(lines)
+    for (line in if (end < 0) lines else lines.take(end + 1)) {
         out += MessageLine(out.size + 1, at, at + line.length)
         at += line.length + 1
-        if (isEndLine(line)) break
     }
     return out
 }

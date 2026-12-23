@@ -387,6 +387,75 @@ class CourseFormTest {
         assertEquals(course, CourseForm.read(CourseForm.write(course, names), names)?.course)
     }
 
+    /** A long title goes on in the next line, but a step or a week without its strokes doesn't, or it would be gone. */
+    @Test
+    fun aLineThatLostItsStrokesIsNoPartOfTheTitleAbove() {
+        val long = "from Tue | lesson | a2-went | Say where you went and what you did there"
+        for (line in listOf("every day flashcards", "Mon Wed\tconjugation\tPresent\t10", "Mon, Wed, and Fri le or la 10")) {
+            assertEquals(listOf(5 to RoutineProblem.NotALine), read("week 1", long, line).errors.map { it.line to it.problem }, line)
+        }
+        for (line in listOf("Week of January 25", "Semaine du 25 janvier")) {
+            val read = read("week 1", long, line, "Mon | topic | food | 5")
+            assertEquals(listOf(5 to RoutineProblem.NoWeekNumber), read.errors.map { it.line to it.problem }, line)
+            assertEquals(1, read.course!!.weeks.single().items.size)
+        }
+        assertEquals(listOf(5 to RoutineProblem.NoSuchDay("Tusday")), read("week 1", long, "Tusday | text | mot-sur-le-frigo | again").errors.map { it.line to it.problem })
+        assertEquals(1, steps(long, "on Monday, every day of the week, and with mon texte").size)
+        assertTrue(steps(long, "last weekend | again").single().again)
+    }
+
+    /** A teacher adds a week under the last line, or an assistant ends each week. */
+    @Test
+    fun stepsUnderTheEndAreRead() {
+        val start = "OuiLearn-routine:2:\ncourse | A\nweek 1\nevery day | flashcards\n:end\n"
+        val added = CourseForm.read("${start}week 2\nMon | topic | food | 5", names)!!
+        assertEquals(listOf(1, 1), added.course!!.weeks.map { it.items.size })
+        assertEquals(listOf(7 to RoutineProblem.NoEnd), added.errors.map { it.line to it.problem })
+        val ended = CourseForm.read("${start}\nweek 2\nMon | topic | food | 5\n:end\nGood luck!", names)!!
+        assertEquals(emptyList(), ended.errors)
+        assertEquals(2, ended.course!!.weeks.size)
+        val table = CourseForm.read("$start| week 2 |\n| Mon | topic | food | 5 |\n| :end |", names)!!
+        assertEquals(emptyList(), table.errors)
+        assertEquals(listOf(1, 1), table.course!!.weeks.map { it.items.size })
+        // What an assistant says about its choices isn't a step.
+        for (said in listOf("- `Mon | topic | food | 5`: I wasn't sure.", "- Mon | topic | food: not sure", "| Week | Not found |\n| --- | --- |\n| 2 | the subjunctive |", "Week 2 | nothing for the subjunctive")) {
+            assertEquals(emptyList(), CourseForm.read(start + "\n" + said, names)!!.errors, said)
+        }
+    }
+
+    @Test
+    fun aSecondRoutineIsNoticed() {
+        fun routine(week: Int) = "OuiLearn-routine:2:\ncourse | A\nweek $week\nevery day | flashcards\n:end"
+        val two = CourseForm.read(routine(1) + "\n\nHere is the rest:\n\n" + routine(2), names)!!
+        assertEquals(listOf(1), two.course!!.weeks.map { it.number })
+        assertEquals(listOf(null to RoutineProblem.AnotherRoutine), two.errors.map { it.line to it.problem })
+        assertEquals("OuiLearn-routine:2:\ncourse | A", two.errors.single().at)
+        // The same one twice, one named in a sentence, and an older one under an answer to an email.
+        for (rest in listOf(routine(1), "Line 1 is “OuiLearn-routine:2:”.", routine(2).prependIndent("> "))) {
+            assertEquals(emptyList(), CourseForm.read(routine(1) + "\n\n" + rest, names)!!.errors, rest)
+        }
+    }
+
+    /** What a step has no place for is said, and never dropped as if it had meant nothing. */
+    @Test
+    fun whatAStepHasNoPlaceForIsReported() {
+        assertEquals(RoutineProblem.NotUsed("a2-went"), problem("Tue | lessons | a2-went | 1"))
+        assertEquals(RoutineProblem.NotUsed("food"), problem("every day | flashcards | food"))
+        assertEquals(RoutineProblem.NotUsed("again"), problem("Tue | expressions | 10 | again"))
+        assertEquals("Present" to 10, steps("Mon | conjugation | 10 | Present").single().let { it.of to it.target })
+        assertEquals(RoutineProblem.NoSuchName(RoutineKind.Conjugation, "nothing like it", emptyList()), problem("Mon | conjugation | 10 | nothing like it"))
+        assertEquals(RoutineProblem.NoNumber(RoutineKind.Expressions.maxTarget), problem("Tue | expressions | ten"))
+        assertEquals(null to 10, steps("Mon | conjugation | 10 right answers").single().let { it.of to it.target })
+    }
+
+    /** Two titles that differ only by a sign: which one is meant can't be told. */
+    @Test
+    fun aTitleThatCouldBeEitherOfTwoTextsIsNeither() {
+        val names = names(mapOf("C’est l’été !" to "note-1", "C’est l’été ?" to "note-2"))
+        assertNull(names.findOwn("C'est l'été"))
+        assertEquals("note-2", names.findOwn("C’est l’été ?"))
+    }
+
     @Test
     fun aMissingEndIsReportedOnTheLastLine() {
         val cut = CourseForm.read("OuiLearn-routine:2:\ncourse | French 102\nweek 1\nevery day | flashcards\nMon | topic | food | 10\n\nThat is all I could fit. Shall I go on?", names)!!

@@ -66,8 +66,8 @@ class RoutineNames(
         return (known[id] ?: known[RoutineStep(kind, id).current(ids).of?.lowercase()])?.id ?: own.values.firstOrNull { kind == RoutineKind.NamedText && it == written }
     }
 
-    /** The ID of the learner's text called [title]. */
-    fun findOwn(title: String): String? = own[title] ?: plainTitle(title).ifEmpty { null }?.let { wanted -> own.entries.firstOrNull { plainTitle(it.key) == wanted }?.value }
+    /** The ID of the learner's text called [title], or null when there is none, or more than one that it could be. */
+    fun findOwn(title: String): String? = own[title] ?: plainTitle(title).ifEmpty { null }?.let { wanted -> own.filterKeys { plainTitle(it) == wanted }.values.singleOrNull() }
 
     /** What the lesson, text, or topic of [step] is called, or null for one that isn't known. */
     fun titleOf(step: RoutineStep): String? = byId[step.kind]?.get(step.of?.lowercase())?.title ?: own.entries.firstOrNull { it.value == step.of }?.key

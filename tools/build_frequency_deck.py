@@ -72,7 +72,7 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # The gender Wiktionary or Lexique gives here is not the one the dictionaries give.
                 "arc-en-ciel": "m", "nord-est": "m", "acétylène": "m", "félon": "m", "patch": "m", "croco": "m",
                 "postiche": "m", "mycose": "f", "insatisfaction": "f", "mégatonne": "f", "mob": "f", "asse": "f",
-                "samba": "f", "superbe": "f",
+                "samba": "f", "superbe": "f", "réa": "f", "quadrille": "m",
                 # Plural only, so « les » or « des » and never « un » or « une ».
                 "fiançailles": "fpl", "ténèbres": "fpl", "mœurs": "fpl", "entrailles": "fpl", "obsèques": "fpl",
                 "prémices": "fpl", "vêpres": "fpl", "annales": "fpl", "arrhes": "fpl",
@@ -80,7 +80,8 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 # One gender in use, though Lexique or Wiktionary gives both or the other.
                 "graphique": "m", "pseudonyme": "m", "brownie": "m", "sitcom": "f", "récup": "f", "caniche": "m",
                 "doberman": "m", "hybride": "m", "quinoa": "m", "synopsis": "m", "miso": "m", "typhoïde": "f",
-                "party": "m", "sévices": "mpl", "das": "m", "abdos": "mpl", "affres": "fpl"}
+                "party": "m", "sévices": "mpl", "das": "m", "abdos": "mpl", "affres": "fpl",
+                "disco": "m", "quadrille": "m"}
 # Wiktionary labels its first sense, and the card shows other meanings (tools/frequency_fixes.tsv) or
 # the label is wrong for them: « chef » is literary as "head" of a body, not as "boss".
 NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), ("cependant", "adverbe"),
@@ -97,7 +98,7 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("sombrer", "verbe"), ("pernicieux", "adjectif"), ("habitacle", "nom"), ("dandiner", "verbe"),
                ("glisse", "nom"), ("rechigner", "verbe"), ("bouché", "adjectif"), ("volley", "nom"), ("milord", "nom"),
                ("nuée", "nom"), ("nonne", "nom"), ("mère-grand", "nom"), ("mobylette", "nom"),
-               ("craquant", "adjectif"), ("loque", "nom")}
+               ("craquant", "adjectif"), ("loque", "nom"), ("papi", "nom")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("pareil", "adverbe"): "familier",
                   # Familiar in the dictionaries; Wiktionary has no label, or calls it slang.
@@ -164,7 +165,8 @@ REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("p
                   ("puceau", "adjectif"): "familier", ("der", "nom"): "familier", ("gourer", "verbe"): "familier",
                   ("joke", "nom"): "familier", ("fauché", "adjectif"): "familier", ("nickel", "adjectif"): "familier",
                   ("check", "nom"): "familier", ("bouille", "nom"): "familier", ("taffe", "nom"): "familier",
-                  ("déglinguer", "verbe"): "familier",
+                  ("déglinguer", "verbe"): "familier", ("came", "nom"): "familier", ("boum", "nom"): "familier",
+                  ("bonniche", "nom"): "familier",
                   # C1 and C2 words whose meaning says informal or literary, and that the dictionaries label.
                   ("baby", "nom"): "familier", ("torcher", "verbe"): "familier", ("topo", "nom"): "familier",
                   ("cartonner", "verbe"): "familier", ("bobo", "nom"): "familier", ("dégommer", "verbe"): "familier",
@@ -203,6 +205,22 @@ REGISTER_FIXES = {("meuf", "nom"): "familier", ("clope", "nom"): "familier", ("p
                   ("resquiller", "verbe"): "familier", ("vacherie", "nom"): "familier",
                   ("potasser", "verbe"): "familier", ("pépère", "nom"): "familier", ("pipelet", "nom"): "familier",
                   ("abdos", "nom"): "familier",
+                  # Familiar in Usito, Le Robert, or Larousse; Wiktionary calls them slang or has no label.
+                  ("mec", "nom"): "familier", ("nana", "nom"): "familier", ("fric", "nom"): "familier",
+                  ("cinglé", "nom"): "familier", ("charlot", "nom"): "familier", ("cinoche", "nom"): "familier",
+                  ("gonzesse", "nom"): "familier", ("nénette", "nom"): "familier", ("pogne", "nom"): "familier",
+                  ("lèche", "nom"): "familier", ("pif", "nom"): "familier", ("tambouille", "nom"): "familier",
+                  ("bouffeur", "nom"): "familier", ("culot", "nom"): "familier", ("boss", "nom"): "familier",
+                  ("expo", "nom"): "familier", ("couillon", "nom"): "populaire",
+                  ("pépé", "nom"): "familier", ("tronche", "nom"): "familier", ("santiag", "nom"): "familier",
+                  ("dingue", "adjectif"): "familier", ("bidon", "adjectif"): "familier",
+                  ("accro", "adjectif"): "familier", ("homo", "adjectif"): "familier",
+                  ("ronchon", "adjectif"): "familier", ("vachement", "adverbe"): "familier",
+                  ("foutrement", "adverbe"): "familier",
+                  ("piger", "verbe"): "familier", ("flipper", "verbe"): "familier", ("glander", "verbe"): "familier",
+                  ("pioncer", "verbe"): "familier", ("abouler", "verbe"): "familier",
+                  ("blairer", "verbe"): "familier", ("zigouiller", "verbe"): "familier",
+                  ("lambiner", "verbe"): "familier", ("briquer", "verbe"): "familier", ("biter", "verbe"): "populaire",
                   ("recru", "adjectif"): "littéraire", ("muser", "verbe"): "littéraire",
                   ("geôle", "nom"): "littéraire", ("preux", "adjectif"): "littéraire",
                   ("courroucer", "verbe"): "littéraire", ("laurer", "verbe"): "littéraire",
@@ -691,6 +709,9 @@ SYNONYM_FIXES = {
     ("gland", "balane, balanus"): None,
     ("lieu", "anus mundi"): None,
     ("tong", "slache"): None,
+    ("papi", "grand-père"): {"term": "grand-père"},
+    # The card is about a boyfriend or girlfriend.
+    ("amoureux", "amant"): None,
     ("tong", "tapette"): None,
     ("vue", "visionnement"): None,
     ("pétard", "péteux"): None,
@@ -1669,6 +1690,14 @@ SYNONYM_FIXES = {
     ("cloud", "le nuage"): {"term": "nuage"},
     ("labeur", "travail"): {"term": "travail"},
     ("automobile", "auto"): {"term": "auto"},
+    ("automobile", "bagnole"): {"term": "bagnole", "register": "familier"},
+    ("automobile", "caisse"): {"term": "caisse", "register": "familier"},
+    ("voiture", "bagnole"): {"term": "bagnole", "register": "familier"},
+    ("voiture", "caisse"): {"term": "caisse", "register": "familier"},
+    ("divan", "canapé"): {"term": "canapé"},
+    ("poubelle", "boite à ordures"): {"term": "boîte à ordures"},
+    ("aussitôt", "sur le champ"): {"term": "sur-le-champ"},
+    ("enivrer", "se souler"): {"term": "se soûler"},
     ("automobile", "char"): {"term": "char", "register": "familier", "region": "qc"},
     ("mouffette", "bête-puante"): {"term": "bête puante", "region": "qc"},
     ("immonde", "dégueulasse"): {"term": "dégueulasse", "register": "populaire"},

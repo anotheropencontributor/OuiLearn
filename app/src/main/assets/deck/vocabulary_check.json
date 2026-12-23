@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 13,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -137,8 +137,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-bete-noun",
-   "term": "bête",
+   "id": "lx-menteur-noun",
+   "term": "menteur",
    "level": "A2"
   },
   {
@@ -172,8 +172,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-achat-noun",
-   "term": "achat",
+   "id": "lx-maillot-noun",
+   "term": "maillot",
    "level": "A2"
   },
   {
@@ -182,13 +182,13 @@
    "level": "A2"
   },
   {
-   "id": "lx-deuxiemement-adv",
-   "term": "deuxièmement",
+   "id": "lx-pansement-noun",
+   "term": "pansement",
    "level": "A2"
   },
   {
-   "id": "lx-foulard-noun",
-   "term": "foulard",
+   "id": "lx-autobus-noun",
+   "term": "autobus",
    "level": "A2"
   },
   {
@@ -232,8 +232,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-harceler-verb",
-   "term": "harceler",
+   "id": "lx-repandre-verb",
+   "term": "répandre",
    "level": "B1"
   },
   {
@@ -242,8 +242,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-plaie-noun",
-   "term": "plaie",
+   "id": "lx-soudain-adv",
+   "term": "soudain",
    "level": "B1"
   },
   {
@@ -252,8 +252,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-endormi-adj",
-   "term": "endormi",
+   "id": "lx-abimer-verb",
+   "term": "abîmer",
    "level": "B1"
   },
   {
@@ -342,13 +342,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-tacher-verb",
-   "term": "tâcher",
+   "id": "lx-miette-noun",
+   "term": "miette",
    "level": "B2"
   },
   {
-   "id": "lx-sondage-noun",
-   "term": "sondage",
+   "id": "lx-envoi-noun",
+   "term": "envoi",
    "level": "B2"
   },
   {
@@ -372,8 +372,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-eveque-noun",
-   "term": "évêque",
+   "id": "lx-poussin-noun",
+   "term": "poussin",
    "level": "B2"
   },
   {
@@ -382,13 +382,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-introuvable-adj",
-   "term": "introuvable",
+   "id": "lx-selectionner-verb",
+   "term": "sélectionner",
    "level": "B2"
   },
   {
-   "id": "lx-epuisant-adj",
-   "term": "épuisant",
+   "id": "lx-rangee-noun",
+   "term": "rangée",
    "level": "B2"
   },
   {
@@ -437,8 +437,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-affichage-noun",
-   "term": "affichage",
+   "id": "lx-eclaire-adj",
+   "term": "éclairé",
    "level": "C1"
   },
   {
@@ -447,8 +447,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-limace-noun",
-   "term": "limace",
+   "id": "lx-daigner-verb",
+   "term": "daigner",
    "level": "C1"
   },
   {
@@ -457,8 +457,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-divertissant-adj",
-   "term": "divertissant",
+   "id": "lx-plomber-verb",
+   "term": "plomber",
    "level": "C1"
   },
   {
@@ -467,8 +467,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-sortant-adj",
-   "term": "sortant",
+   "id": "lx-paperasserie-noun",
+   "term": "paperasserie",
    "level": "C1"
   },
   {
@@ -487,8 +487,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-grosseur-noun",
-   "term": "grosseur",
+   "id": "lx-decoincer-verb",
+   "term": "décoincer",
    "level": "C1"
   },
   {
@@ -502,8 +502,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-bonnement-adv",
-   "term": "bonnement",
+   "id": "lx-amourette-noun",
+   "term": "amourette",
    "level": "C2"
   },
   {
@@ -512,23 +512,23 @@
    "level": "C2"
   },
   {
-   "id": "lx-etinceler-verb",
-   "term": "étinceler",
+   "id": "lx-chapelier-noun",
+   "term": "chapelier",
    "level": "C2"
   },
   {
-   "id": "lx-moisi-adj",
-   "term": "moisi",
+   "id": "lx-eclairant-adj",
+   "term": "éclairant",
    "level": "C2"
   },
   {
-   "id": "lx-briguer-verb",
-   "term": "briguer",
+   "id": "lx-ratatiner-verb",
+   "term": "ratatiner",
    "level": "C2"
   },
   {
-   "id": "lx-deraciner-verb",
-   "term": "déraciner",
+   "id": "lx-baratineur-noun",
+   "term": "baratineur",
    "level": "C2"
   },
   {
@@ -552,8 +552,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-ricin-noun",
-   "term": "ricin",
+   "id": "lx-glissiere-noun",
+   "term": "glissière",
    "level": "C2"
   },
   {

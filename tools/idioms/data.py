@@ -485,7 +485,7 @@ FAMILIES = {
         ("couler-de-source", "expression", "C1", "couler de source", "to be obvious; it goes without saying",
          "Pour lui, la réponse coule de source.", "For him, the answer is obvious.", {}),
         ("de-l-eau-dans-le-gaz", "expression", "C1", "il y a de l'eau dans le gaz", "there's trouble brewing",
-         "Ils ne se parlent plus : il y a de l'eau dans le gaz.", "They've stopped talking to each other: there's trouble brewing.", {"register": F}),
+         "Ils ne se parlent plus : il y a de l'eau dans le gaz.", "They've stopped talking to each other: there's trouble brewing.", {"register": F, "notes": "In Québec it can also mean that something isn't going as planned."}),
         ("il-mouille", "expression", "B1", "il mouille", "it's raining",
          "Prends ton parapluie, il mouille.", "Take your umbrella, it's raining.",
          {"register": F, "region": "qc", "variants": [{"term": "il pleut", "register": "courant", "card": "lx-pleuvoir-verb"}],

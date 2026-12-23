@@ -46,6 +46,8 @@ class EnglishSpellingTest {
         assertEquals("to distil, to instil, tranquillity, discoloured", uk("to distill, to instill, tranquility, discolored"))
         assertEquals("to distill, to instill, tranquility, discolored", us("to distil, to instil, tranquillity, discoloured"))
         assertTrue(EnglishSpelling.sameAnswer("palaeontologist", "paleontologist"))
+        assertEquals("a misdemeanor, fecal matter", us("a misdemeanour, faecal matter"))
+        assertTrue(EnglishSpelling.sameAnswer("misdemeanor", "misdemeanour"))
         assertEquals("defencemen", uk("defensemen"))
     }
 

@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 39,
+ "version": 40,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2344,7 +2344,7 @@
    "synonyms": [
     {
      "term": "embêter qqn",
-     "register": "courant"
+     "register": "familier"
     },
     {
      "term": "agacer qqn",
@@ -3077,9 +3077,6 @@
     },
     {
      "term": "à la dernière minute"
-    },
-    {
-     "term": "sur-le-champ"
     }
    ]
   },
@@ -4284,7 +4281,7 @@
    "variants": [
     {
      "term": "embêter",
-     "register": "courant",
+     "register": "familier",
      "card": "lx-embeter-verb"
     },
     {
@@ -9611,7 +9608,7 @@
    ],
    "examples": [
     {
-     "fr": "Combien coûte ce pull ?",
+     "fr": "Ce pull, combien ça coûte ?",
      "en": "How much is this jumper?"
     }
    ],
@@ -10179,7 +10176,7 @@
    "register": "familier",
    "region": "fr",
    "en": [
-    "mum, mom (verlan for mère)"
+    "mum (verlan for mère)"
    ],
    "variants": [
     {
@@ -15513,7 +15510,7 @@
    "pos": "conjonction",
    "examples": [
     {
-     "fr": "Une fois que tu as fini, appelle-moi.",
+     "fr": "Une fois que tu auras fini, appelle-moi.",
      "en": "Once you've finished, call me."
     }
    ],
@@ -20270,7 +20267,7 @@
    "examples": [
     {
      "fr": "Le cas échéant, nous vous rembourserons la différence.",
-     "en": "If need be, we will refund you the difference."
+     "en": "Where applicable, we will refund you the difference."
     }
    ],
    "synonyms": [
@@ -21878,6 +21875,7 @@
      "en": "They've stopped talking to each other: there's trouble brewing."
     }
    ],
+   "notes": "In Québec it can also mean that something isn't going as planned.",
    "tags": [
     "weather and colour idioms"
    ]

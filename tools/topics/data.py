@@ -852,7 +852,7 @@ TOPICS = [
             W("assemblee-nationale", "Assemblée nationale", "B2", ["National Assembly"], "f", "nom",
               [X("Le texte sera débattu à l'Assemblée nationale la semaine prochaine.", "The bill will be debated in the National Assembly next week.")],
               notes="Same name, two institutions. In France it is the lower house of Parliament, with 577 députés. "
-                    "In Québec it is the provincial legislature in Québec City, with 125 députés."),
+                    "In Québec it is the provincial legislature in Québec City, with 127 députés."),
             W("senat", "Sénat", "B2", ["Senate"], "m", "nom",
               [X("Le Sénat a modifié le projet de loi.", "The Senate amended the bill.")],
               notes="France and Canada both have one. French senators are elected indirectly; Canadian senators are appointed."),

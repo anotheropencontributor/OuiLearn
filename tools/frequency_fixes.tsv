@@ -314,7 +314,7 @@ clin	nom	(clin d'œil) wink
 attache	nom	fastener, tie; ties, connections (in the plural)
 mention	nom	mention; distinction, honours (on an exam or degree)
 tendresse	nom	tenderness, affection
-artefact	nom	artefact, artifact
+artefact	nom	artefact
 plateforme	nom	platform
 entre-temps	adverbe	meanwhile, in the meantime
 console	nom	console (for games or controls); console table
@@ -1305,7 +1305,7 @@ tireur	nom	gunman, shooter; marksman
 buter	verbe	(buter sur, contre) to stumble over, to come up against; (informal) to kill, to bump off
 kidnapper	verbe	to kidnap
 sacrer	verbe	to crown, to consecrate; (Québec) to swear, to curse
-van	nom	horsebox, horse trailer
+van	nom	van; horsebox, horse trailer
 missile	nom	missile
 légiste	nom	(médecin légiste) forensic pathologist; jurist
 trahison	nom	treason; betrayal
@@ -4719,7 +4719,7 @@ conservation	nom	preservation, conservation, keeping
 dragueur	nom	(informal) flirt, womaniser; (le) dredger (dragueur de mines: minesweeper)
 intégralité	nom	whole, entirety (l'intégralité de: all of, dans son intégralité: in full)
 natte	nom	plait (UK), braid (US); mat
-pactole	nom	(informal) fortune, jackpot, gold mine
+pactole	nom	jackpot, gold mine, fortune
 perquisitionner	verbe	to search (premises, as the police do)
 urticaire	nom	hives, nettle rash
 anodin	adjectif	harmless, innocuous; trivial, insignificant
@@ -8711,7 +8711,7 @@ franchise	nom	frankness, honesty; excess (on insurance); franchise
 multiplier	verbe	to multiply
 savourer	verbe	to savour
 vicieux	adjectif	depraved, lecherous; tricky; (cercle vicieux) vicious circle
-lard	nom	bacon, streaky bacon; fat, lard
+lard	nom	bacon, streaky bacon; pork fat
 moelle	nom	marrow; (moelle épinière) spinal cord
 sifflet	nom	whistle
 clouer	verbe	to nail; (cloué au lit) stuck in bed
@@ -9543,3 +9543,59 @@ déconnecter	verbe	to disconnect, to unplug; (se déconnecter) to log out
 emballer	verbe	to pack up, to wrap up, to parcel; to thrill, to turn on; (s'emballer) to race (of an engine, a heart)
 subir	verbe	to suffer; to undergo, to be subjected to; to take (an exam)
 louer	verbe	to rent; to lease; to praise, to commend
+sembler	verbe	to seem, to appear; to look
+cage	nom	cage; goal (in football, hockey)
+éclater	verbe	to burst; to break, to shatter; to boom (make a loud noise); to break out (of a war, a storm)
+puce	nom	flea; chip (electronics), silicon chip; bullet point
+patiner	verbe	to ice-skate; to spin (of wheels)
+tiède	adjectif	tepid, lukewarm; warm, mild
+faute	nom	error, mistake; fault, blame; wrongdoing, misdemeanour
+série	nom	series; serial, television programme in instalments
+personnage	nom	character (in a play, programme, film); person
+calendrier	nom	calendar; programme, schedule
+vidéo	nom	video
+# Meanings missing, out of order, or given twice in the same spelling.
+période	nom	period (of time); era
+foot	nom	football, soccer; footy
+avant-hier	adverbe	the day before yesterday, two days ago
+gilet	nom	waistcoat (UK), vest (US); cardigan; (Québec) top, sweater
+fontaine	nom	fountain; spring (of water)
+capuche	nom	hood (of a coat)
+stage	nom	internship, work placement; training course; probation, induction
+pression	nom	pressure; draught beer (une pression); popper (UK), snap (US) (fastener)
+plaque	nom	plate, sheet (of metal); slab (of marble); number plate (UK), license plate (US); plaque (bacteria on teeth)
+flotte	nom	fleet; (informal) water; (informal) rain
+amoureux	nom	boyfriend, girlfriend, sweetheart; lover (of nature, of art)
+audience	nom	audience; hearing (in court)
+scooter	nom	scooter, motor scooter
+trottinette	nom	scooter, kick scooter
+médiocre	adjectif	mediocre, poor
+sagement	adverbe	quietly, like a good child; wisely, sensibly
+indistinct	adjectif	indistinct, blurred
+malléable	adjectif	malleable; easily influenced
+habitable	adjectif	habitable, fit to live in
+trentenaire	adjectif	thirty-something, in one's thirties; lasting thirty years
+escarre	nom	bedsore, pressure sore; eschar
+prunier	nom	plum tree
+pinson	nom	chaffinch, finch
+mille-pattes	nom	millipede, centipede
+coupole	nom	dome, cupola
+légionnaire	nom	legionnaire (of the French Foreign Legion); legionary (Roman soldier)
+tactile	adjectif	tactile, haptic; touch (un écran tactile: a touchscreen)
+carabinier	nom	carabiniere (Italian police officer); (historical) carabineer
+machiniste	nom	stagehand, grip; bus driver; machine operator
+tam-tam	nom	tom-tom, African drum; gong
+mixer	nom	blender, food processor
+fumoir	nom	smoking room; smokehouse (for food)
+fécal	adjectif	faecal
+enjamber	verbe	to step over, to straddle; to span (of a bridge); to make an enjambment
+révolutionnaire	adjectif	revolutionary; groundbreaking
+maman	nom	mum; mummy, mommy
+moustache	nom	moustache; whisker (of a cat)
+pneu	nom	tyre
+moule	nom	mould; matrix; (cake) tin (UK), pan (US)
+favorable	adjectif	favourable
+pédophile	nom	paedophile
+moulure	nom	moulding
+magnétiser	verbe	to magnetise
+agresseur	nom	attacker, assailant; aggressor

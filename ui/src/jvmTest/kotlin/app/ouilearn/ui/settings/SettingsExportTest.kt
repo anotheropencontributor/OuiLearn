@@ -23,6 +23,7 @@ import app.ouilearn.data.Progress
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.platform.AutoBackupResult
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
@@ -34,27 +35,28 @@ import java.util.zip.GZIPInputStream
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 /** A file picked for a backup is written even when another backup was still running as it was picked. */
-@OptIn(ExperimentalCoroutinesApi::class)
 class SettingsExportTest {
+    @get:Rule
+    val main = MainThread()
     private lateinit var db: OuiDatabase
     private lateinit var folder: File
     private lateinit var vm: SettingsViewModel
@@ -89,7 +91,6 @@ class SettingsExportTest {
 
     @Before
     fun setUp() {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
         db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -98,26 +99,30 @@ class SettingsExportTest {
         val settings = SettingsRepository(PreferenceDataStoreFactory.create(produceFile = { File(folder, "settings.preferences_pb") }))
         val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
         val backups = BackupManager(PathFiles, db, deck, settings, "test", MutableStateFlow(true), Progress(db, scope))
-        vm = SettingsViewModel(
+        vm = main.model(SettingsViewModel(
             settingsRepo = settings,
             backups = backups,
             speaker = NoSpeech,
             sounds = NoSounds,
             autoBackup = { folderBackup.await() },
-            restore = { _, _ -> 3 },
+            // Opens the file with the password. A whole restore needs the decks, and is tested with the data.
+            restore = { file, password ->
+                if (file != "any") backups.readNotes(file, password)
+                3
+            },
             resetAll = {},
-        )
+        ))
     }
 
     @After
-    fun tearDown() {
-        scope.cancel()
+    fun tearDown() = runBlocking {
+        main.stopModels()
+        scope.coroutineContext.job.cancelAndJoin()
         db.close()
-        Dispatchers.resetMain()
     }
 
     @Test
-    fun anExportPickedDuringAnotherBackupIsWrittenOnceThatOneEnds() = runBlocking {
+    fun anExportPickedDuringAnotherBackupIsWrittenOnceThatOneEnds() = runBlocking(Dispatchers.Main) {
         // The system's picker has made the file by the time it hands it over.
         val picked = File(folder, "picked.ouilearn").apply { writeBytes(ByteArray(0)) }
         vm.backupNow()
@@ -136,10 +141,41 @@ class SettingsExportTest {
     }
 
     @Test
-    fun aRestoreSaysHowManyNotesItKept() = runBlocking {
+    fun aRestoreSaysHowManyNotesItKept() = runBlocking(Dispatchers.Main) {
         vm.import("any", null)
         withTimeout(10_000) { while (vm.busy.value || vm.message.value == null) delay(20) }
         assertEquals(SettingsMessage.BackupImported, vm.message.value)
         assertEquals(3, vm.notesKept.value)
+    }
+
+    @Test
+    fun aBackupWithAPasswordIsAskedForItUntilItIsRight() = runBlocking(Dispatchers.Main) {
+        suspend fun done() = withTimeout(10_000) { vm.busy.first { !it } }
+        val file = File(folder, "locked.ouilearn").path
+        vm.setExportPassword("bonjour".toCharArray())
+        vm.export(file, expectEncrypted = true)
+        done()
+        assertEquals(SettingsMessage.BackupExported, vm.message.value)
+        vm.messageShown()
+
+        vm.pickedImport(file)
+        assertEquals(BackupPrompt.ImportPassword(file), withTimeout(10_000) { vm.prompt.first { it != null } })
+        vm.import(file, "bonsoir".toCharArray())
+        done()
+        assertEquals(BackupPrompt.ImportPassword(file, wrong = true), vm.prompt.value)
+        assertNull(vm.message.value)
+        vm.import(file, "bonjour".toCharArray())
+        done()
+        assertEquals(SettingsMessage.BackupImported, vm.message.value)
+        assertNull(vm.prompt.value)
+    }
+
+    /** The password was typed before the file was picked, and Android can close the app in between. */
+    @Test
+    fun anExportThatLostItsPasswordWritesNothing() = runBlocking(Dispatchers.Main) {
+        val file = File(folder, "open.ouilearn")
+        vm.export(file.path, expectEncrypted = true)
+        assertEquals(SettingsMessage.BackupFailed, vm.message.value)
+        assertFalse(file.exists())
     }
 }

@@ -32,28 +32,22 @@ import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TriageHistory
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
 import java.io.File
 import java.nio.file.Files
-import java.util.concurrent.Executors
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class PickWordsTest {
     private object SourceAssets : AssetLoader {
         private val root = listOf(File("../app/src/main/assets"), File("app/src/main/assets")).first { it.isDirectory }
@@ -61,17 +55,8 @@ class PickWordsTest {
         override fun read(path: String): String = File(root, path).readText()
     }
 
-    // One thread, as in the app. Otherwise the test sees a new list before the undo that made it has ended.
-    private val main = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
-
-    @Before
-    fun setUp() = Dispatchers.setMain(main)
-
-    @After
-    fun tearDown() {
-        Dispatchers.resetMain()
-        main.close()
-    }
+    @get:Rule
+    val main = MainThread()
 
     @Test
     fun theWordsLeftUntickedDontBringTheOfferBack() = runBlocking {

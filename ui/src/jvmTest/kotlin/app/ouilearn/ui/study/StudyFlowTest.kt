@@ -41,23 +41,21 @@ import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
+import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
+import app.ouilearn.ui.settled
 import java.io.File
 import java.nio.file.Files
 import java.time.LocalTime
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -66,15 +64,16 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 /**
  * The end of the day's cards: cards in their learning steps wait, and the learner can go through
  * them at once or take a few cards past the day's allowance, from the same queue.
  */
-@OptIn(ExperimentalCoroutinesApi::class)
 class StudyFlowTest {
-    private val main = UnconfinedTestDispatcher()
+    @get:Rule
+    val main = MainThread()
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var deck: DeckRepository
@@ -101,7 +100,6 @@ class StudyFlowTest {
 
     @Before
     fun setUp() = runBlocking {
-        Dispatchers.setMain(main)
         db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -117,22 +115,17 @@ class StudyFlowTest {
     }
 
     @After
-    fun tearDown() {
+    fun tearDown() = runBlocking {
+        main.stopModels()
         db.close()
-        Dispatchers.resetMain()
     }
 
     private fun viewModel(study: StudyRepository = StudyRepository(db), more: Boolean = false, whole: Boolean = false) =
-        StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), study, startWithMore = more, whole = whole)
+        main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), study, startWithMore = more, whole = whole))
 
     private suspend fun open(more: Boolean = false, whole: Boolean = false): StudyViewModel = viewModel(more = more, whole = whole).also { vm -> vm.settled { !it.loading } }
 
-    /** Waits for [condition], then a moment more, so the save that led to it has finished. */
-    private suspend fun StudyViewModel.settled(condition: (StudyUiState) -> Boolean): StudyUiState {
-        withTimeout(10_000) { while (!condition(state.value)) delay(20) }
-        delay(100)
-        return state.value
-    }
+    private suspend fun StudyViewModel.settled(condition: (StudyUiState) -> Boolean): StudyUiState = state.settled(condition)
 
     /** Answers the card on screen and waits for the next card or an end screen. */
     private suspend fun StudyViewModel.answer(rating: Rating = Rating.Good): StudyUiState {
@@ -155,7 +148,7 @@ class StudyFlowTest {
 
     /** While an answer can't be saved the card stays, a second tap does nothing, and no other session starts. */
     @Test
-    fun anAnswerThatCantBeSavedKeepsItsCard() = runBlocking {
+    fun anAnswerThatCantBeSavedKeepsItsCard() = runBlocking(Dispatchers.Main) {
         val gate = Gate()
         val study = StudyRepository(db, gate)
         val vm = viewModel(study)
@@ -164,7 +157,6 @@ class StudyFlowTest {
         vm.reveal()
         vm.grade(Rating.Good)
         assertFalse(vm.state.value.saving)
-        main.scheduler.advanceTimeBy(1_000)
         assertEquals(shown.cardToken, vm.settled { it.saving }.cardToken)
         vm.grade(Rating.Again)
 
@@ -193,7 +185,7 @@ class StudyFlowTest {
 
     /** « un marché » can't be « un marcher », but « marché » heard alone can. */
     @Test
-    fun aNounHeardWithItsArticleIsNotTakenForAVerb() = runBlocking {
+    fun aNounHeardWithItsArticleIsNotTakenForAVerb() = runBlocking(Dispatchers.Main) {
         val market = Entry(id = "market", type = EntryType.Word, level = Level.A1, term = "marché", en = listOf("market"), pos = "nom", gender = Gender.Masculine)
         DeckInstaller(db).install(Deck(id = "core", version = 2, name = "Core", license = "CC BY-SA 4.0", entries = listOf(market)))
         val assets = object : AssetLoader {
@@ -218,7 +210,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun studyingTheWaitingCardsNowGoesThroughAllOfThem() = runBlocking {
+    fun studyingTheWaitingCardsNowGoesThroughAllOfThem() = runBlocking(Dispatchers.Main) {
         val vm = open()
         vm.learnTheDaysCards()
 
@@ -235,7 +227,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun moreAddsAFewNewCardsPastTheDaysAllowance() = runBlocking {
+    fun moreAddsAFewNewCardsPastTheDaysAllowance() = runBlocking(Dispatchers.Main) {
         val vm = open()
         vm.learnTheDaysCards()
 
@@ -254,7 +246,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun theEndListsTheNewWordsAndTheOnesThatSlipped() = runBlocking {
+    fun theEndListsTheNewWordsAndTheOnesThatSlipped() = runBlocking(Dispatchers.Main) {
         // A word studied before, due again. It is no new word, even in the direction never asked.
         val old = db.cards().forEntry("w12").first { it.direction == Direction.Recognition }
         db.cards().upsert(old.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
@@ -279,7 +271,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun anUndoneAnswerIsNotListedAtTheEnd() = runBlocking {
+    fun anUndoneAnswerIsNotListedAtTheEnd() = runBlocking(Dispatchers.Main) {
         val vm = open()
         vm.learnTheDaysCards()
         val last = vm.state.value.metWords.last()
@@ -292,7 +284,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun aWordMarkedNotSureStaysInTheListAndAKnownOneLeavesIt() = runBlocking {
+    fun aWordMarkedNotSureStaysInTheListAndAKnownOneLeavesIt() = runBlocking(Dispatchers.Main) {
         val vm = open()
         vm.learnTheDaysCards()
         vm.studyAhead()
@@ -309,7 +301,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun moreSaysSoWhenNothingIsLeft() = runBlocking {
+    fun moreSaysSoWhenNothingIsLeft() = runBlocking(Dispatchers.Main) {
         settings.update { it.copy(newPerDay = 12) }
         val vm = open()
         repeat(12) { vm.answer() }
@@ -319,7 +311,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun keepingGoingFromTodayStartsWithTheNextBatch() = runBlocking {
+    fun keepingGoingFromTodayStartsWithTheNextBatch() = runBlocking(Dispatchers.Main) {
         open().learnTheDaysCards()
 
         assertNotNull("a plain session has only the cards that wait", open().state.value.waitingUntil)
@@ -330,7 +322,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun undoLeavesAWordThatWasMarkedOnItsPageSinceItsAnswer() = runBlocking {
+    fun undoLeavesAWordThatWasMarkedOnItsPageSinceItsAnswer() = runBlocking(Dispatchers.Main) {
         val vm = open()
         val first = vm.state.value.card!!.entryId
         vm.answer()
@@ -347,7 +339,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun undoWithNothingLeftToTakeBackKeepsTheCardOnScreen() = runBlocking {
+    fun undoWithNothingLeftToTakeBackKeepsTheCardOnScreen() = runBlocking(Dispatchers.Main) {
         val vm = open()
         val first = vm.state.value.card!!.entryId
         vm.answer()
@@ -363,7 +355,7 @@ class StudyFlowTest {
 
     /** A second session over the first: a topic's from a word's page, or Study now from the menu or the widget. */
     @Test
-    fun cardsAnsweredInAnotherSessionAreNotAskedAgain() = runBlocking {
+    fun cardsAnsweredInAnotherSessionAreNotAskedAgain() = runBlocking(Dispatchers.Main) {
         val first = open()
         val second = open()
         repeat(NEW_PER_DAY) { second.answer(Rating.Easy) }
@@ -375,7 +367,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun cardsLeftInTheirStepsByAnotherSessionWaitForTheirStep() = runBlocking {
+    fun cardsLeftInTheirStepsByAnotherSessionWaitForTheirStep() = runBlocking(Dispatchers.Main) {
         val first = open()
         val second = open()
         second.learnTheDaysCards()
@@ -387,7 +379,7 @@ class StudyFlowTest {
 
     /** Every mark goes back in the order it was made, with the answers between, and its card comes back on screen. */
     @Test
-    fun undoTakesBackMarksAndAnswersInTheirOrder() = runBlocking {
+    fun undoTakesBackMarksAndAnswersInTheirOrder() = runBlocking(Dispatchers.Main) {
         // A word in review among the new ones, which Not sure moves.
         val old = db.cards().forEntry("w12").first { it.direction == Direction.Recognition }
         db.cards().upsert(old.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
@@ -422,7 +414,7 @@ class StudyFlowTest {
 
     /** A card in its steps stays due when it is marked Not sure, so asking for more brings it back before Undo does. */
     @Test
-    fun aWordMarkedAndBroughtBackByMoreIsAskedOnceAfterUndo() = runBlocking {
+    fun aWordMarkedAndBroughtBackByMoreIsAskedOnceAfterUndo() = runBlocking(Dispatchers.Main) {
         settings.update { it.copy(newPerDay = 2) }
         val vm = open()
         repeat(2) { vm.answer(Rating.Again) }
@@ -430,8 +422,9 @@ class StudyFlowTest {
         vm.studyAhead()
         repeat(2) {
             assertEquals(2 - it, vm.settled { s -> s.card != null }.remaining)
+            val token = vm.state.value.cardToken
             vm.flag(Flag.Shaky)
-            delay(100)
+            vm.settled { s -> s.card == null || s.cardToken != token }
         }
         assertTrue(vm.settled { it.finished }.finished)
         vm.more()
@@ -466,7 +459,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun afterABreakTheSessionHoldsTheGoalAndGoesOnByIt() = runBlocking {
+    fun afterABreakTheSessionHoldsTheGoalAndGoesOnByIt() = runBlocking(Dispatchers.Main) {
         settings.update { it.copy(dailyGoal = 3) }
         backFromABreak(9)
         note(true)
@@ -495,7 +488,7 @@ class StudyFlowTest {
     }
 
     @Test
-    fun studyAllTakesTheWholeDay() = runBlocking {
+    fun studyAllTakesTheWholeDay() = runBlocking(Dispatchers.Main) {
         settings.update { it.copy(dailyGoal = 3) }
         backFromABreak(9)
         val all = open(whole = true).state.value

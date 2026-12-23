@@ -69,6 +69,7 @@ class ContrastTest {
             Triple("edge of a choice", s.primary, s.background),
             Triple("edge of a choice on its fill", s.primary, s.secondaryContainer),
             Triple("circle of a day", s.primary, s.surfaceContainerLow),
+            Triple("ring of a day with some study", s.outline, s.surfaceContainerLow),
         )
     }
 }

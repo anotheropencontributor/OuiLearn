@@ -195,6 +195,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                 val borderColor = when {
                                     isSelected -> MaterialTheme.colorScheme.tertiary
                                     isToday -> MaterialTheme.colorScheme.primary
+                                    studied && !goalMet -> MaterialTheme.colorScheme.outline
                                     else -> Color.Transparent
                                 }
                                 val dayDesc = "${detailFormatter(date)}, ${pluralStringResource(Res.plurals.stats_chart_summary, count, grouped(count))}" +
@@ -222,7 +223,7 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                                             .background(bg)
                                             .then(
                                                 if (borderColor != Color.Transparent) {
-                                                    Modifier.border(if (isSelected) 2.dp else 1.5.dp, borderColor, CircleShape)
+                                                    Modifier.border(if (isSelected) 2.dp else if (isToday) 1.5.dp else STUDIED_RING, borderColor, CircleShape)
                                                 } else Modifier,
                                             ),
                                         contentAlignment = Alignment.Center,
@@ -266,7 +267,10 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Spacer(Modifier.size(10.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape))
+                        Spacer(
+                            Modifier.size(10.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape)
+                                .border(STUDIED_RING, MaterialTheme.colorScheme.outline, CircleShape),
+                        )
                         Text(stringResource(Res.string.stats_calendar_studied), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -278,6 +282,9 @@ internal fun CalendarCard(days: List<Pair<LocalDate, Int>>, goalDays: Set<LocalD
         }
     }
 }
+
+/** The ring of a day with some study. Its pale fill hardly shows on the panel by itself. */
+private val STUDIED_RING = 1.dp
 
 /** The first day of [date]'s month, which stands for the month in the calendar. */
 private fun monthOf(date: LocalDate): LocalDate = LocalDate(date.year, date.month, 1)

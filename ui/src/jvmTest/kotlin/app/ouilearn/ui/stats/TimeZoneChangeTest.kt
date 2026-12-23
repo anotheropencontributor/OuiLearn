@@ -35,6 +35,9 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.minus
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -120,5 +123,29 @@ class TimeZoneChangeTest {
         advanceTimeBy(61_000)
         until { reviews() != inUtc }
         assertTrue("The routine still counts the old time zone's day", reviews() == 1 - inUtc)
+    }
+
+    /** Samoa and American Samoa begin their days at the same moment, a date apart. */
+    @Test
+    fun theDayFollowsAFlightAcrossTheDateLine() = runTest {
+        val settings = settings()
+        settings.update { it.copy(onboarded = true, dayStartHour = 4) }
+        TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Apia"))
+        val progress = Progress(db, backgroundScope)
+        progress.load()
+        val routine = RoutineTracker(db, settings, progress.activity, progress.lessons, backgroundScope)
+        var calendar: List<LocalDate>? = null
+        backgroundScope.launch { StatsRepository(db, settings).overview().collect { o -> calendar = o.calendar.map { it.first } } }
+        until { routine.today.value != null && calendar != null }
+        val inSamoa = StudyDay(4).date(System.currentTimeMillis())
+        assertEquals(inSamoa.toEpochDays(), routine.today.value?.today)
+        assertEquals(inSamoa, calendar?.last())
+
+        TimeZone.setDefault(TimeZone.getTimeZone("Pacific/Pago_Pago"))
+        advanceTimeBy(61_000)
+        val before = inSamoa.minus(1, DateTimeUnit.DAY)
+        until { routine.today.value?.today == before.toEpochDays() && calendar?.last() == before }
+        assertEquals(before.toEpochDays(), routine.today.value?.today)
+        assertEquals(before, calendar?.last())
     }
 }

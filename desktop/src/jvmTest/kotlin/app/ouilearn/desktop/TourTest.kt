@@ -11,14 +11,21 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.runDesktopComposeUiTest
+import app.ouilearn.ui.Launch
 import app.ouilearn.ui.tutorial.TutorialDialog
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** The tabs the tour opens behind its card. */
 @OptIn(ExperimentalTestApi::class)
@@ -38,5 +45,50 @@ class TourTest {
         onNode(hasContentDescription("Skip the tour")).performClick()
         mainClock.advanceTimeBy(1_000)
         assertEquals(listOf(0, 0, 0), opened)
+    }
+
+    /** Whatever moment the tour ends in, the one a tab opens in too, it ends on Today. */
+    @Test
+    fun theTourAlwaysEndsOnToday() = runDesktopComposeUiTest(width = 412, height = 867) {
+        val opened = mutableListOf<Int>()
+        var tour by mutableIntStateOf(0)
+        setContent { key(tour) { TutorialDialog(onDone = {}, onShowTab = { opened += it }) } }
+        for (frames in 0..20) {
+            tour++
+            waitForIdle()
+            onNode(hasText("Next")).performClick()
+            waitForIdle()
+            mainClock.autoAdvance = false
+            onNode(hasText("Next")).performClick()
+            repeat(frames) { mainClock.advanceTimeByFrame() }
+            onNode(hasContentDescription("Skip the tour")).performClick()
+            mainClock.advanceTimeBy(1_000)
+            assertEquals(0, opened.last(), "after $frames frames")
+            assertTrue(onAllNodes(hasText("Next")).fetchSemanticsNodes(atLeastOneRootRequired = false).isEmpty(), "the card has gone")
+            mainClock.autoAdvance = true
+        }
+    }
+
+    /** A shortcut or a shared text can open its page in the very frame in which the tour goes to a tab. */
+    @Test
+    fun theTourOpensNoTabOverWhatWasAskedFor() = withDesktopApp({ pastSetup(it).copy(tutorialSeen = false, animations = true, firstDays = false) }) { app ->
+        for (frames in 12..18) {
+            runDesktopComposeUiTest(width = 412, height = 867) {
+                var launch by mutableStateOf<Launch?>(null)
+                setContent { Screens(app, launch, onLaunchHandled = { launch = null }) }
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Next")).fetchSemanticsNodes().isNotEmpty() }
+                onNode(hasText("Next")).performClick()
+                waitForIdle()
+                mainClock.autoAdvance = false
+                onNode(hasText("Next")).performClick()
+                repeat(frames) { mainClock.advanceTimeByFrame() }
+                launch = Launch.About
+                mainClock.advanceTimeByFrame()
+                mainClock.autoAdvance = true
+                waitForIdle()
+                assertTrue(onAllNodes(hasText("About OuiLearn")).fetchSemanticsNodes().isNotEmpty(), "after $frames frames")
+                assertTrue(onAllNodes(hasContentDescription("Skip the tour")).fetchSemanticsNodes().isEmpty(), "the tour waits")
+            }
+        }
     }
 }

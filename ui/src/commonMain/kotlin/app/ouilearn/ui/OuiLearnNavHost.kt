@@ -589,9 +589,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
                     },
                     onShowTab = { idx ->
-                        tabs.getOrNull(idx)?.let { tab ->
-                            if (tabNow != idx) goToTab(tab)
-                        }
+                        // Asked of the navigation itself, since the state above can be a frame behind: the
+                        // tour must see the tab it has just opened, and never cover what a launch has.
+                        val now = tabIndex(nav.currentDestination)
+                        if (now >= 0 && now != idx) tabs.getOrNull(idx)?.let { goToTab(it) }
                     },
                     tabAt = { if (sidebarShown && !sidebarFolded) sidebarTabs[it] else null },
                     sidebarRight = railRight,

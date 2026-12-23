@@ -223,13 +223,15 @@ fun TutorialDialog(
     val animate = LocalAnimations.current
     val speed = LocalAnimationSpeed.current
     val showTab by rememberUpdatedState(onShowTab)
-    // The card stays until its end is saved. A tab still to come would open over Today meanwhile.
+    // That the tour is over takes a moment to save, longest while the words are being installed. The card
+    // goes at once, and no tab may open over Today meanwhile.
     var over by remember { mutableStateOf(false) }
     androidx.compose.runtime.LaunchedEffect(page, over) {
         if (over) return@LaunchedEffect
         // A tab takes a moment to build the first time, so the card's step to the next page comes first.
         if (animate && page > 0) delay((TAB_AFTER * speed).toLong())
-        if (pages[page].tabIndex >= 0) showTab(pages[page].tabIndex)
+        // The tour can have ended in the frame just before.
+        if (!over && pages[page].tabIndex >= 0) showTab(pages[page].tabIndex)
     }
     fun finish() {
         over = true
@@ -239,6 +241,7 @@ fun TutorialDialog(
     fun next() {
         if (page < pages.lastIndex) page++ else finish()
     }
+    if (over) return
     Dialog(
         onDismissRequest = ::finish,
         properties = fullWindowDialog(),

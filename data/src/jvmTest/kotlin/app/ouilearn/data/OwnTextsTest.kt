@@ -16,6 +16,7 @@ import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.progress.IdChanges
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
@@ -130,6 +131,37 @@ class OwnTextsTest {
         again()
         assertEquals(listOf(RoutineKind.LeOuLa, RoutineKind.NamedText), settings.current().routine.items.map { it.kind })
         assertEquals(listOf(other.name), settings.current().savedRoutines.map { it.name })
+    }
+
+    /** The texts of a message go to the steps in their order. One that is here already isn't added again, and one that isn't whole doesn't count. */
+    @Test
+    fun aRoutineFindsItsTextsInItsMessage() = runBlocking {
+        fun step(id: String) = RoutineItem(RoutineKind.NamedText, of = id)
+        val here = texts.add(poem)
+        val new = OwnText("Nouveau", listOf(OwnParagraph("Bonjour.")))
+        val sent = Routine(name = "Semaine", items = listOf(step("note-a"), RoutineItem(RoutineKind.Mistakes), step("note-b"), step("la-parure"), step("note-c"), step("note-d")))
+        val message = listOf(poem, new, OwnText("Un autre", listOf(OwnParagraph("Salut.")))).joinToString("\n\n") { OwnTextForm.write(it) }
+        val arriving = texts.arriving(sent, message.replace("fr | Salut.", "fr | Salut.\nlevel | B3"))
+        assertEquals(listOf(here, null, "note-b", "la-parure", "note-c", "note-d"), arriving.routine.items.map { it.of })
+        assertEquals(mapOf(RoutineStep(RoutineKind.NamedText, "note-b") to new), arriving.texts)
+        assertEquals("one with an error, one that never came", 2, arriving.missing)
+
+        // The learner left out the steps that have nothing to open.
+        val plan = arriving.routine.copy(items = arriving.routine.items.take(4))
+        var used: Routine? = null
+        val undo = texts.addWith(plan, arriving.texts) { routine -> used = routine; suspend { used = null } }
+        val added = texts.all().first().id
+        assertEquals(listOf(here, null, added, "la-parure"), used?.items?.map { it.of })
+        assertEquals(new, texts.get(added)?.own)
+        assertEquals("a second time nothing is new", 0, texts.arriving(plan, message).texts.size)
+        undo!!()
+        assertNull(used)
+        assertEquals(listOf(here), texts.all().map { it.id })
+
+        // Nothing is left behind where the routine wasn't used, or no longer has the step.
+        assertNull(texts.addWith(plan, arriving.texts) { null })
+        texts.addWith(plan.copy(items = plan.items.take(2)), arriving.texts) { suspend { } }
+        assertEquals(listOf(here), texts.all().map { it.id })
     }
 
     /** Texts from two devices that were both changed are both kept, as notes are. */

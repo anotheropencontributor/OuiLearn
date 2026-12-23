@@ -36,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -105,6 +106,7 @@ import app.ouilearn.ui.res.routine_weeks_same
 import app.ouilearn.ui.res.routine_weeks_stay
 import app.ouilearn.ui.res.routines_full
 import app.ouilearn.ui.theme.Spacing
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -214,6 +216,7 @@ private fun CoursePreview(
     val courses by vm.courses.collectAsStateWithLifecycle()
     val today by vm.today.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
+    val scope = rememberCoroutineScope()
     var both by rememberSaveable { mutableStateOf(false) }
     // One press keeps it, however quickly another follows.
     var pressed by remember { mutableStateOf(false) }
@@ -232,7 +235,7 @@ private fun CoursePreview(
         val open: (Int) -> Unit = { number ->
             if (!pressed) {
                 pressed = true
-                if (same && onto != null) onOpen(onto.id, number) else vm.saveSent(sent, texts, onto?.id, notes) { onOpen(it, number) }
+                if (same && onto != null) onOpen(onto.id, number) else scope.launch { onOpen(vm.saveSent(sent, texts, onto?.id, notes), number) }
             }
         }
         Column(Modifier.padding(padding).fillMaxSize()) {
@@ -276,7 +279,10 @@ private fun CoursePreview(
                         PaleButton(stringResource(Res.string.routine_save_later), Modifier.fillMaxWidth()) {
                             if (!pressed) {
                                 pressed = true
-                                vm.saveSent(sent, texts, onto?.id, notes) { onSaved() }
+                                scope.launch {
+                                    vm.saveSent(sent, texts, onto?.id, notes)
+                                    onSaved()
+                                }
                             }
                         }
                     }

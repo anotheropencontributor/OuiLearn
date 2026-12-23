@@ -73,15 +73,18 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.GrammarRoute
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.SituationsRoute
+import app.ouilearn.ui.TopicRoute
 import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.GroupHeading
+import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PlaceDivider
@@ -125,6 +128,8 @@ import app.ouilearn.ui.res.status_shaky
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.topics.TopicGrid
+import app.ouilearn.ui.topics.TopicsViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -196,54 +201,75 @@ fun BrowseScreen(
     search: @Composable (query: String) -> Unit,
 ) {
     val vm = appViewModel { BrowseHomeViewModel(it.stats, it.deck, it.content, it.deckReady) }
+    val topicsVm = appViewModel { TopicsViewModel(it.content, it.deck, it.settings) }
     val ui by vm.state.collectAsStateWithLifecycle()
     var typed by rememberSaveable { mutableStateOf("") }
     val hint = stringResource(Res.string.browse_home_search)
-    PageScaffold(
-        topBar = {
-            val title = stringResource(Res.string.nav_browse)
-            ScreenBar(title, actions = { AddCardButton(onAdd) }) { barActions ->
-                TopAppBar(title = { BarTitle(title) }, actions = barActions)
+    PageColumn(LargePageWidth) {
+        PageScaffold(
+            topBar = {
+                val title = stringResource(Res.string.nav_browse)
+                ScreenBar(title, actions = { AddCardButton(onAdd) }) { barActions ->
+                    TopAppBar(title = { BarTitle(title) }, actions = barActions)
+                }
+            },
+        ) { padding ->
+            val inBar = SearchInBar(typed, hint) { typed = it }
+            if (inBar && typed.isNotBlank()) {
+                Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) { search(typed) }
+                return@PageScaffold
             }
-        },
-    ) { padding ->
-        val inBar = SearchInBar(typed, hint) { typed = it }
-        if (inBar && typed.isNotBlank()) {
-            Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()) { search(typed) }
-            return@PageScaffold
-        }
-        // Read together, so nothing on the page moves once it shows.
-        val shown = ui ?: return@PageScaffold
-        BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
-            val twoColumns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
-            // A phone on its side is wide too, but has no height for a list.
-            val meanings = LocalWideLayout.current && maxHeight >= LIST_HEIGHT
-            val scroll = rememberScrollState()
-            ScrollToTopOnReselect(scroll)
-            ScrollCueBox(
-                state = scroll,
-                fadeColor = MaterialTheme.colorScheme.background,
-                bottomInset = LocalTabBarClearance.current,
-                modifier = Modifier.fillMaxSize(),
-            ) {
-                Column(
-                    Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = tabPageBottom(Spacing.xl)),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+            // Read together, so nothing on the page moves once it shows.
+            val shown = ui ?: return@PageScaffold
+            BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
+                val twoColumns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
+                // A phone on its side is wide too, but has no height for a list.
+                val meanings = LocalWideLayout.current && maxHeight >= LIST_HEIGHT
+                val large = twoColumns && meanings && maxWidth >= LARGE
+                val topicsUi by topicsVm.state.collectAsStateWithLifecycle()
+                // Read before the page shows, for the same reason.
+                if (large && topicsUi == null) return@BoxWithConstraints
+                val scroll = rememberScrollState()
+                ScrollToTopOnReselect(scroll)
+                ScrollCueBox(
+                    state = scroll,
+                    fadeColor = MaterialTheme.colorScheme.background,
+                    bottomInset = LocalTabBarClearance.current,
+                    modifier = Modifier.fillMaxSize(),
                 ) {
                     Column(
-                        Modifier.widthIn(max = if (twoColumns) TWO_COLUMNS_MAX else ReadableWidth).fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.xl),
+                        Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = tabPageBottom(Spacing.xl)),
+                        horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        if (!inBar) SearchDoor(hint, onSearch)
-                        val learned = WordGroup.entries.any { it.count(shown.counts) > 0 } || shown.slipping.isNotEmpty()
-                        if (twoColumns && learned) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP)) {
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) { Learned(shown, meanings, onOpen, onOpenEntry) }
-                                FindBy(shown, onOpen, Modifier.weight(1f))
+                        Column(
+                            Modifier.widthIn(max = if (twoColumns) Dp.Unspecified else ReadableWidth).fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(Spacing.xl),
+                        ) {
+                            if (!inBar) SearchDoor(hint, onSearch)
+                            val learned = WordGroup.entries.any { it.count(shown.counts) > 0 } || shown.slipping.isNotEmpty()
+                            // A large window has the room for every topic, so nothing leads to them.
+                            val topics = if (large) topicsUi else null
+                            if (twoColumns && (learned || large)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP)) {
+                                    val column = Modifier.weight(1f)
+                                    Column(column, verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
+                                        YourWords(shown, onOpen)
+                                        if (!large) Slipping(shown.slipping, meanings, onOpenEntry)
+                                    }
+                                    if (large && shown.slipping.isNotEmpty()) Column(column) { Slipping(shown.slipping.take(SLIPPING_BESIDE), meanings, onOpenEntry) }
+                                    FindBy(shown, onOpen, column, topics = topics == null)
+                                }
+                            } else {
+                                YourWords(shown, onOpen)
+                                Slipping(shown.slipping, meanings, onOpenEntry)
+                                FindBy(shown, onOpen, topics = topics == null)
                             }
-                        } else {
-                            Learned(shown, meanings, onOpen, onOpenEntry)
-                            FindBy(shown, onOpen)
+                            if (topics != null) {
+                                Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                                    GroupHeading(stringResource(Res.string.topics_title))
+                                    TopicGrid(topics.topics, topics, columns = (this@BoxWithConstraints.maxWidth / TOPIC_WIDTH).toInt().coerceIn(4, 9)) { onOpen(TopicRoute(it)) }
+                                }
+                            }
                         }
                     }
                 }
@@ -252,18 +278,21 @@ fun BrowseScreen(
     }
 }
 
-/** The widest Browse gets with two columns, as Today. */
-private val TWO_COLUMNS_MAX = 1180.dp
+/** From this width the topics show on the page itself, each of them at least [TOPIC_WIDTH] wide. */
+private val LARGE = 1160.dp
+private val TOPIC_WIDTH = 180.dp
 private val COLUMN_GAP = 40.dp
 private val LIST_HEIGHT = 480.dp
 
 /** How many slipping words show as buttons; a list has room for all of them. */
 private const val SLIPPING_CHIPS = 6
 
-/** The learner's words: how many of each kind, and those they keep forgetting, with their [meanings] where there is room. */
-@OptIn(ExperimentalLayoutApi::class)
+/** How many are as tall as the columns on their sides. */
+private const val SLIPPING_BESIDE = 4
+
+/** The learner's words, how many of each kind, and the way to their notes. */
 @Composable
-private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOpenEntry: (String) -> Unit) {
+private fun YourWords(ui: BrowseUi, onOpen: (Any) -> Unit) {
     val groups = WordGroup.entries.filter { it.count(ui.counts) > 0 }
     if (groups.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -272,12 +301,18 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
         }
     }
     NotesDoor { onOpen(NotesRoute) }
-    if (ui.slipping.isNotEmpty()) {
+}
+
+/** The words the learner keeps forgetting, with their [meanings] where there is room. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: (String) -> Unit) {
+    if (words.isNotEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
             GroupHeading(stringResource(Res.string.browse_slipping))
             if (meanings) {
                 Column(Modifier.bleed(PLACE_INSET)) {
-                    ui.slipping.forEachIndexed { i, word ->
+                    words.forEachIndexed { i, word ->
                         if (i > 0) PlaceDivider()
                         PlaceRow(null, fr(word.term), en(word.meaning), { onOpenEntry(word.id) }, french = true, lines = 1)
                     }
@@ -285,7 +320,7 @@ private fun Learned(ui: BrowseUi, meanings: Boolean, onOpen: (Any) -> Unit, onOp
                 return@Column
             }
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                ui.slipping.take(SLIPPING_CHIPS).forEach { word ->
+                words.take(SLIPPING_CHIPS).forEach { word ->
                     AssistChip(
                         onClick = { onOpenEntry(word.id) },
                         label = {
@@ -381,15 +416,17 @@ private fun CountTile(group: WordGroup, count: Int, oneLine: Boolean, icon: Bool
 private val COUNT_GAP = 8.dp
 private val COUNT_ICON = 20.dp
 
-/** What can be looked through, whoever the learner is. */
+/** What can be looked through, whoever the learner is, [topics] first where the page doesn't show them itself. */
 @Composable
-private fun FindBy(ui: BrowseUi, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
+private fun FindBy(ui: BrowseUi, onOpen: (Any) -> Unit, modifier: Modifier = Modifier, topics: Boolean) {
     Column(modifier) {
         GroupHeading(stringResource(Res.string.browse_find_by), Modifier.padding(bottom = Spacing.xs))
         // The rows keep room around them for the press, and what they hold lines up with the page.
         Column(Modifier.bleed(PLACE_INSET)) {
-            PlaceRow(Icons.Outlined.Category, stringResource(Res.string.topics_title), stringResource(Res.string.browse_topics_line, ui.topics - TOPICS_NAMED), { onOpen(TopicsRoute) })
-            PlaceDivider()
+            if (topics) {
+                PlaceRow(Icons.Outlined.Category, stringResource(Res.string.topics_title), stringResource(Res.string.browse_topics_line, ui.topics - TOPICS_NAMED), { onOpen(TopicsRoute) })
+                PlaceDivider()
+            }
             PlaceRow(Icons.Outlined.Spellcheck, stringResource(Res.string.grammar_title), stringResource(Res.string.browse_grammar_line), { onOpen(GrammarRoute) })
             PlaceDivider()
             PlaceRow(Icons.Outlined.QuestionAnswer, stringResource(Res.string.sayit_tab_situations), stringResource(Res.string.browse_situations_line), { onOpen(SituationsRoute) })

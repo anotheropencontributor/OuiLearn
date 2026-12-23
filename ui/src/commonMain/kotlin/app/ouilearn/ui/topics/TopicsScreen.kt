@@ -130,8 +130,6 @@ fun TopicsScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composable
 
 @Composable
 private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, onOpen: (String) -> Unit) {
-    val french = frenchUi()
-    val inFocus = stringResource(Res.string.topics_focused)
     val scroll = rememberScrollState()
     ScrollToTopOnReselect(scroll)
     ScrollCueBox(
@@ -147,24 +145,32 @@ private fun TopicTiles(topics: List<Topic>, ui: TopicsUi, onOpen: (String) -> Un
                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
                 Text(stringResource(Res.string.topics_intro), style = MaterialTheme.typography.bodyMedium)
-                TileGrid(
-                    topics.map { topic ->
-                        val count = ui.counts[topic.id]
-                        Tile(
-                            icon = topicIcon(topic.id),
-                            name = fr(topic.title(french)),
-                            line = count?.let { startedShort(it) },
-                            spoken = count?.let { startedInWords(it) },
-                            progress = count?.progress,
-                            chosen = inFocus.takeIf { topic.id in ui.inFocus },
-                        ) { onOpen(topic.id) }
-                    },
-                    columns = columns,
-                    nameLines = 2,
-                )
+                TopicGrid(topics, ui, columns, onOpen)
             }
         }
     }
+}
+
+/** [topics] as tiles, [columns] to a row. */
+@Composable
+internal fun TopicGrid(topics: List<Topic>, ui: TopicsUi, columns: Int, onOpen: (String) -> Unit) {
+    val french = frenchUi()
+    val inFocus = stringResource(Res.string.topics_focused)
+    TileGrid(
+        topics.map { topic ->
+            val count = ui.counts[topic.id]
+            Tile(
+                icon = topicIcon(topic.id),
+                name = fr(topic.title(french)),
+                line = count?.let { startedShort(it) },
+                spoken = count?.let { startedInWords(it) },
+                progress = count?.progress,
+                chosen = inFocus.takeIf { topic.id in ui.inFocus },
+            ) { onOpen(topic.id) }
+        },
+        columns = columns,
+        nameLines = 2,
+    )
 }
 
 /** The room a tile gets where there is space for more than two beside each other. */

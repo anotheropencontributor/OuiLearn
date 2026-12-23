@@ -114,7 +114,30 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
     }
     val ready = o != null && s != null
     when (part) {
-        ProgressPart.History -> ProgressFrame(bar, tab = false, ready, left = { if (o != null) HistoryFigures(o) }, right = { if (o != null) HistoryCharts(o) })
+        ProgressPart.History -> ProgressFrame(bar, tab = false, ready, left = {
+            if (o != null) {
+                CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0)))
+                Figures(o)
+            }
+        }, right = {
+            if (o != null) {
+                LastDaysCard(o, Modifier.entrance(rememberEntrance(2)))
+                ForecastCard(o)
+                CardsCard(o.counts, Modifier.entrance(rememberEntrance(4)))
+            }
+        }, three = o?.let {
+            listOf(
+                { CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0))) },
+                {
+                    Figures(o)
+                    CardsCard(o.counts, Modifier.entrance(rememberEntrance(4)))
+                },
+                {
+                    LastDaysCard(o, Modifier.entrance(rememberEntrance(2)))
+                    ForecastCard(o)
+                },
+            )
+        })
         ProgressPart.LessonsAndReading -> {
             val lessons by vm.lessons.collectAsStateWithLifecycle()
             val texts by vm.texts.collectAsStateWithLifecycle()
@@ -135,8 +158,7 @@ fun ProgressPartScreen(part: ProgressPart, onBack: () -> Unit, onOpenRoutineItem
 }
 
 @Composable
-private fun HistoryFigures(o: Overview) {
-    CalendarCard(o.calendar, o.goalDays, Modifier.entrance(rememberEntrance(0)))
+private fun Figures(o: Overview) {
     Row(Modifier.height(IntrinsicSize.Min).entrance(rememberEntrance(1)), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Figure(stringResource(Res.string.stats_streak), grouped(o.streak.current), Modifier.weight(1f).fillMaxHeight())
         Figure(stringResource(Res.string.stats_best_streak), grouped(o.streak.best), Modifier.weight(1f).fillMaxHeight())
@@ -148,11 +170,11 @@ private fun HistoryFigures(o: Overview) {
     }
 }
 
+/** The reviews that come up in the next two weeks. */
 @Composable
-private fun HistoryCharts(o: Overview) {
+internal fun ForecastCard(o: Overview) {
     val shortDate = rememberDateFormatter(DateStyle.DayMonth)
     val today = o.daily.lastOrNull()?.first ?: today()
-    LastDaysCard(o, Modifier.entrance(rememberEntrance(2)))
     val forecastDates = List(o.forecast.size) { today.plus(it, DateTimeUnit.DAY) }
     ChartCard(
         title = stringResource(Res.string.stats_forecast),
@@ -165,7 +187,6 @@ private fun HistoryCharts(o: Overview) {
         goalLine = null,
         modifier = Modifier.entrance(rememberEntrance(3)),
     )
-    CardsCard(o.counts, Modifier.entrance(rememberEntrance(4)))
 }
 
 /** What is done at each level, out of all there is. The panel opens the list. */

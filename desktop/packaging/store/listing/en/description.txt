@@ -6,6 +6,7 @@ The app is in English, French, or Québec French, and its English can use US, Ca
 
 Lessons, reading, and grammar
 • 130+ texts with questions, which can be read aloud. Everyday texts and retold stories come first, then originals from B2 (Molière, Voltaire, Hugo, George Sand, Colette, Proust…) and philosophy and law from France, Québec, and Canada. Long stories are read page by page and open where you stopped
+• Texts of your own, such as a song, a message, or something for a class. Paste one in to look up its words, hear it read aloud, and write notes beside it, or send it to someone
 • 100+ lessons from A1 to C2, on things you want to say and on grammar, with key phrases, examples, a conversation, and exercises, suggested by your level and the words you know. Each round ends with a list of what you missed and the right answers
 • A page for each point of grammar, with its lessons, common mistakes, practice, and sentences from the texts
 • Ways to thank someone, disagree, or change the subject, from formal to casual, with a drill on choosing the right formality (register)
@@ -22,6 +23,7 @@ Flashcards
 
 Your routine and progress
 • Plan flashcards, a verb tense, a topic, a lesson, or a text for the days you choose, with rest days, reminders, and long-term goals
+• Make a routine for a course, with different steps each week. Today says when a new week starts
 • Keep up to 20 routines and change between them, or send one to someone as a message. They see what’s in it before they use it, and their own routine is kept
 • See how many words you know at each level, and practise the ones that keep slipping
 • Make a picture of your week, month, or year in French to share. You choose what is on it
@@ -29,7 +31,7 @@ Your routine and progress
 Made for a computer
 • Every answer has its own key. Ctrl K searches words, lessons, grammar, and texts from any page, and Ctrl / lists all the shortcuts
 • Right-click a word in Browse or a word list to add it to your cards, mark it, or copy it. You can select and copy the French in lessons and texts
-• Wide windows get a sidebar, pages in two columns, lists that show what you pick beside them, and an overview or your notes beside a text, lesson, or word
+• Wide windows get a sidebar, pages in two or more columns, lists that show what you pick beside them, and an overview or your notes beside a text, lesson, or word
 • Studying and the trainers keep the card in the middle of the window, with the session’s progress in a small panel in the corner
 • Ctrl and the mouse wheel, or a pinch on a touchpad, changes the text size on any page
 • The tray icon keeps OuiLearn running when you minimise it. Reminders come as Windows notifications while it is open or in the tray

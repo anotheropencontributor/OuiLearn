@@ -5,7 +5,7 @@
 <p><b>Leçons, lecture et grammaire</b></p>
 <ul>
 <li>Plus de 100 leçons de A1 à C2 sur ce qu’on veut dire et la grammaire, avec phrases clés, exemples, conversation, exercices et liste de vos erreurs à la fin</li>
-<li>Plus de 130 textes et leurs questions, à lire ou à écouter : textes du quotidien, histoires simples, originaux dès le B2 (Molière, Hugo, Sand, Colette…), philosophie et droit de France, du Québec et du Canada</li>
+<li>Plus de 130 textes et leurs questions, à lire ou à écouter : textes du quotidien, histoires simples, originaux dès le B2 (Molière, Hugo, Colette…), philosophie et droit. Ajoutez aussi vos propres textes</li>
 <li>Une page par point de grammaire, et une seule recherche pour les mots, les leçons, la grammaire et les textes</li>
 <li>Conjugaison dans les temps choisis, et entraînement aux expressions, constructions et mots de liaison</li>
 <li>Plus de 100 erreurs fréquentes des anglophones (<i>je suis 20 ans</i>, <i>actuellement</i>…), et « Le ou la ? », pour deviner le genre d’un nom à sa terminaison</li>
@@ -25,7 +25,7 @@
 <p><b>Routine et progrès</b></p>
 <ul>
 <li>Prévoyez des cartes, un temps verbal, un thème, une leçon ou un texte pour les jours de votre choix</li>
-<li>Gardez plusieurs routines, ou envoyez-en une à quelqu’un par message. Son contenu s’affiche avant qu’on l’utilise</li>
+<li>Gardez plusieurs routines, créez-en une qui change chaque semaine, ou envoyez-en une à quelqu’un par message</li>
 <li>Voyez les mots connus à chaque niveau, et revoyez ceux qui restent fragiles</li>
 <li>Partagez votre semaine, votre mois ou votre année en image</li>
 </ul>

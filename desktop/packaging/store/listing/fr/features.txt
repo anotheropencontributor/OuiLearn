@@ -1,7 +1,7 @@
 Cartes à répétition espacée (FSRS), de débutant à avancé (A1 à C2)
 Environ 20 000 mots, les plus courants d’abord, traduits en anglais, avec exemples et registre
 Une page par point de grammaire, et une seule recherche pour les mots, les leçons, la grammaire et les textes
-Plus de 130 textes à lire et leurs questions, des messages du quotidien à Molière, Hugo et Proust
+Plus de 130 textes à lire et leurs questions, des messages du quotidien à Molière, Hugo et Proust, et vos propres textes
 Plus de 100 leçons avec phrases clés, conversation et exercices
 La liste de vos erreurs, avec les bonnes réponses, à la fin de chaque série d’exercices
 Plus de 100 erreurs fréquentes des anglophones, expliquées et travaillées
@@ -12,7 +12,7 @@ Conjugaison dans les temps de votre choix, et entraînement aux expressions, con
 « Le ou la ? » : les terminaisons qui révèlent le genre d’un nom
 Retournez la carte ou tapez la réponse, avec vérification du genre et des accents
 Une touche pour chaque réponse, des raccourcis clavier pour chaque page et des menus au clic droit
-Des routines avec un temps verbal, un thème, une leçon ou un texte pour chaque jour, à garder, à modifier ou à envoyer
+Des routines avec un temps verbal, un thème, une leçon ou un texte pour chaque jour, identiques ou différentes d’une semaine à l’autre, à garder ou à envoyer
 Les mots que vous connaissez à chaque niveau, avec objectifs, séries et calendrier d’étude
 Hors ligne : pas de compte, pas de publicité, pas de pistage
 Sauvegardes chiffrées, sauvegarde quotidienne automatique et export vers Anki

@@ -1,7 +1,7 @@
 Spaced-repetition flashcards (FSRS), from beginner to advanced (A1–C2)
 About 20,000 words, most common first, with English translations, examples, and formality labels
 A page for each point of grammar, and one search for words, lessons, grammar, and texts
-130+ texts to read, from everyday messages to Molière, Hugo, and Proust, with questions
+130+ texts to read, from everyday messages to Molière, Hugo, and Proust, with questions, and room for texts of your own
 100+ lessons with key phrases, a conversation, and exercises
 A list of what you missed, with the right answers, at the end of each round
 100+ common mistakes English speakers make, explained and drilled
@@ -12,7 +12,7 @@ Conjugation in the tenses you choose, and trainers for expressions, construction
 “Le or la?”: the endings that show a noun’s gender
 Flip the card or type your answer, with gender and accents checked
 A key for every answer, shortcuts for every page, and right-click menus
-Routines with a tense, topic, lesson, or text for each day, to keep, change, and send to others
+Routines with a tense, topic, lesson, or text for each day, the same every week or different, to keep and send to others
 Your words known at each level, with goals, streaks, and a study calendar
 Works offline: no account, no ads, and no tracking
 Password-protected backups, daily automatic backups, and Anki export

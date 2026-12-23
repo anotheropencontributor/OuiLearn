@@ -5,7 +5,7 @@
 <p><b>Lessons, reading, and grammar</b></p>
 <ul>
 <li>100+ lessons from A1 to C2, on things to say and on grammar, with key phrases, examples, a conversation, and exercises. Each round ends with what you missed</li>
-<li>130+ texts with questions, which can be read aloud. Everyday texts and retold stories come first, then originals from B2 (Molière, Voltaire, Hugo, George Sand, Colette, Proust…) and philosophy and law from France, Québec, and Canada</li>
+<li>130+ texts with questions, which can be read aloud. Everyday texts and retold stories come first, then originals from B2 (Molière, Hugo, George Sand, Colette…) and philosophy and law from France, Québec, and Canada. You can add texts of your own</li>
 <li>A page for each point of grammar, and one search for words, lessons, grammar, and texts</li>
 <li>Conjugation practice in the tenses you pick, and trainers for expressions, constructions, and linking words</li>
 <li>100+ common mistakes English speakers make (<i>je suis 20 ans</i>, <i>actuellement</i>…), and “Le or la?”, which teaches the endings that show a noun’s gender</li>
@@ -25,7 +25,7 @@
 <p><b>Your routine and progress</b></p>
 <ul>
 <li>Plan flashcards, a verb tense, a topic, a lesson, or a text for the days you choose</li>
-<li>Keep several routines, or send one to someone as a message. They see what’s in it before they use it</li>
+<li>Keep several routines, make one that changes each week, or send one to someone as a message</li>
 <li>See how many words you know at each level, and practise the ones that keep slipping</li>
 <li>Make a picture of your week, month, or year in French to share</li>
 </ul>

@@ -57,10 +57,12 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
 
-      # The shared modules also build for Android, so Gradle needs the SDK.
+      # The shared modules also build for Android, so Gradle needs the SDK. The packages carry the
+      # Java runtime they are built with, so it has to have the latest security fixes.
       - uses: ./.github/actions/android
         with:
           gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
+          newest-java: "true"
 
       - name: Install the RPM tools
         if: runner.os == 'Linux'
@@ -266,9 +268,11 @@ jobs:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
 
+      # The newest Java here too, since the bundle carries it.
       - uses: ./.github/actions/android
         with:
           gradle-cache: ${{ inputs.fresh && 'false' || 'true' }}
+          newest-java: "true"
 
       - name: Build the app image
         run: |

@@ -41,6 +41,7 @@ This version fixes faults in 2.0.0. Expressions in the reading texts open as a w
 
 ### On a computer
 
+- On Linux, OuiLearn comes with a Java runtime that has the fix for a security flaw in Java (CVE-2026-114938). OuiLearn doesn't use the affected part. The Windows and macOS packages of 2.0.0 already had the fix.
 - A swipe on a touch screen goes back one step at a time, as Esc does. It used to leave the whole page.
 - The unfinished file that a backup leaves when the computer turns off halfway is removed at the next automatic backup.
 

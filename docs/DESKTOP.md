@@ -81,7 +81,7 @@ Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `
 
 The `.rpm` keeps OuiLearn in the applications menu through an update. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling. An update runs the old version's removal last, so the entry was lost each time. `rpmSpec` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
 
-Each package carries its own Java runtime, with only the modules listed in `runtimeModules` in `desktop/build.gradle.kts`, not the whole JDK.
+Each package carries its own Java runtime, with only the modules listed in `runtimeModules` in `desktop/build.gradle.kts`, not the whole JDK. The Desktop packages workflow builds with the newest Temurin 21 that Adoptium offers, not the runner's own copy, so a package has Java's security fixes up to the day it was built. The workflow fails while Adoptium's download service is down.
 
 - `./gradlew :desktop:suggestRuntimeModules` lists the modules jdeps finds in the app and its libraries. The list adds the ones reached only at run time, such as French locale data and the bridge screen readers use on Windows.
 - Of the locale data in `jdk.localedata`, it keeps English and French in every region (`runtimeLocales`, jlink's `--include-locales`). That is about 25 MB less than all of it. A new interface language goes there too.

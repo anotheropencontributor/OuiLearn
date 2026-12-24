@@ -298,13 +298,17 @@ private const val SLIPPING_BESIDE = 4
 @Composable
 private fun YourWords(ui: BrowseUi, onOpen: (Any) -> Unit) {
     val groups = WordGroup.entries.filter { it.count(ui.counts) > 0 }
-    if (groups.isNotEmpty()) {
-        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            GroupHeading(stringResource(Res.string.browse_your_words))
+    if (groups.isEmpty()) {
+        NotesDoor { onOpen(NotesRoute) }
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        GroupHeading(stringResource(Res.string.browse_your_words))
+        Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
             CountTiles(groups.map { it to it.count(ui.counts) }) { onOpen(WordsRoute(show = it.name)) }
+            NotesDoor { onOpen(NotesRoute) }
         }
     }
-    NotesDoor { onOpen(NotesRoute) }
 }
 
 /** The words the learner keeps forgetting, with their [meanings] where there is room. */

@@ -119,11 +119,14 @@ internal fun CheckPage(words: List<WordToKnow>, page: Int, pages: Int, known: Li
                 }
             }
         }
-        Text(
-            stringResource(Res.string.setup_check_page, page + 1, pages),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = Spacing.m),
-        )
+        // Until the words are read there are no pages to count.
+        if (pages > 0) {
+            Text(
+                stringResource(Res.string.setup_check_page, page + 1, pages),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = Spacing.m),
+            )
+        }
     }
 }

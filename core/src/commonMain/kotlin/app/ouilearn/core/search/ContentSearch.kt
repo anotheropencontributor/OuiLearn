@@ -43,6 +43,7 @@ enum class SearchPlace(val trainer: Boolean, vararg val names: String) {
     MyCards(false, "Mes cartes", "My own cards", "my cards"),
     Notes(false, "Mes notes", "My notes", "notebook", "carnet", "cahier"),
     AddCard(false, "Ajouter une carte", "Add a card", "new card", "nouvelle carte"),
+    WordList(false, "Cartes à partir d’une liste", "Cards from a list", "vocabulary list", "import", "importer", "Anki"),
     EasierWords(false, "Mots plus faciles", "Easier words", "sort words", "trier les mots"),
     Progress(false, "Progrès", "Progress", "statistics", "statistiques", "streak", "série"),
     Calendar(false, "Calendrier et révisions", "Calendar and reviews", "calendrier de révision", "study calendar", "history"),

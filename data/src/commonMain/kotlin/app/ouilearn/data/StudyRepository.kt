@@ -18,6 +18,7 @@ import app.ouilearn.core.srs.Fsrs
 import app.ouilearn.core.srs.Memory
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.srs.Scheduled
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -269,7 +270,12 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             fun group(card: CardEntity): Int {
                 val entry = entries[card.entryId]
                 val level = Level.entries.indexOfFirst { it.name == entry?.level }.let { if (it < 0) Level.entries.size else it }
-                return (if (card.priority > 0) 0 else 1000) + (if (entry?.custom == true) 0 else 100) +
+                val asked = when {
+                    card.priority >= ASKED -> 0
+                    card.priority > 0 -> 1000
+                    else -> 2000
+                }
+                return asked + (if (entry?.custom == true) 0 else 100) +
                     (if (level < startLevel) 10 else 0) + level
             }
             val counts = started ?: startedByLevel().also { started = it }
@@ -612,8 +618,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val gap = rating == Rating.Again && card.state == CardState.New && card.direction == Direction.Recognition && card.priority == 0 &&
             db.entries().levelOf(card.entryId).orEmpty().let { it.isNotEmpty() && it < settings.startLevel.name }
         if (gap) {
-            updated = updated.copy(priority = 1)
-            db.cards().setPriority(card.entryId, 1)
+            updated = updated.copy(priority = ASKED)
+            db.cards().setPriority(card.entryId, ASKED)
         }
         db.cards().upsert(updated)
         val reviewId = db.reviews().insert(
@@ -770,7 +776,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         db.writeTransaction {
             val ids = sources.flatMap { db.entries().sentencesOf(it) } - except
             val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
-            for (id in fresh) db.cards().setPriority(id, 1)
+            for (id in fresh) db.cards().setPriority(id, ASKED)
             fresh
         }
     }
@@ -894,7 +900,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val OPENING_PHRASES = 8
 
         /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
-        private const val ORDINARY_CARDS = 1100
+        private const val ORDINARY_CARDS = 2100
 
         /** How many new cards past the day's allowance one "more" adds, and how many held-back reviews. */
         const val MORE_NEW = 5

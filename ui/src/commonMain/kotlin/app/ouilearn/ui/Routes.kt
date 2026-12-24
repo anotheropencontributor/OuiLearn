@@ -115,6 +115,8 @@ import kotlinx.serialization.Serializable
 @Serializable data class GrammarWordRoute(val term: String)
 /** The form for a card of the learner's own, new or [id]'s. [sentence] opens it at the example, to add one. */
 @Serializable data class EditRoute(val id: String? = null, val term: String? = null, val sentence: Boolean = false)
+/** The page that makes cards from a list of words. With [received] it opens on the text that `OpenNotes` was handed. */
+@Serializable data class WordListRoute(val received: Boolean = false)
 @Serializable data class LookUpRoute(val text: String)
 
 /** My notes. */

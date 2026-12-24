@@ -208,6 +208,14 @@ private const val STARTED = "(c.state != 'New' OR c.flag = 'Mastered')"
  */
 private const val UNLISTED = """e.json LIKE '%"unlisted":true%'"""
 
+/**
+ * The priority of a card the learner asked for, higher than that of one that came with a whole list
+ * ([app.ouilearn.data.WordLists]), so that a word added while a long list is being learned doesn't wait
+ * for its end. Until 2.1.0 there was only [LISTED], and any number above 0 means asked for.
+ */
+const val ASKED = 2
+const val LISTED = 1
+
 /** What [CardDao.fresh] returns: every new card, only the core deck's expressions and idioms, or only the other words. */
 const val PART_ALL = 0
 const val PART_PHRASES = 1
@@ -295,9 +303,12 @@ interface CardDao {
     @Query("UPDATE cards SET priority = 0 WHERE priority > 0 AND entryId IN (SELECT id FROM entries WHERE id IN (:ids) AND region NOT IN (:regions))")
     suspend fun unprioritiseOutside(regions: List<String>, ids: List<String>)
 
-    /** Asks for a word on purpose: it comes first among new cards, and comes back if it was ignored. */
-    @Query("UPDATE cards SET priority = 1, flag = CASE WHEN flag = 'Ignored' THEN 'None' ELSE flag END WHERE entryId = :entryId")
-    suspend fun prioritise(entryId: String)
+    /**
+     * Asks for a word on purpose: it comes first among new cards, and comes back if it was ignored. The
+     * higher the [priority], the sooner. One asked for already never moves back.
+     */
+    @Query("UPDATE cards SET priority = MAX(priority, :priority), flag = CASE WHEN flag = 'Ignored' THEN 'None' ELSE flag END WHERE entryId = :entryId")
+    suspend fun prioritise(entryId: String, priority: Int = ASKED)
 
     /** Of [ids], the entries whose cards are all still new, unflagged and not asked for. */
     @Query(

@@ -69,6 +69,7 @@ import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.RoutineGetRoute
 import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SettingsRoute
+import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
 import app.ouilearn.ui.TodayRoute
@@ -415,8 +416,8 @@ internal class PageOwner : ViewModelStoreOwner {
 private val tabRoutes = listOf(TodayRoute, PhrasebookRoute, BrowseRoute, ProgressRoute, SettingsRoute)
 private val tabLabels = listOf(Res.string.nav_today, Res.string.nav_phrasebook, Res.string.nav_browse, Res.string.nav_progress, Res.string.nav_settings)
 
-/** Whether this is a page where a card or a text is written, which is lost if it is closed. */
-private val Any.isForm: Boolean get() = this is EditRoute || this is OwnTextRoute
+/** Whether this is a page where a card, a text, or a list is written, which is lost if it is closed. */
+private val Any.isForm: Boolean get() = this is EditRoute || this is OwnTextRoute || this is WordListRoute
 
 /** What the iPad's menu bar and the ⌘ keys offer: search, the five pages in the order of [tabRoutes], and the list of shortcuts. */
 private val MENU_ACTIONS = listOf(

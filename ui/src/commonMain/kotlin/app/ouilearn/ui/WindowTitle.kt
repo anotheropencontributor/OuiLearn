@@ -23,6 +23,7 @@ import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.edit_new_title
 import app.ouilearn.ui.res.edit_title
+import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.info_lessons_title
@@ -105,6 +106,7 @@ internal fun argumentTitle(entry: NavBackStackEntry?): String? {
         }
         destination.hasRoute<OwnTextRoute>() -> if (entry.toRoute<OwnTextRoute>().id == null) Res.string.own_add else Res.string.own_change
         destination.hasRoute<ShareTextRoute>() -> Res.string.own_share
+        destination.hasRoute<WordListRoute>() -> Res.string.list_title
         destination.hasRoute<EditRoute>() -> if (entry.toRoute<EditRoute>().id == null) Res.string.edit_new_title else Res.string.edit_title
         else -> return null
     }

@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Extension
@@ -59,6 +60,7 @@ import app.ouilearn.ui.TAB_SETTINGS
 import app.ouilearn.ui.TAB_TODAY
 import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.TriageRoute
+import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.browse.WordGroup
 import app.ouilearn.ui.phrasebook.LearnSection
@@ -74,6 +76,8 @@ import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.list_make_line
+import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
@@ -134,6 +138,7 @@ val SearchPlace.look: PlaceLook
         SearchPlace.MyCards -> PlaceLook(Icons.Outlined.EditNote, Res.string.browse_own_cards, null, WordsRoute(show = WordGroup.Own.name))
         SearchPlace.Notes -> PlaceLook(Icons.AutoMirrored.Outlined.StickyNote2, Res.string.notes_title, Res.string.browse_notes_line, NotesRoute)
         SearchPlace.AddCard -> PlaceLook(Icons.Outlined.Add, Res.string.action_add_card, null, EditRoute())
+        SearchPlace.WordList -> PlaceLook(Icons.Outlined.Checklist, Res.string.list_title, Res.string.list_make_line, WordListRoute())
         SearchPlace.EasierWords -> PlaceLook(Icons.Outlined.FilterList, Res.string.triage_title, null, TriageRoute)
         SearchPlace.Progress -> PlaceLook(Icons.Outlined.Insights, Res.string.nav_progress, null, TAB_PROGRESS)
         SearchPlace.Calendar ->

@@ -19,6 +19,9 @@ interface DocumentFiles<F> {
     /** Up to [limit] bytes from the start of [file]. Throws if it can't be opened. */
     fun readStart(file: F, limit: Int): ByteArray
 
+    /** What [file] is called, as the learner sees it. */
+    fun nameOf(file: F): String = file.toString().substringAfterLast('/').substringAfterLast('\\')
+
     /** Replaces what [file] holds with [bytes]. Throws if it can't be written. */
     fun write(file: F, bytes: ByteArray)
 }

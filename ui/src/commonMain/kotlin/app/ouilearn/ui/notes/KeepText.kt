@@ -35,6 +35,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.noteStart
+import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.grouped
@@ -43,15 +44,16 @@ import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.keep_text_cards
 import app.ouilearn.ui.res.keep_text_confirm
 import app.ouilearn.ui.res.keep_text_title
 import app.ouilearn.ui.res.keep_text_too_long
 import app.ouilearn.ui.res.note_too_long
 import org.jetbrains.compose.resources.stringResource
 
-/** Asks whether to make a note of a text shared from another app, and opens it with its ID. */
+/** Asks whether to make a note of a text shared from another app, and opens it with its ID. One that looks like a list of words can become cards. */
 @Composable
-fun KeepTextDialog(notes: OpenNotes, onOpen: (String) -> Unit) {
+fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Unit) {
     val text = notes.shared ?: return
     val name = rememberFullDay()
     val close = { notes.shared = null }
@@ -75,7 +77,18 @@ fun KeepTextDialog(notes: OpenNotes, onOpen: (String) -> Unit) {
                 },
             ) { Text(stringResource(Res.string.keep_text_confirm)) }
         },
-        dismissButton = { TextButton(onClick = close) { Text(stringResource(Res.string.action_cancel)) } },
+        dismissButton = {
+            TextButton(onClick = close) { Text(stringResource(Res.string.action_cancel)) }
+            if (WordList.isLikely(text)) {
+                TextButton(
+                    onClick = {
+                        close()
+                        notes.receive(text)
+                        onCards()
+                    },
+                ) { Text(stringResource(Res.string.keep_text_cards)) }
+            }
+        },
     )
 }
 

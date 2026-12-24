@@ -20,6 +20,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -440,7 +441,7 @@ class StudyRepositoryTest {
         installFrequency(words("b", Level.B1, 5))
         val b1 = settings.copy(startLevel = Level.B1)
         val (_, undo) = repo.grade(card("w1", Direction.Recognition), Rating.Again, b1, 1_000, now = noon)
-        assertEquals(1, card("w1", Direction.Production).priority)
+        assertEquals(ASKED, card("w1", Direction.Production).priority)
         assertTrue(repo.undo(undo))
         assertEquals(0, card("w1", Direction.Production).priority)
         assertEquals(0, card("w1", Direction.Recognition).priority)
@@ -852,7 +853,7 @@ class StudyRepositoryTest {
         assertTrue("w19" in repo.observeInQueue().first())
         repo.prioritise("w20")
         repo.prioritiseAll(listOf("w19"))
-        assertTrue(db.cards().forEntry("w20").all { it.flag == Flag.None && it.priority == 1 })
+        assertTrue(db.cards().forEntry("w20").all { it.flag == Flag.None && it.priority == ASKED })
         assertEquals("w20", repo.buildQueue(settings).first { it.state == app.ouilearn.core.srs.CardState.New }.entryId)
         assertTrue("other marks stay", db.cards().forEntry("w19").all { it.flag == Flag.Shaky })
         assertTrue("w20" in repo.observeInQueue().first())

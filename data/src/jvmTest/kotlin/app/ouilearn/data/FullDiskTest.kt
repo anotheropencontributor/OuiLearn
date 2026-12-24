@@ -269,6 +269,25 @@ class FullDiskTest {
     }
 
     @Test
+    fun aListWaitsWholeAndIsAddedOnce() = runBlocking {
+        val id = word("parler")
+        val before = db.cards().forEntry(id)
+        disk.full = true
+        val made = stuck { data.deck.lists.add("Voyage", "parler\nglombiner = to glomb", listOf(data.deck.get(id)!!, Entry("", EntryType.Word, Level.A1, "glombiner", listOf("to glomb")))) }
+        repeat(2) { assertFalse(data.retryUnsaved()) }
+        assertEquals(0, db.freeNotes().all().size)
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        val list = made.await()
+        assertEquals(setOf("parler", "glombiner"), db.entries().custom().map { it.term }.toSet())
+        assertEquals(1, db.freeNotes().all().size)
+        data.deck.lists.undo(list)
+        assertEquals(before, db.cards().forEntry(id))
+        assertEquals(listOf("parler"), db.entries().custom().map { it.term })
+        assertEquals(0, db.freeNotes().all().size)
+    }
+
+    @Test
     fun notesWaitAndAreSavedOnce() = runBlocking {
         val id = word("glombiner")
         data.deck.saveNote(id, "un")

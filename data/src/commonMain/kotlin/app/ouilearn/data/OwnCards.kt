@@ -62,13 +62,7 @@ class OwnCards internal constructor(
      */
     suspend fun save(entry: Entry): String {
         val id = entry.id.ifBlank { CUSTOM_PREFIX + Uuid.random().toString() }
-        val saved = entry.copy(
-            id = id,
-            term = composeAccents(entry.term),
-            en = entry.en.map(::composeAccents),
-            examples = entry.examples.map { it.copy(fr = composeAccents(it.fr), en = composeAccents(it.en)) },
-            notes = entry.notes?.let(::composeAccents),
-        )
+        val saved = written(entry, id)
         val listening = settings.current().listeningCards
         saver.save {
             db.writeTransaction {
@@ -112,6 +106,15 @@ class OwnCards internal constructor(
             kept.clear()
         }
     }
+
+    /** [entry] as it is saved with [id]. */
+    internal fun written(entry: Entry, id: String): Entry = entry.copy(
+        id = id,
+        term = composeAccents(entry.term),
+        en = entry.en.map(::composeAccents),
+        examples = entry.examples.map { it.copy(fr = composeAccents(it.fr), en = composeAccents(it.en)) },
+        notes = entry.notes?.let(::composeAccents),
+    )
 
     suspend fun restore(entries: List<Entry>) {
         val custom = entries.filter { it.id.startsWith(CUSTOM_PREFIX) }

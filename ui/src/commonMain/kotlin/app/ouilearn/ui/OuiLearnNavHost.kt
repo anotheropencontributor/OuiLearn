@@ -218,7 +218,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // A page opened from another tab waits there until that tab is opened again. Any other would be
         // gone, so a half-written card or text asks first, and one under the search comes back into view.
         val waits = tabs.any { it !== tab && it.route != TodayRoute && isOpen(it) }
-        if (!waits && (leaving.ask() || nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false))) return
+        if (!waits && (leaving.ask() || nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false) || nav.popBackStack<WordListRoute>(inclusive = false))) return
         haptics.tick()
         if (tab.route == SettingsRoute) settingsResetTick++
         // The tab a page was opened from takes it back to that tab's own page.
@@ -349,7 +349,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             goToTab(tabs[index])
             // A tab comes back with the page it was left on, such as a text in Learn, which would cover
             // the one asked for. A half-written card or text stays.
-            val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess
+            val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess ||
+                runCatching { nav.getBackStackEntry<WordListRoute>() }.isSuccess
             if (!writing) nav.popBackStack(tabs[index].route, inclusive = false)
         }
 
@@ -505,6 +506,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<GrammarWordRoute> { back -> page(back.toRoute<GrammarWordRoute>(), back) }
                 screen<EditRoute>(fullWidth = wide) { back -> page(back.toRoute<EditRoute>(), back) }
                 screen<OwnTextRoute>(fullWidth = wide) { back -> page(back.toRoute<OwnTextRoute>(), back) }
+                screen<WordListRoute>(fullWidth = wide) { back -> page(back.toRoute<WordListRoute>(), back) }
                 screen<ShareTextRoute> { back -> page(back.toRoute<ShareTextRoute>(), back) }
             }
 
@@ -578,7 +580,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             val liveSettings by container.settingsState.collectAsStateWithLifecycle()
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // The tour and the offer of backups below wait for its answer, and for what was shared before setup.
-            KeepTextDialog(openNotes) { nav.navigate(NoteRoute(it)) }
+            KeepTextDialog(openNotes, onCards = { nav.navigate(WordListRoute(received = true)) }) { nav.navigate(NoteRoute(it)) }
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })

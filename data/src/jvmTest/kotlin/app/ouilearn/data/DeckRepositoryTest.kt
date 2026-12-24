@@ -31,6 +31,7 @@ import app.ouilearn.core.deck.Register
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
@@ -101,7 +102,7 @@ class DeckRepositoryTest {
             assertEquals(0, priority)
         }
         assertEquals(2, byId.getValue("finir").flagRank)
-        assertEquals(1, byId.getValue("maison").priority)
+        assertEquals(ASKED, byId.getValue("maison").priority)
         assertEquals(2, byId.getValue("maison").newCards)
         with(byId.getValue("zut")) {
             assertTrue(unlisted)

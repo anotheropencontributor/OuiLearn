@@ -2592,4 +2592,61 @@
     <string name="round_comes_back_here">You come back to this question</string>
     <string name="word_also_be">This form can also be:</string>
     <string name="note_label">Note</string>
+    <string name="list_title">Cards from a list</string>
+    <string name="list_make">Make cards from a list</string>
+    <string name="list_make_line">Paste your words, or open a file</string>
+    <string name="list_field">Your list</string>
+    <string name="list_field_help">One word or expression to a line, with its English after an equals sign or a tab. You can leave the English out for a word OuiLearn has.</string>
+    <string name="list_name">Name (optional)</string>
+    <string name="list_open">Open a file instead</string>
+    <string name="list_check">Check the list</string>
+    <string name="list_nothing_yet">Nothing is added before you’ve seen it.</string>
+    <string name="list_preview">What each line gives shows here as you write.</string>
+    <string name="list_look">To look at · %1$s</string>
+    <string name="list_has">Cards OuiLearn has · %1$s</string>
+    <string name="list_new">New cards of your own · %1$s</string>
+    <string name="list_new_unchecked">OuiLearn hasn’t checked the French on these.</string>
+    <string name="list_among">Among your cards already · %1$s</string>
+    <string name="list_among_line">%1$s. Nothing changes for them.</string>
+    <string name="list_unused">Lines that give no card · %1$s</string>
+    <string name="list_several">Several cards are spelled this way. Which do you want?</string>
+    <string name="list_near">OuiLearn has no card written exactly this way. Did you mean this?</string>
+    <string name="list_none">OuiLearn has no card for this. To make one, give its English.</string>
+    <string name="list_differs">Your list says “%1$s”. The card says “%2$s”.</string>
+    <string name="list_theirs">OuiLearn’s card</string>
+    <string name="list_yours">The card I have</string>
+    <string name="list_mine">A card of my own</string>
+    <string name="list_out">Leave it out</string>
+    <string name="list_checking">Checking your list…</string>
+    <string name="list_ignored">You chose not to see this word again. Tick it to bring it back.</string>
+    <plurals name="list_add">
+        <item quantity="one">Add %1$d card</item>
+        <item quantity="other">Add %1$d cards</item>
+    </plurals>
+    <string name="list_comes">They come before other new words.</string>
+    <plurals name="list_comes_days">
+        <item quantity="one">They come before other new words, over about %1$d day.</item>
+        <item quantity="other">They come before other new words, over about %1$d days.</item>
+    </plurals>
+    <plurals name="list_waiting">
+        <item quantity="one">%1$d line still needs an answer.</item>
+        <item quantity="other">%1$d lines still need an answer.</item>
+    </plurals>
+    <string name="list_all_among">There’s nothing to add. These words are among your cards already.</string>
+    <string name="list_too_many">This list has %1$s lines. The most is %2$s, so add it in parts.</string>
+    <string name="list_too_long">This list has %1$s characters. The most is %2$s, so add it in parts.</string>
+    <plurals name="list_left_out">
+        <item quantity="one">%1$d other column was left out. Only the French and the English are used.</item>
+        <item quantity="other">%1$d other columns were left out. Only the French and the English are used.</item>
+    </plurals>
+    <string name="list_file_kind">OuiLearn can’t read this kind of file. Save the list as text or CSV in its own program, or copy the cells and paste them here.</string>
+    <string name="list_file_empty">There are no words in this file.</string>
+    <string name="list_file_large">This file is too large for a list of words.</string>
+    <string name="list_file_failed">This file couldn’t be opened.</string>
+    <string name="list_swap">Swap French and English</string>
+    <string name="list_error_french">There’s no French on this line.</string>
+    <string name="list_error_long">This is too long for a card. It has %1$d characters, and the most is %2$d.</string>
+    <string name="list_added">List added</string>
+    <string name="list_note">Word list</string>
+    <string name="keep_text_cards">Make cards</string>
 </resources>

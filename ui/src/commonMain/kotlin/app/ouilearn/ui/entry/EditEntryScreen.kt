@@ -29,6 +29,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -78,6 +79,7 @@ import app.ouilearn.ui.components.FrenchAccentBar
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LocalRegion
 import app.ouilearn.ui.components.LocalWideLayout
+import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
@@ -119,6 +121,8 @@ import app.ouilearn.ui.res.edit_title
 import app.ouilearn.ui.res.edit_type
 import app.ouilearn.ui.res.gender_feminine
 import app.ouilearn.ui.res.gender_masculine
+import app.ouilearn.ui.res.list_make
+import app.ouilearn.ui.res.list_make_line
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
@@ -130,11 +134,12 @@ import org.jetbrains.compose.resources.stringResource
  * The form for a card of the learner's own: a new one, or the one with [id]. The French and the English
  * are all a card needs, and a noun its gender. The rest is under **More details**, which is open from
  * the start on a card that has some, and with [forSentence], for a card that lacks an example. A wide
- * window shows it beside them instead, with nothing to open.
+ * window shows it beside them instead, with nothing to open. [onList] goes to the page for a whole list
+ * instead, and is offered until something is written here.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boolean = false, onDone: (String?) -> Unit) {
+fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boolean = false, onList: (() -> Unit)? = null, onDone: (String?) -> Unit) {
     val container = appContainer()
     val scope = rememberCoroutineScope()
     val region = LocalRegion.current
@@ -355,6 +360,11 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                     }
                 }
             }
+            val list: @Composable () -> Unit = {
+                if (onList != null && id == null && !dirty) {
+                    PageRow(Icons.Outlined.Checklist, stringResource(Res.string.list_make), onList, detail = stringResource(Res.string.list_make_line))
+                }
+            }
             val more: @Composable ColumnScope.() -> Unit = {
                 Choices(stringResource(Res.string.edit_type)) {
                     EntryType.categories.forEach { t -> ChoiceChip(type.category == t, { type = t }, { Text(typeLabel(t)) }) }
@@ -381,7 +391,10 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                             horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
                         ) {
                             // A screen reader reads one column to its end before the other.
-                            Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) { needed() }
+                            Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                                needed()
+                                list()
+                            }
                             Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) { more() }
                         }
                     } else {
@@ -403,6 +416,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                                 onToggle = { details = !details },
                                 detail = filled.joinToString(" · ").takeIf { !details },
                             ) { more() }
+                            list()
                         }
                     }
                 }

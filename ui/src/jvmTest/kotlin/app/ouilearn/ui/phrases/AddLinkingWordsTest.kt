@@ -26,6 +26,7 @@ import app.ouilearn.data.PhraseSetup
 import app.ouilearn.data.ProgressWriter
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
@@ -97,7 +98,7 @@ class AddLinkingWordsTest {
             own(words.size)
             val cards = deck.own.all()
             assertEquals(words.map { it.term }.sorted(), cards.map { it.term }.sorted())
-            assertTrue(cards.all { card -> study.cards(card.id).all { it.priority == 1 } })
+            assertTrue(cards.all { card -> study.cards(card.id).all { it.priority == ASKED } })
 
             val (ignored, deleted) = cards
             study.setFlag(ignored.id, Flag.Ignored, settings.current())
@@ -108,7 +109,7 @@ class AddLinkingWordsTest {
             vm.add(words)
             own(words.size)
             assertEquals(words.size, deck.own.all().size)
-            assertTrue(study.cards(ignored.id).all { it.flag == Flag.None && it.priority == 1 })
+            assertTrue(study.cards(ignored.id).all { it.flag == Flag.None && it.priority == ASKED })
         } finally {
             vm.viewModelScope.coroutineContext.job.cancelAndJoin()
         }

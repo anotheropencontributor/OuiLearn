@@ -101,6 +101,7 @@ import app.ouilearn.ui.topics.TopicScreen
 import app.ouilearn.ui.topics.TopicsScreen
 import app.ouilearn.ui.triage.PickWordsScreen
 import app.ouilearn.ui.triage.TriageScreen
+import app.ouilearn.ui.wordlist.WordListScreen
 
 /**
  * What a page asks of the navigation around it. The Compose navigation on Android and the desktop
@@ -162,7 +163,7 @@ private val noSwipe: SwipeFrame = { _, content -> content() }
  * a card being written, rather than a page to browse. The iOS app shows these over the tabs.
  */
 fun isTaskRoute(route: Any): Boolean = when (route) {
-    is StudyRoute, is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute -> true
+    is StudyRoute, is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
     else -> false
 }
 
@@ -181,8 +182,8 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
     PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute -> LargePageWidth
-    // The forms for a card and for a text have two columns.
-    is EditRoute, is OwnTextRoute -> if (wide) null else ReadableWidth
+    // The forms for a card, a text, and a list have two columns.
+    is EditRoute, is OwnTextRoute, is WordListRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
 
@@ -677,10 +678,12 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpenLink = openLink,
             )
         }
-        is EditRoute -> EditEntryScreen(route.id, route.term, route.sentence) { saved ->
+        is EditRoute -> EditEntryScreen(route.id, route.term, route.sentence, onList = { nav.replace(WordListRoute()) }) { saved ->
             // A new card opens on its page once saved.
             if (saved != null && route.id == null) nav.replace(EntryRoute(saved)) else nav.close()
         }
+        // A list opens as the note that keeps it, which has its words to practise.
+        is WordListRoute -> WordListScreen(route.received, onClose = { nav.close() }, onDone = { nav.replace(NoteRoute(it)) })
         else -> Unit
     }
 }

@@ -265,6 +265,8 @@ FRANCE_ONLY = {("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "n
                ("touiller", "verbe"), ("truander", "verbe"), ("bouquiner", "verbe"), ("furax", "adjectif"),
                ("paumé", "adjectif"), ("tocard", "adjectif"), ("riquiqui", "adjectif"),
                ("baba", "adjectif"), ("zinzin", "adjectif"),
+               ("tronche", "nom"), ("boum", "nom"), ("poisse", "nom"), ("flemme", "nom"),
+               ("rencard", "nom"), ("louper", "verbe"),
                ("fringuer", "verbe"), ("briquer", "verbe"), ("cafarder", "verbe"), ("boumer", "verbe"),
                ("sponsoriser", "verbe"), ("réglo", "adjectif"), ("bosseur", "adjectif"),
                ("camé", "adjectif"), ("ronchon", "adjectif"), ("lourdingue", "adjectif"),

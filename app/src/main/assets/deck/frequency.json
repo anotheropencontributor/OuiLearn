@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 51,
+ "version": 52,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -37849,7 +37849,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-suivant-noun",
@@ -51316,7 +51317,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-caution-noun",
@@ -81471,7 +81473,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-cafard-noun",
@@ -90343,7 +90346,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-credible-adj",
@@ -101562,7 +101566,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-aliment-noun",
@@ -279824,7 +279829,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-florentin-adj",

@@ -2334,7 +2334,7 @@ lx-boulimie-noun	boulimie	nom	C2	f					bulimia		anorexie
 lx-boulimique-adj	boulimique	adjectif	C2						bulimic | voracious		anorexique	
 lx-boulon-noun	boulon	nom	C1	m					bolt (metal fastener)			
 lx-boulot-noun	boulot	nom	B1	m		familier			work | job	taf		
-lx-boum-noun	boum	nom	B2	f		familier			party (for teenagers)	fête | teuf		
+lx-boum-noun	boum	nom	B2	f		familier	fr		party (for teenagers)	fête | teuf		
 lx-boumer-verb	boumer	verbe	C1			familier	fr		(ça boume ?, informal) how's things?, all good?			
 lx-bouquet-noun	bouquet	nom	A2	m					bunch of flowers, bouquet | bouquet (of a wine)			
 lx-bouquin-noun	bouquin	nom	B1	m					book (informal)			
@@ -8062,7 +8062,7 @@ lx-flechette-noun	fléchette	nom	C1	f					dart
 lx-flechir-verb	fléchir	verbe	C1						to bend, to flex | to weaken, to give way | to sway, to move (someone)			
 lx-flegme-noun	flegme	nom	C2	m					composure, phlegm			
 lx-flemmard-noun	flemmard	nom	C2	mf	flemmarde	familier	fr		(informal) lazybones, slacker			
-lx-flemme-noun	flemme	nom	B2	f		familier			laziness	paresse		
+lx-flemme-noun	flemme	nom	B2	f		familier	fr		laziness	paresse		
 lx-fletan-noun	flétan	nom	C2	m					halibut			
 lx-fletrir-verb	flétrir	verbe	C1						to wither, to wilt | to fade | to condemn, to brand (literary)			
 lx-fleur-noun	fleur	nom	A1	f					flower | blossom			
@@ -11305,7 +11305,7 @@ lx-loulou-noun	loulou	nom	C1	mf	louloute				(informal) kiddo, darling | (informa
 lx-loup-garou-noun	loup-garou	nom	B2	m					werewolf			
 lx-loup-noun	loup	nom	A2	mf	louve				wolf | bass (fish) | mask, eyemask			
 lx-loupe-noun	loupe	nom	C1	f					magnifying glass			
-lx-louper-verb	louper	verbe	B1			familier			to miss | to fail			
+lx-louper-verb	louper	verbe	B1			familier	fr		to miss | to fail			
 lx-lourd-adj	lourd	adjectif	A2		lourde				heavy | loaded with | clumsy, oafish	pénible | relou		
 lx-lourdaud-noun	lourdaud	nom	C2	mf	lourdaude				oaf, clumsy lump			
 lx-lourdement-adv	lourdement	adverbe	C1						heavily			
@@ -14351,7 +14351,7 @@ lx-poireauter-verb	poireauter	verbe	C1			familier			(informal) to hang about wai
 lx-poirier-noun	poirier	nom	C2	m					pear tree | headstand			
 lx-pois-noun	pois	nom	B1	m					pea | polka dot			
 lx-poison-noun	poison	nom	B1	m					poison (literal or figurative)			
-lx-poisse-noun	poisse	nom	B2	f		familier			rotten luck, bad luck			
+lx-poisse-noun	poisse	nom	B2	f		familier	fr		rotten luck, bad luck			
 lx-poisseux-adj	poisseux	adjectif	C2		poisseuse				sticky	collant | gluant		
 lx-poisson-chat-noun	poisson-chat	nom	C2	m					catfish	barbue (region: qc)		
 lx-poisson-noun	poisson	nom	A1	m					fish (marine animal)			
@@ -15982,7 +15982,7 @@ lx-renaissance-noun	renaissance	nom	C1	f					rebirth, renaissance
 lx-renaitre-verb	renaître	verbe	B2						to be reborn | to come back to life, to revive			
 lx-renal-adj	rénal	adjectif	C1		rénale				renal	néphrétique		
 lx-renard-noun	renard	nom	A2	mf	renarde				fox			
-lx-rencard-noun	rencard	nom	B1	m		familier			appointment | date (amorous) | tip-off	rendez-vous		
+lx-rencard-noun	rencard	nom	B1	m		familier	fr		appointment | date (amorous) | tip-off	rendez-vous		
 lx-rencarder-verb	rencarder	verbe	C1			familier	fr		(informal) to tip off, to fill in | (se rencarder) to find out			
 lx-rencherir-verb	renchérir	verbe	C2						to go further, to add | to go up in price | to outbid			
 lx-rencontre-noun	rencontre	nom	A2	f					encounter | meeting | fixture			
@@ -18901,7 +18901,7 @@ lx-trompette-noun	trompette	nom	B1	f					trumpet
 lx-trompettiste-noun	trompettiste	nom	C2	mf					trumpeter			
 lx-trompeur-adj	trompeur	adjectif	C1		trompeuse				deceitful | misleading			
 lx-tronc-noun	tronc	nom	C1	m					trunk (of a tree, of the body) | collection box (in a church)			
-lx-tronche-noun	tronche	nom	B2	f		familier			(informal) face, mug | head	visage | face | tête		
+lx-tronche-noun	tronche	nom	B2	f		familier	fr		(informal) face, mug | head	visage | face | tête		
 lx-troncon-noun	tronçon	nom	C2	m					section, stretch (of road, of line)			
 lx-trone-noun	trône	nom	B2	m					throne			
 lx-trop-adv	trop	adverbe	A1						too; too much | very, really, so			

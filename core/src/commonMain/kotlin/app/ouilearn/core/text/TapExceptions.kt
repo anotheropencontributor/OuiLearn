@@ -352,16 +352,4 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "[croquant] aux amandes", "lx-croquant-noun", "croquant aux amandes",
         "« croquant » is read as the adjective « crunchy ». Here it is the biscuit, the noun.",
     ),
-    TapException(
-        "[glande] mammaire", "lx-glande-noun", "glande mammaire",
-        "With no determiner, « glande » is read as the verb « glander » (to loaf around). It is the noun: a gland.",
-    ),
-    TapException(
-        "[glande] prostatique", "lx-glande-noun", "glande prostatique",
-        "With no determiner, « glande » is read as the verb « glander » (to loaf around). It is the noun: a gland.",
-    ),
-    TapException(
-        "[glande] thyroïde", "lx-glande-noun", "glande thyroïde",
-        "With no determiner, « glande » is read as the verb « glander » (to loaf around). It is the noun: a gland.",
-    ),
 )

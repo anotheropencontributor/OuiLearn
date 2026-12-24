@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 50,
+ "version": 51,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -116926,7 +116926,8 @@
      "fr": "Mon père était furax quand il a vu la voiture.",
      "en": "My dad was furious when he saw the car."
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-miserable-noun",
@@ -134445,7 +134446,8 @@
    ],
    "feminine": [
     "paumée"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-ruse-adj",
@@ -135606,7 +135608,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-adolescence-noun",
@@ -166277,7 +166280,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-oedeme-noun",
@@ -167579,7 +167583,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-stereotype-noun",
@@ -171170,7 +171175,8 @@
    ],
    "accept": [
     "jailbird"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-depourvu-adj",
@@ -224046,7 +224052,8 @@
    "accept": [
     "to wander around",
     "to wander about"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-able-noun",
@@ -245182,7 +245189,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-grossierement-adv",
@@ -265685,7 +265693,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-recreatif-adj",
@@ -267052,7 +267061,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-confit-adj",
@@ -277169,7 +277179,8 @@
    "register": "familier",
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-blaser-verb",
@@ -284221,7 +284232,8 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-senseur-noun",
@@ -284310,7 +284322,8 @@
    ],
    "feminine": [
     "tocarde"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-muser-verb",
@@ -296279,7 +296292,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-breloque-noun",
@@ -296888,7 +296902,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-trepigner-verb",
@@ -299713,7 +299728,8 @@
    ],
    "accept": [
     "bonkers"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-brillance-noun",
@@ -309969,7 +309985,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-censeur-noun",
@@ -312659,7 +312676,8 @@
    "register": "familier",
    "accept": [
     "fuss"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-vendange-noun",
@@ -318416,7 +318434,8 @@
    ],
    "accept": [
     "nosh"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-thermite-noun",
@@ -325129,7 +325148,8 @@
    "feminine": [
     "roublarde"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-sans-gene-noun",
@@ -335743,7 +335763,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-camphre-noun",
@@ -336693,7 +336714,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-vitriol-noun",
@@ -338036,7 +338058,8 @@
    ],
    "accept": [
     "beating"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-vampirique-adj",
@@ -343627,7 +343650,8 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "region": "fr"
   },
   {
    "id": "lx-recommencement-noun",
@@ -346257,7 +346281,8 @@
     {
      "term": "jambe"
     }
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-harmonium-noun",

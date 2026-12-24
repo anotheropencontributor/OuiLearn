@@ -613,6 +613,15 @@ class StudyRepositoryTest {
     private val noon = LocalDate.of(2026, 3, 10).atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
     private val day = 86_400_000L
 
+    /** The words due today have two more new cards each here, which wait and mustn't take the places of the day's new words. */
+    @Test
+    fun aSessionHoldsAllTheNewCardsOfTheDayWithListeningCards() = runBlocking {
+        (1..10).forEach { makeReview("w$it", Direction.Recognition, noon - 60_000) }
+        db.cards().addListeningCards()
+        val all = settings.copy(newPerDay = 10, listeningCards = true, staggerDirections = false)
+        assertEquals((11..20).map { "w$it" }.toSet(), repo.buildQueue(all, now = noon).filter { it.state == CardState.New }.map { it.entryId }.toSet())
+    }
+
     @Test
     fun aListeningCardComesOnlyWhenOnAndOnceItsWordHasStarted() = runBlocking {
         val plenty = settings.copy(newPerDay = 30, directions = StudyDirections.FrenchToEnglish)

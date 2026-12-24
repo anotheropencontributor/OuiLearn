@@ -234,7 +234,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val turnsForMet = if (unmetOpens) freshLeft - 1 else (freshLeft * (directions.size - 1) + directions.size - 1) / directions.size
         var started: Map<String, Started>? = null
         suspend fun freshPart(only: String?, part: Int): List<CardEntity> {
-            val limit = freshLeft * 2 + easierIds.size * 2 + busy.size
+            // A word can have a new card in every direction studied, and one that is busy in all but one.
+            val each = maxOf(directions.size, 2)
+            val limit = (freshLeft + easierIds.size) * each + busy.size * (each - 1)
             suspend fun read(sentences: Boolean, among: List<String> = directions) =
                 db.cards().fresh(scope, dayStart, limit, random, part, topic = only, directions = among, sentences = sentences)
             val rows = read(scope.sentences)

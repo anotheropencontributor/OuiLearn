@@ -165,6 +165,21 @@ class WordMarksTest {
         assertEquals("s-y-prendre", word("barbier-calomnie", "s'y prenant")?.id)
     }
 
+    /** « Avenant » is a name the decks have as a word. The glossary says who he is, and the name isn't underlined all through the tale. */
+    @Test
+    fun aNameTheGlossaryExplainsOpensWithoutAnUnderline() {
+        val marker = bundledMarker()
+        val texts = Reading.parse(File(deckDir, "reading.json").readText()).texts
+        for ((id, name) in listOf("belle-aux-cheveux-d-or" to "Avenant", "candide-jardin" to "Martin", "tour-du-monde-simple" to "Suez", "chasse-galerie-simple" to "Baptiste")) {
+            val text = texts.first { it.id == id }
+            val marks = marksFor(text, marker)
+            val found = text.paragraphs.flatMap { marks.find(it.fr) }.filter { it.surface == name }
+            assertTrue("$id: $name", found.isNotEmpty() && found.all { it.word?.id == WordMarks.GLOSSARY_PREFIX + name && !it.underline })
+        }
+        // A name no glossary explains still has no meaning.
+        assertTrue(marker.tappable("Bonjour, Martin.").any { it.text == "martin" && it.word == null })
+    }
+
     @Test
     fun aGlossaryWordInAnotherSenseKeepsTheTextsMeaning() {
         val marker = bundledMarker()

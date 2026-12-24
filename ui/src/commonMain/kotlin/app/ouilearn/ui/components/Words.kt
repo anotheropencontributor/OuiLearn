@@ -182,7 +182,7 @@ class TextWords(
             own.map { g ->
                 val surface = text.substring(g.start, g.end)
                 // What the decks read there, in its sentence: « sèche » in « il sèche la terre » is sécher, not sec.
-                Found(FoundWord(g.start, g.end, surface, inDeck(surface, g.word, readAt(g, taps)), underline = false), always = true)
+                Found(FoundWord(g.start, g.end, surface, inDeck(surface, g.word, readAt(g, taps)), underline = false), always = true, name = marker.isName(surface))
             } +
                 rest.map { w ->
                     val surface = text.substring(w.start, w.end)
@@ -279,7 +279,7 @@ data class WordMarks(
 
     fun find(text: String): List<FoundWord> = words.of(text).map { found ->
         val word = found.word
-        val line = underline && (found.always || word.word?.let(::worthNoticing) == true)
+        val line = underline && !found.name && (found.always || word.word?.let(::worthNoticing) == true)
         if (line == word.underline) word else word.copy(underline = line)
     }
 
@@ -306,6 +306,7 @@ data class WordMarks(
                         ?: own(item)
                     item.forms.map { word.copy(term = it, pos = null) } + word
                 },
+                skipNames = false,
             )
         }
 
@@ -358,8 +359,11 @@ data class WordMarks(
     }
 }
 
-/** A word of a text, and whether it is underlined whatever the learner knows: a glossary word, or another form of one. */
-internal class Found(val word: FoundWord, val always: Boolean)
+/**
+ * A word of a text, and whether it is underlined whatever the learner knows: a glossary word, or another form of one.
+ * A [name] never is, since a hero's name comes back all through a story (« Avenant ») and is no word to learn.
+ */
+internal class Found(val word: FoundWord, val always: Boolean, val name: Boolean = false)
 
 /** Where a tapped word stands for the learner. [Grammar] words are taught in lessons, never as cards; [Unknown] ones aren't in the word lists. */
 enum class WordStatus { New, Queued, Learning, Mastered, Ignored, NotInDeck, Grammar, Unknown }

@@ -27,10 +27,13 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeRight
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
@@ -164,6 +167,27 @@ class RoutinePagesTest {
             waitFor("Share this routine")
             esc()
             waitFor("Card direction, answers, and daily limits")
+        }
+    }
+
+    /** A swipe on a touch screen goes back as Esc does. */
+    @Test
+    fun aSwipeGoesBackOneStepAtATime() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            fun swipe() {
+                onAllNodes(isRoot()).onFirst().performTouchInput { swipeRight(startX = width * 0.3f, endX = width * 0.9f) }
+                waitForIdle()
+            }
+            click("Settings")
+            click("Routine")
+            click("Add a step")
+            click("Conjugation")
+            waitFor("Imparfait")
+            swipe()
+            waitFor("One lesson")
+            swipe()
+            waitFor("Share this routine")
         }
     }
 

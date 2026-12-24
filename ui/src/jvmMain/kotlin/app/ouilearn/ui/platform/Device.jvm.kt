@@ -13,11 +13,14 @@ package app.ouilearn.ui.platform
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
+import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import app.ouilearn.ui.components.interfaceLocale
@@ -92,8 +95,17 @@ actual fun fullWindowDialog(): DialogProperties = DialogProperties(usePlatformDe
 actual fun BackHandler(enabled: Boolean, onBack: () -> Unit) =
     NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), isBackEnabled = enabled, onBackCompleted = onBack)
 
+// The way Esc takes, so that a swipe also closes a page's own step before it leaves the page.
 @Composable
-actual fun rememberSystemBack(): (() -> Unit)? = null
+actual fun rememberSystemBack(): (() -> Unit)? {
+    val dispatcher = LocalNavigationEventDispatcherOwner.current?.navigationEventDispatcher ?: return null
+    val back = remember { DirectNavigationEventInput() }
+    DisposableEffect(dispatcher, back) {
+        dispatcher.addInput(back)
+        onDispose { dispatcher.removeInput(back) }
+    }
+    return remember(back) { { back.backCompleted() } }
+}
 
 @Composable
 actual fun rememberCloseApp(): (() -> Unit)? = null

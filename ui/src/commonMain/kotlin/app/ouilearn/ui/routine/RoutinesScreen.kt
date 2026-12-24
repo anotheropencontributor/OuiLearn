@@ -65,10 +65,10 @@ import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
@@ -188,7 +188,7 @@ private fun Saved(
         if (s.savedRoutines.size >= Routine.MAX_SAVED) {
             Quiet(stringResource(Res.string.routines_full, Routine.MAX_SAVED), Modifier.padding(vertical = Spacing.m))
         }
-        SideBySideOrStacked(Modifier.padding(vertical = Spacing.m), fill = false) {
+        PanelButtons(Modifier.padding(vertical = Spacing.m), equal = true) {
             val new = Routine()
             PaleButton(stringResource(Res.string.routine_new), enabled = s.hasRoomToUse(new, courses.hold(s.routine))) {
                 if (!s.routine.enabled || !s.routine.samePlanAs(new)) vm.use(new, emptySet(), notes)

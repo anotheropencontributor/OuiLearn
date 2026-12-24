@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -72,10 +73,20 @@ fun SideBySideOrStacked(
 }
 
 /**
+ * The buttons at the foot of a panel. On a phone they are as wide as the panel, the first with the room
+ * the others leave, or all with a share of it when [equal]. Left at their own widths they stood in one
+ * corner of it. In a wide layout they keep their own widths, as a panel there is too wide to fill.
+ */
+@Composable
+fun PanelButtons(modifier: Modifier = Modifier, spacing: Dp = 8.dp, equal: Boolean = false, content: @Composable () -> Unit) =
+    SideBySideOrStacked(modifier.fillMaxWidth(), spacing, uneven = equal, lead = !equal, fill = !LocalWideLayout.current, content = content)
+
+/**
  * [end] at the end of [main]'s line, or under it from the start where that would leave [main] less
  * than its longest word. At large text sizes on a phone, a heading beside a count or a button was
  * otherwise broken in the middle of its words. With [oneLine], [end] goes under it as soon as [main]
- * would need a second line beside it.
+ * would need a second line beside it. A text button gives as its [reach] the room at the side of its
+ * words, so that those and not its edge stand level with the rest of the page.
  */
 @Composable
 fun EndOrUnder(

@@ -172,7 +172,7 @@ fun TrainerCard(
             lines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
             if (result != null) Text(lastResult(result), style = MaterialTheme.typography.bodyMedium)
             if (problem != null) Text(problem, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = Spacing.xs))
-            SideBySideOrStacked(Modifier.padding(top = Spacing.m), fill = false) {
+            PanelButtons(Modifier.padding(top = Spacing.m)) {
                 Button(onClick = onStart, shapes = pressShapes(), enabled = ready, modifier = Modifier.heightIn(min = 48.dp).widthIn(min = 104.dp).keepsScrollArrowOff()) {
                     Text(stringResource(if (loading) Res.string.phrase_loading else Res.string.trainer_start))
                 }

@@ -106,6 +106,7 @@ import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollCueBox
@@ -472,16 +473,18 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, listen: Boo
                 if (position != null) placeIn(text, position) else "${stringResource(text.form.label)} · ${cardMeta(text)}",
                 style = MaterialTheme.typography.bodySmall,
             )
-            Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.padding(top = Spacing.s).heightIn(min = 48.dp)) {
-                Text(
-                    stringResource(
-                        when {
-                            listen -> Res.string.action_listen
-                            position != null -> Res.string.action_continue
-                            else -> Res.string.reading_read_it
-                        },
-                    ),
-                )
+            PanelButtons(Modifier.padding(top = Spacing.s)) {
+                Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(
+                        stringResource(
+                            when {
+                                listen -> Res.string.action_listen
+                                position != null -> Res.string.action_continue
+                                else -> Res.string.reading_read_it
+                            },
+                        ),
+                    )
+                }
             }
         }
     }

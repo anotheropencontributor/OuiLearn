@@ -44,7 +44,7 @@ class AndroidStringsTest {
         assertEquals("Le ou la\u00a0?", text("fr", R.string.gender_title))
         assertEquals("Le ou la\u00a0?", text("fr-rFR", R.string.gender_title))
         assertEquals("Le ou la?", text("fr-rCA", R.string.gender_title))
-        assertEquals("Phrases de situations pratiquées", text("fr-rCA", R.string.routine_kind_situations))
+        assertEquals("Phrases de situations travaillées", text("fr-rCA", R.string.routine_kind_situations))
     }
 
     /**

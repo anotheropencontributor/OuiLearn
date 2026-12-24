@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -74,6 +75,7 @@ import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.EmphasizedDecelerateEasing
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
@@ -664,28 +666,33 @@ private fun DonePanel(ui: StudyUi, slipping: List<SlippingWord>, actions: StudyA
     }
 }
 
-/** [words], French on the left and English on the right. Each row is read as one, and opens the word's page. [spread] shares out the height given. */
+/** [words], French on the left and English on the right. [spread] shares out the height given. */
 @Composable
 private fun WordRows(words: List<SlippingWord>, onOpen: (String) -> Unit, modifier: Modifier = Modifier, spread: Boolean = false) {
     Column(modifier) {
         words.forEachIndexed { i, word ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            Row(
-                (if (spread) Modifier.weight(1f) else Modifier).fillMaxWidth().clickable(role = Role.Button) { onOpen(word.id) }.heightIn(min = 48.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.l),
-            ) {
-                Text(fr(word.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(1f).padding(vertical = Spacing.xs))
-                Text(
-                    en(word.meaning),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.End,
-                    modifier = Modifier.weight(1f).padding(vertical = Spacing.xs),
-                )
-            }
+            WordRow(word, onOpen, if (spread) Modifier.weight(1f) else Modifier)
         }
     }
+}
+
+/** Read as one, and opens the word's page. */
+@Composable
+private fun WordRow(word: SlippingWord, onOpen: (String) -> Unit, modifier: Modifier) {
+    WordAndMeaning(
+        word = { Text(fr(word.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current), modifier = Modifier.padding(vertical = Spacing.xs)) },
+        meaning = {
+            Text(
+                en(word.meaning),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.End,
+                modifier = Modifier.padding(vertical = Spacing.xs),
+            )
+        },
+        modifier = modifier.fillMaxWidth().clickable(role = Role.Button) { onOpen(word.id) }.heightIn(min = 48.dp),
+    )
 }
 
 @Composable
@@ -733,11 +740,20 @@ internal fun FirstWordsPanel(words: List<SlippingWord>, columns: Boolean, onOpen
     }
 }
 
-/** [words] in two columns, read across as the pairs of rows are. */
+/** [words] in two columns, read across. The two of a pair are as tall as each other, so that the lines under them meet. */
 @Composable
 private fun SideBySide(words: List<SlippingWord>, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
-        WordRows(words.filterIndexed { i, _ -> i % 2 == 0 }, onOpen, Modifier.weight(1f))
-        WordRows(words.filterIndexed { i, _ -> i % 2 == 1 }, onOpen, Modifier.weight(1f))
+    Column(modifier) {
+        words.chunked(2).forEachIndexed { i, pair ->
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.xxl)) {
+                pair.forEach { word ->
+                    Column(Modifier.weight(1f)) {
+                        if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                        WordRow(word, onOpen, Modifier.weight(1f))
+                    }
+                }
+                if (pair.size == 1) Spacer(Modifier.weight(1f))
+            }
+        }
     }
 }

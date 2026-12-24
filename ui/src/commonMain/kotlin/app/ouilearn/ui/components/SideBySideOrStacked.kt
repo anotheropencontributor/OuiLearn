@@ -15,11 +15,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.Spacing
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /**
  * Buttons side by side at equal widths when every label fits on one line at that width, and one
@@ -119,6 +123,56 @@ fun EndOrUnder(
             layout(width, first.height + under.roundToPx() + (last?.height ?: 0)) {
                 first.placeRelative(0, 0)
                 last?.placeRelative(-reach.roundToPx(), first.height + under.roundToPx())
+            }
+        }
+    }
+}
+
+/**
+ * A word and what stands beside it, such as its meaning, each with its [share] of the line. Where
+ * that is less than a longest word needs, that side takes some of the other's room, and where both
+ * need more than there is, [meaning] goes under [word]. Weights in a Row broke long words in two
+ * columns on a small tablet. [leastWord] and [leastMeaning] are the room those of the rows around
+ * this one need, so that all of the rows are laid out alike. With [byFirstLine], the first lines of
+ * the two stand level.
+ */
+@Composable
+fun WordAndMeaning(
+    word: @Composable () -> Unit,
+    meaning: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    gap: Dp = Spacing.l,
+    share: Float = 0.5f,
+    leastWord: Dp = 0.dp,
+    leastMeaning: Dp = 0.dp,
+    byFirstLine: Boolean = false,
+) {
+    Layout(listOf(word, meaning), modifier) { (words, meanings), constraints ->
+        val width = constraints.maxWidth
+        val room = (width - gap.roundToPx()).coerceAtLeast(0)
+        val wordNeeds = maxOf(words.first().minIntrinsicWidth(Constraints.Infinity), ceil(leastWord.toPx()).toInt())
+        val meaningNeeds = maxOf(meanings.first().minIntrinsicWidth(Constraints.Infinity), ceil(leastMeaning.toPx()).toInt())
+        if (wordNeeds + meaningNeeds <= room) {
+            val wordWidth = (room * share).roundToInt().coerceIn(wordNeeds, room - meaningNeeds)
+            val first = words.first().measure(Constraints.fixedWidth(wordWidth))
+            val last = meanings.first().measure(Constraints.fixedWidth(room - wordWidth))
+            val down = first[FirstBaseline] - last[FirstBaseline]
+            val level = byFirstLine && first[FirstBaseline] != AlignmentLine.Unspecified && last[FirstBaseline] != AlignmentLine.Unspecified
+            val firstTop = if (level) maxOf(0, -down) else 0
+            val lastTop = if (level) maxOf(0, down) else 0
+            val height = maxOf(first.height + firstTop, last.height + lastTop, constraints.minHeight)
+            layout(width, height) {
+                first.placeRelative(0, if (level) firstTop else (height - first.height) / 2)
+                last.placeRelative(width - last.width, if (level) lastTop else (height - last.height) / 2)
+            }
+        } else {
+            val first = words.first().measure(Constraints.fixedWidth(width))
+            val last = meanings.first().measure(Constraints.fixedWidth(width))
+            val height = maxOf(first.height + last.height, constraints.minHeight)
+            layout(width, height) {
+                val top = (height - first.height - last.height) / 2
+                first.placeRelative(0, top)
+                last.placeRelative(0, top + first.height)
             }
         }
     }

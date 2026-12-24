@@ -210,6 +210,9 @@ fun ConjugationSection(
                         fontSize = ExampleStyle.fontSize * settings.cardTextScale,
                         lineHeight = ExampleStyle.lineHeight * settings.cardTextScale,
                     )
+                    val personStyle = MaterialTheme.typography.bodyMedium
+                    val longestPronoun = longestWord(shown.map { fr(it.value.pronoun) }, personStyle)
+                    val longestForm = longestWord(shown.map { fr(it.value.form) }, formStyle)
                     shown.forEachIndexed { row, (idx, line) ->
                         if (row > 0) HorizontalDivider()
                         val translation = app.ouilearn.core.text.EnglishVerbGloss.translate(
@@ -226,22 +229,26 @@ fun ConjugationSection(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(
-                                fr(line.pronoun),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.weight(0.42f),
+                            WordAndMeaning(
+                                word = { Text(fr(line.pronoun), style = personStyle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                meaning = {
+                                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                        Text(fr(line.form), style = formStyle)
+                                        if (translation != null) {
+                                            Text(
+                                                en(translation),
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            )
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.weight(1f),
+                                gap = 8.dp,
+                                share = PERSON_SHARE,
+                                leastWord = longestPronoun,
+                                leastMeaning = longestForm,
                             )
-                            Column(Modifier.weight(0.58f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(fr(line.form), style = formStyle)
-                                if (translation != null) {
-                                    Text(
-                                        en(translation),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                }
-                            }
                             IconButton(onClick = { onSpeak(line.spoken) }) {
                                 Icon(
                                     Icons.AutoMirrored.Outlined.VolumeUp,
@@ -258,6 +265,8 @@ fun ConjugationSection(
                             color = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(top = 8.dp).semantics { heading() },
                         )
+                        val longestLabel = longestWord(conjugation.otherForms.keys.map { verbFormLabel(it) }, personStyle)
+                        val longestOther = longestWord(conjugation.otherForms.values.map { fr(it) }, formStyle)
                         conjugation.otherForms.entries.forEachIndexed { idx, (form, french) ->
                             if (idx > 0) HorizontalDivider()
                             // The English of this verb's form, or what the form means for any verb.
@@ -269,22 +278,26 @@ fun ConjugationSection(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                Text(
-                                    verbFormLabel(form),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.weight(0.42f),
+                                WordAndMeaning(
+                                    word = { Text(verbFormLabel(form), style = personStyle, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                    meaning = {
+                                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                            Text(fr(french), style = formStyle)
+                                            if (english != null) {
+                                                Text(
+                                                    en(english),
+                                                    style = MaterialTheme.typography.bodySmall,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                    gap = 8.dp,
+                                    share = PERSON_SHARE,
+                                    leastWord = longestLabel,
+                                    leastMeaning = longestOther,
                                 )
-                                Column(Modifier.weight(0.58f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                    Text(fr(french), style = formStyle)
-                                    if (english != null) {
-                                        Text(
-                                            en(english),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        )
-                                    }
-                                }
                                 IconButton(onClick = { onSpeak(french) }) {
                                     Icon(
                                         Icons.AutoMirrored.Outlined.VolumeUp,
@@ -300,6 +313,9 @@ fun ConjugationSection(
         }
     }
 }
+
+/** The person's part of a line, beside the form it goes with. */
+private const val PERSON_SHARE = 0.42f
 
 @Composable
 fun tenseLabel(tense: VerbTense): String = stringResource(tense.label)

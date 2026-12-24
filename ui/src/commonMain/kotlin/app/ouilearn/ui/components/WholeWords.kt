@@ -114,6 +114,16 @@ internal fun labelWidths(labels: List<String>, style: TextStyle): List<Dp> {
     }
 }
 
+/** How much room the longest word in [texts] needs. */
+@Composable
+internal fun longestWord(texts: List<String>, style: TextStyle): Dp {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(texts, style, density, measurer) {
+        with(density) { (texts.maxOfOrNull { measurer.measure(it, style).multiParagraph.intrinsics.minIntrinsicWidth } ?: 0f).toDp() }
+    }
+}
+
 private fun TextMeasurer.fit(labels: List<String>, style: TextStyle, width: Float): Boolean =
     labels.all { measure(it, style, maxLines = 1, softWrap = false).size.width <= width }
 

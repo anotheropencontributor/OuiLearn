@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyGridScrollCueBox
@@ -239,6 +240,8 @@ class ReadingListViewModel(
 fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier, listen: Boolean = false, onAdd: (() -> Unit)? = null) {
     val vm = appViewModel { ReadingListViewModel(it.content, it.settings, it.texts) }
     val loaded by vm.state.collectAsStateWithLifecycle()
+    // Listening opens as a page of its own, which slides in once there is something on it.
+    if (listen) ComeInWith(ready = loaded != null)
     val ui = loaded ?: return
     val container = appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()

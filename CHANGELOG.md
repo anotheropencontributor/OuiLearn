@@ -2,6 +2,48 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.0.1 (versionCode 29)
+
+This version fixes faults in 2.0.0. Expressions in the reading texts open as a whole when you tap them, Reading and shared routines keep their place when your phone closes the app, and very large text no longer breaks words in two. Your progress stays as it is.
+
+### Studying and lessons
+
+- With listening cards on, a session could hold fewer new cards than Today said. It now holds all of them.
+- In lessons where you type the gaps, one of the wrong choices no longer passes as a missing accent. « Fut » typed for « fût » is now wrong, as it is when you pick it from the list.
+
+### Reading
+
+- An expression in a text's glossary opens as a whole when you tap it, also where its verb is conjugated or a word stands in between, such as « taille encore ma plume ». More than 40 of them couldn't be opened.
+- A name that the glossary explains, such as « Avenant », opens the explanation. It used to say that the name wasn't in the word lists.
+- Reading keeps the level you chose when Android closes the app in the background.
+- If you change a text of your own while it is read aloud, the voice stops. It used to go on with the old words.
+
+### Your routine
+
+- A routine someone sends you keeps its texts when Android closes the app before you save it. If the message is very long, only the routine comes back, and the page says that the texts are missing.
+- On a tablet or computer, going back from **Add a step** in a routine with several weeks shows the week again. It used to leave the routine.
+- The search for a lesson or a text to add follows **Strict accents in search**. It used to follow **Strict accents**, which is for typed answers.
+
+### Words of France and Québec
+
+- 31 more informal words used mostly in France, such as « bouquiner » and « flemme », are marked France. If you learn Québec French with **Study region-specific cards** off, these cards pause. Your progress is kept, and **Include this word** on a card's page starts its reviews again.
+
+### Look and large text
+
+- On a phone, the buttons on Today, in Learn, and on the trainers' first pages fill their panels. They used to stand in one corner.
+- In Browse, **My notes** stands right under your words.
+- With the largest text sizes, headings, colour names, and buttons are no longer broken in the middle of a word.
+- A long word stays whole beside its meaning in **Still slipping**, at the end of a session, in a text's glossary, and in the conjugation tables. A small screen or large text could break it in two.
+
+### French interface
+
+- Search is called « Chercher » everywhere, and practice that doesn't count as review is « Entraînement libre ».
+
+### On a computer
+
+- A swipe on a touch screen goes back one step at a time, as Esc does. It used to leave the whole page.
+- The unfinished file that a backup leaves when the computer turns off halfway is removed at the next automatic backup.
+
 ## 2.0.0 (versionCode 28)
 
 OuiLearn's main pages have been redrawn around what to do next. One search finds everything, and each point of grammar has a page of its own. You can write notes beside anything you study, have any text read aloud, and add French texts of your own. Your routine can hold a tense, a topic, a lesson, or a text, change from week to week, and be sent to someone as a message. On a computer, the pages fill a large window.

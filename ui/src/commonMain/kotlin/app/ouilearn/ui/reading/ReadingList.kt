@@ -199,11 +199,11 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 data class ReadingListUi(
-    val texts: List<ReadingText> = emptyList(),
-    val level: Level = Level.A1,
-    val region: Region = Region.France,
+    val texts: List<ReadingText>,
+    val level: Level,
+    val region: Region,
     /** The texts the learner added, the last one first. */
-    val own: List<ReadingText> = emptyList(),
+    val own: List<ReadingText>,
 )
 
 class ReadingListViewModel(
@@ -211,8 +211,10 @@ class ReadingListViewModel(
     private val settingsRepo: SettingsRepository,
     private val ownTexts: OwnTexts,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(ReadingListUi())
-    val state: StateFlow<ReadingListUi> = _state.asStateFlow()
+    private val _state = MutableStateFlow<ReadingListUi?>(null)
+
+    /** Null until the texts and the learner's level are read, so that the list never starts at another level. */
+    val state: StateFlow<ReadingListUi?> = _state.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -234,7 +236,8 @@ class ReadingListViewModel(
 @Composable
 fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier, listen: Boolean = false, onAdd: (() -> Unit)? = null) {
     val vm = appViewModel { ReadingListViewModel(it.content, it.settings, it.texts) }
-    val ui by vm.state.collectAsStateWithLifecycle()
+    val loaded by vm.state.collectAsStateWithLifecycle()
+    val ui = loaded ?: return
     val container = appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
     val positions by container.readingPositions.current.collectAsStateWithLifecycle()

@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyGridScrollCueBox
 import app.ouilearn.ui.components.LocalTabBarClearance
@@ -508,22 +509,22 @@ private fun OwnHeader(none: Boolean, onAdd: (() -> Unit)?, modifier: Modifier) {
     Column(modifier.fillMaxWidth().padding(top = Spacing.s)) {
         // The button is taller than the heading. What that adds under the row is taken off, so the texts stand as close as in the other groups.
         val extra = with(LocalDensity.current) { if (onAdd == null) 0.dp else ((48.dp - MaterialTheme.typography.titleMedium.lineHeight.toDp()) / 2).coerceAtLeast(0.dp) }
-        Row(
-            Modifier.fillMaxWidth().layout { measurable, constraints ->
+        EndOrUnder(
+            end = {
+                if (onAdd != null) {
+                    TextButton(onClick = onAdd, shape = MaterialTheme.shapes.extraSmall, contentPadding = PaddingValues(horizontal = Spacing.s), modifier = Modifier.heightIn(min = 48.dp)) {
+                        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.padding(end = Spacing.s).size(20.dp))
+                        Text(stringResource(Res.string.own_add))
+                    }
+                }
+            },
+            modifier = Modifier.fillMaxWidth().layout { measurable, constraints ->
                 val row = measurable.measure(constraints)
                 layout(row.width, (row.height - extra.roundToPx()).coerceAtLeast(0)) { row.place(0, 0) }
             },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
-        ) {
-            GroupHeading(stringResource(Res.string.own_texts), Modifier.weight(1f))
-            if (onAdd != null) {
-                TextButton(onClick = onAdd, shape = MaterialTheme.shapes.extraSmall, contentPadding = PaddingValues(start = Spacing.s), modifier = Modifier.heightIn(min = 48.dp)) {
-                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.padding(end = Spacing.s).size(20.dp))
-                    Text(stringResource(Res.string.own_add))
-                }
-            }
-        }
+            under = 0.dp,
+            reach = Spacing.s,
+        ) { GroupHeading(stringResource(Res.string.own_texts)) }
         if (none) Text(stringResource(Res.string.own_none), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

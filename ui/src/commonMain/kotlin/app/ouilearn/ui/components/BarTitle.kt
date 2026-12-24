@@ -38,6 +38,7 @@ fun BarTitle(text: String) {
     val max = LocalTextStyle.current.fontSize
     Text(
         text,
+        style = LocalTextStyle.current.linesToSize(),
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         // Two lines of large text are taller than the bar, which then grows to them: this keeps them off its edges.

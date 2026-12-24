@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -38,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -212,15 +212,20 @@ fun AppServices.keepResult(trainer: Trainer, right: Int, asked: Int) {
     }
 }
 
+private const val LARGEST_TEXT = 1.5f
+
 /** A heading on a trainer's page, with a [link] at its end. */
 @Composable
 fun TrainerHeading(text: String, link: String? = null, top: Dp = Spacing.m, onLink: () -> Unit = {}) {
     EndOrUnder(
         // Its words, and not its edge, stand over the end of what is under it.
-        end = { if (link != null) TextButton(onClick = onLink, modifier = Modifier.offset(x = Spacing.s), contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) } },
+        end = { if (link != null) TextButton(onClick = onLink, contentPadding = PaddingValues(horizontal = Spacing.s)) { Text(link) } },
         modifier = Modifier.fillMaxWidth().padding(top = top).heightIn(min = 48.dp),
         gap = 0.dp,
         under = 0.dp,
+        // At the largest text sizes a heading beside its link stood in a tall column of short lines.
+        oneLine = LocalDensity.current.fontScale > LARGEST_TEXT,
+        reach = Spacing.s,
     ) {
         Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = Spacing.s).semantics { heading() })
     }

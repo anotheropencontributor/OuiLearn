@@ -96,12 +96,13 @@ fun EndOrUnder(
     under: Dp = Spacing.xs,
     alignment: Alignment.Vertical = Alignment.CenterVertically,
     oneLine: Boolean = false,
+    reach: Dp = 0.dp,
     main: @Composable () -> Unit,
 ) {
     Layout(listOf(main, end), modifier) { (mains, ends), constraints ->
         val width = constraints.maxWidth
         val side = ends.firstOrNull()
-        val room = if (side == null) width else width - gap.roundToPx() - side.maxIntrinsicWidth(Constraints.Infinity)
+        val room = if (side == null) width else minOf(width, width + reach.roundToPx() - gap.roundToPx() - side.maxIntrinsicWidth(Constraints.Infinity))
         val beside = side == null || mains.first().run { if (oneLine) maxIntrinsicWidth(Constraints.Infinity) else minIntrinsicWidth(Constraints.Infinity) } <= room
         val first = mains.first().measure(if (beside) Constraints(minWidth = room, maxWidth = room) else Constraints(maxWidth = width))
         val last = side?.measure(Constraints(maxWidth = width))
@@ -109,12 +110,12 @@ fun EndOrUnder(
             val height = maxOf(first.height, last?.height ?: 0, constraints.minHeight)
             layout(width, height) {
                 first.placeRelative(0, alignment.align(first.height, height))
-                last?.placeRelative(width - last.width, alignment.align(last.height, height))
+                last?.placeRelative(width + reach.roundToPx() - last.width, alignment.align(last.height, height))
             }
         } else {
             layout(width, first.height + under.roundToPx() + (last?.height ?: 0)) {
                 first.placeRelative(0, 0)
-                last?.placeRelative(0, first.height + under.roundToPx())
+                last?.placeRelative(-reach.roundToPx(), first.height + under.roundToPx())
             }
         }
     }

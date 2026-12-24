@@ -27,11 +27,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 
 /**
  * Text that may wrap between words but never splits one: at large text sizes on a narrow screen,
- * the size steps down from [max] towards [min] until every word fits on its line. For short labels
+ * the size steps down from [max] towards [min] until every word fits on its line, and all of the lines
+ * where they are limited. For short labels
  * in narrow places, such as tabs and figure tiles.
  */
 class WholeWords(private val min: TextUnit, private val max: TextUnit) : TextAutoSize {
@@ -39,7 +41,7 @@ class WholeWords(private val min: TextUnit, private val max: TextUnit) : TextAut
         var size = max.value
         while (size > min.value) {
             val layout = performLayout(constraints, text, size.sp)
-            if (!layout.splitsWord(text.text) && !layout.didOverflowWidth) return size.sp
+            if (!layout.splitsWord(text.text) && !layout.hasVisualOverflow) return size.sp
             size -= STEP
         }
         return min
@@ -57,8 +59,15 @@ class WholeWords(private val min: TextUnit, private val max: TextUnit) : TextAut
 internal fun TextLayoutResult.splitsWord(text: String): Boolean =
     (0 until lineCount - 1).any { line ->
         val end = getLineEnd(line)
-        end in 1 until text.length && text[end - 1].isLetter() && text[end].isLetter()
+        end in 1 until text.length && text[end - 1].isLetter() && (text[end].isLetter() || text[end] in BOUND)
     }
+
+/** What stands with the word before it: a sign, or in France the no-break space in front of one. */
+private const val BOUND = "?!:;.,…»\u00A0\u202F"
+
+/** Lines as close as in the full size when the text shrinks to fit. A line height in sp stays that of the full size. */
+internal fun TextStyle.linesToSize(): TextStyle =
+    if (fontSize.isSp && lineHeight.isSp) copy(lineHeight = (lineHeight.value / fontSize.value).em) else this
 
 /**
  * One text size for the labels of a row of buttons, so that a long label doesn't come out smaller

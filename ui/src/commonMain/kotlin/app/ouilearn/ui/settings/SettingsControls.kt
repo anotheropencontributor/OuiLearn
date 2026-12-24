@@ -61,14 +61,12 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,6 +77,9 @@ import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
+import app.ouilearn.ui.components.WholeWords
+import app.ouilearn.ui.components.linesToSize
+import app.ouilearn.ui.components.smallestLabel
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import org.jetbrains.compose.resources.stringResource
@@ -384,29 +385,19 @@ private val SWATCH_WIDTH = 76.dp
 
 private val SWATCH_GAP = 4.dp
 
-/** The smallest a swatch's name gets so that a long word fits. */
-private const val MIN_LABEL_SP = 9f
+/** The smallest a swatch's name gets so that a long word fits, and with large text smaller still. */
+private val MIN_LABEL = 9.sp
 
 /**
- * A swatch's name, on up to two lines. A word is never split: when the longest one is wider than
+ * A swatch's name, on up to two lines. A word is never split or cut: when the longest one is wider than
  * the swatch, as « Framboise » can be with large text, the whole name gets smaller until it fits.
  */
 @Composable
 private fun SwatchLabel(text: String, selected: Boolean) {
     val label = MaterialTheme.typography.labelMedium
     val base = label.copy(fontWeight = if (selected) FontWeight.Bold else label.fontWeight, textAlign = TextAlign.Center)
-    val measurer = rememberTextMeasurer()
-    val width = with(LocalDensity.current) { SWATCH_WIDTH.roundToPx() }
-    val style = remember(text, base, width, measurer) {
-        val words = text.split(' ').filter { it.isNotEmpty() }
-        fun fits(size: Float) = words.all { word ->
-            measurer.measure(word, base.copy(fontSize = size.sp), softWrap = false, maxLines = 1).size.width <= width
-        }
-        var size = if (base.fontSize.isSp) base.fontSize.value else 12f
-        while (size > MIN_LABEL_SP && !fits(size)) size -= 0.5f
-        base.copy(fontSize = size.sp)
-    }
-    Text(text, style = style, maxLines = 2)
+    val min = minOf(MIN_LABEL.value, smallestLabel().value).sp
+    Text(text, style = base.linesToSize(), maxLines = 2, autoSize = WholeWords(min = min, max = base.fontSize))
 }
 
 /**

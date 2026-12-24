@@ -57,6 +57,7 @@ import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.rememberGrowth
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.maturity_mature
@@ -81,7 +82,7 @@ internal fun Figure(label: String, value: String, modifier: Modifier = Modifier,
             Text(value, style = MaterialTheme.typography.headlineSmall, maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = MaterialTheme.typography.headlineSmall.fontSize))
             Text(
                 label,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodySmall.linesToSize(),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 // Three tiles share a row: at large text a long word shrinks rather than splitting.
                 autoSize = WholeWords(min = 5.sp, max = MaterialTheme.typography.bodySmall.fontSize),

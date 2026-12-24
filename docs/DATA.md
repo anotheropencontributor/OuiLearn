@@ -344,7 +344,7 @@ A **card** has these fields:
 - `due`, `lastReview`, and `introducedAt`, which are times. The last two are left out until the card is first studied.
 - `reps` and `lapses`, which are counts
 - `flag`
-- `priority`: 0, or more when the learner asked for the word
+- `priority`: 0, or more when the learner asked for the word: 1 when it came with a list, 2 when it was added by itself. Before 2.1.0 both were 1
 
 A **review** has `entryId`, `direction`, `reviewedAt`, `rating`, `stateBefore` (the card's state just before it), `intervalMinutes` (the interval it gave), and `durationMs` (how long the answer took).
 

@@ -293,6 +293,14 @@ A wrong article is called out as a gender mistake. A variant or synonym the card
 
 A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, since a pair met together is hard to keep apart. *Oignon* and *ognon* are one word with two spellings, and so one card.
 
+### Cards from a list
+
+A class or a textbook hands out its words as a list, and typing thirty cards one by one is work that has nothing to do with French. So a list can be pasted or opened as a file, and each line gives a card.
+
+A word that has a card in OuiLearn gets that card. It has the gender, the examples, and the checked meanings that a line of a list lacks, and two cards for one word would be asked twice. When the list gives a different meaning from the card, the learner sees both and can make a card of their own, since a teacher may want a sense the card doesn't have. The app never corrects a spelling by itself. It offers the nearest card and asks.
+
+Nothing is added before the learner has seen what each line gives, and Undo takes the whole list back, because a list read the wrong way round would otherwise put a hundred bad cards in the queue. The words come before other new words, at the usual number a day. A list isn't a deck of its own: its words are in the one queue, and the note that keeps the list can practise them apart.
+
 ### Personal notes
 
 Any card, bundled or custom, can hold a note of the learner's own, shown on the back of the card. A learner also writes things that belong to no single word: a rule from a class, a question to ask, a sentence they heard. Those are free notes, and both kinds are in one list, since a learner looks for what they wrote and not for where they wrote it.

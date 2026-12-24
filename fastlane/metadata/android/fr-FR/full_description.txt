@@ -19,7 +19,7 @@
 <li>25 thèmes, des courses et de la météo aux arts, à l’argot actuel (<i>avoir le seum</i>) et aux textos</li>
 <li>Le français de France et du Québec : les mots de votre région d’abord, ceux de l’autre région signalés</li>
 <li>Français → anglais, anglais → français, ou les deux, et des cartes d’écoute. Retournez la carte ou tapez la réponse, avec vérification du genre et des accents</li>
-<li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot, et ajoutez leurs mots français à vos cartes</li>
+<li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot, et créez des cartes avec leurs mots ou avec une liste</li>
 </ul>
 
 <p><b>Routine et progrès</b></p>

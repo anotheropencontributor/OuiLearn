@@ -236,6 +236,19 @@ The page leads with the word, its meaning, and **Add to my cards**, or how its c
 - `TypedNoun` (core) reads the French as typed. When it may be a noun, the form also asks for its gender, because Le or la can't ask about a noun without one. « une », « la », and the like in front of it pick the gender, and the card is saved without the article, since `Articles` adds it where the card is shown. Without an answer the word is saved with no gender.
 - Type, level, formality label, region, example, and note are under **More details**. Its line sums up what they are set to. It opens by itself when one of them holds something, as when a card is changed. A wide window shows them in a second column instead.
 
+### Cards from a list
+
+Code: `ui/wordlist`, `core/wordlist`, `data/WordLists.kt`.
+
+`WordListScreen` (`WordListRoute`) turns a list of words into cards. The page for a new card leads to it while nothing is written there, and so do the search (`SearchPlace.WordList`) and, on Android, a list shared from another app. On a wide window what the list gives stands beside it. On a narrow one it comes after **Check the list**.
+
+- `WordList.read` takes one word or expression to a line. The English comes after a tab, an equals sign, or an arrow, and failing those a semicolon, a dash between spaces, or a colon. When nearly every line has one comma and nothing else, the comma is what stands between them. Bullets and numbers in front are dropped. A line without French, or too long for a card, is listed with its number and the reason. A list has up to 500 lines and 40,000 characters, and a longer one isn't cut but refused, with both numbers.
+- `ListFile` reads text and CSV files as UTF-8, UTF-16, or Windows-1252, and the text files of Anki. Where the columns have names it takes the French and the English, and otherwise the first two that hold words. A column of genders is used, and the page says how many others were left out. Cells pasted with their headings are read the same way. A spreadsheet or a PDF isn't read, and the message says to save it as CSV or to copy the cells.
+- `ListedFrench` reads the gender from the article and from marks such as (f) or (pl), also in « valise, une » and « un/une élève ».
+- `ListMatcher` finds the cards with `WordMarker`. A card counts when the word is its dictionary form, whether masculine, feminine, or reflexive. Another form, such as a plural, or a word with an accent missing is only offered. It also tells which side is the French, and the page has a button to swap the two when most lines find no card.
+- What is still to decide comes first, under **To look at**: several cards for one spelling, a near form, an English that the card doesn't have (OuiLearn's card is picked until the learner says otherwise), and a word without a card or an English. Each can also be left out. The other cards have a tick to leave them out. A word marked **Ignored** starts without its tick, and one already among the learner's cards stays as it is.
+- `WordLists.add` saves everything in one transaction: the cards of the learner's own, the priority of each word (see [the order of new cards](STUDYING.md)), and a note of the kind `Pasted` with the list as it was written and its words in `note_words`. The page then opens that note, which has **Practise these**. `undo` takes all of it back, except what has been studied or changed since.
+
 ### My notes
 
 Code: `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt`.
@@ -679,7 +692,7 @@ Code: `Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app.
 
 - `OuiLearnActivity` accepts selected text (`ACTION_PROCESS_TEXT`, the "OuiLearn" entry in Android's text-selection menu) and shared text (`ACTION_SEND`).
 - `Launch.from` turns the intent into a request. The selection is cut to its first line, stripped of quotes and punctuation, and kept under 80 characters. A shared link opens an empty search.
-- A shared text of several lines, or of more than 80 characters, isn't looked up. `KeepTextDialog` offers to make a note of it (`Launch.Keep`), named with its first line if that is short. The address a browser puts under a shared text is left out.
+- A shared text of several lines, or of more than 80 characters, isn't looked up. `KeepTextDialog` offers to make a note of it (`Launch.Keep`), named with its first line if that is short. When it looks like a list of words (`WordList.isLikely`), it offers to make cards of it too. The address a browser puts under a shared text is left out.
 - The nav host opens the request once setup is done. A text that comes during setup is kept in `WaitingTexts`, also when the app is closed before setup is over, and opens when the learner gets to Today. Several open one after the other, each time they come back to Today, and the tour waits for them. Setup's first page says that something is waiting (`setup_shared`). Other requests are dropped during setup. The reminder and the widget's own surface send `Launch.Today`, which opens Today. A look-up opens Browse on its own screen (`LookUpRoute`) with the search filled in. When nothing matches, it offers to make the text the learner's own card.
 - A request is handled once: not again after rotation, nor when Android reopens the app from Recents with the same intent.
 - The launcher opens the activity through one of three activity aliases, one per choice under **App icon** in Settings. `AndroidLauncherIcons` enables one and disables the others. The default keeps the activity's old name, `.MainActivity`, so existing home-screen icons still work.

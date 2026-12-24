@@ -23,7 +23,7 @@ The day's counts run from the start of the study day to its end, not to the end 
 
 New cards are sorted in this order:
 
-1. Cards the learner added on purpose. **Learn** when sorting sets `priority`, and so does **Add to my cards** in a lesson, a text, a situation, or on a word's page.
+1. Cards the learner added on purpose. **Learn** when sorting sets `priority` to 2 (`ASKED`), and so does **Add to my cards** in a lesson, a text, a situation, or on a word's page. The words of [a list](FEATURES.md#cards-from-a-list) get 1 (`LISTED`), so a word added while a long list is being learned doesn't wait for its end. A card asked for already never moves back. Words added before 2.1.0 all have 1, and take their turn with those of a list.
 2. The learner's own cards.
 3. Cards at or above the learner's level.
 4. Level.

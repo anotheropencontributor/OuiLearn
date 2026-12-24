@@ -11,10 +11,11 @@ This guide is for people who teach French. It says what OuiLearn can add to a cl
 5. [Routines from your course outline](#routines-from-your-course-outline)
 6. [During the term](#during-the-term)
 7. [Adding your own texts](#adding-your-own-texts)
-8. [What comes back to you](#what-comes-back-to-you)
-9. [Accessibility](#accessibility)
-10. [Using the content in class](#using-the-content-in-class)
-11. [What to send your students](#what-to-send-your-students)
+8. [Sending a list of words](#sending-a-list-of-words)
+9. [What comes back to you](#what-comes-back-to-you)
+10. [Accessibility](#accessibility)
+11. [Using the content in class](#using-the-content-in-class)
+12. [What to send your students](#what-to-send-your-students)
 
 ## What OuiLearn is
 
@@ -175,6 +176,24 @@ An AI assistant can add an English translation, or write a short text around the
 - Read the French before you share it. OuiLearn doesn't check it, and tells students so.
 - Share only what you wrote, or what you may copy. A page from a textbook or a news article usually isn't yours to send.
 - Leave out students' names and anything personal.
+
+## Sending a list of words
+
+Students can turn the vocabulary of a unit into cards. Send them the words in a message, one to a line, with the English after an equals sign:
+
+```
+une valise = suitcase
+le guichet = ticket office
+rater le train = to miss the train
+```
+
+A column of French and one of English copied from a spreadsheet work too, and so does a CSV file. A list can have up to 500 words.
+
+In Browse, students choose **Add a card**, then **Make cards from a list**, and paste the message. Most words have a card in OuiLearn already, with a gender and examples, and the student gets that one. The others become cards of their own, with your English. The words come before other new words, at the number of new cards a day each student has set.
+
+- Write nouns with « un » or « une ». Without them, students are asked for the gender of a word OuiLearn doesn't have.
+- Check your spelling and accents. OuiLearn doesn't correct a word it doesn't have.
+- This needs OuiLearn 2.1.0 or later.
 
 ## What comes back to you
 

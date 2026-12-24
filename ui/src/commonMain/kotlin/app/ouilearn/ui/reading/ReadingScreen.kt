@@ -299,7 +299,13 @@ class ReadingViewModel(
         if (isOwnText(id)) viewModelScope.launch {
             // It can be changed, or deleted, while its page waits behind another.
             ownTexts.observe().map { texts -> texts.firstOrNull { it.id == id } }.distinctUntilChanged().collect { text ->
-                if (text != null) words.setText(emptyList(), text.paragraphs.map { it.fr })
+                if (text != null) {
+                    val french = text.paragraphs.map { it.fr }
+                    // The voice would go on with the old words.
+                    val before = _state.value.text
+                    if (before != null && before.paragraphs.map { it.fr } != french) listening.close()
+                    words.setText(emptyList(), french)
+                }
                 _state.update { it.copy(text = text ?: it.text, gone = text == null) }
             }
         } else viewModelScope.launch {

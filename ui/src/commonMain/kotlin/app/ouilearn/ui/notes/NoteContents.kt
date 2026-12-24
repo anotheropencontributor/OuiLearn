@@ -69,13 +69,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -352,7 +352,7 @@ private fun WordLine(editor: NoteEditor, onOpenWord: (String) -> Unit) {
         val cards: @Composable () -> Unit = {
             when {
                 word.canAdd -> FilledTonalButton(onClick = { editor.add(word) }, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(Res.string.word_add))
+                    Text(stringResource(Res.string.word_add), textAlign = TextAlign.Center)
                 }
                 word.inCards -> Text(
                     stringResource(Res.string.word_in_cards),

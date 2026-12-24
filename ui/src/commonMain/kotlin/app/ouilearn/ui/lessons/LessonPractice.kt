@@ -55,6 +55,7 @@ import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
+import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.QuestionPage
@@ -264,8 +265,8 @@ private fun ExerciseCard(
                             if (i !in chosenIdx) WordTile(fr(tile), enabled = true) { chosen = (chosenIdx + i).joinToString(",") }
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        OutlinedButton(onClick = { chosen = "" }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
+                    EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
+                        OutlinedButton(onClick = { chosen = "" }, shapes = pressShapes(), enabled = chosenIdx.isNotEmpty(), modifier = Modifier.heightIn(min = 52.dp)) {
                             Text(stringResource(Res.string.lesson_build_clear))
                         }
                         Button(
@@ -275,7 +276,7 @@ private fun ExerciseCard(
                             },
                             shapes = pressShapes(),
                             enabled = chosenIdx.isNotEmpty(),
-                            modifier = Modifier.weight(1f).heightIn(min = 52.dp),
+                            modifier = Modifier.heightIn(min = 52.dp),
                         ) { Text(stringResource(Res.string.study_check)) }
                     }
                 }

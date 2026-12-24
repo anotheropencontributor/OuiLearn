@@ -65,6 +65,7 @@ import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
+import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
@@ -381,12 +382,12 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                     Box(Modifier.weight(1f)) { ExpectedAnswer(q) }
                     if (!q.answerInEnglish) ListenButton { speak(q.french) }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    OutlinedButton(onClick = { vm.selfGrade(knew = false) }, shapes = pressShapes(), modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
+                EqualButtons(Modifier.fillMaxWidth(), spacing = 12.dp) {
+                    OutlinedButton(onClick = { vm.selfGrade(knew = false) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 52.dp)) {
                         ChoiceKeyHint(0, Modifier.padding(end = 10.dp))
                         Text(stringResource(Res.string.conj_not_yet))
                     }
-                    Button(onClick = { vm.selfGrade(knew = true) }, shapes = pressShapes(), modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
+                    Button(onClick = { vm.selfGrade(knew = true) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 52.dp)) {
                         ChoiceKeyHint(1, Modifier.padding(end = 10.dp))
                         Text(stringResource(Res.string.conj_knew_it))
                     }

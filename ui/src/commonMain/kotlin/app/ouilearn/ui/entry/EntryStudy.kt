@@ -14,12 +14,9 @@ package app.ouilearn.ui.entry
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -54,6 +51,7 @@ import app.ouilearn.data.known
 import app.ouilearn.data.mark
 import app.ouilearn.ui.components.ChoiceMenu
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.platform.DateStyle
@@ -112,16 +110,16 @@ internal fun EntryStanding(state: EntryUi, entry: Entry, own: Boolean, onAdd: ()
     val mark = cards.mark()
     var marking by remember { mutableStateOf(false) }
     if (!own && mark == Flag.None && cards.all { it.state == CardState.New && it.priority == 0 }) {
-        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Button(onClick = onAdd, shapes = pressShapes(), modifier = Modifier.weight(1f).heightIn(min = 48.dp).fillMaxHeight()) {
+        SideBySideOrStacked(Modifier.fillMaxWidth(), spacing = Spacing.m, lead = true, wrap = true) {
+            Button(onClick = onAdd, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(Res.string.word_add), textAlign = TextAlign.Center)
             }
-            Box {
+            Box(propagateMinConstraints = true) {
                 val marks = stringResource(Res.string.word_marks)
                 OutlinedButton(
                     onClick = { marking = true },
                     shapes = pressShapes(),
-                    modifier = Modifier.heightIn(min = 48.dp).fillMaxHeight().semantics { onClick(marks, null) },
+                    modifier = Modifier.heightIn(min = 48.dp).semantics { onClick(marks, null) },
                 ) {
                     Text(stringResource(Res.string.status_mastered))
                     Spacer(Modifier.width(Spacing.xs))

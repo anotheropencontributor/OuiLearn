@@ -183,9 +183,16 @@ object Lessons {
     fun typesGap(exercise: Exercise, level: Level, typedGaps: Boolean): Boolean =
         typedGaps && exercise.type == ExerciseType.Gap && level >= TYPED_GAPS_FROM
 
-    /** A typed gap: case, spacing and punctuation don't count; a missing accent is a slip unless [strictAccents]. */
-    fun checkTyped(exercise: Exercise, given: String, strictAccents: Boolean = false): DrillResult =
-        Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer), given, strictAccents)
+    /**
+     * A typed gap: case, spacing and punctuation don't count; a missing accent is a slip unless [strictAccents].
+     * One that makes a wrong choice of the exercise, « fut » for « fût », is as wrong as picking it.
+     */
+    fun checkTyped(exercise: Exercise, given: String, strictAccents: Boolean = false): DrillResult {
+        fun check(answer: String, strict: Boolean) = Mistakes.check(Drill(prompt = exercise.en, answer = answer), given, strict)
+        val result = check(exercise.answer, strictAccents)
+        val isWrongChoice = result == DrillResult.AccentSlip && exercise.choices.any { it != exercise.answer && check(it, strict = true) == DrillResult.Correct }
+        return if (isWrongChoice) DrillResult.Wrong else result
+    }
 
     private val closing = Regex("""\s*([?!.…]+)$""")
     private val whitespace = Regex("""\s+""")

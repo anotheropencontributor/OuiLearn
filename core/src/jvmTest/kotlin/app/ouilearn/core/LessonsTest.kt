@@ -180,6 +180,18 @@ class LessonsTest {
         assertEquals(DrillResult.Wrong, Lessons.checkTyped(cause, "grace à", strictAccents = true))
     }
 
+    /** « il fut » and « il fût » are two forms, so one typed for the other isn't a slip of the accent. */
+    @Test
+    fun aWrongChoiceTypedInAGapIsWrong() {
+        val gap = Exercise(ExerciseType.Gap, en = "", answer = "fût", fr = "Bien qu'il ___ tard, elle sortit.", choices = listOf("fût", "fut", "était"))
+        assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "fut"))
+        assertEquals(DrillResult.Correct, Lessons.checkTyped(gap, "fût"))
+        assertEquals(DrillResult.AccentSlip, Lessons.checkTyped(gap.copy(choices = listOf("fût", "était")), "fut"))
+        for (lesson in data.lessons) for (e in lesson.exercises.filter { it.type == ExerciseType.Gap }) for (choice in e.choices - e.answer) {
+            assertNotEquals(DrillResult.AccentSlip, Lessons.checkTyped(e, choice), "${lesson.id}: $choice for ${e.answer}")
+        }
+    }
+
     @Test
     fun starsAndPoints() {
         assertEquals(3, LessonScore(9, 9).stars)

@@ -1,5 +1,5 @@
 {
- "version": 24,
+ "version": 25,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -2058,7 +2058,10 @@
     },
     {
      "term": "faire le mort",
-     "en": "to play dead"
+     "en": "to play dead",
+     "forms": [
+      "fait le mort"
+     ]
     },
     {
      "term": "fourrure",
@@ -4806,7 +4809,10 @@
     },
     {
      "term": "battre le briquet",
-     "en": "to strike a flint to make fire"
+     "en": "to strike a flint to make fire",
+     "forms": [
+      "bat le briquet"
+     ]
     }
    ],
    "lessons": [
@@ -5031,7 +5037,10 @@
     },
     {
      "term": "avoir le cœur à",
-     "en": "to feel like, to be in the mood for"
+     "en": "to feel like, to be in the mood for",
+     "forms": [
+      "as le cœur à"
+     ]
     },
     {
      "term": "je l'ai-t-à",
@@ -6023,7 +6032,10 @@
     },
     {
      "term": "nul",
-     "en": "no, not a single (formal)"
+     "en": "no, not a single (formal)",
+     "forms": [
+      "nulle"
+     ]
     },
     {
      "term": "trahison",
@@ -6697,7 +6709,10 @@
     },
     {
      "term": "ne pas se sentir de joie",
-     "en": "to be beside oneself with joy"
+     "en": "to be beside oneself with joy",
+     "forms": [
+      "ne se sent pas de joie"
+     ]
     },
     {
      "term": "proie",
@@ -6786,7 +6801,10 @@
     },
     {
      "term": "faire foi de",
-     "en": "to prove, bear witness to"
+     "en": "to prove, bear witness to",
+     "forms": [
+      "feront foi"
+     ]
     },
     {
      "term": "abonder",
@@ -6803,7 +6821,10 @@
     },
     {
      "term": "avoir affaire de",
-     "en": "to need (old)"
+     "en": "to need (old)",
+     "forms": [
+      "eût affaire"
+     ]
     },
     {
      "term": "advenir",
@@ -7994,7 +8015,10 @@
     },
     {
      "term": "porter atteinte à",
-     "en": "to infringe upon, violate"
+     "en": "to infringe upon, violate",
+     "forms": [
+      "porté atteinte à"
+     ]
     },
     {
      "term": "en conformité avec",
@@ -8002,7 +8026,10 @@
     },
     {
      "term": "ne faire acception de personne",
-     "en": "to show no favouritism, treat all equally"
+     "en": "to show no favouritism, treat all equally",
+     "forms": [
+      "ne fait acception de personne"
+     ]
     },
     {
      "term": "indépendamment de",
@@ -8100,7 +8127,10 @@
     },
     {
      "term": "avoir sujet de",
-     "en": "to have reason to"
+     "en": "to have reason to",
+     "forms": [
+      "avez bien sujet de"
+     ]
     },
     {
      "term": "roitelet",
@@ -8295,7 +8325,10 @@
     },
     {
      "term": "renvoyer aux calendes",
-     "en": "to put off forever, send packing"
+     "en": "to put off forever, send packing",
+     "forms": [
+      "renvoie aux calendes"
+     ]
     },
     {
      "term": "arpenter",
@@ -8730,7 +8763,11 @@
     },
     {
      "term": "tâcher de",
-     "en": "to try to"
+     "en": "to try to",
+     "card": "lx-tacher-verb",
+     "forms": [
+      "tâchez de"
+     ]
     },
     {
      "term": "tâchez",
@@ -8868,7 +8905,10 @@
     },
     {
      "term": "prendre pour tel",
-     "en": "to take as such"
+     "en": "to take as such",
+     "forms": [
+      "prends pour tel"
+     ]
     },
     {
      "term": "amèrement",
@@ -10000,7 +10040,10 @@
     },
     {
      "term": "prendre son vol",
-     "en": "to take flight"
+     "en": "to take flight",
+     "forms": [
+      "prenait déjà son vol"
+     ]
     },
     {
      "term": "à genoux",
@@ -11127,7 +11170,10 @@
     },
     {
      "term": "ne pas laisser de",
-     "en": "not to fail to, still (old)"
+     "en": "not to fail to, still (old)",
+     "forms": [
+      "ne laisse pas de"
+     ]
     },
     {
      "term": "légitime",
@@ -11135,7 +11181,11 @@
     },
     {
      "term": "dériver de",
-     "en": "to come from, derive from"
+     "en": "to come from, derive from",
+     "card": "lx-deriver-verb",
+     "forms": [
+      "dérive"
+     ]
     },
     {
      "term": "contraint",
@@ -11160,7 +11210,11 @@
     },
     {
      "term": "être fondé à",
-     "en": "to be justified in"
+     "en": "to be justified in",
+     "card": "lx-fonde-adj",
+     "forms": [
+      "est fondé à"
+     ]
     },
     {
      "term": "convention",
@@ -11262,7 +11316,10 @@
     },
     {
      "term": "prendre à témoin",
-     "en": "to call to witness"
+     "en": "to call to witness",
+     "forms": [
+      "prend à témoin"
+     ]
     },
     {
      "term": "serment",
@@ -11520,7 +11577,11 @@
     },
     {
      "term": "être disposé à",
-     "en": "to be willing to"
+     "en": "to be willing to",
+     "card": "lx-dispose-adj",
+     "forms": [
+      "est disposé à"
+     ]
     },
     {
      "term": "tangible",
@@ -11961,7 +12022,11 @@
     },
     {
      "term": "être en butte à",
-     "en": "to be exposed to, the target of"
+     "en": "to be exposed to, the target of",
+     "card": "lx-butte-noun",
+     "forms": [
+      "est en butte à"
+     ]
     },
     {
      "term": "dégoût",
@@ -12230,7 +12295,10 @@
     },
     {
      "term": "venir à bout de",
-     "en": "to manage to"
+     "en": "to manage to",
+     "forms": [
+      "viendrait à bout de"
+     ]
     },
     {
      "term": "écarter",
@@ -12303,7 +12371,10 @@
     },
     {
      "term": "plat",
-     "en": "here: petty, base"
+     "en": "here: petty, base",
+     "forms": [
+      "plate"
+     ]
     },
     {
      "term": "méchanceté",
@@ -12315,7 +12386,10 @@
     },
     {
      "term": "s'y prendre",
-     "en": "to go about it"
+     "en": "to go about it",
+     "forms": [
+      "s'y prenant"
+     ]
     },
     {
      "term": "adresse",
@@ -12520,7 +12594,10 @@
     },
     {
      "term": "être porté à",
-     "en": "to be inclined to"
+     "en": "to be inclined to",
+     "forms": [
+      "est porté à"
+     ]
     },
     {
      "term": "diroit",
@@ -13017,7 +13094,10 @@
     },
     {
      "term": "se donner la peine de",
-     "en": "to take the trouble to"
+     "en": "to take the trouble to",
+     "forms": [
+      "vous êtes donné la peine de"
+     ]
     },
     {
      "term": "du reste",
@@ -13066,7 +13146,10 @@
     },
     {
      "term": "gêner le cours",
-     "en": "to hinder the circulation"
+     "en": "to hinder the circulation",
+     "forms": [
+      "gêne le cours"
+     ]
     },
     {
      "term": "blâmer",
@@ -13094,7 +13177,10 @@
     },
     {
      "term": "tailler sa plume",
-     "en": "to sharpen one's quill pen"
+     "en": "to sharpen one's quill pen",
+     "forms": [
+      "taille encore ma plume"
+     ]
     },
     {
      "term": "retraite",
@@ -13111,7 +13197,10 @@
     },
     {
      "term": "tenir à quelque chose",
-     "en": "to count for something"
+     "en": "to count for something",
+     "forms": [
+      "tienne à quelque chose"
+     ]
     },
     {
      "term": "censeur",
@@ -13666,7 +13755,10 @@
     },
     {
      "term": "passager",
-     "en": "fleeting, passing"
+     "en": "fleeting, passing",
+     "forms": [
+      "passagère"
+     ]
     },
     {
      "term": "débile",
@@ -13696,7 +13788,10 @@
     },
     {
      "term": "avoir en exécration",
-     "en": "to loathe"
+     "en": "to loathe",
+     "forms": [
+      "ont en exécration"
+     ]
     },
     {
      "term": "brigandage",
@@ -13845,7 +13940,10 @@
     },
     {
      "term": "se rendre complice",
-     "en": "to become an accomplice"
+     "en": "to become an accomplice",
+     "forms": [
+      "s'être rendu complice"
+     ]
     },
     {
      "term": "tout au moins",
@@ -14051,7 +14149,10 @@
     },
     {
      "term": "n'avoir plus que faire",
-     "en": "to have nothing left to do"
+     "en": "to have nothing left to do",
+     "forms": [
+      "n'ai plus que faire"
+     ]
     },
     {
      "term": "c'en est fait",
@@ -14075,7 +14176,10 @@
     },
     {
      "term": "faire le coup",
-     "en": "to do the deed"
+     "en": "to do the deed",
+     "forms": [
+      "ait fait le coup"
+     ]
     },
     {
      "term": "épié",
@@ -14111,7 +14215,10 @@
     },
     {
      "term": "avoir part à",
-     "en": "to have a hand in"
+     "en": "to have a hand in",
+     "forms": [
+      "ont part"
+     ]
     },
     {
      "term": "commissaire",
@@ -14795,7 +14902,10 @@
     },
     {
      "term": "faire cas de",
-     "en": "to pay heed to"
+     "en": "to pay heed to",
+     "forms": [
+      "fera plus aucun cas de"
+     ]
     },
     {
      "term": "constaté",
@@ -14931,7 +15041,10 @@
     },
     {
      "term": "combler de joie",
-     "en": "to fill with joy"
+     "en": "to fill with joy",
+     "forms": [
+      "comble de joie"
+     ]
     },
     {
      "term": "avoir la berlue",
@@ -14948,7 +15061,10 @@
     },
     {
      "term": "jeter sa langue aux chiens",
-     "en": "to give up guessing (today: donner sa langue au chat)"
+     "en": "to give up guessing (today: donner sa langue au chat)",
+     "forms": [
+      "Jetez-vous votre langue aux chiens"
+     ]
     },
     {
      "term": "Mademoiselle",
@@ -15089,7 +15205,10 @@
     },
     {
      "term": "rendre justice",
-     "en": "to do justice, give credit"
+     "en": "to do justice, give credit",
+     "forms": [
+      "rendent justice"
+     ]
     },
     {
      "term": "mauvaises langues",
@@ -15422,7 +15541,10 @@
     },
     {
      "term": "prendre garde",
-     "en": "to pay attention"
+     "en": "to pay attention",
+     "forms": [
+      "pris garde"
+     ]
     },
     {
      "term": "louée",
@@ -15463,7 +15585,10 @@
     },
     {
      "term": "ne faire aucun cas de",
-     "en": "to pay no heed to"
+     "en": "to pay no heed to",
+     "forms": [
+      "ne font aucun cas de"
+     ]
     },
     {
      "term": "complimens",
@@ -15475,7 +15600,10 @@
     },
     {
      "term": "tenir des propos",
-     "en": "to say things, make remarks"
+     "en": "to say things, make remarks",
+     "forms": [
+      "tenir ces propos"
+     ]
     },
     {
      "term": "se glorifier",
@@ -16852,7 +16980,10 @@
     },
     {
      "term": "rien qui vaille",
-     "en": "nothing worthwhile"
+     "en": "nothing worthwhile",
+     "forms": [
+      "rien fait qui vaille"
+     ]
     },
     {
      "term": "malice",
@@ -17792,7 +17923,10 @@
     },
     {
      "term": "être résolu de",
-     "en": "to be determined to (old construction, now résolu à)"
+     "en": "to be determined to (old construction, now résolu à)",
+     "forms": [
+      "Soyez résolus de"
+     ]
     },
     {
      "term": "ébranliez",
@@ -17877,7 +18011,10 @@
    "glossary": [
     {
      "term": "enclore",
-     "en": "to enclose, fence off (ayant enclos: having fenced off)"
+     "en": "to enclose, fence off (ayant enclos: having fenced off)",
+     "forms": [
+      "enclos"
+     ]
     },
     {
      "term": "s'aviser de",
@@ -18018,7 +18155,10 @@
     },
     {
      "term": "rendre le change",
-     "en": "to pay back in kind"
+     "en": "to pay back in kind",
+     "forms": [
+      "rendent le change"
+     ]
     },
     {
      "term": "envoyans",
@@ -18303,7 +18443,10 @@
     },
     {
      "term": "l'emporter sur",
-     "en": "to prevail over"
+     "en": "to prevail over",
+     "forms": [
+      "l'emporte sur"
+     ]
     },
     {
      "term": "ensorte que",
@@ -18311,7 +18454,10 @@
     },
     {
      "term": "secouer le joug",
-     "en": "to throw off the yoke"
+     "en": "to throw off the yoke",
+     "forms": [
+      "secouent le joug"
+     ]
     },
     {
      "term": "avoit",
@@ -18619,7 +18765,10 @@
     },
     {
      "term": "avoir coutume de",
-     "en": "to be in the habit of"
+     "en": "to be in the habit of",
+     "forms": [
+      "ont point coutume de"
+     ]
     },
     {
      "term": "vraisemblable",
@@ -18987,7 +19136,10 @@
     },
     {
      "term": "mettre à profit",
-     "en": "to make good use of"
+     "en": "to make good use of",
+     "forms": [
+      "Mettons à profit"
+     ]
     },
     {
      "term": "hâtons-nous",

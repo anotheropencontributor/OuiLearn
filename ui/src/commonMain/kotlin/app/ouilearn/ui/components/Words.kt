@@ -151,7 +151,7 @@ class TextWords(
 
     private fun find(text: String): List<Found> {
         val taps = marker.tappable(text)
-        val own = glossary?.marks(text).orEmpty().filterNot { anotherWordHere(it, taps) }.sortedBy { it.start }
+        val own = glossary?.marks(text).orEmpty().map(::asListed).filterNot { anotherWordHere(it, taps) }.sortedBy { it.start }
         val rest = ArrayList<TextWord>()
         for (w in taps) {
             val overlaps = own.filter { it.start < w.end && w.start < it.end }
@@ -194,6 +194,13 @@ class TextWords(
                     }
                 }
             ).sortedBy { it.word.start }
+    }
+
+    /** [mark] with the term the glossary lists, where it was found by one of the text's forms of it ([GlossaryItem.forms]). */
+    private fun asListed(mark: WordMark): WordMark {
+        val id = mark.word.id
+        if (!id.startsWith(WordMarks.GLOSSARY_PREFIX)) return mark
+        return mark.copy(word = mark.word.copy(term = id.removePrefix(WordMarks.GLOSSARY_PREFIX)))
     }
 
     /** The word the decks read where the glossary found [g], also when the decks take the apostrophe after it (« qu' »). */
@@ -293,9 +300,11 @@ data class WordMarks(
             // word there (« qui mousse » when the glossary names mousser). A card named by another spelling loses its part
             // of speech, so it covers that spelling and its plural only, as any glossary word does (« bel » is not « belles »).
             return WordMarker(
-                items.map { item ->
-                    named(item, deck)?.let { if (it.term.equals(item.term.trim(), ignoreCase = true)) it else it.copy(term = item.term, pos = null) }
+                items.flatMap { item ->
+                    val card = named(item, deck)
+                    val word = card?.let { if (it.term.equals(item.term.trim(), ignoreCase = true)) it else it.copy(term = item.term, pos = null) }
                         ?: own(item)
+                    item.forms.map { word.copy(term = it, pos = null) } + word
                 },
             )
         }

@@ -20,7 +20,8 @@ written for OuiLearn after public-domain stories; written texts (written.py) are
 texts written for OuiLearn. Every text carries its author, work, year and licence, and the app
 shows them with the text. A text's questions sit with it under "questions", or, for the first
 texts, in tools/reading/questions.py. tools/reading/glossary_cards.py names the card a glossary
-word opens where the reader can't tell it from the meanings.
+word opens where the reader can't tell it from the meanings, and glossary_forms.py how the text
+writes an entry that the reader can't find by its term.
 
 A paragraph is (French, English) or (French, English, page): a page name starts a new page there,
 for a long text read a page at a time ("" for a page with no name). A paragraph may end with
@@ -50,6 +51,7 @@ from retold_women import WOMEN_RETOLD  # noqa: E402
 from questions import QUESTIONS  # noqa: E402
 from authors import CONTROVERSY  # noqa: E402
 from glossary_cards import GLOSSARY_CARDS  # noqa: E402
+from glossary_forms import GLOSSARY_FORMS  # noqa: E402
 from written import WRITTEN  # noqa: E402
 
 DECK_DIR = ROOT / "app/src/main/assets/deck"
@@ -66,6 +68,14 @@ def words(text):
 
 def minutes(n):
     return max(1, (n + 40) // 80)
+
+
+def in_text(form, text):
+    """Whether [form] stands in [text] as the reader finds it: whole words, a last « e » elided or not."""
+    pattern = r"\s+".join(map(re.escape, form.replace("’", "'").split()))
+    if pattern.endswith("e"):
+        pattern = f"{pattern[:-1]}(e|(?='))"
+    return re.search(rf"(?<!\w){pattern}(?!\w)", text.replace("’", "'"), re.IGNORECASE) is not None
 
 
 def main(version):
@@ -134,14 +144,23 @@ def main(version):
             if form not in FORMS or theme not in THEMES or licence not in LICENCES or region not in REGIONS + [None]:
                 problems.append(f"{tid}: unknown form, theme, licence or region")
             cards = GLOSSARY_CARDS.get(tid, {})
+            in_this_text = GLOSSARY_FORMS.get(tid, {})
             glossary = []
             for term, en in t.get("glossary", []):
                 card = cards.get(term)
                 if card and card not in card_ids:
                     problems.append(f"tools/reading/glossary_cards.py: {tid} « {term} » names {card}, which no deck has")
-                glossary.append({"term": term, "en": en, **({"card": card} if card is not None else {})})
+                for written in in_this_text.get(term, []):
+                    if not any(in_text(written, line) for p in paragraphs for line in (p["fr"], p.get("footnote", ""))):
+                        problems.append(f"tools/reading/glossary_forms.py: {tid} doesn't have « {written} » for « {term} »")
+                glossary.append({
+                    "term": term, "en": en,
+                    **({"card": card} if card is not None else {}),
+                    **({"forms": in_this_text[term]} if term in in_this_text else {}),
+                })
             terms = {g["term"] for g in glossary}
             problems += [f"tools/reading/glossary_cards.py: {tid} has no glossary word « {term} »" for term in cards if term not in terms]
+            problems += [f"tools/reading/glossary_forms.py: {tid} has no glossary word « {term} »" for term in in_this_text if term not in terms]
             note = t.get("note", "")
             controversy = CONTROVERSY.get(t["author"])
             if controversy:
@@ -179,6 +198,7 @@ def main(version):
             })
     problems += [f"tools/reading/questions.py: unknown text {tid}" for tid in QUESTIONS if tid not in seen]
     problems += [f"tools/reading/glossary_cards.py: unknown text {tid}" for tid in GLOSSARY_CARDS if tid not in seen]
+    problems += [f"tools/reading/glossary_forms.py: unknown text {tid}" for tid in GLOSSARY_FORMS if tid not in seen]
     authors = {t["author"] for t in texts}
     problems += [f"tools/reading/authors.py: no text by {a}" for a in CONTROVERSY if a not in authors]
     if problems:

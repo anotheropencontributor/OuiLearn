@@ -314,6 +314,7 @@ Built by `build_reading.py` from the files in `tools/reading/`:
 - `written.py`: everyday texts written for OuiLearn (notes, messages, small ads, and short accounts), credited to OuiLearn.
 - `authors.py`: the one sentence on an author's record that ends the note of each of their texts (see the end of this section).
 - `glossary_cards.py`: the card a glossary word opens, by text, where the app can't tell it from the meanings (see the glossary below).
+- `glossary_forms.py`: how a text writes a glossary entry that the app can't find by its term, such as an expression with a conjugated verb.
 
 Each text has these fields:
 
@@ -345,7 +346,7 @@ The `glossary` covers words the decks don't have, or have with another meaning: 
 - a past participle (« embaumé »)
 - a noun or adjective in the singular
 
-With a dictionary form, the reader shows the entry on every form of that word in the text. A term copied from the text only matches that spelling. `WordMarkerTest` checks that every word of every text, apart from names, has a meaning from the decks or the glossary. It also checks that no glossary entry goes unused.
+With a dictionary form, the reader shows the entry on every form of that word in the text. A term copied from the text only matches that spelling. An expression around a verb (*tailler sa plume*) isn't conjugated by the app, and neither is the feminine of an adjective worked out, so `tools/reading/glossary_forms.py` gives the words the text has (*taille encore ma plume*). The build adds them to the glossary item as `forms` and refuses a form the text doesn't have. The sheet that opens is headed by the term. `WordMarksTest` fails on an expression that nothing in its text opens. `WordMarkerTest` checks that every word of every text, apart from names, has a meaning from the decks or the glossary. It also checks that no glossary entry goes unused.
 
 A glossary word that is a card of the decks opens that card, with the glossary's meaning under it as **In this text**. The app takes the card it reads for the word in its sentence (*sèche* in *il sèche la terre* is *sécher*, not *sec*). It opens that card in two cases:
 

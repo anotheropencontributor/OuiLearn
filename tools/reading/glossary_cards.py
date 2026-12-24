@@ -127,6 +127,7 @@ GLOSSARY_CARDS = {
         "épouvantable": "lx-epouvantable-adj",
     },
     "belle-bete-souper": {
+        "tâcher de": "lx-tacher-verb",
         "frémir": "lx-fremir-verb",
         "obligé": "lx-oblige-adj",
     },
@@ -178,7 +179,15 @@ GLOSSARY_CARDS = {
         "martyrisé": "lx-martyriser-verb",
     },
     "contrat-social": {
+        "dériver de": "lx-deriver-verb",
+        "être fondé à": "lx-fonde-adj",
         "recouvrer": "lx-recouvrer-verb",
+    },
+    "renan-nation": {
+        "être disposé à": "lx-dispose-adj",
+    },
+    "tyrannie-majorite": {
+        "être en butte à": "lx-butte-noun",
     },
     "maria-chapdelaine": {
         "berge": "lx-berge-noun",

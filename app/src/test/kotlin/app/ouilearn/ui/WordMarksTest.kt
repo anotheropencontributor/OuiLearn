@@ -138,6 +138,33 @@ class WordMarksTest {
         assertEquals(setOf("lx-sage-noun"), opens("bisclavret-simple", "sage"))
     }
 
+    /** An expression of a glossary opens where its text uses it, conjugated or with a word in between. */
+    @Test
+    fun everyGlossaryExpressionOpensInItsText() {
+        val marker = bundledMarker()
+        val texts = Reading.parse(File(deckDir, "reading.json").readText()).texts
+        fun words(text: ReadingText): List<FoundWord> {
+            val marks = marksFor(text, marker)
+            return text.paragraphs.flatMap { listOfNotNull(it.fr, it.footnote) }.flatMap(marks::find)
+        }
+        val unopened = texts.flatMap { text ->
+            val words = words(text).mapNotNull { it.word }
+            text.glossary.filter { g ->
+                (' ' in g.term || g.forms.isNotEmpty()) && words.none {
+                    it.id == WordMarks.GLOSSARY_PREFIX + g.term || it.note == g.en || it.id == g.card
+                }
+            }.map { "${text.id}: « ${it.term} »" }
+        }
+        assertTrue("Glossary expressions that no tap opens (see tools/reading/glossary_forms.py):\n${unopened.joinToString("\n")}", unopened.isEmpty())
+
+        fun word(textId: String, surface: String) = words(texts.first { it.id == textId }).firstOrNull { it.surface == surface }?.word
+        // The sheet is headed by the glossary's term, not by the words of the text.
+        assertEquals("tailler sa plume", word("monologue-figaro", "taille encore ma plume")?.term)
+        assertEquals("rendre le change", word("egalite-hommes-femmes", "rendent le change")?.term)
+        assertEquals("lx-fonde-adj", word("contrat-social", "est fondé à")?.id)
+        assertEquals("s-y-prendre", word("barbier-calomnie", "s'y prenant")?.id)
+    }
+
     @Test
     fun aGlossaryWordInAnotherSenseKeepsTheTextsMeaning() {
         val marker = bundledMarker()

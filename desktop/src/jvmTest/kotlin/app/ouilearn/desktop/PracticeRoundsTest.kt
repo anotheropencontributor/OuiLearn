@@ -345,7 +345,10 @@ class PracticeRoundsTest : RoundTests() {
         assertEquals(20, asked)
         assertTrue(shows("0 out of 10"))
         assertEquals(0, container.activityProgress.totals.value.conjugationRight)
-        assertEquals(10, runBlocking { container.settings.current().trainerResults }.getValue(Trainer.Conjugation).asked)
+        // The page shows the result before it is saved.
+        fun saved() = runBlocking { container.settings.current().trainerResults }[Trainer.Conjugation]
+        waitUntil(timeoutMillis = 30_000) { saved() != null }
+        assertEquals(10, saved()?.asked)
     }
 
     /** The link goes once it's used, and Enter stays with Next instead of opening the word's page from the link beside it. */

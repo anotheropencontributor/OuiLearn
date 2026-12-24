@@ -50,6 +50,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -151,6 +152,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val destination = entry?.destination
+    // Setup is still in sight while Today takes its place.
+    val visible = nav.visibleEntries.collectAsStateWithLifecycle()
+    val leavingSetup by remember {
+        derivedStateOf {
+            entry?.destination?.hasRoute<OnboardingRoute>() == false && visible.value.any { it.destination.hasRoute<OnboardingRoute>() }
+        }
+    }
     // A word looked up from another app opens straight on the search, without Today showing first.
     val start = remember {
         when {
@@ -194,6 +202,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var searchTicks by remember { mutableIntStateOf(0) }
     val leaving = remember { LeaveQuestion() }
     val openNotes = rememberOpenNotes()
+    // The widget or a reminder opened the app, or a question stands over Today, so no page opens over it by itself.
+    var cameForToday by rememberSaveable { mutableStateOf(false) }
+    val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
+    val opensWaiting = waiting.isNotEmpty() && !cameForToday
     fun isOpen(tab: Tab) = runCatching { nav.getBackStackEntry(tab.route) }.isSuccess
     fun goToTab(tab: Tab) {
         settingsFolder = null
@@ -267,18 +279,25 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
     }
     LaunchedEffect(entry?.id, hideTabsOnScroll) { tabScroll.show() }
+    // They also leave and come back with the page of their tab. The page that opens over it can wait a
+    // moment until it is built, and the tabs would be gone before anything else had moved. A wide window
+    // follows this too, or the tabs would show and leave again when it is made narrow on a page.
     val tabsAway = animateFloatAsState(
-        if (hideTabsOnScroll && tabScroll.hidden) 1f else 0f,
+        if ((destination != null && !showBar) || (hideTabsOnScroll && tabScroll.hidden)) 1f else 0f,
         if (animate) screenSpring(speed) else snap(),
         label = "tabs away",
     )
+    val tabsGone by remember { derivedStateOf { tabsAway.value == 1f } }
+    // While the tabs slide away, the one the page was opened from stays marked. Below 0 until one was open.
+    var lastTab by remember { mutableIntStateOf(tabNow) }
+    SideEffect { if (tabNow >= 0) lastTab = tabNow }
     val pillReach = with(density) { (pill.height + PILL_GAP + PILL_BREATHING).toPx() }
     val tabFrame = TabFrame(
         padding = tabBarPadding,
         clearance = if (wide) 0.dp else tabClearance,
         scroll = if (hideTabsOnScroll) tabScroll else null,
         room = if (hideTabsOnScroll) tabRoom else null,
-        drop = { tabsAway.value * pillReach },
+        drop = { if (wide) 0f else tabsAway.value * pillReach },
     )
     // On a tab, a sideways swipe moves to the next tab or the one before, like the bar below.
     val swipeTabs = if (tabPage < 0) Modifier else Modifier.sideSwipe(
@@ -507,8 +526,6 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 }
             }
             if (wide && !sidebarShown) {
-                var railTab by remember { mutableIntStateOf(tabNow) }
-                SideEffect { if (tabNow >= 0) railTab = tabNow }
                 // The rail slides away under a screen opened from a tab and back when returning, rather
                 // than vanishing the moment the new screen starts to come in.
                 AnimatedVisibility(
@@ -528,8 +545,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         ) {
                             Spacer(Modifier.weight(1f))
                             tabs.forEachIndexed { i, tab ->
-                                // While it slides away, the tab it came from stays marked.
-                                val selected = i == railTab
+                                val selected = i == lastTab
                                 NavigationRailItem(
                                     selected = selected,
                                     onClick = { goToTab(tab) },
@@ -541,12 +557,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         }
                     }
                 }
-            } else if (showBar && !wide) {
-                val drop = tabsAway
+            } else if (!wide && (showBar || (animate && !tabsGone && lastTab >= 0))) {
                 val dropBy = with(density) { (pill.height + PILL_GAP + navBottom + 8.dp).toPx() }
                 TabPill(
                     tabs = tabs.mapIndexed { i, tab -> PillTab(tabNames[i], tab.icon, tab.selectedIcon) },
-                    selected = tabNow,
+                    selected = if (showBar) tabNow else lastTab,
                     onSelect = { goToTab(tabs[it]) },
                     size = pill,
                     highContrast = layoutSettings?.highContrast == true,
@@ -554,29 +569,34 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                         .align(Alignment.BottomCenter)
                         .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                         .padding(bottom = PILL_GAP)
-                        .graphicsLayer { translationY = drop.value * dropBy }
+                        .graphicsLayer { translationY = tabsAway.value * dropBy }
                         // Out of sight, it is out of reach for switch access too until a scroll up brings it back.
-                        .then(if (drop.value == 1f) Modifier.clearAndSetSemantics {} else Modifier),
+                        .then(if (tabsGone) Modifier.clearAndSetSemantics {} else Modifier),
                 )
             }
 
             val liveSettings by container.settingsState.collectAsStateWithLifecycle()
             val scope = androidx.compose.runtime.rememberCoroutineScope()
-            // The tour and the offer of backups below wait for its answer.
+            // The tour and the offer of backups below wait for its answer, and for what was shared before setup.
             KeepTextDialog(openNotes) { nav.navigate(NoteRoute(it)) }
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            if (onboarded && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null) {
+            // Its end can take a while to save, or fail on a full device. It must not start again each time a tab comes back.
+            var toured by rememberSaveable { mutableStateOf(false) }
+            LaunchedEffect(liveSettings?.tutorialSeen) { if (liveSettings?.tutorialSeen == true) toured = false }
+            if (onboarded && !leavingSetup && !toured && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null && !opensWaiting) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
+                        toured = true
                         scope.launch { container.settings.update { it.copy(tutorialSeen = true) } }
                     },
                     onShowTab = { idx ->
-                        tabs.getOrNull(idx)?.let { tab ->
-                            if (tabNow != idx) goToTab(tab)
-                        }
+                        // Asked of the navigation itself, since the state above can be a frame behind: the
+                        // tour must see the tab it has just opened, and never cover what a launch has.
+                        val now = tabIndex(nav.currentDestination)
+                        if (now >= 0 && now != idx) tabs.getOrNull(idx)?.let { goToTab(it) }
                     },
                     tabAt = { if (sidebarShown && !sidebarFolded) sidebarTabs[it] else null },
                     sidebarRight = railRight,
@@ -586,7 +606,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             // daily backups, once: nothing can warn at the moment it is uninstalled.
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
-                if (onboarded && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null) {
+                if (onboarded && !leavingSetup && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null && !opensWaiting) {
                     app.ouilearn.ui.settings.BackupOfferDialog(offer)
                 }
             }
@@ -594,53 +614,69 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     }
 
     // Someone who knew the app before 2.0.0 reads once what has moved, when they come to Today themselves.
-    // Whatever they opened the app for comes first.
-    var cameForToday by rememberSaveable { mutableStateOf(false) }
+    // Whatever they opened the app for, or shared with it before setup, comes first.
     // When it can't be saved that the page was seen, it must not come back each time Today does.
     var movedOpened by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(destination, launch, layoutSettings?.movedSeen) {
+    // Asked of the navigation itself, since the page a request has just opened may not have reached the state above.
+    fun onToday() = nav.currentDestination?.hasRoute<TodayRoute>() == true
+    LaunchedEffect(destination, launch, layoutSettings?.movedSeen, waiting, leavingSetup) {
         if (layoutSettings?.movedSeen == true) movedOpened = false
         if (destination?.hasRoute<TodayRoute>() != true) {
             if (destination != null) cameForToday = false
-        } else if (launch == null && !cameForToday && layoutSettings?.onboarded == true && !layoutSettings.movedSeen && !movedOpened) {
+        } else if (launch == null && !leavingSetup && waiting.isEmpty() && onToday() && !cameForToday && layoutSettings?.onboarded == true && !layoutSettings.movedSeen && !movedOpened) {
             movedOpened = true
             nav.navigate(MovedRoute()) { launchSingleTop = true }
         }
     }
 
+    fun follow(request: Launch) {
+        when (request) {
+            Launch.Today -> cameForToday = true
+            is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
+                if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
+            }
+            Launch.Search -> nav.navigate(LookUpRoute("")) {
+                if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
+            }
+            Launch.Study -> nav.navigate(StudyRoute()) { launchSingleTop = true }
+            Launch.Gender -> nav.navigate(GenderRoute) { launchSingleTop = true }
+            Launch.Find -> openSearch()
+            is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
+            Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
+            Launch.Shortcuts -> shortcutsOpen = true
+            is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {
+                if (nav.currentDestination?.hasRoute<RoutineGetRoute>() == true) popUpTo<RoutineGetRoute> { inclusive = true }
+            }
+            is Launch.Keep -> {
+                openNotes.shared = request.text
+                // The question stands over the page that is open.
+                if (onToday()) cameForToday = true
+            }
+        }
+    }
+
     // A word selected in another app, a launcher shortcut or the widget: open it once the screens
-    // exist. Before setup is finished there is nothing to open, so the request is dropped.
+    // exist. Before setup is finished there is nothing to open. A text that was shared then waits.
     LaunchedEffect(launch, onboarded) {
         val request = launch ?: return@LaunchedEffect
         if (openedAtStart) {
             // Already open: it was the first screen.
             openedAtStart = false
         } else if (onboarded && nav.currentDestination?.hasRoute<OnboardingRoute>() != true) {
-            when (request) {
-                Launch.Today -> cameForToday = true
-                is Launch.LookUp -> nav.navigate(LookUpRoute(request.text)) {
-                    if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
-                }
-                Launch.Search -> nav.navigate(LookUpRoute("")) {
-                    if (nav.currentDestination?.hasRoute<LookUpRoute>() == true) popUpTo<LookUpRoute> { inclusive = true }
-                }
-                Launch.Study -> nav.navigate(StudyRoute()) { launchSingleTop = true }
-                Launch.Gender -> nav.navigate(GenderRoute) { launchSingleTop = true }
-                Launch.Find -> openSearch()
-                is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
-                Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
-                Launch.Shortcuts -> shortcutsOpen = true
-                is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {
-                    if (nav.currentDestination?.hasRoute<RoutineGetRoute>() == true) popUpTo<RoutineGetRoute> { inclusive = true }
-                }
-                is Launch.Keep -> {
-                    openNotes.shared = request.text
-                    // The question stands over the page that is open.
-                    if (nav.currentDestination?.hasRoute<TodayRoute>() == true) cameForToday = true
-                }
-            }
+            follow(request)
+        } else {
+            request.waiting()?.let(container.waitingTexts::add)
         }
         onLaunchHandled()
+    }
+
+    // What was shared before setup was done opens over Today, one each time the learner is there, and not
+    // before setup's last page is out of sight.
+    LaunchedEffect(destination, launch, onboarded, waiting, cameForToday, leavingSetup) {
+        val next = waiting.firstOrNull() ?: return@LaunchedEffect
+        if (!onboarded || launch != null || cameForToday || leavingSetup || !onToday()) return@LaunchedEffect
+        follow(Launch.of(next))
+        container.waitingTexts.remove(next)
     }
 }
 

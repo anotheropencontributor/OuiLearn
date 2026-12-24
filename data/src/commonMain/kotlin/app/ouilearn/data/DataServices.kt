@@ -61,6 +61,9 @@ interface DataServices {
 
     /** Where the learner stopped in each long text. */
     val readingPositions: ReadingPositions
+
+    /** What was shared from other apps before setup was done. */
+    val waitingTexts: WaitingTexts
     val triageHistory: TriageHistory
     val conjugationSetup: ConjugationSetup
     val phraseSetup: PhraseSetup

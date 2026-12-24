@@ -68,6 +68,7 @@ import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ChoiceKeyHint
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndButton
 import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
@@ -227,6 +228,7 @@ fun GenderDrillScreen(
     val end = held?.value?.done == true
     val shown = first?.let { questions -> held?.value?.current?.let(questions::getOrNull) }
 
+    ComeInWith(ready = settings != null && first != null)
     PageScaffold(
         topBar = {
             val report = shown?.let { q ->
@@ -336,6 +338,7 @@ private fun EndingsFlashcardScreen(
     DisposableEffect(Unit) { onDispose { if (infinite) onKeep(correctCount, answered) } }
     val addedSet = remember(addedEndings) { addedEndings.split(',').filter { it.isNotEmpty() }.toSet() }
 
+    ComeInWith(ready = settings != null && held != null)
     PageScaffold(
         topBar = {
             val report = held?.value?.current?.let(rules::getOrNull)?.let { rule ->

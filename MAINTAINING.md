@@ -49,7 +49,7 @@ A beta, such as 2.0.0-beta.1, is for changes that the last finished version can'
 - Only a beta of a new major version (X.0.0) has an installer number of its own. `InstallerVersionTest` fails for any other pre-release, whose number would be the finished version's.
 - The Store copy and an installed beta have the same name on Windows, and uninstalling the Store copy deletes its progress. So the steps in the changelog send people with the Store copy to the portable version.
 - Each beta has a higher `versionCode` than the one before, and so does the release that follows. A fix release of the older version made in between needs a higher one too.
-- The changelog entry of a beta says how to try it and how to go back. The entries of all the betas become one for the finished version.
+- The changelog entry of a beta says how to try it and how to go back. The entries of all the betas become one for the finished version, which says how to bring a beta's progress over.
 
 ### Signing keys
 
@@ -93,9 +93,9 @@ Some things Dependabot does not handle well:
 | What | Where | How to check |
 | --- | --- | --- |
 | Gradle wrapper | `gradle/wrapper/gradle-wrapper.properties` | [gradle.org/releases](https://gradle.org/releases/). Run `./gradlew wrapper --gradle-version X --gradle-distribution-sha256-sum <sha>` so the checksum stays pinned. |
-| Android Gradle Plugin | `gradle/libs.versions.toml` (`agp`) | [AGP release notes](https://developer.android.com/build/releases/gradle-plugin). Major versions can change the DSL; read the migration notes. |
+| Android Gradle Plugin | `gradle/libs.versions.toml` (`agp`) | [AGP release notes](https://developer.android.com/build/releases/gradle-plugin). Major versions can change the DSL; read the migration notes. `installProfileRelease` in `app/build.gradle.kts` uses the plugin's own profile classes, which an update can move. If they are gone and nothing takes their place, the task can be dropped: the app then only starts slower until the first night. |
 | Kotlin and KSP | `kotlin`, `ksp` in the catalog | Since KSP 2.3.0, KSP has its own version numbers and works with any Kotlin from 2.2 on, so the two can be updated separately. The multiplatform plugin that builds `core` shares the `kotlin` version. |
-| Compose BOM | `composeBom` | One version pins all Compose libraries. Watch for deprecations in the build log. |
+| Compose BOM | `composeBom` | One version pins all Compose libraries. Watch for deprecations in the build log. `SteadyClock.kt` in the app sets the clock of the animations through a call that Compose marks as internal, which an update can change. If it goes and nothing takes its place, the file and its line in `OuiLearnApp` can be dropped: animations then follow the real time. |
 | Robolectric | `robolectric` | Needed for app unit tests; new Android versions need a newer Robolectric. |
 | kotlinx.coroutines and R8 | `coroutines`, `agp` | Dependabot's `kotlin` group takes coroutines, and its `androidx` group takes AGP, which brings R8. The release build fails if the keep rule for reproducible builds stops matching. It can't see another method that R8 starts optimising differently from run to run, so before merging, rerun R8 ten times or more and compare the dex, as [F-Droid](#f-droid) describes. |
 | Gradle setup in CI | `.github/actions/android/action.yml` | Keep `cache-provider: basic` and `cache-disabled: true` on `gradle/actions/setup-gradle`. Since v6 its default cache is proprietary, and the MIT-licensed basic one also saves after a failed build. The `actions/cache` steps after it keep Gradle's downloads instead, one entry for each workflow and system, saved only by a job on `main` that passed. The iOS layout check and package jobs pass `gradle-cache: restore`, which never saves, and start from the entry the iOS tests saved. They take the folder from `GRADLE_USER_HOME`, which setup-gradle puts on another drive on Windows. |
@@ -218,7 +218,7 @@ Each icon's colours are the `launcher_*` colours in `app/src/main/res/values/col
 
 The monochrome layer, for Android's themed icons, is the bubble with the line and dots cut out. The default and wallpaper icons share one traced outline, kept in `MONOCHROME`, and the original red icon has its own, `ORIGINAL_MONOCHROME`. After changing `REVIEWS` or `BUBBLE`, run `python3 tools/make_icon.py --trace` (which needs shapely), and put the path it prints there.
 
-`python3 tools/make_feature_graphic.py` draws Google Play's feature graphics, the Microsoft Store's hero art, and its tile icon. The pictures have the line with four dots. The tile is the desktop icon at 300 px, so run the script after `make_desktop_icons.py`.
+`python3 tools/make_feature_graphic.py` draws Google Play's feature graphics and the Microsoft Store's hero, poster, and box art and tile icon. The pictures have the icon's line with three dots. The tile is the desktop icon at 300 px, so run the script after `make_desktop_icons.py`.
 
 The desktop app's icons come from the same shapes. `python3 tools/make_desktop_icons.py` (which needs `rsvg-convert`, from librsvg) writes two designs as SVGs in `desktop/packaging/icons`:
 
@@ -272,5 +272,5 @@ When a change alters how something works, update the doc that describes it in th
 - [docs/PORTING.md](docs/PORTING.md) for how the code is shared between platforms
 - [docs/DESKTOP.md](docs/DESKTOP.md) and [docs/IOS.md](docs/IOS.md) for what differs on the desktop and on iPhone and iPad
 - [docs/INSTALL.md](docs/INSTALL.md) and [docs/INSTALL.fr.md](docs/INSTALL.fr.md), together, for installing, updating, and where progress is kept
-- [docs/TEACHERS.md](docs/TEACHERS.md) for what a teacher can use, such as finding a grammar point and sharing a routine
+- [docs/TEACHERS.md](docs/TEACHERS.md) and [docs/STUDENTS.md](docs/STUDENTS.md) for what a teacher and their students can use, with their pictures in `docs/images/guides`, and [docs/TEXTS.md](docs/TEXTS.md) for the form of a shared text
 - [ACCESSIBILITY.md](ACCESSIBILITY.md) and [PRIVACY.md](PRIVACY.md) for what they promise: a new permission, or a change to what is stored or supported, goes there too

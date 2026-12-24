@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -126,7 +125,9 @@ import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.status_learning
 import app.ouilearn.ui.res.status_shaky
+import app.ouilearn.ui.res.today_done_cards
 import app.ouilearn.ui.res.topics_title
+import app.ouilearn.ui.res.topics_word_count
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.topics.TopicGrid
@@ -138,6 +139,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** The words of the learner's that Browse counts, each group with the filter its list opens on. */
@@ -341,17 +343,26 @@ private fun Slipping(words: List<SlippingWord>, meanings: Boolean, onOpenEntry: 
 
 /** The way to My notes. */
 @Composable
-private fun NotesDoor(onClick: () -> Unit) {
+private fun NotesDoor(onClick: () -> Unit) =
+    Door(Icons.AutoMirrored.Outlined.StickyNote2, stringResource(Res.string.notes_title), stringResource(Res.string.browse_notes_line), onClick)
+
+/** The way to the words of [group], with how many there are. */
+@Composable
+private fun GroupDoor(group: WordGroup, count: Int, onClick: () -> Unit) =
+    Door(group.icon, stringResource(group.label), pluralStringResource(if (group == WordGroup.Own) Res.plurals.today_done_cards else Res.plurals.topics_word_count, count, grouped(count)), onClick)
+
+@Composable
+private fun Door(icon: ImageVector, title: String, line: String, onClick: () -> Unit) {
     Panel(onClick, Modifier.fillMaxWidth().semantics { role = Role.Button }) {
         Row(
             Modifier.padding(Spacing.l),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.l),
         ) {
-            Icon(Icons.AutoMirrored.Outlined.StickyNote2, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
+            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                Text(stringResource(Res.string.notes_title), style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(Res.string.browse_notes_line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(title, style = MaterialTheme.typography.titleSmall)
+                Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Chevron()
         }
@@ -359,9 +370,11 @@ private fun NotesDoor(onClick: () -> Unit) {
 }
 
 /**
- * How many words each of [counts] has, all of them set the same way: the number and its name on one
- * line, with an icon where every tile has room for it. Where text is too large for one line the name
- * goes under the number, and where it is too large for that too, the tiles go one under the other.
+ * How many words each of [counts] has, as tiles that fill their rows, two or three to one, all of them
+ * set the same way: the number and its name on one line, with an icon where every tile has room for it.
+ * Where they are too long for one line the name goes under the number. A kind of words that has a row to
+ * itself, alone or because the text is too large for tiles, is a [Door] instead: a number stretched
+ * across the page would look like a figure with nothing to compare it to.
  */
 @Composable
 private fun CountTiles(counts: List<Pair<WordGroup, Int>>, onOpen: (WordGroup) -> Unit) {
@@ -370,18 +383,18 @@ private fun CountTiles(counts: List<Pair<WordGroup, Int>>, onOpen: (WordGroup) -
     // The measures are rounded, so a dp more keeps the widest on its line.
     val widest = names.zip(numbers) { name, number -> name + number }.max() + COUNT_GAP + 1.dp
     BoxWithConstraints {
-        val tile = (maxWidth - TILE_GAP) / 2
+        val columns = if (counts.size == 3) 3 else 2
+        val tile = (maxWidth - TILE_GAP * (columns - 1)) / columns
         val inset = if (widest <= tile - Spacing.l * 2) Spacing.l else Spacing.m
         val room = tile - inset * 2
-        val columns = if (names.max() <= room) 2 else 1
-        val oneLine = columns == 1 || widest <= room
-        val icons = columns == 1 || oneLine && widest + COUNT_GAP + COUNT_ICON <= room
+        val oneLine = widest <= room
+        val icons = oneLine && widest + COUNT_GAP + COUNT_ICON <= room
         Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
-            counts.chunked(columns).forEach { row ->
+            if (counts.size == 1 || maxOf(names.max(), numbers.max()) > room) {
+                counts.forEach { (group, count) -> GroupDoor(group, count) { onOpen(group) } }
+            } else counts.chunked(columns).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
                     row.forEach { (group, count) -> CountTile(group, count, oneLine, icons, inset, Modifier.weight(1f)) { onOpen(group) } }
-                    // One of an odd number keeps the width of the others.
-                    if (row.size < columns) Spacer(Modifier.weight(1f))
                 }
             }
         }

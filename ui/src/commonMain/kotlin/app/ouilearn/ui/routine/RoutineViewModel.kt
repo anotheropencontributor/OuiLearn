@@ -200,14 +200,12 @@ class RoutineViewModel(private val data: DataServices, val week: WeekOf? = null)
         }
     }
 
-    /** Keeps [course] as [useSent] does, and calls [then] with its ID. */
-    fun saveSent(course: Course, texts: Map<String, OwnText>, onto: String?, notes: OpenNotes?, then: (String) -> Unit) {
-        viewModelScope.launch {
-            // It is saved whole also when the page closes meanwhile.
-            val kept = withContext(NonCancellable) { data.courses.keep(course, texts, onto) }
-            notes?.say(Res.string.routine_saved) { kept.undo() }
-            then(kept.id)
-        }
+    /** Keeps [course] as [useSent] does, and gives its ID. */
+    suspend fun saveSent(course: Course, texts: Map<String, OwnText>, onto: String?, notes: OpenNotes?): String {
+        // It is saved whole also when the page closes meanwhile.
+        val kept = withContext(NonCancellable) { data.courses.keep(course, texts, onto) }
+        notes?.say(Res.string.routine_saved) { kept.undo() }
+        return kept.id
     }
 
     fun renameCourse(id: String, name: String) {

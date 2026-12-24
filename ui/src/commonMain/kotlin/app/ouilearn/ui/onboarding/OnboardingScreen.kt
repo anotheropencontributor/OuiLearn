@@ -145,6 +145,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
             onDone()
         }
     }
+    val waiting by container.waitingTexts.current.collectAsStateWithLifecycle()
     val restore = rememberRestore(onRestored = ::finish)
     val enabled = !leaving && !saving && !restore.busy
 
@@ -251,6 +252,7 @@ fun OnboardingScreen(onDone: () -> Unit) {
                                 regionTouched = true
                             },
                             restore = restore,
+                            shared = waiting.isNotEmpty(),
                             onContinue = ::next,
                         )
                         Page.Level -> LevelPage(

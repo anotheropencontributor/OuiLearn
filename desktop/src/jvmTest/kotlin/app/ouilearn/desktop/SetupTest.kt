@@ -16,9 +16,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -30,8 +34,17 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.reading.OwnParagraph
+import app.ouilearn.core.reading.OwnText
+import app.ouilearn.core.reading.OwnTextForm
+import app.ouilearn.core.routine.Routine
+import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.routine.RoutineItem
+import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.Settings
+import app.ouilearn.data.SharedKind
+import app.ouilearn.data.WaitingText
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.platform.LocalOpenDialog
 import app.ouilearn.ui.platform.LocalOpenedBackup
@@ -164,7 +177,7 @@ class SetupTest {
             waitFor("Something else", "Study")
             waitForIdle()
             assertFalse(shows("Skip the tour"))
-            assertTrue(settings(app).tutorialSeen)
+            waitUntil(timeoutMillis = 10_000) { settings(app).tutorialSeen }
         }
     }
 
@@ -382,6 +395,7 @@ class SetupTest {
             assertFalse(settings(app).movedSeen)
             click("Close")
             waitFor("A few things have moved")
+            waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
         }
 
         runBlocking { app.container.settings.update { it.copy(movedSeen = false) } }
@@ -395,6 +409,7 @@ class SetupTest {
             waitFor("Lessons")
             click("Today")
             waitFor("A few things have moved")
+            waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
         }
 
         runBlocking { app.container.settings.update { it.copy(movedSeen = false) } }
@@ -404,6 +419,20 @@ class SetupTest {
             waitFor("Make a note")
             waitForIdle()
             assertFalse(settings(app).movedSeen, "a shared text is asked about, and nothing opens under it")
+        }
+
+        launch = Launch.shared(sharedRoutine)
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            waitFor("Avant le voyage")
+            assertFalse(settings(app).movedSeen)
+            click("Close")
+            waitFor("A few things have moved")
+            // One that comes while the page is open stands over it.
+            launch = Launch.shared(sharedText)
+            waitFor("Une fin de semaine")
+            click("Close")
+            waitFor("A few things have moved")
         }
     }
 
@@ -493,7 +522,184 @@ class SetupTest {
         }
     }
 
+    /** A teacher's message is often how a student gets the app, so what was shared must outlive setup. */
+    @Test
+    fun whatIsSharedBeforeSetupOpensAfterIt() = withApp { app ->
+        for ((shared, page) in listOf(
+            Launch.shared(sharedRoutine) to "Avant le voyage",
+            Launch.shared(sharedText) to "Une fin de semaine",
+            Launch.shared("Bonjour à tous,\nà jeudi !") to "Make a note",
+            Launch.shared("chat") to "chat",
+        )) {
+            runBlocking { app.container.settings.update { Settings(animations = false, deckVersions = it.deckVersions) } }
+            var launch by mutableStateOf<Launch?>(shared)
+            runDesktopComposeUiTest(width = 412, height = 1200) {
+                setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+                waitFor("Bienvenue")
+                waitUntil(timeoutMillis = 10_000) { launch == null }
+                assertFalse(shows(page, substring = true))
+                click("Skip")
+                waitUntil("“$page” opens", 60_000) { shows(page, substring = true) }
+                assertFalse(shows("Skip the tour"), "the tour waits")
+                click(if (page == "Make a note") "Cancel" else if (page == "chat") "Back" else "Close")
+                waitFor("Skip the tour")
+                click("Skip the tour")
+                waitForIdle()
+            }
+            runDesktopComposeUiTest(width = 412, height = 1200) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("Something else")
+                waitForIdle()
+                assertFalse(shows(page, substring = true), "it opens once")
+            }
+        }
+    }
+
+    /** With animations, setup's last page stays in sight for a moment, and the shared text and the tour wait for it. */
+    @Test
+    fun whatIsSharedBeforeSetupOpensAfterItWithAnimationsToo() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(animations = true) } }
+        var launch by mutableStateOf<Launch?>(Launch.shared(sharedText))
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            waitFor("Bienvenue")
+            waitUntil(timeoutMillis = 10_000) { launch == null }
+            click("Skip")
+            waitFor("Une fin de semaine")
+            waitForIdle()
+            assertFalse(shows("Skip the tour"), "the tour waits")
+            assertFalse(shows("Bienvenue"), "setup has gone")
+            click("Close")
+            waitFor("Skip the tour")
+            assertEquals(emptyList(), app.container.waitingTexts.current.value)
+        }
+    }
+
+    @Test
+    fun whatWasSharedWaitsWhenTheAppIsClosedPartwayThroughSetup() = withApp { app ->
+        var launch by mutableStateOf<Launch?>(Launch.shared(sharedRoutine))
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            click("Continue")
+            waitUntil(timeoutMillis = 10_000) { launch == null }
+        }
+        withDesktopApp({ it.copy(animations = false) }, folder = closedAndCopied(app)) { again ->
+            runDesktopComposeUiTest(width = 412, height = 1200) {
+                setContent { Screens(again, launch = null, onLaunchHandled = {}) }
+                click("Continue")
+                click("Learn my first word")
+                click("Show answer")
+                click("Good", substring = true)
+                waitFor("That’s your first word")
+                assertFalse(shows("Avant le voyage"))
+            }
+            // The first word is saved by now, so the app starts on Today.
+            withDesktopApp({ it }, folder = closedAndCopied(again)) { last ->
+                runDesktopComposeUiTest(width = 412, height = 1200) {
+                    setContent { Screens(last, launch = null, onLaunchHandled = {}) }
+                    waitFor("Avant le voyage")
+                }
+            }
+        }
+    }
+
+    @Test
+    fun everythingSharedDuringSetupOpensOneAfterTheOther() = withApp { app ->
+        var launch by mutableStateOf<Launch?>(Launch.shared(sharedRoutine))
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            fun share(next: Launch) {
+                launch = next
+                waitUntil(timeoutMillis = 10_000) { launch == null }
+            }
+            click("Continue")
+            // Sent again, by someone who saw only setup the first time.
+            share(Launch.shared(sharedRoutine))
+            // A shortcut has nothing to lose.
+            share(Launch.Study)
+            click("Learn my first word")
+            click("Show answer")
+            click("Good", substring = true)
+            waitFor("That’s your first word")
+            // The app counts as set up by now, but this page is still part of setup.
+            share(Launch.shared(sharedText))
+            waitForIdle()
+            assertTrue(shows("That’s your first word"))
+            click("Go to Today")
+            waitFor("Avant le voyage")
+            assertFalse(shows("Une fin de semaine"))
+            click("Close")
+            waitFor("Une fin de semaine")
+            click("Close")
+            waitFor("Skip the tour")
+            assertEquals(emptyList(), app.container.waitingTexts.current.value)
+        }
+    }
+
+    @Test
+    fun theFirstPageSaysThatSomethingSharedWaits() = withApp { app ->
+        val line = "What you shared will open once setup is done."
+        var launch by mutableStateOf<Launch?>(null)
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            waitFor("Bienvenue")
+            waitForIdle()
+            assertFalse(shows(line))
+            launch = Launch.Study
+            waitUntil(timeoutMillis = 10_000) { launch == null }
+            waitForIdle()
+            assertFalse(shows(line), "nothing was shared")
+            launch = Launch.shared(sharedRoutine)
+            waitFor(line)
+            // It came while the page was open, so a screen reader says it.
+            onAllNodes(named(line)).onFirst().assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+        }
+    }
+
+    @Test
+    fun aResetForgetsWhatWaits() = withApp { app ->
+        app.container.waitingTexts.add(WaitingText(SharedKind.Message, sharedRoutine))
+        runBlocking { app.container.resetEverything() }
+        assertEquals(emptyList(), app.container.waitingTexts.current.value)
+    }
+
+    @Test
+    fun whatWasSharedComesBeforeWhatHasMovedAfterARestore() = withApp { app ->
+        val backup = File(Files.createTempDirectory("backup").toFile(), "mine.ouilearn")
+        runBlocking {
+            app.container.settings.update { it.copy(onboarded = true, startLevel = Level.B2, movedSeen = false) }
+            app.container.backups.export(backup.absolutePath, null)
+            app.container.resetEverything()
+            withTimeout(60_000) { app.container.deckReady.first { it } }
+            app.container.settings.update { it.copy(animations = false) }
+        }
+        var launch by mutableStateOf<Launch?>(Launch.shared(sharedRoutine))
+        runDesktopComposeUiTest(width = 412, height = 1200) {
+            setContent {
+                CompositionLocalProvider(LocalOpenDialog provides { backup.absolutePath }) { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
+            }
+            click("I have a backup")
+            waitFor("Avant le voyage")
+            assertFalse(settings(app).movedSeen)
+            assertEquals(Level.B2, settings(app).startLevel)
+            click("Close")
+            waitFor("A few things have moved")
+        }
+    }
+
     private fun settings(app: DesktopApp) = runBlocking { app.container.settings.current() }
+
+    /** The data of [app] once it has quit, for a second start: a process can open a settings file only once. */
+    private fun closedAndCopied(app: DesktopApp): File {
+        app.container.quit()
+        return Files.createTempDirectory("ouilearn").toFile().also { app.folder.copyRecursively(it, overwrite = true) }
+    }
+
+    private val sharedRoutine =
+        "Avant le voyage\n\n" + RoutineCode.write(Routine(name = "Avant le voyage", items = listOf(RoutineItem(RoutineKind.LeOuLa, 15))))
+
+    private val sharedText =
+        "Bonjour,\n\n" + OwnTextForm.write(OwnText("Une fin de semaine", listOf(OwnParagraph("Samedi matin, nous avons pris l’autobus pour Québec."))))
 
     private fun reviews(app: DesktopApp) = runBlocking { app.container.stats.overview().first().totalReviews }
 

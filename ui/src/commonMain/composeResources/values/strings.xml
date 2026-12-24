@@ -82,8 +82,8 @@
         <item quantity="other">%1$d words are ready.</item>
     </plurals>
     <plurals name="today_first_waiting">
-        <item quantity="one">%1$d word comes back in a few minutes. Ready now: %2$d.</item>
-        <item quantity="other">%1$d words come back in a few minutes. Ready now: %2$d.</item>
+        <item quantity="one">%1$d word ready, %2$d more in a few minutes.</item>
+        <item quantity="other">%1$d words ready, %2$d more in a few minutes.</item>
     </plurals>
     <string name="today_first_note">Stop whenever you like. Every answer is saved.</string>
     <string name="today_goal_title">Today’s goal is reached</string>
@@ -1070,6 +1070,7 @@
     <string name="selfcheck_apply">Set level to %1$s</string>
     <string name="setup_skip">Skip</string>
     <string name="setup_body">Learn French words a few minutes a day. Each one comes back just before you would forget it.</string>
+    <string name="setup_shared">What you shared will open once setup is done.</string>
     <string name="setup_backup">I have a backup</string>
     <string name="setup_backup_busy">Restoring your backup</string>
     <string name="setup_france_summary">You’ll still see words from Québec</string>

@@ -11,7 +11,7 @@ This page lists what Google Play asks for, where each item is in the repository,
 | Full description (4,000 characters) | `full_description.txt`, written with the simple HTML F-Droid shows (`<p>`, `<b>`, `<i>`, `<ul>`, `<li>`). Play documents no HTML for descriptions. Check the listing's preview, and if the paragraph or list tags show, paste the text without them, with a • before each list item |
 | Release notes, "What's new" (500 characters) | `changelogs/<versionCode>.txt` |
 | App icon, 512 × 512 PNG | `fastlane/metadata/android/en-US/images/icon.png` |
-| Feature graphic, 1024 × 500 PNG | `fastlane/metadata/android/<language>/images/featureGraphic.png`, drawn by `tools/make_feature_graphic.py`: the name, the app's one-line summary, and three facts from the short description beside French word cards. Each listing has its own, since the text is in its language |
+| Feature graphic, 1024 × 500 PNG | `fastlane/metadata/android/<language>/images/featureGraphic.png`, drawn by `tools/make_feature_graphic.py`: the name, the app's one-line summary, and three facts from the short description, over French word cards that climb from A1 to C2. Each listing has its own, since the text is in its language |
 | Privacy policy URL | `https://github.com/anotheropencontributor/OuiLearn/blob/main/PRIVACY.md` |
 | App bundle (`.aab`) | `StoreUpload-OuiLearn-GooglePlay-<tag>.aab` on each GitHub release, built by the Release workflow and signed with the release key |
 

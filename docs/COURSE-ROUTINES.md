@@ -1,6 +1,6 @@
 # OuiLearn course routines: a file for an AI assistant
 
-Teachers give this file to an AI assistant with a course outline, and get back a routine that OuiLearn can read. If you are a teacher, start with the teacher's guide. You don't need to read this file yourself.
+Teachers give this file to an AI assistant with a course outline, and get back a routine that OuiLearn can read. If you are a teacher, start with [the teacher's guide](TEACHERS.md#routines-from-your-course-outline). You don't need to read this file yourself.
 
 The rest is written for the assistant.
 

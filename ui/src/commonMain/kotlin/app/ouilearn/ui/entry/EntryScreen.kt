@@ -81,6 +81,7 @@ import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.EntryMeaning
@@ -347,6 +348,7 @@ private fun EntryPage(
     val feedback = rememberFeedback()
     val openNotes = LocalOpenNotes.current
 
+    if (!inPane) ComeInWith(ready = ui != null)
     PageScaffold(
         topBar = {
             ScreenBar(

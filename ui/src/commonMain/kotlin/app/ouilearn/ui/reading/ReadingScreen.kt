@@ -112,6 +112,7 @@ import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeyHandler
@@ -440,6 +441,7 @@ private fun ReadingPage(
     LaunchedEffect(ui.gone) { if (ui.gone) onBack() }
 
     WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
+    ComeInWith(ready = ui.text != null)
     PageScaffold(
         topBar = {
             BackBar(if (heard?.quiet == false && !beside && titleGone) ui.text?.let { fr(it.title) }.orEmpty() else "", onBack) {

@@ -96,6 +96,18 @@ class CoursePagesTest {
         }
     }
 
+    /** The app has read no lesson or text yet, so it takes a moment to know what the routine asks for. */
+    @Test
+    fun aSharedRoutineNeverShowsThePageToPasteOne() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(message), onLaunchHandled = {}) }
+            waitFor {
+                assertTrue(!shows("Paste a routine"))
+                shows("Use week 1")
+            }
+        }
+    }
+
     @Test
     fun pasteAgainAndCloseLeadBackToThePaste() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 1600) {
@@ -174,6 +186,8 @@ class CoursePagesTest {
             waitFor { app.course.week(1)!!.items.size == 4 }
             click("Remove this step")
             waitFor { app.course.week(1)!!.items.size == 3 }
+            // Before this shows, Undo is still the one for saving the routine.
+            waitFor("Step removed")
             click("Undo")
             waitFor { app.course.week(1)!!.items.size == 4 }
             waitFor("Daily life")

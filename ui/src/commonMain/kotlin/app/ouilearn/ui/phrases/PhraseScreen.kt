@@ -558,7 +558,7 @@ fun PhraseScreen(
             it.keepResult(Trainer.of(kind), right, asked)
         }
     }
-    val settings by container.settings.settings.collectAsStateWithLifecycle(null)
+    val settings by container.settingsState.collectAsStateWithLifecycle()
     val started by vm.started.collectAsStateWithLifecycle()
     val asked by vm.asked.collectAsStateWithLifecycle()
     val results by vm.results.collectAsStateWithLifecycle()

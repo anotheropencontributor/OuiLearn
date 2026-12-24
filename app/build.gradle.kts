@@ -9,6 +9,11 @@
  * the GPL allows.
  */
 
+import com.android.build.gradle.internal.tasks.CompileArtProfileTask
+import com.android.tools.profgen.ArtProfile
+import com.android.tools.profgen.ArtProfileSerializer
+import com.android.tools.profgen.MetadataVersion
+import com.android.tools.profgen.save
 import java.util.Properties
 
 plugins {
@@ -36,8 +41,8 @@ android {
         applicationId = "io.github.anotheropencontributor.ouilearn"
         minSdk = libs.versions.androidMinSdk.get().toInt()
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
-        versionCode = 27
-        versionName = "2.0.0-beta.2"
+        versionCode = 28
+        versionName = "2.0.0"
         // A beta installs beside the normal app, under a name of its own, so that it can never open
         // or replace the progress there. DataFolder does the same for the desktop.
         val beta = "-beta" in versionName.orEmpty()
@@ -152,6 +157,41 @@ dependencies {
     testImplementation(platform(libs.compose.bom))
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.androidx.work.testing)
+}
+
+/**
+ * The compiled baseline profile once more, where newer Android versions look for it as they install an
+ * app (assets/art-profile), in the only format they read there. Android then compiles the app's code
+ * before its first start. Without this, an app from outside Google Play waits for a night on the charger.
+ */
+@CacheableTask
+abstract class InstallProfile : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val profile: RegularFileProperty
+
+    /** What the older format of [profile] leaves out. */
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val metadata: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val assets: DirectoryProperty
+
+    @TaskAction
+    fun write() {
+        val whole = checkNotNull(ArtProfile(profile.get().asFile)).addMetadata(checkNotNull(ArtProfile(metadata.get().asFile)), MetadataVersion.V_002)
+        whole.save(assets.file("art-profile/baseline.prof").get().asFile.apply { parentFile.mkdirs() }, ArtProfileSerializer.V0_1_5_S)
+    }
+}
+
+androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
+    val installProfile = tasks.register<InstallProfile>("installProfileRelease") {
+        val compiled = tasks.named<CompileArtProfileTask>("compileReleaseArtProfile")
+        profile = compiled.flatMap { it.binaryArtProfile }
+        metadata = compiled.flatMap { it.binaryArtProfileMetadata }
+    }
+    variant.sources.assets?.addGeneratedSourceDirectory(installProfile) { it.assets }
 }
 
 // The keep rule in proguard-rules.pro that makes release builds reproducible names an internal

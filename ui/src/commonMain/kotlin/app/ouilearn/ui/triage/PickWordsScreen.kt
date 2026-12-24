@@ -80,6 +80,7 @@ import app.ouilearn.data.db.EasyWord
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.ChoiceChip
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EqualButtons
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FootOfPage
@@ -302,6 +303,7 @@ fun PickWordsScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, know
         if (result == SnackbarResult.ActionPerformed) vm.undo(batch)
     }
 
+    ComeInWith(ready = !ui.loading)
     PageScaffold(
         topBar = { BackBar(stringResource(Res.string.pick_title), onBack) { InfoButton(FeatureInfo.EasierWords) } },
         snackbarHost = { SnackbarHost(snackbar) },

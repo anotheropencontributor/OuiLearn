@@ -14,12 +14,15 @@ package app.ouilearn.core.routine
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.reading.Reading
+import app.ouilearn.core.reading.SharedText
 import java.io.File
 import java.time.LocalDate
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -651,5 +654,15 @@ class CourseFormTest {
         fun of(word: String) = Regex("\\| $word ([^|\n]+)").findAll(grammar).flatMap { it.groupValues[1].split(",") }.map { it.trim() }
         for (name in of("lesson")) assertEquals(name, names.find(RoutineKind.NamedLesson, name))
         for (name in of("conjugation")) assertEquals(name, names.find(RoutineKind.Conjugation, name))
+    }
+
+    @Test
+    fun theExampleInTheFileForTextsCanBeRead() {
+        val file = generateSequence(File("").canonicalFile) { it.parentFile }.map { File(it, "docs/TEXTS.md") }.first { it.isFile }.readText()
+        val read = assertIs<SharedText.Read>(OwnTextForm.read(file.substringAfter("```\n").substringBefore("\n```")))
+        assertEquals(emptyList(), read.errors)
+        val text = assertNotNull(read.text)
+        assertEquals("Une fin de semaine à Québec", text.title)
+        assertEquals(2, text.paragraphs.count { it.en != null })
     }
 }

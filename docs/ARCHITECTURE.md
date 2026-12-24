@@ -9,7 +9,7 @@ This page is a map of the code for anyone changing it. [STUDYING.md](STUDYING.md
 - `ui`: a Kotlin Multiplatform module with the same targets as `data`, for what the screens share. It holds every screen, its view model, and the navigation (`OuiLearnNavHost`), as well as the theme and the shared parts of the screens in `ui/components`. Every interface string is here as a Compose Multiplatform resource (`ui/src/commonMain/composeResources`, read through the generated `Res` class in `app.ouilearn.ui.res`). Its `commonMain` has no Android in it. The wallpaper colours and the system's animation setting are `expect` functions in `theme/Theme.kt`. What else depends on the system is in `ui/platform`: dates and times in the interface's locale, file and folder pickers, the notification permission, system settings, keeping the screen on, and the back gesture. `./gradlew :ui:compileKotlinJvm` builds the desktop side.
 - `app`: the Android app. It has `OuiLearnActivity`, `AppContainer`, WorkManager for reminders, the widget, speech, and sounds. It also has the Android pieces of the data layer:
   - `openDatabase`, `AndroidAssets`, `AndroidDocumentFiles`, and the DataStore files
-  - `AndroidKeyValueStore`, the small preference files behind `TriageHistory`, `LastActivity`, `ReadingPositions`, `ConjugationSetup`, and `PhraseSetup`
+  - `AndroidKeyValueStore`, the small preference files behind `TriageHistory`, `LastActivity`, `ReadingPositions`, `ConjugationSetup`, `PhraseSetup`, and `WaitingTexts`
   - `ProgressMove`, for progress from versions that kept it in preference files
   - automatic backups
 - `desktop`: the desktop app for Linux, Windows, and macOS, on Compose Multiplatform for desktop.
@@ -271,4 +271,5 @@ Some other points:
   - a pinned Gradle wrapper checksum
   - native libraries packaged unstripped (`packaging.jniLibs.keepDebugSymbols`), so the APK is the same with or without an Android NDK on the build machine
 - `app/proguard-rules.pro` keeps the signature of `FlowKt__LimitKt.emitAbort`, which R8 otherwise narrowed in some runs and not others. The release build fails if that rule keeps nothing, which R8's `seeds.txt` shows.
+- `app/src/main/baseline-prof.txt` names the app's own code as what Android compiles ahead of time (a baseline profile); the libraries bring theirs. Gradle packs the compiled profile in `assets/dexopt`, where Google Play and the app itself read it. The task `installProfileRelease` packs it once more in `assets/art-profile`, where newer Android versions (seen on Android 17) look as they install an app from anywhere else. Those compile the app's code before its first start. Older ones do it overnight, on the charger.
 - The workflows pin each action to a commit. Dependabot opens monthly grouped updates for them and for the Gradle libraries. The rest of the upkeep is in [MAINTAINING.md](../MAINTAINING.md).

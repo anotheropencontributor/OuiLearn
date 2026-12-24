@@ -93,6 +93,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.hasRoomToUse
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalWideLayout
@@ -179,8 +180,10 @@ data class RoutineLinks(
 fun RoutineScreen(onBack: () -> Unit, open: RoutineLinks, start: RoutineStep? = null) {
     val vm = routineViewModel()
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val done by vm.done.collectAsStateWithLifecycle()
     var key by rememberSaveable { mutableStateOf(start?.key) }
     var picking by rememberSaveable { mutableStateOf(false) }
+    ComeInWith(ready = settings != null && done != null)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
         val under = !beside && LocalWideLayout.current && maxHeight > maxWidth

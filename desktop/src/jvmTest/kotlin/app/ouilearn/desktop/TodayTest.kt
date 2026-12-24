@@ -101,6 +101,52 @@ class TodayTest {
         }
     }
 
+    /** The last of three fills its row, and is held and let go anywhere along it. */
+    @Test
+    fun aTileAloneInItsRowFillsIt() = withApp({ it.copy(firstDays = false, todayTiles = listOf("Conjugation", "Gender", "Expressions")) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 867) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("Expressions")
+            waitForIdle()
+            fun box(tile: String) = onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            fun drag(from: Offset, to: Offset) {
+                onAllNodes(isRoot()).onFirst().performTouchInput {
+                    down(from)
+                    advanceEventTime(800)
+                    repeat(8) { moveBy((to - from) / 8f) }
+                    up()
+                }
+                waitForIdle()
+            }
+            assertEquals(box("Conjugation").left, box("Expressions").left)
+            assertEquals(box("Le or la?").right, box("Expressions").right)
+
+            // Held by its right end, it goes to the place on the right.
+            val end = Offset(place("Le or la?").x, place("Expressions").y)
+            drag(end, place("Le or la?"))
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Conjugation", "Expressions", "Gender") }
+            assertEquals(box("Expressions").right, box("Le or la?").right)
+
+            // Straight down from the right is far enough too.
+            drag(place("Expressions"), end)
+            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Conjugation", "Gender", "Expressions") }
+        }
+    }
+
+    /** On a computer five tiles are three and two, not four and one. */
+    @Test
+    fun aWideWindowLeavesNoTileAlone() = withApp({ it.copy(firstDays = false, todayTiles = listOf("Conjugation", "Gender", "Expressions", "Notes", "Topics")) }) { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("My notes")
+            waitForIdle()
+            fun box(tile: String) = onAllNodes(hasText(tile) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            assertTrue(box("My notes").top > box("Expressions").top)
+            assertEquals(box("My notes").top, box("Topics").top)
+            assertEquals(box("Expressions").right, box("Topics").right)
+        }
+    }
+
     /** Its page dates the last review by the answers given. Marking the word is no review. */
     @Test
     fun aWordStillSlippingOpensItsPage() = withApp({ it.copy(firstDays = false) }) { app ->
@@ -301,6 +347,64 @@ class TodayTest {
         }
     }
 
+    /** It says so in place of the panel's name, since the two don't fit on the one line a phone has for them. */
+    @Test
+    fun theLineOverAnUnfinishedLessonIsNeverCut() = withApp({ it.copy(firstDays = false) }) { app ->
+        app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
+        for ((language, line) in listOf(AppLanguage.French to "Pas encore terminé · Leçon · A1", AppLanguage.English to "Not finished yet · Lesson · A1")) {
+            app.languages.setLanguage(language)
+            runDesktopComposeUiTest(width = 360, height = 732) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor(line)
+            }
+        }
+        app.languages.setLanguage(AppLanguage.French)
+        app.container.lessonProgress.mark("a1-greetings", true)
+        runDesktopComposeUiTest(width = 360, height = 732) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("La suite pour vous · Leçon · A1")
+        }
+    }
+
+    /** In the first days, with a word that comes back in a few minutes: the longest words the page has for its lines. */
+    @Test
+    fun theButtonsUnderAnUnfinishedLessonShareALineAndThePageStillFits() = withApp({ it.copy(firstDays = true) }) { app ->
+        runBlocking {
+            val settings = app.container.settings.current()
+            app.container.study.grade(app.container.study.buildQueue(settings).first(), Rating.Again, settings, 1_000, System.currentTimeMillis())
+        }
+        app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
+        for ((language, names) in listOf(AppLanguage.English to listOf("Continue", "Something else", "When you have a minute"), AppLanguage.French to listOf("Reprendre", "Autre chose", "Quand vous avez une minute"))) {
+            app.languages.setLanguage(language)
+            runDesktopComposeUiTest(width = 360, height = 720) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                names.forEach { waitFor(it) }
+                waitForIdle()
+                val (first, second) = names.take(2).map { onNode(hasText(it) and hasClickAction()).fetchSemanticsNode().boundsInRoot }
+                assertEquals(first.center.y, second.center.y, 1f)
+                assertTrue(first.right < second.left)
+                assertEquals(0f, scrollRoom(), "the whole page fits in $language")
+            }
+        }
+    }
+
+    /** With text too large for one line, each button is as wide as the panel. */
+    @Test
+    fun buttonsTooLongForOneLineStandOneUnderTheOther() = withApp({ it.copy(firstDays = true) }) { app ->
+        app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
+        runBlocking { app.container.settings.update { it.copy(uiTextScale = 1.4f) } }
+        runDesktopComposeUiTest(width = 360, height = 1400) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            val (first, second) = listOf("Back to the lesson", "Something else").map {
+                waitFor(it)
+                onNode(hasText(it) and hasClickAction()).fetchSemanticsNode().boundsInRoot
+            }
+            assertEquals(first.width, second.width)
+            assertEquals(first.left, second.left)
+            assertTrue(first.bottom <= second.top)
+        }
+    }
+
     @Test
     fun whatIsPickedInsteadStaysAndEnterStartsTheCards() = withApp({ it.copy(firstDays = false) }) { app ->
         runDesktopComposeUiTest(width = 412, height = 867) {
@@ -356,6 +460,31 @@ class TodayTest {
             app.container.study.buildQueue(settings, now = now).forEach { app.container.study.grade(it, Rating.Again, settings, 5_000, now) }
         }
         fits(AppLanguage.French, "Quand vous avez une minute", listOf(360 to 720, 412 to 820))
+    }
+
+    /** What the page leaves goes to its gaps, so it ends just above the tabs and nothing stands close for no reason. */
+    @Test
+    fun aPhoneSharesOutTheHeightItHasLeft() = withApp({ it.copy(startLevel = Level.B2) }) { app ->
+        fun DesktopComposeUiTest.leftOver(): Float {
+            val tabs = onAllNodes(hasContentDescription("Browse") or hasText("Browse")).fetchSemanticsNodes().minOf { it.boundsInRoot.top }
+            return tabs - onAllNodes((hasText("Le or la?") or hasText("Conjugation")) and hasClickAction()).fetchSemanticsNodes().maxOf { it.boundsInRoot.bottom }
+        }
+        for ((width, height) in listOf(360 to 700, 360 to 720, 360 to 732, 393 to 780)) runDesktopComposeUiTest(width = width, height = height) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            waitForIdle()
+            assertEquals(0f, scrollRoom(), "$width by $height")
+            assertTrue(leftOver() in 12f..26f, "$width by $height leaves ${leftOver()} dp")
+
+            // Without the routine there is more to share out, and the gaps take what they may of it.
+            val routine = onAllNodes(hasText("Your routine")).onFirst().fetchSemanticsNode().boundsInRoot
+            runBlocking { app.container.settings.update { it.copy(routine = Routine(enabled = false)) } }
+            waitUntil(timeoutMillis = 10_000) { !shows("Your routine") }
+            waitForIdle()
+            assertEquals(0f, scrollRoom(), "$width by $height without the routine")
+            assertTrue(leftOver() < 26f + routine.height, "$width by $height leaves ${leftOver()} dp without the routine")
+            runBlocking { app.container.settings.update { it.copy(routine = Routine()) } }
+        }
     }
 
     @Test

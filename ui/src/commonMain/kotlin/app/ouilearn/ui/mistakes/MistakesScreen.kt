@@ -65,6 +65,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -153,6 +154,7 @@ internal fun BackBar(title: String, onBack: (() -> Unit)?, actions: @Composable 
 fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: () -> Unit, onGender: () -> Unit) {
     val file = mistakeFile()
     val settings by appContainer().settingsState.collectAsStateWithLifecycle()
+    ComeInWith(ready = file != null)
     PageScaffold(
         topBar = {
             BackBar(stringResource(Res.string.mistakes_title), onBack) {
@@ -265,6 +267,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
     val container = appContainer()
     val lessons by produceState(emptyList<Lesson>(), id) { value = container.content.lessons().lessons.filter { id in it.mistakes } }
     val french = frenchUi()
+    ComeInWith(ready = file != null)
     PageScaffold(
         topBar = {
             BackBar("", onBack) {

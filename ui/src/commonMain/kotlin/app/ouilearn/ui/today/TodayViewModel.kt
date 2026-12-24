@@ -222,6 +222,28 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /**
+     * Works out the lists that the pages behind [tiles] start from, for those that aren't kept already.
+     * The first time takes up to a second or two, which the page would otherwise be opened with.
+     */
+    fun prepare(tiles: List<TodayTile>) {
+        data.scope.launch {
+            data.deckReady.first { it }
+            val trainers = data.deck.trainers
+            val now = settings.first()
+            for (tile in tiles) when (tile) {
+                TodayTile.Gender -> trainers.allGenderWords(now)
+                TodayTile.Conjugation -> trainers.conjugationVerbs(now)
+                TodayTile.Expressions -> trainers.phraseItems(PhraseKind.Expressions, now.region)
+                TodayTile.Constructions -> trainers.phraseItems(PhraseKind.Constructions, now.region)
+                TodayTile.LinkingWords -> trainers.phraseItems(PhraseKind.LinkingWords, now.region)
+                TodayTile.SituationDrill -> trainers.situationEntries()
+                TodayTile.ShortText -> data.deck.finder.wordMarker()
+                TodayTile.Mistakes, TodayTile.EasierWords, TodayTile.Topics, TodayTile.Notes, TodayTile.Listening -> Unit
+            }
+        }
+    }
+
     /** Keeps [step] as the next step until the study day ends. */
     fun choose(step: LastActivity) {
         viewModelScope.launch { data.lastActivity.choose(step, day.first()) }

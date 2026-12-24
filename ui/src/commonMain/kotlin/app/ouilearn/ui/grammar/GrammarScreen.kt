@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import app.ouilearn.core.lessons.GrammarPoints
 import app.ouilearn.ui.components.BesideListWidth
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.InfoButton
@@ -57,6 +58,7 @@ fun GrammarScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composabl
     val content = appContainer().content
     val points by produceState<GrammarPoints?>(null) { value = content.grammarPoints() }
     var shown by rememberSaveable { mutableStateOf<String?>(null) }
+    ComeInWith(ready = points != null)
     PageScaffold(topBar = { BackBar(stringResource(Res.string.grammar_title), onBack) { InfoButton(FeatureInfo.Grammar) } }) { padding ->
         val all = points ?: return@PageScaffold
         // The first point opens beside the list, so that half of the window is never empty.

@@ -6,6 +6,7 @@ L’application est en anglais, en français de France ou en français du Québe
 
 Leçons, lecture et grammaire
 • Plus de 130 textes et leurs questions, à lire ou à écouter : textes du quotidien et histoires racontées simplement d’abord, originaux dès le B2 (Molière, Voltaire, Hugo, George Sand, Colette, Proust…), philosophie et droit de France, du Québec et du Canada. Les longs récits se lisent page par page et reprennent là où vous en étiez
+• Vos propres textes, comme une chanson, un message ou un document de cours. Collez-les pour chercher leurs mots, les écouter et prendre des notes à côté, ou envoyez-les à quelqu’un
 • Plus de 100 leçons de A1 à C2 sur ce qu’on veut dire et sur la grammaire, avec phrases clés, exemples, conversation et exercices, proposées selon votre niveau et les mots que vous connaissez. À la fin de chaque série, vous voyez la liste de vos erreurs, avec les bonnes réponses
 • Une page par point de grammaire, avec ses leçons, les erreurs fréquentes, des exercices et des phrases tirées des textes
 • Remercier, exprimer un désaccord ou changer de sujet, du soutenu au familier, avec un exercice pour choisir le bon registre
@@ -22,6 +23,7 @@ Cartes
 
 Routine et progrès
 • Prévoyez des cartes, un temps verbal, un thème, une leçon ou un texte pour les jours de votre choix, avec des jours de repos, des rappels et des objectifs à long terme
+• Préparez une routine pour un cours, avec des étapes différentes chaque semaine. La page Aujourd’hui signale le début d’une nouvelle semaine
 • Gardez jusqu’à 20 routines et passez de l’une à l’autre, ou envoyez-en une à quelqu’un par message. Cette personne voit son contenu avant de l’utiliser, et sa propre routine est conservée
 • Voyez combien de mots vous connaissez à chaque niveau, et revoyez ceux qui restent fragiles
 • Créez une image de votre semaine, de votre mois ou de votre année en français, à partager. Vous choisissez ce qu’elle montre
@@ -29,7 +31,7 @@ Routine et progrès
 Pensé pour l’ordinateur
 • Chaque réponse a sa touche, Ctrl K cherche des mots, des leçons, de la grammaire et des textes depuis n’importe quelle page et Ctrl / affiche tous les raccourcis
 • Un clic droit sur un mot, dans Parcourir ou une liste de mots, permet de l’ajouter à vos cartes, de le marquer ou de le copier. Le français des leçons et des textes se sélectionne et se copie
-• En grande fenêtre : barre latérale, pages sur deux colonnes, listes avec la page choisie à côté, et vue d’ensemble ou notes à côté d’un texte, d’une leçon ou d’un mot
+• En grande fenêtre : barre latérale, pages sur deux colonnes ou plus, listes avec la page choisie à côté, et vue d’ensemble ou notes à côté d’un texte, d’une leçon ou d’un mot
 • L’étude et les exercices gardent la carte au milieu de la fenêtre, avec la progression de la séance dans un petit panneau en coin
 • La taille du texte se règle depuis n’importe quelle page avec Ctrl et la molette, ou en pinçant le pavé tactile
 • L’icône de la zone de notification garde OuiLearn ouvert quand vous le réduisez, et les rappels arrivent en notifications Windows tant que l’application est ouverte ou dans cette zone

@@ -255,6 +255,8 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
         border = panelOutline(),
     ) {
         val fill = if (spread) Modifier.weight(1f) else Modifier
+        // On a phone the gaps around the panel and under its title come first.
+        val usual = if (LocalRoomToSpare.current.measured) Spacing.m else Spacing.l
         Column(fill.padding(inset)) {
             when (state) {
                 StudyState.Loading -> {
@@ -265,7 +267,7 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                 }
                 StudyState.FirstWords -> Heading(
                     stringResource(Res.string.today_first_title),
-                    if (today.waiting > 0) pluralStringResource(Res.plurals.today_first_waiting, today.waiting, today.waiting, total)
+                    if (today.waiting > 0) pluralStringResource(Res.plurals.today_first_waiting, total, grouped(total), grouped(today.waiting))
                     else pluralStringResource(Res.plurals.today_first_line, total, grouped(total)),
                 )
                 StudyState.Ready -> Heading(pluralStringResource(Res.plurals.today_ready, total, grouped(total)), readyLine(ui))
@@ -294,13 +296,13 @@ internal fun StudyPanel(ui: StudyUi, state: StudyState, slipping: List<SlippingW
                     ).joinToString(" "),
                 )
             }
-            Spacer((if (spread) Modifier.weight(1f) else Modifier).heightIn(min = if (tight) Spacing.m else Spacing.l))
+            if (spread) Spacer(Modifier.weight(1f).heightIn(min = Spacing.l)) else Gap(Spacing.m, usual, PANEL_GAP)
             if (state == StudyState.AfterBreak && today.dueNow + fresh > today.offered.cards) BackButtons(today, actions, room)
             else SideBySideOrStacked(Modifier.fillMaxWidth(), lead = true) {
                 MainButton(state, today, actions)
                 newCards(state, today)?.let { NewButton(it, actions) }
             }
-            Spacer(Modifier.height(if (tight) Spacing.m else Spacing.l))
+            Gap(Spacing.m, usual, PANEL_GAP)
             GoalMeter(ui.settings, today, counted = state == StudyState.GoalReached)
             when (state) {
                 StudyState.FirstWords -> if (note) Note(stringResource(Res.string.today_first_note))
@@ -474,7 +476,10 @@ private const val SOON = 90
 @Composable
 private fun Heading(title: String, line: String?) {
     Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
-    if (line != null) Text(line, style = MaterialTheme.typography.bodySmall)
+    if (line != null) {
+        if (LocalRoomToSpare.current.measured) Gap(0.dp, TITLE_GAP, Spacing.xs)
+        Text(line, style = MaterialTheme.typography.bodySmall)
+    }
 }
 
 @Composable
@@ -546,6 +551,12 @@ private fun ButtonText(icon: ImageVector?, label: String, modifier: Modifier = M
 }
 
 private val BAR = 6.dp
+
+/** The most room around the buttons of the panel. */
+private val PANEL_GAP = 20.dp
+
+/** Under the title on a phone with a little room. */
+private val TITLE_GAP = 3.dp
 
 @Composable
 private fun trackColor() = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f).compositeOver(MaterialTheme.colorScheme.primaryContainer)

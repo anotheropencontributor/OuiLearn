@@ -123,6 +123,7 @@ import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.saysInstead
+import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.mistakes.BackBar
@@ -199,7 +200,10 @@ fun WordListScreen(
     wordPane: (@Composable (id: String, onClose: () -> Unit) -> Unit)? = null,
 ) {
     val vm = appViewModel { BrowseViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, if (lookUp != null) BrowseFilter(query = lookUp) else start) }
-    val results by vm.results.collectAsStateWithLifecycle()
+    val loaded by vm.results.collectAsStateWithLifecycle()
+    // Reading every word takes longer than the page takes to slide in, and the first rows would stop it on the way.
+    val slidIn = slidIn()
+    val results = loaded.takeIf { slidIn }
     val busy by vm.busy.collectAsStateWithLifecycle()
     // Shown only when the list takes a moment, so a quick search doesn't flash a bar.
     var showBusy by remember { mutableStateOf(false) }

@@ -58,6 +58,7 @@ import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RelatedLinks
@@ -209,6 +210,7 @@ fun GrammarWordScreen(
     val feedback = rememberFeedback()
     var reportOpen by rememberSaveable { mutableStateOf(false) }
 
+    ComeInWith(ready = ui != null)
     PageScaffold(
         topBar = {
             ScreenBar(

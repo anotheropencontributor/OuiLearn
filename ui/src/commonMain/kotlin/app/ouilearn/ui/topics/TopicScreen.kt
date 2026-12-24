@@ -82,6 +82,7 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.browse.Status
 import app.ouilearn.ui.browse.status
 import app.ouilearn.ui.browse.statusLabel
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalTabBarClearance
@@ -223,6 +224,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
     val ui by vm.state.collectAsStateWithLifecycle()
     var choosing by rememberSaveable { mutableStateOf(false) }
     val french = frenchUi()
+    if (onBack != null) ComeInWith(ready = ui != null)
     PageScaffold(
         topBar = {
             if (onBack != null) BackBar(fr(ui?.topic?.title(french).orEmpty()), onBack) { ui?.let { ReportTopic(it.topic) } }

@@ -74,6 +74,7 @@ import app.ouilearn.ui.res.setup_body
 import app.ouilearn.ui.res.setup_france_summary
 import app.ouilearn.ui.res.setup_look
 import app.ouilearn.ui.res.setup_quebec_summary
+import app.ouilearn.ui.res.setup_shared
 import app.ouilearn.ui.settings.BackupPrompt
 import app.ouilearn.ui.settings.PasswordDialog
 import app.ouilearn.ui.settings.SettingsMessage
@@ -82,7 +83,10 @@ import app.ouilearn.ui.settings.text
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** The first page: the interface language, the French to learn, and a way back in for someone with a backup. */
+/**
+ * The first page: the interface language, the French to learn, and a way back in for someone with a backup.
+ * It says so when something [shared] from another app waits for setup to be done.
+ */
 @Composable
 internal fun WelcomePage(
     region: Region,
@@ -90,6 +94,7 @@ internal fun WelcomePage(
     onLanguage: (AppLanguage) -> Unit,
     onRegion: (Region) -> Unit,
     restore: Restore,
+    shared: Boolean,
     onContinue: () -> Unit,
 ) {
     SetupColumns(
@@ -102,6 +107,7 @@ internal fun WelcomePage(
                 autoSize = WholeWords(min = 20.sp, max = MaterialTheme.typography.headlineMedium.fontSize),
             )
             SetupLine(stringResource(Res.string.setup_body))
+            if (shared) SetupNews(stringResource(Res.string.setup_shared))
             SetupLink(Icons.Outlined.SettingsBackupRestore, stringResource(Res.string.setup_backup), enabled, Modifier.padding(top = Spacing.s), restore.pick)
             RestoreProgress(restore)
         },

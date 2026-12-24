@@ -52,6 +52,7 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.components.BarButton
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
@@ -136,6 +137,7 @@ fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = nu
     }
     val settings by vm.settings.collectAsStateWithLifecycle()
     val notes = LocalOpenNotes.current
+    ComeInWith(ready = settings != null)
     PageScaffold(
         topBar = {
             BackBar(settings?.let { stepTitle(it, step) }.orEmpty(), onBack) {

@@ -36,6 +36,7 @@ import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.LessonProgress
 import app.ouilearn.ui.components.AppLink
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.LocalTabBarClearance
@@ -132,6 +133,7 @@ fun GrammarPointScreen(
     val vm = appViewModel(key = "point-$id") { GrammarPointViewModel(it.content, it.lessonProgress, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val french = frenchUi()
+    if (onBack != null) ComeInWith(ready = ui != null)
     PageScaffold(topBar = { BackBar(ui?.point?.title(french).orEmpty(), onBack) }) { padding ->
         val shown = ui ?: return@PageScaffold
         val scroll = rememberScrollState()

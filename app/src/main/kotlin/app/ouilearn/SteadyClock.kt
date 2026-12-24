@@ -1,0 +1,90 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn
+
+import androidx.compose.runtime.MonotonicFrameClock
+import androidx.compose.ui.InternalComposeUiApi
+import androidx.compose.ui.platform.AndroidUiDispatcher
+import androidx.compose.ui.platform.WindowRecomposerPolicy
+import androidx.compose.ui.platform.createLifecycleAwareWindowRecomposer
+import app.ouilearn.ui.components.PagesReading
+
+/**
+ * The clock the animations run by. A page takes a few late frames to build, and it slides in fastest
+ * at the start. By the real time, an animation leaps over what a late frame held up, which here was
+ * most of the slide. By this one it goes on from where it was.
+ *
+ * What has just started waits where it is, for up to [STILL], so a page is built before it comes in
+ * rather than with its edge showing. A frame that is late after that counts as an ordinary one.
+ *
+ * It waits as well while the page that was opened is [reading] what it shows, for up to [READ]: the slide
+ * would stop half-way to build that.
+ *
+ * On a phone where every frame is late, that would be slow motion, so after [MOST_HELD] in a row
+ * the real time counts again.
+ */
+internal class SteadyClock(private val clock: MonotonicFrameClock, private val reading: () -> Boolean = PagesReading::any) : MonotonicFrameClock {
+    private var real = 0L
+    private var steady = 0L
+    private var late = 0
+
+    /** How long the animations have waited since they last ran without a late frame for [CALM], and for how long they have now. */
+    private var still = 0L
+    private var calm = 0L
+
+    /** How long they have waited for what the page reads. */
+    private var read = 0L
+
+    override suspend fun <R> withFrameNanos(onFrame: (Long) -> R): R = clock.withFrameNanos { onFrame(at(it)) }
+
+    /** Every animation asks in the same frame, and all get the same answer. */
+    private fun at(frame: Long): Long {
+        if (frame == real) return steady
+        val passed = frame - real
+        if (passed > LATE) late++ else late = 0
+        calm = if (late == 0) calm + passed else 0
+        // After so long without a frame, nothing was moving.
+        if (calm >= CALM || passed >= IDLE) still = 0
+        read = if (reading()) read + passed.coerceAtMost(LONGEST) else 0
+        steady += when {
+            read in 1..READ -> 0
+            late !in 1..MOST_HELD -> passed
+            still < STILL -> {
+                // The first frame after a shorter rest looks late too, so none counts for more than this.
+                still += passed.coerceAtMost(LONGEST)
+                0
+            }
+            else -> STEP
+        }
+        real = frame
+        return steady
+    }
+
+    private companion object {
+        /** One frame of a 60 Hz screen, and one and a half, in nanoseconds. */
+        const val STEP = 16_666_667L
+        const val LATE = 25_000_000L
+        const val MOST_HELD = 8
+        const val STILL = 500_000_000L
+        const val READ = 300_000_000L
+        const val LONGEST = 100_000_000L
+        const val CALM = 200_000_000L
+        const val IDLE = 500_000_000L
+    }
+}
+
+/** Gives every window opened from now on a [SteadyClock]. A Compose test sets a clock of its own over it. */
+@OptIn(InternalComposeUiApi::class)
+internal fun steadyAnimations() = WindowRecomposerPolicy.setFactory { root ->
+    val clock = checkNotNull(AndroidUiDispatcher.CurrentThread[MonotonicFrameClock])
+    root.createLifecycleAwareWindowRecomposer(SteadyClock(clock))
+}

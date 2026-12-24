@@ -53,6 +53,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.db.TopicCount
+import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -115,6 +116,7 @@ fun TopicsScreen(onBack: () -> Unit, onOpen: (String) -> Unit, pane: @Composable
     var shown by rememberSaveable { mutableStateOf<String?>(null) }
     // The topics in focus come first, as they were when the page opened: none moves away while it is being changed.
     var first by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    ComeInWith(ready = ui != null)
     PageScaffold(topBar = { BackBar(stringResource(Res.string.topics_title), onBack) { InfoButton(FeatureInfo.Topics) } }) { padding ->
         val data = ui ?: return@PageScaffold
         val inFront = first ?: data.inFocus.toList().also { first = it }

@@ -57,6 +57,7 @@ open class OuiLearnApp : Application(), WorkConfiguration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        steadyAnimations()
         EnglishChoice.load(this)
         Reminders.createChannel(this)
         open()

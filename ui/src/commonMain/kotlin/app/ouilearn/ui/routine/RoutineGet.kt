@@ -140,6 +140,9 @@ class RoutineMessage(message: String?) : ViewModel() {
 
     /** The message whose wrong lines are to be left out. */
     private var without by mutableStateOf<String?>(null)
+
+    /** This message was on the page before it was made again, after a rotation say, so it is newer than what was saved. */
+    private var live = false
     val isLeftOut: Boolean get() = asked != null && without == asked
 
     fun write(message: String) {
@@ -170,6 +173,7 @@ class RoutineMessage(message: String?) : ViewModel() {
 
     /** Of a very long message only the routine is kept, which then says that its texts are missing. */
     internal fun kept(): List<String> {
+        live = true
         val written = short(text)
         val shown = asked?.let(::short).orEmpty()
         // Both are most often the same, and together they could be more than Android keeps.
@@ -183,7 +187,7 @@ class RoutineMessage(message: String?) : ViewModel() {
     }
 
     internal fun restore(kept: List<String>) {
-        if (text.isNotEmpty() || kept.size < 3) return
+        if (live || kept.size < 3) return
         text = kept[0]
         asked = kept[1].let { if (it == SAME) text else it }.ifEmpty { null }
         if (kept[2].toBoolean()) without = asked

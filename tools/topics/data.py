@@ -1112,7 +1112,7 @@ TOPICS = [
               [X("Wesh, ça va ?", "Yo, how's it going?", "fr")],
               register="populaire", region="fr", synonyms=[A("salut", "familier")],
               notes="From Algerian Arabic. Associated with young urban speech; from a learner it can sound forced, "
-                    "but you will hear it."),
+                    "but you will hear it. In Québec, some teenagers pick it up from French videos."),
             E("c-est-malade", "c'est malade", "B1", ["it's sick, it's amazing"],
               [X("Le show était malade !", "The show was amazing!", "qc")],
               register="familier", region="qc",

@@ -501,8 +501,16 @@ class PhraseDrill(
             "On ne peut pas partir maintenant, sans compter qu'il pleut à verse." to setOf("sans parler de + nom"),
             "Ce travail est mal payé, sans compter que les horaires sont épuisants." to setOf("sans parler de + nom"),
             "Faute de mieux, on a mangé des pâtes." to setOf("par manque de"),
-            "C'est… comment dire… original." to setOf("disons que…", "bon ben…"),
-            "Pour l'entretien, il était tiré à quatre épingles." to setOf("être sur son trente-et-un"),
+            "C'est… comment dire… original." to setOf("disons que…"),
+            // « Il suffit que » needs « pour que » in the second half.
+            "Pour peu qu'il fasse beau, on ira à la plage." to setOf("il suffit que + subjonctif"),
+            "Pour peu qu'on le contredise, il se met en colère." to setOf("il suffit que + subjonctif"),
+            // « À l'inverse » compares two cases, and here the first is denied.
+            "Il n'est pas timide ; au contraire, il parle à tout le monde." to setOf("à l'inverse"),
+            "Il dort alors qu'il devrait travailler." to setOf("même si"),
+            "Au fait, tu as rappelé ta mère ?" to setOf("soit dit en passant"),
+            "Tu t'y prends mal." to setOf("faire"),
+            "Il a fait un pas en arrière." to setOf("derrière"),
             // Another sense of the phrase.
             "On a réparé la voiture tant bien que mal." to setOf("comme on peut"),
             "Il s'agit de ne pas se tromper." to setOf("il est question de", "ça parle de"),

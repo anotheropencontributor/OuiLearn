@@ -14,6 +14,7 @@ package app.ouilearn.desktop
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
@@ -57,6 +58,23 @@ class RegionalWordsTest {
             waitFor("une voiture")
             click("char")
             waitFor("un char")
+        }
+    }
+
+    /** « Avoir la flemme » is « ne pas avoir le goût de » in Québec, so on the page of « avoir le goût de » it is an opposite. */
+    @Test
+    fun aWordNamedInTheNegativeIsAnOpposite() = withApp(Region.Quebec) { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.LookUp("avoir le goût de"), onLaunchHandled = {}) }
+            click("avoir le goût de + infinitif")
+            waitFor("to feel like (doing something)")
+            waitFor("Opposites")
+            waitFor("avoir la flemme (de + infinitif)")
+            onAllNodes(hasText("avoir la flemme (de + infinitif)")).assertCountEquals(1)
+            onAllNodes(hasText("In France and Québec")).assertCountEquals(0)
+            click("avoir la flemme (de + infinitif)")
+            waitFor("In France and Québec")
+            waitFor("ne pas avoir le goût de + infinitif")
         }
     }
 

@@ -23,6 +23,8 @@ internal object Interchangeable {
         listOf("bonjour", "salut"),
         listOf("salut", "au revoir", "à bientôt", "à plus tard", "à plus / A+"),
         listOf("au revoir", "à tout à l'heure"),
+        listOf("à plus / A+", "à tout à l'heure"),
+        listOf("bienvenue (chez nous) !", "tire-toi une bûche"),
         listOf("comment ça va ?", "quoi de neuf ?"),
         listOf("de rien", "je vous en prie / je t'en prie", "bienvenue", "pas de problème"),
         listOf("pas de problème", "d'accord", "d'acc", "ça marche", "bien sûr"),
@@ -37,6 +39,8 @@ internal object Interchangeable {
         listOf("trop bien", "c'est trop bien", "c'est malade"),
         listOf("c'est dommage", "tant pis", "pas de chance !"),
         listOf("tant pis", "c'est la vie"),
+        listOf("je n'en reviens pas", "sans blague ?"),
+        listOf("pas forcément", "ça dépend"),
         // Feelings
         listOf("c'est dommage", "c'est plate", "c'est poche"),
         listOf("ça m'est égal", "ça ne me fait ni chaud ni froid"),
@@ -128,6 +132,9 @@ internal object Interchangeable {
         // Linking words whose job labels differ but whose sentences take either
         listOf("au fait", "d'ailleurs"),
         listOf("au fait", "sinon"),
+        listOf("autrement dit", "bref"),
+        listOf("au moment où + indicatif", "pendant que"),
+        listOf("pour peu que + subjonctif", "si jamais"),
         listOf("après tout", "puisque"),
         listOf("après tout", "d'ailleurs"),
         listOf("d'ailleurs", "de toute façon"),

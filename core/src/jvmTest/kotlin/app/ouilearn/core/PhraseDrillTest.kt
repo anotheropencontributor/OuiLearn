@@ -287,11 +287,11 @@ class PhraseDrillTest {
     @Test
     fun theOtherRegionsPhrasesAreLeftOut() {
         val france = items(PhraseKind.Expressions, Region.France)
-        assertTrue(france.none { it.id in setOf("c-est-poche", "se-faire-passer-un-sapin", "lache-pas", "en-masse", "qc-en-arriere") })
+        assertTrue(france.none { it.id in setOf("c-est-poche", "se-faire-passer-un-sapin", "lache-pas", "en-masse", "qc-frette") })
         assertEquals("se faire rouler", france.single { it.id == "se-faire-rouler" }.term)
         assertEquals(listOf("c-est-dommage"), france.filter { it.term == "c'est dommage" }.map { it.id })
         val quebec = items(PhraseKind.Expressions, Region.Quebec)
-        assertTrue(quebec.none { it.id in setOf("fr-trop-bien", "fr-avoir-la-dalle", "etre-sous-l-eau") })
+        assertTrue(quebec.none { it.id in setOf("coup-de-bol", "fr-avoir-la-dalle", "etre-sous-l-eau") })
         assertTrue(quebec.map { it.id }.containsAll(listOf("se-faire-passer-un-sapin", "se-faire-rouler")), "« se faire rouler » is said in both")
         val shown = (france + quebec).filter { it.id.startsWith("qc-") || it.id.startsWith("fr-") }
         assertTrue(shown.all { item -> item.meanings.none { "in France" in it || "verlan" in it || "slang" in it } }, "notes stay out of meanings")

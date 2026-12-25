@@ -249,6 +249,21 @@ class BundledDeckTest {
     }
 
     /**
+     * A card can name another one in the negative: « ne pas avoir le goût de » on « avoir la flemme ».
+     * The page of that other card would list this one as the same, so it has it as an opposite.
+     */
+    @Test
+    fun aCardNamedInTheNegativeHasTheOppositeAsAnAntonym() {
+        val negation = Regex("""\b(n['’]|(ne|pas|sans|jamais|rien)(?![\p{L}]))""", RegexOption.IGNORE_CASE)
+        val byId = all.associateBy { it.id }
+        val negated = all.flatMap { e ->
+            (e.variants + e.synonyms).mapNotNull { alt -> byId[alt.card]?.takeIf { (negation in alt.term) != (negation in it.term) } }.map { e to it }
+        }
+        assertTrue(negated.any { (from, to) -> from.id == "avoir-la-flemme" && to.id == "avoir-le-gout-de" })
+        assertEquals(emptyList(), negated.filter { (from, to) -> to.antonyms.none { it.card == from.id } }.map { (from, to) -> "${to.id}: ${from.id}" })
+    }
+
+    /**
      * A word both regions say isn't marked as France's on a Québec card (« moustique » on that of
      * maringouin). Most of the word list's cards carry no region, so only hand-written ones are compared.
      */
@@ -261,6 +276,18 @@ class BundledDeckTest {
             (e.variants + e.synonyms).filter { alt -> alt.region != Region.All && byId[alt.card]?.region == Region.All }.map { "${e.id}: ${it.term}" }
         }
         assertEquals(emptyList(), wrong - deliberate)
+    }
+
+    /** « Tronche » under visage says France, as its own card does. */
+    @Test
+    fun aWordSaidInOneRegionIsLabelledOnOtherCards() {
+        // Said everywhere in the sense of the card that names it: the army's char and a baby's jaser.
+        val elsewhere = setOf("lx-tank-noun: char", "lx-babiller-verb: jaser")
+        val regional = all.groupBy { it.term.lowercase() }.filterValues { cards -> cards.none { it.region == Region.All } }
+        val unlabelled = all.flatMap { e ->
+            (e.variants + e.synonyms + e.antonyms).filter { it.region == Region.All && it.term.lowercase() in regional }.map { "${e.id}: ${it.term}" }
+        }.toSet()
+        assertEquals(elsewhere, unlabelled)
     }
 
     /**

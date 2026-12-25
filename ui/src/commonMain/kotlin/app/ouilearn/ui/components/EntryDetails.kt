@@ -192,7 +192,9 @@ fun EntryDetails(
         }
 
         fun shown(alt: Alternative) = settings.showOtherRegion || alt.region == Region.All || alt.region == settings.region
-        val named = entry.variants + entry.synonyms
+        val opposites = entry.antonyms.filter(::shown)
+        // « avoir la flemme » names « ne pas avoir le goût de »: on the page of « avoir le goût de » it is an opposite.
+        val named = entry.variants + entry.synonyms + entry.antonyms
         val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { link -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
         val besideTerms = beside.mapTo(HashSet()) { it.term }
@@ -209,9 +211,9 @@ fun EntryDetails(
                 others.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
             }
         }
-        if (entry.antonyms.isNotEmpty()) {
+        if (opposites.isNotEmpty()) {
             Section(stringResource(Res.string.section_opposites)) {
-                entry.antonyms.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
+                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
             }
         }
 

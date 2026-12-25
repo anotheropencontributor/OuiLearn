@@ -72,6 +72,7 @@ class DesktopBackups(private val container: DesktopContainer) {
                 true
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
+                System.err.println("OuiLearn: automatic backup: $e")
                 false
             }
         }

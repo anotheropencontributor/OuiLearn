@@ -15,12 +15,14 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.core.IOException
 import androidx.datastore.preferences.core.Preferences
 import androidx.room.Room
+import androidx.room.useWriterConnection
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.SQLiteException
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.backup.BackupActivity
+import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
@@ -339,6 +341,24 @@ class FullDiskTest {
         assertTrue(data.study.undo(undo))
         assertEquals(before, card(id))
         assertEquals(0, db.reviews().all().size)
+    }
+
+    /** The backup is in, so saying that it couldn't be read would be wrong. */
+    @Test
+    fun aRestoreThatCannotFinishAtOnceHasWorked() = runBlocking {
+        word("parler")
+        data.deckReady.value = true
+        val backup = File(folder, "backup.ouilearn").path
+        data.lessonProgress.record("a1-greetings", LessonScore(5, 5))
+        data.settings.update { it.copy(lessonCards = true) }
+        data.triageHistory.push("bus", Sort.Familiar)
+        data.backups.export(backup, null)
+        db.useWriterConnection { it.usePrepared("CREATE TRIGGER broken BEFORE UPDATE ON cards WHEN NEW.priority > OLD.priority BEGIN SELECT RAISE(ABORT, 'broken'); END") { row -> row.step() } }
+        val sentence = Entry(id = "ls-bonjour", type = EntryType.Sentence, level = Level.A1, term = "Bonjour !", en = listOf("Hello!"), tags = listOf("a1-greetings"))
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "", entries = listOf(sentence)))
+        assertEquals(0, data.restore(backup, null))
+        assertEquals(listOf("Could not add the sentences of passed lessons"), errors)
+        assertEquals(emptyList<Any>(), data.triageHistory.all())
     }
 
     /** What was waiting belongs to the progress a restore replaces, so it must not land in the restored one. */

@@ -223,6 +223,29 @@ class AppDataTest {
         assertNull(LastActivityStore(FileKeyValueStore(File(folder, "${AppData.LAST_ACTIVITY}.json").path)).current.value)
     }
 
+    /** As when the app is closed while the backup's cards are in and the rest isn't. */
+    @Test
+    fun aRestoreCutShortIsFinishedByTheNextStart() = runBlocking {
+        data.start().join()
+        data.settings.update { it.copy(lessonCards = true, listeningCards = true) }
+        data.study.addListeningCards()
+        data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
+        val backup = File(folder, "backup.ouilearn").path
+        data.backups.export(backup, null)
+        val versions = data.settings.current().deckVersions
+
+        data.backups.import(backup, null) { false }
+        suspend fun sentence() = data.database.cards().forEntry("ls-a1-greetings-bonjour-madame")
+        assertTrue(sentence().all { it.priority == 0 })
+        data.start().join()
+        assertTrue(sentence().any { it.priority > 0 })
+        assertEquals(versions, data.settings.current().deckVersions)
+
+        data.restore(backup, null)
+        assertEquals(versions, data.settings.current().deckVersions)
+        assertTrue(sentence().any { it.priority > 0 })
+    }
+
     @Test
     fun aRestoreWaitsForABackupThatHoldsTheData() = runBlocking {
         data.start().join()

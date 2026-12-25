@@ -187,29 +187,30 @@ class AppData(
      */
     override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
         routine.beforeRestore()
-        val notesKept = backups.import(source, password)
-        // A backup from an older version can use IDs that have been renamed since.
-        ids.update()
-        // One from before 2.0.0 has two words on one card. Left to the next start if it fails.
-        try {
-            splitter.run()
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            log("Could not copy progress to the cards that were split", e)
+        backups.import(source, password) {
+            // The backup is in by now, so a step that fails is left to the next start.
+            // A backup from an older version can use IDs that have been renamed since.
+            val moved = tried("move progress to renamed IDs") { ids.update() }
+            // One from before 2.0.0 has two words on one card.
+            val split = tried("copy progress to the cards that were split") { splitter.run() }
+            val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
+            // A backup made before the days the goal was met were kept has them worked out from its reviews.
+            tried("work out the days the daily goal was met") { routine.catchUpDays() }
+            triageHistory.clear()
+            lastActivity.clear()
+            readingPositions.clear()
+            moved && split && added
         }
-        addPassedLessonSentences()
-        // A backup made before the days the goal was met were kept has them worked out from its reviews.
-        // The backup is in by now, so a failure here only leaves that to the next start.
-        try {
-            routine.catchUpDays()
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            log("Could not work out the days the daily goal was met", e)
-        }
-        triageHistory.clear()
-        lastActivity.clear()
-        readingPositions.clear()
-        notesKept
+    }
+
+    /** Runs a step that may fail, and says whether it worked. */
+    private suspend fun tried(what: String, step: suspend () -> Unit): Boolean = try {
+        step()
+        true
+    } catch (e: Exception) {
+        if (e is CancellationException) throw e
+        log("Could not $what", e)
+        false
     }
 
     /**

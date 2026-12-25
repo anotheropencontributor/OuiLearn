@@ -201,22 +201,23 @@ fun EntryDetails(
         // A synonym that only names the word gives way to the line that opens its card.
         val besideTerms = beside.mapTo(HashSet()) { it.word.term }
         val regional = entry.variants.filter { it.region != Region.All && shown(it) && it.term !in besideTerms }
+        val cards = if (onOpenEntry != null) namedCards(entry) else emptyMap()
         val others = (entry.variants.filter { it.region == Region.All } + entry.synonyms).filter { shown(it) && it.term !in besideTerms }
 
         if (regional.isNotEmpty() || beside.isNotEmpty()) {
             Section(stringResource(Res.string.section_regional)) {
                 regional.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
-                beside.forEach { AlternativeLine(it.word, settings, onSpeak, onOpenEntry, it.wording) }
+                beside.forEach { AlternativeLine(it.word, settings, onSpeak, onOpenEntry, wording = it.wording) }
             }
         }
         if (others.isNotEmpty()) {
             Section(stringResource(Res.string.section_other_ways)) {
-                others.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
+                others.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, it.card ?: cards[it.term]) }
             }
         }
         if (opposites.isNotEmpty()) {
             Section(stringResource(Res.string.section_opposites)) {
-                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
+                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, it.card ?: cards[it.term]) }
             }
         }
 
@@ -299,6 +300,14 @@ private fun regionalWords(entry: Entry): List<WordBeside> {
     return words
 }
 
+/** The cards the word's synonyms and opposites open, where the deck doesn't name them: « content » on « heureux ». */
+@Composable
+private fun namedCards(entry: Entry): Map<String, String> {
+    val deck = appContainer().deck
+    val cards by produceState(emptyMap<String, String>(), entry) { value = deck.namedBeside(entry) }
+    return cards
+}
+
 /** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». */
 @Composable
 private fun DifferencesSection(entry: Entry) {
@@ -354,8 +363,15 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (String) -> Unit, onOpenEntry: ((id: String, term: String) -> Unit)?, wording: String? = null) {
-    val card = alt.card
+private fun AlternativeLine(
+    alt: Alternative,
+    settings: Settings,
+    onSpeak: (String) -> Unit,
+    onOpenEntry: ((id: String, term: String) -> Unit)?,
+    /** The card a tap opens. */
+    card: String? = alt.card,
+    wording: String? = null,
+) {
     val presses = remember { MutableInteractionSource() }
     val open = if (card == null || onOpenEntry == null) {
         Modifier

@@ -303,6 +303,22 @@ class DeckRepositoryTest {
     }
 
     @Test
+    fun aSynonymAndAnOppositeOpenTheirCardsAndChangeNothingElse() = runBlocking {
+        fun word(id: String, term: String, en: String, synonyms: List<String> = emptyList(), antonyms: List<String> = emptyList()) = Entry(
+            id = id, type = EntryType.Word, level = Level.A1, term = term, en = listOf(en), pos = "adjectif",
+            synonyms = synonyms.map { Alternative(it) }, antonyms = antonyms.map { Alternative(it) },
+        )
+        val happy = word("heureux", "heureux", "happy", synonyms = listOf("content", "ravi", "joyeux"), antonyms = listOf("triste"))
+        val entries = listOf(happy, word("content", "content", "pleased"), word("triste", "triste", "sad"), word("${DeckRepository.CUSTOM_PREFIX}1", "joyeux", "mine"))
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = entries))
+        assertEquals("a learner's own card doesn't count", mapOf("content" to "content", "triste" to "triste"), deck.namedBeside(happy))
+        assertEquals(emptyMap<String, String>(), deck.namedBeside(deck.get("triste")!!))
+        // A link in the entry would hold « content » back on the day « heureux » starts.
+        assertEquals(happy, deck.get("heureux"))
+        assertEquals(emptyList<Alternative>(), deck.taughtBeside("content"))
+    }
+
+    @Test
     fun aNounsCardIsTheOneOfItsGender() = runBlocking {
         val nouns = listOf(
             Entry(id = "tour", type = EntryType.Word, level = Level.A2, term = "tour", en = listOf("turn; tower"), pos = "nom", gender = Gender.Both),

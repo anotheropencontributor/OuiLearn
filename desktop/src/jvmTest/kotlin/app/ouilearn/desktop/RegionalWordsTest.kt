@@ -29,7 +29,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
 
-/** Two words for one thing have a card each, and the page of one opens the other. */
+/** Two words for one thing have a card each, and the page of one opens the other. So does that of a synonym or an opposite. */
 @OptIn(ExperimentalTestApi::class)
 class RegionalWordsTest {
     @Test
@@ -100,6 +100,20 @@ class RegionalWordsTest {
             waitFor("avec")
             click("avec")
             waitFor("Add to my cards")
+        }
+    }
+
+    @Test
+    fun aWordsPageOpensItsSynonymsAndOpposites() = withApp(Region.France) { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.LookUp("complexe"), onLaunchHandled = {}) }
+            click("complexe")
+            click("compliqué")
+            waitFor("complicated, intricate, convoluted")
+            click("facile")
+            waitFor("easy, simple")
+            click("Back")
+            waitFor("complicated, intricate, convoluted")
         }
     }
 

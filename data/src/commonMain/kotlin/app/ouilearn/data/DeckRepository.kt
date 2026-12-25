@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
@@ -40,6 +41,7 @@ class DeckRepository(
     private val kept = KeptLists()
     private val shownTerms = kept.list<Map<String, String>>()
     private val taughtBeside = kept.list<Map<String, List<WordBeside>>>()
+    private val spellings = kept.list<Map<String, List<String>>>()
 
     val finder = WordFinder(db, content, kept)
     val answers = AnswerWords(db, content, kept)
@@ -86,6 +88,26 @@ class DeckRepository(
             entry.variants.groupBy { it.card }.mapNotNull { (card, names) -> named[card]?.let { it.id to WordBeside.of(entry, names, it) } }
         }.groupBy({ it.first }, { it.second })
     }[id].orEmpty()
+
+    /**
+     * The cards that [entry]'s synonyms and opposites open, by the word as it is written there. Only
+     * the bundled cards count: a learner's own card may give the word any meaning. What a tap opens is
+     * all this decides, see [AlternativeCards].
+     */
+    suspend fun namedBeside(entry: Entry): Map<String, String> {
+        val named = entry.synonyms + entry.antonyms
+        if (named.isEmpty()) return emptyMap()
+        val ids = spellings.get {
+            db.entries().glosses().filterNot { it.id.startsWith(CUSTOM_PREFIX) }
+                .flatMap { word -> AlternativeCards.keys(word.term).map { it to word.id } }
+                .groupBy({ it.first }, { it.second })
+        }
+        val found = named.associateWith { alt -> AlternativeCards.lookups(alt).flatMap { ids[it].orEmpty() }.distinct() }
+        val cards = getAll(found.values.flatten().distinct())
+        return withContext(Dispatchers.Default) {
+            found.mapNotNull { (alt, ids) -> AlternativeCards.cardFor(alt, entry, ids.mapNotNull(cards::get))?.let { alt.term to it } }.toMap()
+        }
+    }
 
     fun observeNote(id: String): Flow<String?> = db.notes().observe(id)
 

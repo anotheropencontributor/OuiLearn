@@ -16,8 +16,11 @@ import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.answer.WordDifferences
 import app.ouilearn.core.deck.AlsoListedAs
+import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
@@ -38,6 +41,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.fail
 import kotlinx.serialization.json.Json
@@ -287,6 +291,49 @@ class BundledDeckTest {
             }
         }
         assertEquals(emptyList(), wrong)
+    }
+
+    private val byKey by lazy {
+        all.filter { it.type != EntryType.Sentence }.flatMap { e -> AlternativeCards.keys(e.term).map { it to e } }.groupBy({ it.first }, { it.second })
+    }
+
+    /** What a tap opens on [id]'s page for each synonym and opposite that has a card. */
+    private fun opened(id: String): Map<String, String> {
+        val entry = all.single { it.id == id }
+        return (entry.synonyms + entry.antonyms).mapNotNull { alt ->
+            AlternativeCards.cardFor(alt, entry, candidates(alt.term))?.let { alt.term to it }
+        }.toMap()
+    }
+
+    private fun candidates(term: String): List<Entry> =
+        AlternativeCards.lookups(Alternative(term)).flatMap { byKey[it].orEmpty() }.distinctBy { it.id }
+
+    @Test
+    fun aSynonymOrOppositeOpensTheCardOfItsOwnKind() {
+        assertEquals("lx-gros-adj", opened("lx-mince-adj")["gros"])
+        assertEquals("lx-fidele-adj", opened("lx-loyal-adj")["fidèle"])
+        assertEquals("lx-mort-noun", opened("lx-trepas-noun")["mort"])
+        assertEquals("lx-mort-adj", opened("lx-vivant-adj")["mort"])
+        assertEquals("lx-tromper-verb", opened("lx-meprendre-verb")["se tromper"])
+        assertEquals("se-rendre-compte", opened("lx-realiser-verb")["se rendre compte"])
+        assertNull(opened("lx-voiture-noun")["caisse"], "its card is a cash register")
+        assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
+        assertNull(opened("lx-gourer-verb")["se planter"], "the card of planter doesn't teach it")
+    }
+
+    /** The list is for words the rules would open. One whose word has gone, or that opens nothing anyway, leaves it. */
+    @Test
+    fun everyWordKeptFromItsCardStillNeedsIt() {
+        val byId = all.associateBy { it.id }
+        val unneeded = AlternativeCards.OTHER_SENSES.flatMap { (id, terms) ->
+            val entry = byId[id]
+            terms.filter { term ->
+                val alt = entry?.let { e -> (e.synonyms + e.antonyms).firstOrNull { it.term == term && it.card == null } }
+                // Under an ID that isn't on the list, only the rules decide.
+                alt == null || AlternativeCards.cardFor(alt, entry.copy(id = "$id-unlisted"), candidates(term).filter { it.id != id }) == null
+            }.map { "$id: $it" }
+        }
+        assertEquals(emptyList(), unneeded, "Remove these from AlternativeCards.OTHER_SENSES")
     }
 
     /** A regional word that has a card is linked from the card that names it, so neither is a dead end. */

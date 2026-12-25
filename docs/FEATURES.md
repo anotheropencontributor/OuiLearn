@@ -225,6 +225,7 @@ The page leads with the word, its meaning, and **Add to my cards**, or how its c
 - `SentencePairs` cuts a paragraph and its English into sentences, and gives them only when both sides have the same number. So a sentence never stands over the wrong English.
 - A sentence shows only when the word finder reads the word there as this card and as nothing else.
 - The sentences are for the page. They never become part of a card. A word of the learner's own that is in no lesson or text has a button to write a sentence for it instead.
+- A synonym or an opposite opens its card with a tap, like the words of the other region, when `DeckRepository.namedBeside` finds one that is certain (`core/deck/AlternativeCards.kt`). The arrow beside a word shows that it has one. On a study card they stay plain, because opening a page there would leave the session.
 - The learner's note, once there is one, stands above the sentences. Without one, **Add a note** opens the field in place. **Reviews** says when the last one was, and opens each card's figures.
 - That note saves itself half a second after the last letter, and when the page is left. Under it are the free notes the word was added from, then those written beside its page.
 - A card of the learner's own has the tag **My card**, and is one of their cards from the start. Deleting it can be undone, with its note.

@@ -214,6 +214,7 @@
     <string name="today_short_text">Short text</string>
     <string name="today_minute">When you have a minute</string>
     <string name="today_your_words">Your words so far</string>
+    <string name="today_expressions">Expressions at your level</string>
     <string name="today_back_title">Good to see you again</string>
     <plurals name="today_back_line">
         <item quantity="one">%1$d card came due while you were away.</item>

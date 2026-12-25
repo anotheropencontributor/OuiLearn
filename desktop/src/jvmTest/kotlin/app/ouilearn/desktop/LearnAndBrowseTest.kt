@@ -277,7 +277,6 @@ class LearnAndBrowseTest {
         }
     }
 
-    /** With only one kind of words so far, or one topic left over, nothing stands beside an empty half. Three kinds share a row. */
     /** Without words, a column for My notes alone would be nearly empty. */
     @Test
     fun withoutWordsMyNotesStandsWithTheOtherPlaces() = withApp { app ->
@@ -294,6 +293,7 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** With only one kind of words so far, or one topic left over, nothing stands beside an empty half. Three kinds share a row. */
     @Test
     fun aTileAloneTakesTheWholeWidth() = withApp { app ->
         val (_, known, unsure) = runBlocking {

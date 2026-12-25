@@ -11,10 +11,20 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -29,6 +39,8 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
@@ -42,6 +54,7 @@ import app.ouilearn.data.LastActivity
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDay
+import app.ouilearn.data.appClock
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
@@ -501,6 +514,91 @@ class TodayTest {
                 assertTrue(shows("Le or la?") && shows("Topics") && shows("Conjugation") && shows("Expressions"))
                 assertEquals(0f, scrollRoom(), "$width by $height")
             }
+        }
+    }
+
+    /** With no words to list yet, a maximised window has expressions to read, and a smaller one keeps its room for the text. */
+    @Test
+    fun theFirstDayFillsALargeWindowWithExpressions() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        val expressions = runBlocking {
+            val settings = app.container.settings.current()
+            val day = StudyDay(settings.dayStartHour).dayNumber(appClock.now().toEpochMilliseconds())
+            app.container.deck.trainers.expressionsToRead(Level.A1, settings.region, day, 12)
+        }
+        assertEquals(12, expressions.map { it.id }.toSet().size)
+        for ((width, height, count) in listOf(Triple(1280, 800, 0), Triple(1920, 1000, 8), Triple(1920, 1080, 12))) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("When you have a minute")
+                waitForIdle()
+                assertEquals(count > 0, shows("Expressions at your level"), "$width by $height")
+                assertEquals(count, onAllNodes(hasClickAction() and SemanticsMatcher("an expression") { node ->
+                    expressions.any { item -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == item.meanings.first().replace('\'', '’') } }
+                }).fetchSemanticsNodes().size, "$width by $height")
+                assertEquals(0f, scrollRoom(), "$width by $height")
+            }
+        }
+    }
+
+    /** The list takes only what is left: a longer text still shows whole, and tiles added or a lesson left halfway don't push it off the window. */
+    @Test
+    fun theExpressionsLeaveTheRestOfTheFirstDayItsRoom() = withApp({ it.copy(startLevel = Level.B1) }) { app ->
+        fun page(what: String, lesson: Boolean = false) = runDesktopComposeUiTest(width = 1920, height = 1080) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            if (lesson) waitFor("Continue")
+            waitForIdle()
+            val layouts = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { node ->
+                buildList { val _ = node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(this) }.firstOrNull()
+            }
+            val text = layouts.maxBy { it.layoutInput.text.length }
+            assertTrue(text.layoutInput.text.length > 200, "$what: the text is on the page")
+            assertFalse(text.didOverflowHeight, "$what: the short text shows whole")
+            assertEquals(0f, scrollRoom(), what)
+        }
+        page("as it is")
+        val lesson = runBlocking { app.container.content.lessons().lessons.last { it.level == Level.A2 }.id }
+        app.container.lastActivity.record(ActivityKind.Lesson, lesson)
+        page("with a lesson left halfway", lesson = true)
+        app.container.lastActivity.finished(ActivityKind.Lesson, lesson)
+        runBlocking { app.container.settings.update { it.copy(todayTiles = (listOf(TodayTile.ShortText) + TodayTile.entries).distinct().take(9).map { tile -> tile.name }) } }
+        page("with nine tiles")
+    }
+
+    /** The expressions are read when a window is first large enough for them, and the tiles don't go away meanwhile. */
+    @Test
+    fun aWindowMadeLargerKeepsItsTilesAndOpensAnExpression() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        runDesktopComposeUiTest(width = 1920, height = 1080) {
+            var size by mutableStateOf(IntSize(1000, 1080))
+            setContent {
+                val window = LocalWindowInfo.current
+                val resized = object : WindowInfo by window {
+                    override val containerSize get() = size
+                }
+                CompositionLocalProvider(LocalWindowInfo provides resized) {
+                    Box(Modifier.size(size.width.dp, size.height.dp)) { Screens(app, launch = null, onLaunchHandled = {}) }
+                }
+            }
+            waitFor("Le or la?")
+            waitForIdle()
+            assertFalse(shows("Expressions at your level"))
+            mainClock.autoAdvance = false
+            size = IntSize(1920, 1080)
+            waitUntil(timeoutMillis = 30_000) {
+                mainClock.advanceTimeByFrame()
+                assertTrue(shows("Le or la?"), "the tiles stay")
+                shows("Expressions at your level")
+            }
+            mainClock.autoAdvance = true
+            waitForIdle()
+            val list = onAllNodes(named("Expressions at your level")).onFirst().fetchSemanticsNode().boundsInRoot.bottom
+            val row = onAllNodes(hasClickAction()).fetchSemanticsNodes().filter { it.boundsInRoot.top >= list }.minBy { it.boundsInRoot.top }
+            val (french, english) = row.config[SemanticsProperties.Text].map { it.text }
+            onAllNodes(hasText(french) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            waitFor("Back")
+            assertTrue(shows(french) && shows(english, substring = true), "$french opens its card")
+            click("Back")
+            waitFor("Expressions at your level")
         }
     }
 

@@ -148,7 +148,6 @@ import app.ouilearn.ui.res.today_study_reviews
 import app.ouilearn.ui.res.today_study_split
 import app.ouilearn.ui.res.today_tomorrow
 import app.ouilearn.ui.res.today_tomorrow_more
-import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
@@ -728,13 +727,13 @@ internal fun SlippingPanel(words: List<SlippingWord>, columns: Boolean, onPracti
     }
 }
 
-/** The words the learner has so far, in the first days. [columns] puts them side by side. */
+/** The [words] the learner has so far in the first days, or on the very first day expressions to read, under [title]. [columns] puts them side by side. */
 @Composable
-internal fun FirstWordsPanel(words: List<SlippingWord>, columns: Boolean, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+internal fun FirstWordsPanel(title: String, words: List<SlippingWord>, columns: Boolean, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
     Panel(modifier.fillMaxWidth()) {
         // The rows have room of their own above and below their words.
         Column(Modifier.padding(start = Spacing.l, top = Spacing.l, end = Spacing.l, bottom = Spacing.s)) {
-            Text(stringResource(Res.string.today_your_words), style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
+            Text(title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.semantics { heading() })
             if (columns && words.size > 1) SideBySide(words, onOpen) else WordRows(words, onOpen)
         }
     }

@@ -45,9 +45,12 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
@@ -104,10 +107,12 @@ import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.nav_today
 import app.ouilearn.ui.res.today_continue
 import app.ouilearn.ui.res.today_edit
+import app.ouilearn.ui.res.today_expressions
 import app.ouilearn.ui.res.today_minute
 import app.ouilearn.ui.res.today_practice
 import app.ouilearn.ui.res.today_practice_notes
 import app.ouilearn.ui.res.today_taken_off
+import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
@@ -443,19 +448,39 @@ internal fun TodayScreen(
                             }
                             if (beside && !stepsFirst && !columnsBelow) routineCard(Modifier)
                             val firstSteps: @Composable () -> Unit = {
-                                if (tiles != null) {
+                                // Read before the tiles show, since they can stand under them. Tiles that show already, in a window made larger, don't go away for it.
+                                val expressions = if (layout == TodayLayout.Wide && studying.firstDays == 0) vm.expressions.collectAsStateWithLifecycle().value else emptyList()
+                                var tilesShown by remember { mutableStateOf(false) }
+                                if (tiles != null && (expressions != null || tilesShown)) {
+                                    SideEffect { tilesShown = true }
                                     // On a phone one text is enough. A wide window has the start of the short one, beside the four tiles.
                                     val first = if (text != null && !(phone && next is Step.ToText)) TodayTile.ShortText else TodayTile.Expressions
                                     val shown = TodayTiles.own(saved).ifEmpty { TodayTiles.forFirstDays(onFirstDays, first) }
                                     val open = text.takeIf { !phone && TodayTile.ShortText in shown }
                                     val alongside = layout == TodayLayout.Wide && open != null && shown.size > 1
                                     // What the panels above leave on a wide window. The list of words takes only the rows that fit whole.
-                                    val below = high - ABOVE_THE_TILES
+                                    // The routine's steps stand beside studying, and then its card isn't there to make room for.
+                                    val below = high + (if (stepsFirst) ROUTINE_CARD else 0.dp) - ABOVE_THE_TILES - when (chosen?.resume) {
+                                        null -> 0.dp
+                                        is Step.ToText -> CONTINUE_TEXT
+                                        else -> CONTINUE_LESSON
+                                    }
                                     val wordRows = ((below - LOWEST_TILE * 2 - WORDS_HEADING) / WORD_ROW).toInt().coerceIn(2, 4)
+                                    // More of them only once the short text shows whole and every tile has its room. Large text makes every row higher.
+                                    val textHeight = if (open == null || layout != TodayLayout.Wide) 0.dp else TEXT_HEADING + linesHigh(shortTextLines(open, if (alongside) half else room))
+                                    val tilesHeight = when {
+                                        alongside -> (LOWEST_TILE + TILE_GAP) * (shown.size / 2)
+                                        open == null -> minOf(windowHeight / 4, HIGHEST_ON_A_COMPUTER) * ((shown.size + 3) / 4)
+                                        else -> 0.dp
+                                    }
+                                    val spare = below - taller * LINES_OVER_THE_WORDS - maxOf(textHeight, tilesHeight) - WORDS_HEADING
+                                    val roomyRows = if (largeText()) 0 else (spare / WORD_ROW).toInt().coerceIn(0, 6)
+                                    // On the first day there are no words yet, and a large window has expressions to read in their place.
+                                    val toRead = !expressions.isNullOrEmpty() && roomyRows >= EXPRESSION_ROWS
                                     val beneath = when (layout) {
                                         TodayLayout.Side -> emptyList()
-                                        TodayLayout.Wide -> words.takeLast(wordRows * 2)
-                                        else -> words
+                                        TodayLayout.Wide -> if (toRead) expressions.orEmpty().take(roomyRows * 2) else words.takeLast(maxOf(wordRows, roomyRows) * 2)
+                                        else -> words.takeLast(WORDS_ON_A_TABLET)
                                     }
                                     val left = below - (if (beneath.isEmpty()) 0.dp else WORDS_HEADING + WORD_ROW * ((beneath.size + 1) / 2))
                                     PracticeSection(shown, board, onAdd = { addTile(shown, it) }, first = true, modifier = Modifier.entrance(rememberEntrance(3))) {
@@ -472,6 +497,7 @@ internal fun TodayScreen(
                                                     ShortTextTile(text, lines, board.moving, onOpen, { takeOff(shown, TodayTile.ShortText) }.takeIf { shown.size > 1 }, modifier)
                                                 }
                                             },
+                                            title = stringResource(if (toRead) Res.string.today_expressions else Res.string.today_your_words),
                                             words = beneath,
                                             alongside = alongside,
                                             gap = columnGap,
@@ -573,11 +599,12 @@ private fun PracticeSection(
 
 /**
  * The first days on a wide window: the start of a very short text ([reading]), the [tiles] below it or
- * [alongside], and the learner's [words] so far.
+ * [alongside], and a panel of [words] with their [title].
  */
 @Composable
 private fun FirstDays(
     reading: (@Composable (Modifier) -> Unit)?,
+    title: String,
     words: List<SlippingWord>,
     alongside: Boolean,
     gap: Dp,
@@ -585,7 +612,7 @@ private fun FirstDays(
     tiles: @Composable (Modifier) -> Unit,
 ) {
     val learned: @Composable () -> Unit = {
-        if (words.isNotEmpty()) FirstWordsPanel(words, columns = true, { onOpen(EntryRoute(it)) })
+        if (words.isNotEmpty()) FirstWordsPanel(title, words, columns = true, { onOpen(EntryRoute(it)) })
     }
     Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
         if (alongside) {
@@ -618,6 +645,19 @@ private val ABOVE_THE_TILES = 346.dp
 private val WORDS_HEADING = 52.dp
 private val WORD_ROW = 49.dp
 
+/** **Continue** above the tiles, with a lesson or with two lines of a text. */
+private val CONTINUE_LESSON = 128.dp
+private val CONTINUE_TEXT = 188.dp
+
+/** How many lines there are one under the other above the list of words, without those of the short text. */
+private const val LINES_OVER_THE_WORDS = 10
+
+/** With fewer rows than this, expressions to read aren't worth the lines they take from the text. */
+private const val EXPRESSION_ROWS = 3
+
+/** How many of the first words an upright tablet lists. */
+private const val WORDS_ON_A_TABLET = 8
+
 /** What the panel of a text has around its lines, less the gap between two tiles. */
 private val TEXT_HEADING = 74.dp
 
@@ -627,6 +667,9 @@ private val FOUR_ACROSS = 240.dp
 /** How many lines of French fit in [height], and never fewer than two. */
 @Composable
 private fun linesIn(height: Dp): Int = with(LocalDensity.current) { (height / ExampleStyle.lineHeight.toDp()).toInt().coerceAtLeast(2) }
+
+@Composable
+private fun linesHigh(lines: Int): Dp = with(LocalDensity.current) { ExampleStyle.lineHeight.toDp() * lines }
 
 /** From this width, on the wide layout, Today shows two columns unless the window is higher than it is wide: tablets in landscape and desktop windows. */
 private val TWO_COLUMNS = 840.dp

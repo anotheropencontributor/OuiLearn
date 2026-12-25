@@ -246,6 +246,7 @@
     <string name="today_short_text">Texte court</string>
     <string name="today_minute">Quand vous avez une minute</string>
     <string name="today_your_words">Vos mots jusqu’ici</string>
+    <string name="today_expressions">Des expressions de votre niveau</string>
     <string name="today_back_title">Quel plaisir de vous revoir</string>
     <plurals name="today_back_line">
         <item quantity="one">%1$d carte vous attend.</item>

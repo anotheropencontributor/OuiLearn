@@ -702,7 +702,7 @@ class BrowseViewModel(
     }
 }
 
-private val EntryRow.isWord: Boolean get() = type == EntryType.Word.name
+internal val EntryRow.isWord: Boolean get() = type == EntryType.Word.name
 
 internal val BrowseItem.isExpression: Boolean get() = this is BrowseItem.Entry && !browseRow.row.isWord
 

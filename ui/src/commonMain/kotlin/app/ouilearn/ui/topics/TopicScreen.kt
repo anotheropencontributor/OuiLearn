@@ -11,6 +11,9 @@
 
 package app.ouilearn.ui.topics
 
+import androidx.compose.runtime.remember
+import app.ouilearn.ui.res.search_expressions
+import app.ouilearn.ui.browse.isWord
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -215,7 +218,7 @@ class TopicViewModel(
 }
 
 /**
- * One topic: how far the learner is, a way to practise it or put it in focus, and all its words.
+ * One topic: how far the learner is, a way to practise it or put it in focus, and all its words, then its expressions.
  * [onBack] is null where the page stands beside the list of topics.
  */
 @Composable
@@ -231,6 +234,7 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
         },
     ) { padding ->
         val shown = ui ?: return@PageScaffold
+        val parts = remember(shown.words) { shown.words.partition { it.row.isWord } }
         val list = rememberLazyListState()
         BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
             val columns = ((maxWidth / LocalDensity.current.fontScale + COLUMN_GAP) / COLUMN_WIDTH).toInt().coerceIn(1, MOST_COLUMNS)
@@ -248,16 +252,20 @@ fun TopicScreen(id: String, onBack: (() -> Unit)?, onPractise: () -> Unit, onOpe
                     item(key = "head") {
                         TopicHead(shown, titled = onBack == null, onPractise, onFocus = { choosing = true }, onCounts = { vm.setPracticeCounts(it) })
                     }
-                    item(key = "words") { WordsHeading(shown.words) { vm.add(it) } }
-                    items(shown.words.chunked(columns), key = { it.first().row.id }) { pair ->
-                        Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP), modifier = Modifier.height(IntrinsicSize.Min)) {
-                            pair.forEach { word ->
-                                Column(Modifier.weight(1f).fillMaxHeight()) {
-                                    WordRow(word, onAdd = { vm.add(listOf(word.row.id)) }, { onOpenEntry(word.row.id) }, Modifier.weight(1f))
-                                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    val (words, expressions) = parts
+                    listOf(Res.string.search_words to words, Res.string.search_expressions to expressions).forEach { (title, part) ->
+                        if (part.isEmpty()) return@forEach
+                        item(key = title.key) { WordsHeading(stringResource(title), part) { vm.add(it) } }
+                        items(part.chunked(columns), key = { it.first().row.id }) { pair ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP), modifier = Modifier.height(IntrinsicSize.Min)) {
+                                pair.forEach { word ->
+                                    Column(Modifier.weight(1f).fillMaxHeight()) {
+                                        WordRow(word, onAdd = { vm.add(listOf(word.row.id)) }, { onOpenEntry(word.row.id) }, Modifier.weight(1f))
+                                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                                    }
                                 }
+                                repeat(columns - pair.size) { Spacer(Modifier.weight(1f)) }
                             }
-                            repeat(columns - pair.size) { Spacer(Modifier.weight(1f)) }
                         }
                     }
                 }
@@ -360,14 +368,14 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
 }
 
 @Composable
-private fun WordsHeading(words: List<TopicWord>, onAdd: (List<String>) -> Unit) {
+private fun WordsHeading(title: String, words: List<TopicWord>, onAdd: (List<String>) -> Unit) {
     val next = words.filter { it.canAdd }.take(BATCH).map { it.row.id }
     Row(
         Modifier.fillMaxWidth().padding(top = Spacing.l).heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        GroupHeading(stringResource(Res.string.search_words), Modifier.weight(1f))
+        GroupHeading(title, Modifier.weight(1f))
         if (next.isNotEmpty()) {
             TextButton(
                 onClick = { onAdd(next) },

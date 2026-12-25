@@ -24,8 +24,8 @@ import kotlinx.serialization.Serializable
 /** The one search, over words, grammar, lessons, practice, situations, texts, and pages. */
 @Serializable object SearchRoute
 
-/** The word list, with [query] typed. [show] (a [WordGroup] name) opens it on one group, [byLevel] on the learner's level, most common words first, and [part] (a [ListPart] name) on only its words or its expressions. */
-@Serializable data class WordsRoute(val query: String = "", val show: String? = null, val byLevel: Boolean = false, val part: String? = null)
+/** The word list, with [query] typed. [show] (a [WordGroup] name) opens it on one group, [byLevel] on the learner's level, most common words first, and [part] (a [ListPart] name) on only its words or its expressions. [level] lists that level alone, and of it with [started] only what the learner has begun. */
+@Serializable data class WordsRoute(val query: String = "", val show: String? = null, val byLevel: Boolean = false, val part: String? = null, val level: String? = null, val started: Boolean = false)
 
 @Serializable object GrammarRoute
 @Serializable data class GrammarPointRoute(val id: String)

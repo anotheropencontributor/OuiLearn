@@ -11,6 +11,8 @@
 
 package app.ouilearn.ui.lessons
 
+import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.grammar.title
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.Arrangement
@@ -535,9 +537,10 @@ private fun LearnPage(
                         }
                     }
                 }
-                if (ui.before.isNotEmpty() || (ui.done && hasLinks(ui))) {
+                if (ui.point != null || ui.before.isNotEmpty() || (ui.done && hasLinks(ui))) {
                     item {
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                            RelatedLinks(stringResource(Res.string.grammar_title), listOfNotNull(ui.point?.let { AppLink(LinkKind.Grammar, it.id, it.title(french)) }), onOpenLink)
                             RelatedLinks(stringResource(Res.string.grammar_builds_on), ui.before.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
                             if (ui.done) LessonLinks(ui, french, onOpenLink)
                         }

@@ -228,7 +228,9 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
             LinkKind.Situation -> SituationRoute(link.id)
             LinkKind.Mistake -> MistakeRoute(link.id)
             LinkKind.Reading -> ReadingRoute(link.id)
-            LinkKind.Topic -> StudyRoute(link.id)
+            LinkKind.Topic -> TopicRoute(link.id)
+            LinkKind.TopicPractice -> StudyRoute(link.id)
+            LinkKind.Grammar -> GrammarPointRoute(link.id)
             LinkKind.Conjugation -> ConjugationRoute(link.id)
             LinkKind.Gender -> GenderDrillRoute(infinite = false)
             LinkKind.Expressions -> PhraseRoute(PhraseKind.Expressions.name, link.id)
@@ -424,14 +426,16 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         }
         is MistakeRoute -> {
             swipe(true) {
-                MistakeScreen(
-                    route.id,
-                    onBack = { nav.close() },
-                    onPractise = { nav.open(DrillRoute(it)) },
-                    onOpenLesson = { nav.open(LessonRoute(it)) },
-                    onOpenLink = openLink,
-                    onOpenNote = { nav.open(it) },
-                )
+                Tappable(nav) {
+                    MistakeScreen(
+                        route.id,
+                        onBack = { nav.close() },
+                        onPractise = { nav.open(DrillRoute(it)) },
+                        onOpenLesson = { nav.open(LessonRoute(it)) },
+                        onOpenLink = openLink,
+                        onOpenNote = { nav.open(it) },
+                    )
+                }
             }
         }
         is DrillRoute -> Tappable(nav) {
@@ -571,6 +575,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(onBack = { nav.close() }) } }
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
+            onOpenWords = { nav.open(it) },
             onEditRoutine = { nav.open(RoutineRoute) },
             onAddStep = { nav.open(RoutineAddRoute()) },
             onOpenStep = { openStep(it) },

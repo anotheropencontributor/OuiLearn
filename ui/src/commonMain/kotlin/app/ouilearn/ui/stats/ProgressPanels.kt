@@ -11,6 +11,11 @@
 
 package app.ouilearn.ui.stats
 
+import app.ouilearn.ui.browse.WordGroup
+import app.ouilearn.ui.WordsRoute
+import app.ouilearn.ui.components.Chevron
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -138,9 +143,9 @@ internal val LevelProgress.finished: Boolean get() = total > 0 && known >= total
 internal fun levelsUnderWay(levels: List<LevelProgress>, startLevel: Level): List<LevelProgress> =
     levels.filter { it.known + it.learning + it.unsure > 0 || it.level == startLevel.name }
 
-/** The words the learner knows, how that is moving, and each level's share. */
+/** The words the learner knows, how that is moving, and each level's share. The number and the levels open the words they count. */
 @Composable
-internal fun KnownPanel(o: Overview, startLevel: Level, modifier: Modifier = Modifier) {
+internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute) -> Unit, modifier: Modifier = Modifier) {
     val growth = rememberGrowth(durationMs = 800)
     var showDone by rememberSaveable { mutableStateOf(false) }
     var showRule by rememberSaveable { mutableStateOf(false) }
@@ -149,13 +154,25 @@ internal fun KnownPanel(o: Overview, startLevel: Level, modifier: Modifier = Mod
     val lines = levelsUnderWay(o.levels, startLevel)
     val (done, underWay) = lines.partition { it.finished }
     val room = shareRoom(lines.map { it.known to it.total })
+    val level: @Composable (LevelProgress, () -> Float) -> Unit = { l, grown ->
+        val begun = l.learning + l.unsure
+        LevelRow(l.level, l.known, begun, l.total, room, onOpen = { onOpenWords(WordsRoute(level = l.level, started = l.known + begun > 0)) }, grown)
+    }
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(start = 16.dp, end = 16.dp, top = Spacing.m, bottom = Spacing.xs)) {
             Beside(
                 main = {
-                    Column(Modifier.semantics(mergeDescendants = true) { heading() }) {
-                        Text(grouped(o.wordsKnown), style = MaterialTheme.typography.displaySmall)
-                        Text(pluralStringResource(Res.plurals.progress_words_known, o.wordsKnown), style = MaterialTheme.typography.titleMedium)
+                    val opens = if (o.wordsKnown == 0) Modifier else Modifier.clickable(role = Role.Button) { onOpenWords(WordsRoute(show = WordGroup.Known.name)) }
+                    Row(
+                        Modifier.clip(MaterialTheme.shapes.medium).then(opens).semantics(mergeDescendants = true) { heading() },
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
+                    ) {
+                        Column(Modifier.weight(1f, fill = false)) {
+                            Text(grouped(o.wordsKnown), style = MaterialTheme.typography.displaySmall)
+                            Text(pluralStringResource(Res.plurals.progress_words_known, o.wordsKnown), style = MaterialTheme.typography.titleMedium)
+                        }
+                        if (o.wordsKnown > 0) Chevron()
                     }
                 },
             ) {
@@ -173,15 +190,15 @@ internal fun KnownPanel(o: Overview, startLevel: Level, modifier: Modifier = Mod
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Column(Modifier.padding(top = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                underWay.forEach { LevelRow(it.level, it.known, it.learning + it.unsure, it.total, room) { growth.value } }
+            Column(Modifier.padding(top = Spacing.s)) {
+                underWay.forEach { level(it) { growth.value } }
                 if (underWay.any { it.learning + it.unsure > 0 }) BarKey()
             }
             if (done.isNotEmpty()) {
                 TextLink(pluralStringResource(Res.plurals.progress_levels_done, done.size, inWords(done.map { it.level })), showDone) { showDone = !showDone }
                 Unfold(showDone) {
-                    Column(Modifier.padding(bottom = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                        done.forEach { LevelRow(it.level, it.known, it.learning + it.unsure, it.total, room) { 1f } }
+                    Column(Modifier.padding(bottom = Spacing.s)) {
+                        done.forEach { level(it) { 1f } }
                     }
                 }
             }
@@ -236,14 +253,18 @@ private fun TextLink(text: String, open: Boolean, onClick: () -> Unit) {
  * are as long as each other. [grown] is how far the bars have grown as the page opens.
  */
 @Composable
-internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room: Dp, grown: () -> Float) {
+internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room: Dp, onOpen: (() -> Unit)? = null, grown: () -> Float) {
     val fill = MaterialTheme.colorScheme.primary
     val pale = paleFill()
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     val share = stringResource(Res.string.progress_share, grouped(done), grouped(total))
     val spoken = "$level, $share" + if (learning > 0) ", " + stringResource(Res.string.progress_learning, grouped(learning)) else ""
     Row(
-        Modifier.fillMaxWidth().readAs(spoken),
+        if (onOpen == null) {
+            Modifier.fillMaxWidth().readAs(spoken)
+        } else {
+            Modifier.fillMaxWidth().clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onOpen).heightIn(min = 48.dp).semantics(mergeDescendants = true) {}.readAs(spoken)
+        },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
@@ -258,6 +279,7 @@ internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room:
             drawRoundRect(fill, size = Size(width(done), size.height), cornerRadius = CornerRadius(size.height / 2))
         }
         Text(share, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End, modifier = Modifier.width(room))
+        if (onOpen != null) Chevron()
     }
 }
 

@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -142,7 +143,11 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     Situation(RoutineKind.Situations),
     Mistake(RoutineKind.Mistakes),
     Reading(RoutineKind.Readings),
+    /** A topic's page. */
     Topic,
+    /** The words of a topic, asked at once. */
+    TopicPractice,
+    Grammar,
     Conjugation(RoutineKind.Conjugation),
     Gender(RoutineKind.LeOuLa),
     Expressions(RoutineKind.Expressions),
@@ -169,7 +174,11 @@ fun RelatedLinks(title: String, links: List<AppLink>, onOpen: (AppLink) -> Unit,
                     label = { Text(if (link.asWritten) link.label else fr(link.label), modifier = Modifier.padding(vertical = 6.dp)) },
                     leadingIcon = {
                         Icon(
-                            link.kind.routine?.activity?.icon ?: if (link.kind == LinkKind.Topic) Icons.Outlined.Category else Icons.Outlined.Translate,
+                            link.kind.routine?.activity?.icon ?: when (link.kind) {
+                                LinkKind.Topic, LinkKind.TopicPractice -> Icons.Outlined.Category
+                                LinkKind.Grammar -> Icons.Outlined.Spellcheck
+                                else -> Icons.Outlined.Translate
+                            },
                             contentDescription = null,
                             modifier = Modifier.size(AssistChipDefaults.IconSize),
                         )
@@ -201,7 +210,7 @@ fun practiceLinks(practice: Practice, topics: List<Topic>, french: Boolean): Lis
             links += AppLink(linkKind, Practice.idKey(ids), stringResource(kind.title), asWritten = true)
         }
     }
-    topics.forEach { links += AppLink(LinkKind.Topic, it.id, it.title(french)) }
+    topics.forEach { links += AppLink(LinkKind.TopicPractice, it.id, it.title(french)) }
     return links
 }
 

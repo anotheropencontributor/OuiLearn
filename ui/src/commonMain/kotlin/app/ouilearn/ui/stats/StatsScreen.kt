@@ -58,6 +58,7 @@ import app.ouilearn.data.RoutineTracker
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
+import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.LargePageWidth
@@ -168,6 +169,7 @@ internal fun statsViewModel(): StatsViewModel =
 @Composable
 fun StatsScreen(
     onOpenEntry: (String) -> Unit,
+    onOpenWords: (WordsRoute) -> Unit,
     onEditRoutine: () -> Unit,
     onAddStep: () -> Unit,
     onOpenStep: (RoutineStep) -> Unit,
@@ -254,7 +256,7 @@ fun StatsScreen(
         left = { twoColumns ->
             val o = data ?: return@ProgressFrame
             val s = settings ?: return@ProgressFrame
-            KnownPanel(o, s.startLevel, Modifier.entrance(rememberEntrance(0)))
+            KnownPanel(o, s.startLevel, onOpenWords, Modifier.entrance(rememberEntrance(0)))
             if (twoColumns) {
                 calendar(o)
                 lastDays(o)
@@ -278,7 +280,7 @@ fun StatsScreen(
             column@{
                 val o = data ?: return@column
                 val s = settings ?: return@column
-                KnownPanel(o, s.startLevel, Modifier.entrance(rememberEntrance(0)))
+                KnownPanel(o, s.startLevel, onOpenWords, Modifier.entrance(rememberEntrance(0)))
                 lastDays(o)
                 ForecastCard(o)
             },

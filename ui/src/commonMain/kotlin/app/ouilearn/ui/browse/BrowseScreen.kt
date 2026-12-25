@@ -66,6 +66,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
@@ -161,12 +162,16 @@ enum class WordGroup(val label: StringResource, val icon: ImageVector, val count
     Own(Res.string.browse_my_cards, Icons.Outlined.EditNote, { it.own }, BrowseFilter(customOnly = true)),
 }
 
+/** What Progress counts of a level: the words known, and those being learned. */
+private val begun = setOf(Status.Learning, Status.Known, Status.Shaky, Status.Mastered)
+
 /** The search and filters the word list of [route] opens with, or null until the learner's level is known for one that needs it. */
 fun wordsStart(route: WordsRoute, settings: Settings?): BrowseFilter? {
     if (route.byLevel) return settings?.let { BrowseFilter(query = route.query, levels = setOf(it.startLevel), sort = BrowseSort.Common) }
     val group = WordGroup.entries.firstOrNull { it.name == route.show }
     val part = ListPart.entries.firstOrNull { it.name == route.part } ?: ListPart.All
-    return (group?.filter ?: BrowseFilter()).copy(query = route.query, part = part)
+    val level = Level.entries.firstOrNull { it.name == route.level }
+    return (group?.filter ?: BrowseFilter(statuses = if (route.started) begun else emptySet())).copy(query = route.query, part = part, levels = setOfNotNull(level))
 }
 
 /** A word the learner keeps forgetting, written with its article. */

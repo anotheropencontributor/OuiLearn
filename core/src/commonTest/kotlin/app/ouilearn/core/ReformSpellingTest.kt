@@ -24,6 +24,22 @@ import kotlin.test.assertTrue
 
 class ReformSpellingTest {
     @Test
+    fun aNumberMayHaveAHyphenBetweenAllItsWords() {
+        for ((older, reformed) in listOf(
+            "vingt et un" to "vingt-et-un", "j'ai trente et une cartes" to "j'ai trente-et-une cartes", "soixante et onze" to "soixante-et-onze",
+            "deux cents" to "deux-cents", "faire les quatre cents coups" to "faire les quatre-cents coups",
+            "mille neuf cent quatre-vingt-dix-huit" to "mille-neuf-cent-quatre-vingt-dix-huit",
+        )) {
+            assertTrue(ReformSpelling.same(reformed, older), "$reformed for $older")
+            assertTrue(ReformSpelling.same(older, older))
+        }
+        assertFalse(ReformSpelling.same("vingt-et-un", "vingt et onze"))
+        assertFalse(ReformSpelling.same("j'ai-deux cents", "j'ai deux cents"))
+        assertFalse(ReformSpelling.same("vingt-et moi", "vingt et moi"))
+        assertFalse(ReformSpelling.same("un-an", "un an"))
+    }
+
+    @Test
     fun aRespelledWordIsTheSameWordEitherWay() {
         for ((older, reformed) in listOf(
             "oignon" to "ognon", "des oignons" to "des ognons", "nénuphar" to "nénufar", "s'asseoir" to "s'assoir",

@@ -39,13 +39,21 @@ object ReformSpelling {
      */
     fun same(typed: String, expected: String, infinitive: String? = null): Boolean {
         if (typed == expected) return true
+        val grave = infinitive != null && takesGrave(infinitive)
+        return sameWords(typed, expected, grave) || ('-' in typed && hyphenatedNumbers(expected).let { it != expected && sameWords(typed, it, grave) })
+    }
+
+    private fun sameWords(typed: String, expected: String, grave: Boolean): Boolean {
         val a = typed.split(' ')
         val b = expected.split(' ')
-        val grave = infinitive != null && takesGrave(infinitive)
         return a.size == b.size && a.zip(b).all { (t, e) ->
             t == e || key(e, typed = false).let { it == key(t, typed = true) || (grave && it == key(doubled(t), typed = true)) }
         }
     }
+
+    /** The reform joins every word of a number: « vingt-et-un » for « vingt et un », « deux-cents » for « deux cents ». */
+    private fun hyphenatedNumbers(text: String): String =
+        text.replace(TENS_AND_ONE, "$1-et-").replace(BETWEEN_NUMBERS, "$1-")
 
     /**
      * [term] in its other spelling: the reform's when the term is written the older way (« boite » for
@@ -286,6 +294,13 @@ object ReformSpelling {
 
     /** « il étiquète », « elle ruissèlera »: è before the l or t that was doubled. */
     private val GRAVE_BEFORE_L_T = Regex("è([lt])(e|es|ent|er(?:ai|as|a|ons|ez|ont|ais|ait|ions|iez|aient))$")
+
+    private val TENS_AND_ONE = Regex("(?<!\\p{L})(vingt|trente|quarante|cinquante|soixante) et (?=(?:une?|unième|onze|onzième)(?!\\p{L}))")
+
+    private const val NUMBER = "une?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|" +
+        "vingts?|trente|quarante|cinquante|soixante|cents?|mille"
+
+    private val BETWEEN_NUMBERS = Regex("(?<!\\p{L})($NUMBER) (?=(?:$NUMBER)(?!\\p{L}))")
 
     /** Words the reform writes with è before a silent e, both ways mapped to the reformed one. */
     private val GRAVE_STEMS = listOf(

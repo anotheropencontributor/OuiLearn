@@ -21,8 +21,8 @@ plugins {
 }
 
 // Tests in every module read files where they are in the repository, not through Gradle: the decks,
-// the list of known ids, the interface strings and the database schemas. Named as inputs here, a
-// change to one of them runs the tests again. Without that, a change to a deck alone left the
+// the list of known ids, the interface strings, the database schemas, and the examples in the docs.
+// Named as inputs here, a change to one of them runs the tests again. Without that, a change to a deck alone left the
 // tests' inputs as they were, and Gradle took their last result from its build cache.
 subprojects {
     tasks.withType<Test>().configureEach {
@@ -30,6 +30,7 @@ subprojects {
         inputs.dir(root.dir("app/src/main/assets")).withPropertyName("bundledAssets").withPathSensitivity(PathSensitivity.RELATIVE)
         inputs.file(root.file("tools/known_ids.txt")).withPropertyName("knownIds").withPathSensitivity(PathSensitivity.RELATIVE)
         inputs.dir(root.dir("ui/src/commonMain/composeResources")).withPropertyName("interfaceStrings").withPathSensitivity(PathSensitivity.RELATIVE)
+        inputs.files(root.file("docs/COURSE-ROUTINES.md"), root.file("docs/TEXTS.md")).withPropertyName("docsExamples").withPathSensitivity(PathSensitivity.RELATIVE)
         inputs.dir(root.dir("data/schemas")).withPropertyName("databaseSchemas").withPathSensitivity(PathSensitivity.RELATIVE)
     }
 }

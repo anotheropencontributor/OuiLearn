@@ -290,7 +290,7 @@ class CardSplitterTest {
             app.start().join()
             assertEquals("learned after the reset, so it is its own word", CardState.New, state("week-end"))
         } finally {
-            app.finish()
+            app.quit()
             app.database.close()
         }
     }

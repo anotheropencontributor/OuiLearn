@@ -22,7 +22,9 @@ import java.nio.file.Files
 import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.job
 
 /** A database that lives only for one test, on the same SQLite the desktop build would use. */
 fun memoryDatabase(): OuiDatabase =
@@ -52,6 +54,15 @@ fun farHour(): Int = (LocalTime.now().hour + 12) % 24
 suspend fun aLaterTime() {
     val before = nowMillis()
     while (nowMillis() <= before) delay(1)
+}
+
+/**
+ * Ends the app as quitting does, and waits until nothing of it reads the database. Room closes a database
+ * that is still being read, and SQLite then crashes and takes every other test with it.
+ */
+suspend fun AppData.quit() {
+    finish()
+    scope.coroutineContext.job.cancelAndJoin()
 }
 
 /** A folder that is deleted when the JVM exits. */

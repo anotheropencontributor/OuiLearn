@@ -59,7 +59,7 @@ class DeviceFullTest {
     )
 
     private suspend fun AppData.close() {
-        finish()
+        quit()
         database.close()
     }
 

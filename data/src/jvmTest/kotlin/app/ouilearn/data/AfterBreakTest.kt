@@ -572,8 +572,7 @@ class AfterBreakTest {
             assertEquals(now - 9 * DAY, app.settings.current().afterBreak)
             assertEquals(true, app.settings.current().newWaitAfterBreak)
         } finally {
-            app.finish()
-            app.scope.coroutineContext.job.cancelAndJoin()
+            app.quit()
             app.database.close()
         }
     }

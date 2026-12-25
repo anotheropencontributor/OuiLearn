@@ -69,7 +69,7 @@ class AppDataTest {
     )
 
     private fun close(app: AppData) {
-        runBlocking { app.finish() }
+        runBlocking { app.quit() }
         app.database.close()
     }
 
@@ -274,20 +274,20 @@ class AppDataTest {
             assertTrue(runCatching { app.backups.import(backup, null, replaced = { error("closed") }) }.isFailure)
             assertEquals(20, app.settings.current().newPerDay)
             assertFalse("restoring" in app.settings.export())
-            app.finish()
+            app.quit()
 
             val next = open(database = app.database, settingsStore = store)
             val settings = next.settings.current()
             assertEquals(Triple(Region.Quebec, 7, "here"), Triple(settings.region, settings.newPerDay, settings.autoBackupFolder))
             assertTrue(settings.onboarded)
             assertEquals(emptyList<Pair<String, Sort>>(), next.triageHistory.all())
-            next.finish()
 
             // Once only: what the learner sets after that stays.
             next.settings.update { it.copy(newPerDay = 12) }
+            next.quit()
             val later = open(database = app.database, settingsStore = store)
             assertEquals(12, later.settings.current().newPerDay)
-            later.finish()
+            later.quit()
         } finally {
             close(app)
         }
@@ -310,7 +310,7 @@ class AppDataTest {
             app.backups.export(backup, null)
             app.settings.update { it.copy(newPerDay = 20, listeningCards = false) }
             assertTrue(runCatching { app.backups.import(backup, null, replaced = { error("closed") }) }.isFailure)
-            app.finish()
+            app.quit()
 
             full = true
             val next = open(database = app.database, settingsStore = store)
@@ -324,11 +324,11 @@ class AppDataTest {
             val settings = next.settings.current()
             assertEquals(7 to 33, settings.newPerDay to settings.dailyGoal)
             withTimeout(5_000) { while (next.database.cards().forEntry("lx-table-noun").none { it.direction == Direction.Listening }) delay(20) }
-            next.finish()
+            next.quit()
 
             val later = open(database = app.database, settingsStore = store)
             assertEquals(settings, later.settings.current())
-            later.finish()
+            later.quit()
         } finally {
             close(app)
         }
@@ -365,11 +365,11 @@ class AppDataTest {
         try {
             app.settings.update { it.copy(newPerDay = 20) }
             app.settings.prepareRestore(1_000, mapOf("new_per_day" to "7"))
-            app.finish()
+            app.quit()
             val next = open(database = app.database, settingsStore = store)
             assertEquals(20, next.settings.current().newPerDay)
             assertFalse(next.settings.isRestoring())
-            next.finish()
+            next.quit()
         } finally {
             close(app)
         }

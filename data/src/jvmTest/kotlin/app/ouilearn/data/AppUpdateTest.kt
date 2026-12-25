@@ -131,7 +131,7 @@ class AppUpdateTest {
         app.start().join()
         assertTrue(app.deckReady.value)
         use(app)
-        app.finish()
+        app.quit()
         app.database.close()
         assertEquals(emptyList<String>(), errors)
     }

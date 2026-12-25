@@ -84,7 +84,7 @@ class FullDiskTest {
     @After
     fun tearDown() = runBlocking {
         disk.full = false
-        data.finish()
+        data.quit()
         db.close()
     }
 

@@ -23,7 +23,8 @@ internal class WordIndex(
     grammar: List<Pair<String, MarkWord>>,
 ) {
     private val index = HashMap<String, MutableList<MarkWord>>()
-    val grammar = HashMap<String, MarkWord>()
+    /** In the order of `deck/grammar.json`, which puts « tu » before « te ». */
+    val grammar = LinkedHashMap<String, MarkWord>()
     val byId = HashMap<String, MarkWord>()
     private val conjugated = HashMap<String, List<MarkWord>>()
 

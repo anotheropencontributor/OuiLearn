@@ -101,6 +101,13 @@ object EnglishSpelling {
         return Json.encodeToString(JsonElement.serializer(), walk(Json.parseToJsonElement(text), english = false))
     }
 
+    /**
+     * [text] with each word as another variant may write it, where [convert] leaves it alone because it
+     * is a word of its own too: "practice" is also the British verb *practise*, "check" a *cheque*. For
+     * a search, which can look for both.
+     */
+    fun otherReading(text: String): String = TOKEN.replace(text) { m -> ALSO_WRITTEN[m.value] ?: m.value }
+
     /** One spelling for every variant, used to compare answers: American, word by word, in lower case. */
     fun canonical(text: String): String = TOKEN.replace(text.lowercase()) { m ->
         table[m.value]?.targets?.get(EnglishVariant.US) ?: m.value
@@ -154,6 +161,13 @@ object EnglishSpelling {
 
     /** A time as British English writes it, "7.30 p.m."; American and Canadian English write "7:30 p.m.". */
     private val CLOCK = Regex("""\b(\d{1,2})\.(\d{2})(?=\s[ap]\.m\.)""")
+
+    /** The words [table] turns into a spelling that isn't one of its keys, by that spelling: "check" for *cheque*. */
+    private val ALSO_WRITTEN: Map<String, String> by lazy {
+        val out = HashMap<String, String>()
+        for ((word, spelling) in table) spelling.targets.values.forEach { if (it !in table && it != word) out.getOrPut(it) { word } }
+        out
+    }
     private val TOKEN = Regex("[A-Za-z]+|«|»")
     private val CONTRACTIONS = listOf(
         "won't" to "will not", "can't" to "cannot", "n't" to " not", "let's" to "let us",

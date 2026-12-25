@@ -36,9 +36,13 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     private val fulls = spellings(full, strictAccents)
     private val bares = if (bare == full) emptyList() else spellings(bare, strictAccents)
 
+    /** The query as a word British English spells another way, "check" as "cheque", which only counts in a meaning. « Tiré » isn't "tire". */
+    private val otherReading = EnglishSpelling.otherReading(accented).takeIf { it != accented }
+
     val isEmpty get() = full.isEmpty()
 
-    fun matches(searchText: String) = isEmpty || fulls.any { it in searchText } || bares.any { it in searchText }
+    fun matches(searchText: String) = isEmpty || fulls.any { it in searchText } || bares.any { it in searchText } ||
+        otherReading != null && startsAWord(searchText, otherReading)
 
     /** [matches] for text as it is written, such as a verb form or a grammar word and its gloss. */
     fun matchesText(text: String) = matches(normalize(text, strictAccents))
@@ -70,7 +74,8 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     fun rank(searchText: String, leadA: Boolean = true): Int {
         val fields = searchText.split(" | ")
         val leads = if (leadA) ENGLISH_LEADS else LEADS_BUT_A
-        val withArticle = fulls.minOf { rank(fields, it, leads) }
+        val asTyped = fulls.minOf { rank(fields, it, leads) }
+        val withArticle = if (otherReading == null || asTyped < 2) asTyped else minOf(asTyped, maxOf(1, rank(fields, otherReading, leads)))
         return if (bares.isEmpty()) withArticle else minOf(withArticle, bares.minOf { rank(fields, it, leads) } + 1)
     }
 
@@ -83,11 +88,12 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     fun meaningMatch(meaning: String): Int {
         if (isEmpty) return 2
         val text = normalize(meaning, strictAccents)
-        if (fulls.any { it == text }) return 0
+        val readings = fulls + listOfNotNull(otherReading)
+        if (readings.any { it == text }) return 0
         var best = 2
         for (part in meanings(text, head = false, leads = emptyList())) {
-            if (fulls.any { it == part }) return 0
-            if (best == 2 && fulls.any { it == withoutLead(part) }) best = 1
+            if (readings.any { it == part }) return 0
+            if (best == 2 && readings.any { it == withoutLead(part) }) best = 1
         }
         return best
     }
@@ -152,7 +158,8 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
          * or moves, word by word: « boite » is « boîte », « connait » is « connaît ».
          */
         private fun spellings(q: String, strictAccents: Boolean): List<String> {
-            val out = listOf(q) + EnglishVariant.entries.map { EnglishSpelling.convert(q, it) } + ReformSpelling.searchSpellings(q)
+            val out = listOf(q) + EnglishVariant.entries.map { EnglishSpelling.convert(q, it) } +
+                ReformSpelling.searchSpellings(q) + asTheCardsWrite(q)
             if (!strictAccents) return out.distinct()
             val words = q.split(' ')
             val accented = words.indices.flatMap { i ->
@@ -162,18 +169,32 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         }
 
         /**
+         * « Casser les pieds à quelqu'un » and « ne jamais » as the cards write them: « casser les pieds
+         * à qqn », « ne… jamais ». None when the query has nothing the cards write another way.
+         */
+        private fun asTheCardsWrite(q: String): List<String> {
+            val short = q.replace(SOMEONE, "qqn").replace(SOMETHING, "qqch")
+            return listOf(short, NEGATION.replace(q, "ne… $1")).filter { it != q }
+        }
+
+        /**
          * The meanings a field lists, each without its notes in brackets: "(les pâtes) pasta, noodles"
          * gives "pasta" and "noodles", and "to run" gives "run" as well. The entry's own term, the
          * [head], is French and may hold a comma (« l'addition, s'il vous plaît »): it is only split
-         * at a slash and freed of its brackets, « avoir la flemme (de + infinitif) ».
+         * at a slash and freed of its brackets and of what goes after it, « avoir la flemme (de + infinitif) »,
+         * « tenir à + infinitif / nom ».
          */
         private fun meanings(field: String, head: Boolean, leads: List<String> = ENGLISH_LEADS): List<String> {
             val bracketed = '(' in field || '[' in field
             val text = if (bracketed) field.replace(BRACKETED, " ") else field
             val out = ArrayList<String>(4)
             if (head) {
-                if (!bracketed && '/' !in field) return out
-                for (part in text.split('/')) part.tidy()?.let { out += it }
+                if (!bracketed && '/' !in field && '+' !in field && '…' !in field) return out
+                // « tenir à + infinitif / nom » is « tenir à », and « il est temps de + infinitif / que + subjonctif » « il est temps de ».
+                val parts = text.substringBefore(" +").split('/').mapNotNull { it.replace(OUTER_DOTS, "").tidy() }
+                // « se rendre compte de / que »: one word after a phrase goes with the phrase, and isn't the entry by itself.
+                val phrase = parts.any { ' ' in it }
+                parts.filterTo(out) { !phrase || ' ' in it }
                 return out
             }
             if (!bracketed && ',' !in field && ';' !in field && '/' !in field && ' ' !in field) return out
@@ -201,6 +222,12 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         private val SPACE_AFTER_ELISION = Regex("(?<!\\p{L})(c|d|j|l|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu|presqu|quelqu|aujourd)' +(?=\\p{L})")
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
         private val SPACES = Regex(" +")
+        private val OUTER_DOTS = Regex("^[ …?!]+|[ …?!]+$")
+        private val SOMEONE = Regex("\\bquelqu'un\\b")
+        private val SOMETHING = Regex("\\bquelque chose\\b")
+
+        /** The two halves of a negation typed side by side, or with three stops. */
+        private val NEGATION = Regex("^ne ?(?:\\.{3}|…)? ?(jamais|rien|personne|aucun|aucune|pas encore|que|plus|guere|guère|ni|point)(?=$| )")
         private val NOT_A_LETTER = Regex("[()\\[\\]….,;:!?«»\"“”*/]+")
         private val BRACKETED = Regex("\\([^)]*\\)|\\[[^]]*]")
 

@@ -35,6 +35,39 @@ class BrowseSearchTest {
         assertFalse(BrowseSearch("grandmere").matches("grand-mere | grandmother"))
     }
 
+    /** The decks write British English, where "practice" and "check" are other words as well. */
+    @Test
+    fun americanSpellingsThatAreOtherWordsTooAreFound() {
+        assertEquals(1, BrowseSearch("to practice").rank("pratiquer | to practise"))
+        assertEquals(1, BrowseSearch("practice").rank("pratiquer | to practise"))
+        assertEquals(1, BrowseSearch("check").rank("cheque | cheque"))
+        assertEquals(1, BrowseSearch("check").rank("verifier | to check, to verify"))
+        assertEquals(1, BrowseSearch("meter").rank("metre | metre"))
+        assertEquals(1, BrowseSearch("story").rank("histoire | story, history"))
+        assertTrue(BrowseSearch("tire").matches("pneu | tyre"))
+        assertFalse(BrowseSearch("tiré").matches("pneu | tyre"))
+    }
+
+    @Test
+    fun aPhraseIsFoundAsItIsSaid() {
+        assertEquals(0, BrowseSearch("casser les pieds à quelqu'un").rank("casser les pieds a qqn | to annoy someone"))
+        assertTrue(BrowseSearch("penser à quelque chose").matches("penser a qqch | to think of something"))
+        for (typed in listOf("ne jamais", "ne... jamais", "ne… jamais")) assertEquals(0, BrowseSearch(typed).rank("ne… jamais | never"), typed)
+    }
+
+    /** What a construction takes isn't its name: « nom » is not « tenir à + infinitif / nom ». */
+    @Test
+    fun aConstructionIsTheWordsBeforeItsPlus() {
+        val hold = "tenir a + infinitif / nom | to insist on"
+        assertEquals(0, BrowseSearch("tenir à").rank(hold))
+        assertTrue(BrowseSearch("nom").rank(hold) > 0)
+        assertEquals(0, BrowseSearch("à ta place, je").rank("a ta place, je + conditionnel | if i were you"))
+        val realise = "se rendre compte de / que | to realise"
+        assertEquals(0, BrowseSearch("se rendre compte de").rank(realise))
+        assertTrue(BrowseSearch("que").rank(realise) > 0)
+        assertEquals(0, BrowseSearch("vous").rank("tu / vous | you"))
+    }
+
     @Test
     fun bracketsAndAccentsDoNotChangeWhereATermSorts() {
         assertEquals("ne pas pour autant", BrowseSearch.sortKey("(ne…) pas pour autant"))

@@ -108,7 +108,16 @@ class BrowseSortTest {
             Entry(id = "z5", type = EntryType.Word, level = Level.C1, term = "zorbu", en = listOf("skint"), synonyms = listOf(Alternative("à zorpa"))),
             // « pâte » and « pâté »: the same letters, other accents.
             Entry(id = "c1", type = EntryType.Word, level = Level.A1, term = "plâte", en = listOf("first glimp")),
+            // « en + participe présent » is a pattern, not the word « en », and « ne… guère » is the grammar word « ne... guère ».
+            Entry(id = "g1", type = EntryType.Word, level = Level.A1, term = "gralou", en = listOf("nothing (but the best)")),
+            Entry(id = "g2", type = EntryType.Construction, level = Level.B1, term = "en + participe présent (gérondif)", en = listOf("while (doing)")),
+            Entry(id = "g3", type = EntryType.Construction, level = Level.C1, term = "ne… guère", en = listOf("hardly")),
             Entry(id = "c2", type = EntryType.Word, level = Level.B1, term = "plâté", en = listOf("second glimp")),
+            // The word for "well" and "very", one for "but" that few learners need, and one with "come on" among its meanings.
+            Entry(id = "g4", type = EntryType.Word, level = Level.A1, term = "bilu", en = listOf("well")),
+            Entry(id = "g5", type = EntryType.Word, level = Level.C1, term = "hormu", en = listOf("but")),
+            Entry(id = "g6", type = EntryType.Word, level = Level.B2, term = "trusque", en = listOf("very")),
+            Entry(id = "g7", type = EntryType.Expression, level = Level.B2, term = "zutalou", en = listOf("come on there, no way")),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
@@ -194,6 +203,50 @@ class BrowseSortTest {
         withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { !it.strictAccentsSearch } }
         query("plat")
         assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
+    }
+
+    private suspend fun BrowseViewModel.items(): List<BrowseItem> = withTimeout(20_000) {
+        val now = filter.value
+        results.filterNotNull().first { it.filter == now }.items
+    }
+
+    /** Grammar words aren't cards, but one that means what is typed comes before the cards that only hold it. */
+    @Test
+    fun aGrammarWordIsFoundByItsMeaning() = browse {
+        for ((typed, word) in listOf("but" to "mais", "with" to "avec", "because" to "parce que", "and" to "et")) {
+            query(typed)
+            assertEquals(typed, word, items().first { it is BrowseItem.Entry || (it as BrowseItem.Grammar).word.gloss.startsWith(typed) }.displayTerm)
+        }
+        // « On » is a grammar word itself, and comes first.
+        query("on")
+        val on = items().map { it.displayTerm }
+        assertEquals("on", on.first())
+        assertTrue("sur" in on)
+        query("dès que")
+        assertEquals("dès que", items().first().displayTerm)
+    }
+
+    /** « Bah » and « ben » are "well" too, and « tout » is "very" after "all": the everyday word for it stays first. */
+    @Test
+    fun aGrammarWordGoesByItsFirstMeaningAndAfterTheCardsOfItsLevel() = browse {
+        suspend fun order(typed: String, vararg words: String): List<String> {
+            query(typed)
+            return items().map { it.displayTerm }.filter { it in words }
+        }
+        assertEquals(listOf("bilu", "bah"), order("well", "bah", "bilu"))
+        assertEquals(listOf("mais", "sauf", "hormu"), order("but", "hormu", "sauf", "mais"))
+        assertEquals(listOf("trusque", "tout"), order("very", "tout", "trusque"))
+        assertEquals(listOf("parce que", "car"), order("because", "car", "parce que"))
+        assertEquals(listOf("vous", "te"), order("you", "te", "vous"))
+        // "On" is « on » as well, but no part of what was meant.
+        assertEquals(listOf("zutalou", "on"), order("come on", "on", "zutalou"))
+    }
+
+    @Test
+    fun aGrammarWordIsLeftOutOnlyForACardOfTheSameWord() = browse {
+        val terms = items().map { it.displayTerm }
+        assertTrue("en" in terms)
+        assertEquals(listOf("ne… guère"), terms.filter { "guère" in it })
     }
 
     @Test

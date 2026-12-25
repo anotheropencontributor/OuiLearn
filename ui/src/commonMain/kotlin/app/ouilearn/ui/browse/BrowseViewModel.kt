@@ -212,12 +212,15 @@ class BrowseViewModel(
          * Terms of the hand-written and own cards. A grammar word with one of these spellings is the same
          * word as the card (« puisque », « afin de »), so it isn't listed twice. A frequency or topic card
          * that shares a spelling is another word (« car », a coach, is not « car », because), and the
-         * grammar word stays.
+         * grammar word stays. So does « en », since « en + participe présent » teaches the pattern and not the word.
          */
         val deckTerms: Set<String> = rows.filter { !it.id.startsWith(FREQUENCY_PREFIX) && !it.id.startsWith(TOPIC_PREFIX) }
-            .mapTo(HashSet()) {
-                it.term.lowercase().replace('’', '\'').substringBefore(" +").substringBefore(" (").trim()
-            }
+            .filterNot { it.type == EntryType.Construction.name && ' ' !in it.term.substringBefore(" +") }
+            .mapTo(HashSet()) { sameWord(it.term.substringBefore(" +").substringBefore(" (")) }
+
+        /** [term] as the grammar words and the cards both write it: « ne… guère » is « ne... guère ». */
+        fun sameWord(term: String): String =
+            term.lowercase().replace('’', '\'').replace("…", "...").trimEnd(' ', '.', '?', '!')
     }
 
     /** The newest rows read from the database, and the rows the list on screen was made from. */
@@ -451,7 +454,7 @@ class BrowseViewModel(
                 found += if (order != BrowseSort.BestMatch) {
                     Hit(shown, key, 0, 0)
                 } else {
-                    val byText = if (textMatch) bestMatchPlace(text, search, row) else Int.MAX_VALUE
+                    val byText = if (textMatch) bestMatchPlace(text, search, row.gloss) else Int.MAX_VALUE
                     val byForm = when {
                         form == null -> Int.MAX_VALUE
                         row.id in lookup.partial -> PLACE_FORM_START
@@ -476,13 +479,10 @@ class BrowseViewModel(
 
         // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
         // order, by level and then frequency. The other orders are applied to the whole list below.
-        val sorted: List<Hit> = when (order) {
-            BrowseSort.BestMatch -> found.sortedWith(compareBy<Hit>({ it.place }, { it.tieBreak }))
-            else -> found
-        }
+        if (order == BrowseSort.BestMatch) found.sortWith(compareBy({ it.place }, { it.tieBreak }))
         context.ensureActive()
 
-        val entryItems = sorted.map { hit ->
+        val entryItems = found.map { hit ->
             val surface = formRank[hit.row.id]?.second
             // « amie » found « ami / amie »: the row already shows it.
             val showForm = surface != null && hit.row.term.split(SHOWN_PARTS).none {
@@ -496,14 +496,14 @@ class BrowseViewModel(
             (EntryType.Connector in f.types || EntryType.Construction in f.types)
         val grammarItems = when {
             f.hidesGrammarWords && !grammarByType -> emptyList()
-            !search.isEmpty -> lookup.grammar.ifEmpty {
-                marker.allGrammarWords().filter { g -> search.matchesText("${g.term} ${g.gloss} ${g.note.orEmpty()}") }
-            }
+            // « on » is a grammar word, and "on" the meaning of another, « sur ».
+            !search.isEmpty -> (lookup.grammar + marker.allGrammarWords().filter { g -> search.matchesText("${g.term} ${g.gloss} ${g.note.orEmpty()}") })
+                .distinctBy { it.id }
             else -> marker.allGrammarWords()
         }.filter { g ->
             (!grammarByType || AlsoListedAs.typeOf(g.term) in f.types) &&
                 (f.levels.isEmpty() || g.level in f.levels) &&
-                g.term.lowercase().replace('’', '\'') !in idx.deckTerms
+                idx.sameWord(g.term) !in idx.deckTerms
         }.map { BrowseItem.Grammar(it) }
 
         val verbFormItems = if (f.includeVerbForms) {
@@ -529,8 +529,45 @@ class BrowseViewModel(
 
         val all = entryItems + grammarItems + verbFormItems
         val combined: List<BrowseItem> = when (order) {
-            BrowseSort.BestMatch ->
-                if (lookup.singleWord && lookup.grammar.isNotEmpty()) grammarItems + entryItems + verbFormItems else all
+            BrowseSort.BestMatch -> {
+                val typed = lookup.grammar.mapTo(HashSet()) { it.id }
+                fun placed(word: MarkWord): Pair<Int, Int> {
+                    // A single word that is a grammar word or a form of one comes before every card.
+                    if (lookup.singleWord && word.id in typed) return PLACE_GRAMMAR_WORD to 0
+                    val text = listOf(word.term, word.gloss).joinToString(" | ") { BrowseSearch.normalize(it, strict) }
+                    val place = bestMatchPlace(text, search, firstSense(word))
+                    return when {
+                        place == PLACE_WORD -> place to if (search.isExactly(word.term)) 0 else 2
+                        // "On" in "come on" is « on » too: after the cards that hold the phrase.
+                        word.id in typed -> minOf(place, PLACE_GRAMMAR_IN_PHRASE) to 0
+                        else -> place to 0
+                    }
+                }
+                // « mais », "but", before « sauf », "except, but", and « parce que », "because", before « car », "because, for".
+                val words = grammarItems
+                    .sortedWith(compareBy({ search.meaningMatch(firstSense(it.word).substringBefore(',')) }, { firstSense(it.word).count { c -> c == ',' } }))
+                    .map { it to placed(it.word) }
+                    .sortedWith(compareBy({ it.second.first }, { it.second.second }))
+                val merged = ArrayList<BrowseItem>(words.size + entryItems.size + verbFormItems.size)
+                var next = 0
+                // Among equal matches the cards go by level. A grammar word goes after those of its own level, so
+                // "well" is « bien » before « bah », and before the rest, so "so" is « donc » before « tellement ».
+                fun comesBefore(word: BrowseItem.Grammar, place: Pair<Int, Int>, i: Int): Boolean {
+                    val hit = found[i]
+                    return when {
+                        place.first != hit.place -> place.first < hit.place
+                        place.second != hit.tieBreak -> place.second < hit.tieBreak
+                        else -> word.levelOrdinal < entryItems[i].levelOrdinal
+                    }
+                }
+                for (i in entryItems.indices) {
+                    while (next < words.size && comesBefore(words[next].first, words[next].second, i)) merged += words[next++].first
+                    merged += entryItems[i]
+                }
+                while (next < words.size) merged += words[next++].first
+                merged += verbFormItems
+                merged
+            }
             // The database's order within each level, after the grammar words, which are the commonest of all.
             BrowseSort.Common -> (grammarItems + entryItems + verbFormItems).sortedBy { it.levelOrdinal }
             BrowseSort.Alphabetical -> all.sortedWith(compareBy({ it.sortKey }, { it.displayTerm.lowercase() }))
@@ -551,6 +588,7 @@ class BrowseViewModel(
         const val TOPIC_PREFIX = "tp-"
 
         /** The places in Best match, first to last. */
+        const val PLACE_GRAMMAR_WORD = -1
         const val PLACE_WORD = 0
         const val PLACE_FORM = 1
         const val PLACE_FIRST_MEANING = 2
@@ -559,6 +597,7 @@ class BrowseViewModel(
         const val PLACE_WORD_IN_PHRASE = 5
         const val PLACE_WORD_START = 6
         const val PLACE_FORM_START = 7
+        const val PLACE_GRAMMAR_IN_PHRASE = 10
 
         /**
          * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;
@@ -568,8 +607,8 @@ class BrowseViewModel(
          * the word; the start of a form (« firent » for "fire"); the start of another field; the
          * start of a word inside one; anywhere else. The form places come from the word finder.
          */
-        fun bestMatchPlace(text: String, search: BrowseSearch, row: EntryRow): Int = when (val rank = search.rank(text)) {
-            1 -> when (search.meaningMatch(row.gloss)) {
+        fun bestMatchPlace(text: String, search: BrowseSearch, gloss: String): Int = when (val rank = search.rank(text)) {
+            1 -> when (search.meaningMatch(gloss)) {
                 0 -> PLACE_FIRST_MEANING
                 1 -> PLACE_FIRST_MEANING_LEAD
                 // Another field may be French, where "a" was « à »: « à sec » is no meaning "sec".
@@ -577,6 +616,14 @@ class BrowseViewModel(
             }
             else -> place(rank)
         }
+
+        /**
+         * The first meaning of a grammar word, which is what its gloss has before a semicolon, without the notes in
+         * brackets: « tout » is "all" first, so "very" lists it after « très ».
+         */
+        private fun firstSense(word: MarkWord): String = word.gloss.replace(NOTES, "").substringBefore(';')
+
+        private val NOTES = Regex("""\s*\([^)]*\)""")
 
         private fun place(rank: Int): Int = when (rank) {
             0 -> PLACE_WORD

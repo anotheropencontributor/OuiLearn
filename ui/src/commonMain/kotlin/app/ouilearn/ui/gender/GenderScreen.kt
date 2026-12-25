@@ -82,6 +82,7 @@ import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FlowColumns
 import app.ouilearn.ui.components.FrenchText
@@ -566,7 +567,7 @@ private fun EndingBrowseSheet(
         ) {
             item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    FlowRow(itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             "-${rule.ending}",
                             style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
@@ -612,10 +613,8 @@ private fun EndingBrowseSheet(
                     val queued = (cardId != null && cardId in inQueue) || ex.term in addedExceptions
                     val meaning = if (french) ex.fr else ex.en
                     ListItem(
-                        content = { Text(fr(GenderTrainer.withArticle(ex.term, ex.gender))) },
-                        supportingContent = { Text(fr(meaning), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        trailingContent = {
-                            QueueButton(queued = queued) {
+                        content = {
+                            NounToAdd(fr(GenderTrainer.withArticle(ex.term, ex.gender)), fr(meaning), queued) {
                                 addedExceptionsRaw = (addedExceptions + ex.term).joinToString("\n")
                                 onAddException(ex.term, ex.gender, ex.en)
                             }
@@ -637,19 +636,30 @@ private fun EndingBrowseSheet(
             items(words, key = { it.id }) { word ->
                 val queued = word.id in inQueue
                 ListItem(
-                    content = { Text(fr(GenderTrainer.withArticle(word.term, word.gender))) },
-                    supportingContent = {
-                        if (word.meaning.isNotBlank()) {
-                            Text(en(word.meaning), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    },
-                    trailingContent = {
-                        QueueButton(queued = queued) { onAddWord(word.id) }
-                    },
+                    content = { NounToAdd(fr(GenderTrainer.withArticle(word.term, word.gender)), en(word.meaning), queued) { onAddWord(word.id) } },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                     modifier = Modifier.clickable(role = Role.Button) { onOpenEntry(word.id) },
                 )
                 HorizontalDivider()
+            }
+        }
+    }
+}
+
+/** A noun and its [meaning] with **Add** beside them, or under them where large text would break the noun in two. */
+@Composable
+private fun NounToAdd(noun: String, meaning: String, queued: Boolean, onAdd: () -> Unit) {
+    EndOrUnder(end = { QueueButton(queued, onAdd) }) {
+        Column {
+            Text(noun)
+            if (meaning.isNotBlank()) {
+                Text(
+                    meaning,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }

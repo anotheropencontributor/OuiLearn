@@ -586,15 +586,15 @@ private fun FilterGroups(filter: ReadingFilter, texts: List<ReadingText>, onChan
  */
 @Composable
 private fun FiltersHeader(filter: ReadingFilter, style: TextStyle, onChange: (ReadingFilter) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+    EndOrUnder(
+        end = {
+            if (filter.count > 0) {
+                TextButton(onClick = { onChange(filter.cleared()) }) { Text(stringResource(Res.string.reading_filters_clear)) }
+            }
+        },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
     ) {
-        Text(stringResource(Res.string.reading_filters), style = style, modifier = Modifier.weight(1f, fill = false).semantics { heading() })
-        if (filter.count > 0) {
-            TextButton(onClick = { onChange(filter.cleared()) }) { Text(stringResource(Res.string.reading_filters_clear)) }
-        }
+        Text(stringResource(Res.string.reading_filters), style = style, modifier = Modifier.semantics { heading() })
     }
 }
 

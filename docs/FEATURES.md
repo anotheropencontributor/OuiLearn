@@ -391,7 +391,7 @@ The page leads with the words known. Everything that isn't about the next step i
 - **Show my routine** on the routine page (`Routine.enabled`) takes the card away, here and on Today. **This week** then has its place on Progress, with the days the goal was met and the goal's streak, and a row at the end offers to set up a routine.
 - A wide layout has the room for the calendar and the last 30 days, so they are on the page there as well. With two columns they are on the left, under the words known, and the lessons of each level are on the right, under **Still slipping**.
 - `ProgressPartRoute` opens one of two pages (`ProgressPart`): the study calendar with the charts, and the lessons and texts with stars and points.
-- The calendar shows whole weeks for the last 18, starting on the locale's first day of the week. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
+- The calendar shows this month and the four before it (`StatsRepository.CALENDAR_MONTHS`), with weeks that start on the locale's first day. Each day is shaded as studied or as goal met, by the goal it had then (`Overview.goalDays`).
 
 ### Sharing progress
 

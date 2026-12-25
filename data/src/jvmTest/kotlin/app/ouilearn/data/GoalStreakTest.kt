@@ -29,6 +29,7 @@ import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.daysUntil
 import kotlinx.datetime.minus
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -124,6 +125,15 @@ class GoalStreakTest {
             settings.update { it.copy(dailyGoal = goal) }
             assertEquals(met, stats.overview().first().goalDays)
         }
+    }
+
+    /** Someone who goes back to the calendar's oldest month sees all of it. */
+    @Test
+    fun theOldestMonthOfTheCalendarIsWhole() = runBlocking {
+        val first = stats.overview().first().calendar.first().first
+        assertEquals(1, first.day)
+        reviews(first.daysUntil(today), 2)
+        assertEquals(first to 2, stats.overview().first().calendar.first())
     }
 
     @Test

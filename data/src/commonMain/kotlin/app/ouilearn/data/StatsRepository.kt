@@ -21,7 +21,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
 import kotlinx.coroutines.delay
@@ -125,7 +124,7 @@ data class Overview(
     val retention: Double?,
     val counts: Map<Maturity, Int>,
     val streak: Streak,
-    /** Reviews per day for the study calendar, from the first day of the week [CALENDAR_WEEKS] weeks ago to today. */
+    /** Reviews per day for the study calendar, for whole months: from the first day of the one [CALENDAR_MONTHS] months ago to today. */
     val calendar: List<Pair<LocalDate, Int>> = emptyList(),
     /** The days in [calendar] on which the daily goal was met, as it stood then. */
     val goalDays: Set<LocalDate> = emptySet(),
@@ -329,10 +328,9 @@ class StatsRepository(
         return db.reviews().keptWords(day.startOf(from), day.startOf(to.plus(1, DateTimeUnit.DAY)))
     }
 
-    /** Whole weeks, starting on the locale's first day of the week, so the calendar's rows are weekdays. */
+    /** The calendar is read by the month, so it starts with a whole one: days left out of it would look missed. */
     private fun calendar(byDay: Map<Long, Int>, today: LocalDate): List<Pair<LocalDate, Int>> {
-        val back = (today.dayOfWeek.isoDayNumber - firstDayOfWeek().isoDayNumber + 7) % 7
-        val start = today.minus(back + (CALENDAR_WEEKS - 1) * 7, DateTimeUnit.DAY)
+        val start = LocalDate(today.year, today.month, 1).minus(CALENDAR_MONTHS, DateTimeUnit.MONTH)
         return generateSequence(start) { it.plus(1, DateTimeUnit.DAY) }
             .takeWhile { it <= today }
             .map { it to (byDay[it.toEpochDays()] ?: 0) }
@@ -433,7 +431,7 @@ class StatsRepository(
 
     companion object {
         const val FORECAST_DAYS = 14
-        const val CALENDAR_WEEKS = 18
+        const val CALENDAR_MONTHS = 4
         const val HARD_WORDS = 8
         const val RECENT_DAYS = 7
         const val PACE_DAYS = 30

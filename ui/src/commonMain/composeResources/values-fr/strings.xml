@@ -2298,6 +2298,7 @@
     <string name="routine_search_lessons">Chercher une leçon</string>
     <string name="routine_search_texts">Chercher un texte</string>
     <string name="routine_full">Une routine peut contenir jusqu’à %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
+    <string name="routine_all_taken">Tout ce qui se trouve ici est déjà dans votre routine.</string>
     <string name="routine_goals_none">Pour ce qui prend des mois, comme connaître 1\u00a0000 mots</string>
     <string name="routine_goals_hint">Vos objectifs restent les vôtres quand vous changez de routine.</string>
     <string name="routine_goal_so_far">%1$s\u00a0: %2$s sur %3$s</string>

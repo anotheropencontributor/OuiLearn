@@ -2238,6 +2238,7 @@
     <string name="routine_search_lessons">Search lessons</string>
     <string name="routine_search_texts">Search texts</string>
     <string name="routine_full">A routine has room for %1$d steps. Remove one to add another.</string>
+    <string name="routine_all_taken">Everything here is already in your routine.</string>
     <string name="routine_goals_none">For what takes months, such as knowing 1,000 words</string>
     <string name="routine_goals_hint">Your goals stay yours when you change to another routine.</string>
     <string name="routine_goal_so_far">%1$s: %2$s of %3$s</string>

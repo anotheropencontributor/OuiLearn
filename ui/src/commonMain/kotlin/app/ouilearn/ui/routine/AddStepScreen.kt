@@ -80,6 +80,7 @@ import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.own_yours
 import app.ouilearn.ui.res.routine_add_step
+import app.ouilearn.ui.res.routine_all_taken
 import app.ouilearn.ui.res.routine_all_tenses
 import app.ouilearn.ui.res.routine_all_tenses_detail
 import app.ouilearn.ui.res.routine_any_lesson
@@ -219,11 +220,12 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
         val all = choices ?: return@PageScaffold
         val shownLevel = level ?: s.startLevel
         val typed = query.trim()
-        val shown = remember(all, taken, typed, shownLevel, s.strictAccentsSearch) {
+        val found = remember(all, typed, shownLevel, s.strictAccentsSearch) {
             val search = BrowseSearch(typed, s.strictAccentsSearch)
             // A search goes through every level, so a title typed whole is always found. The learner's own texts are few, and always there.
-            all.filter { it.step !in taken && if (typed.isEmpty()) it.own || it.level == null || it.level == shownLevel else search.matchesText(it.title) }
+            all.filter { if (typed.isEmpty()) it.own || it.level == null || it.level == shownLevel else search.matchesText(it.title) }
         }
+        val shown = remember(found, taken) { found.filter { it.step !in taken } }
         Column(Modifier.padding(padding).fillMaxSize()) {
             if (kind.named) {
                 SearchField(
@@ -238,7 +240,11 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
             LaunchedEffect(shownLevel, typed) { list.scrollToItem(0) }
             LazyScrollCueBox(state = list, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
                 LazyColumn(state = list, contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, bottom = Spacing.xl), modifier = Modifier.fillMaxSize()) {
-                    if (shown.isEmpty() && typed.isNotEmpty()) item { Quiet(stringResource(Res.string.search_none, typed), Modifier.padding(Spacing.m)) }
+                    if (found.isNotEmpty() && shown.isEmpty()) {
+                        item { Quiet(stringResource(Res.string.routine_all_taken), Modifier.padding(Spacing.m)) }
+                    } else if (shown.isEmpty() && typed.isNotEmpty()) {
+                        item { Quiet(stringResource(Res.string.search_none, typed), Modifier.padding(Spacing.m)) }
+                    }
                     itemsIndexed(shown, key = { _, it -> it.step.key }) { i, choice ->
                         if (i > 0) PlaceDivider()
                         ChoiceRow(choice, choice.step in done, level = typed.isNotEmpty()) { onPick(choice.step) }

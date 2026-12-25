@@ -230,9 +230,9 @@ Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the
 - a `dialogue`: speaker, French, and English
 - `exercises`:
 
-  - `gap`: a sentence with one `___`, its translation, `choices`, and the `answer`.
+  - `gap`: a sentence with one `___`, its translation, `choices`, and the `answer`. `accept` lists other words that fit, for a learner who types the gap (*manqué* for *raté*); none of them may be a choice.
   - `reply`: a `line` someone says (with `line_en`), and the right answer among `choices`.
-  - `build`: put the shuffled words in order. `extra` adds decoy tiles.
+  - `build`: put the shuffled words in order. `extra` adds decoy tiles, and `accept` lists other orders of the same words that are right too.
   - `translate`: type the French for `en`. `accept` lists other correct answers.
 
 The app shows multiple-choice answers in a shuffled order, different on each try, so the order in the file doesn't matter. Every exercise needs a `why`, shown after each answer, that says why the answer is right and, for multiple choice, what is wrong with the others. The build script checks that the words exist in the decks (hand-written entries are preferred over the frequency list), that choices contain the answer, that a gap has exactly one blank, and the France-style spacing. `LessonsTest` checks the rest: at least ten lessons per level, and in each lesson twelve examples, seven exercises, a four-line dialogue, and every exercise type.

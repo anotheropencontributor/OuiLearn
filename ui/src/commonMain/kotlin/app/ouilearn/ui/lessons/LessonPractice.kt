@@ -330,8 +330,9 @@ private fun Feedback(
     onCountRight: () -> Unit,
 ) {
     val good = result != DrillResult.Wrong
-    // A typed translation can be right in a way the lesson didn't list.
-    val overrule = if (!good && exercise.type == ExerciseType.Translate && !picked.isNullOrBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = onCountRight) else null
+    // A typed translation or word can be right in a way the lesson didn't list.
+    val unlisted = !picked.isNullOrBlank() && (exercise.type == ExerciseType.Translate || (typed && !Lessons.isWrongChoice(exercise, picked)))
+    val overrule = if (!good && unlisted) AnswerLink(stringResource(Res.string.conj_count_right), onClick = onCountRight) else null
     AnswerPanel(
         good = good,
         onNext = onNext,
@@ -349,7 +350,7 @@ private fun Feedback(
             FrenchText(fr(if (exercise.type == ExerciseType.Gap) exercise.answer else exercise.sentence), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
-        if (exercise.type == ExerciseType.Translate && exercise.accept.isNotEmpty()) {
+        if ((typed || !exercise.isChoice) && exercise.accept.isNotEmpty()) {
             Text(stringResource(Res.string.mistakes_also, exercise.accept.map { fr(it) }.joinToString(" · ")), style = MaterialTheme.typography.bodySmall)
         }
         exercise.why?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }

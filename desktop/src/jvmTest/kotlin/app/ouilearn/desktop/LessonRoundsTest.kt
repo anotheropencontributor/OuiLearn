@@ -116,6 +116,39 @@ class LessonRoundsTest : RoundTests() {
     }
 
     @Test
+    fun aTypedGapTakesOtherWordsThatFitAndCanBeCountedAsRight() {
+        val lesson = lesson("b1-travel-trouble")
+        runBlocking { container.settings.update { it.copy(lessonTypedGaps = true) } }
+        val gaps = lesson.exercises.take(3)
+        assertEquals(listOf("annulé", "retard", "raté"), gaps.map { it.answer })
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            val start = "Practise (${lesson.exercises.size} questions)"
+            waitUntil(timeoutMillis = 60_000) { onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isNotEmpty() }
+            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText(start))
+            press(start)
+            waitForIdle()
+            fun type(text: String) {
+                onAllNodes(hasSetTextAction()).onFirst().performTextInput(text)
+                onAllNodes(hasSetTextAction()).onFirst().performImeAction()
+                waitForIdle()
+            }
+            // A word the lesson doesn't list may be right; one of its own wrong choices isn't.
+            type("supprimé")
+            assertTrue(shows("Count it as right"), "${texts()}")
+            press("Next")
+            waitForIdle()
+            type("délai")
+            assertFalse(shows("Count it as right"), "${texts()}")
+            press("Next")
+            waitForIdle()
+            type("manqué")
+            assertTrue(shows("Also correct: manqué"), "${texts()}")
+            assertFalse(shows("Count it as right"))
+            assertFalse(texts().any { it.startsWith("You answered") })
+        }
+    }
+
+    @Test
     fun aGoodResultOffersTheNextLesson() {
         val lesson = lesson(plainLesson)
         var opened: String? = null

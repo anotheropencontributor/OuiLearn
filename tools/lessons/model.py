@@ -47,9 +47,15 @@ def _line(p):
     return out
 
 
-def gap(fr, en, choices, answer, why):
-    """A French sentence with ___ where the answer goes; en is the whole sentence in English."""
-    return {"type": "gap", "fr": fr, "en": en, "choices": choices, "answer": answer, "why": why}
+def gap(fr, en, choices, answer, why, accept=()):
+    """A French sentence with ___ where the answer goes; en is the whole sentence in English.
+
+    accept lists other words that fit, for a learner who types the gap. None of them is a choice.
+    """
+    out = {"type": "gap", "fr": fr, "en": en, "choices": choices, "answer": answer, "why": why}
+    if accept:
+        out["accept"] = list(accept)
+    return out
 
 
 def reply(line, line_en, choices, answer, en, why):
@@ -57,9 +63,11 @@ def reply(line, line_en, choices, answer, en, why):
     return {"type": "reply", "line": line, "line_en": line_en, "choices": choices, "answer": answer, "en": en, "why": why}
 
 
-def build(answer, en, extra=(), why=None):
-    """Put the words of answer in order. extra are words that don't belong."""
+def build(answer, en, extra=(), why=None, accept=()):
+    """Put the words of answer in order. extra are words that don't belong, accept other right orders."""
     out = {"type": "build", "en": en, "answer": answer}
+    if accept:
+        out["accept"] = list(accept)
     if extra:
         out["extra"] = list(extra)
     if why:

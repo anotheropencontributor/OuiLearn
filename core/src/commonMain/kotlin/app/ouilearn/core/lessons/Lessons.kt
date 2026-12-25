@@ -103,6 +103,7 @@ data class Exercise(
     val line: String? = null,
     @SerialName("line_en") val lineEn: String? = null,
     val choices: List<String> = emptyList(),
+    /** Other right answers: whole sentences, other orders of the tiles, or other words for a gap that is typed. */
     val accept: List<String> = emptyList(),
     val extra: List<String> = emptyList(),
     val why: String? = null,
@@ -186,13 +187,16 @@ object Lessons {
     /**
      * A typed gap: case, spacing and punctuation don't count; a missing accent is a slip unless [strictAccents].
      * One that makes a wrong choice of the exercise, « fut » for « fût », is as wrong as picking it.
+     * [Exercise.accept] lists the other words that fit, « manqué » for « raté ».
      */
     fun checkTyped(exercise: Exercise, given: String, strictAccents: Boolean = false): DrillResult {
-        fun check(answer: String, strict: Boolean) = Mistakes.check(Drill(prompt = exercise.en, answer = answer), given, strict)
-        val result = check(exercise.answer, strictAccents)
-        val isWrongChoice = result == DrillResult.AccentSlip && exercise.choices.any { it != exercise.answer && check(it, strict = true) == DrillResult.Correct }
-        return if (isWrongChoice) DrillResult.Wrong else result
+        val result = Mistakes.check(Drill(prompt = exercise.en, answer = exercise.answer, accept = exercise.accept), given, strictAccents)
+        return if (result == DrillResult.AccentSlip && isWrongChoice(exercise, given)) DrillResult.Wrong else result
     }
+
+    /** Whether [given] is one of the exercise's own wrong choices. */
+    fun isWrongChoice(exercise: Exercise, given: String): Boolean =
+        exercise.choices.any { it != exercise.answer && Mistakes.check(Drill(prompt = exercise.en, answer = it), given, strictAccents = true) == DrillResult.Correct }
 
     private val closing = Regex("""\s*([?!.…]+)$""")
     private val whitespace = Regex("""\s+""")
@@ -225,7 +229,8 @@ object Lessons {
         return shuffled
     }
 
-    fun checkTiles(exercise: Exercise, picked: List<String>): Boolean = picked == tiles(exercise.answer)
+    fun checkTiles(exercise: Exercise, picked: List<String>): Boolean =
+        (listOf(exercise.answer) + exercise.accept).any { picked == tiles(it) }
 
     /**
      * A practice round: the lesson's own exercises in their written order, which goes from

@@ -66,6 +66,11 @@ def check(lesson, problems):
             problems.append(f"{lid}: a gap needs exactly one {GAP}: {ex['fr']}")
         if kind == "build" and len(ex["answer"].split()) < 2:
             problems.append(f"{lid}: a sentence to build needs at least two words: {ex['answer']}")
+        for other in ex.get("accept", []):
+            if kind == "gap" and other in ex["choices"]:
+                problems.append(f"{lid}: « {other} » is a choice, so it can't be accepted too: {ex['fr']}")
+            if kind == "build" and sorted(other.rstrip(" ?!.…").split()) != sorted(ex["answer"].rstrip(" ?!.…").split()):
+                problems.append(f"{lid}: another order must have the same words as « {ex['answer']} »: « {other} »")
     for text in json.dumps(lesson, ensure_ascii=False).split('"'):
         if "  " in text or " ," in text:
             problems.append(f"{lid}: odd spacing in « {text} »")

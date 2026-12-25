@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 17,
+ "version": 18,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -450,6 +450,12 @@
     },
     {
      "term": "Ça vaut combien ?"
+    },
+    {
+     "term": "Combien ça fait ?"
+    },
+    {
+     "term": "Quel est le prix ?"
     }
    ],
    "tags": [
@@ -1321,6 +1327,12 @@
     },
     {
      "term": "Je vais prendre ça."
+    },
+    {
+     "term": "Je vais le prendre."
+    },
+    {
+     "term": "Je vais la prendre."
     }
    ],
    "tags": [
@@ -2274,6 +2286,12 @@
    "synonyms": [
     {
      "term": "J'ai terminé mon livre."
+    },
+    {
+     "term": "J'ai fini de lire mon livre."
+    },
+    {
+     "term": "J'ai terminé de lire mon livre."
     }
    ],
    "tags": [
@@ -3979,6 +3997,12 @@
     },
     {
      "term": "Je vous téléphonerai demain."
+    },
+    {
+     "term": "Je vais te téléphoner demain."
+    },
+    {
+     "term": "Je vais vous téléphoner demain."
     }
    ],
    "tags": [
@@ -5164,6 +5188,15 @@
     },
     {
      "term": "Quels sont vos atouts ?"
+    },
+    {
+     "term": "Quels sont tes points forts ?"
+    },
+    {
+     "term": "Quelles sont tes forces ?"
+    },
+    {
+     "term": "Quels sont tes atouts ?"
     }
    ],
    "tags": [
@@ -5524,6 +5557,12 @@
    "synonyms": [
     {
      "term": "Si j'avais du temps, j'apprendrais le piano."
+    },
+    {
+     "term": "Si j'avais le temps, j'apprendrais à jouer du piano."
+    },
+    {
+     "term": "Si j'avais du temps, j'apprendrais à jouer du piano."
     }
    ],
    "tags": [
@@ -5622,6 +5661,9 @@
    "synonyms": [
     {
      "term": "Je pense souvent à ça."
+    },
+    {
+     "term": "Je pense souvent à cela."
     }
    ],
    "tags": [
@@ -5917,6 +5959,12 @@
     },
     {
      "term": "Pouvez-vous me donner un coup de main ?"
+    },
+    {
+     "term": "Est-ce que tu peux me donner un coup de main ?"
+    },
+    {
+     "term": "Est-ce que vous pouvez me donner un coup de main ?"
     }
    ],
    "tags": [
@@ -6371,6 +6419,12 @@
     },
     {
      "term": "Les prix ont augmenté de 5 pour cent."
+    },
+    {
+     "term": "Les prix ont monté de cinq pour cent."
+    },
+    {
+     "term": "Les prix ont monté de 5 %."
     }
    ],
    "tags": [
@@ -7148,6 +7202,12 @@
    "synonyms": [
     {
      "term": "Même s'il pleut, nous y allons."
+    },
+    {
+     "term": "On y va même s'il pleut."
+    },
+    {
+     "term": "Nous y allons même s'il pleut."
     }
    ],
    "tags": [
@@ -7636,6 +7696,9 @@
     },
     {
      "term": "Qu'est-ce que c'est que ce truc ?"
+    },
+    {
+     "term": "C'est quoi, ce machin ?"
     }
    ],
    "tags": [

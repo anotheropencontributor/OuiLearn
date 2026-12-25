@@ -203,9 +203,10 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         val desktop = Desktop.getDesktop()
         if (desktop.isSupported(Desktop.Action.APP_ABOUT)) desktop.setAboutHandler { open(Launch.About) }
         if (desktop.isSupported(Desktop.Action.APP_PREFERENCES)) desktop.setPreferencesHandler { open(Launch.Page(4)) }
-        if (desktop.isSupported(Desktop.Action.APP_QUIT_HANDLER)) desktop.setQuitHandler { _, response ->
-            response.cancelQuit()
-            exitApplication()
+        if (desktop.isSupported(Desktop.Action.APP_QUIT_HANDLER)) {
+            // Not answered: macOS waits for the app to end, and cancelQuit would call off the log-out,
+            // restart or shutdown that asked for it.
+            desktop.setQuitHandler { _, _ -> exitApplication() }
         }
     }
 

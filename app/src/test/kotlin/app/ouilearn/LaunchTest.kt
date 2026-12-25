@@ -13,6 +13,7 @@ package app.ouilearn
 
 import android.app.Application
 import android.content.Intent
+import android.net.Uri
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.OwnTextForm
@@ -26,6 +27,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.measureTime
@@ -68,6 +71,33 @@ class LaunchTest {
         // The text-selection menu says "look up", whatever is selected.
         val selected = Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, "premier\nsecond")
         assertEquals(Launch.LookUp("premier"), Launch.from(selected))
+    }
+
+    /** A file manager shares a text file without its text beside it. */
+    @Test
+    fun aSharedTextFileIsRead() {
+        val resolver = RuntimeEnvironment.getApplication().contentResolver
+        val file = Uri.parse("content://org.example.files/cours.txt")
+        fun shared(bytes: ByteArray): Launch? {
+            shadowOf(resolver).registerInputStream(file, bytes.inputStream())
+            return Launch.fromFile(resolver, file)
+        }
+        val intent = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, file)
+        assertEquals(file, sharedFile(intent))
+        val text = "Cours déplacé\nà jeudi !"
+        assertEquals(Launch.Keep(text), shared(text.toByteArray()))
+        assertEquals(Launch.Keep(text), shared("\uFEFF$text".toByteArray()))
+        assertEquals(Launch.Keep(text), shared(text.toByteArray(Charsets.UTF_16)))
+        assertEquals(Launch.Keep(text), shared(text.toByteArray(charset("windows-1252"))))
+        assertEquals(Launch.LookUp("grenouille"), shared("grenouille\n".toByteArray()))
+        // One that is far too long comes cut, never inside a letter.
+        assertEquals(499_999, (shared("é".repeat(700_000).toByteArray()) as Launch.Keep).text.length)
+        assertEquals(500_000, (shared(("a" + "é".repeat(700_000)).toByteArray()) as Launch.Keep).text.length)
+        assertEquals(null, shared(ByteArray(0)))
+        assertEquals(null, Launch.fromFile(resolver, Uri.parse("content://org.example.files/gone.txt")))
+        // The text beside a file comes first, and only another app's file is read.
+        assertEquals(null, sharedFile(Intent(intent).putExtra(Intent.EXTRA_TEXT, "chat")))
+        assertEquals(null, sharedFile(Intent(intent).putExtra(Intent.EXTRA_STREAM, Uri.parse("file:///data/data/app.ouilearn/files/x"))))
     }
 
     /** A routine someone sent opens as one, shared or selected, whatever stands around its code. */

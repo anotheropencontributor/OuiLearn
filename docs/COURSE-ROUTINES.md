@@ -374,8 +374,8 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `texto-de-montreal` | Un texto de Montréal | OuiLearn | 60 | Québec
 - `mot-sur-le-frigo` | Un mot sur le frigo | OuiLearn | 60 | France
 - `petites-annonces` | Petites annonces | OuiLearn | 60 | France
+- `grenouille-boeuf-simple` | La grenouille et le bœuf | Jean de La Fontaine, retold | 80
 - `laitiere-simple` | La laitière et le pot au lait | Jean de La Fontaine, retold | 80
-- `grenouille-boeuf-simple` | La grenouille et le bœuf | Jean de La Fontaine, retold | 90
 - `corbeau-renard-simple` | Le corbeau et le renard | Jean de La Fontaine, retold | 90
 - `loup-cigogne-simple` | Le loup et la cigogne | Jean de La Fontaine, retold | 90
 - `chien-fromage-simple` | Le chien et le fromage | Marie de France, retold | 90

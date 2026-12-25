@@ -1,5 +1,5 @@
 {
- "version": 26,
+ "version": 27,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -278,6 +278,95 @@
    ]
   },
   {
+   "id": "grenouille-boeuf-simple",
+   "level": "A1",
+   "kind": "retold",
+   "title": "La grenouille et le bœuf",
+   "title_en": "The Frog and the Ox",
+   "author": "Jean de La Fontaine",
+   "work": "Fables, livre I, fable 3",
+   "year": 1668,
+   "form": "fable",
+   "theme": "literature",
+   "note": "Retold in simple A1 French after La Fontaine's 1668 fable poking fun at envy and trying to look bigger than you are.",
+   "paragraphs": [
+    {
+     "fr": "Une petite grenouille voit un bœuf dans un pré. Il est très grand et très fort.",
+     "en": "A little frog sees an ox in a meadow. He is very big and very strong."
+    },
+    {
+     "fr": "La grenouille n'est pas grande : elle est grosse comme un œuf. Mais elle veut être aussi grande que le bœuf.",
+     "en": "The frog is not big: she is the size of an egg. But she wants to be as big as the ox."
+    },
+    {
+     "fr": "Elle respire fort et elle gonfle. « Regarde-moi, ma sœur ! Est-ce que c'est assez ? »",
+     "en": "She breathes in hard and puffs up. \"Look at me, sister! Is that enough?\""
+    },
+    {
+     "fr": "« Non ! » répond sa sœur. La grenouille gonfle encore. « Et maintenant ? » « Pas encore ! »",
+     "en": "\"No!\" replies her sister. The frog puffs up again. \"And now?\" \"Not yet!\""
+    },
+    {
+     "fr": "La grenouille fait un dernier effort… et elle éclate !",
+     "en": "The frog makes one last effort… and she bursts!"
+    },
+    {
+     "fr": "C'est dangereux de vouloir être trop grand !",
+     "en": "It's dangerous to want to be too big!"
+    }
+   ],
+   "glossary": [
+    {
+     "term": "grenouille",
+     "en": "frog"
+    },
+    {
+     "term": "bœuf",
+     "en": "ox",
+     "card": "lx-boeuf-noun"
+    },
+    {
+     "term": "gonfler",
+     "en": "to puff up, to swell"
+    },
+    {
+     "term": "éclater",
+     "en": "to burst"
+    }
+   ],
+   "lessons": [
+    "a1-family",
+    "a1-likes"
+   ],
+   "topics": [
+    "culture"
+   ],
+   "questions": [
+    {
+     "question": "Que veut la grenouille ?",
+     "question_en": "What does the frog want?",
+     "choices": [
+      "être aussi grande que le bœuf",
+      "manger dans le pré",
+      "parler au bœuf"
+     ],
+     "answer": "être aussi grande que le bœuf",
+     "why": "« Elle veut être aussi grande que le bœuf. »"
+    },
+    {
+     "question": "Comment finit la grenouille ?",
+     "question_en": "How does the frog end up?",
+     "choices": [
+      "Elle éclate.",
+      "Elle devient grande.",
+      "Elle part avec sa sœur."
+     ],
+     "answer": "Elle éclate.",
+     "why": "She puffs herself up one last time « et elle éclate ! »"
+    }
+   ]
+  },
+  {
    "id": "laitiere-simple",
    "level": "A1",
    "kind": "retold",
@@ -365,95 +454,6 @@
      ],
      "answer": "Perrette saute de joie.",
      "why": "« Elle saute de joie… et le pot tombe. »"
-    }
-   ]
-  },
-  {
-   "id": "grenouille-boeuf-simple",
-   "level": "A1",
-   "kind": "retold",
-   "title": "La grenouille et le bœuf",
-   "title_en": "The Frog and the Ox",
-   "author": "Jean de La Fontaine",
-   "work": "Fables, livre I, fable 3",
-   "year": 1668,
-   "form": "fable",
-   "theme": "literature",
-   "note": "Retold in simple A1 French after La Fontaine's 1668 fable poking fun at envy and trying to look bigger than you are.",
-   "paragraphs": [
-    {
-     "fr": "Une petite grenouille voit un bœuf dans un pré. Il est très grand et très fort.",
-     "en": "A little frog sees an ox in a meadow. He is very big and very strong."
-    },
-    {
-     "fr": "La grenouille n'est pas grande : elle est grosse comme un œuf. Mais elle veut être aussi grande que le bœuf.",
-     "en": "The frog is not big: she is the size of an egg. But she wants to be as big as the ox."
-    },
-    {
-     "fr": "Elle respire fort et elle gonfle. « Regarde-moi, ma sœur ! Est-ce que c'est assez ? »",
-     "en": "She breathes in hard and puffs up. \"Look at me, sister! Is that enough?\""
-    },
-    {
-     "fr": "« Non ! » répond sa sœur. La grenouille gonfle encore. « Et maintenant ? » « Pas encore ! »",
-     "en": "\"No!\" replies her sister. The frog puffs up again. \"And now?\" \"Not yet!\""
-    },
-    {
-     "fr": "La grenouille fait un dernier effort… et elle éclate !",
-     "en": "The frog makes one last effort… and she bursts!"
-    },
-    {
-     "fr": "Vouloir être plus grand qu'on ne l'est finit souvent mal.",
-     "en": "Wanting to be bigger than you are often ends badly."
-    }
-   ],
-   "glossary": [
-    {
-     "term": "grenouille",
-     "en": "frog"
-    },
-    {
-     "term": "bœuf",
-     "en": "ox",
-     "card": "lx-boeuf-noun"
-    },
-    {
-     "term": "gonfler",
-     "en": "to puff up, to swell"
-    },
-    {
-     "term": "éclater",
-     "en": "to burst"
-    }
-   ],
-   "lessons": [
-    "a1-family",
-    "a1-likes"
-   ],
-   "topics": [
-    "culture"
-   ],
-   "questions": [
-    {
-     "question": "Que veut la grenouille ?",
-     "question_en": "What does the frog want?",
-     "choices": [
-      "être aussi grande que le bœuf",
-      "manger dans le pré",
-      "parler au bœuf"
-     ],
-     "answer": "être aussi grande que le bœuf",
-     "why": "« Elle veut être aussi grande que le bœuf. »"
-    },
-    {
-     "question": "Comment finit la grenouille ?",
-     "question_en": "How does the frog end up?",
-     "choices": [
-      "Elle éclate.",
-      "Elle devient grande.",
-      "Elle part avec sa sœur."
-     ],
-     "answer": "Elle éclate.",
-     "why": "She puffs herself up one last time « et elle éclate ! »"
     }
    ]
   },
@@ -1331,7 +1331,7 @@
    "questions": [
     {
      "question": "Depuis quand le chauffage ne marche-t-il plus ?",
-     "question_en": "Since when has the heating not been working?",
+     "question_en": "When did the heating stop working?",
      "choices": [
       "depuis jeudi",
       "depuis six mois",
@@ -1748,7 +1748,7 @@
     },
     {
      "fr": "« Ne vendez jamais les terres de la famille, leur a-t-il dit. Il y a un trésor caché dedans. Je ne sais pas où, mais avec du courage, vous allez le trouver. »",
-     "en": "\"Never sell the family's land,\" he told them. \"There's a treasure hidden in it. I don't know where, but with some courage you'll find it.\""
+     "en": "\"Never sell the family's land,\" he told them. \"There's a treasure hidden in it. I don't know where, but with some effort you'll find it.\""
     },
     {
      "fr": "« Retournez le champ après la moisson. Creusez partout, ne laissez aucune place sans la travailler. »",
@@ -1970,7 +1970,7 @@
     }
    ],
    "lessons": [
-    "a2-went",
+    "a2-plans",
     "a2-object-pronouns"
    ],
    "topics": [
@@ -2113,7 +2113,7 @@
    "note": "Retold in simple A2 French after chapter 4 of Les Malheurs de Sophie (1858) by the Comtesse de Ségur. Each chapter of the book is one of Sophie's mistakes and what she learns from it; here she owns up so that a servant isn't punished for her. Many chapters end with a punishment, which was normal in children's books of the time.",
    "paragraphs": [
     {
-     "fr": "La maman de Sophie avait des petits poissons dans un bol d'eau. Elle les aimait beaucoup, et elle leur donnait du pain chaque matin.",
+     "fr": "La maman de Sophie avait de petits poissons dans un bol d'eau. Elle les aimait beaucoup, et elle leur donnait du pain chaque matin.",
      "en": "Sophie's mother had some little fish in a bowl of water. She loved them very much, and she gave them bread every morning."
     },
     {
@@ -2740,7 +2740,7 @@
      "en": "Prince Désir was born, and his nose was enormous. But everyone at the palace told him: \"You have a magnificent nose! All heroes had big noses.\" So the prince was very pleased with his nose."
     },
     {
-     "fr": "À vingt ans, il a vu le portrait de la princesse Mignone et il l'a aimée. Mais quand il a voulu lui baiser la main, l'enchanteur est arrivé et il a enlevé la princesse.",
+     "fr": "À vingt ans, il a vu le portrait de la princesse Mignone et il est tombé amoureux d'elle. Mais quand il a voulu lui baiser la main, l'enchanteur est arrivé et il a enlevé la princesse.",
      "en": "At twenty he saw a portrait of Princess Mignone and fell in love with her. But when he went to kiss her hand, the wizard arrived and carried the princess off."
     },
     {
@@ -2922,7 +2922,7 @@
    "year": 1668,
    "form": "fable",
    "theme": "literature",
-   "note": "Retold in simple B1 French after La Fontaine's 1668 fable about flexibility: the reed bends in the storm while the mighty oak snaps.",
+   "note": "Retold in simple B1 French after La Fontaine's 1668 fable about flexibility: the reed bends in the storm while the mighty oak is torn up by its roots.",
    "paragraphs": [
     {
      "fr": "Un jour, un grand chêne a dit à un petit roseau qui poussait près de l'eau : « Tu as vraiment de quoi te plaindre de la nature. Le moindre vent te fait plier la tête. »",
@@ -5025,7 +5025,7 @@
     },
     {
      "term": "m'en allant promener",
-     "en": "as I went out walking (old word order for en m'en allant me promener)"
+     "en": "as I went out walking (an old way of saying en allant me promener)"
     },
     {
      "term": "lui ya",
@@ -6454,7 +6454,7 @@
    "paragraphs": [
     {
      "fr": "L'année 1866 fut marquée par un événement bizarre, un phénomène inexpliqué et inexplicable que personne n'a sans doute oublié. Sans parler des rumeurs qui agitaient les populations des ports et surexcitaient l'esprit public à l'intérieur des continents, les gens de mer furent particulièrement émus. Les négociants, armateurs, capitaines de navires, skippers et masters de l'Europe et de l'Amérique, officiers des marines militaires de tous pays, et, après eux, les gouvernements des divers États des deux continents, se préoccupèrent de ce fait au plus haut point.",
-     "en": "The year 1866 was marked by a strange event, an unexplained and inexplicable phenomenon that no one has likely forgotten. Leaving aside the rumours that stirred up the port populations and worked up the public inland, seafaring people were especially shaken. Merchants, shipowners, ship captains, skippers and masters in Europe and America, naval officers of every country, and after them the governments of the various states on both continents, took the matter very seriously."
+     "en": "The year 1866 was marked by a strange event, an unexplained and inexplicable phenomenon that surely no one has forgotten. Leaving aside the rumours that stirred up the port populations and worked up the public inland, seafaring people were especially shaken. Merchants, shipowners, ship captains, skippers and masters in Europe and America, naval officers of every country, and after them the governments of the various states on both continents, took the matter very seriously."
     },
     {
      "fr": "En effet, depuis quelque temps, plusieurs navires s'étaient rencontrés sur mer avec « une chose énorme, » un objet long, fusiforme, parfois phosphorescent, infiniment plus vaste et plus rapide qu'une baleine.",
@@ -6924,7 +6924,7 @@
     },
     {
      "fr": "Comme du pourpre soir aux couleurs de cerise,\nLaisser du cœur vermeil couler la flamme et l'eau,\nEt comme l'aube claire appuyée au coteau\nAvoir l'âme qui rêve, au bord du monde assise…",
-     "en": "Like the crimson evening the colour of cherries,\nTo let flame and water flow from the scarlet heart,\nAnd like the clear dawn leaning on the hillside,\nTo have a soul that dreams, seated at the edge of the world…"
+     "en": "As from the crimson evening the colour of cherries,\nTo let flame and water flow from the scarlet heart,\nAnd like the clear dawn leaning on the hillside,\nTo have a soul that dreams, seated at the edge of the world…"
     }
    ],
    "glossary": [
@@ -7886,6 +7886,10 @@
     {
      "term": "Sire",
      "en": "Sire, the way to address a king"
+    },
+    {
+     "term": "tout à l'heure",
+     "en": "here: right away (old sense)"
     },
     {
      "term": "encor",
@@ -8950,7 +8954,7 @@
     },
     {
      "question": "Pourquoi faut-il dire « la bonne petite pluie » ?",
-     "question_en": "Why should one say « what a nice little rain »?",
+     "question_en": "Why should one say « la bonne petite pluie »?",
      "choices": [
       "Cela fait du bien à celui qui le dit.",
       "Cela arrête la pluie.",
@@ -10297,7 +10301,7 @@
    "paragraphs": [
     {
      "fr": "Tant qu'il existera, par le fait des lois et des mœurs, une damnation sociale créant artificiellement, en pleine civilisation, des enfers, et compliquant d'une fatalité humaine la destinée qui est divine ; tant que les trois problèmes du siècle, la dégradation de l'homme par le prolétariat, la déchéance de la femme par la faim, l'atrophie de l'enfant par la nuit, ne seront pas résolus ; tant que, dans de certaines régions, l'asphyxie sociale sera possible ; en d'autres termes, et à un point de vue plus étendu encore, tant qu'il y aura sur la terre ignorance et misère, des livres de la nature de celui-ci pourront ne pas être inutiles.",
-     "en": "So long as there exists, by reason of law and custom, a social damnation artificially creating hells in the midst of civilisation and complicating a divine destiny with human fatality; so long as the three problems of the age, the degradation of man through the proletariat, the ruin of woman by hunger, the stunting of the child by darkness, are not solved; so long as, in certain regions, social asphyxiation remains possible; in other words, and from a still wider point of view, so long as ignorance and misery remain on earth, books like this one may not be useless."
+     "en": "So long as there exists, by reason of law and custom, a social damnation artificially creating hells in the midst of civilisation and complicating a divine destiny with human fatality; so long as the three problems of the age, the degradation of man through the proletariat, the ruin of woman by hunger, the stunting of the child by darkness, are not solved; so long as, in certain regions, social asphyxiation remains possible; in other words, and from a still wider point of view, so long as ignorance and poverty remain on earth, books like this one may not be useless."
     }
    ],
    "glossary": [
@@ -10393,7 +10397,7 @@
    "year": 1870,
    "form": "poem",
    "theme": "literature",
-   "note": "Written in October 1870, during the Franco-Prussian War, when Rimbaud was sixteen, and first published in 1888. Read it once to the end before looking up words: the last line changes everything before it.",
+   "note": "Written in October 1870, during the Franco-Prussian War, the month Rimbaud turned sixteen, and first published in 1888. Read it once to the end before looking up words: the last line changes everything before it.",
    "edition": "Poésies complètes, Vanier, 1895",
    "paragraphs": [
     {
@@ -10526,7 +10530,7 @@
     },
     {
      "fr": "Mon unique culotte avait un large trou.\n— Petit Poucet rêveur, j'égrenais dans ma course\nDes rimes. Mon auberge était à la Grande-Ourse ;\n— Mes étoiles au ciel avaient un doux frou-frou.",
-     "en": "My only trousers had a big hole.\nA dreaming Tom Thumb, I scattered rhymes\nAs I went. My inn was at the Great Bear;\nMy stars in the sky made a soft rustle."
+     "en": "My only trousers had a big hole.\nA dreaming Hop-o'-My-Thumb, I scattered rhymes\nAs I went. My inn was at the Great Bear;\nMy stars in the sky made a soft rustle."
     },
     {
      "fr": "Et je les écoutais, assis au bord des routes,\nCes bons soirs de septembre où je sentais des gouttes\nDe rosée à mon front, comme un vin de vigueur ;",
@@ -10573,7 +10577,7 @@
     },
     {
      "term": "Petit Poucet",
-     "en": "Tom Thumb, from Perrault's tale"
+     "en": "Hop-o'-My-Thumb, from Perrault's tale"
     },
     {
      "term": "égrenais",
@@ -11630,7 +11634,7 @@
     },
     {
      "question": "Que veut dire « un plébiscite de tous les jours » ?",
-     "question_en": "What does « a daily plebiscite » mean?",
+     "question_en": "What does « un plébiscite de tous les jours » mean?",
      "choices": [
       "Une nation existe parce que ses membres veulent continuer ensemble.",
       "On vote tous les jours en France.",
@@ -14746,7 +14750,7 @@
     },
     {
      "term": "eussiez",
-     "en": "would have (avoir, past subjunctive)"
+     "en": "would have (avoir, imperfect subjunctive)"
     },
     {
      "term": "galerie",
@@ -16426,7 +16430,7 @@
     },
     {
      "term": "souplesse",
-     "en": "suppleness, grace"
+     "en": "suppleness (souplesse d'esprit: quickness of mind)"
     },
     {
      "term": "éperdus",
@@ -18330,7 +18334,7 @@
     },
     {
      "question": "Pourquoi ces hommes sont-ils « plus braves qu'Hercule » ?",
-     "question_en": "Why are these men « braver than Hercules »?",
+     "question_en": "Why are these men « plus braves qu'Hercule »?",
      "choices": [
       "D'une seule parole, ils défont la moitié du monde.",
       "Ils ont vaincu douze monstres.",
@@ -19206,7 +19210,7 @@
     },
     {
      "fr": "Un plaisir délicieux m'avait envahi, isolé, sans la notion de sa cause. Il m'avait aussitôt rendu les vicissitudes de la vie indifférentes, ses désastres inoffensifs, sa brièveté illusoire, de la même façon qu'opère l'amour, en me remplissant d'une essence précieuse : ou plutôt cette essence n'était pas en moi, elle était moi. J'avais cessé de me sentir médiocre, contingent, mortel. D'où avait pu me venir cette puissante joie ? Je sentais qu'elle était liée au goût du thé et du gâteau, mais qu'elle le dépassait infiniment, ne devait pas être de même nature. D'où venait-elle ? Que signifiait-elle ? Où l'appréhender ?",
-     "en": "A delicious pleasure had flooded through me, set apart, with no idea of its cause. At once it had made the ups and downs of life unimportant to me, its disasters harmless, its shortness an illusion, in the same way that love works, by filling me with a precious essence: or rather, this essence was not in me, it was me. I had stopped feeling ordinary, accidental, mortal. Where could this powerful joy have come from? I felt that it was linked to the taste of the tea and the cake, but that it went infinitely beyond it and could not be of the same kind. Where did it come from? What did it mean? How could I grasp it?"
+     "en": "A delicious pleasure had flooded through me, set apart, with no idea of its cause. At once it had made the ups and downs of life unimportant to me, its disasters harmless, its shortness an illusion, in the same way that love works, by filling me with a precious essence: or rather, this essence was not in me, it was me. I had stopped feeling ordinary, accidental, mortal. Where could this powerful joy have come from? I felt that it was linked to the taste of the tea and the cake, but that it went infinitely beyond it and could not be of the same kind. Where did it come from? What did it mean? Where could I take hold of it?"
     },
     {
      "fr": "Je bois une seconde gorgée où je ne trouve rien de plus que dans la première, une troisième qui m'apporte un peu moins que la seconde. Il est temps que je m'arrête, la vertu du breuvage semble diminuer. Il est clair que la vérité que je cherche n'est pas en lui, mais en moi.",

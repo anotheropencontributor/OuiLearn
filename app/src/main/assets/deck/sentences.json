@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 18,
+ "version": 19,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -330,7 +330,7 @@
    "en": [
     "I don't eat meat."
    ],
-   "notes": "After a negative, un, une, du, de la and des become de (d' before a vowel).",
+   "notes": "After a negative, un, une, du, de la and des become de (d' before a vowel). After être they stay: « ce n'est pas du sucre ».",
    "tags": [
     "a1-articles"
    ],
@@ -1068,7 +1068,7 @@
    "level": "A1",
    "term": "Je cherche la rue Victor-Hugo.",
    "en": [
-    "I'm looking for Victor Hugo Street."
+    "I'm looking for rue Victor-Hugo."
    ],
    "tags": [
     "a1-directions"
@@ -4690,7 +4690,7 @@
    "level": "B1",
    "term": "Pour moi, ce n'est pas important.",
    "en": [
-    "For me, it's not important."
+    "To me, it's not important."
    ],
    "tags": [
     "b1-opinion"
@@ -6935,7 +6935,7 @@
    "level": "B2",
    "term": "D'une part, c'est moins cher ; d'autre part, c'est plus écologique.",
    "en": [
-    "On the one hand it's cheaper; on the other, it's greener."
+    "For one thing it's cheaper; for another, it's greener."
    ],
    "tags": [
     "b2-debate"
@@ -7940,7 +7940,7 @@
    "level": "B2",
    "term": "Après le sport, j'ai une faim de loup.",
    "en": [
-    "After sport, I'm starving."
+    "After exercise, I'm always starving."
    ],
    "tags": [
     "b2-animal-idioms"
@@ -8199,7 +8199,7 @@
    "level": "B2",
    "term": "D'après un témoin, l'incendie aurait commencé vers minuit.",
    "en": [
-    "According to a witness, the fire started at around midnight."
+    "According to a witness, the fire reportedly started at around midnight."
    ],
    "tags": [
     "b2-news"
@@ -8676,7 +8676,7 @@
    "level": "B2",
    "term": "À chacun le sien.",
    "en": [
-    "To each their own."
+    "Each to their own."
    ],
    "tags": [
     "c1-possessive-pronouns"
@@ -9255,13 +9255,13 @@
    "id": "ls-b2-purpose-range-tes-affaires-de-facon-a",
    "type": "sentence",
    "level": "B2",
-   "term": "Range tes affaires de façon à laisser le passage.",
+   "term": "Range tes affaires de façon à laisser le passage libre.",
    "en": [
-    "Put your things away so as to leave room to get past."
+    "Put your things away so as to leave the way clear."
    ],
    "synonyms": [
     {
-     "term": "Rangez vos affaires de façon à laisser le passage."
+     "term": "Rangez vos affaires de façon à laisser le passage libre."
     }
    ],
    "tags": [
@@ -9779,7 +9779,7 @@
    "level": "C1",
    "term": "Il est fatigué ; en effet, il n'a pas dormi.",
    "en": [
-    "He's tired; indeed, he hasn't slept."
+    "He's tired; the fact is, he hasn't slept."
    ],
    "tags": [
     "c1-connectors"
@@ -10794,7 +10794,7 @@
      "term": "Je me rappelle."
     }
    ],
-   "notes": "Québec's motto, on every Québec licence plate.",
+   "notes": "Québec's motto, found on its licence plates.",
    "tags": [
     "c2-famous-lines"
    ],
@@ -11463,7 +11463,7 @@
    "en": [
     "I made a decision."
    ],
-   "notes": "Some English 'make' phrases use a different verb in French. Not « J'ai fait une décision. »",
+   "notes": "English 'make' isn't always faire. Not « J'ai fait une décision. »",
    "tags": [
     "mistake:decision"
    ],
@@ -11477,7 +11477,7 @@
    "en": [
     "He makes a lot of money."
    ],
-   "notes": "Some English 'make' phrases use a different verb in French. Not « Il fait beaucoup d'argent. »",
+   "notes": "English 'make' isn't always faire. Not « Il fait beaucoup d'argent. »",
    "tags": [
     "mistake:decision"
    ],
@@ -13315,7 +13315,7 @@
    "en": [
     "I read it on the train."
    ],
-   "notes": "French doesn't use sur where English says on. Not « Je l'ai lu sur le train. »",
+   "notes": "English says on where French often says dans or à. Not « Je l'ai lu sur le train. »",
    "tags": [
     "mistake:dans-le-bus"
    ],
@@ -13329,7 +13329,7 @@
    "en": [
     "I heard it on the radio."
    ],
-   "notes": "French doesn't use sur where English says on. Not « Je l'ai entendu sur la radio. »",
+   "notes": "English says on where French often says dans or à. Not « Je l'ai entendu sur la radio. »",
    "tags": [
     "mistake:dans-le-bus"
    ],
@@ -13343,7 +13343,7 @@
    "en": [
     "There's a good film on TV."
    ],
-   "notes": "French doesn't use sur where English says on. Not « Il y a un bon film sur la télé. »",
+   "notes": "English says on where French often says dans or à. Not « Il y a un bon film sur la télé. »",
    "tags": [
     "mistake:dans-le-bus"
    ],
@@ -13582,7 +13582,7 @@
    "en": [
     "The friend I work with."
    ],
-   "notes": "French never ends a clause on a preposition. Not « L'ami que je travaille avec. »",
+   "notes": "In a clause like this, French puts the preposition first. Not « L'ami que je travaille avec. »",
    "tags": [
     "mistake:preposition-relative"
    ],
@@ -13596,7 +13596,7 @@
    "en": [
     "The woman I spoke to."
    ],
-   "notes": "French never ends a clause on a preposition. Not « La femme que j'ai parlé. »",
+   "notes": "In a clause like this, French puts the preposition first. Not « La femme que j'ai parlé. »",
    "tags": [
     "mistake:preposition-relative"
    ],

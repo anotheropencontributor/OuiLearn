@@ -163,6 +163,7 @@ affaiblir
 affaire	lx-affaire-noun lx-affairer-verb
 affaires	lx-affaire-noun lx-affairer-verb
 affamé	lx-affamer-verb lx-affame-adj
+affamée	lx-affamer-verb lx-affame-adj
 affection	
 affections	lx-affection-noun lx-affecter-verb
 affecté	lx-affecter-verb
@@ -463,6 +464,7 @@ appétit
 après	* lx-apres-adv
 après-midi	
 aptitude	
+arachides	lx-arachide-noun
 araignée	
 arbitraire	
 arbitre	lx-arbitre-noun lx-arbitrer-verb
@@ -1469,6 +1471,7 @@ classiques	lx-classique-adj
 clause	
 clauses	lx-clause-noun
 clef	
+clefs	lx-clef-noun
 client	
 cliente	lx-client-noun
 clients	lx-client-noun
@@ -1837,6 +1840,7 @@ copie	lx-copie-noun lx-copier-verb
 copies	lx-copie-noun lx-copier-verb
 copine	lx-copain-noun lx-copiner-verb
 coq	
+coque	
 coquets	lx-coquet-adj
 coquetteries	lx-coquetterie-noun
 coquillages	lx-coquillage-noun
@@ -2334,6 +2338,7 @@ dizaine
 do	
 docile	
 docteur	
+docteure	lx-docteur-noun
 document	
 documents	lx-document-noun
 dodu	
@@ -2608,6 +2613,7 @@ dérober
 dérobé	lx-derober-verb lx-derobe-adj
 dérobée	lx-derobe-adj lx-derober-verb
 déroulait	lx-derouler-verb
+déroule	lx-derouler-verb
 déroulée	lx-derouler-verb
 déroute	lx-deroute-noun lx-derouter-verb
 désaccord	
@@ -3376,6 +3382,7 @@ frappait	lx-frapper-verb
 frappant	lx-frapper-verb lx-frappant-adj
 frappe	lx-frapper-verb lx-frappe-noun
 frapper	
+frappera	lx-frapper-verb
 frappez	lx-frapper-verb
 frappé	lx-frapper-verb lx-frappe-adj
 fraternité	
@@ -4093,6 +4100,7 @@ irais	lx-aller-verb
 irait	lx-aller-verb
 ironie	
 irons	lx-aller-verb
+iront	lx-aller-verb
 irriter	
 irrité	lx-irriter-verb
 irruption	
@@ -4471,6 +4479,7 @@ législative	lx-legislatif-adj
 légitime	lx-legitime-adj lx-legitimer-verb
 légumes	lx-legume-noun
 légère	lx-leger-adj
+machin	
 machinalement	
 machination	
 machinations	lx-machination-noun
@@ -4961,6 +4970,7 @@ naissent	lx-naitre-verb
 naissez	lx-naitre-verb
 naissiez	lx-naitre-verb
 nappe	
+naquis	lx-naitre-verb
 naquit	lx-naitre-verb
 narine	
 narrateur	
@@ -5727,6 +5737,7 @@ plaqué	lx-plaquer-verb
 plat	lx-plat-noun lx-plat-adj
 plate	lx-plat-adj lx-plate-noun
 plateau	
+plates	lx-plat-adj lx-plate-noun
 plats	lx-plat-noun lx-plat-adj
 plausible	
 plaça	lx-placer-verb
@@ -5980,7 +5991,7 @@ privé	lx-prive-adj lx-priver-verb
 prix	
 prière	
 prièrent	lx-prier-verb
-prié	lx-prier-verb
+priée	lx-prier-verb
 probable	
 problème	
 problèmes	lx-probleme-noun
@@ -7864,6 +7875,7 @@ train
 trains	lx-train-noun
 traire	
 trait	lx-trait-noun lx-traire-verb
+traite	lx-traiter-verb traite-trade
 traiter	
 traits	lx-trait-noun lx-traire-verb
 traité	lx-traiter-verb lx-traite-noun
@@ -7951,6 +7963,7 @@ trompe	lx-tromper-verb lx-trompe-noun
 trompent	lx-tromper-verb
 tromper	
 tromperies	lx-tromperie-noun
+trompes	lx-tromper-verb lx-trompe-noun
 trompettes	lx-trompette-noun
 trompeur	
 trompeurs	lx-trompeur-adj
@@ -8215,6 +8228,7 @@ vides	lx-vide-adj lx-vide-noun lx-vider-verb
 vidées	lx-vider-verb
 vie	
 vieil	lx-vieux-adj
+vieillard	
 vieillards	lx-vieillard-noun
 vieille	lx-vieux-adj lx-vieux-noun
 vieillesse	

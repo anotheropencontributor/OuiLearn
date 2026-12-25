@@ -2,6 +2,27 @@
 
 What changed in each version. The short summary F-Droid shows is in `fastlane/metadata/android/<language>/changelogs/<versionCode>.txt`.
 
+## 2.1.0 (versionCode 30)
+
+This version fills in the word cards. Thousands of everyday words that had no example now have one, and many more show synonyms and opposites. The words, expressions, lessons, and reading texts were also checked again. Your progress stays as it is.
+
+### Words and expressions
+
+- About 5,000 more words from beginner to upper intermediate (CEFR levels A1–B2) have an example sentence with its translation.
+- More than 500 words that had no synonyms now show some, and nearly 800 that had no opposites do too. A synonym you type counts as another way to say it.
+- Meanings that were unclear, incomplete, or in an unhelpful order are corrected at every level.
+- Synonyms and opposites that didn't fit are gone, so a typed answer that is only loosely related no longer counts as right.
+- A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
+- A typed answer no longer counts as right when it is a word the card lists as its opposite.
+- « Avoir la flemme » is now under **Opposites** on the page of « avoir le goût de ». It was listed as if it meant the same.
+- With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
+- Some more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, these cards pause. Your progress is kept, and **Include this word** on a card's page starts its reviews again.
+
+### Lessons and reading
+
+- Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed.
+- The phrase trainers no longer offer a wrong choice that would also fit.
+
 ## 2.0.1 (versionCode 29)
 
 This version fixes faults in 2.0.0. Expressions in the reading texts open as a whole when you tap them, Reading and shared routines keep their place when your phone closes the app, and lessons take more right answers. A restore that is cut short is finished the next time the app starts, and very large text breaks far fewer words in two. Your progress stays as it is.

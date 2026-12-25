@@ -133,7 +133,7 @@ The privacy manifest (`PrivacyInfo.xcprivacy`) declares the system calls that Ap
 
 - Sharing into the app: other apps can't share a word, a note, or a routine to OuiLearn on iOS, since it has no share extension. The learner copies the text and pastes it in OuiLearn. A routine comes in with **Paste a routine**, under **Change** on the routine's page.
 - Language: the interface language is the app's own language in iOS, the `AppleLanguages` list that the app's page in the Settings app also changes, so the two always agree. Choosing a language in OuiLearn redraws the screens in place.
-- Speech: `AVSpeechSynthesizer`, with the best French voice installed for the accent (France or Canada), so a learner who downloads an enhanced voice in Settings hears it. Words read on request play even when the ring switch is on silent, and lower other audio while they play. A text read aloud from Reading pauses other audio instead, and stops for a call or when headphones are pulled out.
+- Speech: `AVSpeechSynthesizer`, with the best French voice installed for the accent (France or Canada), so a learner who downloads an enhanced voice in Settings hears it. The robotic voices iOS 16 added, such as Eddy and Flo, come last. Words read on request play even when the ring switch is on silent, and lower other audio while they play. A text read aloud from Reading pauses other audio instead, and stops for a call or when headphones are pulled out.
 - Sounds: the same three sounds, which follow the ring switch and mix with other audio.
 - Haptics: UIKit's feedback generators.
 - **Reminders** are set ahead of time, for two weeks from the last time the app was open (see above); Android's are decided when they are due.

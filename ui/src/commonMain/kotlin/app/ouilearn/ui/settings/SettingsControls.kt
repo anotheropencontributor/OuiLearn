@@ -151,7 +151,7 @@ fun SectionHeader(text: String) {
 }
 
 @Composable
-fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true) {
+fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true, modifier: Modifier = Modifier) {
     if (!visible(title, summary)) return
     ListItem(
         content = { Text(title) },
@@ -159,7 +159,7 @@ fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summ
         supportingContent = summary?.let { { Text(it) } },
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         // Toggleable rather than clickable, so TalkBack says whether the switch is on or off.
-        modifier = Modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
+        modifier = modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
     )
 }
 

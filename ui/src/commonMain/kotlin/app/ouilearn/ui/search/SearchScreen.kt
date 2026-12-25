@@ -243,7 +243,7 @@ class SearchViewModel(
                 is BrowseItem.Entry -> {
                     val row = item.browseRow.row
                     val written = entries[row.id]?.let { Articles.withArticle(it) }
-                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, EnglishChoice.gloss(row.id, row.gloss), row.regional())
+                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional())
                 }
                 is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
                 is BrowseItem.VerbForm -> WordHit(item.entryId, item.form, null, item.gloss)

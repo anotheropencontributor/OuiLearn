@@ -11,6 +11,7 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
@@ -24,6 +25,12 @@ import kotlinx.serialization.json.Json
 /** The text Browse searches in each entry. */
 class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLists) {
     private val accentedTexts = kept.list<AccentedSearchTexts>()
+    private val explicitMeanings = kept.list<Map<String, ExplicitMeanings>>()
+
+    /** The explicit meanings of the words that have some, by id, for searches with **Show explicit meanings** on. */
+    suspend fun explicit(): Map<String, ExplicitMeanings> = explicitMeanings.get {
+        db.entries().withExplicit().associate { it.id to ExplicitMeanings(DeckParser.decodeEntry(it.json).explicit) }
+    }
 
     /**
      * Every entry's search text with its accents, by id, for Browse with **Strict accents in search**
@@ -108,6 +115,18 @@ class AccentedSearchTexts internal constructor(
     /** The text with accents of entry [id], whose stored search text is now [stored]; null if none is current. */
     fun of(id: String, stored: String): String? =
         texts[id]?.takeIf { customStored[id].let { then -> then == null || then == stored } }
+}
+
+/** The [meanings] a word has in Entry.explicit, as stored, and the texts Browse searches them in. */
+class ExplicitMeanings(val meanings: List<String>) {
+    private val plain = meanings.map { BrowseSearch.normalize(it, strictAccents = false) }
+    private val accented = meanings.map { BrowseSearch.normalize(it, strictAccents = true) }
+
+    /** What to search, to go after the entry's own search text. */
+    fun text(accents: Boolean): String = (if (accents) accented else plain).joinToString("") { " | $it" }
+
+    /** The first meaning [search] finds. */
+    fun matching(search: BrowseSearch): String? = meanings.firstOrNull { search.matchesText(it) }
 }
 
 /** The fields of an entry's json that Browse searches (see [SearchTexts.of]). */

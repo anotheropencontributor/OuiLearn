@@ -517,6 +517,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<ProgressPartRoute>(fullWidth = true) { back -> page(back.toRoute<ProgressPartRoute>(), back) }
                 screen<ShareProgressRoute>(fullWidth = true) { back -> page(ShareProgressRoute, back) }
                 composable<SettingsRoute> { back -> TabBox(tabFrame, reselectTicks[4]) { page(SettingsRoute, back) } }
+                screen<CardSettingsRoute> { back -> page(CardSettingsRoute, back) }
                 screen<AboutRoute>(width = LargePageWidth) { back -> page(AboutRoute, back) }
                 screen<RoutineRoute>(fullWidth = wide) { back -> page(RoutineRoute, back) }
                 screen<RoutineStepRoute>(fullWidth = wide) { back -> page(back.toRoute<RoutineStepRoute>(), back) }

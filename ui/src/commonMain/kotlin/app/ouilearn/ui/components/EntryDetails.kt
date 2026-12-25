@@ -38,6 +38,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
@@ -63,6 +64,11 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.alternative_for
+import app.ouilearn.ui.res.explicit_hidden
+import app.ouilearn.ui.res.explicit_hidden_france
+import app.ouilearn.ui.res.explicit_hidden_quebec
+import app.ouilearn.ui.res.explicit_meaning
+import app.ouilearn.ui.res.explicit_open_setting
 import app.ouilearn.ui.res.forms_also_written
 import app.ouilearn.ui.res.forms_before_vowel
 import app.ouilearn.ui.res.forms_feminine
@@ -278,9 +284,19 @@ internal fun ExampleQuote(example: Example, settings: Settings, onSpeak: (String
     }
 }
 
-/** What the word means, and under it the forms that can't be guessed from the headword. */
+/**
+ * What the word means, and under it the forms that can't be guessed from the headword. [onExplicitSetting] opens
+ * the setting that shows its explicit meanings, null where leaving the page would end something.
+ */
 @Composable
-fun EntryMeaning(entry: Entry, settings: Settings, modifier: Modifier = Modifier, meanings: List<String> = entry.en, centred: Boolean = false) {
+fun EntryMeaning(
+    entry: Entry,
+    settings: Settings,
+    modifier: Modifier = Modifier,
+    meanings: List<String> = entry.en,
+    centred: Boolean = false,
+    onExplicitSetting: (() -> Unit)? = null,
+) {
     Column(
         modifier,
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -288,7 +304,54 @@ fun EntryMeaning(entry: Entry, settings: Settings, modifier: Modifier = Modifier
     ) {
         val align = if (centred) TextAlign.Center else TextAlign.Start
         if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
+        if (settings.showExplicit) {
+            ExplicitMeanings(entry.explicit, align)
+        } else if (entry.explicitWarning) {
+            ExplicitWarning(entry.explicitRegion, align, onExplicitSetting)
+        }
         FormsLine(entry, settings, align)
+    }
+}
+
+/** The explicit [meanings] of a word, on a line apart from its everyday ones. Nothing when it has none. */
+@Composable
+internal fun ExplicitMeanings(meanings: List<String>, align: TextAlign = TextAlign.Start) {
+    if (meanings.isEmpty()) return
+    Text(
+        stringResource(Res.string.explicit_meaning, meanings.joinToString("; ") { en(it) }),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = align,
+    )
+}
+
+/** Says that a word can be vulgar without saying how, for someone who might use it unawares. */
+@Composable
+private fun ExplicitWarning(region: Region, align: TextAlign, onOpenSetting: (() -> Unit)?) {
+    val text = stringResource(
+        when (region) {
+            Region.All -> Res.string.explicit_hidden
+            Region.France -> Res.string.explicit_hidden_france
+            Region.Quebec -> Res.string.explicit_hidden_quebec
+        },
+    )
+    val style = MaterialTheme.typography.bodyMedium
+    val colour = MaterialTheme.colorScheme.onSurfaceVariant
+    if (onOpenSetting == null) {
+        Text(text, style = style, color = colour, textAlign = align)
+        return
+    }
+    Row(
+        Modifier
+            .clip(MaterialTheme.shapes.small)
+            .clickable(role = Role.Button, onClickLabel = stringResource(Res.string.explicit_open_setting), onClick = onOpenSetting)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(text, style = style, color = colour, textAlign = align, modifier = Modifier.weight(1f, fill = false))
+        Chevron()
     }
 }
 

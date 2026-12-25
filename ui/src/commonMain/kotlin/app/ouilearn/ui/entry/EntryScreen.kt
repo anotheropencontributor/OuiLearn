@@ -321,6 +321,8 @@ fun EntryScreen(
     onOpenLink: (AppLink) -> Unit = {},
     onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
     onOpenNote: (Any) -> Unit = {},
+    /** Opens the setting that shows explicit meanings. */
+    onExplicitSetting: () -> Unit = {},
     onNoteFocusChanged: (Boolean) -> Unit = {},
     inPane: Boolean = false,
     /** Beside a list, the way back to the word shown there before this one. */
@@ -328,9 +330,9 @@ fun EntryScreen(
 ) {
     if (inPane) {
         // Beside the Browse list the word has the pane to itself, in one column.
-        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = true, onPaneBack)
+        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onExplicitSetting, onNoteFocusChanged, inPane = true, onPaneBack)
     } else {
-        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = false, barBack = onBack) }
+        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onExplicitSetting, onNoteFocusChanged, inPane = false, barBack = onBack) }
     }
 }
 
@@ -344,6 +346,7 @@ private fun EntryPage(
     onOpenLink: (AppLink) -> Unit,
     onOpenText: (id: String, paragraph: Int) -> Unit,
     onOpenNote: (Any) -> Unit,
+    onExplicitSetting: () -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     inPane: Boolean,
     barBack: (() -> Unit)?,
@@ -433,7 +436,7 @@ private fun EntryPage(
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom)
-                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true)
+                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, onExplicitSetting = onExplicitSetting)
                         }
                     }
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })

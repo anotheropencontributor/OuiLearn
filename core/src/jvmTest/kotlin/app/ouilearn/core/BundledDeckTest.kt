@@ -96,7 +96,7 @@ class BundledDeckTest {
         // what was written under it without any error.
         val entryKeys = setOf(
             "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
-            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "feminine", "crude", "accept",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept",
         )
         val exampleKeys = setOf("fr", "en", "region")
         val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")
@@ -112,14 +112,27 @@ class BundledDeckTest {
     }
 
     @Test
-    fun aTapLeavesOutCrudeMeaningsTheCardKeeps() {
-        for (e in all.filter { it.crude.isNotEmpty() }) {
-            assertTrue(e.en.containsAll(e.crude), "${e.id} marks a meaning it doesn't have")
-            assertTrue(e.tapMeanings.isNotEmpty(), "${e.id} would show no meaning when tapped")
+    fun explicitMeaningsAreApartAndStillRightWhenTyped() {
+        val checker = AnswerChecker()
+        val explicit = all.filter { it.explicit.isNotEmpty() }
+        for (e in explicit) {
+            assertTrue(e.en.none { it in e.explicit }, "${e.id} has an explicit meaning among the others too")
+            for (answer in e.explicitAnswers) {
+                val got = checker.checkEnglish(answer, e)
+                assertEquals(Verdict.Correct, got.verdict, "${e.id} “$answer”")
+                assertTrue(got.matched !in e.explicitAnswers, "${e.id} names its explicit meaning after an answer")
+                assertNotEquals(Verdict.Correct, checker.checkEnglish(answer, e.copy(explicitAnswers = emptyList())).verdict, "${e.id} takes “$answer” already")
+            }
         }
-        val brouter = all.first { it.id == "lx-brouter-verb" }
-        assertEquals(listOf("to graze", "to perform cunnilingus"), brouter.en)
-        assertEquals(listOf("to graze"), brouter.tapMeanings)
+        // Slang counts, but an ordinary word a letter away from it isn't a slip for it, and « pied » alone never means what « prendre son pied » does.
+        fun verdict(id: String, typed: String) = checker.checkEnglish(typed, explicit.first { it.id == id }).verdict
+        assertEquals(Verdict.Correct, verdict("lx-banane-noun", "dick"))
+        assertEquals(Verdict.Wrong, verdict("lx-banane-noun", "duck"))
+        assertEquals(Verdict.Wrong, verdict("lx-gaule-noun", "selection"))
+        assertEquals(Verdict.Wrong, verdict("lx-pied-noun", "to have an orgasm"))
+        val brouter = explicit.first { it.id == "lx-brouter-verb" }
+        assertEquals(listOf("to graze"), brouter.meanings(showExplicit = false))
+        assertEquals(listOf("to graze", "(vulgar) to perform cunnilingus"), brouter.meanings(showExplicit = true))
     }
 
     @Test

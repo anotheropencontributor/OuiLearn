@@ -39,6 +39,7 @@ import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
@@ -122,6 +123,10 @@ class BrowseSortTest {
             Entry(id = "e2", type = EntryType.Construction, level = Level.B1, term = "zigou de + infinitif", en = listOf("zigou to")),
             Entry(id = "e3", type = EntryType.Connector, level = Level.B1, term = "zigou donc", en = listOf("zigou then")),
             Entry(id = "e4", type = EntryType.Word, level = Level.A1, term = "zigou", en = listOf("zigou")),
+            // « brouter » is listed and « baiser » isn't; « merde » is vulgar in itself.
+            Entry(id = "x1", type = EntryType.Word, level = Level.B1, term = "vroupter", en = listOf("to crunt"), explicit = listOf("(vulgar) to squibble")),
+            Entry(id = "x2", type = EntryType.Word, level = Level.B1, term = "vrouser", en = listOf("to snorl"), explicit = listOf("to squibble hard"), unlisted = true),
+            Entry(id = "x3", type = EntryType.Word, level = Level.B1, term = "vroude", en = listOf("squibbler"), unlisted = true),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
@@ -251,6 +256,46 @@ class BrowseSortTest {
         val terms = items().map { it.displayTerm }
         assertTrue("en" in terms)
         assertEquals(listOf("ne… guère"), terms.filter { "guère" in it })
+    }
+
+    @Test
+    fun explicitMeaningsAreFoundOnlyWhileTheyAreShown() = browse {
+        suspend fun found() = shownTerms { it.startsWith("vrou") }
+        query("squib")
+        assertEquals(emptyList<String>(), found())
+        query("vrou")
+        assertEquals(listOf("vroupter"), found())
+        query("")
+        assertEquals(listOf("vroupter"), found())
+
+        showExplicit(true)
+        // A few letters are enough, in English and in French, but not for a word that is vulgar in itself.
+        query("squib")
+        eventually(listOf("vroupter", "vrouser")) { found() }
+        val rows = results.value!!.items.filterIsInstance<BrowseItem.Entry>().map { it.browseRow }
+        assertEquals(listOf("to crunt; (vulgar) to squibble", "to snorl; to squibble hard"), rows.map { it.gloss })
+        query("vrou")
+        assertEquals(listOf("vroupter", "vrouser"), found())
+        assertEquals("to crunt", results.value!!.items.filterIsInstance<BrowseItem.Entry>().first().browseRow.gloss)
+        // The list itself still leaves out what isn't searched for.
+        query("")
+        assertEquals(listOf("vroupter"), found())
+
+        setStrictAccents(true)
+        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { it.strictAccentsSearch } }
+        query("squibble h")
+        eventually(listOf("vrouser")) { found() }
+
+        showExplicit(false)
+        query("squib")
+        eventually(emptyList()) { found() }
+    }
+
+    private suspend fun showExplicit(on: Boolean) = settings.update { it.copy(showExplicit = on) }
+
+    /** The list follows a setting a moment after it is changed. */
+    private suspend fun eventually(expected: List<String>, found: suspend () -> List<String>) = withTimeout(20_000) {
+        while (found() != expected) delay(20)
     }
 
     @Test

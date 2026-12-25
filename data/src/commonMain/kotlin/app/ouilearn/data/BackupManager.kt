@@ -281,7 +281,7 @@ class BackupManager<F>(
         val started = db.cards().all().filter { it.state != CardState.New }.map { it.entryId }.toSet()
         // A lesson's sentences are cards only once the lesson is passed, so only those go out.
         val entries = deck.allEntries().filter { (!onlyStarted && it.type != EntryType.Sentence) || it.id in started }
-        val text = AnkiExporter.export(entries)
+        val text = AnkiExporter.export(entries, current.showExplicit)
         files.write(target, text.encodeToByteArray())
     }
 

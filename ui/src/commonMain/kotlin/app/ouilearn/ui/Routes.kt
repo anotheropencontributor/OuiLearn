@@ -37,6 +37,9 @@ import kotlinx.serialization.Serializable
 @Serializable object ShareProgressRoute
 @Serializable object SettingsRoute
 
+/** The settings for what cards show, over the word page that leads to one of them. */
+@Serializable object CardSettingsRoute
+
 /**
  * [words], ids joined by commas, makes the session free practice of those words. After a break a session
  * holds as many cards as the daily goal at a time, unless it is the [whole] day's.

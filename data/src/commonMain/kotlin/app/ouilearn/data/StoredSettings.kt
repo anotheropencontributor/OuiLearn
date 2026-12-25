@@ -105,6 +105,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
     decimal("speech_rate", { speechRate }) { copy(speechRate = it) },
     flag("show_examples", { showExamples }) { copy(showExamples = it) },
     flag("show_register", { showRegister }) { copy(showRegister = it) },
+    flag("show_explicit_meanings", { showExplicit }) { copy(showExplicit = it) },
     flag("show_intervals", { showIntervals }) { copy(showIntervals = it) },
     decimal("card_text_scale", { cardTextScale }) { copy(cardTextScale = it) },
     number("day_start_hour", { dayStartHour }) { copy(dayStartHour = it) },

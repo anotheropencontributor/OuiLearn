@@ -33,4 +33,11 @@ class AnkiExporterTest {
         assertEquals(4, lines[0].split('\t').size)
         assertTrue("&quot;Cheers!" in lines[0])
     }
+
+    @Test
+    fun explicitMeaningsGoOutOnlyWhenTheyAreShown() {
+        val word = Entry("lx-mot", EntryType.Word, Level.B1, "mot", listOf("thing"), explicit = listOf("(vulgar) other thing"))
+        assertEquals("thing", notes(AnkiExporter.export(listOf(word))).single().split('\t')[1])
+        assertEquals("thing; (vulgar) other thing", notes(AnkiExporter.export(listOf(word), showExplicit = true)).single().split('\t')[1])
+    }
 }

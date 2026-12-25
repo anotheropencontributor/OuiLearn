@@ -47,7 +47,7 @@ The package declares English and French, with no region, and Partner Center asks
 
 ## What the app answers
 
-The app is free, in the Education category. For the age rating questionnaire: no user-to-user communication, no purchases, and no personal data shared. The rating aimed at is 13 and over, as on Google Play, since the reading texts deal with mature subjects.
+The app is free, in the Education category. For the age rating questionnaire: no user-to-user communication, no purchases, and no personal data shared. The word list has vulgar words and sexual meanings in plain wording, as [GOOGLE_PLAY.md](GOOGLE_PLAY.md#what-the-app-answers) describes. The rating aimed at is 13 and over, as on Google Play, since the reading texts deal with mature subjects.
 
 ## Each release
 

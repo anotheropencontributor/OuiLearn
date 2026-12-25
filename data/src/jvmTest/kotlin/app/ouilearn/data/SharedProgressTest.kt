@@ -142,7 +142,8 @@ class SharedProgressTest {
         assertNull("too long", shown(word("anticonstitutionnel")))
         assertNull(shown(word("mot") { copy(register = Register.Vulgar) }))
         assertNull(shown(word("mot") { copy(register = Register.Slang) }))
-        assertNull(shown(word("mot") { copy(crude = listOf("a rude meaning")) }))
+        assertNull(shown(word("mot") { copy(explicit = listOf("a rude meaning"), explicitWarning = true) }))
+        assertEquals("mot", shown(word("mot") { copy(explicit = listOf("a rude meaning")) }))
         assertNull(shown(word("mot") { copy(unlisted = true) }))
         assertNull(shown(word("mot") { copy(type = EntryType.Expression) }))
     }
@@ -157,7 +158,7 @@ class SharedProgressTest {
         for (w in words) {
             val entry = entries.getValue(w.id)
             assertTrue(w.french, w.french.length <= SharedWords.LONGEST)
-            assertFalse(w.french, entry.unlisted || entry.crude.isNotEmpty() || entry.register == Register.Vulgar)
+            assertFalse(w.french, entry.unlisted || entry.explicitWarning || entry.register == Register.Vulgar)
         }
     }
 

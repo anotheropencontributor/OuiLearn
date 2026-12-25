@@ -81,6 +81,7 @@ object EnglishSpelling {
 
     fun convert(entry: Entry, variant: EnglishVariant): Entry = entry.copy(
         en = entry.en.map { convert(it, variant) },
+        explicit = entry.explicit.map { convert(it, variant) },
         notes = entry.notes?.let { convert(it, variant) },
         examples = entry.examples.map { it.copy(en = convert(it.en, variant)) },
         variants = entry.variants.map { it.copy(note = it.note?.let { n -> convert(n, variant) }) },

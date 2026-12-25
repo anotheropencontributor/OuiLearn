@@ -252,6 +252,14 @@ The interface is in English, France French, or Québec French. The language is p
 
 Card meanings and explanations stay in English in every interface language, on purpose. The app is for English speakers, and a gloss in French would teach nothing at the levels where it matters. Topic and situation titles have French versions because they are part of the navigation. Another interface language needs its strings and one line of code ([MAINTAINING.md](../MAINTAINING.md#adding-an-interface-language)).
 
+### Explicit meanings
+
+Some everyday words also have a sexual or vulgar meaning. A learner needs to know that there is one, or they may say something they don't mean. They may also be 13, or using the app in class. So the card of such a word says that it can be vulgar without saying how, and one switch in Settings spells it out everywhere. Many more words have an explicit meaning that nobody would stumble into (*la cerise*). They have no notice, since one on every other card would soon go unread. The switch is off until the learner turns it on, for people who had the app before as well.
+
+The notice on the card leads to that switch, because someone who reads it is likely to wonder what the meaning is. It doesn't during a study session, where opening a page would end the session.
+
+An explicit meaning typed as an answer is right even with the switch off. The learner knows the word, and marking it wrong would be false. It has to be a meaning of the word itself: *pied* doesn't mean what *prendre son pied* does. A near miss of one stays wrong, because many of these words are a letter away from an ordinary one, and a learner who typed the ordinary one would be told they were close.
+
 ### Finding something
 
 Learn is for what to do next, and Browse is for finding something. Its first page starts with the learner's own words and notes, since those are what they look for most, and then has the ways to look something up: topics, expressions, grammar, situations, level, and the whole list. On a large window the topics show on the page. A learner with no words yet would have **My notes** alone in a column there, so it joins the other ways as tiles until there is a word to count.

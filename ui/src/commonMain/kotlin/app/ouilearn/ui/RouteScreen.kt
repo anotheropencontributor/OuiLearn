@@ -90,6 +90,7 @@ import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
 import app.ouilearn.ui.search.look
+import app.ouilearn.ui.settings.CardSettingsScreen
 import app.ouilearn.ui.settings.SettingsScreen
 import app.ouilearn.ui.share.ShareProgressScreen
 import app.ouilearn.ui.stats.ProgressPart
@@ -283,6 +284,7 @@ private val BesideList: @Composable (Any, Navigator, (() -> Unit)?) -> Unit = { 
                 onOpenLink = linkOpener(nav),
                 onOpenText = textOpener(nav),
                 onOpenNote = { nav.open(it) },
+                onExplicitSetting = { nav.open(CardSettingsRoute) },
                 inPane = true,
                 onPaneBack = back,
             )
@@ -622,6 +624,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             resetTick = tabs.settingsResetTick,
             startAt = tabs.settingsFolder,
         )
+        CardSettingsRoute -> swipe(true) { CardSettingsScreen(onBack = { nav.close() }) }
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
         RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }, open = routineLinks(nav)) }
         is RoutineStepRoute -> swipe(true) {
@@ -691,6 +694,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                         onOpenLink = openLink,
                         onOpenText = openText,
                         onOpenNote = { nav.open(it) },
+                        onExplicitSetting = { nav.open(CardSettingsRoute) },
                         onNoteFocusChanged = { noteFocused = it },
                     )
                 }

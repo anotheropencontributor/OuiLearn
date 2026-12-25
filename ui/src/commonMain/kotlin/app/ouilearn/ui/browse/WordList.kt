@@ -674,7 +674,7 @@ fun WordListScreen(
                                                         },
                                                         supportingContent = {
                                                             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                                                Text(en(EnglishChoice.gloss(row.id, row.gloss)), maxLines = meaningLines, overflow = TextOverflow.Ellipsis)
+                                                                Text(en(browseRow.gloss), maxLines = meaningLines, overflow = TextOverflow.Ellipsis)
                                                                 browseRow.matchedForm?.let { form ->
                                                                     Text(
                                                                         stringResource(Res.string.browse_matched_form, fr(form)),

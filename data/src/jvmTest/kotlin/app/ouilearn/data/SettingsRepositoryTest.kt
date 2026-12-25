@@ -176,6 +176,7 @@ class SettingsRepositoryTest {
             speechRate = 0.8f,
             showExamples = false,
             showRegister = false,
+            showExplicit = true,
             showIntervals = false,
             cardTextScale = 1.2f,
             dayStartHour = 2,

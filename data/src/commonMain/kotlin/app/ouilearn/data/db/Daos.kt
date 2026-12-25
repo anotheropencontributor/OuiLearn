@@ -59,6 +59,10 @@ interface EntryDao {
     @Query("SELECT * FROM entries WHERE json LIKE '%\"feminine\"%'")
     suspend fun withFeminine(): List<EntryEntity>
 
+    /** Entries with a vulgar or sexual meaning beside their everyday ones: see Entry.explicit. */
+    @Query("SELECT id, json FROM entries WHERE json LIKE '%\"explicit\":%'")
+    suspend fun withExplicit(): List<EntryJson>
+
     /** Entries that name another entry as the card of one of their alternatives. */
     @Query("SELECT * FROM entries WHERE json LIKE '%\"card\":\"%'")
     suspend fun withLinks(): List<EntryEntity>

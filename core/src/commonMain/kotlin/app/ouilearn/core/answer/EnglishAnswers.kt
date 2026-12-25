@@ -28,8 +28,10 @@ import app.ouilearn.core.text.plainCharacters
 /** Checks a meaning typed in English against the ones a card gives. */
 internal object EnglishAnswers {
     /**
-     * A card also takes the answers of [Entry.accept], which it doesn't show. The result then names
-     * the card's own first meaning, so no message shows an answer the card doesn't.
+     * A card also takes the answers of [Entry.accept] and [Entry.explicitAnswers], which it doesn't
+     * show. The result then names the card's own first meaning, so no message shows an answer the card
+     * doesn't. The explicit ones count only as they are written: many are a letter away from an ordinary
+     * word, and a wrong "duck" for « banane » must not be told it is close.
      */
     fun check(input: String, entry: Entry): AnswerResult {
         val typed = english(input)
@@ -45,7 +47,8 @@ internal object EnglishAnswers {
         val keys = answers.flatMap { englishKeys(it) }
         // A meaning's "one's" stands for my, your, his: "to break your arm" for "to break one's arm".
         val impersonal = answers.flatMap { englishKeys(it.replace(POSSESSIVE, "one's").replace(REFLEXIVE, "oneself")) }
-        options.firstOrNull { option ->
+        val explicit = entry.explicitAnswers.flatMap { englishOptions(it, word, whole) }
+        (options + explicit).firstOrNull { option ->
             val accepted = english(option)
             answers.any { EnglishSpelling.sameAnswer(it, accepted) } || englishKeys(accepted).let { wanted ->
                 (if (ONES.containsMatchIn(accepted)) impersonal else keys).any { a -> wanted.any { b -> EnglishSpelling.sameAnswer(a, b) } }

@@ -28,8 +28,8 @@ The listing's category is Education, the app is free, and the contact address is
 | Privacy policy | The URL above |
 | Ads | None |
 | App access | Every feature works without an account or special access |
-| Content rating | Category Reference, News, or Educational |
-| Target audience | 13 and over. The reading texts include classic literature, history, and law that deal with war, injustice, death, and religion, though nothing is explicit |
+| Content rating | Category Reference, News, or Educational. The dictionary part has vulgar words and sexual meanings in plain wording, without pictures: vulgar words come up only when searched for in full, and explicit meanings of ordinary words only once **Show explicit meanings** is on |
+| Target audience | 13 and over. The reading texts include classic literature, history, and law that deal with war, injustice, death, and religion, though none of the texts is explicit |
 | Data safety | No data collected and none shared. The app has no internet permission. Backups and Anki exports are files the user saves where they choose, and Android's own device backup is run by Android under the user's Google account, not by OuiLearn |
 | Advertising ID | Not used |
 | Government, financial, health, and news apps | No |

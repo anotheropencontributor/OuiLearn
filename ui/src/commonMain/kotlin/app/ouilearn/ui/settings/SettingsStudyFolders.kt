@@ -120,6 +120,8 @@ import app.ouilearn.ui.res.settings_review_mastered_help
 import app.ouilearn.ui.res.settings_show_articles
 import app.ouilearn.ui.res.settings_show_articles_help
 import app.ouilearn.ui.res.settings_show_examples
+import app.ouilearn.ui.res.settings_show_explicit
+import app.ouilearn.ui.res.settings_show_explicit_help
 import app.ouilearn.ui.res.settings_show_intervals
 import app.ouilearn.ui.res.settings_show_other_region
 import app.ouilearn.ui.res.settings_show_other_region_help
@@ -458,6 +460,8 @@ internal fun ContentFolder(
 internal fun CardsFolder(
     s: Settings,
     vm: SettingsViewModel,
+    /** Goes on the switch for explicit meanings, when a page led to that one. */
+    explicitRow: Modifier = Modifier,
 ) {
     SwitchRow(stringResource(Res.string.settings_show_examples), s.showExamples, { v -> vm.update { it.copy(showExamples = v) } })
     SwitchRow(
@@ -465,6 +469,13 @@ internal fun CardsFolder(
         s.showRegister,
         { v -> vm.update { it.copy(showRegister = v) } },
         stringResource(Res.string.settings_show_register_help),
+    )
+    SwitchRow(
+        stringResource(Res.string.settings_show_explicit),
+        s.showExplicit,
+        { v -> vm.update { it.copy(showExplicit = v) } },
+        stringResource(Res.string.settings_show_explicit_help),
+        modifier = explicitRow,
     )
     SwitchRow(stringResource(Res.string.settings_show_intervals), s.showIntervals, { v -> vm.update { it.copy(showIntervals = v) } })
     SwitchRow(

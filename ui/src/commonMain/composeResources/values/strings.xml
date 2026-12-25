@@ -929,6 +929,8 @@
     <string name="settings_show_examples">Show examples</string>
     <string name="settings_show_register">Show register labels</string>
     <string name="settings_show_register_help">Labels such as soutenu, courant, or familier</string>
+    <string name="settings_show_explicit">Show explicit meanings</string>
+    <string name="settings_show_explicit_help">Some ordinary words also have a vulgar or sexual meaning. Show it on their cards, and find the word by it in Browse and the search. When this is off, a card only warns you about a word that is easily taken the wrong way.</string>
     <string name="settings_show_intervals">Show next review time on buttons</string>
     <string name="settings_text_size">Card text size</string>
     <string name="settings_pronunciation">Audio and sound</string>
@@ -1767,6 +1769,11 @@
     <string name="word_form_in_text">In text: “%1$s” · form of</string>
     <string name="word_status_new">You haven’t studied this one yet.</string>
     <string name="word_status_queued">Coming up first in your new cards.</string>
+    <string name="explicit_meaning">Explicit: %1$s</string>
+    <string name="explicit_hidden">This word can also have a vulgar or sexual meaning.</string>
+    <string name="explicit_hidden_france">In France, this word can also have a vulgar or sexual meaning.</string>
+    <string name="explicit_hidden_quebec">In Québec, this word can also have a vulgar or sexual meaning.</string>
+    <string name="explicit_open_setting">open the setting that shows it</string>
     <string name="entry_unlisted">This word is left out of your levels and topics, so it only comes up if you add it.</string>
     <string name="entry_unlisted_paused">This word is now left out of your levels and topics, so its reviews are paused. Your progress is kept.</string>
     <string name="entry_unlisted_keep">Keep reviewing it</string>

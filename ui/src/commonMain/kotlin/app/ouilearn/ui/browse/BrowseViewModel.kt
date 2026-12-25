@@ -23,6 +23,7 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.AccentedSearchTexts
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.ExplicitMeanings
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
@@ -144,7 +145,12 @@ data class BrowseRow(
     val row: EntryRow,
     /** The conjugated or inflected form that matched this entry, when different from its headword. */
     val matchedForm: String? = null,
-)
+    /** The explicit meaning the search found this entry by, when nothing else on it matched. */
+    val matchedMeaning: String? = null,
+) {
+    /** What the row says the word means. */
+    val gloss: String get() = listOfNotNull(row.gloss, matchedMeaning).joinToString("; ") { EnglishChoice.gloss(row.id, it) }
+}
 
 sealed interface BrowseItem {
     val key: String
@@ -270,10 +276,12 @@ class BrowseViewModel(
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    /** Words shown with their feminine, as on their cards. */
-    private val shownTerms = flow {
+    /** What the lists add to the rows: [terms] with their feminine, as on their cards, and the [explicit] meanings while they are shown. */
+    private class Extras(val terms: Map<String, String>, val explicit: Map<String, ExplicitMeanings>)
+
+    private val extras = settingsRepo.settings.map { it.showExplicit }.distinctUntilChanged().mapLatest { explicit ->
         deckReady.first { it }
-        emit(deck.shownTerms())
+        Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap())
     }
 
     private val wordMarker = flow {
@@ -382,7 +390,7 @@ class BrowseViewModel(
     private class Inputs(
         val index: RowsIndex,
         val filter: BrowseFilter,
-        val terms: Map<String, String>,
+        val extras: Extras,
         val marker: app.ouilearn.core.text.WordMarker,
         val verbForms: List<BrowseItem.VerbForm>,
         val accents: Accents,
@@ -390,8 +398,8 @@ class BrowseViewModel(
 
     private val searchIndex = combine(index, accentedTexts) { idx, accented -> idx to accented }
 
-    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, shownTerms, wordMarker, allVerbForms) { (idx, accented), f, terms, marker, verbForms ->
-        Inputs(idx, f, terms, marker, verbForms, accented)
+    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, extras, wordMarker, allVerbForms) { (idx, accented), f, extras, marker, verbForms ->
+        Inputs(idx, f, extras, marker, verbForms, accented)
     }
         // A search with strict accents waits for the accented texts; the bar shows meanwhile.
         .filter { !(it.accents.strict && it.accents.texts == null && it.filter.searching) }
@@ -421,7 +429,8 @@ class BrowseViewModel(
         val idx = input.index
         val rows = idx.rows
         val f = input.filter
-        val terms = input.terms
+        val terms = input.extras.terms
+        val explicit = input.extras.explicit
         val marker = input.marker
         val accented = input.accents.texts
         val strict = input.accents.strict
@@ -432,10 +441,11 @@ class BrowseViewModel(
         // read again. So has a card of the learner's edited since: its old text no longer matches the
         // stored one. Only those are edited in the app, and a deck update reads every text again. With
         // nothing typed the text isn't searched, and the accented texts may not be read yet.
-        fun textOf(row: EntryRow): String {
+        fun ownText(row: EntryRow): String {
             if (!strict || search.isEmpty) return row.searchText
             return accented?.of(row.id, row.searchText) ?: BrowseSearch.normalize("${row.term} | ${row.gloss}", strictAccents = true)
         }
+        fun textOf(row: EntryRow): String = ownText(row) + explicit[row.id]?.text(strict).orEmpty()
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -456,6 +466,8 @@ class BrowseViewModel(
         // Profanity and the like are listed only for someone searching for that word, or once started:
         // a child typing « p » shouldn't see them among the results.
         fun started(row: EntryRow) = row.newCards < row.totalCards || row.flagRank > 0
+        // An ordinary word that is left out for its other meaning (« baiser ») is found like any word once that is shown.
+        fun leftOut(row: EntryRow) = row.unlisted && !started(row) && (search.isEmpty || row.id !in explicit)
         // A form match counts only when the query is a whole form of the word (« chiait »), not the
         // first letters of one: « put » must not list « putain », nor « mer » « merdique ». A form that
         // is also a form of an ordinary word (« fous », crazy) is a search for that word, not for « foutre ».
@@ -463,7 +475,7 @@ class BrowseViewModel(
         fun listed(row: EntryRow) = when {
             // A lesson's or mistake's sentence isn't a word: it is found by searching for it, once started.
             row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || search.isWhole(textOf(row)))
-            else -> !row.unlisted || started(row) || search.isWhole(textOf(row)) ||
+            else -> !leftOut(row) || search.isWhole(textOf(row)) ||
                 (row.id in formRank && row.id !in lookup.partial && !ordinaryForm)
         }
 
@@ -525,7 +537,8 @@ class BrowseViewModel(
             val showForm = surface != null && hit.row.term.split(SHOWN_PARTS).none {
                 AnswerChecker.normalize(surface, accents = false) == AnswerChecker.normalize(it, accents = false)
             }
-            BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null), hit.sortKey)
+            val meaning = explicit[hit.row.id]?.takeIf { !search.isEmpty && surface == null && !search.matches(ownText(hit.row)) }?.matching(search)
+            BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null, meaning), hit.sortKey)
         }
 
         val grammarWords = when {
@@ -551,7 +564,7 @@ class BrowseViewModel(
                 // The forms are made once; the card behind each one is read as it is now.
                 val row = idx.byId[vf.row.id] ?: return@forEachIndexed
                 if (matchesFilters(row) &&
-                    (!row.unlisted || started(row) || (!ordinaryForm && search.isWhole(if (strict) BrowseSearch.normalize(vf.form, strictAccents = true) else vf.normalizedForm))) &&
+                    (!leftOut(row) || (!ordinaryForm && search.isWhole(if (strict) BrowseSearch.normalize(vf.form, strictAccents = true) else vf.normalizedForm))) &&
                     search.matches(if (strict) vf.accentedSearchText else vf.searchText)
                 ) {
                     out += if (row === vf.row) vf else vf.copy(row = row)

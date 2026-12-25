@@ -686,6 +686,8 @@ class BackupManagerTest {
             // 2.0.0
             "small_tabs", "trainer_results", "today_tiles", "first_days", "moved_seen", "new_wait_after_break", "notes_tile_offered",
             "saved_routines",
+            // 2.1.0
+            "show_explicit_meanings",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.

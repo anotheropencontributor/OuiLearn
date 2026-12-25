@@ -940,6 +940,8 @@
     <string name="settings_show_examples">Afficher les exemples</string>
     <string name="settings_show_register">Afficher les registres</string>
     <string name="settings_show_register_help">Des étiquettes comme soutenu, courant ou familier</string>
+    <string name="settings_show_explicit">Afficher les sens explicites</string>
+    <string name="settings_show_explicit_help">Certains mots courants ont aussi un sens vulgaire ou sexuel. L’afficher sur leurs cartes, et trouver le mot par ce sens dans Parcourir et avec Chercher. Sinon, une carte prévient seulement quand le mot peut facilement être mal compris.</string>
     <string name="settings_show_intervals">Afficher la prochaine révision sur les boutons</string>
     <string name="settings_text_size">Taille du texte des cartes</string>
     <string name="settings_pronunciation">Audio et son</string>
@@ -1807,6 +1809,11 @@
     <string name="word_form_in_text">Dans le texte : « %1$s » · forme de</string>
     <string name="word_status_new">Vous ne l’avez pas encore étudié.</string>
     <string name="word_status_queued">En tête de vos nouvelles cartes.</string>
+    <string name="explicit_meaning">Explicite\u00a0: %1$s</string>
+    <string name="explicit_hidden">Ce mot peut aussi avoir un sens vulgaire ou sexuel.</string>
+    <string name="explicit_hidden_france">En France, ce mot peut aussi avoir un sens vulgaire ou sexuel.</string>
+    <string name="explicit_hidden_quebec">Au Québec, ce mot peut aussi avoir un sens vulgaire ou sexuel.</string>
+    <string name="explicit_open_setting">ouvrir le réglage qui l’affiche</string>
     <string name="entry_unlisted">Ce mot est exclu de vos niveaux et de vos thèmes : il n’apparaît que si vous l’ajoutez.</string>
     <string name="entry_unlisted_paused">Ce mot est désormais exclu de vos niveaux et de vos thèmes, donc ses révisions sont en pause. Votre progression est conservée.</string>
     <string name="entry_unlisted_keep">Continuer à le réviser</string>

@@ -23,7 +23,7 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 # Every interface string; tools/build_android_strings.py copies the few Android shows into app/src/main/res.
 STRINGS_DIR = ROOT / "ui/src/commonMain/composeResources"
 
-# Sexual or crude slang in English, which the sheet a tap opens doesn't show as a card's second meaning.
+# Sexual or crude slang in English, which a listed card only has among its explicit meanings.
 SLANG_MEANING = re.compile(
     r"\b(cunnilingu\w*|fellat\w*|pimp(?:s|ing)?|boner|pubes|fornicat\w*|sex (?:position|work\w*)|crap(?:py|piness)?|blow ?jobs?|"
     r"hand ?jobs?|shag(?:s|ged|ging)?|wank\w*|fuck\w*|shit\w*|cunt\w*|pussy|boobs?|whore\w*|slut\w*)\b",
@@ -343,23 +343,23 @@ def check_decks(errors: list[tuple[str, str]]) -> None:
                 for alt in entry.get(field, []):
                     if alt.get("register") == "vulgaire":
                         errors.append(("Unlisted", f"{eid} lists the vulgar {field[:-1]} « {alt['term']} »; vulgar words only go on unlisted cards"))
-        # A sexual or crude slang meaning beside a listed card's everyday ones (brouter is to graze) is kept off the
-        # sheet a tap opens, through tools/crude_meanings.tsv. A word whose plain meaning that is (cunnilingus,
+        # A sexual or crude slang meaning beside a listed card's everyday ones (brouter is to graze) is kept apart
+        # from them, through tools/explicit_meanings.tsv. A word whose plain meaning that is (cunnilingus,
         # proxénète) has it first.
-        import apply_crude_meanings
-        crude_listed = apply_crude_meanings.read_list()
-        for message in apply_crude_meanings.problems(all_entries, crude_listed):
-            errors.append(("Crude meanings", message))
+        import apply_explicit_meanings
+        explicit_listed = apply_explicit_meanings.read_list()
+        for message in apply_explicit_meanings.problems(all_entries, explicit_listed):
+            errors.append(("Explicit meanings", message))
         for eid, entry in all_entries.items():
-            if apply_crude_meanings.apply(copy.deepcopy(entry), crude_listed.get(eid, [])):
-                errors.append(("Crude meanings", f"{eid} doesn't mark the meanings tools/crude_meanings.tsv gives it (run build_decks.py)"))
+            if apply_explicit_meanings.apply(copy.deepcopy(entry), explicit_listed.get(eid, [])):
+                errors.append(("Explicit meanings", f"{eid} doesn't have apart the meanings tools/explicit_meanings.tsv gives it (run build_decks.py)"))
             if entry.get("unlisted"):
                 continue
             for gloss in entry.get("en", [])[1:]:
-                if SLANG_MEANING.search(gloss) and gloss not in entry.get("crude", []):
-                    errors.append(("Crude meanings", f"{eid} has the slang meaning « {gloss} »; add it to tools/crude_meanings.tsv"))
+                if SLANG_MEANING.search(gloss):
+                    errors.append(("Explicit meanings", f"{eid} has the slang meaning « {gloss} »; move it to tools/explicit_meanings.tsv"))
         # An English answer a typed card takes without showing it (tools/accepted_answers.tsv). It is a fair
-        # wording of a meaning on the card, so never crude slang.
+        # wording of a meaning on the card, so never crude slang, which has a column in tools/explicit_meanings.tsv.
         import apply_accepted_answers
         accepted = apply_accepted_answers.read_list()
         for message in apply_accepted_answers.problems(all_entries, accepted):

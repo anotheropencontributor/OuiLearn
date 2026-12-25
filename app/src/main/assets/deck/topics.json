@@ -2089,7 +2089,10 @@
      "en": "I need a spoon for the soup."
     }
    ],
-   "notes": "Also spelled cuiller. Une cuillère à soupe: a tablespoon."
+   "notes": "Also spelled cuiller. Une cuillère à soupe: a tablespoon.",
+   "explicit": [
+    "(la position de la cuillère) spooning (sex position)"
+   ]
   },
   {
    "id": "tp-petits-pois",
@@ -5144,7 +5147,8 @@
    "term": "pogner",
    "en": [
     "to grab, to catch",
-    "(ça pogne) to be a hit"
+    "(ça pogne) to be a hit",
+    "(se pogner) to quarrel, to fight"
    ],
    "pos": "verbe",
    "examples": [
@@ -5172,6 +5176,12 @@
      "region": "fr",
      "card": "lx-choper-verb"
     }
+   ],
+   "explicit": [
+    "(Québec, slang, se pogner) to make out; to masturbate"
+   ],
+   "explicitAnswers": [
+    "(Québec, slang, se pogner) to make out; to masturbate"
    ]
   },
   {

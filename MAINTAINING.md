@@ -163,7 +163,7 @@ Every card in `frequency.json` has been read and corrected by hand: levels, gend
   - `forms.tsv`: the cards a tap opens for every word in the lessons, reading texts, lesson sentences, situations, and common mistakes
 
   Any difference fails, and so does a frequency card that isn't in the lock yet. `python3 tools/lock_deck.py` lists them all, as « locked » and « now ».
-- Fixes that reach no card: a row in `tools/frequency_fixes.tsv`, or an entry in the tables of `build_frequency_deck.py` and `build_forms.py`, that no card takes any more fails too. A new download can file a word under another lemma or part of speech, and the fix would then stop applying without an error. `cefr_overrides.tsv`, `unlisted.tsv`, `feminine.tsv`, `crude_meanings.tsv`, `accepted_answers.tsv`, and `forms_kept.tsv` already fail on an unknown id, and `crude_meanings.tsv` also fails on a meaning the card no longer has.
+- Fixes that reach no card: a row in `tools/frequency_fixes.tsv`, or an entry in the tables of `build_frequency_deck.py` and `build_forms.py`, that no card takes any more fails too. A new download can file a word under another lemma or part of speech, and the fix would then stop applying without an error. `cefr_overrides.tsv`, `unlisted.tsv`, `feminine.tsv`, `explicit_meanings.tsv`, `accepted_answers.tsv`, and `forms_kept.tsv` already fail on an unknown id, and `explicit_meanings.tsv` also fails on a meaning its card doesn't have.
 
 For each difference after a rebuild, decide which value is right. If the old value is, fix the card where its fixes live, never in the JSON. That is a row in `tools/frequency_fixes.tsv`, `cefr_overrides.tsv`, `unlisted.tsv`, or `feminine.tsv`, or an entry in a table of `build_frequency_deck.py`:
 

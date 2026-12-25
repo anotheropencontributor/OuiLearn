@@ -117,14 +117,12 @@ object AlternativeCards {
     private val LINK_WORDS = listOf(" de", " à", " que")
 
     /**
-     * Words whose card teaches another sense only, by the ID of the card that names them: « caisse » is
-     * slang for a car, and its card is a cash register or a box. BundledDeckTest fails on one that is no
+     * Words whose card teaches another sense only, by the ID of the card that names them: « pompe » is
+     * slang for a shoe, and its card is a pump or a push-up. BundledDeckTest fails on one that is no
      * longer needed.
      */
     internal val OTHER_SENSES: Map<String, Set<String>> = mapOf(
         "lx-accelerateur-noun" to setOf("champignon"),
-        "lx-automobile-noun" to setOf("caisse"),
-        "lx-bagnole-noun" to setOf("caisse"),
         "lx-blairer-verb" to setOf("sentir"),
         "lx-bretteur-noun" to setOf("ferrailleur"),
         "lx-cafteur-noun" to setOf("balance"),
@@ -149,7 +147,6 @@ object AlternativeCards {
         "lx-tournesol-noun" to setOf("soleil"),
         "lx-trucider-verb" to setOf("descendre", "refroidir"),
         "lx-vivace-adj" to setOf("rustique"),
-        "lx-voiture-noun" to setOf("caisse"),
         "lx-vomi-noun" to setOf("gerbe"),
         "mis-a-part" to setOf("sauf"),
         "peter-une-coche" to setOf("s'emporter"),

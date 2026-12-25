@@ -143,6 +143,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar, se faire quelqu'un) to have sex with"
    ]
   },
   {
@@ -448,6 +451,12 @@
     {
      "term": "partir"
     }
+   ],
+   "explicit": [
+    "(vulgar, from English) to have an orgasm (usually jouir)"
+   ],
+   "explicitAnswers": [
+    "(vulgar, from English) to have an orgasm (usually jouir)"
    ]
   },
   {
@@ -499,6 +508,12 @@
      "fr": "C'est une bonne chose.",
      "en": "It's a good thing."
     }
+   ],
+   "explicit": [
+    "(joking, la chose) sex"
+   ],
+   "explicitAnswers": [
+    "(joking, la chose) sex"
    ]
   },
   {
@@ -604,6 +619,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(informal, prendre quelqu'un) to have sex with, to take"
+   ],
+   "explicitAnswers": [
+    "(informal, prendre quelqu'un) to have sex with, to take"
    ]
   },
   {
@@ -665,6 +686,13 @@
    ],
    "feminine": [
     "bonne"
+   ],
+   "explicit": [
+    "(France, vulgar, elle est bonne) sexy, hot"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(France, vulgar, elle est bonne) sexy, hot"
    ]
   },
   {
@@ -1578,6 +1606,9 @@
      "fr": "Tu as mis le lait au frigo ?",
      "en": "Did you put the milk in the fridge?"
     }
+   ],
+   "explicit": [
+    "(vulgar, se faire mettre) to be penetrated anally; to be conned"
    ]
   },
   {
@@ -3972,7 +4003,12 @@
      "fr": "J'ai entendu un coup à la porte.",
      "en": "I heard a knock at the door."
     }
-   ]
+   ],
+   "explicit": [
+    "(vulgar, tirer un coup) to have sex",
+    "(vulgar, un bon coup) someone good in bed"
+   ],
+   "explicitWarning": true
   },
   {
    "id": "lx-mere-noun",
@@ -4080,6 +4116,9 @@
      "fr": "Je t'envoie un message ce soir.",
      "en": "I'll send you a message this evening."
     }
+   ],
+   "explicit": [
+    "(informal, s'envoyer en l'air) to have sex"
    ]
   },
   {
@@ -4560,7 +4599,11 @@
      "fr": "Tirez la porte.",
      "en": "Pull the door."
     }
-   ]
+   ],
+   "explicit": [
+    "(vulgar, tirer un coup) to have sex"
+   ],
+   "explicitWarning": true
   },
   {
    "id": "lx-pret-adj",
@@ -4873,7 +4916,8 @@
    "level": "A1",
    "term": "amour",
    "en": [
-    "love"
+    "love",
+    "(faire l'amour) to make love"
    ],
    "pos": "nom",
    "rank": 179,
@@ -6262,6 +6306,12 @@
     {
      "term": "tout"
     }
+   ],
+   "explicit": [
+    "(informal, les parties) private parts, genitals"
+   ],
+   "explicitAnswers": [
+    "(informal, les parties) private parts, genitals"
    ]
   },
   {
@@ -7022,6 +7072,13 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(euphemism, se toucher) to masturbate"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(euphemism, se toucher) to masturbate"
    ]
   },
   {
@@ -7904,6 +7961,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar, un plan cul) casual sex, hook-up"
    ]
   },
   {
@@ -8794,7 +8854,8 @@
    "en": [
     "full, full up",
     "plenty",
-    "solid"
+    "solid",
+    "(informal) drunk"
    ],
    "pos": "adjectif",
    "rank": 327,
@@ -8961,7 +9022,8 @@
    "level": "A1",
    "term": "pied",
    "en": [
-    "foot"
+    "foot",
+    "(informal, prendre son pied) to have a great time"
    ],
    "pos": "nom",
    "rank": 333,
@@ -8974,6 +9036,9 @@
      "fr": "J'ai mal au pied.",
      "en": "My foot hurts."
     }
+   ],
+   "explicit": [
+    "(informal, prendre son pied) to have an orgasm"
    ]
   },
   {
@@ -9637,6 +9702,13 @@
     {
      "term": "simple"
     }
+   ],
+   "explicit": [
+    "(pejorative, of a woman) who sleeps around"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(pejorative, of a woman) who sleeps around"
    ]
   },
   {
@@ -10528,7 +10600,8 @@
    "en": [
     "report",
     "relationship, connection",
-    "ratio"
+    "ratio",
+    "(les rapports sexuels, avoir des rapports) sexual intercourse"
    ],
    "pos": "nom",
    "rank": 389,
@@ -13356,7 +13429,8 @@
    "term": "relation",
    "en": [
     "relation",
-    "relationship"
+    "relationship",
+    "(les relations sexuelles) sexual relations"
    ],
    "pos": "nom",
    "rank": 496,
@@ -14412,6 +14486,15 @@
    ],
    "accept": [
     "to jump over"
+   ],
+   "explicit": [
+    "(vulgar, sauter quelqu'un) to have sex with"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, sauter quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -15437,7 +15520,8 @@
    "term": "règle",
    "en": [
     "rule",
-    "ruler"
+    "ruler",
+    "(les règles) period, menstruation"
    ],
    "pos": "nom",
    "rank": 577,
@@ -16493,6 +16577,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(informal, une partie de jambes en l'air) sex, a roll in the hay"
    ]
   },
   {
@@ -16730,7 +16817,7 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "In Québec, « gosse » is a vulgar word for a testicle: say « enfant » or « jeune » there.",
+   "notes": "In Québec, say « enfant » or « jeune ».",
    "synonyms": [
     {
      "term": "enfant"
@@ -16746,6 +16833,15 @@
      "fr": "Les gosses jouent dans la cour.",
      "en": "The kids are playing in the yard."
     }
+   ],
+   "explicit": [
+    "(Québec, vulgar, les gosses, feminine) testicles"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(Québec, vulgar, les gosses, feminine) testicles",
+    "ball",
+    "balls"
    ]
   },
   {
@@ -17405,6 +17501,9 @@
      "fr": "Il y a un trou dans ma chaussette.",
      "en": "There's a hole in my sock."
     }
+   ],
+   "explicit": [
+    "(vulgar, trou du cul) anus"
    ]
   },
   {
@@ -18278,8 +18377,7 @@
    "level": "B2",
    "term": "baiser",
    "en": [
-    "to kiss (baiser la main: to kiss someone's hand)",
-    "(vulgar) to have sex with"
+    "to kiss (baiser la main: to kiss someone's hand)"
    ],
    "pos": "verbe",
    "rank": 685,
@@ -18296,8 +18394,15 @@
     "fréquence"
    ],
    "unlisted": true,
-   "crude": [
-    "(vulgar) to have sex with"
+   "notes": "As a verb, « baiser » is vulgar today: to kiss someone is « embrasser ».",
+   "explicit": [
+    "(vulgar, baiser quelqu'un) to have sex with"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, baiser quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -20772,7 +20877,8 @@
    "en": [
     "warm, hot",
     "heated, fierce",
-    "up for it, keen (informal)"
+    "(informal) up for it, keen",
+    "(Québec, informal) drunk"
    ],
    "pos": "adjectif",
    "rank": 784,
@@ -20792,6 +20898,13 @@
     {
      "term": "froid"
     }
+   ],
+   "explicit": [
+    "(informal) turned on, horny"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(informal) turned on, horny"
    ]
   },
   {
@@ -23043,7 +23156,8 @@
    "level": "B1",
    "term": "sexe",
    "en": [
-    "sex"
+    "sex",
+    "genitals"
    ],
    "pos": "nom",
    "rank": 875,
@@ -24839,6 +24953,9 @@
      "fr": "Un oiseau chante dans l'arbre.",
      "en": "A bird is singing in the tree."
     }
+   ],
+   "explicit": [
+    "(child's word, le petit oiseau) penis, willy"
    ]
   },
   {
@@ -25053,7 +25170,7 @@
    "level": "B1",
    "term": "piste",
    "en": [
-    "track, trail",
+    "track, trail (piste cyclable: cycle path)",
     "lead, clue (for the police)",
     "runway",
     "ski slope, ski run"
@@ -25121,6 +25238,13 @@
      "fr": "Arrête de taper sur la table !",
      "en": "Stop banging on the table!"
     }
+   ],
+   "explicit": [
+    "(vulgar, se taper quelqu'un) to have sex with"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, se taper quelqu'un) to have sex with"
    ]
   },
   {
@@ -27099,6 +27223,12 @@
      "fr": "J'ai les clés dans ma poche.",
      "en": "I have the keys in my pocket."
     }
+   ],
+   "explicit": [
+    "(Québec, informal, la poche) scrotum"
+   ],
+   "explicitAnswers": [
+    "(Québec, informal, la poche) scrotum"
    ]
   },
   {
@@ -28334,6 +28464,12 @@
      "fr": "Mon oncle possède deux restaurants.",
      "en": "My uncle owns two restaurants."
     }
+   ],
+   "explicit": [
+    "(literary, posséder quelqu'un) to have sex with"
+   ],
+   "explicitAnswers": [
+    "(literary, posséder quelqu'un) to have sex with"
    ]
   },
   {
@@ -28450,6 +28586,12 @@
     {
      "term": "mettre en marche"
     }
+   ],
+   "explicit": [
+    "(informal, allumer quelqu'un) to arouse, to lead on"
+   ],
+   "explicitAnswers": [
+    "(informal, allumer quelqu'un) to arouse, to lead on"
    ]
   },
   {
@@ -31653,6 +31795,9 @@
      "fr": "Les enfants étaient joyeux ce matin.",
      "en": "The children were joyful this morning."
     }
+   ],
+   "explicit": [
+    "(France, slang, les joyeuses) testicles"
    ]
   },
   {
@@ -33452,6 +33597,12 @@
      "fr": "J'ai acheté un paquet de biscuits.",
      "en": "I bought a packet of biscuits."
     }
+   ],
+   "explicit": [
+    "(informal) bulge (in a man's trousers)"
+   ],
+   "explicitAnswers": [
+    "(informal) bulge (in a man's trousers)"
    ]
   },
   {
@@ -33655,6 +33806,12 @@
      "fr": "J'ai un bleu sur la fesse gauche.",
      "en": "I have a bruise on my left buttock."
     }
+   ],
+   "explicit": [
+    "(informal, la fesse) sex"
+   ],
+   "explicitAnswers": [
+    "(informal, la fesse) sex"
    ]
   },
   {
@@ -33779,6 +33936,12 @@
     {
      "term": "desserrer"
     }
+   ],
+   "explicit": [
+    "(France, slang, serrer quelqu'un) to pick up, to hook up with"
+   ],
+   "explicitAnswers": [
+    "(France, slang, serrer quelqu'un) to pick up, to hook up with"
    ]
   },
   {
@@ -35700,6 +35863,15 @@
      "fr": "Le chien remue la queue.",
      "en": "The dog is wagging its tail."
     }
+   ],
+   "explicit": [
+    "(vulgar) penis"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar) penis",
+    "cock",
+    "dick"
    ]
   },
   {
@@ -36329,6 +36501,14 @@
      "fr": "Je n'arrive pas à défaire ce nœud.",
      "en": "I can't undo this knot."
     }
+   ],
+   "explicit": [
+    "(France, vulgar) penis"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar) penis",
+    "knob",
+    "dick"
    ]
   },
   {
@@ -37688,7 +37868,8 @@
      "fr": "Elle lui a donné un baiser sur la joue.",
      "en": "She gave him a kiss on the cheek."
     }
-   ]
+   ],
+   "notes": "As a verb, « baiser » is vulgar today: to kiss someone is « embrasser »."
   },
   {
    "id": "lx-autrement-adv",
@@ -37822,6 +38003,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, informal) to end up having sex"
+   ],
+   "explicitAnswers": [
+    "(France, informal) to end up having sex"
    ]
   },
   {
@@ -38552,7 +38739,8 @@
    "term": "caisse",
    "en": [
     "checkout, till, cash register",
-    "box, crate"
+    "box, crate",
+    "(France, informal) car"
    ],
    "pos": "nom",
    "rank": 1499,
@@ -38565,6 +38753,9 @@
      "fr": "Il y a beaucoup de monde à la caisse.",
      "en": "There are lots of people at the checkout."
     }
+   ],
+   "explicit": [
+    "(France, vulgar, lâcher une caisse) to fart"
    ]
   },
   {
@@ -39535,6 +39726,9 @@
      "fr": "Le lapin mange une carotte.",
      "en": "The rabbit is eating a carrot."
     }
+   ],
+   "explicit": [
+    "(informal, un chaud lapin) randy man"
    ]
   },
   {
@@ -39630,6 +39824,16 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, vulgar, les boules) testicles",
+    "(Québec, vulgar, les boules) breasts, boobs"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar, les boules) testicles",
+    "balls",
+    "(Québec, vulgar, les boules) breasts, boobs",
+    "tits"
    ]
   },
   {
@@ -41865,7 +42069,8 @@
    "term": "poil",
    "en": [
     "hair (on the body)",
-    "bristle (on a brush)"
+    "bristle (on a brush)",
+    "(informal, à poil) naked"
    ],
    "pos": "nom",
    "rank": 1637,
@@ -43728,7 +43933,8 @@
    "level": "A2",
    "term": "chaleur",
    "en": [
-    "heat, warmth"
+    "heat, warmth",
+    "(en chaleur, of an animal) on heat, in heat"
    ],
    "pos": "nom",
    "rank": 1714,
@@ -43745,7 +43951,11 @@
    ],
    "tags": [
     "fréquence"
-   ]
+   ],
+   "explicit": [
+    "(informal, of a person, en chaleur) turned on, horny"
+   ],
+   "explicitWarning": true
   },
   {
    "id": "lx-porc-noun",
@@ -45999,6 +46209,13 @@
      "fr": "Les enfants ont mangé trop de bonbons.",
      "en": "The children ate too many sweets."
     }
+   ],
+   "explicit": [
+    "(France, slang, les bonbons) testicles"
+   ],
+   "explicitAnswers": [
+    "(France, slang, les bonbons) testicles",
+    "balls"
    ]
   },
   {
@@ -46691,6 +46908,14 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(slang) semen"
+   ],
+   "explicitAnswers": [
+    "(slang) semen",
+    "cum",
+    "spunk"
    ]
   },
   {
@@ -46982,6 +47207,9 @@
      "fr": "Il y a une barre de fer devant la porte.",
      "en": "There's an iron bar in front of the door."
     }
+   ],
+   "explicit": [
+    "(France, slang, avoir la barre) to have an erection"
    ]
   },
   {
@@ -47481,6 +47709,9 @@
      "fr": "Elle ne porte jamais de bijoux.",
      "en": "She never wears jewellery."
     }
+   ],
+   "explicit": [
+    "(joking, les bijoux de famille) testicles, family jewels"
    ]
   },
   {
@@ -49496,6 +49727,13 @@
      "fr": "Les pompiers ont dû défoncer la porte.",
      "en": "The firefighters had to break down the door."
     }
+   ],
+   "explicit": [
+    "(vulgar, défoncer quelqu'un) to have rough sex with"
+   ],
+   "explicitAnswers": [
+    "(vulgar, défoncer quelqu'un) to have rough sex with",
+    "to fuck"
    ]
   },
   {
@@ -50205,7 +50443,7 @@
    "term": "emballer",
    "en": [
     "to pack up, to wrap up, to parcel",
-    "to thrill, to turn on",
+    "(informal) to thrill, to appeal to",
     "(s'emballer) to race (of an engine, a heart)"
    ],
    "pos": "verbe",
@@ -50228,6 +50466,12 @@
      "fr": "Peux-tu emballer ces verres ?",
      "en": "Can you wrap up these glasses?"
     }
+   ],
+   "explicit": [
+    "(France, informal, emballer quelqu'un) to pick up, to hook up with"
+   ],
+   "explicitAnswers": [
+    "(France, informal, emballer quelqu'un) to pick up, to hook up with"
    ]
   },
   {
@@ -51238,6 +51482,12 @@
      "fr": "Les cochons sont à la ferme.",
      "en": "The pigs are on the farm."
     }
+   ],
+   "explicit": [
+    "(informal) dirty-minded person"
+   ],
+   "explicitAnswers": [
+    "(informal) dirty-minded person"
    ]
   },
   {
@@ -51592,6 +51842,12 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(Québec, vulgar) sex"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar) sex"
    ]
   },
   {
@@ -53251,6 +53507,15 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar, sucer quelqu'un) to give oral sex to"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, sucer quelqu'un) to give oral sex to",
+    "to give a blow job to",
+    "to go down on"
    ]
   },
   {
@@ -55625,7 +55890,13 @@
    "tags": [
     "fréquence"
    ],
-   "region": "fr"
+   "region": "fr",
+   "explicit": [
+    "(France, slang, choper quelqu'un) to pick up, to hook up with"
+   ],
+   "explicitAnswers": [
+    "(France, slang, choper quelqu'un) to pick up, to hook up with"
+   ]
   },
   {
    "id": "lx-passeport-noun",
@@ -55905,6 +56176,14 @@
      "fr": "Elle a bourré sa valise de livres.",
      "en": "She stuffed her suitcase with books."
     }
+   ],
+   "explicit": [
+    "(France, vulgar, bourrer quelqu'un) to have sex with"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar, bourrer quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -55936,7 +56215,8 @@
    "en": [
     "grant, scholarship",
     "stock exchange",
-    "purse"
+    "purse",
+    "(les bourses) scrotum"
    ],
    "pos": "nom",
    "rank": 2224,
@@ -56573,7 +56853,9 @@
    "term": "sacrer",
    "en": [
     "to crown, to consecrate",
-    "(Québec) to swear, to curse"
+    "(Québec) to swear, to curse",
+    "(Québec, informal) to chuck, to throw",
+    "(Québec, informal, s'en sacrer) not to care, not to give a damn"
    ],
    "pos": "verbe",
    "rank": 2249,
@@ -57862,6 +58144,14 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(Québec, vulgar, botter quelqu'un) to have sex with"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar, botter quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -65386,6 +65676,12 @@
     {
      "term": "refroidir"
     }
+   ],
+   "explicit": [
+    "(France, informal, chauffer quelqu'un) to arouse, to lead on"
+   ],
+   "explicitAnswers": [
+    "(France, informal, chauffer quelqu'un) to arouse, to lead on"
    ]
   },
   {
@@ -66937,6 +67233,13 @@
      "fr": "Les pompiers sont arrivés tout de suite.",
      "en": "The firefighters arrived right away."
     }
+   ],
+   "explicit": [
+    "(France, vulgar, dated) fellatio"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar, dated) fellatio",
+    "blow job"
    ]
   },
   {
@@ -67869,6 +68172,14 @@
      "fr": "Elle met des noix dans la salade.",
      "en": "She puts walnuts in the salad."
     }
+   ],
+   "explicit": [
+    "(slang, les noix) testicles"
+   ],
+   "explicitAnswers": [
+    "(slang, les noix) testicles",
+    "nuts",
+    "balls"
    ]
   },
   {
@@ -69015,6 +69326,12 @@
      "fr": "Viens me faire un câlin !",
      "en": "Come and give me a hug!"
     }
+   ],
+   "explicit": [
+    "(euphemism) sex"
+   ],
+   "explicitAnswers": [
+    "(euphemism) sex"
    ]
   },
   {
@@ -69688,8 +70005,8 @@
    "term": "panier",
    "en": [
     "basket",
-    "goal",
-    "hoop"
+    "hoop (in basketball)",
+    "basket (points scored)"
    ],
    "pos": "nom",
    "rank": 2800,
@@ -69707,6 +70024,9 @@
      "fr": "Le chat dort dans le panier.",
      "en": "The cat is sleeping in the basket."
     }
+   ],
+   "explicit": [
+    "(France, vulgar, mettre la main au panier) to grope someone's bottom"
    ]
   },
   {
@@ -69948,6 +70268,13 @@
      "fr": "Attention, tu vas mouiller le tapis !",
      "en": "Careful, you'll get the rug wet!"
     }
+   ],
+   "explicit": [
+    "(vulgar, of a woman) to get wet, to be aroused"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, of a woman) to get wet, to be aroused"
    ]
   },
   {
@@ -70954,6 +71281,14 @@
      "fr": "Les oignons me font pleurer.",
      "en": "Onions make me cry."
     }
+   ],
+   "explicit": [
+    "(France, slang) anus"
+   ],
+   "explicitAnswers": [
+    "(France, slang) anus",
+    "arsehole",
+    "asshole"
    ]
   },
   {
@@ -72992,6 +73327,13 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(slang) penis"
+   ],
+   "explicitAnswers": [
+    "(slang) penis",
+    "dick"
    ]
   },
   {
@@ -73511,6 +73853,9 @@
      "fr": "L'oiseau a perdu une plume.",
      "en": "The bird lost a feather."
     }
+   ],
+   "explicit": [
+    "(France, vulgar, tailler une plume) fellatio"
    ]
   },
   {
@@ -74199,6 +74544,14 @@
      "fr": "Mon grand-père fumait la pipe.",
      "en": "My grandfather used to smoke a pipe."
     }
+   ],
+   "explicit": [
+    "(vulgar, faire une pipe) fellatio"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, faire une pipe) fellatio",
+    "blow job"
    ]
   },
   {
@@ -77122,6 +77475,14 @@
      "fr": "Nous avons planté des graines de tomate.",
      "en": "We've planted tomato seeds."
     }
+   ],
+   "explicit": [
+    "(Québec, vulgar) penis"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(Québec, vulgar) penis",
+    "dick"
    ]
   },
   {
@@ -77927,6 +78288,13 @@
      "fr": "Je mange une banane au petit déjeuner.",
      "en": "I eat a banana for breakfast."
     }
+   ],
+   "explicit": [
+    "(vulgar) penis"
+   ],
+   "explicitAnswers": [
+    "(vulgar) penis",
+    "dick"
    ]
   },
   {
@@ -79493,6 +79861,15 @@
      "fr": "Il a fourré ses vêtements dans son sac.",
      "en": "He stuffed his clothes into his bag."
     }
+   ],
+   "explicit": [
+    "(vulgar, fourrer quelqu'un) to have sex with"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, fourrer quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -81079,6 +81456,9 @@
      "fr": "Il faut tailler ces arbres avant le printemps.",
      "en": "These trees need to be cut back before spring."
     }
+   ],
+   "explicit": [
+    "(vulgar, tailler une pipe) to give oral sex to a man"
    ]
   },
   {
@@ -82052,6 +82432,13 @@
      "fr": "Mes chaussures sont encore mouillées.",
      "en": "My shoes are still wet."
     }
+   ],
+   "explicit": [
+    "(vulgar, of a woman) wet, aroused"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, of a woman) wet, aroused"
    ]
   },
   {
@@ -83471,6 +83858,14 @@
      "fr": "À quoi sert cet engin bizarre ?",
      "en": "What is this strange device for?"
     }
+   ],
+   "explicit": [
+    "(slang) penis"
+   ],
+   "explicitAnswers": [
+    "(slang) penis",
+    "tool",
+    "dick"
    ]
   },
   {
@@ -84284,6 +84679,15 @@
      "fr": "Il a enfilé un pull et il est sorti.",
      "en": "He slipped on a jumper and went out."
     }
+   ],
+   "explicit": [
+    "(vulgar, enfiler quelqu'un) to have sex with"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, enfiler quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -84542,8 +84946,7 @@
    "level": "B1",
    "term": "jouir",
    "en": [
-    "(jouir de) to enjoy, to have",
-    "(used alone) to have an orgasm"
+    "(jouir de) to enjoy, to have"
    ],
    "pos": "verbe",
    "rank": 3423,
@@ -84561,8 +84964,14 @@
    "tags": [
     "fréquence"
    ],
-   "crude": [
+   "explicit": [
     "(used alone) to have an orgasm"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(used alone) to have an orgasm",
+    "to come",
+    "to cum"
    ]
   },
   {
@@ -87992,6 +88401,9 @@
      "fr": "Ce muscle se trouve dans la cuisse.",
      "en": "This muscle is in the thigh."
     }
+   ],
+   "explicit": [
+    "(informal, avoir la cuisse légère) to sleep around"
    ]
   },
   {
@@ -89156,6 +89568,12 @@
      "fr": "J'ai apporté les vieux meubles à la décharge.",
      "en": "I took the old furniture to the tip."
     }
+   ],
+   "explicit": [
+    "(France, vulgar) ejaculation"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar) ejaculation"
    ]
   },
   {
@@ -89231,8 +89649,7 @@
    "term": "branler",
    "en": [
     "to shake",
-    "to wobble, to be loose",
-    "(vulgar, se branler) to wank"
+    "to wobble, to be loose"
    ],
    "pos": "verbe",
    "rank": 3624,
@@ -89240,8 +89657,13 @@
     "fréquence"
    ],
    "unlisted": true,
-   "crude": [
-    "(vulgar, se branler) to wank"
+   "explicit": [
+    "(vulgar, se branler) to masturbate"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, se branler) to masturbate",
+    "to wank"
    ]
   },
   {
@@ -90164,6 +90586,13 @@
      "fr": "Elle a oublié sa batte de baseball sur le terrain.",
      "en": "She left her baseball bat on the field."
     }
+   ],
+   "explicit": [
+    "(Québec, vulgar, un batte) penis"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar, un batte) penis",
+    "dick"
    ]
   },
   {
@@ -90653,7 +91082,11 @@
      "fr": "Marche sur le trottoir !",
      "en": "Walk on the pavement!"
     }
-   ]
+   ],
+   "explicit": [
+    "(informal, faire le trottoir) to walk the streets, to work as a prostitute"
+   ],
+   "explicitWarning": true
   },
   {
    "id": "lx-supermarche-noun",
@@ -92230,6 +92663,12 @@
      "fr": "Le chat adore qu'on lui caresse le ventre.",
      "en": "The cat loves having its tummy stroked."
     }
+   ],
+   "explicit": [
+    "(euphemism, se caresser) to masturbate"
+   ],
+   "explicitAnswers": [
+    "(euphemism, se caresser) to masturbate"
    ]
   },
   {
@@ -92361,6 +92800,9 @@
      "fr": "Prends la pelle, il a neigé toute la nuit.",
      "en": "Get the shovel, it's been snowing all night."
     }
+   ],
+   "explicit": [
+    "(France, informal, rouler une pelle) to French-kiss"
    ]
   },
   {
@@ -97296,6 +97738,14 @@
      "fr": "Aidez-moi à décharger le camion.",
      "en": "Help me unload the lorry."
     }
+   ],
+   "explicit": [
+    "(vulgar) to ejaculate"
+   ],
+   "explicitAnswers": [
+    "(vulgar) to ejaculate",
+    "to come",
+    "to cum"
    ]
   },
   {
@@ -99868,6 +100318,15 @@
      "fr": "L'avion a laissé une traînée blanche dans le ciel.",
      "en": "The plane left a white trail in the sky."
     }
+   ],
+   "explicit": [
+    "(vulgar insult) promiscuous woman"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar insult) promiscuous woman",
+    "slut",
+    "tart"
    ]
   },
   {
@@ -101179,6 +101638,14 @@
      "fr": "Ce soir, c'est poulet et purée.",
      "en": "Tonight it's chicken and mashed potatoes."
     }
+   ],
+   "explicit": [
+    "(France, slang) semen"
+   ],
+   "explicitAnswers": [
+    "(France, slang) semen",
+    "cum",
+    "spunk"
    ]
   },
   {
@@ -101288,6 +101755,9 @@
      "fr": "Elle prend son café sur le balcon.",
      "en": "She has her coffee on the balcony."
     }
+   ],
+   "explicit": [
+    "(informal, il y a du monde au balcon) she has large breasts"
    ]
   },
   {
@@ -105854,6 +106324,12 @@
      "fr": "La reine voyage toujours avec une escorte.",
      "en": "The queen always travels with an escort."
     }
+   ],
+   "explicit": [
+    "escort (sex worker)"
+   ],
+   "explicitAnswers": [
+    "escort (sex worker)"
    ]
   },
   {
@@ -109523,6 +109999,13 @@
      "fr": "Je prends une soupe avec des nouilles.",
      "en": "I'm having a soup with noodles."
     }
+   ],
+   "explicit": [
+    "(France, slang) penis"
+   ],
+   "explicitAnswers": [
+    "(France, slang) penis",
+    "dick"
    ]
   },
   {
@@ -114352,6 +114835,13 @@
      "fr": "Il a démonté le lit pour le déménagement.",
      "en": "He dismantled the bed for the move."
     }
+   ],
+   "explicit": [
+    "(vulgar, démonter quelqu'un) to have rough sex with"
+   ],
+   "explicitAnswers": [
+    "(vulgar, démonter quelqu'un) to have rough sex with",
+    "to fuck"
    ]
   },
   {
@@ -117899,6 +118389,14 @@
      "fr": "Viens ici, petit minou !",
      "en": "Come here, little kitty!"
     }
+   ],
+   "explicit": [
+    "(vulgar) vulva"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar) vulva",
+    "pussy"
    ]
   },
   {
@@ -118245,6 +118743,12 @@
      "fr": "Une livre de cerises, s'il vous plaît.",
      "en": "Half a kilo of cherries, please."
     }
+   ],
+   "explicit": [
+    "(Québec, vulgar, of a woman) virginity"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar, of a woman) virginity"
    ]
   },
   {
@@ -119197,6 +119701,13 @@
      "fr": "Le bébé a du mal à prendre le téton.",
      "en": "The baby has trouble taking the nipple."
     }
+   ],
+   "explicit": [
+    "(informal) breast, boob"
+   ],
+   "explicitAnswers": [
+    "(informal) breast, boob",
+    "tit"
    ]
   },
   {
@@ -120483,7 +120994,8 @@
    "en": [
     "firecracker, banger",
     "(informal) joint, spliff",
-    "(en pétard) furious"
+    "(en pétard) furious",
+    "(Québec, informal) very attractive person"
    ],
    "pos": "nom",
    "rank": 4966,
@@ -120502,6 +121014,12 @@
      "term": "joint",
      "register": "familier"
     }
+   ],
+   "explicit": [
+    "(France, slang) buttocks, bum"
+   ],
+   "explicitAnswers": [
+    "(France, slang) buttocks, bum"
    ]
   },
   {
@@ -121542,7 +122060,8 @@
    "level": "B2",
    "term": "excitation",
    "en": [
-    "excitement"
+    "excitement",
+    "arousal"
    ],
    "pos": "nom",
    "rank": 5010,
@@ -129115,6 +129634,13 @@
      "fr": "On a dû pomper l'eau de la cave.",
      "en": "We had to pump the water out of the cellar."
     }
+   ],
+   "explicit": [
+    "(vulgar, pomper quelqu'un) to give oral sex to (a man)"
+   ],
+   "explicitAnswers": [
+    "(vulgar, pomper quelqu'un) to give oral sex to (a man)",
+    "to give a blow job to"
    ]
   },
   {
@@ -136912,6 +137438,13 @@
      "fr": "Ce melon est très sucré.",
      "en": "This melon is very sweet."
     }
+   ],
+   "explicit": [
+    "(informal, les melons) breasts, boobs"
+   ],
+   "explicitAnswers": [
+    "(informal, les melons) breasts, boobs",
+    "tits"
    ]
   },
   {
@@ -138410,6 +138943,13 @@
    "rank": 5770,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(Québec, vulgar) to chuck, to throw",
+    "(Québec, vulgar, s'en crisser) not to give a damn"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar) to chuck, to throw"
    ]
   },
   {
@@ -138933,6 +139473,14 @@
      "fr": "Versez la pâte dans le moule.",
      "en": "Pour the batter into the mould."
     }
+   ],
+   "explicit": [
+    "(France, vulgar, la moule) vulva"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(France, vulgar, la moule) vulva",
+    "pussy"
    ]
   },
   {
@@ -141974,6 +142522,12 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(informal) stud (man known for sex)"
+   ],
+   "explicitAnswers": [
+    "(informal) stud (man known for sex)"
    ]
   },
   {
@@ -146073,22 +146627,19 @@
    "level": "C1",
    "term": "maquereau",
    "en": [
-    "mackerel",
-    "pimp"
+    "mackerel"
    ],
    "pos": "nom",
    "rank": 6177,
    "gender": "m",
-   "synonyms": [
-    {
-     "term": "proxénète"
-    }
-   ],
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "pimp"
+   "explicit": [
+    "(slang) pimp"
+   ],
+   "explicitAnswers": [
+    "(slang) pimp"
    ]
   },
   {
@@ -149401,6 +149952,13 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, slang) fellatio"
+   ],
+   "explicitAnswers": [
+    "(France, slang) fellatio",
+    "blow job"
    ]
   },
   {
@@ -150356,6 +150914,9 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, informal, rouler un patin) to French-kiss"
    ]
   },
   {
@@ -150410,8 +150971,8 @@
    "term": "renvoi",
    "en": [
     "sending back, return",
-    "dismissal",
-    "expulsion (from school)",
+    "dismissal, expulsion",
+    "cross-reference",
     "burp"
    ],
    "pos": "nom",
@@ -153259,9 +153820,9 @@
    "term": "crosse",
    "en": [
     "butt (of a rifle)",
-    "stick (hockey, lacrosse), golf club",
-    "crosier",
-    "(Québec) lacrosse"
+    "stick (hockey, lacrosse), golf club, crosier",
+    "(Québec) lacrosse",
+    "(Québec, informal) swindle, rip-off"
    ],
    "pos": "nom",
    "rank": 6551,
@@ -153273,6 +153834,14 @@
     {
      "term": "lacrosse"
     }
+   ],
+   "explicit": [
+    "(Québec, vulgar) masturbation"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(Québec, vulgar) masturbation",
+    "wank"
    ]
   },
   {
@@ -153369,6 +153938,12 @@
    "accept": [
     "dirt",
     "muck"
+   ],
+   "explicit": [
+    "(informal, des cochonneries) smut, dirty talk; sexual games"
+   ],
+   "explicitAnswers": [
+    "(informal, des cochonneries) smut, dirty talk; sexual games"
    ]
   },
   {
@@ -170718,8 +171293,7 @@
    "level": "C1",
    "term": "jules",
    "en": [
-    "(informal) boyfriend, man",
-    "pimp"
+    "(informal) boyfriend, man"
    ],
    "pos": "nom",
    "rank": 7479,
@@ -170731,18 +171305,18 @@
     },
     {
      "term": "amoureux"
-    },
-    {
-     "term": "proxénète"
     }
    ],
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "pimp"
+   "region": "fr",
+   "explicit": [
+    "(France, dated slang) pimp"
    ],
-   "region": "fr"
+   "explicitAnswers": [
+    "(France, dated slang) pimp"
+   ]
   },
   {
    "id": "lx-longuement-adv",
@@ -173372,6 +173946,12 @@
    ],
    "accept": [
     "to get saddled with"
+   ],
+   "explicit": [
+    "(France, vulgar, se farcir quelqu'un) to have sex with"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar, se farcir quelqu'un) to have sex with"
    ]
   },
   {
@@ -176284,6 +176864,12 @@
      "fr": "Un moineau s'est posé sur ma table.",
      "en": "A sparrow landed on my table."
     }
+   ],
+   "explicit": [
+    "(child's word) penis, willy"
+   ],
+   "explicitAnswers": [
+    "(child's word) penis, willy"
    ]
   },
   {
@@ -181091,6 +181677,12 @@
    ],
    "accept": [
     "cob loaf"
+   ],
+   "explicit": [
+    "(France, slang, les miches) buttocks, bum; breasts"
+   ],
+   "explicitAnswers": [
+    "(France, slang, les miches) buttocks, bum; breasts"
    ]
   },
   {
@@ -182479,6 +183071,13 @@
     "cleft",
     "fissure",
     "split"
+   ],
+   "explicit": [
+    "(vulgar) vulva"
+   ],
+   "explicitAnswers": [
+    "(vulgar) vulva",
+    "pussy"
    ]
   },
   {
@@ -183176,6 +183775,13 @@
    "rank": 8148,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar, s'astiquer) to masturbate"
+   ],
+   "explicitAnswers": [
+    "(vulgar, s'astiquer) to masturbate",
+    "to wank"
    ]
   },
   {
@@ -184062,6 +184668,14 @@
    "rank": 8203,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar) to ejaculate"
+   ],
+   "explicitAnswers": [
+    "(vulgar) to ejaculate",
+    "to come",
+    "to cum"
    ]
   },
   {
@@ -189102,8 +189716,7 @@
    "level": "C1",
    "term": "missionnaire",
    "en": [
-    "missionary",
-    "missionary (sex position)"
+    "missionary"
    ],
    "pos": "nom",
    "rank": 8499,
@@ -189111,8 +189724,8 @@
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "missionary (sex position)"
+   "explicit": [
+    "(la position du missionnaire) missionary position"
    ]
   },
   {
@@ -190139,7 +190752,8 @@
    "en": [
     "parting (in the hair)",
     "line, stripe",
-    "ray, skate (fish)"
+    "ray, skate (fish)",
+    "(la raie des fesses) crack between the buttocks"
    ],
    "pos": "nom",
    "rank": 8559,
@@ -195854,6 +196468,14 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, vulgar insult) promiscuous woman"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar insult) promiscuous woman",
+    "slut",
+    "tart"
    ]
   },
   {
@@ -199816,8 +200438,7 @@
    "level": "C1",
    "term": "suceur",
    "en": [
-    "sucker (insect, animal that sucks)",
-    "fellator, cunnilinguist"
+    "sucker (insect, animal that sucks)"
    ],
    "pos": "nom",
    "rank": 9141,
@@ -199825,8 +200446,12 @@
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "fellator, cunnilinguist"
+   "explicit": [
+    "(vulgar) person who gives oral sex"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar) person who gives oral sex"
    ]
   },
   {
@@ -201545,6 +202170,15 @@
    "register": "familier",
    "accept": [
     "club"
+   ],
+   "explicit": [
+    "(France, vulgar) erection"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(France, vulgar) erection",
+    "hard-on",
+    "boner"
    ]
   },
   {
@@ -205894,6 +206528,12 @@
     {
      "term": "torture"
     }
+   ],
+   "explicit": [
+    "(Québec, vulgar) damn! (swear word)"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar) damn! (swear word)"
    ]
   },
   {
@@ -208380,6 +209020,14 @@
    ],
    "accept": [
     "disk"
+   ],
+   "explicit": [
+    "(France, vulgar) anus"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar) anus",
+    "arsehole",
+    "asshole"
    ]
   },
   {
@@ -211474,8 +212122,7 @@
    "level": "C1",
    "term": "gâterie",
    "en": [
-    "little treat",
-    "fellatio, cunnilingus"
+    "little treat"
    ],
    "pos": "nom",
    "rank": 9816,
@@ -211483,11 +212130,15 @@
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "fellatio, cunnilingus"
-   ],
    "accept": [
     "titbit"
+   ],
+   "explicit": [
+    "(euphemism) fellatio, cunnilingus"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(euphemism) fellatio, cunnilingus"
    ]
   },
   {
@@ -216173,8 +216824,7 @@
    "level": "C1",
    "term": "touffe",
    "en": [
-    "tuft, clump",
-    "(vulgar) bush, pubic hair"
+    "tuft, clump"
    ],
    "pos": "nom",
    "rank": 10087,
@@ -216188,7 +216838,10 @@
    "tags": [
     "fréquence"
    ],
-   "crude": [
+   "explicit": [
+    "(vulgar) bush, pubic hair"
+   ],
+   "explicitAnswers": [
     "(vulgar) bush, pubic hair"
    ]
   },
@@ -220281,14 +220934,19 @@
    "level": "C1",
    "term": "allumeur",
    "en": [
-    "igniter, ignition distributor",
-    "(allumeuse, informal) tease"
+    "igniter, ignition distributor"
    ],
    "pos": "nom",
    "rank": 10328,
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(informal, pejorative, une allumeuse) woman who leads men on, tease"
+   ],
+   "explicitAnswers": [
+    "(informal, pejorative, une allumeuse) woman who leads men on, tease"
    ]
   },
   {
@@ -220334,7 +220992,15 @@
    "tags": [
     "fréquence"
    ],
-   "notes": "« Un chat » is the usual word for any cat. « Chatte » is also vulgar slang for the vulva, so take care with it out of context."
+   "notes": "« Un chat » is the usual word for any cat.",
+   "explicit": [
+    "(vulgar) vulva"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar) vulva",
+    "pussy"
+   ]
   },
   {
    "id": "lx-consciencieux-adj",
@@ -221298,6 +221964,13 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, slang, les airbags) breasts, boobs"
+   ],
+   "explicitAnswers": [
+    "(France, slang, les airbags) breasts, boobs",
+    "tits"
    ]
   },
   {
@@ -224018,6 +224691,12 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(Québec, vulgar) damn! (swear word, usually ostie)"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar) damn! (swear word, usually ostie)"
    ]
   },
   {
@@ -226541,19 +227220,22 @@
    "level": "C1",
    "term": "brouter",
    "en": [
-    "to graze",
-    "to perform cunnilingus"
+    "to graze"
    ],
    "pos": "verbe",
    "rank": 10700,
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "to perform cunnilingus"
-   ],
    "accept": [
     "to browse"
+   ],
+   "explicit": [
+    "(vulgar) to perform cunnilingus"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar) to perform cunnilingus"
    ]
   },
   {
@@ -230548,6 +231230,13 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, informal, les lolos) breasts, boobs"
+   ],
+   "explicitAnswers": [
+    "(France, informal, les lolos) breasts, boobs",
+    "tits"
    ]
   },
   {
@@ -232942,6 +233631,13 @@
      "fr": "La confiture d'abricots est ma préférée.",
      "en": "Apricot jam is my favourite."
     }
+   ],
+   "explicit": [
+    "(France, slang) vulva"
+   ],
+   "explicitAnswers": [
+    "(France, slang) vulva",
+    "pussy"
    ]
   },
   {
@@ -232972,6 +233668,13 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(slang) penis"
+   ],
+   "explicitAnswers": [
+    "(slang) penis",
+    "dick"
    ]
   },
   {
@@ -233999,6 +234702,12 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(Québec, vulgar) damn! (swear word, usually câlice or câlisse)"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar) damn! (swear word, usually câlice or câlisse)"
    ]
   },
   {
@@ -235547,6 +236256,12 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, slang, les meules) buttocks, bum"
+   ],
+   "explicitAnswers": [
+    "(France, slang, les meules) buttocks, bum"
    ]
   },
   {
@@ -243037,7 +243752,13 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "explicit": [
+    "(France, informal, des galipettes) sex, a roll in the hay"
+   ],
+   "explicitAnswers": [
+    "(France, informal, des galipettes) sex, a roll in the hay"
+   ]
   },
   {
    "id": "lx-inexact-adj",
@@ -244605,9 +245326,6 @@
     {
      "term": "pénis"
     }
-   ],
-   "crude": [
-    "penis (anatomical term)"
    ]
   },
   {
@@ -250609,6 +251327,13 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar) penis"
+   ],
+   "explicitAnswers": [
+    "(vulgar) penis",
+    "dick"
    ]
   },
   {
@@ -255174,6 +255899,14 @@
    "rank": 12406,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, vulgar, limer quelqu'un) to have sex with"
+   ],
+   "explicitAnswers": [
+    "(France, vulgar, limer quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -256102,6 +256835,13 @@
      "fr": "Lavez bien les poireaux.",
      "en": "Wash the leeks well."
     }
+   ],
+   "explicit": [
+    "(France, slang) penis"
+   ],
+   "explicitAnswers": [
+    "(France, slang) penis",
+    "dick"
    ]
   },
   {
@@ -257420,16 +258160,13 @@
    "en": [
     "fleece",
     "mop (of hair)",
-    "muff, pubes (especially of a woman)"
+    "pubic hair"
    ],
    "pos": "nom",
    "rank": 12543,
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "crude": [
-    "muff, pubes (especially of a woman)"
    ]
   },
   {
@@ -258214,6 +258951,14 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, slang, la jute) semen"
+   ],
+   "explicitAnswers": [
+    "(France, slang, la jute) semen",
+    "cum",
+    "spunk"
    ]
   },
   {
@@ -258854,8 +259599,7 @@
    "term": "gaule",
    "en": [
     "long pole",
-    "fishing rod",
-    "boner"
+    "fishing rod"
    ],
    "pos": "nom",
    "rank": 12629,
@@ -258866,21 +259610,23 @@
     },
     {
      "term": "canne à pêche"
-    },
-    {
-     "term": "trique",
-     "register": "familier"
     }
    ],
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "boner"
-   ],
    "accept": [
     "pole",
     "fishing pole"
+   ],
+   "explicit": [
+    "(France, vulgar) erection"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(France, vulgar) erection",
+    "boner",
+    "hard-on"
    ]
   },
   {
@@ -262842,8 +263588,7 @@
    "term": "jouissance",
    "en": [
     "pleasure, enjoyment",
-    "use, possession (of a property)",
-    "orgasm"
+    "use, possession (of a property)"
    ],
    "pos": "nom",
    "rank": 12869,
@@ -262851,7 +263596,11 @@
    "tags": [
     "fréquence"
    ],
-   "crude": [
+   "explicit": [
+    "orgasm"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
     "orgasm"
    ]
   },
@@ -265824,8 +266573,7 @@
    "level": "C2",
    "term": "tapin",
    "en": [
-    "daily grind; job",
-    "touting; soliciting (for sex work)"
+    "(slang, dated) job"
    ],
    "pos": "nom",
    "rank": 13046,
@@ -265834,10 +266582,11 @@
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "touting; soliciting (for sex work)"
+   "unlisted": true,
+   "explicit": [
+    "(France, slang, faire le tapin) to work as a prostitute, to solicit"
    ],
-   "unlisted": true
+   "explicitWarning": true
   },
   {
    "id": "lx-trappeur-noun",
@@ -271600,7 +272349,13 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "explicit": [
+    "(France, child's word) penis, willy"
+   ],
+   "explicitAnswers": [
+    "(France, child's word) penis, willy"
+   ]
   },
   {
    "id": "lx-verse-adj",
@@ -273395,6 +274150,14 @@
    "rank": 13492,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar, ramoner quelqu'un) to have sex with"
+   ],
+   "explicitAnswers": [
+    "(vulgar, ramoner quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -277304,6 +278067,13 @@
    "rank": 13733,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar) to finger, to stimulate with the fingers"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar) to finger, to stimulate with the fingers"
    ]
   },
   {
@@ -286191,6 +286961,14 @@
    "rank": 14277,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar, pilonner quelqu'un) to have sex with"
+   ],
+   "explicitAnswers": [
+    "(vulgar, pilonner quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -286797,7 +287575,10 @@
    "tags": [
     "fréquence"
    ],
-   "register": "familier"
+   "register": "familier",
+   "explicit": [
+    "(France, vulgar, faire minette) to perform cunnilingus"
+   ]
   },
   {
    "id": "lx-mixer-noun",
@@ -290056,6 +290837,14 @@
    "rank": 14516,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar, culbuter quelqu'un) to have sex with"
+   ],
+   "explicitAnswers": [
+    "(vulgar, culbuter quelqu'un) to have sex with",
+    "to fuck",
+    "to screw"
    ]
   },
   {
@@ -299745,7 +300534,8 @@
    "level": "C2",
    "term": "craque",
    "en": [
-    "fib"
+    "fib",
+    "(Québec, informal) crack, gap"
    ],
    "pos": "nom",
    "rank": 15104,
@@ -299754,7 +300544,13 @@
    "tags": [
     "fréquence"
    ],
-   "region": "fr"
+   "region": "fr",
+   "explicit": [
+    "(Québec, informal) cleavage; crack between the buttocks"
+   ],
+   "explicitAnswers": [
+    "(Québec, informal) cleavage; crack between the buttocks"
+   ]
   },
   {
    "id": "lx-echine-noun",
@@ -304402,8 +305198,7 @@
    "level": "C2",
    "term": "levrette",
    "en": [
-    "female greyhound",
-    "doggy style position"
+    "female greyhound"
    ],
    "pos": "nom",
    "rank": 15393,
@@ -304411,9 +305206,10 @@
    "tags": [
     "fréquence"
    ],
-   "crude": [
-    "doggy style position"
-   ]
+   "explicit": [
+    "(en levrette) doggy style (sex position)"
+   ],
+   "explicitWarning": true
   },
   {
    "id": "lx-masculinite-noun",
@@ -308993,6 +309789,12 @@
    ],
    "accept": [
     "lump"
+   ],
+   "explicit": [
+    "(slang) mons pubis"
+   ],
+   "explicitAnswers": [
+    "(slang) mons pubis"
    ]
   },
   {
@@ -311243,6 +312045,15 @@
    ],
    "accept": [
     "mooring post"
+   ],
+   "explicit": [
+    "(vulgar, usually written bite) penis"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(vulgar, usually written bite) penis",
+    "cock",
+    "dick"
    ]
   },
   {
@@ -328788,6 +329599,13 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar) masturbation"
+   ],
+   "explicitAnswers": [
+    "(vulgar) masturbation",
+    "wank"
    ]
   },
   {
@@ -331318,6 +332136,12 @@
    "rank": 17045,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(vulgar) to lose one's erection"
+   ],
+   "explicitAnswers": [
+    "(vulgar) to lose one's erection"
    ]
   },
   {
@@ -334183,6 +335007,12 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(Québec, vulgar) damn! (swear word)"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar) damn! (swear word)"
    ]
   },
   {
@@ -357610,6 +358440,12 @@
    "gender": "m",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(Québec, vulgar) damn! (strong swear word, usually tabarnak)"
+   ],
+   "explicitAnswers": [
+    "(Québec, vulgar) damn! (strong swear word, usually tabarnak)"
    ]
   },
   {
@@ -365454,6 +366290,15 @@
    "gender": "f",
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, vulgar insult) promiscuous woman"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(France, vulgar insult) promiscuous woman",
+    "slut",
+    "tart"
    ]
   },
   {
@@ -377791,6 +378636,15 @@
    "rank": 19901,
    "tags": [
     "fréquence"
+   ],
+   "explicit": [
+    "(France, vulgar) to ejaculate"
+   ],
+   "explicitWarning": true,
+   "explicitAnswers": [
+    "(France, vulgar) to ejaculate",
+    "to come",
+    "to cum"
    ]
   },
   {

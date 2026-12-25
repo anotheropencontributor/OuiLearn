@@ -1142,7 +1142,7 @@ TOPICS = [
               register="familier", region="qc",
               variants=[A("regarder", card="lx-regarder-verb"), A("vérifier", card="lx-verifier-verb")],
               notes="Also heard in France, especially at work, but far more common in Québec."),
-            W("pogner", "pogner", "B2", ["to grab, to catch", "(ça pogne) to be a hit"], pos="verbe",
+            W("pogner", "pogner", "B2", ["to grab, to catch", "(ça pogne) to be a hit", "(se pogner) to quarrel, to fight"], pos="verbe",
               ex=[X("J'ai pogné un rhume.", "I caught a cold.", "qc"),
                   X("Cette chanson-là pogne en ce moment.", "That song is a hit right now.", "qc")],
               register="familier", region="qc",

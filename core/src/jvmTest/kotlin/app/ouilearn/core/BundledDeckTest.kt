@@ -316,7 +316,7 @@ class BundledDeckTest {
         assertEquals("lx-mort-adj", opened("lx-vivant-adj")["mort"])
         assertEquals("lx-tromper-verb", opened("lx-meprendre-verb")["se tromper"])
         assertEquals("se-rendre-compte", opened("lx-realiser-verb")["se rendre compte"])
-        assertNull(opened("lx-voiture-noun")["caisse"], "its card is a cash register")
+        assertNull(opened("lx-chaussure-noun")["pompe"], "its card is a pump")
         assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
         assertNull(opened("lx-gourer-verb")["se planter"], "the card of planter doesn't teach it")
     }

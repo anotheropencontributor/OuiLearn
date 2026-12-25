@@ -277,7 +277,7 @@ class StatsRepository(
                 goalDays = calendar.mapNotNullTo(HashSet()) { (date, _) -> date.takeIf { it.toEpochDays() in met } },
                 dailyGoal = s.dailyGoal.coerceAtLeast(1),
             )
-        }.combine(db.reviews().observeHardWords(monthAgo, HARD_WORDS)) { overview, hard ->
+        }.combine(db.reviews().observeHardWords(monthAgo, scope.regions, HARD_WORDS)) { overview, hard ->
             overview.copy(hardWords = hard)
         }.combine(db.cards().observeLevelProgress(scope)) { overview, levels ->
             overview.copy(levels = levels)
@@ -292,7 +292,7 @@ class StatsRepository(
     /** The words that trip the learner up, as on Progress: forgotten at least twice in the last 30 days, most often first. */
     fun hardWords(limit: Int = HARD_WORDS): Flow<List<HardWord>> = withDay { s, now ->
         val day = StudyDay(s.dayStartHour)
-        db.reviews().observeHardWords(day.startOf(day.date(now).minus(29, DateTimeUnit.DAY)), limit)
+        db.reviews().observeHardWords(day.startOf(day.date(now).minus(29, DateTimeUnit.DAY)), StudyScope(s).regions, limit)
     }.distinctUntilChanged()
 
     /**

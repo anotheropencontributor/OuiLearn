@@ -779,9 +779,29 @@ class StudyRepositoryTest {
         repeat(2) { db.reviews().insert(miss("w4", now - 90L * 86_400_000L)) }
         db.cards().setFlag("w5", Flag.Ignored)
 
-        val hard = db.reviews().observeHardWords(since = now - 30L * 86_400_000L, limit = 8).first()
+        val hard = db.reviews().observeHardWords(since = now - 30L * 86_400_000L, regions = Region.entries.map { it.name }, limit = 8).first()
         assertEquals(listOf("w1" to 3, "w2" to 2), hard.map { it.id to it.misses })
         assertEquals("mot1", hard.first().term)
+    }
+
+    /** An update can mark a word as France's that a learner of Québec's words was forgetting. It pauses, unless they asked for it. */
+    @Test
+    fun aWordStudyPassesOverIsNotAmongThoseThatSlip() = runBlocking {
+        installFrequency(listOf("flemme", "boum").map { Entry(id = it, type = EntryType.Word, level = Level.B2, term = it, en = listOf(it), region = Region.France) })
+        val now = System.currentTimeMillis()
+        for (id in listOf("w1", "flemme", "boum")) repeat(2) {
+            db.reviews().insert(
+                ReviewEntity(
+                    entryId = id, direction = Direction.Recognition, reviewedAt = now - 60_000, rating = Rating.Again.grade,
+                    stateBefore = CardState.Review, intervalMinutes = 10, durationMs = 1_000,
+                ),
+            )
+        }
+        repo.prioritise("boum")
+        suspend fun slipping(s: Settings) = db.reviews().observeHardWords(now - 86_400_000L, StudyScope(s).regions, limit = 8).first().map { it.id }.toSet()
+        val quebec = settings.copy(region = Region.Quebec, studyOtherRegion = false)
+        assertEquals(setOf("w1", "boum"), slipping(quebec))
+        assertEquals(setOf("w1", "flemme", "boum"), slipping(quebec.copy(studyOtherRegion = true)))
     }
 
     @Test

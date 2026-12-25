@@ -87,7 +87,7 @@ The interface strings are Compose Multiplatform resources in `ui/src/commonMain/
 
 ## Every few months: dependencies
 
-Dependabot (`.github/dependabot.yml`) opens grouped pull requests each month for Gradle libraries and GitHub Actions. Merge them when CI is green.
+Dependabot (`.github/dependabot.yml`) opens grouped pull requests each month for Gradle libraries, GitHub Actions, and Python-Markdown. A new version waits a week first, in which a harmful one is mostly found. Security updates come at once. Merge them when CI is green.
 
 The workflows name each action by its full commit, with the version in a comment beside it (`actions/checkout@3d3c… # v7.0.1`), so a tag that is moved later cannot change what runs. Dependabot updates the commit and the comment together. An action added by hand is written the same way.
 
@@ -102,6 +102,7 @@ Some things Dependabot does not handle well:
 | Robolectric | `robolectric` | Needed for app unit tests; new Android versions need a newer Robolectric. |
 | kotlinx.coroutines and R8 | `coroutines`, `agp` | Dependabot's `kotlin` group takes coroutines, and its `androidx` group takes AGP, which brings R8. The release build fails if the keep rule for reproducible builds stops matching. It can't see another method that R8 starts optimising differently from run to run, so before merging, rerun R8 ten times or more and compare the dex, as [F-Droid](#f-droid) describes. |
 | Gradle setup in CI | `.github/actions/android/action.yml` | Keep `cache-provider: basic` and `cache-disabled: true` on `gradle/actions/setup-gradle`. Since v6 its default cache is proprietary, and the MIT-licensed basic one also saves after a failed build. The `actions/cache` steps after it keep Gradle's downloads instead, one entry for each workflow and system, saved only by a job on `main` that passed. The iOS layout check and package jobs pass `gradle-cache: restore`, which never saves, and start from the entry the iOS tests saved. They take the folder from `GRADLE_USER_HOME`, which setup-gradle puts on another drive on Windows. |
+| XcodeGen | `.github/actions/ios/action.yml` | [Its releases](https://github.com/yonaskolb/XcodeGen/releases). Change the version and the checksum together: `shasum -a 256 xcodegen.zip` on the downloaded file. |
 | Linux build system | `ubuntu-24.04` in `.github/workflows/desktop.yml` | The `.deb` asks for the libraries of the Ubuntu it was built on, so it installs on that version or later. When moving it up, change the systems named in `docs/INSTALL.md`, `docs/INSTALL.fr.md`, and the downloads table in `.github/workflows/release.yml`. |
 | Flatpak runtime and eSpeak NG | `desktop/packaging/flatpak/` and the `flatpak install` line in `desktop.yml` | The Freedesktop runtime's version is in both files. eSpeak NG and pcaudiolib are pinned by tag and commit; take the commit from `git ls-remote` when changing a tag. |
 

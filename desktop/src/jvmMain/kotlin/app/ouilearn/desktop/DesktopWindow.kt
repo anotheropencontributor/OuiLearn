@@ -121,12 +121,16 @@ import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.steppedTextScale
 
 private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
+private val linux = System.getProperty("os.name").orEmpty().startsWith("Linux")
 
 /** How long a window takes to leave full screen, in milliseconds. A Mac slides it back. */
 private val LEAVING_FULL_SCREEN = if (mac) 1000L else 300L
 
-/** Tray icons are for Linux (KDE) and Windows; macOS apps keep to the Dock. */
-private val trayAvailable = !mac && isTraySupported
+/**
+ * Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
+ * older kind of tray, so the kind OuiLearn's own icon uses is looked for as well.
+ */
+private val trayAvailable = !mac && (isTraySupported || (linux && StatusNotifierTray.hostRuns()))
 
 /**
  * OuiLearn's window: the shared screens under the system's own title bar, with a menu bar and the

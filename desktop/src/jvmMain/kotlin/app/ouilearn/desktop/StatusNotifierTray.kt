@@ -273,10 +273,8 @@ class StatusNotifierTray private constructor(
         fun show(images: List<BufferedImage>, onActivate: () -> Unit, address: String? = null): StatusNotifierTray? {
             var connection: DBusConnection? = null
             return try {
-                val builder = if (address != null) DBusConnectionBuilder.forAddress(address) else DBusConnectionBuilder.forSessionBus()
-                connection = builder.withShared(false).build()
-                val bus = connection.getRemoteObject("org.freedesktop.DBus", "/org/freedesktop/DBus", DBus::class.java)
-                if (!bus.NameHasOwner(WATCHER)) {
+                connection = connect(address)
+                if (!hasHost(connection)) {
                     connection.close()
                     return null
                 }
@@ -289,6 +287,27 @@ class StatusNotifierTray private constructor(
                 null
             }
         }
+
+        /**
+         * Whether a tray host is running that [show] could offer the icon to. Java can't tell: it looks
+         * for a tray of the older kind, which Sway or LXQt may not have, and sees none on GNOME in the
+         * Flatpak, whatever extensions are on.
+         */
+        fun hostRuns(address: String? = null): Boolean = try {
+            connect(address).use(::hasHost)
+        } catch (_: Exception) {
+            false
+        } catch (_: LinkageError) {
+            false
+        }
+
+        private fun connect(address: String?): DBusConnection {
+            val builder = if (address != null) DBusConnectionBuilder.forAddress(address) else DBusConnectionBuilder.forSessionBus()
+            return builder.withShared(false).build()
+        }
+
+        private fun hasHost(connection: DBusConnection): Boolean =
+            connection.getRemoteObject("org.freedesktop.DBus", "/org/freedesktop/DBus", DBus::class.java).NameHasOwner(WATCHER)
 
         /** [image] as the host reads it: ARGB bytes, most significant first, with the transparency kept. */
         fun pixmap(image: BufferedImage): Pixmap {

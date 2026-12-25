@@ -22,7 +22,6 @@ import app.ouilearn.core.progress.IdTable
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
-import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.Direction

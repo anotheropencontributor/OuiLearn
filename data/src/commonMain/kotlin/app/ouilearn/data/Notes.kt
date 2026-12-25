@@ -11,7 +11,6 @@
 
 package app.ouilearn.data
 
-import app.ouilearn.core.backup.BackupNoteLink
 import app.ouilearn.core.notes.FREE_NOTE_PREFIX
 import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.notes.NoteKind

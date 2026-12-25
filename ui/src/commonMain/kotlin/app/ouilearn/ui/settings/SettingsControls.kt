@@ -11,9 +11,6 @@
 
 package app.ouilearn.ui.settings
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -398,54 +395,4 @@ private fun SwatchLabel(text: String, selected: Boolean) {
     val base = label.copy(fontWeight = if (selected) FontWeight.Bold else label.fontWeight, textAlign = TextAlign.Center)
     val min = minOf(MIN_LABEL.value, smallestLabel().value).sp
     Text(text, style = base.linesToSize(), maxLines = 2, autoSize = WholeWords(min = min, max = base.fontSize))
-}
-
-/**
- * Colour sets as small round swatches in one or two lines, for setup's first page, where the full
- * swatches with names would take the page. Each is read out by name; the selected one draws a ring
- * that tightens round it on a spring.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-internal fun ColourDots(choices: List<ColourChoice>, selected: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
-    FlowRow(modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        choices.forEach { choice -> ColourDot(choice, choice.key == selected) { onSelect(choice.key) } }
-    }
-}
-
-@Composable
-private fun ColourDot(choice: ColourChoice, selected: Boolean, onClick: () -> Unit) {
-    val animate = app.ouilearn.ui.theme.LocalAnimations.current
-    val spatial = if (animate) MaterialTheme.motionScheme.fastSpatialSpec<androidx.compose.ui.unit.Dp>() else snap()
-    val effects = if (animate) MaterialTheme.motionScheme.fastEffectsSpec<Color>() else snap()
-    val gap by animateDpAsState(if (selected) 5.dp else 2.dp, spatial, label = "swatch gap")
-    val ring by animateDpAsState(if (selected) 2.5.dp else 1.dp, spatial, label = "swatch ring")
-    val ringColour by animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-        effects,
-        label = "swatch ring colour",
-    )
-    Box(
-        Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = choice.label },
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            Modifier
-                .size(40.dp)
-                .border(ring, ringColour, CircleShape)
-                .padding(gap)
-                .clip(CircleShape)
-                .drawBehind {
-                    val (main, second, accent) = choice.colours
-                    val half = size.height / 2
-                    drawRect(main, size = Size(size.width, half))
-                    drawRect(second, topLeft = Offset(0f, half), size = Size(size.width / 2, half))
-                    drawRect(accent, topLeft = Offset(size.width / 2, half), size = Size(size.width / 2, half))
-                },
-        )
-    }
 }

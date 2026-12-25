@@ -41,7 +41,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.RoutineKind
-import app.ouilearn.data.Maturity
 import app.ouilearn.data.Overview
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.Chevron

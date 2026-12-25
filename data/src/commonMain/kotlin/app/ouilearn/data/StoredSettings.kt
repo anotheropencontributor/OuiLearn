@@ -19,8 +19,6 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
-import app.ouilearn.core.deck.EntryType
-import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.withIdiomsMerged
 import app.ouilearn.core.routine.Routine
 

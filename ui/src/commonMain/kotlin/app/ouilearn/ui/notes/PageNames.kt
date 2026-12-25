@@ -41,7 +41,6 @@ import app.ouilearn.ui.ConjugationRoute
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.LessonRoute
 import app.ouilearn.ui.MistakeRoute
-import app.ouilearn.ui.NoteRoute
 import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.SituationRoute
 import app.ouilearn.ui.components.GroupHeading

@@ -385,13 +385,15 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /**
      * How many cards [buildQueue] would show besides new ones, by the same rules: every card in its
-     * learning steps, then one direction per word, up to what is left of the daily review limit. Today,
-     * the widget and the reminder use it, so the number they show is the number a session holds.
+     * learning steps, then one direction per word, up to what is left of the daily review limit.
      */
     fun observeDueCount(settings: Settings, now: Long = nowMillis()): Flow<Int> =
         observeDue(settings, now).map { it.count }
 
-    /** [observeDueCount], [observeReviewsHeld], and [observeBehind] from one read of the database. */
+    /**
+     * [observeDueCount], [observeReviewsHeld], and [observeBehind] from one read of the database. Today,
+     * the widget, and the reminder use it, so the number they show is the number a session holds.
+     */
     fun observeDue(settings: Settings, now: Long = nowMillis()): Flow<Due> = combine(
         db.cards().observeLearningCount(StudyScope(settings), until = StudyDay(settings.dayStartHour).end(now)),
         observeReviewLoad(settings, now),
@@ -428,14 +430,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     }
 
     /**
-     * Whether the learner is back from a break ([Due.onBreak]). What waits is only counted when it can
-     * matter, so that following this costs next to nothing for everyone else.
+     * Where the learner stands after a break ([Due.onBreak]), and null when they aren't back from one.
+     * What waits is only counted when it can matter, so that following this costs next to nothing for
+     * everyone else.
      */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    fun observeOnBreak(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
-        observeBreak(settings, now).map { it != null }.distinctUntilChanged()
-
-    /** [observeOnBreak] with whether the learner is still away: null when they aren't back from a break. */
     @OptIn(ExperimentalCoroutinesApi::class)
     internal fun observeBreak(settings: Settings, now: Long): Flow<OnBreak?> =
         observeReturn(settings, now)

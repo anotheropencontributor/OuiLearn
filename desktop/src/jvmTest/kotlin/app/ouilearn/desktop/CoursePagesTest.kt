@@ -133,6 +133,29 @@ class CoursePagesTest {
         }
     }
 
+    /** The offer to undo saving a routine is still there on the pages of its weeks. */
+    @Test
+    fun aPageOfAWeekClosesWhenTheRoutineIsUndone() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(message), onLaunchHandled = {}) }
+            for (page in listOf("Add a step", "Conjugation")) {
+                if (page == "Conjugation") {
+                    click("Paste a routine")
+                    write("The message", message)
+                    click("Show the routine")
+                }
+                click("Save for later")
+                waitFor { app.courses.size == 1 }
+                click("French 102")
+                click("Week 1: Daily life")
+                click(page)
+                click("Undo")
+                waitFor("Paste a routine")
+                assertEquals(emptyList(), app.courses)
+            }
+        }
+    }
+
     @Test
     fun aWidePageCorrectsTheLinesBesideTheErrors() = withApp { app ->
         runDesktopComposeUiTest(width = 1440, height = 1000) {

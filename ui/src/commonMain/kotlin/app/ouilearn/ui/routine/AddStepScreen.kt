@@ -118,6 +118,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
         vm.add(step)
         onAdded(step)
     }
+    week?.let { BackWhenGone(vm, it, onBack) }
     ComeInWith(ready = settings != null)
     picking?.let { kind ->
         PageColumn { PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add) }

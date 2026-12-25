@@ -223,6 +223,13 @@ private fun BackWhenGone(gone: Boolean, onBack: () -> Unit) {
     LaunchedEffect(gone) { if (gone) back() }
 }
 
+/** The same for a page about one [week] of a routine, such as the one that adds a step to it. */
+@Composable
+internal fun BackWhenGone(vm: RoutineViewModel, week: WeekOf, onBack: () -> Unit) {
+    val courses by vm.courses.collectAsStateWithLifecycle()
+    BackWhenGone(courses?.none { it.id == week.course && it.course.week(week.week) != null } == true, onBack)
+}
+
 @Composable
 private fun WeeksPage(kept: KeptCourse, at: CourseStanding, s: Settings, courses: List<KeptCourse>, today: Long, vm: RoutineViewModel, onBack: () -> Unit, open: CourseLinks) {
     PageScaffold(topBar = { BackBar(stringResource(Res.string.routine_screen_title), onBack) { CourseActions(kept, null, vm, open.share) } }) { padding ->

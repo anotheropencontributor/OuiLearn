@@ -17,10 +17,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -96,12 +99,15 @@ import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.SearchInBar
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
+import app.ouilearn.ui.components.Tile
+import app.ouilearn.ui.components.TileInColumn
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.labelWidths
+import app.ouilearn.ui.components.labelsFit
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
@@ -252,7 +258,10 @@ fun BrowseScreen(
                             if (!inBar) SearchDoor(hint, onSearch)
                             val learned = WordGroup.entries.any { it.count(shown.counts) > 0 } || shown.slipping.isNotEmpty()
                             // A large window has the room for every topic, so nothing leads to them.
-                            if (twoColumns && (learned || large)) {
+                            val places = places(shown, topics = topicsUi == null)
+                            if (large && !learned) {
+                                FindByTiles(places, onOpen)
+                            } else if (twoColumns && learned) {
                                 Row(horizontalArrangement = Arrangement.spacedBy(COLUMN_GAP)) {
                                     val column = Modifier.weight(1f)
                                     Column(column.readWhole(), verticalArrangement = Arrangement.spacedBy(Spacing.xl)) {
@@ -260,12 +269,12 @@ fun BrowseScreen(
                                         if (!large) Slipping(shown.slipping, meanings, onOpenEntry)
                                     }
                                     if (large && shown.slipping.isNotEmpty()) Column(column.readWhole()) { Slipping(shown.slipping.take(SLIPPING_BESIDE), meanings, onOpenEntry) }
-                                    FindBy(shown, onOpen, column.readWhole(), topics = topicsUi == null)
+                                    FindBy(places, onOpen, column.readWhole())
                                 }
                             } else {
                                 YourWords(shown, onOpen)
                                 Slipping(shown.slipping, meanings, onOpenEntry)
-                                FindBy(shown, onOpen, topics = topicsUi == null)
+                                FindBy(places, onOpen)
                             }
                             if (topicsUi != null) {
                                 val inFront = topicsInFront ?: topicsUi.inFocus.toList().also { topicsInFront = it }
@@ -435,24 +444,67 @@ private fun CountTile(group: WordGroup, count: Int, oneLine: Boolean, icon: Bool
 private val COUNT_GAP = 8.dp
 private val COUNT_ICON = 20.dp
 
+/** A way to look something up, with what it opens. */
+private class Place(val icon: ImageVector, val name: String, val line: String, val route: Any)
+
 /** What can be looked through, whoever the learner is, [topics] first where the page doesn't show them itself. */
 @Composable
-private fun FindBy(ui: BrowseUi, onOpen: (Any) -> Unit, modifier: Modifier = Modifier, topics: Boolean) {
+private fun places(ui: BrowseUi, topics: Boolean): List<Place> = listOfNotNull(
+    if (topics) Place(Icons.Outlined.Category, stringResource(Res.string.topics_title), stringResource(Res.string.browse_topics_line, ui.topics - TOPICS_NAMED), TopicsRoute) else null,
+    Place(Icons.Outlined.Spellcheck, stringResource(Res.string.grammar_title), stringResource(Res.string.browse_grammar_line), GrammarRoute),
+    Place(Icons.Outlined.QuestionAnswer, stringResource(Res.string.sayit_tab_situations), stringResource(Res.string.browse_situations_line), SituationsRoute),
+    Place(Icons.Outlined.SignalCellularAlt, stringResource(Res.string.browse_filter_level), stringResource(Res.string.browse_level_line), WordsRoute(byLevel = true)),
+    Place(Icons.Outlined.SortByAlpha, stringResource(Res.string.browse_all_words), stringResource(Res.string.browse_all_words_line), WordsRoute()),
+)
+
+/** [places] in a list under their heading. */
+@Composable
+private fun FindBy(places: List<Place>, onOpen: (Any) -> Unit, modifier: Modifier = Modifier) {
     Column(modifier) {
         GroupHeading(stringResource(Res.string.browse_find_by), Modifier.padding(bottom = Spacing.xs))
         // The rows keep room around them for the press, and what they hold lines up with the page.
         Column(Modifier.bleed(PLACE_INSET)) {
-            if (topics) {
-                PlaceRow(Icons.Outlined.Category, stringResource(Res.string.topics_title), stringResource(Res.string.browse_topics_line, ui.topics - TOPICS_NAMED), { onOpen(TopicsRoute) })
-                PlaceDivider()
+            places.forEachIndexed { i, place ->
+                if (i > 0) PlaceDivider()
+                PlaceRow(place.icon, place.name, place.line, { onOpen(place.route) })
             }
-            PlaceRow(Icons.Outlined.Spellcheck, stringResource(Res.string.grammar_title), stringResource(Res.string.browse_grammar_line), { onOpen(GrammarRoute) })
-            PlaceDivider()
-            PlaceRow(Icons.Outlined.QuestionAnswer, stringResource(Res.string.sayit_tab_situations), stringResource(Res.string.browse_situations_line), { onOpen(SituationsRoute) })
-            PlaceDivider()
-            PlaceRow(Icons.Outlined.SignalCellularAlt, stringResource(Res.string.browse_filter_level), stringResource(Res.string.browse_level_line), { onOpen(WordsRoute(byLevel = true)) })
-            PlaceDivider()
-            PlaceRow(Icons.Outlined.SortByAlpha, stringResource(Res.string.browse_all_words), stringResource(Res.string.browse_all_words_line), { onOpen(WordsRoute()) })
+        }
+    }
+}
+
+/**
+ * [places] and My notes for a learner without words yet, on a large window: tiles in full rows, like the
+ * topics under them. A column for the notes alone would be nearly empty. Text too large for that goes in a list.
+ */
+@Composable
+private fun FindByTiles(places: List<Place>, onOpen: (Any) -> Unit) {
+    val all = places + Place(Icons.AutoMirrored.Outlined.StickyNote2, stringResource(Res.string.notes_title), stringResource(Res.string.browse_notes_line), NotesRoute)
+    BoxWithConstraints {
+        val name = MaterialTheme.typography.titleSmall
+        val line = MaterialTheme.typography.bodySmall
+        val names = all.map { it.name }
+        val about = all.map { it.line }
+        val room = { columns: Int -> (maxWidth - TILE_GAP * (columns - 1)) / columns - Spacing.m * 2 }
+        // Two rows only where both are full.
+        val columns = listOfNotNull(all.size, (all.size / 2).takeIf { all.size % 2 == 0 }).filter {
+            labelsFit(names, room(it), name, min = name.fontSize) && labelsFit(about, room(it), line, min = line.fontSize, lines = 2)
+        }.firstOrNull()
+        if (columns == null) {
+            FindBy(all, onOpen)
+            return@BoxWithConstraints
+        }
+        val lines = if (labelsFit(about, room(columns), line, min = line.fontSize)) 1 else 2
+        Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+            GroupHeading(stringResource(Res.string.browse_find_by))
+            Column(verticalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+                all.chunked(columns).forEach { row ->
+                    Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(TILE_GAP)) {
+                        row.forEach { place ->
+                            TileInColumn(Tile(place.icon, place.name, place.line) { onOpen(place.route) }, Modifier.weight(1f).fillMaxHeight(), inset = Spacing.m, lines = lines)
+                        }
+                    }
+                }
+            }
         }
     }
 }

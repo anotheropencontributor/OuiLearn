@@ -246,7 +246,7 @@ Card meanings and explanations stay in English in every interface language, on p
 
 ### Finding something
 
-Learn is for what to do next, and Browse is for finding something. Its first page starts with the learner's own words and notes, since those are what they look for most, and then has the ways to look something up: topics, grammar, situations, level, and all words.
+Learn is for what to do next, and Browse is for finding something. Its first page starts with the learner's own words and notes, since those are what they look for most, and then has the ways to look something up: topics, grammar, situations, level, and all words. On a large window the topics show on the page. A learner with no words yet would have **My notes** alone in a column there, so it joins the other ways in one row of tiles until there is a word to count.
 
 One search covers the whole app. A learner who types « imparfait » may want the lesson, the practice, or the word, and shouldn't have to know which part of the app has it. Words come first, because a search is most often for a word.
 

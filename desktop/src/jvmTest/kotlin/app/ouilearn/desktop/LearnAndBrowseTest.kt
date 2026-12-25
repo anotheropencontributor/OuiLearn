@@ -278,6 +278,22 @@ class LearnAndBrowseTest {
     }
 
     /** With only one kind of words so far, or one topic left over, nothing stands beside an empty half. Three kinds share a row. */
+    /** Without words, a column for My notes alone would be nearly empty. */
+    @Test
+    fun withoutWordsMyNotesStandsWithTheOtherPlaces() = withApp { app ->
+        runDesktopComposeUiTest(width = 1920, height = 1080) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            waitFor("Find by")
+            waitForIdle()
+            fun box(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            assertEquals(box("Grammar").top, box("My notes").top)
+            assertEquals(box("Grammar").height, box("My notes").height)
+            click("My notes")
+            waitFor("Back")
+        }
+    }
+
     @Test
     fun aTileAloneTakesTheWholeWidth() = withApp { app ->
         val (_, known, unsure) = runBlocking {

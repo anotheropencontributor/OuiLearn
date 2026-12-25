@@ -24,7 +24,8 @@ so these cards listed rare slang (« artiche » for « argent ») and misspellin
 Typed answers accept synonyms, so a wrong one marks a wrong answer right. Synonyms from a sense
 the card doesn't teach (« falloir » for « prendre ») are dropped by hand in SYNONYM_FIXES, and so
 are wrong opposites (« prêter » for « louer »). A word given there instead of None takes the place of
-the synonym or opposite.
+the synonym or opposite. One without a label takes the label of its own card, so a card never offers a slang or
+a region-specific word as if it were neutral.
 
 Usage:
   python3 tools/apply_frequency_fixes.py          # rewrite frequency.json
@@ -69,11 +70,52 @@ def listed_cards(frequency):
     return cards
 
 
+def read_own_alternatives():
+    """Card id -> {"synonyms": [...], "antonyms": [...]}, from own_alternatives.tsv."""
+    own = {}
+    for line in Path(__file__).with_name("own_alternatives.tsv").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            entry_id, synonyms, antonyms = line.split("\t")
+            own[entry_id] = {"synonyms": [t for t in synonyms.split(" | ") if t],
+                             "antonyms": [t for t in antonyms.split(" | ") if t]}
+    return own
+
+
+OWN_ALTERNATIVES = read_own_alternatives()
+
+
+def problems(entries):
+    """What is wrong with the rows of own_alternatives.tsv: a card that isn't there, or a word no card teaches."""
+    cards, by_id = listed_cards(entries), {entry["id"]: entry for entry in entries}
+    forms = own_forms()
+    for entry_id, own in OWN_ALTERNATIVES.items():
+        entry = by_id.get(entry_id)
+        if entry is None:
+            yield f"{entry_id} is no frequency card"
+            continue
+        for term in own["synonyms"]:
+            if builder.SYNONYM_FIXES.get((lemma(entry), term), term) is None:
+                yield f"{entry_id}: SYNONYM_FIXES drops the synonym « {term} »"
+            elif not keeps(entry, {"term": term}, cards, forms):
+                yield f"{entry_id}: the synonym « {term} » has no card, or is slang on a card without a label"
+        for term in own["antonyms"]:
+            if term.lower() not in cards:
+                yield f"{entry_id}: the opposite « {term} » has no card"
+        for term in set(own["synonyms"]) & set(own["antonyms"]):
+            yield f"{entry_id} has « {term} » as a synonym and as an opposite"
+
+
+def with_own(entry, field, fixed):
+    """The alternatives left by SYNONYM_FIXES, then the card's own ones from own_alternatives.tsv."""
+    terms = {alternative["term"] for alternative in fixed}
+    return fixed + [{"term": t} for t in OWN_ALTERNATIVES.get(entry["id"], {}).get(field, ()) if t not in terms]
+
+
 def fixed_alternatives(entry, field):
     """The card's synonyms or antonyms once SYNONYM_FIXES has dropped or replaced some. A replacement takes
     the place of the word it replaces, unless the card has it already."""
-    fixed, seen = [], {alternative["term"] for alternative in entry[field]} | {entry["term"], lemma(entry)}
-    for alternative in entry[field]:
+    fixed, seen = [], {alternative["term"] for alternative in entry.get(field, ())} | {entry["term"], lemma(entry)}
+    for alternative in entry.get(field, ()):
         wanted = builder.SYNONYM_FIXES.get((lemma(entry), alternative["term"]), alternative)
         if wanted is None:
             continue
@@ -98,6 +140,21 @@ def keeps(entry, synonym, cards, forms):
     if not entry.get("register") and (synonym.get("register") in SLANG or any(o.get("register") in SLANG for o in others)):
         return False
     return bool(others) or " " in synonym["term"] or entry["id"] in forms.get(synonym["term"].lower(), ())
+
+
+def labelled(entry, alternative, cards):
+    """The alternative with the register and region of its own card, where it names none itself (« toubib » on
+    « docteur »). A word with several cards of the same part of speech gets a label only if all of them have it.
+    One kept by hand in SYNONYM_FIXES stays as written there: « char » on « tank » isn't the car of its card."""
+    if builder.SYNONYM_FIXES.get((lemma(entry), alternative["term"])):
+        return alternative
+    own = [c for c in cards.get(alternative["term"].lower(), []) if c.get("pos") == entry["pos"]]
+    labels = {}
+    for label in ("register", "region"):
+        values = {c.get(label) for c in own}
+        if label not in alternative and len(values) == 1 and None not in values:
+            labels[label] = values.pop()
+    return {**alternative, **labels}
 
 
 # The notes builder.grammar_note_text writes, each ending the card's note.
@@ -146,14 +203,13 @@ def differences(entries):
             notes = f"{notes} {note}" if notes else note
         if notes != current:
             found.append((entry, "notes", notes or None))
-        if "synonyms" in entry:
-            kept = [s for s in fixed_alternatives(entry, "synonyms") if keeps(entry, s, cards, forms)]
-            if kept != entry["synonyms"]:
-                found.append((entry, "synonyms", kept or None))
-        if "antonyms" in entry:
-            kept = fixed_alternatives(entry, "antonyms")
-            if kept != entry["antonyms"]:
-                found.append((entry, "antonyms", kept or None))
+        kept = [s for s in fixed_alternatives(entry, "synonyms") if keeps(entry, s, cards, forms)]
+        kept = [labelled(entry, s, cards) for s in with_own(entry, "synonyms", kept)]
+        if kept != entry.get("synonyms", []):
+            found.append((entry, "synonyms", kept or None))
+        kept = [labelled(entry, a, cards) for a in with_own(entry, "antonyms", fixed_alternatives(entry, "antonyms"))]
+        if kept != entry.get("antonyms", []):
+            found.append((entry, "antonyms", kept or None))
     return found
 
 
@@ -165,13 +221,20 @@ def main():
         for entry, field, value in found:
             print(f"{entry['id']}: {field} is {entry.get(field)!r}, tools want {value!r}")
         return 1 if found else 0
-    for entry, field, value in found:
-        if value is None:
-            del entry[field]
-        else:
-            entry[field] = value
+    # The cards' own fields first, since a synonym takes its label from a card and keeps it. Then again until
+    # nothing is left.
+    applied = 0
+    while found:
+        found = [f for f in found if f[1] not in ("synonyms", "antonyms")] or found
+        for entry, field, value in found:
+            if value is None:
+                del entry[field]
+            else:
+                entry[field] = value
+        applied += len(found)
+        found = differences(data["entries"])
     DECK.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"Applied {len(found)} fixes to {DECK}")
+    print(f"Applied {applied} fixes to {DECK}")
     return 0
 
 

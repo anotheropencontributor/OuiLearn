@@ -191,9 +191,11 @@ class IosSpeaker : Speaker {
         return matching.maxByOrNull { rank(it) } ?: AVSpeechSynthesisVoice.voiceWithLanguage(wanted)
     }
 
-    private fun rank(voice: AVSpeechSynthesisVoice): Int = when (voice.quality) {
-        AVSpeechSynthesisVoiceQualityPremium -> 2
-        AVSpeechSynthesisVoiceQualityEnhanced -> 1
+    /** Eloquence's old robotic voices, such as Eddy and Grandma, count as default ones too and can be listed first. */
+    private fun rank(voice: AVSpeechSynthesisVoice): Int = when {
+        voice.quality == AVSpeechSynthesisVoiceQualityPremium -> 2
+        voice.quality == AVSpeechSynthesisVoiceQualityEnhanced -> 1
+        ".eloquence." in voice.identifier -> -1
         else -> 0
     }
 

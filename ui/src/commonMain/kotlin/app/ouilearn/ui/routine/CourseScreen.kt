@@ -54,7 +54,10 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.Course
@@ -85,6 +88,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_delete
@@ -148,6 +152,8 @@ fun CourseScreen(id: String, onBack: () -> Unit, open: CourseLinks, start: Int? 
         val beside = maxWidth >= THREE_PANE_WIDTH * readingScale()
         val step = key?.let(RoutineStep::ofKey)?.takeIf { beside && week.items.any { item -> item.step == it } }
         if (adding) {
+            val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+            BackHandler(enabled = resumed) { adding = false }
             PageColumn(ReadableWidth) {
                 AddStepScreen(onBack = { adding = false }, onAdded = { added ->
                     adding = false
@@ -215,6 +221,13 @@ private fun BoxWithConstraintsScope.isWide() = LocalWideLayout.current && maxWid
 private fun BackWhenGone(gone: Boolean, onBack: () -> Unit) {
     val back by rememberUpdatedState(onBack)
     LaunchedEffect(gone) { if (gone) back() }
+}
+
+/** The same for a page about one [week] of a routine, such as the one that adds a step to it. */
+@Composable
+internal fun BackWhenGone(vm: RoutineViewModel, week: WeekOf, onBack: () -> Unit) {
+    val courses by vm.courses.collectAsStateWithLifecycle()
+    BackWhenGone(courses?.none { it.id == week.course && it.course.week(week.week) != null } == true, onBack)
 }
 
 @Composable

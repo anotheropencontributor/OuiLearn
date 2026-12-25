@@ -884,7 +884,8 @@ interface ReviewDao {
     suspend fun keptWords(since: Long, until: Long): List<String>
 
     /**
-     * Words forgotten at least twice since [since], most often first, leaving out words set aside.
+     * Words forgotten at least twice since [since], most often first, leaving out words set aside and
+     * those that study passes over, such as one from a region that isn't among [regions].
      * Only a word that had been learned can be forgotten: "Again" during a new word's first steps
      * is still learning it, and doesn't count.
      */
@@ -894,13 +895,14 @@ interface ReviewDao {
         FROM reviews r JOIN entries e ON e.id = r.entryId
         WHERE r.reviewedAt >= :since AND r.rating = 1 AND r.stateBefore = 'Review'
             AND NOT EXISTS (SELECT 1 FROM cards c WHERE c.entryId = r.entryId AND c.flag = 'Ignored')
+            AND ((e.region IN (:regions) AND NOT ($UNLISTED)) OR EXISTS (SELECT 1 FROM cards c WHERE c.entryId = r.entryId AND c.priority > 0))
         GROUP BY e.id
         HAVING COUNT(*) >= 2
         ORDER BY misses DESC, MAX(r.reviewedAt) DESC
         LIMIT :limit
         """
     )
-    fun observeHardWords(since: Long, limit: Int): Flow<List<HardWord>>
+    fun observeHardWords(since: Long, regions: List<String>, limit: Int): Flow<List<HardWord>>
 }
 
 @Dao

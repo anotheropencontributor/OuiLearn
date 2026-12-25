@@ -37,16 +37,12 @@ import java.nio.file.Files
 import java.util.Locale
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
 /** A trainer, a drill, or a lesson on its page over the real decks, and what a learner does there. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 abstract class RoundTests {
     private val before = Locale.getDefault()
     protected val container = DesktopContainer(Files.createTempDirectory("ouilearn").toFile(), "test")
@@ -63,7 +59,7 @@ abstract class RoundTests {
 
     @BeforeTest
     fun setUp() {
-        Dispatchers.setMain(InPlace)
+        InPlace.useAsMain()
         Locale.setDefault(Locale.UK)
         container.start()
         runBlocking {
@@ -76,7 +72,6 @@ abstract class RoundTests {
     fun tearDown() {
         container.quit()
         Locale.setDefault(before)
-        Dispatchers.resetMain()
     }
 
     protected fun play(page: @Composable () -> Unit, width: Int = 400, test: DesktopComposeUiTest.() -> Unit) = runDesktopComposeUiTest(width = width, height = 1000) {

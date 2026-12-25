@@ -104,11 +104,11 @@ import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageRow
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.bleed
@@ -455,7 +455,7 @@ private fun WeekStarted(s: Settings, kept: KeptCourse, week: CourseWeek, vm: Rou
                 Text(stringResource(Res.string.routine_week_started, week.number), style = MaterialTheme.typography.titleMedium)
                 week.about?.let { Quiet(fr(it)) }
             }
-            SideBySideOrStacked(fill = false) { UseNextWeek(s, kept, week, vm) }
+            PanelButtons { UseNextWeek(s, kept, week, vm) }
         }
     }
 }
@@ -477,7 +477,7 @@ private fun AllDone(s: Settings, done: Set<RoutineStep>, week: WeekInUse?, vm: R
         Column(Modifier.padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Text(stringResource(if (after == null) Res.string.routine_named_done else Res.string.routine_named_done_week), style = MaterialTheme.typography.bodyLarge)
             if (after != null || next != null || goesOn) {
-                SideBySideOrStacked(fill = false) {
+                PanelButtons(equal = true) {
                     if (after != null) UseNextWeek(s, week.kept, after, vm)
                     if (next != null) PaleButton(changeToText(next)) { vm.use(next, emptySet(), notes) }
                     if (goesOn) PaleButton(stringResource(Res.string.routine_carry_on)) { vm.carryOn() }

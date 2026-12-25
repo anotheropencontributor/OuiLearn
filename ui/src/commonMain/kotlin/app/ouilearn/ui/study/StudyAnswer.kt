@@ -31,7 +31,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -51,6 +50,7 @@ import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.Region
 import app.ouilearn.data.TypedWord
 import app.ouilearn.data.db.Direction
+import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.VerdictIcon
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.entrance
@@ -134,7 +134,7 @@ internal fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
                 },
             )
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+        SideBySideOrStacked(Modifier.fillMaxWidth(), trail = true) {
             TextButton(onClick = {
                 keyboard?.hide()
                 vm.reveal()
@@ -147,7 +147,6 @@ internal fun TypedAnswer(state: StudyUiState, vm: StudyViewModel) {
                     vm.check()
                 },
                 shapes = pressShapes(),
-                modifier = Modifier.weight(1f),
                 enabled = state.typed.isNotBlank(),
             ) {
                 Text(stringResource(Res.string.study_check))

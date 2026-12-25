@@ -240,7 +240,7 @@ internal fun TileInRow(tile: Tile, modifier: Modifier = Modifier, chevron: Boole
             TileIcon(tile)
             Column(Modifier.weight(1f)) {
                 tile.chosen?.let { Text(it, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold) }
-                Text(tile.name, style = MaterialTheme.typography.titleSmall, autoSize = WholeWords(min = 10.sp, max = MaterialTheme.typography.titleSmall.fontSize))
+                Text(tile.name, style = MaterialTheme.typography.titleSmall.linesToSize(), autoSize = WholeWords(min = 10.sp, max = MaterialTheme.typography.titleSmall.fontSize))
                 tile.line?.let { TileLine(tile, it, maxLines = Int.MAX_VALUE) }
                 if (tile.progress != null) StartedBar(tile.progress, Modifier.padding(top = Spacing.s), chosen = tile.chosen != null)
             }

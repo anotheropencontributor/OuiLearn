@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -91,6 +92,8 @@ class RoutineTracker(
     scope: CoroutineScope,
     private val log: (message: String, error: Throwable) -> Unit = { _, _ -> },
     private val clock: () -> Long = ::nowMillis,
+    /** Says when to look at the clock again before the minute is over ([DataServices.lookAtClock]). */
+    looks: Flow<Unit> = emptyFlow(),
 ) {
     private val study = StudyRepository(db)
     private val _completed = MutableSharedFlow<Long>(extraBufferCapacity = 1)
@@ -99,7 +102,7 @@ class RoutineTracker(
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
     val today: StateFlow<RoutineToday?> = settings.settings.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null).also { inUse = null } else studyDays(s.dayStartHour, clock).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+        if (!s.onboarded) flowOf(null).also { inUse = null } else studyDays(s.dayStartHour, clock, looks).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**

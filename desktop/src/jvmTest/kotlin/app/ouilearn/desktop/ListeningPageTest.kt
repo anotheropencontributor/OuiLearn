@@ -33,6 +33,8 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.lifecycle.ViewModelStore
+import app.ouilearn.core.reading.OwnParagraph
+import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.text.Punctuation
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
@@ -56,17 +58,13 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
 /** Listening to a text on its page, with a voice that reads as fast as the test lets it. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class ListeningPageTest {
     private val before = Locale.getDefault()
     private val container = DesktopContainer(Files.createTempDirectory("ouilearn").toFile(), "test")
@@ -115,7 +113,7 @@ class ListeningPageTest {
 
     @BeforeTest
     fun setUp() {
-        Dispatchers.setMain(InPlace)
+        InPlace.useAsMain()
         Locale.setDefault(Locale.UK)
         container.start()
         runBlocking {
@@ -128,7 +126,6 @@ class ListeningPageTest {
     fun tearDown() {
         container.quit()
         Locale.setDefault(before)
-        Dispatchers.resetMain()
     }
 
     private fun page(id: String, listen: Boolean = false, wide: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =
@@ -256,6 +253,28 @@ class ListeningPageTest {
         assertFalse(shows("Paragraph 5 of 5"))
         assertEquals(ReadingPosition(0, 4), container.readingPositions.of(MILKMAID))
         assertFalse(read(MILKMAID))
+    }
+
+    /** On a wide page a text of the learner's own can be changed beside the voice that reads it. */
+    @Test
+    fun aTextChangedWhileItIsHeardStopsTheVoice() {
+        val before = OwnText("Québec", listOf(OwnParagraph("Il neige ce matin à Québec."), OwnParagraph("Nous restons à la maison.")))
+        val id = runBlocking { container.texts.add(before) }
+        page(id, listen = true, wide = true) {
+            waitFor("Paragraph 1 of 2")
+            // Its title is no part of what is read.
+            val renamed = before.copy(title = "La neige")
+            runBlocking { container.texts.change(id, renamed, before) }
+            waitFor("La neige")
+            assertEquals("Il neige ce matin à Québec.", voice.reading)
+            runBlocking { container.texts.change(id, renamed.copy(paragraphs = listOf(OwnParagraph("Il pleut ce matin à Québec."))), renamed) }
+            waitFor("Il pleut ce matin")
+            waitUntil("the voice stops", 10_000) { voice.reading == null }
+            assertFalse(shows("Paragraph 1 of"))
+            press("Listen to the whole text")
+            waitFor("Paragraph 1 of 1")
+            assertEquals("Il pleut ce matin à Québec.", voice.reading)
+        }
     }
 
     @Test

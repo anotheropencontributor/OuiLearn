@@ -201,9 +201,8 @@ class AnswerChecker(
         return if (near != null) AnswerResult(Verdict.Close, near) else AnswerResult(Verdict.Wrong, null)
     }
 
-    /** « 19h30 » is typed as often as « 19 h 30 », so both read the same. */
     private fun sentenceWords(text: String, accents: Boolean) =
-        normalize(text.replace(SENTENCE_PUNCT, " ").replace(GLUED_HOUR, " h "), accents)
+        normalize(spacedFigures(text.replace(SENTENCE_PUNCT, " ")), accents)
 
     /**
      * True when a one-word answer is another French word, not a form of [entry]. In a longer answer one
@@ -293,6 +292,7 @@ class AnswerChecker(
         private val BEFORE_A_VOWEL = mapOf("beau" to "bel", "nouveau" to "nouvel", "vieux" to "vieil", "fou" to "fol", "mou" to "mol")
         private val SENTENCE_PUNCT = Regex("[,;:!?.«»\"…]")
         private val GLUED_HOUR = Regex("(?<=\\d)\\s*h\\s*(?![\\p{L}])", RegexOption.IGNORE_CASE)
+        private val GLUED_SIGN = Regex("(?<=\\d)\\s*([%€$])")
         private val FIGURES = Regex("\\d+")
         /** A slash between two ways to say it, spaced or not: « tu / vous », « stp/svp ». */
         val SLASH = Regex("\\s*/\\s*")
@@ -340,6 +340,10 @@ class AnswerChecker(
             "mur", "mûr", "mure", "mûre", "tache", "tâche", "jeune", "jeûne", "cote", "côte", "côté",
             "mais", "maïs", "pêcher", "pécher", "foret", "forêt", "marche", "marché", "pêche", "péché",
         )
+
+        /** « 19h30 » and « 5% » are typed as often as « 19 h 30 » and « 5 % », so both read the same. */
+        internal fun spacedFigures(text: String): String =
+            if (text.none(Char::isDigit)) text else text.replace(GLUED_HOUR, " h ").replace(GLUED_SIGN) { " ${it.groupValues[1]}" }
 
         private fun unligature(text: String) = text.replace("œ", "oe").replace("æ", "ae")
 

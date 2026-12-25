@@ -114,6 +114,16 @@ class PhoneLanguageTest {
         assertEquals("en-GB" to "en-GB", words())
     }
 
+    /** The shared screens choose their words by the default locale, which can still be the phone's. */
+    @Test
+    @Config(sdk = [33, 36])
+    fun theDefaultLocaleFollowsTheScreensFrench() {
+        RuntimeEnvironment.setQualifiers("fr-rCA")
+        Locale.setDefault(Locale.US)
+        AppLanguage.wrap(RuntimeEnvironment.getApplication())
+        assertEquals("fr-CA", Locale.getDefault().toLanguageTag())
+    }
+
     private fun pick(tag: String) {
         val app = RuntimeEnvironment.getApplication()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

@@ -77,6 +77,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -93,6 +94,7 @@ import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LIST_PANE_WIDTH
@@ -116,6 +118,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
@@ -547,8 +550,7 @@ fun WordListScreen(
                                                 ) {
                                                     ListItem(
                                                         content = {
-                                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                                                Text(fr(item.form), style = frenchRowStyle, modifier = Modifier.weight(1f, fill = false))
+                                                            TermAndTags(fr(item.form), frenchRowStyle) {
                                                                 Tag(
                                                                     stringResource(Res.string.browse_verb_form),
                                                                     MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -579,8 +581,7 @@ fun WordListScreen(
                                                 WordMenu(word = { row.menuState() }, onOpen = { openEntry(item, row.id) }) {
                                                     ListItem(
                                                         content = {
-                                                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                                                                Text(fr(row.term), style = frenchRowStyle, modifier = Modifier.weight(1f, fill = false))
+                                                            TermAndTags(fr(row.term), frenchRowStyle) {
                                                                 row.gender?.let { g -> Gender.entries.firstOrNull { it.name == g }?.let { GenderTag(it) } }
                                                                 // « fin de semaine » and « week-end » have the same meaning beside them.
                                                                 row.regional()?.let { RegionTag(it) }
@@ -671,17 +672,11 @@ private fun BrowseFilterSheet(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 // One height with Clear all or without it, so the sheet doesn't jump at the first filter.
-                Row(
+                EndOrUnder(
+                    end = { if (filter.activeCount > 0) TextButton(onClick = onClear) { Text(stringResource(Res.string.browse_clear_filters)) } },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(stringResource(Res.string.browse_filters), style = MaterialTheme.typography.titleLarge)
-                    if (filter.activeCount > 0) {
-                        TextButton(onClick = onClear) {
-                            Text(stringResource(Res.string.browse_clear_filters))
-                        }
-                    }
                 }
 
                 // A setting, kept through Clear all, so it stands apart from the filters below.
@@ -789,6 +784,23 @@ private fun FilterSection(title: String, help: String? = null, content: @Composa
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             content()
+        }
+    }
+}
+
+/** A word and its tags on one line. With large text the tags go under a word they would leave too little room. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TermAndTags(term: String, style: TextStyle, tags: @Composable () -> Unit) {
+    if (largeText()) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+            Text(term, style = style)
+            tags()
+        }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(term, style = style, modifier = Modifier.weight(1f, fill = false))
+            tags()
         }
     }
 }

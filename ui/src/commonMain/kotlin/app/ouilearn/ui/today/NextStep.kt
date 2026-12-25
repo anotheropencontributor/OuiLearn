@@ -88,7 +88,7 @@ import app.ouilearn.ui.ReadingRoute
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.labelWidths
@@ -493,7 +493,7 @@ internal fun NextPanel(
                 else -> null
             }
             val look = buttonsLook(labels, second, width, narrow)
-            SideBySideOrStacked(Modifier.fillMaxWidth(), spacing = look.gap, fill = false) {
+            PanelButtons(spacing = look.gap) {
                 StepButton(look.label, look.side) {
                     when (offer) {
                         is Offer.HigherLevel -> offers.moveUp(offer.next)
@@ -515,7 +515,7 @@ internal fun NextPanel(
                             }
                         },
                         shapes = pressShapes(),
-                        contentPadding = PaddingValues(horizontal = look.secondSide),
+                        contentPadding = PaddingValues(horizontal = look.secondSide, vertical = Spacing.s),
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) { Text(second, textAlign = TextAlign.Center) }
                 } else if (second != null) {
@@ -561,7 +561,7 @@ private fun StepButton(label: String, side: Dp, onClick: () -> Unit) {
         onClick = onClick,
         shapes = pressShapes(),
         border = panelOutline(),
-        contentPadding = PaddingValues(horizontal = side),
+        contentPadding = PaddingValues(horizontal = side, vertical = Spacing.s),
         modifier = Modifier.heightIn(min = 48.dp),
     ) { Text(label, textAlign = TextAlign.Center) }
 }

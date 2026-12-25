@@ -71,6 +71,15 @@ class MistakesTest {
     }
 
     @Test
+    fun figuresMayTouchTheirUnit() {
+        assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Il est 15 h."), "il est 15h"))
+        assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Il est 3 h 50."), "il est 3h50"))
+        assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Les prix ont augmenté de 5 %."), "Les prix ont augmenté de 5%."))
+        assertEquals(DrillResult.Wrong, Mistakes.check(Drill(prompt = "", answer = "Il est 3 h."), "il est 4h"))
+        assertEquals(DrillResult.Wrong, Mistakes.check(Drill(prompt = "", answer = "J'ai 3 heures."), "j'ai 3 h"))
+    }
+
+    @Test
     fun anAnswerTypedOrPastedAnyWayIsRight() {
         val drill = Drill(prompt = "", answer = "J'ai hâte !")
         for (typed in listOf("J‘ai hâte", "Jʼai hâte !", "J' ai hâte !", "J’ ai hâte", "J'ai ha\u0302te !", "J'ai hâte\u202F!", "J'ai\u2009hâte", "\uFEFFJ'ai hâte\u200B")) {

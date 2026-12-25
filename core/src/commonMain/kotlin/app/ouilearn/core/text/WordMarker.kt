@@ -35,6 +35,8 @@ class WordMarker(
     forms: WordForms? = null,
     grammar: List<Pair<String, MarkWord>> = emptyList(),
     exceptions: List<TapException> = TAP_EXCEPTIONS,
+    /** Whether a name spelled like a word ([isName]) is left without a meaning. A text's glossary explains such names itself. */
+    private val skipNames: Boolean = true,
 ) {
     private val words = WordIndex(words, forms, grammar)
     private val expressions = Expressions(this.words)
@@ -49,6 +51,9 @@ class WordMarker(
 
     /** The deck word with this [id], or null if the decks have none. */
     fun word(id: String): MarkWord? = words.byId[id]
+
+    /** Whether [surface] is a name that is spelled like a word in the decks: « Martin », « Avenant ». */
+    fun isName(surface: String): Boolean = surface.firstOrNull()?.isUpperCase() == true && surface.lowercase() in NAMES
 
     /** Every deck word there is, for what reads their meanings. */
     internal val deckWords: Collection<MarkWord> get() = words.byId.values
@@ -142,7 +147,7 @@ class WordMarker(
                 continue
             }
             // « Paris », « Marc », « Mme Forestier »: a name spelled like a word in the decks.
-            if (token.text in NAMES && text[token.start].isUpperCase()) {
+            if (skipNames && isName(text.substring(token.start, token.end))) {
                 out += TextWord(token.start, token.end, token.text, null)
                 i++
                 continue

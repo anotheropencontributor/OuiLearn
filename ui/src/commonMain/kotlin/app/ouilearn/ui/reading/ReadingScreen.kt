@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -140,6 +139,7 @@ import app.ouilearn.ui.components.TabBarScroll
 import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.VerdictTitle
+import app.ouilearn.ui.components.WordAndMeaning
 import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.WordTools
@@ -299,7 +299,13 @@ class ReadingViewModel(
         if (isOwnText(id)) viewModelScope.launch {
             // It can be changed, or deleted, while its page waits behind another.
             ownTexts.observe().map { texts -> texts.firstOrNull { it.id == id } }.distinctUntilChanged().collect { text ->
-                if (text != null) words.setText(emptyList(), text.paragraphs.map { it.fr })
+                if (text != null) {
+                    val french = text.paragraphs.map { it.fr }
+                    // The voice would go on with the old words.
+                    val before = _state.value.text
+                    if (before != null && before.paragraphs.map { it.fr } != french) listening.close()
+                    words.setText(emptyList(), french)
+                }
                 _state.update { it.copy(text = text ?: it.text, gone = text == null) }
             }
         } else viewModelScope.launch {
@@ -1121,10 +1127,13 @@ private fun Glossary(text: ReadingText) {
     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(stringResource(Res.string.reading_glossary), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
         text.glossary.forEach { g ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(fr(g.term), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current), modifier = Modifier.weight(0.4f).alignByBaseline())
-                Text(en(g.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(0.6f).alignByBaseline())
-            }
+            WordAndMeaning(
+                word = { Text(fr(g.term), style = MaterialTheme.typography.bodyMedium.copy(fontFamily = LocalCardFont.current)) },
+                meaning = { Text(en(g.en), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                gap = 12.dp,
+                share = 0.4f,
+                byFirstLine = true,
+            )
         }
     }
 }

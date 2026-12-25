@@ -11,21 +11,28 @@
 
 package app.ouilearn.ui.components
 
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.AlignmentLine
+import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.theme.Spacing
+import kotlin.math.ceil
+import kotlin.math.roundToInt
 
 /**
  * Buttons side by side at equal widths when every label fits on one line at that width, and one
  * above the other at full width when one doesn't. A plain Row with weights would break a long label
  * mid-word at large text sizes or in French. With [uneven], a long label may take some of a short
- * one's share before they stack. With [lead], the first takes all the room the others leave. Without [fill], buttons side by side keep their own widths, for a
- * page too wide to fill with two of them.
+ * one's share before they stack. With [lead], the first takes all the room the others leave, and with
+ * [wrap] too its label may take more lines there, as long as its longest word fits. With [trail], the last
+ * takes that room. Without [fill], buttons side by side keep their own widths, for a page too wide to
+ * fill with two of them.
  */
 @Composable
 fun SideBySideOrStacked(
@@ -33,6 +40,8 @@ fun SideBySideOrStacked(
     spacing: Dp = 8.dp,
     uneven: Boolean = false,
     lead: Boolean = false,
+    wrap: Boolean = false,
+    trail: Boolean = false,
     fill: Boolean = true,
     content: @Composable () -> Unit,
 ) {
@@ -45,7 +54,9 @@ fun SideBySideOrStacked(
         val spare = width - gap * (count - 1) - natural.sum()
         val widths = when {
             !fill -> natural.takeIf { spare >= 0 }
-            lead -> natural.mapIndexed { i, it -> if (i == 0) it + spare else it }.takeIf { spare >= 0 }
+            lead -> natural.mapIndexed { i, it -> if (i == 0) it + spare else it }
+                .takeIf { spare >= 0 || wrap && it.first() >= measurables.first().minIntrinsicWidth(Constraints.Infinity) }
+            trail -> natural.mapIndexed { i, it -> if (i == natural.lastIndex) it + spare else it }.takeIf { spare >= 0 }
             natural.all { it <= share } -> natural.map { share }
             uneven && spare >= 0 -> natural.map { it + spare / count }
             else -> null
@@ -72,10 +83,20 @@ fun SideBySideOrStacked(
 }
 
 /**
+ * The buttons at the foot of a panel. On a phone they are as wide as the panel, the first with the room
+ * the others leave, or all with a share of it when [equal]. Left at their own widths they stood in one
+ * corner of it. In a wide layout they keep their own widths, as a panel there is too wide to fill.
+ */
+@Composable
+fun PanelButtons(modifier: Modifier = Modifier, spacing: Dp = 8.dp, equal: Boolean = false, content: @Composable () -> Unit) =
+    SideBySideOrStacked(modifier.fillMaxWidth(), spacing, uneven = equal, lead = !equal, fill = !LocalWideLayout.current, content = content)
+
+/**
  * [end] at the end of [main]'s line, or under it from the start where that would leave [main] less
  * than its longest word. At large text sizes on a phone, a heading beside a count or a button was
  * otherwise broken in the middle of its words. With [oneLine], [end] goes under it as soon as [main]
- * would need a second line beside it.
+ * would need a second line beside it. A text button gives as its [reach] the room at the side of its
+ * words, so that those and not its edge stand level with the rest of the page.
  */
 @Composable
 fun EndOrUnder(
@@ -85,12 +106,13 @@ fun EndOrUnder(
     under: Dp = Spacing.xs,
     alignment: Alignment.Vertical = Alignment.CenterVertically,
     oneLine: Boolean = false,
+    reach: Dp = 0.dp,
     main: @Composable () -> Unit,
 ) {
     Layout(listOf(main, end), modifier) { (mains, ends), constraints ->
         val width = constraints.maxWidth
         val side = ends.firstOrNull()
-        val room = if (side == null) width else width - gap.roundToPx() - side.maxIntrinsicWidth(Constraints.Infinity)
+        val room = if (side == null) width else minOf(width, width + reach.roundToPx() - gap.roundToPx() - side.maxIntrinsicWidth(Constraints.Infinity))
         val beside = side == null || mains.first().run { if (oneLine) maxIntrinsicWidth(Constraints.Infinity) else minIntrinsicWidth(Constraints.Infinity) } <= room
         val first = mains.first().measure(if (beside) Constraints(minWidth = room, maxWidth = room) else Constraints(maxWidth = width))
         val last = side?.measure(Constraints(maxWidth = width))
@@ -98,12 +120,62 @@ fun EndOrUnder(
             val height = maxOf(first.height, last?.height ?: 0, constraints.minHeight)
             layout(width, height) {
                 first.placeRelative(0, alignment.align(first.height, height))
-                last?.placeRelative(width - last.width, alignment.align(last.height, height))
+                last?.placeRelative(width + reach.roundToPx() - last.width, alignment.align(last.height, height))
             }
         } else {
             layout(width, first.height + under.roundToPx() + (last?.height ?: 0)) {
                 first.placeRelative(0, 0)
-                last?.placeRelative(0, first.height + under.roundToPx())
+                last?.placeRelative(-reach.roundToPx(), first.height + under.roundToPx())
+            }
+        }
+    }
+}
+
+/**
+ * A word and what stands beside it, such as its meaning, each with its [share] of the line. Where
+ * that is less than a longest word needs, that side takes some of the other's room, and where both
+ * need more than there is, [meaning] goes under [word]. Weights in a Row broke long words in two
+ * columns on a small tablet. [leastWord] and [leastMeaning] are the room those of the rows around
+ * this one need, so that all of the rows are laid out alike. With [byFirstLine], the first lines of
+ * the two stand level.
+ */
+@Composable
+fun WordAndMeaning(
+    word: @Composable () -> Unit,
+    meaning: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
+    gap: Dp = Spacing.l,
+    share: Float = 0.5f,
+    leastWord: Dp = 0.dp,
+    leastMeaning: Dp = 0.dp,
+    byFirstLine: Boolean = false,
+) {
+    Layout(listOf(word, meaning), modifier) { (words, meanings), constraints ->
+        val width = constraints.maxWidth
+        val room = (width - gap.roundToPx()).coerceAtLeast(0)
+        val wordNeeds = maxOf(words.first().minIntrinsicWidth(Constraints.Infinity), ceil(leastWord.toPx()).toInt())
+        val meaningNeeds = maxOf(meanings.first().minIntrinsicWidth(Constraints.Infinity), ceil(leastMeaning.toPx()).toInt())
+        if (wordNeeds + meaningNeeds <= room) {
+            val wordWidth = (room * share).roundToInt().coerceIn(wordNeeds, room - meaningNeeds)
+            val first = words.first().measure(Constraints.fixedWidth(wordWidth))
+            val last = meanings.first().measure(Constraints.fixedWidth(room - wordWidth))
+            val down = first[FirstBaseline] - last[FirstBaseline]
+            val level = byFirstLine && first[FirstBaseline] != AlignmentLine.Unspecified && last[FirstBaseline] != AlignmentLine.Unspecified
+            val firstTop = if (level) maxOf(0, -down) else 0
+            val lastTop = if (level) maxOf(0, down) else 0
+            val height = maxOf(first.height + firstTop, last.height + lastTop, constraints.minHeight)
+            layout(width, height) {
+                first.placeRelative(0, if (level) firstTop else (height - first.height) / 2)
+                last.placeRelative(width - last.width, if (level) lastTop else (height - last.height) / 2)
+            }
+        } else {
+            val first = words.first().measure(Constraints.fixedWidth(width))
+            val last = meanings.first().measure(Constraints.fixedWidth(width))
+            val height = maxOf(first.height + last.height, constraints.minHeight)
+            layout(width, height) {
+                val top = (height - first.height - last.height) / 2
+                first.placeRelative(0, top)
+                last.placeRelative(0, top + first.height)
             }
         }
     }

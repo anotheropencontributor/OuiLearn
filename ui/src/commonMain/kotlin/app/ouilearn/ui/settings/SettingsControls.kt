@@ -11,9 +11,6 @@
 
 package app.ouilearn.ui.settings
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -61,14 +58,12 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -79,6 +74,9 @@ import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.StepSlider
+import app.ouilearn.ui.components.WholeWords
+import app.ouilearn.ui.components.linesToSize
+import app.ouilearn.ui.components.smallestLabel
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import org.jetbrains.compose.resources.stringResource
@@ -384,77 +382,17 @@ private val SWATCH_WIDTH = 76.dp
 
 private val SWATCH_GAP = 4.dp
 
-/** The smallest a swatch's name gets so that a long word fits. */
-private const val MIN_LABEL_SP = 9f
+/** The smallest a swatch's name gets so that a long word fits, and with large text smaller still. */
+private val MIN_LABEL = 9.sp
 
 /**
- * A swatch's name, on up to two lines. A word is never split: when the longest one is wider than
+ * A swatch's name, on up to two lines. A word is never split or cut: when the longest one is wider than
  * the swatch, as « Framboise » can be with large text, the whole name gets smaller until it fits.
  */
 @Composable
 private fun SwatchLabel(text: String, selected: Boolean) {
     val label = MaterialTheme.typography.labelMedium
     val base = label.copy(fontWeight = if (selected) FontWeight.Bold else label.fontWeight, textAlign = TextAlign.Center)
-    val measurer = rememberTextMeasurer()
-    val width = with(LocalDensity.current) { SWATCH_WIDTH.roundToPx() }
-    val style = remember(text, base, width, measurer) {
-        val words = text.split(' ').filter { it.isNotEmpty() }
-        fun fits(size: Float) = words.all { word ->
-            measurer.measure(word, base.copy(fontSize = size.sp), softWrap = false, maxLines = 1).size.width <= width
-        }
-        var size = if (base.fontSize.isSp) base.fontSize.value else 12f
-        while (size > MIN_LABEL_SP && !fits(size)) size -= 0.5f
-        base.copy(fontSize = size.sp)
-    }
-    Text(text, style = style, maxLines = 2)
-}
-
-/**
- * Colour sets as small round swatches in one or two lines, for setup's first page, where the full
- * swatches with names would take the page. Each is read out by name; the selected one draws a ring
- * that tightens round it on a spring.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-internal fun ColourDots(choices: List<ColourChoice>, selected: String, onSelect: (String) -> Unit, modifier: Modifier = Modifier) {
-    FlowRow(modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        choices.forEach { choice -> ColourDot(choice, choice.key == selected) { onSelect(choice.key) } }
-    }
-}
-
-@Composable
-private fun ColourDot(choice: ColourChoice, selected: Boolean, onClick: () -> Unit) {
-    val animate = app.ouilearn.ui.theme.LocalAnimations.current
-    val spatial = if (animate) MaterialTheme.motionScheme.fastSpatialSpec<androidx.compose.ui.unit.Dp>() else snap()
-    val effects = if (animate) MaterialTheme.motionScheme.fastEffectsSpec<Color>() else snap()
-    val gap by animateDpAsState(if (selected) 5.dp else 2.dp, spatial, label = "swatch gap")
-    val ring by animateDpAsState(if (selected) 2.5.dp else 1.dp, spatial, label = "swatch ring")
-    val ringColour by animateColorAsState(
-        if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-        effects,
-        label = "swatch ring colour",
-    )
-    Box(
-        Modifier
-            .size(48.dp)
-            .clip(CircleShape)
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-            .semantics { contentDescription = choice.label },
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            Modifier
-                .size(40.dp)
-                .border(ring, ringColour, CircleShape)
-                .padding(gap)
-                .clip(CircleShape)
-                .drawBehind {
-                    val (main, second, accent) = choice.colours
-                    val half = size.height / 2
-                    drawRect(main, size = Size(size.width, half))
-                    drawRect(second, topLeft = Offset(0f, half), size = Size(size.width / 2, half))
-                    drawRect(accent, topLeft = Offset(size.width / 2, half), size = Size(size.width / 2, half))
-                },
-        )
-    }
+    val min = minOf(MIN_LABEL.value, smallestLabel().value).sp
+    Text(text, style = base.linesToSize(), maxLines = 2, autoSize = WholeWords(min = min, max = base.fontSize))
 }

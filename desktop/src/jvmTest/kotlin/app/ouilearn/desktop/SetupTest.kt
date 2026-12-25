@@ -311,7 +311,7 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { CompositionLocalProvider(LocalOpenDialog provides { file.absolutePath }) { Screens(app, launch = null, onLaunchHandled = {}) } }
             click("I have a backup")
-            waitUntil(timeoutMillis = 10_000) { shows("backup", substring = true) && !shows("Restoring your backup") }
+            waitFor("That isn’t an OuiLearn backup, or it was made by a newer version")
             assertFalse(settings(app).onboarded)
             click("Continue")
             waitFor("How much French do you know?")

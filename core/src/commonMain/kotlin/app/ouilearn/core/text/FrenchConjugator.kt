@@ -104,7 +104,8 @@ object FrenchConjugator {
     private val H_ASPIRE = setOf(
         "hacher", "haïr", "haleter", "handicaper", "hanter", "happer", "harceler", "harper",
         "harder", "harponner", "hasarder", "hâter", "hausser", "héler", "hennir", "hérisser",
-        "heurter", "hisser", "hocher", "honnir", "houer", "houspiller", "huer", "hurler",
+        "heurter", "hisser", "hocher", "honnir", "houer", "houspiller", "huer", "humer",
+        "hurler",
     )
 
     /** Verbs that take être in compound tenses (non-reflexive). */

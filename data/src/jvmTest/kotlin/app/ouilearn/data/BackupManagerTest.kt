@@ -522,6 +522,19 @@ class BackupManagerTest {
         assertEquals(mapOf(to to "réécrit"), notes())
     }
 
+    /** Two of these would add up to more minutes than a number can hold, and Today couldn't open. */
+    @Test
+    fun anAnswerThatTookImpossiblyLongLeavesTodayOpen() = runBlocking {
+        deckReady.value = true
+        val reviews = listOf(Long.MAX_VALUE, Long.MAX_VALUE, -5L).mapIndexed { i, took ->
+            BackupReview("bundled", Direction.Recognition.key, 1_000L + i, 3, CardState.Review.name, 1440, took)
+        }
+        val file = File.createTempFile("backup", ".json", tempDir())
+        file.writeBytes(BackupCodec().encode(Backup(createdAt = 1L, appVersion = "test", cards = emptyList(), reviews = reviews)))
+        manager.import(file, null)
+        assertEquals(3, StatsRepository(db, settings).overview().first().totalReviews)
+    }
+
     /** A damaged file with no date for its note, and one for itself that can't be counted up from. */
     @Test
     fun aNoteFromABackupWithAnImpossibleDateCanBeChanged() = runBlocking {

@@ -43,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
-import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.StudyDay

@@ -152,6 +152,9 @@ class ActivityProgress(
 
     private var state = State()
 
+    /** The changes in [state] that aren't in the database yet, oldest first. */
+    private val unsaved = ArrayList<(State) -> State>()
+
     private val _totals = MutableStateFlow(ActivityTotals())
     val totals: StateFlow<ActivityTotals> = _totals.asStateFlow()
 
@@ -170,10 +173,16 @@ class ActivityProgress(
     /** The last study day the routine's confetti was shown, so it shows once a day. */
     val celebratedDay: Long get() = locked(this) { state.celebratedDay }
 
-    /** Reads what is saved. Called on start, and after a restore, reset or rename wrote the database. */
-    suspend fun load() {
+    /**
+     * Reads what is saved. Called on start, and after a restore, reset or rename wrote the database.
+     * With [keepUnsaved], the changes not saved yet are made again on what was read.
+     */
+    suspend fun load(keepUnsaved: Boolean = false) {
         val saved = read()
-        locked(this) { show(saved) }
+        locked(this) {
+            if (!keepUnsaved) unsaved.clear()
+            show(unsaved.fold(saved) { s, next -> next(s) })
+        }
     }
 
     fun markCelebrated(day: Long) = locked(this) { change { it.copy(celebratedDay = day) } }
@@ -461,7 +470,12 @@ class ActivityProgress(
 
     private fun change(next: (State) -> State) {
         show(next(state))
-        writer.write("activity") { save(locked(this) { state }) }
+        unsaved += next
+        writer.write("activity") {
+            val (now, changes) = locked(this) { state to unsaved.size }
+            save(now)
+            locked(this) { unsaved.subList(0, changes).clear() }
+        }
     }
 
     private fun show(s: State) {

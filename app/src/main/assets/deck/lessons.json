@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -424,10 +424,10 @@
      "choices": [
       "américaine",
       "américain",
-      "Américaine"
+      "américains"
      ],
      "answer": "américaine",
-     "why": "For a woman, add -e; nationality adjectives take a small letter."
+     "why": "For a woman, add -e. A final -s would be for several people."
     },
     {
      "type": "gap",
@@ -1339,7 +1339,9 @@
       "Ça fait combien ?",
       "Combien est-ce que ça coûte ?",
       "Combien est-ce ?",
-      "Ça vaut combien ?"
+      "Ça vaut combien ?",
+      "Combien ça fait ?",
+      "Quel est le prix ?"
      ]
     },
     {
@@ -1373,7 +1375,9 @@
      "accept": [
       "Quel est votre numéro ?",
       "C'est quoi ton numéro ?",
-      "C'est quoi votre numéro ?"
+      "C'est quoi votre numéro ?",
+      "Quel est ton numéro de téléphone ?",
+      "Quel est votre numéro de téléphone ?"
      ]
     }
    ],
@@ -2662,6 +2666,9 @@
      "type": "build",
      "en": "I get back from the office at six.",
      "answer": "Je rentre du bureau à six heures.",
+     "accept": [
+      "Je rentre à six heures du bureau."
+     ],
      "extra": [
       "au"
      ]
@@ -2853,6 +2860,9 @@
      "type": "build",
      "en": "Turn left after the bridge.",
      "answer": "Tournez à gauche après le pont.",
+     "accept": [
+      "Tournez après le pont à gauche."
+     ],
      "extra": [
       "droit"
      ]
@@ -3127,7 +3137,9 @@
      "accept": [
       "Où sont les toilettes, s'il vous plaît ?",
       "Où est la toilette ?",
-      "Où est la toilette, s'il vous plaît ?"
+      "Où est la toilette, s'il vous plaît ?",
+      "Où sont les WC ?",
+      "Où se trouvent les toilettes ?"
      ],
      "why": "In France « les toilettes » is always plural. In Québec you'll also hear « Où est la toilette ? »."
     }
@@ -3525,7 +3537,9 @@
       "Je prends celle-là.",
       "Je le prends.",
       "Je la prends.",
-      "Je vais prendre ça."
+      "Je vais prendre ça.",
+      "Je vais le prendre.",
+      "Je vais la prendre."
      ]
     },
     {
@@ -5116,7 +5130,9 @@
      "en": "Don't forget your keys.",
      "answer": "N'oublie pas tes clés.",
      "accept": [
-      "N'oubliez pas vos clés."
+      "N'oubliez pas vos clés.",
+      "N'oublie pas tes clefs.",
+      "N'oubliez pas vos clefs."
      ]
     }
    ],
@@ -5335,7 +5351,8 @@
      "answer": "Un vieil homme.",
      "accept": [
       "Un vieux monsieur.",
-      "Un homme âgé."
+      "Un homme âgé.",
+      "Un vieillard."
      ],
      "why": "Before a masculine noun starting with a vowel or a silent h, vieux becomes vieil."
     }
@@ -5781,7 +5798,9 @@
      "en": "I finished my book.",
      "answer": "J'ai fini mon livre.",
      "accept": [
-      "J'ai terminé mon livre."
+      "J'ai terminé mon livre.",
+      "J'ai fini de lire mon livre.",
+      "J'ai terminé de lire mon livre."
      ]
     }
    ],
@@ -5965,6 +5984,9 @@
      "type": "build",
      "en": "I went to Rome last summer.",
      "answer": "Je suis allé à Rome l'été dernier.",
+     "accept": [
+      "Je suis allé l'été dernier à Rome."
+     ],
      "extra": [
       "ai"
      ]
@@ -6793,7 +6815,7 @@
      "en": "What time does the next train leave?",
      "answer": "Le prochain train part à quelle heure ?",
      "extra": [
-      "est"
+      "quel"
      ]
     },
     {
@@ -6810,7 +6832,8 @@
      "answer": "Un aller simple pour Lille, s'il vous plaît.",
      "accept": [
       "Un aller pour Lille, s'il vous plaît.",
-      "Un billet aller simple pour Lille, s'il vous plaît."
+      "Un billet aller simple pour Lille, s'il vous plaît.",
+      "Un billet simple pour Lille, s'il vous plaît."
      ]
     }
    ],
@@ -7252,6 +7275,9 @@
      "type": "build",
      "en": "Can I leave my luggage here?",
      "answer": "Je peux laisser mes bagages ici ?",
+     "accept": [
+      "Je peux laisser ici mes bagages ?"
+     ],
      "extra": [
       "mettre"
      ]
@@ -8309,7 +8335,8 @@
      "accept": [
       "Qui est à l'appareil ?",
       "C'est qui ?",
-      "Qui appelle ?"
+      "Qui appelle ?",
+      "Qui parle ?"
      ]
     }
    ],
@@ -9560,7 +9587,9 @@
       "Je te téléphone demain.",
       "Je vous téléphone demain.",
       "Je te téléphonerai demain.",
-      "Je vous téléphonerai demain."
+      "Je vous téléphonerai demain.",
+      "Je vais te téléphoner demain.",
+      "Je vais vous téléphoner demain."
      ]
     }
    ],
@@ -10211,7 +10240,9 @@
      "answer": "Elle est médecin.",
      "accept": [
       "C'est un médecin.",
-      "C'est une médecin."
+      "C'est une médecin.",
+      "Elle est docteure.",
+      "Elle est docteur."
      ]
     }
    ],
@@ -10421,7 +10452,11 @@
       "Vous n'êtes pas obligés de payer.",
       "Tu n'es pas obligée de payer.",
       "Vous n'êtes pas obligée de payer.",
-      "Vous n'êtes pas obligées de payer."
+      "Vous n'êtes pas obligées de payer.",
+      "Tu n'as pas à payer.",
+      "Vous n'avez pas à payer.",
+      "Ce n'est pas nécessaire de payer.",
+      "Il n'est pas nécessaire de payer."
      ],
      "why": "« Ne pas être obligé de » or « ne pas avoir besoin de ». « Vous ne devez pas payer » would mean you mustn't pay."
     }
@@ -10617,6 +10652,9 @@
      "type": "build",
      "en": "I've been learning French for six months.",
      "answer": "J'apprends le français depuis six mois.",
+     "accept": [
+      "J'apprends depuis six mois le français."
+     ],
      "extra": [
       "pendant"
      ]
@@ -10638,7 +10676,9 @@
       "Il y a deux jours que je suis arrivé.",
       "Il y a deux jours que je suis arrivée.",
       "Ça fait deux jours que je suis arrivé.",
-      "Ça fait deux jours que je suis arrivée."
+      "Ça fait deux jours que je suis arrivée.",
+      "Je suis arrivé il y a 2 jours.",
+      "Je suis arrivée il y a 2 jours."
      ],
      "why": "Ago is « il y a », after the passé composé."
     }
@@ -11852,7 +11892,10 @@
       "travaille"
      ],
      "answer": "marche",
-     "why": "A machine that works « marche » or « fonctionne »."
+     "why": "A machine that works « marche » or « fonctionne ».",
+     "accept": [
+      "fonctionne"
+     ]
     },
     {
      "type": "gap",
@@ -12116,7 +12159,10 @@
      "answer": "Quels sont vos points forts ?",
      "accept": [
       "Quelles sont vos forces ?",
-      "Quels sont vos atouts ?"
+      "Quels sont vos atouts ?",
+      "Quels sont tes points forts ?",
+      "Quelles sont tes forces ?",
+      "Quels sont tes atouts ?"
      ]
     }
    ],
@@ -12745,7 +12791,10 @@
       "bien"
      ],
      "answer": "bonne",
-     "why": "Good news is « une bonne nouvelle ». « Belle » would work too: « quelle belle nouvelle ! »."
+     "why": "Good news is « une bonne nouvelle ». « Belle » would work too: « quelle belle nouvelle ! ».",
+     "accept": [
+      "belle"
+     ]
     },
     {
      "type": "reply",
@@ -13015,7 +13064,9 @@
      "en": "If I had time, I'd learn the piano.",
      "answer": "Si j'avais le temps, j'apprendrais le piano.",
      "accept": [
-      "Si j'avais du temps, j'apprendrais le piano."
+      "Si j'avais du temps, j'apprendrais le piano.",
+      "Si j'avais le temps, j'apprendrais à jouer du piano.",
+      "Si j'avais du temps, j'apprendrais à jouer du piano."
      ]
     }
    ],
@@ -13234,7 +13285,8 @@
      "en": "I often think about it.",
      "answer": "J'y pense souvent.",
      "accept": [
-      "Je pense souvent à ça."
+      "Je pense souvent à ça.",
+      "Je pense souvent à cela."
      ]
     }
    ],
@@ -13607,7 +13659,10 @@
       "attention"
      ],
      "answer": "disposition",
-     "why": "« Je reste à votre disposition » is the set phrase. « À votre écoute » is said too."
+     "why": "« Je reste à votre disposition » is the set phrase. « À votre écoute » is said too.",
+     "accept": [
+      "écoute"
+     ]
     },
     {
      "type": "reply",
@@ -13634,6 +13689,9 @@
      "type": "build",
      "en": "Please find my CV attached.",
      "answer": "Vous trouverez ci-joint mon CV.",
+     "accept": [
+      "Vous trouverez mon CV ci-joint."
+     ],
      "extra": [
       "attaché"
      ]
@@ -13875,6 +13933,9 @@
      "type": "build",
      "en": "I'll give you a call tomorrow.",
      "answer": "Je te passe un coup de fil demain.",
+     "accept": [
+      "Je te passe demain un coup de fil."
+     ],
      "extra": [
       "main"
      ]
@@ -13886,7 +13947,9 @@
      "accept": [
       "Peux-tu me donner un coup de main ?",
       "Vous pouvez me donner un coup de main ?",
-      "Pouvez-vous me donner un coup de main ?"
+      "Pouvez-vous me donner un coup de main ?",
+      "Est-ce que tu peux me donner un coup de main ?",
+      "Est-ce que vous pouvez me donner un coup de main ?"
      ]
     }
    ],
@@ -14057,7 +14120,10 @@
       "perdu de"
      ],
      "answer": "raté",
-     "why": "You « rater » or « manquer » a train or a connection, with no « de ». « Perdre » is to lose."
+     "why": "You « rater » or « manquer » a train or a connection, with no « de ». « Perdre » is to lose.",
+     "accept": [
+      "manqué"
+     ]
     },
     {
      "type": "reply",
@@ -14250,7 +14316,10 @@
       "finir"
      ],
      "answer": "remplir",
-     "why": "You « remplir » a form. « Compléter un formulaire » also works, but without « de »."
+     "why": "You « remplir » a form. « Compléter un formulaire » also works, but without « de ».",
+     "accept": [
+      "compléter"
+     ]
     },
     {
      "type": "gap",
@@ -14449,7 +14518,10 @@
       "raconte"
      ],
      "answer": "parle",
-     "why": "« Ça parle de quoi ? » is the set question. « Raconter » takes an object without « de »: ça raconte quoi ?"
+     "why": "« Ça parle de quoi ? » is the set question. « Raconter » takes an object without « de »: ça raconte quoi ?",
+     "accept": [
+      "traite"
+     ]
     },
     {
      "type": "gap",
@@ -14461,7 +14533,10 @@
       "trouve"
      ],
      "answer": "passe",
-     "why": "« Se passer à » gives the setting. « Se faire » would say where it was made, and « se trouver » is where a thing is."
+     "why": "« Se passer à » gives the setting. « Se faire » would say where it was made, and « se trouver » is where a thing is.",
+     "accept": [
+      "déroule"
+     ]
     },
     {
      "type": "gap",
@@ -14765,7 +14840,10 @@
       "pourcentage"
      ],
      "answer": "pour cent",
-     "why": "« Pour cent » is written 3 % with a space before the sign. « Pourcentage » is the noun: un pourcentage."
+     "why": "« Pour cent » is written 3 % with a space before the sign. « Pourcentage » is the noun: un pourcentage.",
+     "accept": [
+      "%"
+     ]
     },
     {
      "type": "reply",
@@ -14794,7 +14872,9 @@
      "answer": "Les prix ont augmenté de cinq pour cent.",
      "accept": [
       "Les prix ont augmenté de 5 %.",
-      "Les prix ont augmenté de 5 pour cent."
+      "Les prix ont augmenté de 5 pour cent.",
+      "Les prix ont monté de cinq pour cent.",
+      "Les prix ont monté de 5 %."
      ],
      "why": "Per cent is « pour cent ». Written in figures, it takes a space before the sign: 5 %."
     },
@@ -15418,7 +15498,9 @@
      "accept": [
       "Je sais pas où elle habite.",
       "Je ne sais pas où elle vit.",
-      "J'ignore où elle habite."
+      "J'ignore où elle habite.",
+      "Je sais pas où elle vit.",
+      "J'ignore où elle vit."
      ],
      "why": "No inversion and no « est-ce que » after « je ne sais pas où »."
     }
@@ -15995,7 +16077,10 @@
       "Donc"
      ],
      "answer": "En revanche",
-     "why": "A contrast calls for « en revanche ». « De plus » adds, and « donc » concludes."
+     "why": "A contrast calls for « en revanche ». « De plus » adds, and « donc » concludes.",
+     "accept": [
+      "Par contre"
+     ]
     },
     {
      "type": "gap",
@@ -16649,7 +16734,10 @@
       "Même si"
      ],
      "answer": "Malgré",
-     "why": "Before a noun, use « malgré »."
+     "why": "Before a noun, use « malgré ».",
+     "accept": [
+      "En dépit de"
+     ]
     },
     {
      "type": "gap",
@@ -16697,7 +16785,9 @@
      "en": "Even if it rains, we're going.",
      "answer": "Même s'il pleut, on y va.",
      "accept": [
-      "Même s'il pleut, nous y allons."
+      "Même s'il pleut, nous y allons.",
+      "On y va même s'il pleut.",
+      "Nous y allons même s'il pleut."
      ]
     }
    ],
@@ -17086,7 +17176,10 @@
       "fais"
      ],
      "answer": "occupe",
-     "why": "« S'occuper de » becomes « s'en occuper ». « Je m'en charge » says the same. « S'en prendre à » means to blame or attack someone."
+     "why": "« S'occuper de » becomes « s'en occuper ». « Je m'en charge » says the same. « S'en prendre à » means to blame or attack someone.",
+     "accept": [
+      "charge"
+     ]
     },
     {
      "type": "reply",
@@ -17703,7 +17796,10 @@
       "travail"
      ],
      "answer": "bosser",
-     "why": "« Bosser » is the casual verb for to work; « boulot » is the noun."
+     "why": "« Bosser » is the casual verb for to work; « boulot » is the noun.",
+     "accept": [
+      "travailler"
+     ]
     },
     {
      "type": "reply",
@@ -17741,7 +17837,8 @@
      "accept": [
       "C'est quoi ce truc ?",
       "Qu'est-ce que c'est, ce truc ?",
-      "Qu'est-ce que c'est que ce truc ?"
+      "Qu'est-ce que c'est que ce truc ?",
+      "C'est quoi, ce machin ?"
      ]
     }
    ],
@@ -19010,7 +19107,10 @@
       "Avec"
      ],
      "answer": "D'après",
-     "why": "« D'après » and « selon » give a source. « Par » and « avec » can't introduce one."
+     "why": "« D'après » and « selon » give a source. « Par » and « avec » can't introduce one.",
+     "accept": [
+      "Selon"
+     ]
     },
     {
      "type": "gap",
@@ -19474,6 +19574,9 @@
      "type": "build",
      "en": "Please find my curriculum vitae attached.",
      "answer": "Vous trouverez ci-joint mon curriculum vitæ.",
+     "accept": [
+      "Vous trouverez mon curriculum vitæ ci-joint."
+     ],
      "extra": [
       "attaché"
      ]
@@ -20286,7 +20389,10 @@
       "pour"
      ],
      "answer": "de",
-     "why": "With verbs of feeling such as aimer, respecter and détester, the doer usually takes « de ». « Par » is heard too, but « de » is the classic choice."
+     "why": "With verbs of feeling such as aimer, respecter and détester, the doer usually takes « de ». « Par » is heard too, but « de » is the classic choice.",
+     "accept": [
+      "par"
+     ]
     },
     {
      "type": "gap",
@@ -21174,7 +21280,8 @@
      "en": "The decision we made.",
      "answer": "La décision que nous avons prise.",
      "accept": [
-      "La décision qu'on a prise."
+      "La décision qu'on a prise.",
+      "La décision que l'on a prise."
      ],
      "why": "« La décision » comes before the verb through « que », so the participle agrees: prise."
     }
@@ -21311,7 +21418,10 @@
       "parce que"
      ],
      "answer": "pour que",
-     "why": "Two different subjects (je, tu), so « pour que » with the subjunctive. « Parce que » gives a cause, not a purpose."
+     "why": "Two different subjects (je, tu), so « pour que » with the subjunctive. « Parce que » gives a cause, not a purpose.",
+     "accept": [
+      "afin que"
+     ]
     },
     {
      "type": "gap",
@@ -21323,7 +21433,10 @@
       "afin que"
      ],
      "answer": "pour",
-     "why": "One subject (il works, il earns), so « pour » with the infinitive."
+     "why": "One subject (il works, il earns), so « pour » with the infinitive.",
+     "accept": [
+      "afin de"
+     ]
     },
     {
      "type": "gap",
@@ -22641,7 +22754,10 @@
      "en": "Besides, nobody likes him.",
      "answer": "D'ailleurs, personne ne l'aime.",
      "accept": [
-      "Du reste, personne ne l'aime."
+      "Du reste, personne ne l'aime.",
+      "De plus, personne ne l'aime.",
+      "En plus, personne ne l'aime.",
+      "En outre, personne ne l'aime."
      ]
     }
    ],
@@ -23465,7 +23581,10 @@
       "Sauf"
      ],
      "answer": "Faute",
-     "why": "« Faute de » + noun means if there isn't. « Sauf » would mean except."
+     "why": "« Faute de » + noun means if there isn't. « Sauf » would mean except.",
+     "accept": [
+      "À défaut"
+     ]
     },
     {
      "type": "reply",
@@ -23492,6 +23611,9 @@
      "type": "build",
      "en": "Please find the form enclosed.",
      "answer": "Veuillez trouver ci-joint le formulaire.",
+     "accept": [
+      "Veuillez trouver le formulaire ci-joint."
+     ],
      "extra": [
       "voulez"
      ]
@@ -23665,7 +23787,11 @@
       "prétendre"
      ],
      "answer": "reconnaître",
-     "why": "« Reconnaître » is to admit something against yourself. « Nier » is the opposite."
+     "why": "« Reconnaître » is to admit something against yourself. « Nier » is the opposite.",
+     "accept": [
+      "admettre",
+      "avouer"
+     ]
     },
     {
      "type": "gap",
@@ -25198,7 +25324,10 @@
       "prodigué"
      ],
      "answer": "perpétré",
-     "why": "« Perpétrer » is to commit a crime; « perpétuer » is to keep something alive."
+     "why": "« Perpétrer » is to commit a crime; « perpétuer » is to keep something alive.",
+     "accept": [
+      "commis"
+     ]
     },
     {
      "type": "gap",
@@ -25404,7 +25533,7 @@
       "moult"
      ],
      "answer": "point",
-     "why": "« Ne… point » is an old, stronger « ne… pas ». « Goutte » only survives in « n'y voir goutte »."
+     "why": "« Ne… point » is an old, stronger « ne… pas ». « Goutte » as a negation survives only in a few set phrases, such as « n'y voir goutte »."
     },
     {
      "type": "gap",

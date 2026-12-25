@@ -65,6 +65,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -129,6 +130,7 @@ import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.platform.rememberNotificationPermission
 import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.platform.rememberSystemSettings
+import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.platform.timeOfDay
 import app.ouilearn.ui.platform.today
 import app.ouilearn.ui.rememberLanguageSettings
@@ -309,11 +311,12 @@ fun SettingsScreen(
     val scope = rememberCoroutineScope()
     val permDeniedMsg = stringResource(Res.string.reminder_permission_denied)
     val openSettingsLabel = stringResource(Res.string.action_open_settings)
+    val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
     val notificationPermission = rememberNotificationPermission { granted ->
         vm.update { it.copy(remindersEnabled = granted) }
         if (!granted) {
             scope.launch {
-                val res = snackbar.showSnackbar(message = permDeniedMsg, actionLabel = openSettingsLabel)
+                val res = snackbar.showSnackbar(message = permDeniedMsg, actionLabel = openSettingsLabel, duration = saidFor)
                 if (res == SnackbarResult.ActionPerformed) system.openNotificationSettings()
             }
         }

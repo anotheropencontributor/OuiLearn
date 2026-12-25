@@ -119,7 +119,6 @@ import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_delete
 import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_edit
-import app.ouilearn.ui.res.action_save
 import app.ouilearn.ui.res.entry_also_verb_form
 import app.ouilearn.ui.res.entry_delete_body
 import app.ouilearn.ui.res.entry_delete_title

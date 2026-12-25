@@ -118,6 +118,7 @@ fun AddStepScreen(onBack: () -> Unit, onAdded: (RoutineStep) -> Unit, week: Week
         vm.add(step)
         onAdded(step)
     }
+    week?.let { BackWhenGone(vm, it, onBack) }
     ComeInWith(ready = settings != null)
     picking?.let { kind ->
         PageColumn { PickPage(kind, taken, done.orEmpty(), onBack = { picking = null }, onPick = add) }
@@ -218,8 +219,8 @@ internal fun PickPage(kind: RoutineKind, taken: Set<RoutineStep>, done: Set<Rout
         val all = choices ?: return@PageScaffold
         val shownLevel = level ?: s.startLevel
         val typed = query.trim()
-        val shown = remember(all, taken, typed, shownLevel) {
-            val search = BrowseSearch(typed, s.strictAccents)
+        val shown = remember(all, taken, typed, shownLevel, s.strictAccentsSearch) {
+            val search = BrowseSearch(typed, s.strictAccentsSearch)
             // A search goes through every level, so a title typed whole is always found. The learner's own texts are few, and always there.
             all.filter { it.step !in taken && if (typed.isEmpty()) it.own || it.level == null || it.level == shownLevel else search.matchesText(it.title) }
         }

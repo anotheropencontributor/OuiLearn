@@ -56,8 +56,10 @@ class DesktopBackups(private val container: DesktopContainer) {
                 val kept = folder.list()?.toList().orEmpty().any { AutoBackupSchedule.isBackup(it, container.beta) }
                 if (kept && !container.backups.hasProgress()) return@withDataLock true
                 val name = fileName(LocalDate.now(), container.beta)
+                // Left behind when the app was closed or the computer turned off in the middle of a backup.
+                folder.listFiles().orEmpty().filter { it.name.startsWith(AutoBackupSchedule.prefix(container.beta)) && it.name.endsWith(PARTIAL) }.forEach { it.delete() }
                 // Written under another name first, so a failed run never costs today's earlier backup.
-                val partial = File(folder, "$name.partial")
+                val partial = File(folder, name + PARTIAL)
                 try {
                     container.backups.export(partial.absolutePath, null)
                     Files.move(partial.toPath(), File(folder, name).toPath(), StandardCopyOption.REPLACE_EXISTING)
@@ -70,6 +72,7 @@ class DesktopBackups(private val container: DesktopContainer) {
                 true
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
+                System.err.println("OuiLearn: automatic backup: $e")
                 false
             }
         }
@@ -79,6 +82,8 @@ class DesktopBackups(private val container: DesktopContainer) {
         last > 0 && java.time.Instant.ofEpochMilli(last).atZone(java.time.ZoneId.systemDefault()).toLocalDate() == LocalDate.now()
 
     companion object {
+        private const val PARTIAL = ".partial"
+
         fun fileName(day: LocalDate, beta: Boolean = false): String =
             AutoBackupSchedule.fileName(kotlinx.datetime.LocalDate(day.year, day.monthValue, day.dayOfMonth), beta)
 

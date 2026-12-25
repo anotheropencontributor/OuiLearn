@@ -15,6 +15,7 @@ import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
+import android.util.Log
 import androidx.work.Constraints
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
@@ -111,6 +112,7 @@ object AutoBackup {
                             }
                         } catch (e: Exception) {
                             if (e is CancellationException) throw e
+                            Log.e("OuiLearn", "Could not copy the automatic backup into place", e)
                             false
                         }
                         if (!copied) {
@@ -127,6 +129,7 @@ object AutoBackup {
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
                     // Permission revoked, folder deleted or storage full: report it; the next run tries again.
+                    Log.e("OuiLearn", "Could not make the automatic backup", e)
                     false
                 }
             }

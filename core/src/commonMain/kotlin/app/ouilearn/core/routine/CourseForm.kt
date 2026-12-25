@@ -280,7 +280,11 @@ object CourseForm {
         return ends.first { it >= lastStart }
     }
 
-    private fun weekOf(parts: List<String>): Int? = parts.firstOrNull()?.let(WEEK::matchEntire)?.groupValues?.get(1)?.toIntOrNull()
+    private fun weekOf(parts: List<String>): Int? = parts.firstOrNull()?.let(::weekNumber)
+
+    /** The number in « Week 3 » or « Semaine 3 : ». */
+    private fun weekNumber(first: String): Int? =
+        WEEK.matchEntire(first)?.groupValues?.get(1)?.trim()?.removeSuffix(":")?.trimEnd()?.toIntOrNull()
 
     private fun isStep(parts: List<String>) = parts.size > 1 && parts[1].asWord() in KINDS && whenOf(parts[0]) != null
 
@@ -452,7 +456,7 @@ object CourseForm {
         }
 
         private fun week(first: String, parts: List<String>, line: Line): RoutineProblem? {
-            val number = WEEK.matchEntire(first)?.groupValues?.get(1)?.toIntOrNull()?.takeIf { it in 1..MOST_WEEK }
+            val number = weekNumber(first)?.takeIf { it in 1..MOST_WEEK }
             val problem = when {
                 number == null -> RoutineProblem.NoWeekNumber
                 weeks.isNotEmpty() && number <= weeks.last().number -> RoutineProblem.WeekOutOfOrder(number)
@@ -567,7 +571,7 @@ object CourseForm {
     private val RULE = Regex("[\\s|:*_=`\\\\–—-]*")
     private const val MARKS = "*_`\\"
     private val COURSE = Regex("course", RegexOption.IGNORE_CASE)
-    private val WEEK = Regex("(?:week|semaine)(?!\\p{L})\\s*(.*?)\\s*:?", RegexOption.IGNORE_CASE)
+    private val WEEK = Regex("(?:week|semaine)(?!\\p{L})(.*)", RegexOption.IGNORE_CASE)
 
     /** The start of a week with no stroke after it. */
     private val WEEK_ALONE = Regex("^(?:weeks?|semaines?)(?!\\p{L}).*\\d", RegexOption.IGNORE_CASE)

@@ -100,12 +100,15 @@ import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.CHOSEN_OUTLINE
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
+import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyGridScrollCueBox
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollCueBox
@@ -199,11 +202,11 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 data class ReadingListUi(
-    val texts: List<ReadingText> = emptyList(),
-    val level: Level = Level.A1,
-    val region: Region = Region.France,
+    val texts: List<ReadingText>,
+    val level: Level,
+    val region: Region,
     /** The texts the learner added, the last one first. */
-    val own: List<ReadingText> = emptyList(),
+    val own: List<ReadingText>,
 )
 
 class ReadingListViewModel(
@@ -211,8 +214,10 @@ class ReadingListViewModel(
     private val settingsRepo: SettingsRepository,
     private val ownTexts: OwnTexts,
 ) : ViewModel() {
-    private val _state = MutableStateFlow(ReadingListUi())
-    val state: StateFlow<ReadingListUi> = _state.asStateFlow()
+    private val _state = MutableStateFlow<ReadingListUi?>(null)
+
+    /** Null until the texts and the learner's level are read, so that the list never starts at another level. */
+    val state: StateFlow<ReadingListUi?> = _state.asStateFlow()
 
     init {
         viewModelScope.launch {
@@ -234,7 +239,10 @@ class ReadingListViewModel(
 @Composable
 fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: PaddingValues, modifier: Modifier = Modifier, listen: Boolean = false, onAdd: (() -> Unit)? = null) {
     val vm = appViewModel { ReadingListViewModel(it.content, it.settings, it.texts) }
-    val ui by vm.state.collectAsStateWithLifecycle()
+    val loaded by vm.state.collectAsStateWithLifecycle()
+    // Listening opens as a page of its own, which slides in once there is something on it.
+    if (listen) ComeInWith(ready = loaded != null)
+    val ui = loaded ?: return
     val container = appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle()
     val positions by container.readingPositions.current.collectAsStateWithLifecycle()
@@ -469,16 +477,18 @@ private fun FirstText(text: ReadingText, position: ReadingPosition?, listen: Boo
                 if (position != null) placeIn(text, position) else "${stringResource(text.form.label)} · ${cardMeta(text)}",
                 style = MaterialTheme.typography.bodySmall,
             )
-            Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.padding(top = Spacing.s).heightIn(min = 48.dp)) {
-                Text(
-                    stringResource(
-                        when {
-                            listen -> Res.string.action_listen
-                            position != null -> Res.string.action_continue
-                            else -> Res.string.reading_read_it
-                        },
-                    ),
-                )
+            PanelButtons(Modifier.padding(top = Spacing.s)) {
+                Button(onClick = onOpen, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(
+                        stringResource(
+                            when {
+                                listen -> Res.string.action_listen
+                                position != null -> Res.string.action_continue
+                                else -> Res.string.reading_read_it
+                            },
+                        ),
+                    )
+                }
             }
         }
     }
@@ -502,22 +512,22 @@ private fun OwnHeader(none: Boolean, onAdd: (() -> Unit)?, modifier: Modifier) {
     Column(modifier.fillMaxWidth().padding(top = Spacing.s)) {
         // The button is taller than the heading. What that adds under the row is taken off, so the texts stand as close as in the other groups.
         val extra = with(LocalDensity.current) { if (onAdd == null) 0.dp else ((48.dp - MaterialTheme.typography.titleMedium.lineHeight.toDp()) / 2).coerceAtLeast(0.dp) }
-        Row(
-            Modifier.fillMaxWidth().layout { measurable, constraints ->
+        EndOrUnder(
+            end = {
+                if (onAdd != null) {
+                    TextButton(onClick = onAdd, shape = MaterialTheme.shapes.extraSmall, contentPadding = PaddingValues(horizontal = Spacing.s), modifier = Modifier.heightIn(min = 48.dp)) {
+                        Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.padding(end = Spacing.s).size(20.dp))
+                        Text(stringResource(Res.string.own_add))
+                    }
+                }
+            },
+            modifier = Modifier.fillMaxWidth().layout { measurable, constraints ->
                 val row = measurable.measure(constraints)
                 layout(row.width, (row.height - extra.roundToPx()).coerceAtLeast(0)) { row.place(0, 0) }
             },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.m),
-        ) {
-            GroupHeading(stringResource(Res.string.own_texts), Modifier.weight(1f))
-            if (onAdd != null) {
-                TextButton(onClick = onAdd, shape = MaterialTheme.shapes.extraSmall, contentPadding = PaddingValues(start = Spacing.s), modifier = Modifier.heightIn(min = 48.dp)) {
-                    Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.padding(end = Spacing.s).size(20.dp))
-                    Text(stringResource(Res.string.own_add))
-                }
-            }
-        }
+            under = 0.dp,
+            reach = Spacing.s,
+        ) { GroupHeading(stringResource(Res.string.own_texts)) }
         if (none) Text(stringResource(Res.string.own_none), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
@@ -576,15 +586,15 @@ private fun FilterGroups(filter: ReadingFilter, texts: List<ReadingText>, onChan
  */
 @Composable
 private fun FiltersHeader(filter: ReadingFilter, style: TextStyle, onChange: (ReadingFilter) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+    EndOrUnder(
+        end = {
+            if (filter.count > 0) {
+                TextButton(onClick = { onChange(filter.cleared()) }) { Text(stringResource(Res.string.reading_filters_clear)) }
+            }
+        },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
     ) {
-        Text(stringResource(Res.string.reading_filters), style = style, modifier = Modifier.weight(1f, fill = false).semantics { heading() })
-        if (filter.count > 0) {
-            TextButton(onClick = { onChange(filter.cleared()) }) { Text(stringResource(Res.string.reading_filters_clear)) }
-        }
+        Text(stringResource(Res.string.reading_filters), style = style, modifier = Modifier.semantics { heading() })
     }
 }
 

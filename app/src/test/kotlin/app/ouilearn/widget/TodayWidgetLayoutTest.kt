@@ -34,8 +34,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Draws each of the widget's layouts at the smallest size it is picked for, in English and French,
- * at the default and a large font size. It fails if anything would be cut off, if a word is split
+ * Draws each of the widget's layouts at the smallest size it is picked for, in English and both kinds
+ * of French, at the default and a large font size. It fails if anything would be cut off, if a word is split
  * across two lines, or if a label is shortened with "…" (the setup message may be). It also finds
  * the narrowest width each layout really needs and writes it in the report. The pictures go to
  * build/layout-check/widget-*, which CI prints and uploads.
@@ -53,6 +53,8 @@ class TodayWidgetLayoutTest(private val qualifiers: String, private val fontScal
             arrayOf("fr", 1.0f),
             arrayOf("en", 1.3f),
             arrayOf("fr", 1.3f),
+            arrayOf("fr-rCA", 1.0f),
+            arrayOf("fr-rCA", 1.3f),
             arrayOf("en-night", 1.0f),
         )
 

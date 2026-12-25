@@ -19,6 +19,7 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -149,7 +150,10 @@ class StatusNotifierTrayTest {
 
     @Test
     fun noTrayHostMeansJavasOwnIconIsUsed() {
+        assertTrue(StatusNotifierTray.hostRuns(address))
         host.releaseBusName(StatusNotifierTray.WATCHER)
+        assertFalse(StatusNotifierTray.hostRuns(address))
+        assertFalse(StatusNotifierTray.hostRuns("unix:path=/nonexistent/ouilearn-bus"))
         assertNull(StatusNotifierTray.show(listOf(icon()), {}, address))
         assertNull(StatusNotifierTray.show(listOf(icon()), {}, "unix:path=/nonexistent/ouilearn-bus"))
     }

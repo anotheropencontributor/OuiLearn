@@ -51,6 +51,28 @@ fun AppLanguage.Companion.current(context: Context): AppLanguage {
 }
 
 /**
+ * Gives the language chosen in the app to Android 13 and later, once. A phone updated from an older
+ * version has it only in the app's own file, and the app would go back to the phone's language. One
+ * chosen since the update stays.
+ */
+fun AppLanguage.Companion.handOver(context: Context) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    val tag = storedTag(context).ifEmpty { return }
+    val manager = context.getSystemService(LocaleManager::class.java) ?: return
+    if (manager.applicationLocales.isEmpty) {
+        manager.applicationLocales = LocaleList.forLanguageTags(tag)
+        handedOver = true
+    }
+    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_TAG).apply()
+}
+
+/**
+ * True from [handOver] until the app is closed. The process started in the phone's language, and
+ * Android 17 can open its first screen in that one too, without telling it of the change.
+ */
+private var handedOver = false
+
+/**
  * Applies [language] while the app runs. The activity handles locale changes itself (see the
  * manifest), so its screens change their words in place rather than the activity starting again,
  * which showed a black window for a moment.
@@ -126,16 +148,22 @@ private fun withEnglishSpelling(base: Context, context: Context): Context {
     // The default follows the phone, so the interface spells like the meanings do.
     val country = EnglishChoice.shown(EnglishChoice.stored(base)).country
     val locales = context.resources.configuration.locales
-    if (locales.isEmpty || frenchLocale(locales) != null) return context
+    if (locales.isEmpty) return context
+    // The shared screens choose their strings by the default locale, so it follows the context's
+    // language, and carries the English spelling too.
+    frenchLocale(locales)?.let {
+        Locale.setDefault(it)
+        return context
+    }
     val locale = Locale.forLanguageTag("en-$country")
-    // The shared screens choose their strings by the default locale, so it carries the spelling too.
     Locale.setDefault(locale)
     return context.createConfigurationContext(onlyLanguage(locale))
 }
 
 private fun withLanguage(base: Context): Context {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
-    val tag = storedTag(base).ifEmpty { return base }
+    val newer = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    if (newer && !handedOver) return base
+    val tag = (if (newer) AppLanguage.current(base).tag else storedTag(base)).ifEmpty { return base }
     val locale = Locale.forLanguageTag(tag)
     // Dates and numbers formatted with the default locale should match the interface.
     Locale.setDefault(locale)

@@ -86,8 +86,14 @@ class IosBackups(private val container: IosContainer) {
             val kept = container.settings.current().autoBackupFolder
             var renewed: String? = null
             val folder = BackupFolders.resolve(kept) { renewed = BackupFolders.bookmark(it) } ?: return@withDataLock false
-            // A bookmark that has aged is made again while it still opens the folder.
-            renewed?.let { fresh -> container.settings.record { if (it.autoBackupFolder == kept) it.copy(autoBackupFolder = fresh) else it } }
+            // A bookmark that has aged is made again while it still opens the folder. The old one opened
+            // it this time, so today's backup goes ahead when the new one can't be saved.
+            try {
+                renewed?.let { fresh -> container.settings.record { if (it.autoBackupFolder == kept) it.copy(autoBackupFolder = fresh) else it } }
+            } catch (e: Exception) {
+                if (e is CancellationException) throw e
+                println("OuiLearn: backup folder: $e")
+            }
             val name = AutoBackupSchedule.fileName(Clock.System.todayIn(TimeZone.currentSystemDefault()))
             // Written in the app's own folder first, so a failed run never costs today's earlier backup.
             val partial = NSTemporaryDirectory() + name
@@ -102,6 +108,7 @@ class IosBackups(private val container: IosContainer) {
                 saved
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
+                println("OuiLearn: automatic backup: $e")
                 false
             } finally {
                 if (scoped) folder.stopAccessingSecurityScopedResource()

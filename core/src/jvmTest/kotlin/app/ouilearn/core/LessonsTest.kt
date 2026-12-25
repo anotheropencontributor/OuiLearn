@@ -166,6 +166,34 @@ class LessonsTest {
     }
 
     @Test
+    fun anotherOrderOfTheTilesCanBeRight() {
+        val e = Exercise(ExerciseType.Build, en = "", answer = "Vous trouverez ci-joint mon CV.", accept = listOf("Vous trouverez mon CV ci-joint."))
+        assertTrue(Lessons.checkTiles(e, listOf("Vous", "trouverez", "ci-joint", "mon", "CV")))
+        assertTrue(Lessons.checkTiles(e, listOf("Vous", "trouverez", "mon", "CV", "ci-joint")))
+        assertFalse(Lessons.checkTiles(e, listOf("Vous", "ci-joint", "trouverez", "mon", "CV")))
+        for (lesson in data.lessons) for (x in lesson.exercises.filter { it.type == ExerciseType.Build }) for (other in x.accept) {
+            assertEquals(Lessons.tiles(x.answer).sorted(), Lessons.tiles(other).sorted(), "${lesson.id}: $other")
+            assertNotEquals(Lessons.tiles(x.answer), Lessons.tiles(other), "${lesson.id}: $other")
+        }
+    }
+
+    @Test
+    fun aTypedGapTakesTheOtherWordsThatFit() {
+        val gap = Exercise(
+            ExerciseType.Gap, en = "", answer = "raté", fr = "J'ai ___ ma correspondance.",
+            choices = listOf("raté", "manqué de", "perdu de"), accept = listOf("manqué"),
+        )
+        assertEquals(DrillResult.Correct, Lessons.checkTyped(gap, "manqué"))
+        assertEquals(DrillResult.AccentSlip, Lessons.checkTyped(gap, "manque"))
+        assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "manqué de"))
+        assertTrue(Lessons.isWrongChoice(gap, "Perdu de"))
+        assertFalse(Lessons.isWrongChoice(gap, "loupé"))
+        for (lesson in data.lessons) for (e in lesson.exercises.filter { it.type == ExerciseType.Gap }) for (other in e.accept) {
+            assertTrue(e.choices.none { Lessons.checkTyped(e.copy(answer = it, choices = listOf(it), accept = emptyList()), other) != DrillResult.Wrong }, "${lesson.id}: $other")
+        }
+    }
+
+    @Test
     fun typedAnswersFollowStrictAccents() {
         val e = Exercise(ExerciseType.Translate, en = "How old are you?", answer = "Quel âge avez-vous ?")
         assertEquals(DrillResult.AccentSlip, Lessons.check(e, "quel age avez-vous"))
@@ -178,6 +206,18 @@ class LessonsTest {
         val cause = Exercise(ExerciseType.Gap, en = "", answer = "grâce à", fr = "___ toi, j'ai eu le poste.", choices = listOf("grâce à", "à cause de"))
         assertEquals(DrillResult.AccentSlip, Lessons.checkTyped(cause, "grace à"))
         assertEquals(DrillResult.Wrong, Lessons.checkTyped(cause, "grace à", strictAccents = true))
+    }
+
+    /** « il fut » and « il fût » are two forms, so one typed for the other isn't a slip of the accent. */
+    @Test
+    fun aWrongChoiceTypedInAGapIsWrong() {
+        val gap = Exercise(ExerciseType.Gap, en = "", answer = "fût", fr = "Bien qu'il ___ tard, elle sortit.", choices = listOf("fût", "fut", "était"))
+        assertEquals(DrillResult.Wrong, Lessons.checkTyped(gap, "fut"))
+        assertEquals(DrillResult.Correct, Lessons.checkTyped(gap, "fût"))
+        assertEquals(DrillResult.AccentSlip, Lessons.checkTyped(gap.copy(choices = listOf("fût", "était")), "fut"))
+        for (lesson in data.lessons) for (e in lesson.exercises.filter { it.type == ExerciseType.Gap }) for (choice in e.choices - e.answer) {
+            assertNotEquals(DrillResult.AccentSlip, Lessons.checkTyped(e, choice), "${lesson.id}: $choice for ${e.answer}")
+        }
     }
 
     @Test

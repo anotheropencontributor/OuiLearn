@@ -54,7 +54,11 @@ class DesktopBackupsTest {
 
                 // With something to save, today's backup is replaced as always.
                 container.activityProgress.recordGenderRight()
+                // What an earlier day's backup left when the computer was turned off goes, and no other file does.
+                val halves = listOf("ouilearn-auto-2026-01-02.ouilearn.partial", "ouilearn-beta-auto-2026-01-02.ouilearn.partial", "film.partial").map { File(folder, it).apply { writeText("half") } }
                 assertTrue(container.autoBackups.run())
+                assertEquals(listOf(false, true, true), halves.map { it.exists() })
+                halves.forEach { it.delete() }
                 assertEquals(1, BackupCodec().decode(today.readBytes(), null).activity?.genderRight)
 
                 // A backup that can't be put in place leaves no half-made file behind.

@@ -14,6 +14,7 @@ package app.ouilearn.ui.components
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -138,7 +139,7 @@ fun EndButton(label: String, onClick: () -> Unit) {
 fun EndLinks(vararg links: Pair<String, () -> Unit>) {
     SideBySideOrStacked(Modifier.fillMaxWidth(), spacing = 10.dp, uneven = true) {
         links.forEach { (label, onClick) ->
-            FilledTonalButton(onClick = onClick, shapes = pressShapes(), border = panelOutline(), contentPadding = PaddingValues(horizontal = Spacing.m), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
+            FilledTonalButton(onClick = onClick, shapes = pressShapes(), border = panelOutline(), contentPadding = PaddingValues(horizontal = Spacing.m, vertical = Spacing.s), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
                 Text(label, textAlign = TextAlign.Center)
             }
         }
@@ -342,19 +343,21 @@ fun WordBlock(vararg groups: Pair<String, List<ReviewItem>>) {
 @Composable
 private fun WordRow(item: ReviewItem) {
     val open = item.onOpen
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .then(if (open != null) Modifier.clickable(role = Role.Button, onClick = open) else Modifier)
-            .heightIn(min = 48.dp)
-            .padding(horizontal = Spacing.l, vertical = Spacing.s),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.l),
-    ) {
-        Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current), modifier = Modifier.weight(1f))
-        item.detail?.let {
-            Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
-        }
+    val french = @Composable { Text(item.french, style = ExampleStyle.copy(fontFamily = LocalCardFont.current, color = LocalContentColor.current)) }
+    val modifier = Modifier
+        .fillMaxWidth()
+        .then(if (open != null) Modifier.clickable(role = Role.Button, onClick = open) else Modifier)
+        .heightIn(min = 48.dp)
+        .padding(horizontal = Spacing.l, vertical = Spacing.s)
+    val detail = item.detail
+    if (detail == null) {
+        Box(modifier, contentAlignment = Alignment.CenterStart) { french() }
+    } else {
+        WordAndMeaning(
+            word = french,
+            meaning = { Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End) },
+            modifier = modifier,
+        )
     }
 }
 

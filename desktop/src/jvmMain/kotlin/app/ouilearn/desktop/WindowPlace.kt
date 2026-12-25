@@ -13,6 +13,7 @@ package app.ouilearn.desktop
 
 import app.ouilearn.data.KeyValueStore
 import java.awt.Rectangle
+import kotlin.math.abs
 
 /**
  * Where the window was and how big, in the screen's units (dp), kept between runs. [x] and [y] are
@@ -77,5 +78,36 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
             height = store.string(KEY_HEIGHT)?.toIntOrNull() ?: DEFAULT.height,
             maximized = store.boolean(KEY_MAXIMIZED, DEFAULT.maximized),
         )
+    }
+}
+
+/**
+ * What to put right once the window has opened, on Linux. Java guesses the width of a window's
+ * frame until the window manager has drawn one, so the window opens a few pixels off the size asked
+ * for. Kept as it was, that would add up from start to start. GNOME's window manager also leaves a
+ * window that asks to open maximised at its smaller size.
+ */
+internal class OpenedWindow(private val asked: WindowPlace) {
+    private var maximize = asked.maximized
+    private var resize = true
+
+    /** Whether to maximise the window, asked when it has first come to rest; [maximized] is how it opened. */
+    fun maximizeAgain(maximized: Boolean): Boolean {
+        val again = maximize && !maximized
+        maximize = false
+        return again
+    }
+
+    /** Whether to give a window of [width] and [height] the size asked for, the first time it is neither maximised nor full screen. */
+    fun resizeAgain(width: Int, height: Int): Boolean {
+        if (!resize) return false
+        resize = false
+        val off = maxOf(abs(width - asked.width), abs(height - asked.height))
+        return off in 1..FRAME
+    }
+
+    private companion object {
+        /** More than Java can be off by. A bigger difference is the learner's own doing, or the window manager's. */
+        const val FRAME = 60
     }
 }

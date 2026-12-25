@@ -14,7 +14,8 @@ package app.ouilearn.core.text
 /** One word of a text, in lower case, at [start] until [end] (exclusive). */
 internal data class Token(val text: String, val start: Int, val end: Int)
 
-private val WORD = Regex("""\p{L}+(?:-\p{L}+)*""")
+// Possessive: Java calls itself for every repeat of a group it could step back from, and runs out of stack.
+private val WORD = Regex("""\p{L}+(?:-\p{L}+)*+""")
 
 /** What a capital may follow without being a name: the end of a sentence, an opening quotation mark or a dash. */
 private const val SENTENCE_OPENERS = "\n.!?…«“\"(—–-"

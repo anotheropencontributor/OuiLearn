@@ -49,47 +49,37 @@ expect fun dayName(day: DayOfWeek, style: DayNameStyle): String
 @Composable
 expect fun weekStart(): DayOfWeek
 
-/** Writes dates in [style]; remembered, so lists can use it for every row. */
+/** Writes dates in [style] by the platform's own patterns, none of which has « 1er » for the first of a month in French. */
 @Composable
-expect fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String
+internal expect fun rememberDatePattern(style: DateStyle): (LocalDate) -> String
 
-/**
- * Writes a day and its month in full, for a sentence: "14 December", "December 14", and « 1er janvier »
- * for the first of a month in French, which no date pattern has.
- */
+/** Writes dates in [style], with « 1er janv. » for the first of a month in French; remembered, so lists can use it for every row. */
 @Composable
-fun rememberDayAndMonth(): (LocalDate) -> String = rememberFirst(DateStyle.DayFullMonth)
-
-/** The same with a short month, for lists: "14 Dec", and « 1er févr. ». */
-@Composable
-fun rememberShortDayAndMonth(): (LocalDate) -> String = rememberFirst(DateStyle.DayMonth)
-
-/** Writes dates in [style], which starts with the day in French, with « 1er » for the first of a month there. */
-@Composable
-private fun rememberFirst(style: DateStyle): (LocalDate) -> String {
-    val write = rememberDateFormatter(style)
+fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String {
+    val write = rememberDatePattern(style)
     val french = interfaceLocale().language == "fr"
     return remember(write, french) {
-        { date -> if (french && date.day == 1) write(date).replaceFirst(FIRST, "1er ") else write(date) }
+        { date -> if (french && date.day == 1) write(date).replaceFirst(FIRST, "1er") else write(date) }
     }
 }
 
-private val FIRST = Regex("^1\\s")
+/** The day, which nothing but a weekday stands before, and not the end of a year. */
+private val FIRST = Regex("\\b1(?=\\s)")
+
+/** Writes a day and its month in full, for a sentence: "14 December", "December 14", and « 1er janvier ». */
+@Composable
+fun rememberDayAndMonth(): (LocalDate) -> String = rememberDateFormatter(DateStyle.DayFullMonth)
+
+/** The same with a short month, for lists: "14 Dec", and « 1er févr. ». */
+@Composable
+fun rememberShortDayAndMonth(): (LocalDate) -> String = rememberDateFormatter(DateStyle.DayMonth)
 
 /** Writes a weekday with its date in full, « Vendredi 1er janvier » for the first of a month in French. */
 @Composable
 fun rememberFullDay(): (LocalDate) -> String {
     val write = rememberDateFormatter(DateStyle.FullDay)
-    val french = interfaceLocale().language == "fr"
-    return remember(write, french) {
-        { date ->
-            val text = write(date).replaceFirstChar { it.uppercaseChar() }
-            if (french && date.day == 1) text.replaceFirst(FIRST_AFTER_WEEKDAY, " 1er ") else text
-        }
-    }
+    return remember(write) { { date -> write(date).replaceFirstChar { it.uppercaseChar() } } }
 }
-
-private val FIRST_AFTER_WEEKDAY = Regex("\\s1\\s")
 
 /** True when the device shows times on a 24-hour clock. */
 @Composable

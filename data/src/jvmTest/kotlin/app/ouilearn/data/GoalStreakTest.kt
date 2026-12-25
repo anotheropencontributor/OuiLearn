@@ -24,11 +24,14 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.daysUntil
 import kotlinx.datetime.minus
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -113,6 +116,23 @@ class GoalStreakTest {
         assertNull(tracker.now())
     }
 
+    /** Opened in the morning, the app has yesterday's routine until it looks at the clock. */
+    @Test
+    fun theNewDayIsThereAsSoonAsTheAppIsOpened() = runBlocking {
+        settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.Reviews)))) }
+        reviews(0, 2)
+        val clock = MutableStateFlow(nowMillis())
+        val looks = MutableSharedFlow<Unit>()
+        val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = { clock.value }, looks = looks)
+        val evening = withTimeout(5_000) { tracker.today.first { it?.status?.complete == true } }!!
+
+        clock.value += 86_400_000L
+        looks.emit(Unit)
+        // Well before the minute after which it would look by itself.
+        val morning = withTimeout(20_000) { tracker.today.first { it?.today == evening.today + 1 } }!!
+        assertFalse(morning.status.complete)
+    }
+
     /** The calendar marks a day by the goal it had, not by today's. */
     @Test
     fun theCalendarKeepsTheDaysTheGoalWasMet() = runBlocking {
@@ -124,6 +144,15 @@ class GoalStreakTest {
             settings.update { it.copy(dailyGoal = goal) }
             assertEquals(met, stats.overview().first().goalDays)
         }
+    }
+
+    /** Someone who goes back to the calendar's oldest month sees all of it. */
+    @Test
+    fun theOldestMonthOfTheCalendarIsWhole() = runBlocking {
+        val first = stats.overview().first().calendar.first().first
+        assertEquals(1, first.day)
+        reviews(first.daysUntil(today), 2)
+        assertEquals(first to 2, stats.overview().first().calendar.first())
     }
 
     @Test

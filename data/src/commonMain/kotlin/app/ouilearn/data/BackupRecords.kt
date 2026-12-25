@@ -77,6 +77,10 @@ internal fun BackupReview.toEntityOrNull(): ReviewEntity? {
         rating = rating.coerceIn(1, 4),
         stateBefore = CardState.entries.firstOrNull { it.name == stateBefore } ?: CardState.Review,
         intervalMinutes = intervalMinutes,
-        durationMs = durationMs,
+        // The minutes studied are a sum of these, and one too large would keep Today and Progress from opening.
+        durationMs = durationMs.coerceIn(0, MOST_MS),
     )
 }
+
+/** A day. No answer takes longer. */
+private const val MOST_MS = 86_400_000L

@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -74,6 +75,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.WholeWords
+import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.key_enter
@@ -224,7 +226,7 @@ internal fun SetupNote(text: String, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun SetupHeading(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = setupTitle, modifier = modifier.semantics { heading() }, autoSize = WholeWords(min = 20.sp, max = setupTitle.fontSize))
+    Text(text, style = setupTitle.linesToSize(), modifier = modifier.semantics { heading() }, autoSize = WholeWords(min = 16.sp, max = setupTitle.fontSize))
 }
 
 @Composable
@@ -263,7 +265,8 @@ internal fun MainButton(label: String, enabled: Boolean, onClick: () -> Unit) {
 internal fun SetupLink(icon: ImageVector, label: String, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     TextButton(
         onClick = onClick,
-        shapes = pressShapes(),
+        // Round on one line. A full round on the six lines of the largest text cut into its first and last words.
+        shapes = pressShapes(RoundedCornerShape(24.dp)),
         enabled = enabled,
         contentPadding = ButtonDefaults.TextButtonWithIconContentPadding,
         modifier = modifier.offset(x = -Spacing.m).heightIn(min = 48.dp),

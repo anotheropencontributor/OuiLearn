@@ -24,6 +24,22 @@ import kotlin.test.assertTrue
 
 class ReformSpellingTest {
     @Test
+    fun aNumberMayHaveAHyphenBetweenAllItsWords() {
+        for ((older, reformed) in listOf(
+            "vingt et un" to "vingt-et-un", "j'ai trente et une cartes" to "j'ai trente-et-une cartes", "soixante et onze" to "soixante-et-onze",
+            "deux cents" to "deux-cents", "faire les quatre cents coups" to "faire les quatre-cents coups",
+            "mille neuf cent quatre-vingt-dix-huit" to "mille-neuf-cent-quatre-vingt-dix-huit",
+        )) {
+            assertTrue(ReformSpelling.same(reformed, older), "$reformed for $older")
+            assertTrue(ReformSpelling.same(older, older))
+        }
+        assertFalse(ReformSpelling.same("vingt-et-un", "vingt et onze"))
+        assertFalse(ReformSpelling.same("j'ai-deux cents", "j'ai deux cents"))
+        assertFalse(ReformSpelling.same("vingt-et moi", "vingt et moi"))
+        assertFalse(ReformSpelling.same("un-an", "un an"))
+    }
+
+    @Test
     fun aRespelledWordIsTheSameWordEitherWay() {
         for ((older, reformed) in listOf(
             "oignon" to "ognon", "des oignons" to "des ognons", "nénuphar" to "nénufar", "s'asseoir" to "s'assoir",
@@ -31,6 +47,8 @@ class ReformSpellingTest {
             "nous interpellons" to "nous interpelons", "ballotter" to "balloter", "je ballotte" to "je ballote",
             "revolver" to "révolver", "veto" to "véto", "ambiguïté" to "ambigüité", "contre-attaque" to "contrattaque",
             "mille-pattes" to "millepatte", "renouvellement" to "renouvèlement",
+            "rond-point" to "rondpoint", "pêle-mêle" to "pêlemêle", "un en-tête" to "un entête", "ma bien-aimée" to "ma bienaimée",
+            "contre-offensive" to "controffensive", "haut-de-forme" to "hauteforme",
         )) {
             assertTrue(ReformSpelling.same(reformed, older), "$reformed for $older")
             assertTrue(ReformSpelling.same(older, reformed), "$older for $reformed")
@@ -72,6 +90,19 @@ class ReformSpellingTest {
         assertFalse(ReformSpelling.same("il croit", "il croît"))
         assertTrue(ReformSpelling.same("croitre", "croître"))
         assertTrue(ReformSpelling.same("il accroit", "il accroît"))
+    }
+
+    @Test
+    fun murAndSurKeepTheirCircumflexInTheMasculineSingularOnly() {
+        for ((older, reformed) in listOf("elle est sûre" to "elle est sure", "ils sont sûrs" to "ils sont surs", "une mûre" to "une mure", "des fruits mûrs" to "des fruits murs")) {
+            assertTrue(ReformSpelling.same(reformed, older), "$reformed for $older")
+        }
+        assertTrue(ReformSpelling.same("sûre", "sure"))
+        assertEquals("mure", ReformSpelling.other("mûre"))
+        assertFalse(ReformSpelling.same("il est sur", "il est sûr"))
+        assertFalse(ReformSpelling.same("un fruit mur", "un fruit mûr"))
+        assertFalse(ReformSpelling.same("un mûr", "un mur"))
+        assertFalse(ReformSpelling.same("les mûrs", "les murs"))
     }
 
     @Test

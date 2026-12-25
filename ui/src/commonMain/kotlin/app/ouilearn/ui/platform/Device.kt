@@ -36,12 +36,12 @@ interface SystemSettings {
 @Composable
 expect fun rememberSystemSettings(): SystemSettings
 
-/** Permission to show reminders, which Android 13 and later ask the learner for. */
+/** Permission to show reminders, which Android 13 and later ask the learner for, and which can be taken back in the system's settings. */
 interface NotificationPermission {
     /** True when the app has to ask before it can show reminders. */
     fun needsAsking(): Boolean
 
-    /** Asks; the answer goes to the callback given to [rememberNotificationPermission]. */
+    /** Asks, or says no at once where only the system's settings can allow it. The answer goes to the callback given to [rememberNotificationPermission]. */
     fun ask()
 }
 

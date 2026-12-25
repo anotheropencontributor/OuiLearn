@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -72,6 +71,7 @@ import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.browse.SlippingWord
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.KeyHandler
 import app.ouilearn.ui.components.LargePageWidth
@@ -530,11 +530,14 @@ private fun Modifier.endsMoving(end: () -> Unit): Modifier =
 /** The name of a part of the page, with its [buttons] at the end of the line. Every one is as tall, so columns side by side stay level. */
 @Composable
 private fun SectionHeading(text: String, buttons: @Composable RowScope.() -> Unit = {}) {
-    Row(Modifier.heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        GroupHeading(text, Modifier.weight(1f))
+    EndOrUnder(
+        end = { Row(content = buttons) },
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        gap = 0.dp,
+        under = 0.dp,
         // The last word ends where the panels do; the button around it reaches into the margin.
-        Row(Modifier.offset(x = BUTTON_SIDE), content = buttons)
-    }
+        reach = BUTTON_SIDE,
+    ) { GroupHeading(text) }
 }
 
 /** The heading of the practice tiles with its buttons, and the [tiles] under it. It has other words in the [first] days. */

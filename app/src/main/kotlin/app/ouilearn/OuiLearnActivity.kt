@@ -18,9 +18,11 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.provider.Settings as AndroidSettings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -83,7 +85,11 @@ class OuiLearnActivity : ComponentActivity() {
         EnglishChoice.followPhone(this, ::spellingChanged)
         // After a language or spelling change the activity starts again with the settings already
         // read: show the app's own background from the start, not the system's light or dark one.
-        app.opened.value?.settingsState?.value?.let { paintWindow(colorScheme(it, isDark(it, systemDark()), this).background) }
+        app.opened.value?.settingsState?.value?.let {
+            val dark = isDark(it, systemDark())
+            paintWindow(colorScheme(it, dark, this).background)
+            colourBars(dark)
+        }
         setContent {
             val opened by app.opened.collectAsStateWithLifecycle()
             val container = opened
@@ -103,7 +109,11 @@ class OuiLearnActivity : ComponentActivity() {
         val s = settings ?: return
         OuiLearnTheme(s) {
             val background = MaterialTheme.colorScheme.background
-            SideEffect { paintWindow(background) }
+            val dark = isDark(s, isSystemInDarkTheme())
+            SideEffect {
+                paintWindow(background)
+                colourBars(dark)
+            }
             CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides container) {
                 // Screens fade through this while they change, so it must be the theme's colour.
                 Box(Modifier.fillMaxSize().background(background)) {
@@ -130,7 +140,11 @@ class OuiLearnActivity : ComponentActivity() {
         val storage = remember { Intent(AndroidSettings.ACTION_INTERNAL_STORAGE_SETTINGS).takeIf { it.resolveActivity(packageManager) != null } }
         OuiLearnTheme(s) {
             val background = MaterialTheme.colorScheme.background
-            SideEffect { paintWindow(background) }
+            val dark = isDark(s, isSystemInDarkTheme())
+            SideEffect {
+                paintWindow(background)
+                colourBars(dark)
+            }
             val tag by language.collectAsStateWithLifecycle()
             InterfaceLanguage(tag) {
                 DeviceFullPage(
@@ -183,6 +197,21 @@ class OuiLearnActivity : ComponentActivity() {
         window.setBackgroundDrawable(ColorDrawable(color.toArgb()))
     }
 
+    private var darkBars: Boolean? = null
+
+    /**
+     * The clock and the icons of the system's bars stand on the app's own background. Left alone they
+     * follow the phone's dark mode, and can't be seen when the theme chosen in Settings is the other one.
+     */
+    private fun colourBars(dark: Boolean) {
+        if (dark == darkBars) return
+        darkBars = dark
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(Color.Transparent.toArgb(), Color.Transparent.toArgb()) { dark },
+            navigationBarStyle = SystemBarStyle.auto(LIGHT_SCRIM, DARK_SCRIM) { dark },
+        )
+    }
+
     override fun onStop() {
         super.onStop()
         // Leaving the app is when the home screen shows again: bring the widget up to date.
@@ -203,5 +232,9 @@ class OuiLearnActivity : ComponentActivity() {
     private companion object {
         /** Whether the request the activity was opened with still waits for the learner's data. */
         const val WAITING = "waiting_for_room"
+
+        /** What [enableEdgeToEdge] puts behind the navigation buttons by itself, before Android 10. */
+        val LIGHT_SCRIM = Color(0xE6FFFFFF).toArgb()
+        val DARK_SCRIM = Color(0x801B1B1B).toArgb()
     }
 }

@@ -139,8 +139,12 @@ class BackupManager<F>(
     /**
      * Replaces progress with the backup's. Only notes stay: those that the backup doesn't have, whose
      * number this returns, and the newer text or both texts of those that it has (see [NoteMerge]).
+     *
+     * [finish] does what else belongs to a restore, once the backup is in, and says whether all of it
+     * worked. If not, or if the app is closed before that, the next start installs the sentences again,
+     * and with them come the cards that were still to be made.
      */
-    suspend fun import(source: F, password: CharArray?): Int = withContext(Dispatchers.IO) {
+    suspend fun import(source: F, password: CharArray?, finish: suspend () -> Boolean = { true }): Int = withContext(Dispatchers.IO) {
         val backup = decode(source, password)
         // Bundled cards install in the background on first launch; restoring before that would
         // find no entries for most of the progress.
@@ -149,6 +153,7 @@ class BackupManager<F>(
         // short leaves the device's progress as it was.
         val now = nowMillis()
         val notes = backup.learnerNotes().withCurrentIds(deck.content.idChanges(), backup.notesMadeAt)
+        val sentences = settings.current().deckVersions[DeckRepository.SENTENCES_DECK]
         val kept = progress.replacing(all = true) {
             db.writeTransaction {
                 freeNotesOfOwnCardsLeaving(backup)
@@ -170,6 +175,7 @@ class BackupManager<F>(
                 progress.lessons.replace(backup.lessons, backup.lessonMarks, backup.lessonMarkDates)
                 progress.gender.replace(backup.genderMissed)
                 progress.activity.replace(backup.activity)
+                settings.record { it.copy(deckVersions = it.deckVersions - DeckRepository.SENTENCES_DECK) }
                 merged.onlyHere
             }
         }
@@ -178,6 +184,9 @@ class BackupManager<F>(
         progress.writer.save {
             settings.import(backup.settings)
             if (settings.current().listeningCards) db.cards().addListeningCards()
+        }
+        if (finish() && sentences != null) {
+            progress.writer.save { settings.record { it.copy(deckVersions = it.deckVersions + (DeckRepository.SENTENCES_DECK to sentences)) } }
         }
         kept
     }

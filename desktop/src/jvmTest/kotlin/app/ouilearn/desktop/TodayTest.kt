@@ -444,9 +444,12 @@ class TodayTest {
         val phones = listOf(360 to 700, 360 to 732, 412 to 820, 412 to 851)
         for (level in listOf(Level.A1, Level.B2)) {
             runBlocking { app.container.settings.update { it.copy(startLevel = level) } }
+            if (level == Level.B2) suggestText(app)
             french.forEach { fits(it, "Quand vous avez une minute", phones) }
             fits(AppLanguage.English, "When you have a minute", phones)
         }
+        // From here on it is about the lesson, and what was chosen on another day no longer counts.
+        suggestText(app, day = 0)
         runBlocking {
             app.container.settings.update { it.copy(startLevel = Level.A1) }
             app.container.lessonProgress.record(app.container.content.lessons().lessons.first().id, LessonScore(10, 10))
@@ -465,6 +468,7 @@ class TodayTest {
     /** What the page leaves goes to its gaps, so it ends just above the tabs and nothing stands close for no reason. */
     @Test
     fun aPhoneSharesOutTheHeightItHasLeft() = withApp({ it.copy(startLevel = Level.B2) }) { app ->
+        suggestText(app)
         fun DesktopComposeUiTest.leftOver(): Float {
             val tabs = onAllNodes(hasContentDescription("Browse") or hasText("Browse")).fetchSemanticsNodes().minOf { it.boundsInRoot.top }
             return tabs - onAllNodes((hasText("Le or la?") or hasText("Conjugation")) and hasClickAction()).fetchSemanticsNodes().maxOf { it.boundsInRoot.bottom }
@@ -703,6 +707,16 @@ class TodayTest {
         onAllNodes(named(text) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
+
+    /**
+     * Makes Next for you suggest a text whose title fits on one line of a phone. From B2 on there is another
+     * text each study day, and one in five of the titles takes two lines, which the smallest phones scroll for.
+     */
+    private fun suggestText(app: DesktopApp, day: Long = studyDay(app)) =
+        app.container.lastActivity.choose(LastActivity(ActivityKind.Reading, "belle-bete-souper"), day)
+
+    private fun studyDay(app: DesktopApp): Long =
+        StudyDay(runBlocking { app.container.settings.current() }.dayStartHour).dayNumber(System.currentTimeMillis())
 
     private fun withApp(change: (Settings) -> Settings, test: (DesktopApp) -> Unit) = withDesktopApp({ change(pastSetup(it)) }, test = test)
 }

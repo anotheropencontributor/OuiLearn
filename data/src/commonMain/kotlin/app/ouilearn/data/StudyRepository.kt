@@ -234,7 +234,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val turnsForMet = if (unmetOpens) freshLeft - 1 else (freshLeft * (directions.size - 1) + directions.size - 1) / directions.size
         var started: Map<String, Started>? = null
         suspend fun freshPart(only: String?, part: Int): List<CardEntity> {
-            val limit = freshLeft * 2 + easierIds.size * 2 + busy.size
+            // A word can have a new card in every direction studied, and one that is busy in all but one.
+            val each = maxOf(directions.size, 2)
+            val limit = (freshLeft + easierIds.size) * each + busy.size * (each - 1)
             suspend fun read(sentences: Boolean, among: List<String> = directions) =
                 db.cards().fresh(scope, dayStart, limit, random, part, topic = only, directions = among, sentences = sentences)
             val rows = read(scope.sentences)
@@ -383,13 +385,15 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     /**
      * How many cards [buildQueue] would show besides new ones, by the same rules: every card in its
-     * learning steps, then one direction per word, up to what is left of the daily review limit. Today,
-     * the widget and the reminder use it, so the number they show is the number a session holds.
+     * learning steps, then one direction per word, up to what is left of the daily review limit.
      */
     fun observeDueCount(settings: Settings, now: Long = nowMillis()): Flow<Int> =
         observeDue(settings, now).map { it.count }
 
-    /** [observeDueCount], [observeReviewsHeld], and [observeBehind] from one read of the database. */
+    /**
+     * [observeDueCount], [observeReviewsHeld], and [observeBehind] from one read of the database. Today,
+     * the widget, and the reminder use it, so the number they show is the number a session holds.
+     */
     fun observeDue(settings: Settings, now: Long = nowMillis()): Flow<Due> = combine(
         db.cards().observeLearningCount(StudyScope(settings), until = StudyDay(settings.dayStartHour).end(now)),
         observeReviewLoad(settings, now),
@@ -426,14 +430,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     }
 
     /**
-     * Whether the learner is back from a break ([Due.onBreak]). What waits is only counted when it can
-     * matter, so that following this costs next to nothing for everyone else.
+     * Where the learner stands after a break ([Due.onBreak]), and null when they aren't back from one.
+     * What waits is only counted when it can matter, so that following this costs next to nothing for
+     * everyone else.
      */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    fun observeOnBreak(settings: Settings, now: Long = nowMillis()): Flow<Boolean> =
-        observeBreak(settings, now).map { it != null }.distinctUntilChanged()
-
-    /** [observeOnBreak] with whether the learner is still away: null when they aren't back from a break. */
     @OptIn(ExperimentalCoroutinesApi::class)
     internal fun observeBreak(settings: Settings, now: Long): Flow<OnBreak?> =
         observeReturn(settings, now)
@@ -642,7 +642,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             if (current != undo.after) return@writeTransaction false
             if (undo.after.priority != undo.before.priority) db.cards().setPriority(undo.before.entryId, undo.before.priority)
             db.cards().upsert(undo.before)
-            db.reviews().delete(undo.reviewId)
+            // By its time: a restore since gives the reviews other ids.
+            undo.after.lastReview?.let { db.reviews().idOf(undo.after.entryId, undo.after.direction, it) }?.let { db.reviews().delete(it) }
             true
         }
     }

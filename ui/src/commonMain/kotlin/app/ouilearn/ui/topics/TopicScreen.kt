@@ -88,7 +88,7 @@ import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
-import app.ouilearn.ui.components.SideBySideOrStacked
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.StartedBar
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.appViewModel
@@ -315,7 +315,7 @@ private fun TopicHead(ui: TopicUi, titled: Boolean, onPractise: () -> Unit, onFo
                     count.progress?.let { StartedBar(it) }
                 }
             }
-            SideBySideOrStacked(Modifier.fillMaxWidth(), fill = false) {
+            PanelButtons {
                 Button(onClick = onPractise, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.topics_study)) }
                 FilledTonalButton(onClick = onFocus, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
                     if (focused) {

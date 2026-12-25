@@ -24,22 +24,31 @@ class GenderHistory(private val db: OuiDatabase, private val writer: ProgressWri
     /** Missed IDs, oldest first. */
     private var missed: List<String> = emptyList()
 
-    /** Reads what is saved. Called on start, and after a restore, reset or rename wrote the database. */
-    suspend fun load() {
+    /** The answers in [missed] that aren't in the database yet, oldest first. */
+    private val unsaved = ArrayList<(List<String>) -> List<String>>()
+
+    /** Reads what is saved; see [ActivityProgress.load]. */
+    suspend fun load(keepUnsaved: Boolean = false) {
         val saved = read()
-        locked(this) { missed = saved }
+        locked(this) {
+            if (!keepUnsaved) unsaved.clear()
+            missed = unsaved.fold(saved) { ids, next -> next(ids) }
+        }
     }
 
     fun missed(): Set<String> = locked(this) { missed.toSet() }
 
     fun record(id: String, correct: Boolean): Unit = locked(this) {
         if (id.isBlank()) return@locked
-        val next = if (correct) missed - id else (missed - id + id).takeLast(MAX)
+        val answer = { ids: List<String> -> if (correct) ids - id else (ids - id + id).takeLast(MAX) }
+        val next = answer(missed)
         if (next == missed) return@locked
         missed = next
+        unsaved += answer
         writer.write("gender") {
-            val now = locked(this) { missed }
+            val (now, changes) = locked(this) { missed to unsaved.size }
             db.progress().replaceGenderMissed(now.toRows())
+            locked(this) { unsaved.subList(0, changes).clear() }
         }
     }
 

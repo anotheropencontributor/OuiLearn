@@ -38,6 +38,7 @@ fun BarTitle(text: String) {
     val max = LocalTextStyle.current.fontSize
     Text(
         text,
+        style = LocalTextStyle.current.linesToSize(),
         maxLines = 2,
         overflow = TextOverflow.Ellipsis,
         // Two lines of large text are taller than the bar, which then grows to them: this keeps them off its edges.
@@ -68,6 +69,6 @@ private class OneLineFirst(private val min: TextUnit, private val max: TextUnit)
         const val STEP = 0.5f
 
         /** How far under the smallest size a title goes so as not to break a word, which only large text asks for. */
-        const val WHOLE_WORDS = 0.6f
+        const val WHOLE_WORDS = 0.45f
     }
 }

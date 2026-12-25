@@ -28,16 +28,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.unit.LayoutDirection
-import app.ouilearn.ui.components.EndOrUnder
-import app.ouilearn.ui.components.LazyScrollCueBox
-import app.ouilearn.ui.components.LevelChips
-import app.ouilearn.ui.components.LocalTabBarClearance
-import app.ouilearn.ui.components.LocalWideLayout
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -59,13 +52,16 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -84,10 +80,16 @@ import app.ouilearn.data.Offer
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.components.EndOrUnder
+import app.ouilearn.ui.components.LazyScrollCueBox
+import app.ouilearn.ui.components.LevelChips
+import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.OfferRow
 import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.SearchDoor
 import app.ouilearn.ui.components.Tag
@@ -328,8 +330,10 @@ private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, onOpen:
             Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyLarge)
             data.points.of(lesson.id)?.let { PointTag(it, french, colors.surface, colors.onSurface) }
-            Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.padding(top = Spacing.s).heightIn(min = 48.dp)) {
-                Text(stringResource(Res.string.lessons_start_next))
+            PanelButtons(Modifier.padding(top = Spacing.s)) {
+                Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(Res.string.lessons_start_next), textAlign = TextAlign.Center)
+                }
             }
         }
     }

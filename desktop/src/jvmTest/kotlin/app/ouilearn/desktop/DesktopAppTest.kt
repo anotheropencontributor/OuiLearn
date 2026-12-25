@@ -28,8 +28,10 @@ import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
+import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.platform.rememberDayAndMonth
 import app.ouilearn.ui.platform.weekStart
 import java.io.File
@@ -39,12 +41,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
@@ -54,7 +52,7 @@ import kotlinx.datetime.LocalDate
  * database, setup shows, and a new interface language changes the words where they are, keeping
  * the screen's place, also in lists drawn lazily.
  */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class DesktopAppTest {
     @Test
     fun startsFreshAndChangesLanguage() {
@@ -108,11 +106,30 @@ class DesktopAppTest {
         }
     }
 
+    /** « 1er janv. », however the date is written, and « 11 janv. » as it is. */
+    @Test
+    fun theFirstOfAMonthIsWrittenAsInFrench() {
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.FRANCE)
+            runComposeUiTest {
+                var day by mutableStateOf(LocalDate(2027, 1, 1))
+                setContent { InterfaceLanguage("fr") { Text(DateStyle.entries.map { rememberDateFormatter(it)(day) }.joinToString()) } }
+                onNodeWithText("1er janv., 1er janvier, ven. 1er janv., vendredi 1er janvier, Janvier 2027, 1er janv. 2027").assertExists()
+                day = LocalDate(2027, 1, 11)
+                waitForIdle()
+                onNodeWithText("11 janv., 11 janvier, lun. 11 janv., lundi 11 janvier, Janvier 2027, 11 janv. 2027").assertExists()
+            }
+        } finally {
+            Locale.setDefault(before)
+        }
+    }
+
     @Test
     fun changesLanguageInListsInPlace() {
         // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
         // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
+        InPlace.useAsMain()
         val before = Locale.getDefault()
         val folder = Files.createTempDirectory("ouilearn").toFile()
         val app = DesktopApp(folder, "test")
@@ -140,13 +157,12 @@ class DesktopAppTest {
         } finally {
             app.container.quit()
             Locale.setDefault(before)
-            Dispatchers.resetMain()
         }
     }
 
     @Test
     fun theStoreCopyOffersBackupsOnceAfterSetup() {
-        Dispatchers.setMain(InPlace)
+        InPlace.useAsMain()
         val before = Locale.getDefault()
         val folder = Files.createTempDirectory("ouilearn").toFile()
         val app = DesktopApp(folder, "test", storeCopy = true)
@@ -172,7 +188,6 @@ class DesktopAppTest {
         } finally {
             app.container.quit()
             Locale.setDefault(before)
-            Dispatchers.resetMain()
         }
     }
 

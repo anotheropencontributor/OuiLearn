@@ -88,7 +88,7 @@ Désinstaller : faites un clic droit sur OuiLearn dans le menu Démarrer et cho
 
 Si Windows indique que l’application a été bloquée sans proposer **Exécuter quand même**, c’est que Smart App Control est activé. Il bloque toute application non signée et ne permet aucune exception pour une seule application ([FAQ de Microsoft](https://support.microsoft.com/fr-fr/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). Il se désactive dans l’application Sécurité Windows, à la rubrique du contrôle des applications et du navigateur ; c’est à vous de décider, car cela concerne toutes les applications.
 
-Sans installation : décompressez `OuiLearn-Windows-portable-vX.Y.Z.zip` où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté d’`OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`.
+Sans installation : décompressez `OuiLearn-Windows-portable-vX.Y.Z.zip` où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté de `OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`.
 
 Mettre à jour : téléchargez le nouveau fichier `.msi` et ouvrez-le. Il remplace la version installée et garde votre progression. SmartScreen peut redemander confirmation.
 

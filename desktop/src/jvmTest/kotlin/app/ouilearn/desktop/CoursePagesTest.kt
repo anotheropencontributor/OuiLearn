@@ -12,6 +12,7 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -27,6 +28,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
@@ -130,6 +133,29 @@ class CoursePagesTest {
         }
     }
 
+    /** The offer to undo saving a routine is still there on the pages of its weeks. */
+    @Test
+    fun aPageOfAWeekClosesWhenTheRoutineIsUndone() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(message), onLaunchHandled = {}) }
+            for (page in listOf("Add a step", "Conjugation")) {
+                if (page == "Conjugation") {
+                    click("Paste a routine")
+                    write("The message", message)
+                    click("Show the routine")
+                }
+                click("Save for later")
+                waitFor { app.courses.size == 1 }
+                click("French 102")
+                click("Week 1: Daily life")
+                click(page)
+                click("Undo")
+                waitFor("Paste a routine")
+                assertEquals(emptyList(), app.courses)
+            }
+        }
+    }
+
     @Test
     fun aWidePageCorrectsTheLinesBesideTheErrors() = withApp { app ->
         runDesktopComposeUiTest(width = 1440, height = 1000) {
@@ -156,6 +182,53 @@ class CoursePagesTest {
             waitFor { app.course.week(1)!!.items.size == 4 }
             click("Remove this step")
             waitFor { app.course.week(1)!!.items.size == 3 }
+        }
+    }
+
+    @Test
+    fun onAWidePageBackFromAddAStepShowsTheWeekAgain() = withApp { app ->
+        runBlocking { app.container.courses.arriving(message)!!.let { app.container.courses.keep(it.read.course!!) } }
+        runDesktopComposeUiTest(width = 1440, height = 1000) {
+            // The app's window sends Esc here, and a test has no window.
+            val back = DirectNavigationEventInput()
+            setContent {
+                val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
+                DisposableEffect(dispatcher) {
+                    dispatcher.addInput(back)
+                    onDispose { dispatcher.removeInput(back) }
+                }
+                Screens(app, launch = null, onLaunchHandled = {})
+            }
+            click("Settings")
+            click("Routine")
+            click("Change")
+            click("French 102")
+            click("Week 1: Daily life")
+            click("Add a step")
+            click("One text")
+            waitFor { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+            runOnIdle { back.backCompleted() }
+            waitFor("Le or la?")
+            runOnIdle { back.backCompleted() }
+            waitFor("Week 2: The past")
+            waitFor("Describe your day")
+        }
+    }
+
+    /** Strict accents is about typed answers, and the search has a setting of its own. */
+    @Test
+    fun theSearchForAStepFollowsTheSearchsOwnAccents() = withApp { app ->
+        runBlocking { app.container.settings.update { it.copy(strictAccents = true) } }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.Received(message), onLaunchHandled = {}) }
+            click("Week 1: Daily life")
+            click("Add a step")
+            click("One text")
+            waitFor { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+            onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("laitiere")
+            waitFor { texts().any { it.startsWith("La laitière") } }
+            runBlocking { app.container.settings.update { it.copy(strictAccents = false, strictAccentsSearch = true) } }
+            waitFor { texts().none { it.startsWith("La laitière") } }
         }
     }
 

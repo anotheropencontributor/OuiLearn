@@ -108,4 +108,9 @@ class PunctuationTest {
         assertEquals("Ces âmes que tu rappelles / Mon cœur", Punctuation.slashes("Ces âmes que tu rappelles / Mon cœur"))
         assertEquals("tu/vous", Punctuation.display("tu / vous", Region.Quebec))
     }
+
+    @Test
+    fun aLongRowOfSlashesIsShown() {
+        assertEquals("a" + "/a".repeat(5_000), Punctuation.slashes("a" + " / a".repeat(5_000)))
+    }
 }

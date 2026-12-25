@@ -55,6 +55,7 @@ class DesktopReminders(private val container: DesktopContainer, private val noti
                             if (sameStudyDay(target, LocalDateTime.now(), container.settings.current().dayStartHour)) remind()
                         } catch (e: Exception) {
                             if (e is CancellationException) throw e
+                            System.err.println("OuiLearn: reminder: $e")
                         }
                     }
                 }

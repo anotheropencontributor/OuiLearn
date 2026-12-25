@@ -15,6 +15,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapLatest
@@ -32,11 +33,12 @@ class BreakTracker(
     scope: CoroutineScope,
     private val log: (message: String, error: Throwable) -> Unit = { _, _ -> },
     private val clock: () -> Long = ::nowMillis,
+    looks: Flow<Unit> = emptyFlow(),
 ) {
     init {
         scope.launch {
             settings.settings.flatMapLatest { s ->
-                if (!s.onboarded) emptyFlow() else studyDays(s.dayStartHour, clock).flatMapLatest { (_, start) -> study.observeBreak(s, start).map { Standing(s, start, it) } }
+                if (!s.onboarded) emptyFlow() else studyDays(s.dayStartHour, clock, looks).flatMapLatest { (_, start) -> study.observeBreak(s, start).map { Standing(s, start, it) } }
             }.collectLatest(::note)
         }
     }

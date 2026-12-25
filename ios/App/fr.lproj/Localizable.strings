@@ -1,6 +1,6 @@
 /* Written by tools/build_ios_strings.py from ui/src/commonMain/composeResources. Do not edit by hand. */
-"shortcut_lookup" = "Rechercher";
-"shortcut_lookup_long" = "Rechercher un mot";
+"shortcut_lookup" = "Chercher";
+"shortcut_lookup_long" = "Chercher un mot";
 "shortcut_study" = "Étudier";
 "shortcut_study_long" = "Commencer à étudier";
 "type_word" = "Mot";

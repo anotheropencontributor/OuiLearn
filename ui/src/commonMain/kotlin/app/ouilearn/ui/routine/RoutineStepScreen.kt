@@ -128,6 +128,7 @@ fun RoutineStepScreen(start: RoutineStep, onBack: () -> Unit, week: WeekOf? = nu
     var key by rememberSaveable { mutableStateOf(start.key) }
     var picking by rememberSaveable { mutableStateOf(false) }
     val step = RoutineStep.ofKey(key) ?: start
+    week?.let { BackWhenGone(vm, it, onBack) }
     if (picking) {
         ReplaceStepPage(step, vm, onBack = { picking = false }) {
             key = it.key

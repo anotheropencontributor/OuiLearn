@@ -13,13 +13,20 @@ package app.ouilearn.widget
 
 import android.app.AlarmManager
 import android.app.Application
+import android.appwidget.AppWidgetManager
 import android.content.ComponentName
+import androidx.work.ListenableWorker
+import androidx.work.testing.TestListenableWorkerBuilder
+import app.ouilearn.FullDeviceApp
 import app.ouilearn.data.StudyDay
+import app.ouilearn.reminders.RealignWorker
+import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -71,5 +78,21 @@ class TodayWidgetRefreshTest {
 
         TodayWidget.cancelRefresh(app)
         assertNull(alarms.peekNextScheduledAlarm())
+    }
+
+    /** The alarm goes by the clock, so one set while the clock was ahead comes days after it is put right. */
+    @Test
+    @Config(application = FullDeviceApp::class)
+    fun aChangeOfTheClockSetsTheAlarmAgain() = runBlocking {
+        val app = RuntimeEnvironment.getApplication() as FullDeviceApp
+        app.full = false
+        val widgets = AppWidgetManager.getInstance(app)
+        shadowOf(widgets).setAllowedToBindAppWidgets(true)
+        assertTrue(widgets.bindAppWidgetIdIfAllowed(1, ComponentName(app, TodayWidgetReceiver::class.java)))
+        TodayWidget.scheduleNext(app, 4, now = System.currentTimeMillis() + 30 * 86_400_000L)
+
+        assertEquals(ListenableWorker.Result.success(), TestListenableWorkerBuilder<RealignWorker>(app).build().doWork())
+        val next = shadowOf(app.getSystemService(AlarmManager::class.java)).scheduledAlarms.single().triggerAtMs
+        assertTrue(next <= System.currentTimeMillis() + TodayWidget.REFRESH_MS)
     }
 }

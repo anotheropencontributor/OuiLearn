@@ -16,7 +16,10 @@ import kotlin.time.Instant
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -77,21 +80,23 @@ class StudyDay(dayStartHour: Int, private val zone: TimeZone = TimeZone.currentS
 /**
  * The current study day and when it started, again each time a new one starts. The day is worked
  * out in the time zone the device is in at each check, so it follows a learner who travels.
+ *
+ * A delay stops counting while the phone sleeps, so this looks at the clock every minute, and each
+ * time [looks] says so, for a learner who opens the app in the morning and would see yesterday.
  */
-internal fun studyDays(dayStartHour: Int, clock: () -> Long): Flow<Pair<Long, Long>> = flow {
-    // Both: across the date line another day can begin at the same moment, as in Samoa and American Samoa.
-    var last: Pair<Long, Long>? = null
-    while (true) {
+internal fun studyDays(dayStartHour: Int, clock: () -> Long, looks: Flow<Unit> = emptyFlow()): Flow<Pair<Long, Long>> =
+    merge(looks, everyMinute).map {
         val day = StudyDay(dayStartHour)
         val now = clock()
-        val current = day.dayNumber(now) to day.start(now)
-        if (current != last) {
-            last = current
-            emit(current)
-        }
-        // A delay stops counting while the phone sleeps, so look at the clock every minute.
+        // Both: across the date line another day can begin at the same moment, as in Samoa and American Samoa.
+        day.dayNumber(now) to day.start(now)
+    }.distinctUntilChanged()
+
+private val everyMinute: Flow<Unit> = flow {
+    while (true) {
+        emit(Unit)
         delay(CHECK_MS)
     }
-}.distinctUntilChanged()
+}
 
 private const val CHECK_MS = 60_000L

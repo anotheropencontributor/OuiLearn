@@ -223,6 +223,53 @@ class AppDataTest {
         assertNull(LastActivityStore(FileKeyValueStore(File(folder, "${AppData.LAST_ACTIVITY}.json").path)).current.value)
     }
 
+    /** As when the app is closed while the backup's cards are in and the rest isn't. */
+    @Test
+    fun aRestoreCutShortIsFinishedByTheNextStart() = runBlocking {
+        data.start().join()
+        data.settings.update { it.copy(lessonCards = true, listeningCards = true) }
+        data.study.addListeningCards()
+        data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
+        val backup = File(folder, "backup.ouilearn").path
+        data.backups.export(backup, null)
+        val versions = data.settings.current().deckVersions
+
+        data.backups.import(backup, null) { false }
+        suspend fun sentence() = data.database.cards().forEntry("ls-a1-greetings-bonjour-madame")
+        assertTrue(sentence().all { it.priority == 0 })
+        data.start().join()
+        assertTrue(sentence().any { it.priority > 0 })
+        assertEquals(versions, data.settings.current().deckVersions)
+
+        data.restore(backup, null)
+        assertEquals(versions, data.settings.current().deckVersions)
+        assertTrue(sentence().any { it.priority > 0 })
+    }
+
+    /** Renamed IDs are looked for on every start, and by then a lesson can be open. */
+    @Test
+    fun whatIsDoneWhileProgressMovesIsKept() = runBlocking {
+        data.lessonProgress.record("a1-greetings", LessonScore(correct = 3, total = 5))
+        data.activityProgress.recordGenderRight()
+        data.progress.flush()
+        data.progress.replacing {
+            data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
+            data.lessonProgress.mark("a1-numbers", true)
+            data.activityProgress.recordGenderRight()
+            data.genderHistory.record("table", correct = false)
+        }
+        suspend fun check() {
+            assertEquals(LessonScore(5, 5) to 2, data.lessonProgress.records.value.getValue("a1-greetings").let { it.best to it.runs })
+            assertEquals(mapOf("a1-numbers" to true), data.lessonProgress.marks.value)
+            assertEquals(2, data.activityProgress.totals.value.genderRight)
+            assertEquals(setOf("table"), data.genderHistory.missed())
+        }
+        check()
+        data.progress.flush()
+        data.progress.load()
+        check()
+    }
+
     @Test
     fun aRestoreWaitsForABackupThatHoldsTheData() = runBlocking {
         data.start().join()

@@ -87,11 +87,11 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PageColumn
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PastedErrors
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.SideBySideOrStacked
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
@@ -635,7 +635,7 @@ private fun AddButtons(vm: OwnTextViewModel, text: OwnText, panel: Boolean, onDo
     if (panel) {
         Column(Modifier.padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.m, bottom = Spacing.xl), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Quiet(said)
-            SideBySideOrStacked(fill = false) {
+            PanelButtons {
                 main(Modifier)
                 second()
             }

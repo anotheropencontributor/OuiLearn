@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "categories": [
   {
    "id": "calques",
@@ -435,6 +435,9 @@
     {
      "prompt": "ten minutes ago",
      "answer": "il y a dix minutes",
+     "accept": [
+      "il y a 10 minutes"
+     ],
      "why": "Il y a comes before the length of time: il y a dix minutes. « Dix minutes il y a » keeps the English word order and doesn't work."
     }
    ]
@@ -1216,7 +1219,9 @@
      "accept": [
       "Ça fait vingt minutes que j'attends.",
       "Il y a vingt minutes que j'attends.",
-      "Voilà vingt minutes que j'attends."
+      "Voilà vingt minutes que j'attends.",
+      "J'attends depuis 20 minutes.",
+      "Ça fait 20 minutes que j'attends."
      ],
      "why": "Still waiting means the present tense with depuis: j'attends depuis vingt minutes. « Ça fait… que » says the same thing."
     },
@@ -1568,7 +1573,9 @@
      "answer": "Oui, j'y suis allé deux fois.",
      "accept": [
       "Oui, j'y suis allée deux fois.",
-      "Oui, j'y ai été deux fois."
+      "Oui, j'y ai été deux fois.",
+      "Oui, j'y suis allé 2 fois.",
+      "Oui, j'y suis allée 2 fois."
      ],
      "why": "Y replaces a place already mentioned: y = à Paris. French can't leave it out the way English drops 'there'."
     },
@@ -3095,7 +3102,8 @@
      "prompt": "I gave them the keys.",
      "answer": "Je leur ai donné les clés.",
      "accept": [
-      "Je leur ai passé les clés."
+      "Je leur ai passé les clés.",
+      "Je leur ai donné les clefs."
      ],
      "why": "« Leur » before the verb, without -s."
     }

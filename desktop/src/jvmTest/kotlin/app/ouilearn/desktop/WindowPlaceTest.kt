@@ -70,4 +70,27 @@ class WindowPlaceTest {
         place.save(store)
         assertEquals(place, WindowPlace.read(store))
     }
+
+    @Test
+    fun aWindowThatOpensAFewPixelsOffIsPutRightOnce() {
+        val opened = OpenedWindow(WindowPlace(100, 80, 1200, 800, false))
+        assertEquals(false, opened.maximizeAgain(maximized = false))
+        assertEquals(true, opened.resizeAgain(1190, 810))
+        assertEquals(false, opened.resizeAgain(1190, 810), "from then on the size is the learner's")
+    }
+
+    @Test
+    fun aWindowOfAnotherSizeIsLeftAlone() {
+        val place = WindowPlace(100, 80, 1200, 800, false)
+        assertEquals(false, OpenedWindow(place).resizeAgain(1200, 800))
+        assertEquals(false, OpenedWindow(place).resizeAgain(800, 1000))
+    }
+
+    @Test
+    fun aWindowThatShouldOpenMaximisedIsMaximisedOnce() {
+        val opened = OpenedWindow(WindowPlace.DEFAULT)
+        assertEquals(true, opened.maximizeAgain(maximized = false))
+        assertEquals(false, opened.maximizeAgain(maximized = false), "a window made smaller afterwards stays so")
+        assertEquals(false, OpenedWindow(WindowPlace.DEFAULT).maximizeAgain(maximized = true))
+    }
 }

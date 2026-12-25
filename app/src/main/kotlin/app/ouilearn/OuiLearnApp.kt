@@ -20,6 +20,7 @@ import app.ouilearn.data.openUnlessFull
 import app.ouilearn.reminders.Reminders
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.handOver
 import app.ouilearn.ui.load
 import app.ouilearn.ui.wrap
 import kotlinx.coroutines.CoroutineScope
@@ -58,6 +59,7 @@ open class OuiLearnApp : Application(), WorkConfiguration.Provider {
     override fun onCreate() {
         super.onCreate()
         steadyAnimations()
+        AppLanguage.handOver(this)
         EnglishChoice.load(this)
         Reminders.createChannel(this)
         open()

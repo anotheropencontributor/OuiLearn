@@ -28,6 +28,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
@@ -96,14 +97,17 @@ fun Modifier.answerField(key: Any?, open: Boolean): Modifier {
 
 /**
  * A key's name in a small outlined cap, in the colour of the text beside it, shown only while a
- * keyboard is attached. Screen readers skip it: the button already says what it does.
+ * keyboard is attached. Screen readers skip it: the button already says what it does. Where large
+ * text leaves too little room for it beside the button's words, it isn't shown.
  */
 @Composable
 fun KeyHint(key: String, modifier: Modifier = Modifier) {
     if (!LocalShowShortcuts.current) return
     val color = LocalContentColor.current
     Box(
-        modifier
+        Modifier
+            .goneWithoutRoom()
+            .then(modifier)
             .clearAndSetSemantics {}
             .defaultMinSize(minWidth = 22.dp)
             .border(1.dp, color.copy(alpha = 0.4f), MaterialTheme.shapes.extraSmall)
@@ -112,6 +116,12 @@ fun KeyHint(key: String, modifier: Modifier = Modifier) {
     ) {
         Text(key, style = MaterialTheme.typography.labelSmall, color = color.copy(alpha = 0.8f))
     }
+}
+
+private fun Modifier.goneWithoutRoom() = layout { measurable, constraints ->
+    if (measurable.maxIntrinsicWidth(constraints.maxHeight) > constraints.maxWidth) return@layout layout(0, 0) {}
+    val placeable = measurable.measure(constraints)
+    layout(placeable.width, placeable.height) { placeable.place(0, 0) }
 }
 
 /** The number key that picks the choice at [index] (from 0). */

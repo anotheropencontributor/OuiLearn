@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "groups": [
   {
    "id": "politesse",
@@ -92,7 +92,7 @@
   {
    "id": "order",
    "title": "Ordering and paying",
-   "prompt": "You're in a café, a shop or a restaurant.",
+   "prompt": "You're in a café, a shop, or a restaurant.",
    "title_fr": "Commander et payer",
    "prompt_fr": "Vous êtes dans un café, une boutique ou un restaurant.",
    "group": "getting-by"
@@ -188,7 +188,7 @@
   {
    "id": "feelings",
    "title": "Describing how you feel",
-   "prompt": "You want to say you're thrilled, down, nervous or touched.",
+   "prompt": "You want to say you're thrilled, down, nervous, or touched.",
    "title_fr": "Dire ce qu’on ressent",
    "prompt_fr": "Vous voulez dire que vous êtes ravi, déprimé, nerveux ou ému.",
    "group": "reactions"

@@ -8,17 +8,17 @@
   {
    "id": "frequency",
    "file": "frequency.json",
-   "version": 50
+   "version": 52
   },
   {
    "id": "topics",
    "file": "topics.json",
-   "version": 31
+   "version": 32
   },
   {
    "id": "sentences",
    "file": "sentences.json",
-   "version": 17
+   "version": 18
   }
  ]
 }

@@ -41,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbConjugation
@@ -264,7 +265,7 @@ fun ConjugationSection(
                     }
                     if (onPractise != null) {
                         FilledTonalButton(onClick = onPractise, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
-                            Text(stringResource(Res.string.conjugation_practise))
+                            Text(stringResource(Res.string.conjugation_practise), textAlign = TextAlign.Center)
                         }
                     }
                     if (conjugation.otherForms.isNotEmpty()) {

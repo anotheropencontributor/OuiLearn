@@ -77,6 +77,7 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
@@ -205,6 +206,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** A window lower than this, at the usual text size, has no room for the search, the choices, and a few words at once. */
+private val SHORT_LIST = 480.dp
+
 /**
  * The word list, opened from Browse with [start] as its search and filters, and with [byLevel] a row
  * of levels to change between. With [lookUp] set, it looks up a word selected or shared in another
@@ -259,6 +263,7 @@ fun WordListScreen(
     val scope = rememberCoroutineScope()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val twoPane = wordPane != null && maxWidth >= TWO_PANE_WIDTH
+        val short = maxHeight / LocalDensity.current.fontScale < SHORT_LIST
         val pick: (BrowseItem, String) -> Unit = { item, name ->
             wordPane?.restart()
             selected = name
@@ -285,8 +290,10 @@ fun WordListScreen(
             if (rows.isEmpty()) return false
             val at = rows.indexOfFirst { it.value.first.key == selectedRow }
             val next = if (at < 0) 0 else (at + by).coerceIn(0, rows.lastIndex)
-            val (index, row) = rows[next]
-            pick(row.first, row.second)
+            val (row, picked) = rows[next]
+            pick(picked.first, picked.second)
+            // What stands above the words in their list has places of its own.
+            val index = row + (listState.layoutInfo.totalItemsCount - rows.size).coerceAtLeast(0)
             val visible = listState.layoutInfo.visibleItemsInfo
             if (visible.none { it.index == index && it.offset >= 0 && it.offset + it.size <= listState.layoutInfo.viewportEndOffset }) {
                 val to = (index - 2).coerceAtLeast(0)
@@ -339,184 +346,190 @@ fun WordListScreen(
                                 }
                             }
                         }
-                        if (byLevel) {
-                            LevelChips(
-                                filter.levels.singleOrNull(),
-                                onPick = vm::onlyLevel,
-                                Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
-                            )
-                        }
-                        ConnectedChoices(
-                            ListPart.entries.map { part -> ConnectedChoice(stringResource(part.label), part.icon, results?.counts?.of(part)) },
-                            selected = filter.part.ordinal,
-                            onSelect = { vm.part(ListPart.entries[it]) },
-                            padding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp),
-                            counted = true,
-                        )
-                        LazyRow(
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            if (filter.part == ListPart.Expressions) {
-                                item(key = "kind") {
-                                    Box {
-                                        var showKinds by rememberSaveable { mutableStateOf(false) }
-                                        val name = kindsLabel(filter.kind)
-                                        val description = stringResource(Res.string.browse_kind_shown, name)
+                        // On a phone held sideways or with very large text, the choices scroll away with the words, which would have no room left.
+                        val choices: @Composable () -> Unit = {
+                            Column {
+                                if (byLevel) {
+                                    LevelChips(
+                                        filter.levels.singleOrNull(),
+                                        onPick = vm::onlyLevel,
+                                        Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
+                                    )
+                                }
+                                ConnectedChoices(
+                                    ListPart.entries.map { part -> ConnectedChoice(stringResource(part.label), part.icon, results?.counts?.of(part)) },
+                                    selected = filter.part.ordinal,
+                                    onSelect = { vm.part(ListPart.entries[it]) },
+                                    padding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp),
+                                    counted = true,
+                                )
+                                LazyRow(
+                                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
+                                    if (filter.part == ListPart.Expressions) {
+                                        item(key = "kind") {
+                                            Box {
+                                                var showKinds by rememberSaveable { mutableStateOf(false) }
+                                                val name = kindsLabel(filter.kind)
+                                                val description = stringResource(Res.string.browse_kind_shown, name)
+                                                ChoiceChip(
+                                                    selected = filter.kind != null,
+                                                    onClick = { showKinds = true },
+                                                    label = { Text(name) },
+                                                    trailingIcon = { Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                                    modifier = Modifier.saysInstead {
+                                                        role = Role.DropdownList
+                                                        contentDescription = description
+                                                        onClick { showKinds = true; true }
+                                                    },
+                                                )
+                                                ChoiceMenu(
+                                                    expanded = showKinds,
+                                                    onDismissRequest = { showKinds = false },
+                                                    options = listOf(null) + BrowseFilter.expressionKinds,
+                                                    selected = filter.kind,
+                                                    label = { kindsLabel(it) },
+                                                    onSelect = vm::kind,
+                                                    help = { kind -> kindHelp(kind) },
+                                                )
+                                            }
+                                        }
+                                    }
+                                    item {
+                                        Box {
+                                            val shown = filter.shownSort
+                                            val sortDescription = stringResource(Res.string.browse_sort_order, sortLabel(shown))
+                                            // Marked while the learner's own pick is in use rather than the usual order.
+                                            ChoiceChip(
+                                                selected = filter.sort != null,
+                                                onClick = { showSort = true },
+                                                label = { Text(sortLabel(shown)) },
+                                                leadingIcon = {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Outlined.Sort,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(18.dp),
+                                                    )
+                                                },
+                                                modifier = Modifier.saysInstead {
+                                                    role = Role.DropdownList
+                                                    contentDescription = sortDescription
+                                                    onClick { showSort = true; true }
+                                                },
+                                            )
+                                            ChoiceMenu(
+                                                expanded = showSort,
+                                                onDismissRequest = { showSort = false },
+                                                // Best match needs something typed to match against.
+                                                options = BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching },
+                                                selected = shown,
+                                                label = { sortLabel(it) },
+                                                onSelect = vm::sort,
+                                                help = { s ->
+                                                    when (s) {
+                                                        BrowseSort.BestMatch -> stringResource(Res.string.browse_sort_best_help)
+                                                        BrowseSort.Status -> stringResource(Res.string.browse_sort_status_help)
+                                                        else -> null
+                                                    }
+                                                },
+                                            )
+                                        }
+                                    }
+                                    item {
+                                        val count = filter.activeCount
+                                        val filters = if (count > 0) stringResource(Res.string.browse_filters_count, count) else stringResource(Res.string.browse_filters)
                                         ChoiceChip(
-                                            selected = filter.kind != null,
-                                            onClick = { showKinds = true },
-                                            label = { Text(name) },
-                                            trailingIcon = { Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                            selected = count > 0,
+                                            onClick = { showFilters = true },
+                                            label = { Text(filters) },
+                                            // It opens a sheet, and isn't ticked or cleared itself.
                                             modifier = Modifier.saysInstead {
-                                                role = Role.DropdownList
-                                                contentDescription = description
-                                                onClick { showKinds = true; true }
+                                                role = Role.Button
+                                                contentDescription = filters
+                                                onClick { showFilters = true; true }
+                                            },
+                                            leadingIcon = {
+                                                Icon(
+                                                    Icons.Outlined.FilterList,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(18.dp),
+                                                )
                                             },
                                         )
-                                        ChoiceMenu(
-                                            expanded = showKinds,
-                                            onDismissRequest = { showKinds = false },
-                                            options = listOf(null) + BrowseFilter.expressionKinds,
-                                            selected = filter.kind,
-                                            label = { kindsLabel(it) },
-                                            onSelect = vm::kind,
-                                            help = { kind -> kindHelp(kind) },
-                                        )
                                     }
-                                }
-                            }
-                            item {
-                                Box {
-                                    val shown = filter.shownSort
-                                    val sortDescription = stringResource(Res.string.browse_sort_order, sortLabel(shown))
-                                    // Marked while the learner's own pick is in use rather than the usual order.
-                                    ChoiceChip(
-                                        selected = filter.sort != null,
-                                        onClick = { showSort = true },
-                                        label = { Text(sortLabel(shown)) },
-                                        leadingIcon = {
-                                            Icon(
-                                                Icons.AutoMirrored.Outlined.Sort,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(18.dp),
+                                    if (settings?.strictAccentsSearch == true) {
+                                        item {
+                                            ChoiceChip(
+                                                selected = true,
+                                                onClick = { vm.setStrictAccents(false) },
+                                                label = { Text(stringResource(Res.string.browse_strict_accents_chip)) },
+                                                // A setting, not a filter: the cross turns it off.
+                                                trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_strict_accents_off), modifier = Modifier.size(16.dp)) },
                                             )
-                                        },
-                                        modifier = Modifier.saysInstead {
-                                            role = Role.DropdownList
-                                            contentDescription = sortDescription
-                                            onClick { showSort = true; true }
-                                        },
-                                    )
-                                    ChoiceMenu(
-                                        expanded = showSort,
-                                        onDismissRequest = { showSort = false },
-                                        // Best match needs something typed to match against.
-                                        options = BrowseSort.entries.filter { it != BrowseSort.BestMatch || filter.searching },
-                                        selected = shown,
-                                        label = { sortLabel(it) },
-                                        onSelect = vm::sort,
-                                        help = { s ->
-                                            when (s) {
-                                                BrowseSort.BestMatch -> stringResource(Res.string.browse_sort_best_help)
-                                                BrowseSort.Status -> stringResource(Res.string.browse_sort_status_help)
-                                                else -> null
+                                        }
+                                    }
+                                    if (filter.includeVerbForms) {
+                                        item {
+                                            ChoiceChip(
+                                                selected = true,
+                                                onClick = vm::toggleVerbForms,
+                                                label = { Text(stringResource(Res.string.browse_include_verb_forms_chip)) },
+                                                trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
+                                            )
+                                        }
+                                    }
+                                    if (filter.customOnly) {
+                                        item {
+                                            ChoiceChip(
+                                                selected = true,
+                                                onClick = vm::toggleCustom,
+                                                label = { Text(stringResource(Res.string.browse_my_cards)) },
+                                                trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
+                                            )
+                                        }
+                                    }
+                                    filter.statuses.sortedBy { it.ordinal }.forEach { s ->
+                                        item(key = "status:${s.name}") {
+                                            ChoiceChip(
+                                                selected = true,
+                                                onClick = { vm.status(s) },
+                                                label = { Text(statusLabel(s)) },
+                                                trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
+                                            )
+                                        }
+                                    }
+                                    filter.levels.sortedBy { it.ordinal }.filterNot { byLevel && filter.levels.size == 1 }.forEach { l ->
+                                        item(key = "level:${l.name}") {
+                                            ChoiceChip(
+                                                selected = true,
+                                                onClick = { vm.level(l) },
+                                                label = { Text(l.name) },
+                                                trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
+                                            )
+                                        }
+                                    }
+                                    filter.regions.sortedBy { it.ordinal }.forEach { r ->
+                                        item(key = "region:${r.name}") {
+                                            ChoiceChip(
+                                                selected = true,
+                                                onClick = { vm.region(r) },
+                                                label = { Text(regionLabel(r)) },
+                                                trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
+                                            )
+                                        }
+                                    }
+                                    if (filter.canReset) {
+                                        item {
+                                            TextButton(onClick = vm::clearFilters) {
+                                                Text(stringResource(Res.string.browse_clear_filters))
                                             }
-                                        },
-                                    )
-                                }
-                            }
-                            item {
-                                val count = filter.activeCount
-                                val filters = if (count > 0) stringResource(Res.string.browse_filters_count, count) else stringResource(Res.string.browse_filters)
-                                ChoiceChip(
-                                    selected = count > 0,
-                                    onClick = { showFilters = true },
-                                    label = { Text(filters) },
-                                    // It opens a sheet, and isn't ticked or cleared itself.
-                                    modifier = Modifier.saysInstead {
-                                        role = Role.Button
-                                        contentDescription = filters
-                                        onClick { showFilters = true; true }
-                                    },
-                                    leadingIcon = {
-                                        Icon(
-                                            Icons.Outlined.FilterList,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(18.dp),
-                                        )
-                                    },
-                                )
-                            }
-                            if (settings?.strictAccentsSearch == true) {
-                                item {
-                                    ChoiceChip(
-                                        selected = true,
-                                        onClick = { vm.setStrictAccents(false) },
-                                        label = { Text(stringResource(Res.string.browse_strict_accents_chip)) },
-                                        // A setting, not a filter: the cross turns it off.
-                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_strict_accents_off), modifier = Modifier.size(16.dp)) },
-                                    )
-                                }
-                            }
-                            if (filter.includeVerbForms) {
-                                item {
-                                    ChoiceChip(
-                                        selected = true,
-                                        onClick = vm::toggleVerbForms,
-                                        label = { Text(stringResource(Res.string.browse_include_verb_forms_chip)) },
-                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
-                                    )
-                                }
-                            }
-                            if (filter.customOnly) {
-                                item {
-                                    ChoiceChip(
-                                        selected = true,
-                                        onClick = vm::toggleCustom,
-                                        label = { Text(stringResource(Res.string.browse_my_cards)) },
-                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
-                                    )
-                                }
-                            }
-                            filter.statuses.sortedBy { it.ordinal }.forEach { s ->
-                                item(key = "status:${s.name}") {
-                                    ChoiceChip(
-                                        selected = true,
-                                        onClick = { vm.status(s) },
-                                        label = { Text(statusLabel(s)) },
-                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
-                                    )
-                                }
-                            }
-                            filter.levels.sortedBy { it.ordinal }.filterNot { byLevel && filter.levels.size == 1 }.forEach { l ->
-                                item(key = "level:${l.name}") {
-                                    ChoiceChip(
-                                        selected = true,
-                                        onClick = { vm.level(l) },
-                                        label = { Text(l.name) },
-                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
-                                    )
-                                }
-                            }
-                            filter.regions.sortedBy { it.ordinal }.forEach { r ->
-                                item(key = "region:${r.name}") {
-                                    ChoiceChip(
-                                        selected = true,
-                                        onClick = { vm.region(r) },
-                                        label = { Text(regionLabel(r)) },
-                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
-                                    )
-                                }
-                            }
-                            if (filter.canReset) {
-                                item {
-                                    TextButton(onClick = vm::clearFilters) {
-                                        Text(stringResource(Res.string.browse_clear_filters))
+                                        }
                                     }
                                 }
                             }
                         }
+                        if (!short) choices()
                         val items = results?.items
                         // The first list gets the spinner below; a list being remade keeps its rows under a thin bar.
                         if (showBusy && items != null) {
@@ -526,44 +539,6 @@ fun WordListScreen(
                                     .padding(horizontal = 16.dp, vertical = 4.dp)
                                     .semantics { contentDescription = loadingLabel },
                             )
-                        }
-                        if (items == null && showBusy) {
-                            Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
-                                CircularProgressIndicator(Modifier.semantics { contentDescription = loadingLabel })
-                            }
-                        }
-                        // The buttons above count every card; what is left of one part is counted here, beside its trainer.
-                        if (!items.isNullOrEmpty() && filter.part == ListPart.Expressions) {
-                            Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    pluralStringResource(Res.plurals.browse_result_count, items.size, grouped(items.size)),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.weight(1f),
-                                )
-                                TextButton(
-                                    onClick = { onPractise(PhraseKind.entries.firstOrNull { filter.kind in it.types } ?: PhraseKind.Expressions) },
-                                    modifier = Modifier.heightIn(min = 48.dp),
-                                ) {
-                                    Text(stringResource(Res.string.today_practise))
-                                }
-                            }
-                        }
-                        if (items != null && items.isEmpty()) {
-                            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Text(stringResource(Res.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                val query = filter.query.trim()
-                                if (filter.narrowed) {
-                                    OutlinedButton(onClick = vm::clearFilters, shapes = pressShapes()) {
-                                        Text(stringResource(Res.string.browse_clear_filters))
-                                    }
-                                } else if (query.isNotEmpty() && results.counts.of(ListPart.All) == 0) {
-                                    // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
-                                    OutlinedButton(onClick = { onAdd(query) }, shapes = pressShapes()) {
-                                        Text(stringResource(Res.string.browse_add_own, query), textAlign = TextAlign.Center)
-                                    }
-                                }
-                            }
                         }
                         // Rows slide into place as the search narrows, at the learner's animation speed.
                         val fade = animSpring<Float>(stiffness = Spring.StiffnessMediumLow)
@@ -589,6 +564,51 @@ fun WordListScreen(
                             // French words in the card font, as on their pages.
                             val frenchRowStyle = ExampleStyle.copy(fontFamily = LocalCardFont.current)
                             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(16.dp))) {
+                                if (short) item(key = "list:choices") { choices() }
+                                if (items == null && showBusy) {
+                                    item(key = "list:loading") {
+                                        Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) {
+                                            CircularProgressIndicator(Modifier.semantics { contentDescription = loadingLabel })
+                                        }
+                                    }
+                                }
+                                // The buttons above count every card; what is left of one part is counted here, beside its trainer.
+                                if (!items.isNullOrEmpty() && filter.part == ListPart.Expressions) {
+                                    item(key = "list:count") {
+                                        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                            Text(
+                                                pluralStringResource(Res.plurals.browse_result_count, items.size, grouped(items.size)),
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                modifier = Modifier.weight(1f),
+                                            )
+                                            TextButton(
+                                                onClick = { onPractise(PhraseKind.entries.firstOrNull { filter.kind in it.types } ?: PhraseKind.Expressions) },
+                                                modifier = Modifier.heightIn(min = 48.dp),
+                                            ) {
+                                                Text(stringResource(Res.string.today_practise))
+                                            }
+                                        }
+                                    }
+                                }
+                                if (items != null && items.isEmpty()) {
+                                    item(key = "list:empty") {
+                                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                            Text(stringResource(Res.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                            val query = filter.query.trim()
+                                            if (filter.narrowed) {
+                                                OutlinedButton(onClick = vm::clearFilters, shapes = pressShapes()) {
+                                                    Text(stringResource(Res.string.browse_clear_filters))
+                                                }
+                                            } else if (query.isNotEmpty() && results.counts.of(ListPart.All) == 0) {
+                                                // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
+                                                OutlinedButton(onClick = { onAdd(query) }, shapes = pressShapes()) {
+                                                    Text(stringResource(Res.string.browse_add_own, query), textAlign = TextAlign.Center)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
                                 items(items.orEmpty(), key = { it.key }) { item ->
                                     when (item) {
                                         is BrowseItem.Grammar -> {

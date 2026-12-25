@@ -1462,9 +1462,9 @@
         <item quantity="other">%1$d mots en -%2$s</item>
     </plurals>
     <plurals name="topics_add_next">
-        <item quantity="one">Ajouter %1$d mot</item>
-        <item quantity="many">Ajouter %1$d mots</item>
-        <item quantity="other">Ajouter %1$d mots</item>
+        <item quantity="one">En ajouter %1$d</item>
+        <item quantity="many">En ajouter %1$d</item>
+        <item quantity="other">En ajouter %1$d</item>
     </plurals>
     <plurals name="topics_word_count">
         <item quantity="one">%1$d mot</item>

@@ -214,6 +214,24 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** On a phone held sideways the choices above the words would leave room for only one. */
+    @Test
+    fun aLowWindowScrollsTheChoicesAwayWithTheWords() = withApp { app ->
+        runDesktopComposeUiTest(width = 800, height = 360) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Expressions")
+            waitFor("à bientôt")
+            waitFor("Kind: All kinds")
+            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(20)
+            waitForIdle()
+            assertTrue(onAllNodes(hasContentDescription("Kind: All kinds")).fetchSemanticsNodes().isEmpty())
+            // Another search starts at the top, with the choices back in view.
+            onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("lapin")
+            waitFor("Kind: All kinds")
+        }
+    }
+
     @Test
     fun aWideWindowShowsWhatIsOpenBesideTheList() = withApp { app ->
         runDesktopComposeUiTest(width = 1440, height = 900) {

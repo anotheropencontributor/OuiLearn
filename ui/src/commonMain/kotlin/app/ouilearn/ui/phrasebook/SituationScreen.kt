@@ -11,9 +11,6 @@
 
 package app.ouilearn.ui.phrasebook
 
-import app.ouilearn.ui.components.Chevron
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -47,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.NotePage
+import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MoreButton
@@ -67,12 +65,14 @@ import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.res.situation_progress
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -360,7 +360,7 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             val more = alternatives(entry, s.settings)
             if (more.isNotEmpty()) {
                 val room = width?.minus(32.dp)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     more.forEach { alt ->
                         val card = alt.card ?: s.beside[entry.id]?.get(alt.term)
                         val opens = if (card == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button) { onOpenEntry(card) }.heightIn(min = 48.dp)

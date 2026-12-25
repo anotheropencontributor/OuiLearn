@@ -220,21 +220,23 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
     }
 }
 
-/** Schedules the reminders, and the daily backup, again for the clock as it is now. */
+/** Schedules the reminders, the daily backup, and the widget's next refresh again for the clock as it is now. */
 class RealignWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val container = (applicationContext as OuiLearnApp).openAgain() ?: return Result.success()
         val settings = container.settings.current()
         Reminders.apply(applicationContext, settings)
         AutoBackup.apply(applicationContext, settings)
+        // After a clock that was ahead, the widget's own alarm is as far off as the clock was wrong.
+        TodayWidget.refreshNow(applicationContext)
         return Result.success()
     }
 }
 
 /**
  * Hears that the time or the time zone was changed, by hand or by the network on arrival somewhere
- * else, and has the reminders follow the clock. Android sends these to apps that list them even
- * when they aren't running.
+ * else, and has the reminders and the widget follow the clock. Android sends these to apps that list
+ * them even when they aren't running.
  */
 class ClockChangeReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {

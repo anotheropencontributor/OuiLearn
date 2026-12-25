@@ -231,11 +231,24 @@ sealed class SpeechEngine {
                 ?: (onPath("espeak-ng") ?: onPath("espeak"))?.let(::ESpeak)
         }
 
-        /** The first voice in `say -v ?`'s list for [locale]: each line is a name, a locale, then "#" and a sample. */
-        fun voiceFor(list: String, locale: String): String? = list.lineSequence()
-            .map { it.substringBefore('#').trimEnd() }
-            .firstOrNull { it.endsWith(" $locale") }
-            ?.removeSuffix(locale)?.trim()
+        /**
+         * The first voice in `say -v ?`'s list for [locale] that isn't one of [ELOQUENCE], or the first
+         * of those. Each line is a name, a locale, then "#" and a sample.
+         */
+        fun voiceFor(list: String, locale: String): String? {
+            val names = list.lineSequence()
+                .map { it.substringBefore('#').trimEnd() }
+                .filter { it.endsWith(" $locale") }
+                .map { it.removeSuffix(locale).trim() }
+                .toList()
+            return names.firstOrNull { it.substringBefore(" (") !in ELOQUENCE } ?: names.firstOrNull()
+        }
+
+        /**
+         * The old robotic voices every Mac has since macOS 13, listed as "Eddy (French (France))".
+         * The list is in alphabetical order, so they come before Thomas.
+         */
+        private val ELOQUENCE = setOf("Eddy", "Flo", "Grandma", "Grandpa", "Jacques", "Reed", "Rocko", "Sandy", "Shelley")
 
         private fun onPath(name: String): String? = System.getenv("PATH").orEmpty().split(File.pathSeparatorChar)
             .map { File(it, name) }

@@ -50,6 +50,19 @@ class SpeechEngineTest {
     }
 
     @Test
+    fun aMacsRoboticVoicesComeLast() {
+        val robotic = """
+            Eddy (French (Canada)) fr_CA    # Bonjour! Je m’appelle Eddy.
+            Eddy (French (France)) fr_FR    # Bonjour, je m’appelle Eddy.
+            Jacques             fr_FR    # Bonjour, je m’appelle Jacques.
+        """.trimIndent()
+        val list = "Amélie              fr_CA    # Bonjour! Je m’appelle Amélie.\n$robotic\nThomas              fr_FR    # Bonjour, je m’appelle Thomas."
+        assertEquals("Thomas", SpeechEngine.voiceFor(list, "fr_FR"))
+        assertEquals("Amélie", SpeechEngine.voiceFor(list, "fr_CA"))
+        assertEquals("Eddy (French (France))", SpeechEngine.voiceFor(robotic, "fr_FR"))
+    }
+
+    @Test
     fun windowsAsksForTheAccentsCulture() {
         val script = SpeechEngine.WindowsSpeech.command("chat", VoiceAccent.Quebec, 0.5f).last()
         assertTrue("'fr-CA'" in script)

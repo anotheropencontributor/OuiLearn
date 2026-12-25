@@ -236,6 +236,59 @@ class BundledDeckTest {
         assertEquals(emptyList(), wrong)
     }
 
+    /** Read from either card. Nor is a word listed twice, where a page would show it on two lines. */
+    @Test
+    fun aWordIsNeverBothTheSameAndTheOpposite() {
+        val byId = all.associateBy { it.id }
+        val words = all.filter { it.type != EntryType.Sentence }
+        val byTerm = words.filter { !it.unlisted }.groupBy { it.term to it.pos }
+        val wrong = mutableListOf<String>()
+        for (e in words) {
+            val same = e.variants + e.synonyms
+            same.map { it.term }.intersect(e.antonyms.map { it.term }.toSet()).forEach { wrong += "${e.id}: « $it » is both" }
+            listOf(same, e.antonyms).forEach { list ->
+                list.groupBy { it.term }.filterValues { it.size > 1 }.keys.forEach { wrong += "${e.id} lists « $it » twice" }
+            }
+            for (opposite in e.antonyms) {
+                val card = opposite.card?.let(byId::get) ?: byTerm[opposite.term to e.pos]?.singleOrNull() ?: continue
+                // « Avoir la flemme » is the same as « ne pas avoir le goût de », and names the card without the « ne pas ».
+                if ((card.variants + card.synonyms).any { (it.card == e.id && !it.term.startsWith("ne pas ")) || (it.card == null && it.term == e.term) }) {
+                    wrong += "${card.id} has « ${e.term} » as the same, ${e.id} has « ${opposite.term} » as the opposite"
+                }
+            }
+        }
+        assertEquals(emptyList(), wrong)
+    }
+
+    /** Neither as a slip, as « inutile » for « utile », nor as another way to say it. */
+    @Test
+    fun theOppositeOfAWordIsAWrongAnswer() {
+        val wrong = mutableListOf<String>()
+        for (e in all.filter { it.type != EntryType.Sentence && it.antonyms.isNotEmpty() }) for (checker in listOf(AnswerChecker(), AnswerChecker(strictAccents = true))) {
+            for (opposite in e.antonyms) {
+                val verdict = checker.checkFrench(opposite.term, e, Region.All).verdict
+                if (verdict != Verdict.Wrong) wrong += "${e.id}: « ${opposite.term} » is $verdict"
+            }
+        }
+        assertEquals(emptyList(), wrong.distinct())
+    }
+
+    /** A word linked to its own card counts for this one, also typed with its article as that card shows it. */
+    @Test
+    fun aLinkedWordIsAnotherWayToAnswer() {
+        val byId = all.associateBy { it.id }
+        val checker = AnswerChecker()
+        val wrong = all.filter { it.type != EntryType.Sentence }.flatMap { e ->
+            (e.variants + e.synonyms).filter { it.card != null }.flatMap { alt ->
+                val card = byId.getValue(alt.card!!)
+                // « Une petite amie » isn't « mon chum », so not where the card shows the feminine too.
+                listOfNotNull(alt.term, Articles.withArticle(card).takeIf { alt.term == card.term && card.feminine.isEmpty() })
+                    .filter { checker.checkFrench(it, e, Region.All).verdict != Verdict.Alternative }.map { "${e.id}: « $it »" }
+            }
+        }
+        assertEquals(emptyList(), wrong)
+    }
+
     /** A regional word that has a card is linked from the card that names it, so neither is a dead end. */
     @Test
     fun aRegionalWordWithACardIsLinked() {

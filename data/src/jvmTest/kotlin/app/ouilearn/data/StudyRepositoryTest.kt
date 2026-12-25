@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -367,6 +368,27 @@ class StudyRepositoryTest {
         // A word the learner asked for comes when they asked.
         repo.prioritise("fin")
         assertEquals("fin", day(only, noon + 60_000).first())
+    }
+
+    /** Only one card of a pair names the other, and either of them can come first. */
+    @Test
+    fun aPairIsKeptApartWhicheverCardHasTheLink() = runBlocking {
+        fun word(id: String, rank: Int, same: String? = null, synonym: String? = null) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), rank = rank,
+            variants = listOfNotNull(same?.let { Alternative(it, card = it) }), synonyms = listOfNotNull(synonym?.let { Alternative(it, card = it) }),
+        )
+        installFrequency(
+            listOf(
+                word("char", 1, same = "voiture"), word("voiture", 2), word("ordi", 3, synonym = "ordinateur"), word("ordinateur", 4),
+                word("bagnole", 6, synonym = "auto"), word("auto", 5), word("jour", 7), word("nuit", 8),
+            ),
+        )
+        val five = settings.copy(newPerDay = 5, levels = setOf(Level.B1), types = setOf(EntryType.Word), directions = StudyDirections.FrenchToEnglish)
+        assertEquals(listOf("char", "ordi", "auto", "jour", "nuit"), repo.buildQueue(five, now = noon).filter { it.state == CardState.New }.map { it.entryId })
+
+        // « Voiture » doesn't say that « char » was answered today, but « char » does.
+        repo.grade(card("char", Direction.Recognition), Rating.Easy, five, 1_000, now = noon)
+        assertFalse("voiture" in repo.buildQueue(five, now = noon + 60_000).map { it.entryId })
     }
 
     /** As with the words of the lesson on the weekend, which teaches both. */

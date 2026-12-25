@@ -354,6 +354,20 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Close, phraseChecker.checkFrench("cou de foudre", crush, Region.France).verdict)
     }
 
+    /** The opposite has no card here, as most don't, so nothing else says that it is a word. */
+    @Test
+    fun aNearMissThatIsTheOppositeIsWrong() {
+        val visibly = oasis.copy(
+            id = "lx-visiblement-adv", term = "visiblement", gender = null, pos = "adverbe", antonyms = listOf(Alternative("invisiblement")),
+        )
+        val checker = AnswerChecker()
+        assertEquals(Verdict.Wrong, checker.checkFrench("invisiblement", visibly, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkFrench("visiblemant", visibly, Region.France).verdict)
+        val objectivity = oasis.copy(id = "lx-objectivite-noun", term = "objectivité", gender = Gender.Feminine, antonyms = listOf(Alternative("subjectivité")))
+        assertEquals(Verdict.Wrong, checker.checkFrench("la subjectivite", objectivity, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkFrench("l'objectivitée", objectivity, Region.France).verdict)
+    }
+
     @Test
     fun aSentenceIsCheckedWordForWord() {
         val hello = oasis.copy(id = "ls-a1-greetings-bonjour-madame", type = EntryType.Sentence, term = "Bonjour, madame.", gender = null, pos = null)

@@ -63,6 +63,10 @@ interface EntryDao {
     @Query("SELECT * FROM entries WHERE json LIKE '%\"card\":\"%'")
     suspend fun withLinks(): List<EntryEntity>
 
+    /** Entries that list an opposite. */
+    @Query("SELECT * FROM entries WHERE json LIKE '%\"antonyms\":[{%'")
+    suspend fun withOpposites(): List<EntryEntity>
+
     /** Entries tagged with communicative situations (Say it). */
     @Query("SELECT * FROM entries WHERE json LIKE '%\"uses\"%'")
     suspend fun withUses(): List<EntryEntity>

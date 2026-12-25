@@ -130,6 +130,8 @@ class DeckRepositoryTest {
             Entry(id = "piastre", type = EntryType.Word, level = Level.B2, term = "piastre", en = listOf("(Québec, informal) dollar, buck"), pos = "nom", gender = Gender.Feminine),
             Entry(id = "suivre", type = EntryType.Word, level = Level.A1, term = "suivre", en = listOf("to follow", "to take (a course)"), pos = "verbe", antonyms = listOf(Alternative("mener"))),
             Entry(id = "mener", type = EntryType.Word, level = Level.B1, term = "mener", en = listOf("to take, to lead"), pos = "verbe"),
+            Entry(id = "la", type = EntryType.Word, level = Level.A1, term = "là", en = listOf("there", "here"), pos = "adverbe"),
+            Entry(id = "ci", type = EntryType.Word, level = Level.A2, term = "ci", en = listOf("here"), pos = "adverbe", antonyms = listOf(Alternative("là"))),
             Entry(id = "user-1", type = EntryType.Word, level = Level.A1, term = "bibine", en = listOf("drink")),
         )
         val fresh = memoryDatabase()
@@ -148,6 +150,7 @@ class DeckRepositoryTest {
             assertEquals(emptySet<String>(), alsoRight("influence"))
             // Opposites can share an English word.
             assertEquals(emptySet<String>(), alsoRight("suivre"))
+            assertEquals("only the other card lists it", emptySet<String>(), alsoRight("la"))
             // "kind" the adjective and "kind" the noun.
             assertEquals(setOf("aimable"), alsoRight("gentil"))
             assertEquals(emptySet<String>(), alsoRight("genre"))
@@ -319,6 +322,33 @@ class DeckRepositoryTest {
         assertEquals("the deck's card comes before the learner's own", "voile-f", cards["voile" to NounGender.Feminine])
         assertEquals("voile-m", cards["voile" to NounGender.Masculine])
         assertEquals(emptySet<String>(), cards.keys.map { it.first }.filter { it == "foutoir" || it == "maison" }.toSet())
+    }
+
+    /** With the words of the real decks, which share English that no test would think of. */
+    @Test
+    fun anOppositeIsWrongOnBothCards() = runBlocking {
+        val fresh = memoryDatabase()
+        try {
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            repo.installBundledDecks()
+            val words = repo.allEntries().filter { it.type != EntryType.Sentence && !it.unlisted }
+            val byTerm = words.groupBy { it.term to it.pos }
+            val pairs = words.flatMap { word ->
+                word.antonyms.flatMap { opposite ->
+                    val card = opposite.card?.let { repo.get(it) } ?: byTerm[opposite.term to word.pos]?.singleOrNull()
+                    listOfNotNull(opposite.term to word, card?.let { word.term to it })
+                }
+            }.distinct()
+            assertTrue("${pairs.size}", pairs.size > 1_000)
+            val wrong = pairs.mapNotNull { (typed, card) ->
+                val checker = AnswerChecker(formsOf = repo.answers.readingsOf(typed))
+                val verdict = checker.checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card), repo.answers.mixedUp(card)).verdict
+                "${card.id}: « $typed » is $verdict".takeIf { verdict != Verdict.Wrong }
+            }
+            assertEquals(emptyList<String>(), wrong)
+        } finally {
+            fresh.close()
+        }
     }
 
     /** The app adds the sentences of passed lessons only when this says the sentences deck came in. */

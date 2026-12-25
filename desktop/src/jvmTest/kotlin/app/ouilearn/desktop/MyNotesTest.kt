@@ -12,6 +12,8 @@
 package app.ouilearn.desktop
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
+import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -62,6 +64,7 @@ import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.SettingsRoute
 import app.ouilearn.ui.TabState
+import app.ouilearn.ui.notes.KeepTextDialog
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteStart
 import app.ouilearn.ui.notes.OpenNotes
@@ -501,6 +504,36 @@ class MyNotesTest {
             assertNull(notes.message.value)
             assertNull(notes.shared)
         }
+    }
+
+    /** Android can close the app while the learner copies something elsewhere, and keeps only what the page saves. */
+    @Test
+    fun theQuestionAboutASharedTextComesBack() = withApp { app ->
+        fun question(saved: Map<String, List<Any?>>?, text: String?, test: DesktopComposeUiTest.(OpenNotes) -> Unit): Map<String, List<Any?>> {
+            val notes = OpenNotes(app.container).also { it.shared = text }
+            val registry = SaveableStateRegistry(saved) { true }
+            var kept = emptyMap<String, List<Any?>>()
+            runDesktopComposeUiTest(width = 412, height = 915) {
+                setContent { CompositionLocalProvider(LocalSaveableStateRegistry provides registry) { KeepTextDialog(notes, onCards = {}) {} } }
+                waitForIdle()
+                test(notes)
+                // While the page is still there, as Android does.
+                kept = registry.performSave()
+            }
+            return kept
+        }
+        val text = "Cours déplacé\nBonjour à tous,\nà jeudi !"
+        val asked = question(null, text) { waitFor("Make a note") }
+        val answered = question(asked, null) { notes ->
+            waitFor("Make a note")
+            assertEquals(text, notes.shared)
+            click("Cancel")
+            waitForIdle()
+        }
+        val _ = question(answered, null) { notes -> assertNull(notes.shared) }
+        // There is nothing to answer about one that is too long, which would weigh on what the system keeps.
+        val long = question(null, "mot ".repeat(20_000)) { waitFor("Close") }
+        val _ = question(long, null) { notes -> assertNull(notes.shared) }
     }
 
     @Test

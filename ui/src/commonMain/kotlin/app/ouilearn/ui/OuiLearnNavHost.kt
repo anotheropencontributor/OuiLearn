@@ -123,6 +123,7 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
+import app.ouilearn.ui.tutorial.tourPageAbout
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -309,6 +310,25 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
     var shortcutsOpen by remember { mutableStateOf(false) }
 
+    // The tour's end can take a while to save, or fail on a full device. It must not start again each time a tab comes back.
+    var toured by rememberSaveable { mutableStateOf(false) }
+    // Kept here, so the tour goes on where it was after the search or another page has covered it.
+    val tourPage = rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(layoutSettings?.tutorialSeen) {
+        if (layoutSettings?.tutorialSeen == true) {
+            toured = false
+            tourPage.intValue = 0
+        }
+    }
+    val touring = onboarded && !leavingSetup && !toured && tabPage >= 0 && layoutSettings?.tutorialSeen == false && layoutSettings.movedSeen &&
+        openNotes.shared == null && !opensWaiting
+
+    // By a shortcut, which on the desktop comes through the window's menu, or by the menu itself.
+    fun askForTab(index: Int) {
+        // The tour's card stands over the pages, and goes along to the one asked for.
+        if (touring) tourPage.intValue = tourPageAbout(index, tourPage.intValue)
+        goToTab(tabs[index])
+    }
     fun openSearch() {
         // Over whatever is open, so that going back returns there.
         if (nav.currentDestination?.hasRoute<SearchRoute>() == true) searchTicks++ else nav.navigate(SearchRoute)
@@ -322,7 +342,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         when (action) {
             ShortcutAction.Search -> openSearch()
             ShortcutAction.Shortcuts -> shortcutsOpen = true
-            else -> goToTab(tabs[NAV_SHORTCUTS.indexOf(action) - 1])
+            else -> askForTab(NAV_SHORTCUTS.indexOf(action) - 1)
         }
         true
     }
@@ -592,10 +612,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            // Its end can take a while to save, or fail on a full device. It must not start again each time a tab comes back.
-            var toured by rememberSaveable { mutableStateOf(false) }
-            LaunchedEffect(liveSettings?.tutorialSeen) { if (liveSettings?.tutorialSeen == true) toured = false }
-            if (onboarded && !leavingSetup && !toured && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null && !opensWaiting) {
+            if (touring) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
                         toured = true
@@ -609,6 +626,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     },
                     tabAt = { if (sidebarShown && !sidebarFolded) sidebarTabs[it] else null },
                     sidebarRight = railRight,
+                    at = tourPage,
                 )
             }
             // Once setup is done, a copy whose progress goes when it is uninstalled offers
@@ -650,7 +668,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             Launch.Study -> nav.navigate(StudyRoute()) { launchSingleTop = true }
             Launch.Gender -> nav.navigate(GenderRoute) { launchSingleTop = true }
             Launch.Find -> openSearch()
-            is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
+            is Launch.Page -> if (request.index in tabs.indices) askForTab(request.index)
             Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
             Launch.Shortcuts -> shortcutsOpen = true
             is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {

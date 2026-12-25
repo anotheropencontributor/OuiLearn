@@ -28,6 +28,7 @@ import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.writeTransaction
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,6 +39,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withContext
 
 /** The notes in a backup made at [madeAt], read by [BackupManager.readNotes]. */
 class NotesInBackup internal constructor(internal val notes: LearnerNotes, internal val madeAt: Long)
@@ -131,7 +133,8 @@ class Notes internal constructor(
         val new = text.trim()
         _unsavedOnWords.update { it + (entryId to new) }
         try {
-            return storeOnWord(entryId, new)
+            // Also when the page that asked for it closes, or the note would show as it was before while it waits.
+            return withContext(NonCancellable) { storeOnWord(entryId, new) }
         } finally {
             _unsavedOnWords.update { if (it[entryId] == new) it - entryId else it }
         }

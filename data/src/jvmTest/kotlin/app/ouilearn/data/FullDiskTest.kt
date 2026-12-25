@@ -42,6 +42,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -359,6 +360,23 @@ class FullDiskTest {
         assertEquals(0, data.restore(backup, null))
         assertEquals(listOf("Could not add the sentences of passed lessons"), errors)
         assertEquals(emptyList<Any>(), data.triageHistory.all())
+    }
+
+    /** The note is still waiting when the page it was written on has closed, so the next one shows it. */
+    @Test
+    fun aNoteThatWaitsIsShownAfterItsPageCloses() = runBlocking {
+        val id = word("parler")
+        disk.full = true
+        val note = launch(start = CoroutineStart.UNDISPATCHED) { data.deck.saveNote(id, "un mot") }
+        withTimeout(5_000) { data.unsaved.first { it } }
+        note.cancel()
+        delay(100)
+        assertEquals("un mot", data.deck.notes.observeOnWord(id).first())
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        note.join()
+        assertEquals(emptyMap<String, String>(), data.deck.notes.unsavedOnWords.value)
+        assertEquals("un mot", data.deck.notes.observeOnWord(id).first())
     }
 
     /** What was waiting belongs to the progress a restore replaces, so it must not land in the restored one. */

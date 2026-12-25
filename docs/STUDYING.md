@@ -19,7 +19,7 @@ The rules of a study session, sorting easier words, and what the app offers next
    - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
    - If **Mix easier words into new cards** is on, up to `easierPerDay` of those slots go to unsorted easier words. These come from the same pool as the sorting screen, in the same order. One answered Again gets a priority, so its card in the other direction follows (Undo takes that back too).
 
-The day's counts run from the start of the study day to its end, not to the end of time. They cover cards introduced, reviews against the limit, and reviews towards the goal. A clock that was ahead for a while can leave reviews and cards dated later, and so can a backup from such a device. Those count on the day they are dated. They don't use up today's new cards and reviews, and they don't make today's goal look met.
+The day's counts run from the start of the study day to its end, not to the end of time. They cover cards introduced, reviews against the limit, and reviews towards the goal. A clock that was ahead for a while can leave reviews and cards dated later, and so can a backup from such a device. Those count on the day they are dated. They don't use up today's new cards and reviews, and they don't make today's goal look met. Nor do they keep a word's other direction waiting.
 
 New cards are sorted in this order:
 
@@ -57,7 +57,7 @@ A lesson's key phrases are cards too, and so are the right examples of each Comm
 
 In a session, sentences take at most a third of the day's new cards (`StudyRepository.SENTENCE_SHARE`). The rest wait, so a day of lessons doesn't hold back new words for days. Queued sentences sort ahead of ordinary words in `CardDao.fresh`, whose result is limited. When the cards asked for may have filled it, `buildSession` reads the words again without sentences and puts the ones not yet in after the first rows. That way the words keep coming however many sentences wait.
 
-`AnswerChecker.checkSentence` checks a typed sentence word for word and ignores punctuation. It reads « 19h30 » as « 19 h 30 ». Its `synonyms`, the lesson's other accepted translations of that phrase and the other forms from `tools/sentence_*.tsv`, count in full. A typo makes the answer close, but only when its figures are the card's: « 9 h 30 » for « 8 h 30 » is wrong. The answer underlines the typed words that differ (`SentenceDiff`). Browse, word taps, and the Anki export of all words leave sentence cards out.
+`AnswerChecker.checkSentence` checks a typed sentence word for word and ignores punctuation. It reads « 19h30 » and « 19:30 » as « 19 h 30 », and « 1000 » or « 1,000 » as « 1 000 ». Its `synonyms`, the lesson's other accepted translations of that phrase and the other forms from `tools/sentence_*.tsv`, count in full. A typo makes the answer close, but only when its figures are the card's: « 9 h 30 » for « 8 h 30 » is wrong. The answer underlines the typed words that differ (`SentenceDiff`). Browse, word taps, and the Anki export of all words leave sentence cards out.
 
 **Listening cards** (`Direction.Listening`, `audio_fr` in backups) play the French and ask for its meaning. When the learner answers by typing, they ask for the French itself. The setting **Listening cards** (`listeningCards`, key `listening_cards`) is off by default. The direction is in `Settings.studyDirections` only while it is on.
 
@@ -94,7 +94,7 @@ A learner who has done the day's cards can take a few more from the same queue. 
 - Once the day's cards are done, Today offers the next batch too: **Learn 5 more**, or the reviews the daily maximum held back. `StudyRoute.more` opens the session on it.
 - Cards in a step come back between the extra cards as they come due.
 
-Today's new cards are counted only up to the day's allowance and one batch of extra cards (`observeFreshCount` takes a `limit`). So `newBeyond` says whether there are more, not how many. The count runs again after every answer, and reading every new card each time was the slowest part of it.
+Today's new cards are counted only up to the day's allowance and one batch of extra cards (`observeFreshCount` takes a `limit`). So `newBeyond` says whether there are more, not how many. A word whose other direction is due for review today isn't promised as a new card, since the session leaves it for another day. The count runs again after every answer, and reading every new card each time was the slowest part of it.
 
 The streak on Today reads only the reviews after the last day the goal was checked (`ActivityProgress.GOAL_CHECKED`). The days before are in `goal_days`. The Progress screen still reads every review, for its totals.
 

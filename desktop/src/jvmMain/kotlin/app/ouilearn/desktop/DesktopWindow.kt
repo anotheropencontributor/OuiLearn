@@ -62,7 +62,6 @@ import androidx.compose.ui.window.WindowState
 import androidx.compose.ui.window.isTraySupported
 import androidx.compose.ui.window.rememberWindowState
 import app.ouilearn.data.FileKeyValueStore
-import app.ouilearn.data.KeyValueStore
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.Launch
@@ -96,6 +95,7 @@ import app.ouilearn.ui.res.sidebar_search
 import java.awt.AWTEvent
 import java.awt.Desktop
 import java.awt.Dimension
+import java.awt.Frame
 import java.awt.GraphicsEnvironment
 import java.awt.Rectangle
 import java.awt.Toolkit
@@ -122,9 +122,10 @@ import app.ouilearn.ui.components.steppedTextScale
 
 private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
 private val linux = System.getProperty("os.name").orEmpty().startsWith("Linux")
+private val gnome = linux && "GNOME" in System.getenv("XDG_CURRENT_DESKTOP").orEmpty()
 
-/** How long a window takes to leave full screen, in milliseconds. A Mac slides it back. */
-private val LEAVING_FULL_SCREEN = if (mac) 1000L else 300L
+/** How long a window takes to leave full screen or to be restored, in milliseconds. A Mac slides it back. */
+private val CHANGING_PLACEMENT = if (mac) 1000L else 300L
 
 /**
  * Tray icons are for Linux and Windows; macOS apps keep to the Dock. On Linux, Java knows only the
@@ -148,7 +149,8 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     var title by remember { mutableStateOf("OuiLearn") }
     val setTitle = remember { { page: String -> title = page } }
     val icon = remember { appIcon() }
-    val state = rememberKeptPlace(app.prefs)
+    val place = remember { WindowPlace.read(app.prefs).fitted(screens()) }
+    val state = rememberPlace(place)
     val scope = rememberCoroutineScope()
 
     fun show() {
@@ -162,7 +164,11 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         pending = launch
     }
 
+    // How the window was when it went to the tray, until it is back.
+    var hidden by remember { mutableStateOf<WindowPlacement?>(null) }
+
     fun hideToTray() {
+        hidden = state.placement
         visible = false
         if (!app.toldAboutTray) {
             app.toldAboutTray = true
@@ -234,7 +240,17 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             icon = icon,
         ) {
             LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
-            LaunchedEffect(visible, raise) { if (visible) window.toFront() }
+            LaunchedEffect(visible, raise) {
+                if (!visible) return@LaunchedEffect
+                window.toFront()
+                val was = hidden ?: return@LaunchedEffect
+                // Minimised and hidden at once, a window on Linux can come back still minimised, or smaller
+                // than the maximised one it was. The system only listens once the window is there.
+                delay(CHANGING_PLACEMENT)
+                if (linux) window.extendedState = window.extendedState and Frame.ICONIFIED.inv()
+                state.placement = was
+                hidden = null
+            }
             // The mouse's back button goes back, as in a browser.
             DisposableEffect(window) {
                 val listener = AWTEventListener { event ->
@@ -256,15 +272,17 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             LaunchedEffect(state) {
                 snapshotFlow { state.isMinimized }.collect { minimized ->
                     if (minimized && trayOn) {
-                        hideToTray()
+                        // On its way back it can still count as minimised for a moment.
+                        if (hidden == null) hideToTray()
                         state.isMinimized = false
                     }
                 }
             }
             LaunchedEffect(state) {
+                val opened = OpenedWindow(place).takeIf { linux }
                 snapshotFlow { Triple(state.placement, state.position, state.size) }.collectLatest {
                     delay(500)
-                    savePlace(app, state)
+                    if (opened?.putRight(state, place) != true) savePlace(app, state)
                 }
             }
             AppMenu(
@@ -295,15 +313,25 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     }
 }
 
-/** A window's state at the place and size kept in [prefs]. */
+/** A window's state at [place]. */
 @Composable
-private fun rememberKeptPlace(prefs: KeyValueStore): WindowState {
-    val place = remember { WindowPlace.read(prefs).fitted(screens()) }
-    return rememberWindowState(
-        placement = if (place.maximized) WindowPlacement.Maximized else WindowPlacement.Floating,
-        position = if (place.x != null && place.y != null) WindowPosition(place.x.dp, place.y.dp) else WindowPosition(Alignment.Center),
-        size = DpSize(place.width.dp, place.height.dp),
-    )
+private fun rememberPlace(place: WindowPlace): WindowState = rememberWindowState(
+    placement = if (place.maximized) WindowPlacement.Maximized else WindowPlacement.Floating,
+    position = if (place.x != null && place.y != null) WindowPosition(place.x.dp, place.y.dp) else WindowPosition(Alignment.Center),
+    size = DpSize(place.width.dp, place.height.dp),
+)
+
+/** Gives the window what it asked for when it opened at [place], once; false when it already has it. */
+private fun OpenedWindow.putRight(state: WindowState, place: WindowPlace): Boolean {
+    if (state.placement == WindowPlacement.Fullscreen) return false
+    if (maximizeAgain(state.placement == WindowPlacement.Maximized)) {
+        state.placement = WindowPlacement.Maximized
+        return true
+    }
+    if (state.placement != WindowPlacement.Floating) return false
+    if (!resizeAgain(state.size.width.value.roundToInt(), state.size.height.value.roundToInt())) return false
+    state.size = DpSize(place.width.dp, place.height.dp)
+    return true
 }
 
 @Composable
@@ -354,24 +382,36 @@ private fun FrameWindowScope.AppMenu(
             Item(ShortcutAction.TextDefault) { onTextSize(0) }
             Separator()
             val fullScreen = AppShortcuts[ShortcutAction.FullScreen]
-            // Leaving full screen goes back to a maximised window if it came from one.
-            var before by remember { mutableStateOf(WindowPlacement.Floating) }
-            var goingBack by remember { mutableStateOf<Job?>(null) }
+            // Leaving full screen goes back to the window it came from: maximised, or its size and place,
+            // which Linux window managers don't all give back. Null when it wasn't this item that began it,
+            // but a Mac's green button for one.
+            var before by remember { mutableStateOf<WindowState?>(null) }
+            var changing by remember { mutableStateOf<Job?>(null) }
+
+            /** Makes the window an ordinary one, and then does [next]: the system ignores it while the window still changes. */
+            fun floatThen(next: () -> Unit) {
+                state.placement = WindowPlacement.Floating
+                changing = scope.launch {
+                    delay(CHANGING_PLACEMENT)
+                    next()
+                }
+            }
             CheckboxItem(
                 stringResource(fullScreen.label),
                 checked = state.placement == WindowPlacement.Fullscreen,
                 shortcut = fullScreen.menuKey(),
                 onCheckedChange = { on ->
-                    // Pressed again before the window is maximised once more, it still came from a maximised one.
-                    if (on && goingBack?.isActive != true) before = state.placement
-                    goingBack?.cancel()
-                    state.placement = if (on) WindowPlacement.Fullscreen else WindowPlacement.Floating
-                    if (!on && before == WindowPlacement.Maximized) {
-                        goingBack = scope.launch {
-                            // The system ignores this while the window is still leaving full screen.
-                            delay(LEAVING_FULL_SCREEN)
-                            state.placement = before
+                    // Pressed again before the window has settled, it still came from the same one.
+                    if (on && changing?.isActive != true) before = WindowState().also { it.take(state) }
+                    changing?.cancel()
+                    when {
+                        !on -> floatThen {
+                            before?.let(state::take)
+                            before = null
                         }
+                        // GNOME's window manager doesn't let a window out of full screen that went there maximised.
+                        gnome && state.placement == WindowPlacement.Maximized -> floatThen { state.placement = WindowPlacement.Fullscreen }
+                        else -> state.placement = WindowPlacement.Fullscreen
                     }
                 },
             )
@@ -407,6 +447,18 @@ private fun FrameWindowScope.AppMenu(
 }
 
 /**
+ * Takes the place and size of [other]; a maximised window keeps its own for when it is restored. A Mac
+ * and Windows give them back by themselves.
+ */
+private fun WindowState.take(other: WindowState) {
+    if (linux && other.placement == WindowPlacement.Floating) {
+        position = other.position
+        size = other.size
+    }
+    placement = other.placement
+}
+
+/**
  * A menu item named and keyed from the app's shortcut table, which the list of shortcuts (Help, or
  * Ctrl /) shows too, so the menu and the list always agree.
  */
@@ -427,7 +479,7 @@ fun ApplicationScope.FullDiskWindow(start: DesktopStart, onOpened: (DesktopApp) 
             delay(500)
         }
     }
-    val state = rememberKeptPlace(prefs)
+    val state = rememberPlace(remember { WindowPlace.read(prefs).fitted(screens()) })
     Window(onCloseRequest = ::exitApplication, state = state, title = "OuiLearn", icon = remember { appIcon() }) {
         LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
         LaunchedEffect(raise) {

@@ -83,6 +83,37 @@ class BrowseSearchTest {
         for (typed in listOf("ne jamais", "ne... jamais", "ne… jamais")) assertEquals(0, BrowseSearch(typed).rank("ne… jamais | never"), typed)
     }
 
+    @Test
+    fun aPhraseHasTheNamesItIsTypedWith() {
+        fun same(typed: String, term: String) = BrowseSearch(typed).phrases.any { it in BrowseSearch.names(term) }
+        for ((typed, term) in listOf(
+            "poser un lapin" to "poser un lapin à qqn",
+            "casser la tête" to "se casser la tête",
+            "me casser la tête" to "se casser la tête",
+            "se poser un lapin" to "poser un lapin à qqn",
+            "le coup de bol" to "un coup de bol",
+            "rouler quelqu'un dans la farine" to "rouler (qqn) dans la farine",
+            "rouler dans la farine" to "rouler (qqn) dans la farine",
+            "chanter la pomme" to "chanter la pomme (à qqn)",
+            "faire semblant" to "faire semblant (de + infinitif)",
+            "s’il te plaît" to "s'il vous plaît / s'il te plaît",
+            "me régaler" to "se régaler",
+        )) assertTrue(same(typed, term), "$typed: $term")
+        // One word has its own rules: « régaler » is a card of its own, and « carte » isn't only « la carte / le menu ».
+        assertFalse(same("régaler", "se régaler"))
+        assertFalse(same("la carte", "la carte / le menu"))
+        assertFalse(same("poser", "poser un lapin à qqn"))
+    }
+
+    @Test
+    fun aMeaningWithABracketIsReadWithItAndWithout() {
+        val hand = "to give (someone) a hand, to help (out)"
+        assertEquals(listOf("to give someone a hand", "to help out"), BrowseSearch.phraseMeanings(hand, whole = true))
+        assertEquals(listOf("to give a hand", "to help"), BrowseSearch.phraseMeanings(hand, whole = false))
+        assertEquals(listOf("to run for office, or not"), BrowseSearch.phraseMeanings("to run (for office, or not); to fly", whole = true))
+        assertEquals(emptyList(), BrowseSearch.phraseMeanings("to help", whole = true))
+    }
+
     /** What a construction takes isn't its name: « nom » is not « tenir à + infinitif / nom ». */
     @Test
     fun aConstructionIsTheWordsBeforeItsPlus() {

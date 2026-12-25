@@ -240,6 +240,45 @@ class BrowseViewModel(
     private class RowsIndex(val rows: List<EntryRow>) {
         val byId: Map<String, EntryRow> = rows.associateByTo(HashMap(rows.size * 2)) { it.id }
         val sortKeys: Map<String, String> = rows.associateTo(HashMap(rows.size * 2)) { it.id to BrowseSearch.sortKey(it.term) }
+
+        /** A phrase a card has as its name or a meaning, where it goes in Best match, and how it is written, if that is known. */
+        class Phrase(val id: String, val place: Int, val accented: String?)
+
+        /** Phrases as learners type them, without accents ([BrowseSearch.names], [BrowseSearch.phraseMeanings]). */
+        private val phrases: Map<String, List<Phrase>> by lazy {
+            val out = HashMap<String, MutableList<Phrase>>()
+            fun add(id: String, phrase: String, place: Int, accented: Boolean = true) {
+                out.getOrPut(BrowseSearch.normalize(phrase, strictAccents = false)) { ArrayList(1) } += Phrase(id, place, phrase.takeIf { accented })
+            }
+            for (row in rows) {
+                // A lesson's sentence is only found as it is written.
+                if (row.type == EntryType.Sentence.name) continue
+                if (' ' in row.term || '\'' in row.term || '’' in row.term) BrowseSearch.names(row.term).forEach { add(row.id, it, PLACE_WORD) }
+                if ('(' !in row.searchText) continue
+                BrowseSearch.phraseMeanings(row.gloss, whole = true).forEach { add(row.id, it, PLACE_FIRST_MEANING) }
+                // "To make do" is less likely to be "to make (someone) do".
+                BrowseSearch.phraseMeanings(row.gloss, whole = false).forEach { add(row.id, it, PLACE_OTHER_MEANING) }
+                for (field in row.searchText.split(" | ").drop(1)) {
+                    for (whole in listOf(true, false)) {
+                        BrowseSearch.phraseMeanings(field, whole).forEach { add(row.id, it, PLACE_OTHER_MEANING, accented = false) }
+                    }
+                }
+            }
+            out
+        }
+
+        /** The cards [search] names in full, each with its place in Best match. */
+        fun named(search: BrowseSearch, strict: Boolean): Map<String, Int> {
+            if (search.isEmpty) return emptyMap()
+            val out = HashMap<String, Int>()
+            for (typed in search.phrases) {
+                for (phrase in phrases[BrowseSearch.normalize(typed, strictAccents = false)].orEmpty()) {
+                    if (!strict || phrase.accented == typed) out[phrase.id] = minOf(out[phrase.id] ?: phrase.place, phrase.place)
+                }
+            }
+            return out
+        }
+
         val unlistedIds: Set<String> = rows.filterTo(ArrayList()) { it.unlisted }.mapTo(HashSet()) { it.id }
 
         /**
@@ -446,6 +485,8 @@ class BrowseViewModel(
             return accented?.of(row.id, row.searchText) ?: BrowseSearch.normalize("${row.term} | ${row.gloss}", strictAccents = true)
         }
         fun textOf(row: EntryRow): String = ownText(row) + explicit[row.id]?.text(strict).orEmpty()
+        // « Poser un lapin » is « poser un lapin à qqn », and goes before « poser » and « lapin ».
+        val named = idx.named(search, strict)
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -494,7 +535,8 @@ class BrowseViewModel(
             val text = textOf(row)
             val textMatch = search.matches(text)
             val form = formRank[row.id]?.first
-            if ((textMatch || form != null) && matchesFilters(row) && listed(row)) {
+            val byName = named[row.id]
+            if ((textMatch || form != null || byName != null) && matchesFilters(row) && listed(row)) {
                 if (row.isWord) words++ else expressions++
                 if (!inPart(row)) return@forEachIndexed
                 val term = terms[row.id]
@@ -511,6 +553,8 @@ class BrowseViewModel(
                         else -> PLACE_WORD_IN_PHRASE
                     }
                     when {
+                        // After a card written as typed.
+                        byName != null && byName < minOf(byText, byForm) -> Hit(shown, key, byName, if (byName == PLACE_WORD) 4 else 1)
                         // The words the query is a form of go by how common that reading is.
                         form != null && byForm < byText -> Hit(shown, key, byForm, form)
                         // « pâté » before « pâte » for someone who typed the accent, and a word before

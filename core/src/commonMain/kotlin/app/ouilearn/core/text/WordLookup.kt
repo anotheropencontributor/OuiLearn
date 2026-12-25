@@ -116,7 +116,9 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
                     addCandidate(word, surface)
                 }
             }
-            if ('-' in raw && entries.isEmpty()) {
+            // « Far » in "far-fetched" is a word of what was typed, not the word itself.
+            val inParts = '-' in raw && entries.isEmpty()
+            if (inParts) {
                 for (part in raw.split('-')) {
                     if (part.isNotEmpty() && part != "t") {
                         val partHits = words.candidates(part)
@@ -130,7 +132,7 @@ internal class WordLookup(private val words: WordIndex, private val find: (Strin
                     }
                 }
             }
-            return LookupMatches(entries.values.toList(), grammarHits.values.toList(), singleWord = true, partial = partial)
+            return LookupMatches(entries.values.toList(), grammarHits.values.toList(), singleWord = !inParts, partial = partial)
         }
 
         // Multi-word query: resolve expressions, elisions (« j'ai ») and conjugated phrases via find().

@@ -52,6 +52,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         full.replace(BRACKETED, " ").split('/').mapNotNull { it.tidy() }.map { ARTICLE.replaceFirst(it, "") }.filter { it.isNotEmpty() }
     }
 
+    /** The query as [names] and [phraseMeanings] give the phrases of a card, with its accents. */
+    val phrases: Set<String> by lazy { spellings(accented, strictAccents = true).flatMapTo(LinkedHashSet()) { names(it) + it } }
+
     val isEmpty get() = full.isEmpty()
 
     fun matches(searchText: String) = isEmpty || fulls.any { it in searchText } || bares.any { it in searchText } ||
@@ -235,6 +238,43 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
             return out
         }
 
+        /**
+         * What a learner types for the whole of a phrase, whatever it is stored with: « casser la tête » and
+         * « me casser la tête » for « se casser la tête », « coup de bol » for « un coup de bol », « poser un lapin »
+         * for « poser un lapin à qqn », and « rouler qqn dans la farine » with or without its « (qqn) ». Every reflexive
+         * pronoun is « se » here. None for a single word, which has its own rules, unless it is reflexive.
+         */
+        fun names(term: String): Set<String> {
+            val out = LinkedHashSet<String>()
+            for (reading in readings(normalize(term, strictAccents = true))) {
+                for (part in reading.substringBefore(" +").split('/')) {
+                    val whole = part.replace(OUTER_DOTS, "").tidy() ?: continue
+                    val phrase = TAIL.replace(ARTICLE.replaceFirst(whole.replace(SOMEONE, "qqn").replace(SOMETHING, "qqch"), ""), "")
+                    val verb = REFLEXIVE.replaceFirst(phrase, "")
+                    if (verb != phrase) out += "se $verb"
+                    if (' ' in verb || '\'' in verb) out += verb
+                }
+            }
+            return out
+        }
+
+        /**
+         * The meanings with a bracket that [field] lists, as they are typed: "to do (someone) a favour" is "to do
+         * someone a favour", or without what the bracket holds, unless [whole], "to do a favour". The others are
+         * found in the search text as they are.
+         */
+        fun phraseMeanings(field: String, whole: Boolean): List<String> =
+            if ('(' !in field) {
+                emptyList()
+            } else {
+                normalize(field, strictAccents = true).split(BETWEEN_MEANINGS).filter { '(' in it }
+                    .mapNotNull { readings(it)[if (whole) 1 else 0].tidy()?.takeIf { reading -> ' ' in reading } }
+            }
+
+        /** [text] without what its brackets hold, then with it. */
+        private fun readings(text: String): List<String> =
+            if ('(' in text) listOf(text.replace(BRACKETED, " "), text.replace("(", "").replace(")", "")) else listOf(text)
+
         /** [meaning] without the "to", "a" or "the" it starts with, or null if it has none. */
         private fun withoutLead(meaning: String, leads: List<String> = ENGLISH_LEADS): String? =
             leads.firstOrNull { meaning.startsWith(it) && meaning.length > it.length }?.let { meaning.substring(it.length).trimStart() }
@@ -250,6 +290,10 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
         private val SPACE_AFTER_ELISION = Regex("(?<!\\p{L})(c|d|j|l|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu|presqu|quelqu|aujourd)' +(?=\\p{L})")
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")
+        private val REFLEXIVE = Regex("^(?:se|me|te) +|^[smt]'")
+        private val TAIL = Regex("(?: +(?:à|a|de|avec|sur|pour|contre))? +(?:qqn|qqch)$")
+        /** A comma or a semicolon outside brackets. */
+        private val BETWEEN_MEANINGS = Regex("[,;](?![^(]*\\))")
         private val SPACES = Regex(" +")
         private val OUTER_DOTS = Regex("^[ …?!]+|[ …?!]+$")
         private val SOMEONE = Regex("\\bquelqu'un\\b")

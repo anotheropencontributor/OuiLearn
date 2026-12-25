@@ -27,6 +27,7 @@ This version fills in the word cards. Thousands of everyday words that had no ex
 - Search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » first or nearly so, where they came after every card that held the English word.
 - « En » and other small words that the search left out are listed again, and « ne… guère » is listed once.
 - You can search for a phrase as you say it: « casser les pieds à quelqu'un », « ne jamais ».
+- An expression you type in full comes first, before the words in it, even without its article, « se », or « à quelqu'un »: « poser un lapin », « casser la tête » for « se casser la tête ».
 - Search also finds words by an English plural, such as "wolves", and by another spelling: "check", "practice", and "meter" find « chèque », « pratiquer », and « mètre ».
 - In **Progress**, the words you know and each level open the words they count.
 - Lessons and common mistakes lead to their grammar, words to their topics, and verbs to their practice. In a situation, other ways to say something open their card.

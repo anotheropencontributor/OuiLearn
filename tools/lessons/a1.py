@@ -247,7 +247,7 @@ _LESSONS = [
         [
             ("Nina", "Tu aimes le foot ?", "Do you like football?"),
             ("Hugo", "Non, pas trop. Je préfère le tennis.", "Not really. I prefer tennis."),
-            ("Nina", "Moi, j'adore le cinéma.", "Me, I love the cinema."),
+            ("Nina", "Moi, j'adore le cinéma.", "I love the cinema."),
             ("Hugo", "Moi aussi ! On y va samedi ?", "Me too! Shall we go on Saturday?"),
         ],
         [
@@ -291,7 +291,7 @@ _LESSONS = [
             gap("Il est neuf heures et ___.", "It's half past nine.", ["demie", "moitié", "milieu"], "demie",
                 "Half past is « et demie »."),
             gap("Le cours commence ___ dix heures.", "The class starts at ten.", ["à", "en", "dans"], "à",
-                "A clock time takes « à »."),
+                "A clock time takes « à ». « Dans dix heures » would be ten hours from now."),
             reply("Il est quelle heure ?", "What time is it?",
                   ["Il est midi.", "J'ai midi.", "C'est lundi."], "Il est midi.",
                   "It's midday.",
@@ -350,7 +350,7 @@ _LESSONS = [
             ("Allez tout droit.", "Go straight on."),
             ("Tournez à gauche après le pont.", "Turn left after the bridge."),
             ("C'est à cinq minutes à pied.", "It's five minutes' walk."),
-            ("Je cherche la rue Victor-Hugo.", "I'm looking for Victor Hugo Street."),
+            ("Je cherche la rue Victor-Hugo.", "I'm looking for rue Victor-Hugo."),
         ],
         [
             ("Touriste", "Excusez-moi, je cherche le musée.", "Excuse me, I'm looking for the museum."),
@@ -534,7 +534,7 @@ _LESSONS = [
                     "in its dictionary form (the infinitive), with no 'to' in between: « je peux venir », « tu veux manger ».",
                     [
                         ("Je peux vous aider ?", "Can I help you?"),
-                        ("Tu veux un café ?", "Do you want a coffee?"),
+                        ("Tu veux venir avec nous ?", "Do you want to come with us?"),
                         ("On doit partir tôt demain.", "We have to leave early tomorrow."),
                         ("Ils ne peuvent pas venir ce soir.", "They can't come tonight."),
                     ]),
@@ -645,13 +645,13 @@ _LESSONS = [
                               "Qu'est-ce que ça veut dire, ce mot ?", "Ce mot, ça veut dire quoi ?", "Qu'est-ce que veut dire ce mot ?",
                               "Que signifie ce mot ?", "Qu'est-ce que ce mot signifie ?"],
                       why="« Vouloir dire » is to mean. « Ça veut dire quoi » is the everyday way; « que veut dire ce mot ? » is more formal."),
-            translate("I'm a beginner.", "Je suis débutant.", accept=["Je suis débutante."],
-                      why="A woman says « débutante ». No article before it, as with jobs."),
+            translate("I'm a beginner.", "Je suis débutant.", accept=["Je suis débutante.", "Je suis un débutant.", "Je suis une débutante."],
+                      why="A woman says « débutante ». It usually has no article here, as with jobs."),
         ],
         more=[
             section("Spelling", "Épeler",
                     "To spell a name, French uses the names of the letters. Two are easy to swap: G is « gé » and J is « ji ». E sounds "
-                    "like « euh » and I like « i ». W is « double v » and Y is « i grec ». Accents are said too: é is « e accent aigu », "
+                    "like « euh » and I like the ee in see. W is « double v » and Y is « i grec ». Accents are said too: é is « e accent aigu », "
                     "è is « e accent grave ».",
                     [
                         ("Vous pouvez épeler votre nom ?", "Can you spell your name?"),
@@ -664,7 +664,7 @@ _LESSONS = [
                     "often speak more simply: « Je parle un peu français », « Je suis débutant » or, for a woman, « débutante ».",
                     [
                         ("Vous voulez dire demain matin ?", "You mean tomorrow morning?"),
-                        ("Désolé, je parle un peu français.", "Sorry, I speak a little French."),
+                        ("Je parle un peu français.", "I speak a little French."),
                         ("Je suis débutante.", "I'm a beginner (a woman speaking)."),
                     ]),
         ],
@@ -674,7 +674,7 @@ _LESSONS = [
         "Say what you do in your free time and how often.",
         "Dire ce qu'on fait pendant son temps libre et à quelle fréquence.",
         "« Faire de » is the everyday verb for activities: « faire du vélo », « faire de la natation », « faire du yoga ». "
-        "« Jouer à » is for games and sports with a ball, « jouer de » for instruments. To say how often, put « souvent », "
+        "« Jouer à » is for games and sports such as tennis or football, « jouer de » for instruments. To say how often, put « souvent », "
         "« parfois » or « toujours » right after the verb. In Québec the weekend is « la fin de semaine ».",
         "faire jouer sport vélo musique lire libre souvent parfois jamais #week-end #fin-de-semaine loisir",
         [
@@ -698,7 +698,7 @@ _LESSONS = [
             gap("Elle joue ___ piano.", "She plays the piano.", ["du", "au", "le"], "du",
                 "Instruments take « jouer de », and de + le becomes du. « Jouer au » is for games and sports."),
             gap("Il ne regarde ___ la télé.", "He never watches TV.", ["jamais", "souvent", "toujours"], "jamais",
-                "« Ne » needs a partner: « ne… jamais » means never. « Souvent » and « toujours » don't go with « ne »."),
+                "« Ne » needs a partner: « ne… jamais » means never. « Souvent » and « toujours » don't make a negative."),
             reply("Tu fais du sport ?", "Do you do any sport?",
                   ["Oui, je joue au foot.", "Oui, je joue du foot.", "Oui, je fais au foot."], "Oui, je joue au foot.",
                   "Yes, I play football.",
@@ -1163,7 +1163,7 @@ LESSONS = extend(_LESSONS, {
                     ]),
             section("There isn't any", "Il n'y en a pas",
                     "In a negative sentence, « un », « une », « du », « de la » and « des » all become « de »: « il y a un jardin » → "
-                    "« il n'y a pas de jardin ».",
+                    "« il n'y a pas de jardin ». After « être » they stay: « ce n'est pas un jardin ».",
                     [
                         ("Il n'y a pas de balcon.", "There's no balcony."),
                         ("Je n'ai pas de voiture.", "I don't have a car."),

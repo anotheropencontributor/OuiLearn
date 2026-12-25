@@ -74,7 +74,7 @@ LESSONS = [
         "French debates value structure: announce your points, then develop them.",
         "argument d'ailleurs essentiel pratique",
         [
-            ("D'une part, c'est moins cher ; d'autre part, c'est plus écologique.", "On the one hand it's cheaper; on the other, it's greener."),
+            ("D'une part, c'est moins cher ; d'autre part, c'est plus écologique.", "For one thing it's cheaper; for another, it's greener."),
             ("En revanche, le prix reste élevé.", "On the other hand, the price is still high."),
             ("De plus, il faut tenir compte du temps de trajet.", "What's more, we need to take travel time into account."),
             ("Par conséquent, je pense qu'il faut changer de méthode.", "Consequently, I think we need to change our approach."),
@@ -83,7 +83,7 @@ LESSONS = [
         ],
         [
             ("Animateur", "Faut-il interdire les voitures en centre-ville ?", "Should cars be banned from city centres?"),
-            ("Inès", "Oui. D'une part, l'air serait plus propre ; d'autre part, les rues seraient plus sûres.", "Yes. On the one hand the air would be cleaner; on the other, the streets would be safer."),
+            ("Inès", "Oui. D'une part, l'air serait plus propre ; d'autre part, les rues seraient plus sûres.", "Yes. For one thing the air would be cleaner; for another, the streets would be safer."),
             ("Paul", "Certes, mais il faut penser aux commerçants et aux personnes âgées.", "Admittedly, but we have to think of shopkeepers and older people."),
             ("Inès", "C'est vrai. Par conséquent, il faudrait améliorer les transports en commun d'abord.", "True. Consequently, public transport would need improving first."),
         ],
@@ -91,7 +91,7 @@ LESSONS = [
             gap("Ce produit est efficace. ___, il est très cher.", "This product works. On the other hand, it's very expensive.", ["En revanche", "De plus", "Donc"], "En revanche",
                 "A contrast calls for « en revanche ». « De plus » adds, and « donc » concludes.",
                 accept=["Par contre"]),
-            gap("D'une part, c'est rapide ; d'___ part, c'est simple.", "On the one hand it's fast; on the other, it's simple.", ["autre", "une autre", "l'autre"], "autre",
+            gap("D'une part, c'est rapide ; d'___ part, c'est simple.", "For one thing it's fast; for another, it's simple.", ["autre", "une autre", "l'autre"], "autre",
                 "The pair is « d'une part… d'autre part »."),
             gap("Il a menti. ___, je ne lui fais plus confiance.", "He lied. Consequently, I no longer trust him.", ["Par conséquent", "Pourtant", "D'ailleurs"], "Par conséquent",
                 "A consequence: « par conséquent »."),
@@ -148,7 +148,7 @@ LESSONS = [
         ],
         [
             gap("J'___ dû partir plus tôt.", "I should have left earlier.", ["aurais", "avais", "aurai"], "aurais",
-                "Regret: past conditional of « devoir », j'aurais dû."),
+                "Regret: past conditional of « devoir », j'aurais dû. « J'avais dû partir » would mean I'd had to leave."),
             gap("Si tu m'avais appelé, je ___ venu.", "If you'd called me, I would have come.", ["serais", "aurais", "étais"], "serais",
                 "« Venir » takes « être », so its past conditional is « je serais venu »."),
             gap("Si j'___ su, je ne serais pas venu.", "If I'd known, I wouldn't have come.", ["avais", "aurais", "ai"], "avais",
@@ -377,7 +377,7 @@ LESSONS = [
                 "« Faire le point » means to take stock."),
             gap("Quel est l'ordre du ___ ?", "What's the agenda?", ["jour", "temps", "travail"], "jour",
                 "The agenda is « l'ordre du jour »."),
-            gap("Je m'en ___ dès demain.", "I'll take care of it tomorrow.", ["occupe", "prends", "fais"], "occupe",
+            gap("Je m'en ___ dès demain.", "I'll take care of it first thing tomorrow.", ["occupe", "prends", "fais"], "occupe",
                 "« S'occuper de » becomes « s'en occuper ». « Je m'en charge » says the same. « S'en prendre à » means to blame or attack someone.",
                 accept=["charge"]),
             reply("Quelqu'un a une question ?", "Does anyone have a question?",
@@ -467,7 +467,7 @@ LESSONS = [
         "c1-emphasis", "Add emphasis", "Mettre en relief",
         "Highlight what matters with cleft sentences and dislocation.",
         "Mettre en valeur l'essentiel avec les tournures emphatiques.",
-        "French stresses a word not with the voice but with structure. « C'est… qui / que » singles something out: « C'est Marie qui a gagné ». "
+        "French often stresses a word with the structure of the sentence, where English would use the voice. « C'est… qui / que » singles something out: « C'est Marie qui a gagné ». "
         "« Ce qui… c'est » and « ce que… c'est » build up to the point: « Ce qui m'énerve, c'est le bruit ». Spoken French also moves the topic "
         "to the front or the end with a pronoun: « Le chocolat, j'adore ça ».",
         "important essentiel vraiment surtout",
@@ -481,7 +481,7 @@ LESSONS = [
         ],
         [
             ("Julie", "C'est toi qui as mangé le dernier croissant ?", "Was it you who ate the last croissant?"),
-            ("Ben", "Non, c'est Léo. Moi, je n'aime pas les croissants.", "No, it was Léo. Me, I don't like croissants."),
+            ("Ben", "Non, c'est Léo. Moi, je n'aime pas les croissants.", "No, it was Léo. I don't like croissants."),
             ("Julie", "Ce qui m'étonne, c'est qu'il n'en reste jamais.", "What surprises me is that there are never any left."),
             ("Ben", "Ce qu'il faudrait, c'est en acheter plus !", "What we need is to buy more!"),
         ],
@@ -601,8 +601,8 @@ LESSONS = [
             ("Clara", "À la fin, tout le monde a applaudi !", "At the end, everyone clapped!"),
         ],
         [
-            gap("___-toi que j'ai gagné au loto !", "Believe it or not, I won the lottery!", ["Figure", "Imagine-toi", "Pense"], "Figure",
-                "« Figure-toi que » is the classic hook."),
+            gap("___-toi que j'ai gagné au loto !", "Believe it or not, I won the lottery!", ["Figure", "Raconte", "Pense"], "Figure",
+                "« Figure-toi que » is the classic hook.", accept=["Imagine"]),
             gap("Il m'est ___ une histoire bizarre.", "Something weird happened to me.", ["arrivé", "passé", "venu"], "arrivé",
                 "« Il m'est arrivé » means something happened to me."),
             gap("Et ___, la porte s'ouvre toute seule.", "And then the door opens by itself.", ["là", "puis donc", "après que"], "là",
@@ -661,8 +661,8 @@ LESSONS = [
                 "The passé simple of « lire » is « lut »."),
             gap("Ils ___ heureux et eurent beaucoup d'enfants.", "They lived happily and had many children.", ["vécurent", "vivèrent", "vivaient"], "vécurent",
                 "The fairy-tale ending: « ils vécurent heureux »."),
-            gap("Napoléon ___ en 1769.", "Napoleon was born in 1769.", ["naquit", "naissa", "naît"], "naquit",
-                "« Naître » has an irregular passé simple: naquit."),
+            gap("Napoléon ___ en 1769.", "Napoleon was born in 1769.", ["naquit", "naissa", "naquis"], "naquit",
+                "« Naître » has an irregular passé simple: il naquit. « Naquis » goes with je."),
             reply("« Il vint, il vit, il vainquit. » C'est quel temps ?", "'He came, he saw, he conquered.' Which tense is it?",
                   ["Le passé simple.", "L'imparfait.", "Le futur."], "Le passé simple.",
                   "The passé simple.", "« Vint », « vit » and « vainquit » are passé simple forms."),
@@ -694,7 +694,7 @@ LESSONS = [
         "b2-animal-idioms", "Animal idioms", "Les expressions avec des animaux",
         "Understand and use the animal idioms French speakers use in everyday conversation.",
         "Comprendre et employer les expressions avec des animaux de la conversation courante.",
-        "French animals rarely match English ones: a frog in the throat is « un chat dans la gorge », and pigs flying is « quand les poules "
+        "French animals often don't match English ones: a frog in the throat is « un chat dans la gorge », and pigs flying is « quand les poules "
         "auront des dents ». Don't translate the animal, learn the whole picture. Comparisons with « comme » (têtu comme une mule, "
         "muet comme une carpe) are the easiest way to start.",
         "#chat-dans-la-gorge #faim-de-loup #froid-de-canard #chair-de-poule #quand-les-poules-auront-des-dents #memoire-d-elephant "
@@ -702,7 +702,7 @@ LESSONS = [
         [
             ("J'ai un chat dans la gorge.", "I've got a frog in my throat."),
             ("Il fait un froid de canard ce matin.", "It's freezing cold this morning."),
-            ("Après le sport, j'ai une faim de loup.", "After sport, I'm starving."),
+            ("Après le sport, j'ai une faim de loup.", "After exercise, I'm always starving."),
             ("Cette musique me donne la chair de poule.", "This music gives me goosebumps."),
             ("Elle a une mémoire d'éléphant.", "She has a memory like an elephant."),
             ("Lui, à l'heure ? Quand les poules auront des dents !", "Him, on time? When pigs fly!"),
@@ -719,10 +719,10 @@ LESSONS = [
                 "In French it's a cat, not a frog: « avoir un chat dans la gorge »."),
             gap("Couvre-toi, il fait un froid de ___.", "Wrap up, it's freezing cold.", ["canard", "mouton", "poule"], "canard",
                 "« Un froid de canard » is bitter cold."),
-            gap("J'ai une faim de ___ !", "I'm starving!", ["loup", "lion", "cochon"], "loup",
+            gap("J'ai une faim de ___ !", "I'm starving!", ["loup", "souris", "cochon"], "loup",
                 "« Avoir une faim de loup » is to be ravenous."),
             gap("Inutile d'insister, il est têtu comme une ___.", "No point insisting, he's stubborn as a mule.", ["mule", "vache", "chèvre"], "mule",
-                "« Têtu comme une mule » matches the English."),
+                "« Têtu comme une mule » matches the English. « Une bourrique », a donkey, is said too.", accept=["bourrique"]),
             gap("Sur scène, elle est comme un ___ dans l'eau.", "On stage, she's in her element.", ["poisson", "canard", "chat"], "poisson",
                 "« Comme un poisson dans l'eau » means completely at ease."),
             reply("Tiens, voilà Marie !", "Look, here's Marie!",
@@ -733,7 +733,7 @@ LESSONS = [
                   "Quand les poules auront des dents !", "When pigs fly!", "It means something will never happen."),
             build("Cette chanson me donne la chair de poule.", "This song gives me goosebumps.", extra=["peau"]),
             build("Il n'y a pas un chat dans la rue.", "There isn't a soul in the street.", extra=["chien"]),
-            translate("I'm starving.", "J'ai une faim de loup.", accept=["J'ai une faim de loup !", "Je meurs de faim."]),
+            translate("I'm starving.", "J'ai une faim de loup.", accept=["J'ai une faim de loup !", "Je meurs de faim.", "Je crève de faim.", "Je suis affamé.", "Je suis affamée."]),
         ],
         more=[
             section("Comparisons with comme", "Les comparaisons avec « comme »",
@@ -889,7 +889,7 @@ LESSONS = [
         [
             ("Selon la police, le suspect aurait quitté le pays.", "According to the police, the suspect has reportedly left the country."),
             ("Le ministre démissionnerait dans les prochains jours.", "The minister is said to be resigning in the next few days."),
-            ("D'après un témoin, l'incendie aurait commencé vers minuit.", "According to a witness, the fire started at around midnight."),
+            ("D'après un témoin, l'incendie aurait commencé vers minuit.", "According to a witness, the fire reportedly started at around midnight."),
             ("L'information n'a pas encore été confirmée.", "The report hasn't been confirmed yet."),
             ("Tu as vu les infos ce matin ?", "Did you see the news this morning?", "In Québec: les nouvelles."),
             ("Il paraît que la grève va durer.", "Apparently the strike is going to go on."),

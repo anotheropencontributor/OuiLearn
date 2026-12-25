@@ -33,7 +33,7 @@ A1 = [
             ("Tu veux du pain ?", "Do you want some bread?"),
             ("Je bois de l'eau.", "I drink water.", "Before a vowel or a silent h, du and de la become de l'."),
             ("Il y a des pommes sur la table.", "There are apples on the table."),
-            ("Je ne mange pas de viande.", "I don't eat meat.", "After a negative, un, une, du, de la and des become de (d' before a vowel)."),
+            ("Je ne mange pas de viande.", "I don't eat meat.", "After a negative, un, une, du, de la and des become de (d' before a vowel). After être they stay: « ce n'est pas du sucre »."),
         ],
         [
             ("Paul", "Tu veux du café ou du thé ?", "Do you want coffee or tea?"),
@@ -44,7 +44,7 @@ A1 = [
         ],
         [
             gap("Tu veux ___ pain ?", "Do you want some bread?", ["du", "le", "des"], "du",
-                "You mean an amount of bread, so « du ». « Le pain » would be bread in general."),
+                "You mean an amount of bread, so « du ». « Tu veux le pain ? » would offer the bread you can both see."),
             gap("J'adore ___ chocolat.", "I love chocolate.", ["le", "du", "un"], "le",
                 "After adorer, aimer and détester you talk about the thing in general, so « le »."),
             gap("Je ne mange pas ___ viande.", "I don't eat meat.", ["de", "de la", "la"], "de",
@@ -85,7 +85,7 @@ A1 = [
         "Poser des questions fermées et des questions avec où, quand, comment, combien et pourquoi.",
         "In speech, the simplest question is a statement said with a rising voice: « Tu es prêt ? ». Putting « est-ce que » in front "
         "works everywhere: « Est-ce que tu es prêt ? ». Turning the verb and subject round (« Es-tu prêt ? ») is more formal and "
-        "common in writing. A question word goes first with est-ce que, or at the end in casual speech: « Tu habites où ? ».",
+        "common in writing, though in Québec it's everyday speech with tu and vous. A question word goes first with est-ce que, or at the end in casual speech: « Tu habites où ? ».",
         "#est-ce-que quand comment combien pourquoi question demander répondre",
         [
             ("Est-ce que tu parles anglais ?", "Do you speak English?"),
@@ -133,7 +133,7 @@ A1 = [
                     ]),
             section("Formal questions", "Les questions soutenues",
                     "In formal speech and in writing, the subject pronoun goes after the verb, joined by a hyphen. When the verb "
-                    "ends in a vowel before « il » or « elle », add « -t- » to make it easier to say.",
+                    "ends in a vowel before « il », « elle », or « on », add « -t- » to make it easier to say.",
                     [
                         ("Parlez-vous français ?", "Do you speak French?"),
                         ("Où habite-t-elle ?", "Where does she live?"),
@@ -163,7 +163,7 @@ A1 = [
             ("Théo", "D'accord. Qu'est-ce que je fais ?", "OK. What shall I do?"),
             ("Maman", "Coupe les tomates et mets-les dans le saladier.", "Cut the tomatoes and put them in the bowl."),
             ("Théo", "Et après ?", "And then?"),
-            ("Maman", "Après, ne mange pas tout le fromage !", "Then, don't eat all the cheese!"),
+            ("Maman", "Après, ne mange pas tout le fromage !", "After that, don't eat all the cheese!"),
         ],
         [
             gap("___ à droite au feu.", "Turn right at the lights.", ["Tournez", "Tournes", "Tourner"], "Tournez",
@@ -395,7 +395,7 @@ A2 = [
         "a2-object-pronouns", "Use le, la and les", "Les pronoms le, la, les",
         "Avoid repeating a noun with le, la, les, me, te, nous and vous.",
         "Éviter de répéter un nom avec le, la, les, me, te, nous et vous.",
-        "Object pronouns go before the verb, not after it as in English: « je la vois » (I see her). « Le » and « la » become « l' » "
+        "Object pronouns go before the verb, not after it as in English: « je la vois » (I see her). Only a positive command puts them after: « prends-le ». « Le » and « la » become « l' » "
         "before a vowel. With a verb and an infinitive, the pronoun goes before the infinitive: « je vais le faire ». In the passé "
         "composé it goes before avoir, and the participle agrees with a feminine or plural pronoun: « je l'ai vue ».",
         "voir connaître chercher trouver appeler aider entendre",
@@ -499,7 +499,7 @@ A2 = [
         ],
         more=[
             section("Qui or que?", "Qui ou que ?",
-                    "Look at what comes next. A verb straight after means « qui »; a subject such as je, tu, Marie or les enfants "
+                    "Look at what comes next. A verb means « qui », even with ne, me, or le in front of it; a subject such as je, tu, Marie, or les enfants "
                     "means « que ».",
                     [
                         ("Le train qui part à midi est complet.", "The train that leaves at noon is full."),
@@ -555,8 +555,8 @@ A2 = [
         ],
         more=[
             section("In the past", "Au passé",
-                    "« Ne » goes before avoir or être, and « pas, jamais, rien, plus » before the participle. « Personne » is the "
-                    "exception: it goes after the participle.",
+                    "« Ne » goes before avoir or être, and « pas, jamais, rien, plus » before the participle. « Personne » goes "
+                    "after the participle.",
                     [
                         ("Je n'ai jamais vu la mer.", "I've never seen the sea."),
                         ("On n'a rien mangé.", "We didn't eat anything."),
@@ -798,7 +798,7 @@ B1 = [
                   "Les comes before lui, and rendues agrees with les (the keys)."),
             build("Je te le promets.", "I promise you.", extra=["lui"]),
             build("Il ne m'en a pas parlé.", "He didn't talk to me about it.", extra=["y"]),
-            translate("Give it to me.", "Donne-le-moi.", accept=["Donnez-le-moi.", "Donne-la-moi.", "Donnez-la-moi."]),
+            translate("Give it to me (with two pronouns).", "Donne-le-moi.", accept=["Donnez-le-moi.", "Donne-la-moi.", "Donnez-la-moi."]),
             translate("You're welcome.", "Je vous en prie.", accept=["Je t'en prie.", "De rien.", "Il n'y a pas de quoi.", "Pas de quoi."]),
         ],
         more=[
@@ -886,8 +886,8 @@ B1 = [
         "Use the subjunctive after il faut que, je veux que, pour que and avant que.",
         "Employer le subjonctif après il faut que, je veux que, pour que et avant que.",
         "The subjunctive follows « que » when the first part of the sentence expresses a need, a wish or a purpose: « il faut que tu "
-        "viennes ». To make it, take the « ils » form of the present, drop -ent and add -e, -es, -e, -ions, -iez, -ent: ils partent, que je "
-        "parte. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir "
+        "viennes ». To make it, take the « ils » form of the present, drop -ent and add -e, -es, -e or -ent: ils partent, que je "
+        "parte. With « nous » and « vous » it looks like the imparfait: que nous partions. A few common verbs are irregular: être (que je sois), avoir (que j'aie), aller (que j'aille), faire (que je fasse), pouvoir "
         "(que je puisse), savoir (que je sache), vouloir (que je veuille). When both parts have the same subject, use the infinitive: « je "
         "veux partir », never « je veux que je parte ».",
         "#il-faut-que vouloir #afin-de #avant-de-infinitif falloir",
@@ -1083,7 +1083,7 @@ B2 = [
         "Relier des idées avec dont, lequel et ses formes.",
         "« Dont » stands for « de » and what follows it: « le livre dont je parle » (parler de), « l'homme dont la fille est actrice » "
         "(whose). After other prepositions, use « lequel, laquelle, lesquels, lesquelles », which agree with the noun: « la table sur "
-        "laquelle ». With « à » and « de » they merge: « auquel », « duquel ». For people, « qui » after a preposition is more usual: "
+        "laquelle ». With « à » and « de » they merge, except « laquelle »: « auquel », « duquel », but « à laquelle ». For people, « qui » after a preposition is more usual: "
         "« l'ami avec qui je voyage ».",
         "besoin #lx-souvenir-verb raison projet entreprise problème tenir",
         [
@@ -1104,14 +1104,14 @@ B2 = [
             ("La directrice", "Bon, j'appelle leur service client.", "Right, I'll call their customer service."),
         ],
         [
-            gap("C'est le film ___ je t'ai parlé.", "It's the film I told you about.", ["dont", "que", "duquel"], "dont",
+            gap("C'est le film ___ je t'ai parlé.", "It's the film I told you about.", ["dont", "que", "auquel"], "dont",
                 "Parler de, so « dont »."),
             gap("La chaise sur ___ tu es assis est cassée.", "The chair you're sitting on is broken.", ["laquelle", "lequel", "dont"], "laquelle",
                 "Sur, and chaise is feminine: « laquelle »."),
             gap("C'est un problème ___ je pense souvent.", "It's a problem I often think about.", ["auquel", "dont", "lequel"], "auquel",
                 "Penser à, so à and lequel make « auquel »."),
             gap("Mon voisin, ___ la fille est médecin, m'a aidé.", "My neighbour, whose daughter is a doctor, helped me.",
-                ["dont", "duquel", "que"], "dont", "Whose is « dont », and the noun after it keeps its article."),
+                ["dont", "qui", "que"], "dont", "Whose is « dont », and the noun after it keeps its article."),
             reply("Tu as tout ce qu'il te faut ?", "Have you got everything you need?",
                   ["Oui, j'ai tout ce dont j'ai besoin.", "Oui, j'ai tout ce que j'ai besoin.", "Oui, j'ai tout ce qui j'ai besoin."],
                   "Oui, j'ai tout ce dont j'ai besoin.", "Yes, I've got everything I need.",
@@ -1147,7 +1147,7 @@ B2 = [
         "Comparer des points de vue et des choses avec le mien, le vôtre et celui de.",
         "Possessive pronouns agree with the thing, like possessive adjectives: « le mien, la mienne, les miens, les miennes ». « Le "
         "nôtre » and « le vôtre » have a circumflex, unlike « notre » and « votre », and their o is closed, as in « eau ». With « à » "
-        "and « de » they merge: « au mien », « du vôtre ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui "
+        "and « de », « le » and « les » merge: « au mien », « du vôtre », but « à la mienne ». When the owner is a noun, use « celui de, celle de »: « mon avis et celui "
         "de Marie ». In a discussion they let you set two positions side by side without repeating the noun.",
         "avis point:nom argument position idée opinion faute",
         [
@@ -1155,7 +1155,7 @@ B2 = [
             ("Nos arguments sont plus solides que les leurs.", "Our arguments are stronger than theirs."),
             ("Mon idée rejoint la vôtre sur un point.", "My idea agrees with yours on one point."),
             ("Je préfère ma méthode à celle de mon collègue.", "I prefer my method to my colleague's."),
-            ("À chacun le sien.", "To each their own."),
+            ("À chacun le sien.", "Each to their own."),
             ("Je ne parle pas de votre projet, je parle du nôtre.", "I'm not talking about your project, I'm talking about ours."),
         ],
         [
@@ -1185,7 +1185,7 @@ B2 = [
         ],
         more=[
             section("Forms and contractions", "Formes et contractions",
-                    "Each pronoun has four forms. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du "
+                    "Le mien, le tien, and le sien have four forms; le nôtre, le vôtre, and le leur have three, with one plural for both genders. With « à » and « de », « le » and « les » merge as usual: au mien, aux tiens, du "
                     "sien, des leurs. A few set phrases use them too.",
                     [
                         ("Je pense à mes enfants et vous aux vôtres.", "I'm thinking of my children and you of yours."),
@@ -1335,7 +1335,7 @@ B2 = [
         "Dire qu'on fait faire quelque chose, ou qu'on fait agir quelqu'un.",
         "« Faire » and an infinitive means to have something done or to make someone do it: « je fais réparer ma voiture » (I'm having "
         "my car repaired), « il me fait rire » (he makes me laugh). Pronouns go before « faire », not before the infinitive: « je la "
-        "fais réparer ». « Se faire » and an infinitive is for things done to you or for you: « je me suis fait couper les cheveux ». "
+        "fais réparer » (after it in a positive command: « fais-la réparer »). « Se faire » and an infinitive is for things done to you or for you: « je me suis fait couper les cheveux ». "
         "« Laisser » works the same way: « laisse-moi parler ».",
         "réparer couper rire laisser laver signer attendre",
         [
@@ -1486,7 +1486,8 @@ B2 = [
                   "Oui, je les ai mises sur la table.", "Yes, I put them on the table.",
                   "« Les » stands for « les lunettes », feminine plural, and comes before the verb: mises."),
             build("Les photos que j'ai prises sont floues.", "The photos I took are blurred.", extra=["pris"]),
-            build("Je l'ai lue hier.", "I read it yesterday.", extra=["lu"]),
+            build("Je l'ai lue hier.", "I read it yesterday (the letter).", extra=["lu"],
+                  why="« L' » stands for « la lettre », feminine, and comes before the verb: lue."),
             translate("The decision we made.", "La décision que nous avons prise.", accept=["La décision qu'on a prise.",
                               "La décision que l'on a prise."],
                       why="« La décision » comes before the verb through « que », so the participle agrees: prise."),
@@ -1496,7 +1497,7 @@ B2 = [
                     "Most participles sound the same with or without the agreement (mangé, mangée). Those ending in a consonant change "
                     "the sound: pris, prise; fait, faite; mis, mise; dit, dite; écrit, écrite; ouvert, ouverte.",
                     [
-                        ("La tarte, c'est moi qui l'ai faite.", "The tart, I made it."),
+                        ("La tarte, c'est moi qui l'ai faite.", "I'm the one who made the tart."),
                         ("Les choses qu'il a dites m'ont blessée.", "The things he said hurt me."),
                         ("Cette lettre, c'est lui qui l'a écrite.", "That letter, he's the one who wrote it."),
                     ]),
@@ -1523,14 +1524,14 @@ B2 = [
             ("Je vous écris afin de confirmer notre rendez-vous.", "I am writing to confirm our appointment."),
             ("Parle doucement pour que le bébé ne se réveille pas.", "Speak quietly so the baby doesn't wake up."),
             ("Il est parti tôt de peur de rater son train.", "He left early for fear of missing his train."),
-            ("Range tes affaires de façon à laisser le passage.", "Put your things away so as to leave room to get past."),
+            ("Range tes affaires de façon à laisser le passage libre.", "Put your things away so as to leave the way clear."),
             ("Elle suit des cours en vue d'un examen.", "She's taking classes with an exam in mind."),
         ],
         [
             ("Inès", "Pourquoi tu apprends l'allemand ?", "Why are you learning German?"),
             ("Paul", "Pour travailler à Berlin l'année prochaine.", "To work in Berlin next year."),
             ("Inès", "Ah, et tu prends des cours ?", "Oh, and are you taking classes?"),
-            ("Paul", "Oui, le soir, afin que mon niveau soit correct avant de partir.", "Yes, in the evenings, so that my level is decent before I go."),
+            ("Paul", "Oui, le soir, afin que mon niveau soit correct avant mon départ.", "Yes, in the evenings, so that my level is decent before I go."),
         ],
         [
             gap("Je t'explique ___ tu comprennes.", "I'm explaining so that you understand.", ["pour que", "pour", "parce que"], "pour que",

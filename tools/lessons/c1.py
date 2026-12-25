@@ -25,7 +25,7 @@ LESSONS = [
         ],
         [
             gap("En registre soutenu, « il est mort » devient « il est ___ ».", "In formal register, 'he died' becomes 'he passed away'.", ["décédé", "crevé", "parti"], "décédé",
-                "« Décéder » is the formal verb; « crever » is crude and rude when said of people."),
+                "« Décéder » is the formal verb; « crever » is crude and rude when said of people. « Parti » is a gentle way to say it, not a formal one."),
             gap("Je vous saurais ___ de bien vouloir me répondre.", "I would be grateful if you would kindly reply.", ["gré", "merci", "reconnaissant"], "gré",
                 "The fixed formula is « savoir gré à quelqu'un de »."),
             gap("Dépêche-toi ! → Familier : ___-toi !", "Hurry up! → Casual: Get a move on!", ["Grouille", "Hâte", "Lève"], "Grouille",
@@ -259,8 +259,8 @@ LESSONS = [
             gap("Tu as cassé le vase ? Bravo, c'est ___ !", "You broke the vase? Well done, very smart!", ["malin", "malheureux", "mauvais"], "malin",
                 "« C'est malin ! » is ironic: it means that was stupid."),
             reply("Il faudrait peut-être partir plus tôt pour éviter les bouchons.", "Maybe we should leave earlier to avoid the traffic.",
-                  ["C'est pas faux.", "C'est faux, pas.", "Ce n'est pas bête du tout, non."], "C'est pas faux.",
-                  "Fair point.", "« C'est pas faux » agrees in a relaxed, slightly humorous way."),
+                  ["C'est pas faux.", "C'est faux, pas.", "Bravo, c'est malin !"], "C'est pas faux.",
+                  "Fair point.", "« C'est pas faux » agrees in a relaxed, slightly humorous way. « Bravo, c'est malin ! » would tell the other person they'd done something stupid."),
             gap("Il pleut depuis trois semaines. Superbe, l'___ !", "It's been raining for three weeks. Great summer!", ["été", "hiver", "automne"], "été",
                 "Praising a summer that should be sunny is the irony; rain in winter or autumn is nothing to remark on."),
             build("Ce n'est pas bête, ton idée.", "That's a clever idea of yours.", extra=["malin"]),
@@ -296,7 +296,7 @@ LESSONS = [
         [
             ("Il devait venir ; or, il n'est jamais arrivé.", "He was supposed to come; yet he never arrived."),
             ("Le dossier est incomplet. Dès lors, il ne peut être accepté.", "The file is incomplete. Therefore it cannot be accepted."),
-            ("Il est fatigué ; en effet, il n'a pas dormi.", "He's tired; indeed, he hasn't slept."),
+            ("Il est fatigué ; en effet, il n'a pas dormi.", "He's tired; the fact is, he hasn't slept."),
             ("Je ne l'aime pas. D'ailleurs, personne ne l'aime.", "I don't like him. Besides, nobody does."),
             ("Faute de temps, nous n'avons pas pu tout voir.", "For lack of time, we couldn't see everything."),
             ("Je préfère partir tôt, quitte à attendre à l'aéroport.", "I'd rather leave early, even if it means waiting at the airport."),
@@ -310,7 +310,7 @@ LESSONS = [
         [
             gap("Tous les hommes sont mortels ; ___, Socrate est un homme.", "All men are mortal; now, Socrates is a man.", ["or", "donc", "en effet"], "or",
                 "« Or » introduces the new fact that the reasoning turns on."),
-            gap("Il a raté le train. ___, il n'avait pas mis de réveil.", "He missed the train. Indeed, he hadn't set an alarm.", ["En effet", "Or", "Dès lors"], "En effet",
+            gap("Il a raté le train. ___, il n'avait pas mis de réveil.", "He missed the train. The fact is, he hadn't set an alarm.", ["En effet", "Or", "Dès lors"], "En effet",
                 "« En effet » confirms by explaining."),
             gap("___ de moyens, le projet a été abandonné.", "For lack of funds, the project was abandoned.", ["Faute", "Quitte", "Manque"], "Faute",
                 "« Faute de » + noun means for lack of."),
@@ -468,7 +468,7 @@ LESSONS = [
         "A French essay turns its subject into a question, « la problématique », in the introduction, then answers it in two or three "
         "parts. The classic plan is « thèse, antithèse, synthèse »: one view, the opposite view, then a position that goes beyond both. "
         "Each part opens and closes with a link sentence. In Québec, cégep students write « la dissertation critique », which takes "
-        "one side and defends it.",
+        "a position on a given statement and defends it.",
         "dissertation thèse argument conclusion introduction plan démontrer #certes #d-une-part-d-autre-part #en-definitive #dans-la-mesure-ou",
         [
             ("On peut se demander dans quelle mesure le progrès technique rend plus libre.", "One may ask to what extent technical progress makes us freer."),
@@ -541,7 +541,7 @@ LESSONS = [
         ],
         [
             ("Chloé", "Tu peux m'aider ? Je ne comprends rien à ce courrier des impôts.", "Can you help me? I can't make head or tail of this letter from the tax office."),
-            ("Antoine", "Voyons. « Vous êtes prié de régulariser votre situation sous trente jours. »", "Let's see. 'You are requested to settle your situation within thirty days.'"),
+            ("Antoine", "Voyons. « Vous êtes priée de régulariser votre situation sous trente jours. »", "Let's see. 'You are requested to settle your situation within thirty days.'"),
             ("Chloé", "Ça veut dire quoi, régulariser ?", "What does 'régulariser' mean?"),
             ("Antoine", "Il faut que tu envoies le document qui manque. Sinon, il y aura une pénalité.", "You need to send the missing document. Otherwise there'll be a penalty."),
         ],

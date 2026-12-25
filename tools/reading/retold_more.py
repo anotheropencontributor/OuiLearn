@@ -270,7 +270,7 @@ MORE_RETOLD = [
         note="Retold in simple A2 French after the fable that opens La Fontaine's third book (1668). He presents it as a story the poet Malherbe told a friend; the tale itself is much older. Its lesson: you can't please everyone, so do what you think is right.",
         glossary=[("meunier", "miller"), ("âne", "donkey"), ("honte", "shame"), ("passants", "passers-by"), ("se moque de", "laughs at (se moquer de)"),
                   ("bêtes", "stupid")],
-        lessons=["a2-went", "a2-object-pronouns"],
+        lessons=["a2-plans", "a2-object-pronouns"],
         questions=[
             ("Où vont le meunier et son fils ?", "Where are the miller and his son going?", ["au marché", "à l'école", "au moulin"], "au marché",
              "« Un meunier et son fils vont au marché pour vendre leur âne. »"),

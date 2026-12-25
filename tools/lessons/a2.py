@@ -19,7 +19,7 @@ LESSONS = [
         [
             ("Inès", "Alors, ce week-end ?", "So, how was the weekend?"),
             ("Théo", "Super ! J'ai fait une randonnée avec mon frère. Et toi ?", "Great! I went hiking with my brother. And you?"),
-            ("Inès", "Moi, j'ai lu et j'ai regardé une série.", "Me, I read and watched a series."),
+            ("Inès", "Moi, j'ai lu et j'ai regardé une série.", "I read and watched a series."),
             ("Théo", "Tu as regardé quoi ?", "What did you watch?"),
             ("Inès", "Une série policière. J'ai adoré !", "A crime series. I loved it!"),
         ],
@@ -145,7 +145,7 @@ LESSONS = [
             gap("Nous ___ couchons tard.", "We go to bed late.", ["nous", "se", "vous"], "nous",
                 "With « nous », the pronoun is « nous » too: nous nous couchons."),
             gap("Elle s'est ___ à six heures.", "She woke up at six.", ["réveillée", "réveillé", "réveiller"], "réveillée",
-                "Reflexive verbs take « être » in the past, so the participle agrees: réveillée."),
+                "Reflexive verbs take « être » in the past, and here the participle agrees with « elle »: réveillée."),
             reply("Tu te couches à quelle heure ?", "What time do you go to bed?",
                   ["Vers minuit.", "Je me lève.", "Le matin."], "Vers minuit.",
                   "Around midnight.", "You give a time."),
@@ -157,7 +157,8 @@ LESSONS = [
         more=[
             section("In the past", "Au passé",
                     "Reflexive verbs always take « être » in the passé composé, with the pronoun in front: « je me suis levé », "
-                    "« elle s'est habillée », « nous nous sommes dépêchés ».",
+                    "« elle s'est habillée », « nous nous sommes dépêchés ». When a part of the body follows, the participle doesn't agree: "
+                    "« elle s'est brossé les dents ».",
                     [
                         ("Je me suis levé tard ce matin.", "I got up late this morning."),
                         ("Elle s'est dépêchée.", "She hurried."),
@@ -217,7 +218,8 @@ LESSONS = [
                     "a dish contains something.",
                     [
                         ("Sans oignons, s'il vous plaît.", "Without onions, please."),
-                        ("Je suis allergique aux noix.", "I'm allergic to nuts."),
+                        ("Je suis allergique aux noix.", "I'm allergic to nuts.",
+                         "In France « noix » alone can be taken to mean walnuts. « Fruits à coque » covers tree nuts, but not peanuts, which are « les arachides »."),
                         ("Est-ce qu'il y a du gluten dedans ?", "Is there gluten in it?"),
                         ("Vous avez un plat végétarien ?", "Do you have a vegetarian dish?"),
                     ]),
@@ -249,7 +251,7 @@ LESSONS = [
         [
             ("Médecin", "Qu'est-ce qui ne va pas ?", "What's wrong?"),
             ("Patient", "J'ai mal à la gorge et j'ai de la fièvre.", "I have a sore throat and a temperature."),
-            ("Médecin", "Depuis quand ?", "Since when?"),
+            ("Médecin", "Depuis quand ?", "How long have you had it?"),
             ("Patient", "Depuis trois jours.", "For three days."),
             ("Médecin", "Vous avez une angine. Reposez-vous et buvez beaucoup d'eau.", "You have a throat infection. Rest and drink lots of water."),
         ],
@@ -564,7 +566,7 @@ LESSONS = [
             gap("Vous faites quelle ___ ?", "What shoe size are you?", ["pointure", "taille", "mesure"], "pointure",
                 "Shoe size is « la pointure »; clothes size is « la taille »."),
             gap("Cette robe ne me ___ pas.", "This dress doesn't suit me.", ["va", "fait", "plaît"], "va",
-                "« Aller » means to fit or suit: ça me va."),
+                "« Aller » means to fit or suit: ça me va. « Elle ne me plaît pas » means you don't like it."),
             reply("Ça vous va ?", "Does it fit?",
                   ["Non, c'est un peu grand.", "Oui, je vais bien.", "Non, je ne vais pas."], "Non, c'est un peu grand.",
                   "No, it's a bit big.", "The question is about the fit."),
@@ -574,8 +576,8 @@ LESSONS = [
         ],
         more=[
             section("Colours", "Les couleurs",
-                    "Colours go after the noun and agree: une chemise blanche, des chaussures noires. Colours named after things don't change: "
-                    "des pulls marron, des sacs orange.",
+                    "Colours go after the noun and agree: une chemise blanche, des chaussures noires. Most colours named after things don't change: "
+                    "des pulls marron, des sacs orange. « Rose » does: des robes roses.",
                     [
                         ("Je cherche une chemise blanche.", "I'm looking for a white shirt."),
                         ("Ces chaussures noires sont belles.", "These black shoes are nice."),
@@ -585,7 +587,7 @@ LESSONS = [
             section("Paying and returns", "Payer et rendre",
                     "« Les soldes » are the sales. « Rembourser » is to refund, « échanger » to exchange. Keep « le ticket de caisse » (receipt).",
                     [
-                        ("C'est en solde ?", "Is it on sale?"),
+                        ("C'est en solde ?", "Is it in the sale?"),
                         ("Je voudrais échanger ce pull.", "I'd like to exchange this jumper."),
                         ("Vous pouvez me rembourser ?", "Can you give me a refund?"),
                     ]),
@@ -616,10 +618,10 @@ LESSONS = [
         [
             gap("Quand je ___ grand, je serai pompier.", "When I grow up, I'll be a firefighter.", ["serai", "suis", "serais"], "serai",
                 "After « quand » about the future, French uses the future: quand je serai."),
-            gap("Nous ___ en Italie l'été prochain.", "We'll go to Italy next summer.", ["irons", "allerons", "allons aller"], "irons",
-                "The future stem of « aller » is ir-: nous irons."),
-            gap("Tu ___ le temps demain ?", "Will you have time tomorrow?", ["auras", "avras", "aurais"], "auras",
-                "The future stem of « avoir » is aur-."),
+            gap("Nous ___ en Italie l'été prochain.", "We'll go to Italy next summer.", ["irons", "allerons", "iront"], "irons",
+                "The future stem of « aller » is ir-, and « nous » takes -ons: nous irons. « Iront » goes with ils."),
+            gap("Tu ___ le temps demain ?", "Will you have time tomorrow?", ["auras", "avras", "aura"], "auras",
+                "The future stem of « avoir » is aur-, and « tu » takes -as: tu auras. « Aura » sounds the same but goes with il."),
             reply("Tu viendras à la fête ?", "Will you come to the party?",
                   ["Oui, je viendrai avec Léa.", "Oui, je venais avec Léa.", "Oui, je suis venu avec Léa."], "Oui, je viendrai avec Léa.",
                   "Yes, I'll come with Léa.", "The question is in the future, so is the answer."),
@@ -676,15 +678,15 @@ LESSONS = [
             ("Amira", "C'est vrai. Et on y mange mieux !", "True. And the food's better there!"),
         ],
         [
-            gap("Ce restaurant est ___ que l'autre.", "This restaurant is better than the other one.", ["meilleur", "plus bon", "mieux"], "meilleur",
-                "« Bon » becomes « meilleur », never « plus bon »."),
+            gap("C'est un ___ restaurant que l'autre.", "It's a better restaurant than the other one.", ["meilleur", "plus bon", "mieux"], "meilleur",
+                "« Bon » becomes « meilleur », never « plus bon ». « Mieux » is for « bien », and it doesn't go before a noun."),
             gap("Il parle anglais ___ que moi.", "He speaks English better than me.", ["mieux", "meilleur", "plus bien"], "mieux",
                 "« Bien » (well, with a verb) becomes « mieux »."),
             gap("Le métro est ___ rapide que le bus.", "The metro is faster than the bus.", ["plus", "plus de", "très"], "plus",
                 "« Plus » + adjective + « que »."),
             reply("C'est le meilleur film de l'année ?", "Is it the best film of the year?",
                   ["Pour moi, oui !", "Oui, il est mieux.", "Oui, plus que."], "Pour moi, oui !",
-                  "For me, yes!", "The other two aren't complete answers."),
+                  "For me, yes!", "« Il est mieux » compares it with one other film, and « plus que » needs something after it."),
             build("Le train est moins cher que l'avion.", "The train is cheaper than the plane.", extra=["de"]),
             build("Elle est aussi grande que son frère.", "She's as tall as her brother.", extra=["comme"]),
             translate("Paris is bigger than Lyon.", "Paris est plus grand que Lyon.", accept=["Paris est plus grande que Lyon."]),
@@ -791,7 +793,7 @@ LESSONS = [
         ],
         [
             gap("Elle ___ les yeux verts.", "She has green eyes.", ["a", "est", "porte"], "a",
-                "Eye and hair colour take « avoir »: « elle a les yeux verts ». « Porter » is for clothes and glasses."),
+                "Eye and hair colour take « avoir »: « elle a les yeux verts ». « Porter » is for clothes, glasses, and beards."),
             gap("Il a ___ cheveux noirs.", "He has black hair.", ["les", "le", "ses"], "les",
                 "French says « avoir les cheveux… », with « les » and not a possessive: the hair is plainly his. « Cheveux » is plural, so not « le »."),
             gap("Tu as l'___ triste. Ça va ?", "You look sad. Are you OK?", ["air", "œil", "aspect"], "air",
@@ -844,7 +846,7 @@ LESSONS = [
         [
             ("Camille", "Tu étais comment, enfant ?", "What were you like as a child?"),
             ("Bastien", "J'étais très timide. Je lisais tout le temps.", "I was very shy. I read all the time."),
-            ("Camille", "Moi, au contraire, je parlais sans arrêt !", "Me, on the contrary, I talked non-stop!"),
+            ("Camille", "Moi, au contraire, je parlais sans arrêt !", "I was the opposite: I talked non-stop!"),
             ("Bastien", "Ça ne m'étonne pas du tout.", "That doesn't surprise me at all."),
         ],
         [

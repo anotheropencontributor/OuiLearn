@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "categories": [
   {
    "id": "calques",
@@ -112,7 +112,8 @@
      "prompt": "You're wrong. (to a friend)",
      "answer": "Tu as tort.",
      "accept": [
-      "T'as tort."
+      "T'as tort.",
+      "Tu te trompes."
      ],
      "why": "Being wrong is avoir tort, just as being right is avoir raison. « Tu es tort » is the English pattern and sounds wrong."
     },
@@ -124,7 +125,7 @@
       "faisons"
      ],
      "answer": "avons",
-     "why": "Thirst is something you have: avoir soif. Soif is a noun, so it can't follow être, and « faire soif » means to make someone thirsty."
+     "why": "Thirst is something you have: avoir soif. Soif is a noun, so it can't follow être. To make someone thirsty is « donner soif »."
     },
     {
      "prompt": "She's sleepy.",
@@ -212,7 +213,7 @@
       "Non merci, je suis fini."
      ],
      "answer": "Non merci, j'ai assez mangé.",
-     "why": "« Je suis plein » is how people talk about being drunk, or an animal being pregnant, and « je suis fini » means you're done for. Say you've eaten enough instead."
+     "why": "In France, « je suis plein » suggests being drunk, or an animal being pregnant, and « je suis fini » means you're done for. Say you've eaten enough instead."
     },
     {
      "prompt": "I'm not hungry any more.",
@@ -347,8 +348,8 @@
    "category": "calques",
    "level": "B1",
    "title": "Prendre une décision, not « faire une décision »",
-   "summary": "Some English 'make' phrases use a different verb in French.",
-   "explanation": "You take decisions (prendre une décision), take a break (faire une pause), make an effort (faire un effort), make a mistake (faire une erreur), make friends (se faire des amis), make money (gagner de l'argent) and make sense (avoir du sens).",
+   "summary": "English 'make' isn't always faire.",
+   "explanation": "In French you take a decision: prendre une décision. Two more 'make' phrases have their own verb: gagner de l'argent (make money) and avoir du sens (make sense). Others do use faire: faire un effort (make an effort), faire une erreur (make a mistake), and se faire des amis (make friends). 'Take a break' goes the other way: faire une pause.",
    "examples": [
     {
      "wrong": "J'ai fait une décision.",
@@ -1409,7 +1410,7 @@
    "level": "A2",
    "title": "Je suis allé: verbs that take être",
    "summary": "Most verbs use avoir in the passé composé, but not all.",
-   "explanation": "Verbs of movement and change of state take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». With être, the past participle agrees with the subject: « elle est partie ». Sortir, entrer, monter, descendre, rentrer, retourner, and passer take avoir when they have an object: « elle est sortie », but « elle a sorti la poubelle » (she took the bin out).",
+   "explanation": "A small group of verbs, mostly of movement and change of state, take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». Marcher, courir, and grandir keep avoir. With the verbs in the list, the past participle agrees with the subject: « elle est partie ». Sortir, entrer, monter, descendre, rentrer, retourner, and passer take avoir when they have an object: « elle est sortie », but « elle a sorti la poubelle » (she took the bin out).",
    "examples": [
     {
      "wrong": "J'ai allé au cinéma.",
@@ -1647,7 +1648,7 @@
    "level": "A2",
    "title": "Bon or bien?",
    "summary": "Adjective or adverb.",
-   "explanation": "Bon is an adjective: it describes a noun (« un bon film ») and follows être for taste or correctness (« c'est bon »). Bien is an adverb: it describes how something is done (« il chante bien ») and follows être for judgements (« c'est bien », 'that's good/great'). « Tu parles bon français » is wrong; say « tu parles bien français ».",
+   "explanation": "Bon is an adjective: it describes a noun (« un bon film ») and follows être for taste or correctness (« c'est bon »). Bien is an adverb: it describes how something is done (« il chante bien ») and follows être for judgements (« c'est bien », 'that's good/great'). For 'you speak good French', say « tu parles bien français » or « tu parles un bon français ».",
    "examples": [
     {
      "wrong": "Elle parle très bon.",
@@ -2035,7 +2036,7 @@
    ],
    "drills": [
     {
-     "prompt": "We had a lovely holiday. → Nous avons passé ___ belles vacances.",
+     "prompt": "We had a lovely holiday. (in careful French) → Nous avons passé ___ belles vacances.",
      "answer": "de",
      "choices": [
       "de",
@@ -2044,7 +2045,7 @@
      "why": "Belles comes before the noun, so des becomes de in careful French."
     },
     {
-     "prompt": "There are new shops in town. → Il y a ___ nouveaux magasins en ville.",
+     "prompt": "There are new shops in town. (in careful French) → Il y a ___ nouveaux magasins en ville.",
      "answer": "de",
      "choices": [
       "de",
@@ -2167,7 +2168,7 @@
       "de",
       "à"
      ],
-     "why": "Se souvenir always takes de."
+     "why": "Before a person or a thing, se souvenir takes de."
     },
     {
      "prompt": "I remember the address. → Je me rappelle ___ adresse.",
@@ -2564,7 +2565,7 @@
    "level": "A1",
    "title": "Au cinéma, not « à le cinéma »",
    "summary": "À and de merge with le and les.",
-   "explanation": "À + le is always au, à + les aux, de + le du and de + les des. « À le » and « de le » don't exist. With la and l', nothing changes: à la gare, à l'école, de la plage.",
+   "explanation": "À + le is always au, à + les aux, de + le du and de + les des. « À le » and « de le » don't exist before a noun. With la and l', nothing changes: à la gare, à l'école, de la plage.",
    "examples": [
     {
      "wrong": "Je vais à le cinéma.",
@@ -2616,7 +2617,7 @@
    "level": "A1",
    "title": "J'aime, not « je aime »",
    "summary": "Short words lose their vowel before a vowel.",
-   "explanation": "Je, me, te, se, le, la, de, ne and que drop their vowel before a word that starts with a vowel or a silent h, and take an apostrophe: j'aime, l'hôtel, je n'ai pas, qu'il. Si only does this before il and ils: s'il, but si elle. It isn't optional in French, even in writing.",
+   "explanation": "Je, me, te, se, le, la, de, ne and que drop their vowel before a word that starts with a vowel or a silent h, and take an apostrophe: j'aime, l'hôtel, je n'ai pas, qu'il. Ce does it before est and était: c'est, c'était. Si only does this before il and ils: s'il, but si elle. It isn't optional, in speech or in writing.",
    "examples": [
     {
      "wrong": "Je aime le sport.",
@@ -2947,7 +2948,7 @@
    "level": "A2",
    "title": "Présenter quelqu'un = to introduce someone",
    "summary": "Introduire means to insert or bring in.",
-   "explanation": "To introduce one person to another is « présenter »: « je te présente ma sœur ». « Introduire » means to put something in (introduire une carte, a key, a coin) or to bring something new in (introduire une loi). « Se présenter » is to introduce yourself.",
+   "explanation": "To introduce one person to another is « présenter »: « je te présente ma sœur ». « Introduire » means to put something in (introduire une carte, a key, a coin) or to bring something new in (introduire une mode, a fashion). « Se présenter » is to introduce yourself.",
    "examples": [
     {
      "wrong": "Je t'introduis mon ami Paul.",
@@ -3271,7 +3272,7 @@
    "category": "calques",
    "level": "A2",
    "title": "Dans le bus, à la radio",
-   "summary": "French doesn't use sur where English says on.",
+   "summary": "English says on where French often says dans or à.",
    "explanation": "You're « dans le bus », « dans le train », « dans l'avion », not on it. You hear something « à la radio » and see it « à la télé ». « Sur » is right with the name of a channel or a station (sur France Inter, sur TVA) and for the internet (sur Internet).",
    "examples": [
     {
@@ -3381,7 +3382,7 @@
    "level": "A2",
    "title": "Et or est?",
    "summary": "Et is and, est is is.",
-   "explanation": "« Et » joins words: du pain et du fromage. « Est » is être: il est, c'est. They sound the same. If you can swap it for « était », write « est ».",
+   "explanation": "« Et » joins words: du pain et du fromage. « Est » is être: il est, c'est. They sound alike, and many speakers say them the same way. If you can swap it for « était », write « est ».",
    "examples": [
     {
      "wrong": "Il et grand.",
@@ -3687,7 +3688,7 @@
    "category": "calques",
    "level": "B1",
    "title": "La personne à qui j'ai parlé",
-   "summary": "French never ends a clause on a preposition.",
+   "summary": "In a clause like this, French puts the preposition first.",
    "explanation": "English can say 'the person I spoke to' or 'the friend I work with'. French moves the preposition in front: « la personne à qui j'ai parlé », « l'ami avec qui je travaille », « la ville d'où je viens ». « La personne que j'ai parlé à » isn't French. You may hear « la fille que je sors avec » in casual Québec speech, but it isn't the standard.",
    "examples": [
     {
@@ -4238,7 +4239,10 @@
       "C'est toi qui m'as appelée.",
       "C'est vous qui m'avez appelé.",
       "C'est vous qui m'avez appelée.",
-      "C'était toi qui m'as appelé."
+      "C'était toi qui m'as appelé.",
+      "C'était toi qui m'as appelée.",
+      "C'était vous qui m'avez appelé.",
+      "C'était vous qui m'avez appelée."
      ],
      "why": "« Qui » stands for « toi », so « as »."
     }
@@ -4688,6 +4692,7 @@
    "drills": [
     {
      "prompt": "___ arrive, je serai là.",
+     "en": "Whatever happens, I'll be there.",
      "choices": [
       "Quoi qu'il",
       "Quoiqu'il",
@@ -4781,7 +4786,7 @@
    "level": "C1",
    "title": "Elle s'est lavé les mains",
    "summary": "A reflexive verb's participle doesn't agree when the direct object follows.",
-   "explanation": "With a reflexive verb, the participle agrees with « se » only when « se » is the direct object: « elle s'est lavée » (she washed herself). When the direct object comes after the verb, « se » is indirect and there's no agreement: « elle s'est lavé les mains ». Verbs where « se » means to each other with « à » don't agree either: « ils se sont parlé », « elles se sont téléphoné ». Verbs that only exist with « se » agree with the subject: « elle s'est évanouie », « elles se sont souvenues ».",
+   "explanation": "With a reflexive verb, the participle agrees with « se » only when « se » is the direct object: « elle s'est lavée » (she washed herself). When the direct object comes after the verb, « se » is indirect and there's no agreement: « elle s'est lavé les mains ». Verbs where « se » means to each other with « à » don't agree either: « ils se sont parlé », « elles se sont téléphoné ». Verbs that only exist with « se » agree with the subject: « elle s'est évanouie », « elles se sont souvenues ». S'arroger (to claim for oneself) is an exception: « ils se sont arrogé des droits ».",
    "examples": [
     {
      "wrong": "Elle s'est lavée les mains.",
@@ -5382,7 +5387,7 @@
    "level": "C2",
    "title": "Collision or collusion?",
    "summary": "A collision is a crash; collusion is a secret deal.",
-   "explanation": "« Une collision » is a crash between two vehicles or bodies: « une collision entre deux trains ». « La collusion » is a secret agreement to deceive or harm others: « une collusion entre le juge et l'accusé ». In politics and business, the word you want is almost always « collusion ».",
+   "explanation": "« Une collision » is a crash between two vehicles or bodies: « une collision entre deux trains ». « La collusion » is a secret agreement to deceive or harm others: « une collusion entre le juge et l'accusé ». In politics and business, the word you want is usually « collusion ».",
    "examples": [
     {
      "wrong": "On soupçonne une collision entre les deux entreprises pour fixer les prix.",

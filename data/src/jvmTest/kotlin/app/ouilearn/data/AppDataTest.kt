@@ -246,6 +246,30 @@ class AppDataTest {
         assertTrue(sentence().any { it.priority > 0 })
     }
 
+    /** Renamed IDs are looked for on every start, and by then a lesson can be open. */
+    @Test
+    fun whatIsDoneWhileProgressMovesIsKept() = runBlocking {
+        data.lessonProgress.record("a1-greetings", LessonScore(correct = 3, total = 5))
+        data.activityProgress.recordGenderRight()
+        data.progress.flush()
+        data.progress.replacing {
+            data.lessonProgress.record("a1-greetings", LessonScore(correct = 5, total = 5))
+            data.lessonProgress.mark("a1-numbers", true)
+            data.activityProgress.recordGenderRight()
+            data.genderHistory.record("table", correct = false)
+        }
+        suspend fun check() {
+            assertEquals(LessonScore(5, 5) to 2, data.lessonProgress.records.value.getValue("a1-greetings").let { it.best to it.runs })
+            assertEquals(mapOf("a1-numbers" to true), data.lessonProgress.marks.value)
+            assertEquals(2, data.activityProgress.totals.value.genderRight)
+            assertEquals(setOf("table"), data.genderHistory.missed())
+        }
+        check()
+        data.progress.flush()
+        data.progress.load()
+        check()
+    }
+
     @Test
     fun aRestoreWaitsForABackupThatHoldsTheData() = runBlocking {
         data.start().join()

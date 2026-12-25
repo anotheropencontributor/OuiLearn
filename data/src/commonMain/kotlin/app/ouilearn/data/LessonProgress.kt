@@ -49,21 +49,32 @@ class LessonProgress(
     var markDates: Map<String, Long> = emptyMap()
         private set
 
+    /** The runs and marks that aren't in the database yet, oldest first. */
+    private val unsaved = ArrayList<() -> Unit>()
+
     /** Lessons with a run good enough to pass, the ones whose sentences become cards. */
     val passed: Set<String> get() = _records.value.filterValues { it.passed }.keys
 
-    /** Reads what is saved. Called on start, and after a restore, reset or rename wrote the database. */
-    suspend fun load() {
+    /** Reads what is saved; see [ActivityProgress.load]. */
+    suspend fun load(keepUnsaved: Boolean = false) {
         val (records, marks) = read()
         locked(this) {
             _records.value = records
             _marks.value = marks.mapValues { it.value.done }
             markDates = marks.dates()
+            if (keepUnsaved) unsaved.forEach { it() } else unsaved.clear()
         }
     }
 
     /** Records a finished run and says whether it beat the previous best. */
     fun record(id: String, score: LessonScore, now: Long = nowMillis()): Boolean = locked(this) {
+        val old = _records.value[id]
+        change { add(id, score, now) }
+        if (score.stars >= Lessons.DONE_STARS) onDone(id)
+        old != null && score.beats(old.best)
+    }
+
+    private fun add(id: String, score: LessonScore, now: Long) {
         val old = _records.value[id]
         val better = old == null || score.beats(old.best)
         val record = LessonRecord(if (better) score else old.best, (old?.runs ?: 0) + 1, now, old?.doneAt).let {
@@ -78,9 +89,6 @@ class LessonProgress(
             _marks.value -= id
             markDates -= id
         }
-        save()
-        if (score.stars >= Lessons.DONE_STARS) onDone(id)
-        better && old != null
     }
 
     /**
@@ -91,14 +99,15 @@ class LessonProgress(
         if (!validId(id)) return
         val newlyDone = locked(this) {
             val before = done(_records.value, _marks.value)
-            if (done == (_records.value[id]?.passed == true)) {
-                _marks.value -= id
-                markDates -= id
-            } else if (done != _marks.value[id]) {
-                _marks.value += id to done
-                markDates += id to now
+            change {
+                if (done == (_records.value[id]?.passed == true)) {
+                    _marks.value -= id
+                    markDates -= id
+                } else if (done != _marks.value[id]) {
+                    _marks.value += id to done
+                    markDates += id to now
+                }
             }
-            save()
             done && id !in before
         }
         if (newlyDone) onDone(id)
@@ -147,10 +156,13 @@ class LessonProgress(
         }
     }
 
-    private fun save() {
+    private fun change(make: () -> Unit) {
+        make()
+        unsaved += make
         writer.write("lessons") {
-            val (records, marks) = locked(this) { _records.value.toRows() to _marks.value.toMarkRows(markDates) }
+            val (records, marks, changes) = locked(this) { Triple(_records.value.toRows(), _marks.value.toMarkRows(markDates), unsaved.size) }
             db.progress().replaceLessons(records, marks)
+            locked(this) { unsaved.subList(0, changes).clear() }
         }
     }
 

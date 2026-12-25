@@ -25,23 +25,24 @@ class Progress(db: OuiDatabase, scope: CoroutineScope, today: () -> Long = { tod
     val lessons = LessonProgress(db, writer, onDone = activity::recordPassed)
     val gender = GenderHistory(db, writer)
 
-    /** Reads every store from the database. */
-    suspend fun load() {
-        lessons.load()
-        gender.load()
-        activity.load()
+    /** Reads every store from the database. With [keepUnsaved], what the learner did since is done again on top. */
+    suspend fun load(keepUnsaved: Boolean = false) {
+        lessons.load(keepUnsaved)
+        gender.load(keepUnsaved)
+        activity.load(keepUnsaved)
     }
 
     /**
      * Runs a change that writes the stores' tables itself, such as a restore inside its
      * transaction, once every earlier save is done and with no save in between, then reads the
      * stores back so the screens show what was written. [all] says that it replaces everything, as
-     * a restore or a reset does; see [ProgressWriter.exclusive].
+     * a restore or a reset does; see [ProgressWriter.exclusive]. Otherwise what the learner does while
+     * [block] runs stays, a lesson finished just then for one.
      */
     suspend fun <R> replacing(all: Boolean = false, block: suspend () -> R): R =
         // Only after it worked: a change that failed left the tables alone, and the stores can hold
         // something the tables still miss.
-        writer.exclusive(replacesAll = all) { block().also { load() } }
+        writer.exclusive(replacesAll = all) { block().also { load(keepUnsaved = !all) } }
 
     /** Waits until every change so far is saved, or has been tried. */
     suspend fun flush() {

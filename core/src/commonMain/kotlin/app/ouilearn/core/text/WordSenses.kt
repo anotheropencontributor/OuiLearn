@@ -96,6 +96,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
     private fun single(text: String, around: Around): MarkWord? {
         val candidates = words.candidates(text)
         if (candidates.isEmpty()) return null
+        // « une seconde chance »: before its noun, the ordinal, not the unit of time. « Chaque seconde compte » is the unit.
+        if (text == "seconde" && around.before in DETERMINERS && around.before != "chaque" && around.nextIsNoun) words.candidates("second").firstOrNull { it.isAdjective() }?.let { return it }
         val needsDeterminer = text in NEEDS_DETERMINER
         if (needsDeterminer && (around.determiner || around.before in NOUN_AFTER[text].orEmpty())) candidates.firstOrNull { it.isNounLike() }?.let { return it }
         // « une église de bois »: no conjugated verb after « de »; « de son lit », « afin de pouvoir », « d'été » stay as they were.
@@ -122,6 +124,12 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         // « il vit la mer », « elle vit que la porte était ouverte » are « voir », and so are « il le vit en rêve »
         // and « il vit là une occasion », with what was seen before it or further on.
         if (text == "vit" && around.next in AFTER_LIVES && !around.seesObject) candidates.firstOrNull { it.term == "vivre" }?.let { return it }
+        // « un match dure 90 minutes », « elles durent jusqu'à midi »: with how long after it, « durer », neither « dur » nor « devoir ».
+        if (around.lasts) candidates.firstOrNull { it.term == "durer" }?.let { return it }
+        // « Tâche d'être à l'heure »: an order to try; « la tâche de traduire » is the task.
+        if (text == "tâche" && around.sentenceStart && around.nextIsDeInfinitive) candidates.firstOrNull { it.isVerb() }?.let { return it }
+        // « d'ordinaire, il se tait » is usually, with the noun; « rien d'ordinaire » and « rien que d'ordinaire » keep the adjective.
+        if (text == "ordinaire" && around.before == "d" && around.twoBefore !in SOMETHING_OR_NOTHING && !around.afterRienQue) candidates.firstOrNull { it.isNoun() }?.let { return it }
         // « elle aide », « je ne puis », « il ferme », « sans qu'on le remarque »: after a subject or object pronoun, the verb.
         // « il s'est moqué d'elle devant tout le monde »: after a pronoun that follows a preposition, a preposition stays one.
         if (around.pronounBefore && text !in PRONOUNS && !(around.stressedBefore && candidates.any { it.grammar })) {
@@ -331,10 +339,16 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         val stressedBefore: Boolean = false,
         val reflexiveEtre: Boolean = false,
         val next: String? = null,
+        /** A form of « durer » with how long: see [lasts]. */
+        val lasts: Boolean = false,
         /** The word two before, with nothing but spaces between: « douce et polie ». */
         val twoBefore: String? = null,
         /** First word of a sentence: « Coupe les tomates ». */
         val sentenceStart: Boolean = false,
+        /** Before « de » and an infinitive: « Tâche de dormir ». */
+        val nextIsDeInfinitive: Boolean = false,
+        /** « rien que d'ordinaire ». */
+        val afterRienQue: Boolean = false,
         /** After « en » and an object pronoun: « en la prenant ». */
         val gerundPronoun: Boolean = false,
     ) {
@@ -363,6 +377,11 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             (twoBefore in BEFORE_INFINITIVE || (twoBefore == "après" && word in PERFECT_AUX) || takesInfinitive(twoBefore) ||
                 // « de ne pas l'avoir aidé »: « ne pas » side by side only comes before an infinitive.
                 (twoBefore in AFTER_NE && threeBefore == "ne"))
+        // « j'en doute », « elle s'en charge », but « il part en marche arrière » and « il part avec nous en voiture ».
+        val enIsPronoun = before == "en" && twoBefore in BEFORE_VERB &&
+            ((twoBefore !in STRESSED && twoBefore != "lui") || threeBefore !in BEFORE_STRESSED || words.candidates(word).any { it.isInfinitive(word) })
+        val afterEtre = verbBefore != null && (verbBefore in ETRE_AUX || verbBefore in ETRE_OTHER)
+        val afterCopula = verbBefore != null && verbBefore in COPULAS
         return Around(
             determiner = determiner,
             before = before,
@@ -371,19 +390,20 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             article = determiner && before in DETERMINERS && (before != "ce" || word !in CE_VERBS),
             objectPronoun = objectPronoun,
             // « quelque chose qui cloche », « le temps qui brise vos épaules »: « qui » is a subject too.
-            pronounBefore = before in BEFORE_VERB || before == "qui" || (before in OBJECT_OR_ARTICLE && !determiner),
+            pronounBefore = before in BEFORE_VERB || before == "qui" || enIsPronoun || (before in OBJECT_OR_ARTICLE && !determiner),
             afterAuxiliary = verbBefore != null && (verbBefore in COMPOUND_AUX || verbBefore == "été" || verbBefore in AUX_NOT_CONJUGATED),
             afterAvoir = verbBefore != null && (verbBefore in AVOIR_AUX || verbBefore in AVOIR_NOT_CONJUGATED),
-            afterEtre = verbBefore != null && (verbBefore in ETRE_AUX || verbBefore in ETRE_OTHER),
-            afterCopula = verbBefore != null && verbBefore in COPULAS,
+            afterEtre = afterEtre,
+            afterCopula = afterCopula,
             afterEte = verbBefore == "été",
             auxiliaryNear = (1..3).asSequence().map { tokens.getOrNull(i - it)?.text }.takeWhile { it != null && it !in DETERMINERS }
                 .any { it in COMPOUND_AUX || it in AUXILIARY_OTHER },
             afterInfinitiveVerb = verbBefore != null && verbBefore !in COMPOUND_AUX && takesInfinitive(verbBefore),
-            // « il en reste » is the pronoun.
-            afterPrepositionEn = before == "en" && twoBefore !in BEFORE_VERB,
+            afterPrepositionEn = before == "en" && !enIsPronoun,
             afterNoun = before != null && before !in NEEDS_DETERMINER && words.candidates(before).firstOrNull()?.isNoun() == true,
             nextIsWord = next != null,
+            // « la vie est dure depuis son départ », « une vie plus dure »: the adjective.
+            lasts = word in LASTS && !determiner && !afterEtre && !afterCopula && before !in DEGREE && lasts(text, tokens, i, before),
             nextIsNoun = nextCandidates.firstOrNull()?.isNoun() == true,
             nextIsParticiple = word == "mal" && next != null && nextCandidates.any { it.hasParticiple(next) },
             // « une rue calme la nuit » says when, and keeps its adjective.
@@ -416,6 +436,9 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
                 (tokens[k - 1].text in REFLEXIVE_BEFORE_ETRE || (tokens[k - 1].text in setOf("nous", "vous") && tokens.getOrNull(k - 2)?.text == tokens[k - 1].text)),
             twoBefore = twoBefore,
             sentenceStart = before == null && startsSentence(text, tokens[i].start),
+            nextIsDeInfinitive = next in setOf("de", "d") && tokens.getOrNull(i + 2)?.takeIf { joinable(text, tokens, i + 1, 2) }?.text
+                ?.let { after -> words.candidates(after).any { it.isInfinitive(after) } } == true,
+            afterRienQue = twoBefore == "que" && threeBefore == "rien",
             gerundPronoun = twoBefore == "en" && before in GERUND_PRONOUNS,
         )
     }
@@ -435,6 +458,42 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             val previous = tokens[j - 1].text
             val starts = word in SEEN_START || (word in DEFINITE_ARTICLES && previous in ADVERBS_AFTER_LIVES)
             if (starts && previous !in PLACE_PREPOSITIONS && tokens.getOrNull(j + 1)?.text?.let { it in TIMES || it.removeSuffix("s") in TIMES } != true) return true
+            j++
+        }
+        return false
+    }
+
+    /**
+     * Whether « dure » or « durent » at [i] says how long something lasts: « ça dure », « combien de temps
+     * dure », « dure longtemps », or a length of time after it, « dure moins d'une heure », « dure 90 minutes ».
+     * « Une vie dure et triste », « une épreuve dure en temps de guerre », and « ils durent partir » have none.
+     */
+    private fun lasts(text: String, tokens: List<Token>, i: Int, before: String?): Boolean {
+        if (before in LASTING) return true
+        // « ils durent un jour quitter la ville » is « devoir ».
+        if (tokens[i].text == "durent" && infinitiveAhead(text, tokens, i)) return false
+        for (j in i until tokens.size) {
+            // A number in figures is no token.
+            if (text.getOrNull(tokens[j].end) == ' ' && text.getOrNull(tokens[j].end + 1)?.isDigit() == true) return true
+            if (j + 1 == tokens.size || !joinable(text, tokens, j, 2)) return false
+            val next = tokens[j + 1].text
+            // « dure en hiver », « dure au moment de » say when.
+            if (next in TIME_UNITS || next.removeSuffix("s") in TIME_UNITS) return tokens[j].text !in WHEN
+            if (next == "longtemps" || (j == i && next in HOW_LONG)) return true
+            if (next !in BEFORE_TIME_UNIT && !next.endsWith("ment")) return false
+            // « une journée dure et une nuit blanche », but « dure de longues heures ».
+            if (j == i && (next in AFTER_HARD || (next in setOf("de", "d") && tokens.getOrNull(i + 2)?.text !in MANY))) return false
+        }
+        return false
+    }
+
+    /** Whether an infinitive that no preposition or determiner introduces follows [i] in the clause. */
+    private fun infinitiveAhead(text: String, tokens: List<Token>, i: Int): Boolean {
+        var j = i + 1
+        while (j < tokens.size && joinable(text, tokens, j - 1, 2) && tokens[j].text !in CLAUSE_STARTERS) {
+            val word = tokens[j].text
+            val previous = tokens[j - 1].text
+            if (previous !in BEFORE_INFINITIVE && previous !in DETERMINERS && words.candidates(word).firstOrNull()?.isInfinitive(word) == true) return true
             j++
         }
         return false
@@ -620,10 +679,29 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
             "je", "j", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles",
             "ne", "n", "me", "m", "te", "t", "se", "s", "lui", "y",
         )
+        private val LASTS = setOf("dure", "durent")
+        /** What comes right before « dure » when it is « durer »: « ça dure », « combien de temps dure le film ? ». */
+        private val LASTING = setOf("ça", "cela", "ceci", "temps")
+        private val HOW_LONG = setOf("depuis", "pendant", "jusqu")
+        private val WHEN = setOf("en", "au")
+        private val AFTER_HARD = setOf("et", "ou", "que")
+        private val MANY = setOf("longs", "longues", "nombreux", "nombreuses")
+        private val TIME_UNITS = setOf(
+            "seconde", "minute", "heure", "demi-heure", "jour", "journée", "nuit", "matinée", "après-midi", "soirée", "semaine", "week-end", "mois",
+            "trimestre", "semestre", "saison", "été", "hiver", "an", "année", "décennie", "siècle", "millénaire", "éternité", "instant", "moment", "temps",
+        )
+        /** What may stand between « dure » and the length of time: « dure un peu plus de deux heures ». */
+        private val BEFORE_TIME_UNIT = TAKES_ET_UN + setOf(
+            "un", "une", "des", "de", "d", "le", "la", "l", "les", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
+            "onze", "douze", "treize", "quatorze", "quinze", "seize", "dizaine", "dizaines", "quinzaine", "vingtaine", "trentaine", "centaines",
+            "quelques", "plusieurs", "tout", "toute", "et", "ou", "aussi", "assez", "trop", "très", "plus", "moins", "peu", "près", "presque", "environ", "à", "peine", "en", "moyenne", "maximum", "minimum", "au", "que",
+            "bon", "bonne", "petite",
+        ) + MANY
+        private val SOMETHING_OR_NOTHING = NOTHING_NEW + "chose"
         /** Adverbs that can sit inside a compound tense: « elle était déjà arrivée », « il n'est pas parti ». */
         private val INSIDE_COMPOUND = setOf(
             "pas", "plus", "jamais", "déjà", "bien", "enfin", "toujours", "encore", "vraiment", "aussi", "tout", "presque",
-            "point", "guère", "bientôt", "peu", "très", "tous", "toutes", "toute", "peut-être",
+            "point", "guère", "bientôt", "peu", "très", "tous", "toutes", "toute", "peut-être", "vite", "souvent", "beaucoup",
         )
         /** Words never taken from the decks on their own: « a » is « il a », never the letter. Grammar words still count. */
         private val NEVER_ALONE = setOf("a", "y", "en", "ou", "où", "à", "de", "du", "des", "le", "la", "les", "un", "une")

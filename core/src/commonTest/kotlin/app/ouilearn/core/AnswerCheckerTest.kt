@@ -55,6 +55,23 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Alternative, checker.checkFrench("s’éprendre", inLove, Region.France).verdict)
     }
 
+    /** « Décélérer » is two letters from « accélérer », and the opposite. */
+    @Test
+    fun theOppositeIsNoTypo() {
+        val faster = Entry(
+            id = "accelerer", type = EntryType.Word, level = Level.B2, term = "accélérer", en = listOf("to accelerate"),
+            antonyms = listOf(Alternative("décélérer"), Alternative("ralentir")),
+        )
+        assertEquals(Verdict.Wrong, checker.checkFrench("décélérer", faster, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("décelérer", faster, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkFrench("accélérerr", faster, Region.France).verdict)
+        val male = Entry(
+            id = "patriarcat", type = EntryType.Word, level = Level.C1, term = "patriarcat", en = listOf("patriarchy"),
+            gender = Gender.Masculine, antonyms = listOf(Alternative("matriarcat", gender = Gender.Masculine)),
+        )
+        assertEquals(Verdict.Wrong, checker.checkFrench("le matriarcat", male, Region.France).verdict)
+    }
+
     /** « Prendre une cuite » is right French for « prendre une brosse », but it is another card's answer. */
     @Test
     fun aWordWithACardOfItsOwnIsAnotherWayToSayIt() {

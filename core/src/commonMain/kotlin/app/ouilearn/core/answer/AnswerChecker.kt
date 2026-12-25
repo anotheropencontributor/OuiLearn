@@ -121,6 +121,8 @@ class AnswerChecker(
             }
         }?.let { return AnswerResult(it.first, expected) }
         val word = readings.first().second
+        // « décélérer » for « accélérer »: a letter or two away, but the opposite is no typo.
+        if (entry.antonyms.any { opposite -> bodies.any { compare(it, opposite.term, keepArticle = phrase) != null } }) return AnswerResult(Verdict.Wrong, null)
         // Another form of the card's own word, « chevaux » for « cheval », is the right word in the wrong form.
         if (isOwnForm(word, entry)) return AnswerResult(Verdict.Close, expected)
         primary.firstOrNull { (candidate, _) -> bodies.any { isClose(it, candidate, keepArticle = phrase) } }?.let { (candidate, _) ->

@@ -33,6 +33,34 @@ class TapException(val phrase: String, val card: String, val example: String, va
  */
 val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
+        "[torse] nu", "lx-torse-noun", "Il était torse nu.",
+        "After « être » the rules look for an adjective and find « tors » (twisted). « Torse nu » is bare-chested, the noun.",
+    ),
+    TapException(
+        "par [méprise]", "lx-meprise-noun", "L'homme est tué par méprise.",
+        "With no determiner, « méprise » is read as a form of « mépriser ». « Par méprise » is by mistake, the noun.",
+    ),
+    TapException(
+        "bon [vivant]", "lx-vivant-noun", "un bon vivant",
+        "« vivant » is read as the adjective « alive ». A « bon vivant » is someone who enjoys life, the noun.",
+    ),
+    TapException(
+        "bien [rangée]", "lx-range-adj", "mener une vie bien rangée",
+        "« rangée » is also a noun, a row. After « bien » it is the adjective: tidy, settled.",
+    ),
+    TapException(
+        "[tire] d'érable", "lx-tire-noun", "tire d'érable",
+        "With no determiner, « tire » is read as a form of « tirer ». « Tire d'érable » is maple taffy, the noun.",
+    ),
+    TapException(
+        "[fondu] au noir", "lx-fondu-noun", "fondu au noir",
+        "With no determiner, « fondu » is read as the participle of « fondre ». A « fondu au noir » is a fade to black, the noun.",
+    ),
+    TapException(
+        "[envolée] lyrique", "lx-envolee-noun", "envolée lyrique",
+        "With no determiner, « envolée » is read as the participle of « s'envoler ». An « envolée lyrique » is a flight of oratory, the noun.",
+    ),
+    TapException(
         "de [même] nature", "lx-meme-adj", "Elle le dépassait infiniment, ne devait pas être de même nature.",
         "With no determiner before it, « même » is read as the adverb « even ». Here it is the adjective: of the same nature.",
     ),
@@ -91,10 +119,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "la Sarre [gelée]", "lx-gele-adj", "Il regrettait le temps perdu à glisser sur la Sarre gelée.",
         "A river's name is not a noun the rules know, so « gelée » stays the noun (frost). After the name it is the adjective: the frozen Saar.",
-    ),
-    TapException(
-        "une [seconde] gorgée", "lx-second-adj", "Je bois une seconde gorgée où je ne trouve rien de plus que dans la première.",
-        "After an article, « seconde » is read as the noun (a second of time). Before « gorgée » it is the adjective: a second mouthful.",
     ),
     TapException(
         "héroïque et [morale]", "lx-moral-adj", "Ils applaudissent à la résistance héroïque et morale qu'opposèrent les Américains.",
@@ -335,10 +359,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
     TapException(
         "voie [souper]", "lx-souper-verb", "La Belle, lui dit ce monstre, voulez-vous bien que je vous voie souper ?",
         "« souper » is read as the noun « supper ». After « voir » it is the verb: to see someone have supper.",
-    ),
-    TapException(
-        "la [seconde] guerre", "lx-second-adj", "la Seconde Guerre mondiale",
-        "« seconde » is read as the verb « seconder » (to assist). Before « Guerre » it is the adjective « second ».",
     ),
     TapException(
         "produit [laitier]", "lx-laitier-adj", "produit laitier",

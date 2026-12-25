@@ -23,6 +23,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -107,9 +109,15 @@ class AppData(
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
     override val deckReady = MutableStateFlow(false)
-    override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log)
+    private val looks = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    override fun lookAtClock() {
+        looks.tryEmit(Unit)
+    }
+
+    override val routine = RoutineTracker(database, settings, activityProgress, lessonProgress, scope, log, looks = looks)
     override val routines = Routines(settings, activityProgress, weekOf = courses::weekOf)
-    private val breaks = BreakTracker(StudyRepository(database), settings, scope, log)
+    private val breaks = BreakTracker(StudyRepository(database), settings, scope, log, looks = looks)
     override val share = ShareRepository(stats, settings, lessonProgress, activityProgress, content)
     override val backups = BackupManager(files, database, deck, settings, versionName, deckReady, progress)
 

@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.routine.GoalKind
 import app.ouilearn.core.routine.RoutineKind
@@ -101,6 +102,11 @@ fun RoutineCelebration() {
             container.activityProgress.markCelebrated(day)
             shown = day
         }
+    }
+    // This is there on every page, so a learner who comes back in the morning finds the new day's routine.
+    LifecycleResumeEffect(container) {
+        container.lookAtClock()
+        onPauseOrDispose {}
     }
     val day = shown ?: return
     LaunchedEffect(day) {

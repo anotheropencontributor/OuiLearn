@@ -43,6 +43,12 @@ interface DataServices {
     val lessonProgress: LessonProgress
     val genderHistory: GenderHistory
 
+    /**
+     * Has what follows the day in the background see at once whether a new one has started. Its timer
+     * stops while the device sleeps, so it could be a minute late.
+     */
+    fun lookAtClock()
+
     /** Today's routine, followed while the app runs. */
     val routine: RoutineTracker
 

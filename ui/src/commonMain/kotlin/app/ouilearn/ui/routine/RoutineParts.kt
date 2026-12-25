@@ -34,6 +34,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -70,6 +71,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.platform.rememberNotificationPermission
 import app.ouilearn.ui.platform.rememberSystemSettings
+import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_decrease
 import app.ouilearn.ui.res.action_increase
@@ -188,10 +190,11 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
     var editing by rememberSaveable { mutableStateOf<Int?>(null) }
     val denied = stringResource(Res.string.reminder_permission_denied)
     val openSettings = stringResource(Res.string.action_open_settings)
+    val saidFor = if (screenReaderOn()) SnackbarDuration.Indefinite else SnackbarDuration.Long
     val permission = rememberNotificationPermission { granted ->
         vm.update { it.copy(remindersEnabled = granted) }
         if (!granted) {
-            scope.launch { if (snackbar.showSnackbar(denied, openSettings) == SnackbarResult.ActionPerformed) system.openNotificationSettings() }
+            scope.launch { if (snackbar.showSnackbar(denied, openSettings, duration = saidFor) == SnackbarResult.ActionPerformed) system.openNotificationSettings() }
         }
     }
     SwitchRow(stringResource(Res.string.settings_reminder_enabled), s.remindersEnabled) { on ->

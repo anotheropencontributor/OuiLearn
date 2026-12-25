@@ -12,6 +12,7 @@
 package app.ouilearn.ui.platform
 
 import android.Manifest
+import android.app.NotificationManager
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -29,6 +30,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -69,20 +71,30 @@ private fun start(context: Context, intent: Intent): Boolean = try {
     false
 }
 
-/** True when the app may show notifications: always before Android 13, after the learner allowed it since. */
-fun canNotify(context: Context): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-    context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+/**
+ * True when reminders can be seen. Android 13 and later ask the learner first, and on every version
+ * notifications can be turned off in the system's settings: the app's, or the reminders alone.
+ */
+fun canNotify(context: Context): Boolean {
+    val notifications = context.getSystemService(NotificationManager::class.java)
+    return notifications.areNotificationsEnabled() && notifications.notificationChannels.none { it.importance == NotificationManager.IMPORTANCE_NONE }
+}
+
+/** Whether Android would still ask the learner. Once allowed, only its settings bring notifications back. */
+private fun canAsk(context: Context): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+    context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
 
 @Composable
 actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission {
     val context = LocalContext.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission(), onResult)
+    val answer by rememberUpdatedState(onResult)
     return remember(context, launcher) {
         object : NotificationPermission {
-            override fun needsAsking(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !canNotify(context)
+            override fun needsAsking(): Boolean = !canNotify(context)
 
             override fun ask() {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                if (canAsk(context)) launcher.launch(Manifest.permission.POST_NOTIFICATIONS) else answer(canNotify(context))
             }
         }
     }

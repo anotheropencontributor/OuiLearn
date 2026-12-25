@@ -56,6 +56,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ComeInWith
@@ -216,6 +217,7 @@ fun GrammarWordScreen(
             ScreenBar(
                 "",
                 actions = {
+                    LeaveLinksButton()
                     if (reportButtonsOn()) {
                         BarButton(stringResource(Res.string.report_title_word), "flag", onClick = { reportOpen = true }) {
                             Tip(stringResource(Res.string.report_title_word)) {

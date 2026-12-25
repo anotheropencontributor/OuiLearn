@@ -78,6 +78,7 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.ui.EditRoute
+import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
@@ -314,12 +315,14 @@ fun EntryScreen(
     onOpenNote: (Any) -> Unit = {},
     onNoteFocusChanged: (Boolean) -> Unit = {},
     inPane: Boolean = false,
+    /** Beside a list, the way back to the word shown there before this one. */
+    onPaneBack: (() -> Unit)? = null,
 ) {
     if (inPane) {
         // Beside the Browse list the word has the pane to itself, in one column.
-        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = true)
+        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = true, onPaneBack)
     } else {
-        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = false) }
+        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = false, barBack = onBack) }
     }
 }
 
@@ -335,6 +338,7 @@ private fun EntryPage(
     onOpenNote: (Any) -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     inPane: Boolean,
+    barBack: (() -> Unit)?,
 ) {
     val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
@@ -353,6 +357,7 @@ private fun EntryPage(
             ScreenBar(
                 "",
                 actions = {
+                    LeaveLinksButton()
                     WriteNoteButton(NotePage(NoteLinkKind.Entry, id))
                     OverviewButton()
                     if (!vm.custom) {
@@ -383,16 +388,16 @@ private fun EntryPage(
                         }
                     }
                 },
-                onBack = if (inPane) null else onBack,
+                onBack = barBack,
             ) { barActions ->
                 TopAppBar(
                     title = {},
-                    // Beside the Browse list there is nothing to go back to: the list stays in view.
+                    // The first word beside a list has nothing to go back to: the list stays in view.
                     navigationIcon = {
-                        if (!inPane) {
+                        if (barBack != null) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Tip(stringResource(Res.string.action_back)) {
-                                    IconButton(onClick = onBack) {
+                                    IconButton(onClick = barBack) {
                                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
                                     }
                                 }

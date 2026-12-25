@@ -12,6 +12,7 @@
 package app.ouilearn.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -110,6 +111,12 @@ import app.ouilearn.ui.wordlist.WordListScreen
 interface Navigator {
     /** Opens [route] over this page. */
     fun open(route: Any)
+
+    /** This page's place in a row of linked pages (see [linkedPlace]). */
+    val linked: Int get() = 0
+
+    /** Leaves all of that row, for the page it began on. */
+    fun leaveLinks() = Unit
 
     /** Leaves this page. False when it was no longer in front, so a double tap can't leave two. */
     fun close(): Boolean
@@ -252,7 +259,9 @@ private fun Tappable(nav: Navigator, here: String? = null, page: @Composable () 
 fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = noSwipe) {
     val container = appContainer()
     val unsaved by container.unsaved.collectAsStateWithLifecycle()
-    val page = @Composable { RoutePage(route, nav, tabs, swipe) }
+    val page = @Composable {
+        CompositionLocalProvider(LocalLeaveLinks provides leaveLinks(nav.linked, nav::leaveLinks)) { RoutePage(route, nav, tabs, swipe) }
+    }
     UnsavedNotice(unsaved, container::retryUnsaved) {
         NoteMessages {
             when (route) {

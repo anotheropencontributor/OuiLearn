@@ -336,8 +336,15 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (!rootHasFocus) { val _ = runCatching { rootFocus.requestFocus() } }
     }
 
-    fun navigatorFor(back: NavBackStackEntry, leave: (() -> Boolean)? = null) = object : Navigator {
-        override fun open(route: Any) = nav.push(back, route)
+    fun navigatorFor(back: NavBackStackEntry, here: Any, leave: (() -> Boolean)? = null) = object : Navigator {
+        override fun open(route: Any) = nav.push(back, here, route)
+
+        override val linked = back.linked(here)
+
+        override fun leaveLinks() {
+            if (nav.currentBackStackEntry?.id != back.id) return
+            repeat(linked) { nav.popBackStack() }
+        }
 
         override fun close(): Boolean = leave?.invoke() ?: nav.pop(back)
 
@@ -384,7 +391,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // back there on leaving, not to Today. One opened on top of other screens goes back to them.
         val closeApp = if (route is LookUpRoute) rememberCloseApp() else null
         val navigator = remember(back) {
-            navigatorFor(back, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
+            navigatorFor(back, route, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
         }
         RouteScreen(route, navigator, tabState(), swipe = { enabled, content -> SwipeBack(nav, back, enabled, content) })
     }
@@ -699,10 +706,23 @@ private fun SwipeBack(nav: NavController, entry: NavBackStackEntry, enabled: Boo
     ) { content() }
 }
 
-/** Navigates only while [from] is still on top, so a double tap can't stack duplicate screens. */
-private fun NavController.push(from: NavBackStackEntry, route: Any) {
-    if (currentBackStackEntry?.id == from.id) navigate(route)
+/**
+ * Navigates only while [from], which shows [here], is still on top, so a double tap can't stack duplicate
+ * screens. A word or a grammar point that links to itself stays where it is, and past [MOST_LINKED] of
+ * them in a row, the next one takes the place of the one it was opened from.
+ */
+private fun NavController.push(from: NavBackStackEntry, here: Any, route: Any) {
+    if (currentBackStackEntry?.id != from.id || (route.isLinkedPage && route == here)) return
+    val place = from.linked(here)
+    val full = route.isLinkedPage && place == MOST_LINKED
+    navigate(route) { if (full) popUpTo(from.destination.id) { inclusive = true } }
+    if (route.isLinkedPage) currentBackStackEntry?.savedStateHandle?.set(LINKED, linkedPlace(route, place))
 }
+
+/** The place of this entry, which shows [route], in a row of linked pages. It is saved with the entry. */
+private fun NavBackStackEntry.linked(route: Any): Int = if (route.isLinkedPage) savedStateHandle[LINKED] ?: 1 else 0
+
+private const val LINKED = "linked"
 
 /** Pops only while [entry] is still on top, so a double tap on Back or Close can't pop two screens. */
 private fun NavController.pop(entry: NavBackStackEntry): Boolean =

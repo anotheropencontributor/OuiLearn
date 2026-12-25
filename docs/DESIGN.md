@@ -329,7 +329,7 @@ Feedback and card corrections open a pre-filled GitHub issue in the browser. The
 
 ### Backups
 
-A backup without a password is gzipped JSON. With **Compress backups** off, it is plain JSON, readable in any text editor, which is also what a version before 1.1.0 can restore. With a password, the JSON is gzip-compressed and then encrypted with AES-256-GCM, using a key derived with PBKDF2-HMAC-SHA256 (310,000 iterations, random salt). A restored backup has its numbers checked, so a damaged or hand-edited file can't leave the app with settings it can't use.
+A backup without a password is gzipped JSON. With **Compress backups** off, it is plain JSON, readable in any text editor, which is also what a version before 1.1.0 can restore. With a password, the JSON is gzip-compressed and then encrypted with AES-256-GCM, using a key derived with PBKDF2-HMAC-SHA256 (600,000 iterations, random salt). A restored backup has its numbers checked, so a damaged or hand-edited file can't leave the app with settings it can't use.
 
 Android's own backup and device-to-device transfer also include the database, settings, lesson scores, and missed genders, so switching phones with the system tools keeps progress. The backup file is for everything else: other ROMs, installs without Google backup, keeping a copy, and moving to a computer, an iPhone, or an iPad.
 

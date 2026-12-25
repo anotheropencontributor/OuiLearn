@@ -36,6 +36,18 @@ class EncryptedBackupTest {
         assertFailsWith<BackupException.WrongPassword> { read("0.4.0-alpha-encrypted.ouilearn", "Correct horse battery staple") }
     }
 
+    /** Every version up to 2.0.1 wrote 310,000 rounds, and those files stay readable. */
+    @Test
+    fun theNumberOfRoundsComesFromTheFile() {
+        val backup = read("0.4.0-alpha.ouilearn")
+        val password = "correct horse battery staple".toCharArray()
+        val before = BackupCodec(iterations = 310_000).encode(backup, password)
+        assertEquals(backup, codec.decode(before, password))
+        val now = codec.encode(backup, password)
+        assertEquals(600_000, java.nio.ByteBuffer.wrap(now, 5, 4).int)
+        assertEquals(backup, BackupCodec(iterations = 310_000).decode(now, password))
+    }
+
     @Test
     fun theEncryptedHeaderIsLaidOutAsDocumented() {
         val file = bytes("0.4.0-alpha-encrypted.ouilearn")

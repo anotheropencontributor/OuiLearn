@@ -390,7 +390,7 @@ Readers skip fields they don't know and give missing ones their default. A field
 | 12 | AES-GCM nonce |
 | The rest | AES-256-GCM ciphertext of the gzipped JSON, with its 16-byte tag at the end |
 
-The key is PBKDF2-HMAC-SHA256 of the password's UTF-8 bytes, with the salt and iteration count from the header, 256 bits long. The app writes 310,000 iterations. Readers accept 10,000 to 10,000,000 and treat anything else as a damaged file. The four bytes `OUIB` are the cipher's associated data, so a changed header fails to decrypt. A wrong password and damaged encrypted data give the same error.
+The key is PBKDF2-HMAC-SHA256 of the password's UTF-8 bytes, with the salt and iteration count from the header, 256 bits long. The app writes 600,000 iterations. Up to 2.0.1 it wrote 310,000. Readers accept 10,000 to 10,000,000 and treat anything else as a damaged file. The four bytes `OUIB` are the cipher's associated data, so a changed header fails to decrypt. A wrong password and damaged encrypted data give the same error.
 
 ### Changing the format
 

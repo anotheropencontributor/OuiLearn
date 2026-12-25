@@ -36,6 +36,7 @@ This version fixes faults in 2.0.0. Expressions in the reading texts open as a w
 - More spellings of the 1990 reform count as right, such as « sure » for « sûre » and « rondpoint » for « rond-point ».
 - **Undo** in a study session also takes the answer back properly after you have restored a backup.
 - Some inaccuracies in the lessons, the verb tables, and the reading glossaries are fixed.
+- A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
 
 ### Reading
 

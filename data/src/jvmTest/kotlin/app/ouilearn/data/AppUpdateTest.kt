@@ -11,12 +11,15 @@
 
 package app.ouilearn.data
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
@@ -56,7 +59,7 @@ class AppUpdateTest {
             // What is known of the word, from its state to its difficulty, and when it was last seen.
             for (column in listOf(2, 4, 5, 7)) assertEquals("$own, $column", before.card(shared)[column], after.card(own)[column])
         }
-        assertTrue(after.card("tp-copain-copine")[1] != CardState.New.name)
+        assertTrue(after.card("tp-copain-copine")[2] != CardState.New.name)
         assertEquals("note sur char", after.table("notes").single { it.first() == "lx-voiture-noun" }[1])
     }
 
@@ -76,32 +79,68 @@ class AppUpdateTest {
         for (table in listOf("free_notes", "note_words", "notes")) assertEquals(table, before.table(table), after.table(table))
     }
 
-    private fun update(version: String, more: (before: Tables, after: Tables) -> Unit) = runBlocking {
-        val folder = tempDir()
-        val file = File(folder, OuiDatabase.NAME)
+    /** « C'est combien ? » is studied, one sentence of the same lesson waits its turn, one was taken out, and one is new. */
+    @Test
+    fun aSentenceTakenOutOfTheNewCardsStaysOut() = runBlocking {
+        val studied = "ls-a1-numbers-c-est-combien"
+        val (waiting, takenOut, added) = today.values.filter { it.id != studied && it.type == EntryType.Sentence && it.tags.first() == "a1-numbers" }.map { it.id }
+        val file = saved("2.0.1") {
+            for ((id, priority) in listOf(waiting to 1, takenOut to 0)) {
+                execSQL("INSERT INTO entries SELECT '$id', deck, type, level, term, gloss, gender, region, rank, searchText, json, custom, updatedAt FROM entries WHERE id = '$studied'")
+                for (direction in listOf("Recognition", "Production")) execSQL("INSERT INTO cards VALUES ('$id', '$direction', 'New', 0, 0.0, 0.0, 0, NULL, 0, 0, 'None', NULL, $priority)")
+            }
+        }
+        val before = read(file)
+        val source = SourceAssets()
+        val newer = AssetLoader { path ->
+            // The next version of the sentences, whatever today's is.
+            source.read(path).let { if (path == "deck/index.json") it.replace(Regex("(\"sentences\\.json\",\\s*\"version\": )\\d+"), "$1999") else it }
+        }
+        val settings = settings("2.0.1")
+        start(file, settings, newer)
+        assertEquals(999, SettingsRepository(settings).current().deckVersions[DeckRepository.SENTENCES_DECK])
+        val after = read(file)
+        fun Tables.sentence(id: String) = table("cards").filter { it[0] == id }
+        for (id in listOf(studied, waiting, takenOut)) assertEquals(id, before.sentence(id), after.sentence(id))
+        assertEquals("the lesson was passed, so a new one joins", listOf("1", "1"), after.sentence(added).map { it.last() })
+    }
+
+    /** The database [version] saved, with what [more] adds. */
+    private fun saved(version: String, more: SQLiteConnection.() -> Unit = {}): File {
+        val file = File(tempDir(), OuiDatabase.NAME)
         open(file) {
             val saved = checkNotNull(AppUpdateTest::class.java.getResource("/updates/$version.sql")).readText()
             saved.lineSequence().filter { it.isNotBlank() }.forEach { execSQL(it) }
+            more()
         }
-        val before = read(file)
-        val settings = testSettingsStore()
-        SettingsRepository(settings).update { it.copy(onboarded = true, region = Region.France, deckVersions = decks.getValue(version)) }
-        val errors = mutableListOf<String>()
-        suspend fun start(use: suspend (AppData) -> Unit = {}) {
-            val app = AppData(
-                fileDatabase(file), settings, SourceAssets(), PathFiles, "test",
-                store = { name -> FileKeyValueStore(File(folder, "$name.json").path) }, log = { message, _ -> errors += message },
-            )
-            app.start().join()
-            assertTrue(app.deckReady.value)
-            use(app)
-            app.finish()
-            app.database.close()
-        }
+        return file
+    }
 
-        start()
-        val after = read(file)
+    private suspend fun settings(version: String) = testSettingsStore().also { store ->
+        SettingsRepository(store).update { it.copy(onboarded = true, region = Region.France, deckVersions = decks.getValue(version)) }
+    }
+
+    /** Opens the app on [file], as after an update or on another day, and closes it again. */
+    private suspend fun start(file: File, settings: DataStore<Preferences>, assets: AssetLoader = SourceAssets(), use: suspend (AppData) -> Unit = {}) {
+        val errors = mutableListOf<String>()
+        val app = AppData(
+            fileDatabase(file), settings, assets, PathFiles, "test",
+            store = { name -> FileKeyValueStore(File(file.parentFile, "$name.json").path) }, log = { message, _ -> errors += message },
+        )
+        app.start().join()
+        assertTrue(app.deckReady.value)
+        use(app)
+        app.finish()
+        app.database.close()
         assertEquals(emptyList<String>(), errors)
+    }
+
+    private fun update(version: String, more: (before: Tables, after: Tables) -> Unit) = runBlocking {
+        val file = saved(version)
+        val before = read(file)
+        val settings = settings(version)
+        start(file, settings)
+        val after = read(file)
         // Every card as it was, and everything the learner answered and wrote.
         assertEquals(emptySet<Any>(), before.table("cards").filter { it[0] !in splitTo }.toSet() - after.table("cards").toSet())
         assertEquals(before.table("reviews"), after.table("reviews"))
@@ -123,10 +162,10 @@ class AppUpdateTest {
         more(before, after)
 
         // Another start changes nothing, and the learner goes on from where they were.
-        start()
+        start(file, settings)
         assertEquals(after.table("cards").toSet(), read(file).table("cards").toSet())
         assertEquals(after.table("entries").toSet(), read(file).table("entries").toSet())
-        start { app ->
+        start(file, settings) { app ->
             val card = app.database.cards().forEntry("etre-tanne").single { it.direction == Direction.Recognition }
             val (next, _) = app.study.grade(card, Rating.Good, app.settings.current(), 2_000, now = card.due)
             assertEquals(card.reps + 1, next.reps)

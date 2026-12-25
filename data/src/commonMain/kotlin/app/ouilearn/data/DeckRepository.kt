@@ -114,8 +114,11 @@ class DeckRepository(
     fun observeTopicEntries(topic: String): Flow<List<EntryRow>> =
         db.topics().observeEntries(topic, Region.entries.map { it.name })
 
-    /** Installs the bundled decks that are new or have a newer version, and returns their IDs. */
-    suspend fun installBundledDecks(): List<String> = withContext(Dispatchers.IO) {
+    /**
+     * Installs the bundled decks that are new or have a newer version, and returns their IDs.
+     * [beforeUpdate] gets the ID of each deck that is there already, while its old version still is.
+     */
+    suspend fun installBundledDecks(beforeUpdate: suspend (deck: String) -> Unit = {}): List<String> = withContext(Dispatchers.IO) {
         val index = content.bundledDecks()
         // Settings and the database are stored apart, so a restore or a cleared database can leave
         // version numbers behind with no cards. An empty database always gets the decks again.
@@ -123,6 +126,7 @@ class DeckRepository(
         val updated = ArrayList<String>()
         for (file in index) {
             if ((installed[file.id] ?: 0) >= file.version) continue
+            if (file.id in installed) beforeUpdate(file.id)
             installer.install(DeckParser.parse(content.deckJson(file)))
             invalidateCaches()
             settings.record { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }

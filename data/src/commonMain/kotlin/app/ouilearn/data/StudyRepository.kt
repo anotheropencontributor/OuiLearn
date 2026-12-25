@@ -755,10 +755,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * Moves the key sentences of passed lessons to the front of the new cards, so they are reviewed
      * in the one queue from then on. Sentences already started, flagged or asked for are left as
-     * they are, and so is an ignored one, so calling it again changes nothing. Returns how many were
-     * added.
+     * they are, and so are an ignored one and those in [except], so calling it again changes nothing.
+     * Returns how many were added.
      */
-    suspend fun addLessonSentences(lessons: Collection<String>): Int = addSentences(lessons).size
+    suspend fun addLessonSentences(lessons: Collection<String>, except: Set<String> = emptySet()): Int = addSentences(lessons, except).size
 
     /** [addLessonSentences] for one lesson, and which of its sentences joined, for its end page to show. */
     suspend fun joinLessonSentences(lesson: String): List<String> = addSentences(listOf(lesson))
@@ -766,9 +766,9 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /** [addLessonSentences] for the right sentences of the Common mistakes the learner got wrong. */
     suspend fun addMistakeSentences(mistakes: Collection<String>): Int = addSentences(mistakes.map { MISTAKE_TAG + it }).size
 
-    private suspend fun addSentences(sources: Collection<String>): List<String> = saver.save {
+    private suspend fun addSentences(sources: Collection<String>, except: Set<String> = emptySet()): List<String> = saver.save {
         db.writeTransaction {
-            val ids = sources.flatMap { db.entries().sentencesOf(it) }
+            val ids = sources.flatMap { db.entries().sentencesOf(it) } - except
             val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
             for (id in fresh) db.cards().setPriority(id, 1)
             fresh

@@ -141,8 +141,16 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not move progress to renamed IDs", e)
         }
+        // An update brings the learner only the sentences it adds. One that was there before and isn't among
+        // the new cards was taken out of them, or its lesson passed while Sentences as cards was off.
+        var known = emptySet<String>()
         val installed = try {
-            deck.installBundledDecks()
+            deck.installBundledDecks { id ->
+                if (id == DeckRepository.SENTENCES_DECK) {
+                    val renamed = content.idChanges().entries
+                    known = database.entries().idsInDeck(id).mapTo(HashSet(), renamed::current)
+                }
+            }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not install the decks", e)
@@ -162,11 +170,10 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not refresh the search text of the learner's own cards", e)
         }
-        // Only when the sentences arrive or change: on every start it would put back a sentence the
-        // learner took out of their new cards.
+        // Only when the sentences arrive or change, so that a start that brings nothing costs nothing.
         if (DeckRepository.SENTENCES_DECK in installed) {
             try {
-                addPassedLessonSentences()
+                addPassedLessonSentences(except = known)
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 log("Could not add the sentences of passed lessons", e)
@@ -216,10 +223,10 @@ class AppData(
     /**
      * Puts the sentences of passed lessons in the new cards when Sentences as cards is on. Lessons
      * passed before an update that brought the setting, or in a restored backup, would otherwise
-     * never give theirs; sentences already there are left as they are.
+     * never give theirs; sentences already there are left as they are, and so are those in [except].
      */
-    suspend fun addPassedLessonSentences() {
-        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed)
+    suspend fun addPassedLessonSentences(except: Set<String> = emptySet()) {
+        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed, except)
     }
 
     /** Back to a fresh install; the platform then shows setup again. */

@@ -19,6 +19,8 @@ runs:
         distribution: temurin
         java-version: 21
         check-latest: ${{ inputs.newest-java }}
+        # Without this, a download whose signature is missing or wrong is used with only a warning.
+        verify-signature: true
 
     # Validates the Gradle wrapper checksum and sets GRADLE_USER_HOME, which on Windows is a folder
     # on the runner's faster drive, not the home folder. Its own cache stays off: the open one

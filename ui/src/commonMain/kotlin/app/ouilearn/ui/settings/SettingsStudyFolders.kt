@@ -166,6 +166,7 @@ internal fun GeneralFolder(
     s: Settings,
     vm: SettingsViewModel,
     notificationPermission: NotificationPermission,
+    systemSettings: SystemSettings,
     editingReminderIndexState: MutableState<Int?>,
     englishState: MutableState<EnglishChoice>,
     languageState: MutableState<AppLanguage>,
@@ -248,6 +249,7 @@ internal fun GeneralFolder(
             },
         ),
     )
+    if (s.remindersEnabled) RemindersOff(notificationPermission, systemSettings)
     if (s.remindersEnabled && visible(stringResource(Res.string.settings_reminder_time))) {
         ReminderTimesRow(
             times = s.reminderTimes,

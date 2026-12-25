@@ -53,8 +53,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
@@ -104,6 +106,7 @@ import app.ouilearn.ui.res.edit_discard_body
 import app.ouilearn.ui.res.edit_discard_title
 import app.ouilearn.ui.res.edit_english
 import app.ouilearn.ui.res.edit_english_help
+import app.ouilearn.ui.res.edit_example_alone
 import app.ouilearn.ui.res.edit_example_en
 import app.ouilearn.ui.res.edit_example_fr
 import app.ouilearn.ui.res.edit_french
@@ -380,7 +383,13 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                     exampleField = it
                     exampleFr = it.text
                 }
-                OutlinedTextField(exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_example_en)) })
+                // A card shows an example by its French, so a translation alone has nowhere to go.
+                val alone = exampleEn.isNotBlank() && exampleFr.isBlank()
+                OutlinedTextField(
+                    exampleEn, { exampleEn = it }, Modifier.fillMaxWidth().tabLeavesField(),
+                    label = { Text(stringResource(Res.string.edit_example_en)) },
+                    supportingText = if (alone) ({ Text(stringResource(Res.string.edit_example_alone), Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }) else null,
+                )
                 OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth().tabLeavesField(), label = { Text(stringResource(Res.string.edit_notes)) })
             }
             ScrollCueBox(cueScroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {

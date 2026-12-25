@@ -411,9 +411,9 @@ class ActivityProgress(
         val restDays = backup?.restDays
         val days = current.copy(
             goalDays = goalDays?.toSet().orEmpty(),
-            goalChecked = backup?.goalDaysThrough?.takeIf { goalDays != null } ?: Long.MIN_VALUE,
+            goalChecked = backup?.goalDaysThrough?.takeIf { goalDays != null && it >= 0 } ?: Long.MIN_VALUE,
             restDays = restDays?.toSet().orEmpty(),
-            restChecked = backup?.restDaysThrough?.takeIf { restDays != null } ?: Long.MIN_VALUE,
+            restChecked = backup?.restDaysThrough?.takeIf { restDays != null && it >= 0 } ?: Long.MIN_VALUE,
             cardsSplit = backup?.cardsSplit == true,
             restored = restore,
         )

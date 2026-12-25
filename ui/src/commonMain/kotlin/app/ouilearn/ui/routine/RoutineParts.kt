@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -86,6 +87,7 @@ import app.ouilearn.ui.res.routine_remind_routine_days
 import app.ouilearn.ui.res.routine_reminders
 import app.ouilearn.ui.res.routine_remove
 import app.ouilearn.ui.res.settings_reminder_enabled
+import app.ouilearn.ui.settings.RemindersOff
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -201,6 +203,7 @@ private fun Reminder(s: Settings, vm: RoutineViewModel, snackbar: SnackbarHostSt
         if (on && permission.needsAsking()) permission.ask() else vm.update { it.copy(remindersEnabled = on) }
     }
     if (s.remindersEnabled) {
+        RemindersOff(permission, system, PaddingValues(vertical = Spacing.s))
         ReminderTimesRow(
             times = s.reminderTimes,
             onEdit = { editing = it },

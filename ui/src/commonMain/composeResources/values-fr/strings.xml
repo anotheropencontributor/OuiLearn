@@ -710,6 +710,7 @@
     <string name="edit_region">Où on le dit</string>
     <string name="edit_example_fr">Phrase d’exemple (français)</string>
     <string name="edit_example_en">Traduction de l’exemple</string>
+    <string name="edit_example_alone">Ajoutez aussi la phrase en français. Sans elle, cette traduction n’est pas enregistrée.</string>
     <string name="edit_notes">Notes</string>
     <string name="edit_discard_title">Abandonner les modifications ?</string>
     <string name="edit_discard_body">Vos modifications de cette carte n’ont pas été enregistrées.</string>
@@ -999,6 +1000,7 @@
     <string name="backup_confirm_body">Votre progression, votre historique, vos propres cartes et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes restent, et celles de la sauvegarde s’y ajoutent. Pensez à exporter une sauvegarde avant.</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
+    <string name="backup_incomplete">Sauvegarde enregistrée sans vos derniers changements. Votre appareil ne les a pas encore enregistrés et manque peut-être d’espace.</string>
     <string name="backup_imported">Sauvegarde restaurée</string>
     <plurals name="backup_imported_notes_kept">
         <item quantity="one">Sauvegarde restaurée. %1$s note qui n’y était pas a été conservée.</item>
@@ -1008,6 +1010,7 @@
     <string name="backup_failed">Impossible d’écrire le fichier</string>
     <string name="backup_unreadable">Impossible de lire ce fichier</string>
     <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn, ou elle vient d’une version plus récente</string>
+    <string name="restore_not_saved">Impossible de restaurer la sauvegarde. Rien n’a été modifié. Votre appareil manque peut-être d’espace.</string>
     <string name="anki_export">Exporter vers Anki</string>
     <string name="anki_export_help">Un fichier texte qu’Anki peut importer (Fichier → Importer)</string>
     <string name="anki_exported">Fichier Anki enregistré</string>
@@ -2026,6 +2029,7 @@
     <string name="listen_stop">Arrêter l’écoute</string>
     <string name="listen_no_voice">Aucune voix française sur cet appareil</string>
     <string name="listen_no_voice_help">Ajoutez-en une dans les réglages de l’appareil, puis revenez. Tout le reste fonctionne sans elle.</string>
+    <string name="listen_busy">Votre appareil utilise le son pour autre chose, un appel par exemple. Réessayez ensuite.</string>
     <string name="conj_title">Conjugaison</string>
     <string name="conj_mode_title">Exercice</string>
     <string name="conj_mode_conjugate">Conjuguer</string>

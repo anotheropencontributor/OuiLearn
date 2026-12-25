@@ -68,7 +68,7 @@ class DesktopBackups(private val container: DesktopContainer) {
                     partial.delete()
                 }
                 AutoBackupSchedule.outdated(folder.list()?.toList().orEmpty(), beta = container.beta).forEach { File(folder, it).delete() }
-                container.settings.record { it.copy(lastAutoBackup = System.currentTimeMillis()) }
+                container.settings.backedUp(System.currentTimeMillis())
                 true
             } catch (e: Exception) {
                 if (e is CancellationException) throw e

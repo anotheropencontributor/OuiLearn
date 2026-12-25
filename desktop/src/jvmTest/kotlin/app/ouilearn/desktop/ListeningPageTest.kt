@@ -338,4 +338,15 @@ class ListeningPageTest {
         /** « La Parure », in five pages. */
         const val NECKLACE = "la-parure"
     }
+
+    /** During a call the device keeps its sound, and the page says so instead of only not playing. */
+    @Test
+    fun aDeviceThatKeepsItsSoundIsExplained() = page(MILKMAID, listen = true) {
+        waitFor("Paragraph 1 of 5")
+        voice.ends(SpeechEnd.Busy)
+        waitFor("Your device is using its sound for something else")
+        assertTrue(shows("Paragraph 1 of 5"))
+        press("Listen")
+        assertFalse(shows("Your device is using its sound"))
+    }
 }

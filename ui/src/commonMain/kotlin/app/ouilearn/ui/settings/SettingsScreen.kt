@@ -147,6 +147,10 @@ import app.ouilearn.ui.res.autoplay_shown
 import app.ouilearn.ui.res.backup_confirm_body
 import app.ouilearn.ui.res.backup_confirm_title
 import app.ouilearn.ui.res.backup_exported
+import app.ouilearn.ui.res.backup_incomplete
+import app.ouilearn.ui.res.listen_busy
+import app.ouilearn.ui.res.listen_no_voice
+import app.ouilearn.ui.res.restore_not_saved
 import app.ouilearn.ui.res.backup_failed
 import app.ouilearn.ui.res.backup_imported
 import app.ouilearn.ui.res.backup_imported_notes_kept
@@ -378,7 +382,7 @@ fun SettingsScreen(
     }
     // The open folder's rows, or every row that matches while searching.
     val folders: @Composable (SettingsNav, Settings) -> Unit = { nav, s ->
-        Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, editingReminderIndexState, englishState, languageState) }
+        Folder(SettingsFolder.General, nav) { GeneralFolder(languages, deck, s, vm, notificationPermission, system, editingReminderIndexState, englishState, languageState) }
         if (nav.query.isNotEmpty()) {
             CompositionLocalProvider(LocalSettingsFilter provides SettingsFilter(nav.query, "", nav.match)) {
                 ActionRow(stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
@@ -853,12 +857,16 @@ internal fun dateTimeLabel(millis: Long): String {
 internal val SettingsMessage.text: StringResource
     get() = when (this) {
         SettingsMessage.BackupExported -> Res.string.backup_exported
+        SettingsMessage.BackupIncomplete -> Res.string.backup_incomplete
         SettingsMessage.AnkiExported -> Res.string.anki_exported
         SettingsMessage.BackupImported -> Res.string.backup_imported
         SettingsMessage.BackupFailed -> Res.string.backup_failed
         SettingsMessage.BackupUnreadable -> Res.string.backup_unreadable
         SettingsMessage.BackupUnsupported -> Res.string.backup_unsupported
+        SettingsMessage.RestoreNotSaved -> Res.string.restore_not_saved
         SettingsMessage.AutoBackupFailed -> Res.string.auto_backup_failed
         SettingsMessage.AutoBackupKept -> Res.string.auto_backup_kept
         SettingsMessage.VoiceUnavailable -> Res.string.settings_tts_unavailable
+        SettingsMessage.NoFrenchVoice -> Res.string.listen_no_voice
+        SettingsMessage.SoundInUse -> Res.string.listen_busy
     }

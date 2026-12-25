@@ -20,6 +20,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.DocumentFiles
 import app.ouilearn.data.Progress
+import app.ouilearn.data.RestoreNotSavedException
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.db.OuiDatabase
@@ -107,6 +108,7 @@ class SettingsExportTest {
             autoBackup = { folderBackup.await() },
             // Opens the file with the password. A whole restore needs the decks, and is tested with the data.
             restore = { file, password ->
+                if (file == "full") throw RestoreNotSavedException(IllegalStateException())
                 if (file != "any") backups.readNotes(file, password)
                 3
             },
@@ -146,6 +148,19 @@ class SettingsExportTest {
         withTimeout(30_000) { while (vm.busy.value || vm.message.value == null) delay(20) }
         assertEquals(SettingsMessage.BackupImported, vm.message.value)
         assertEquals(3, vm.notesKept.value)
+    }
+
+    @Test
+    fun aRestoreWithoutRoomSaysThatNothingChanged() = runBlocking(Dispatchers.Main) {
+        vm.import("full", null)
+        withTimeout(10_000) { while (vm.busy.value || vm.message.value == null) delay(20) }
+        assertEquals(SettingsMessage.RestoreNotSaved, vm.message.value)
+    }
+
+    @Test
+    fun aVoiceThatIsntThereSaysSo() = runBlocking(Dispatchers.Main) {
+        vm.testVoice()
+        assertEquals(SettingsMessage.NoFrenchVoice, withTimeout(10_000) { vm.message.first { it != null } })
     }
 
     @Test

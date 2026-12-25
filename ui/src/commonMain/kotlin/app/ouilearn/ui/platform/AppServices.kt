@@ -48,7 +48,14 @@ interface AppServices : DataServices {
 }
 
 /** How a backup to the automatic backup folder went, for the message that follows it. */
-enum class AutoBackupResult { Saved, Kept, Failed }
+enum class AutoBackupResult {
+    Saved,
+
+    /** It lacks the latest changes, which the device can't save yet. */
+    Incomplete,
+    Kept,
+    Failed,
+}
 
 /**
  * Writes an automatic backup now and says how it went. A run that succeeds without a new time in
@@ -59,7 +66,8 @@ suspend fun AppServices.autoBackupResult(): AutoBackupResult {
     val before = settings.current().lastAutoBackup
     return when {
         !autoBackupNow() -> AutoBackupResult.Failed
-        settings.current().lastAutoBackup == before -> AutoBackupResult.Kept
+        unsaved.value -> AutoBackupResult.Incomplete
+        settings.current().lastAutoBackup == before && !backups.hasProgress() -> AutoBackupResult.Kept
         else -> AutoBackupResult.Saved
     }
 }

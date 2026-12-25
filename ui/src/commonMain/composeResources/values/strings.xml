@@ -716,6 +716,7 @@
     <string name="edit_region">Where it’s said</string>
     <string name="edit_example_fr">Example sentence (French)</string>
     <string name="edit_example_en">Example translation</string>
+    <string name="edit_example_alone">Add the French sentence too. Without it, this translation isn’t saved.</string>
     <string name="edit_notes">Notes</string>
     <string name="edit_discard_title">Discard changes?</string>
     <string name="edit_discard_body">Your edits to this card have not been saved.</string>
@@ -991,6 +992,7 @@
     <string name="backup_confirm_body">Your current progress, history, own cards, and settings will be replaced by those in the backup. Your notes stay, and those in the backup are added. Consider exporting a backup first.</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>
+    <string name="backup_incomplete">Backup saved without your latest changes. Your device hasn’t saved them yet, and may be out of space.</string>
     <string name="backup_imported">Backup restored</string>
     <plurals name="backup_imported_notes_kept">
         <item quantity="one">Backup restored. %1$s note that wasn’t in it was kept.</item>
@@ -999,6 +1001,7 @@
     <string name="backup_failed">Couldn’t write the file</string>
     <string name="backup_unreadable">Couldn’t read that file</string>
     <string name="backup_unsupported">That isn’t an OuiLearn backup, or it was made by a newer version</string>
+    <string name="restore_not_saved">Couldn’t restore the backup. Nothing was changed. Your device may be out of space.</string>
     <string name="anki_export">Export to Anki</string>
     <string name="anki_export_help">A text file Anki can import (File → Import)</string>
     <string name="anki_exported">Anki file saved</string>
@@ -1978,6 +1981,7 @@
     <string name="listen_stop">Stop listening</string>
     <string name="listen_no_voice">No French voice on this device</string>
     <string name="listen_no_voice_help">Add one in the device’s settings, then come back. Everything else works without it.</string>
+    <string name="listen_busy">Your device is using its sound for something else, such as a call. Try again afterwards.</string>
     <string name="conj_title">Conjugation</string>
     <string name="conj_mode_title">What to practise</string>
     <string name="conj_mode_conjugate">Conjugate</string>

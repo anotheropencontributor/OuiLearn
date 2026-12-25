@@ -39,6 +39,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 
+/** A restore that the device had no room for, or couldn't save for a reason like it. Nothing was changed. */
+class RestoreNotSavedException(cause: Throwable) : Exception(cause)
+
 /**
  * Backups, restore, reset and the Anki export. Files come and go through [files], so this class
  * needs nothing from Android; [F] is how the platform names a file the learner picked (a content
@@ -58,9 +61,12 @@ class BackupManager<F>(
     /**
      * Writes a backup to [target]. Leaving Settings cancels the caller, and a backup cut short there
      * would leave the file the learner just chose empty, so one that was asked for is always finished.
+     *
+     * Returns false when it lacks the latest changes, because the device can't save them.
      */
-    suspend fun export(target: F, password: CharArray?) = withContext(Dispatchers.IO + NonCancellable) {
+    suspend fun export(target: F, password: CharArray?): Boolean = withContext(Dispatchers.IO + NonCancellable) {
         deckReady.first { it }
+        val complete = !progress.writer.unsaved.value || progress.writer.retry()
         var notes = LearnerNotes()
         val bytes = try {
             val exportedSettings = settings.export()
@@ -102,6 +108,7 @@ class BackupManager<F>(
         } catch (e: Exception) {
             if (e is CancellationException) throw e
         }
+        complete
     }
 
     /**
@@ -147,6 +154,8 @@ class BackupManager<F>(
      * [finish] does what else belongs to a restore, once the backup is in, and says whether all of it
      * worked. If not, or if the app is closed before that, the next start installs the sentences again,
      * and with them come the cards that were still to be made.
+     *
+     * @throws RestoreNotSavedException when the device has no room for it, and everything stays as it was.
      */
     suspend fun import(
         source: F,
@@ -163,30 +172,32 @@ class BackupManager<F>(
         val now = nowMillis()
         val notes = backup.learnerNotes().withCurrentIds(deck.content.idChanges(), backup.notesMadeAt)
         val sentences = settings.current().deckVersions[DeckRepository.SENTENCES_DECK]
-        settings.prepareRestore(now, backup.settings)
         val kept = progress.replacing(all = true) {
-            db.writeTransaction {
-                freeNotesOfOwnCardsLeaving(backup)
-                dropFreeNotesOfOwnCardsComing(backup, notes)
-                val merged = NoteMerge.merge(db.readNotes(), notes, backup.notesMadeAt, now)
-                db.writeNotes(LearnerNotes(merged.onWords, merged.free))
-                db.reviews().deleteAll()
-                db.entries().deleteCustom()
-                db.cards().deleteAll()
-                deck.own.restore(backup.customEntries)
-                freshCardsForEveryEntry()
-                // Cards whose entry this version doesn't ship are kept too: they stay out of study until
-                // an update brings the entry back, and they are exported again with the next backup.
-                // In chunks: each call is a savepoint inside this transaction, and SQLite slows with every
-                // row a savepoint holds while an open screen's change triggers are in place, so one call
-                // for a few years of reviews took minutes.
-                backup.cards.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.cards().upsertAll(it) }
-                backup.reviews.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.reviews().insertAll(it) }
-                progress.lessons.replace(backup.lessons, backup.lessonMarks, backup.lessonMarkDates)
-                progress.gender.replace(backup.genderMissed)
-                progress.activity.replace(backup.activity, restore = now)
-                settings.record { it.copy(deckVersions = it.deckVersions - DeckRepository.SENTENCES_DECK) }
-                merged.onlyHere
+            allOrNothing {
+                settings.prepareRestore(now, backup.settings)
+                db.writeTransaction {
+                    freeNotesOfOwnCardsLeaving(backup)
+                    dropFreeNotesOfOwnCardsComing(backup, notes)
+                    val merged = NoteMerge.merge(db.readNotes(), notes, backup.notesMadeAt, now)
+                    db.writeNotes(LearnerNotes(merged.onWords, merged.free))
+                    db.reviews().deleteAll()
+                    db.entries().deleteCustom()
+                    db.cards().deleteAll()
+                    deck.own.restore(backup.customEntries)
+                    freshCardsForEveryEntry()
+                    // Cards whose entry this version doesn't ship are kept too: they stay out of study until
+                    // an update brings the entry back, and they are exported again with the next backup.
+                    // In chunks: each call is a savepoint inside this transaction, and SQLite slows with every
+                    // row a savepoint holds while an open screen's change triggers are in place, so one call
+                    // for a few years of reviews took minutes.
+                    backup.cards.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.cards().upsertAll(it) }
+                    backup.reviews.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.reviews().insertAll(it) }
+                    progress.lessons.replace(backup.lessons, backup.lessonMarks, backup.lessonMarkDates)
+                    progress.gender.replace(backup.genderMissed)
+                    progress.activity.replace(backup.activity, restore = now)
+                    settings.record { it.copy(deckVersions = it.deckVersions - DeckRepository.SENTENCES_DECK) }
+                    merged.onlyHere
+                }
             }
         }
         deck.invalidateCaches()
@@ -200,6 +211,13 @@ class BackupManager<F>(
             progress.writer.save { settings.record { it.copy(deckVersions = it.deckVersions + (DeckRepository.SENTENCES_DECK to sentences)) } }
         }
         kept
+    }
+
+    private suspend fun <R> allOrNothing(block: suspend () -> R): R = try {
+        block()
+    } catch (e: Exception) {
+        if (ProgressWriter.isStorageFailure(e)) throw RestoreNotSavedException(e)
+        throw e
     }
 
     /**

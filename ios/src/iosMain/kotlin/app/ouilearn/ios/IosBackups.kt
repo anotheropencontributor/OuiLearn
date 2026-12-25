@@ -104,7 +104,7 @@ class IosBackups(private val container: IosContainer) {
                 container.backups.export(partial, null)
                 val saved = putInPlace(NSURL.fileURLWithPath(partial), folder.URLByAppendingPathComponent(name) ?: return@withDataLock false)
                 if (saved) removeOutdated(folder)
-                if (saved) container.settings.record { it.copy(lastAutoBackup = Clock.System.now().toEpochMilliseconds()) }
+                if (saved) container.settings.backedUp(Clock.System.now().toEpochMilliseconds())
                 saved
             } catch (e: Exception) {
                 if (e is CancellationException) throw e

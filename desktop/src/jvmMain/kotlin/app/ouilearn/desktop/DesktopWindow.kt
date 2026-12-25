@@ -49,6 +49,7 @@ import androidx.compose.ui.input.pointer.PointerKeyboardModifiers
 import androidx.compose.ui.input.pointer.isCtrlPressed
 import androidx.compose.ui.input.pointer.isMetaPressed
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ApplicationScope
@@ -79,6 +80,7 @@ import app.ouilearn.ui.res.auto_backup_failed
 import app.ouilearn.ui.res.auto_backup_kept
 import app.ouilearn.ui.res.auto_backup_now
 import app.ouilearn.ui.res.backup_exported
+import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.desktop_already_open
 import app.ouilearn.ui.res.desktop_close_to_tray
 import app.ouilearn.ui.res.desktop_menu_file
@@ -356,6 +358,7 @@ private fun FrameWindowScope.AppMenu(
     fun backUp() = scope.launch {
         val message = when (container.autoBackupResult()) {
             AutoBackupResult.Saved -> Res.string.backup_exported
+            AutoBackupResult.Incomplete -> Res.string.backup_incomplete
             AutoBackupResult.Kept -> Res.string.auto_backup_kept
             AutoBackupResult.Failed -> Res.string.auto_backup_failed
         }
@@ -632,24 +635,32 @@ private class Mnemonics {
 /** The window's place, kept when it is moved or resized; a maximised window keeps the size it had before. */
 private fun savePlace(app: DesktopApp, state: WindowState) {
     when (state.placement) {
-        WindowPlacement.Maximized -> app.prefs.edit { putBoolean("window_maximized", true) }
+        WindowPlacement.Maximized -> {
+            val place = WindowPlace.read(app.prefs)
+            val covered = state.position.takeIf { it.isSpecified }?.let { Rectangle(it.x.dps(), it.y.dps(), state.size.width.dps(), state.size.height.dps()) }
+            (if (covered == null) place else place.onScreenOf(covered, screens())).copy(maximized = true).save(app.prefs)
+        }
         WindowPlacement.Fullscreen -> Unit
         WindowPlacement.Floating -> {
             val position = state.position
             if (!position.isSpecified) return
             WindowPlace(
-                x = position.x.value.roundToInt(),
-                y = position.y.value.roundToInt(),
-                width = state.size.width.value.roundToInt(),
-                height = state.size.height.value.roundToInt(),
+                x = position.x.dps(),
+                y = position.y.dps(),
+                width = state.size.width.dps(),
+                height = state.size.height.dps(),
                 maximized = false,
             ).save(app.prefs)
         }
     }
 }
 
+private fun Dp.dps() = value.roundToInt()
+
+/** The screens there are, the main one first. */
 private fun screens(): List<Rectangle> = try {
-    GraphicsEnvironment.getLocalGraphicsEnvironment().screenDevices.map { it.defaultConfiguration.bounds }
+    val all = GraphicsEnvironment.getLocalGraphicsEnvironment()
+    all.screenDevices.sortedBy { it != all.defaultScreenDevice }.map { it.defaultConfiguration.bounds }
 } catch (_: Exception) {
     emptyList()
 }

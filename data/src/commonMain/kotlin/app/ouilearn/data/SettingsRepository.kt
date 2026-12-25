@@ -58,6 +58,15 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
      */
     suspend fun record(transform: (Settings) -> Settings) = withContext(NonCancellable) { edit(transform) }
 
+    /** Notes that an automatic backup was written. It is a good one even if a full device can't keep the note. */
+    suspend fun backedUp(at: Long) {
+        try {
+            record { it.copy(lastAutoBackup = at) }
+        } catch (e: Exception) {
+            if (!ProgressWriter.isStorageFailure(e)) throw e
+        }
+    }
+
     private suspend fun edit(transform: (Settings) -> Settings) {
         store.edit { prefs -> write(prefs, transform(read(prefs)).sanitized()) }
     }

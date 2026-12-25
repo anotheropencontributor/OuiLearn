@@ -147,6 +147,17 @@ class ListeningTest {
     }
 
     @Test
+    fun aDeviceThatKeepsItsSoundIsExplained() = runBlocking {
+        listening.start(text, from = 0)
+        voice.says("un")
+        voice.ends(SpeechEnd.Busy)
+        shows { it == ListeningUi(0, playing = false, busy = true) }
+        listening.play()
+        shows { it?.busy == false }
+        Unit
+    }
+
+    @Test
     fun withoutAVoiceItSaysSo() = runBlocking {
         listening.start(text, from = 0)
         voice.says("un")

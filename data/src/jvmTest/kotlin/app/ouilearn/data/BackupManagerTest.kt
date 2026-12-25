@@ -234,6 +234,10 @@ class BackupManagerTest {
         assertEquals(state, readState())
         assertEquals(state, testProgress(db).also { it.load() }.activity.export().let { ActivityProgress.State(restDays = it.restDays!!.toSet(), restChecked = it.restDaysThrough!!) })
 
+        // A file that was changed by hand can't have days before there were any.
+        manager.import(backupFile(activity = BackupActivity(goalDays = listOf(3), goalDaysThrough = -5, restDays = listOf(3), restDaysThrough = Long.MIN_VALUE + 1)), null)
+        assertEquals(ActivityProgress.State(goalDays = setOf(3), restDays = setOf(3)), readState())
+
         // One from 1.2.0 has none, and those here belonged to the routine that it replaces.
         manager.import(backupFile(activity = BackupActivity()), null)
         assertEquals(ActivityProgress.State(), readState())

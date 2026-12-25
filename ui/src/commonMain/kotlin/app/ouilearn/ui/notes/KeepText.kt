@@ -26,7 +26,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
@@ -54,6 +58,13 @@ import org.jetbrains.compose.resources.stringResource
 /** Asks whether to make a note of a text shared from another app, and opens it with its ID. One that looks like a list of words can become cards. */
 @Composable
 fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Unit) {
+    // Android may close the app while the learner copies something elsewhere, and the question then comes back
+    // with the page. What is too long for a note isn't kept: there is nothing to answer about it.
+    var saved by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(notes) {
+        if (notes.shared == null) notes.shared = saved
+        snapshotFlow { notes.shared }.collect { asked -> saved = asked?.takeIf { it.length <= NoteLimits.TEXT } }
+    }
     val text = notes.shared ?: return
     val name = rememberFullDay()
     val close = { notes.shared = null }

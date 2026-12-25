@@ -167,6 +167,8 @@ For each difference after a rebuild, decide which value is right. If the old val
 - `NO_REGISTER`, `REGISTER_FIXES`, `NO_REGION`, `FRANCE_ONLY`, and `QUEBEC_ONLY` for labels
 - `SYNONYM_FIXES` for synonyms and antonyms
 
+A synonym or an antonym that Wiktionary doesn't have is a row of `tools/own_alternatives.tsv`.
+
 Examples aren't in the lock. A card's own ones are rows of `tools/own_examples.tsv`, applied by `fit_examples.py`.
 
 Then build again. If the new value is right, leave it. Once every remaining difference is wanted, run `python3 tools/lock_deck.py --update` and commit the lock with the decks. The lock's diff in the pull request is the list of reviewed values that changed.

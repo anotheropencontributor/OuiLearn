@@ -4,12 +4,17 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.0.1 (versionCode 29)
 
-This version fixes faults in 2.0.0. Expressions in the reading texts open as a whole when you tap them, Reading and shared routines keep their place when your phone closes the app, and very large text no longer breaks words in two. Your progress stays as it is.
+This version fixes faults in 2.0.0. Expressions in the reading texts open as a whole when you tap them, Reading and shared routines keep their place when your phone closes the app, and lessons take more right answers. A restore that is cut short is finished the next time the app starts, and very large text breaks far fewer words in two. Your progress stays as it is.
 
 ### Studying and lessons
 
 - With listening cards on, a session could hold fewer new cards than Today said. It now holds all of them.
 - In lessons where you type the gaps, one of the wrong choices no longer passes as a missing accent. « Fut » typed for « fût » is now wrong, as it is when you pick it from the list.
+- Lessons take more right answers: other words that fit a gap you type, other orders of the tiles, and more translations. If a gap you typed is right all the same, you can count it as right yourself.
+- Hours and percentages typed without a space, such as « 15h » and « 5% », and numbers with hyphens between all their words, such as « vingt-et-un », count as right.
+- More spellings of the 1990 reform count as right, such as « sure » for « sûre » and « rondpoint » for « rond-point ».
+- **Undo** in a study session also takes the answer back properly after you have restored a backup.
+- Some inaccuracies in the lessons, the verb tables, and the reading glossaries are fixed.
 
 ### Reading
 
@@ -22,28 +27,54 @@ This version fixes faults in 2.0.0. Expressions in the reading texts open as a w
 
 - A routine someone sends you keeps its texts when Android closes the app before you save it. If the message is very long, only the routine comes back, and the page says that the texts are missing.
 - On a tablet or computer, going back from **Add a step** in a routine with several weeks shows the week again. It used to leave the routine.
+- Undoing a saved routine while you add a step to one of its weeks no longer leaves an empty page.
+- When you open the app in the morning, your routine shows the new day straight away. It could show the day before for up to a minute.
 - The search for a lesson or a text to add follows **Strict accents in search**. It used to follow **Strict accents**, which is for typed answers.
+
+### Progress and backups
+
+- If a restore is interrupted, OuiLearn finishes it the next time it starts. It also no longer says that the file couldn't be read when your progress is already in.
+- A lesson you finish just as the app starts after an update is always kept.
+- The study calendar shows the whole of its oldest month. The first days of that month looked as if you hadn't studied.
+- A trainer's last result from another year says which year.
 
 ### Words of France and Québec
 
 - 31 more informal words used mostly in France, such as « bouquiner » and « flemme », are marked France. If you learn Québec French with **Study region-specific cards** off, these cards pause. Your progress is kept, and **Include this word** on a card's page starts its reviews again.
+- **Still slipping** no longer lists words of a region you don't study.
 
 ### Look and large text
 
 - On a phone, the buttons on Today, in Learn, and on the trainers' first pages fill their panels. They used to stand in one corner.
 - In Browse, **My notes** stands right under your words.
-- With the largest text sizes, headings, colour names, and buttons are no longer broken in the middle of a word.
+- With the largest text sizes, headings, colour names, buttons, filters, and the word list no longer break words in the middle.
+- On a small phone, the word under a note is shown in full.
 - A long word stays whole beside its meaning in **Still slipping**, at the end of a session, in a text's glossary, and in the conjugation tables. A small screen or large text could break it in two.
 
 ### French interface
 
 - Search is called « Chercher » everywhere, and practice that doesn't count as review is « Entraînement libre ».
+- Dates say « 1er janv. » for the first of a month. The short ones said « 1 janv. ».
+
+### On Android
+
+- The clock and the icons at the top of the screen stay readable when OuiLearn's theme is light and the phone's is dark, or the other way round.
+- If Android stops the voice, the next word you tap starts it again. It could stay silent until you left the app.
+- **Listen** reads very long paragraphs in your own texts. It used to say that the French voice was missing.
+- The interface keeps the language you chose when your phone is updated to Android 13 or later.
+- If notifications are off for OuiLearn, it says so when you turn on the daily reminder.
+- The widget is right again as soon as a wrong date on your phone is corrected.
 
 ### On a computer
 
 - On Linux, OuiLearn comes with a Java runtime that has the fix for a security flaw in Java (CVE-2026-114938). OuiLearn doesn't use the affected part. The Windows and macOS packages of 2.0.0 already had the fix.
 - A swipe on a touch screen goes back one step at a time, as Esc does. It used to leave the whole page.
 - The unfinished file that a backup leaves when the computer turns off halfway is removed at the next automatic backup.
+- On a Mac, French is no longer read by one of Apple's robotic voices when a natural one is installed.
+- A Mac can shut down or restart while OuiLearn is open.
+- On Linux, the window keeps its size and comes back from the tray and from full screen as it was. The tray icon shows on more desktops.
+- A text of your own, or a message, with an extremely long word or row of marks opens. It used to stop with an error.
+- A shared routine is also read when a no-break space stands beside the number of a week.
 
 ## 2.0.0 (versionCode 28)
 

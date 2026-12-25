@@ -152,8 +152,9 @@ class DeckRepository(
             if (file.id in installed) beforeUpdate(file.id)
             installer.install(DeckParser.parse(content.deckJson(file)))
             invalidateCaches()
-            settings.record { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }
+            // Before the version, so that closing the app in between leaves no word without its listening card.
             if (settings.current().listeningCards) db.cards().addListeningCards()
+            settings.record { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }
             updated += file.id
         }
         updated

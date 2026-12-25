@@ -17,11 +17,15 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
 
 /**
  * The learner's settings, in a DataStore of preferences. The store is handed in, so this class
@@ -60,17 +64,54 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
 
     suspend fun export(): Map<String, String> {
         // A retired key is only dropped from the store on the next write, so it is left out here too.
-        val left = RETIRED + DEVICE_SETTINGS.map { it.name }
+        val left = RETIRED + RESTORING.name + DEVICE_SETTINGS.map { it.name }
         return store.data.first().asMap()
             .filterKeys { it.name !in left }
             .mapKeys { it.key.name }
             .mapValues { (_, value) -> if (value is Set<*>) value.joinToString(",") else value.toString() }
     }
 
+    /**
+     * Keeps a backup's settings beside the learner's while [restore] replaces the cards, which are in the
+     * database. The app can be closed between the two, and [finishRestore] then takes them on the next start.
+     */
+    suspend fun prepareRestore(restore: Long, values: Map<String, String>): Unit = withContext(NonCancellable) {
+        store.edit { it[RESTORING] = Json.encodeToString(Restoring(restore, values)) }
+    }
+
+    /** Whether a restore began and its settings aren't taken yet, or it failed. */
+    suspend fun isRestoring(): Boolean = RESTORING in store.data.first()
+
+    /**
+     * Ends a restore that was cut short. Its settings are taken when its cards are here, so when it is
+     * [restored], the last restore the database holds. Otherwise the cards never changed, and the
+     * settings stay too. Returns whether they were taken.
+     */
+    suspend fun finishRestore(restored: Long?): Boolean = withContext(NonCancellable) {
+        var taken = false
+        store.edit { prefs ->
+            val waiting = prefs[RESTORING]?.let(::restoring)
+            taken = waiting != null && waiting.restore == restored
+            if (waiting != null && taken) take(prefs, waiting.settings) else prefs.remove(RESTORING)
+        }
+        taken
+    }
+
+    private fun restoring(stored: String): Restoring? = try {
+        Json.decodeFromString<Restoring>(stored)
+    } catch (_: SerializationException) {
+        null
+    }
+
     /** Takes the settings of a backup. What it doesn't have goes to its default, except what belongs to this device. */
-    suspend fun import(values: Map<String, String>) = update { current ->
-        val start = DEVICE_SETTINGS.fold(startingFrom(setUp = true)) { settings, stored -> stored.carry(current, settings) }
-        STORED_SETTINGS.fold(start) { settings, stored -> stored.read(values, settings) }.copy(onboarded = true, tutorialSeen = true)
+    suspend fun import(values: Map<String, String>): Unit = saver.save { store.edit { take(it, values) } }
+
+    private fun take(stored: MutablePreferences, values: Map<String, String>) {
+        val current = read(stored)
+        val start = DEVICE_SETTINGS.fold(startingFrom(setUp = true)) { settings, setting -> setting.carry(current, settings) }
+        val taken = STORED_SETTINGS.fold(start) { settings, setting -> setting.read(values, settings) }.copy(onboarded = true, tutorialSeen = true)
+        write(stored, taken.sanitized())
+        stored.remove(RESTORING)
     }
 
     /** Back to a fresh install: setup runs again. Deck versions stay, since the decks are still installed. */
@@ -100,6 +141,9 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
         newWaitAfterBreak = if (setUp) null else true,
     )
 
+    @Serializable
+    private class Restoring(val restore: Long, val settings: Map<String, String>)
+
     companion object {
         /**
          * Keys of settings that were taken out. Old backups may still hold them, so a key here is never
@@ -110,5 +154,8 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
 
         private val ALL = STORED_SETTINGS + DEVICE_SETTINGS
         private val ONBOARDED = booleanPreferencesKey("onboarded")
+
+        /** The settings of a backup that is being restored. Neither a setting nor in backups. */
+        private val RESTORING = stringPreferencesKey("restoring")
     }
 }

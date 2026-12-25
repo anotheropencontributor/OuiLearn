@@ -92,6 +92,7 @@ class StoredNamesTest {
         assertEquals("goal_checked", ActivityProgress.GOAL_CHECKED)
         assertEquals("rest_checked", ActivityProgress.REST_CHECKED)
         assertEquals("cards_split", ActivityProgress.CARDS_SPLIT)
+        assertEquals("restored", ActivityProgress.RESTORED)
     }
 
     @Test

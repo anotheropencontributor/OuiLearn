@@ -140,11 +140,20 @@ class BackupManager<F>(
      * Replaces progress with the backup's. Only notes stay: those that the backup doesn't have, whose
      * number this returns, and the newer text or both texts of those that it has (see [NoteMerge]).
      *
+     * The backup's settings are in another file than its cards, so they are put beside the learner's first.
+     * If the app is closed before they are taken, [AppData] takes them on the next start. [replaced] runs
+     * once the cards are in.
+     *
      * [finish] does what else belongs to a restore, once the backup is in, and says whether all of it
      * worked. If not, or if the app is closed before that, the next start installs the sentences again,
      * and with them come the cards that were still to be made.
      */
-    suspend fun import(source: F, password: CharArray?, finish: suspend () -> Boolean = { true }): Int = withContext(Dispatchers.IO) {
+    suspend fun import(
+        source: F,
+        password: CharArray?,
+        replaced: () -> Unit = {},
+        finish: suspend () -> Boolean = { true },
+    ): Int = withContext(Dispatchers.IO) {
         val backup = decode(source, password)
         // Bundled cards install in the background on first launch; restoring before that would
         // find no entries for most of the progress.
@@ -154,6 +163,7 @@ class BackupManager<F>(
         val now = nowMillis()
         val notes = backup.learnerNotes().withCurrentIds(deck.content.idChanges(), backup.notesMadeAt)
         val sentences = settings.current().deckVersions[DeckRepository.SENTENCES_DECK]
+        settings.prepareRestore(now, backup.settings)
         val kept = progress.replacing(all = true) {
             db.writeTransaction {
                 freeNotesOfOwnCardsLeaving(backup)
@@ -174,12 +184,13 @@ class BackupManager<F>(
                 backup.reviews.asSequence().mapNotNull { it.toEntityOrNull() }.chunked(INSERT_CHUNK).forEach { db.reviews().insertAll(it) }
                 progress.lessons.replace(backup.lessons, backup.lessonMarks, backup.lessonMarkDates)
                 progress.gender.replace(backup.genderMissed)
-                progress.activity.replace(backup.activity)
+                progress.activity.replace(backup.activity, restore = now)
                 settings.record { it.copy(deckVersions = it.deckVersions - DeckRepository.SENTENCES_DECK) }
                 merged.onlyHere
             }
         }
         deck.invalidateCaches()
+        replaced()
         // The backup's cards are in by now, so its settings are kept and tried again if they can't be saved.
         progress.writer.save {
             settings.import(backup.settings)

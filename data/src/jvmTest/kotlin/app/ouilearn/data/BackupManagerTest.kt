@@ -220,6 +220,8 @@ class BackupManagerTest {
     fun restDaysGoThroughABackup() = runBlocking {
         deckReady.value = true
         suspend fun set(state: ActivityProgress.State) = progress.replacing { ActivityProgress.save(db, state) }
+        // Without the name of the restore that brought it.
+        suspend fun readState() = ActivityProgress.read(db).copy(restored = Long.MIN_VALUE)
         val state = ActivityProgress.State(restDays = setOf(20_801, 20_808), restChecked = 20_807)
         set(state)
         assertFalse("days without anything to do are nothing to back up", manager.hasProgress())
@@ -229,12 +231,12 @@ class BackupManagerTest {
 
         set(ActivityProgress.State(restDays = setOf(1), restChecked = 5))
         manager.import(file, null)
-        assertEquals(state, ActivityProgress.read(db))
+        assertEquals(state, readState())
         assertEquals(state, testProgress(db).also { it.load() }.activity.export().let { ActivityProgress.State(restDays = it.restDays!!.toSet(), restChecked = it.restDaysThrough!!) })
 
         // One from 1.2.0 has none, and those here belonged to the routine that it replaces.
         manager.import(backupFile(activity = BackupActivity()), null)
-        assertEquals(ActivityProgress.State(), ActivityProgress.read(db))
+        assertEquals(ActivityProgress.State(), readState())
         assertNull(activity.export().restDays)
         set(state)
         manager.reset()

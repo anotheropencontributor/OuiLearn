@@ -114,6 +114,8 @@ class ActivityProgress(
         val restChecked: Long = Long.MIN_VALUE,
         /** Whether [CardSplitter] has been through the cards. Not a count, but saved and restored with them. */
         val cardsSplit: Boolean = false,
+        /** The last restore whose cards are here, by the time it began; see [SettingsRepository.finishRestore]. */
+        val restored: Long = Long.MIN_VALUE,
     ) {
         /**
          * This and what was done in [later], a history of its own that began after it. [goalChecked]
@@ -389,6 +391,9 @@ class ActivityProgress(
     /** Whether [CardSplitter] has nothing left to do, from the database. */
     internal suspend fun cardsSplit(): Boolean = db.progress().activityCounts().any { it.name == CARDS_SPLIT }
 
+    /** The last restore whose cards are in the database, or null without one. */
+    internal suspend fun restored(): Long? = db.progress().activityCounts().firstOrNull { it.name == RESTORED }?.value
+
     /** Notes that [CardSplitter] is done, in the database only; see [replace]. */
     internal suspend fun markCardsSplit() = save(read().copy(cardsSplit = true))
 
@@ -397,9 +402,10 @@ class ActivityProgress(
      * A backup made before they were saved has none, and the device's stay. Today's routine counts
      * are the device's own and stay too. The days the goal was met go with the reviews: a backup
      * without them has them worked out again from its reviews ([catchUpGoalDays]). The rest days go
-     * with the routine in the backup's settings, so one without them leaves none.
+     * with the routine in the backup's settings, so one without them leaves none. [restore] names the
+     * restore this belongs to.
      */
-    suspend fun replace(backup: BackupActivity?) {
+    suspend fun replace(backup: BackupActivity?, restore: Long = Long.MIN_VALUE) {
         val current = read()
         val goalDays = backup?.goalDays
         val restDays = backup?.restDays
@@ -409,6 +415,7 @@ class ActivityProgress(
             restDays = restDays?.toSet().orEmpty(),
             restChecked = backup?.restDaysThrough?.takeIf { restDays != null } ?: Long.MIN_VALUE,
             cardsSplit = backup?.cardsSplit == true,
+            restored = restore,
         )
         if (backup == null) return save(days)
         save(
@@ -510,6 +517,7 @@ class ActivityProgress(
         private const val MOST_REST_DAYS = 3_660L
         const val REST_CHECKED = "rest_checked"
         const val CARDS_SPLIT = "cards_split"
+        const val RESTORED = "restored"
 
         internal suspend fun save(db: OuiDatabase, s: State) {
             db.progress().replaceActivity(
@@ -555,6 +563,7 @@ class ActivityProgress(
             if (s.goalChecked != Long.MIN_VALUE) put(GOAL_CHECKED, s.goalChecked)
             if (s.restChecked != Long.MIN_VALUE) put(REST_CHECKED, s.restChecked)
             if (s.cardsSplit) put(CARDS_SPLIT, 1)
+            if (s.restored != Long.MIN_VALUE) put(RESTORED, s.restored)
         }
 
         fun fromCounts(counts: Map<String, Long>, readingsDone: Set<String>, readToday: Set<String>, routineDays: Set<Long>): State {
@@ -583,6 +592,7 @@ class ActivityProgress(
                 goalChecked = counts[GOAL_CHECKED] ?: Long.MIN_VALUE,
                 restChecked = counts[REST_CHECKED] ?: Long.MIN_VALUE,
                 cardsSplit = CARDS_SPLIT in counts,
+                restored = counts[RESTORED] ?: Long.MIN_VALUE,
             )
         }
     }

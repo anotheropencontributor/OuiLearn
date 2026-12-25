@@ -11,20 +11,27 @@
 
 package app.ouilearn.data
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.IOException
+import androidx.datastore.preferences.core.Preferences
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -45,9 +52,14 @@ class AppDataTest {
     private val errors = mutableListOf<String>()
     private val data = open()
 
-    private fun open(assets: AssetLoader = SourceAssets(), database: OuiDatabase = memoryDatabase(), beforeLoad: suspend () -> Unit = {}) = AppData(
+    private fun open(
+        assets: AssetLoader = SourceAssets(),
+        database: OuiDatabase = memoryDatabase(),
+        settingsStore: DataStore<Preferences> = testSettingsStore(),
+        beforeLoad: suspend () -> Unit = {},
+    ) = AppData(
         database = database,
-        settingsStore = testSettingsStore(),
+        settingsStore = settingsStore,
         assets = assets,
         files = PathFiles,
         versionName = "test",
@@ -244,6 +256,123 @@ class AppDataTest {
         data.restore(backup, null)
         assertEquals(versions, data.settings.current().deckVersions)
         assertTrue(sentence().any { it.priority > 0 })
+    }
+
+    /** The cards and the settings are in two files, and the app can be closed between them. */
+    @Test
+    fun aRestoreCutShortBeforeItsSettingsTakesThemOnTheNextStart() = runBlocking {
+        val store = testSettingsStore()
+        val app = open(settingsStore = store)
+        try {
+            app.start().join()
+            app.settings.update { it.copy(region = Region.Quebec, newPerDay = 7) }
+            val backup = File(folder, "backup.ouilearn").path
+            app.backups.export(backup, null)
+            app.settings.update { it.copy(region = Region.France, newPerDay = 20, autoBackupFolder = "here") }
+            app.triageHistory.push("lx-maison-nom", Sort.Familiar)
+
+            assertTrue(runCatching { app.backups.import(backup, null, replaced = { error("closed") }) }.isFailure)
+            assertEquals(20, app.settings.current().newPerDay)
+            assertFalse("restoring" in app.settings.export())
+            app.finish()
+
+            val next = open(database = app.database, settingsStore = store)
+            val settings = next.settings.current()
+            assertEquals(Triple(Region.Quebec, 7, "here"), Triple(settings.region, settings.newPerDay, settings.autoBackupFolder))
+            assertTrue(settings.onboarded)
+            assertEquals(emptyList<Pair<String, Sort>>(), next.triageHistory.all())
+            next.finish()
+
+            // Once only: what the learner sets after that stays.
+            next.settings.update { it.copy(newPerDay = 12) }
+            val later = open(database = app.database, settingsStore = store)
+            assertEquals(12, later.settings.current().newPerDay)
+            later.finish()
+        } finally {
+            close(app)
+        }
+    }
+
+    /** No room for the settings on the next start either: they come as soon as there is, and before what the learner changes meanwhile. */
+    @Test
+    fun settingsThatHaveToWaitForRoomComeBeforeTheLearnersNextChoice() = runBlocking {
+        val disk = testSettingsStore()
+        var full = false
+        val store = object : DataStore<Preferences> by disk {
+            override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =
+                if (full) throw IOException("No space left on device") else disk.updateData(transform)
+        }
+        val app = open(settingsStore = store)
+        try {
+            app.start().join()
+            app.settings.update { it.copy(newPerDay = 7, listeningCards = true) }
+            val backup = File(folder, "backup.ouilearn").path
+            app.backups.export(backup, null)
+            app.settings.update { it.copy(newPerDay = 20, listeningCards = false) }
+            assertTrue(runCatching { app.backups.import(backup, null, replaced = { error("closed") }) }.isFailure)
+            app.finish()
+
+            full = true
+            val next = open(database = app.database, settingsStore = store)
+            next.start().join()
+            withTimeout(5_000) { next.unsaved.first { it } }
+            assertEquals(20, next.settings.current().newPerDay)
+            val choice = async(start = CoroutineStart.UNDISPATCHED) { next.settings.update { it.copy(dailyGoal = 33) } }
+            full = false
+            assertTrue(next.retryUnsaved())
+            choice.await()
+            val settings = next.settings.current()
+            assertEquals(7 to 33, settings.newPerDay to settings.dailyGoal)
+            withTimeout(5_000) { while (next.database.cards().forEntry("lx-table-noun").none { it.direction == Direction.Listening }) delay(20) }
+            next.finish()
+
+            val later = open(database = app.database, settingsStore = store)
+            assertEquals(settings, later.settings.current())
+            later.finish()
+        } finally {
+            close(app)
+        }
+    }
+
+    /** Closed as a deck's version is saved, an update isn't looked at again, so its words need their listening cards by then. */
+    @Test
+    fun aDeckUpdateCutShortLeavesNoWordWithoutItsListeningCard() = runBlocking {
+        val disk = testSettingsStore()
+        var closes = false
+        val store = object : DataStore<Preferences> by disk {
+            override suspend fun updateData(transform: suspend (Preferences) -> Preferences): Preferences =
+                disk.updateData(transform).also { if (closes) error("closed") }
+        }
+        val app = open(settingsStore = store)
+        try {
+            app.settings.update { it.copy(listeningCards = true) }
+            closes = true
+            app.start().join()
+            closes = false
+            val installed = app.settings.current().deckVersions.keys.single()
+            val words = app.database.entries().idsInDeck(installed)
+            assertTrue(words.isNotEmpty())
+            assertEquals(emptyList<String>(), words.filter { id -> app.database.cards().forEntry(id).none { it.direction == Direction.Listening } })
+        } finally {
+            close(app)
+        }
+    }
+
+    @Test
+    fun aRestoreCutShortBeforeItsCardsLeavesTheSettings() = runBlocking {
+        val store = testSettingsStore()
+        val app = open(settingsStore = store)
+        try {
+            app.settings.update { it.copy(newPerDay = 20) }
+            app.settings.prepareRestore(1_000, mapOf("new_per_day" to "7"))
+            app.finish()
+            val next = open(database = app.database, settingsStore = store)
+            assertEquals(20, next.settings.current().newPerDay)
+            assertFalse(next.settings.isRestoring())
+            next.finish()
+        } finally {
+            close(app)
+        }
     }
 
     /** Renamed IDs are looked for on every start, and by then a lesson can be open. */

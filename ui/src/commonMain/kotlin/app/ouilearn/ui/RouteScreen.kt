@@ -232,6 +232,7 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
             LinkKind.TopicPractice -> StudyRoute(link.id)
             LinkKind.Grammar -> GrammarPointRoute(link.id)
             LinkKind.Conjugation -> ConjugationRoute(link.id)
+            LinkKind.Verb -> ConjugationRoute(verb = link.id)
             LinkKind.Gender -> GenderDrillRoute(infinite = false)
             LinkKind.Expressions -> PhraseRoute(PhraseKind.Expressions.name, link.id)
             LinkKind.Constructions -> PhraseRoute(PhraseKind.Constructions.name, link.id)
@@ -255,6 +256,39 @@ private fun Tappable(nav: Navigator, here: String? = null, page: @Composable () 
     onMakeOwn = { nav.open(EditRoute(term = it)) },
     content = page,
 )
+
+private fun textOpener(nav: Navigator) = { text: String, paragraph: Int -> nav.open(ReadingRoute(text, paragraph)) }
+
+@Composable
+private fun PointPage(id: String, nav: Navigator, onBack: (() -> Unit)?) = GrammarPointScreen(id, onBack, linkOpener(nav), textOpener(nav))
+
+@Composable
+private fun GrammarWordPage(term: String, nav: Navigator, onBack: (() -> Unit)?) = GrammarWordScreen(
+    term,
+    onBack = onBack,
+    onOpenEntry = { nav.open(EntryRoute(it)) },
+    onOpenLink = linkOpener(nav),
+)
+
+/** The pages a [WordPane] shows. */
+private val BesideList: @Composable (Any, Navigator, (() -> Unit)?) -> Unit = { route, nav, back ->
+    when (route) {
+        is GrammarWordRoute -> GrammarWordPage(route.term, nav, back)
+        is GrammarPointRoute -> PointPage(route.id, nav, back)
+        is EntryRoute -> Tappable(nav, here = route.id) {
+            EntryScreen(
+                route.id,
+                onBack = { nav.close() },
+                onEdit = { nav.open(it) },
+                onOpenLink = linkOpener(nav),
+                onOpenText = textOpener(nav),
+                onOpenNote = { nav.open(it) },
+                inPane = true,
+                onPaneBack = back,
+            )
+        }
+    }
+}
 
 /** The page for [route], with [nav] for where it leads, under a notice while a change couldn't be saved. */
 @Composable
@@ -301,16 +335,9 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         // Today offers to finish this one. Going back to a finished lesson, or looking up a rule, doesn't take its place.
         if (route is LessonRoute && !route.lookedAt && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)
     }
-    val openText = { text: String, paragraph: Int -> nav.open(ReadingRoute(text, paragraph)) }
+    val openText = textOpener(nav)
     // The pages a wide window also shows beside their list, without a way back there.
-    val pointPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
-        GrammarPointScreen(
-            id,
-            onBack = onBack,
-            onOpenLink = openLink,
-            onOpenText = openText,
-        )
-    }
+    val pointPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack -> PointPage(id, nav, onBack) }
     val situationPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
         SituationScreen(
             id,
@@ -335,19 +362,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         else -> nav.open(to)
     }
     // Browse, the search, and Look up keep the whole width: with room, the word opens beside the list.
-    val wordPane: (@Composable (String, () -> Unit) -> Unit)? = if (!LocalWideLayout.current) null else { id, onClose ->
-        Tappable(nav, here = id) {
-            EntryScreen(
-                id,
-                onBack = onClose,
-                onEdit = { nav.open(it) },
-                onOpenLink = openLink,
-                onOpenText = openText,
-                onOpenNote = { nav.open(it) },
-                inPane = true,
-            )
-        }
-    }
+    val wordPane = if (LocalWideLayout.current) rememberWordPane(nav, BesideList) else null
     when (route) {
         OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup)
         TodayRoute -> TodayScreen(
@@ -686,14 +701,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             var writing by remember { mutableStateOf(false) }
             swipe(!writing) { NoteScreen(route, onBack = { nav.close() }, onOpen = { nav.open(it) }, onFocus = { writing = it }) }
         }
-        is GrammarWordRoute -> swipe(true) {
-            GrammarWordScreen(
-                route.term,
-                onBack = { nav.close() },
-                onOpenEntry = { nav.open(EntryRoute(it)) },
-                onOpenLink = openLink,
-            )
-        }
+        is GrammarWordRoute -> swipe(true) { GrammarWordPage(route.term, nav) { nav.close() } }
         is EditRoute -> EditEntryScreen(route.id, route.term, route.sentence, onList = { nav.replace(WordListRoute()) }) { saved ->
             // A new card opens on its page once saved.
             if (saved != null && route.id == null) nav.replace(EntryRoute(saved)) else nav.close()

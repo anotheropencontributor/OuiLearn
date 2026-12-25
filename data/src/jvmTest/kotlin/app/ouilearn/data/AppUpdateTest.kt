@@ -23,6 +23,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
@@ -102,7 +103,7 @@ class AppUpdateTest {
         val after = read(file)
         fun Tables.sentence(id: String) = table("cards").filter { it[0] == id }
         for (id in listOf(studied, waiting, takenOut)) assertEquals(id, before.sentence(id), after.sentence(id))
-        assertEquals("the lesson was passed, so a new one joins", listOf("1", "1"), after.sentence(added).map { it.last() })
+        assertEquals("the lesson was passed, so a new one joins", List(2) { "$ASKED" }, after.sentence(added).map { it.last() })
     }
 
     /** The database [version] saved, with what [more] adds. */

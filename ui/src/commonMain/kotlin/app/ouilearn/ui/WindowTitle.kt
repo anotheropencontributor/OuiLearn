@@ -24,12 +24,12 @@ import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.edit_new_title
 import app.ouilearn.ui.res.edit_title
-import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.info_lessons_title
 import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.info_situations_title
+import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.mistakes_title

@@ -11,9 +11,6 @@
 
 package app.ouilearn.ui.topics
 
-import androidx.compose.runtime.remember
-import app.ouilearn.ui.res.search_expressions
-import app.ouilearn.ui.browse.isWord
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -57,6 +54,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -83,6 +81,7 @@ import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.TopicCount
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.browse.Status
+import app.ouilearn.ui.browse.isWord
 import app.ouilearn.ui.browse.status
 import app.ouilearn.ui.browse.statusLabel
 import app.ouilearn.ui.components.ComeInWith
@@ -115,6 +114,7 @@ import app.ouilearn.ui.res.entry_include_word_named
 import app.ouilearn.ui.res.gender_add_to_fsrs
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.report_title_topic
+import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.search_words
 import app.ouilearn.ui.res.topics_add_named
 import app.ouilearn.ui.res.topics_add_next

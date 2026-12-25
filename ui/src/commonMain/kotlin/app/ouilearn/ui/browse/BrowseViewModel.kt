@@ -677,7 +677,7 @@ class BrowseViewModel(
     fun status(s: Status) = filter.update { it.copy(statuses = it.statuses.toggle(s)) }
     fun level(l: Level) = filter.update { it.copy(levels = it.levels.toggle(l)) }
     fun onlyLevel(l: Level) = filter.update { it.copy(levels = setOf(l)) }
-    fun part(p: ListPart) = filter.update { it.copy(part = p, kind = null) }
+    fun part(p: ListPart) = filter.update { if (it.part == p) it else it.copy(part = p, kind = null) }
     fun kind(k: EntryType?) = filter.update { it.copy(kind = k) }
     fun region(r: Region) = filter.update { it.copy(regions = it.regions.toggle(r)) }
     private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item

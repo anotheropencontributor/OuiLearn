@@ -11,17 +11,25 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
+import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.SemanticsNodeInteractionCollection
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
@@ -32,6 +40,8 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.MOST_LINKED
 import app.ouilearn.ui.platform.commandIsMeta
@@ -44,6 +54,8 @@ import kotlinx.coroutines.runBlocking
 /** Going from word to word, there and back. *facile* and *difficile* are each other's opposite, so their pages lead round in a circle. */
 @OptIn(ExperimentalTestApi::class)
 class LinkedPagesTest {
+    private val back = DirectNavigationEventInput()
+
     @Test
     fun backGoesOnePageAtATimeRoundACircle() = opened {
         circle(1..4)
@@ -133,7 +145,7 @@ class LinkedPagesTest {
             click("Browse")
             click("Search words, lessons, and texts")
             onAllNodes(hasSetTextAction()).onFirst().performTextInput("difficile")
-            // The first opens beside the list.
+            // They open beside the list.
             circle(1..4)
             assertTrue(shows(LEAVE))
             command(Key.Two)
@@ -141,9 +153,9 @@ class LinkedPagesTest {
             command(Key.Three)
             waitFor(meaning(4))
             waitFor(LEAVE)
-            click("Back")
+            paneBack()
             waitFor(meaning(3))
-            click("facile")
+            clickLast("facile")
             waitFor(LEAVE)
             click(LEAVE)
             waitFor(LIST)
@@ -198,17 +210,87 @@ class LinkedPagesTest {
         waitForIdle()
     }
 
+    @Test
+    fun besideAListTheRowKeepsToItsPane() = opened(width = 1440) {
+        circle(1..2)
+        // The list is still there, and the word picked in it is the page the row began on.
+        assertTrue(shows(LIST))
+        assertFalse(shows(LEAVE))
+        circle(3..4)
+        click(LEAVE)
+        waitFor(meaning(1))
+        assertTrue(shows(LIST))
+        circle(2..3)
+        for (page in 2 downTo 1) {
+            paneBack()
+            waitFor(meaning(page))
+        }
+        assertEquals(1, onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().size)
+        // Esc and a back swipe take the pane's pages first, then the list.
+        circle(2..2)
+        runOnIdle { back.backCompleted() }
+        waitFor(meaning(1))
+        assertTrue(shows(LIST))
+        // Picking the word in the list goes back to it from wherever its links led.
+        circle(2..2)
+        onAllNodes(hasText("difficile") and hasClickAction() and !hasSetTextAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor(meaning(1))
+        assertEquals(1, onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().size)
+    }
+
+    /** What Android puts aside when it closes the app holds the word beside the list, not every one looked at before it. */
+    @Test
+    fun walkingThroughTheListLeavesNothingBehind() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        val saved = SaveableStateRegistry(null) { true }
+        fun keysIn(value: Any?): List<String> = when (value) {
+            is Map<*, *> -> value.flatMap { (key, inside) -> listOf(key.toString()) + keysIn(inside) }
+            is Iterable<*> -> value.flatMap(::keysIn)
+            is State<*> -> keysIn(value.value)
+            else -> emptyList()
+        }
+        /** The words whose pages are still among what is saved. */
+        fun kept() = keysIn(saved.performSave()).count { "word:" in it }
+        runDesktopComposeUiTest(width = 1440, height = 915) {
+            setContent {
+                CompositionLocalProvider(LocalSaveableStateRegistry provides saved) {
+                    Screens(app, launch = Launch.LookUp("faire"), onLaunchHandled = {})
+                }
+            }
+            waitFor(LIST)
+            click("faire")
+            fun walk(key: Key, times: Int) = repeat(times) {
+                onRoot().performKeyInput { pressKey(key) }
+                waitForIdle()
+            }
+            walk(Key.DirectionDown, 1)
+            val once = runOnIdle { kept() }
+            assertTrue(once > 0, "nothing of the word beside the list is saved")
+            walk(Key.DirectionDown, 12)
+            walk(Key.DirectionUp, 12)
+            assertEquals(once, runOnIdle { kept() }, "it grows with each word")
+        }
+    }
+
     /** Opens the pages numbered [pages]: the odd ones are *difficile*, from the list first, the even ones *facile*. */
     private fun DesktopComposeUiTest.circle(pages: IntRange) = pages.forEach {
-        click(if (it % 2 == 1) "difficile" else "facile")
+        val name = if (it % 2 == 1) "difficile" else "facile"
+        // Beside a list, the word's own row there has the same name.
+        if (it > 1) clickLast(name) else click(name)
         waitFor(meaning(it))
     }
 
     private fun meaning(page: Int) = if (page % 2 == 1) "choosy, fussy, picky" else "easy, simple"
 
-    private fun opened(test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
-        runDesktopComposeUiTest(width = 412, height = 915) {
-            setContent { Screens(app, launch = Launch.LookUp("difficile"), onLaunchHandled = {}) }
+    private fun opened(width: Int = 412, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = width, height = 915) {
+            setContent {
+                val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
+                DisposableEffect(dispatcher) {
+                    dispatcher.addInput(back)
+                    onDispose { dispatcher.removeInput(back) }
+                }
+                Screens(app, launch = Launch.LookUp("difficile"), onLaunchHandled = {})
+            }
             waitFor(LIST)
             test()
         }
@@ -219,11 +301,21 @@ class LinkedPagesTest {
 
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, timeoutMillis = 30_000) { shows(text) }
 
-    private fun DesktopComposeUiTest.click(name: String) {
+    /** The arrow of the pane, which is to the right of the list's own. */
+    private fun DesktopComposeUiTest.paneBack() {
+        val arrows = onAllNodes(hasContentDescription("Back") and hasClickAction())
+        val lefts = arrows.fetchSemanticsNodes().map { it.boundsInRoot.left }
+        arrows[lefts.indexOf(lefts.max())].performSemanticsAction(SemanticsActions.OnClick)
+        waitForIdle()
+    }
+
+    private fun DesktopComposeUiTest.clickLast(name: String) = click(name) { onLast() }
+
+    private fun DesktopComposeUiTest.click(name: String, which: SemanticsNodeInteractionCollection.() -> SemanticsNodeInteraction = { onFirst() }) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
         waitUntil(name, timeoutMillis = 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
-        val _ = runCatching { onAllNodes(button).onFirst().performScrollTo() }
-        onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        val _ = runCatching { onAllNodes(button).which().performScrollTo() }
+        onAllNodes(button).which().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }
 

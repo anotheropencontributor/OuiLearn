@@ -511,6 +511,7 @@
     <string name="rewards_topics_none">Choisissez un thème pour voir ici les révisions de ses mots</string>
     <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
     <string name="conjugation_no_compound_tenses">Pas de temps composés : le participe passé ne s’emploie pas.</string>
+    <string name="conjugation_practise">S’entraîner sur ce verbe</string>
     <string name="conjugation_other_forms">Autres formes</string>
     <string name="conjugation_show">Afficher la conjugaison</string>
     <string name="conjugation_hide">Masquer la conjugaison</string>

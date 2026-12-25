@@ -11,14 +11,10 @@
 
 package app.ouilearn.ui.stats
 
-import app.ouilearn.ui.browse.WordGroup
-import app.ouilearn.ui.WordsRoute
-import app.ouilearn.ui.components.Chevron
-import androidx.compose.ui.semantics.Role
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -58,6 +54,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -75,6 +72,9 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.Streak
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.LevelProgress
+import app.ouilearn.ui.WordsRoute
+import app.ouilearn.ui.browse.WordGroup
+import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.WordMenu
@@ -163,16 +163,12 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
             Beside(
                 main = {
                     val opens = if (o.wordsKnown == 0) Modifier else Modifier.clickable(role = Role.Button) { onOpenWords(WordsRoute(show = WordGroup.Known.name)) }
-                    Row(
-                        Modifier.clip(MaterialTheme.shapes.medium).then(opens).semantics(mergeDescendants = true) { heading() },
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.s),
-                    ) {
-                        Column(Modifier.weight(1f, fill = false)) {
+                    Column(opens.semantics(mergeDescendants = true) { heading() }) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                             Text(grouped(o.wordsKnown), style = MaterialTheme.typography.displaySmall)
-                            Text(pluralStringResource(Res.plurals.progress_words_known, o.wordsKnown), style = MaterialTheme.typography.titleMedium)
+                            if (o.wordsKnown > 0) Chevron()
                         }
-                        if (o.wordsKnown > 0) Chevron()
+                        Text(pluralStringResource(Res.plurals.progress_words_known, o.wordsKnown), style = MaterialTheme.typography.titleMedium)
                     }
                 },
             ) {

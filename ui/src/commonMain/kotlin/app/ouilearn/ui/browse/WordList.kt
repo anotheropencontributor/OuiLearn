@@ -96,6 +96,7 @@ import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.ChoiceChip
@@ -110,7 +111,6 @@ import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
-import app.ouilearn.ui.components.PageBesideList
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.ScrollCueBox
@@ -136,6 +136,7 @@ import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.saysInstead
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.tabPageBottom
+import app.ouilearn.ui.grammarInPane
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_add_own
@@ -198,6 +199,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.animSpring
+import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -219,7 +221,7 @@ fun WordListScreen(
     byLevel: Boolean = false,
     lookUp: String? = null,
     onBack: () -> Unit,
-    wordPane: (@Composable (id: String, onClose: () -> Unit) -> Unit)? = null,
+    wordPane: WordPane? = null,
 ) {
     val vm = appViewModel { BrowseViewModel(it.deck, it.deckReady, it.settings, it.speaker, it.study, if (lookUp != null) BrowseFilter(query = lookUp) else start) }
     val loaded by vm.results.collectAsStateWithLifecycle()
@@ -250,33 +252,41 @@ fun WordListScreen(
     var showSort by rememberSaveable { mutableStateOf(false) }
 
     // With room beside the list, a word opens there and the list stays in view.
-    // The word shown beside the list, and the row it was opened from: a verb form and its verb are
+    // The word shown beside the list, by its name there, and the row it was opened from: a verb form and its verb are
     // two rows for the same word.
     var selected by rememberSaveable { mutableStateOf<String?>(null) }
     var selectedRow by rememberSaveable { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val twoPane = wordPane != null && maxWidth >= TWO_PANE_WIDTH
-        val openEntry: (BrowseItem, String) -> Unit = if (twoPane) {
-            { item, id -> selected = id; selectedRow = item.key }
-        } else {
-            { _, id -> onOpen(id) }
+        val pick: (BrowseItem, String) -> Unit = { item, name ->
+            wordPane?.restart()
+            selected = name
+            selectedRow = item.key
+        }
+        val openEntry: (BrowseItem, String) -> Unit = { item, id -> if (twoPane) pick(item, wordInPane(id)) else onOpen(id) }
+        val openGrammar: (BrowseItem.Grammar) -> Unit = { item ->
+            val word = item.word
+            when {
+                twoPane -> pick(item, grammarInPane(word.term))
+                onOpenGrammar != null -> onOpenGrammar(word.term)
+                else -> vm.words.open(word.copy(surface = null))
+            }
         }
         // Up and down move through the words, and the word beside the list follows.
         fun step(by: Int): Boolean {
-            val rows = results?.items.orEmpty().withIndex().mapNotNull { (i, item) ->
+            val rows = results?.items.orEmpty().withIndex().map { (i, item) ->
                 when (item) {
-                    is BrowseItem.Entry -> IndexedValue(i, item to item.browseRow.row.id)
-                    is BrowseItem.VerbForm -> IndexedValue(i, item to item.entryId)
-                    is BrowseItem.Grammar -> null
+                    is BrowseItem.Entry -> IndexedValue(i, item to wordInPane(item.browseRow.row.id))
+                    is BrowseItem.VerbForm -> IndexedValue(i, item to wordInPane(item.entryId))
+                    is BrowseItem.Grammar -> IndexedValue(i, item to grammarInPane(item.word.term))
                 }
             }
             if (rows.isEmpty()) return false
             val at = rows.indexOfFirst { it.value.first.key == selectedRow }
             val next = if (at < 0) 0 else (at + by).coerceIn(0, rows.lastIndex)
-            val (index, pick) = rows[next]
-            selected = pick.second
-            selectedRow = pick.first.key
+            val (index, row) = rows[next]
+            pick(row.first, row.second)
             val visible = listState.layoutInfo.visibleItemsInfo
             if (visible.none { it.index == index && it.offset >= 0 && it.offset + it.size <= listState.layoutInfo.viewportEndOffset }) {
                 val to = (index - 2).coerceAtLeast(0)
@@ -591,7 +601,8 @@ fun WordListScreen(
                                                     trailingContent = {
                                                         Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                                     },
-                                                    modifier = Modifier.clickable(role = Role.Button) { if (onOpenGrammar != null) onOpenGrammar(g.term) else vm.words.open(g.copy(surface = null)) },
+                                                    colors = rowColors(twoPane && item.key == selectedRow),
+                                                    modifier = Modifier.clickable(role = Role.Button) { openGrammar(item) },
                                                 )
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                             }
@@ -671,11 +682,11 @@ fun WordListScreen(
             if (twoPane) {
                 VerticalDivider()
                 Box(Modifier.weight(1f).fillMaxHeight()) {
-                    val id = selected
-                    if (id == null) {
+                    val name = selected
+                    if (name == null) {
                         NothingOpen(stringResource(Res.string.browse_pick_word))
                     } else {
-                        PageBesideList(id) { wordPane(id) { selected = null; selectedRow = null } }
+                        wordPane(name) { selected = null; selectedRow = null }
                     }
                 }
             }

@@ -122,7 +122,9 @@ Expressions, constructions, and linking words each have a trainer, built like Co
 
 The questions go beyond what a card asks. A gap in a real example, typed if the learner wants, trains the form a construction needs in a sentence (*j'ai beau*, *elle a beau*). For linking words, the question that matters most is what job the word does. Wrong choices are never phrases that could also be right, so a learner is never marked wrong for knowing a synonym. Where possible they are the same kind of phrase as the answer, so grammar alone doesn't give it away. A typed gap takes the card's synonyms where they fit the sentence. The defaults follow the learner's level. From B2, the question on what a linking word does is left unticked, since gaps ask the same thing in context, and gaps are typed, since the aim there is to produce the phrase.
 
-Idioms are filed with expressions. The decks couldn't keep a clear line between the two: *avoir le trac* reads as an expression, *tant bien que mal* as an idiom, and *poser un lapin* as both. A learner also studies both the same way. So there is one type, Expressions, which the settings and filters say include idioms. The idiom families are tags, so « animal idioms » finds them in Browse.
+Idioms are filed with expressions. The decks couldn't keep a clear line between the two: *avoir le trac* reads as an expression, *tant bien que mal* as an idiom, and *poser un lapin* as both. A learner also studies both the same way. So there is one type, Expressions, which the settings and Browse say include idioms. The idiom families are tags, so « animal idioms » finds them in Browse. Not every idiom has a family, so the families aren't a filter: a list of them would look complete and leave most out.
+
+In Browse the expressions have a place of their own. There are about twenty words for each of them, so in one list, or in one group of search results, they were never seen: the word *pomme* filled the page before *tomber dans les pommes*. The word list shows all, words, or expressions, with how many there are of each, and the search has a group for each. Set phrases, constructions, and linking words are the kinds of expression. Any card that isn't a single word belongs there, so nothing falls between the two.
 
 ### Lessons
 
@@ -234,6 +236,10 @@ Screens move the way they are arranged. A screen you open slides in from the rig
 
 A word leads to its synonyms and opposites, to the words in its examples, and from there to more words, often round in a circle. Back always goes back one page, to the place where that page was left, however many are open and whichever way the learner goes back. A word opened a second time is a new step, as in a browser, so Back never skips a page the learner remembers. From the third word or grammar point in a row, a cross in the top bar leaves them all for the page the row began on. A link to the page already open does nothing. A row keeps 40 pages, because each takes memory. Past that, the next page takes the place of the one in front, and the page the row began on always stays.
 
+On a wide window the word opened from a list stands beside it, and what it links to opens there too, so the list isn't lost to the first synonym. The same rules hold in that pane, with an arrow of its own. The word picked in the list is where the row begins, so that is where the cross leads, and picking it again does the same. Lessons, texts, and practice open over the list, since they need the room.
+
+A number that counts words opens those words. In Progress, the words known open the list of them, and each level opens what the learner has begun of it, so the list holds as many as the numbers beside it say.
+
 Vibration and sound mark only what the learner did: a right or wrong answer, a grade, a word sorted, a tab changed (vibration only), a finished lesson, and the daily goal. The sounds are three short, soft mallet notes made for the app, rising for a right answer and resolving for a finished lesson or goal. There is no sound for a wrong answer or for moving around the app. Sounds are on by default and can be turned off in Settings. They have their own volume and stay silent when the phone is on silent or vibrate. Confetti is kept for the daily goal, a new best streak, and a lesson finished with stars, and it has its own switch.
 
 ### Looking up a word from another app
@@ -248,7 +254,7 @@ Card meanings and explanations stay in English in every interface language, on p
 
 ### Finding something
 
-Learn is for what to do next, and Browse is for finding something. Its first page starts with the learner's own words and notes, since those are what they look for most, and then has the ways to look something up: topics, grammar, situations, level, and all words. On a large window the topics show on the page. A learner with no words yet would have **My notes** alone in a column there, so it joins the other ways in one row of tiles until there is a word to count.
+Learn is for what to do next, and Browse is for finding something. Its first page starts with the learner's own words and notes, since those are what they look for most, and then has the ways to look something up: topics, expressions, grammar, situations, level, and the whole list. On a large window the topics show on the page. A learner with no words yet would have **My notes** alone in a column there, so it joins the other ways as tiles until there is a word to count.
 
 One search covers the whole app. A learner who types « imparfait » may want the lesson, the practice, or the word, and shouldn't have to know which part of the app has it. Words come first, because a search is most often for a word.
 

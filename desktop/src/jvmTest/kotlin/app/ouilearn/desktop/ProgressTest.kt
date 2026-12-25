@@ -99,6 +99,26 @@ class ProgressTest {
     }
 
     @Test
+    fun theWordsAProgressCountsAreOneTapAway() = withApp { app ->
+        learn(app)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("French words known")
+            // The list's own count of all it shows.
+            waitFor("Known")
+            waitFor("All $KNOWN")
+            click("Back")
+            waitFor("Your routine")
+            click("A1, $KNOWN of ", substring = true)
+            // Of the level, what is known and what is being learned.
+            waitFor("All ${KNOWN + 1}")
+            click("Back")
+            waitFor("Your routine")
+        }
+    }
+
+    @Test
     fun aRoutineOfFlashcardsShowsTheStreakOfTheGoalAndTakesAnotherStep() = withApp { app ->
         learn(app)
         meetTheGoal(app, days = 3)
@@ -374,8 +394,8 @@ class ProgressTest {
     private fun DesktopComposeUiTest.top(text: String): Float =
         onAllNodes(hasText(text) or hasContentDescription(text)).onFirst().fetchSemanticsNode().boundsInRoot.top
 
-    private fun DesktopComposeUiTest.click(name: String) {
-        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction()
+    private fun DesktopComposeUiTest.click(name: String, substring: Boolean = false) {
+        val button = (hasContentDescription(name, substring) or hasText(name, substring)) and hasClickAction()
         waitUntil("“$name” can be clicked", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()

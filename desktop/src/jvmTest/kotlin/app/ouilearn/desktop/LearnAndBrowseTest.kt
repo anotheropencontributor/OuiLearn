@@ -197,7 +197,7 @@ class LearnAndBrowseTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
-            click("All words")
+            click("Words and expressions")
             val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
             // Four rows are only there once the words are, and not in the row of filters.
             waitUntil(timeoutMillis = 30_000) { onAllNodes(row).fetchSemanticsNodes().size > 4 }

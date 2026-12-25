@@ -200,7 +200,7 @@ class GrammarWordViewModel(
 @Composable
 fun GrammarWordScreen(
     term: String,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onOpenEntry: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit = {},
 ) {
@@ -211,7 +211,7 @@ fun GrammarWordScreen(
     val feedback = rememberFeedback()
     var reportOpen by rememberSaveable { mutableStateOf(false) }
 
-    ComeInWith(ready = ui != null)
+    if (onBack != null) ComeInWith(ready = ui != null)
     PageScaffold(
         topBar = {
             ScreenBar(
@@ -233,9 +233,11 @@ fun GrammarWordScreen(
                 TopAppBar(
                     title = {},
                     navigationIcon = {
-                        Tip(stringResource(Res.string.action_back)) {
-                            IconButton(onClick = onBack) {
-                                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+                        if (onBack != null) {
+                            Tip(stringResource(Res.string.action_back)) {
+                                IconButton(onClick = onBack) {
+                                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+                                }
                             }
                         }
                     },

@@ -444,6 +444,7 @@
     <string name="rewards_topics_none">Put a topic in focus, and reviews of its words show up here</string>
     <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
     <string name="conjugation_no_compound_tenses">No compound tenses: the past participle isn’t used.</string>
+    <string name="conjugation_practise">Practise this verb</string>
     <string name="conjugation_other_forms">Other forms</string>
     <!-- French names of the forms that take no subject, shown as they are in every language, and their short English hints. -->
     <string name="verb_form_infinitif_passe" translatable="false">Infinitif passé</string>

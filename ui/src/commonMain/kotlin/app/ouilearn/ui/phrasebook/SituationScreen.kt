@@ -364,12 +364,14 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
                     more.forEach { alt ->
                         val card = alt.card ?: s.beside[entry.id]?.get(alt.term)
                         val opens = if (card == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button) { onOpenEntry(card) }.heightIn(min = 48.dp)
-                        // Its tags go to the next line with it.
-                        FlowRow(modifier = opens.flowItem(room), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                            Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.flowItem(room))
-                            alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
-                            RegionTag(alt.region)
-                            if (card != null) Chevron()
+                        Row(opens.flowItem(room), verticalAlignment = Alignment.CenterVertically) {
+                            // Its tags go to the next line with it.
+                            FlowRow(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                                Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.flowItem(room))
+                                alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
+                                RegionTag(alt.region)
+                            }
+                            if (card != null) Chevron(Modifier.padding(start = 8.dp))
                         }
                     }
                 }

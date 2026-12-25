@@ -11,8 +11,6 @@
 
 package app.ouilearn.ui.lessons
 
-import app.ouilearn.ui.res.grammar_title
-import app.ouilearn.ui.grammar.title
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.Arrangement
@@ -165,6 +163,7 @@ import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.PinButton
@@ -174,6 +173,7 @@ import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.conj_start
 import app.ouilearn.ui.res.grammar_builds_on
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.lesson_again
 import app.ouilearn.ui.res.lesson_dialogue
 import app.ouilearn.ui.res.lesson_done_before

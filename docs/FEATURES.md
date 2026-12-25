@@ -191,7 +191,7 @@ Code: `ui/topics`.
 The topics with their progress from `entry_topics`, and a page for each.
 
 - `TopicsScreen` shows them as tiles with how many of their words are started, or as rows beside the open topic on a wide window. Topics in focus come first, in the order set as the page opens, so a tile doesn't move away when its focus changes.
-- `TopicScreen` has the topic's words, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus.
+- `TopicScreen` has the topic's words, then its expressions, each with where the learner is or **Add**, one **Practise** button for a study session, and the one place to put the topic in focus.
 - The bar and its numbers count words started. Known and Learning beside a word follow the same rule as Progress.
 - `Settings.topicPracticeCounts` (key `topic_practice_counts`, the **Count as reviews** switch on a topic's page) is on by default. While it is off, a topic's session is free practice. `StudyRepository.practiceSession` reads up to 20 of the topic's words in any state, and `SessionCards` grades them in memory without writing cards or reviews, so the goal and the streak are untouched. A routine step for that topic still counts the words. Again puts the card back three cards later, and undo works on that queue.
 - Marks from the ⋮ menu (`StudyViewModel.flag`) and notes (`saveNote`) still save, as they do anywhere else, since the learner asks for them.
@@ -277,6 +277,9 @@ Code: `ui/components/Links.kt`.
 The chips that join screens, and the info sheets.
 
 - `AppLink` and `RelatedLinks` are the chips that join lessons, situations, mistakes, reading, and topics. The nav host turns a link into a route in one place (`openLink`).
+- A topic's link opens its page, except under a lesson's **Practise it**, where it starts a session with the topic's words (`LinkKind.TopicPractice`).
+- Lessons and common mistakes link to the grammar point they are about (`GrammarPoints.of` and `forMistake`). A word's page links to its topics and, inside a verb's conjugation, to questions on that verb if Conjugation asks about it.
+- In a situation, another way to say an expression opens its card when it has one (`DeckRepository.namedBeside`).
 - Lessons list their situations and mistakes (`tools/lessons/related.py`), and reading texts list their lessons and topics. The reverse links are worked out when a screen opens.
 - A word's page has up to three sentences from lessons and texts under **Where you'll meet it** ([A word's page](#a-words-page)), and a link to every lesson and text that uses the word, from `WordFinder.lessonUses()` and `textUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
 - A lesson's or a mistake's `Practice` (`core/lessons/Practice.kt`) becomes a **Practise it** row (`practiceLinks`). When a lesson is passed, its first trainer is the end page's main button instead (`practiceStep`).
@@ -291,13 +294,16 @@ The chips that join screens, and the info sheets.
 
 Code: `ui/browse`, `core/text/BrowseSearch.kt`.
 
-The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the words that keep slipping, and the ways to look something up: topics, grammar, situations, level, and all words. On a large window, a learner without words yet has those ways and My notes as one row of tiles (`FindByTiles`).
+The tab's first page (`BrowseScreen`) has the way into the search, four counts of the learner's words, My notes, the words that keep slipping, and the ways to look something up: topics, expressions, grammar, situations, level, and all words and expressions. On a large window, a learner without words yet has those ways and My notes as tiles, in one row or two full ones (`FindByTiles`).
 
 - The counts come from `StatsRepository.wordCounts`, one query. Each opens the word list on the filter in `WordGroup`, and `BrowseSortTest` checks that the list holds as many words as the count.
 - **Still slipping** shows the first of Progress's hardest words: six as buttons on a phone, or eight with their meanings on a wide page.
 - Situations (`SituationsScreen` in `ui/phrasebook`) are grouped into folders (`groups` in `situations.json`, and each situation's `group`), shown collapsed. Each situation lists its entries from their `uses` field, sorted from formal to casual. The drill above the folders asks for a register.
 
 The word list (`WordListScreen`, `WordsRoute`) has the filters and the order. `wordsStart` gives what it opens on.
+
+- Under the search field the list is split in three: all, words, and expressions (`ListPart`), each with how many it holds for the search and filters now set (`PartCounts`). Every card that isn't of the type Word is an expression. Among the expressions, one kind can be listed alone (`BrowseFilter.kind`), and **Practise** opens the trainer for the kind shown. Clear all leaves the part as it is.
+- On a wide window a word opens beside the list in a `WordPane`. The words, grammar words, and grammar points opened from it take its place there, with the same rules as a row of linked pages, and every other link opens over the list. The arrow keys go through grammar words too. The search and My notes use the same pane.
 
 - A to Z sorts on `BrowseSearch.sortKey`, which ignores case, accents, brackets, and dots, so *(ne…) pas pour autant* sorts under N.
 - With nothing picked (`BrowseFilter.sort` is null), the list is A to Z, or Best match while something is typed. Best match goes from closer matches to looser ones (`BrowseSearch.rank`, `BrowseViewModel.bestMatchPlace`). Equal matches go by level and frequency. A grammar word counts as A1, after the A1 cards: *donc* comes before *tellement* for "so", and *bien* before *bah* for "well". Only its first meaning, before a semicolon, counts as one. A search that is itself a grammar word puts that one first.
@@ -313,7 +319,7 @@ The word list (`WordListScreen`, `WordsRoute`) has the filters and the order. `w
 - The search field turns off autocorrection on Android and iOS, so a French word isn't corrected into an English one.
 - Search ignores accents unless **Strict accents in search** is on (`Settings.strictAccentsSearch`, key `strict_accents_search`, off by default). It is a switch at the top of the filter sheet and in Settings, General, and a chip under the search field while it is on. As a setting, it stays on through Clear all. The search texts stored with the entries have no accents, so `SearchTexts.accented` reads every entry once, decoding only the fields searched and splitting the work across the cores, and keeps the texts with accents until the cards change or the setting goes off. For the learner's own cards, the only ones edited in the app, it also keeps the stored text from that read, so a card edited since is searched by its term and meaning until the texts are read again. Until they are read, the list with nothing typed still shows, and a search waits with the loading bar. `WordMarker.lookup` then keeps only the accent-free matches that leave no accent out, so *ete* finds neither *été* nor *être*. *Œ* still matches *oe* (*oeufs* finds *œuf*), and the 1990 reform's spellings are still found (*boites* for *boîte*), as with **Strict accents** for typed answers.
 - A word used in one region has the region beside it in every list, since two words for one thing have the same meaning beside them.
-- The filter sheet allows several statuses, levels, kinds, and regions at once. Each is a set in `BrowseFilter`, and an empty set means all.
+- The filter sheet allows several statuses, levels, and regions at once. Each is a set in `BrowseFilter`, and an empty set means all.
 - Some words are filed as one kind but also known as a linking word or a construction: the grammar words *et*, *parce que*, and *ne… que*, or the frequency adverbs *cependant* and *ensuite*. They are listed under that kind too, from the curated lists in `core/deck/AlsoListedAs.kt`. Their own type, which study settings use, doesn't change. `BundledDeckTest` checks that every word on those lists is in the content.
 - Tapping a grammar word opens `GrammarWordScreen` (`GrammarWordRoute`). It shows the meaning and note from `grammar.json`, the lessons that teach it (`Lesson.teaches`), the other lessons and texts that use it, a report button, and **Add to my cards**. That saves it as the learner's own card, and the button becomes **Open my card** once it exists.
 
@@ -323,7 +329,7 @@ Code: `ui/search`, `core/search`.
 
 One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the sidebar, and Ctrl K.
 
-- Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. The page shows the first five, with a link to the rest in the word list.
+- Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. Words and expressions are two groups of up to five, the one with the best match first, each with a link to the rest in the word list.
 - `ContentSearch` finds what ships with the app: grammar points, lessons, practice, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
 - `SearchPlace` lists the pages and trainers it can find, with their other names. `PlaceLook` gives each an icon, a title, and what it opens, and `PlaceLookTest` checks that every one has a page.
 - The learner's own texts are found by their titles, with the other texts.
@@ -401,7 +407,7 @@ Code: `ui/stats`.
 
 The page leads with the words known. Everything that isn't about the next step is one tap down.
 
-- The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned. Below them is a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. Levels known to the end fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines.
+- The first panel (`KnownPanel`) has the words known, the change in seven days, and the words being learned. The words known open the word list on them, and a level opens it on the words of that level the learner has begun (`WordsRoute`). Below them is a bar for each level the learner has begun. The paler part after the known words is `LevelProgress.learning` and `unsure`. Levels known to the end fold into one line, and the words marked **I know it** are counted apart. **What counts as known?** opens the rule in four lines.
 - **Still slipping** has the words answered Again at least twice in the last 30 days (`ReviewDao.observeHardWords`), leaving out ignored words and those of a region the learner doesn't study. **Practise these** opens free practice with them (`StudyRoute.words`, `StudyRepository.practiceWords`), so no review is saved and the schedule stays as it is.
 - **Your routine**, or the name the routine has, comes second. A wide window shows it at the top of the second column. It has the days of this week under their names, the streak, up to four of today's steps with how far each one is, and the long-term goals. A tap on a step opens it. When there are more than four steps, those still to do come first, and a link to the routine page says how many are left out.
 - The week (`WeekRow`) has no dates, since a number in a circle reads as a count of the day's reviews. A tick is a day that is done, a tint one with something done, a dash one that went by, a dot a day of rest, and a pale ring a day to come or one before the first review. Today has a strong ring and its name in bold. Names shorten to one letter when large text leaves no room.

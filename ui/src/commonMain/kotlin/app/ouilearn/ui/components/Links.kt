@@ -149,6 +149,8 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     TopicPractice,
     Grammar,
     Conjugation(RoutineKind.Conjugation),
+    /** Questions on one verb. */
+    Verb,
     Gender(RoutineKind.LeOuLa),
     Expressions(RoutineKind.Expressions),
     Constructions(RoutineKind.Constructions),

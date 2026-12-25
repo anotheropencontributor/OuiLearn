@@ -40,6 +40,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.ouilearn.core.deck.Topic
 import app.ouilearn.data.SentenceSource
 import app.ouilearn.data.Settings
 import app.ouilearn.data.WordMeetings
@@ -72,8 +73,8 @@ import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** What **Where you'll meet it** knows about a word: its sentences, and the situations that use it. */
-data class EntryPlaces(val meetings: WordMeetings, val situations: List<EntryLink>)
+/** What **Where you'll meet it** knows about a word: its sentences, and the situations that use it. [topics] are the lists it is in. */
+data class EntryPlaces(val meetings: WordMeetings, val situations: List<EntryLink>, val topics: List<Topic> = emptyList())
 
 /**
  * Sentences from lessons and texts the learner can already read, each with a way there, and a link to
@@ -90,7 +91,8 @@ internal fun EntryMeetings(
     onAddSentence: (() -> Unit)?,
 ) {
     val french = frenchUi()
-    val (meetings, situations) = places
+    val meetings = places.meetings
+    val situations = places.situations
     val links = meetings.sources.map { it.link(french) } + situations.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) }
     if (links.isEmpty() && onAddSentence == null) return
     var listed by rememberSaveable { mutableStateOf(false) }

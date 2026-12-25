@@ -11,10 +11,6 @@
 
 package app.ouilearn.ui.mistakes
 
-import app.ouilearn.ui.res.grammar_title
-import app.ouilearn.ui.grammar.title
-import app.ouilearn.ui.components.FrenchText
-import app.ouilearn.core.lessons.GrammarPoint
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
@@ -71,6 +68,7 @@ import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
@@ -101,12 +99,14 @@ import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.links_practise
 import app.ouilearn.ui.res.mistakes_card

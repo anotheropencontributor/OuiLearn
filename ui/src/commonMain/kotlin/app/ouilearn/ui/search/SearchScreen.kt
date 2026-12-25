@@ -89,6 +89,7 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.browse.BrowseFilter
 import app.ouilearn.ui.browse.BrowseItem
 import app.ouilearn.ui.browse.BrowseResults
@@ -129,6 +130,7 @@ import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammar.line
 import app.ouilearn.ui.grammar.title
+import app.ouilearn.ui.grammarInPane
 import app.ouilearn.ui.notes.NoteLine
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.res.Res
@@ -155,6 +157,7 @@ import app.ouilearn.ui.res.search_pick
 import app.ouilearn.ui.res.search_show_all
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -173,7 +176,10 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** A word the search found: one of the deck's or the learner's own, or a grammar word, which has a page but no card. */
-data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String, val region: Region? = null)
+data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String, val region: Region? = null) {
+    /** Its page's name beside the results. */
+    val inPane: String get() = if (id == null) grammarInPane(term) else wordInPane(id)
+}
 
 /** A verb typed whole, which Conjugation can ask about, with its first forms in the present. */
 data class VerbHit(val infinitive: String, val forms: String)
@@ -283,7 +289,7 @@ fun SearchScreen(
     onOpenPlace: (SearchPlace) -> Unit,
     onAllWords: (String, ListPart) -> Unit,
     onAdd: (String) -> Unit,
-    wordPane: (@Composable (id: String, onClose: () -> Unit) -> Unit)?,
+    wordPane: WordPane?,
     pointPane: @Composable (String) -> Unit,
     situationPane: @Composable (String) -> Unit,
     onOpenNote: (NoteLine) -> Unit,
@@ -299,11 +305,19 @@ fun SearchScreen(
 
     val results: @Composable (Boolean) -> Unit = { beside ->
         fun show(kind: String, id: String, otherwise: (String) -> Unit) = if (beside) open = "$kind:$id" else otherwise(id)
+        fun showWord(hit: WordHit) {
+            if (beside && wordPane != null) {
+                wordPane.restart()
+                open = hit.inPane
+            } else {
+                hit.id?.let(onOpenEntry) ?: onOpenGrammarWord(hit.term)
+            }
+        }
         Results(
             ui,
             typed = query,
             open = open.takeIf { beside },
-            onWord = { hit -> if (hit.id == null) onOpenGrammarWord(hit.term) else if (wordPane != null) show(WORD, hit.id, onOpenEntry) else onOpenEntry(hit.id) },
+            onWord = ::showWord,
             onPoint = { show(POINT, it, onOpenPoint) },
             onSituation = { id -> show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) } },
             onOpenNote = onOpenNote,
@@ -317,9 +331,9 @@ fun SearchScreen(
     val beside: @Composable (String) -> Unit = { key ->
         val id = key.substringAfter(':')
         when (key.substringBefore(':')) {
-            WORD -> wordPane?.invoke(id) { open = null }
             POINT -> pointPane(id)
             SITUATION -> situationPane(id)
+            else -> wordPane?.invoke(key) { open = null }
         }
     }
     // Nothing stands beside a search that has nothing to pick from.
@@ -380,7 +394,6 @@ fun SearchScreen(
     }
 }
 
-private const val WORD = "word"
 private const val POINT = "point"
 private const val SITUATION = "situation"
 
@@ -462,7 +475,7 @@ private fun Results(
                             listOfNotNull(word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
                             { onWord(word) },
                             french = true,
-                            open = word.id != null && open == "$WORD:${word.id}",
+                            open = open == word.inPane,
                             lines = 1,
                         )
                     }

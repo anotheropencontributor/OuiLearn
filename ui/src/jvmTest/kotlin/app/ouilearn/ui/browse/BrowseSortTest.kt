@@ -118,6 +118,10 @@ class BrowseSortTest {
             Entry(id = "g5", type = EntryType.Word, level = Level.C1, term = "hormu", en = listOf("but")),
             Entry(id = "g6", type = EntryType.Word, level = Level.B2, term = "trusque", en = listOf("very")),
             Entry(id = "g7", type = EntryType.Expression, level = Level.B2, term = "zutalou", en = listOf("come on there, no way")),
+            Entry(id = "e1", type = EntryType.Expression, level = Level.A1, term = "faire zigou", en = listOf("to zigou")),
+            Entry(id = "e2", type = EntryType.Construction, level = Level.B1, term = "zigou de + infinitif", en = listOf("zigou to")),
+            Entry(id = "e3", type = EntryType.Connector, level = Level.B1, term = "zigou donc", en = listOf("zigou then")),
+            Entry(id = "e4", type = EntryType.Word, level = Level.A1, term = "zigou", en = listOf("zigou")),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
@@ -326,6 +330,41 @@ class BrowseSortTest {
         assertEquals(BrowseSort.Alphabetical, BrowseFilter(query = "   ", sort = BrowseSort.BestMatch).shownSort)
     }
 
+    @Test
+    fun expressionsAndWordsAreTwoPartsOfOneList() = browse {
+        val zigou = { it: String -> "zigou" in it }
+        query("zigou")
+        val all = shownTerms(zigou)
+        assertEquals(4, all.size)
+        part(ListPart.Expressions)
+        assertEquals(setOf("faire zigou", "zigou de + infinitif", "zigou donc"), shownTerms(zigou).toSet())
+        part(ListPart.Words)
+        assertEquals(listOf("zigou"), shownTerms(zigou))
+        // The counts say what each part holds, whichever is open, and add up to the whole.
+        val now = filter.value
+        val counts = withTimeout(20_000) { results.filterNotNull().first { it.filter == now } }.counts
+        assertEquals(PartCounts(words = 1, expressions = 3), counts)
+    }
+
+    @Test
+    fun oneKindOfExpressionCanBeListedAndClearingKeepsThePart() = browse {
+        val zigou = { it: String -> "zigou" in it }
+        query("zigou")
+        part(ListPart.Expressions)
+        kind(EntryType.Connector)
+        assertEquals(listOf("zigou donc"), shownTerms(zigou))
+        // A second press on the part already open changes nothing.
+        part(ListPart.Expressions)
+        assertEquals(EntryType.Connector, filter.value.kind)
+        level(Level.A1)
+        clearFilters()
+        assertEquals(ListPart.Expressions, filter.value.part)
+        // The kind is for expressions alone, so words aren't held back by it.
+        kind(EntryType.Construction)
+        part(ListPart.Words)
+        assertEquals(listOf("zigou"), shownTerms(zigou))
+    }
+
     /** Browse's home counts the words of a group with a query of its own; its list must show as many. */
     @Test
     fun aGroupOnBrowsesHomeOpensTheWordsItCounts() = runBlocking {
@@ -357,5 +396,9 @@ class BrowseSortTest {
         assertEquals(setOf(Level.B1), byLevel.levels)
         assertEquals(BrowseSort.Common, byLevel.shownSort)
         assertEquals(BrowseFilter(), wordsStart(WordsRoute(show = "Unheard"), null))
+        assertEquals(BrowseFilter(query = "chat", part = ListPart.Expressions), wordsStart(WordsRoute(query = "chat", part = "Expressions"), null))
+        assertEquals(BrowseFilter(levels = setOf(Level.A2)), wordsStart(WordsRoute(level = "A2"), null))
+        val started = wordsStart(WordsRoute(level = "A2", started = true), null)!!
+        assertEquals(setOf(Status.Learning, Status.Known, Status.Shaky, Status.Mastered), started.statuses)
     }
 }

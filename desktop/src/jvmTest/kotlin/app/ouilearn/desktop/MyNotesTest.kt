@@ -441,6 +441,31 @@ class MyNotesTest {
         assertNull(notes.message.value)
     }
 
+    /** Picked again, a word shows itself, and not the one its links led to. */
+    @Test
+    fun aWordPickedAmongTheNotesShowsWhereverItsLinksLed() = withApp { app ->
+        runBlocking {
+            app.container.deck.saveNote("lx-difficile-adj", "deux f")
+            app.container.deck.saveNote(app.container.deck.finder.noteWords().at("une étagère", 6)!!.word.id, "a shelf")
+        }
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("My notes")
+            click("deux f")
+            waitFor("choosy, fussy, picky")
+            click("facile")
+            waitFor("easy, simple")
+            click("a shelf")
+            waitFor("shelf")
+            click("deux f")
+            waitFor("choosy, fussy, picky")
+            click("facile")
+            waitFor("easy, simple")
+            click("deux f")
+            waitFor("choosy, fussy, picky")
+        }
+    }
+
     /** Setup after a reset has no note beside it, nothing to undo, and no text still to ask about. */
     @Test
     fun aResetLeavesNothingOfTheNotes() = withApp { app ->

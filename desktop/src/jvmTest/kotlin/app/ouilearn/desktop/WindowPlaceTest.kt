@@ -46,6 +46,24 @@ class WindowPlaceTest {
         assertEquals(true, place.maximized)
     }
 
+    /** Moved to the other screen while it is maximised, it opens there, and no smaller than it was once restored. */
+    @Test
+    fun aMaximisedWindowOpensOnTheScreenItWasMovedTo() {
+        val beside = Rectangle(1440, -200, 1920, 1080)
+        val screens = listOf(laptop, beside)
+        val place = WindowPlace(100, 80, 1200, 800, true)
+        assertEquals(place.copy(x = 1540, y = -120), place.onScreenOf(beside, screens))
+        // Windows lets a maximised window reach a little past its screen.
+        assertEquals(place.copy(x = 1540, y = -120), place.onScreenOf(Rectangle(1432, -208, 1936, 1096), screens))
+        assertEquals(place, place.onScreenOf(laptop, screens))
+        // As far in as there is room.
+        assertEquals(WindowPlace(240, 100, 1200, 800, true), WindowPlace(2100, 400, 1200, 800, true).onScreenOf(laptop, screens))
+        // One that was never placed opens on the main screen by itself.
+        assertEquals(WindowPlace.DEFAULT, WindowPlace.DEFAULT.onScreenOf(laptop, screens))
+        assertEquals(WindowPlace.DEFAULT.copy(x = 1760, y = -70), WindowPlace.DEFAULT.onScreenOf(beside, screens))
+        assertEquals(place, place.onScreenOf(beside, emptyList()))
+    }
+
     @Test
     fun aSmallScreenKeepsRoomAroundARestoredWindow() {
         val place = WindowPlace.DEFAULT.fitted(listOf(Rectangle(0, 0, 1366, 768)))

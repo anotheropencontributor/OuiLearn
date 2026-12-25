@@ -193,6 +193,7 @@ class EnglishSpellingTest {
         assertEquals("to synchronize, to sterilize, recognizable, tranquilizer", us("to synchronise, to sterilise, recognisable, tranquilliser"))
         assertEquals("behavioral, unfavorable, amphitheater, disheveled, to enthrall", us("behavioural, unfavourable, amphitheatre, dishevelled, to enthral"))
         assertEquals("behavioural, unfavourable, amphitheatre, dishevelled, to enthral", uk("behavioral, unfavorable, amphitheater, disheveled, to enthrall"))
+        assertEquals("arbour, arborist", uk("arbor, arborist"))
         // French verbs end the same way.
         assertEquals("(se volatiliser) to vanish", us("(se volatiliser) to vanish"))
         assertEquals("s'organiser", us("s'organiser"))

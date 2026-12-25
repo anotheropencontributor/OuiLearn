@@ -13,6 +13,7 @@ package app.ouilearn.core.text
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
+import app.ouilearn.core.english.EnglishPlurals
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
 
@@ -39,10 +40,32 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     /** The query as a word British English spells another way, "check" as "cheque", which only counts in a meaning. « Tiré » isn't "tire". */
     private val otherReading = EnglishSpelling.otherReading(accented).takeIf { it != accented }
 
+    /** English in the plural, « wolves », finds the meaning it is the plural of. A word with an accent isn't English. */
+    private val singulars = if (accented == full || !strictAccents && accented.none { it > 'z' }) {
+        EnglishPlurals.singulars(full).flatMap { one -> EnglishVariant.entries.map { EnglishSpelling.convert(one, it) } + one }.distinct()
+    } else {
+        emptyList()
+    }
+
+    /** Two forms of a word as a card or a dictionary writes them together, « glissant / glissante » or « un ami / une amie ». */
+    private val forms = if ('/' !in full) emptyList() else {
+        full.replace(BRACKETED, " ").split('/').mapNotNull { it.tidy() }.map { ARTICLE.replaceFirst(it, "") }.filter { it.isNotEmpty() }
+    }
+
     val isEmpty get() = full.isEmpty()
 
     fun matches(searchText: String) = isEmpty || fulls.any { it in searchText } || bares.any { it in searchText } ||
-        otherReading != null && startsAWord(searchText, otherReading)
+        otherReading != null && startsAWord(searchText, otherReading) || isForm(searchText) || isPlural(searchText)
+
+    /** Whether the word itself, not a meaning or a synonym, is one of the [forms]. */
+    private fun isForm(searchText: String): Boolean = forms.any { it == searchText.substringBefore(" | ") }
+
+    /** Whether one of the meanings is what the query is the plural of. Only a whole one: "men" is not a search for « mandat », a mandate. */
+    private fun isPlural(searchText: String): Boolean = singulars.any { one ->
+        one in searchText && searchText.split(" | ").drop(1).any { field ->
+            field == one || meanings(field, head = false).any { it == one }
+        }
+    }
 
     /** [matches] for text as it is written, such as a verb form or a grammar word and its gloss. */
     fun matchesText(text: String) = matches(normalize(text, strictAccents))
@@ -68,15 +91,18 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
      * 3. the start of another field or of one of its meanings (« pastaga », a synonym of « pastis », for "pasta");
      * 4. the start of a word inside a field;
      * 5. anywhere else.
-     * A query that needed its article taken off ranks one lower. With [leadA] off, "a" stays on a
-     * meaning, since without accents a French « à sec » reads "a sec".
+     * A plural of one of its English meanings ranks 2, as « loup » does for "wolves", and one of two forms
+     * looked up together ranks as the entry itself. A query that needed its article taken off ranks one
+     * lower. With [leadA] off, "a" stays on a meaning, since without accents a French « à sec » reads "a sec".
      */
     fun rank(searchText: String, leadA: Boolean = true): Int {
         val fields = searchText.split(" | ")
         val leads = if (leadA) ENGLISH_LEADS else LEADS_BUT_A
+        if (isForm(searchText)) return 0
         val asTyped = fulls.minOf { rank(fields, it, leads) }
         val withArticle = if (otherReading == null || asTyped < 2) asTyped else minOf(asTyped, maxOf(1, rank(fields, otherReading, leads)))
-        return if (bares.isEmpty()) withArticle else minOf(withArticle, bares.minOf { rank(fields, it, leads) } + 1)
+        val best = if (bares.isEmpty()) withArticle else minOf(withArticle, bares.minOf { rank(fields, it, leads) } + 1)
+        return if (best > PLURAL_RANK && isPlural(searchText)) PLURAL_RANK else best
     }
 
     /**
@@ -141,6 +167,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     }
 
     companion object {
+        /** After what matches as it is typed, and before what only holds the letters. */
+        private const val PLURAL_RANK = 2
+
         /**
          * [text] as Browse compares it: lower case, curly apostrophes made straight, and without accents
          * unless [strictAccents]. « œ » is « oe » either way, as a keyboard may have no « œ ».

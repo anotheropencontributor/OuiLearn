@@ -709,6 +709,8 @@ class BundledDeckTest {
         assertEquals(Verdict.Correct, checker.checkFrench("Il est midi moins quart.", noon, Region.Quebec).verdict)
         // Typed without spaces, the time reads the same.
         assertEquals(Verdict.Correct, checker.checkFrench("Il est 6h15", quarter, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("Il est 6:15.", quarter, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("Il est 6:45.", quarter, Region.France).verdict)
         // Another time is still wrong, even one digit away from a right answer.
         assertEquals(Verdict.Wrong, checker.checkFrench("Il est sept heures quinze.", quarter, Region.France).verdict)
         assertEquals(Verdict.Wrong, checker.checkFrench("Il est 6 h 45.", quarter, Region.France).verdict)

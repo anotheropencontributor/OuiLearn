@@ -27,6 +27,34 @@ class BrowseSearchTest {
     }
 
     @Test
+    fun anEnglishPluralFindsItsSingular() {
+        val loup = "loup | louve | wolf"
+        assertTrue(BrowseSearch("wolves").matches(loup))
+        assertTrue(BrowseSearch("Wolves", strictAccents = true).matches(loup))
+        assertEquals(2, BrowseSearch("wolves").rank(loup))
+        assertTrue(BrowseSearch("cherries").matches("cerise | (fruit) cherry"))
+        assertTrue(BrowseSearch("houses").matches("maison | house, home | bicoque"))
+        assertTrue(BrowseSearch("boxes").matches("boite | box, tin"))
+        assertTrue(BrowseSearch("colors").matches("couleur | colour"))
+        assertTrue(BrowseSearch("mothers-in-law").matches("belle-mere | mother-in-law | stepmother"))
+        // Only the whole of a meaning, and never the French.
+        assertFalse(BrowseSearch("men").matches("mandat | mandate, term of office"))
+        assertFalse(BrowseSearch("wolves").matches("louche | wolfish"))
+        assertFalse(BrowseSearch("chats").matches("chat | cat"))
+        assertFalse(BrowseSearch("ours").matches("notre | our"))
+        assertFalse(BrowseSearch("thés").matches("le | the"))
+    }
+
+    @Test
+    fun twoFormsLookedUpTogetherFindTheirWord() {
+        val glissant = "glissant | glissante | slippery"
+        assertEquals(0, BrowseSearch("glissant / glissante").rank(glissant))
+        assertTrue(BrowseSearch("glissant/glissante").matches(glissant))
+        assertTrue(BrowseSearch("un auteur / une autrice (auteure)").matches("auteur | autrice | author"))
+        assertFalse(BrowseSearch("glissant / glissante").matches("sol | (sol glissant) floor"))
+    }
+
+    @Test
     fun aWordTheReformRespellsIsFoundEitherWay() {
         assertEquals(0, BrowseSearch("ognon").rank("oignon | onion"))
         assertTrue(BrowseSearch("un nénufar").matches("nenuphar | water lily"))

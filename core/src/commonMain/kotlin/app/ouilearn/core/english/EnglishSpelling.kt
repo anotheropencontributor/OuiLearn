@@ -294,7 +294,7 @@ object EnglishSpelling {
         }
         // glamour is also American, and some -our words keep the u in every variant.
         t.remove("glamor"); t.remove("glamour")
-        listOf("honorary", "honorarium", "laborious", "humorous", "humorist", "vigorous", "odorous", "vaporous", "rigorous", "valorous", "armory").forEach { t.remove(it) }
+        listOf("honorary", "honorarium", "laborious", "humorous", "humorist", "vigorous", "odorous", "vaporous", "rigorous", "valorous", "armory", "arborist", "arborists").forEach { t.remove(it) }
         same("armory", "armoury", "armoury")
         same("behavioral", "behavioural", "behavioural")
         same("neighborly", "neighbourly", "neighbourly")

@@ -121,11 +121,11 @@ object ReformSpelling {
         GRAVE_BEFORE_L_T.replace(word) { "e${it.groupValues[1]}${it.groupValues[1]}${it.groupValues[2]}" }
 
     private fun hyphenated(word: String): String? =
-        JOINED[word] ?: if (word.endsWith("s")) JOINED[word.dropLast(1)]?.plus("s") else null
+        JOINED[word] ?: OLD_PLURALS[word] ?: if (word.endsWith("s")) JOINED[word.dropLast(1)]?.plus("s") else null
 
     /** « week-end » for « weekend » and back, « weekends » for « week-ends »; null for any other word. */
     private fun joinedOrHyphenated(word: String): String? {
-        hyphenated(word)?.let { return it }
+        (hyphenated(word) ?: JOINED_PLURALS[word])?.let { return it }
         val joined = word.replace("-", "")
         return if (joined != word && hyphenated(joined) == word) joined else null
     }
@@ -135,6 +135,7 @@ object ReformSpelling {
         // « l'île », « qu'il », « s'entre-tuer »: the word is what follows the apostrophe.
         val start = token.lastIndexOf('\'') + 1
         val whole = token.substring(start)
+        JOINED_PLURALS[whole]?.let { return token.substring(0, start) + it }
         val joined = whole.replace("-", "")
         if (hyphenated(joined) != null) return token.substring(0, start) + joined
         for (pair in RESPELLED) pair.reformed(whole)?.let { return token.substring(0, start) + it }
@@ -227,6 +228,19 @@ object ReformSpelling {
         "contre-intuitif", "contre-terrorisme", "contre-torpilleur", "entre-croisement", "entre-tourmenter",
     ).associateBy { it.replace("-", "") }
 
+    /** Those of them whose first word takes an s too when they have a hyphen: « des plates-formes », and « des plateformes ». */
+    private val JOINED_PLURALS = mapOf(
+        "basses-cours" to "bassecours",
+        "chauves-souris" to "chauvesouris",
+        "plates-bandes" to "platebandes",
+        "plates-formes" to "plateformes",
+        "pots-pourris" to "potpourris",
+        "ronds-points" to "rondpoints",
+        "sages-femmes" to "sagefemmes",
+    )
+
+    private val OLD_PLURALS = JOINED_PLURALS.entries.associate { (old, new) -> new to old }
+
     private const val VERB_ENDINGS =
         "e|es|ent|er|ons|ez|ais|ait|ions|iez|aient|ant|é|ée|és|ées|ai|as|a|âmes|âtes|èrent|" +
             "erai|eras|era|erons|erez|eront|erais|erait|erions|eriez|eraient"
@@ -298,7 +312,7 @@ object ReformSpelling {
      * Nouns and present-tense verbs that look like those endings. « dîmes » isn't here: the passé
      * simple « nous dîmes » matters more to a learner than the plural of « dîme ».
      */
-    private val DROP = setOf("affût", "abîmes", "gîtes", "flûtes", "affûtes")
+    private val DROP = setOf("affût", "abîmes", "gît", "gîtes", "flûtes", "affûtes")
 
     private val VERB_ENDING = Regex("[^ao][îû]n?(t|mes|tes)$")
 

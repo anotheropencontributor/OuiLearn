@@ -39,7 +39,7 @@ class DeckRepository(
     private val installer = DeckInstaller(db)
     private val kept = KeptLists()
     private val shownTerms = kept.list<Map<String, String>>()
-    private val taughtBeside = kept.list<Map<String, List<Alternative>>>()
+    private val taughtBeside = kept.list<Map<String, List<WordBeside>>>()
 
     val finder = WordFinder(db, content, kept)
     val answers = AnswerWords(db, content, kept)
@@ -78,13 +78,12 @@ class DeckRepository(
      * broue dans le toupet » for « être débordé ». A card lists what its own word has beside it, and
      * its page adds these, so the way back is there without every everyday word listing its regional ones.
      */
-    suspend fun taughtBeside(id: String): List<Alternative> = taughtBeside.get {
-        db.entries().withLinks().map { DeckParser.decodeEntry(it.json) }.filter { it.region != Region.All && !it.unlisted }
-            .flatMap { entry ->
-                val link = Alternative(entry.term, entry.register.takeIf { it != Register.Neutral }, entry.region, gender = entry.gender, card = entry.id)
-                entry.variants.mapNotNull { it.card }.distinct().map { it to link }
-            }
-            .groupBy({ it.first }, { it.second })
+    suspend fun taughtBeside(id: String): List<WordBeside> = taughtBeside.get {
+        val regional = db.entries().withLinks().map { DeckParser.decodeEntry(it.json) }.filter { it.region != Region.All && !it.unlisted }
+        val named = getAll(regional.flatMap { entry -> entry.variants.mapNotNull { it.card } }.distinct())
+        regional.flatMap { entry ->
+            entry.variants.groupBy { it.card }.mapNotNull { (card, names) -> named[card]?.let { it.id to WordBeside.of(entry, names, it) } }
+        }.groupBy({ it.first }, { it.second })
     }[id].orEmpty()
 
     fun observeNote(id: String): Flow<String?> = db.notes().observe(id)

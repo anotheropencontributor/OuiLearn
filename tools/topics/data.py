@@ -864,7 +864,7 @@ TOPICS = [
             W("chambre-des-communes", "Chambre des communes", "B2", ["House of Commons (Canada)"], "f", "nom",
               [X("Le budget fédéral a été présenté à la Chambre des communes.", "The federal budget was presented in the House of Commons.", "qc")],
               region="qc",
-              variants=[A("Assemblée nationale", gender="f", region="fr", note="The nearest French equivalent: the elected lower house.", card="tp-assemblee-nationale")],
+              variants=[A("Assemblée nationale", gender="f", region="fr", note="The nearest equivalent: the elected lower house.", card="tp-assemblee-nationale")],
               notes="The elected house of Canada's federal Parliament in Ottawa. Its members are also called députés. In Québec, l'Assemblée nationale is the province's own parliament."),
             W("circonscription", "circonscription", "B2", ["constituency", "riding (Canada)", "electoral district"], "f", "nom",
               [X("Chaque circonscription élit un député.", "Each constituency elects one member.")],

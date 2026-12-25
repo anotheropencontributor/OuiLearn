@@ -78,6 +78,31 @@ class RegionalWordsTest {
         }
     }
 
+    /** « Pétard » is a firecracker: only « être en pétard » is what Québec says as « être en (beau) fusil ». */
+    @Test
+    fun aRegionalWordSaysWhichWordingItStandsFor() = withApp(Region.Quebec) { app ->
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = Launch.LookUp("pétard"), onLaunchHandled = {}) }
+            click("pétard")
+            waitFor("In France and Québec")
+            waitFor("être en (beau) fusil")
+            waitFor("For « être en pétard »")
+            click("être en (beau) fusil")
+            waitFor("to be furious")
+        }
+    }
+
+    /** A small word is found by its meaning, before the many cards that hold the English word. */
+    @Test
+    fun aSmallWordIsFoundByItsMeaning() = withApp(Region.France) { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.LookUp("with"), onLaunchHandled = {}) }
+            waitFor("avec")
+            click("avec")
+            waitFor("Add to my cards")
+        }
+    }
+
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, timeoutMillis = 30_000) {
         onAllNodes(hasText(text, substring = true) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
     }

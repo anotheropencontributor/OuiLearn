@@ -457,6 +457,7 @@
     <string name="flag_ignored_action">Ne plus afficher</string>
 
     <string name="section_regional">En France et au Québec</string>
+    <string name="alternative_for">Pour « %1$s »</string>
     <string name="section_other_ways">Synonymes</string>
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>

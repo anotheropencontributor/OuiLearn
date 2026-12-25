@@ -268,9 +268,34 @@ class DeckRepositoryTest {
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         val beside = deck.taughtBeside("voiture")
-        assertEquals(setOf("char", "caisse"), beside.map { it.card }.toSet())
-        assertEquals(Alternative("char word", Register.Informal, Region.Quebec, gender = Gender.Masculine, card = "char"), beside.single { it.card == "char" })
-        assertEquals(emptyList<Alternative>(), deck.taughtBeside("char"))
+        assertEquals(setOf("char", "caisse"), beside.map { it.word.card }.toSet())
+        assertEquals(Alternative("char word", Register.Informal, Region.Quebec, gender = Gender.Masculine, card = "char"), beside.single { it.word.card == "char" }.word)
+        assertEquals(emptyList<WordBeside>(), deck.taughtBeside("char"))
+    }
+
+    /** « Être en (beau) fusil » is « être en pétard », which « pétard », a firecracker, isn't by itself. */
+    @Test
+    fun aRegionalWordSaysWhichWordingItStandsFor() = runBlocking {
+        fun idiom(id: String, term: String, vararg names: Alternative, feminine: List<String> = emptyList()) = Entry(
+            id = id, type = EntryType.Expression, level = Level.B1, term = term, en = listOf(id), feminine = feminine,
+            region = if (names.isEmpty()) Region.All else Region.Quebec, variants = names.toList(),
+        )
+        val entries = listOf(
+            idiom("petard", "pétard"), idiom("tomber", "tomber amoureux (de qqn)"), idiom("tong", "tong"), idiom("ami", "petit ami", feminine = listOf("petite amie")),
+            idiom("copain", "mon copain / ma copine"), idiom("mal", "avoir du mal à + infinitif"), idiom("pote", "pote"),
+            idiom("fusil", "être en (beau) fusil", Alternative("être en pétard", card = "petard")),
+            idiom("amour", "tomber en amour", Alternative("tomber amoureux", card = "tomber")),
+            idiom("gougounes", "gougounes", Alternative("tongs", card = "tong")),
+            idiom("misere", "avoir de la misère", Alternative("avoir du mal", card = "mal")),
+            idiom("blonde", "blonde", Alternative("petite amie", card = "ami"), Alternative("copine", card = "copain")),
+            idiom("chum", "chum", Alternative("gars", card = "pote"), Alternative("pote", card = "pote", note = "For the friend sense.")),
+        )
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        suspend fun wording(id: String) = deck.taughtBeside(id).single().wording
+        assertEquals("être en pétard", wording("petard"))
+        assertEquals("copine", wording("copain"))
+        assertEquals(listOf(null, null, null, null, null), listOf("tomber", "tong", "ami", "mal", "pote").map { wording(it) })
+        assertEquals("For the friend sense.", deck.taughtBeside("pote").single().word.note)
     }
 
     @Test

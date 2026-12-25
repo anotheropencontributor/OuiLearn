@@ -397,6 +397,7 @@
     <string name="flag_ignored_action">Don’t show again</string>
 
     <string name="section_regional">In France and Québec</string>
+    <string name="alternative_for">For « %1$s »</string>
     <string name="section_other_ways">Synonyms</string>
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>

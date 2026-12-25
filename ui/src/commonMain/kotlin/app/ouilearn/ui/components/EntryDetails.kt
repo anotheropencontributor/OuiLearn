@@ -58,9 +58,11 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.text.Inflection
 import app.ouilearn.data.Settings
+import app.ouilearn.data.WordBeside
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_entry
+import app.ouilearn.ui.res.alternative_for
 import app.ouilearn.ui.res.forms_also_written
 import app.ouilearn.ui.res.forms_before_vowel
 import app.ouilearn.ui.res.forms_feminine
@@ -195,15 +197,16 @@ fun EntryDetails(
         val opposites = entry.antonyms.filter(::shown)
         // « avoir la flemme » names « ne pas avoir le goût de »: on the page of « avoir le goût de » it is an opposite.
         val named = entry.variants + entry.synonyms + entry.antonyms
-        val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { link -> shown(link) && named.none { it.card == link.card } }
+        val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
-        val besideTerms = beside.mapTo(HashSet()) { it.term }
-        val regional = entry.variants.filter { it.region != Region.All && shown(it) && it.term !in besideTerms } + beside
+        val besideTerms = beside.mapTo(HashSet()) { it.word.term }
+        val regional = entry.variants.filter { it.region != Region.All && shown(it) && it.term !in besideTerms }
         val others = (entry.variants.filter { it.region == Region.All } + entry.synonyms).filter { shown(it) && it.term !in besideTerms }
 
-        if (regional.isNotEmpty()) {
+        if (regional.isNotEmpty() || beside.isNotEmpty()) {
             Section(stringResource(Res.string.section_regional)) {
                 regional.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
+                beside.forEach { AlternativeLine(it.word, settings, onSpeak, onOpenEntry, it.wording) }
             }
         }
         if (others.isNotEmpty()) {
@@ -290,9 +293,9 @@ fun EntryMeaning(entry: Entry, settings: Settings, modifier: Modifier = Modifier
 
 /** The regional words that have this one for the other region: « un char » on « une voiture ». */
 @Composable
-private fun regionalWords(entry: Entry): List<Alternative> {
+private fun regionalWords(entry: Entry): List<WordBeside> {
     val deck = appContainer().deck
-    val words by produceState(emptyList<Alternative>(), entry.id) { value = deck.taughtBeside(entry.id) }
+    val words by produceState(emptyList<WordBeside>(), entry.id) { value = deck.taughtBeside(entry.id) }
     return words
 }
 
@@ -351,7 +354,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (String) -> Unit, onOpenEntry: ((id: String, term: String) -> Unit)?) {
+private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (String) -> Unit, onOpenEntry: ((id: String, term: String) -> Unit)?, wording: String? = null) {
     val card = alt.card
     val presses = remember { MutableInteractionSource() }
     val open = if (card == null || onOpenEntry == null) {
@@ -377,6 +380,9 @@ private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (Stri
                 alt.gender?.let { GenderTag(it) }
                 if (settings.showRegister) alt.register?.let { RegisterTag(it) }
                 RegionTag(alt.region)
+            }
+            wording?.let {
+                Text(stringResource(Res.string.alternative_for, fr(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             alt.note?.let {
                 Text(fr(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

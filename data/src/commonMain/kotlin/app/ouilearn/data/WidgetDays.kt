@@ -74,5 +74,5 @@ object WidgetDays {
 
     /** The new cards of a day after today. */
     internal fun freshLater(settings: Settings, progress: TodayProgress): Int =
-        minOf(settings.newPerDay, progress.newAvailable + progress.newBeyond).coerceAtLeast(0)
+        minOf(settings.newPerDay, progress.newLeft).coerceAtLeast(0)
 }

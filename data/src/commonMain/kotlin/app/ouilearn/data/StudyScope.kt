@@ -63,6 +63,7 @@ fun CardDao.observeUpcoming(scope: StudyScope, until: Long): Flow<List<Long>> =
 suspend fun CardDao.fresh(
     scope: StudyScope,
     dayStart: Long,
+    dayEnd: Long,
     limit: Int,
     random: Boolean,
     part: Int,
@@ -81,24 +82,35 @@ suspend fun CardDao.fresh(
     startLevel = scope.startLevel,
     staggered = scope.staggered,
     dayStart = dayStart,
+    dayEnd = dayEnd,
     random = random,
     part = part,
     limit = limit,
     sentences = sentences,
 )
 
-/** How many words a session could start on the day from [dayStart], counted up to [limit]. */
-fun CardDao.observeFreshCount(scope: StudyScope, dayStart: Long, limit: Int): Flow<Int> =
-    observeFreshCount(scope, dayStart, limit, scope.staggered)
+/**
+ * How many words a session could start on the day from [dayStart] to [dayEnd], counted up to [limit].
+ * With [besideReviews], those with a card to review that day are left out, as in a session that has both.
+ */
+fun CardDao.observeFreshCount(scope: StudyScope, dayStart: Long, dayEnd: Long, limit: Int, besideReviews: Boolean): Flow<Int> =
+    observeFreshCount(scope, dayStart, dayEnd, dueBefore = if (besideReviews) dayEnd else 0, limit, scope.staggered)
 
 /**
  * 1 while any new card is left at all, else 0: the one direction of a word a day, and the second
  * direction coming a day after the first, only hold cards back until tomorrow.
  */
 fun CardDao.observeAnyFresh(scope: StudyScope): Flow<Int> =
-    observeFreshCount(scope, dayStart = Long.MAX_VALUE, limit = 1, staggered = false)
+    observeFreshCount(scope, dayStart = Long.MAX_VALUE, dayEnd = Long.MAX_VALUE, dueBefore = 0, limit = 1, staggered = false)
 
-private fun CardDao.observeFreshCount(scope: StudyScope, dayStart: Long, limit: Int, staggered: Boolean): Flow<Int> = observeFreshCount(
+private fun CardDao.observeFreshCount(
+    scope: StudyScope,
+    dayStart: Long,
+    dayEnd: Long,
+    dueBefore: Long,
+    limit: Int,
+    staggered: Boolean,
+): Flow<Int> = observeFreshCount(
     directions = scope.directions,
     levels = scope.levels,
     types = scope.types,
@@ -107,6 +119,9 @@ private fun CardDao.observeFreshCount(scope: StudyScope, dayStart: Long, limit: 
     topics = scope.topics,
     staggered = staggered,
     dayStart = dayStart,
+    dayEnd = dayEnd,
+    dueBefore = dueBefore,
+    includeMastered = scope.includeMastered,
     sentences = scope.sentences,
     limit = limit,
 )

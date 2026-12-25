@@ -229,11 +229,12 @@ private const val FRESH_FLAG = "(c.flag = 'None' OR (c.flag = 'Shaky' AND c.dire
 
 /**
  * True when the other direction of card `c`'s word, in a direction being studied, is in its learning
- * steps or was reviewed since `:dayStart`. A direction the learner doesn't study never holds a card back.
+ * steps or was reviewed since `:dayStart`. A direction the learner doesn't study never holds a card back,
+ * nor does an answer dated after the day ends at `:until`, from a clock that was ahead.
  */
 private const val SIBLING_BUSY = """
     SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction AND s.direction IN (:directions)
-        AND (s.state IN ('Learning', 'Relearning') OR s.lastReview >= :dayStart)
+        AND (s.state IN ('Learning', 'Relearning') OR (s.lastReview >= :dayStart AND s.lastReview < :until))
 """
 
 @Dao
@@ -276,18 +277,18 @@ interface CardDao {
     @Query("DELETE FROM cards")
     suspend fun deleteAll()
 
-    /** The words answered since [since], this study day say. */
-    @Query("SELECT DISTINCT entryId FROM cards WHERE introducedAt >= :since OR lastReview >= :since")
-    suspend fun metSince(since: Long): List<String>
+    /** The words answered from [since] up to, but not at, [until]: the study day so far, say. */
+    @Query("SELECT DISTINCT entryId FROM cards WHERE (introducedAt >= :since AND introducedAt < :until) OR (lastReview >= :since AND lastReview < :until)")
+    suspend fun metSince(since: Long, until: Long): List<String>
 
-    /** Of the words the learner asked for, those first met since [since]. */
+    /** Of the words the learner asked for, those first met from [since] up to, but not at, [until]. */
     @Query(
         """
-        SELECT DISTINCT c.entryId FROM cards c WHERE c.introducedAt >= :since AND c.priority > 0
+        SELECT DISTINCT c.entryId FROM cards c WHERE c.introducedAt >= :since AND c.introducedAt < :until AND c.priority > 0
             AND NOT EXISTS (SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND COALESCE(s.introducedAt, s.lastReview) < :since)
         """
     )
-    suspend fun askedForAndStartedSince(since: Long): List<String>
+    suspend fun askedForAndStartedSince(since: Long, until: Long): List<String>
 
     @Query("SELECT entryId FROM cards WHERE entryId IN (:ids) AND (state != 'New' OR flag != 'None' OR priority != 0)")
     suspend fun touchedAmong(ids: List<String>): List<String>
@@ -557,10 +558,10 @@ interface CardDao {
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != 'Listening'
                     AND (s.direction = 'Recognition' OR c.direction = 'Listening')
                     AND (c.direction != 'Listening' OR s.flag = 'None')
-                    AND s.state != 'New' AND COALESCE(s.introducedAt, s.lastReview) < :dayStart))
+                    AND s.state != 'New' AND NOT (COALESCE(s.introducedAt, s.lastReview) >= :dayStart AND COALESCE(s.introducedAt, s.lastReview) < :dayEnd)))
             AND NOT EXISTS (
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
-                    AND (s.introducedAt >= :dayStart OR s.lastReview >= :dayStart))
+                    AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
             AND (:part = $PART_ALL OR (:part = $PART_PHRASES) = (e.deck = 'core'))
             AND (:sentences OR e.type != 'Sentence')
         ORDER BY c.priority DESC, e.custom DESC, e.level < :startLevel,
@@ -584,6 +585,7 @@ interface CardDao {
         startLevel: String,
         staggered: Boolean,
         dayStart: Long,
+        dayEnd: Long,
         random: Boolean,
         part: Int,
         limit: Int,
@@ -609,6 +611,9 @@ interface CardDao {
      * The count stops at [limit]: Today only needs to know whether there are more than a day and a
      * batch of extra cards can take, and reading every new card again after each answer was the
      * slowest part of keeping Today up to date.
+     *
+     * A word with a card to review before [dueBefore] is left out, since a session that has the review
+     * leaves the word's new card for another day. With 0, none is.
      */
     @Query(
         """
@@ -621,10 +626,13 @@ interface CardDao {
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != 'Listening'
                     AND (s.direction = 'Recognition' OR c.direction = 'Listening')
                     AND (c.direction != 'Listening' OR s.flag = 'None')
-                    AND s.state != 'New' AND COALESCE(s.introducedAt, s.lastReview) < :dayStart))
+                    AND s.state != 'New' AND NOT (COALESCE(s.introducedAt, s.lastReview) >= :dayStart AND COALESCE(s.introducedAt, s.lastReview) < :dayEnd)))
             AND NOT EXISTS (
                 SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction != c.direction
-                    AND (s.introducedAt >= :dayStart OR s.lastReview >= :dayStart))
+                    AND ((s.introducedAt >= :dayStart AND s.introducedAt < :dayEnd) OR (s.lastReview >= :dayStart AND s.lastReview < :dayEnd)))
+            AND NOT EXISTS (
+                SELECT 1 FROM cards s WHERE s.entryId = c.entryId AND s.direction IN (:directions) AND s.state != 'New'
+                    AND s.due < :dueBefore AND s.flag != 'Ignored' AND (:includeMastered OR s.flag != 'Mastered'))
             AND (:sentences OR e.type != 'Sentence')
         LIMIT :limit)
         """
@@ -638,6 +646,9 @@ interface CardDao {
         topics: List<String>,
         staggered: Boolean,
         dayStart: Long,
+        dayEnd: Long,
+        dueBefore: Long,
+        includeMastered: Boolean,
         sentences: Boolean,
         limit: Int,
     ): Flow<Int>

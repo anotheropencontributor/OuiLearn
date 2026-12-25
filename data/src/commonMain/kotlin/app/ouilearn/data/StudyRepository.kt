@@ -203,7 +203,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             else -> (settings.newPerDay - introduced).coerceAtLeast(0) + extra.fresh.coerceAtLeast(0)
         }
         // What a new word is kept apart from: the cards above, and what was answered earlier today.
-        val met = if (newLeft == 0) emptySet() else busy + db.cards().metSince(dayStart)
+        val met = if (newLeft == 0) emptySet() else busy + db.cards().metSince(dayStart, day.end(now))
         val metLinks = links(met)
         // Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
         // they get checked a little at a time instead of in one long sorting session.
@@ -239,7 +239,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             val each = maxOf(directions.size, 2)
             val limit = (freshLeft + easierIds.size) * each + busy.size * (each - 1)
             suspend fun read(sentences: Boolean, among: List<String> = directions) =
-                db.cards().fresh(scope, dayStart, limit, random, part, topic = only, directions = among, sentences = sentences)
+                db.cards().fresh(scope, dayStart, day.end(now), limit, random, part, topic = only, directions = among, sentences = sentences)
             val rows = read(scope.sentences)
             // Sentences queued by lessons sort ahead of ordinary words, and only a share of them is
             // taken each day. After a few lessons they could fill the query on their own, leaving no
@@ -323,7 +323,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val held = sentenceIds - askedIds
         val candidates = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }
         val starting = asked.filter { !takesTurns || it.direction == Direction.Recognition }.map { it.entryId }.toSet()
-        val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart).toSet()
+        val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart, day.end(now)).toSet()
         val chosen = apart(candidates, met + easierIds, metLinks + links(easierIds), askedIds, starting, startedToday).take(freshLeft)
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
         val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
@@ -468,11 +468,13 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         else observeBreak(settings, now).map { AfterBreak.newPerDay(settings, onBreak = it != null, away = it?.away == true) }
 
     /**
-     * How many words a session could start on the study day from [dayStart], by the same rules as
-     * [buildSession], counted up to [limit].
+     * How many words a session could start on the study day of [now], by the same rules as [buildSession],
+     * counted up to [limit]. With [besideReviews] it is a session that has the day's reviews too.
      */
-    fun observeFreshCount(settings: Settings, dayStart: Long, limit: Int): Flow<Int> =
-        db.cards().observeFreshCount(StudyScope(settings), dayStart, limit)
+    fun observeFreshCount(settings: Settings, now: Long, limit: Int, besideReviews: Boolean): Flow<Int> {
+        val day = StudyDay(settings.dayStartHour)
+        return db.cards().observeFreshCount(StudyScope(settings), day.start(now), day.end(now), limit, besideReviews)
+    }
 
     /** When the last answer by the end of the study day of [now] was given, or null when there is none. */
     suspend fun lastAnswer(settings: Settings, now: Long = nowMillis()): Long? = db.reviews().last(before = StudyDay(settings.dayStartHour).end(now))

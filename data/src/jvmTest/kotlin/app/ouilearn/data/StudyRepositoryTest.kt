@@ -71,6 +71,27 @@ class StudyRepositoryTest {
         assertTrue(fresh.none { it.entryId in (1..8).map { n -> "w$n" } })
     }
 
+    /** Answers dated years ahead, from a clock that was wrong, must not keep a word's other direction away until then. */
+    @Test
+    fun answersFromAClockThatWasAheadHoldNothingBack() = runBlocking {
+        val ahead = noon + 900 * day
+        val both = settings.copy(staggerDirections = true, newPerDay = 40, levels = setOf(Level.A2), types = setOf(EntryType.Word))
+        db.cards().upsertAll(
+            (1..20).map { n ->
+                db.cards().forEntry("w$n").first { it.direction == Direction.Recognition }
+                    .copy(state = CardState.Review, introducedAt = ahead, lastReview = ahead, due = ahead + 3 * day, reps = 1, stability = 3.0, difficulty = 5.0)
+            },
+        )
+        assertEquals(20, freshCount(both))
+        val session = repo.buildQueue(both, now = noon)
+        assertEquals(20, session.size)
+        assertTrue(session.all { it.direction == Direction.Production })
+
+        makeReview("w1", Direction.Production, noon - day)
+        assertEquals(listOf("w1"), repo.buildQueue(both.copy(newPerDay = 0), now = noon).map { it.entryId })
+        assertEquals(1, repo.observeDueCount(both, now = noon).first())
+    }
+
     @Test
     fun learnItComesFirst() = runBlocking {
         repo.prioritise("w20")
@@ -256,7 +277,7 @@ class StudyRepositoryTest {
         installFrequent()
         // Two words started on an earlier day: the next phrase comes after two more words, not four.
         listOf("f1", "f2").forEach { makeReview(it, Direction.Recognition, noon + 30 * day) }
-        val queue = repo.buildQueue(settings, now = noon).map { it.entryId }
+        val queue = repo.buildQueue(settings.copy(directions = StudyDirections.FrenchToEnglish), now = noon).map { it.entryId }
         assertEquals(listOf("f3", "f4"), queue.take(2))
         assertTrue(queue[2].startsWith("w"))
         assertEquals(listOf("f5", "f6"), queue.subList(3, 5))
@@ -291,6 +312,9 @@ class StudyRepositoryTest {
         s.regionsToStudy.map { it.name }, s.decksToStudy, s.topics.toList(),
         staggered = s.staggerDirections && s.directions == StudyDirections.Both,
         dayStart = StudyDay(s.dayStartHour).start(now),
+        dayEnd = StudyDay(s.dayStartHour).end(now),
+        dueBefore = 0,
+        includeMastered = s.reviewMastered,
         sentences = s.lessonCards,
         limit = Int.MAX_VALUE,
     ).first()

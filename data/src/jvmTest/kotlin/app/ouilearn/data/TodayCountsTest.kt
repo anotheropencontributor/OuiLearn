@@ -91,6 +91,37 @@ class TodayCountsTest {
         assertEquals(3, stats.today().first().newBeyond)
     }
 
+    /** A session gives a word one card a day, so with its review due, its new card waits for another day. */
+    @Test
+    fun wordsToReviewArentAmongTheNewCardsToo() = runBlocking {
+        settings.update { it.copy(newPerDay = 100) }
+        val now = nowMillis()
+        val day = 86_400_000L
+        val before = now - 3 * day
+        db.cards().upsertAll(
+            (1..55).map { n ->
+                db.cards().forEntry("w$n").first { it.direction == Direction.Recognition }
+                    .copy(state = CardState.Review, introducedAt = before, lastReview = before, due = now - day, reps = 2, stability = 2.0, difficulty = 5.0)
+            },
+        )
+        val today = stats.today().first()
+        val session = StudyRepository(db).buildSession(settings.current())
+        assertEquals(55, session.cards.count { it.state == CardState.Review })
+        assertEquals(session.cards.count { it.state == CardState.New }, today.newAvailable)
+        assertEquals(5, today.newAvailable)
+        assertEquals(0, today.newBeyond)
+        // New cards alone can have them, and so can tomorrow.
+        assertEquals(60, today.newAlone)
+        assertEquals(60, StudyRepository(db).buildSession(settings.current(), mode = StudyMode.NewOnly).cards.size)
+        assertEquals(60, today.newLeft)
+
+        // Those that the daily maximum holds back aren't in the session, and their new cards are.
+        settings.update { it.copy(maxReviewsPerDay = 20, pauseNewWhenBehind = false) }
+        val held = StudyRepository(db).buildSession(settings.current()).cards
+        assertEquals(40, held.count { it.state == CardState.New })
+        assertEquals(40, stats.today().first().newAvailable)
+    }
+
     /**
      * Once every card in the learner's levels has been started, Today says so instead of promising
      * new cards tomorrow. A card held back only for today, as a word's second direction is, still

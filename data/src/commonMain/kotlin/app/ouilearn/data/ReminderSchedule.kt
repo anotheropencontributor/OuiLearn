@@ -113,7 +113,7 @@ object ReminderSchedule {
             if (quiet(status, routine)) return null
             if (!status.finished && status.reminds) return routineLeft(status)
         }
-        val newWait = settings.newPerDay > 0 && (progress.newAvailable + progress.newBeyond > 0 || progress.newPaused)
+        val newWait = settings.newPerDay > 0 && (progress.newLeft > 0 || progress.newPaused)
         return when {
             dueLater > 0 -> Says.Due(dueLater)
             newWait -> Says.Goal(settings.dailyGoal)

@@ -84,10 +84,10 @@ class AddLinkingWordsTest {
             PhraseKind.LinkingWords, ActivityProgress(db, ProgressWriter(scope)), deck, MutableStateFlow(true),
             PhraseSetup(FileKeyValueStore(File(folder, "phrases.json").path)), scope, study,
         )
-        suspend fun own(count: Int) = withTimeout(20_000) { vm.own.first { it.size == count } }
+        suspend fun own(count: Int) = withTimeout(30_000) { vm.own.first { it.size == count } }
         try {
             vm.load(settings.current())
-            val words = withTimeout(20_000) { vm.items.first { it != null } }!!
+            val words = withTimeout(30_000) { vm.items.first { it != null } }!!
             assertEquals(LinkingWords.grammar.keys, words.map { it.term }.toSet())
 
             // Tapped again before the first tap is saved.

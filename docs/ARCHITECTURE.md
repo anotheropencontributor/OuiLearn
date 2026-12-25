@@ -219,7 +219,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 4. A debug build, an unsigned release build so that R8 problems show up before a tag, and lint.
 5. A check that the Room schema in `data/schemas` is committed, with the diff if it isn't, and that every shipped library is GPL-compatible.
 
-The layout check's reports and small screenshots are printed into the log, so reviewers can see them without downloading artifacts.
+The layout check's reports are printed into the log. Its screenshots are in the run's `layout-check` artifact.
 
 `.github/workflows/desktop.yml` builds the unsigned desktop installers on Linux, Windows, and macOS. It also builds the Microsoft Store package, which it installs and opens once on the runner as a check, and the Flatpak bundle. It runs on pull requests that change `desktop` or the Gradle build files, on demand, and from the release workflow. The files are the run's artifacts.
 

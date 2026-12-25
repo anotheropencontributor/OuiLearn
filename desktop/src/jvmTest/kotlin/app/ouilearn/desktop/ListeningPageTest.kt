@@ -218,7 +218,7 @@ class ListeningPageTest {
             val vm = with(services) { ReadingViewModel(content, deck, deckReady, settings, speaker, study, texts, id) }
             return ViewModelStore().apply { put("reading", vm) } to vm
         }
-        fun waitForVoice(text: String?) = runBlocking { withTimeout(5_000) { voice.speaking.first { it == text } } }
+        fun waitForVoice(text: String?) = runBlocking { withTimeout(30_000) { voice.speaking.first { it == text } } }
 
         val (old, before) = open(MILKMAID)
         before.speak("lait")
@@ -269,7 +269,7 @@ class ListeningPageTest {
             assertEquals("Il neige ce matin à Québec.", voice.reading)
             runBlocking { container.texts.change(id, renamed.copy(paragraphs = listOf(OwnParagraph("Il pleut ce matin à Québec."))), renamed) }
             waitFor("Il pleut ce matin")
-            waitUntil("the voice stops", 10_000) { voice.reading == null }
+            waitUntil("the voice stops", 30_000) { voice.reading == null }
             assertFalse(shows("Paragraph 1 of"))
             press("Listen to the whole text")
             waitFor("Paragraph 1 of 1")

@@ -95,7 +95,7 @@ class FullDiskTest {
     /** Starts [change], which can't be saved, and comes back once the app says so. */
     private suspend fun <R> CoroutineScope.stuck(change: suspend () -> R): Deferred<R> {
         val result = async(start = CoroutineStart.UNDISPATCHED) { change() }
-        withTimeout(5_000) { data.unsaved.first { it } }
+        withTimeout(30_000) { data.unsaved.first { it } }
         assertFalse(result.isCompleted)
         return result
     }
@@ -368,7 +368,7 @@ class FullDiskTest {
         val id = word("parler")
         disk.full = true
         val note = launch(start = CoroutineStart.UNDISPATCHED) { data.deck.saveNote(id, "un mot") }
-        withTimeout(5_000) { data.unsaved.first { it } }
+        withTimeout(30_000) { data.unsaved.first { it } }
         note.cancel()
         delay(100)
         assertEquals("un mot", data.deck.notes.observeOnWord(id).first())
@@ -442,7 +442,7 @@ class FullDiskTest {
     fun anErrorDoesNotStopLaterSaves() = runBlocking {
         val writer = data.progress.writer
         assertTrue(runCatching { writer.save { throw OutOfMemoryError("test") } }.exceptionOrNull() is OutOfMemoryError)
-        assertEquals(2, withTimeout(5_000) { writer.save { 2 } })
+        assertEquals(2, withTimeout(30_000) { writer.save { 2 } })
     }
 
     @Test

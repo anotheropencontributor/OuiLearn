@@ -11,13 +11,13 @@
 
 package app.ouilearn.ui.platform
 
-import kotlin.time.Clock
+import app.ouilearn.data.appClock
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 
 /** The time now, in milliseconds since 1970, as the database keeps it. */
-fun nowMillis(): Long = Clock.System.now().toEpochMilliseconds()
+fun nowMillis(): Long = appClock.now().toEpochMilliseconds()
 
 /** Today's date on this device's calendar, such as 2026-12-14, for file names. */
-fun today(): LocalDate = Clock.System.todayIn(TimeZone.currentSystemDefault())
+fun today(): LocalDate = appClock.todayIn(TimeZone.currentSystemDefault())

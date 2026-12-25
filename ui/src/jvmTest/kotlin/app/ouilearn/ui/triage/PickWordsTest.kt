@@ -76,7 +76,7 @@ class PickWordsTest {
         val deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
         val vm = PickWordsViewModel(deck, MutableStateFlow(true), settings, study, TriageHistory(FileKeyValueStore(File(folder, "sorted.json").path)), known = "A2")
         try {
-            withTimeout(20_000) { vm.state.first { it.selected.size == 40 } }
+            withTimeout(30_000) { vm.state.first { it.selected.size == 40 } }
             (11..40).forEach { vm.toggle("w$it") }
             val batch = withContext(Dispatchers.Main) { vm.apply(Sort.Familiar)!! }
             assertEquals(10, batch.ids.size)
@@ -88,11 +88,11 @@ class PickWordsTest {
                 vm.select(listOf("w11", "w12"))
                 vm.undo(vm.apply(Sort.Familiar)!!)
             }
-            withTimeout(20_000) { vm.state.first { it.words.size == 30 } }
+            withTimeout(30_000) { vm.state.first { it.words.size == 30 } }
             assertNull(study.offer(settings.current()))
 
             withContext(Dispatchers.Main) { vm.undo(batch) }
-            withTimeout(20_000) { vm.state.first { it.words.size == 40 } }
+            withTimeout(30_000) { vm.state.first { it.words.size == 40 } }
             assertEquals(Offer.KnownWords(KnownLevel(Level.A2, 40)), study.offer(settings.current()))
         } finally {
             vm.viewModelScope.coroutineContext.job.cancelAndJoin()

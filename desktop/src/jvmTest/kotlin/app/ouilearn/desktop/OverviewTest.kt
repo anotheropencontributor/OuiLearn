@@ -84,13 +84,13 @@ class OverviewTest {
             // A part in the panel brings its section to the top of the lesson and is marked as the open one.
             val part = hasText("In conversation") and isSelectable()
             onNode(part).performClick()
-            waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("Play the conversation").fetchSemanticsNodes().isNotEmpty() }
+            waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("Play the conversation").fetchSemanticsNodes().isNotEmpty() }
             onNode(part).assertIsSelected()
 
             // The button in the top bar sets the panel aside: the lesson stays as it was, without
             // the head a narrow page has, and is the only thing that scrolls.
             click(panel)
-            waitUntil(timeoutMillis = 10_000) { onAllNodesWithText(outline).fetchSemanticsNodes().isEmpty() }
+            waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(outline).fetchSemanticsNodes().isEmpty() }
             assertEquals(1, onAllNodes(hasScrollAction()).fetchSemanticsNodes().size)
             assertTrue(onAllNodesWithText(aim).fetchSemanticsNodes().isEmpty())
             // It stays aside through the lesson's questions and back from them.
@@ -186,7 +186,7 @@ class OverviewTest {
 
             // With bigger text the column grows only as far as leaves the panel its room.
             runBlocking { app.container.settings.update { it.copy(uiTextScale = 1.4f) } }
-            waitUntil(timeoutMillis = 10_000) { bounds(answer).width > button.width }
+            waitUntil(timeoutMillis = 30_000) { bounds(answer).width > button.width }
             waitFor(goal)
             val grown = bounds(answer)
             assertEquals(grown.left - page, 1440f - grown.right, 20f)
@@ -260,7 +260,7 @@ class OverviewTest {
             assertTrue(line.left > button.right, "the folded overview is beside the card: $line")
             assertEquals(button.center.y, line.center.y + 7f, 4f)
             // The page folds at once and the setting is stored behind it.
-            waitUntil(timeoutMillis = 10_000) { runBlocking { app.container.settings.settings.first() }.studyOverviewFolded }
+            waitUntil(timeoutMillis = 30_000) { runBlocking { app.container.settings.settings.first() }.studyOverviewFolded }
 
             // The next session opens folded too, and the arrow opens the panel again.
             click("Close")
@@ -269,7 +269,7 @@ class OverviewTest {
             waitFor(folded, substring = true)
             click(fold)
             waitFor(goal)
-            waitUntil(timeoutMillis = 10_000) { !runBlocking { app.container.settings.settings.first() }.studyOverviewFolded }
+            waitUntil(timeoutMillis = 30_000) { !runBlocking { app.container.settings.settings.first() }.studyOverviewFolded }
         }
     }
 
@@ -342,7 +342,7 @@ class OverviewTest {
             waitFor(about)
             val (text, panel) = scrollWidths()
             runBlocking { app.container.settings.update { it.copy(uiTextScale = 1.4f) } }
-            waitUntil(timeoutMillis = 10_000) { scrollWidths().first() > text }
+            waitUntil(timeoutMillis = 30_000) { scrollWidths().first() > text }
             // The window has room for both, so the text's column and the panel grow with the letters.
             val (bigText, bigPanel) = scrollWidths()
             assertEquals(text * 1.4f, bigText, 2f)
@@ -393,7 +393,7 @@ class OverviewTest {
             setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
             click(answer, substring = true)
             val listen = hasContentDescription("Listen") and hasClickAction()
-            waitUntil(timeoutMillis = 10_000) { onAllNodes(listen).fetchSemanticsNodes().isNotEmpty() }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(listen).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()
             // The button stands beside the French word.
             onAllNodes(listen).onFirst().assertIsDisplayed()

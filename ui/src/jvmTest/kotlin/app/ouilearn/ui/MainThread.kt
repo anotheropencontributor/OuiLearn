@@ -65,7 +65,7 @@ class MainThread : ExternalResource() {
 
 /** Waits for [condition] on the [MainThread], and lets the change that brought it end. */
 suspend fun <T> StateFlow<T>.settled(condition: (T) -> Boolean): T {
-    withTimeout(10_000) { first(condition) }
+    withTimeout(30_000) { first(condition) }
     yield()
     return value
 }

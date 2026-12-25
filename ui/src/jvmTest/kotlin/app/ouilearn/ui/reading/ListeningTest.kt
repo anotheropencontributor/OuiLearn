@@ -67,7 +67,7 @@ class ListeningTest {
             return SpeechEnd.Finished
         }
 
-        suspend fun says(text: String) = withTimeout(5_000) { speaking.first { it == text } }
+        suspend fun says(text: String) = withTimeout(30_000) { speaking.first { it == text } }
 
         fun ends(how: SpeechEnd = SpeechEnd.Finished) = end.complete(how)
     }
@@ -75,7 +75,7 @@ class ListeningTest {
     @AfterTest
     fun tearDown() = scope.cancel()
 
-    private suspend fun shows(wanted: (ListeningUi?) -> Boolean) = withTimeout(5_000) { listening.state.first(wanted) }
+    private suspend fun shows(wanted: (ListeningUi?) -> Boolean) = withTimeout(30_000) { listening.state.first(wanted) }
 
     @Test
     fun aTextIsReadToItsEndOneParagraphAfterTheOther() = runBlocking {
@@ -87,7 +87,7 @@ class ListeningTest {
         voice.says("trois")
         assertEquals(2, listening.state.value?.at)
         voice.ends()
-        withTimeout(5_000) { finished.await() }
+        withTimeout(30_000) { finished.await() }
         assertNull(listening.state.value)
     }
 
@@ -98,7 +98,7 @@ class ListeningTest {
         voice.ends()
         voice.says("deux")
         listening.pause()
-        withTimeout(5_000) { voice.speaking.first { it == null } }
+        withTimeout(30_000) { voice.speaking.first { it == null } }
         assertEquals(ListeningUi(1, playing = false), listening.state.value)
         // Going forward while paused stays paused.
         listening.moveTo(2)

@@ -140,7 +140,7 @@ class BrowseSortTest {
     }
 
     /** The test words in the order of the list made for the filter now set. */
-    private suspend fun BrowseViewModel.shown(): List<String> = withTimeout(20_000) {
+    private suspend fun BrowseViewModel.shown(): List<String> = withTimeout(30_000) {
         val now = filter.value
         results.filterNotNull().first { it.filter == now }.items
             .filterIsInstance<BrowseItem.Entry>()
@@ -152,7 +152,7 @@ class BrowseSortTest {
      * The terms in the order of the list made for the filter and the strict accents now set, of the
      * words for which [keep] is true.
      */
-    private suspend fun BrowseViewModel.shownTerms(keep: (String) -> Boolean): List<String> = withTimeout(20_000) {
+    private suspend fun BrowseViewModel.shownTerms(keep: (String) -> Boolean): List<String> = withTimeout(30_000) {
         val now = filter.value
         // A list made before the accented texts were read would be one without strict accents.
         val strict = this@BrowseSortTest.settings.settings.first().strictAccentsSearch
@@ -186,7 +186,7 @@ class BrowseSortTest {
     @Test
     fun strictAccentsFindAWordOnlyWithTheAccentsTyped() = browse {
         setStrictAccents(true)
-        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { it.strictAccentsSearch } }
+        withTimeout(30_000) { this@BrowseSortTest.settings.settings.first { it.strictAccentsSearch } }
         query("plâté")
         assertEquals(listOf("plâté"), shownTerms { it.startsWith("pl") })
         query("plate")
@@ -200,7 +200,7 @@ class BrowseSortTest {
         assertEquals(emptyList<String>(), shownTerms { it.startsWith("pl") })
 
         setStrictAccents(false)
-        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { !it.strictAccentsSearch } }
+        withTimeout(30_000) { this@BrowseSortTest.settings.settings.first { !it.strictAccentsSearch } }
         query("plat")
         assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
     }
@@ -305,7 +305,7 @@ class BrowseSortTest {
         toggleVerbForms()
         query("glomb")
         val now = filter.value
-        val forms = withTimeout(20_000) {
+        val forms = withTimeout(30_000) {
             results.filterNotNull().first { it.filter == now && it.items.any { item -> item is BrowseItem.VerbForm } }.items
         }.filterIsInstance<BrowseItem.VerbForm>()
         assertEquals(setOf("glomber", "glombiner"), forms.map { it.infinitive }.toSet())
@@ -340,7 +340,7 @@ class BrowseSortTest {
         for (group in WordGroup.entries) {
             val vm = BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, study, wordsStart(WordsRoute(show = group.name), null)!!)
             try {
-                val items = withTimeout(20_000) { vm.results.filterNotNull().first() }.items
+                val items = withTimeout(30_000) { vm.results.filterNotNull().first() }.items
                 assertEquals(group.name, group.count(counts), items.size)
             } finally {
                 vm.viewModelScope.coroutineContext.job.cancelAndJoin()

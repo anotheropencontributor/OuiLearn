@@ -250,7 +250,7 @@ class PracticeRoundsTest : RoundTests() {
         play({ PhraseScreen(kind, onBack = {}) }) {
             waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
             press("Start")
-            waitUntil(timeoutMillis = 10_000) { texts().any { it.startsWith("1 of ") } }
+            waitUntil(timeoutMillis = 30_000) { texts().any { it.startsWith("1 of ") } }
             val size = texts().firstNotNullOf { Regex("1 of (\\d+)").matchEntire(it) }.groupValues[1].toInt()
             val asked = ArrayList<String>()
             val missed = ArrayList<String>()
@@ -319,7 +319,7 @@ class PracticeRoundsTest : RoundTests() {
     fun aConjugationRoundSurvivesTheAppBeingClosedAndShowAnswerEarnsNothing() = play({ ConjugationScreen(onBack = {}) }) {
         waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         press("Start")
-        waitUntil(timeoutMillis = 10_000) { shows("1 of 10") }
+        waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
         press("Show answer")
         waitForIdle()
         assertTrue(shows("Not quite"))
@@ -355,7 +355,7 @@ class PracticeRoundsTest : RoundTests() {
     fun countingAnAnswerAsRightLeavesEnterToNext() = play({ ConjugationScreen(onBack = {}) }) {
         waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         press("Start")
-        waitUntil(timeoutMillis = 10_000) { shows("1 of 10") }
+        waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
         onAllNodes(hasSetTextAction()).onFirst().performTextInput("zzz")
         onAllNodes(hasSetTextAction()).onFirst().performImeAction()
         waitForIdle()

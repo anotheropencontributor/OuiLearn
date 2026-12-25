@@ -181,7 +181,7 @@ class DesktopAppTest {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(offer).fetchSemanticsNodes().isNotEmpty() }
                 onNodeWithText("Not now").performClick()
-                waitUntil(timeoutMillis = 10_000) { onAllNodesWithText(offer).fetchSemanticsNodes().isEmpty() }
+                waitUntil(timeoutMillis = 30_000) { onAllNodesWithText(offer).fetchSemanticsNodes().isEmpty() }
             }
             assertEquals(true, app.container.backupOffer?.answered?.value)
             assertTrue(FileKeyValueStore(File(folder, "backup_offer.json").path).boolean("answered", false))

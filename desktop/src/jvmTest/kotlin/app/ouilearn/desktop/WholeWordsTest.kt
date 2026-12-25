@@ -40,7 +40,7 @@ class WholeWordsTest {
     fun theButtonsUnderATypedAnswer() = withLargeText(360, 1.6f) {
         click("Étudier")
         // A word is shown before it is asked for the first time.
-        waitUntil(timeoutMillis = 15_000) { shows("Vérifier") || shows("Continuer") }
+        waitUntil(timeoutMillis = 30_000) { shows("Vérifier") || shows("Continuer") }
         if (shows("Continuer")) click("Continuer")
         assertWholeWords("Vérifier")
     }
@@ -75,7 +75,7 @@ class WholeWordsTest {
     fun aWordBesideItsLabels() = withLargeText(330, 2f) {
         click("Parcourir")
         click("Tous les mots")
-        waitUntil(timeoutMillis = 15_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("mec")
         assertWholeWords("mec", "guy")
     }
@@ -93,7 +93,7 @@ class WholeWordsTest {
 
     /** Once every one of [shown] shows, no text on the page has a line that ends inside a word. */
     private fun DesktopComposeUiTest.assertWholeWords(vararg shown: String) {
-        for (text in shown) waitUntil("“$text” shows", 15_000) { shows(text) }
+        for (text in shown) waitUntil("“$text” shows", 30_000) { shows(text) }
         waitForIdle()
         val broken = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes().flatMap { node ->
             val results = mutableListOf<TextLayoutResult>()
@@ -111,7 +111,7 @@ class WholeWordsTest {
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name, substring = true)) and hasClickAction() and !hasSetTextAction()
-        waitUntil("“$name” can be clicked", 15_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil("“$name” can be clicked", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }

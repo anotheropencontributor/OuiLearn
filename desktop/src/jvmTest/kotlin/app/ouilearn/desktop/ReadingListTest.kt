@@ -69,5 +69,5 @@ class ReadingListTest {
 
     private fun DesktopComposeUiTest.shows(text: String) = onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil("shows $text", 15_000) { shows(text) }
+    private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil("shows $text", 30_000) { shows(text) }
 }

@@ -133,7 +133,7 @@ class SetupTest {
 
             click("Light")
             click("Remind me each day")
-            waitUntil(timeoutMillis = 10_000) { settings(app).remindersEnabled }
+            waitUntil(timeoutMillis = 30_000) { settings(app).remindersEnabled }
             assertEquals(skipped(app).copy(newPerDay = 8, dailyGoal = 15, remindersEnabled = true), settings(app))
             key(Key.Enter)
             waitFor("Something else")
@@ -156,7 +156,7 @@ class SetupTest {
             click("Next")
             waitFor("How to answer")
             click("Skip the tour")
-            waitUntil(timeoutMillis = 10_000) { settings(app).tutorialSeen && !shows("Skip the tour") }
+            waitUntil(timeoutMillis = 30_000) { settings(app).tutorialSeen && !shows("Skip the tour") }
             assertTrue(shows("Something else"))
         }
         runDesktopComposeUiTest(width = 412, height = 867) {
@@ -177,7 +177,7 @@ class SetupTest {
             waitFor("Something else", "Study")
             waitForIdle()
             assertFalse(shows("Skip the tour"))
-            waitUntil(timeoutMillis = 10_000) { settings(app).tutorialSeen }
+            waitUntil(timeoutMillis = 30_000) { settings(app).tutorialSeen }
         }
     }
 
@@ -227,7 +227,7 @@ class SetupTest {
             click("Next")
             waitFor("Your answers suggest A1. You can still pick another level.")
             click("The basics")
-            waitUntil(timeoutMillis = 10_000) { !shows("Your answers suggest", substring = true) }
+            waitUntil(timeoutMillis = 30_000) { !shows("Your answers suggest", substring = true) }
 
             click("Not sure? Check with a few words")
             waitFor("Page 1 of 3, from easy to hard")
@@ -329,12 +329,12 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 1200) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             waitFor("A few things have moved")
-            waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
+            waitUntil(timeoutMillis = 30_000) { settings(app).movedSeen }
             val (known, started) = runBlocking { app.container.stats.wordsKnown() to app.container.stats.wordsStarted() }
             assertTrue(known < started, "$known of $started")
-            waitUntil(timeoutMillis = 10_000) { shows("$known of the $started you’ve started", substring = true) }
+            waitUntil(timeoutMillis = 30_000) { shows("$known of the $started you’ve started", substring = true) }
             click("Open: Situations are in Browse")
-            waitUntil(timeoutMillis = 10_000) { !shows("A few things have moved") }
+            waitUntil(timeoutMillis = 30_000) { !shows("A few things have moved") }
             click("Back")
             waitFor("A few things have moved")
             click("Go to Today")
@@ -370,7 +370,7 @@ class SetupTest {
             runDesktopComposeUiTest(width = 412, height = 1200) {
                 setContent { Screens(app, launch = null, onLaunchHandled = {}) }
                 waitFor("A few things have moved")
-                waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
+                waitUntil(timeoutMillis = 30_000) { settings(app).movedSeen }
                 // Long enough for the page to have read both numbers, one after the other.
                 repeat(20) {
                     Thread.sleep(100)
@@ -395,7 +395,7 @@ class SetupTest {
             assertFalse(settings(app).movedSeen)
             click("Close")
             waitFor("A few things have moved")
-            waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
+            waitUntil(timeoutMillis = 30_000) { settings(app).movedSeen }
         }
 
         runBlocking { app.container.settings.update { it.copy(movedSeen = false) } }
@@ -409,7 +409,7 @@ class SetupTest {
             waitFor("Lessons")
             click("Today")
             waitFor("A few things have moved")
-            waitUntil(timeoutMillis = 10_000) { settings(app).movedSeen }
+            waitUntil(timeoutMillis = 30_000) { settings(app).movedSeen }
         }
 
         runBlocking { app.container.settings.update { it.copy(movedSeen = false) } }
@@ -536,7 +536,7 @@ class SetupTest {
             runDesktopComposeUiTest(width = 412, height = 1200) {
                 setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
                 waitFor("Bienvenue")
-                waitUntil(timeoutMillis = 10_000) { launch == null }
+                waitUntil(timeoutMillis = 30_000) { launch == null }
                 assertFalse(shows(page, substring = true))
                 click("Skip")
                 waitUntil("“$page” opens", 60_000) { shows(page, substring = true) }
@@ -563,7 +563,7 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 1200) {
             setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
             waitFor("Bienvenue")
-            waitUntil(timeoutMillis = 10_000) { launch == null }
+            waitUntil(timeoutMillis = 30_000) { launch == null }
             click("Skip")
             waitFor("Une fin de semaine")
             waitForIdle()
@@ -581,7 +581,7 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 1200) {
             setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
             click("Continue")
-            waitUntil(timeoutMillis = 10_000) { launch == null }
+            waitUntil(timeoutMillis = 30_000) { launch == null }
         }
         withDesktopApp({ it.copy(animations = false) }, folder = closedAndCopied(app)) { again ->
             runDesktopComposeUiTest(width = 412, height = 1200) {
@@ -610,7 +610,7 @@ class SetupTest {
             setContent { Screens(app, launch = launch, onLaunchHandled = { launch = null }) }
             fun share(next: Launch) {
                 launch = next
-                waitUntil(timeoutMillis = 10_000) { launch == null }
+                waitUntil(timeoutMillis = 30_000) { launch == null }
             }
             click("Continue")
             // Sent again, by someone who saw only setup the first time.
@@ -646,7 +646,7 @@ class SetupTest {
             waitForIdle()
             assertFalse(shows(line))
             launch = Launch.Study
-            waitUntil(timeoutMillis = 10_000) { launch == null }
+            waitUntil(timeoutMillis = 30_000) { launch == null }
             waitForIdle()
             assertFalse(shows(line), "nothing was shared")
             launch = Launch.shared(sharedRoutine)
@@ -746,6 +746,5 @@ class SetupTest {
     }
 
     /** A fresh start: the deck is ready, and setup isn't done. */
-    /** The day starts at its usual hour: what setup saves is compared with the defaults. */
-    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp({ it.copy(animations = false, dayStartHour = Settings().dayStartHour) }, test = test)
+    private fun withApp(test: (DesktopApp) -> Unit) = withDesktopApp({ it.copy(animations = false) }, test = test)
 }

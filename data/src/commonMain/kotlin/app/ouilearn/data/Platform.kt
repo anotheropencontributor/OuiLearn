@@ -11,17 +11,22 @@
 
 package app.ouilearn.data
 
+import kotlin.concurrent.Volatile
 import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
 
+/** The clock the app goes by. It is the device's, except in tests that need a certain day. */
+@Volatile
+var appClock: Clock = Clock.System
+
 /** The time now, in milliseconds since 1970, as every timestamp in the database is kept. */
-internal fun nowMillis(): Long = Clock.System.now().toEpochMilliseconds()
+internal fun nowMillis(): Long = appClock.now().toEpochMilliseconds()
 
 /** Today's date on this device's calendar, as a day number (days since 1970-01-01). */
-internal fun todayEpochDay(): Long = Clock.System.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
+internal fun todayEpochDay(): Long = appClock.todayIn(TimeZone.currentSystemDefault()).toEpochDays()
 
 /** Runs [block] while holding [lock], so two threads can't change the same store at once. */
 internal expect fun <T> locked(lock: Any, block: () -> T): T

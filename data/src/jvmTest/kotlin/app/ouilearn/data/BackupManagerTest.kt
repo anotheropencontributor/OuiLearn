@@ -47,12 +47,12 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.GZIPOutputStream
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -112,7 +112,7 @@ class BackupManagerTest {
     fun restoreWaitsForTheDecksAndKeepsEverything() = runBlocking {
         val uri = backupFile(card("bundled"), card("from-a-newer-version"))
         val restore = async { manager.import(uri, null) }
-        delay(200)
+        deckReady.subscriptionCount.first { it > 0 }
         assertFalse("restore must wait for the decks", restore.isCompleted)
 
         val entry = Entry(id = "bundled", type = EntryType.Word, level = Level.A1, term = "bus", en = listOf("bus"))
@@ -175,8 +175,9 @@ class BackupManagerTest {
         val backup = Backup(createdAt = 1L, appVersion = "test", cards = listOf(card("bundled")), reviews = reviews)
         val file = File.createTempFile("backup", ".json", tempDir()).apply { writeBytes(BackupCodec().encode(backup)) }
         // A screen watching the reviews, as Today and Progress do.
-        val watching = launch { db.reviews().observeQuarterHours().collect {} }
-        delay(200)
+        val shown = CompletableDeferred<Unit>()
+        val watching = launch { db.reviews().observeQuarterHours().collect { shown.complete(Unit) } }
+        shown.await()
         val started = System.nanoTime()
         manager.import(file, null)
         val seconds = (System.nanoTime() - started) / 1e9

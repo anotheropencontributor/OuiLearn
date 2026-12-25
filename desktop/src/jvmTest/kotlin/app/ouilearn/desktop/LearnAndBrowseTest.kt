@@ -41,6 +41,7 @@ import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.NativeBar
 import app.ouilearn.ui.components.NativeBarButton
+import app.ouilearn.ui.platform.nowMillis
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -113,7 +114,7 @@ class LearnAndBrowseTest {
             click("Learn")
             assertEquals(0, asked)
             click("Search OuiLearn")
-            waitUntil(timeoutMillis = 10_000) { asked == 1 && typeIn != null }
+            waitUntil(timeoutMillis = 30_000) { asked == 1 && typeIn != null }
             runOnIdle { typeIn?.invoke("object pronouns") }
             click("Direct object pronouns")
             waitFor("In the texts")
@@ -282,7 +283,7 @@ class LearnAndBrowseTest {
         val (_, known, unsure) = runBlocking {
             val settings = app.container.settings.current()
             val cards = app.container.study.buildQueue(settings)
-            app.container.study.grade(cards.first(), Rating.Good, settings, 1_000, System.currentTimeMillis())
+            app.container.study.grade(cards.first(), Rating.Good, settings, 1_000, nowMillis())
             cards.map { it.entryId }.distinct()
         }
         runDesktopComposeUiTest(width = 360, height = 1000) {

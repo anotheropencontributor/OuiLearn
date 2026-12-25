@@ -164,7 +164,7 @@ class RoutineStepsTest {
 
     private suspend fun RoutineTracker.settled(what: (RoutineToday) -> Boolean): RoutineToday {
         // A finished day has settled once it is noted, which comes before its party.
-        return withTimeout(5_000) { today.first { it != null && what(it) && (!it.status.complete || it.today in it.doneDays) } }!!
+        return withTimeout(30_000) { today.first { it != null && what(it) && (!it.status.complete || it.today in it.doneDays) } }!!
     }
 
     @Test

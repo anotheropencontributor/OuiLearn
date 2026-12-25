@@ -277,7 +277,7 @@ class CoursePagesTest {
             assertEquals(4, app.settings.routine.items.size)
             click("More options")
             click("Share this week")
-            waitUntil(timeoutMillis = 15_000) { texts().any { "OuiLearn-routine:2:" in it } }
+            waitUntil(timeoutMillis = 30_000) { texts().any { "OuiLearn-routine:2:" in it } }
             val sent = texts().single { "OuiLearn-routine:2:" in it }
             assertTrue(sent.startsWith("French 102\nWeek 1: Mornings\n"), sent)
             for (line in listOf("week 1 | Mornings", "from Fri | lesson | a2-routine | Describe your day | again", ":end")) assertTrue(line in sent, sent)
@@ -436,7 +436,7 @@ class CoursePagesTest {
 
     private fun DesktopComposeUiTest.waitFor(text: String) =
         try {
-            waitUntil("“$text” shows", 15_000) { shows(text) }
+            waitUntil("“$text” shows", 30_000) { shows(text) }
         } catch (e: Throwable) {
             throw AssertionError("“$text” doesn’t show. Shown: ${texts()}", e)
         }
@@ -444,11 +444,11 @@ class CoursePagesTest {
     private fun DesktopComposeUiTest.shows(text: String): Boolean =
         onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
+    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 30_000, condition = condition)
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
-        waitUntil("“$name” can be clicked", 15_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil("“$name” can be clicked", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()
     }

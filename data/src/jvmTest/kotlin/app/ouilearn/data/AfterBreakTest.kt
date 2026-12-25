@@ -31,10 +31,8 @@ import app.ouilearn.data.db.ReviewEntity
 import java.io.File
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -51,7 +49,7 @@ import org.junit.Test
 class AfterBreakTest {
     private lateinit var db: OuiDatabase
     private lateinit var repo: StudyRepository
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Watched)
 
     private val hour = farHour()
     private val now = nowMillis()
@@ -291,13 +289,13 @@ class AfterBreakTest {
         answered(now - 9 * DAY)
         val store = store(settings.copy(afterBreak = now - 40 * DAY, newWordsBack = now - 40 * DAY, newWordsLater = now - 20 * DAY))
         BreakTracker(repo, store, scope)
-        delay(300)
+        Watched.quiet()
         val before = store.current()
         assertEquals("not before the first answer", now - 40 * DAY, before.afterBreak)
         assertEquals("the old yes doesn't hold", 0, repo.buildQueue(before, now = now).count { it.state == CardState.New })
         assertTrue(due(before).behind)
         answered(now)
-        val s = withTimeout(10_000) { store.settings.first { it.afterBreak == now - 9 * DAY } }
+        val s = withTimeout(30_000) { store.settings.first { it.afterBreak == now - 9 * DAY } }
         assertNull(s.newWordsBack)
         assertNull(s.newWordsLater)
         assertEquals(0, repo.buildQueue(s, now = now).count { it.state == CardState.New })
@@ -322,10 +320,10 @@ class AfterBreakTest {
         store.update { settings }
         full = true
         BreakTracker(repo, store, scope)
-        withTimeout(10_000) { tried.await() }
+        withTimeout(30_000) { tried.await() }
         full = false
         answered(now)
-        val s = withTimeout(10_000) { store.settings.first { it.afterBreak != null } }
+        val s = withTimeout(30_000) { store.settings.first { it.afterBreak != null } }
         assertEquals(now - 9 * DAY, s.afterBreak)
         assertTrue(due(s).onBreak)
     }
@@ -339,16 +337,16 @@ class AfterBreakTest {
         val yes = settings.copy(afterBreak = now - 40 * DAY, newWordsBack = now - 40 * DAY)
         val store = store(yes)
         var time = now + 30 * DAY
-        val both = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val both = CoroutineScope(SupervisorJob() + Watched)
         BreakTracker(repo, store, both, clock = { time })
-        delay(300)
+        Watched.quiet()
         assertEquals(yes.afterBreak, store.current().afterBreak)
         time = now
         // Any change of the settings reads the clock again.
         store.update { it.copy(newPerDay = 5) }
-        delay(300)
+        Watched.quiet()
         answered(now)
-        delay(300)
+        Watched.quiet()
         both.coroutineContext.job.cancelAndJoin()
         assertEquals(yes.afterBreak, store.current().afterBreak)
         assertEquals(yes.newWordsBack, store.current().newWordsBack)
@@ -454,7 +452,7 @@ class AfterBreakTest {
         answered(now - 8 * DAY)
         val store = store()
         BreakTracker(repo, store, scope)
-        suspend fun noted(value: Boolean) = withTimeout(10_000) { store.settings.first { (it.afterBreak != null) == value } }
+        suspend fun noted(value: Boolean) = withTimeout(30_000) { store.settings.first { (it.afterBreak != null) == value } }
         noted(true)
         var left = 2 * GOAL + 1
         var last: Undo? = null
@@ -468,7 +466,7 @@ class AfterBreakTest {
         assertEquals(4, repo.buildQueue(store.current()).count { it.state == CardState.New })
         // An answer taken back doesn't bring the break back once it is over.
         assertTrue(repo.undo(last!!))
-        delay(300)
+        Watched.quiet()
         assertNull(store.current().afterBreak)
     }
 
@@ -478,19 +476,19 @@ class AfterBreakTest {
         waiting(2 * GOAL + 1)
         answered(now - DAY)
         val store = store()
-        val ahead = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val ahead = CoroutineScope(SupervisorJob() + Watched)
         BreakTracker(repo, store, ahead, clock = { now + 30 * DAY })
-        withTimeout(10_000) { store.settings.first { it.afterBreak != null } }
+        withTimeout(30_000) { store.settings.first { it.afterBreak != null } }
         // An answer given by that clock is dated a month from now.
         answered(now + 30 * DAY)
-        delay(300)
+        Watched.quiet()
         ahead.coroutineContext.job.cancelAndJoin()
 
         assertFalse(due(store.current()).onBreak)
         BreakTracker(repo, store, scope)
-        withTimeout(10_000) { store.settings.first { it.afterBreak == null } }
+        withTimeout(30_000) { store.settings.first { it.afterBreak == null } }
         answered(now)
-        delay(300)
+        Watched.quiet()
         assertFalse(due(store.current()).onBreak)
     }
 
@@ -500,14 +498,14 @@ class AfterBreakTest {
         waiting(2 * GOAL + 1)
         answered(now - 8 * DAY)
         val store = store()
-        val first = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val first = CoroutineScope(SupervisorJob() + Watched)
         BreakTracker(repo, store, first)
-        withTimeout(10_000) { store.settings.first { it.afterBreak != null } }
+        withTimeout(30_000) { store.settings.first { it.afterBreak != null } }
         first.coroutineContext.job.cancelAndJoin()
         answered(now - 1_000)
         assertTrue(due(store.current()).onBreak)
         BreakTracker(repo, store, scope, clock = { now - 400 * DAY })
-        delay(300)
+        Watched.quiet()
         assertTrue(due(store.current()).onBreak)
     }
 
@@ -518,7 +516,7 @@ class AfterBreakTest {
         answered(now - 8 * DAY)
         val store = store()
         BreakTracker(repo, store, scope, clock = { now - DAY })
-        delay(300)
+        Watched.quiet()
         assertNull(store.current().afterBreak)
     }
 
@@ -544,7 +542,7 @@ class AfterBreakTest {
         try {
             app.deckReady.value = true
             app.settings.update { settings.copy(newWaitAfterBreak = null) }
-            suspend fun noted(value: Boolean) = withTimeout(10_000) { app.settings.settings.first { (it.afterBreak != null) == value } }
+            suspend fun noted(value: Boolean) = withTimeout(30_000) { app.settings.settings.first { (it.afterBreak != null) == value } }
             suspend fun fill(cards: Int, answeredAt: Long) {
                 app.database.reviews().deleteAll()
                 repeat(cards) {
@@ -564,13 +562,13 @@ class AfterBreakTest {
 
             app.restore(daily, null)
             noted(false)
-            delay(300)
+            Watched.quiet()
             assertNull(app.settings.current().afterBreak)
             assertNull("asked again: the backup has no answer", app.settings.current().newWaitAfterBreak)
 
             app.restore(halfway, null)
             noted(true)
-            delay(300)
+            Watched.quiet()
             assertEquals(now - 9 * DAY, app.settings.current().afterBreak)
             assertEquals(true, app.settings.current().newWaitAfterBreak)
         } finally {

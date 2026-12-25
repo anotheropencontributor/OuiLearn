@@ -89,7 +89,7 @@ jobs:
 
       - name: Print layout check
         if: always()
-        run: python3 .github/scripts/print_layout_check.py app/build/layout-check
+        run: cat app/build/layout-check/*/report.txt 2>/dev/null || echo "No layout report"
 
       - name: Print first-install timing
         if: always()

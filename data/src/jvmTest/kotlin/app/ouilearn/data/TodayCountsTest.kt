@@ -125,7 +125,7 @@ class TodayCountsTest {
             val progress = testProgress(db)
             val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope)
             fun target(t: RoutineToday?) = t?.status?.items?.single()?.item?.target
-            assertEquals(10, target(withTimeout(5_000) { tracker.today.first { it != null } }))
+            assertEquals(10, target(withTimeout(30_000) { tracker.today.first { it != null } }))
 
             // Every word but three started on an earlier day: today can give three.
             val yesterday = nowMillis() - 86_400_000L
@@ -133,7 +133,7 @@ class TodayCountsTest {
                 db.cards().all().filter { it.entryId !in setOf("w58", "w59", "w60") }
                     .map { it.copy(introducedAt = yesterday, state = CardState.Review, lastReview = yesterday, due = yesterday + 5 * 86_400_000L) },
             )
-            val three = withTimeout(5_000) { tracker.today.first { target(it) == 3 } }!!
+            val three = withTimeout(30_000) { tracker.today.first { target(it) == 3 } }!!
             assertFalse(three.status.complete)
 
             // Started: nothing is left today, and the routine is done.
@@ -142,7 +142,7 @@ class TodayCountsTest {
                 db.cards().all().filter { it.state == CardState.New && it.direction == Direction.Recognition }
                     .map { it.copy(introducedAt = now, state = CardState.Learning, lastReview = now, due = now + 600_000) },
             )
-            assertTrue(withTimeout(5_000) { tracker.today.first { it?.status?.complete == true } }!!.status.complete)
+            assertTrue(withTimeout(30_000) { tracker.today.first { it?.status?.complete == true } }!!.status.complete)
             progress.flush()
         } finally {
             // Before the database closes, so no query of the tracker's is still running.

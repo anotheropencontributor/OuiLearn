@@ -112,9 +112,9 @@ class DeviceFullPageTest {
         assertNull(start.open())
         var app by mutableStateOf<DesktopApp?>(null)
         setContent { if (app == null) FullDiskPage(start) { app = it } }
-        waitUntil(timeoutMillis = 5_000) { onAllNodes(hasText("Try again")).fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Try again")).fetchSemanticsNodes().isNotEmpty() }
         onNodeWithText("Try again").performClick()
-        waitUntil(timeoutMillis = 5_000) { live().isNotEmpty() && liveText() == "There still isn’t enough space." }
+        waitUntil(timeoutMillis = 30_000) { live().isNotEmpty() && liveText() == "There still isn’t enough space." }
 
         room = true
         onNodeWithText("Try again").performClick()

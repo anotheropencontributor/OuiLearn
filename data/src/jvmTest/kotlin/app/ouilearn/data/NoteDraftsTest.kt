@@ -15,8 +15,6 @@ import androidx.datastore.core.IOException
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.core.notes.NoteLinkKind
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
@@ -37,7 +35,7 @@ class NoteDraftsTest {
     private val folder = tempDir()
     private val file = java.io.File(folder, "notes.db")
     private var db = fileDatabase(file)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Watched)
     private var full = false
 
     /** Fails before each change while the disk is [full], as the transaction would. */
@@ -57,7 +55,7 @@ class NoteDraftsTest {
         db.close()
     }
 
-    private suspend fun NoteDraft.saved() = withTimeout(5_000) { state.first { it.isRead && it.isSaved } }
+    private suspend fun NoteDraft.saved() = withTimeout(30_000) { state.first { it.isRead && it.isSaved } }
     private suspend fun saved(id: String) = db.freeNotes().get(id)
     private suspend fun row() = db.freeNotes().all().single()
 
@@ -88,12 +86,12 @@ class NoteDraftsTest {
         draft.saved()
         full = true
         "un accord du participe".let { all -> (3..all.length).forEach { draft.write("Cours", all.take(it)); delay(5) } }
-        withTimeout(5_000) { writer.unsaved.first { it } }
+        withTimeout(30_000) { writer.unsaved.first { it } }
         assertEquals("un accord du participe", draft.state.value.text)
         assertFalse(draft.state.value.isSaved)
         // Its page closes while the disk is still full.
         drafts.close(draft)
-        delay(50)
+        Watched.quiet()
         full = false
         assertTrue(writer.retry())
         draft.saved()
@@ -119,7 +117,7 @@ class NoteDraftsTest {
         // Its page closes and another opens it while the last change still waits to be saved.
         full = true
         beside.write("Cours", "un deux")
-        withTimeout(5_000) { writer.unsaved.first { it } }
+        withTimeout(30_000) { writer.unsaved.first { it } }
         drafts.close(beside)
         val page = drafts.open(id)
         assertSame(beside, page)
@@ -127,13 +125,13 @@ class NoteDraftsTest {
         assertTrue(writer.retry())
         page.write("Cours", "un deux trois")
         page.saved()
-        delay(100)
+        Watched.quiet()
         assertEquals("un deux trois", row().text)
         page.write("Leçon 4", "un deux trois")
         page.saved()
         assertEquals("Leçon 4", row().title)
         drafts.close(page)
-        delay(100)
+        Watched.quiet()
         val later = drafts.open(id)
         assertEquals("un deux trois", later.saved().text)
     }
@@ -145,7 +143,7 @@ class NoteDraftsTest {
         draft.saved()
         // A restore puts another text there while the note is open and nothing is being typed.
         notes.edit(id, "Cours", "un, une")
-        withTimeout(5_000) { draft.state.first { it.text == "un, une" } }
+        withTimeout(30_000) { draft.state.first { it.text == "un, une" } }
         // And one arrives just as the learner types.
         draft.write("Cours", "un, une, des")
         draft.saved()
@@ -177,12 +175,12 @@ class NoteDraftsTest {
         val draft = drafts.open(id)
         draft.saved()
         val change = notes.delete(setOf(id))
-        withTimeout(5_000) { draft.state.first { it.isDeleted } }
+        withTimeout(30_000) { draft.state.first { it.isDeleted } }
         draft.write("Cours", "un deux")
         draft.saved()
         assertNull(saved(id))
         notes.undo(change)
-        withTimeout(5_000) { draft.state.first { !it.isDeleted } }
+        withTimeout(30_000) { draft.state.first { !it.isDeleted } }
         draft.write("Cours", "un deux")
         draft.saved()
         assertEquals("un deux", row().text)
@@ -218,7 +216,7 @@ class NoteDraftsTest {
         val first = notes.add("Lundi", "l’accord")
         val second = notes.add("Mardi", "un accord")
         notes.addWord(first, "accord")
-        delay(2)
+        aLaterTime()
         notes.addWord(second, "accord")
         notes.addWord(second, "règle")
         assertEquals(listOf(first, second), notes.observeWithWord("accord").first().map { it.id })

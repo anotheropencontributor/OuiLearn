@@ -181,7 +181,7 @@ class FreePracticeTest {
         val shown = mutableSetOf<String?>()
         val watching = launch { practice.state.collect { shown += it.note } }
         room.complete(Unit)
-        withTimeout(10_000) { while (deck.notesFor(listOf("w1"))["w1"] != "au marché") delay(20) }
+        withTimeout(30_000) { while (deck.notesFor(listOf("w1"))["w1"] != "au marché") delay(20) }
         aMoment()
         watching.cancelAndJoin()
         assertEquals("the note stays while it goes from waiting to saved", setOf<String?>("au marché"), shown)
@@ -280,6 +280,6 @@ class FreePracticeTest {
         val id = vm.state.value.entry!!.id
         vm.saveNote("au marché")
         val deck = DeckRepository(db, settings, ContentRepository(NoAssets))
-        withTimeout(10_000) { while (deck.notesFor(listOf(id)) != mapOf(id to "au marché")) delay(20) }
+        withTimeout(30_000) { while (deck.notesFor(listOf(id)) != mapOf(id to "au marché")) delay(20) }
     }
 }

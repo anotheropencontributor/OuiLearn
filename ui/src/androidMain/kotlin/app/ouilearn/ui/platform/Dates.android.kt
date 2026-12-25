@@ -48,7 +48,7 @@ actual fun weekStart(): DayOfWeek {
 }
 
 @Composable
-actual fun rememberDateFormatter(style: DateStyle): (LocalDate) -> String {
+internal actual fun rememberDatePattern(style: DateStyle): (LocalDate) -> String {
     val locale = locale()
     return remember(style, locale) { javaFormatter(style, locale) }
 }

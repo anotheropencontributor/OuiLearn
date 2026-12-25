@@ -186,12 +186,12 @@ fun TrainerCard(
 
 @Composable
 private fun lastResult(result: TrainerResult): String {
-    val date = rememberDateFormatter(DateStyle.DayMonth)
-    return if (result.day == studyToday()) {
-        stringResource(Res.string.trainer_last_result_today, result.right, result.asked)
-    } else {
-        stringResource(Res.string.trainer_last_result, result.right, result.asked, date(LocalDate.fromEpochDays(result.day)))
-    }
+    val today = studyToday()
+    if (result.day == today) return stringResource(Res.string.trainer_last_result_today, result.right, result.asked)
+    val day = LocalDate.fromEpochDays(result.day)
+    val thisYear = day.year == LocalDate.fromEpochDays(today).year
+    val date = rememberDateFormatter(if (thisYear) DateStyle.DayMonth else DateStyle.Medium)
+    return stringResource(Res.string.trainer_last_result, result.right, result.asked, date(day))
 }
 
 /** The study day it is now, which starts at the hour chosen in Settings. */

@@ -28,8 +28,10 @@ import app.ouilearn.data.FileKeyValueStore
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.components.InterfaceLanguage
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.platform.DateStyle
 import app.ouilearn.ui.platform.DayNameStyle
 import app.ouilearn.ui.platform.dayName
+import app.ouilearn.ui.platform.rememberDateFormatter
 import app.ouilearn.ui.platform.rememberDayAndMonth
 import app.ouilearn.ui.platform.weekStart
 import java.io.File
@@ -102,6 +104,25 @@ class DesktopAppTest {
                 tag = "fr-CA"
                 waitForIdle()
                 onNodeWithText("mardi 1er janvier 1\u202F714 SUNDAY").assertExists()
+            }
+        } finally {
+            Locale.setDefault(before)
+        }
+    }
+
+    /** « 1er janv. », however the date is written, and « 11 janv. » as it is. */
+    @Test
+    fun theFirstOfAMonthIsWrittenAsInFrench() {
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.FRANCE)
+            runComposeUiTest {
+                var day by mutableStateOf(LocalDate(2027, 1, 1))
+                setContent { InterfaceLanguage("fr") { Text(DateStyle.entries.map { rememberDateFormatter(it)(day) }.joinToString()) } }
+                onNodeWithText("1er janv., 1er janvier, ven. 1er janv., vendredi 1er janvier, Janvier 2027, 1er janv. 2027").assertExists()
+                day = LocalDate(2027, 1, 11)
+                waitForIdle()
+                onNodeWithText("11 janv., 11 janvier, lun. 11 janv., lundi 11 janvier, Janvier 2027, 11 janv. 2027").assertExists()
             }
         } finally {
             Locale.setDefault(before)

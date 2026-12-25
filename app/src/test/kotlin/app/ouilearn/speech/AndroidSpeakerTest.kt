@@ -12,17 +12,25 @@
 package app.ouilearn.speech
 
 import android.app.Application
+import android.content.Intent
+import android.media.AudioManager
 import android.os.Bundle
 import android.os.Looper
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import app.ouilearn.core.deck.Region
 import app.ouilearn.data.Settings
+import app.ouilearn.data.VoiceAccent
 import app.ouilearn.ui.platform.SpeechEnd
 import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -47,19 +55,36 @@ class AndroidSpeakerTest {
     fun reset() {
         engines = 0
         started.clear()
+        all.clear()
         said.clear()
         lost.clear()
+        reading = false
     }
 
-    /** Lets each engine that was started say that it is there, which Android's own does by itself. */
-    private fun settle() {
+    /** Lets each engine that was started say that it is there, or how it failed, which Android's own does by itself. */
+    private fun settle(status: Int = TextToSpeech.SUCCESS) {
         do {
             val before = started.toList()
             started.clear()
-            before.forEach { it.onInitListener.onInit(TextToSpeech.SUCCESS) }
+            before.forEach { it.onInitListener.onInit(status) }
             shadowOf(Looper.getMainLooper()).idle()
         } while (started.isNotEmpty())
     }
+
+    /** Reads [texts] in the background. The parts that were begun go to [turns]. */
+    private fun reading(vararg texts: String, settings: Settings = Settings(), turns: MutableList<Int> = mutableListOf()): Deferred<SpeechEnd> =
+        CoroutineScope(Dispatchers.Unconfined).async { speaker.read(texts.toList(), settings) { turns += it } }
+
+    /** The engine now in use tells how the last text it was given ended. */
+    private fun tells(event: UtteranceProgressListener.(id: String) -> Unit) {
+        all.last().run { utteranceProgressListener.event(ids.last()) }
+        shadowOf(Looper.getMainLooper()).idle()
+    }
+
+    private val audio get() = shadowOf(RuntimeEnvironment.getApplication().getSystemService(AudioManager::class.java))
+
+    /** The system tells the app that another one plays, as when a call comes in. */
+    private fun losesTheSound(change: Int) = audio.lastAudioFocusRequest.listener.onAudioFocusChange(change)
 
     @Test
     fun aWordIsReadAfterTheVoiceWasUpdated() {
@@ -100,6 +125,173 @@ class AndroidSpeakerTest {
     }
 
     @Test
+    fun theSameWordTappedAgainStops() {
+        reading = true
+        speaker.speak("bonjour", Settings())
+        settle()
+        assertEquals("bonjour", speaker.speaking.value)
+        speaker.speak("bonjour", Settings())
+        assertNull(speaker.speaking.value)
+        assertTrue(all.single().isStopped)
+        assertEquals(listOf("bonjour"), said)
+    }
+
+    /** The first word waits for the engine, which takes a second or two to start on a phone. */
+    @Test
+    fun whatIsStoppedBeforeTheVoiceHasStartedIsNeverHeard() {
+        speaker.speak("bonjour", Settings())
+        speaker.stop()
+        speaker.speak("bonsoir", Settings())
+        speaker.speak("bonsoir", Settings())
+        settle()
+        assertEquals(emptyList<String>(), said)
+        assertNull(speaker.speaking.value)
+        speaker.speak("demain", Settings())
+        settle()
+        assertEquals("the engine is kept for the next word", listOf("demain") to 1, said to engines)
+    }
+
+    @Test
+    fun onlyTheLastWordTappedWhileTheVoiceStartsIsRead() {
+        speaker.speak("bonjour", Settings())
+        speaker.speak("demain", Settings())
+        settle()
+        assertEquals(listOf("demain"), said)
+        assertEquals(1, engines)
+    }
+
+    /** What the engine says about a word comes late, when another one is being read. */
+    @Test
+    fun theEndOfAnEarlierWordDoesNotEndTheNext() {
+        reading = true
+        speaker.speak("bonjour", Settings())
+        settle()
+        val first = all.single().ids.last()
+        speaker.speak("demain", Settings())
+        tells { onStop(first, true) }
+        assertEquals("demain", speaker.speaking.value)
+        tells { onDone(first) }
+        assertEquals("demain", speaker.speaking.value)
+        tells { onDone(it) }
+        assertNull(speaker.speaking.value)
+    }
+
+    @Test
+    fun aPhoneWithoutAVoiceSaysSoAndTheNextTryStartsAnew() {
+        val end = reading("Un.")
+        settle(TextToSpeech.ERROR)
+        assertEquals(SpeechEnd.NoVoice, end.getCompleted())
+        assertFalse(speaker.available)
+        assertNull(speaker.speaking.value)
+        val again = reading("Un.")
+        settle()
+        assertEquals(SpeechEnd.Finished, again.getCompleted())
+        assertTrue(speaker.available)
+        assertEquals(2, engines)
+    }
+
+    @Test
+    fun aVoiceWithoutFrenchReadsNoText() {
+        ShadowTextToSpeech.reset()
+        ShadowTextToSpeech.addLanguageAvailability(Locale.US)
+        val end = reading("Un.", "Deux.")
+        settle()
+        assertEquals(SpeechEnd.NoVoice, end.getCompleted())
+        assertEquals(emptyList<String>(), said)
+        // It has been installed since.
+        ShadowTextToSpeech.addLanguageAvailability(Locale.FRANCE)
+        val again = reading("Un.")
+        settle()
+        assertEquals(SpeechEnd.Finished, again.getCompleted())
+    }
+
+    @Test
+    fun aVoiceStillBeingInstalledIsNoVoiceAndAnyOtherErrorAFailure() {
+        reading = true
+        val installing = reading("Un.")
+        settle()
+        tells { onError(it, TextToSpeech.ERROR_NOT_INSTALLED_YET) }
+        assertEquals(SpeechEnd.NoVoice, installing.getCompleted())
+        val broken = reading("Un.")
+        settle()
+        tells { onError(it, TextToSpeech.ERROR_OUTPUT) }
+        assertEquals(SpeechEnd.Failed, broken.getCompleted())
+        assertEquals("each try after a failure has an engine of its own", 2, engines)
+        assertTrue(all.all { it.isShutdown })
+    }
+
+    @Test
+    fun theAccentFollowsTheRegionUnlessOneIsChosen() {
+        fun accent(settings: Settings): Locale {
+            speaker.speak("bonjour", settings)
+            settle()
+            return all.last().currentLanguage
+        }
+        ShadowTextToSpeech.addLanguageAvailability(Locale.CANADA_FRENCH)
+        assertEquals(Locale.FRANCE, accent(Settings(region = Region.France)))
+        assertEquals(Locale.CANADA_FRENCH, accent(Settings(region = Region.Quebec)))
+        assertEquals(Locale.FRANCE, accent(Settings(region = Region.Quebec, voiceAccent = VoiceAccent.France)))
+        assertEquals(Locale.CANADA_FRENCH, accent(Settings(region = Region.France, voiceAccent = VoiceAccent.Quebec)))
+        assertEquals(1, engines)
+    }
+
+    @Test
+    fun aTextEndsWhereAWordIsTapped() {
+        reading = true
+        val turns = mutableListOf<Int>()
+        val end = reading("Un.", "Deux.", turns = turns)
+        settle()
+        speaker.speak("chat", Settings())
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(SpeechEnd.Stopped, end.getCompleted())
+        assertEquals("chat", speaker.speaking.value)
+        assertEquals(listOf("Un.", "chat"), said)
+        assertEquals(listOf(0), turns)
+    }
+
+    @Test
+    fun leavingThePageOfATextStopsIt() {
+        reading = true
+        val end = reading("Un.", "Deux.")
+        settle()
+        end.cancel()
+        assertNull(speaker.speaking.value)
+        assertTrue(all.single().isStopped)
+        assertEquals(listOf("Un."), said)
+    }
+
+    @Test
+    fun aTextDuringACallSaysWhyItIsQuiet() {
+        audio.setNextFocusRequestResponse(AudioManager.AUDIOFOCUS_REQUEST_FAILED)
+        assertEquals(SpeechEnd.Busy, reading("Un.").getCompleted())
+        assertEquals(0, engines)
+    }
+
+    @Test
+    fun aCallOrHeadphonesPulledOutEndAText() {
+        reading = true
+        val app = RuntimeEnvironment.getApplication()
+        val unplugged = Intent(AudioManager.ACTION_AUDIO_BECOMING_NOISY)
+        for (end in listOf<() -> Unit>(
+            { losesTheSound(AudioManager.AUDIOFOCUS_LOSS) },
+            { losesTheSound(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) },
+            { app.sendBroadcast(unplugged) },
+        )) {
+            val text = reading("Un.", "Deux.")
+            settle()
+            // Another app that only lowers the sound, for directions say, doesn't end it.
+            losesTheSound(AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK)
+            assertTrue(text.isActive)
+            end()
+            shadowOf(Looper.getMainLooper()).idle()
+            assertEquals(SpeechEnd.Stopped, text.getCompleted())
+            assertNull(speaker.speaking.value)
+        }
+        assertEquals(listOf("Un.", "Un.", "Un."), said)
+        assertFalse("nothing listens for headphones any more", shadowOf(app).hasReceiverForIntent(unplugged))
+    }
+
+    @Test
     fun aLongTextIsCutWhereItCanBe() {
         assertEquals(listOf("Oui."), spokenParts("Oui.", 10))
         assertEquals(listOf(""), spokenParts("", 10))
@@ -114,15 +306,20 @@ class AndroidSpeakerTest {
     class Engine : ShadowTextToSpeech() {
         private val number = ++engines
 
+        /** What each text it was given is called. */
+        val ids = mutableListOf<String>()
+
         init {
             started += this
+            all += this
         }
 
         @Implementation
         override fun speak(text: CharSequence, queueMode: Int, params: Bundle?, utteranceId: String?): Int {
             if (number in lost || text.length >= TextToSpeech.getMaxSpeechInputLength()) return TextToSpeech.ERROR
             said += text.toString()
-            return super.speak(text, queueMode, params, utteranceId)
+            utteranceId?.let { ids += it }
+            return if (reading) TextToSpeech.SUCCESS else super.speak(text, queueMode, params, utteranceId)
         }
     }
 
@@ -131,5 +328,11 @@ class AndroidSpeakerTest {
         val started = mutableListOf<Engine>()
         val said = mutableListOf<String>()
         val lost = mutableSetOf<Int>()
+
+        /** Every engine that was started, the one in use last. */
+        val all = mutableListOf<Engine>()
+
+        /** The engines go on reading until a test has them say otherwise. */
+        var reading = false
     }
 }

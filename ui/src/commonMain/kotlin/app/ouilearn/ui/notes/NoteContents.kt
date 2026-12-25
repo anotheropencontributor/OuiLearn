@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.notes.NoteKind
 import app.ouilearn.data.StudyDay
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.NOTE_LETTERS
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.appContainer
@@ -368,10 +369,12 @@ private fun WordLine(editor: NoteEditor, onOpenWord: (String) -> Unit) {
                 Box(Modifier.padding(start = Spacing.s, end = Spacing.s, bottom = Spacing.s)) { cards() }
             }
         } else {
-            Row(Modifier.heightIn(min = WORD_LINE).padding(start = Spacing.xs, end = Spacing.s, top = Spacing.xs, bottom = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
-                about(Modifier.weight(1f))
-                cards()
-            }
+            // On a small phone a long word needs the whole line, and the button then goes under it.
+            EndOrUnder(
+                end = { if (word.canAdd || word.inCards) Box(Modifier.padding(start = Spacing.s)) { cards() } },
+                modifier = Modifier.fillMaxWidth().heightIn(min = WORD_LINE).padding(start = Spacing.xs, end = Spacing.s, top = Spacing.xs, bottom = Spacing.xs),
+                gap = 0.dp,
+            ) { about(Modifier.fillMaxWidth()) }
         }
     }
 }

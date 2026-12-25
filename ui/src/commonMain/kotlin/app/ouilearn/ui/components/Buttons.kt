@@ -209,7 +209,7 @@ fun ConnectedChoices(
         val nameSize = when {
             allIcons -> style.fontSize
             chosenIcon -> sharedLabelSize(names, besideIcon, style)
-            else -> sharedLabelSize(names, (maxWidth - ButtonGroupDefaults.ConnectedSpaceBetween * (choices.size - 1)) / choices.size - CHOICE_PADDING * 2 - 1.dp, style, min = smallestLabel())
+            else -> sharedLabelSize(names, (maxWidth - ButtonGroupDefaults.ConnectedSpaceBetween * (choices.size - 1)) / choices.size - CHOICE_PADDING * 2 - 1.dp, style, min = smallestLabel() * 0.8f)
         }
         val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else if (chosenIcon) CHOSEN_WIDTH else 1f
         Row(

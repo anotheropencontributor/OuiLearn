@@ -139,7 +139,7 @@ fun EndButton(label: String, onClick: () -> Unit) {
 fun EndLinks(vararg links: Pair<String, () -> Unit>) {
     SideBySideOrStacked(Modifier.fillMaxWidth(), spacing = 10.dp, uneven = true) {
         links.forEach { (label, onClick) ->
-            FilledTonalButton(onClick = onClick, shapes = pressShapes(), border = panelOutline(), contentPadding = PaddingValues(horizontal = Spacing.m), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
+            FilledTonalButton(onClick = onClick, shapes = pressShapes(), border = panelOutline(), contentPadding = PaddingValues(horizontal = Spacing.m, vertical = Spacing.s), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
                 Text(label, textAlign = TextAlign.Center)
             }
         }

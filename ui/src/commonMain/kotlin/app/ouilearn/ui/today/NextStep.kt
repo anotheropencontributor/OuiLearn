@@ -515,7 +515,7 @@ internal fun NextPanel(
                             }
                         },
                         shapes = pressShapes(),
-                        contentPadding = PaddingValues(horizontal = look.secondSide),
+                        contentPadding = PaddingValues(horizontal = look.secondSide, vertical = Spacing.s),
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) { Text(second, textAlign = TextAlign.Center) }
                 } else if (second != null) {
@@ -561,7 +561,7 @@ private fun StepButton(label: String, side: Dp, onClick: () -> Unit) {
         onClick = onClick,
         shapes = pressShapes(),
         border = panelOutline(),
-        contentPadding = PaddingValues(horizontal = side),
+        contentPadding = PaddingValues(horizontal = side, vertical = Spacing.s),
         modifier = Modifier.heightIn(min = 48.dp),
     ) { Text(label, textAlign = TextAlign.Center) }
 }

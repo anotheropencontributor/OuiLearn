@@ -223,7 +223,7 @@ internal fun ChartCard(
     }
 }
 
-/** The labels under a chart: its two ends, and its [middle] where the three have room beside each other. */
+/** The labels under a chart: its two ends, the last on a line of its own where they would touch, and its [middle] where the three have room beside each other. */
 @Composable
 private fun ChartEnds(start: String, middle: String, end: String, modifier: Modifier) {
     Layout(
@@ -235,10 +235,11 @@ private fun ChartEnds(start: String, middle: String, end: String, modifier: Modi
         val width = constraints.maxWidth
         val (first, mid, last) = labels.map { it.measure(Constraints(maxWidth = width)) }
         val spare = width - first.width - mid.width - last.width
-        layout(width, maxOf(first.height, last.height)) {
+        val lastTop = if (first.width + Spacing.s.roundToPx() + last.width <= width) 0 else first.height
+        layout(width, maxOf(first.height, lastTop + last.height)) {
             first.placeRelative(0, 0)
             if (spare >= Spacing.s.roundToPx() * 2) mid.placeRelative((first.width + spare / 2f).roundToInt(), 0)
-            last.placeRelative(width - last.width, 0)
+            last.placeRelative(width - last.width, lastTop)
         }
     }
 }

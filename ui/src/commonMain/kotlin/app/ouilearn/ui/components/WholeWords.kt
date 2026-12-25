@@ -59,11 +59,14 @@ class WholeWords(private val min: TextUnit, private val max: TextUnit) : TextAut
 internal fun TextLayoutResult.splitsWord(text: String): Boolean =
     (0 until lineCount - 1).any { line ->
         val end = getLineEnd(line)
-        end in 1 until text.length && text[end - 1].isLetter() && (text[end].isLetter() || text[end] in BOUND)
+        end in 1 until text.length && (text[end - 1] in NO_BREAK || text[end - 1].isLetter() && (text[end].isLetter() || text[end] in BOUND))
     }
 
+/** The spaces no line ends on unless what they hold together is wider than the line. */
+private const val NO_BREAK = "\u00A0\u202F"
+
 /** What stands with the word before it: a sign, or in France the no-break space in front of one. */
-private const val BOUND = "?!:;.,…»\u00A0\u202F"
+private const val BOUND = "?!:;.,…»$NO_BREAK"
 
 /** Lines as close as in the full size when the text shrinks to fit. A line height in sp stays that of the full size. */
 internal fun TextStyle.linesToSize(): TextStyle =

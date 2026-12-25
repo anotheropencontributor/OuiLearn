@@ -430,7 +430,7 @@ private fun Preview(shared: SharedRoutine.Read, texts: Map<RoutineStep, OwnText>
                         enabled = !full,
                         shapes = pressShapes(),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) { Text(stringResource(Res.string.routine_use)) }
+                    ) { Text(stringResource(Res.string.routine_use), textAlign = TextAlign.Center) }
                     if (adds || saves) {
                         SideBySideOrStacked {
                             if (adds) {

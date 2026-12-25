@@ -535,6 +535,7 @@ class CourseFormTest {
             assertTrue(CourseForm.read("OuiLearn-routine:2:\n" + "week 1 | x\n".repeat(60_000), names)!!.errors.single().problem is RoutineProblem.TooLong)
             CourseForm.read("OuiLearn-routine:2:\n" + "Mon|lesson|a\n".repeat(7_000), names)
             CourseForm.read("OuiLearn-routine:2:\nweek 1\n" + "Mon|lesson|a2-past tense of nothing\n".repeat(2_500), names)
+            CourseForm.read("OuiLearn-routine:2:\nweek a" + " ".repeat(90_000) + "b | x", names)
         }
         assertTrue(took < 20.seconds, "$took")
     }

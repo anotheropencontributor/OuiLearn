@@ -12,6 +12,7 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.notes.NoteSearch
 import app.ouilearn.core.notes.NoteWords
@@ -34,6 +35,11 @@ class NoteWordsTest {
     private fun shown(text: String): Set<String> = (0..text.length).mapNotNull { words.at(text, it)?.word?.term }.toSet()
 
     private fun at(text: String, word: String) = words.at(text, text.indexOf(word) + word.length)
+
+    @Test
+    fun aGlossOfManyPartsIsRead() {
+        NoteWords(WordMarker(listOf(MarkWord("ha", "ha", "ha" + "-ha".repeat(6_000), Level.A1)))).prepare()
+    }
 
     @Test
     fun englishLinesAreLeftAlone() {

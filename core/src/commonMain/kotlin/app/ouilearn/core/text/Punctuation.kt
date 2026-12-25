@@ -69,7 +69,7 @@ object Punctuation {
     fun display(text: String, region: Region): String = typographic(format(slashes(text), region))
 
     private val slashSegment = Regex("[^(),;]+")
-    private val singleWordChoices = Regex("\\s*[^\\s/]+(?:\\s+/\\s+[^\\s/]+)+\\s*")
+    private val singleWordChoices = Regex("\\s*[^\\s/]+(?:\\s+/\\s+[^\\s/]+)++\\s*")
     private val spacedSlash = Regex("\\s+/\\s+")
 
     /**

@@ -54,6 +54,11 @@ class WordMarkerTest {
     private fun found(text: String) = small.marks(text).map { text.substring(it.start, it.end) to it.word.id }
 
     @Test
+    fun aWordOfManyPartsIsRead() {
+        assertEquals(listOf("tout" to "tout"), found("ha" + "-ha".repeat(6_000) + " tout"))
+    }
+
+    @Test
     fun longestExpressionWins() {
         assertEquals(listOf("tout à fait" to "tout-a-fait"), found("C'est tout à fait ça."))
         assertEquals(listOf("Tout" to "tout"), found("Tout va bien ?").take(1))

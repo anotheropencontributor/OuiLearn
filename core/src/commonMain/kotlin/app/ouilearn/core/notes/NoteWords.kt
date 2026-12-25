@@ -144,7 +144,7 @@ class NoteWords(private val marker: WordMarker) {
         /** The longest selection that is looked up as one expression. */
         const val LONGEST = 80
 
-        val WORD = Regex("""\p{L}+(?:['-]\p{L}+)*""")
+        val WORD = Regex("""\p{L}+(?:['-]\p{L}+)*+""")
 
         val CONTRACTED = Regex("""(n't|'(s|re|ve|ll|d|m))$""")
         val ELISION = Regex("""^(l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu)'""")

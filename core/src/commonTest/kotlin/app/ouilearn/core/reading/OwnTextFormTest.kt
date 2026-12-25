@@ -62,6 +62,7 @@ class OwnTextFormTest {
         assertEquals(weekend, text(byHand.replace("\n", "\r\n\r\n")))
         assertEquals(weekend, text(byHand.replace("OuiLearn-text", "OuiLearn–text").replace("level", "Level").replace("A2", "a2").replace("en |", "EN|").replace(":end", "**:end**")))
         assertEquals(weekend, text(byHand.lines().joinToString("\n") { "> > $it" }))
+        assertEquals(weekend, text(byHand.lines().joinToString("\n") { ">".repeat(5_000) + it }))
         assertEquals(OwnText("Bonjour", listOf(OwnParagraph("Salut."))), text("OuiLearn-text:1:\ntitle | Bonjour\nSalut.\n:end"))
     }
 

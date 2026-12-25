@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 53,
+ "version": 54,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Frequencies and genders from Lexique 4.15 (New, Pallier et al.); glosses, examples and synonyms from English Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen).",
  "entries": [
@@ -270077,9 +270077,6 @@
    ],
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "to enthrall"
    ]
   },
   {
@@ -270170,9 +270167,6 @@
    "gender": "f",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "apnea"
    ]
   },
   {
@@ -284130,9 +284124,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "plowshare"
    ]
   },
   {
@@ -342822,9 +342813,6 @@
    "gender": "m",
    "tags": [
     "fréquence"
-   ],
-   "accept": [
-    "remodeling"
    ]
   },
   {
@@ -348542,9 +348530,6 @@
    ],
    "feminine": [
     "ébouriffée"
-   ],
-   "accept": [
-    "disheveled"
    ]
   },
   {

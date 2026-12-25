@@ -175,7 +175,7 @@ object EnglishSpelling {
     )
     private val TWO_WAY_CONTRACTIONS = listOf("'s" to listOf(" is", " has"), "'d" to listOf(" would", " had"))
     private val LEADING = Regex("^(the|a|an|to|some) ")
-    private val FRENCH_BEFORE = Regex("(?:\\b(?:le|la|les|du|des|de|un|une|au|aux|cette|mon|ton|ta|sa)\\s+|\\b[ldLD]['’])$")
+    private val FRENCH_BEFORE = Regex("(?:\\b(?:le|la|les|du|des|de|un|une|au|aux|cette|mon|ton|ta|sa|se)\\s+|\\b[ldsLDS]['’])$")
 
     // Words for the same thing that differ between countries. Starred words have other meanings.
     private val GROUPS = listOf(
@@ -286,7 +286,8 @@ object EnglishSpelling {
         listOf(
             "colo", "favo", "flavo", "hono", "humo", "labo", "neighbo", "behavio", "harbo", "odo", "rumo", "vapo",
             "vigo", "armo", "parlo", "endeavo", "savo", "clamo", "rigo", "tumo", "valo", "cando", "fervo", "ardo",
-            "splendo", "savio", "demeano", "glamo", "dishono", "discolo",
+            "splendo", "savio", "demeano", "glamo", "dishono", "discolo", "disfavo", "unfavo", "enamo", "multicolo", "watercolo",
+            "tricolo", "misbehavio", "arbo", "ranco",
         ).forEach { stem ->
             listOf("", "s", "ed", "ing", "ful", "fully", "less", "able", "ably", "ite", "ites", "er", "ers", "ist", "ists", "hood", "hoods", "y")
                 .forEach { suffix -> same("${stem}r$suffix", "${stem}ur$suffix", "${stem}ur$suffix") }
@@ -295,9 +296,12 @@ object EnglishSpelling {
         t.remove("glamor"); t.remove("glamour")
         listOf("honorary", "honorarium", "laborious", "humorous", "humorist", "vigorous", "odorous", "vaporous", "rigorous", "valorous", "armory").forEach { t.remove(it) }
         same("armory", "armoury", "armoury")
+        same("behavioral", "behavioural", "behavioural")
+        same("neighborly", "neighbourly", "neighbourly")
+        same("discoloration", "discolouration", "discolouration")
 
         // center / centre.
-        listOf("cent", "theat", "fib", "lit", "somb", "spect", "lust", "calib", "sab", "meag", "sepulch")
+        listOf("cent", "theat", "fib", "lit", "somb", "spect", "lust", "calib", "sab", "meag", "sepulch", "epicent", "amphitheat", "scept", "saltpet")
             .forEach { stem ->
                 same("${stem}er", "${stem}re", "${stem}re")
                 same("${stem}ers", "${stem}res", "${stem}res")
@@ -329,15 +333,21 @@ object EnglishSpelling {
             "plagiar", "polaris", "proselyt", "quant", "rhapsod", "satir", "sermon", "solemn", "tantal",
             "theor", "vulcan", "aromat", "tender",
             "amort", "monet", "reorgan", "sanit", "bowdler", "tempor", "reinitial", "appet", "crystall", "formal",
-            "immobil", "unrecogn", "atom", "fictional", "union", "tetan",
+            "immobil", "unrecogn", "unappet", "atom", "fictional", "union", "tetan",
+            "acclimat", "bapt", "brutal", "canon", "cauter", "collectiv", "compartmental", "dehuman", "demilitar", "demobil",
+            "demon", "depressur", "desensit", "destabil", "disorgan", "econom", "external", "focal", "fratern", "idol",
+            "immortal", "infantil", "ion", "liquid", "lobotom", "medical", "mesmer", "metabol", "metall", "miniatur",
+            "moistur", "motor", "national", "necrot", "ostrac", "parasit", "philosoph", "platin", "politic", "pulver",
+            "regular", "relativ", "reutil", "revital", "robot", "sodom", "steril", "synchron", "traumat", "volatil", "woman",
         ).filter { !it.endsWith("is") }.forEach { stem ->
             listOf("ize" to "ise", "izes" to "ises", "ized" to "ised", "izing" to "ising", "ization" to "isation",
-                "izations" to "isations", "izer" to "iser", "izers" to "isers").forEach { (z, s) ->
+                "izations" to "isations", "izer" to "iser", "izers" to "isers", "izable" to "isable").forEach { (z, s) ->
                 same("$stem$z", "$stem$z", "$stem$s")
             }
         }
+        listOf("e", "es", "ed", "ing", "er", "ers").forEach { same("tranquiliz$it", "tranquiliz$it", "tranquillis$it") }
         // analyze / analyse ("analyses" is also the plural of analysis, so it is left alone).
-        listOf("analy", "paraly", "cataly", "dialy").forEach { stem ->
+        listOf("analy", "psychoanaly", "paraly", "cataly", "dialy").forEach { stem ->
             same("${stem}ze", "${stem}ze", "${stem}se")
             same("${stem}zed", "${stem}zed", "${stem}sed")
             same("${stem}zing", "${stem}zing", "${stem}sing")
@@ -352,7 +362,8 @@ object EnglishSpelling {
             "travel", "cancel", "label", "model", "fuel", "level", "signal", "total", "quarrel", "marvel", "counsel",
             "jewel", "dial", "duel", "funnel", "tunnel", "channel", "shovel", "snorkel", "pedal", "panel", "rival",
             "refuel", "unravel", "ravel", "grovel", "revel", "yodel", "chisel", "bevel", "spiral", "initial",
-            "barrel", "gravel", "tinsel", "towel", "worship", "equal",
+            "barrel", "gravel", "tinsel", "towel", "worship", "equal", "dishevel", "shrivel", "snivel", "libel", "remodel",
+            "marshal", "unequal", "unrival",
         ).forEach { stem ->
             val double = stem + stem.last()
             listOf("ed", "ing", "er", "ers").forEach { suffix -> same("$stem$suffix", "$double$suffix", "$double$suffix") }
@@ -361,11 +372,13 @@ object EnglishSpelling {
         same("counselor", "counsellor", "counsellor"); same("counselors", "counsellors", "counsellors")
         same("marvelous", "marvellous", "marvellous")
         same("marvelously", "marvellously", "marvellously")
+        same("grueling", "gruelling", "gruelling"); same("libelous", "libellous", "libellous")
         same("woolen", "woollen", "woollen")
         same("woolens", "woollens", "woollens")
 
         // Single words.
         same("gray", "grey", "grey"); same("grays", "greys", "greys"); same("grayish", "greyish", "greyish")
+        same("graying", "greying", "greying")
         same("defense", "defence", "defence"); same("defenses", "defences", "defences")
         same("offense", "offence", "offence"); same("offenses", "offences", "offences")
         same("pretense", "pretence", "pretence"); same("defenseman", "defenceman", "defenceman"); same("defensemen", "defencemen", "defencemen")
@@ -377,13 +390,16 @@ object EnglishSpelling {
         // sulfur / sulphur: Canada keeps the ph, like Britain.
         listOf("ur", "urs", "uric", "urous", "ide", "ides", "ate", "ates").forEach { same("sulf$it", "sulph$it", "sulph$it") }
         same("plow", "plow", "plough"); same("plows", "plows", "ploughs"); same("plowed", "plowed", "ploughed")
+        same("plowshare", "plowshare", "ploughshare"); same("plowshares", "plowshares", "ploughshares")
         same("skeptic", "skeptic", "sceptic"); same("skeptical", "skeptical", "sceptical"); same("skepticism", "skepticism", "scepticism")
         same("mustache", "moustache", "moustache"); same("mustaches", "moustaches", "moustaches")
         same("maneuver", "manoeuvre", "manoeuvre"); same("maneuvers", "manoeuvres", "manoeuvres")
         same("maneuvered", "manoeuvred", "manoeuvred"); same("maneuvering", "manoeuvring", "manoeuvring")
+        same("maneuverable", "manoeuvrable", "manoeuvrable")
         same("catalog", "catalogue", "catalogue"); same("catalogs", "catalogues", "catalogues")
         same("pajamas", "pyjamas", "pyjamas")
         same("jewelry", "jewellery", "jewellery")
+        same("carburetor", "carburetor", "carburettor"); same("carburetors", "carburetors", "carburettors")
         same("aluminum", "aluminum", "aluminium")
         same("cozy", "cozy", "cosy"); same("cozier", "cozier", "cosier"); same("coziest", "coziest", "cosiest")
         same("judgment", "judgment", "judgement"); same("judgments", "judgments", "judgements")
@@ -393,11 +409,14 @@ object EnglishSpelling {
         same("enroll", "enrol", "enrol"); same("enrolls", "enrols", "enrols"); same("enrollment", "enrolment", "enrolment")
         same("distill", "distill", "distil"); same("distills", "distills", "distils")
         same("instill", "instill", "instil"); same("instills", "instills", "instils")
+        same("enthrall", "enthrall", "enthral"); same("enthralls", "enthralls", "enthrals")
+        same("appall", "appall", "appal"); same("appalls", "appalls", "appals")
         same("tranquility", "tranquility", "tranquillity")
         same("misdemeanor", "misdemeanour", "misdemeanour"); same("misdemeanors", "misdemeanours", "misdemeanours")
         same("mollusk", "mollusc", "mollusc"); same("mollusks", "molluscs", "molluscs")
         same("checkered", "checkered", "chequered")
         same("skillful", "skilful", "skilful"); same("skillfully", "skilfully", "skilfully")
+        same("skillfulness", "skilfulness", "skilfulness")
         same("willful", "wilful", "wilful"); same("willfully", "wilfully", "wilfully")
         same("installment", "instalment", "instalment"); same("installments", "instalments", "instalments")
         same("donut", "doughnut", "doughnut"); same("donuts", "doughnuts", "doughnuts")
@@ -416,6 +435,9 @@ object EnglishSpelling {
         same("leukemia", "leukemia", "leukaemia"); same("leukocyte", "leukocyte", "leucocyte")
         same("septicemia", "septicemia", "septicaemia"); same("glycemia", "glycemia", "glycaemia")
         same("hypoglycemia", "hypoglycemia", "hypoglycaemia"); same("hyperglycemia", "hyperglycemia", "hyperglycaemia")
+        same("ischemia", "ischemia", "ischaemia"); same("ischemic", "ischemic", "ischaemic")
+        same("hemogram", "hemogram", "haemogram")
+        same("apnea", "apnea", "apnoea"); same("gonorrhea", "gonorrhea", "gonorrhoea")
         same("edema", "edema", "oedema")
         same("feces", "feces", "faeces"); same("fecal", "fecal", "faecal")
         same("fetus", "fetus", "foetus"); same("fetal", "fetal", "foetal")
@@ -443,6 +465,7 @@ object EnglishSpelling {
         oneWay("storey", "story"); oneWay("storeys", "stories")
         oneWay("kerb", "curb", "curb"); oneWay("kerbs", "curbs", "curbs")
         oneWay("draught", "draft", "draft"); oneWay("draughts", "drafts", "drafts")
+        oneWay("draughtsman", "draftsman", "draftsman"); oneWay("updraught", "updraft", "updraft")
         oneWay("licence", "license"); oneWay("licences", "licenses")
         oneWay("practise", "practice"); oneWay("practised", "practiced"); oneWay("practising", "practicing"); oneWay("practises", "practices")
         return t

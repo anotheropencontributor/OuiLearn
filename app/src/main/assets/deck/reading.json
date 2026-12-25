@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -5259,7 +5259,7 @@
    "glossary": [
     {
      "term": "lieue",
-     "en": "league (old unit, about 4 km)"
+     "en": "league (old unit, nearly 5 km here)"
     },
     {
      "term": "savant",

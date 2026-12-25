@@ -225,6 +225,7 @@ class FrenchConjugatorTest {
 
         assertEquals(listOf("hais", "hais", "hait", "haïssons", "haïssez", "haïssent"), forms("haïr", VerbTense.Present))
         assertEquals("je hais", FrenchConjugator.conjugate("haïr")!!.tenses[VerbTense.Present]!![0].spoken)
+        assertEquals("je hume", FrenchConjugator.conjugate("humer")!!.tenses[VerbTense.Present]!![0].spoken)
         assertEquals(listOf("haïs", "haïs", "haït", "haïmes", "haïtes", "haïrent"), forms("haïr", VerbTense.PasseSimple))
         assertEquals("haït", forms("haïr", VerbTense.SubjonctifImparfait)[2])
         assertEquals(listOf("bous", "bous", "bout", "bouillons", "bouillez", "bouillent"), forms("bouillir", VerbTense.Present))

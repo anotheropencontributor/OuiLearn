@@ -602,7 +602,7 @@ MORE_RETOLD = [
              "Before leaving, Micromégas promised them a book of philosophy in which they would at last see the purpose of all things. In Paris it was opened before the Academy of Sciences: every page was blank."),
         ],
         note="Retold in simple B2 French after Voltaire's short « histoire philosophique » of 1752, an early piece of science fiction. The philosophers on the ship are a nod to Maupertuis's expedition to Lapland in 1736-1737 to measure the shape of the Earth. Voltaire mocks the idea that everything was made for humans; Micromégas's own book being judged dangerous recalls the censorship Voltaire himself faced.",
-        glossary=[("lieue", "league (old unit, about 4 km)"), ("savant", "scholar, scientist"), ("nain", "dwarf"), ("minuscule", "tiny"),
+        glossary=[("lieue", "league (old unit, nearly 5 km here)"), ("savant", "scholar, scientist"), ("nain", "dwarf"), ("minuscule", "tiny"),
                   ("cercle polaire", "polar circle (here the Arctic Circle)"), ("stupéfaits", "astonished"), ("âme", "soul"), ("bonnet de docteur", "doctor's cap (worn by theologians)"),
                   ("fou rire", "fit of laughter"), ("a failli", "almost (faillir + infinitive)"), ("but", "purpose, goal")],
         lessons=["b2-reported", "b2-passive"],

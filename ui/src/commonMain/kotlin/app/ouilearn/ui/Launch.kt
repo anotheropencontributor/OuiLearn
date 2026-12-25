@@ -88,14 +88,15 @@ sealed interface Launch {
         fun shared(text: CharSequence?): Launch {
             received(text)?.let { return it }
             val whole = text?.toString().orEmpty().replace("\r\n", "\n").replace('\r', '\n').trim()
-            val kept = if (LINK.matches(whole.substringAfterLast('\n').trim())) whole.substringBeforeLast('\n', "").trim() else whole
+            val kept = if (isLink(whole.substringAfterLast('\n').trim())) whole.substringBeforeLast('\n', "").trim() else whole
             return if ('\n' in kept || kept.length > MAX_LOOKUP) Keep(kept) else lookUp(kept)
         }
 
         private fun received(text: CharSequence?): Launch? =
             text?.toString()?.takeIf { RoutineCode.isIn(it) || OwnTextForm.isIn(it) }?.let(::Received)
 
-        private val LINK = Regex("\\S+://\\S+")
+        private fun isLink(line: String): Boolean =
+            line.none { it.isWhitespace() } && line.indexOf("://", startIndex = 1) in 1 until line.length - 3
 
         /**
          * Trims a selection to something worth searching for: one line, no surrounding quotes or

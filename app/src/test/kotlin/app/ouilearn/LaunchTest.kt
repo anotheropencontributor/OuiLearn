@@ -22,10 +22,13 @@ import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.ui.Launch
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTime
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [36], application = Application::class)
@@ -88,6 +91,15 @@ class LaunchTest {
         assertEquals(Launch.Received(message), Launch.from(Intent(Intent.ACTION_PROCESS_TEXT).putExtra(Intent.EXTRA_PROCESS_TEXT, message)))
         val routine = RoutineCode.write(Routine(items = listOf(RoutineItem(RoutineKind.LeOuLa, 15)))) + "\n\n" + message
         assertEquals(Launch.Received(routine), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, routine)))
+    }
+
+    @Test
+    fun aLineThatOnlyLooksLikeALinkIsReadQuickly() {
+        val took = measureTime {
+            val line = "://".repeat(100_000) + " x"
+            assertEquals(Launch.Keep(line), Launch.from(Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_TEXT, line)))
+        }
+        assertTrue("$took", took < 5.seconds)
     }
 
     @Test

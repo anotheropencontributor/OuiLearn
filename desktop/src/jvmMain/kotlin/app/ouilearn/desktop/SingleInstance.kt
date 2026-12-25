@@ -12,10 +12,13 @@
 package app.ouilearn.desktop
 
 import java.io.File
+import java.io.IOException
 import java.nio.channels.FileChannel
 import java.nio.channels.FileLock
 import java.nio.channels.OverlappingFileLockException
+import java.nio.file.Files
 import java.nio.file.StandardOpenOption
+import java.nio.file.attribute.PosixFilePermissions
 
 /**
  * Keeps a second copy of the app from opening the same data: two would each write the database and
@@ -25,7 +28,7 @@ import java.nio.file.StandardOpenOption
 object SingleInstance {
     /** The lock on [folder], held for as long as the app runs, or null when another copy has it. */
     fun acquire(folder: File): FileLock? {
-        folder.mkdirs()
+        make(folder)
         val channel = FileChannel.open(File(folder, ".lock").toPath(), StandardOpenOption.CREATE, StandardOpenOption.WRITE)
         val lock = try {
             channel.tryLock()
@@ -34,6 +37,26 @@ object SingleInstance {
         }
         if (lock == null) channel.close() else showRequest(folder).delete()
         return lock
+    }
+
+    /**
+     * Makes [folder] when it isn't there yet, open to nobody else: notes and progress are the learner's own,
+     * also on a computer that several people use. Windows has private folders for each account already. One
+     * that is there keeps the rights it has.
+     */
+    private fun make(folder: File) {
+        val path = folder.absoluteFile.toPath()
+        if (Files.exists(path) || "posix" !in path.fileSystem.supportedFileAttributeViews()) {
+            folder.mkdirs()
+            return
+        }
+        path.parent?.let { Files.createDirectories(it) }
+        try {
+            Files.createDirectory(path, PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------")))
+        } catch (_: IOException) {
+            // Another copy that starts at the same moment has made it, or the disk can't keep such rights.
+            folder.mkdirs()
+        }
     }
 
     /**

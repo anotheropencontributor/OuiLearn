@@ -78,8 +78,8 @@ class SettingsPortalTest {
     fun readsTheHostsSetting() {
         service.exportObject(SettingsPortal.OBJECT_PATH, Portal(mapOf("org.gnome.desktop.interface clock-format" to "12h")))
         SettingsPortal.connect(address).use {
-            assertEquals("12h", it.string("org.gnome.desktop.interface", "clock-format"))
-            assertNull(it.string("org.gnome.desktop.interface", "no-such-key"))
+            assertEquals("12h", it.setting("org.gnome.desktop.interface", "clock-format"))
+            assertNull(it.setting("org.gnome.desktop.interface", "no-such-key"))
         }
     }
 
@@ -87,14 +87,14 @@ class SettingsPortalTest {
     fun anOlderPortalIsReadTheOldWay() {
         service.exportObject(SettingsPortal.OBJECT_PATH, OldPortal("24h"))
         SettingsPortal.connect(address).use {
-            assertEquals("24h", it.string("org.gnome.desktop.interface", "clock-format"))
+            assertEquals("24h", it.setting("org.gnome.desktop.interface", "clock-format"))
         }
     }
 
     @Test
     fun noPortalIsAnErrorNotAMissingSetting() {
         SettingsPortal.connect(address).use {
-            assertFailsWith<DBusExecutionException> { it.string("org.gnome.desktop.interface", "clock-format") }
+            assertFailsWith<DBusExecutionException> { it.setting("org.gnome.desktop.interface", "clock-format") }
         }
     }
 }

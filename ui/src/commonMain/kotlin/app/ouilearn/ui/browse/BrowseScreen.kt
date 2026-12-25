@@ -37,6 +37,7 @@ import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.SignalCellularAlt
 import androidx.compose.material.icons.outlined.SortByAlpha
@@ -113,6 +114,7 @@ import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.browse_all_words_line
+import app.ouilearn.ui.res.browse_expressions_line
 import app.ouilearn.ui.res.browse_filter_level
 import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_grammar_line
@@ -129,6 +131,7 @@ import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.nav_browse
 import app.ouilearn.ui.res.notes_title
 import app.ouilearn.ui.res.sayit_tab_situations
+import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.status_learning
 import app.ouilearn.ui.res.status_shaky
 import app.ouilearn.ui.res.today_done_cards
@@ -162,7 +165,8 @@ enum class WordGroup(val label: StringResource, val icon: ImageVector, val count
 fun wordsStart(route: WordsRoute, settings: Settings?): BrowseFilter? {
     if (route.byLevel) return settings?.let { BrowseFilter(query = route.query, levels = setOf(it.startLevel), sort = BrowseSort.Common) }
     val group = WordGroup.entries.firstOrNull { it.name == route.show }
-    return (group?.filter ?: BrowseFilter()).copy(query = route.query)
+    val part = ListPart.entries.firstOrNull { it.name == route.part } ?: ListPart.All
+    return (group?.filter ?: BrowseFilter()).copy(query = route.query, part = part)
 }
 
 /** A word the learner keeps forgetting, written with its article. */
@@ -451,6 +455,7 @@ private class Place(val icon: ImageVector, val name: String, val line: String, v
 @Composable
 private fun places(ui: BrowseUi, topics: Boolean): List<Place> = listOfNotNull(
     if (topics) Place(Icons.Outlined.Category, stringResource(Res.string.topics_title), stringResource(Res.string.browse_topics_line, ui.topics - TOPICS_NAMED), TopicsRoute) else null,
+    Place(Icons.Outlined.FormatQuote, stringResource(Res.string.search_expressions), stringResource(Res.string.browse_expressions_line), WordsRoute(part = ListPart.Expressions.name)),
     Place(Icons.Outlined.Spellcheck, stringResource(Res.string.grammar_title), stringResource(Res.string.browse_grammar_line), GrammarRoute),
     Place(Icons.Outlined.QuestionAnswer, stringResource(Res.string.sayit_tab_situations), stringResource(Res.string.browse_situations_line), SituationsRoute),
     Place(Icons.Outlined.SignalCellularAlt, stringResource(Res.string.browse_filter_level), stringResource(Res.string.browse_level_line), WordsRoute(byLevel = true)),

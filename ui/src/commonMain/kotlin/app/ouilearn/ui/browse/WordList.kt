@@ -43,6 +43,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Sort
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FilterList
+import androidx.compose.material.icons.outlined.FormatQuote
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.SortByAlpha
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -68,6 +72,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.key
@@ -87,6 +92,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.EntryRow
 import app.ouilearn.ui.EnglishChoice
@@ -94,6 +100,8 @@ import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.ChoiceMenu
+import app.ouilearn.ui.components.ConnectedChoice
+import app.ouilearn.ui.components.ConnectedChoices
 import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.GenderTag
 import app.ouilearn.ui.components.KeyHandler
@@ -128,10 +136,10 @@ import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.saysInstead
 import app.ouilearn.ui.components.slidIn
 import app.ouilearn.ui.components.tabPageBottom
-import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.browse_add_own
+import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.browse_also_include
 import app.ouilearn.ui.res.browse_also_include_help
 import app.ouilearn.ui.res.browse_clear_filters
@@ -140,13 +148,16 @@ import app.ouilearn.ui.res.browse_filter_level
 import app.ouilearn.ui.res.browse_filter_region
 import app.ouilearn.ui.res.browse_filter_status
 import app.ouilearn.ui.res.browse_filter_status_help
-import app.ouilearn.ui.res.browse_filter_type
-import app.ouilearn.ui.res.browse_filter_type_help
 import app.ouilearn.ui.res.browse_filters
 import app.ouilearn.ui.res.browse_filters_count
 import app.ouilearn.ui.res.browse_include_verb_forms
 import app.ouilearn.ui.res.browse_include_verb_forms_chip
 import app.ouilearn.ui.res.browse_include_verb_forms_help
+import app.ouilearn.ui.res.browse_kind_all
+import app.ouilearn.ui.res.browse_kind_constructions_help
+import app.ouilearn.ui.res.browse_kind_expressions_help
+import app.ouilearn.ui.res.browse_kind_linking_help
+import app.ouilearn.ui.res.browse_kind_shown
 import app.ouilearn.ui.res.browse_loading
 import app.ouilearn.ui.res.browse_matched_form
 import app.ouilearn.ui.res.browse_my_cards
@@ -167,6 +178,10 @@ import app.ouilearn.ui.res.browse_strict_accents_off
 import app.ouilearn.ui.res.browse_verb_form
 import app.ouilearn.ui.res.browse_verb_form_of
 import app.ouilearn.ui.res.lookup_title
+import app.ouilearn.ui.res.phrase_constructions_title
+import app.ouilearn.ui.res.phrase_expressions_title
+import app.ouilearn.ui.res.phrase_linking_title
+import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.search_words
 import app.ouilearn.ui.res.settings_strict_accents_search
 import app.ouilearn.ui.res.settings_strict_accents_search_help
@@ -177,11 +192,14 @@ import app.ouilearn.ui.res.status_learning
 import app.ouilearn.ui.res.status_mastered
 import app.ouilearn.ui.res.status_new
 import app.ouilearn.ui.res.status_shaky
+import app.ouilearn.ui.res.study_mode_all
+import app.ouilearn.ui.res.today_practise
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.animSpring
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -196,6 +214,7 @@ fun WordListScreen(
     onOpen: (String) -> Unit,
     onAdd: (String?) -> Unit,
     onOpenGrammar: ((String) -> Unit)? = null,
+    onPractise: (PhraseKind) -> Unit,
     start: BrowseFilter = BrowseFilter(),
     byLevel: Boolean = false,
     lookUp: String? = null,
@@ -280,7 +299,7 @@ fun WordListScreen(
             ) {
                 PageScaffold(
                     topBar = {
-                        val title = stringResource(if (lookUp == null) Res.string.search_words else Res.string.lookup_title)
+                        val title = stringResource(if (lookUp == null) Res.string.browse_all_words else Res.string.lookup_title)
                         BackBar(title, onBack) { AddCardButton { onAdd(null) } }
                     },
                 ) { padding ->
@@ -317,10 +336,46 @@ fun WordListScreen(
                                 Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
                             )
                         }
+                        ConnectedChoices(
+                            ListPart.entries.map { part -> ConnectedChoice(stringResource(part.label), part.icon, results?.counts?.of(part)) },
+                            selected = filter.part.ordinal,
+                            onSelect = { vm.part(ListPart.entries[it]) },
+                            padding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp),
+                            counted = true,
+                        )
                         LazyRow(
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
+                            if (filter.part == ListPart.Expressions) {
+                                item(key = "kind") {
+                                    Box {
+                                        var showKinds by rememberSaveable { mutableStateOf(false) }
+                                        val name = kindsLabel(filter.kind)
+                                        val description = stringResource(Res.string.browse_kind_shown, name)
+                                        ChoiceChip(
+                                            selected = filter.kind != null,
+                                            onClick = { showKinds = true },
+                                            label = { Text(name) },
+                                            trailingIcon = { Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(18.dp)) },
+                                            modifier = Modifier.saysInstead {
+                                                role = Role.DropdownList
+                                                contentDescription = description
+                                                onClick { showKinds = true; true }
+                                            },
+                                        )
+                                        ChoiceMenu(
+                                            expanded = showKinds,
+                                            onDismissRequest = { showKinds = false },
+                                            options = listOf(null) + BrowseFilter.expressionKinds,
+                                            selected = filter.kind,
+                                            label = { kindsLabel(it) },
+                                            onSelect = vm::kind,
+                                            help = { kind -> kindHelp(kind) },
+                                        )
+                                    }
+                                }
+                            }
                             item {
                                 Box {
                                     val shown = filter.shownSort
@@ -434,16 +489,6 @@ fun WordListScreen(
                                     )
                                 }
                             }
-                            filter.types.sortedBy { it.ordinal }.forEach { t ->
-                                item(key = "type:${t.name}") {
-                                    ChoiceChip(
-                                        selected = true,
-                                        onClick = { vm.type(t) },
-                                        label = { Text(typeLabel(t)) },
-                                        trailingIcon = { Icon(Icons.Outlined.Close, contentDescription = stringResource(Res.string.browse_remove_filter), modifier = Modifier.size(16.dp)) },
-                                    )
-                                }
-                            }
                             filter.regions.sortedBy { it.ordinal }.forEach { r ->
                                 item(key = "region:${r.name}") {
                                     ChoiceChip(
@@ -477,23 +522,32 @@ fun WordListScreen(
                                 CircularProgressIndicator(Modifier.semantics { contentDescription = loadingLabel })
                             }
                         }
-                        if (items != null && items.isNotEmpty()) {
-                            Text(
-                                pluralStringResource(Res.plurals.browse_result_count, items.size, grouped(items.size)),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-                            )
+                        // The buttons above count every card; what is left of one part is counted here, beside its trainer.
+                        if (!items.isNullOrEmpty() && filter.part == ListPart.Expressions) {
+                            Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(
+                                    pluralStringResource(Res.plurals.browse_result_count, items.size, grouped(items.size)),
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                TextButton(
+                                    onClick = { onPractise(PhraseKind.entries.firstOrNull { filter.kind in it.types } ?: PhraseKind.Expressions) },
+                                    modifier = Modifier.heightIn(min = 48.dp),
+                                ) {
+                                    Text(stringResource(Res.string.today_practise))
+                                }
+                            }
                         }
                         if (items != null && items.isEmpty()) {
                             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 Text(stringResource(Res.string.browse_empty), color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 val query = filter.query.trim()
-                                if (filter.activeCount > 0) {
+                                if (filter.narrowed) {
                                     OutlinedButton(onClick = vm::clearFilters, shapes = pressShapes()) {
                                         Text(stringResource(Res.string.browse_clear_filters))
                                     }
-                                } else if (query.isNotEmpty()) {
+                                } else if (query.isNotEmpty() && results.counts.of(ListPart.All) == 0) {
                                     // Nothing in the decks: offer to make it a card of the learner's own, already filled in.
                                     OutlinedButton(onClick = { onAdd(query) }, shapes = pressShapes()) {
                                         Text(stringResource(Res.string.browse_add_own, query), textAlign = TextAlign.Center)
@@ -636,7 +690,6 @@ fun WordListScreen(
             hasCustom = hasCustom,
             onStatus = vm::status,
             onLevel = vm::level,
-            onType = vm::type,
             onRegion = vm::region,
             onToggleCustom = vm::toggleCustom,
             onToggleVerbForms = vm::toggleVerbForms,
@@ -655,7 +708,6 @@ private fun BrowseFilterSheet(
     hasCustom: Boolean,
     onStatus: (Status) -> Unit,
     onLevel: (Level) -> Unit,
-    onType: (EntryType) -> Unit,
     onRegion: (Region) -> Unit,
     onToggleCustom: () -> Unit,
     onToggleVerbForms: () -> Unit,
@@ -707,16 +759,6 @@ private fun BrowseFilterSheet(
                 }
 
                 FilterSection(stringResource(Res.string.browse_filter_level)) { LevelFilter(filter.levels, onLevel) }
-
-                FilterSection(stringResource(Res.string.browse_filter_type), help = stringResource(Res.string.browse_filter_type_help)) {
-                    EntryType.categories.forEach { t ->
-                        ChoiceChip(
-                            selected = t in filter.types,
-                            onClick = { onType(t) },
-                            label = { Text(typeLabel(t)) },
-                        )
-                    }
-                }
 
                 FilterSection(stringResource(Res.string.browse_filter_region)) {
                     listOf(Region.France, Region.Quebec).forEach { r ->
@@ -831,6 +873,38 @@ private fun RowTags(row: EntryRow, settings: Settings?) {
             )
         }
     }
+}
+
+internal val ListPart.label: StringResource
+    get() = when (this) {
+        ListPart.All -> Res.string.study_mode_all
+        ListPart.Words -> Res.string.search_words
+        ListPart.Expressions -> Res.string.search_expressions
+    }
+
+internal val ListPart.icon: ImageVector
+    get() = when (this) {
+        ListPart.All -> Icons.Outlined.SortByAlpha
+        ListPart.Words -> Icons.Outlined.Style
+        ListPart.Expressions -> Icons.Outlined.FormatQuote
+    }
+
+@Composable
+private fun kindsLabel(kind: EntryType?) = stringResource(
+    when (kind) {
+        EntryType.Construction -> Res.string.phrase_constructions_title
+        EntryType.Connector -> Res.string.phrase_linking_title
+        null -> Res.string.browse_kind_all
+        else -> Res.string.phrase_expressions_title
+    },
+)
+
+@Composable
+private fun kindHelp(kind: EntryType?): String? = when (kind) {
+    EntryType.Construction -> stringResource(Res.string.browse_kind_constructions_help)
+    EntryType.Connector -> stringResource(Res.string.browse_kind_linking_help)
+    null -> null
+    else -> stringResource(Res.string.browse_kind_expressions_help)
 }
 
 @Composable

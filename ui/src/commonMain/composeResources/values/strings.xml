@@ -1503,8 +1503,11 @@
     <string name="browse_filter_status">Your progress</string>
     <string name="browse_filter_status_help">Where each card is in your study: not started, being learned, or known from your reviews. “I know it”, “Not sure”, and “Ignored” are the ones you marked yourself.</string>
     <string name="browse_filter_level">Level</string>
-    <string name="browse_filter_type">Kind</string>
-    <string name="browse_filter_type_help">Expressions are set phrases, idioms included (tout de suite, right away; poser un lapin, to stand someone up). Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant). Pick several to see them together.</string>
+    <string name="browse_kind_all">All kinds</string>
+    <string name="browse_kind_shown">Kind: %1$s</string>
+    <string name="browse_kind_expressions_help">Set phrases, such as tout de suite (right away) or poser un lapin (to stand someone up)</string>
+    <string name="browse_kind_constructions_help">Patterns with a slot to fill, such as il vaut mieux + infinitive (it’s better to)</string>
+    <string name="browse_kind_linking_help">They join ideas, such as donc (so) or cependant (however)</string>
     <string name="browse_filter_region">Region-specific</string>
     <plurals name="browse_result_count">
         <item quantity="one">%1$s result</item>
@@ -1546,11 +1549,17 @@
     <string name="browse_grammar_line">Imparfait, object pronouns, negation</string>
     <string name="browse_situations_line">What to say, from formal to casual</string>
     <string name="browse_level_line">A1 to C2, most common words first</string>
-    <string name="browse_all_words">All words</string>
+    <string name="browse_all_words">Words and expressions</string>
+    <string name="browse_expressions_line">Idioms, set phrases, and linking words</string>
     <string name="browse_all_words_line">Every card, to filter and sort</string>
     <string name="browse_sort_common">Most common</string>
     <string name="search_words">Words</string>
+    <string name="search_expressions">Expressions</string>
     <string name="search_pages">Pages</string>
+    <plurals name="search_all_expressions">
+        <item quantity="one">See the %1$s expression</item>
+        <item quantity="other">See all %1$s expressions</item>
+    </plurals>
     <plurals name="search_all_words">
         <item quantity="one">See the %1$s word</item>
         <item quantity="other">See all %1$s words</item>

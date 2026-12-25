@@ -74,12 +74,20 @@ fun EntryRow.status(): Status = when (flagRank) {
 /** [BestMatch] is only offered while searching: without a search every row matches as well as any other. */
 enum class BrowseSort { BestMatch, Common, Alphabetical, Level, Status }
 
+/**
+ * What a list shows of its cards. An expression is any card that isn't a word: set phrases, constructions,
+ * linking words, and a lesson's sentences, so every card is in one of the two parts.
+ */
+enum class ListPart { All, Words, Expressions }
+
 data class BrowseFilter(
     val query: String = "",
-    // Each group can have several choices (A2 and B1, words and idioms); none chosen means all.
+    val part: ListPart = ListPart.All,
+    /** Among the [ListPart.Expressions], the only kind listed: one of [expressionKinds]. */
+    val kind: EntryType? = null,
+    // Each group can have several choices (A2 and B1); none chosen means all.
     val statuses: Set<Status> = emptySet(),
     val levels: Set<Level> = emptySet(),
-    val types: Set<EntryType> = emptySet(),
     val regions: Set<Region> = emptySet(),
     val customOnly: Boolean = false,
     val includeVerbForms: Boolean = false,
@@ -111,13 +119,23 @@ data class BrowseFilter(
      * they have no progress, aren't the learner's own, and belong to every region.
      */
     val hidesGrammarWords: Boolean
-        get() = statuses.isNotEmpty() || customOnly || (types.isNotEmpty() && EntryType.Word !in types) || regions.isNotEmpty()
+        get() = statuses.isNotEmpty() || customOnly || regions.isNotEmpty()
 
+    /** How many choices the sheet of filters has on; the part and the kind have a place of their own on the page. */
     val activeCount: Int
-        get() = statuses.size + levels.size + types.size + regions.size + listOf(customOnly, includeVerbForms).count { it }
+        get() = statuses.size + levels.size + regions.size + listOf(customOnly, includeVerbForms).count { it }
+
+    /** Whether a choice other than the part leaves cards out. */
+    val narrowed: Boolean
+        get() = activeCount > 0 || kind != null
 
     val canReset: Boolean
-        get() = activeCount > 0 || sort != null
+        get() = narrowed || sort != null
+
+    companion object {
+        /** The kinds of expressions that can be listed alone: every type a learner picks but words. */
+        val expressionKinds: List<EntryType> = EntryType.categories - EntryType.Word
+    }
 }
 
 typealias BrowseSearch = app.ouilearn.core.text.BrowseSearch
@@ -176,8 +194,18 @@ sealed interface BrowseItem {
     }
 }
 
+/** How many cards a search and its filters leave in each part, whichever of them is listed. */
+data class PartCounts(val words: Int = 0, val expressions: Int = 0) {
+    fun of(part: ListPart): Int = when (part) {
+        ListPart.All -> words + expressions
+        ListPart.Words -> words
+        ListPart.Expressions -> expressions
+    }
+}
+
 data class BrowseResults(
     val items: List<BrowseItem>,
+    val counts: PartCounts,
     /** The filter the list was made for, which can lag behind the one on screen while typing. */
     val filter: BrowseFilter,
     /** Whether the list was made with **Strict accents in search** on. */
@@ -417,8 +445,13 @@ class BrowseViewModel(
                 (f.customOnly || !DeckRepository.isEndingRule(row.custom, row.term)) &&
                 (f.statuses.isEmpty() || row.status() in f.statuses) &&
                 (f.levels.isEmpty() || f.levels.any { it.name == row.level }) &&
-                (f.types.isEmpty() || f.types.any { it.name == row.type || it == EntryType.Expression && row.type == EntryType.Idiom.name } || alsoListedAs(row) in f.types) &&
                 (f.regions.isEmpty() || f.regions.any { it.name == row.region })
+
+        fun inPart(row: EntryRow): Boolean = when (f.part) {
+            ListPart.All -> true
+            ListPart.Words -> row.isWord
+            ListPart.Expressions -> if (f.kind == null) !row.isWord else row.kind == f.kind || alsoListedAs(row) == f.kind
+        }
 
         // Profanity and the like are listed only for someone searching for that word, or once started:
         // a child typing « p » shouldn't see them among the results.
@@ -442,12 +475,16 @@ class BrowseViewModel(
 
         val order = f.shownSort
         val found = ArrayList<Hit>()
+        var words = 0
+        var expressions = 0
         rows.forEachIndexed { i, row ->
             if (i % 1024 == 0) context.ensureActive()
             val text = textOf(row)
             val textMatch = search.matches(text)
             val form = formRank[row.id]?.first
             if ((textMatch || form != null) && matchesFilters(row) && listed(row)) {
+                if (row.isWord) words++ else expressions++
+                if (!inPart(row)) return@forEachIndexed
                 val term = terms[row.id]
                 val shown = if (term != null) row.copy(term = term) else row
                 val key = if (term != null) BrowseSearch.sortKey(term) else idx.sortKeys[row.id] ?: BrowseSearch.sortKey(row.term)
@@ -491,22 +528,23 @@ class BrowseViewModel(
             BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null), hit.sortKey)
         }
 
-        // A Linking words or Constructions filter still lists the grammar words of that kind (« et », « ne… que »).
-        val grammarByType = f.hidesGrammarWords && f.statuses.isEmpty() && !f.customOnly && f.regions.isEmpty() &&
-            (EntryType.Connector in f.types || EntryType.Construction in f.types)
-        val grammarItems = when {
-            f.hidesGrammarWords && !grammarByType -> emptyList()
+        val grammarWords = when {
+            f.hidesGrammarWords -> emptyList()
             // « on » is a grammar word, and "on" the meaning of another, « sur ».
             !search.isEmpty -> (lookup.grammar + marker.allGrammarWords().filter { g -> search.matchesText("${g.term} ${g.gloss} ${g.note.orEmpty()}") })
                 .distinctBy { it.id }
             else -> marker.allGrammarWords()
         }.filter { g ->
-            (!grammarByType || AlsoListedAs.typeOf(g.term) in f.types) &&
-                (f.levels.isEmpty() || g.level in f.levels) &&
+            (f.levels.isEmpty() || g.level in f.levels) &&
                 idx.sameWord(g.term) !in idx.deckTerms
-        }.map { BrowseItem.Grammar(it) }
+        }
+        words += grammarWords.size
+        // Linking words and Constructions also list the grammar words of that kind (« et », « ne… que »).
+        val grammarItems = grammarWords
+            .filter { f.part != ListPart.Expressions || f.kind != null && AlsoListedAs.typeOf(it.term) == f.kind }
+            .map { BrowseItem.Grammar(it) }
 
-        val verbFormItems = if (f.includeVerbForms) {
+        val verbForms = if (f.includeVerbForms) {
             val out = ArrayList<BrowseItem.VerbForm>()
             input.verbForms.forEachIndexed { i, vf ->
                 if (i % 1024 == 0) context.ensureActive()
@@ -526,6 +564,8 @@ class BrowseViewModel(
             emptyList()
         }
         context.ensureActive()
+        words += verbForms.size
+        val verbFormItems = if (f.part == ListPart.Expressions) emptyList() else verbForms
 
         val all = entryItems + grammarItems + verbFormItems
         val combined: List<BrowseItem> = when (order) {
@@ -544,11 +584,11 @@ class BrowseViewModel(
                     }
                 }
                 // « mais », "but", before « sauf », "except, but", and « parce que », "because", before « car », "because, for".
-                val words = grammarItems
+                val small = grammarItems
                     .sortedWith(compareBy({ search.meaningMatch(firstSense(it.word).substringBefore(',')) }, { firstSense(it.word).count { c -> c == ',' } }))
                     .map { it to placed(it.word) }
                     .sortedWith(compareBy({ it.second.first }, { it.second.second }))
-                val merged = ArrayList<BrowseItem>(words.size + entryItems.size + verbFormItems.size)
+                val merged = ArrayList<BrowseItem>(small.size + entryItems.size + verbFormItems.size)
                 var next = 0
                 // Among equal matches the cards go by level. A grammar word goes after those of its own level, so
                 // "well" is « bien » before « bah », and before the rest, so "so" is « donc » before « tellement ».
@@ -561,10 +601,10 @@ class BrowseViewModel(
                     }
                 }
                 for (i in entryItems.indices) {
-                    while (next < words.size && comesBefore(words[next].first, words[next].second, i)) merged += words[next++].first
+                    while (next < small.size && comesBefore(small[next].first, small[next].second, i)) merged += small[next++].first
                     merged += entryItems[i]
                 }
-                while (next < words.size) merged += words[next++].first
+                while (next < small.size) merged += small[next++].first
                 merged += verbFormItems
                 merged
             }
@@ -577,7 +617,7 @@ class BrowseViewModel(
             )
         }
 
-        return BrowseResults(combined, f, strict)
+        return BrowseResults(combined, PartCounts(words, expressions), f, strict)
     }
 
     /** The sheet a grammar word opens when tapped, the same as in a lesson or a story. */
@@ -637,7 +677,8 @@ class BrowseViewModel(
     fun status(s: Status) = filter.update { it.copy(statuses = it.statuses.toggle(s)) }
     fun level(l: Level) = filter.update { it.copy(levels = it.levels.toggle(l)) }
     fun onlyLevel(l: Level) = filter.update { it.copy(levels = setOf(l)) }
-    fun type(t: EntryType) = filter.update { it.copy(types = it.types.toggle(t)) }
+    fun part(p: ListPart) = filter.update { it.copy(part = p, kind = null) }
+    fun kind(k: EntryType?) = filter.update { it.copy(kind = k) }
     fun region(r: Region) = filter.update { it.copy(regions = it.regions.toggle(r)) }
     private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
     fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
@@ -652,7 +693,7 @@ class BrowseViewModel(
         it.copy(
             statuses = emptySet(),
             levels = emptySet(),
-            types = emptySet(),
+            kind = null,
             regions = emptySet(),
             customOnly = false,
             includeVerbForms = false,
@@ -660,6 +701,12 @@ class BrowseViewModel(
         )
     }
 }
+
+private val EntryRow.isWord: Boolean get() = type == EntryType.Word.name
+
+internal val BrowseItem.isExpression: Boolean get() = this is BrowseItem.Entry && !browseRow.row.isWord
+
+private val EntryRow.kind: EntryType? get() = EntryType.entries.firstOrNull { it.name == type }?.category
 
 /** The words of a row's term with its feminine: « auteur / autrice (auteure) ». */
 private val SHOWN_PARTS = Regex("\\s*[/()]\\s*")

@@ -179,7 +179,8 @@ class ConnectedChoice(val label: String, val icon: ImageVector, val count: Int? 
  * to a phone's width rather than stretching. Every name is drawn at one size that fits the narrowest
  * a button ever gets, so no name is smaller than another or changes size when chosen. A count sits
  * on its own line under its name, so it never makes the names smaller. With [everyIcon] each button
- * shows its icon, as long as that leaves every name its full size. [role] is what a screen
+ * shows its icon, as long as that leaves every name its full size. Buttons that are [counted] keep the
+ * line of their count while it isn't known yet. [role] is what a screen
  * reader calls each button: tabs for sections, radio buttons for a mode.
  */
 @Composable
@@ -190,6 +191,7 @@ fun ConnectedChoices(
     padding: PaddingValues = PaddingValues(0.dp),
     role: Role = Role.Tab,
     everyIcon: Boolean = false,
+    counted: Boolean = choices.any { it.count != null },
 ) {
     val animate = LocalAnimations.current
     val motion = MaterialTheme.motionScheme
@@ -218,7 +220,7 @@ fun ConnectedChoices(
         ) {
             choices.forEachIndexed { i, choice ->
                 val isChosen = i == selected
-                val spoken = choice.count?.let { "${choice.label} $it" } ?: choice.label
+                val spoken = choice.count?.let { "${choice.label} ${grouped(it)}" } ?: choice.label
                 // The chosen button widens into its neighbours to make room for its icon, so the names keep their size.
                 val width by animateFloatAsState(
                     targetValue = if (isChosen) chosenWidth else 1f,
@@ -260,8 +262,8 @@ fun ConnectedChoices(
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(choice.label, fontSize = nameSize, textAlign = TextAlign.Center, maxLines = 2)
-                        choice.count?.let { count ->
-                            Text(count.toString(), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal))
+                        if (counted) {
+                            Text(choice.count?.let { grouped(it) }.orEmpty(), style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal))
                         }
                     }
                 }

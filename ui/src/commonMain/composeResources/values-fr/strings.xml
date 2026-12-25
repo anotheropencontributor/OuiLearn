@@ -1517,8 +1517,11 @@
     <string name="browse_filter_status">Votre progression</string>
     <string name="browse_filter_status_help">Où en est chaque carte dans votre apprentissage : pas commencée, en cours, ou connue d’après vos révisions. « Je connais », « À vérifier » et « Ignorée » sont celles que vous avez marquées vous-même.</string>
     <string name="browse_filter_level">Niveau</string>
-    <string name="browse_filter_type">Catégorie</string>
-    <string name="browse_filter_type_help">Les expressions sont des tournures toutes faites, expressions idiomatiques comprises (tout de suite ; poser un lapin, ne pas venir au rendez-vous). Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant). Choisissez-en plusieurs pour les voir ensemble.</string>
+    <string name="browse_kind_all">Toutes les catégories</string>
+    <string name="browse_kind_shown">Catégorie : %1$s</string>
+    <string name="browse_kind_expressions_help">Des tournures toutes faites, comme « tout de suite » ou « poser un lapin »</string>
+    <string name="browse_kind_constructions_help">Des structures avec une case à remplir, comme « il vaut mieux » + infinitif</string>
+    <string name="browse_kind_linking_help">Ils relient les idées, comme « donc » ou « cependant »</string>
     <string name="browse_filter_region">Propre à une région</string>
     <plurals name="browse_result_count">
         <item quantity="one">%1$s résultat</item>
@@ -1563,11 +1566,18 @@
     <string name="browse_grammar_line">Imparfait, pronoms, négation</string>
     <string name="browse_situations_line">Quoi dire, du soutenu au familier</string>
     <string name="browse_level_line">De A1 à C2, les mots courants d’abord</string>
-    <string name="browse_all_words">Tous les mots</string>
+    <string name="browse_all_words">Mots et expressions</string>
+    <string name="browse_expressions_line">Tournures, constructions et mots de liaison</string>
     <string name="browse_all_words_line">Toutes les cartes, à filtrer et à trier</string>
     <string name="browse_sort_common">Plus courants</string>
     <string name="search_words">Mots</string>
+    <string name="search_expressions">Expressions</string>
     <string name="search_pages">Pages</string>
+    <plurals name="search_all_expressions">
+        <item quantity="one">Voir la %1$s expression</item>
+        <item quantity="many">Voir les %1$s expressions</item>
+        <item quantity="other">Voir les %1$s expressions</item>
+    </plurals>
     <plurals name="search_all_words">
         <item quantity="one">Voir le %1$s mot</item>
         <item quantity="many">Voir les %1$s mots</item>

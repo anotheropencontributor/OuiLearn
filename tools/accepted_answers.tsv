@@ -4,8 +4,9 @@
 # shows it. Write it as a meaning is written: British spelling, a verb with "to", a noun without "a" or
 # "the", one answer a row. Leave out explanations, dated senses, senses used only outside France and
 # Québec, the meaning of a look-alike word (inclination for inclinaison), crude slang, and anything the
-# card's own meanings already take when typed (BundledDeckTest fails on those). Keep the rows sorted by
-# id. Apply with tools/apply_accepted_answers.py.
+# card's own meanings already take when typed (BundledDeckTest fails on those). A sentence card takes
+# another translation of its whole sentence. Keep the rows sorted by id. Apply with
+# tools/apply_accepted_answers.py, and the sentence cards with tools/build_sentences.py.
 cent-hundred	100
 cent-hundred	one hundred
 cinq	5
@@ -18,6 +19,14 @@ dix-sept	17
 douze	12
 faire-amende-honorable	to make amends
 huit	8
+ls-a1-directions-je-cherche-la-rue-victor-hugo	I'm looking for Victor Hugo Street.
+ls-b1-opinion-pour-moi-ce-n-est-pas	For me, it's not important.
+ls-b2-animal-idioms-apres-le-sport-j-ai-une	After sport, I'm starving.
+ls-b2-debate-d-une-part-c-est-moins	On the one hand it's cheaper; on the other, it's greener.
+ls-b2-news-d-apres-un-temoin-l-incendie	According to a witness, the fire started at around midnight.
+ls-b2-purpose-range-tes-affaires-de-facon-a	Put your things away so as to leave room to get past.
+ls-c1-connectors-il-est-fatigue-en-effet-il	He's tired; indeed, he hasn't slept.
+ls-c1-possessive-pronouns-a-chacun-le-sien	To each their own.
 lx-abaisser-verb	to humble oneself
 lx-abaisser-verb	to stoop
 lx-abasourdir-verb	to astonish
@@ -2231,8 +2240,6 @@ lx-scintillant-adj	sparkling
 lx-scintillement-noun	scintillation
 lx-scission-noun	schism
 lx-scolarite-noun	schooldays
-lx-scout-noun	boy scout
-lx-scout-noun	girl scout
 lx-seche-linge-noun	tumble dryer
 lx-seche-linge-noun	dryer
 lx-seche-linge-noun	clothes dryer

@@ -1073,7 +1073,10 @@
    "tags": [
     "a1-directions"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "I'm looking for Victor Hugo Street."
+   ]
   },
   {
    "id": "ls-a1-home-j-habite-dans-un-appartement",
@@ -4695,7 +4698,10 @@
    "tags": [
     "b1-opinion"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "For me, it's not important."
+   ]
   },
   {
    "id": "ls-b1-agree-je-suis-tout-a-fait-d",
@@ -6940,7 +6946,10 @@
    "tags": [
     "b2-debate"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "On the one hand it's cheaper; on the other, it's greener."
+   ]
   },
   {
    "id": "ls-b2-debate-en-revanche-le-prix-reste-eleve",
@@ -7945,7 +7954,10 @@
    "tags": [
     "b2-animal-idioms"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "After sport, I'm starving."
+   ]
   },
   {
    "id": "ls-b2-animal-idioms-cette-musique-me-donne-la-chair",
@@ -8204,7 +8216,10 @@
    "tags": [
     "b2-news"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "According to a witness, the fire started at around midnight."
+   ]
   },
   {
    "id": "ls-b2-news-l-information-n-a-pas-encore",
@@ -8681,7 +8696,10 @@
    "tags": [
     "c1-possessive-pronouns"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "To each their own."
+   ]
   },
   {
    "id": "ls-c1-possessive-pronouns-je-ne-parle-pas-de-votre",
@@ -9267,7 +9285,10 @@
    "tags": [
     "b2-purpose"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "Put your things away so as to leave room to get past."
+   ]
   },
   {
    "id": "ls-b2-purpose-elle-suit-des-cours-en-vue",
@@ -9784,7 +9805,10 @@
    "tags": [
     "c1-connectors"
    ],
-   "unlisted": true
+   "unlisted": true,
+   "accept": [
+    "He's tired; indeed, he hasn't slept."
+   ]
   },
   {
    "id": "ls-c1-connectors-je-ne-l-aime-pas-d",

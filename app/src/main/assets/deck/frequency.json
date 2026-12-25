@@ -46470,7 +46470,7 @@
    "term": "total",
    "en": [
     "total",
-    "perfect"
+    "complete, utter"
    ],
    "pos": "adjectif",
    "rank": 1827,
@@ -48610,8 +48610,8 @@
    "level": "B1",
    "term": "méchant",
    "en": [
-    "jerk (cruel person)",
-    "baddie, bad guy, villain"
+    "baddie, bad guy, villain",
+    "nasty person"
    ],
    "pos": "nom",
    "rank": 1916,
@@ -49850,8 +49850,8 @@
    "term": "pile",
    "en": [
     "heap, stack",
-    "pillar",
-    "battery"
+    "battery",
+    "pillar (of a bridge)"
    ],
    "pos": "nom",
    "rank": 1969,
@@ -81624,6 +81624,11 @@
      "fr": "Quiconque enfreint le règlement sera exclu.",
      "en": "Anyone who breaks the rules will be excluded."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "transgresser"
+    }
    ]
   },
   {
@@ -95216,7 +95221,7 @@
    "term": "donneur",
    "en": [
     "donor",
-    "dealer"
+    "dealer (in card games)"
    ],
    "pos": "nom",
    "rank": 3878,
@@ -102429,7 +102434,8 @@
    "term": "camper",
    "en": [
     "to camp",
-    "to plant, install, stand firmly"
+    "to plant, to set firmly in place",
+    "(se camper) to plant oneself, to stand firmly"
    ],
    "pos": "verbe",
    "rank": 4186,
@@ -130109,7 +130115,7 @@
    "level": "B2",
    "term": "scout",
    "en": [
-    "scout (boy scout, girl scout)"
+    "scout, boy scout, girl scout"
    ],
    "pos": "nom",
    "rank": 5373,
@@ -130119,10 +130125,6 @@
    ],
    "feminine": [
     "scoute"
-   ],
-   "accept": [
-    "boy scout",
-    "girl scout"
    ],
    "examples": [
     {
@@ -135784,7 +135786,7 @@
    "en": [
     "embarrassment",
     "obstacle, hindrance",
-    "lack of money"
+    "trouble, difficulty (embarras d'argent: money troubles)"
    ],
    "pos": "nom",
    "rank": 5639,
@@ -157780,7 +157782,7 @@
    "level": "C1",
    "term": "préparatif",
    "en": [
-    "preparation (les préparatifs: preparations, arrangements)"
+    "preparation, arrangement (usually plural: les préparatifs)"
    ],
    "pos": "nom",
    "rank": 6793,
@@ -169698,6 +169700,11 @@
    ],
    "accept": [
     "to cast a spell"
+   ],
+   "synonyms": [
+    {
+     "term": "enchanter"
+    }
    ]
   },
   {
@@ -181922,7 +181929,7 @@
    "term": "nettoyeur",
    "en": [
     "cleaner",
-    "(le, Québec) dry cleaner's"
+    "(Québec) dry cleaner's (le nettoyeur)"
    ],
    "pos": "nom",
    "rank": 8081,
@@ -197428,7 +197435,8 @@
     },
     {
      "term": "bleu",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "tags": [
@@ -210788,6 +210796,11 @@
    "rank": 9778,
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "enfreindre"
+    }
    ]
   },
   {
@@ -231674,6 +231687,9 @@
    "synonyms": [
     {
      "term": "coléreux"
+    },
+    {
+     "term": "irascible"
     }
    ],
    "tags": [
@@ -255008,7 +255024,8 @@
      "register": "familier"
     },
     {
-     "term": "se farcir"
+     "term": "se farcir",
+     "register": "familier"
     }
    ],
    "accept": [
@@ -305893,6 +305910,9 @@
     },
     {
      "term": "emporté"
+    },
+    {
+     "term": "colérique"
     }
    ]
   },
@@ -307527,6 +307547,11 @@
    ],
    "feminine": [
     "débridée"
+   ],
+   "synonyms": [
+    {
+     "term": "effréné"
+    }
    ]
   },
   {
@@ -311395,6 +311420,11 @@
    ],
    "feminine": [
     "effrénée"
+   ],
+   "synonyms": [
+    {
+     "term": "débridé"
+    }
    ]
   },
   {

@@ -230,6 +230,7 @@ lx-coach-noun	entraîneur
 lx-cocher-verb		décocher
 lx-cogner-verb	frapper	
 lx-colere-noun	rage | fureur	
+lx-colerique-adj	irascible	
 lx-collation-noun	en-cas	
 lx-coller-verb		décoller
 lx-combiner-verb	allier	séparer
@@ -309,6 +310,7 @@ lx-davantage-adv	plus	moins
 lx-debarquer-verb	décharger	embarquer
 lx-debloquer-verb		bloquer
 lx-debrancher-verb		brancher
+lx-debride-adj	effréné	
 lx-debut-noun		fin
 lx-debutant-noun	novice	expert
 lx-debuter-verb	commencer	finir
@@ -438,6 +440,7 @@ lx-effondrer-verb	s'écrouler
 lx-effrayant-adj	terrifiant	rassurant
 lx-effraye-adj	apeuré	
 lx-effrayer-verb		rassurer
+lx-effrene-adj	débridé	
 lx-egal-adj		inégal
 lx-egoisme-noun		altruisme | générosité
 lx-egoiste-adj		généreux | altruiste
@@ -470,7 +473,7 @@ lx-enfermer-verb		libérer
 lx-enfin-adv	finalement	
 lx-enflammer-verb		éteindre
 lx-enfler-verb	gonfler	désenfler
-lx-enfreindre-verb		respecter
+lx-enfreindre-verb	transgresser	respecter
 lx-enfuir-verb	fuir	
 lx-engager-verb	embaucher	licencier
 lx-engueuler-verb	gronder	féliciter
@@ -482,6 +485,7 @@ lx-enorme-adj	immense	minuscule
 lx-enquete-noun	investigation	
 lx-enregistrer-verb		effacer
 lx-enrichir-verb		appauvrir
+lx-ensorceler-verb	enchanter	
 lx-enterrer-verb		déterrer
 lx-entierement-adv	complètement | totalement	partiellement
 lx-entraineur-noun	coach	
@@ -725,6 +729,7 @@ lx-interroger-verb	questionner
 lx-introduction-noun		conclusion
 lx-investissement-noun	placement	
 lx-invincible-adj	imbattable	
+lx-irascible-adj	colérique	
 lx-issue-noun	sortie	
 lx-jadis-adv	autrefois	
 lx-jeter-verb		garder
@@ -1204,6 +1209,7 @@ lx-tragedie-noun		comédie
 lx-tragique-adj		comique
 lx-tranquille-adj		bruyant
 lx-tranquillement-adv	calmement	
+lx-transgresser-verb	enfreindre	
 lx-transparent-adj		opaque
 lx-trauma-noun	traumatisme	
 lx-tres-adv	hyper	

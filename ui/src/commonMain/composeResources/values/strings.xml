@@ -398,7 +398,6 @@
     <string name="flag_shaky_action">Not sure</string>
     <string name="flag_ignored_action">Don’t show again</string>
 
-    <string name="section_regional">In France and Québec</string>
     <string name="alternative_for">For « %1$s »</string>
     <string name="section_other_ways">Synonyms</string>
     <string name="section_opposites">Opposites</string>
@@ -876,7 +875,7 @@
 
     <string name="settings_region_primary">Your French</string>
     <string name="settings_show_other_region">Show region-specific equivalents</string>
-    <string name="settings_show_other_region_help">See Québec and France equivalents side by side on every card</string>
+    <string name="settings_show_other_region_help">Include the other region’s words, phrases, and examples, each with its label</string>
     <string name="settings_study_other_region">Study region-specific cards</string>
     <string name="settings_study_other_region_help">Include words and expressions specific to the other region. When this is off, they stay in Browse and topics with an Excluded tag, and you can include any of them from its page.</string>
     <string name="settings_tts_unavailable">Text-to-speech settings are not available on this device</string>

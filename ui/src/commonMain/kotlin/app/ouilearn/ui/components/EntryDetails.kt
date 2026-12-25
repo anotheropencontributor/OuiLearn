@@ -74,7 +74,6 @@ import app.ouilearn.ui.res.section_my_note
 import app.ouilearn.ui.res.section_notes
 import app.ouilearn.ui.res.section_opposites
 import app.ouilearn.ui.res.section_other_ways
-import app.ouilearn.ui.res.section_regional
 import app.ouilearn.ui.res.word_my_card
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.HeadwordStyle
@@ -200,19 +199,20 @@ fun EntryDetails(
         val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
         val besideTerms = beside.mapTo(HashSet()) { it.word.term }
-        val regional = entry.variants.filter { it.region != Region.All && shown(it) && it.term !in besideTerms }
         val cards = if (onOpenEntry != null) namedCards(entry) else emptyMap()
-        val others = (entry.variants.filter { it.region == Region.All } + entry.synonyms).filter { shown(it) && it.term !in besideTerms }
-
-        if (regional.isNotEmpty() || beside.isNotEmpty()) {
-            Section(stringResource(Res.string.section_regional)) {
-                regional.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
-                beside.forEach { AlternativeLine(it.word, settings, onSpeak, onOpenEntry, wording = it.wording) }
+        // The learner's own region first and the other last. Each word of one region has its label.
+        val listed = (entry.variants + entry.synonyms).filter { shown(it) && it.term !in besideTerms }.map { it to null }
+        val synonyms = (listed + beside.map { it.word to it.wording }).sortedBy { (alt) ->
+            when (alt.region) {
+                settings.region -> 0
+                Region.All -> 1
+                else -> 2
             }
         }
-        if (others.isNotEmpty()) {
+
+        if (synonyms.isNotEmpty()) {
             Section(stringResource(Res.string.section_other_ways)) {
-                others.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, it.card ?: cards[it.term]) }
+                synonyms.forEach { (alt, wording) -> AlternativeLine(alt, settings, onSpeak, onOpenEntry, alt.card ?: cards[alt.term], wording) }
             }
         }
         if (opposites.isNotEmpty()) {

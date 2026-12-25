@@ -458,7 +458,6 @@
     <string name="flag_shaky_action">À vérifier</string>
     <string name="flag_ignored_action">Ne plus afficher</string>
 
-    <string name="section_regional">En France et au Québec</string>
     <string name="alternative_for">Pour « %1$s »</string>
     <string name="section_other_ways">Synonymes</string>
     <string name="section_opposites">Contraires</string>
@@ -887,7 +886,7 @@
 
     <string name="settings_region_primary">Votre français</string>
     <string name="settings_show_other_region">Afficher les équivalents régionaux</string>
-    <string name="settings_show_other_region_help">Voir côte à côte, sur chaque carte, les équivalents employés au Québec et en France</string>
+    <string name="settings_show_other_region_help">Inclure les mots, les expressions et les exemples de l’autre région, chacun avec son étiquette</string>
     <string name="settings_study_other_region">Étudier les cartes propres à l’autre région</string>
     <string name="settings_study_other_region_help">Inclure les mots et expressions propres à l’autre région. Sinon, ils restent dans Parcourir et les thèmes, marqués comme exclus, et vous pouvez inclure chacun depuis sa page.</string>
     <string name="settings_tts_unavailable">Les réglages de synthèse vocale ne sont pas disponibles sur cet appareil</string>

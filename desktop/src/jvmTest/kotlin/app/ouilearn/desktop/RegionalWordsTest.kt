@@ -28,6 +28,8 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import app.ouilearn.core.deck.Region
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** Two words for one thing have a card each, and the page of one opens the other. So does that of a synonym or an opposite. */
 @OptIn(ExperimentalTestApi::class)
@@ -56,6 +58,8 @@ class RegionalWordsTest {
             setContent { Screens(app, launch = Launch.LookUp("voiture"), onLaunchHandled = {}) }
             click("voiture")
             waitFor("une voiture")
+            waitFor("Synonyms")
+            assertTrue(top("char") < top("bagnole"), "The word of the learner's own region comes first")
             click("char")
             waitFor("un char")
         }
@@ -71,9 +75,8 @@ class RegionalWordsTest {
             waitFor("Opposites")
             waitFor("avoir la flemme (de + infinitif)")
             onAllNodes(hasText("avoir la flemme (de + infinitif)")).assertCountEquals(1)
-            onAllNodes(hasText("In France and Québec")).assertCountEquals(0)
             click("avoir la flemme (de + infinitif)")
-            waitFor("In France and Québec")
+            waitFor("Synonyms")
             waitFor("ne pas avoir le goût de + infinitif")
         }
     }
@@ -84,7 +87,7 @@ class RegionalWordsTest {
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = Launch.LookUp("pétard"), onLaunchHandled = {}) }
             click("pétard")
-            waitFor("In France and Québec")
+            waitFor("Synonyms")
             waitFor("être en (beau) fusil")
             waitFor("For « être en pétard »")
             click("être en (beau) fusil")
@@ -116,6 +119,18 @@ class RegionalWordsTest {
             waitFor("complicated, intricate, convoluted")
         }
     }
+
+    @Test
+    fun theOtherRegionsWordsCanBeLeftOut() = withDesktopApp({ pastSetup(it).copy(firstDays = false, region = Region.France, showOtherRegion = false) }) { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.LookUp("jeter l’éponge"), onLaunchHandled = {}) }
+            click("jeter l’éponge")
+            waitFor("tenir bon")
+            assertEquals(0, onAllNodes(hasText("lâche pas", substring = true)).fetchSemanticsNodes().size)
+        }
+    }
+
+    private fun DesktopComposeUiTest.top(text: String) = onAllNodes(hasText(text)).onFirst().fetchSemanticsNode().positionInRoot.y
 
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, timeoutMillis = 30_000) {
         onAllNodes(hasText(text, substring = true) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()

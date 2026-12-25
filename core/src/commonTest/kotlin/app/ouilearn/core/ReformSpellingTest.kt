@@ -47,6 +47,8 @@ class ReformSpellingTest {
             "nous interpellons" to "nous interpelons", "ballotter" to "balloter", "je ballotte" to "je ballote",
             "revolver" to "révolver", "veto" to "véto", "ambiguïté" to "ambigüité", "contre-attaque" to "contrattaque",
             "mille-pattes" to "millepatte", "renouvellement" to "renouvèlement",
+            "rond-point" to "rondpoint", "pêle-mêle" to "pêlemêle", "un en-tête" to "un entête", "ma bien-aimée" to "ma bienaimée",
+            "contre-offensive" to "controffensive", "haut-de-forme" to "hauteforme",
         )) {
             assertTrue(ReformSpelling.same(reformed, older), "$reformed for $older")
             assertTrue(ReformSpelling.same(older, reformed), "$older for $reformed")
@@ -88,6 +90,19 @@ class ReformSpellingTest {
         assertFalse(ReformSpelling.same("il croit", "il croît"))
         assertTrue(ReformSpelling.same("croitre", "croître"))
         assertTrue(ReformSpelling.same("il accroit", "il accroît"))
+    }
+
+    @Test
+    fun murAndSurKeepTheirCircumflexInTheMasculineSingularOnly() {
+        for ((older, reformed) in listOf("elle est sûre" to "elle est sure", "ils sont sûrs" to "ils sont surs", "une mûre" to "une mure", "des fruits mûrs" to "des fruits murs")) {
+            assertTrue(ReformSpelling.same(reformed, older), "$reformed for $older")
+        }
+        assertTrue(ReformSpelling.same("sûre", "sure"))
+        assertEquals("mure", ReformSpelling.other("mûre"))
+        assertFalse(ReformSpelling.same("il est sur", "il est sûr"))
+        assertFalse(ReformSpelling.same("un fruit mur", "un fruit mûr"))
+        assertFalse(ReformSpelling.same("un mûr", "un mur"))
+        assertFalse(ReformSpelling.same("les mûrs", "les murs"))
     }
 
     @Test

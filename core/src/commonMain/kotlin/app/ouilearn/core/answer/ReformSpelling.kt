@@ -167,7 +167,8 @@ object ReformSpelling {
         // way round, since « lèverai » was never written « léverai ».
         if (typed) w = FUTURE_GRAVE.replace(w) { "é${it.groupValues[1]}er${it.groupValues[2]}" }
         w = w.replace("guë", "güe").replace("guï", "güi")
-        if (keepsCircumflex(w)) return w
+        // « les mûrs » is a slip for « les murs », though the reform writes « des fruits murs ».
+        if (keepsCircumflex(w) || (typed && w == "mûrs")) return w
         return w.replace('î', 'i').replace('û', 'u')
     }
 
@@ -176,6 +177,7 @@ object ReformSpelling {
      * that look like croire) and in the verb endings of the passé simple and the imperfect
      * subjunctive (nous vîmes, vous fûtes, qu'il fût, nous vînmes), which a letter before î or û
      * other than a or o marks: « connaît » and « goût » lose it, « fît » and « eût » keep it.
+     * « Mûr » and « sûr » have it only in the masculine singular: « sure », « surs », « une mure ».
      */
     private fun keepsCircumflex(w: String): Boolean =
         w in KEEP || w.startsWith("jeûn") || (w !in DROP && VERB_ENDING.containsMatchIn(w))
@@ -218,6 +220,11 @@ object ReformSpelling {
         "passe-partout", "passe-passe", "pique-nique", "pique-niquer", "porte-monnaie", "porte-voix", "pousse-pousse", "tire-bouchon",
         "contre-courant", "contre-filet", "contre-mesure", "entre-temps", "entre-deux", "entre-tuer", "extra-terrestre",
         "auto-école", "micro-onde", "micro-organisme", "socio-économique",
+        "baby-foot", "best-seller", "box-office", "fast-food", "fox-trot", "hold-up", "juke-box", "kung-fu", "rocking-chair",
+        "cache-cache", "cahin-caha", "couci-couça", "dare-dare", "frou-frou", "pêle-mêle",
+        "bas-fond", "bien-être", "bien-fondé", "en-cas", "en-tête", "essuie-tout", "main-forte", "mal-être", "pare-brise",
+        "passe-temps", "pisse-froid", "rond-point", "volte-face",
+        "contre-intuitif", "contre-terrorisme", "contre-torpilleur", "entre-croisement", "entre-tourmenter",
     ).associateBy { it.replace("-", "") }
 
     private const val VERB_ENDINGS =
@@ -253,9 +260,14 @@ object ReformSpelling {
         Respelled("arguer", "argüer", ""),
         Respelled("contre-attaqu", "contrattaqu", "$VERB_ENDINGS|es?"),
         Respelled("contre-espionnage", "contrespionnage"),
+        Respelled("contre-offensive", "controffensive"),
         Respelled("contre-interrogatoire", "contrinterrogatoire"),
         Respelled("boute-en-train", "boutentrain"),
         Respelled("mille-pattes", "millepatte", ""),
+        Respelled("haut-de-forme", "hauteforme", ""),
+        Respelled("mah-jong", "majong"),
+        Respelled("bien-aimé", "bienaimé", "e?s?"),
+        Respelled("bien-pensant", "bienpensant", "e?s?"),
         // Words from other languages, which take the accent they are said with.
         Respelled("revolver", "révolver"),
         Respelled("pizzeria", "pizzéria"),
@@ -278,7 +290,7 @@ object ReformSpelling {
     private val PLAIN: List<Plain> = RESPELLED.map { Plain(it) }.filter { it.differs }
 
     private val KEEP = setOf(
-        "dû", "mû", "mûr", "mûre", "mûrs", "mûres", "sûr", "sûre", "sûrs", "sûres",
+        "dû", "mûr", "sûr",
         "croît", "croîs", "crû", "crûs", "crûe", "crûes", "crûrent", "crûsse", "crûsses", "crûssions", "crûssiez", "crûssent",
     )
 

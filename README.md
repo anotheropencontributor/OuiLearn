@@ -69,7 +69,7 @@ key_alias=…
 key_password=…
 ```
 
-The other is the `OUILEARN_STORE_FILE`, `OUILEARN_STORE_PASSWORD`, `OUILEARN_KEY_ALIAS`, and `OUILEARN_KEY_PASSWORD` environment variables. The release workflow decodes a base64 keystore from the `RELEASE_KEYSTORE_BASE64` secret.
+The other is the `OUILEARN_STORE_FILE`, `OUILEARN_STORE_PASSWORD`, `OUILEARN_KEY_ALIAS`, and `OUILEARN_KEY_PASSWORD` environment variables. The Release workflow builds without them and signs in a job of its own, with a base64 keystore from the `RELEASE_KEYSTORE_BASE64` secret.
 
 Release builds are reproducible, which F-Droid needs. They contain no build timestamps or VCS info, and the APK leaves out the dependency metadata block. The small native libraries from Compose and DataStore are packaged as they are, so the APK is the same with or without an Android NDK on the build machine.
 

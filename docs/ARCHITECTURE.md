@@ -241,7 +241,7 @@ The layout check's reports are printed into the log. Its screenshots are in the 
 - no release with that tag is published
 - an existing tag is on the commit it builds
 
-Then it waits up to an hour for CI's run on that commit to pass, and stops if it fails. It builds a signed release APK and app bundle from the `RELEASE_KEYSTORE_BASE64` secret. Meanwhile `desktop.yml` builds the desktop packages and `ios-ipa.yml` the unsigned iPhone and iPad app from the same commit. A failed build stops the run before any draft is saved.
+Then it waits up to an hour for CI's run on that commit to pass, and stops if it fails. It builds a release APK and app bundle, and a job with nothing else in it signs them with the key in the `RELEASE_KEYSTORE_BASE64` secret. Meanwhile `desktop.yml` builds the desktop packages and `ios-ipa.yml` the unsigned iPhone and iPad app from the same commit. A failed build stops the run before any draft is saved.
 
 A last job saves a draft release targeting that commit. It holds:
 

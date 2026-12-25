@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.1.0 (versionCode 30)
 
-This version fills in the word cards. Thousands of everyday words that had no example now have one, and many more show synonyms and opposites. The words, expressions, lessons, and reading texts were also checked again. Your progress stays as it is.
+This version fills in the word cards. Thousands of everyday words that had no example now have one, and many more show synonyms and opposites. The words, expressions, lessons, and reading texts were also checked again. Synonyms and opposites open with a tap, Browse has a place for expressions, and a list of words from your class can become cards. Your progress stays as it is.
 
 ### Words and expressions
 
@@ -13,15 +13,68 @@ This version fills in the word cards. Thousands of everyday words that had no ex
 - Meanings that were unclear, incomplete, or in an unhelpful order are corrected at every level.
 - Synonyms and opposites that didn't fit are gone, so a typed answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
-- A typed answer no longer counts as right when it is a word the card lists as its opposite.
+- A typed answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ».
 - « Avoir la flemme » is now under **Opposites** on the page of « avoir le goût de ». It was listed as if it meant the same.
 - With **Show region-specific equivalents** off, **Opposites** also leaves out the other region's words.
 - Some more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, these cards pause. Your progress is kept, and **Include this word** on a card's page starts its reviews again.
+
+### Browse and word pages
+
+- On a word's page, synonyms and opposites that have a card of their own open it when you tap them. After several words opened one from the other, a button goes straight back to where you started. **Back** still goes one page at a time.
+- On a tablet or computer, a synonym you open stays beside the list, with its own way back.
+- What the other region says is now under **Synonyms**, with its label. It also says which wording it stands for: on the page of « pétard », « être en (beau) fusil » stands for « être en pétard ».
+- Expressions have a place of their own in Browse and in the search, with set phrases, constructions, and linking words to choose from.
+- Search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » first or nearly so, where they came after every card that held the English word.
+- « En » and other small words that the search left out are listed again, and « ne… guère » is listed once.
+- You can search for a phrase as you say it: « casser les pieds à quelqu'un », « ne jamais ».
+- Search also finds words by an English plural, such as "wolves", and by another spelling: "check", "practice", and "meter" find « chèque », « pratiquer », and « mètre ».
+- In **Progress**, the words you know and each level open the words they count.
+- Lessons and common mistakes lead to their grammar, words to their topics, and verbs to their practice. In a situation, other ways to say something open their card.
+- The word list keeps room for its words on a phone held sideways and with very large text.
+- Before you have any words, Browse shows **My notes** beside the other ways to look something up.
+
+### Explicit meanings
+
+- **Show explicit meanings**, in **Settings** › **Cards and lessons**, shows the vulgar and sexual meanings that some ordinary words also have, and lets you find a word by a few letters of one. It is off until you turn it on.
+- A few cards, such as « brouter » and « levrette », showed a meaning like that before. It is now hidden until you turn the setting on. Your progress is the same.
+- While it is off, a word that is easily taken the wrong way says so on its card, and a tap there opens the setting.
+- More neutral meanings are on their cards, such as « les règles » and « faire l'amour ».
+
+### Cards from a word list
+
+- Turn a list of words into cards, such as the vocabulary for a class. Paste it, or open a text or CSV file, with one word to a line and its English after an equals sign or a tab. The way in is **Make cards from a list**, on the page for a new card, and the search finds it too.
+- Before anything is added, the page shows the card each line gives. A word OuiLearn has a card for gets that card, and a word it doesn't have becomes a card of your own. It asks when several cards fit, when your English differs from the card, or when a word is close to one it knows. Lines it can't use are listed with the reason.
+- The words of a list come before other new words. A word you add from a lesson or a text still goes ahead of a long list.
+- The list is kept in **My notes**, where you can practise its words on their own. **Undo** takes the whole list back.
+- On Android, a list shared from another app can become cards as well as a note.
+
+### Studying and Today
+
+- **Today** no longer promises more new cards than a session holds near the end of a level.
+- In a large window, **Today** shows expressions at your level on your first day, and more of your first words on the days after.
+- Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
+- British spelling covers many more words, such as "synchronise".
+- A clock that had been set ahead no longer holds words back.
+- A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
 
 ### Lessons and reading
 
 - Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed.
 - The phrase trainers no longer offer a wrong choice that would also fit.
+- Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
+- A topic under a reading text opens the topic. It used to start a study session.
+
+### Backups and the app
+
+- If a restore is interrupted, the settings of the backup are taken over too the next time OuiLearn opens.
+- Backups and restores say what went wrong on a device that is out of space.
+- A backup with a password is harder to break into: guessing each password takes about twice as long. Older backups open as before, and older versions open the new ones.
+- **Settings** says so when reminders are on but notifications are turned off (Android, iPhone, and iPad).
+- Listening says why it stopped when a call or another app is using the sound (Android).
+- A text file can be shared to OuiLearn from another app (Android).
+- OuiLearn follows the reduced motion setting of Windows, macOS, and GNOME.
+- A maximised window opens on the screen it was moved to.
+- The install guide says how to check who made a download.
 
 ## 2.0.1 (versionCode 29)
 

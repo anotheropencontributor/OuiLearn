@@ -23,14 +23,10 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.util.Locale
 import java.util.TimeZone
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
 /** Someone past setup. Nothing moves, so a test finds things where they stay. */
@@ -41,7 +37,6 @@ internal val pastSetup: (Settings) -> Settings = { it.copy(onboarded = true, tut
  * are ready. It is always noon, on a day when Today suggests a lesson: every third day it suggests a
  * text, and what a test looks for would then not be there.
  */
-@OptIn(ExperimentalCoroutinesApi::class)
 internal fun withDesktopApp(
     settings: (Settings) -> Settings = pastSetup,
     english: EnglishChoice? = null,
@@ -50,7 +45,7 @@ internal fun withDesktopApp(
 ) {
     // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
     // test runs its composition off the Swing thread.
-    Dispatchers.setMain(InPlace)
+    InPlace.useAsMain()
     val before = Locale.getDefault()
     val zone = TimeZone.getDefault()
     // No test runs into the hour its day would change: here that is midnight or 11 PM.
@@ -75,7 +70,6 @@ internal fun withDesktopApp(
         app.container.quit()
         Locale.setDefault(before)
         TimeZone.setDefault(zone)
-        Dispatchers.resetMain()
     }
 }
 

@@ -12,16 +12,27 @@
 package app.ouilearn.desktop
 
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Runnable
+import kotlinx.coroutines.test.setMain
 import kotlin.coroutines.CoroutineContext
 
 /**
  * The main dispatcher of tests that run the whole app: everything runs where it is, as with
- * Dispatchers.Unconfined. That one throws when it is asked to dispatch, which happens when a page
- * just left ends its work while one test gives the main dispatcher back and the next one sets it.
- * The next test then failed for it.
+ * Dispatchers.Unconfined. That one throws when it is asked to dispatch.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 internal object InPlace : CoroutineDispatcher() {
     override fun isDispatchNeeded(context: CoroutineContext) = false
     override fun dispatch(context: CoroutineContext, block: Runnable) = block.run()
+
+    private val set by lazy { Dispatchers.setMain(this) }
+
+    /**
+     * Makes this the main dispatcher for the rest of the run. A page just left can still end its work after
+     * its test, and setting the main dispatcher while something uses it fails the test that sets it. So no
+     * test gives it back.
+     */
+    fun useAsMain() = set
 }

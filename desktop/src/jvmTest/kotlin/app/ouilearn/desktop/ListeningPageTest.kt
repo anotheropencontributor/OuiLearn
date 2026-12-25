@@ -58,17 +58,13 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.CompletableDeferred
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 
 /** Listening to a text on its page, with a voice that reads as fast as the test lets it. */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class ListeningPageTest {
     private val before = Locale.getDefault()
     private val container = DesktopContainer(Files.createTempDirectory("ouilearn").toFile(), "test")
@@ -117,7 +113,7 @@ class ListeningPageTest {
 
     @BeforeTest
     fun setUp() {
-        Dispatchers.setMain(InPlace)
+        InPlace.useAsMain()
         Locale.setDefault(Locale.UK)
         container.start()
         runBlocking {
@@ -130,7 +126,6 @@ class ListeningPageTest {
     fun tearDown() {
         container.quit()
         Locale.setDefault(before)
-        Dispatchers.resetMain()
     }
 
     private fun page(id: String, listen: Boolean = false, wide: Boolean = false, test: DesktopComposeUiTest.() -> Unit) =

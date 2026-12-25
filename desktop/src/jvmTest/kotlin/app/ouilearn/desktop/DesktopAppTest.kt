@@ -41,12 +41,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
@@ -56,7 +52,7 @@ import kotlinx.datetime.LocalDate
  * database, setup shows, and a new interface language changes the words where they are, keeping
  * the screen's place, also in lists drawn lazily.
  */
-@OptIn(ExperimentalTestApi::class, ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalTestApi::class)
 class DesktopAppTest {
     @Test
     fun startsFreshAndChangesLanguage() {
@@ -133,7 +129,7 @@ class DesktopAppTest {
     fun changesLanguageInListsInPlace() {
         // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
         // test runs its composition off the Swing thread.
-        Dispatchers.setMain(InPlace)
+        InPlace.useAsMain()
         val before = Locale.getDefault()
         val folder = Files.createTempDirectory("ouilearn").toFile()
         val app = DesktopApp(folder, "test")
@@ -161,13 +157,12 @@ class DesktopAppTest {
         } finally {
             app.container.quit()
             Locale.setDefault(before)
-            Dispatchers.resetMain()
         }
     }
 
     @Test
     fun theStoreCopyOffersBackupsOnceAfterSetup() {
-        Dispatchers.setMain(InPlace)
+        InPlace.useAsMain()
         val before = Locale.getDefault()
         val folder = Files.createTempDirectory("ouilearn").toFile()
         val app = DesktopApp(folder, "test", storeCopy = true)
@@ -193,7 +188,6 @@ class DesktopAppTest {
         } finally {
             app.container.quit()
             Locale.setDefault(before)
-            Dispatchers.resetMain()
         }
     }
 

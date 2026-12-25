@@ -326,6 +326,21 @@ class FullDiskTest {
         assertEquals("a1-greetings", db.progress().lessonRecords().single().lessonId)
     }
 
+    /** The reviews have other ids after a restore, and an answer taken back must not stay in them. */
+    @Test
+    fun anAnswerInARestoredBackupCanBeTakenBack() = runBlocking {
+        val id = word("parler")
+        val before = card(id)
+        data.deckReady.value = true
+        val (_, undo) = data.study.grade(before, Rating.Good, settings, durationMs = 900)
+        val backup = File(folder, "backup.ouilearn").path
+        data.backups.export(backup, null)
+        data.restore(backup, null)
+        assertTrue(data.study.undo(undo))
+        assertEquals(before, card(id))
+        assertEquals(0, db.reviews().all().size)
+    }
+
     /** What was waiting belongs to the progress a restore replaces, so it must not land in the restored one. */
     @Test
     fun aRestoreDropsWhatWasWaiting() = runBlocking {

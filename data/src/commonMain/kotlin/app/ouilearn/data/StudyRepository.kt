@@ -642,7 +642,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             if (current != undo.after) return@writeTransaction false
             if (undo.after.priority != undo.before.priority) db.cards().setPriority(undo.before.entryId, undo.before.priority)
             db.cards().upsert(undo.before)
-            db.reviews().delete(undo.reviewId)
+            // By its time: a restore since gives the reviews other ids.
+            undo.after.lastReview?.let { db.reviews().idOf(undo.after.entryId, undo.after.direction, it) }?.let { db.reviews().delete(it) }
             true
         }
     }

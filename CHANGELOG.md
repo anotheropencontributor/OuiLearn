@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.1.0 (versionCode 30)
 
-Nearly every word, from beginner to advanced (CEFR levels A1–C2), now has an example sentence, and many more show synonyms and opposites, which open with a tap. A list of words from your class can become cards. Browse has a place for expressions, and the search finds small words, plurals, and whole phrases. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
+Nearly every word, from beginner to advanced (CEFR levels A1–C2), now has an example sentence, and many more show synonyms and opposites, which open with a tap. Twelve new lessons teach expressions, ten new everyday texts are ready to read, and about 160 constructions and linking phrases are new. In Browse, expressions have a place of their own and are sorted into families. A word's page leads to the expressions, common mistakes, lessons, and texts that go with it. A list of words from your class can become cards. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
 
 If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v2.0.0) first. Those versions can't open your progress once a newer one has.
 
@@ -12,8 +12,6 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - About 17,500 more words have an example sentence with its translation.
 - More than 3,000 words that had no synonyms now show some, and nearly 2,500 that had no opposites do too. A synonym you type counts as another way to say it.
-- About 5,000 more words have an example sentence with its translation.
-- More than 500 words that had no synonyms now show some, and nearly 800 that had no opposites do too. A synonym you type counts as another way to say it.
 - 159 new constructions and linking phrases, from beginner to advanced (CEFR levels A1–C2), such as « il reste », « avoir l'impression de », « tu ferais mieux de », « il est question de », « en être à », and « à en croire ».
 - More than 50 constructions that had little on their card now have a second example, synonyms, or a note on what follows them and what they are easily confused with.
 - Meanings that were unclear, incomplete, or in an unhelpful order are corrected at every level.
@@ -84,7 +82,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - British spelling covers many more words, such as "synchronise".
 - **Today** no longer promises more new cards than a session holds near the end of a level.
 - Topics hold about twice as many words and expressions, all from the word list. Your progress on them counts already, so a topic you had finished may have new words to offer. If it is set to come first, its new words come before the others again.
-- **Le or la** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
+- **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
 - **Conjugation** also asks about verbs used only with « se », such as « se réfugier » and « se bagarrer ».
 - **Linking words** has six more, such as « car », « concernant », and « auparavant ». Situations have about 70 more things to say.
 - Listening cards and dictation know about 40 more words that sound like another, such as « né » and « nez ».

@@ -422,7 +422,11 @@ private fun StudyPage(
             }
         } },
     ) { padding ->
-        val today = todayCounts
+        // Until the page's counts change again, those made after the last answer are the newer ones. Without
+        // them the last card would be offered once more for a moment.
+        val counted = state.counted
+        val whenCounted = remember(counted) { todayCounts }
+        val today = if (counted != null && todayCounts === whenCounted) counted else todayCounts
         // The Scaffold's padding already clears the navigation bar, which the buttons' own padding then leaves alone.
         OverviewBox(Modifier.padding(padding).consumeWindowInsets(padding)) {
             // Without the overview's room, a hairline under the bar shows how far the session is. It runs
@@ -442,7 +446,7 @@ private fun StudyPage(
                 // What the end of the day's cards offers: the rest of them in another session, or a few past
                 // the day's limits. Topic sessions and chosen words end as they are.
                 val plain = vm.ofTheDay
-                val onward = if (plain && today != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal) else Onward()
+                val onward = if (plain && today != null && counted != null) onwardFrom(mode, today, state.noMore, state.batch, state.settings.dailyGoal, waiting = !state.finished) else Onward()
                 val onMore: () -> Unit = {
                     val elsewhere = onward.extraIn
                     if (elsewhere != null) onStudyMode(elsewhere, true) else vm.more()

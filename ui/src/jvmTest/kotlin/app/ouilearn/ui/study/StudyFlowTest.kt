@@ -630,6 +630,7 @@ class StudyFlowTest {
         val today = TodayProgress(reviewedToday = 40, dueNow = 0, newAvailable = 0, newToday = 0, streak = Streak(1, 1, true), reviewsHeld = 200, back = back)
         assertEquals(Onward(extra = Extra(reviews = 20), spread = true), onwardFrom(StudyMode.All, today, noMore = false, dailyGoal = 20))
         assertEquals("cut short", Onward(next = StudyMode.ReviewsOnly to 15), onwardFrom(StudyMode.NewOnly, today.copy(dueNow = 15), noMore = false, dailyGoal = 20))
+        assertEquals("a place that a known word left", Batch(1, 1), onwardFrom(StudyMode.All, today.copy(newAvailable = 1), noMore = false, dailyGoal = 20).batch)
     }
 
     /** A session has the whole of the day's part. */
@@ -642,6 +643,85 @@ class StudyFlowTest {
         val session = open().state.value
         assertFalse(session.batch)
         assertEquals(6, session.remaining)
+    }
+
+    /** The end of a session of everything, or null when no card is left to go on with. */
+    private suspend fun StudyViewModel.end(mode: StudyMode = StudyMode.All): Onward {
+        val s = settled { it.counted != null }
+        assertEquals(s.counted, StatsRepository(db, settings).today().first())
+        return onwardFrom(mode, s.counted!!, s.noMore, s.batch, s.settings.dailyGoal, waiting = !s.finished)
+    }
+
+    private suspend fun due(vararg words: String) = words.forEach { word ->
+        val card = db.cards().forEntry(word).first { it.direction == Direction.Recognition }
+        db.cards().upsert(card.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+    }
+
+    /** The new words paused by a pile of reviews come back once the pile is done, and Today counts them at once. */
+    @Test
+    fun theNewWordsThatReturnAreOfferedAtTheEnd() = runBlocking(Dispatchers.Main) {
+        settings.update { it.copy(maxReviewsPerDay = 2, pauseNewWhenBehind = true) }
+        due("w10", "w11", "w12")
+        val vm = open()
+        repeat(2) { vm.answer(Rating.Easy) }
+        assertEquals(1, vm.end().extra.reviews)
+        vm.more()
+        vm.settled { it.card != null }
+        vm.answer(Rating.Easy)
+        assertEquals(Batch(NEW_PER_DAY, NEW_PER_DAY), vm.end().batch)
+        vm.more()
+        assertEquals(CardState.New, vm.settled { it.card != null }.card?.state)
+        repeat(NEW_PER_DAY) { vm.answer(Rating.Easy) }
+        assertNull(vm.end().batch)
+        assertEquals(NEW_PER_DAY, db.cards().introducedSince(0, Long.MAX_VALUE))
+    }
+
+    /** A word marked I know it leaves its place among the day's new words, in either kind of session that has them. */
+    @Test
+    fun aPlaceThatAKnownWordLeavesIsOfferedAtTheEnd() = runBlocking(Dispatchers.Main) {
+        for (mode in listOf(StudyMode.All, StudyMode.NewOnly)) {
+            val before = db.cards().introducedSince(0, Long.MAX_VALUE)
+            settings.update { it.copy(newPerDay = before + 2) }
+            val vm = main.model(StudyViewModel(deck, MutableStateFlow(true), settings, NoSounds, NoSpeech, StatsRepository(db, settings), StudyRepository(db), mode = mode))
+            vm.settled { !it.loading }
+            val token = vm.state.value.cardToken
+            vm.flag(Flag.Mastered)
+            vm.settled { it.cardToken != token }
+            vm.answer(Rating.Easy)
+            assertEquals("$mode", Batch(1, 1), vm.end(mode).batch)
+            vm.more()
+            assertEquals(CardState.New, vm.settled { it.card != null }.card?.state)
+            vm.answer(Rating.Easy)
+            assertNull("$mode", vm.end(mode).batch)
+        }
+    }
+
+    /** A session from last night that is finished in the morning, with some answers on each side of the night. */
+    @Test
+    fun aSessionFinishedTheNextDayOffersThatDay() = runBlocking(Dispatchers.Main) {
+        val vm = open()
+        repeat(NEW_PER_DAY - 1) { vm.answer(Rating.Easy) }
+        try {
+            appClock = object : Clock {
+                override fun now() = Clock.System.now() + 1.days
+            }
+            vm.answer(Rating.Easy)
+            val batch = vm.end().batch
+            assertEquals(NEW_PER_DAY - 1, batch?.cards)
+            vm.more()
+            assertEquals(CardState.New, vm.settled { it.card != null }.card?.state)
+        } finally {
+            appClock = Clock.System
+        }
+    }
+
+    /** The card whose step has just ended comes by itself a moment later, so no button may offer it. */
+    @Test
+    fun aCardOfTheSessionIsNotOfferedWhileItWaits() {
+        val today = TodayProgress(reviewedToday = 20, dueNow = 1, newAvailable = 0, newToday = 3, streak = Streak(1, 1, true))
+        assertEquals(Onward(), onwardFrom(StudyMode.All, today, noMore = false, waiting = true))
+        assertEquals(Batch(1, 1), onwardFrom(StudyMode.All, today, noMore = false).batch)
+        assertEquals(Batch(2, 2), onwardFrom(StudyMode.All, today.copy(newAvailable = 2), noMore = false, waiting = true).batch)
     }
 
     private companion object {

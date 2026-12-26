@@ -74,6 +74,8 @@ data class StudyUiState(
     val finished: Boolean = false,
     /** Only learning cards are left and the next one isn't due yet: when it is, in epoch ms. */
     val waitingUntil: Long? = null,
+    /** While no card is left to show: the day as it stands after the last answer. The page's own counts can be a moment behind. */
+    val counted: TodayProgress? = null,
     val celebration: Celebration? = null,
     val cardToken: Long = 0,
     /** The card is an easier word mixed in from below the learner's level, to check they know it. */
@@ -178,6 +180,7 @@ class StudyViewModel(
     private var bestBefore = 0
     private var waitJob: Job? = null
     private var watchJob: Job? = null
+    private var countJob: Job? = null
 
     init {
         viewModelScope.launch {
@@ -230,14 +233,15 @@ class StudyViewModel(
 
     /**
      * The next cards: after a break as many as the daily goal again, or all that is left once the break is
-     * over, and the day's cards when a new study day has begun since. Otherwise those past the day's limits,
+     * over, and otherwise the day's own while there are any ([restOfDay]). Then those past the day's limits,
      * from the same queue in the same order: reviews the daily maximum held back, or else a few new cards.
      * Empty when the day has nothing more to give.
      */
     private suspend fun nextBatch(): List<CardEntity> {
         if (practice || topic != null) return emptyList()
         val today = stats.today().first()
-        if (today.untouched(mode)) countFrom(today)
+        // Fewer answers than the session has counted: a new study day has begun.
+        if (today.untouched(mode) || today.reviewedToday < reviewedBefore + _state.value.reviewed) countFrom(today)
         if (_state.value.batch || today.untouched(mode)) {
             val settings = settingsRepo.current()
             val session = repo.buildSession(settings)
@@ -245,6 +249,12 @@ class StudyViewModel(
             _state.update { it.copy(batch = session.inBatches) }
             val next = cards.newTo(session.cards)
             if (next.isNotEmpty()) return if (session.inBatches) next.take(settings.dailyGoal) else next
+        }
+        if (today.restOfDay(mode) > 0) {
+            val session = repo.buildSession(settingsRepo.current(), mode = mode)
+            easierIds += session.easier
+            val next = cards.newTo(session.cards)
+            if (next.isNotEmpty()) return next
         }
         val extra = today.more(mode)
         if (extra.none) return emptyList()
@@ -538,8 +548,15 @@ class StudyViewModel(
     }
 
     /** No card on screen: the session waits, or is over. */
-    private fun pause(change: (StudyUiState) -> StudyUiState) = _state.update {
-        change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left).withWords()
+    private fun pause(change: (StudyUiState) -> StudyUiState) {
+        countJob?.cancel()
+        _state.update {
+            change(it).copy(loading = false, card = null, entry = null, canUndo = cards.canUndo, remaining = cards.left, counted = null).withWords()
+        }
+        if (ofTheDay) countJob = viewModelScope.launch {
+            val today = stats.today().first()
+            _state.update { it.copy(counted = today) }
+        }
     }
 
     /**
@@ -555,6 +572,7 @@ class StudyViewModel(
     private fun show(card: CardEntity) {
         val entry = entries[card.entryId] ?: return showNext()
         waitJob?.cancel()
+        countJob?.cancel()
         val settings = _state.value.settings
         shownAt = nowMillis()
         val token = ++cardCounter
@@ -563,6 +581,7 @@ class StudyViewModel(
                 loading = false,
                 finished = false,
                 waitingUntil = null,
+                counted = null,
                 card = card,
                 entry = entry,
                 note = notes[card.entryId],

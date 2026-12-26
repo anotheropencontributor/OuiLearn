@@ -183,7 +183,7 @@ internal fun CelebrationBanner(c: Celebration, left: Int, onDismiss: () -> Unit,
  */
 internal data class Onward(val next: Pair<StudyMode, Int>? = null, val extra: Extra = Extra(), val extraIn: StudyMode? = null, val batch: Batch? = null, val spread: Boolean = false)
 
-/** The next [cards] of a learner back from a break, or of a day that has just begun, and how many of the day's are [left] in all. */
+/** The next [cards] of the day's own, and how many of those are [left] in all: more than the next ones only after a break. */
 internal data class Batch(val cards: Int, val left: Int)
 
 /** Whether the app offers as many cards as the daily goal at a time, as after a break whose reviews aren't spread. */
@@ -193,16 +193,31 @@ private val BackFromBreak?.inBatches: Boolean get() = this != null && spread == 
 internal fun TodayProgress.untouched(mode: StudyMode): Boolean = mode == StudyMode.All && reviewedToday == 0 && dueReady + newAvailable > 0
 
 /**
- * [inBatches] is for a session that began after a break. It goes on with all that is left once the break
- * is over, as does a page left open into another study day. New cards studied alone meanwhile lead to such
- * a session, and not to hundreds of reviews.
+ * How many of the day's cards are there for a [mode] session that has done all of its own. That happens when
+ * the reviews held back are done and the paused new cards return, when a word marked **I know it** leaves
+ * its place to another, or when a new study day has begun since. After a break the day has its own rules,
+ * unless its reviews are spread.
+ * A session that waits for its cards in a learning step ([waiting]) shows those itself once they are ready.
  */
-internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, inBatches: Boolean = false, dailyGoal: Int = 1): Onward {
+internal fun TodayProgress.restOfDay(mode: StudyMode, waiting: Boolean = false): Int = when {
+    back.inBatches || mode == StudyMode.ReviewsOnly -> 0
+    mode == StudyMode.NewOnly -> if (dueReady > 0) 0 else newAlone
+    else -> newAvailable + if (waiting) 0 else dueReady
+}
+
+/**
+ * [inBatches] is for a session that began after a break. It goes on with all that is left once the break
+ * is over, as does any other that has done its own cards while the day still has some. New cards studied
+ * alone after a break lead to such a session, and not to hundreds of reviews.
+ */
+internal fun onwardFrom(mode: StudyMode, today: TodayProgress, noMore: Boolean, inBatches: Boolean = false, dailyGoal: Int = 1, waiting: Boolean = false): Onward {
     val ready = today.dueReady + today.newAvailable
     if ((inBatches || today.untouched(mode)) && ready > 0 && !noMore) {
         val back = today.back.inBatches
         return Onward(batch = Batch(if (back) minOf(ready, dailyGoal.coerceAtLeast(1)) else ready, left = if (back) today.dueNow + today.reviewsHeld + today.newAvailable else ready))
     }
+    val rest = today.restOfDay(mode, waiting)
+    if (rest > 0 && !noMore) return Onward(batch = Batch(rest, left = rest))
     if (mode == StudyMode.NewOnly && today.back.inBatches && today.dueReady > 0 && !noMore) {
         return Onward(batch = Batch(minOf(ready, dailyGoal.coerceAtLeast(1)), today.dueNow + today.reviewsHeld + today.newAvailable), extraIn = StudyMode.All)
     }

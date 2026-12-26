@@ -90,6 +90,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - After a long break, when many reviews are waiting, OuiLearn asks once whether to spread them over several days. No card's schedule changes, and you can stop at any time.
 - A ready-made routine for your first two weeks adds a lesson, a short text, or some practice to the flashcards on most days, chosen for your level. If you're new, you find it in **Progress**, and it's always in **My routines**.
 - A session left open until the next day offers the new day's cards.
+- A session no longer ends on "Today's cards are done" while **Today** still has cards for you. It offers the rest.
+- « A bientôt ! », with a capital A without its accent, counts as a missing accent and no longer as another word, unless **Strict accents** is on.
 - A study session starts faster, most of all when you've chosen topics to come first.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer. If that topic is set to come first, its new words come before the others again.
 - **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».

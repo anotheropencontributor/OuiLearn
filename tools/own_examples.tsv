@@ -1,8 +1,9 @@
 # entry_id	French	English	region (qc, fr, or left out)
 # The examples of a frequency card, in place of the ones Wiktionary or the lessons give it: up to two
-# rows a card, shown in this order. A card needs its own when the others show another meaning or another
-# word (« Désolée », the adjective, on « désoler »), tell of something grim on a beginner's card, or have
-# a slip. Applied by fit_examples.py. The English uses a word from one of the card's first two meanings.
+# rows a card, shown in this order. A card needs its own when it has none, or when the others show another
+# meaning or another word (« Désolée », the adjective, on « désoler »), tell of something grim on a
+# beginner's card, or have a slip. Applied by fit_examples.py. The English uses a word from
+# one of the card's first two meanings.
 # A crude card's English stays mild where its meaning is a strong swear word ("poo" for « chier »).
 # Sorted by entry_id.
 lx-a-cote-noun	Le salaire est bas, mais il y a des à-côtés.	The pay is low, but there are perks.

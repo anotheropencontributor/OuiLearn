@@ -1645,8 +1645,9 @@ C1 = [
         "Écrire des phrases compactes avec des participes : ayant fini, une fois arrivée, le repas terminé.",
         "Formal French often replaces a clause with a participle. The present participle (-ant) never changes: « les candidats "
         "souhaitant s'inscrire » (who wish to register). « Ayant » or « étant » + participle says something was done first: « ayant fini, "
-        "il est sorti ». A past participle alone can open a sentence: « arrivée à la gare, elle a appelé un taxi ». The participle must "
-        "refer to the subject of the main verb, or the sentence says something you didn't mean.",
+        "il est sorti ». A past participle alone can open a sentence: « arrivée à la gare, elle a appelé un taxi ». A participle that "
+        "opens the sentence with no noun of its own must refer to the subject of the main verb, or the sentence says something "
+        "you didn't mean.",
         "terminer fatigant convaincant précédent #une-fois-que #etant-donne-que #compte-tenu-de",
         [
             ("Ayant terminé son rapport, il est parti en vacances.", "Having finished his report, he went on holiday."),
@@ -1676,7 +1677,7 @@ C1 = [
                   ["Non, c'est la pluie qui sortirait du bus. Il faut : « Quand je suis sorti du bus, il a commencé à pleuvoir. »", "Oui, c'est parfait.", "Oui, si on ajoute une virgule."],
                   "Non, c'est la pluie qui sortirait du bus. Il faut : « Quand je suis sorti du bus, il a commencé à pleuvoir. »",
                   "No, it says the rain got off the bus. It should be: 'When I got off the bus, it started to rain.'",
-                  "A participle or gérondif refers to the subject of the main verb. Here that subject is « la pluie », so the sentence doesn't say what was meant."),
+                  "A gérondif, like a participle that opens the sentence, refers to the subject of the main verb. Here that subject is « la pluie », so the sentence doesn't say what was meant."),
             build("Ayant terminé son rapport, il est parti.", "Having finished his report, he left.", extra=["étant"],
                 why="« Terminer » with an object takes « avoir », so « ayant terminé »."),
             build("Une fois le contrat signé, les travaux commencent.", "Once the contract is signed, the work starts.", extra=["que"],
@@ -1684,8 +1685,9 @@ C1 = [
                     "contrat est signé »."),
             translate("Given the circumstances, the meeting is postponed.", "Étant donné les circonstances, la réunion est reportée.",
                       accept=["Compte tenu des circonstances, la réunion est reportée.", "Vu les circonstances, la réunion est reportée.",
-                              "Étant donné les circonstances, la réunion est remise."],
-                      why="« Étant donné » + noun (given) doesn't agree in everyday use. « Compte tenu de » and « vu » work too."),
+                              "Étant donné les circonstances, la réunion est remise.", "Étant données les circonstances, la réunion est reportée.",
+                               "Étant donné les circonstances, la réunion est repoussée."],
+                      why="« Étant donné » (given) usually doesn't agree with the noun after it. « Compte tenu de » and « vu » work too."),
         ],
         more=[
             section("Participle or adjective?", "Participe ou adjectif ?",
@@ -1716,7 +1718,7 @@ C2 = [
         "Comprendre l'imparfait et le plus-que-parfait du subjonctif employés seuls : eût-il su, fût-ce, dût-il, qui l'eût cru.",
         "You have already met « qu'il fût » after a main verb in the past. In literature, the same forms also turn up on their own. With inversion, the "
         "pluperfect subjunctive means 'had…' or 'even if…': « eût-il su la vérité » (had he known the truth). « Fût-ce » means 'even if it "
-        "were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he had to'. The pluperfect subjunctive can also "
+        "were': « ne fût-ce qu'un instant » (if only for a moment). « Dût-il » means 'even if he should': « dût-il se fâcher ». The pluperfect subjunctive can also "
         "stand for the past conditional: « il eût fallu » (it would have been necessary). Speech uses the conditional, so you need these "
         "mainly to read, and to recognise a few set phrases.",
         "falloir devoir:verbe savoir:verbe #ne-serait-ce-que #coute-que-coute #vaille-que-vaille",
@@ -1768,9 +1770,9 @@ C2 = [
                         ("S'il avait su, il serait resté.", "If he had known, he would have stayed.", "The everyday version."),
                     ]),
             section("Set phrases you'll hear", "Les tournures figées",
-                    "A few subjunctive forms live on in set phrases, where no one thinks of them as literary: « coûte que coûte » (whatever it "
-                    "takes), « vaille que vaille » (somehow or other), « soit dit en passant » (incidentally), « qui l'eût cru ? » (who'd have "
-                    "thought it?), « ne fût-ce que » (if only).",
+                    "A few subjunctive forms live on in set phrases. Three are everyday French: « coûte que coûte » (whatever it "
+                    "takes), « vaille que vaille » (somehow or other), « soit dit en passant » (incidentally). « Qui l'eût cru ? » (who'd have "
+                    "thought it?) and « ne fût-ce que » (if only) keep a literary ring.",
                     [
                         ("Il faut réussir coûte que coûte.", "We have to succeed whatever it takes."),
                         ("Soit dit en passant, il ne m'a jamais remboursé.", "Incidentally, he never paid me back."),
@@ -1804,7 +1806,8 @@ C2 = [
         ],
         [
             gap("Peut-être ___ en retard.", "Perhaps he'll be late.", ["sera-t-il", "il sera", "que sera-t-il"], "sera-t-il",
-                "Straight after « peut-être », careful French inverts the subject. Without inversion you need « que »: « peut-être qu'il sera en retard »."),
+                "Straight after « peut-être », careful French inverts the subject. Without inversion you need « que »: « peut-être qu'il sera en retard ».",
+                accept=["qu'il sera"]),
             gap("À peine ___ arrivé que le téléphone a sonné.", "He had hardly arrived when the phone rang.", ["était-il", "il était", "a-t-il"], "était-il",
                 "At the start of the sentence, « à peine » brings inversion, and the pluperfect shows it happened just before. « Arriver » takes être, never avoir."),
             gap("Il pleuvait ; ___ sommes-nous restés à la maison.", "It was raining, so we stayed at home.", ["aussi", "alors", "donc"], "aussi",
@@ -1894,7 +1897,8 @@ C2 = [
             build("Partez avant qu'il ne soit trop tard.", "Leave before it's too late.", extra=["pas"],
                 why="This « ne » negates nothing. Adding « pas » would say the opposite."),
             translate("If I'm not mistaken, he left yesterday.", "Si je ne m'abuse, il est parti hier.",
-                      accept=["Si je ne me trompe pas, il est parti hier.", "Si je ne me trompe, il est parti hier.", "Sauf erreur de ma part, il est parti hier."],
+                      accept=["Si je ne me trompe pas, il est parti hier.", "Si je ne me trompe, il est parti hier.", "Sauf erreur de ma part, il est parti hier.",
+                              "Sauf erreur, il est parti hier."],
                 why="« S'abuser » is to be mistaken. This « ne » is a full negation, with no « pas »."),
         ],
         more=[

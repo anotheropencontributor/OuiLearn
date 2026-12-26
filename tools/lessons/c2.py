@@ -5,7 +5,7 @@ LESSONS = [
         "c2-nuance", "Argue with nuance", "Nuancer une argumentation",
         "Concede, qualify and conclude like a careful writer: force est de constater, il n'en demeure pas moins, quand bien même.",
         "Concéder, nuancer et conclure dans un français soigné : force est de constater, il n'en demeure pas moins, quand bien même.",
-        "These phrases belong to careful writing and formal speech: essays, editorials, speeches. In conversation they sound stiff. "
+        "These phrases belong to careful writing and formal speech: essays, editorials, speeches. In conversation most of them sound stiff. "
         "« Force est de constater que » says the facts leave no choice, and « il n'en demeure pas moins que » keeps your point "
         "after a concession. Watch the verb that follows the others. « Quand bien même » (even if) takes the conditional, unlike « "
         "même si ». « Si tant est que » (if indeed) and « pour peu que » (if at all) take the subjunctive.",
@@ -32,7 +32,7 @@ LESSONS = [
                 ["soient", "sont", "seront"], "soient", "« Si tant est que » takes the subjunctive."),
             gap("___ de constater que les chiffres sont en baisse.", "One has to admit that the figures are falling.",
                 ["Force est", "Il faut", "On doit"], "Force est",
-                "The set phrase is « force est de constater que ». « Il faut » and « on doit » take the infinitive without « de »: « il faut constater »."),
+                "The set phrase is « force est de constater que ». « Il faut » and « on doit » take the infinitive without « de »: « il faut constater ». « Il convient de » fits the grammar, but it only says that something is worth noting."),
             gap("Il pleuvait ; ___ est-il que le match a eu lieu.", "It was raining; the fact remains that the match went ahead.",
                 ["toujours", "encore", "aussi"], "toujours", "« Toujours est-il que » means the fact remains that."),
             reply("Ce candidat n'a aucune expérience.", "This candidate has no experience.",
@@ -56,8 +56,8 @@ LESSONS = [
             section("Conceding, then holding your ground", "Concéder puis maintenir sa position",
                     "Grant a point with « certes », « sans doute », or « il est vrai que », then come back with « mais », « il "
                     "n'empêche que », « toujours est-il que », or « il n'en demeure pas moins que » (also « il n'en reste pas moins "
-                    "que »). « Sans doute » is a false friend: it means probably, or no doubt. Without a doubt is « sans aucun "
-                    "doute ».",
+                    "que »). « Sans doute » is a false friend: it means probably, or no doubt. 'Without a doubt' is « sans "
+                    "aucun doute ».",
                     [
                         ("Certes, le coût est élevé, mais les bénéfices sont durables.", "Admittedly the cost is high, but the benefits are lasting."),
                         ("Il est vrai que l'hiver a été doux ; il n'empêche que les stocks sont bas.", "It's true the winter was mild; all the same, stocks are low."),
@@ -176,11 +176,12 @@ LESSONS = [
             gap("Le ___ contrat est conclu pour une durée d'un an.", "This contract is made for a term of one year.", ["présent", "actuel", "courant"], "présent",
                 "In legal texts « le présent contrat » means this contract. « Le contrat actuel » would be the current one, as against a later one."),
             gap("Mme Leroy, ci-après ___ « l'acheteuse », reconnaît avoir reçu le bien.", "Ms Leroy, hereinafter called 'the buyer', acknowledges receipt of the property.",
-                ["dénommée", "dénommé", "appelant"], "dénommée", "The participle agrees with Mme Leroy, so it's feminine: « dénommée »."),
+                ["dénommée", "dénommé", "appelant"], "dénommée", "The participle agrees with Mme Leroy, so it's feminine: « dénommée ».",
+                accept=["désignée", "appelée", "nommée"]),
             gap("___ stipulation contraire, les frais sont à la charge du vendeur.", "Unless otherwise agreed, the costs are borne by the seller.",
                 ["Sauf", "Sans", "Hors"], "Sauf", "The set phrase is « sauf stipulation contraire »: unless the contract says otherwise."),
             gap("Le locataire doit, le cas ___, remettre les clés à l'agence.", "The tenant must, where applicable, return the keys to the agency.",
-                ["échéant", "échu", "éventuel"], "échéant", "« Le cas échéant » keeps an old present participle of « échoir », to fall due."),
+                ["échéant", "échu", "éventuel"], "échéant", "« Échéant » is the present participle of « échoir », a rare verb: to fall due, or to happen."),
             reply("« Nul n'est censé ignorer la loi. » Qu'est-ce que ça veut dire ?", "'Nul n'est censé ignorer la loi.' What does it mean?",
                   ["On ne peut pas se défendre en disant qu'on ne connaissait pas la loi.", "Personne ne connaît vraiment la loi.", "Il est interdit de lire la loi."],
                   "On ne peut pas se défendre en disant qu'on ne connaissait pas la loi.", "You can't defend yourself by saying you didn't know the law.",
@@ -191,7 +192,15 @@ LESSONS = [
                 why="« Censé » (supposed to) and « sensé » (sensible) sound the same. « Nul » takes « ne » alone."),
             translate("Unless otherwise agreed, the rent is due on the first of the month.", "Sauf stipulation contraire, le loyer est payable le premier du mois.",
                       accept=["Sauf stipulation contraire, le loyer est dû le premier du mois.", "Sauf stipulation contraire, le loyer est payable le 1er du mois.",
-                              "Sauf stipulation contraire, le loyer est dû le 1er du mois."],
+                              "Sauf stipulation contraire, le loyer est dû le 1er du mois.",
+                              "Sauf accord contraire, le loyer est payable le premier du mois.",
+                              "Sauf accord contraire, le loyer est payable le 1er du mois.",
+                              "Sauf accord contraire, le loyer est dû le premier du mois.",
+                              "Sauf accord contraire, le loyer est dû le 1er du mois.",
+                              "Sauf convention contraire, le loyer est payable le premier du mois.",
+                              "Sauf convention contraire, le loyer est payable le 1er du mois.",
+                              "Sauf convention contraire, le loyer est dû le premier du mois.",
+                              "Sauf convention contraire, le loyer est dû le 1er du mois."],
                 why="« Sauf » (except) + noun, with no article."),
         ],
         more=[
@@ -208,7 +217,7 @@ LESSONS = [
             section("The present that gives orders", "Le présent qui oblige",
                     "A law or a contract rarely says « doit ». The present tense is enough to set an obligation: « l'employeur informe le "
                     "salarié » means the employer must inform the employee. « Est tenu de » (is required to) and « il appartient à » (it is "
-                    "for… to) say the same more strongly.",
+                    "for… to) say the same more explicitly.",
                     [
                         ("Le vendeur remet à l'acheteur une copie de l'acte.", "The seller gives the buyer a copy of the deed."),
                         ("Le locataire est tenu d'assurer le logement.", "The tenant is required to insure the property."),
@@ -220,7 +229,7 @@ LESSONS = [
         "c2-figures", "Use figures of speech", "Les figures de style",
         "Recognise and use euphemism, hyperbole, litotes and oxymoron.",
         "Reconnaître et employer l'euphémisme, l'hyperbole, la litote et l'oxymore.",
-        "French has a name for each way of saying more, less, or something else than you mean, and people learn them at school. "
+        "A figure of speech says more, less, or something other than what you mean. French speakers learn the names at school. "
         "Euphemism softens (« il nous a quittés » for he died). Hyperbole exaggerates (« je meurs de faim »). Litotes says less to "
         "mean more (« ce n'est pas mauvais » for it's good). An oxymoron joins opposites (« cette obscure clarté », Corneille). "
         "You'll meet them in speeches, ads, and the press, and in everyday talk.",
@@ -248,16 +257,16 @@ LESSONS = [
                 ["une litote", "une hyperbole", "un oxymore"], "une litote", "Saying less to mean more is litotes."),
             gap("« Un silence ___ » est un oxymore.", "'A deafening silence' is an oxymoron.", ["assourdissant", "pesant", "total"], "assourdissant",
                 "An oxymoron joins opposites: silence and a noise that deafens. « Un silence pesant » or « total » is a plain description."),
-            reply("Tu as aimé le dessert ? Réponds par une litote.", "Did you like the dessert? Answer with a litotes.",
-                  ["Ce n'était pas mauvais du tout.", "C'était le meilleur dessert du monde !", "Disons qu'il était original."],
+            reply("Tu as aimé le dessert ? Réponds par une litote.", "Did you like the dessert? Answer with litotes.",
+                  ["Ce n'était pas mauvais du tout.", "C'était le meilleur dessert du monde !", "C'était un délicieux désastre."],
                   "Ce n'était pas mauvais du tout.", "It wasn't bad at all.",
-                  "A litotes uses a negative to say something strong. « Le meilleur dessert du monde » is hyperbole, and « original » is a euphemism for something you didn't enjoy."),
+                  "Litotes says less to mean more, usually with a negative: you liked it a lot. « Le meilleur dessert du monde » is hyperbole, and « un délicieux désastre » is an oxymoron."),
             build("Je te l'ai dit mille fois.", "I've told you a thousand times.", extra=["fait"],
                 why="« Mille fois » is the hyperbole. « Dire » takes both pronouns: « te » for the person, « le » for what was "
                     "said."),
             build("Va, je ne te hais point.", "Go, I do not hate you.", extra=["aime"],
-                why="The litote needs the negative: « ne… point », an older « ne… pas ». Saying « aime » would give the secret "
-                    "away."),
+                why="Litotes denies the opposite, so the verb is « haïr ». With « ne… point », an older « ne… pas », « aime » would "
+                    "say that she doesn't love him."),
             translate("There was a deafening silence.", "Il y avait un silence assourdissant.",
                       accept=["Il régnait un silence assourdissant.", "Il y eut un silence assourdissant.", "Il y a eu un silence assourdissant.", "C'était un silence assourdissant."],
                 why="« Assourdissant » is deafening, the last thing silence can be."),
@@ -278,7 +287,7 @@ LESSONS = [
                     "(it's expensive) or « il n'est pas idiot » (he's clever).",
                     [
                         ("J'ai attendu des siècles chez le médecin.", "I waited for ages at the doctor's."),
-                        ("Ce n'est pas la fin du monde.", "It's not the end of the world."),
+                        ("Ce n'est pas la fin du monde.", "It's not the end of the world.", "The hyperbole, denied: it isn't that serious."),
                         ("Ce n'est pas donné, ce vin.", "This wine isn't cheap.", "Litotes: « pas donné » means expensive."),
                         ("Il n'est pas idiot, ce garçon.", "He's no fool, that boy."),
                     ]),
@@ -306,7 +315,7 @@ LESSONS = [
             ("Sophie", "C'est Sartre : « L'enfer, c'est les autres ». Le journaliste a remplacé les autres par les réunions.",
              "It's Sartre: 'Hell is other people'. The journalist has swapped other people for meetings."),
             ("Marc", "Ah, d'accord. Il doit travailler dans la même boîte que nous.", "Oh, I see. He must work at the same company as us."),
-            ("Sophie", "Sûrement. Allez, viens, on est en retard pour celle de dix heures.", "Must do. Come on, we're late for the ten o'clock one."),
+            ("Sophie", "Sûrement. Allez, viens, on est en retard pour celle de dix heures.", "He must do. Come on, we're late for the ten o'clock one."),
         ],
         [
             gap("« Paris vaut bien une ___ », aurait dit Henri IV.", "'Paris is well worth a Mass', Henri IV is supposed to have said.",
@@ -330,8 +339,8 @@ LESSONS = [
         ],
         more=[
             section("From history and philosophy", "Histoire et philosophie",
-                    "Many famous lines are attributed rather than proven: no one knows whether Louis XIV said « L'État, c'est moi ». They are "
-                    "still quoted, to describe a boss who decides alone or a sacrifice worth making.",
+                    "Many famous lines are attributed rather than proven: no one knows whether Louis XIV said « L'État, c'est moi ». It is "
+                    "still quoted, to describe a boss who decides alone.",
                     [
                         ("L'État, c'est moi.", "I am the State.", "Attributed to Louis XIV. Said of anyone who rules alone."),
                         ("Je pense, donc je suis.", "I think, therefore I am.", "Descartes, Discours de la méthode (1637)."),
@@ -446,7 +455,8 @@ LESSONS = [
         [
             gap("« Il ___ tard » est l'ancienne orthographe de « il était tard ».", "The old spelling of 'il était tard' (it was late).",
                 ["étoit", "étais", "étoient"], "étoit",
-                "The imperfect ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient »."),
+                "The imperfect ending -ait was written -oit: il étoit. « Étoient » is the old form of « étaient ».",
+                accept=["estoit"]),
             gap("Je ne l'ai ___ vu de la journée.", "I haven't seen him at all today. (older French)", ["point", "goutte", "moult"], "point",
                 "« Ne… point » is an old, stronger « ne… pas ». « Goutte » as a negation survives only in a few set phrases, such as « n'y voir goutte »."),
             gap("« ___ » veut dire « il y a longtemps ».", "The word that means 'long ago'.", ["Jadis", "Moult", "Point"], "Jadis",
@@ -471,7 +481,7 @@ LESSONS = [
                     [
                         ("Ils étoient partis avant l'aube.", "They had left before dawn.", "Old spelling of « étaient »."),
                         ("Le garde forestier connaît chaque arbre de la forêt.", "The forest ranger knows every tree in the forest.", "The s lost in forêt is still in forestier."),
-                        ("Le personnel hospitalier a quitté l'hôpital à l'aube.", "The hospital staff left the hospital at dawn."),
+                        ("Le personnel hospitalier manifeste devant l'hôpital.", "Hospital staff are protesting outside the hospital."),
                         ("Il faut sçavoir attendre.", "One must know how to wait.", "Old spelling of « savoir »."),
                     ]),
             section("Words that changed meaning", "Des mots qui ont changé de sens",

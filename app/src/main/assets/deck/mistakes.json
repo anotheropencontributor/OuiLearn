@@ -2204,7 +2204,9 @@
       "Je me souviens pas.",
       "Je m'en souviens pas.",
       "Je ne m'en souviens plus.",
-      "Je ne me souviens plus."
+      "Je ne me souviens plus.",
+      "Je me rappelle pas.",
+      "Je ne me rappelle plus."
      ]
     }
    ]
@@ -2272,7 +2274,7 @@
    "level": "C1",
    "title": "Après qu'il est parti: après que and the indicative",
    "summary": "Après que takes the indicative; avant que takes the subjunctive.",
-   "explanation": "« Après que » is followed by the indicative, because what it introduces has happened: « après qu'il est parti ». « Avant que » takes the subjunctive: « avant qu'il parte ». Many speakers use the subjunctive after « après que » too, but grammars still count it as a mistake. When both verbs have the same subject, use « après » with a past infinitive instead: « après avoir mangé, il est sorti ».",
+   "explanation": "« Après que » is followed by the indicative, because what it introduces has happened: « après qu'il est parti ». « Avant que » takes the subjunctive: « avant qu'il parte ». Many speakers use the subjunctive after « après que » too, but grammars still count it as a mistake. When both verbs have the same subject, use « après » with a past infinitive instead: « après avoir mangé, il est sorti ». In the same way, use « avant de » + infinitive: « ferme la fenêtre avant de partir ».",
    "examples": [
     {
      "wrong": "Après qu'il soit parti, on a rangé.",
@@ -2292,10 +2294,10 @@
    ],
    "drills": [
     {
-     "prompt": "After the guests had left, we went to bed. → Après que les invités ___ partis, nous nous sommes couchés.",
-     "answer": "étaient",
+     "prompt": "After the guests left, we went to bed. → Après que les invités ___ partis, nous nous sommes couchés.",
+     "answer": "sont",
      "choices": [
-      "étaient",
+      "sont",
       "soient",
       "fussent"
      ],
@@ -2311,14 +2313,14 @@
      "why": "Same subject, so après with a past infinitive. Manger takes avoir: après avoir mangé."
     },
     {
-     "prompt": "Before you leave, close the window. → Avant que tu ___, ferme la fenêtre.",
-     "answer": "partes",
+     "prompt": "Close the window before it rains. → Ferme la fenêtre avant qu'il ___.",
+     "answer": "pleuve",
      "choices": [
-      "partes",
-      "pars",
-      "partiras"
+      "pleuve",
+      "pleut",
+      "pleuvra"
      ],
-     "why": "Avant que takes the subjunctive: que tu partes."
+     "why": "Avant que takes the subjunctive: qu'il pleuve."
     }
    ]
   },
@@ -4165,7 +4167,7 @@
    "level": "B2",
    "title": "Les lettres que j'ai écrites",
    "summary": "With avoir, the participle agrees with a direct object placed before it.",
-   "explanation": "With avoir, the participle doesn't change when the object comes after it: « j'ai écrit une lettre ». When the direct object comes first, as a pronoun or through « que », the participle agrees with it: « la lettre que j'ai écrite », « je l'ai écrite ». Most of the time you only see it. You hear it when the participle ends in a silent consonant: « écrit » becomes « écrite », « pris » « prise », « fait » « faite », « mis » « mise ».",
+   "explanation": "With avoir, the participle doesn't change when the object comes after it: « j'ai écrit une lettre ». When the direct object comes first, as a pronoun or through « que », the participle agrees with it: « la lettre que j'ai écrite », « je l'ai écrite ». Most of the time you only see it. You hear it when the participle ends in a silent consonant: « écrit » → « écrite », « pris » → « prise », « fait » → « faite », « mis » → « mise ».",
    "examples": [
     {
      "wrong": "Les photos que j'ai pris sont belles.",
@@ -4268,7 +4270,7 @@
    "level": "B2",
    "title": "J'espère qu'il viendra, not « qu'il vienne »",
    "summary": "Espérer takes the indicative.",
-   "explanation": "« Espérer que » takes the indicative, usually the future: « j'espère qu'il viendra », « j'espère que tu vas bien ». It feels like a wish, and wishes take the subjunctive, so many learners say « qu'il vienne ». Keep the subjunctive for « souhaiter que », which also means to hope: « je souhaite qu'il vienne ». In the negative, « je n'espère pas que » can take the subjunctive too.",
+   "explanation": "« Espérer que » takes the indicative, usually the future: « j'espère qu'il viendra », « j'espère que tu vas bien ». It feels like a wish, and wishes take the subjunctive, so many learners say « qu'il vienne ». Keep the subjunctive for « souhaiter que » (to wish): « je souhaite qu'il vienne ». In the negative, « je n'espère pas que » can take the subjunctive too.",
    "examples": [
     {
      "wrong": "J'espère qu'il fasse beau demain.",
@@ -4377,7 +4379,7 @@
    "level": "B2",
    "title": "Définitivement = for good",
    "summary": "Definitely is sans aucun doute or absolument.",
-   "explanation": "« Définitivement » means permanently, for good: « il est parti définitivement ». For 'definitely', say « sans aucun doute », « absolument », « vraiment » or « c'est sûr ». Using « définitivement » for definitely is an anglicism you'll hear, especially in Québec, but many readers will take it to mean for good.",
+   "explanation": "« Définitivement » means permanently, for good: « il est parti définitivement ». For 'definitely', say « sans aucun doute », « absolument », « vraiment », or « c'est sûr ». Using « définitivement » for definitely is an anglicism you'll hear, especially in Québec, but many readers will take it to mean for good.",
    "examples": [
     {
      "wrong": "C'est définitivement le meilleur film de l'année.",
@@ -4470,7 +4472,9 @@
      "prompt": "She's pretending not to see me.",
      "answer": "Elle fait semblant de ne pas me voir.",
      "accept": [
-      "Elle fait comme si elle ne me voyait pas."
+      "Elle fait comme si elle ne me voyait pas.",
+      "Elle fait mine de ne pas me voir.",
+      "Elle feint de ne pas me voir."
      ],
      "why": "« Faire semblant de », with « ne pas » before the infinitive."
     }
@@ -4527,9 +4531,12 @@
       "Il faut traiter cette question.",
       "Il faut régler ce problème.",
       "Nous devons traiter ce problème.",
-      "On doit traiter ce problème."
+      "On doit traiter ce problème.",
+      "Nous devons nous occuper de ce problème.",
+      "Il faut s'occuper de ce problème.",
+      "On doit s'occuper de ce problème."
      ],
-     "why": "« Traiter », « régler » or « aborder », not « adresser »."
+     "why": "« Traiter » or « régler », not « adresser »."
     }
    ]
   },
@@ -4591,7 +4598,7 @@
    "level": "B2",
    "title": "Lancer un projet, not « initier un projet »",
    "summary": "Initier means to introduce someone to something.",
-   "explanation": "« Initier » is something you do to a person, not to a project: « initier quelqu'un à » is to introduce someone to a subject, as in « il m'a initié au jazz ». To start a project or a process, say « lancer », « entreprendre » or « engager ». « Initier un projet » is a business anglicism that careful French avoids.",
+   "explanation": "« Initier » is something you do to a person, not to a project: « initier quelqu'un à » is to introduce someone to a subject, as in « il m'a initié au jazz ». To start a project or a process, say « lancer », « entreprendre », or « engager ». « Initier un projet » is a business anglicism that careful French avoids.",
    "examples": [
     {
      "wrong": "La ville a initié un nouveau programme.",
@@ -4641,7 +4648,7 @@
    "level": "B2",
    "title": "Achever = to finish",
    "summary": "To achieve is réaliser, atteindre or réussir.",
-   "explanation": "« Achever » is to finish or complete: « il a achevé son roman ». It can also mean to finish off, to kill. For achieve, the verb depends on what you achieve: « atteindre un objectif » (a goal), « réaliser un rêve » (a dream), « accomplir de grandes choses » (great things), and « réussir à » + infinitive for managing to do something.",
+   "explanation": "« Achever » is to finish or complete: « il a achevé son roman ». It can also mean to finish off, to kill. For 'achieve', the verb depends on what you achieve: « atteindre un objectif » (a goal), « réaliser un rêve » (a dream), « accomplir de grandes choses » (great things), and « réussir à » + infinitive for managing to do something.",
    "examples": [
     {
      "wrong": "Elle a achevé son objectif.",
@@ -4946,7 +4953,13 @@
       "Il faut parler plus.",
       "Nous devons parler plus.",
       "On doit parler plus.",
-      "Il faut qu'on parle plus."
+      "Il faut qu'on parle plus.",
+      "Il faut qu'on se parle davantage.",
+      "Il faut qu'on se parle plus.",
+      "On doit se parler davantage.",
+      "On doit se parler plus.",
+      "Nous devons nous parler davantage.",
+      "Nous devons nous parler plus."
      ],
      "why": "More: « davantage »."
     }
@@ -5104,7 +5117,7 @@
    "level": "C2",
    "title": "Acception or acceptation?",
    "summary": "An acception is a sense of a word; acceptation is accepting.",
-   "explanation": "« Une acception » is one of the senses of a word: « dans toutes les acceptions du terme ». « L'acceptation » is the act of accepting: « l'acceptation d'une offre », « l'acceptation de soi ». The set phrase is « dans toutes les acceptions du terme », not « acceptations ».",
+   "explanation": "« Une acception » is one of the senses of a word: « dans toutes les acceptions du terme ». « L'acceptation » is the act of accepting: « l'acceptation d'une offre », « l'acceptation de soi ». The set phrase is « dans toute l'acception du terme », or « dans toutes les acceptions du terme », never « acceptation ».",
    "examples": [
     {
      "wrong": "Il est artiste dans toute l'acceptation du terme.",
@@ -5208,7 +5221,7 @@
    "level": "C2",
    "title": "Infester or infecter?",
    "summary": "Pests infester a place; germs infecter a wound.",
-   "explanation": "« Infester » means to overrun, of animals or pests: « une maison infestée de cafards ». « Infecter » means to infect, of germs, viruses or pollution: « la plaie s'est infectée ». A building full of rats is « infesté », not « infecté ».",
+   "explanation": "« Infester » means to overrun, of pests or weeds: « une maison infestée de cafards ». « Infecter » means to infect, of germs, viruses, or pollution: « la plaie s'est infectée ». A building full of rats is « infesté », not « infecté ».",
    "examples": [
     {
      "wrong": "Le grenier est infecté de souris.",

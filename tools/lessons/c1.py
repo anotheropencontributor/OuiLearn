@@ -27,12 +27,12 @@ LESSONS = [
         ],
         [
             gap("En registre soutenu, « il est mort » devient « il est ___ ».", "In formal register, 'he died' becomes 'he passed away'.", ["décédé", "crevé", "parti"], "décédé",
-                "« Décéder » is the formal verb; « crever » is crude and rude when said of people. « Parti » is a gentle way to say it, not a formal one."),
+                "« Décéder » is the formal verb, the one official documents use; « crever » is crude and rude when said of people. « Parti » is a gentle way to say it, not a formal one."),
             gap("Je vous saurais ___ de bien vouloir me répondre.", "I would be grateful if you would kindly reply.", ["gré", "merci", "reconnaissant"], "gré",
                 "The fixed formula is « savoir gré à quelqu'un de »."),
             gap("Dépêche-toi ! → Familier : ___-toi !", "Hurry up! → Casual: Get a move on!", ["Grouille", "Hâte", "Lève"], "Grouille",
                 "« Se grouiller » is the casual equivalent; « se hâter » is literary, and « lève-toi » means get up.",
-                accept=["Magne", "Bouge", "Remue"]),
+                accept=["Magne", "Bouge", "Remue", "Dégrouille", "Active"]),
             reply("Vous auriez un moment à m'accorder ?", "Would you have a moment to spare?",
                   ["Bien sûr, je vous écoute.", "Vas-y, balance.", "Ouais, quoi ?"], "Bien sûr, je vous écoute.",
                   "Of course, go ahead.", "A formal question gets an answer in the same register."),
@@ -44,7 +44,8 @@ LESSONS = [
             build("On se grouille, on va rater le train !", "Hurry up, we'll miss the train!", extra=["grouiller"],
                 why="« On » takes the third person: « on se grouille »."),
             translate("I'm broke. (casual)", "J'ai pas un rond.", accept=["Je n'ai pas un rond.", "Je suis fauché.", "J'ai plus un rond.", "Je suis fauchée.",
-                              "J'ai pas une thune.", "J'ai plus une thune.", "Je suis à sec.", "J'ai pas une cenne.", "J'ai plus une cenne."],
+                              "J'ai pas une thune.", "J'ai plus une thune.", "Je suis à sec.", "J'ai pas une cenne.", "J'ai plus une cenne.",
+                              "J'ai pas un sou.", "J'ai pas de fric.", "J'ai plus de fric.", "J'ai plus un sou.", "Je n'ai plus un rond."],
                 why="Dropping the « ne » is part of the casual register. In Québec, « j'ai pas une cenne » means the same."),
         ],
         more=[
@@ -53,9 +54,9 @@ LESSONS = [
                     "ouvrage / un livre / un bouquin », « être las / être fatigué / être crevé ». The casual word can change with "
                     "the region.",
                     [
-                        ("Il demeure à Lyon.", "He resides in Lyon.", "Soutenu."),
+                        ("Il demeure à Lyon.", "He resides in Lyon.", "Soutenu in France; an ordinary word in Québec."),
                         ("Il habite à Lyon.", "He lives in Lyon.", "Courant."),
-                        ("Il crèche à Lyon.", "He's living in Lyon.", "Familier."),
+                        ("Il crèche à Lyon.", "He's living in Lyon.", "Familier, and said in France."),
                         ("Je suis crevé.", "I'm knackered.", "Familier for « je suis très fatigué »."),
                         ("Tu m'as prêté un bouquin génial.", "You lent me a brilliant book.", "Familier for « un livre »."),
                         ("Mon char est encore au garage.", "My car's in the garage again.", "Familier in Québec for « ma voiture ». In France, « un char » is a tank."),
@@ -90,7 +91,7 @@ LESSONS = [
             ("Nous ne pouvons plus nous permettre d'attendre.", "We can no longer afford to wait."),
         ],
         [
-            ("Élue", "Force est de constater que nos rues ne sont plus adaptées aux cyclistes.", "We have to admit that our streets are no longer fit for cyclists."),
+            ("Élue", "Force est de constater que nos rues ne sont pas adaptées aux cyclistes. Il convient de les repenser.", "We have to admit that our streets aren't suitable for cyclists. They need to be redesigned."),
             ("Opposant", "Encore faut-il que les habitants le veuillent.", "Only if the residents want it, though."),
             ("Élue", "Justement : 70 % d'entre eux le demandent.", "Exactly: 70% of them are asking for it."),
             ("Opposant", "Je vous l'accorde, mais à quel prix ?", "I grant you that, but at what cost?"),
@@ -100,7 +101,7 @@ LESSONS = [
                 "The fixed expression is « force est de constater que »."),
             gap("Il ___ de rappeler les faits.", "The facts should be recalled.", ["convient", "faut", "doit"], "convient",
                 "« Il convient de » + infinitive is the formal way to say what should be done. « Il faut » and « il doit » take the infinitive without « de ».",
-                accept=["importe"]),
+                accept=["importe", "conviendrait"]),
             gap("Je vous l'___, mais ce n'est pas suffisant.", "I grant you that, but it isn't enough.", ["accorde", "accepte", "approuve"], "accorde",
                 "« Je vous l'accorde » concedes a point in debate. You can « accepter » or « approuver » an idea, but not with « vous » as well."),
             gap("Encore ___-il que les moyens suivent.", "Provided, of course, the resources follow.", ["faut", "doit", "peut"], "faut",
@@ -113,7 +114,8 @@ LESSONS = [
                     "de »."),
             build("Nous ne pouvons plus nous permettre d'attendre.", "We can no longer afford to wait.", extra=["pas"],
                 why="« Ne… plus » is already the whole negation, so there's no « pas »."),
-            translate("The stakes are high.", "L'enjeu est de taille.", accept=["Les enjeux sont importants.", "L'enjeu est important.", "Les enjeux sont élevés."],
+            translate("The stakes are high.", "L'enjeu est de taille.", accept=["Les enjeux sont importants.", "L'enjeu est important.", "Les enjeux sont élevés.",
+                              "Les enjeux sont de taille.", "Les enjeux sont considérables.", "L'enjeu est considérable."],
                 why="« L'enjeu » is what is at stake, and « de taille » means considerable."),
         ],
         more=[
@@ -152,7 +154,7 @@ LESSONS = [
             ("Je vous remercie de votre attention.", "Thank you for your attention."),
         ],
         [
-            ("Intervenante", "Mon exposé s'articulera autour de trois axes : l'origine du projet, ses résultats et ses perspectives.", "My presentation will be structured around three main points: the origins of the project, its results, and its prospects."),
+            ("Intervenante", "Mon exposé s'articulera autour de trois axes. J'aborderai d'abord l'origine du projet, puis ses résultats et ses perspectives.", "My presentation will be structured around three main points. I'll start with the origins of the project, then turn to its results and its prospects."),
             ("Intervenante", "J'en viens maintenant aux résultats. Comme vous pouvez le constater, le nombre de visiteurs a doublé.", "I now come to the results. As you can see, the number of visitors has doubled."),
             ("Auditeur", "Excusez-moi, doublé par rapport à quelle année ?", "Excuse me, doubled compared with which year?"),
             ("Intervenante", "Par rapport à l'année des travaux. Le musée était fermé six mois sur douze.", "Compared with the year of the building work. The museum was closed for six months out of twelve."),
@@ -166,7 +168,7 @@ LESSONS = [
                 accept=["arrive"]),
             gap("Mon exposé s'___ autour de deux axes.", "My talk will be structured around two main points.", ["articulera", "étendra", "appuiera"], "articulera",
                 "« S'articuler autour de » means to be structured around. « S'étendre » and « s'appuyer » take « sur ».",
-                accept=["organisera"]),
+                accept=["organisera", "structurera"]),
             reply("Pourriez-vous préciser ce chiffre ?", "Could you clarify that figure?",
                   ["Bien sûr. Il s'agit du chiffre d'affaires annuel.", "Bien sûr. J'en viens au chiffre d'affaires annuel.", "Bien sûr. Je vous remercie de votre attention."], "Bien sûr. Il s'agit du chiffre d'affaires annuel.",
                   "Of course. It's the annual turnover.", "« Il s'agit de » says what something is. « J'en viens à » moves on to a new point, and thanking the audience ends the talk."),
@@ -186,12 +188,12 @@ LESSONS = [
                     [
                         ("C'est une excellente question.", "That's an excellent question."),
                         ("Si je comprends bien, vous me demandez si…", "If I understand correctly, you're asking whether…"),
-                        ("Je n'ai pas le chiffre exact en tête, mais je vous le communiquerai.", "I don't have the exact figure to hand, but I'll send it to you."),
+                        ("Je n'ai pas le chiffre exact en tête, mais je vous le communiquerai.", "I don't know the exact figure off the top of my head, but I'll send it to you."),
                         ("Cela dépasse un peu le cadre de mon exposé.", "That goes a little beyond the scope of my talk."),
                     ]),
             section("Describing data", "Décrire des données",
                     "The verbs of trends are « augmenter » and « progresser » (rise), « baisser » (fall), « chuter » (plummet), and "
-                    "« se stabiliser » (level off). The amount follows « de », where English has by or nothing: « les ventes ont "
+                    "« se stabiliser » (level off). The amount follows « de », where English has 'by' or nothing: « les ventes ont "
                     "augmenté de 5 % ».",
                     [
                         ("Les ventes ont progressé de 12 % en un an.", "Sales grew by 12% in a year."),
@@ -232,14 +234,15 @@ LESSONS = [
                 accept=["faut"]),
             gap("Je me ___ de vous signaler une erreur.", "I'd like to point out a mistake.", ["permets", "permet", "permis"], "permets",
                 "« Je me permets de » softens a remark."),
-            reply("Qu'est-ce que tu penses de mon texte ?", "What do you think of my text?",
+            reply("Qu'est-ce que tu penses de mon texte ? Vas-y doucement, c'est un premier jet.", "What do you think of my text? Go easy on me, it's a first draft.",
                   ["Il est bien écrit, mais la fin pourrait être plus courte.", "Il est bien écrit, mais tu dois couper la fin.", "La fin est beaucoup trop longue, à mon avis."], "Il est bien écrit, mais la fin pourrait être plus courte.",
                   "It's well written, but the ending could be shorter.", "Something positive first, then a suggestion in the conditional. « Tu dois » gives an order, and the last answer goes straight to the fault."),
             build("Il y a quelques points à améliorer.", "There are a few points to improve.", extra=["de"],
                 why="« À » + infinitive says what remains to be done to something: « des points à améliorer »."),
             build("Peut-être faudrait-il revoir la conclusion.", "Perhaps the conclusion should be revisited.", extra=["que"],
                 why="With « que », there's no inversion: « peut-être qu'il faudrait revoir la conclusion »."),
-            translate("It's not quite what I was expecting.", "Ce n'est pas tout à fait ce que j'attendais.", accept=["Ce n'est pas exactement ce que j'attendais.", "C'est pas tout à fait ce que j'attendais.", "Ce n'est pas tout à fait ce à quoi je m'attendais.", "C'est pas tout à fait ce à quoi je m'attendais."],
+            translate("It's not quite what I was expecting.", "Ce n'est pas tout à fait ce que j'attendais.", accept=["Ce n'est pas exactement ce que j'attendais.", "C'est pas tout à fait ce que j'attendais.", "Ce n'est pas tout à fait ce à quoi je m'attendais.", "C'est pas tout à fait ce à quoi je m'attendais.",
+                              "Ce n'est pas exactement ce à quoi je m'attendais.", "Ce n'est pas vraiment ce que j'attendais."],
                 why="« Pas tout à fait » (not quite) softens the criticism. « Attendre » takes a direct object, so « ce que »."),
         ],
         more=[
@@ -287,10 +290,11 @@ LESSONS = [
         ],
         [
             gap("Ce n'est pas ___, ton idée : on gagne du temps.", "That's a clever idea of yours: it saves time.", ["bête", "intelligent", "malin du tout"], "bête",
-                "« Pas bête » is a litote meaning clever.",
+                "« Pas bête » is litotes: it means clever.",
                 accept=["idiot", "stupide"]),
             gap("Encore dix pages à traduire avant ce soir ? C'est pas ___.", "Another ten pages to translate by tonight? That's far from certain.", ["gagné", "perdu", "donné"], "gagné",
-                "« C'est pas gagné » means it may well not work out. « C'est pas donné » is another litote: it means that something is expensive."),
+                "« C'est pas gagné » means it may well not work out. « C'est pas donné » is litotes too, but it means that something is expensive.",
+                accept=["sûr", "certain"]),
             gap("Tu as cassé le vase ? Bravo, c'est ___ !", "You broke the vase? Well done, very smart!", ["malin", "malheureux", "mauvais"], "malin",
                 "« C'est malin ! » is ironic: it means that was stupid.",
                 accept=["intelligent"]),
@@ -302,18 +306,18 @@ LESSONS = [
             build("Ce n'est pas bête, ton idée.", "That's a clever idea of yours.", extra=["malin"],
                 why="« Pas bête » is praise. « Pas malin » would be a real criticism."),
             build("Elle n'est pas désagréable, cette petite ville.", "This little town is quite pleasant.", extra=["agréable"],
-                why="The litote denies the opposite: « pas désagréable » for quite pleasant. The thing you're talking about can "
+                why="Litotes denies the opposite: « pas désagréable » for quite pleasant. The thing you're talking about can "
                     "come at the end, after a comma."),
-            translate("Fair point.", "C'est pas faux.", accept=["Ce n'est pas faux.", "Pas faux.", "T'as pas tort.", "Tu n'as pas tort.", "Vous n'avez pas tort."],
+            translate("Fair point. (say it with a negative)", "C'est pas faux.", accept=["Ce n'est pas faux.", "Pas faux.", "T'as pas tort.", "Tu n'as pas tort.", "Vous n'avez pas tort."],
                 why="Word for word it's 'it's not false', but it means you agree."),
         ],
         more=[
             section("Understatement in praise", "La litote dans le compliment",
-                    "« Pas mal » can be high praise, and in Québec so can « pas pire ». The trap is « pas terrible »: it doesn't "
-                    "mean not terrible. It means not great, and it's a real criticism.",
+                    "« Pas mal » can be high praise. In Québec you'll also hear « pas pire », which is « pas mal ». The trap is "
+                    "« pas terrible »: it means not great, and it's a real criticism.",
                     [
                         ("Pas mal du tout, ton gâteau.", "Your cake's really good."),
-                        ("Il ne chante pas trop mal.", "He sings rather well."),
+                        ("Il ne chante pas trop mal.", "He's not a bad singer."),
                         ("Elle est pas pire, ta soupe !", "Your soup's pretty good!", "Québec, familier: « pas pire » is « pas mal »."),
                         ("Ce n'était pas terrible, le concert.", "The concert wasn't great."),
                         ("Je ne dis pas non.", "I wouldn't say no."),
@@ -334,7 +338,8 @@ LESSONS = [
         "A connector tells the reader how two ideas fit together, so the wrong one changes the argument. « Or » is not 'or': it "
         "brings in a new fact on which the reasoning turns (now, yet). « En effet » explains or confirms what you've just said, « "
         "d'ailleurs » (besides) adds a further argument, and « dès lors » (therefore) draws the consequence. « Faute de » means for "
-        "lack of, and « quitte à » even if it means. Everyday speech uses most of them less, or more loosely.",
+        "lack of, and « quitte à » even if it means. « En effet » and « d'ailleurs » are common in speech; « or » and « dès lors » "
+        "belong mostly to writing and formal talks.",
         "#or #des-lors #faute-de #quitte-a",
         [
             ("Il devait venir ; or, il n'est jamais arrivé.", "He was supposed to come; yet he never arrived."),
@@ -357,14 +362,14 @@ LESSONS = [
                 "« En effet » confirms by explaining."),
             gap("___ de moyens, le projet a été abandonné.", "For lack of funds, the project was abandoned.", ["Faute", "Quitte", "Défaut"], "Faute",
                 "« Faute de » + noun means for lack of. « Défaut » needs « à » in front: « à défaut de ».",
-                accept=["Par manque"]),
+                accept=["Par manque", "À défaut"]),
             gap("Je vais le lui dire, ___ à le vexer.", "I'm going to tell him, even if it means upsetting him.", ["quitte", "faute", "au risque"], "quitte",
                 "« Quitte à » + infinitive means even if it means. « Au risque » is close in meaning, but takes « de »."),
             reply("Pourquoi n'est-il pas venu ?", "Why didn't he come?",
                   ["Il était malade ; d'ailleurs, il est encore au lit.", "Il était malade ; or, il est venu.", "Il était malade ; quitte à rester au lit."], "Il était malade ; d'ailleurs, il est encore au lit.",
                   "He was ill; in fact, he's still in bed.", "« D'ailleurs » adds a supporting point. « Or » would bring in a fact that contradicts it, and « quitte à » a risk you accept."),
-            build("Faute de temps, nous n'avons pas pu tout voir.", "For lack of time, we couldn't see everything.", extra=["manque"],
-                why="« Faute de » + noun, with no article."),
+            build("Faute de temps, nous n'avons pas pu tout voir.", "For lack of time, we couldn't see everything.", extra=["pour"],
+                why="« Faute de » already means for lack of, so there's no « pour ». The noun takes no article."),
             build("Le dossier est incomplet. Dès lors, il ne peut être accepté.", "The file is incomplete. Therefore it cannot be accepted.", extra=["lorsque"],
                 why="« Dès lors » (therefore) stands alone; « dès lors que » would open a clause. « Pouvoir » can drop « pas » in "
                     "formal French."),
@@ -396,8 +401,8 @@ LESSONS = [
         "Follow conversations full of slang, verlan and youth language.",
         "Suivre une conversation pleine d'argot, de verlan et de langage jeune.",
         "Verlan turns words back to front, syllable by syllable: « l'envers » → « verlan », « louche » → « chelou ». A word of one "
-        "syllable swaps its sounds, as « fou » → « ouf », and « lourd » gives « relou » (annoying). Some verlan is known by "
-        "everyone and used well beyond the young (« un keuf », a cop, « une meuf », a woman, « chelou », weird), though it stays « "
+        "syllable swaps its sounds, as « fou » → « ouf », and « lourd » gives « relou » (annoying). Verlan comes from France, and "
+        "you'll hear little of it in Québec. In France, some of it is known by everyone and used well beyond the young (« un keuf », a cop, « une meuf », a woman, « chelou », weird), though it stays « "
         "familier ». Other words last a few years. At C1, the aim is to understand them all and to use only the ones that fit your "
         "age and the situation.",
         "meuf bosser fric bouffe flipper",
@@ -413,14 +418,14 @@ LESSONS = [
             ("Yanis", "T'as vu le match ? C'était ouf !", "Did you see the match? It was insane!"),
             ("Inès", "Grave ! Mais l'arbitre était trop relou.", "Totally! But the referee was so annoying."),
             ("Yanis", "Ouais, j'ai le seum pour le penalty.", "Yeah, I'm gutted about the penalty."),
-            ("Inès", "Bon, on se capte ce soir ?", "Right, shall we catch up tonight?"),
+            ("Inès", "Bon, on se capte ce soir ?", "Right, shall we meet up tonight?"),
         ],
         [
             gap("« Fou » en verlan, c'est « ___ ».", "The verlan of 'fou' (crazy).", ["ouf", "chelou", "relou"], "ouf",
                 "Verlan swaps the sounds: fou → ouf. « Chelou » comes from « louche », and « relou » from « lourd »."),
             gap("Il me pose dix fois la même question, il est ___.", "He asks me the same question ten times, he's a pain.", ["relou", "chelou", "ouf"], "relou",
                 "« Relou » (from « lourd ») means annoying. « Chelou » is weird, and « ouf » insane.",
-                accept=["lourd", "pénible"]),
+                accept=["lourd", "pénible", "saoulant", "soûlant", "casse-pieds"]),
             gap("On a perdu la finale, j'ai le ___.", "We lost the final, I'm gutted.", ["seum", "relou", "moral"], "seum",
                 "« Avoir le seum » means to be gutted or bitter."),
             reply("C'était comment, le concert ?", "How was the concert?",
@@ -432,15 +437,15 @@ LESSONS = [
             build("C'est chelou, ce truc.", "That's weird.", extra=["relou"],
                 why="« Chelou » is weird; « relou » is annoying."),
             build("On se capte plus tard ?", "Catch you later?", extra=["capté"],
-                why="« On » takes the present here: « on se capte », as in « on se voit »."),
+                why="The present is enough for a plan, as in « on se voit demain ? ». « Capté » is the participle."),
             translate("It's doing my head in.", "Ça me saoule.",
-                      accept=["Ça me soûle.", "Ça me soule.", "Ça me gonfle.", "Ça me gave.", "Ça me rend dingue.", "Ça me prend la tête.", "Ça me tape sur les nerfs."],
+                      accept=["Ça me soûle.", "Ça me soule.", "Ça me gonfle.", "Ça me gave.", "Ça me rend dingue.", "Ça me prend la tête.", "Ça me tape sur les nerfs.", "Ça me tape sur le système.", "Ça me casse les pieds."],
                 why="« Saouler » is literally to make drunk. Something that « te saoule » gets on your nerves."),
         ],
         more=[
             section("Everyday slang for all ages", "L'argot courant",
-                    "Some slang is used by everyone, including in casual conversation at work: « bosser », « un boulot », « la bouffe » (food), "
-                    "« le fric » (money), « un mec » (a guy), « flipper » (to be scared).",
+                    "In France, some slang is used at any age, including in casual conversation at work: « bosser », « un boulot », « la bouffe » (food), "
+                    "« le fric » (money), « un mec » (a guy), « flipper » (to be scared). « Bosser », « un mec », and « flipper » are region-specific to France.",
                     [
                         ("J'ai plus de fric.", "I've got no money left.", "The s of « plus » is silent here, which tells the listener that none is left."),
                         ("La bouffe était bonne ?", "Was the food good?"),
@@ -449,7 +454,7 @@ LESSONS = [
                     ]),
             section("When not to use it", "Quand l'éviter",
                     "Slang that sounds natural from a teenager can sound forced from an adult learner, and it's out of place in any "
-                    "formal setting. Every slang word has a neutral one that works everywhere, so learn the two together.",
+                    "formal setting. Nearly every slang word has a neutral one that works everywhere, so learn the two together.",
                     [
                         ("C'est vraiment bizarre.", "That's really strange.", "Neutral for « chelou »."),
                         ("Il est un peu pénible.", "He's a bit annoying.", "Neutral for « relou »."),
@@ -464,8 +469,9 @@ LESSONS = [
         "Beyond « il faut que », the subjunctive turns up in three places where English gives you no warning. The first is after a "
         "superlative, « le seul », « le premier », or « le dernier »: « c'est le meilleur film que j'aie vu ». The second is a "
         "relative clause about someone or something that may not exist: « je cherche quelqu'un qui sache coder ». The third is "
-        "after « quoi que » (whatever), « qui que » (whoever), and « où que » (wherever). In conversation you'll often hear the "
-        "indicative in the first two; the third always takes the subjunctive.",
+        "after « quoi que » (whatever), « qui que » (whoever), and « où que » (wherever). The first two can also take the "
+        "indicative, as you'll often hear in conversation; the third can't. One common phrase always takes the indicative: "
+        "« c'est la première fois que je viens ».",
         "#quoique seul premier chercher",
         [
             ("C'est le meilleur livre que j'aie jamais lu.", "It's the best book I've ever read."),
@@ -477,26 +483,28 @@ LESSONS = [
         ],
         [
             ("Recruteur", "Nous cherchons quelqu'un qui connaisse bien le marché canadien.", "We're looking for someone who knows the Canadian market well."),
-            ("Candidate", "C'est justement le domaine que je connais le mieux.", "That's precisely the area I know best."),
+            ("Candidate", "C'est justement un domaine que je connais bien.", "That happens to be an area I know well."),
             ("Recruteur", "Vous seriez la première candidate qui ait vraiment travaillé là-bas.", "You'd be the first candidate who has actually worked there."),
             ("Candidate", "Quoi qu'il en soit, je suis prête à relever le défi.", "In any case, I'm ready to take on the challenge."),
         ],
         [
-            gap("C'est le plus beau paysage que j'___ vu.", "It's the most beautiful landscape I've seen. (careful French)", ["aie", "aies", "aurais"], "aie",
+            gap("C'est le plus beau paysage que j'___ vu.", "It's the most beautiful landscape I've seen. (with the subjunctive)", ["aie", "aies", "aurais"], "aie",
                 "After a superlative, the relative clause usually takes the subjunctive: que j'aie vu. « aies » is the form for « tu »."),
-            gap("Je cherche quelqu'un qui ___ parler chinois.", "I'm looking for someone who can speak Chinese. (careful French)", ["sache", "saches", "savoir"], "sache",
-                "The person may not exist, so careful French uses the subjunctive. You'll also hear « qui sait »."),
+            gap("Je cherche quelqu'un qui ___ parler chinois.", "I'm looking for someone who can speak Chinese. (with the subjunctive)", ["sache", "saches", "savoir"], "sache",
+                "The person may not exist, so careful French uses the subjunctive. You'll also hear « qui sait ».",
+                accept=["puisse"]),
             gap("Quoi que tu ___, ne lui dis rien.", "Whatever you do, don't tell him anything.", ["fasses", "fais", "feras"], "fasses",
                 "« Quoi que » (in two words) takes the subjunctive."),
             gap("Je connais quelqu'un qui ___ parler chinois.", "I know someone who can speak Chinese.", ["sait", "sache", "savoir"], "sait",
-                "This person exists, so the indicative."),
+                "This person exists, so the indicative.",
+                accept=["peut"]),
             reply("Et si je déménage à l'autre bout du monde ?", "What if I move to the other side of the world?",
                   ["Où que tu ailles, on restera amis.", "Où que tu vas, on restera amis.", "Quoi que tu ailles, on restera amis."], "Où que tu ailles, on restera amis.",
                   "Wherever you go, we'll stay friends.", "« Où que » (wherever) takes the subjunctive: « que tu ailles ». « Quoi que » is whatever, so it doesn't go with « aller »."),
             build("Où que tu ailles, je te suivrai.", "Wherever you go, I'll follow you.", extra=["vas"],
                 why="« Où que » always takes the subjunctive: « que tu ailles »."),
             build("Tu es la seule personne qui puisse m'aider.", "You're the only person who can help me.", extra=["puissent"],
-                why="After « la seule », the subjunctive. The subject is « la seule personne », so the verb is singular."),
+                why="After « la seule », the subjunctive. The verb agrees with « la seule personne », so it's singular."),
             translate("Whatever you do, I'll support you.", "Quoi que tu fasses, je te soutiendrai.", accept=["Quoi que vous fassiez, je vous soutiendrai.",
                               "Quoi que tu fasses, je te soutiens.", "Quoi que vous fassiez, je vous soutiens.",
                               "Quoi que tu fasses, je vais te soutenir.", "Quoi que vous fassiez, je vais vous soutenir.",
@@ -526,14 +534,14 @@ LESSONS = [
         "c1-essay", "Write an argued essay", "Rédiger une dissertation",
         "Set out a question, argue both sides and reach a nuanced conclusion in formal French.",
         "Poser une question, argumenter des deux côtés et aboutir à une conclusion nuancée dans un français soutenu.",
-        "« Une dissertation » is an essay, not a dissertation, which is « un mémoire ». The introduction turns the subject into a "
+        "« Une dissertation » is an essay. A university dissertation is « un mémoire », or « une thèse » for a doctorate. The introduction turns the subject into a "
         "question, « la problématique », and announces the plan. Unlike an English introduction, it doesn't give your answer: you "
         "work towards it in two or three parts and state it in the conclusion. The classic plan is « thèse, antithèse, synthèse »: "
         "one view, the opposite view, then a position that goes beyond both. In Québec, cégep students write « la dissertation "
         "critique », which takes a position on a given statement and defends it.",
         "dissertation thèse argument conclusion introduction plan démontrer #certes #d-une-part-d-autre-part #en-definitive #dans-la-mesure-ou",
         [
-            ("On peut se demander dans quelle mesure le progrès technique rend plus libre.", "One may ask to what extent technical progress makes us freer."),
+            ("On peut se demander dans quelle mesure le progrès technique nous rend plus libres.", "One may ask to what extent technical progress makes us freer."),
             ("Il convient tout d'abord de définir les termes du sujet.", "First of all, the terms of the question need defining."),
             ("Certes, le numérique facilite l'accès au savoir, mais il ne garantit pas la réflexion.", "Admittedly, digital technology makes knowledge easier to reach, but it doesn't guarantee thought."),
             ("Force est de constater que les inégalités persistent.", "One has to acknowledge that inequality persists."),
@@ -552,7 +560,7 @@ LESSONS = [
                 "« Certes… mais » concedes a point before answering it. « Car » gives a reason and « donc » a consequence."),
             gap("Force est de ___ que le projet a échoué.", "One has to acknowledge that the project failed.", ["constater", "contester", "consulter"], "constater",
                 "« Force est de constater que » is the set phrase: one can't deny that. « Contester » is to dispute, and « consulter » to consult.",
-                accept=["reconnaître"]),
+                accept=["reconnaître", "convenir"]),
             gap("On peut se demander dans quelle ___ cette loi est juste.", "One may ask to what extent this law is fair.", ["mesure", "étendue", "manière"], "mesure",
                 "« Dans quelle mesure » means to what extent, the usual way to frame an essay question. « L'étendue » is extent in the sense of size, and « manière » goes with « de »: « de quelle manière »."),
             reply("Comment je passe de la première à la deuxième partie ?", "How do I move from the first part to the second?",
@@ -565,7 +573,7 @@ LESSONS = [
             build("Il convient de définir les termes du sujet.", "The terms of the question need defining.", extra=["faut"],
                 why="« Il convient de » takes « de » before the infinitive; « il faut » doesn't."),
             translate("To what extent is this true?", "Dans quelle mesure est-ce vrai ?",
-                      accept=["Dans quelle mesure cela est-il vrai ?", "Dans quelle mesure c'est vrai ?", "Dans quelle mesure est-ce que c'est vrai ?"],
+                      accept=["Dans quelle mesure cela est-il vrai ?", "Dans quelle mesure c'est vrai ?", "Dans quelle mesure est-ce que c'est vrai ?", "Jusqu'à quel point est-ce vrai ?"],
                       why="« Dans quelle mesure » is to what extent; in an essay, keep the inversion."),
         ],
         more=[
@@ -618,8 +626,8 @@ LESSONS = [
             gap("___ du 1er mars, les horaires changent.", "From 1 March, opening hours change.", ["À compter", "Au compte", "En comptant"], "À compter",
                 "« À compter du » (from) introduces a starting date.",
                 accept=["À partir", "À dater"]),
-            gap("___ de paiement, votre abonnement sera suspendu.", "Failing payment, your subscription will be suspended.", ["Faute", "Manque", "Sauf"], "Faute",
-                "« Faute de » + noun means if there isn't. « Sauf » would mean except.",
+            gap("___ de paiement, votre abonnement sera suspendu.", "Failing payment, your subscription will be suspended.", ["Faute", "Défaut", "Sauf"], "Faute",
+                "« Faute de » + noun means for lack of: here, if you don't pay. « Défaut » needs « à » in front: « à défaut de ». « Sauf » would mean except.",
                 accept=["À défaut", "En l'absence"]),
             reply("Qu'est-ce que ça veut dire, « le cas échéant » ?", "What does 'le cas échéant' mean?",
                   ["Si c'est nécessaire, si ça s'applique.", "À la date limite.", "En cas d'erreur."], "Si c'est nécessaire, si ça s'applique.",
@@ -636,7 +644,9 @@ LESSONS = [
                               "Merci de nous répondre dans les meilleurs délais.", "Veuillez répondre le plus rapidement possible.",
                               "Veuillez répondre le plus tôt possible.", "Veuillez répondre dès que possible.",
                               "Merci de répondre dès que possible.", "Merci de nous répondre dès que possible.",
-                              "Veuillez répondre au plus vite.", "Merci de répondre au plus vite."],
+                              "Veuillez répondre au plus vite.", "Merci de répondre au plus vite.",
+                              "Veuillez répondre dans les plus brefs délais.", "Veuillez nous répondre dans les plus brefs délais.",
+                              "Merci de répondre dans les plus brefs délais.", "Merci de nous répondre dans les plus brefs délais."],
                       why="« Veuillez » + infinitive and « dans les meilleurs délais » are the official way to say it."),
         ],
         more=[
@@ -699,7 +709,7 @@ LESSONS = [
             build("Le directeur a reconnu une erreur.", "The director admitted a mistake.", extra=["nié"],
                 why="« Reconnaître une erreur » is to admit it; « nier » would be the opposite."),
             translate("She stressed that it was urgent.", "Elle a souligné que c'était urgent.",
-                      accept=["Elle a insisté sur le fait que c'était urgent.", "Elle a souligné l'urgence.", "Elle a souligné le fait que c'était urgent."],
+                      accept=["Elle a insisté sur le fait que c'était urgent.", "Elle a souligné l'urgence.", "Elle a insisté sur l'urgence.", "Elle a souligné le fait que c'était urgent."],
                       why="« Souligner » is to stress or underline a point."),
         ],
         more=[
@@ -707,7 +717,7 @@ LESSONS = [
                     "Most take the indicative: « il affirme que c'est vrai ». « Nier que » often takes the subjunctive: « il nie que ce soit "
                     "vrai ». With one subject, use the infinitive: « il nie avoir menti », « elle reconnaît s'être trompée ».",
                     [
-                        ("Il nie que ce soit de sa faute.", "He denies that it's his fault."),
+                        ("Il nie que ce soit sa faute.", "He denies that it's his fault."),
                         ("Elle reconnaît s'être trompée.", "She admits she was wrong."),
                         ("Ils affirment que les chiffres sont exacts.", "They state that the figures are correct."),
                     ]),

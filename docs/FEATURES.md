@@ -288,7 +288,7 @@ The work is split behind `WordMarker`: `WordIndex` knows every spelling, `Expres
 
 Code: `ui/entry`, `data/WordSentences.kt`, `core/text/SentencePairs.kt`.
 
-The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next. Then come the common mistakes about it, the constructions and expressions that use it, and **Where you'll meet it**. These are looked up in the decks, lessons, and texts and can take a moment longer, so nothing above them moves under a finger.
+The page leads with the word, its meaning, and **Add to my cards**, or how its cards are doing once it is in them. Its synonyms, opposites, and examples come next. Then come the common mistakes about it, the constructions, linking words, and expressions that use it, and **Where you'll meet it**. These are looked up in the decks, lessons, and texts and can take a moment longer, so nothing above them moves under a finger.
 
 #### Constructions and expressions
 
@@ -827,6 +827,7 @@ Code: `data/ReminderSchedule.kt`, `reminders/Reminders.kt` in the app.
 One periodic WorkManager job for each reminder time, up to five.
 
 - With a routine, a reminder lists what is left of the day's routine, and nothing once that is done. Without one, it notifies only while the daily goal is unmet and cards are waiting. It asks `RoutineTracker.now()`, which counts the day afresh, since the app may last have looked at it before a night asleep.
+- Opening the app takes away the notification that is showing. A word looked up over another app leaves it.
 - Notifications can be turned off in the system's settings while the reminder stays on in OuiLearn. Settings and the routine page then say so under the reminder, with a way to those settings (`RemindersOff`).
 - The app applies the setting on every start. It only schedules a job again when its time changed or it has drifted from it, so a reminder that Android runs a little late isn't dropped.
 - A daily job repeats 24 hours after its last run, so a change of the clocks, or a run Android held back, would move it until the app next started. So each reminder, once it has run, has the jobs checked against the clock a minute later (`RealignWorker`). A change of the time or the time zone does the same at once (`ClockChangeReceiver`).

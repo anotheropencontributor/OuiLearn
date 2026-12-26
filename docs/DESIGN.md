@@ -75,7 +75,7 @@ Lexique marks words like *poêle* or *poste* as epicene because it does not sepa
 
 ### Levels
 
-The setup asks for a level, but all levels stay enabled. The level decides the order of new cards: cards at or above the learner's level come first, easier ones later. Within a level, the most frequent words come first, with an expression or idiom from the core deck after every four words. A beginner's first cards are a few phrases to use at once, such as « bonjour » and « merci », and the first numbers. The learner can change how often expressions come, or shuffle each level instead.
+The setup asks for a level, but all levels stay enabled. The level decides the order of new cards: cards at or above the learner's level come first, easier ones later. Within a level, the most frequent words come first, with an expression or idiom from the core deck after every four words. A beginner's first cards are a few phrases to use at once, such as « bonjour » and « merci », and the first numbers. Their first forty words are picked by hand, because the most frequent ones are nearly all verbs and small words, and nobody can say much with those alone. After that the order is by frequency. The learner can change how often expressions come, or shuffle each level instead.
 
 Above A1, the learner can sort the easier words quickly: learn it, not sure, I know it, or don't show again. A B2 learner can still have gaps in A2 vocabulary, and hiding easier cards would leave those gaps open. The words just below the learner's level come up first there, since someone who knows them knows « bonjour » too.
 

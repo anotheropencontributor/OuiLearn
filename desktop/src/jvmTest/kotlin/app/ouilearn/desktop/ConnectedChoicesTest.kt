@@ -13,9 +13,12 @@ package app.ouilearn.desktop
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -24,9 +27,12 @@ import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ConnectedChoice
@@ -45,6 +51,7 @@ import java.util.Locale
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -108,5 +115,35 @@ class ConnectedChoicesTest {
         onNodeWithContentDescription("To review 0").assertIsNotEnabled().performClick()
         onNodeWithContentDescription("New 12").assertIsNotSelected().performClick()
         runOnIdle { assertEquals(listOf(2), picked) }
+    }
+
+    /** Tens of thousands of cards on a small phone with the largest text: a count never breaks in the middle or is cut off. */
+    @Test
+    fun aLongCountStaysOnOneLine() {
+        for ((width, scale) in listOf(288.dp to 2f, 328.dp to 1.5f, 328.dp to 1f)) runComposeUiTest {
+            val icon = ImageVector.Builder("mark", 18.dp, 18.dp, 18f, 18f).build()
+            val counts = listOf("23,691", "4,912", "28,603")
+            setContent {
+                CompositionLocalProvider(LocalDensity provides Density(1f, scale)) {
+                    Box(Modifier.width(width)) {
+                        ConnectedChoices(
+                            choices = listOf(ConnectedChoice("Words", icon, 23_691), ConnectedChoice("Expressions", icon, 4_912), ConnectedChoice("Everything", icon, 28_603)),
+                            selected = 0,
+                            onSelect = {},
+                        )
+                    }
+                }
+            }
+            val drawn = counts.map { count ->
+                val layouts = mutableListOf<TextLayoutResult>()
+                onNode(hasText(count), useUnmergedTree = true).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action!!(layouts)
+                layouts.single()
+            }
+            drawn.forEachIndexed { i, it ->
+                assertEquals(1, it.lineCount, "${counts[i]} at $width, text $scale")
+                assertTrue(it.multiParagraph.maxIntrinsicWidth <= it.layoutInput.constraints.maxWidth, "${counts[i]} is cut off at $width, text $scale")
+            }
+            assertEquals(1, drawn.map { it.layoutInput.style.fontSize }.distinct().size, "one size at $width, text $scale")
+        }
     }
 }

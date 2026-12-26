@@ -133,7 +133,7 @@ class LessonRoundsTest : RoundTests() {
                 waitForIdle()
             }
             // A word the lesson doesn't list may be right; one of its own wrong choices isn't.
-            type("supprimé")
+            type("déprogrammé")
             assertTrue(shows("Count it as right"), "${texts()}")
             press("Next")
             waitForIdle()

@@ -262,7 +262,8 @@
       "Je suis impatient !",
       "Je suis impatiente !",
       "Je m'en réjouis !",
-      "J'ai très hâte !"
+      "J'ai très hâte !",
+      "J'ai trop hâte !"
      ],
      "why": "« J'ai hâte ! » is the everyday way to look forward to something. « Je suis impatient » also works and agrees with who is speaking."
     }
@@ -493,7 +494,7 @@
       "les"
      ],
      "answer": "les",
-     "why": "Payer takes the thing directly: payer les boissons. You only use pour when saying who you paid for: payer pour quelqu'un."
+     "why": "Payer takes the thing directly: payer les boissons. « Payer pour » is for the person you pay for (payer pour quelqu'un), or for the thing when you give the amount: payer dix euros pour un livre."
     },
     {
      "prompt": "Listen to me!",
@@ -693,6 +694,9 @@
     {
      "prompt": "the current government",
      "answer": "le gouvernement actuel",
+     "accept": [
+      "l'actuel gouvernement"
+     ],
      "why": "Actuel means 'current' or 'present', so le gouvernement actuel is the one in power now."
     }
    ]
@@ -1275,7 +1279,7 @@
       "pour"
      ],
      "answer": "pour",
-     "why": "Pour is for a planned length of time, usually with partir, venir or aller. Pendant describes how long something lasts or lasted."
+     "why": "Pour is for a planned length of time, usually with partir, venir or aller. « Pendant le week-end » would say when you leave."
     },
     {
      "prompt": "She's been ill for a week. → Elle est malade ___ une semaine.",
@@ -1410,7 +1414,7 @@
    "level": "A2",
    "title": "Je suis allé: verbs that take être",
    "summary": "Most verbs use avoir in the passé composé, but not all.",
-   "explanation": "A small group of verbs, mostly of movement and change of state, take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». Marcher, courir, and grandir keep avoir. With the verbs in the list, the past participle agrees with the subject: « elle est partie ». Sortir, entrer, monter, descendre, rentrer, retourner, and passer take avoir when they have an object: « elle est sortie », but « elle a sorti la poubelle » (she took the bin out).",
+   "explanation": "A small group of verbs, mostly of movement and change of state, take être: aller, venir, arriver, partir, entrer, sortir, monter, descendre, passer, rester, tomber, naître, mourir, devenir, retourner, and their compounds (revenir, rentrer). All reflexive verbs do too: « je me suis levé ». Marcher, courir, and grandir keep avoir. With the verbs in the list, the past participle agrees with the subject: « elle est partie ». Sortir, entrer, monter, descendre, rentrer, retourner, and passer take avoir when they have an object: « elle est sortie », but « elle a sorti la poubelle » (she took the bin out).",
    "examples": [
     {
      "wrong": "J'ai allé au cinéma.",
@@ -1947,7 +1951,7 @@
    "level": "B1",
    "title": "An or année, soir or soirée?",
    "summary": "The short word counts or marks a point; the long one is the time and what fills it.",
-   "explanation": "« An, jour, matin, soir » count or mark a point in time: « vingt ans », « tous les jours », « ce soir ». « Année, journée, matinée, soirée » stress the stretch of time or what happens in it, and go with words such as « toute », « bonne », « chaque », « plusieurs » and « quelques »: « toute la journée », « bonne année », « chaque année », « la deuxième année ».",
+   "explanation": "« An, jour, matin, soir » count or mark a point in time: « vingt ans », « tous les jours », « ce soir ». « Année, journée, matinée, soirée » stress the stretch of time or what happens in it, and go with « toute » and « bonne »: « toute la journée », « bonne soirée ». « Chaque », « plusieurs », and « quelques » go with « année », but with the short « jour », « matin », and « soir »: « chaque année », « chaque jour ».",
    "examples": [
     {
      "wrong": "J'ai travaillé tout le jour.",
@@ -2617,7 +2621,7 @@
    "level": "A1",
    "title": "J'aime, not « je aime »",
    "summary": "Short words lose their vowel before a vowel.",
-   "explanation": "Je, me, te, se, le, la, de, ne and que drop their vowel before a word that starts with a vowel or a silent h, and take an apostrophe: j'aime, l'hôtel, je n'ai pas, qu'il. Ce does it before est and était: c'est, c'était. Si only does this before il and ils: s'il, but si elle. It isn't optional, in speech or in writing.",
+   "explanation": "Je, me, te, se, le, la, de, ne and que drop their vowel before a word that starts with a vowel or a silent h, and take an apostrophe: j'aime, l'hôtel, je n'ai pas, qu'il. The h is never heard, but a few words in h count as starting with a consonant, so nothing drops: le haricot, le héros. Ce does it before est and était: c'est, c'était. Si only does this before il and ils: s'il, but si elle. It isn't optional, in speech or in writing.",
    "examples": [
     {
      "wrong": "Je aime le sport.",
@@ -2662,7 +2666,11 @@
      "accept": [
       "S'il vient, appelez-moi.",
       "S'il vient, téléphone-moi.",
-      "S'il vient, téléphonez-moi."
+      "S'il vient, téléphonez-moi.",
+      "Appelle-moi s'il vient.",
+      "Appelez-moi s'il vient.",
+      "Téléphone-moi s'il vient.",
+      "Téléphonez-moi s'il vient."
      ],
      "why": "« Si » becomes « s' » before « il »."
     }
@@ -2761,18 +2769,20 @@
       "Je t'appellerai mardi.",
       "Je vous appellerai mardi.",
       "Je te téléphone mardi.",
-      "Je vous téléphone mardi."
+      "Je vous téléphone mardi.",
+      "Je vais t'appeler mardi.",
+      "Je vais vous appeler mardi."
      ],
      "why": "One particular Tuesday takes no article and no word for 'on'. « Le mardi » would mean every Tuesday."
     },
     {
-     "prompt": "On Sundays I sleep late.",
-     "answer": "Le dimanche, je dors tard.",
+     "prompt": "On Sundays I get up late.",
+     "answer": "Le dimanche, je me lève tard.",
      "accept": [
-      "Le dimanche je dors tard.",
-      "Je dors tard le dimanche.",
-      "Tous les dimanches, je dors tard.",
-      "Le dimanche, je fais la grasse matinée."
+      "Je me lève tard le dimanche.",
+      "Tous les dimanches, je me lève tard.",
+      "Le dimanche, je fais la grasse matinée.",
+      "Je fais la grasse matinée le dimanche."
      ],
      "why": "« Le dimanche » means every Sunday."
     }
@@ -2948,7 +2958,7 @@
    "level": "A2",
    "title": "Présenter quelqu'un = to introduce someone",
    "summary": "Introduire means to insert or bring in.",
-   "explanation": "To introduce one person to another is « présenter »: « je te présente ma sœur ». « Introduire » means to put something in (introduire une carte, a key, a coin) or to bring something new in (introduire une mode, a fashion). « Se présenter » is to introduce yourself.",
+   "explanation": "To introduce one person to another is « présenter »: « je te présente ma sœur ». « Introduire » means to put something in (« introduire une carte », a card) or to bring something new in (« introduire une mode », a fashion). « Se présenter » is to introduce yourself.",
    "examples": [
     {
      "wrong": "Je t'introduis mon ami Paul.",
@@ -3392,7 +3402,7 @@
     {
      "wrong": "Du café est un croissant.",
      "right": "Du café et un croissant.",
-     "en": "A coffee and a croissant."
+     "en": "Some coffee and a croissant."
     }
    ],
    "drills": [
@@ -3741,7 +3751,7 @@
    "level": "B1",
    "title": "Tu me manques = I miss you",
    "summary": "With manquer, the person missed is the subject.",
-   "explanation": "« Manquer à » works the other way round from 'to miss': the person you miss is the subject. « Tu me manques » is I miss you (you are lacking to me). « Je te manque » is you miss me. « Mes amis me manquent » is I miss my friends.",
+   "explanation": "« Manquer à » works the other way round from 'to miss': the person you miss is the subject. « Tu me manques » is I miss you (you are lacking to me). « Je te manque » is you miss me. « Mes amis me manquent » is I miss my friends. To miss a bus or a chance works as in English, without « à »: « j'ai manqué le bus ».",
    "examples": [
     {
      "wrong": "Je manque toi.",
@@ -4040,7 +4050,11 @@
      "accept": [
       "On est retournés au même hôtel.",
       "On est retourné au même hôtel.",
-      "Nous sommes retournées au même hôtel."
+      "Nous sommes retournées au même hôtel.",
+      "Nous sommes retournés dans le même hôtel.",
+      "On est retournés dans le même hôtel.",
+      "On est retourné dans le même hôtel.",
+      "Nous sommes retournées dans le même hôtel."
      ],
      "why": "Going back to a place: « retourner », with être."
     }
@@ -5631,7 +5645,7 @@
    "level": "A1",
    "title": "Lundi and janvier take a small letter",
    "summary": "Days and months aren't capitalised.",
-   "explanation": "English writes Monday and January with a capital letter. French writes « lundi » and « janvier » in small letters, except at the start of a sentence, and so does the top of a letter: « Paris, le 4 janvier 2027 ».",
+   "explanation": "English writes Monday and January with a capital letter. French writes « lundi » and « janvier » in small letters, except at the start of a sentence. The date at the top of a letter follows the same rule: « Paris, le 4 janvier 2027 ».",
    "examples": [
     {
      "wrong": "On se voit Lundi ?",

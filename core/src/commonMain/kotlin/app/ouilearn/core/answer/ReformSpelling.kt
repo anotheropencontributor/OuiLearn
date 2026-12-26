@@ -72,6 +72,8 @@ object ReformSpelling {
      * bring back to [word] (« connaître » for « connaitre »). Some are not words at all.
      */
     fun spellings(word: String): List<String> {
+        // Each « i » and « u » gives a spelling, so a pasted line without spaces would give thousands.
+        if (word.length > LONGEST_WORD) return emptyList()
         val reformed = key(word, typed = false)
         val out = ArrayList<String>()
         fun add(spelling: String) {
@@ -240,6 +242,9 @@ object ReformSpelling {
     )
 
     private val OLD_PLURALS = JOINED_PLURALS.entries.associate { (old, new) -> new to old }
+
+    /** Longer than any French word, compounds with hyphens included. */
+    private const val LONGEST_WORD = 60
 
     private const val VERB_ENDINGS =
         "e|es|ent|er|ons|ez|ais|ait|ions|iez|aient|ant|é|ée|és|ées|ai|as|a|âmes|âtes|èrent|" +

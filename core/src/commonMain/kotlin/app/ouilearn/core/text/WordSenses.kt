@@ -514,8 +514,17 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
      */
     private fun seesObject(text: String, tokens: List<Token>, i: Int, before: String?): Boolean {
         if (before in OBJECT_BEFORE_VERB) return true
+        // « Elle vit avec horreur que la porte était ouverte », « il vit avec surprise son frère entrer », « il vit très bien que ».
+        if (i + 3 < tokens.size && joinable(text, tokens, i, 4)) {
+            val then = tokens[i + 3].text
+            val that = then == "que" || then == "qu"
+            when (tokens[i + 1].text) {
+                "avec" -> if ((that || (then in DETERMINERS && then !in NOUN_FOLLOWS)) && words.candidates(tokens[i + 2].text).firstOrNull()?.isNoun() == true) return true
+                "très", "assez" -> if (that) return true
+            }
+        }
         var j = i + 2
-        while (j < tokens.size && joinable(text, tokens, j - 1, 2)) {
+        while (j < minOf(tokens.size, i + SEEN_REACH) && joinable(text, tokens, j - 1, 2)) {
             val word = tokens[j].text
             if (word in CLAUSE_STARTERS) return false
             val previous = tokens[j - 1].text
@@ -766,6 +775,8 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         private val ADVERBS_AFTER_LIVES = setOf("ici", "là", "encore", "toujours")
         private val DEFINITE_ARTICLES = setOf("le", "la", "l", "les")
         /** What starts the thing seen further on: « il vit dans ses yeux une grande peur », « vit dans l'ombre deux oreilles ». */
+        /** How far on it is looked for, so that a text without marks stays quick. */
+        private const val SEEN_REACH = 60
         private val SEEN_START = setOf(
             "un", "une", "quelque", "quelques", "plusieurs", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix",
         )

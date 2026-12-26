@@ -153,7 +153,9 @@ class WordMarker(
                 i++
                 continue
             }
-            val word = senses.pick(text, tokens, i)?.let { senses.withoutNames(text, token, it) }
+            // « Où vous rendez-vous ? » asks where someone goes. « Un rendez-vous » is one word.
+            val goes = token.text == "rendez-vous" && i > 0 && tokens[i - 1].text == "vous" && joinable(text, tokens, i - 1, 2)
+            val word = if (goes) null else senses.pick(text, tokens, i)?.let { senses.withoutNames(text, token, it) }
             if (word != null || '-' !in token.text) {
                 out += TextWord(token.start, token.end, token.text, word, word?.let { senses.other(text, tokens, i, it) })
             } else {

@@ -522,8 +522,11 @@ class WordMarkerTest {
             "Elle vit à Paris avec une amie.", "Il vit à Lyon trois mois par an.", "Il vit à Paris depuis un an.", "Elle vit encore chez ses parents.",
             "Il vit ici le jour et travaille la nuit.", "Il vit en France la semaine.", "Tout flatteur vit aux dépens de celui qui l'écoute.",
             "Il vit seul à la campagne.", "Elle vit dans une maison où il y a un jardin.",
-            "Je sais où elle vit.", "Où vit ton frère ?", "La tortue vit longtemps.", "Elle vit avec une amie.",
+            "Je sais où elle vit.", "Où vit ton frère ?", "La tortue vit longtemps.", "Elle vit avec une amie.", "Elle vit avec simplicité.",
         )) assertEquals("lx-vivre-verb", id(lives, "vit"), lives)
+        for (saw in listOf("Elle vit avec horreur que la porte était ouverte.", "Il vit avec surprise son frère entrer.", "Il vit très bien que tout était fini.")) {
+            assertEquals("lx-voir-verb", id(saw, "vit"), saw)
+        }
         assertEquals("lx-avoir-verb", id("Il nie l'avoir vu.", "avoir"))
         assertEquals("lx-drole-adj", id("C'est un drôle de truc.", "drôle"))
         assertEquals("lx-revoir-verb", id("Il revit son père à la gare.", "revit"))
@@ -1014,6 +1017,36 @@ class WordMarkerTest {
             "Je suis brûlé." to "suis brûlé=tp-etre-brule",
             "C'est chaud !" to "C'est chaud=tp-c-est-chaud",
             "Bon appétit !" to "Bon appétit=bon-appetit",
+            "La page est régulièrement mise à jour." to "mise à jour=tp-mettre-a-jour",
+            "Les listes n'ont pas encore été mises à jour." to "mises à jour=tp-mettre-a-jour",
+            "Une fois mise à jour, la page s'ouvre." to "mise à jour=tp-mettre-a-jour",
+            "Il faut installer la dernière mise à jour." to "mise à jour=tp-mise-a-jour",
+            "Elle nous en veut encore." to "nous=grammar:nous en veut=en-vouloir-a",
+            "Ne nous en voulez pas." to "nous=grammar:nous en voulez=en-vouloir-a",
+            "Les voisins nous en veulent." to "nous=grammar:nous en veulent=en-vouloir-a",
+            "Je ne vous en veux pas." to "vous=grammar:vous en veux=en-vouloir-a",
+            "Tu ne peux pas m'en vouloir." to "m'=grammar:me en vouloir=en-vouloir-a",
+            "M'en veux-tu ?" to "M'=grammar:me en veux-tu=en-vouloir-a",
+            "À qui en veux-tu ?" to "en veux-tu=en-vouloir-a",
+            "Te rends-tu compte ?" to "Te rends-tu compte=se-rendre-compte",
+            "Vous rendez-vous compte de cela ?" to "Vous rendez-vous compte de=se-rendre-compte",
+            "S'en va-t-il ?" to "S'en va-t-il=s-en-aller",
+            "Où vous rendez-vous ?" to "rendez=lx-rendre-verb vous=grammar:vous",
+            "J'ai un rendez-vous." to "rendez-vous=lx-rendez-vous-noun",
+            "Y a-t-il du pain ?" to "Y a-t-il=il-y-a",
+            "De quoi s'agit-il ?" to "s'agit-il=il-s-agit-de",
+            "Il y a tellement de monde." to "Il y a=il-y-a tellement=lx-tellement-adv",
+            "On a tout le temps des problèmes." to "tout le temps=tout-le-temps",
+            "Je ne pars pas tant que ça dure." to "tant que=tant-que",
+            "Tant que ça te plaît, continue." to "Tant que=tant-que",
+            "Bon, à plus dans le bus." to "à plus=tp-a-plus",
+            "Lâche pas la patate !" to "Lâche pas=lache-pas",
+            "Es-tu brûlé ?" to "Es-tu brûlé=tp-etre-brule",
+            "Tu vas être brûlé." to "être brûlé=tp-etre-brule",
+            "Je ne sais pas où est Marie." to "où est=ou-est",
+            "Je tiens à mes amis." to "tiens à=tenir-a",
+            "J'ai beau essayer, rien ne marche." to "ai beau=avoir-beau",
+            "Ça me casse les pieds de devoir attendre." to "casse les pieds=casser-les-pieds",
         )
         for ((text, expected) in found) assertTrue(" $expected " in opened(text), "« $text »: ${opened(text)}")
         val apart = listOf(
@@ -1052,6 +1085,36 @@ class WordMarkerTest {
             "en-vouloir-a" to "Je vais m'en vouloir.",
             "en-vouloir-a" to "Il ne faut pas t'en vouloir.",
             "grammar:ne... plus" to "Il ne faut pas plus de sel.",
+            "etre-voue-a" to "Nous nous sommes voués à cette tâche.",
+            "tp-etre-brule" to "Vous vous êtes brûlés ?",
+            "tp-etre-brule" to "Le document doit être brûlé.",
+            "en-vouloir-a" to "Nous n'en voulons pas.",
+            "en-vouloir-a" to "Vous en voulez ?",
+            "en-vouloir-a" to "En veux-tu encore ?",
+            "en-vouloir-a" to "T'en veux-tu ?",
+            "en-vouloir-a" to "Il a tort de s'en vouloir.",
+            "en-etre-a" to "Elle en fut à la fois inquiète et réjouie.",
+            "casser-les-pieds" to "Il a cassé les pieds de la chaise.",
+            "avoir-beau" to "On n'a jamais eu plus beau temps.",
+            "avoir-beau" to "Elle a beau jeu.",
+            "bien-que" to "Il n'y a bien que lui pour le croire.",
+            "de-nouveau" to "Rien de nouveau ?",
+            "grammar:ainsi que" to "Ce n'est qu'ainsi que tu réussiras.",
+            "grammar:ainsi que" to "C'est à peu près ainsi que tout a commencé.",
+            "vu-que" to "Il a très vite vu que c'était faux.",
+            "vu-que" to "Elle a tout de suite vu que ça n'allait pas.",
+            "tout-le-temps" to "Tu as tout le temps du monde.",
+            "tout-le-temps" to "Pendant tout le temps de la guerre, il s'est caché.",
+            "de-rien" to "Ils parlent de tout et de rien.",
+            "tp-a-plus" to "Il n'est pas prêt à plus.",
+            "tant-que" to "Tu l'aimes tant que ça ?",
+            "tant-que" to "J'en ai tant que je m'y perds.",
+            "tant-que" to "Tant que faire se peut.",
+            "au-fait" to "Venons-en au fait.",
+            "au-fait" to "Vous voilà au fait.",
+            "au-pire" to "Il est arrivé au pire moment.",
+            "au-pire" to "Il faut se préparer au pire et espérer.",
+            "tenir-a" to "Je tiens à votre disposition les documents.",
         )
         val ids = listOf("core.json", "frequency.json", "topics.json").flatMap { DeckParser.parse(File(deckDir(), it).readText()).entries }.mapTo(HashSet()) { it.id }
         for ((id, text) in apart) {
@@ -1097,6 +1160,17 @@ class WordMarkerTest {
             val text = phrase.repeat(100_000 / phrase.length)
             val took = measureTime { marker.marks(text) }
             assertTrue(took < 5.seconds, "« $phrase »: $took")
+        }
+    }
+
+    /** A pasted line with no spaces, only marks, or one word over and over is read in a moment too. */
+    @Test
+    fun oddTextsAreReadQuickly() {
+        val marker = bundledMarker()
+        for (part in listOf("ainsi", "i", "aussi-", "a-t-", "l'", "’", "…", ", ", "« » ", "\n", "😀", "e\u0301", "pas ", "plus ", "il vit très ", "à peine ", "en vouloir ")) {
+            val text = part.repeat(50_000 / part.length)
+            val took = measureTime { marker.tappable(text) }
+            assertTrue(took < 5.seconds, "« $part »: $took")
         }
     }
 

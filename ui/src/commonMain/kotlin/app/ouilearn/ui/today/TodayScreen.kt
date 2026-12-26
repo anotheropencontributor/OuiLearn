@@ -165,7 +165,11 @@ internal fun TodayScreen(
     val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     LaunchedEffect(Unit) { vm.refresh() }
     val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
-    study?.let { FirstWeeksQuestion(it.settings, offersPlan, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan) }
+    // One question a visit: when the page has asked something else, this one waits until the learner is back on it.
+    var asked by remember { mutableStateOf(false) }
+    val offer = steps?.offer
+    LaunchedEffect(offer) { if (offer != null) asked = true }
+    study?.let { FirstWeeksQuestion(it.settings, offersPlan && offer == null && !asked, onShow = { onOpen(FirstWeeksRoute) }, onAnswer = vm::answerPlan) }
 
     val board = remember { TileBoardState() }
     BackHandler(enabled = board.moving) { board.moving = false }

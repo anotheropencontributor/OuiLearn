@@ -19,6 +19,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.db.Flag
 import java.io.File
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -96,6 +97,25 @@ class FirstWeeksOfferTest {
         data.settings.update(FirstWeeksOffer::answered)
         assertFalse(offered())
         assertTrue(FirstWeeksOffer.KEY in data.settings.current().declinedOffers)
+    }
+
+    /** Today asks one thing at a time. */
+    @Test
+    fun aQuestionThatTodayAlreadyHasComesFirst() = runBlocking {
+        data.start().join()
+        data.settings.update { it.copy(onboarded = true, dailyGoal = 5, newPerDay = 2, startLevel = Level.A2) }
+        val settings = data.settings.current()
+        val now = nowMillis()
+        val day = 86_400_000L
+        suspend fun offered() = withTimeout(20_000) { data.offersFirstWeeks().first() }
+        for (ago in listOf(3, 2)) data.study.buildQueue(settings, now = now - ago * day).take(2).forEach { data.study.grade(it, Rating.Easy, settings, 2_000, now - ago * day) }
+        while (true) data.study.buildQueue(settings).ifEmpty { break }.forEach { data.study.grade(it, Rating.Easy, settings, 2_000, nowMillis()) }
+        assertTrue(offered())
+        data.study.untriaged(settings, limit = 12).forEach { data.study.setFlag(it, Flag.Mastered, settings) }
+        val known = data.study.offer(settings)!!
+        assertFalse(offered())
+        data.settings.update { it.copy(declinedOffers = it.declinedOffers + known.key) }
+        assertTrue(offered())
     }
 
     @Test

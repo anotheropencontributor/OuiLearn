@@ -14,6 +14,7 @@ package app.ouilearn.core.routine
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
@@ -39,13 +40,14 @@ class FirstWeeks(
      */
     fun startingOn(today: Long, name: String, about: List<String>): Course {
         val lessons = lessonsInOrder().iterator()
+        val practices = practice()
         val texts = textsInOrder().iterator()
         return Course(
             name,
             days().mapIndexed { week, days ->
                 val start = today + 7 * week
                 // In the order of the days they come on.
-                val practice = practice()[week].copy(days = days.indices.filter { days[it] == PRACTICE }.map { Routine.isoDayOf(start + it) }.toSet())
+                val practice = practices[week].copy(days = days.indices.filter { days[it] == PRACTICE }.map { Routine.isoDayOf(start + it) }.toSet())
                 val steps = days.mapIndexedNotNull { at, what ->
                     val day = setOf(Routine.isoDayOf(start + at))
                     when (what) {
@@ -67,12 +69,20 @@ class FirstWeeks(
 
     /** The practice of each week, a kind for each so that neither gets dull. */
     private fun practice(): List<RoutineItem> = when (level) {
-        // At A1 most of the tenses are still to come.
-        Level.A1 -> listOf(RoutineItem(RoutineKind.LeOuLa, ANSWERS), RoutineItem(RoutineKind.Conjugation, ANSWERS, of = VerbTense.Present.name))
+        // The present once its lesson is done or in the first week. Until then the expressions, which the first lessons teach.
+        Level.A1 -> listOf(
+            RoutineItem(RoutineKind.LeOuLa, ANSWERS),
+            if (knowsPresent()) RoutineItem(RoutineKind.Conjugation, ANSWERS, of = VerbTense.Present.name) else RoutineItem(RoutineKind.Expressions, ANSWERS),
+        )
         Level.A2 -> listOf(RoutineItem(RoutineKind.Conjugation, ANSWERS), RoutineItem(RoutineKind.LeOuLa, ANSWERS))
         Level.B1 -> listOf(RoutineItem(RoutineKind.Conjugation, ANSWERS), RoutineItem(RoutineKind.Expressions, ANSWERS))
         Level.B2 -> listOf(RoutineItem(RoutineKind.Expressions, ANSWERS), RoutineItem(RoutineKind.LinkingWords, ANSWERS))
         Level.C1, Level.C2 -> listOf(RoutineItem(RoutineKind.Constructions, ANSWERS), RoutineItem(RoutineKind.LinkingWords, ANSWERS))
+    }
+
+    private fun knowsPresent(): Boolean {
+        val lesson = Lessons.teaching(VerbTense.Present, lessons)?.id ?: return true
+        return lesson in lessonsDone || lesson in lessonsInOrder().take(days().first().count { it == LESSON })
     }
 
     /** The lessons Today would suggest one after the other, each once those before it are done. */

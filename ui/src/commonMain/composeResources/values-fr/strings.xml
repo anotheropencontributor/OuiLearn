@@ -2485,7 +2485,7 @@
     <string name="routine_first_weeks_rhythm">Prendre le rythme</string>
     <string name="routine_first_weeks_more">Un peu plus</string>
     <string name="routine_first_weeks_line">Des cartes et, presque chaque jour, une leçon, un texte ou des exercices</string>
-    <string name="routine_first_weeks_intro">Des cartes tous les jours et, presque chaque jour, une activité de plus, choisie pour le niveau %1$s. Si vous n’avez pas le temps de faire une leçon ou de lire un texte, vous les retrouverez les jours suivants.</string>
+    <string name="routine_first_weeks_intro">Des cartes tous les jours et, presque chaque jour, une activité de plus, choisie pour le niveau %1$s. Une leçon ou un texte que vous n’avez pas eu le temps de faire reste dans la routine jusqu’à la semaine suivante.</string>
     <string name="routine_first_weeks_start">Commencer aujourd’hui</string>
     <string name="routine_first_weeks_note">Vous pouvez la modifier, ou revenir à votre routine actuelle, qui reste dans Mes routines.</string>
     <string name="routine_first_weeks_see">Voir un plan pour deux semaines</string>

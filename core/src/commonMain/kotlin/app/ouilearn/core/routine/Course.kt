@@ -96,6 +96,20 @@ data class CourseWeek(val number: Int, val start: Long? = null, val about: Strin
     private fun dayIn(start: Long, isoDay: Int): Long = start + (isoDay - Routine.isoDayOf(start) + 7) % 7
 
     /**
+     * This week as a message says it, which knows no start but a Monday. One that starts on another day goes
+     * without its date. The lessons keep their days between them, but come in their order from Monday on, and so
+     * do the texts: whoever gets it would otherwise begin with the third lesson.
+     */
+    internal fun toSend(): CourseWeek {
+        if (start == null || Routine.isoDayOf(start) == 1) return this
+        val days = items.filter { it.kind.named }.groupBy { it.kind }.values.flatMap { same ->
+            val dated = same.filter { it.days != null }.sortedBy { dayIn(start, it.days!!.single()) }
+            dated.zip(dated.map { it.days!!.single() }.sorted()) { item, day -> item.step to setOf(day) }
+        }.toMap()
+        return copy(start = null, items = items.map { item -> days[item.step]?.let { item.copy(days = it) } ?: item })
+    }
+
+    /**
      * Whether everything [routine] asks for is in this week, as much and on the same days. A lesson that
      * was done and taken out since doesn't count as a change.
      */

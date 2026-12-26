@@ -184,10 +184,8 @@ object CourseForm {
 
     private fun lines(course: Course, names: RoutineNames, saved: Boolean): String = buildList {
         course.name?.let { add("course | ${it.asPart()}") }
-        for (week in course.weeks) {
-            // A message says only Mondays. Whoever gets the learner's first weeks starts on a day of their own anyway.
-            val start = week.start?.takeIf { saved || Routine.isoDayOf(it) == 1 }
-            add(listOfNotNull("week ${week.number}", start?.let(::dateText) ?: "".takeIf { week.about?.let(::looksLikeDate) == true }, week.about?.asPart()).joinToString(" | "))
+        for (week in if (saved) course.weeks else course.weeks.map { it.toSend() }) {
+            add(listOfNotNull("week ${week.number}", week.start?.let(::dateText) ?: "".takeIf { week.about?.let(::looksLikeDate) == true }, week.about?.asPart()).joinToString(" | "))
             week.items.mapTo(this) { line(it, names, saved) }
         }
         if (saved) addAll(course.later)

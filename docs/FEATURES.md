@@ -549,16 +549,16 @@ Code: `core/routine/FirstWeeks.kt`, `data/FirstWeeksOffer.kt`, `ui/routine/First
 
 | Level | First week | Second week | Practice |
 | --- | --- | --- | --- |
-| A1 | 3 lessons, 1 text, 2 days of practice | 3 lessons, 2 texts, 2 days of practice | Le or la, then the present in Conjugation |
+| A1 | 3 lessons, 1 text, 2 days of practice | 3 lessons, 2 texts, 2 days of practice | Le or la, then Expressions, or the present in Conjugation if its lesson is done or in the first week |
 | A2 | the same | the same | Conjugation, then Le or la |
 | B1 | the same | the same | Conjugation, then Expressions |
 | B2 | 2 lessons, 2 texts, 2 days of practice | 2 lessons, 3 texts, 2 days of practice | Expressions, then Linking words |
 | C1 and C2 | as at B2 | as at B2 | Constructions, then Linking words |
 
 - The lessons are those that **Next for you** would suggest one after the other (`NextStep.lesson`), and the texts are short ones that suit the learner's region. What is done already is left out. With fewer left than there are days for them, those days have only the cards.
-- A week runs from the day of the week that the plan starts on (`CourseWeek.toUse`). A lesson or text is asked for from its day until it is done. A message can only name Mondays, so a plan that starts on another day is shared without its dates.
+- A week runs from the day of the week that the plan starts on (`CourseWeek.toUse`). A lesson or text is asked for from its day until it is done. A message can only name Mondays, so a plan that starts on another day is shared without its dates, and with its lessons in order from Monday on (`CourseWeek.toSend`). Whoever gets it would otherwise begin with one from the middle.
 - `FirstWeeksScreen` shows both weeks with every step. **Start today** keeps the plan in **My routines** and uses its first week. Today announces the second when it starts, like any week with a date.
-- `FirstWeeksQuestion` asks about it over Today, once. `FirstWeeksOffer` says when: from the third study day to the tenth, in the first 21 days, with the day's cards done and fewer than ten lessons and texts, and only while the routine is the one everyone starts with, with none saved. The tour, the page about what has moved, the offer of backups, and anything shared with the app come first. Any answer is kept as `first-weeks` in `Settings.declinedOffers`, and so is opening the page.
+- `FirstWeeksQuestion` asks about it over Today, once. `FirstWeeksOffer` says when: from the third study day to the tenth, in the first 21 days, with the day's cards done and fewer than ten lessons and texts, and only while the routine is the one everyone starts with, with none saved. The tour, the page about what has moved, the offer of backups, anything shared with the app, and a question under **Next for you** come first, and the plan then waits until the learner opens Today again. Any answer is kept as `first-weeks` in `Settings.declinedOffers`, and so is opening the page.
 
 ### Streak
 

@@ -46,6 +46,9 @@ class FirstWeeksTest {
         week.items.filter { it.kind != RoutineKind.Reviews && iso in it.days.orEmpty() }.map { it.kind }
     }
 
+    private fun practice(course: Course): List<Pair<RoutineKind, String?>> =
+        course.weeks.map { week -> week.items.single { !it.kind.named && !it.kind.linked }.let { it.kind to it.of } }
+
     @Test
     fun theCardsAreOnEveryDayAndMostDaysAddOneThing() {
         for (level in Level.entries) for (start in monday..monday + 6) {
@@ -71,7 +74,14 @@ class FirstWeeksTest {
         fun kinds(level: Level) = plan(level).weeks.map { days(it).flatten().groupingBy { kind -> kind }.eachCount() }
         assertEquals(listOf(3 to 1, 3 to 2), kinds(Level.A1).map { it[RoutineKind.NamedLesson] to it[RoutineKind.NamedText] })
         assertEquals(listOf(2 to 2, 2 to 3), kinds(Level.B2).map { it[RoutineKind.NamedLesson] to it[RoutineKind.NamedText] })
-        assertEquals(listOf(RoutineKind.LeOuLa to null, RoutineKind.Conjugation to VerbTense.Present.name), plan(Level.A1).weeks.map { week -> week.items.single { !it.kind.named && !it.kind.linked }.let { it.kind to it.of } })
+        // Nobody conjugates before the lesson that shows how.
+        val present = Lessons.teaching(VerbTense.Present, lessons)!!.id
+        val conjugation = RoutineKind.Conjugation to VerbTense.Present.name
+        assertEquals(listOf(RoutineKind.LeOuLa to null, RoutineKind.Expressions to null), practice(plan(Level.A1)))
+        assertEquals(listOf(RoutineKind.LeOuLa to null, conjugation), practice(plan(Level.A1, done = setOf(present))))
+        val inTheFirstWeek = generateSequence(emptySet<String>()) { done -> done + NextStep.lesson(lessons, Level.A1, done) { 0f }!!.id }
+            .map { plan(Level.A1, done = it) }.first { course -> course.weeks.first().items.any { it.of == present } }
+        assertEquals(conjugation, practice(inTheFirstWeek).last())
         for (level in Level.entries - Level.C2) {
             val named = plan(level).weeks.flatMap { it.items }
             assertTrue(named.filter { it.kind == RoutineKind.NamedText }.all { item -> texts.single { it.id == item.of }.let { it.level == level && !it.paged } }, "$level")
@@ -124,7 +134,15 @@ class FirstWeeksTest {
             assertEquals(course, CourseForm.ofSaved(course.name.orEmpty(), CourseForm.saved(course, names)))
             val read = assertNotNull(CourseForm.read(CourseForm.write(course, names), names))
             assertEquals(emptyList(), read.errors)
-            assertEquals(if (start == monday) course else course.copy(weeks = course.weeks.map { it.copy(start = null) }), read.course)
+            if (start == monday) assertEquals(course, read.course) else {
+                assertEquals(listOf(null, null), read.course!!.weeks.map { it.start })
+                // The same steps on the same days, but whoever gets it begins with the first lesson and the first text.
+                for ((sent, got) in course.weeks zip read.course!!.weeks) {
+                    assertEquals(sent.items.map { it.step }, got.items.map { it.step })
+                    assertEquals(sent.items.mapNotNull { it.days }.flatten().sorted(), got.items.mapNotNull { it.days }.flatten().sorted())
+                    for (same in got.items.filter { it.kind.named }.groupBy { it.kind }.values) assertEquals(same.map { it.days!!.single() }.sorted(), same.map { it.days!!.single() })
+                }
+            }
         }
     }
 }

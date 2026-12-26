@@ -67,7 +67,7 @@ object FirstWeeksOffer {
         studiedBefore in STUDIED && done < MOST_DONE && today.reviewedToday > 0 && today.dueReady == 0 && today.newAvailable == 0 && today.back == null
 }
 
-/** Whether to offer the plan now. */
+/** Whether to offer the plan now. What Today has to ask under Next for you, a higher level for one, comes first. */
 @OptIn(ExperimentalCoroutinesApi::class)
 fun DataServices.offersFirstWeeks(): Flow<Boolean> =
     combine(settings.settings, courses.observe(), FirstWeeksOffer::isOpen).distinctUntilChanged()
@@ -79,3 +79,5 @@ fun DataServices.offersFirstWeeks(): Flow<Boolean> =
             }
             combine(stats.daysStudiedBefore(), done, stats.today(), FirstWeeksOffer::isTime)
         }.distinctUntilChanged()
+        .flatMapLatest { time -> if (time) settings.settings.map { study.offer(it) == null } else flowOf(false) }
+        .distinctUntilChanged()

@@ -2414,7 +2414,7 @@
     <string name="routine_first_weeks_rhythm">Finding a rhythm</string>
     <string name="routine_first_weeks_more">A little more</string>
     <string name="routine_first_weeks_line">Flashcards, and on most days a lesson, a text, or some practice</string>
-    <string name="routine_first_weeks_intro">Flashcards every day, and on most days one more thing, chosen for level %1$s. A lesson or text you don’t get to waits for you.</string>
+    <string name="routine_first_weeks_intro">Flashcards every day, and on most days one more thing, chosen for level %1$s. A lesson or text you miss stays there until you start the next week.</string>
     <string name="routine_first_weeks_start">Start today</string>
     <string name="routine_first_weeks_note">You can change it, or go back to the routine you have now, which stays in My routines.</string>
     <string name="routine_first_weeks_see">See a plan for two weeks</string>

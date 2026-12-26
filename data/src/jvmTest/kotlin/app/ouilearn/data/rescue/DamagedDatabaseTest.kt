@@ -20,10 +20,12 @@ import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.data.db.NoteVersionEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.finishLog
+import app.ouilearn.data.db.writeTransaction
 import app.ouilearn.data.fileDatabase
 import app.ouilearn.data.readNotes
 import app.ouilearn.data.schedulerFor
@@ -42,6 +44,7 @@ import org.junit.BeforeClass
 import org.junit.Test
 
 private const val PAGE = 4096
+private const val KEYS = "sqlite_autoindex_cards_1"
 
 /** What is read of a damaged database, compared with the whole one it was made from. */
 class DamagedDatabaseTest {
@@ -80,7 +83,7 @@ class DamagedDatabaseTest {
         val reaches = Tables.all.associate { table ->
             val found = ArrayList<Any>()
             rows[table.name] = found
-            table.name to database.read(table) { _, row -> found += plain(row) }
+            table.name to database.read(table) { row, _, _ -> found += plain(row) }
         }
         Reading(rows, reaches, pages.logCut)
     }
@@ -101,6 +104,14 @@ class DamagedDatabaseTest {
         val found = read(whole)
         assertTrue(found.reaches.values.all { it.isWhole })
         assertSame("whole", truth.rows, found)
+        Pages(whole.path).use { pages ->
+            val database = DamagedDatabase(pages)
+            for (name in listOf("state", "due", "introducedAt")) {
+                var entries = 0
+                assertTrue(name, database.index("index_cards_$name") { _, _ -> entries++ })
+                assertEquals(name, truth.rows.getValue("cards").size, entries)
+            }
+        }
         val db = fileDatabase(copy())
         try {
             fun assertRows(table: Table<*>, rows: List<Any>) {
@@ -137,6 +148,12 @@ class DamagedDatabaseTest {
         // The topics come with the decks.
         assertEquals(COLUMNS.keys, Tables.all.map { it.name }.toSet())
         assertEquals(COLUMNS, columns - setOf("topics", "entry_topics", "room_master_table", "android_metadata"))
+        for (table in Tables.all) {
+            val keys = onFile(whole) {
+                prepare("SELECT cid, pk FROM pragma_table_info('${table.name}') WHERE pk > 0 ORDER BY cid").use { rows -> buildList { while (rows.step()) add(rows.getInt(0) to rows.getInt(1)) } }
+            }
+            assertEquals(table.name, List(table.keys) { it to it + 1 }, keys)
+        }
     }
 
     /** SQLite can read nothing at all without it. */
@@ -298,7 +315,7 @@ class DamagedDatabaseTest {
     }
 
     /** The leaves of the index [name] in the file, which has it in the same place as [older]. */
-    private fun indexPages(name: String): List<Int> = Pages(whole.path).use { pages ->
+    private fun indexPages(name: String, file: File = whole): List<Int> = Pages(file.path).use { pages ->
         fun below(number: Int): List<Int> {
             val page = pages[number]!!
             if (page.u8(0) == Pages.LEAF_INDEX) return listOf(number)
@@ -345,6 +362,57 @@ class DamagedDatabaseTest {
         for (card in now) assertEquals(card, kept[card.entryId to card.direction])
     }
 
+    /** With the indexes from the same day as the row, only the answers tell that a word was started since. */
+    @Test
+    fun cardsCatchUpWithTheirIndexesOutdatedToo() = runBlocking<Unit> {
+        val old = older.readBytes()
+        val outdated = truth.leaves.getValue("cards") + listOf("due", "state", "introducedAt").flatMap { indexPages("index_cards_$it") }
+        val cards = rescuedCards(copy { assertTrue(it.takeFrom(old, outdated) > 10) }) {
+            assertTrue(it.latestLost)
+            assertTrue(it.words.isWhole)
+        }
+        for (card in truth.rows.getValue("cards").values.map { it as CardEntity }.filter { it.reps > 0 }) {
+            val again = cards.getValue(card.entryId to card.direction)
+            assertEquals("$card $again", listOf(card.state, card.lastReview, card.reps, card.lapses), listOf(again.state, again.lastReview, again.reps, again.lapses))
+            // The answers have the interval, and not the hour at which a day of study begins.
+            assertTrue("$card $again", abs(again.due - card.due) <= 86_400_000L)
+        }
+    }
+
+    /** A restore gives SQLite's numbers to other cards. A page from before it then has words that are elsewhere, and not those that belong there. */
+    @Test
+    fun aPageFromBeforeARestoreCostsNoCard() = runBlocking<Unit> {
+        val file = copy()
+        val db = fileDatabase(file)
+        val before = db.cards().all()
+        db.writeTransaction {
+            db.cards().deleteAll()
+            before.sortedBy { it.entryId }.chunked(500).forEach { db.cards().insertIfMissing(it) }
+        }
+        db.finishLog()
+        db.close()
+        val now = file.readBytes()
+        val old = whole.readBytes()
+        val studied = before.filter { it.reps > 0 }
+        val untouched = before.filter { it.state == CardState.New && it.flag == Flag.None && it.priority == 0 }
+        val ofKeys = indexPages(KEYS, file)
+        val another = indexPages("index_cards_state", file).last()
+        val ofCards = Truth(file.path).leaves.getValue("cards").filter { it * PAGE <= old.size }.take(12)
+        val from = ofCards.map { it to old } +
+            ofKeys.filter { it * PAGE <= old.size }.take(12).map { it to old } + (ofKeys.last() to now.copyOfRange((another - 1) * PAGE, another * PAGE))
+        for ((page, source) in from) {
+            val at = if (source.size == PAGE) 0 else (page - 1) * PAGE
+            file.writeBytes(now.copyOf().also { bytes -> bytes.page(page) { source[at + it] } })
+            val cards = rescuedCards(file) { assertTrue(it.words.isWhole || page !in ofCards && it.words.lost == 0) }
+            for (card in studied) {
+                val again = cards[card.entryId to card.direction]
+                assertEquals("page $page: $card", listOf(card.state, card.due, card.lastReview, card.reps), again?.let { listOf(it.state, it.due, it.lastReview, it.reps) })
+            }
+            // Where the index of the keys has a page from before, a new word can get the state of another. It loses nothing by that.
+            if (page in ofCards) for (card in untouched) assertEquals("page $page: $card", null, cards[card.entryId to card.direction]?.takeIf { it.state != CardState.New })
+        }
+    }
+
     /** A reset leaves the answers of a word, which mustn't bring its card back. */
     @Test
     fun aWordThatWasResetStaysNew() = runBlocking<Unit> {
@@ -360,7 +428,14 @@ class DamagedDatabaseTest {
         db.close()
         val old = older.readBytes()
         val bytes = file.readBytes()
-        file.writeBytes(bytes.also { assertEquals(1, it.takeFrom(old, listOf(truth.pageOf.getValue("cards").getValue(id)))) })
+        file.writeBytes(bytes.copyOf().also { assertEquals(1, it.takeFrom(old, listOf(truth.pageOf.getValue("cards").getValue(id)))) })
+        assertNull(rescuedCards(file) { assertTrue(it.latestLost) }[card.entryId to card.direction])
+        // Nor one on a page that is up to date, as the other cards on it show, with another page outdated.
+        val pages = truth.pageOf.getValue("cards")
+        val elsewhere = truth.leaves.getValue("cards").first { it != pages.getValue(id) && bytes.copyOf().takeFrom(old, listOf(it)) == 1 }
+        val studiedSince = truth.rows.getValue("cards").any { (other, it) -> other != id && pages[other] == pages[id] && (it as CardEntity).lastReview.let { at -> at != null && at > (card.introducedAt ?: 0) } }
+        assertTrue(studiedSince)
+        file.writeBytes(bytes.also { it.takeFrom(old, listOf(elsewhere)) })
         assertNull(rescuedCards(file) { assertTrue(it.latestLost) }[card.entryId to card.direction])
     }
 

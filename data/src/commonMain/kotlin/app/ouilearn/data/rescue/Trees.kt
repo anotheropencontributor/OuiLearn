@@ -12,10 +12,17 @@
 package app.ouilearn.data.rescue
 
 /**
- * One row as it stands in a page: [id] is SQLite's own number for it, and the values are read when asked
+ * One row as it stands in a [page]: [id] is SQLite's own number for it, and the values are read when asked
  * for. A row too long for its page goes on in others, and [isCut] says that one of those couldn't be read.
  */
-internal class Row private constructor(val id: Long, private val bytes: ByteArray, private val kinds: LongArray, private val starts: IntArray, val isCut: Boolean) {
+internal class Row private constructor(
+    val id: Long,
+    val page: Int,
+    private val bytes: ByteArray,
+    private val kinds: LongArray,
+    private val starts: IntArray,
+    val isCut: Boolean,
+) {
     /** The number of values. A row written before a column was added has none for it. */
     val size: Int get() = kinds.size
 
@@ -60,7 +67,7 @@ internal class Row private constructor(val id: Long, private val bytes: ByteArra
         private const val MOST_COLUMNS = 64
 
         /** Reads the row in [bytes], or null if its head doesn't fit its [length]: SQLite writes both, so one of them is damaged then. */
-        fun read(id: Long, bytes: ByteArray, length: Long): Row? {
+        fun read(id: Long, page: Int, bytes: ByteArray, length: Long): Row? {
             val cursor = Cursor(bytes)
             val head = cursor.varint() ?: return null
             if (head > bytes.size || head < 1) return null
@@ -82,7 +89,7 @@ internal class Row private constructor(val id: Long, private val bytes: ByteArra
                 if (end > length) return null
             }
             if (cursor.at.toLong() != head || end != length) return null
-            return Row(id, bytes, kinds.toLongArray(), starts.toIntArray(), isCut = bytes.size < length)
+            return Row(id, page, bytes, kinds.toLongArray(), starts.toIntArray(), isCut = bytes.size < length)
         }
     }
 }
@@ -177,7 +184,7 @@ internal class Trees(private val pages: Pages) {
             val length = cursor.varint() ?: return@map null
             val id = cursor.varint() ?: return@map null
             val bytes = payload(page, cursor.at, length, inPage = pages.usable - 35) ?: return@map null
-            Row.read(id, bytes, length)
+            Row.read(id, number, bytes, length)
         }
     }
 
@@ -198,12 +205,14 @@ internal class Trees(private val pages: Pages) {
                 else -> return false
             }
             for (at in cells(page, 0, inner)) {
-                if (at < 8 || at + 4 >= pages.usable) return false
+                // The shortest entry, that of an empty value in the first row, is four bytes and can be the last of its page.
+                val start = if (inner) at + 4 else at
+                if (at < 8 || start >= pages.usable) return false
                 if (inner) open += page.i32(at)
-                val cursor = Cursor(page, if (inner) at + 4 else at)
+                val cursor = Cursor(page, start)
                 val length = cursor.varint() ?: return false
                 val bytes = payload(page, cursor.at, length, inPage = (pages.usable - 12) * 64 / 255 - 23) ?: return false
-                val row = Row.read(0, bytes, length)
+                val row = Row.read(0, number, bytes, length)
                 if (row == null || row.isCut || row.size == 0) return false
                 visit(row)
             }

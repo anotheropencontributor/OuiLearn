@@ -108,94 +108,144 @@ internal class DamagedDatabase(private val pages: Pages) {
     }
 
     /**
-     * The rows that a whole index of [table] names, or null without one. [visit] gets the number of each row and
-     * what the index holds of it, also from the sound part of a damaged index.
+     * The rows that a whole index of [table] names, or null without one. [visit] gets the number of each row, also
+     * from the sound part of a damaged index.
      */
-    private fun follow(table: Table<*>, visit: (id: Long, entry: Row) -> Unit = { _, _ -> }): RowIds? {
+    private fun follow(table: Table<*>, visit: (id: Long) -> Unit = {}): RowIds? {
         for (place in indexesOf(table)) {
             if (table.byKey && !place.name.startsWith(OF_KEY)) break
             val ids = RowIds()
             var whole = true
             val read = trees.index(place.root) { entry ->
                 val id = entry.long(entry.size - 1)
-                if (id == null || !ids.add(id)) whole = false else visit(id, entry)
+                if (id == null || !ids.add(id)) whole = false else visit(id)
             }
             if (read && whole) return ids
         }
         return null
     }
 
-    /** Hands what the index [name] holds to [visit], as far as it can be read. */
-    fun index(name: String, visit: (id: Long, entry: Row) -> Unit) {
-        val place = places.firstOrNull { it.isIndex && it.name == name } ?: return
-        trees.index(place.root) { entry -> entry.long(entry.size - 1)?.let { visit(it, entry) } }
+    /** Hands what the index [name] holds to [visit], as far as it can be read, and says whether that was all of it. */
+    fun index(name: String, visit: (id: Long, entry: Row) -> Unit): Boolean {
+        val place = places.firstOrNull { it.isIndex && it.name == name } ?: return false
+        return trees.index(place.root) { entry -> entry.long(entry.size - 1)?.let { visit(it, entry) } }
     }
 
     private val named = HashMap<String, RowIds?>()
 
     private fun namedByIndex(table: Table<*>): RowIds? = named.getOrPut(table.name) { follow(table) }
 
+    /**
+     * The number of each row by its key, from the index of the table's key, which is [whole] if all of it was
+     * read. A restore gives the numbers to other rows, so one on a page from before it stands there under a
+     * number that is another row's by now.
+     */
+    private class Keys(val numbers: Map<String, Long>, private val ids: RowIds, private val twice: Set<Long>, val columns: Int, val whole: Boolean) {
+        fun of(row: Row): String = keyOf(row, columns)
+        fun hasOther(row: Row): Boolean = numbers[of(row)].let { if (it == null) whole else it != row.id }
+
+        /**
+         * The number of a [row] that [has another][hasOther], or null if that isn't sure. Where two keys have the
+         * same one, the index has a page from before, and the row's own is right if no key has it.
+         */
+        fun numberOf(row: Row): Long? = numbers[of(row)]?.let { if (it !in twice) it else row.id.takeIf { own -> own !in ids } }
+    }
+
+    private fun keysOf(table: Table<*>): Keys? {
+        val place = indexesOf(table).firstOrNull()?.takeIf { it.name.startsWith(OF_KEY) } ?: return null
+        val numbers = HashMap<String, Long>()
+        val ids = RowIds()
+        val twice = HashSet<Long>()
+        var whole = true
+        val read = trees.index(place.root) { entry ->
+            // A page of another index can have landed among these.
+            val id = if (entry.size == table.keys + 1) entry.long(table.keys) else null
+            if (id == null) {
+                whole = false
+            } else {
+                if (!ids.add(id)) twice += id
+                if (numbers.put(keyOf(entry, table.keys), id) != null) whole = false
+            }
+        }
+        return Keys(numbers, ids, twice, table.keys, whole = read && whole && twice.isEmpty()).takeIf { numbers.isNotEmpty() }
+    }
+
     /** Every row on the pages of [table], with null for each that can't be read. */
-    private fun rowsOf(table: Table<*>): Sequence<Row?> {
+    private fun rowsOf(table: Table<*>, keys: Keys?): Sequence<Row?> {
         val named = if (table.name in gaps) namedByIndex(table) else null
         return reached[table.name]?.leaves.orEmpty().asSequence().flatMap(trees::rows) +
-            homes(table).asSequence().flatMap(trees::rows).filter { row -> named == null || row != null && row.id in named && hasItsKey(table, row) }
+            // With the list of the free pages damaged, a stray page can be from before a restore too.
+            homes(table).asSequence().flatMap(trees::rows).filter { row -> named == null || row != null && row.id in named && keys?.hasOther(row) != true }
     }
 
-    private val strayKeys = HashMap<String, Map<Long, Row>>()
+    /** Every row of [table] that can be read, each once. Those whose number is another row's come last. */
+    fun <T : Any> rows(table: Table<T>): Sequence<T> = found(table, keysOf(table)).mapNotNull { it?.value }
 
-    /**
-     * Whether a [row] on a stray page has the key that the index has for its number. With the list of the free
-     * pages damaged, a page can be from before a restore, which gave the numbers to other rows.
-     */
-    private fun hasItsKey(table: Table<*>, row: Row): Boolean {
-        val keys = strayKeys.getOrPut(table.name) {
-            val ids = homes(table).flatMapTo(HashSet()) { page -> trees.rows(page).mapNotNull { it?.id } }
-            val found = HashMap<Long, Row>()
-            indexesOf(table).firstOrNull { it.name.startsWith(OF_KEY) }?.let { place ->
-                trees.index(place.root) { entry -> entry.long(entry.size - 1)?.let { if (it in ids) found[it] = entry } }
-            }
-            found
-        }
-        // The columns of the key are the first of each table.
-        val key = keys[row.id] ?: return true
-        return (0 until key.size - 1).all { key.text(it) == row.text(it) }
-    }
+    /** A [row] as [value], with the number that the index of the table's key has [now] for it, or its own without that index. */
+    private class Found<T>(val row: Row, val value: T, val now: Long?, val isOther: Boolean)
 
-    /** Every row of [table] that can be read, each once. */
-    fun <T : Any> rows(table: Table<T>): Sequence<T> = sequence {
-        val seen = RowIds()
-        for (row in rowsOf(table)) {
+    /** The same with null for each row that can't be read. */
+    private fun <T : Any> found(table: Table<T>, keys: Keys?): Sequence<Found<T>?> = sequence {
+        val ids = RowIds()
+        val there = HashSet<String>()
+        val others = ArrayList<Row>()
+        for (row in rowsOf(table, keys)) {
             val value = row?.let(table.read)
-            if (value != null && seen.add(row.id)) yield(value)
+            when {
+                value == null -> yield(null)
+                keys?.hasOther(row) == true -> others += row
+                if (keys == null) ids.add(row.id) else there.add(keys.of(row)) -> yield(Found(row, value, row.id, isOther = false))
+            }
+        }
+        if (keys != null) for (row in others) {
+            val key = keys.of(row)
+            if (there.add(key)) table.read(row)?.let { yield(Found(row, it, keys.numberOf(row), isOther = true)) }
         }
     }
 
     /**
-     * Hands every row of [table] that can be read to [visit], each once with its number, and says how much that was. [isLoss]
-     * gets the number of each row that is missing and what the index of the table's key holds of it, and
-     * [onCut] each row with a text that is damaged.
+     * Hands every row of [table] that can be read to [visit], each once, with its page and the number the index
+     * has for it, and says how much that was. [isLoss] gets the number and the key of each row that is missing,
+     * from the index of the table's key, and [onCut] each row with a text that is damaged.
      */
-    fun <T : Any> read(table: Table<T>, isLoss: (id: Long, key: Row) -> Boolean = { _, _ -> true }, onCut: (T) -> Unit = {}, visit: (id: Long, T) -> Unit): Reach {
+    fun <T : Any> read(
+        table: Table<T>,
+        isLoss: (id: Long, key: List<String>) -> Boolean = { _, _ -> true },
+        onCut: (T) -> Unit = {},
+        visit: (T, id: Long?, page: Int) -> Unit,
+    ): Reach {
+        val keys = keysOf(table)
         val seen = RowIds()
+        val there = HashSet<String>()
+        var isOlder = false
         var bad = 0
         var cut = 0
-        for (row in rowsOf(table)) {
-            val value = row?.let(table.read)
-            if (value == null) {
+        for (one in found(table, keys)) {
+            if (one == null) {
                 bad++
-            } else if (seen.add(row.id)) {
-                if (row.isCut || table.texts.any(row::isGarbled)) {
-                    cut++
-                    onCut(value)
-                }
-                visit(row.id, value)
+                continue
             }
+            seen.add(one.row.id)
+            if (keys != null) there += keys.of(one.row)
+            if (one.isOther) isOlder = true
+            if (one.row.isCut || table.texts.any(one.row::isGarbled)) {
+                cut++
+                onCut(one.value)
+            }
+            visit(one.value, one.now, one.row.page)
         }
-        val missing = RowIds()
         var lost = 0
-        val index = follow(table) { id, key -> if (id !in seen && missing.add(id) && isLoss(id, key)) lost++ }
-        return Reach(lost, cut, unsure = index == null && (table.name in gaps || bad > 0), isOlder = index != null && seen.size + missing.size > index.size)
+        val missing = RowIds()
+        // Another index names the rows as well, by their numbers alone.
+        val index = if (keys != null && (keys.whole || table.byKey)) null else follow(table) { id -> if (id !in seen) missing.add(id) }
+        if (index != null || keys == null) lost = missing.size
+        else for ((key, id) in keys.numbers) if (key !in there && isLoss(id, key.split(BETWEEN))) lost++
+        return Reach(
+            lost,
+            cut,
+            unsure = keys?.whole != true && index == null && (table.name in gaps || bad > 0),
+            isOlder = isOlder || index != null && seen.size + missing.size > index.size,
+        )
     }
 
     private fun homes(table: Table<*>): List<Int> = if (table.name in gaps) homes[table.name].orEmpty() else emptyList()
@@ -203,5 +253,10 @@ internal class DamagedDatabase(private val pages: Pages) {
     private companion object {
         /** How SQLite's name for the index of a table's key begins. */
         const val OF_KEY = "sqlite_autoindex_"
+
+        /** Stands between the parts of a key, and in none of them. */
+        const val BETWEEN = '\u0000'
+
+        fun keyOf(row: Row, columns: Int): String = (0 until columns).joinToString(BETWEEN.toString()) { row.text(it) ?: row.long(it).toString() }
     }
 }

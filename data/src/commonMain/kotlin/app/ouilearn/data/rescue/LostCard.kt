@@ -34,7 +34,7 @@ internal class LostCard(
     var state: CardState? = null,
     var due: Long? = null,
     var introducedAt: Long? = null,
-    private val before: CardEntity? = null,
+    val before: CardEntity? = null,
 ) {
     val started: Boolean get() = state != null && state != CardState.New
 
@@ -49,7 +49,7 @@ internal class LostCard(
     private fun started(reviews: List<ReviewEntity>, other: CardEntity?, fsrs: Fsrs, now: Long): CardEntity? {
         val mark = other?.flag ?: Flag.None
         if (reviews.isNotEmpty()) return answered(reviews.sortedBy { it.reviewedAt }, fsrs).copy(flag = mark)
-        if (!started) return if (mark == Flag.None) null else CardEntity(entryId, direction, flag = mark)
+        if (!started) return if (mark == Flag.None || before != null) null else CardEntity(entryId, direction, flag = mark)
         val due = due ?: now
         // A word marked as known comes back after half a year, and one marked Not sure within days.
         val known = if (mark == Flag.None) due - now > (SHAKY_SPREAD_DAYS + 1) * Fsrs.DAY_MS else mark == Flag.Mastered
@@ -73,7 +73,7 @@ internal class LostCard(
             fsrs.review(memory, Rating.entries.first { it.grade == review.rating }, review.reviewedAt, fuzz = false).memory
         }
         return CardEntity(entryId, direction, introducedAt = introducedAt ?: reviews.first().reviewedAt.takeIf { reviews.first().stateBefore == CardState.New })
-            .withMemory(memory.copy(due = due ?: last.nextTime))
+            .withMemory(memory.copy(due = due?.takeIf { it >= last.reviewedAt } ?: last.nextTime))
     }
 }
 

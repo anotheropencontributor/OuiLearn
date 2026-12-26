@@ -42,11 +42,11 @@ import app.ouilearn.data.toEntityOrNull
 /**
  * A table with progress in it, and how to [read] one of its rows: null for a row that can't be one of its
  * own. That finds damaged rows, and it tells which table a page belongs to when the page above it is gone.
- * The columns are in the order of the entity, in which every version so far has written them. Of a table that
- * is [byKey], a missing row has to be named by its key, which only the key's own index holds. The learner's
- * own [texts] are kept also where a part of them is damaged.
+ * The columns are in the order of the entity, in which every version so far has written them, with the [keys]
+ * columns of the table's key first. Of a table that is [byKey], a missing row has to be named by its key, which
+ * only the key's own index holds. The learner's own [texts] are kept also where a part of them is damaged.
  */
-internal class Table<out T : Any>(val name: String, val byKey: Boolean = false, val texts: List<Int> = emptyList(), val read: (Row) -> T?)
+internal class Table<out T : Any>(val name: String, val keys: Int = 1, val byKey: Boolean = false, val texts: List<Int> = emptyList(), val read: (Row) -> T?)
 
 /** A row of the words' table, which came with [deck]. The [json] is there for a card of the learner's own: the decks bring back the others. */
 internal class StoredEntry(val id: String, val deck: String, val json: String?)
@@ -61,7 +61,7 @@ internal object Tables {
         }
     }
 
-    val cards = Table("cards", byKey = true) { row ->
+    val cards = Table("cards", keys = 2, byKey = true) { row ->
         val direction = named<Direction>(row.text(1))
         val state = named<CardState>(row.text(2))
         val flag = named<Flag>(row.text(10))
@@ -123,14 +123,14 @@ internal object Tables {
         }
     }
 
-    val noteLinks = Table("note_links") { row ->
+    val noteLinks = Table("note_links", keys = 3) { row ->
         val note = row.id(0)?.takeIf { it.startsWith(FREE_NOTE_PREFIX) }
         val kind = row.id(1)
         val target = row.id(2)
         if (row.size != 3 || row.isCut || note == null || kind == null || target == null) null else NoteLinkEntity(note, kind, target)
     }
 
-    val noteWords = Table("note_words") { row ->
+    val noteWords = Table("note_words", keys = 2) { row ->
         val note = row.id(0)?.takeIf { it.startsWith(FREE_NOTE_PREFIX) }
         val word = row.id(1)
         val at = row.time(2)
@@ -138,7 +138,7 @@ internal object Tables {
     }
 
     // This table and the next two, and the counts, have rows of one form. What is in them tells them apart.
-    val noteVersions = Table("note_versions") { row ->
+    val noteVersions = Table("note_versions", keys = 2) { row ->
         val note = row.id(0)?.takeIf { it !in ActivityProgress.COUNTS }
         val at = row.time(1)?.takeIf { it == 0L || it > MOST_PLACES }
         if (row.size != 2 || row.isCut || note == null || at == null) null else NoteVersionEntity(note, at)

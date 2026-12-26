@@ -13791,9 +13791,6 @@
     "coup de",
     "talking and lies"
    ],
-   "uses": [
-    "phone"
-   ],
    "accept": [
     "to call",
     "to give someone a phone call",
@@ -13804,6 +13801,9 @@
     "to ring",
     "to call someone up",
     "to give someone a buzz"
+   ],
+   "uses": [
+    "phone"
    ]
   },
   {
@@ -14391,9 +14391,6 @@
     "coup de",
     "feelings"
    ],
-   "uses": [
-    "feelings"
-   ],
    "accept": [
     "a bout of the blues",
     "the blues",
@@ -14403,6 +14400,9 @@
     "a bout of sadness",
     "a fit of sadness",
     "a bit of the blues"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -14781,9 +14781,6 @@
     "feelings",
     "effort and trouble"
    ],
-   "uses": [
-    "encourage"
-   ],
    "accept": [
     "to hang in there",
     "to hang on",
@@ -14794,6 +14791,9 @@
     "to hang on in there",
     "to pull through",
     "to hold firm"
+   ],
+   "uses": [
+    "encourage"
    ]
   },
   {
@@ -16142,9 +16142,6 @@
     "animal idioms",
     "health and sleep"
    ],
-   "uses": [
-    "unwell"
-   ],
    "accept": [
     "a high fever",
     "a very high fever",
@@ -16152,6 +16149,9 @@
     "a high temperature",
     "a burning fever",
     "a really high fever"
+   ],
+   "uses": [
+    "unwell"
    ]
   },
   {
@@ -16210,13 +16210,13 @@
     "body idioms",
     "feelings"
    ],
-   "uses": [
-    "feelings"
-   ],
    "accept": [
     "to have butterflies",
     "to have butterflies in one's tummy",
     "to have butterflies in the stomach"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -16368,9 +16368,6 @@
     "feelings",
     "health and sleep"
    ],
-   "uses": [
-    "feelings"
-   ],
    "accept": [
     "to be full of energy",
     "to be in great shape",
@@ -16381,6 +16378,9 @@
     "to be in good shape",
     "to feel good",
     "to be in good form"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -16432,13 +16432,13 @@
     "object idioms",
     "reactions"
    ],
-   "uses": [
-    "opinion"
-   ],
    "accept": [
     "not my cup of tea",
     "it isn't my thing",
     "it's not for me"
+   ],
+   "uses": [
+    "opinion"
    ]
   },
   {
@@ -16528,9 +16528,6 @@
     "food idioms",
     "reactions"
    ],
-   "uses": [
-    "reproach"
-   ],
    "accept": [
     "mind your business",
     "it's none of your business",
@@ -16539,6 +16536,9 @@
     "none of your business",
     "stay out of it",
     "look after your own business"
+   ],
+   "uses": [
+    "reproach"
    ]
   },
   {
@@ -16596,10 +16596,6 @@
     "food idioms",
     "feelings"
    ],
-   "uses": [
-    "reassure",
-    "reproach"
-   ],
    "accept": [
     "to make a big deal out of it",
     "to make a mountain out of a molehill",
@@ -16609,6 +16605,10 @@
     "to make a big fuss",
     "to make a big deal of it",
     "to make a big deal about it"
+   ],
+   "uses": [
+    "reassure",
+    "reproach"
    ]
   },
   {
@@ -16839,9 +16839,6 @@
     "food idioms",
     "talking and lies"
    ],
-   "uses": [
-    "reproach"
-   ],
    "accept": [
     "to give one's two cents",
     "to put in one's two cents",
@@ -16851,6 +16848,9 @@
     "to put in one's two penn'orth",
     "to put in one's two cents' worth",
     "to butt in"
+   ],
+   "uses": [
+    "reproach"
    ]
   },
   {
@@ -17138,9 +17138,6 @@
     "body idioms",
     "reactions"
    ],
-   "uses": [
-    "disagree"
-   ],
    "accept": [
     "as if",
     "my eye",
@@ -17148,6 +17145,9 @@
     "I don't believe it",
     "pull the other one",
     "come off it"
+   ],
+   "uses": [
+    "disagree"
    ]
   },
   {
@@ -17431,9 +17431,6 @@
     "body idioms",
     "feelings"
    ],
-   "uses": [
-    "annoyance"
-   ],
    "accept": [
     "to be fed up",
     "to be sick and tired of",
@@ -17443,6 +17440,9 @@
     "to have had it up to here",
     "to have had enough of",
     "to be sick of it"
+   ],
+   "uses": [
+    "annoyance"
    ]
   },
   {
@@ -17463,9 +17463,6 @@
     "body idioms",
     "feelings"
    ],
-   "uses": [
-    "advise"
-   ],
    "accept": [
     "to keep a level head",
     "to keep one's cool",
@@ -17476,6 +17473,9 @@
     "to remain calm",
     "to stay cool-headed",
     "to keep a clear head"
+   ],
+   "uses": [
+    "advise"
    ]
   },
   {
@@ -18027,9 +18027,6 @@
     "weather and colour idioms",
     "feelings"
    ],
-   "uses": [
-    "feelings"
-   ],
    "accept": [
     "to be depressed",
     "to brood",
@@ -18041,6 +18038,9 @@
     "to feel depressed",
     "to mope",
     "to be gloomy"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -18281,9 +18281,6 @@
     "weather and colour idioms",
     "object idioms"
    ],
-   "uses": [
-    "annoyance"
-   ],
    "accept": [
     "the final straw",
     "the last straw",
@@ -18291,6 +18288,9 @@
     "the drop that made the vase overflow",
     "the drop that makes the cup run over",
     "the drop of water that makes the vase overflow"
+   ],
+   "uses": [
+    "annoyance"
    ]
   },
   {
@@ -18483,9 +18483,6 @@
    "tags": [
     "reactions"
    ],
-   "uses": [
-    "invite"
-   ],
    "accept": [
     "are you interested",
     "do you fancy it",
@@ -18504,6 +18501,9 @@
     "do you fancy that",
     "are you up for that",
     "do you feel like that"
+   ],
+   "uses": [
+    "invite"
    ]
   },
   {
@@ -18523,9 +18523,6 @@
    "tags": [
     "feelings"
    ],
-   "uses": [
-    "feelings"
-   ],
    "accept": [
     "to be cheerful",
     "to be in high spirits",
@@ -18533,6 +18530,9 @@
     "to be upbeat",
     "to have good morale",
     "to be positive"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -18644,9 +18644,6 @@
     "weather and colour idioms",
     "reactions"
    ],
-   "uses": [
-    "annoyance"
-   ],
    "accept": [
     "don't push it",
     "don't push your luck",
@@ -18655,6 +18652,9 @@
     "that's pushing it",
     "that's a bit much",
     "let's not exaggerate"
+   ],
+   "uses": [
+    "annoyance"
    ]
   },
   {
@@ -18707,9 +18707,6 @@
     "object idioms",
     "effort and trouble"
    ],
-   "uses": [
-    "difficulty"
-   ],
    "accept": [
     "to not be out of the woods",
     "to still have a long way to go",
@@ -18717,6 +18714,9 @@
     "to have a long way to go",
     "to not be out of trouble yet",
     "not to be out of trouble"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -18736,9 +18736,6 @@
    "tags": [
     "reactions"
    ],
-   "uses": [
-    "sympathy"
-   ],
    "accept": [
     "c'est la vie",
     "such is life",
@@ -18748,6 +18745,9 @@
     "that's just life",
     "that's the way it is",
     "that's the way life goes"
+   ],
+   "uses": [
+    "sympathy"
    ]
   },
   {
@@ -19184,9 +19184,6 @@
     "reactions",
     "adverb phrases"
    ],
-   "uses": [
-    "agree"
-   ],
    "accept": [
     "certainly",
     "naturally",
@@ -19194,6 +19191,9 @@
     "sure",
     "absolutely",
     "sure thing"
+   ],
+   "uses": [
+    "agree"
    ]
   },
   {
@@ -27704,15 +27704,15 @@
     "animal idioms",
     "health and sleep"
    ],
-   "uses": [
-    "unwell"
-   ],
    "accept": [
     "very ill",
     "very sick",
     "extremely ill",
     "ill as a dog",
     "really sick"
+   ],
+   "uses": [
+    "unwell"
    ]
   },
   {
@@ -28065,9 +28065,6 @@
     "reactions",
     "effort and trouble"
    ],
-   "uses": [
-    "difficulty"
-   ],
    "accept": [
     "it's no walk in the park",
     "it's not a piece of cake",
@@ -28075,6 +28072,9 @@
     "it's not a picnic",
     "it's not that easy",
     "it's no piece of cake"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -28097,15 +28097,15 @@
     "food idioms",
     "feelings"
    ],
-   "uses": [
-    "feelings"
-   ],
    "accept": [
     "to have a big smile",
     "to grin from ear to ear",
     "to be grinning from ear to ear",
     "to have a big smile on one's face",
     "to have a huge smile"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -28465,14 +28465,14 @@
    "tags": [
     "body idioms"
    ],
-   "uses": [
-    "disagree"
-   ],
    "accept": [
     "implausible",
     "a bit of a stretch",
     "a stretch",
     "contrived"
+   ],
+   "uses": [
+    "disagree"
    ]
   },
   {
@@ -28827,14 +28827,14 @@
     "body idioms",
     "talking and lies"
    ],
-   "uses": [
-    "reproach"
-   ],
    "accept": [
     "to pretend not to hear",
     "to refuse to listen",
     "to act deaf",
     "to not want to hear"
+   ],
+   "uses": [
+    "reproach"
    ]
   },
   {
@@ -29863,9 +29863,6 @@
     "reactions",
     "effort and trouble"
    ],
-   "uses": [
-    "difficulty"
-   ],
    "accept": [
     "it's a different kettle of fish",
     "it's another story",
@@ -29873,6 +29870,9 @@
     "that's another matter",
     "that's a whole other story",
     "it's another thing"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -29893,9 +29893,6 @@
     "object idioms",
     "effort and trouble"
    ],
-   "uses": [
-    "difficulty"
-   ],
    "accept": [
     "to be in a mess",
     "to be in a pickle",
@@ -29907,6 +29904,9 @@
     "to be in a tricky situation",
     "to be in hot water",
     "to be in a jam"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -30225,13 +30225,13 @@
    "tags": [
     "reactions"
    ],
-   "uses": [
-    "surprise"
-   ],
    "accept": [
     "it's an upside-down world",
     "the world is upside down",
     "the world's turned upside down"
+   ],
+   "uses": [
+    "surprise"
    ]
   },
   {
@@ -30928,9 +30928,6 @@
     "weather and colour idioms",
     "effort and trouble"
    ],
-   "uses": [
-    "difficulty"
-   ],
    "accept": [
     "to not be out of the woods",
     "to still have a long way to go",
@@ -30939,6 +30936,9 @@
     "to not be out of trouble yet",
     "not to be out of trouble",
     "to not be in the clear yet"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -31140,9 +31140,6 @@
     "body idioms",
     "feelings"
    ],
-   "uses": [
-    "feelings"
-   ],
    "accept": [
     "to be on edge",
     "to be very nervous",
@@ -31151,6 +31148,9 @@
     "to be very stressed",
     "to be stressed out",
     "to be on tenterhooks"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -31660,9 +31660,6 @@
     "body idioms",
     "work and money"
    ],
-   "uses": [
-    "difficulty"
-   ],
    "accept": [
     "to be overwhelmed",
     "to be very busy",
@@ -31670,6 +31667,9 @@
     "to be snowed under",
     "to be extremely busy",
     "to be run off one's feet"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -40303,9 +40303,6 @@
    "tags": [
     "health and sleep"
    ],
-   "uses": [
-    "unwell"
-   ],
    "accept": [
     "to be taken ill",
     "to become ill",
@@ -40316,6 +40313,9 @@
     "to come down with something",
     "to take ill",
     "to be falling ill"
+   ],
+   "uses": [
+    "unwell"
    ]
   },
   {
@@ -42261,6 +42261,1087 @@
     "to be off the mark",
     "to be way off base",
     "to be out to lunch"
+   ]
+  },
+  {
+   "id": "je-t-aime",
+   "type": "expression",
+   "level": "A1",
+   "term": "je t'aime",
+   "en": [
+    "I love you"
+   ],
+   "examples": [
+    {
+     "fr": "Bonne nuit, ma puce. Je t'aime.",
+     "en": "Good night, sweetheart. I love you."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je t'adore",
+     "note": "Warm, for friends and family too."
+    }
+   ],
+   "notes": "Careful: « je t'aime bien » is weaker and means I like you.",
+   "uses": [
+    "feelings"
+   ],
+   "tags": [
+    "feelings",
+    "love and quarrels"
+   ]
+  },
+  {
+   "id": "merci-beaucoup",
+   "type": "expression",
+   "level": "A1",
+   "term": "merci beaucoup",
+   "en": [
+    "thank you very much, thanks a lot"
+   ],
+   "examples": [
+    {
+     "fr": "Merci beaucoup pour ton aide.",
+     "en": "Thank you very much for your help."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "merci infiniment",
+     "card": "merci-infiniment"
+    },
+    {
+     "term": "mille mercis"
+    }
+   ],
+   "notes": "Use « pour » before a noun and « de » before a verb: « merci beaucoup pour le café », « merci beaucoup d'être venus ».",
+   "uses": [
+    "thank",
+    "politeness"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "thank you so much",
+    "thanks very much",
+    "many thanks"
+   ]
+  },
+  {
+   "id": "toi-aussi",
+   "type": "expression",
+   "level": "A1",
+   "term": "toi aussi / vous aussi",
+   "en": [
+    "you too"
+   ],
+   "examples": [
+    {
+     "fr": "— Bonne journée ! — Merci, vous aussi !",
+     "en": "'Have a nice day!' 'Thanks, you too!'"
+    },
+    {
+     "fr": "Tu as froid, toi aussi ?",
+     "en": "Are you cold too?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à toi aussi / à vous aussi",
+     "note": "Only to return a wish."
+    },
+    {
+     "term": "pareillement",
+     "card": "lx-pareillement-adv"
+    }
+   ],
+   "uses": [
+    "goodbye",
+    "politeness"
+   ],
+   "tags": [
+    "greetings",
+    "reactions"
+   ],
+   "accept": [
+    "same to you",
+    "you as well"
+   ]
+  },
+  {
+   "id": "amuse-toi-bien",
+   "type": "expression",
+   "level": "A2",
+   "term": "amuse-toi bien / amusez-vous bien",
+   "en": [
+    "have fun, enjoy yourself"
+   ],
+   "examples": [
+    {
+     "fr": "Tu vas à la fête de Léa ? Amuse-toi bien !",
+     "en": "Are you going to Léa's party? Have fun!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "éclate-toi !",
+     "register": "familier"
+    },
+    {
+     "term": "profite bien !"
+    }
+   ],
+   "notes": "Said to someone who is about to do something fun. To say it of others, use « s'amuser »: « on s'est bien amusés » (we had fun).",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "have a good time",
+    "enjoy yourselves"
+   ]
+  },
+  {
+   "id": "qu-est-ce-qui-s-est-passe",
+   "type": "expression",
+   "level": "A2",
+   "term": "qu'est-ce qui s'est passé ?",
+   "en": [
+    "what happened?"
+   ],
+   "examples": [
+    {
+     "fr": "Tu saignes ! Qu'est-ce qui s'est passé ?",
+     "en": "You're bleeding! What happened?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "que s'est-il passé ?",
+     "register": "soutenu"
+    },
+    {
+     "term": "il s'est passé quoi ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "To ask what happened to someone: « qu'est-ce qui t'est arrivé ? ».",
+   "uses": [
+    "surprise",
+    "sympathy"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "what's happened"
+   ]
+  },
+  {
+   "id": "qu-est-ce-qui-se-passe",
+   "type": "expression",
+   "level": "A2",
+   "term": "qu'est-ce qui se passe ?",
+   "en": [
+    "what's going on?, what's happening?"
+   ],
+   "examples": [
+    {
+     "fr": "Il y a du monde dans la rue. Qu'est-ce qui se passe ?",
+     "en": "There are a lot of people in the street. What's going on?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "que se passe-t-il ?",
+     "register": "soutenu"
+    },
+    {
+     "term": "il se passe quoi ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "Once it's over, ask « qu'est-ce qui s'est passé ? » (what happened?).",
+   "uses": [
+    "surprise"
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "qu-est-ce-qu-il-y-a",
+   "type": "expression",
+   "level": "A2",
+   "term": "qu'est-ce qu'il y a ?",
+   "en": [
+    "what's the matter?, what's wrong?"
+   ],
+   "examples": [
+    {
+     "fr": "Tu ne dis rien. Qu'est-ce qu'il y a ?",
+     "en": "You're very quiet. What's the matter?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "qu'est-ce que tu as ? / qu'est-ce que vous avez ?"
+    },
+    {
+     "term": "qu'est-ce qui ne va pas ?"
+    }
+   ],
+   "notes": "With more words after it, it asks what there is: « qu'est-ce qu'il y a dans ce sac ? ».",
+   "uses": [
+    "sympathy",
+    "unwell"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "what's up",
+    "what is it"
+   ]
+  },
+  {
+   "id": "je-dois-y-aller",
+   "type": "expression",
+   "level": "A2",
+   "term": "je dois y aller",
+   "en": [
+    "I have to go, I've got to go"
+   ],
+   "examples": [
+    {
+     "fr": "Il est tard, je dois y aller.",
+     "en": "It's late, I have to go."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "il faut que j'y aille"
+    },
+    {
+     "term": "je me sauve",
+     "register": "familier"
+    }
+   ],
+   "notes": "The y stays, even when you don't say where: « je dois aller » needs a place after it.",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "I need to go",
+    "I have to leave",
+    "I must be going"
+   ]
+  },
+  {
+   "id": "depeche-toi",
+   "type": "expression",
+   "level": "A2",
+   "term": "dépêche-toi ! / dépêchez-vous !",
+   "en": [
+    "hurry up!"
+   ],
+   "examples": [
+    {
+     "fr": "Dépêche-toi, on va rater le train !",
+     "en": "Hurry up, we're going to miss the train!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "fais vite !"
+    },
+    {
+     "term": "grouille-toi !",
+     "register": "familier"
+    }
+   ],
+   "notes": "With « on » or « nous »: « dépêchons-nous » (let's hurry).",
+   "tags": [
+    "time phrases",
+    "daily life"
+   ],
+   "accept": [
+    "be quick"
+   ]
+  },
+  {
+   "id": "desole-pour-le-retard",
+   "type": "expression",
+   "level": "A2",
+   "term": "désolé(e) pour le retard",
+   "en": [
+    "sorry I'm late, sorry for the delay"
+   ],
+   "examples": [
+    {
+     "fr": "Désolée pour le retard, j'ai raté mon bus.",
+     "en": "Sorry I'm late, I missed my bus."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "désolé(e) d'être en retard"
+    },
+    {
+     "term": "excusez-moi d'être en retard / excuse-moi d'être en retard"
+    }
+   ],
+   "notes": "It also goes for a late reply or a late parcel.",
+   "uses": [
+    "apologise"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "sorry for being late",
+    "sorry about the delay"
+   ]
+  },
+  {
+   "id": "ca-va",
+   "type": "expression",
+   "level": "A1",
+   "term": "ça va ?",
+   "en": [
+    "how are you?, how's it going?",
+    "are you OK?"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Salut, ça va ?",
+     "en": "Hi, how are you?"
+    },
+    {
+     "fr": "Tu es tout pâle. Ça va ?",
+     "en": "You're very pale. Are you OK?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "comment ça va ?",
+     "register": "courant",
+     "card": "comment-ca-va"
+    },
+    {
+     "term": "tu vas bien ? / vous allez bien ?",
+     "register": "courant"
+    }
+   ],
+   "notes": "You can answer with the same words: « ça va ». To someone you call vous, « comment allez-vous ? » is safer.",
+   "uses": [
+    "greet",
+    "unwell"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "are you all right",
+    "how are things"
+   ]
+  },
+  {
+   "id": "et-toi",
+   "type": "expression",
+   "level": "A1",
+   "term": "et toi ? / et vous ?",
+   "en": [
+    "and you?, how about you?"
+   ],
+   "examples": [
+    {
+     "fr": "Ça va bien, merci. Et vous ?",
+     "en": "I'm fine, thanks. And you?"
+    },
+    {
+     "fr": "Je prends un café. Et toi ?",
+     "en": "I'm having a coffee. How about you?"
+    }
+   ],
+   "notes": "It returns the question you've just answered. When a wish needs returning, say « toi aussi » or « vous aussi ».",
+   "uses": [
+    "greet"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "what about you",
+    "and yourself"
+   ]
+  },
+  {
+   "id": "etre-allergique-a",
+   "type": "expression",
+   "level": "A2",
+   "term": "être allergique à",
+   "en": [
+    "to be allergic to"
+   ],
+   "examples": [
+    {
+     "fr": "Je suis allergique aux noix. Il y en a dans ce gâteau ?",
+     "en": "I'm allergic to nuts. Are there any in this cake?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "faire une allergie à"
+    }
+   ],
+   "notes": "The food or animal takes le, la, or les: « allergique au lait », « allergique à la pénicilline », « allergique aux chats ».",
+   "uses": [
+    "order",
+    "unwell"
+   ],
+   "tags": [
+    "health and sleep"
+   ]
+  },
+  {
+   "id": "quel-age-as-tu",
+   "type": "expression",
+   "level": "A1",
+   "term": "quel âge as-tu ? / quel âge avez-vous ?",
+   "en": [
+    "how old are you?"
+   ],
+   "examples": [
+    {
+     "fr": "— Quel âge as-tu ? — J'ai huit ans.",
+     "en": "'How old are you?' 'I'm eight.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "tu as quel âge ? / vous avez quel âge ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "French gives an age with « avoir » and keeps the word « ans »: « j'ai trente ans » (I'm thirty).",
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "what age are you"
+   ]
+  },
+  {
+   "id": "ou-sont-les-toilettes",
+   "type": "expression",
+   "level": "A1",
+   "term": "où sont les toilettes ?",
+   "en": [
+    "where are the toilets?, where's the bathroom?"
+   ],
+   "examples": [
+    {
+     "fr": "Pardon, où sont les toilettes ?",
+     "en": "Excuse me, where are the toilets?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "où est la toilette ?",
+     "region": "qc"
+    },
+    {
+     "term": "c'est où, les toilettes ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "The word is plural in France, even for one toilet. « La salle de bains » is a room to wash in there, so don't ask for it in a café.",
+   "uses": [
+    "help",
+    "order"
+   ],
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "where's the toilet",
+    "where's the restroom",
+    "where's the washroom",
+    "where's the loo",
+    "where are the restrooms",
+    "where are the washrooms"
+   ]
+  },
+  {
+   "id": "quel-temps-fait-il",
+   "type": "expression",
+   "level": "A1",
+   "term": "quel temps fait-il ? / il fait quel temps ?",
+   "en": [
+    "what's the weather like?, how's the weather?"
+   ],
+   "examples": [
+    {
+     "fr": "Quel temps fait-il à Montréal ?",
+     "en": "What's the weather like in Montréal?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "quel temps il fait ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "The answer often starts with « il fait »: « il fait beau », « il fait froid ». For rain and snow, say « il pleut » and « il neige ».",
+   "tags": [
+    "daily life"
+   ],
+   "accept": [
+    "what's the weather"
+   ]
+  },
+  {
+   "id": "quel-jour-sommes-nous",
+   "type": "expression",
+   "level": "A1",
+   "term": "quel jour sommes-nous ? / on est quel jour ?",
+   "en": [
+    "what day is it?"
+   ],
+   "examples": [
+    {
+     "fr": "— Quel jour sommes-nous ? — Jeudi.",
+     "en": "'What day is it?' 'Thursday.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "quel jour on est ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "The answer takes no article: « on est jeudi ». To ask for the date: « on est le combien ? ».",
+   "tags": [
+    "time phrases"
+   ],
+   "accept": [
+    "what day is it today"
+   ]
+  },
+  {
+   "id": "non-merci",
+   "type": "expression",
+   "level": "A1",
+   "term": "non merci",
+   "en": [
+    "no thank you, no thanks"
+   ],
+   "examples": [
+    {
+     "fr": "— Encore un peu de café ? — Non merci.",
+     "en": "'A little more coffee?' 'No, thank you.'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "merci, ça ira"
+    },
+    {
+     "term": "non merci, sans façon",
+     "note": "When you really mean it."
+    }
+   ],
+   "uses": [
+    "politeness",
+    "invite",
+    "order"
+   ],
+   "tags": [
+    "greetings"
+   ]
+  },
+  {
+   "id": "tais-toi",
+   "type": "expression",
+   "level": "A2",
+   "term": "tais-toi ! / taisez-vous !",
+   "en": [
+    "be quiet!, shut up!"
+   ],
+   "examples": [
+    {
+     "fr": "Tais-toi, j'essaie d'écouter !",
+     "en": "Be quiet, I'm trying to listen!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "chut !",
+     "note": "Softer: shh!"
+    },
+    {
+     "term": "silence !",
+     "note": "To a whole group."
+    }
+   ],
+   "notes": "It's blunt, and rude to someone you don't know. « Moins de bruit, s'il vous plaît » is more polite.",
+   "uses": [
+    "annoyance"
+   ],
+   "tags": [
+    "reactions",
+    "love and quarrels"
+   ],
+   "accept": [
+    "hush",
+    "keep quiet"
+   ]
+  },
+  {
+   "id": "asseyez-vous",
+   "type": "expression",
+   "level": "A2",
+   "term": "asseyez-vous / assieds-toi",
+   "en": [
+    "sit down, have a seat"
+   ],
+   "examples": [
+    {
+     "fr": "Entrez, asseyez-vous. Vous voulez boire quelque chose ?",
+     "en": "Come in, have a seat. Would you like something to drink?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "assoyez-vous / assois-toi",
+     "note": "Just as correct, and more common in Québec."
+    },
+    {
+     "term": "installez-vous / installe-toi"
+    },
+    {
+     "term": "prenez place",
+     "register": "soutenu"
+    }
+   ],
+   "uses": [
+    "welcome"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "take a seat",
+    "please sit down"
+   ]
+  },
+  {
+   "id": "appelez-la-police",
+   "type": "expression",
+   "level": "A2",
+   "term": "appelez la police !",
+   "en": [
+    "call the police!"
+   ],
+   "examples": [
+    {
+     "fr": "On m'a volé mon sac ! Appelez la police !",
+     "en": "Someone's stolen my bag! Call the police!"
+    }
+   ],
+   "notes": "In the same way: « appelez une ambulance ! », « appelez les pompiers ! ». The police are on 17 in France and 911 in Canada, and 112 works across the European Union.",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "reactions"
+   ]
+  },
+  {
+   "id": "vous-pouvez-m-aider",
+   "type": "expression",
+   "level": "A1",
+   "term": "vous pouvez m'aider ? / tu peux m'aider ?",
+   "en": [
+    "can you help me?"
+   ],
+   "examples": [
+    {
+     "fr": "Excusez-moi, vous pouvez m'aider ?",
+     "en": "Excuse me, can you help me?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pourriez-vous m'aider ?",
+     "note": "More polite."
+    },
+    {
+     "term": "tu peux me donner un coup de main ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "Add « à » and a verb to say with what: « tu peux m'aider à porter ça ? ».",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "could you help me"
+   ]
+  },
+  {
+   "id": "je-suis-perdu",
+   "type": "expression",
+   "level": "A1",
+   "term": "je suis perdu(e)",
+   "en": [
+    "I'm lost"
+   ],
+   "examples": [
+    {
+     "fr": "Pardon, je suis perdue. Où est la gare ?",
+     "en": "Excuse me, I'm lost. Where's the station?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je me suis perdu(e)",
+     "note": "I've got lost."
+    }
+   ],
+   "notes": "You can also say it when an explanation is too much for you. In older plays and novels, « je suis perdu ! » can mean I'm ruined.",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "daily life"
+   ]
+  },
+  {
+   "id": "qu-est-ce-que-c-est",
+   "type": "expression",
+   "level": "A1",
+   "term": "qu'est-ce que c'est ?",
+   "en": [
+    "what is it?, what's that?"
+   ],
+   "examples": [
+    {
+     "fr": "C'est bon ! Qu'est-ce que c'est ?",
+     "en": "This is good! What is it?"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "c'est quoi ?",
+     "register": "familier"
+    }
+   ],
+   "notes": "To name the thing, add « que »: « qu'est-ce que c'est que ce bruit ? » (what's that noise?).",
+   "uses": [
+    "help"
+   ],
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "what's this"
+   ]
+  },
+  {
+   "id": "j-arrive",
+   "type": "expression",
+   "level": "A1",
+   "term": "j'arrive !",
+   "en": [
+    "I'm coming!, I'll be right there!"
+   ],
+   "examples": [
+    {
+     "fr": "— À table ! — J'arrive !",
+     "en": "'Dinner's ready!' 'I'm coming!'"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je viens tout de suite"
+    }
+   ],
+   "notes": "It says that you're on your way. « Je viens » accepts an invitation instead: « je viens avec vous ».",
+   "tags": [
+    "reactions",
+    "time phrases"
+   ],
+   "accept": [
+    "coming",
+    "I'm on my way",
+    "on my way"
+   ]
+  },
+  {
+   "id": "je-reviens-tout-de-suite",
+   "type": "expression",
+   "level": "A2",
+   "term": "je reviens tout de suite",
+   "en": [
+    "I'll be right back"
+   ],
+   "examples": [
+    {
+     "fr": "Garde ma place, je reviens tout de suite.",
+     "en": "Save my seat, I'll be right back."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je reviens dans une minute"
+    },
+    {
+     "term": "j'en ai pour une minute",
+     "note": "I'll only be a minute."
+    }
+   ],
+   "notes": "French uses the présent (present tense) here, where English says 'I'll'.",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "I'll be back in a minute",
+    "I'll be back in a moment",
+    "be right back"
+   ]
+  },
+  {
+   "id": "a-tout-de-suite",
+   "type": "expression",
+   "level": "A2",
+   "term": "à tout de suite",
+   "en": [
+    "see you in a minute, see you very soon"
+   ],
+   "examples": [
+    {
+     "fr": "Je me gare et je monte. À tout de suite !",
+     "en": "I'll park and come up. See you in a minute!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "à tout à l'heure",
+     "note": "In a few hours, or later today.",
+     "card": "a-tout-a-l-heure"
+    }
+   ],
+   "notes": "For someone you'll see again within minutes.",
+   "uses": [
+    "goodbye",
+    "phone"
+   ],
+   "tags": [
+    "greetings",
+    "time phrases"
+   ],
+   "accept": [
+    "see you in a moment",
+    "see you in a second",
+    "see you shortly",
+    "see you in a bit"
+   ]
+  },
+  {
+   "id": "prends-soin-de-toi",
+   "type": "expression",
+   "level": "A2",
+   "term": "prends soin de toi / prenez soin de vous",
+   "en": [
+    "take care, take care of yourself"
+   ],
+   "examples": [
+    {
+     "fr": "Au revoir, et prends soin de toi !",
+     "en": "Goodbye, and take care of yourself!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "fais attention à toi"
+    }
+   ],
+   "notes": "Warmer than a plain goodbye. It suits someone you're close to, or who is going through a hard time.",
+   "uses": [
+    "goodbye",
+    "sympathy"
+   ],
+   "tags": [
+    "greetings",
+    "health and sleep"
+   ],
+   "accept": [
+    "look after yourself"
+   ]
+  },
+  {
+   "id": "bonnes-vacances",
+   "type": "expression",
+   "level": "A1",
+   "term": "bonnes vacances !",
+   "en": [
+    "have a good holiday!, enjoy your holiday!"
+   ],
+   "examples": [
+    {
+     "fr": "Bonnes vacances, et envoie-nous des photos !",
+     "en": "Have a good holiday, and send us some photos!"
+    }
+   ],
+   "notes": "« Vacances » is always plural in this sense, even for a few days off.",
+   "uses": [
+    "goodbye"
+   ],
+   "tags": [
+    "greetings"
+   ],
+   "accept": [
+    "have a nice holiday",
+    "have a great holiday"
+   ]
+  },
+  {
+   "id": "je-m-en-fiche",
+   "type": "expression",
+   "level": "B1",
+   "term": "je m'en fiche",
+   "en": [
+    "I don't care"
+   ],
+   "register": "familier",
+   "examples": [
+    {
+     "fr": "Ils peuvent dire ce qu'ils veulent, je m'en fiche.",
+     "en": "They can say what they like, I don't care."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "ça m'est égal",
+     "register": "courant",
+     "note": "Milder: I don't mind.",
+     "card": "ca-m-est-egal"
+    },
+    {
+     "term": "je m'en moque",
+     "register": "courant"
+    }
+   ],
+   "notes": "It can sound rude, for example as an answer to an offer. To name the thing, use « se ficher de »: « il se fiche des règles ».",
+   "uses": [
+    "indifference"
+   ],
+   "tags": [
+    "reactions",
+    "feelings"
+   ],
+   "accept": [
+    "I couldn't care less"
+   ]
+  },
+  {
+   "id": "je-plaisante",
+   "type": "expression",
+   "level": "B1",
+   "term": "je plaisante",
+   "en": [
+    "I'm joking, I'm kidding"
+   ],
+   "examples": [
+    {
+     "fr": "Mais non, ta coupe est très bien, je plaisante !",
+     "en": "No, your haircut's great, I'm only joking!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je rigole",
+     "register": "familier",
+     "card": "lx-rigoler-verb"
+    },
+    {
+     "term": "c'est une blague"
+    }
+   ],
+   "variants": [
+    {
+     "term": "je te niaise",
+     "register": "familier",
+     "region": "qc",
+     "card": "niaiser"
+    }
+   ],
+   "notes": "« Tu plaisantes ? » is what you say when you can't believe your ears.",
+   "tags": [
+    "reactions"
+   ],
+   "accept": [
+    "just kidding",
+    "only joking",
+    "I'm just joking"
+   ]
+  },
+  {
+   "id": "c-est-moi-qui-invite",
+   "type": "expression",
+   "level": "B1",
+   "term": "c'est moi qui invite",
+   "en": [
+    "it's on me, it's my treat"
+   ],
+   "examples": [
+    {
+     "fr": "Range ton portefeuille, c'est moi qui invite !",
+     "en": "Put your wallet away, it's on me!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "je t'invite / je vous invite"
+    },
+    {
+     "term": "c'est ma tournée",
+     "register": "familier",
+     "note": "For a round of drinks."
+    }
+   ],
+   "notes": "At a restaurant or a café, « inviter » often means to pay: « je t'invite » is an offer to pay, too.",
+   "uses": [
+    "order",
+    "invite"
+   ],
+   "tags": [
+    "reactions",
+    "work and money"
+   ],
+   "accept": [
+    "my treat",
+    "this one's on me",
+    "I'm paying"
    ]
   }
  ]

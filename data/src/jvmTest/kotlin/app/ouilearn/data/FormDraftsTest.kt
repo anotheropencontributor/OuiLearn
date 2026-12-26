@@ -15,6 +15,7 @@ import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
@@ -202,6 +203,18 @@ class FormDraftsTest {
         saving.join()
         // Written by then, without the pause between two letters.
         assertEquals(emptyList<FormDraft>(), drafts().waiting.first())
+    }
+
+    /** Save and then Back in one go: the message about a draft that stays would be wrong, and its Undo would bring back a saved card. */
+    @Test
+    fun aPageLeftRightAfterSaveKeepsNoDraft() = runBlocking {
+        val drafts = drafts()
+        val page = drafts.open(FormKind.Card)
+        page.write("chat", fields("chat"))
+        val saving = launch(start = CoroutineStart.UNDISPATCHED) { page.saving { } }
+        assertNull(page.leave())
+        saving.join()
+        assertEquals(emptyList<FormDraft>(), drafts.waiting.first())
     }
 
     @Test

@@ -366,14 +366,16 @@ fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (
     val open = LocalOpenNotes.current
     var draft by rememberSaveable { mutableStateOf<String?>(null) }
     val vm = appViewModel(key = "own-text-$id") { OwnTextViewModel(it, id, if (received) open?.takeReceived() else null, draft) }
-    SideEffect { draft = vm.keeper.id }
+    // Read here, since another draft can take the place of this one while the page is open.
+    val draftNow = vm.keeper.id
+    SideEffect { draft = draftNow }
     rememberSaveable(saver = Saver<Unit, List<String>>(save = { vm.kept() }, restore = { vm.restore(it) })) { }
     val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     LaunchedEffect(vm) { vm.open() }
     val result = vm.shown && vm.message != null
     // A message opened from another app can be opened from there again.
     val keeps = vm.changed && !(received && result)
-    val leave = rememberKeeping(vm.keeper, vm.ready) { vm.unsaved?.takeUnless { received && vm.shown && vm.message != null } }
+    val leave = rememberKeeping(vm.keeper, vm::fillIn, vm.ready) { vm.unsaved?.takeUnless { received && vm.shown && vm.message != null } }
     val close = {
         if (result && !received) {
             vm.shown = false
@@ -423,7 +425,7 @@ private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onD
                     },
                     beside = { Beside(vm, id, onDone, onRoutine, Modifier.padding(bottom = Spacing.l).fillMaxSize()) },
                 ) {
-                    DraftBar(vm.keeper, reset = vm::reset, fill = vm::fillIn)
+                    DraftBar(vm.keeper, reset = vm::reset)
                     Fields(vm, lines = if (columns) WIDE_LINES else NARROW_LINES)
                 }
             }

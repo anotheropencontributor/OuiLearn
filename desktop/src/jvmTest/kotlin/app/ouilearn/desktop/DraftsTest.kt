@@ -146,6 +146,29 @@ class DraftsTest {
         }
     }
 
+    /** The message stays while another tab takes the page's place, and the page isn't there to be filled any more. */
+    @Test
+    fun undoOnAnotherTabKeepsTheDraft() {
+        run(width = 1400, height = 1000) {
+            click("Add a card")
+            write("French", "chat")
+        }
+        run(width = 1400, height = 1000) { app ->
+            waitFor("Not finished yet · New card")
+            click("chat")
+            waitFor("Not saved yet")
+            click("Discard")
+            waitUntil("an empty form", 30_000) { !shows("Not saved yet") }
+            click("Learn")
+            waitUntil("the other tab", 30_000) { !shows("New card") }
+            click("Undo")
+            waitUntil("the draft", 10_000) { app.drafts == listOf("chat") }
+            click("Today")
+            click("Add a card")
+            onNode(hasSetTextAction() and hasText("chat")).assertExists()
+        }
+    }
+
     @Test
     fun aCardSavedOtherwiseSinceIsNotOverwritten() {
         run { app -> runBlocking { app.container.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "zorglub", en = listOf("cat"))) } }

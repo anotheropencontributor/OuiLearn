@@ -226,6 +226,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         }
     }
 
+    val saved = remember(baseline) { if (baseline.isEmpty()) emptyMap() else Json.decodeFromString<Map<String, String>>(baseline) }
     LaunchedEffect(id) {
         if (!loaded) {
             if (id != null) {
@@ -258,16 +259,18 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             baseline = Json.encodeToString(fields())
             keeper.begin(fields().takeIf { original != null })?.let(::fill)
             loaded = true
+        } else {
+            // A page that waited in its tab while the system closed the app. Its draft may have been gone on with elsewhere since.
+            keeper.begin(saved.takeIf { original != null })?.takeIf { it != fields() }?.let(::fill)
         }
     }
 
-    val saved = remember(baseline) { if (baseline.isEmpty()) emptyMap() else Json.decodeFromString<Map<String, String>>(baseline) }
     val dirty = loaded && fields() != saved
     val meanings = meaningsIn(english)
     val valid = term.isNotBlank() && meanings.isNotEmpty()
     // A second tap while the first save is still running would add the same new card twice.
     var saving by remember { mutableStateOf(false) }
-    val leave = rememberKeeping(keeper, loaded) {
+    val leave = rememberKeeping(keeper, ::fill, loaded) {
         // On a new card, a level or a label alone is nothing to lose.
         fields().takeIf { now -> if (original != null) now != saved else WRITTEN.any { now[it].orEmpty() != saved[it].orEmpty() } }
             ?.let { Written(term.trim().ifEmpty { english.trim() }, it, saved.takeIf { original != null }) }
@@ -387,7 +390,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 if (!columns && (exampleFr.isNotBlank() || exampleEn.isNotBlank() || notes.isNotBlank())) details = true
             }
             val needed: @Composable ColumnScope.() -> Unit = {
-                DraftBar(keeper, reset = { fill(saved) }, fill = ::fill)
+                DraftBar(keeper) { fill(saved) }
                 FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus).focusProperties { next = englishFocus }, onNext = { englishFocus.requestFocus() }) {
                     termField = it
                     typeTerm(it.text)

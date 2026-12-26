@@ -183,7 +183,7 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
     var draft by rememberSaveable { mutableStateOf<String?>(null) }
     val vm = appViewModel(key = "word-list") { WordListViewModel(it, if (received) open?.takeReceived() else null, draft) }
     SideEffect { draft = vm.keeper.id }
-    val leave = rememberKeeping(vm.keeper) { vm.unsaved }
+    val leave = rememberKeeping(vm.keeper, vm::fillIn) { vm.unsaved }
     rememberSaveable(saver = Saver<Unit, List<String>>(save = { vm.kept() }, restore = { vm.restore(it) })) { }
     val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     val note = stringResource(Res.string.list_note)
@@ -224,7 +224,7 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
                     beside = { Checked(vm, onBack = null, add, Modifier.fillMaxSize()) },
                     share = LIST_SHARE,
                 ) {
-                    DraftBar(vm.keeper, reset = { vm.fillIn(emptyMap()) }, fill = vm::fillIn)
+                    DraftBar(vm.keeper) { vm.fillIn(emptyMap()) }
                     Fields(vm, if (columns) WIDE_LINES else NARROW_LINES)
                 }
             }

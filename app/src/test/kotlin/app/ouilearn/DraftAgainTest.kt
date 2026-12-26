@@ -118,6 +118,80 @@ class DraftAgainTest {
         again.pause().stop().destroy()
     }
 
+    /** On a tablet a page waits in its tab, and its draft can be gone on with from Today before that tab is opened again. */
+    @Test
+    @Config(qualifiers = "en-rGB-w1280dp-h800dp-xhdpi")
+    fun aCardThatWaitsInItsTabHasWhatWasWrittenLast() {
+        val first = build().setup()
+        click("Browse")
+        click("Add a card")
+        val french = hasSetTextAction() and hasText("French")
+        compose.onNode(french).performTextInput("une valise")
+        click("Learn")
+        val again = first.closedAndOpened()
+        waitFor("Browse")
+        app.container.data.forms.open(FormKind.Card).run {
+            assertEquals("une valise", found?.name)
+            write("une valise rouge", found!!.fields + ("term" to "une valise rouge"))
+            leave()
+            close()
+        }
+        click("Browse")
+        waitFor("French")
+        compose.onNode(french).assertTextContains("une valise rouge")
+        click("Cancel")
+        assertEquals(listOf("une valise rouge"), drafts())
+        again.pause().stop().destroy()
+    }
+
+    /** **Show** puts an older draft in the place of what was typed, which stays as a draft of its own. */
+    @Test
+    fun aTextWithItsOlderDraftShownIsAsItWas() {
+        val text = OwnText("La pluie", listOf(OwnParagraph("Il pleut.")))
+        val first = build().setup()
+        waitFor("Browse")
+        val id = runBlocking { app.container.data.texts.add(text) }
+        app.container.data.forms.open(FormKind.Text, of = id).run {
+            write("La pluie", mapOf("text" to "Il a plu.", "title" to "La pluie"), base = mapOf("text" to "Il pleuvait."))
+            leave()
+            close()
+        }
+        click("Learn")
+        click("Reading")
+        click("La pluie")
+        click("More options")
+        click("Change this text")
+        waitFor("What is saved has changed since.")
+        val field = hasSetTextAction() and hasText("The text")
+        compose.onNode(field).performTextInput("Oui. ")
+        click("Show")
+        compose.onNode(field).assertTextContains("Il a plu.")
+        val again = first.closedAndOpened()
+        waitFor("The text")
+        compose.onNode(field).assertTextContains("Il a plu.")
+        assertEquals(1, drafts().size)
+        again.pause().stop().destroy()
+    }
+
+    @Test
+    fun undoFillsThePageAlsoAfterTheScreenWasTurned() {
+        val first = build().setup()
+        waitFor("Browse")
+        leaveDraft(FormKind.Card, "chat", "term")
+        click("Browse")
+        click("Add a card")
+        waitFor("Not saved yet")
+        click("Discard")
+        first.recreate()
+        waitFor("French")
+        click("Undo")
+        waitFor("Not saved yet")
+        compose.onNode(hasSetTextAction() and hasText("French")).assertTextContains("chat")
+        click("Cancel")
+        assertEquals(listOf("chat"), drafts())
+        first.pause().stop().destroy()
+    }
+
     /** Another draft would go with what the empty page lacks. */
     @Test
     fun anEmptyCardLeavesOtherDraftsAlone() {

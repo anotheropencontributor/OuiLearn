@@ -82,12 +82,16 @@ data class Written(val name: String, val fields: Map<String, String>, val base: 
  * the system closed the app over it, and then nothing is said about it: the page is as it was left.
  */
 class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = null, given: String? = null, id: String? = null) {
-    private var page = forms.open(kind, of, given, id)
+    private var page by mutableStateOf(forms.open(kind, of, given, id))
 
     /** The draft the page opened with, which it shows or offers. */
     internal val found: String? = page.found?.id
     private var base: Map<String, String>? = null
     private var olderGone: FormDraft? = null
+    private var begun = false
+
+    /** Puts a draft's fields on the page, or null while the page isn't on the screen, as when another tab took its place. */
+    internal var fill by mutableStateOf<((Map<String, String>) -> Unit)?>(null)
 
     /** The system closed the app over the page, which is now made again. */
     val again = page.found?.let { it.id == id } == true
@@ -103,10 +107,12 @@ class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = nu
         private set
 
     /**
-     * What to fill the fields with, or null to leave them. [base] has the fields of the card or text the
-     * page changes, as it is saved now.
+     * What to fill the fields with, or null to leave them, as each time after the first. [base] has the
+     * fields of the card or text the page changes, as it is saved now.
      */
     fun begin(base: Map<String, String>? = null): Map<String, String>? {
+        if (begun) return null
+        begun = true
         this.base = base
         val found = page.found ?: return null
         if (base != null && found.base != base) {
@@ -149,18 +155,19 @@ class FormKeeper(private val forms: FormDrafts, kind: FormKind, of: String? = nu
     }
 
     /**
-     * Brings back a [draft] that was thrown away. Returns what to fill the page with, if it is still open and nothing
-     * was written on it since. Otherwise the draft waits for the next page, and not on Today: the learner was just here.
+     * Brings back a [draft] that was thrown away, on the page if that is still on the screen and nothing was written
+     * on it since. Otherwise the draft waits for the next page, and not on Today: the learner was just here.
      */
-    fun putBack(draft: FormDraft): Map<String, String>? {
-        if (!page.isOpen || page.draft != null || draft.id != page.id) {
+    fun putBack(draft: FormDraft) {
+        val fill = fill
+        if (fill == null || !page.isOpen || page.draft != null || draft.id != page.id) {
             val waiting = draft.copy(left = true)
             forms.putBack(waiting)
             if (page.isOpen && draft === olderGone) older = waiting
-            return null
+            return
         }
         shown = draft
-        return draft.fields
+        fill(draft.fields)
     }
 
     fun leave(): FormDraft? = page.leave()
@@ -194,19 +201,25 @@ fun OpenNotes.sayKept(forms: FormDrafts, draft: FormDraft) = say(
 fun OpenNotes.sayDiscarded(undo: suspend () -> Unit) = say(Res.string.draft_discarded, undo)
 
 /**
- * Keeps what is [written] on a page in [keeper] once the page is [ready]. Returns what to do as the
- * learner leaves by the page's own button. A tab that takes the page's place does it too: the draft
- * stays, and a message says so.
+ * Keeps what is [written] on a page in [keeper] once the page is [ready], and puts a draft's fields on
+ * the page with [fill]. Returns what to do as the learner leaves by the page's own button. A tab that
+ * takes the page's place does it too: the draft stays, and a message says so.
  */
 @Composable
-fun rememberKeeping(keeper: FormKeeper, ready: Boolean = true, written: () -> Written?): () -> Unit {
+fun rememberKeeping(keeper: FormKeeper, fill: (Map<String, String>) -> Unit, ready: Boolean = true, written: () -> Written?): () -> Unit {
     val forms = appContainer().forms
     val scope = appContainer().scope
     val open = LocalOpenNotes.current
     val read by rememberUpdatedState(written)
+    val put by rememberUpdatedState(fill)
     val leave by rememberUpdatedState {
         if (ready) keeper.keep(read())
         keeper.leave()?.let { open?.sayKept(forms, it) } ?: Unit
+    }
+    DisposableEffect(keeper) {
+        val fills = { fields: Map<String, String> -> put(fields) }
+        keeper.fill = fills
+        onDispose { if (keeper.fill === fills) keeper.fill = null }
     }
     LaunchedEffect(keeper, ready) { if (ready) snapshotFlow { read() }.collect(keeper::keep) }
     // What was said about this draft would now throw away what is on the page.
@@ -226,10 +239,10 @@ fun rememberKeeping(keeper: FormKeeper, ready: Boolean = true, written: () -> Wr
 
 /**
  * Says at the top of a page that it goes on with a draft, with **Discard** to throw it away, or that
- * there is an older one. [fill] puts a draft's fields on the page, and [reset] what the page has without one.
+ * there is an older one. [reset] puts on the page what it has without a draft.
  */
 @Composable
-fun DraftBar(keeper: FormKeeper, modifier: Modifier = Modifier, reset: () -> Unit, fill: (Map<String, String>) -> Unit) {
+fun DraftBar(keeper: FormKeeper, modifier: Modifier = Modifier, reset: () -> Unit) {
     val open = LocalOpenNotes.current
     val older = keeper.older
     val draft = older ?: keeper.shown ?: return
@@ -239,12 +252,12 @@ fun DraftBar(keeper: FormKeeper, modifier: Modifier = Modifier, reset: () -> Uni
             end = {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
                     if (older != null) {
-                        TextButton({ keeper.useOlder()?.let(fill) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.draft_show)) }
+                        TextButton({ keeper.useOlder()?.let { keeper.fill?.invoke(it) } }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.draft_show)) }
                     }
                     TextButton(
                         onClick = {
                             val gone = if (older != null) keeper.discardOlder() else keeper.discard().also { reset() }
-                            if (gone != null) open?.sayDiscarded { keeper.putBack(gone)?.let(fill) }
+                            if (gone != null) open?.sayDiscarded { keeper.putBack(gone) }
                         },
                         shapes = pressShapes(),
                         modifier = Modifier.heightIn(min = 48.dp),

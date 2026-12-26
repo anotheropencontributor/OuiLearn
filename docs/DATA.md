@@ -534,9 +534,9 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `PausedCardsTest` (data) | Today asks once about started cards that an update paused, never about those the learner paused, and keeping them leaves their schedule as it was |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
-| `FormDraftsTest` (data) | A draft is there after the app was killed, each page finds its own, nothing is left of what was saved or thrown away, one that is being saved isn't offered, and a reset takes them all |
+| `FormDraftsTest` (data) | A draft is there after the app was killed, each page finds its own, nothing is left of what was saved or thrown away, one that is being saved isn't offered, also when its page is left right after Save, and a reset takes them all |
 | `DraftsTest` (desktop) | The app closes over a card, a text, a list, and a routine, and starts again on the same files. A card that was saved otherwise since isn't overwritten |
-| `DraftAgainTest` (Android) | A card, a checked list, and a text from another app are as they were after Android closed the app in the background, and an empty page leaves other drafts alone |
+| `DraftAgainTest` (Android) | A card, a checked list, and a text from another app are as they were after Android closed the app in the background, and an empty page leaves other drafts alone. A card that waited in its tab has what was written last, and Undo works on a page that was turned |
 | `AndroidKeyValueStoreTest` (Android) | The file of the drafts says when it couldn't be written, and is written once it can be |
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |
 | `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |

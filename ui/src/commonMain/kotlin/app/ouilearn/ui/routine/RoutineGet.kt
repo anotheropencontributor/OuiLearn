@@ -260,7 +260,7 @@ fun RoutineGetScreen(
         HeldKeeper(FormKeeper(services.forms, FormKind.Routine, given = message.arrived, id = draft).also { new -> new.begin()?.let { message.fillIn(it, new.again) } })
     }.keeper
     SideEffect { draft = keeper.id }
-    val leave = rememberKeeping(keeper) { message.unsaved }
+    val leave = rememberKeeping(keeper, { message.fillIn(it) }) { message.unsaved }
     val close = {
         leave()
         onBack()
@@ -315,7 +315,7 @@ fun RoutineGetScreen(
                 }
             },
             onBack = close,
-        ) { DraftBar(keeper, reset = message::reset) { message.fillIn(it) } }
+        ) { DraftBar(keeper, reset = message::reset) }
     }
 }
 

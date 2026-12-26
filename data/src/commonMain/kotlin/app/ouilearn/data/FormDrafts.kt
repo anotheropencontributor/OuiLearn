@@ -149,16 +149,19 @@ class FormDrafts(
      * Runs [save] for what is on [page]. The draft stays in the file until that is done, and then goes,
      * also when the page has closed by then. Nothing offers it meanwhile, or it could be saved twice.
      */
-    internal suspend fun <T> saving(page: FormPage, save: suspend () -> T): T = withContext(NonCancellable + Dispatchers.IO) {
+    internal suspend fun <T> saving(page: FormPage, save: suspend () -> T): T {
+        // Before anything else, or a page left right after Save would say that its draft stays.
         change { all -> if (page in all.pages) all.copy(saving = all.saving + page.id) else all }
-        try {
-            save().also {
-                change { all -> if (page.id in all.saving) Held(all.drafts.filter { it.id != page.id }, all.pages - page, all.saving - page.id) else all }
-                val _ = saveNow()
+        return withContext(NonCancellable + Dispatchers.IO) {
+            try {
+                save().also {
+                    change { all -> if (page.id in all.saving) Held(all.drafts.filter { it.id != page.id }, all.pages - page, all.saving - page.id) else all }
+                    val _ = saveNow()
+                }
+            } catch (e: Throwable) {
+                change { all -> all.copy(saving = all.saving - page.id) }
+                throw e
             }
-        } catch (e: Throwable) {
-            change { all -> all.copy(saving = all.saving - page.id) }
-            throw e
         }
     }
 

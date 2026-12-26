@@ -155,6 +155,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The word list keeps still while you type a search. The rows used to slide past each other.
 - With animations off, a page no longer shows the one before it for an instant.
 - Parts of a page that come or go slide into place on **Today**, on a word's page, and when a note opens beside a page. They used to jump.
+- In a wide window, a page no longer jumps to the side as you go back.
 - The panel that says what to do next has the same blue in **Learn**, in **Practice**, and on **Today**. In dark mode, the button **Again** is a quieter red.
 - **Common mistakes** has a line between its entries. In a wide window, **Le or la?** has its endings in two or four columns, with the feminine ones first.
 - Pages change and scroll with fewer stutters, and **Le or la?** opens faster.

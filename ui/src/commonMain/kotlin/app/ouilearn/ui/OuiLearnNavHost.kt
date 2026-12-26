@@ -250,8 +250,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     // The open sidebar is as much wider as its names are bigger, so they fit beside their shortcuts.
     val tabsFollow = layoutSettings?.tabsFollowTextSize != false
     val sidebarWidth = SIDEBAR_WIDTH * tabsTextScale(tabsFollow).coerceIn(1f, SIDEBAR_WIDEST)
+    // The same while the sidebar opens again, so a page on its way out keeps its place.
     val sidebarPadding = when {
-        !sidebarFolded -> PaddingValues()
+        !sidebarShown -> PaddingValues()
         railRight -> PaddingValues.Absolute(right = SIDEBAR_FOLDED)
         else -> PaddingValues.Absolute(left = SIDEBAR_FOLDED)
     }
@@ -428,7 +429,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     val frame by rememberUpdatedState(tabFrame)
     val pages: NavGraphBuilder.() -> Unit = remember(nav, wide) {
         {
-            screen<OnboardingRoute>(fullWidth = true) { back -> shown(OnboardingRoute, back) }
+            // Setup never has the sidebar beside it, not even as it leaves.
+            composable<OnboardingRoute> { back -> shown(OnboardingRoute, back) }
             screen<MovedRoute>(fullWidth = true) { back -> shown(back.toRoute<MovedRoute>(), back) }
             composable<TodayRoute> { back -> TabBox(frame, reselectTicks[0]) { shown(TodayRoute, back) } }
             screen<GenderRoute>(fullWidth = true) { back -> shown(GenderRoute, back) }

@@ -529,6 +529,15 @@ class AnswerCheckerTest {
     }
 
     @Test
+    fun frenchQuotedInAMeaningNeedsNoGuillemets() {
+        val formal = old.copy(id = "vouvoyer", term = "vouvoyer", en = listOf("to address someone as « vous », to use « vous » with"))
+        for (typed in listOf("to address someone as vous", "to address as vous", "to use \"vous\" with", "to use « vous » with someone")) {
+            assertEquals(Verdict.Correct, checker.checkEnglish(typed, formal).verdict, typed)
+        }
+        assertEquals(Verdict.Wrong, checker.checkEnglish("to address someone as tu", formal).verdict)
+    }
+
+    @Test
     fun commasAndQuotationMarksDontCount() {
         fun verdict(typed: String, term: String) = checker.checkFrench(typed, inLove.copy(term = term), Region.France).verdict
         assertEquals(Verdict.Correct, verdict("ça va bien merci", "ça va bien, merci"))

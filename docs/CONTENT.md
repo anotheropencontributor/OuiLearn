@@ -427,7 +427,7 @@ Choose a quote that shows the point as the lesson explains it. A real sentence c
 
 The key phrases of every lesson and the right examples of Common mistakes, as cards of type `sentence`. `build_sentences.py` builds them from `lessons.json` and `mistakes.json`.
 
-A lesson phrase's id is `ls-`, the lesson id, and the first words of the phrase. A mistake example's id is `mk-`, the mistake id, and its first words. Editing a phrase's later words keeps its card. Rewording its start makes a new card and leaves the old one in place for learners who started it. Sentences are unlisted, take their source's level, and have the source as their first tag (`mistake:` before a mistake id). The Québec, casual, slang, and older-French lessons set the region or register (`REGION` and `REGISTER` in the script). A mistake example's note gives the mistake's summary and the wrong form.
+A lesson phrase's id is `ls-`, the lesson id, and the first words of the phrase. A mistake example's id is `mk-`, the mistake id, and its first words. Editing a phrase's later words keeps its card. Rewording its start makes a new card and leaves the old one in place for learners who started it. Sentences are unlisted, take their source's level, and have the source as their first tag (`mistake:` before a mistake id). The Québec, casual, slang, and older-French lessons set the region or register (`REGION` and `REGISTER` in the script). `PHRASE_REGION` and `PHRASE_REGISTER` give them to single phrases of the other lessons, by card id (« On bosse demain. » is said in France). A mistake example's note gives the mistake's summary and the wrong form.
 
 A card's `synonyms` hold the other sentences a typed answer may give. They come from six places:
 

@@ -35,6 +35,9 @@ cinq	5
 cinquante	50
 comme-tu-veux	as you wish
 comme-tu-veux	whatever you like
+cuisiniere	gas cooker
+cuisiniere	kitchen stove
+cuisiniere	range
 de-la-part-de-qui	who's speaking (please)?
 depanneur	corner store
 deux	2
@@ -450,6 +453,7 @@ lx-broche-noun	spike
 lx-broche-noun	peg
 lx-brouter-verb	to browse
 lx-bruitage-noun	sound effect
+lx-brune-noun	dark-haired woman
 lx-buanderie-noun	laundry
 lx-buanderie-noun	laundrette
 lx-bucheron-noun	logger
@@ -763,6 +767,7 @@ lx-cuiter-verb	to get smashed
 lx-cuiter-verb	to get wasted
 lx-cul-de-sac-noun	impasse
 lx-culminant-adj	highest
+lx-culotte-noun	briefs
 lx-culpabilite-noun	culpability
 lx-curieux-noun	rubbernecker
 lx-cursus-noun	course
@@ -823,6 +828,8 @@ lx-decoucher-verb	to sleep away from home
 lx-decoucher-verb	to stay out all night
 lx-decouler-verb	to ensue
 lx-decoupage-noun	cutting
+lx-decrocher-verb	to answer the phone
+lx-decrocher-verb	to take down
 lx-dedicacer-verb	to autograph
 lx-defaillance-noun	fainting spell
 lx-deflagration-noun	deflagration
@@ -916,6 +923,8 @@ lx-desserrer-verb	to relax
 lx-desservir-verb	to clear away
 lx-dessinateur-noun	drawer
 lx-dessouder-verb	to murder
+lx-dessous-noun	underwear
+lx-dessous-noun	lingerie
 lx-destiner-verb	to fate
 lx-desuet-adj	out of fashion
 lx-desuet-adj	out of style
@@ -1029,6 +1038,10 @@ lx-eclabousser-verb	to taint
 lx-eclair-noun	lightning bolt
 lx-eclairant-adj	instructive
 lx-eclate-adj	lame
+lx-eclater-verb	to break
+lx-eclater-verb	to pop
+lx-eclater-verb	to have fun
+lx-eclater-verb	to have a blast
 lx-ecorcher-verb	to butcher
 lx-ecouler-verb	to flow
 lx-ecourter-verb	to curtail
@@ -1079,6 +1092,7 @@ lx-emerveiller-verb	to marvel
 lx-emincer-verb	to cut into thin slices
 lx-emmerder-verb	to bother
 lx-emmerder-verb	to irritate
+lx-emmerder-verb	to be bored
 lx-emoi-noun	emotion
 lx-emoi-noun	excitement
 lx-emousse-adj	dull
@@ -1125,6 +1139,8 @@ lx-engourdir-verb	to deaden
 lx-engrenage-noun	gear
 lx-engrosser-verb	to impregnate
 lx-enlaidir-verb	to uglify
+lx-ennui-noun	annoyance
+lx-ennui-noun	issue
 lx-ennuye-adj	annoyed
 lx-enonce-noun	utterance
 lx-enoncer-verb	to lay out
@@ -1345,6 +1361,7 @@ lx-fonte-noun	smelting
 lx-foot-noun	association football
 lx-football-noun	association football
 lx-formateur-adj	educational
+lx-formel-adj	positive
 lx-fort-adv	much
 lx-fortement-adv	extremely
 lx-fortune-adj	rich
@@ -1508,6 +1525,7 @@ lx-hasarder-verb	to hazard
 lx-hausser-verb	to shrug
 lx-heberger-verb	to house
 lx-hemoculture-noun	haemoculture
+lx-hemorroide-noun	pile
 lx-herbe-noun	marijuana
 lx-herbe-noun	ganja
 lx-hic-noun	hitch
@@ -1780,6 +1798,7 @@ lx-lotissement-noun	lot
 lx-loulou-noun	sweetie
 lx-loulou-noun	honey
 lx-loup-noun	bass
+lx-loup-noun	mask
 lx-loupe-noun	loupe
 lx-ludique-adj	playful
 lx-luminaire-noun	light fixture
@@ -1951,6 +1970,8 @@ lx-nul-adj	of poor quality
 lx-oblige-adj	obligated
 lx-obligeant-adj	accommodating
 lx-obscurcir-verb	to obfuscate
+lx-observer-verb	to obey
+lx-observer-verb	to respect
 lx-obsolete-adj	deprecated
 lx-obstiner-verb	to persevere
 lx-obtemperer-verb	to comply with
@@ -1959,6 +1980,7 @@ lx-occasion-noun	cause
 lx-odorat-noun	smell
 lx-offusquer-verb	to be offended
 lx-offusquer-verb	to take offence
+lx-ogive-noun	ogive
 lx-oisillon-noun	young bird
 lx-oisillon-noun	little bird
 lx-ombrage-noun	umbrage
@@ -2121,6 +2143,7 @@ lx-planifier-verb	to plan ahead
 lx-planque-noun	soft snap
 lx-plantureux-adj	curvaceous
 lx-plateau-noun	flat area
+lx-platiner-verb	to dye platinum blonde
 lx-platitude-noun	banality
 lx-playback-noun	lip-synching
 lx-plein-adj	plenty
@@ -2187,6 +2210,9 @@ lx-presager-verb	to portend
 lx-presager-verb	to be an omen of
 lx-presentateur-noun	announcer
 lx-presentateur-noun	newscaster
+lx-presenter-verb	to run for office
+lx-presenter-verb	to stand for office
+lx-presenter-verb	to stand for election
 lx-presentoir-noun	display case
 lx-presentoir-noun	display
 lx-presider-verb	to preside
@@ -2195,6 +2221,7 @@ lx-presomption-noun	supposition
 lx-pressentir-verb	to have a premonition
 lx-pret-noun	loaning
 lx-pretendant-noun	wooer
+lx-preter-verb	to loan
 lx-prevaloir-verb	to boast
 lx-prevoyant-adj	foresighted
 lx-prier-verb	to beseech
@@ -2202,6 +2229,8 @@ lx-primer-verb	to prevail
 lx-primordial-adj	of paramount importance
 lx-prise-noun	wall socket
 lx-proces-verbal-noun	statement
+lx-procurer-verb	to provide
+lx-procurer-verb	to procure
 lx-prodige-noun	miracle
 lx-prodigieux-adj	terrific
 lx-prodigue-adj	prodigal
@@ -2272,6 +2301,7 @@ lx-rapidement-adv	speedily
 lx-rapporter-verb	to fetch
 lx-rapporter-verb	to retrieve
 lx-raquer-verb	to pay up
+lx-raser-verb	to skim
 lx-rassasier-verb	to satiate
 lx-rassasier-verb	to satisfy
 lx-ratelier-noun	hayrack
@@ -2393,6 +2423,10 @@ lx-rengaine-noun	refrain
 lx-reniflement-noun	snivel
 lx-renoncer-verb	to renounce
 lx-renouer-verb	to get back in touch
+lx-renverser-verb	to turn over
+lx-renverser-verb	to knock to the ground
+lx-renverser-verb	to overturn
+lx-renverser-verb	to tip over
 lx-renvoi-noun	firing
 lx-reorienter-verb	to reorientate
 lx-repartition-noun	allotment
@@ -2501,6 +2535,10 @@ lx-saignant-adj	bloody
 lx-saillie-noun	protrusion
 lx-saillie-noun	sally
 lx-sain-adj	healthful
+lx-saisir-verb	to capture
+lx-saisir-verb	to input
+lx-saisir-verb	to type
+lx-saisir-verb	to enter data
 lx-salade-noun	tall story
 lx-salaud-adj	base
 lx-sale-adj	unpleasant
@@ -2622,6 +2660,7 @@ lx-soustraire-verb	to escape
 lx-spherique-adj	spheric
 lx-spiritisme-noun	spiritism
 lx-sterile-adj	barren
+lx-sterilet-noun	intrauterine device
 lx-strategique-adj	strategical
 lx-stresser-verb	to stress
 lx-stroboscope-noun	strobe
@@ -2823,6 +2862,9 @@ lx-truffe-noun	chocolate truffle
 lx-tuile-noun	bad luck
 lx-tuile-noun	misfortune
 lx-tumulte-noun	turmoil
+lx-tutoyer-verb	to use tu
+lx-tutoyer-verb	to say tu
+lx-tutoyer-verb	to call someone tu
 lx-ulterieurement-adv	later on
 lx-uniquement-adv	merely
 lx-uniquement-adv	just
@@ -2864,6 +2906,7 @@ lx-vieillerie-noun	old stuff
 lx-vieillot-adj	antiquated
 lx-vigie-noun	crow's nest
 lx-vigneron-noun	winemaker
+lx-vignoble-noun	wine region
 lx-viking-adj	relating to the Vikings
 lx-vilenie-noun	baseness
 lx-violoncelle-noun	violoncello
@@ -2912,6 +2955,7 @@ pas-grand-chose	nothing much
 passer-le-bonjour	to say hi to someone (for somebody)
 point-de-vue	perspective
 point-de-vue	standpoint
+qc-chandail	jersey
 qc-laveuse	washer
 qc-secheuse	dryer
 qc-secheuse	tumble drier
@@ -2961,6 +3005,7 @@ tp-eau-potable	potable water
 tp-eau-potable	drinkable water
 tp-ecole-maternelle	kindergarten
 tp-ecole-primaire	grade school
+tp-etre-brule	to be burnt out
 tp-femme-de-menage	cleaning woman
 tp-feu-d-artifice	fireworks display
 tp-fruits-de-mer	shellfish
@@ -3011,3 +3056,6 @@ un-one	1
 valoir-le-coup	it's worth it
 vas-y	go for it
 vingt	20
+vouvoyer	to use vous
+vouvoyer	to say vous
+vouvoyer	to call someone vous

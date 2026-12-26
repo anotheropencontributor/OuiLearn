@@ -27,6 +27,8 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PartOfSpeech
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.english.EnglishSpelling
+import app.ouilearn.core.english.EnglishVariant
 import app.ouilearn.core.gender.GenderTrainer
 import app.ouilearn.core.lessons.ExerciseType
 import app.ouilearn.core.lessons.Lessons
@@ -978,6 +980,26 @@ class BundledDeckTest {
         val changed = fields.filter { plainCharacters(it) != it.replace('’', '\'').replace('\u00A0', ' ').replace('\u202F', ' ') }
         assertTrue(changed.isEmpty(), "written with characters plainCharacters changes: ${changed.take(10)}")
     }
+
+    /**
+     * A meaning names the French it belongs to: "(« capitaliser sur ») to capitalise on". Written like an
+     * English word, that French would be respelt with the rest, « capitalizer sur », unless « » keep it.
+     */
+    @Test
+    fun frenchNamedInAMeaningKeepsItsSpelling() {
+        val changed = all.flatMap { entry ->
+            val word = entry.term.substringAfterLast(' ').substringAfterLast('\'').take(4)
+            entry.en.flatMap { meaning ->
+                val labels = LEADING_LABEL.findAll(meaning) + NAMED_BEFORE_COLON.findAll(meaning)
+                labels.map { it.groupValues[1] }.filter { it.contains(word, ignoreCase = true) }.flatMap { label ->
+                    EnglishVariant.entries.map { label to EnglishSpelling.convert(label, it) }
+                }
+            }.filter { (label, respelt) -> label != respelt }.map { "${entry.id}: ${it.first} becomes ${it.second}" }
+        }
+        assertTrue(changed.isEmpty(), "put « » around the French: $changed")
+    }
 }
 
+private val LEADING_LABEL = Regex("^\\(([^()]*)\\)")
+private val NAMED_BEFORE_COLON = Regex("\\(([^():]*):")
 private const val MISTAKE = "mistake:"

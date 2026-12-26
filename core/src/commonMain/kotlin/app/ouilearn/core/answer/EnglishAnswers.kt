@@ -186,7 +186,7 @@ internal object EnglishAnswers {
     private val AND_SO_ON = Regex("\\b(?:etc\\.?|e\\.g\\.,?)|…")
     private val SPACED_SLASH = Regex("\\s+/\\s+")
     private val SLASHED_WORD = Regex("[^\\s/]+(?:/[^\\s/]+)+")
-    private val ENGLISH_MARKS = Regex("[,;:!?\"“”()\\[\\]/]")
+    private val ENGLISH_MARKS = Regex("[,;:!?\"“”«»()\\[\\]/]")
     /** A time of day in English, so that "7.30 p.m.", "7:30 pm" and "7:30PM" are the same answer. */
     private val ENGLISH_CLOCK = Regex("\\b(\\d{1,2})(?:[.:](\\d{2}))?\\s?([ap])\\.?m\\b\\.?", RegexOption.IGNORE_CASE)
     private val LEADING_TO = Regex("^to ", RegexOption.IGNORE_CASE)

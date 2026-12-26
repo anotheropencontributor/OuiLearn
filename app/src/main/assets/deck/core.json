@@ -1359,8 +1359,7 @@
    ],
    "synonyms": [
     {
-     "term": "toutefois",
-     "register": "soutenu"
+     "term": "toutefois"
     },
     {
      "term": "cependant"
@@ -1736,8 +1735,7 @@
      "term": "cependant"
     },
     {
-     "term": "toutefois",
-     "register": "soutenu"
+     "term": "toutefois"
     },
     {
      "term": "quand même"
@@ -2586,6 +2584,7 @@
     {
      "term": "être dans le jus",
      "register": "familier",
+     "region": "qc",
      "note": "Everyday in Québec, less common in France."
     }
    ],
@@ -2857,8 +2856,7 @@
    ],
    "synonyms": [
     {
-     "term": "tergiverser",
-     "register": "soutenu"
+     "term": "tergiverser"
     },
     {
      "term": "noyer le poisson",
@@ -4138,7 +4136,6 @@
     {
      "term": "faire du shopping",
      "register": "familier",
-     "region": "fr",
      "card": "lx-shopping-noun"
     }
    ],
@@ -4178,7 +4175,6 @@
     {
      "term": "faire du shopping",
      "register": "familier",
-     "region": "fr",
      "card": "lx-shopping-noun"
     }
    ],
@@ -4967,7 +4963,6 @@
     {
      "term": "mail",
      "gender": "m",
-     "register": "familier",
      "region": "fr",
      "card": "lx-mail-noun"
     },
@@ -4975,7 +4970,6 @@
      "term": "e-mail",
      "gender": "m",
      "register": "courant",
-     "region": "fr",
      "card": "lx-e-mail-noun"
     }
    ],
@@ -5281,7 +5275,7 @@
     {
      "term": "gaz",
      "gender": "m",
-     "register": "courant",
+     "register": "familier",
      "region": "qc",
      "card": "lx-gaz-noun"
     }
@@ -5568,6 +5562,11 @@
      "en": "There was a tense atmosphere."
     }
    ],
+   "synonyms": [
+    {
+     "term": "ambiance"
+    }
+   ],
    "tags": [
     "genre"
    ]
@@ -5709,6 +5708,11 @@
     {
      "fr": "Elle a donné une longue interview.",
      "en": "She gave a long interview."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "entretien"
     }
    ],
    "tags": [
@@ -5932,6 +5936,12 @@
     {
      "fr": "Je voudrais une livre de beurre.",
      "en": "I'd like a pound of butter."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "bouquin",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -6228,6 +6238,11 @@
      "en": "She's my best friend."
     }
    ],
+   "antonyms": [
+    {
+     "term": "pire"
+    }
+   ],
    "notes": "The comparative of « bon »: « meilleur », not « plus bon » (« ce n'est plus bon » means it's no longer good). With « le », « la », or « les » before it, it means the best. To say how something is done, use the adverb « mieux »: « elle chante mieux »."
   },
   {
@@ -6337,6 +6352,11 @@
     {
      "fr": "Il n'est pas bête.",
      "en": "He's no fool."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "stupide"
     }
    ],
    "notes": "Milder than stupide. The noun « une bête » is an animal. In Québec, « bête » also means rude or unpleasant: « Il a été bête avec moi. »"
@@ -7210,6 +7230,11 @@
      "en": "The cops got there in five minutes."
     }
    ],
+   "synonyms": [
+    {
+     "term": "policier"
+    }
+   ],
    "notes": "Informal, and not always friendly. The neutral word is « policier »."
   },
   {
@@ -7590,6 +7615,11 @@
     {
      "fr": "Ce film m'a déçu.",
      "en": "This film disappointed me."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "satisfaire"
     }
    ],
    "tags": [
@@ -9470,7 +9500,6 @@
     {
      "term": "coucou",
      "register": "familier",
-     "region": "fr",
      "note": "Very friendly, with close friends and family.",
      "card": "lx-coucou-noun"
     },
@@ -10448,8 +10477,7 @@
      "register": "familier"
     },
     {
-     "term": "entendu",
-     "register": "soutenu"
+     "term": "entendu"
     },
     {
      "term": "pas de problème"
@@ -11161,6 +11189,7 @@
    "term": "breuvage",
    "pos": "nom",
    "gender": "m",
+   "register": "familier",
    "region": "qc",
    "en": [
     "drink, beverage (common on menus in Québec)"
@@ -11177,7 +11206,8 @@
      "fr": "Voulez-vous un breuvage avec votre repas ?",
      "en": "Would you like a drink with your meal?"
     }
-   ]
+   ],
+   "notes": "Boisson is the standard word, also in Québec."
   },
   {
    "id": "qc-abreuvoir",
@@ -11239,7 +11269,9 @@
    "gender": "m",
    "region": "qc",
    "en": [
-    "jumper, sweater, T-shirt (everyday in Québec)"
+    "jumper, sweater",
+    "T-shirt",
+    "sports shirt (« chandail de hockey »: hockey jersey)"
    ],
    "variants": [
     {
@@ -11254,6 +11286,9 @@
      "fr": "Mets un chandail chaud, il fait froid dehors.",
      "en": "Put on a warm jumper, it's cold outside."
     }
+   ],
+   "accept": [
+    "jersey"
    ]
   },
   {
@@ -11331,7 +11366,7 @@
    "examples": [
     {
      "fr": "Les serviettes et les débarbouillettes sont dans l'armoire.",
-     "en": "The towels and washcloths are in the cupboard."
+     "en": "The towels and face flannels are in the cupboard."
     }
    ]
   },
@@ -14155,6 +14190,12 @@
      "en": "It's just a stain, don't make a big fuss about it."
     }
    ],
+   "synonyms": [
+    {
+     "term": "en faire tout un plat",
+     "register": "familier"
+    }
+   ],
    "tags": [
     "food idioms",
     "feelings"
@@ -15073,6 +15114,12 @@
      "en": "Take an umbrella, it's pouring."
     }
    ],
+   "synonyms": [
+    {
+     "term": "il pleut des cordes",
+     "register": "familier"
+    }
+   ],
    "tags": [
     "weather and colour idioms"
    ]
@@ -15146,6 +15193,12 @@
     {
      "fr": "Arrête de broyer du noir, sortons un peu.",
      "en": "Stop moping, let's go out for a bit."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "avoir le cafard",
+     "register": "familier"
     }
    ],
    "tags": [
@@ -18956,6 +19009,11 @@
      "en": "It's late, I'm off."
     }
    ],
+   "synonyms": [
+    {
+     "term": "partir"
+    }
+   ],
    "notes": "Va-t'en ! means go away!",
    "tags": [
     "daily life"
@@ -19014,6 +19072,11 @@
     {
      "fr": "Tu as raison, c'est plus simple.",
      "en": "You're right, it's simpler."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "avoir tort"
     }
    ],
    "notes": "French uses avoir, not être. The opposite is avoir tort: to be wrong.",
@@ -20366,6 +20429,12 @@
      "en": "It's a long way, but it's worth it."
     }
    ],
+   "synonyms": [
+    {
+     "term": "valoir le coup",
+     "register": "familier"
+    }
+   ],
    "notes": "Ça vaut le coup means the same and is a little more casual.",
    "tags": [
     "reactions"
@@ -21628,7 +21697,8 @@
    "variants": [
     {
      "term": "à plus",
-     "register": "familier"
+     "register": "familier",
+     "region": "fr"
     }
    ],
    "uses": [
@@ -22268,7 +22338,8 @@
      "term": "malgré"
     },
     {
-     "term": "en dépit de"
+     "term": "en dépit de",
+     "register": "soutenu"
     }
    ],
    "notes": "Mostly found in legal and administrative texts."
@@ -27705,6 +27776,7 @@
     {
      "term": "entretien d'embauche",
      "gender": "m",
+     "region": "fr",
      "card": "tp-entretien-d-embauche"
     }
    ],
@@ -30754,7 +30826,8 @@
    ],
    "synonyms": [
     {
-     "term": "être en mesure de + infinitif"
+     "term": "être en mesure de + infinitif",
+     "register": "soutenu"
     }
    ],
    "notes": "Même never changes here.",
@@ -31948,7 +32021,8 @@
    ],
    "synonyms": [
     {
-     "term": "si + adjectif + que + subjonctif"
+     "term": "si + adjectif + que + subjonctif",
+     "register": "soutenu"
     },
     {
      "term": "aussi + adjectif + que + subjonctif"
@@ -32046,7 +32120,8 @@
    ],
    "synonyms": [
     {
-     "term": "il appartient à… de + infinitif"
+     "term": "il appartient à… de + infinitif",
+     "register": "soutenu"
     }
    ],
    "notes": "For a duty, often a burden. Il appartient à… de is a right as much as a duty. With a noun as its subject: cette tâche m'incombe.",
@@ -32940,6 +33015,11 @@
      "term": "tutoyer",
      "card": "lx-tutoyer-verb"
     }
+   ],
+   "accept": [
+    "to use vous",
+    "to say vous",
+    "to call someone vous"
    ]
   },
   {
@@ -32962,11 +33042,17 @@
     {
      "term": "poêle",
      "gender": "m",
+     "register": "familier",
      "region": "qc",
      "note": "Also a stove that heats a room, everywhere."
     }
    ],
-   "notes": "« Une cuisinière » is also a woman who cooks: the feminine of « cuisinier »."
+   "notes": "« Une cuisinière » is also a woman who cooks: the feminine of « cuisinier ».",
+   "accept": [
+    "gas cooker",
+    "kitchen stove",
+    "range"
+   ]
   }
  ]
 }

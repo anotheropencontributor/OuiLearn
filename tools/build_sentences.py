@@ -78,7 +78,24 @@ PHRASE_REGISTER = {"ls-b1-quebec-on-va-magasiner-samedi": None, "ls-b1-quebec-bo
                    "ls-b1-coup-c-est-dur-mais-je-tiens": "familier",
                    "ls-b2-sound-native-le-golf-ce-n-est-pas": "familier",
                    "ls-b2-body-idioms-j-ai-pris-mon-courage-a": "familier",
-                   "ls-c1-number-idioms-je-n-ai-fait-ni-une": "familier"}
+                   "ls-c1-number-idioms-je-n-ai-fait-ni-une": "familier",
+                   "ls-a1-messages-je-peux-pas-ce-soir": "familier",
+                   "ls-b2-react-c-est-pas-vrai": "familier",
+                   "ls-b2-anecdote-je-te-raconte-pas-la-tete": "familier",
+                   "ls-b2-anecdote-il-m-est-arrive-un-truc": "familier",
+                   "ls-b2-sound-native-ce-matin-j-ai-la-peche": "familier",
+                   "ls-b2-sound-native-on-va-au-cine-ce-soir": "familier",
+                   "ls-c1-irony-c-est-pas-faux": "familier",
+                   "ls-c1-irony-c-est-pas-gagne": "familier",
+                   "ls-c1-register-tu-me-reponds-hein": "familier",
+                   "ls-c1-register-on-se-grouille-on-va-rater": "familier",
+                   "ls-c1-register-j-ai-pas-un-rond": "familier",
+                   "ls-c1-register-je-vous-saurais-gre-de-bien": "soutenu",
+                   "ls-c1-register-il-est-decede-l-an-dernier": "soutenu"}
+# Phrases built on a word of one region, in lessons that are for both.
+PHRASE_REGION = {"ls-a2-celebrations-bonne-fete-julie": "qc",
+                 "ls-b2-casual-on-bosse-demain": "fr", "ls-b2-casual-il-est-sympa-ton-pote": "fr",
+                 "ls-b2-sound-native-ce-matin-j-ai-la-peche": "fr"}
 
 
 def slug(text):
@@ -142,8 +159,9 @@ def entries():
             register = PHRASE_REGISTER.get(eid, REGISTER.get(lid))
             if register:
                 entry["register"] = register
-            if lid in REGION:
-                entry["region"] = REGION[lid]
+            region = PHRASE_REGION.get(eid, REGION.get(lid))
+            if region:
+                entry["region"] = region
             others = [a for a in accepted.get(phrase["fr"], []) if a != phrase["fr"]]
             others += [a for a in phrase.get("accept", []) if a not in others]
             if others:

@@ -11,6 +11,8 @@
 
 package app.ouilearn.desktop
 
+import java.io.File
+import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -29,6 +31,18 @@ class NotifierTest {
     fun macPassesTheTextAsArgumentsNotScript() {
         val command = Notifier.command("Mac OS X", "Title \"quoted\"", "Body")!!
         assertEquals(listOf("Title \"quoted\"", "Body"), command.takeLast(2))
+    }
+
+    /** The .deb and the .rpm have their icon and menu entry where they are installed, the Flatpak under the app's ID. */
+    @Test
+    fun aLinuxPackageNamesItsOwnIcon() {
+        val root = Files.createTempDirectory("ouilearn").toFile()
+        val launcher = File(root, "bin/OuiLearn").path
+        assertEquals(Notifier.APP_ID to Notifier.APP_ID, Notifier.linuxNames(null))
+        assertEquals(Notifier.APP_ID to Notifier.APP_ID, Notifier.linuxNames(launcher))
+        val icon = File(root, "lib/OuiLearn.png").apply { parentFile.mkdirs(); writeText("") }
+        File(root, "lib/ouilearn-OuiLearn.desktop").writeText("")
+        assertEquals(icon.path to "ouilearn-OuiLearn", Notifier.linuxNames(launcher))
     }
 
     @Test

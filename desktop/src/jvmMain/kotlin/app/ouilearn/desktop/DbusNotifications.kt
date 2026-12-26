@@ -36,6 +36,10 @@ interface FreedesktopNotifications : DBusInterface {
         expireTimeout: Int,
     ): UInt32
 
+    fun CloseNotification(id: UInt32)
+
+    fun GetCapabilities(): List<String>
+
     /** Sent when a notification, or one of its buttons, is clicked; a click on its body is the "default" action. */
     class ActionInvoked(path: String, val id: UInt32, val actionKey: String) : DBusSignal(path, id, actionKey)
 
@@ -68,22 +72,38 @@ class DbusNotifications private constructor(
      * Shows a notification that opens OuiLearn when clicked; [openLabel] names that action where a
      * desktop shows it as a button. False when the service didn't take it.
      */
-    fun show(title: String, text: String, openLabel: String): Boolean = try {
+    @Synchronized
+    fun show(title: String, text: String, openLabel: String, reminder: Boolean = false): Boolean = try {
+        val (icon, entry) = Notifier.linuxNames()
         val id = server.Notify(
             "OuiLearn",
-            UInt32(0),
-            Notifier.APP_ID,
+            UInt32(if (reminder) lastReminder else 0),
+            icon,
             title,
-            text,
+            if (marksUp) escaped(text) else text,
             listOf(DEFAULT_ACTION, openLabel),
-            mapOf("desktop-entry" to Variant(Notifier.APP_ID)),
+            mapOf("desktop-entry" to Variant(entry)),
             -1,
         )
+        if (reminder) lastReminder = id.toLong()
         shown += id.toLong()
         true
     } catch (_: Exception) {
         false
     }
+
+    /** Closes the last reminder, which would otherwise stay in the desktop's list after the learner has studied. */
+    @Synchronized
+    fun clearReminder() {
+        if (lastReminder == 0L) return
+        val _ = runCatching { server.CloseNotification(UInt32(lastReminder)) }
+        lastReminder = 0
+    }
+
+    private var lastReminder = 0L
+
+    /** Whether the service reads a text as markup, where an « & » or a « < » in a name would end it. */
+    private val marksUp by lazy { runCatching { "body-markup" in server.GetCapabilities() }.getOrDefault(false) }
 
     override fun close() {
         val _ = runCatching { connection.close() }
@@ -93,6 +113,8 @@ class DbusNotifications private constructor(
         const val BUS_NAME = "org.freedesktop.Notifications"
         const val OBJECT_PATH = "/org/freedesktop/Notifications"
         const val DEFAULT_ACTION = "default"
+
+        fun escaped(text: String): String = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
         /**
          * Connects to the session bus, or to [address] in tests; null where there is none or it

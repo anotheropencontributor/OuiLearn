@@ -47,7 +47,7 @@ The first time, OuiLearn opens maximised, with the taskbar or the Dock still in 
 
 The title names the open page, such as "Browse – OuiLearn". On a Mac it leaves out the app's name, which the menu bar has.
 
-The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). The menu bar takes the app's own colours on Linux and Windows (`MenuLook`). A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
+The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). The menu bar takes the app's own colours on Linux and Windows (`MenuLook`), and on Windows its font is the one Windows gives its menus. A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
 
 Java draws a window on Linux at whole scales only, so at 125, 150, or 175% the app makes up the rest itself (`LinuxScale`).
 

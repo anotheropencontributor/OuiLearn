@@ -48,7 +48,9 @@ internal object MenuLook {
         val off = scheme.onSurface.copy(alpha = 0.5f).over(scheme.surfaceContainerHigh).awt()
         val chosen = scheme.secondaryContainer.awt()
         val chosenText = scheme.onSecondaryContainer.awt()
-        val font = FontUIResource(Font(Font.SANS_SERIF, Font.PLAIN, px(13)))
+        // Windows' own menu font, at the size set there for text.
+        val font = windowsFont() ?: FontUIResource(Font(Font.SANS_SERIF, Font.PLAIN, px(13)))
+        val tick = Tick(px(14))
 
         UIManager.put("MenuBarUI", "javax.swing.plaf.basic.BasicMenuBarUI")
         UIManager.put("MenuUI", "javax.swing.plaf.basic.BasicMenuUI")
@@ -89,9 +91,14 @@ internal object MenuLook {
         // The first of these is the gap under a menu of the bar, which some of Java's looks leave.
         UIManager.put("Menu.menuPopupOffsetY", 0)
         UIManager.put("MenuItem.acceleratorDelimiter", "+")
-        UIManager.put("CheckBoxMenuItem.checkIcon", Tick(px(14)))
+        // A plain item gets the same one, which it never shows. Windows' own is taller, and would make its row so.
+        UIManager.put("CheckBoxMenuItem.checkIcon", tick)
+        UIManager.put("MenuItem.checkIcon", tick)
         UIManager.put(SHORTCUT_GAP, px(28))
     }
+
+    private fun windowsFont(): Font? =
+        if (System.getProperty("os.name").orEmpty().startsWith("Windows")) UIManager.getLookAndFeelDefaults().getFont("Menu.font") else null
 
     private const val SHORTCUT_GAP = "OuiLearn.shortcutGap"
 

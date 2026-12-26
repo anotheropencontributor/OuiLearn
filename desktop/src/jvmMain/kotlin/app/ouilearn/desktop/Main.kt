@@ -25,8 +25,10 @@ fun main() {
     // Java takes a touchscreen's touches for itself, only to open a keyboard for its own text fields,
     // which OuiLearn has none of. Windows then no longer turns a finger's drag into scrolling.
     System.setProperty("awt.touchKeyboardAutoShowIsEnabled", "false")
-    // Without a desktop that sets it, Java draws a Linux menu's letters with hard edges.
-    if (System.getProperty("awt.useSystemAAFontSettings") == null) System.setProperty("awt.useSystemAAFontSettings", "on")
+    // Without a desktop that sets it, Java draws a Linux menu's letters with hard edges. Windows has its own way of smoothing them.
+    if (System.getProperty("os.name").orEmpty().startsWith("Linux") && System.getProperty("awt.useSystemAAFontSettings") == null) {
+        System.setProperty("awt.useSystemAAFontSettings", "on")
+    }
     // macOS shows this name in the menu bar, and the menu bar at the top of the screen.
     System.setProperty("apple.awt.application.name", "OuiLearn")
     System.setProperty("apple.laf.useScreenMenuBar", "true")

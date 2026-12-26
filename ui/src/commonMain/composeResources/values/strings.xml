@@ -2490,7 +2490,7 @@
     <string name="phrase_see_results">See results</string>
     <string name="phrase_results_all_right">Every one right first time.</string>
     <string name="phrase_study_all">Add them all</string>
-    <string name="phrase_practise_missed">Practise these again</string>
+    <string name="phrase_practise_missed">Practise what you missed</string>
     <plurals name="phrase_card_expressions">
         <item quantity="one">%1$d expression</item>
         <item quantity="other">%1$d expressions</item>

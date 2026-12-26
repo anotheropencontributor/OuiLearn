@@ -56,6 +56,7 @@ import app.ouilearn.core.gender.Strength
 import app.ouilearn.core.practice.Round
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.Autoplay
+import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.GenderPractice
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
@@ -335,6 +336,7 @@ private fun EndingsFlashcardScreen(
     var answered by rememberSaveable { mutableIntStateOf(0) }
     var correctCount by rememberSaveable { mutableIntStateOf(0) }
     var addedEndings by rememberSaveable { mutableStateOf("") }
+    val inQueue by container.study.observeInQueue().collectAsStateWithLifecycle(emptySet())
     DisposableEffect(Unit) { onDispose { if (infinite) onKeep(correctCount, answered) } }
     val addedSet = remember(addedEndings) { addedEndings.split(',').filter { it.isNotEmpty() }.toSet() }
 
@@ -381,7 +383,7 @@ private fun EndingsFlashcardScreen(
                 val key = "end-$round-$index"
                 var picked by rememberSaveable(key) { mutableStateOf<NounGender?>(null) }
                 val haptics = rememberHaptics(s.haptics)
-                val ruleAdded = rule.ending in addedSet
+                val ruleAdded = rule.ending in addedSet || DeckRepository.endingRuleId(rule.ending) in inQueue
 
                 fun answer(g: NounGender) {
                     if (picked != null) return

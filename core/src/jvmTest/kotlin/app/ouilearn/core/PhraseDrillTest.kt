@@ -321,9 +321,15 @@ class PhraseDrillTest {
             Triple(PhraseKind.Expressions, "se faire des cheveux blancs", "se faire du souci"),
             Triple(PhraseKind.Expressions, "bon gré mal gré", "à contrecœur"),
             Triple(PhraseKind.Constructions, "il faut que + subjonctif", "avoir à + infinitif"),
+            Triple(PhraseKind.Constructions, "avoir tout pour + infinitif", "avoir de quoi + infinitif"),
+            Triple(PhraseKind.Constructions, "de là à + infinitif", "(ne…) pas pour autant"),
         )
         for ((kind, a, b) in pairs) {
             assertTrue(PhraseDrill.clashes(item(kind, Region.France, a), item(kind, Region.France, b)), "$a and $b")
+        }
+        // « Prends un parapluie, ___ » takes both of these in Québec.
+        for ((a, b) in listOf("il pleut des cordes" to "il mouille", "d'accord" to "c'est correct")) {
+            assertTrue(PhraseDrill.clashes(item(PhraseKind.Expressions, Region.Quebec, a), item(PhraseKind.Expressions, Region.Quebec, b)), "$a and $b")
         }
         // Neighbours of one phrase are not each other's: « sinon » can still be wrong for « d'ailleurs ».
         assertFalse(PhraseDrill.clashes(item(PhraseKind.LinkingWords, Region.France, "sinon"), item(PhraseKind.LinkingWords, Region.France, "d'ailleurs")))
@@ -517,6 +523,9 @@ class PhraseDrillTest {
         assertFalse("je veux" in alsoRight(PhraseKind.Expressions, Region.France, "je-voudrais", "Je voudrais une baguette, s'il vous plaît."))
         assertEquals(setOf("plein de", "des tonnes de"), alsoRight(PhraseKind.Expressions, Region.France, "un-max-de", "T'inquiète, on a un max de temps."))
         assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "en-masse", "Inquiète-toi pas, on a du temps en masse."))
+        // « Arrête de se tâter » needs « te ».
+        assertEquals(emptySet(), alsoRight(PhraseKind.Expressions, Region.Quebec, "niaiser-avec-la-puck", "Arrête de niaiser avec la puck et décide-toi !"))
+        assertEquals(setOf("chercher la petite bête"), alsoRight(PhraseKind.Expressions, Region.Quebec, "couper-les-cheveux-en-quatre", "Arrête de couper les cheveux en quatre, ton texte est très bon."))
         // Québec's « anyway » is not offered to France as another right answer, and still is to Québec.
         val sentence = "De toute façon, il est trop tard."
         assertEquals(setOf("en tout cas", "quoi qu'il en soit", "de toute manière"), alsoRight(PhraseKind.LinkingWords, Region.France, "de-toute-facon", sentence))

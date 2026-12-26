@@ -423,6 +423,9 @@ class PhraseDrill(
         /** Questions in a round. */
         val ROUND_SIZES = listOf(10, 20)
 
+        /** The fewest questions worth a round of their own, when a round asks one kind only. */
+        const val LEAST_OF_ONE_KIND = 5
+
         /**
          * The levels ticked at first for a learner at [level]: theirs and the one below, so a B2
          * learner isn't asked « bonjour ». A level with nothing to ask at is skipped for the nearest
@@ -577,6 +580,9 @@ class PhraseDrill(
             "Il s'agit de ne pas se tromper." to setOf("il est question de", "ça parle de"),
             "Quitte à y aller, autant y aller ensemble." to setOf("au risque de + infinitif"),
             "Dès lors, il n'a plus jamais menti." to setOf("par conséquent"),
+            // They need « te » or « t' » after « arrête de ».
+            "Arrête de niaiser avec la puck et décide-toi !" to setOf("se tâter"),
+            "Arrête de couper les cheveux en quatre, ton texte est très bon." to setOf("s'enfarger dans les fleurs du tapis"),
         )
 
         /** Cards for two phrases that mean the same, so either fills the gap. */

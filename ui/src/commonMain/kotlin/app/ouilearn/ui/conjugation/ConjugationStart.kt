@@ -195,7 +195,7 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
                 problem = if (verbs?.isEmpty() == true) stringResource(Res.string.conj_no_verbs) else null,
             )
         },
-        choices = { layout -> SingleTenses(level, layout, allTenses, { allTenses = !allTenses }, enabled = !verbs.isNullOrEmpty()) { vm.start(setOf(it)) } },
+        choices = { layout -> SingleTenses(level, layout, allTenses, { allTenses = !allTenses }, enabled = verbs?.isEmpty() != true) { vm.start(setOf(it)) } },
         worth = { layout ->
             val columns = layout != TrainerLayout.One
             written?.let { verb ->

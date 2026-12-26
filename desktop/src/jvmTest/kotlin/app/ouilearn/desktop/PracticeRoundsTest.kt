@@ -33,6 +33,7 @@ import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.data.DeckRepository
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
@@ -45,6 +46,7 @@ import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ReadingScreen
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -105,6 +107,30 @@ class PracticeRoundsTest : RoundTests() {
             press("Another round")
             waitUntil(timeoutMillis = 30_000) { shows("1 of 20") }
         }
+    }
+
+    /** The page forgot it once it was left, and pressed again the button put its first text back over the learner's. */
+    @Test
+    fun anEndingAmongMyCardsStaysAsItWasChanged() {
+        val ending = runBlocking { container.content.genderFile().endings }.first()
+        val id = DeckRepository.endingRuleId(ending.ending)
+        runBlocking {
+            container.deck.own.save(Entry(id = id, type = EntryType.Expression, term = "-${ending.ending}", en = listOf("in my own words"), level = Level.A2))
+            container.study.prioritise(id)
+        }
+        play({ GenderDrillScreen(onBack = {}, infinite = true, endingsMode = true) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("Masculine") }
+            while ("-${ending.ending}" !in texts()) {
+                press("Masculine")
+                press("Next")
+                waitForIdle()
+            }
+            press("Masculine")
+            waitForIdle()
+            assertTrue(shows("In my cards"))
+            assertFalse(shows("Add this ending to my cards"))
+        }
+        assertEquals(listOf("in my own words"), runBlocking { container.deck.get(id) }?.en)
     }
 
     @Test

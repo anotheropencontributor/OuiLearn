@@ -173,7 +173,6 @@ import app.ouilearn.ui.res.phrase_card_typed
 import app.ouilearn.ui.res.phrase_choice_gloss
 import app.ouilearn.ui.res.phrase_comes_back
 import app.ouilearn.ui.res.phrase_constructions_title
-import app.ouilearn.ui.res.phrase_count
 import app.ouilearn.ui.res.phrase_day_another_construction
 import app.ouilearn.ui.res.phrase_day_another_expression
 import app.ouilearn.ui.res.phrase_day_another_linking
@@ -235,6 +234,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -315,6 +315,8 @@ class PhraseViewModel(
     /** Every phrase this trainer has for the learner's region, at every level; null while loading. */
     val items: StateFlow<List<PhraseItem>?> = _items.asStateFlow()
     private var itemsRegion: Region? = null
+    /** The kind of question pressed before the phrases were there, which starts once they are. */
+    private var pressed: PhraseExercise? = null
 
     private val _own = MutableStateFlow<Set<String>>(emptySet())
     /** The small words, by id, that the learner has made a card for. The decks have none for them. */
@@ -357,6 +359,8 @@ class PhraseViewModel(
             deckReady.first { it }
             _items.value = deck.trainers.phraseItems(kind, settings.region)
             kept?.let(::goOn)
+            pressed?.takeIf { !_started.value && it in askable() }?.let(::start)
+            pressed = null
             ownCards.withLock { readOwn() }
         }
     }
@@ -377,23 +381,25 @@ class PhraseViewModel(
     fun pool(all: List<PhraseItem>, choices: PhraseChoices): PhrasePool =
         PhrasePool(all, choices.levelsFor(_level.value, all.map { it.level }.toSet()), family.value)
 
-    /** How many questions a round starts with, 0 when nothing can be asked. A family can have fewer phrases than a round has questions. */
+    /** How many questions a round starts with, 0 when nothing can be asked. A level or a family can have fewer phrases than a round has questions. */
     fun questionCount(all: List<PhraseItem>, choices: PhraseChoices): Int {
         val pool = pool(all, choices)
-        val drill = pool.drill(choices.exercises, choices.typeGaps)
-        if (pool.asked == null) return if (drill.isEmpty) 0 else choices.roundSize
-        return drill.askable(pool.asked, atMost = choices.roundSize)
+        return pool.drill(choices.exercises, choices.typeGaps).askable(pool.asked, atMost = choices.roundSize)
     }
 
-    /** Every kind of question that can be asked of the phrases picked, in the order they are listed. */
+    /** Every kind of question that can fill a round of its own from the phrases picked, in the order they are listed. */
     fun askable(): List<PhraseExercise> {
         val c = choices()
         val pool = pool(_items.value.orEmpty(), c)
-        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.filter { pool.drill(setOf(it), c.typeGaps).askable(pool.asked, atMost = 1) > 0 }
+        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }
+            .filter { pool.drill(setOf(it), c.typeGaps).askable(pool.asked, atMost = PhraseDrill.LEAST_OF_ONE_KIND) == PhraseDrill.LEAST_OF_ONE_KIND }
     }
 
     /** A round of the trainer's choices, or of one kind of question ([exercise]) with the rest of them, which leaves them as they are. */
-    fun start(exercise: PhraseExercise? = null) = begin(newPlan().let { if (exercise == null) it else it.copy(exercises = setOf(exercise), own = false) })
+    fun start(exercise: PhraseExercise? = null) {
+        if (_items.value == null) pressed = exercise
+        begin(newPlan().let { if (exercise == null) it else it.copy(exercises = setOf(exercise), own = false) })
+    }
 
     /**
      * A round with [ids] asked first, for a lesson's "Practise it" link. They join the learner's
@@ -669,6 +675,13 @@ internal val PhraseKind.title: StringResource
         PhraseKind.LinkingWords -> Res.string.phrase_linking_title
     }
 
+private val PhraseKind.counted: PluralStringResource
+    get() = when (this) {
+        PhraseKind.Expressions -> Res.plurals.phrase_card_expressions
+        PhraseKind.Constructions -> Res.plurals.phrase_card_constructions
+        PhraseKind.LinkingWords -> Res.plurals.phrase_card_linking
+    }
+
 private val PhraseKind.info: FeatureInfo
     get() = when (this) {
         PhraseKind.Expressions -> FeatureInfo.Expressions
@@ -719,11 +732,7 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
         card = {
             TrainerCard(
                 title = pluralStringResource(
-                    when (kind) {
-                        PhraseKind.Expressions -> Res.plurals.phrase_card_expressions
-                        PhraseKind.Constructions -> Res.plurals.phrase_card_constructions
-                        PhraseKind.LinkingWords -> Res.plurals.phrase_card_linking
-                    },
+                    kind.counted,
                     questionCount, questionCount,
                 ),
                 lines = listOf(detailLine(
@@ -900,7 +909,7 @@ private fun Setup(vm: PhraseViewModel, kind: PhraseKind, onFamily: (PhraseFamily
         Level.entries.filter { it in byLevel }.forEach { l ->
             val checked = l in levels
             val count = byLevel[l] ?: 0
-            CheckRow(l.name, pluralStringResource(Res.plurals.phrase_count, count, grouped(count)), checked, enabled = !checked || levels.size > 1) { on ->
+            CheckRow(l.name, pluralStringResource(kind.counted, count, grouped(count)), checked, enabled = !checked || levels.size > 1) { on ->
                 vm.update { it.copy(levels = if (on) levels + l else levels - l, levelsPicked = true) }
             }
         }

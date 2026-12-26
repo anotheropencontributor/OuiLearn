@@ -2529,19 +2529,19 @@
     <string name="phrase_ex_in_french">En français</string>
     <string name="phrase_ex_in_french_help">Voyez le sens et choisissez le français</string>
     <string name="phrase_ex_gap">Phrase à trous</string>
-    <string name="phrase_ex_gap_help">Un exemple dont on a retiré l’expression</string>
+    <string name="phrase_ex_gap_help">Un exemple avec des mots en moins</string>
     <string name="phrase_ex_function">Le rôle</string>
     <string name="phrase_ex_function_help">Choisissez son rôle dans la phrase : ajouter une idée, donner une cause, opposer… Décoché au départ à partir du B2.</string>
     <string name="phrase_gaps_title">Trous</string>
     <string name="phrase_gaps_choose">Choisir parmi quatre</string>
-    <string name="phrase_gaps_choose_help">Choisissez les mots manquants parmi quatre expressions</string>
+    <string name="phrase_gaps_choose_help">Choisissez les mots manquants parmi quatre réponses</string>
     <string name="phrase_gaps_type">Taper les mots manquants</string>
     <string name="phrase_gaps_type_help">Écrivez-les comme la phrase le demande : les formes des verbes et les accords comptent. Un synonyme de la carte compte aussi. Choisi au départ à partir du B2.</string>
     <string name="phrase_levels_title">Niveaux</string>
     <string name="phrase_levels_help">Choisissez-en au moins un. Tant que vous n’y touchez pas, ils suivent votre niveau : le vôtre et celui d’en dessous.</string>
     <string name="phrase_levels_for">Reprendre les niveaux de %1$s</string>
     <string name="phrase_loading">Chargement…</string>
-    <string name="phrase_not_enough">Trop peu d’expressions avec ces choix pour une série. Ajoutez un niveau ou un autre type de question.</string>
+    <string name="phrase_not_enough">Ces choix ne donnent pas assez de questions pour une série. Ajoutez un niveau ou un autre type de question.</string>
     <string name="phrase_round_title">Série</string>
     <plurals name="phrase_round_size">
         <item quantity="one">%1$d question</item>
@@ -2551,7 +2551,7 @@
     <string name="phrase_type_missing">Les mots manquants</string>
     <string name="phrase_q_meaning">Qu’est-ce que ça veut dire ?</string>
     <string name="phrase_q_in_french">Comment le dit-on en français ?</string>
-    <string name="phrase_q_gap">Quelle expression complète la phrase ?</string>
+    <string name="phrase_q_gap">Quels mots complètent la phrase ?</string>
     <string name="phrase_q_gap_type">Tapez les mots manquants</string>
     <string name="phrase_q_function">Quel est son rôle dans la phrase ?</string>
     <string name="phrase_comes_back">Cette question reviendra à la fin de la série.</string>
@@ -2562,7 +2562,7 @@
     <string name="phrase_see_results">Voir le résultat</string>
     <string name="phrase_results_all_right">Tout juste du premier coup.</string>
     <string name="phrase_study_all">Tout ajouter</string>
-    <string name="phrase_practise_missed">Revoir celles-ci</string>
+    <string name="phrase_practise_missed">Revoir ce que vous avez manqué</string>
     <plurals name="phrase_card_expressions">
         <item quantity="one">%1$d expression</item>
         <item quantity="many">%1$d expressions</item>
@@ -2606,9 +2606,9 @@
     <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce que veut dire un mot de liaison, lequel convient à une phrase ou quel est son rôle, et aucun des mauvais choix ne pourrait convenir. Elle reprend les mots de liaison de vos cartes, les plus courants de la liste de mots et les petits mots appris dans les leçons. Les questions ratées reviennent à la fin de la série. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="settings_types_help">Les expressions comprennent les expressions idiomatiques. Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant).</string>
     <plurals name="phrase_count">
-        <item quantity="one">%1$d expression</item>
-        <item quantity="many">%1$d expressions</item>
-        <item quantity="other">%1$d expressions</item>
+        <item quantity="one">%1$d carte</item>
+        <item quantity="many">%1$d cartes</item>
+        <item quantity="other">%1$d cartes</item>
     </plurals>
     <!-- The desktop app: its menu bar, tray icon and window. -->
     <string name="desktop_menu_file">Fichier</string>
@@ -2790,11 +2790,11 @@
     <string name="family_title">Familles</string>
     <string name="family_all">Toutes les familles</string>
     <string name="family_shown">Famille : %1$s</string>
-    <string name="family_help_browse">Une expression peut être dans plusieurs familles. Chaque nombre indique combien de cartes la famille compte avec votre recherche et vos filtres.</string>
-    <string name="family_help_trainer">Une expression peut être dans plusieurs familles. Chaque nombre indique combien d’expressions elle compte ici, tous niveaux confondus.</string>
+    <string name="family_help_browse">Une carte peut être dans plusieurs familles. Chaque nombre indique combien de cartes la famille compte avec votre recherche et vos filtres.</string>
+    <string name="family_help_trainer">Une carte peut être dans plusieurs familles. Chaque nombre indique combien de cartes la famille compte ici, tous niveaux confondus.</string>
     <string name="family_setup_title">Famille</string>
     <string name="family_setup_help">Pour travailler une seule famille. Ce choix vaut pour cette visite, puis toutes les familles reviennent.</string>
-    <string name="family_near_levels">Il y en a peu à vos niveaux, alors des expressions de niveau %1$s s’y ajoutent.</string>
+    <string name="family_near_levels">Il y en a peu à vos niveaux, alors d’autres de niveau %1$s s’y ajoutent.</string>
     <string name="family_group_mentions">Ce qu’elle mentionne</string>
     <string name="family_group_about">De quoi elle parle</string>
     <string name="family_group_other">Autres groupes</string>

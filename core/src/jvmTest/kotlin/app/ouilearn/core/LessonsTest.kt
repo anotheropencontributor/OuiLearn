@@ -152,6 +152,20 @@ class LessonsTest {
         data.lessons.forEach { l -> l.words.forEach { assertTrue(it in ids, "${l.id}: no entry $it") } }
     }
 
+    /** « », », a dash, or « % » alone would be a tile with nothing to read. */
+    @Test
+    fun everyTileHasAWordOrANumber() {
+        assertEquals(listOf("« C'est", "faux »,", "a-t-il", "répliqué"), Lessons.tiles("« C'est faux », a-t-il répliqué."))
+        assertEquals(listOf("— On", "gagne", "20 %"), Lessons.tiles("— On gagne 20 %."))
+        for (l in data.lessons) for (sentence in l.examples.map { it.fr } + l.exercises.filter { it.type == ExerciseType.Build }.map { it.answer }) {
+            assertTrue(Lessons.tiles(sentence).all { tile -> tile.any(Char::isLetterOrDigit) }, "${l.id}: ${Lessons.tiles(sentence)}")
+        }
+        // Practise again asks to put at least three in order.
+        for (l in data.lessons) for (e in Lessons.round(l, more = true, random = Random(1)).filter { it !in l.exercises }) {
+            assertTrue(Lessons.tiles(e.answer).size in 3..14, "${l.id}: ${e.answer}")
+        }
+    }
+
     @Test
     fun tilesLeaveOutTheFinalMarkAndKeepFrenchSpacing() {
         assertEquals(listOf("C'est", "combien"), Lessons.tiles("C'est combien ?"))

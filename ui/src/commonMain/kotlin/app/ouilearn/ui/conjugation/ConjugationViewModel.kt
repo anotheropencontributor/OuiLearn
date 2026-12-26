@@ -120,6 +120,9 @@ class ConjugationViewModel(
     /** The learner's level, which sets the tenses ticked until they pick their own. */
     val level: StateFlow<Level> = _level.asStateFlow()
 
+    /** The tenses pressed before the verbs were there, which start once they are. */
+    private var pressed: Set<VerbTense>? = null
+
     fun loadVerbs(settings: Settings) {
         _level.value = settings.startLevel
         val key = settings.levels.sorted().joinToString() + "/" + settings.region
@@ -131,6 +134,8 @@ class ConjugationViewModel(
             meanings = deck.trainers.verbMeanings(settings)
             _verbs.value = deck.trainers.conjugationVerbs(settings)
             kept?.let(::goOn)
+            pressed?.takeIf { session == null }?.let { start(it) }
+            pressed = null
         }
     }
 
@@ -181,6 +186,7 @@ class ConjugationViewModel(
      * verb is asked.
      */
     fun start(tenses: Set<VerbTense>? = null, verb: String? = null) {
+        if (_verbs.value == null) pressed = tenses
         if (choices.value.length == null) update { it }
         val c = choices.value
         val one = verb?.takeIf { v -> everyVerb.any { it.infinitive == v } }

@@ -176,7 +176,7 @@ internal fun genderFile(): GenderFile? {
     return file
 }
 
-internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRule): String {
+internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRule) {
     val genderLabel = if (rule.gender == NounGender.Masculine) "masculine" else "feminine"
     val strengthLabel = if (rule.strength == Strength.Always) "almost always" else "usually"
     val examples = rule.examples.take(3).joinToString(", ") { GenderTrainer.withArticle(it, rule.gender) }
@@ -195,8 +195,10 @@ internal suspend fun addEndingRuleToFsrs(container: AppServices, rule: EndingRul
         gender = if (rule.gender == NounGender.Masculine) Gender.Masculine else Gender.Feminine,
         notes = listOfNotNull(rule.note?.en, exceptions).joinToString(" ").ifEmpty { null },
     )
-    return withContext(NonCancellable) {
-        container.deck.own.save(entry).also { container.study.prioritise(it) }
+    withContext(NonCancellable) {
+        // A card that is there may have been changed since, so it stays as it is.
+        if (container.deck.get(entry.id) == null) container.deck.own.save(entry)
+        container.study.prioritise(entry.id)
     }
 }
 
@@ -334,7 +336,7 @@ fun GenderScreen(
 
     val selectedRule = file?.endings?.firstOrNull { it.ending == browsingEnding }
     if (selectedRule != null) {
-        val ruleAdded = selectedRule.ending in addedRuleSet
+        val ruleAdded = selectedRule.ending in addedRuleSet || DeckRepository.endingRuleId(selectedRule.ending) in inQueue
         AppSheet(onDismissRequest = { browsingEnding = null }) {
             EndingBrowseSheet(
                 rule = selectedRule,

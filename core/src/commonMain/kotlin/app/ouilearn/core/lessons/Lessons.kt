@@ -221,16 +221,21 @@ object Lessons {
     fun ending(sentence: String): String = closing.find(sentence.trim())?.groupValues?.get(1).orEmpty()
 
     /**
-     * The tiles of a sentence to rebuild: its words, with punctuation that stands alone (a French
-     * colon or semicolon) joined to the word before it, and the final ?, ! or full stop left out.
+     * The tiles of a sentence to rebuild: its words, with signs that stand alone (a French colon, a
+     * closing quotation mark with its comma, « % ») joined to the word before them, an opening quotation
+     * mark or a dash to the one after, and the final ?, ! or full stop left out.
      */
     fun tiles(sentence: String): List<String> {
         val words = sentence.trim().replace(closing, "").split(whitespace).filter { it.isNotEmpty() }
         val out = mutableListOf<String>()
-        for (w in words) {
-            if (out.isNotEmpty() && w.all { it in ":;!?»…" }) out[out.lastIndex] = out.last() + " " + w
-            else if (out.isNotEmpty() && out.last() == "«") out[out.lastIndex] = "« $w"
-            else out += w
+        var opening = ""
+        for (w in words) when {
+            w == "«" || w == "—" || w == "–" -> opening += "$w "
+            opening.isEmpty() && out.isNotEmpty() && w.none { it.isLetterOrDigit() } -> out[out.lastIndex] = out.last() + " " + w
+            else -> {
+                out += opening + w
+                opening = ""
+            }
         }
         return out
     }
@@ -258,7 +263,7 @@ object Lessons {
         if (!more) return lesson.exercises
         val asked = lesson.exercises.map { it.sentence }.toSet()
         val made = lesson.examples
-            .filter { it.fr !in asked && it.fr.split(' ').size in 3..14 && !it.fr.endsWith(",") && GAP !in it.fr }
+            .filter { it.fr !in asked && tiles(it.fr).size in 3..14 && !it.fr.endsWith(",") && GAP !in it.fr }
             .distinctBy { it.fr }
             .shuffled(random)
             .take(EXTRA_PRACTICE)

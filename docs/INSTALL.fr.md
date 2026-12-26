@@ -11,7 +11,7 @@ Ce guide existe aussi [en anglais](INSTALL.md).
 | Téléphone ou tablette Android (Android 8.0 ou plus récent) | `OuiLearn-Android-vX.Y.Z.apk` (voir [Android](#android)) |
 | Windows 10 ou 11 | Le [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommandé, car il met OuiLearn à jour automatiquement (voir [Depuis le Microsoft Store](#depuis-le-microsoft-store)) |
 | Windows 10 ou 11, sans le Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` pour l’installer, ou `OuiLearn-Windows-portable-vX.Y.Z.zip` pour l’utiliser sans installation (voir [Depuis le fichier téléchargé](#depuis-le-fichier-téléchargé)) |
-| Mac avec puce Apple (M1 ou plus récent) | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (voir [macOS](#macos)) |
+| Mac avec puce Apple (M1 ou plus récent) et macOS 11 ou plus récent | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (voir [macOS](#macos)) |
 | Linux, toute distribution avec Flatpak | `OuiLearn-Linux-vX.Y.Z.flatpak` |
 | Debian 13, Ubuntu 24.04, Linux Mint 22 ou plus récent | `OuiLearn-Linux-vX.Y.Z-amd64.deb` |
 | Fedora | `OuiLearn-Linux-vX.Y.Z-x86_64.rpm` |
@@ -96,6 +96,8 @@ Faites un clic droit sur OuiLearn dans le menu Démarrer et choisissez **Désins
 
 Si Windows indique que l’application a été bloquée sans proposer **Exécuter quand même**, c’est que Smart App Control est activé. Il bloque toute application non signée et ne permet aucune exception pour une seule application ([FAQ de Microsoft](https://support.microsoft.com/fr-fr/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). Il se désactive dans l’application Sécurité Windows, à la rubrique du contrôle des applications et du navigateur ; c’est à vous de décider, car cela concerne toutes les applications.
 
+Si OuiLearn est installé mais ne s’ouvre pas, le chemin de son dossier contient peut-être des lettres que la langue de Windows pour les anciens programmes ne connaît pas, par exemple un nom de compte vietnamien ou cyrillique sur un Windows en français. Installez-le de nouveau en choisissant un dossier comme `C:\OuiLearn`, ou prenez la copie du Microsoft Store. Cela vaut aussi pour le dossier de la version portable.
+
 #### La version portable
 
 Décompressez `OuiLearn-Windows-portable-vX.Y.Z.zip` où vous voulez, par exemple sur une clé USB, et ouvrez `OuiLearn.exe` dans le dossier `OuiLearn`. SmartScreen demande une fois confirmation de la même façon. Cette copie garde sa progression dans un dossier `data` à côté de `OuiLearn.exe`, séparé de celui d’une copie installée. Pour la mettre à jour, quittez OuiLearn et copiez le dossier `data` entier dans le nouveau dossier `OuiLearn`.
@@ -122,6 +124,8 @@ Dans **Paramètres**, **Applications**, **Applications installées**, choisissez
 OuiLearn s’ouvre alors, et s’ouvrira ensuite comme n’importe quelle autre application. Apple décrit ces étapes dans [Ouvrir une app Mac d’un développeur non identifié](https://support.apple.com/fr-fr/guide/mac-help/mh40616/mac) et [Ouvrir des apps en toute sécurité sur votre Mac](https://support.apple.com/fr-fr/102445). Depuis macOS 15 Sequoia, cliquer sur l’app en maintenant la touche Contrôle puis choisir **Ouvrir** ne suffit plus : il faut passer par les Réglages Système.
 
 Si macOS indique que OuiLearn « est endommagé et ne peut pas être ouvert », le téléchargement est abîmé : téléchargez-le à nouveau. Pour vous assurer que la nouvelle copie est entière, voyez [Vérifier le téléchargement](#vérifier-le-téléchargement-facultatif).
+
+Si vous avez activé les rappels et qu’aucun ne s’affiche, macOS les retient peut-être. Comme OuiLearn n’est pas signé, il les envoie par l’intermédiaire d’Éditeur de script, une app fournie avec macOS. Sur certains Mac, ils ne s’affichent qu’une fois cette app autorisée : ouvrez **Réglages Système**, **Notifications**, **Éditeur de script** et activez **Autoriser les notifications**. Si Éditeur de script n’est pas dans la liste, ouvrez-le une fois, collez `display notification "Bonjour"` et choisissez **Exécuter**.
 
 ### Mettre à jour
 
@@ -152,6 +156,8 @@ Remplacez ce nom par celui du fichier téléchargé.
 
 Sur beaucoup de bureaux, ouvrir le fichier `.flatpak` lance plutôt la logithèque, qui propose de l’installer. OuiLearn apparaît ensuite dans le menu des applications, ou se lance avec `flatpak run io.github.anotheropencontributor.ouilearn`.
 
+Le Flatpak ne voit que les fichiers de votre dossier personnel. Pour restaurer une sauvegarde depuis une clé USB, copiez-la d’abord dans ce dossier.
+
 #### Mettre à jour
 
 Installez le nouveau fichier `.flatpak` avec la même commande. Il remplace l’ancienne version et garde votre progression. `flatpak update` ne trouve pas les nouvelles versions, car le fichier n’est relié à aucun dépôt.
@@ -172,6 +178,8 @@ Le paquet `.deb` demande Debian 13, Ubuntu 24.04, Linux Mint 22 ou une version p
 sudo apt install ./OuiLearn-Linux-*-amd64.deb     # Debian, Ubuntu, Linux Mint
 sudo dnf install ./OuiLearn-Linux-*-x86_64.rpm    # Fedora
 ```
+
+Sous Ubuntu 24.04 et Linux Mint 22, un défaut de la méthode de saisie du système (IBus 1.5.29) peut faire disparaître le ^ et le ¨ tapés avant une lettre, dans OuiLearn comme dans d’autres applications Java. Les boutons d’accents sous chaque champ fonctionnent toujours. Pour retrouver ces touches, lancez OuiLearn avec `XMODIFIERS=@im=none /opt/ouilearn/bin/OuiLearn`.
 
 #### Mettre à jour
 

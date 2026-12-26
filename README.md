@@ -39,7 +39,7 @@ OuiLearn runs on Android, Linux, Windows, and macOS. A backup file moves your pr
 - OuiLearn has no internet permission. Updates never reset your progress. You can export a backup, with a password if you like (AES-256-GCM), or have one saved every day to a folder you choose.
 - The app itself is in English, French, or Québec French, and its English can use UK, US, or Canadian spelling. There are light, dark, and pure black themes and nine colour sets, or your wallpaper's colours on Android. Text size, font, contrast, and animations can all be changed.
 - Tablets and desktop windows get wide layouts, with an overview beside texts, lessons, and word pages.
-- The app works with TalkBack, VoiceOver, and Windows screen readers (through the Java Access Bridge), but not with Linux ones. With a keyboard, every answer has its own key. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
+- The app works with TalkBack, VoiceOver, and NVDA or JAWS on Windows (through the Java Access Bridge), but not with Narrator or Linux screen readers. With a keyboard, every answer has its own key. [ACCESSIBILITY.md](ACCESSIBILITY.md) lists what is supported and the known limits.
 
 If you teach French, [Using OuiLearn with a teacher](docs/TEACHERS.md) says what the app can add to a class, how to plan a routine for a whole course, and what to send your students.
 

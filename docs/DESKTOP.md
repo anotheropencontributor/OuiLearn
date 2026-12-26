@@ -43,9 +43,13 @@ The list of features is the same. This section covers what a computer adds or do
 
 ### The window
 
-The first time, OuiLearn opens maximised, with the taskbar or the Dock still in sight. Restored, the window is 1280 × 820, or nine tenths of a smaller screen. After that, OuiLearn remembers its size and place, and whether it was maximised. A window that was maximised on another screen opens on that screen again. It opens no smaller than 760 × 560, so the tabs always show as the side rail or the sidebar. Leaving full screen goes back to the window it came from. Some Linux window managers open a window a few pixels off the size asked for, or not maximised, and OuiLearn puts that right once (`OpenedWindow`).
+The first time, OuiLearn opens maximised, with the taskbar or the Dock still in sight. Restored, the window is 1280 × 820, or nine tenths of a smaller screen. After that, OuiLearn remembers its size and place, and whether it was maximised. A window that was maximised on another screen opens on that screen again. It gets no smaller than 500 × 480, or half the width of a small screen, so it fits beside another window. In a window narrower than 600 the tabs move to the bottom, as on a phone. Leaving full screen goes back to the window it came from. Some Linux window managers open a window a few pixels off the size asked for, or not maximised, and OuiLearn puts that right once (`OpenedWindow`).
 
-The title names the open page, such as "Browse – OuiLearn".
+The title names the open page, such as "Browse – OuiLearn". On a Mac it leaves out the app's name, which the menu bar has.
+
+The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). The menu bar takes the app's own colours on Linux and Windows (`MenuLook`). A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
+
+Java draws a window on Linux at whole scales only, so at 125, 150, or 175% the app makes up the rest itself (`LinuxScale`).
 
 A wide window shows more at once, the same way a tablet does. [Wide screens](FEATURES.md#wide-screens) describes the layouts.
 
@@ -56,9 +60,10 @@ A wide window shows more at once, the same way a tablet does. [Wide screens](FEA
 | File | Study now, Back up now (into the automatic backup folder, once one is chosen), Close window, and Quit |
 | View | The text size, full screen, the tray icon, and what closing the window does |
 | Go | Back, the five pages, and search |
+| Window, on a Mac only | Minimise and Zoom |
 | Help | Keyboard shortcuts, the tour, and About |
 
-Alt and a menu's first letter open that menu. On a Mac, About, Settings, and Quit are in the OuiLearn menu.
+Alt and a menu's first letter open that menu. On a Mac, About, Settings, and Quit are in the OuiLearn menu, and the menu of the icon in the Dock has Study now and Search.
 
 | Keys | On a Mac | What they do |
 | --- | --- | --- |
@@ -67,19 +72,27 @@ Alt and a menu's first letter open that menu. On a Mac, About, Settings, and Qui
 | Ctrl comma | ⌘ comma | Settings |
 | Ctrl / or F1 | ⌘ / | The list of every shortcut |
 | Esc, Alt Left, or the mouse's back button | Esc, ⌘ [, or the mouse's back button | Close a panel or dialog, or else go back |
+| Tab, Shift Tab | The same | The next or the previous button, row, or field |
+| F6 | The same | From a list to the page beside it, and back |
+| Shift F10, or the menu key | Shift F10 | The menu of a right-click |
 | Page Up and Page Down | The same | Scroll by a screen |
 | Home and End, or Ctrl Home and Ctrl End | Home and End, or ⌘ ↑ and ⌘ ↓ | Go to the top or the end |
+
+A frame shows which button or row the keyboard is on, and a click with the mouse takes it away. A page left with the keyboard has it in the same place when you come back.
+
+In a list with a page beside it, the up and down arrows go from row to row. Enter opens the row there, or goes into its page if it is open already, and Esc comes back to the list. In the search, Enter opens the first result and the down arrow goes to the results. Enter held down counts once, so the answer it checks stays on the page.
 
 The scrolling keys move the list that has the focus or was clicked last, or else the page's main list. The keys for studying, answering, and searching are those of a keyboard on Android ([Keyboard](FEATURES.md#keyboard)). The menus, the keys, and the shortcut list all come from one table, `AppShortcuts` in `ui/components/ShortcutTable.kt`.
 
 ### The mouse
 
-- On Linux, Java names the number row of a French keyboard by its accents and signs, so the app goes by the place of the key (`WindowKeys.kt`). Ctrl and + works with the + key of any layout and on the keypad.
+- Java names some keys of a French or a Canadian keyboard by its own rules, so `WindowKeys.kt` puts them right. On Linux the number row goes by the place of the key. On a Mac, a sign with ⌘ goes by what the key writes. Ctrl and + works with the + key of any layout and on the keypad.
 - Icon buttons show their name when the mouse rests on them.
 - Right-clicking a word in Browse, in a topic's word list, or among the words that keep slipping on Progress opens a menu: open the word, add it to your cards, mark it **I know it**, stop showing it, or copy the French.
-- Right-clicking the card while studying shows the marks of the ⋮ menu and the word's page, and once the answer shows, the French to copy. Shift F10 or the menu key opens these menus too.
+- Right-clicking the card while studying shows the marks of the ⋮ menu and the word's page, and once the answer shows, the French to copy. Shift F10 or the menu key opens these menus too, and on Today the menu that moves a practice tile.
 - Long lists and pages have a scrollbar to drag. On a page that keeps to a column, the scrollbar is at the window's edge, and the wheel also works over the empty space at the sides.
-- The French on a word's page, in a lesson, and in a text in Reading can be selected and copied. A click on a word still opens its meaning.
+- The French on a word's page, in a lesson, and in a text in Reading can be selected and copied. A click on a word still opens its meaning. A right-click on a paragraph or an example has **Copy the French**, which copies all of it.
+- A finger scrolls on a Windows touchscreen. Windows doesn't bring up its touch keyboard by itself in OuiLearn, since Java asks for it only in its own text fields. Its icon on the taskbar opens it: in Windows 11, **Settings → Personalisation → Taskbar → System tray icons → Touch keyboard**.
 
 ### Text size
 
@@ -95,9 +108,9 @@ The tray icon is there on Linux and Windows. It is on by default, and the View m
 
 When a card, a text, or a list isn't saved yet, on any tab, closing the window or quitting asks first (`UnsavedPages`, `CloseQuestion`). Hiding the window in the tray doesn't ask. On a Mac, ⌘Q asks, but **Quit** in the app's menu or the Dock doesn't, because Java can't tell those from the Mac shutting down (`QuitKey`).
 
-On Linux the icon is offered over D-Bus as a StatusNotifierItem, which is how KDE Plasma, and GNOME with the AppIndicator extension, read tray icons. That keeps its clear background and lets clicks reach it on Wayland, and it works where Java sees no tray, as on Sway. Where no such tray host runs, Java's own tray icon is used.
+On Linux the icon is offered over D-Bus as a StatusNotifierItem, which is how KDE Plasma, and GNOME with the AppIndicator extension, read tray icons. That keeps its clear background and lets clicks reach it on Wayland, and it works where Java sees no tray, as on Sway. Where no such tray host runs, Java's own tray icon is used. A desktop that has the service but no panel to show icons counts as having none.
 
-Reminders come as desktop notifications at the times set in Settings, while OuiLearn is open in a window or in the tray. Settings says so under the switch. A reminder the computer slept through comes when it wakes, unless the study day it was for is over by then. If the computer's clock was set ahead and then set right, the next reminder is worked out again.
+Reminders come as desktop notifications at the times set in Settings, while OuiLearn is open in a window or in the tray. Settings says so under the switch. A reminder the computer slept through comes when it wakes, unless the study day it was for is over by then. If the computer's clock was set ahead and then set right, the next reminder is worked out again. On Linux a new reminder takes the place of the last one, which goes away once you open the window.
 
 On Linux and Windows, clicking a notification opens OuiLearn (on Linux through the desktop's notification service over D-Bus). On macOS the notification comes from Script Editor, and a click opens Script Editor instead, since only a signed app can send its own.
 
@@ -107,9 +120,9 @@ Speech uses the computer's own voices. When there is no French voice, **Listen**
 
 | System | Voices |
 | --- | --- |
-| Linux | Speech Dispatcher, or eSpeak NG where Speech Dispatcher isn't installed. The Flatpak brings eSpeak NG, which sounds robotic and has no Québec accent |
-| macOS | The French voices, Thomas for France and Amélie for Québec, when they are installed. The robotic ones macOS 13 added, such as Eddy and Flo, are used only when there is no other |
-| Windows | The Windows speech voices, with a French language pack installed |
+| Linux | Speech Dispatcher, or eSpeak NG where Speech Dispatcher isn't installed or doesn't start. The Flatpak brings eSpeak NG, which sounds robotic and has no Québec accent |
+| macOS | The French voices, such as Thomas for France and Amélie for Québec, when they are installed. One downloaded in a better quality (Premium or Enhanced) comes first. The robotic ones macOS 13 added, such as Eddy and Flo, are used only when there is no other |
+| Windows | The Windows speech voices, with a French language pack installed. The Québec voices are in Windows' newer list (OneCore), which the app asks when the older one has none for the accent |
 
 ### Clock and time zone
 
@@ -119,13 +132,13 @@ Times are written on the computer's own 12- or 24-hour clock. Java knows only th
 - on a Mac, the **24-hour time** switch (`AppleICUForce24HourTime` or `AppleICUForce12HourTime` in the global defaults)
 - on GNOME, the clock format, which the Flatpak reads through the desktop portal
 
-Elsewhere, and when the switch was never changed, the region decides, such as 7:30 PM in the US and Canada and 19:30 in Britain and France. On Linux that is the region set for times (`LC_TIME`), which KDE Plasma can set apart from the language. The app asks again every ten minutes and when its window comes to the front, and keeps the last answer when the system is slow to reply. It asks for the reduced motion setting at the same times.
+Elsewhere, and when the switch was never changed, the region decides, such as 7:30 PM in the US and Canada and 19:30 in Britain and France. On Linux that is the region set for times (`LC_TIME`), which KDE Plasma can set apart from the language. The app asks again every ten minutes and when its window comes to the front, and keeps the last answer when the system is slow to reply. It asks for the reduced motion setting at the same times, and on a Mac whether VoiceOver runs, so that **Undo** stays until it is answered.
 
 OuiLearn reads the computer's time zone again each minute, so the study day and the reminders follow a laptop taken to another one. The Flatpak is the exception: Flatpak gives the app the time zone it had when it started, so a new one counts from the next start.
 
 ### Backups and files
 
-Automatic backups go to a folder you pick, once a day while OuiLearn is open. The last seven of each device are kept, as on Android. Backups, restores, and the Anki export use the system's own file dialogs.
+Automatic backups go to a folder you pick, once a day while OuiLearn is open. The last seven of each device are kept, as on Android. Backups, restores, and the Anki export use the system's own file dialogs. On Linux those are GTK's. The `.deb` and the `.rpm` recommend GTK 3, and without it Java's plain dialog opens.
 
 ## Building
 
@@ -166,7 +179,11 @@ It runs on every pull request that changes the desktop app or the Gradle build f
 
 Each package carries the GNU GPL v3 and the third-party notices (`LICENSE` and `NOTICE.md`) in the `resources` folder of its app folder. The Flatpak also has them under `/app/share/licenses`.
 
-The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `rpmSpec` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
+The `.rpm` keeps OuiLearn in the applications menu through an update, which takes some work. As jpackage writes it, the package adds the menu entry after installing and removes it before uninstalling, and since an update runs the old version's removal last, the entry would be lost each time. So `linuxPackageFiles` in `desktop/build.gradle.kts` writes the spec from jpackage's own template with two changes: the entry is added once the whole update is done (`%posttrans`), and removed only when the package is uninstalled. The Desktop packages workflow installs the `.rpm`, installs it again over itself, and checks that the entry is still there. The `.deb` runs its scripts the other way round and needs no change.
+
+The same task makes the menu entry of both packages from the Flatpak's file, so all three have the same names, French texts, and search words. It also has them recommend a voice (Speech Dispatcher or eSpeak NG) and GTK 3.
+
+On Linux the launcher limits Java's heap to 768 MB and has Java and the system's allocator hand back what is free while the app rests (`linuxMemory`). SQLite's library unpacks itself into the temporary folder at each start, and Windows can't delete it while it is in use, so the app deletes there what earlier starts left (`OldLibraries.kt`).
 
 Each package carries its own Java runtime, with only the modules listed in `runtimeModules` in `desktop/build.gradle.kts`, not the whole JDK. The Desktop packages workflow builds with the newest Temurin 21 that Adoptium offers, not the runner's own copy, so a package has Java's security fixes up to the day it was built. The workflow fails if the download has no valid Adoptium signature, or while Adoptium's download service is down.
 

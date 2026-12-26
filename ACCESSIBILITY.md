@@ -26,7 +26,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 ### Motion, vibration, and sound
 
 - **Animations** (Settings, Motion and vibration) turns motion off, and **Animation speed** slows it down or speeds it up. Both apply to the app's own motion and to Material's switches, sheets, and tab indicator.
-- Reduced motion on a computer turns animations off too: **Animation effects** on Windows, **Reduce motion** on a Mac, and GNOME's own setting. OuiLearn looks when it starts and once a minute. It doesn't know the setting of other Linux desktops.
+- Reduced motion on a computer turns animations off too: **Animation effects** on Windows, **Reduce motion** on a Mac, and GNOME's own setting. OuiLearn looks when it starts, when its window comes to the front, and every ten minutes. It doesn't know the setting of other Linux desktops.
 - On a phone the tabs float at the bottom and slide away while you scroll down, and so do a long read's page controls on any screen. Turning off **Hide tabs while scrolling** (Settings, Appearance) keeps both in place. They never hide while TalkBack is on or a keyboard is attached.
 - **Confetti**, **Vibration**, and **Sound effects** can each be turned off. Sound effects also have their own volume.
 - Sideways swipes between tabs, out of a screen, and on to the next question can be turned off with **Swipe gestures**. Every swipe has a button that does the same. A mouse never swipes, so a computer has no such setting.
@@ -66,11 +66,14 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 
 [DESKTOP.md](docs/DESKTOP.md#menus-and-keys) has every shortcut, and Ctrl / or F1 (⌘/ on a Mac or an iPad) lists them in the app, each read as one line by a screen reader.
 
-- Tab reaches every button and link on a page. On the desktop, every menu opens with Alt and its first letter (File, View, Go, Help), and a word's right-click menu also opens with Shift F10 or the menu key.
+- Tab reaches every button and link on a page. On the desktop, every menu opens with Alt and its first letter (File, View, Go, Help), and a right-click menu also opens with Shift F10 or the menu key.
+- A frame shows which button, row, or field the keyboard is on. It isn't there after a click or a tap.
+- A page left with the keyboard has it on the same row or button when you come back.
+- Where a page opens beside its list, the up and down arrows go from row to row, Enter goes into the page, and Esc comes back to the list. F6 goes from one to the other from anywhere.
 - Page Up and Page Down scroll a page by a screen, and Home and End go to its top and its end (also Ctrl Home and Ctrl End, or Cmd ↑ and Cmd ↓ on a Mac or an iPad). They scroll the list that has the focus or was clicked last, or else the page's main list. In a long read, the left and right arrow keys turn pages, and Page Down and Page Up read on through a page and turn it at its end or its top.
 - On every platform, the number keys 1 to 4 pick the choices in Le or la, the trainers, lessons, Reading's questions, Common mistakes, Easier words, and the first card in setup. Enter or Space goes on to the next question. In Conjugation, Space shows the answer, and 1 or 2 says whether you knew it.
 - While a keyboard is attached, each button shows its key in a small box, unless **Show keyboard hints** is off in Settings, Appearance. Screen readers skip the box, since the button already says what it does.
-- After a typed answer the text field lets go of the focus, so Enter goes straight on. In a note beside a page, Tab leaves the text for the line under it, and Esc leaves it for the page.
+- After a typed answer the text field lets go of the focus, so Enter goes straight on. Held down, it counts once, so the page with the answer doesn't go by. In a note beside a page, Tab leaves the text for the line under it, and Esc leaves it for the page.
 - Icon-only buttons show their name on hover or a long press.
 
 ### iPhone and iPad
@@ -85,7 +88,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 ## Known limitations
 
 - Speech depends on the text-to-speech engine installed on the device, so voice quality and whether a Québec voice exists vary from phone to phone.
-- On the desktop, screen reader support comes from Compose Multiplatform. VoiceOver works on macOS, and Windows screen readers need the Java Access Bridge. Linux screen readers such as Orca don't see the app.
+- On the desktop, screen reader support comes from Compose Multiplatform. VoiceOver works on macOS. On Windows, NVDA and JAWS read the app through the Java Access Bridge, and Narrator can't, since it doesn't use the bridge. NVDA turns the bridge on by itself. For another reader, make a text file named `.accessibility.properties` in your user folder with the line `assistive_technologies=com.sun.java.accessibility.AccessBridge`, then start OuiLearn again. Linux screen readers such as Orca don't see the app.
 - A computer's own settings for text size and contrast don't reach the app. Those in OuiLearn's Settings do the same.
 - What Compose Multiplatform doesn't pass on to a computer's screen reader:
   - announcements, so whether an answer was right is on the page to read but isn't said by itself

@@ -165,6 +165,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### On phones and tablets
 
+- With TalkBack, French is read with a French voice on every page, also when your phone is in English. In many places it was read as if it were English.
 - On a small phone with very large text, long words stay whole, **Sort** and **Filters** stay in reach in Browse, and the field for a list or a text of your own keeps its room above the keyboard.
 - **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
 - **Settings** says so when reminders are on but notifications are turned off for OuiLearn.
@@ -180,6 +181,21 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - OuiLearn asks before it closes when a card, a text, or a list you were writing isn't saved.
 - On Linux, the window to pick a file opens over OuiLearn.
 - In a large window, **Today** shows expressions at your level on your first day, and more of your first words on the days after. Before you have any words, Browse shows **My notes** beside the other ways to look something up.
+- A frame shows which button, row, or field the keyboard is on. When you go back to a page, the keyboard is where you left it.
+- Where a page opens beside its list, the arrow keys go through the list, Enter goes into the page, and Esc comes back. F6 goes from one side to the other. In the search, Enter opens the first result.
+- Holding Enter a little too long after a typed answer no longer skips the page that says whether it was right.
+- With a mouse, you can select French to copy without the page sliding away. A right-click on a paragraph also has **Copy the French**.
+- A finger scrolls the pages on a Windows touchscreen.
+- On Windows, OuiLearn reads with the Québec voices of Windows. It used to read Québec French with a voice from France.
+- On a Mac, a French voice you downloaded in a better quality is used first. On Linux, OuiLearn reads with eSpeak NG when Speech Dispatcher doesn't start.
+- The menu bar has the app's colours, also in the dark theme. On a Mac, the title bar goes with the theme too.
+- On Linux, OuiLearn follows the desktop between light and dark while it is open, and has the right size at 125, 150, and 175%.
+- The window can be made narrow enough to stand beside another one.
+- Mac shortcuts such as ⌘ and + work on French keyboards. There is a **Window** menu, and the Dock icon's menu has **Study now** and **Search**.
+- The Mac download opens without asking you to accept a licence.
+- Reminders on Linux show OuiLearn's icon, and a new one takes the place of the last. Windows calls the app OuiLearn on its reminders and in Task Manager.
+- After a few minutes of use, OuiLearn takes about half as much memory on Linux. On Windows, it clears away the files its earlier starts left in the temporary folder.
+- In the applications menu of Debian, Ubuntu, and Fedora, a search for "flashcards" or « vocabulaire » finds OuiLearn.
 - OuiLearn follows the reduced motion setting of Windows, macOS, and GNOME.
 - A maximised window opens on the screen it was moved to.
 - The [install guide](docs/INSTALL.md) says how to check who made a download.

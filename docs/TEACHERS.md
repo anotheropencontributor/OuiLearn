@@ -209,7 +209,7 @@ Students can write notes beside a lesson, a text, or a word, and find them all i
 - **Higher contrast** and a dark theme are in Settings, and animations can be turned off.
 - No exercise has a time limit.
 - With a keyboard, every answer to choose from has its own key, and Tab reaches every button and link on a page.
-- The app works with TalkBack on Android. VoiceOver on a Mac reads the pages, and so do screen readers on Windows once the Java Access Bridge is turned on. On a computer they don't say by themselves whether an answer was right, but the answer is there to read.
+- The app works with TalkBack on Android. VoiceOver on a Mac reads the pages, and so do NVDA and JAWS on Windows ([how to set them up](../ACCESSIBILITY.md#known-limitations)). On a computer they don't say by themselves whether an answer was right, but the answer is there to read.
 
 ![One lesson on a phone, four times: as it comes, with the largest text, with higher contrast, and in the dark theme](images/guides/lesson-four-ways.png)
 

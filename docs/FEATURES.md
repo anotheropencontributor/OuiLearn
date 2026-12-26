@@ -796,7 +796,10 @@ Code: `ui/components/Shortcuts.kt`, `ui/components/ShortcutTable.kt`, `ui/compon
 Every shortcut is listed once, in `AppShortcuts`. The root's keys, the desktop menu bar, and the shortcut list on Ctrl / or F1 (`ShortcutSheet.kt`) all read that table, so they can't disagree. [DESKTOP.md](DESKTOP.md#menus-and-keys) has the keys that work everywhere.
 
 - The root of `OuiLearnNavHost` holds the keyboard focus whenever nothing else does. It passes each key to the `KeyHandlers` that screens register with `KeyHandler`, newest first. A text field with the focus keeps the keys it types. The keys for the search and the five pages are caught at the root before any screen. On a Mac they use Cmd: `commandIsMeta` is true and `commandKey` labels them ⌘.
-- Today registers Enter (start the cards). Study registers Space and Enter (show the answer), 1 to 4 (grade), and Ctrl Z (undo). The word list registers the up and down arrows beside a word, and also catches them while its search field has the focus.
+- Today registers Enter (start the cards). Study registers Space and Enter (show the answer), 1 to 4 (grade), and Ctrl Z (undo). The word list registers the up and down arrows beside a word, and also catches them while its search field has the focus. They start from the row with the focus and take it along.
+- `PageKeys.watch` sees every key first. It knows whether a key or the pointer was used last (`byKeys`), and whether Enter or Space is still held down (`repeats`). A held key doesn't reach the screens again, so the Enter that checks an answer doesn't also call Next.
+- A page left with a key keeps the place of the row or button that had the focus, and gives the focus back when the learner returns (`KeptFocus`, in `GivesFocusBack` at the root). A change of tab starts afresh.
+- `ListPane` and `PagePane` (`ui/components/Panes.kt`) are the two sides of `ListBesidePage` and of Settings. F6 crosses between them, Enter on the row that is open goes into its page, and Esc comes back to the row. The arrows go from row to row.
 - The screens that ask a question with choices use `AnswerKeys`. While the question is open, 1 to 9 pick a choice. Once it is answered, Enter or Space call Next. A screen with a typed answer clears the focus once the answer is checked, so the text field lets Enter through.
 - `ShortcutHint`, `ChoiceKeyHint`, and `NextKeyHint` show a key next to or on its button only while a keyboard is attached (`hasHardwareKeyboard()`, always true on the desktop).
 - Page Up, Page Down, Home, and End go to the root after the screens. Every scroll cue box registers its list with `PageKeys`, and the root moves one of them, as a browser does: the one the keyboard focus went into or the last click or tap landed in, whichever came later, else the largest in view. Lists inside each other go by the innermost, and lists in dialogs and sheets are left out. A list with the focus inside it would take Page Up and Page Down itself and jump a whole screen, so it hands them to the root first (`PageKeys.dispatch`), where Reading can still turn the page.
@@ -808,7 +811,9 @@ Every shortcut is listed once, in `AppShortcuts`. The root's keys, the desktop m
 
 Code: `ui/components/PointerInput.kt`, with `android` and `jvm` versions.
 
-`RightClickMenu`, `SelectableText`, and `Scrollbar` leave the content as it is on Android. On the desktop they use Compose's menus, selection, and scrollbars. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words.
+`RightClickMenu`, `SelectableText`, and `Scrollbar` leave the content as it is on Android. On the desktop they use Compose's menus, selection, and scrollbars. `WordMenu` puts the same word menu on Browse, a topic's words, and Progress's hardest words. `SelectableText` can take the whole of a paragraph (`copy`), which a right-click then offers to copy, since a selection can't start on a word that opens its meaning. With `ofPage`, a `RightClickMenu` also opens on Shift F10 or the menu key when nothing on the page has the focus, as on a study card.
+
+`Modifier.bleed` lets a row's frame and press reach a little past its text, and `Theme.kt` turns on Material's frame for the keyboard focus.
 
 ## Settings and data
 

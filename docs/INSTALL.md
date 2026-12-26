@@ -11,7 +11,7 @@ This guide is also [in French](INSTALL.fr.md).
 | Android phone or tablet (Android 8.0 or later) | `OuiLearn-Android-vX.Y.Z.apk` (see [Android](#android)) |
 | Windows 10 or 11 | The [Microsoft Store](https://apps.microsoft.com/detail/9NLR0GPDM2P5), recommended because it updates OuiLearn by itself (see [From the Microsoft Store](#from-the-microsoft-store)) |
 | Windows 10 or 11, without the Microsoft Store | `OuiLearn-Windows-vX.Y.Z.msi` to install it, or `OuiLearn-Windows-portable-vX.Y.Z.zip` to run it without installing (see [From the downloaded file](#from-the-downloaded-file)) |
-| Mac with Apple silicon (M1 or later) | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (see [macOS](#macos)) |
+| Mac with Apple silicon (M1 or later) and macOS 11 or later | `OuiLearn-macOS-vX.Y.Z-arm64.dmg` (see [macOS](#macos)) |
 | Linux, any distribution with Flatpak | `OuiLearn-Linux-vX.Y.Z.flatpak` |
 | Debian 13, Ubuntu 24.04, Linux Mint 22 or later | `OuiLearn-Linux-vX.Y.Z-amd64.deb` |
 | Fedora | `OuiLearn-Linux-vX.Y.Z-x86_64.rpm` |
@@ -96,6 +96,8 @@ When OuiLearn opens for the first time, it starts setup. **I have a backup** bri
 
 If Windows says the app was blocked and offers no **Run anyway**, Smart App Control is on. It blocks every unsigned app and has no exception for one app ([Microsoft’s FAQ](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)). You can turn it off in **Windows Security**, **App & browser control**, **Smart App Control settings**. That setting affects every app, so it is your call.
 
+If OuiLearn is installed but doesn’t open, the path of its folder may have letters that Windows’ language for older programs doesn’t cover, such as a Vietnamese or Cyrillic account name on an English Windows. Install it again and choose a folder such as `C:\OuiLearn`, or take the Microsoft Store’s copy. The same goes for the portable version’s folder.
+
 #### The portable version
 
 Unzip `OuiLearn-Windows-portable-vX.Y.Z.zip` anywhere, such as a USB stick, and open `OuiLearn.exe` in the `OuiLearn` folder. SmartScreen asks once in the same way. This copy keeps its progress in a `data` folder next to `OuiLearn.exe`, separate from an installed copy. To update it, quit OuiLearn and copy the whole `data` folder into the newer `OuiLearn` folder.
@@ -122,6 +124,8 @@ In **Settings**, **Apps**, **Installed apps**, choose **⋯** beside OuiLearn, t
 OuiLearn then opens, and from then on it opens like any other app. Apple describes these steps in [Open a Mac app from an unknown developer](https://support.apple.com/en-gb/guide/mac-help/mh40616/mac) and [Safely open apps on your Mac](https://support.apple.com/en-gb/102445). Since macOS 15 Sequoia, Control-clicking the app and choosing **Open** no longer skips the check, so System Settings is the way.
 
 If macOS says OuiLearn “is damaged and can’t be opened”, the download is broken: download it again. To be sure the new copy is whole, see [Checking the download](#checking-the-download-optional).
+
+If you turned on reminders and none shows, macOS may be holding them back. OuiLearn isn’t signed, so it sends them through Script Editor, an app that comes with macOS. On some Macs they only show once Script Editor is allowed to: open **System Settings**, **Notifications**, **Script Editor**, and turn on **Allow notifications**. If Script Editor isn’t in the list, open it once, paste `display notification "Bonjour"`, and choose **Run**.
 
 ### Updating
 
@@ -152,6 +156,8 @@ Use the name of the file you downloaded.
 
 On many desktops, opening the `.flatpak` file opens the software centre instead, which offers to install it. OuiLearn then appears in the applications menu, or runs with `flatpak run io.github.anotheropencontributor.ouilearn`.
 
+The Flatpak sees only the files in your home folder. To restore a backup from a USB stick, copy it to your home folder first.
+
 #### Updating
 
 Install the newer `.flatpak` file with the same command. It replaces the older version and keeps your progress. `flatpak update` doesn’t find new versions, because the file isn’t linked to a repository.
@@ -172,6 +178,8 @@ The `.deb` needs Debian 13, Ubuntu 24.04, Linux Mint 22, or a later version. On 
 sudo apt install ./OuiLearn-Linux-*-amd64.deb     # Debian, Ubuntu, Linux Mint
 sudo dnf install ./OuiLearn-Linux-*-x86_64.rpm    # Fedora
 ```
+
+On Ubuntu 24.04 and Linux Mint 22, a fault in the system’s input method (IBus 1.5.29) can lose the ^ and ¨ you type before a letter, in OuiLearn and in other Java apps. The accent buttons under each field still work. To get the keys back, start OuiLearn with `XMODIFIERS=@im=none /opt/ouilearn/bin/OuiLearn`.
 
 #### Updating
 

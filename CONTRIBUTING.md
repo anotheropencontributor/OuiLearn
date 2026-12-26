@@ -20,7 +20,7 @@ CI must pass. It runs the generated-file and repository checks, the `core`, `dat
 - By opening a pull request you confirm that you have the right to submit the work and that it can be released under the [GNU GPL v3](LICENSE) with its [App Store permission](APP-STORE-PERMISSION.md) (code) or [CC BY-SA 4.0](app/src/main/assets/deck/LICENSE) (card content). Sign off each commit to say so, following the [Developer Certificate of Origin](https://developercertificate.org/). `git commit -s` adds the `Signed-off-by:` line.
 - You stay responsible for what you submit, including any part a tool produced. Read it, understand it, and don't paste in code you couldn't explain.
 - Don't copy code or content under an incompatible licence. If a sentence or a meaning comes from somewhere else, say from where in the pull request. New libraries must be GPL v3 compatible, and CI checks this (`tools/check_licenses.py`).
-- Every Kotlin and Python file of ours starts with the copyright and licence notice, text and data mining reservation included. `python3 tools/license_headers.py` adds it to a new file, and CI checks it. If you write a large part of a file, you may add your own copyright line under the first one.
+- Every Kotlin and Python file of ours starts with the copyright and licence notice, with a reservation on text and data mining, and your contribution comes under the same terms. `python3 tools/license_headers.py` adds the notice to a new file, and CI checks it. If you write a large part of a file, you may add your own copyright line under the first one.
 - Files in `tools/` that hold lessons, texts, or corrections to cards get a CC BY-SA 4.0 notice instead, from the list `CONTENT` in the same script. [docs/LICENSING.md](docs/LICENSING.md) shows which licence covers what.
 
 ### What the code has to keep
@@ -33,7 +33,7 @@ CI must pass. It runs the generated-file and repository checks, the `core`, `dat
 
 ## Card corrections
 
-Use **Report a problem with this card** in the app, or open a *Card correction* issue. Say what is wrong, what it should be, and a source if you have one (Le Robert, Larousse, Usito for Québec, Wiktionnaire). How fixes are made is in [docs/CONTENT.md](docs/CONTENT.md).
+Use **Report a problem with this card** in the app, or open a *Card correction* issue. Say what is wrong, what it should be, and a source if you have one (Le Robert, Larousse, Usito for Québec, Wiktionnaire). To make the fix yourself, look up the file in the table at the top of [docs/CONTENT.md](docs/CONTENT.md), then follow [Shipping a content update](docs/CONTENT.md#shipping-a-content-update).
 
 ## Automated reviews
 

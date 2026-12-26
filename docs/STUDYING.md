@@ -29,7 +29,7 @@ Only one direction of a word is studied per day, so one card doesn't give away t
 - A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
 - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. Neither waits behind a long list of the other. With one new card a day, each gets a day in turn.
 
-Two cards that name each other's word (`card` on a variant or synonym, such as *week-end* and *fin de semaine*) don't start on one day, nor does one start on a day the other was studied. The second goes behind the day's other new cards, so the day has as many new cards as before. A word the learner asked for keeps its place, unless they asked for both, as with the words of a lesson that teaches the pair.
+Two cards that name each other's word (`card` on a variant or synonym, such as *week-end* and *fin de semaine*) don't start on one day, nor does one start on a day the other was studied. The second goes behind the day's other new cards, so the day has as many new cards as before. A word the learner asked for keeps its place, unless they asked for both, as with the words of a lesson that teaches the pair. Easier words mixed into a session follow the same rule.
 
 ### When there are fewer new cards
 

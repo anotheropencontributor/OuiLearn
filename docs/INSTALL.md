@@ -46,6 +46,8 @@ OuiLearn then opens on setup, which asks for your language and your level, teach
 
 To stop the browser or Files app installing other apps, turn the permission off again in **Settings**, **Apps**, **Special app access**, **Install unknown apps** ([Google’s help page](https://support.google.com/pixelphone/answer/7391672)). The menu names differ a little between phone makers.
 
+Google plans to require apps installed from outside an app store to come from a registered developer, in some countries first and everywhere from 2027 ([Google’s FAQ](https://developer.android.com/developer-verification/guides/faq)). If your phone says OuiLearn is from an unverified developer, [Google’s help page](https://support.google.com/android/answer/17588095) describes the one-time setting that allows it.
+
 ### Updating
 
 Download the newer `.apk` and install it the same way. It replaces the app and keeps your progress. Android only installs an update signed with the same key as the installed app, so a copy from another source may refuse to update. If it does, [export a backup](#moving-your-progress), uninstall, install the new copy, and restore the backup.
@@ -57,8 +59,6 @@ Your progress is kept inside the app, where other apps can’t read it. Uninstal
 ### Uninstalling
 
 Press and hold the OuiLearn icon and choose **Uninstall**, or go to **Settings**, **Apps**, **OuiLearn**, **Uninstall**.
-
-Google plans to require apps installed from outside an app store to come from a registered developer, in some countries first and everywhere from 2027 ([Google’s FAQ](https://developer.android.com/developer-verification/guides/faq)). If your phone says OuiLearn is from an unverified developer, [Google’s help page](https://support.google.com/android/answer/17588095) describes the one-time setting that allows it.
 
 ## Windows
 
@@ -78,7 +78,7 @@ The Store copy keeps its progress apart from a copy installed from the `.msi` or
 
 #### Where your progress is
 
-Its progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling the Store copy deletes it. After setup, the Store copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
+The Store copy’s progress is in `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, and uninstalling OuiLearn deletes it. After setup, this copy offers once to turn on automatic backups. These save a copy every day to a folder you choose, and you can also turn them on in **Settings**, **Backups and data**. Export a backup before you uninstall.
 
 #### Uninstalling
 

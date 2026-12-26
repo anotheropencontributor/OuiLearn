@@ -46,6 +46,8 @@ OuiLearn s’ouvre alors sur la configuration, qui vous demande votre langue et 
 
 Pour retirer cette autorisation au navigateur ou à l’application Fichiers, désactivez-la dans **Paramètres**, **Applis**, **Accès spéciaux des applis**, **Installation d’applis inconnues** ([aide de Google](https://support.google.com/pixelphone/answer/7391672?hl=fr)). Les noms des menus varient un peu selon le fabricant du téléphone.
 
+Google prévoit d’exiger que les applications installées hors d’une boutique viennent d’un développeur enregistré, d’abord dans quelques pays, puis partout à partir de 2027 ([FAQ de Google](https://developer.android.com/developer-verification/guides/faq), en anglais). Si votre téléphone indique que OuiLearn vient d’un développeur non validé, l’[aide de Google](https://support.google.com/android/answer/17588095?hl=fr) décrit le réglage, à faire une seule fois, qui l’autorise.
+
 ### Mettre à jour
 
 Téléchargez le nouveau fichier `.apk` et installez-le de la même façon. Il remplace l’application et garde votre progression. Android n’installe une mise à jour que si elle est signée avec la même clé que l’application déjà installée ; une copie de OuiLearn venue d’ailleurs peut donc refuser de se mettre à jour. Dans ce cas, [exportez une sauvegarde](#transférer-votre-progression), désinstallez, installez la nouvelle copie et restaurez la sauvegarde.
@@ -57,8 +59,6 @@ Votre progression est conservée dans l’application, où les autres applicatio
 ### Désinstaller
 
 Appuyez longuement sur l’icône de OuiLearn et choisissez **Désinstaller**, ou allez dans **Paramètres**, **Applis**, **OuiLearn**, **Désinstaller**.
-
-Google prévoit d’exiger que les applications installées hors d’une boutique viennent d’un développeur enregistré, d’abord dans quelques pays, puis partout à partir de 2027 ([FAQ de Google](https://developer.android.com/developer-verification/guides/faq), en anglais). Si votre téléphone indique que OuiLearn vient d’un développeur non validé, l’[aide de Google](https://support.google.com/android/answer/17588095?hl=fr) décrit le réglage, à faire une seule fois, qui l’autorise.
 
 ## Windows
 
@@ -78,7 +78,7 @@ La copie du Store a sa propre progression, distincte de celle d’une copie inst
 
 #### Où se trouve votre progression
 
-Sa progression se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller la copie du Store la supprime. Après la configuration, la copie du Store propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
+La progression de la copie du Store se trouve dans `%LOCALAPPDATA%\Packages\OuiLearn.OuiLearn_efbhvh75cr4ta\LocalCache\Roaming\OuiLearn-Store`, et désinstaller OuiLearn la supprime. Après la configuration, cette copie propose une fois d’activer les sauvegardes automatiques, qui enregistrent une copie chaque jour dans le dossier de votre choix ; elles se trouvent aussi dans **Réglages**, **Sauvegardes et données**. Exportez une sauvegarde avant de désinstaller.
 
 #### Désinstaller
 

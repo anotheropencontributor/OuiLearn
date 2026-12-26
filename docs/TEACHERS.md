@@ -201,7 +201,7 @@ Nothing does. OuiLearn has no server, so you can't see who used a routine or whe
 
 **Share my progress**, at the top of Progress, makes a picture of words learned and finished lessons and texts. It has no level, score, or streak, and the student chooses what is on it. Don't ask for it as proof of homework. A lesson can be marked as done and a text as read without studying either.
 
-Students can write notes beside a lesson, a text, or a word, and find them all in **My notes**. A word that isn't in the app can become a card of their own. Don't send a class your own backup to share cards, since restoring one replaces the student's progress. [A list of words](#sending-a-list-of-words) does it.
+Students can write notes beside a lesson, a text, or a word, and find them all in **My notes**. A word that isn't in the app can become a card of their own. To give the whole class the same cards, send [a list of words](#sending-a-list-of-words). Don't send your own backup, since restoring one replaces the student's progress.
 
 ## Accessibility
 

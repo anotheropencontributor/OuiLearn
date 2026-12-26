@@ -53,7 +53,7 @@ The package asks for `runFullTrust`, which every desktop app packaged this way n
 
 The package declares English and French, with no region, and Partner Center asks for a listing in each. Their folders are `en` and `fr`.
 
-The description names the variants the app supports instead: its interface in English, French, or Québec French; US, Canadian, or UK spelling for the English; and the French of France or of Québec to learn.
+Since the listings can't name a region, the description names the variants the app supports: its interface in English, French, or Québec French; US, Canadian, or UK spelling for the English; and the French of France or of Québec to learn.
 
 The French listing is read in France, Canada, and elsewhere, so it uses France's spacing and words that both regions use (*application*, *achats*), and its keywords name both FLE and *français langue seconde*.
 

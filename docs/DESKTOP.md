@@ -43,7 +43,7 @@ The list of features is the same. This section covers what a computer adds or do
 
 ### The window
 
-The first time, OuiLearn opens maximised, with the taskbar or the Dock still in sight. Restored, the window is 1280 × 820, or nine tenths of a smaller screen. After that, OuiLearn remembers its size, its place, and whether it was maximised, and on which screen. It opens no smaller than 760 × 560, so the tabs always show as the side rail or the sidebar. Leaving full screen goes back to the window it came from. Some Linux window managers open a window a few pixels off the size asked for, or not maximised, and OuiLearn puts that right once (`OpenedWindow`).
+The first time, OuiLearn opens maximised, with the taskbar or the Dock still in sight. Restored, the window is 1280 × 820, or nine tenths of a smaller screen. After that, OuiLearn remembers its size and place, and whether it was maximised. A window that was maximised on another screen opens on that screen again. It opens no smaller than 760 × 560, so the tabs always show as the side rail or the sidebar. Leaving full screen goes back to the window it came from. Some Linux window managers open a window a few pixels off the size asked for, or not maximised, and OuiLearn puts that right once (`OpenedWindow`).
 
 The title names the open page, such as "Browse – OuiLearn".
 
@@ -137,7 +137,22 @@ The desktop app is the `desktop` module. It needs the same JDK and Android SDK a
 ./gradlew :desktop:msixLayout                        # on Windows, the Microsoft Store package's folder
 ```
 
-`.github/workflows/desktop.yml` builds these on Linux, Windows, and macOS:
+### Where the code is
+
+The module is in `desktop/src/jvmMain/kotlin/app/ouilearn/desktop`. It takes the deck files and sounds from the app module's assets, so both ship the same content.
+
+| File | What it does |
+| --- | --- |
+| `Main.kt` | Finds the data folder (`DataFolder`), makes sure no other copy has it open (`SingleInstance`), and opens the window |
+| `DesktopContainer.kt` | The desktop's `AppServices`: the database, the settings, and the small `.json` files |
+| `DesktopWindow.kt` | The window with its menu bar, tray icon (`DesktopTray`, and `StatusNotifierTray` on Linux), and saved place (`WindowPlace`) |
+| `DesktopSpeaker.kt`, `DesktopSounds.kt`, `DesktopReminders.kt`, `DesktopBackups.kt` | What Android's own services do on a phone. Reminders go out through `Notifier` |
+| `Languages.kt` | The interface language and spelling, applied through Java's default locale. It always has a country (`fr-FR`), because Java takes the first day of the week from it |
+| `StoredBackupOffer.kt` | Whether the Microsoft Store copy has made its one-time offer of daily backups (`BackupOfferDialog` in `ui`) |
+
+### Packages
+
+`.github/workflows/desktop.yml` builds the packages on Linux, Windows, and macOS:
 
 - the installers
 - the portable Windows zip, which is the app folder from `createDistributable` with a launcher that sets `ouilearn.data` to the `data` folder beside it

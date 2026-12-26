@@ -68,7 +68,7 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 - Cards that are new, unflagged, and without a priority, since that is how every card starts.
 - The sorting history, which only lets the learner undo their last 50 sorts on this device. A restore clears it.
 - Places in texts, a bookmark on this device. A restore or a reset clears them.
-- The list of looked-up words, which is about this device and is no progress. A restore leaves it alone, except that a word whose card is gone leaves the list, then and at each start. A restore leaves its setting alone too, or a backup from before the learner chose to keep no list would start one again. A reset clears both.
+- The list of looked-up words, which is about this device and is no progress. A restore leaves it alone, except that a word whose card is gone leaves the list, then and at each start. A restore leaves its setting alone too. Otherwise a backup made before the learner turned the list off would turn it on again. A reset clears both.
 - Settings about the device: the installed deck versions, the automatic backup toggle and its folder, the time of the last automatic backup, and how long looked-up words are kept.
 
 ### Android's device backup

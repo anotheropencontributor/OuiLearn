@@ -2,6 +2,8 @@
 
 How the decks are written and built, and the rules a card has to follow. After an edit, `python3 tools/build_decks.py` builds every file again ([Shipping a content update](#shipping-a-content-update)). [LICENSING.md](LICENSING.md) says which licence covers which file.
 
+To report a mistake without fixing it yourself, see [Card corrections](../CONTRIBUTING.md#card-corrections).
+
 | To change | Edit | Section |
 | --- | --- | --- |
 | A hand-written card | `core.json` | [Format](#format), [core.json](#corejson) |
@@ -12,6 +14,15 @@ How the decks are written and built, and the rules a card has to follow. After a
 | A reading text | `tools/reading/` | [reading.json](#readingjson) |
 | A common mistake, a gender ending, a small word, or a line on two words often mixed up | The deck file | [mistakes.json](#mistakesjson), [gender.json](#genderjson), [grammar.json](#grammarjson), [differences.json](#differencesjson) |
 | What a tap on a word opens | `tools/forms_kept.tsv`, `tools/build_forms.py`, `TapExceptions.kt` | [forms.json](#formsjson) |
+
+A card's `id` tells which file it is in, and a report from the app gives that `id`:
+
+| The `id` starts with | The card is in |
+| --- | --- |
+| `lx-` | `frequency.json`, the word list |
+| `tp-` | `topics.json` |
+| `ls-` or `mk-` | `sentences.json`, made from the lessons and the common mistakes |
+| Anything else | `core.json`, or `tools/idioms/data.py` if it has a row there |
 
 ## Format
 
@@ -209,7 +220,7 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 
 #### Correcting a card
 
-`frequency.json` is never edited by hand. Its corrections live in tables in `tools/` and in lists at the top of `tools/build_frequency_deck.py`, and `apply_frequency_fixes.py` writes most of them without the downloads. `check_repo.py` fails while a card differs from them, and on a fix that no card takes any more.
+`frequency.json` is never edited by hand. Its corrections live in tables in `tools/` and in lists at the top of `tools/build_frequency_deck.py`. `build_decks.py` writes most of them on the cards without the downloads, and `check_repo.py` fails while a card differs from those, or when no card takes a fix any more. The rows marked "rebuild" are lists that only a rebuild from the downloads reads.
 
 | To correct | Where | Example |
 | --- | --- | --- |
@@ -219,14 +230,15 @@ Generated from Lexique 4.15 (frequencies, lemmas, and genders) and the Kaikki.or
 | A missing region | `FRANCE_ONLY`, `QUEBEC_ONLY` | *mec*, *serpillière*; *carter* |
 | Synonyms and opposites to drop, replace, or label | `SYNONYM_FIXES` | *falloir* under *prendre* |
 | Synonyms and opposites to add | `tools/own_alternatives.tsv`, one row per card | |
-| Synonyms or examples that don't fit at all | `NO_SYNONYMS`, `NO_EXAMPLES` | *pas*, *avec* |
-| An example with a mistake | `EXAMPLE_FIXES` | |
+| An example that is wrong, or doesn't suit the card | `tools/own_examples.tsv`, up to two rows a card, which take the place of its other examples ([Examples](#examples)) | |
+| Wiktionary's synonyms or examples, where none fit (rebuild) | `NO_SYNONYMS`, `NO_EXAMPLES` | *pas*, *avec* |
+| A mistake in one of Wiktionary's examples (rebuild) | `EXAMPLE_FIXES` | |
 | The gender, or a noun only used in the plural | `USUAL_GENDER` | *fiançailles*, *pourparlers* show *des* |
 | A noun for a person of either sex, given as masculine | `EITHER_GENDER` | *pilote*, *notaire*, *une coach* |
-| Two words of one spelling, where Wiktionary lists the rarer gender first, or whose note is too obscure | `MAIN_GENDER`, `NO_NOTE` | |
-| A verb only used with *se*, or with an aspirated *h* | `PRONOMINAL`, `H_ASPIRE` | *se souvenir* |
+| Two words of one spelling, where Wiktionary lists the rarer gender first, or whose note is too obscure (rebuild) | `MAIN_GENDER`, `NO_NOTE` | |
+| A verb only used with *se*, or with an aspirated *h* (rebuild) | `PRONOMINAL`, `H_ASPIRE` | *se souvenir* |
 | A capital, or the spelling before 1990 | `CAPITALISED`, `RESPELLED` | *Noël*; *traîne*, *boîtier* |
-| A meaning that should keep its capital | `PLAIN_FIRST_WORDS` | "Monday", but "a mental representation" |
+| A meaning that should keep its capital (rebuild) | `PLAIN_FIRST_WORDS` | "Monday", but "a mental representation" |
 | The level | `tools/cefr_overrides.tsv` | |
 | The feminine | `tools/feminine.tsv` | *amie* on *ami* |
 
@@ -235,6 +247,7 @@ Some of these need a closer look:
 - `FRANCE_ONLY` marks the words that Usito or the OQLF gives as French and European usage in every meaning on the card. A word that Québec also says stays unlabelled, because a labelled card isn't offered to someone who studies only Québec's words.
 - A synonym or an opposite without a label takes the register and region of its own card (*toubib* on *docteur* is informal and French). Where the word is meant in another sense than its card shows first (*pompe* for a shoe, or *char*, a tank), it is written out in `SYNONYM_FIXES`, and that entry is used as it stands.
 - On A1 to B2 cards, a one-word synonym stays only if it is a listed card of its own, and slang synonyms go from cards without a label. Wiktionary gathers synonyms from every sense of a word, and typed answers accept them.
+- `SYNONYM_FIXES` also drops a synonym that isn't French or that comes from a region the app doesn't cover, and an opposite that isn't one (*prêter* for *louer*) or that goes with a technical sense (*vivace* for *annuel*). It can give a synonym the region label it lacks (*sécheuse*).
 - A synonym goes in `tools/own_alternatives.tsv` only if it can stand for the word in its first meanings, because a typed answer that uses it counts as right. Two words whose difference `differences.json` explains don't belong there. Each word needs a listed card, and takes its label from it.
 - Nouns in `EITHER_GENDER` are marked *m/f* like *journaliste*. Where the card also has a sense that is a thing (*guide*, *mime*), its meaning in `tools/frequency_fixes.tsv` marks that sense *(le)*, or *(la)* (*garde*). Nouns that keep one gender whoever they name (*victime*, *témoin*, *membre*) are not listed.
 - The IDs and the keys of the other tables keep the lower-case lemma for a word in `CAPITALISED`. A noun with a capital is shown as a name, with *le* or *la*; `Articles.kt` lists the ones that keep *un* or *une*.
@@ -563,7 +576,9 @@ The app reads each word in its sentence. `WordSenses` holds the rules, and `Word
 | After a verb such as *vouloir* or *venir*, or right after *sans*, *pour*, or *à* | The infinitive | *il vient souper*, *invité à dîner* |
 | First in a sentence, before an article | The verb | *Coupe les tomates* |
 | Right after a noun | The adjective, or the verb when a determiner follows it | *l'esprit public*, *le journal critique le gouvernement* |
-| After *être*, *rester*, *demeurer*, *sembler*, *paraître*, *devenir* | The adjective | *il est calme*, *il resta étonné* |
+| After *être*, *rester*, *demeurer*, *sembler*, *paraître*, *devenir*, also with a word such as *tous* or *peut-être* between | The adjective, even where the word is also a verb form | *il est calme*, *elle était vénère* |
+
+A determiner that starts a time doesn't make a verb of the word before it (*une rue calme la nuit*).
 
 Participles and words in *-ant* that have an adjective or a noun card of their own:
 
@@ -574,6 +589,7 @@ Participles and words in *-ant* that have an adjective or a noun card of their o
 
 Other cases:
 
+- Some words have a rule of their own, such as *même*, *peu*, *droit*, and *entre*. The comments in [`WordSenses.kt`](../core/src/commonMain/kotlin/app/ouilearn/core/text/WordSenses.kt) give each one with its examples.
 - An everyday noun spelled like a common verb or grammar word only counts after a determiner (*le son*, *un pas*).
 - *Paris*, *Martin*, and a few other names spelled like deck words are left as names when capitalised.
 - A word used in only one region never wins over a general one.

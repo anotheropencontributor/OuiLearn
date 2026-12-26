@@ -122,6 +122,8 @@ private fun showMenu(controller: UIViewController, actions: List<MenuAction>, ca
 actual fun KeyEvent.isMenuPress(): Boolean =
     type == KeyEventType.KeyDown && key == Key.F10 && isShiftPressed
 
+actual fun KeyEvent.isFromKeyboard(): Boolean = true
+
 @Composable
 actual fun SelectableText(parts: Boolean, copy: String?, content: @Composable () -> Unit) = content()
 

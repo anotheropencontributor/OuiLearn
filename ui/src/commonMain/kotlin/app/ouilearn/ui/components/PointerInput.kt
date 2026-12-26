@@ -50,6 +50,12 @@ expect fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean = fal
 expect fun KeyEvent.isMenuPress(): Boolean
 
 /**
+ * False for what comes as a key without a keyboard: a phone's Back and volume buttons, a headset's, and
+ * what the keyboard on the screen sends.
+ */
+expect fun KeyEvent.isFromKeyboard(): Boolean
+
+/**
  * On the desktop, the text in [content] can be selected with the mouse and copied. With [parts],
  * [content] is a whole part of a page, with headings and buttons of its own (see [selectableTextStop]).
  * A right-click offers to copy all of [copy], since a selection can't start on a word that opens its meaning.

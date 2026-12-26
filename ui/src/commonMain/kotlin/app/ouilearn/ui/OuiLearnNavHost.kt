@@ -64,6 +64,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusTarget
 import androidx.compose.ui.focus.onFocusChanged
@@ -364,9 +365,11 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         SideEffect { setWindowTitle(title) }
     }
     // The root takes the keyboard focus whenever nothing else has it, so keys reach the screen shown.
-    LaunchedEffect(rootHasFocus) {
-        if (!rootHasFocus) { val _ = runCatching { rootFocus.requestFocus() } }
+    fun rootTakesFocus() {
+        pageKeys.leaves = false
+        val _ = runCatching { rootFocus.requestFocus() }
     }
+    LaunchedEffect(rootHasFocus) { if (!rootHasFocus) rootTakesFocus() }
 
     fun navigatorFor(back: NavBackStackEntry, here: Any, leave: (() -> Boolean)? = null) = object : Navigator {
         override fun open(route: Any) = nav.push(back, here, route)
@@ -524,8 +527,13 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 .onFocusChanged {
                     rootHasFocus = it.hasFocus
                     pageKeys.idle = it.isFocused
+                    // A field lets go of the focus while the Enter that checked its answer is still down. The
+                    // root takes it at once, or that Enter's release goes unseen, and a quick second Enter too.
+                    // Tab is on its way from one end of the page to the other, and gets there by itself.
+                    if (!it.hasFocus && pageKeys.byKeys && !pageKeys.tabbed) rootTakesFocus()
                 }
                 .focusRequester(rootFocus)
+                .focusProperties { canFocus = !pageKeys.leaves }
                 .focusTarget(),
         ) {
             NavHost(

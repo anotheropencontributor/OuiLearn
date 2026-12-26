@@ -163,6 +163,16 @@ class PageKeys {
     var idle = false
         internal set
 
+    /** Whether the last key pressed was Tab. */
+    internal var tabbed = false
+        private set
+
+    /**
+     * Whether Back or Esc is down. Android first tries to move the focus out of what has it, and would
+     * take the app's root for a place to go: the press was spent on that, and only the next one went back.
+     */
+    internal var leaves = false
+
     /** Goes up with every press, so that what waits a moment can tell whether the learner went on meanwhile. */
     internal var presses = 0
         private set
@@ -187,9 +197,11 @@ class PageKeys {
         } else {
             repeats = false
         }
+        leaves = event.type == KeyEventType.KeyDown && (event.key == Key.Back || event.key == Key.Escape)
         if (event.type == KeyEventType.KeyDown) {
-            byKeys = true
             presses++
+            tabbed = event.key == Key.Tab
+            if (event.isFromKeyboard()) byKeys = true
         }
         false
     }

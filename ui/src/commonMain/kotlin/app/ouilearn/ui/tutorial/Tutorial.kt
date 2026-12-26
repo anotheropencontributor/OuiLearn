@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -45,6 +46,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.coerceIn
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.commandKey
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -262,7 +264,9 @@ fun TutorialDialog(
         // Android the arrows keep moving between its buttons, and TalkBack reads it as before.
         val keys = pointsWithMouse()
         val focus = remember { FocusRequester() }
-        // Open from the start, the tour is there before the window has the keyboard, and has to ask again then.
+        val pageKeys = LocalPageKeys.current
+        // Open from the start, the tour is there before the window has the keyboard, and has to ask again
+        // then. It also asks again when the button that had the focus goes, as Back does on the first page.
         val active = LocalWindowInfo.current.isWindowFocused
         var taken by remember { mutableStateOf(false) }
         if (keys && !taken) {
@@ -285,8 +289,12 @@ fun TutorialDialog(
                         .then(
                             if (keys) {
                                 Modifier
+                                    .then(pageKeys?.watch ?: Modifier)
+                                    .onFocusChanged { if (!it.hasFocus) taken = false }
                                     .onKeyEvent { event ->
                                         if (event.type != KeyEventType.KeyDown || event.isAltPressed || event.isCtrlPressed || event.isMetaPressed) return@onKeyEvent false
+                                        // The Enter that opened the tour, or turned the last page, can still be down.
+                                        if (pageKeys?.repeats == true) return@onKeyEvent true
                                         when (event.key) {
                                             Key.DirectionRight, Key.Enter, Key.NumPadEnter -> { next(); true }
                                             Key.DirectionLeft -> { if (page > 0) page--; true }

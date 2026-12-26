@@ -73,6 +73,8 @@ actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, cont
 actual fun KeyEvent.isMenuPress(): Boolean =
     type == KeyEventType.KeyDown && (key.nativeKeyCode == AwtKeyEvent.VK_CONTEXT_MENU || (key == Key.F10 && isShiftPressed))
 
+actual fun KeyEvent.isFromKeyboard(): Boolean = true
+
 @Composable
 actual fun SelectableText(parts: Boolean, copy: String?, content: @Composable () -> Unit) {
     val clipboard = LocalClipboard.current

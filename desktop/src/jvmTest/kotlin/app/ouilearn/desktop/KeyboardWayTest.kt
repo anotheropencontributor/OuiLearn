@@ -148,8 +148,107 @@ class KeyboardWayTest {
         waitForRow("Your French, Québec")
     }
 
-    private fun inApp(launch: Launch? = null, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, EnglishChoice.UK) { app ->
-        runDesktopComposeUiTest(width = 1440, height = 900) {
+    @Test
+    fun escapeComesBackToTheRowTheWordsPageHasMovedTo() = inApp(Launch.LookUp("faire")) {
+        waitForRow("faire, to do")
+        tabTo("faire, to do")
+        press(Key.DirectionDown)
+        val first = focused()
+        press(Key.Enter)
+        waitUntil("the word's page", timeoutMillis = 30_000) { focused() != first }
+        // The list goes on by a row, and the page with it. The keyboard stays in the page.
+        press(Key.DirectionDown)
+        waitUntil("the next word's page", timeoutMillis = 30_000) { focused().isNotEmpty() }
+        assertTrue(first !in focused())
+        escape()
+        waitUntil("the row below", timeoutMillis = 30_000) { focused().isNotEmpty() && focused() != first }
+        press(Key.DirectionUp)
+        assertEquals(first, focused())
+    }
+
+    @Test
+    fun escapeComesBackToTheListWhenTheButtonPressedIsGone() = inApp {
+        click("Browse")
+        click("Situations")
+        waitForRow("Saying hello")
+        tabTo("Saying hello")
+        press(Key.Enter)
+        waitUntil("the page beside", timeoutMillis = 30_000) { "Saying hello" !in focused() }
+        tabTo("new expressions to my cards")
+        press(Key.Enter)
+        waitUntil("the button to go", timeoutMillis = 30_000) { focused().isEmpty() }
+        escape()
+        waitUntilFocused("Saying hello")
+    }
+
+    @Test
+    fun theWordsOfASentenceArePickedWithoutLosingThePlace() = inApp {
+        click("Start the lesson")
+        click("Practise (9 questions)")
+        repeat(9) {
+            waitUntil("a question", timeoutMillis = 30_000) { shows("Fill the gap") || shows("Pick the best answer") || shows("Put the words in order") }
+            if (!shows("Put the words in order")) {
+                press(Key.One)
+                press(Key.Enter)
+            }
+        }
+        waitFor("Put the words in order")
+        tabTo("More options")
+        press(Key.Tab)
+        val words = mutableListOf(focused())
+        while ("Check" !in words.last()) {
+            press(Key.Enter)
+            words += focused()
+            assertTrue(words.last().isNotEmpty() && words.size < 12, "$words")
+        }
+        assertEquals(words.distinct(), words)
+        press(Key.Tab, Key.ShiftLeft)
+        assertContains(focused(), "Start again")
+        press(Key.Enter)
+        assertEquals(words.first(), focused())
+    }
+
+    @Test
+    fun aPageInsideAnotherGivesThePlaceBackToo() = inApp(width = 560) {
+        click("Settings")
+        tabTo("Appearance")
+        press(Key.Enter)
+        waitFor("Theme")
+        escape()
+        waitUntilFocused("Appearance")
+        press(Key.Tab)
+        assertContains(focused(), "Motion")
+    }
+
+    @Test
+    fun shiftTabGoesFromTheTopOfAPageToItsEnd() = inApp {
+        click("Conjugation")
+        waitFor("The A1 tenses")
+        tabTo("Back")
+        press(Key.Tab, Key.ShiftLeft)
+        press(Key.Tab, Key.ShiftLeft)
+        assertTrue(focused().isNotEmpty() && "Back" !in focused(), focused())
+    }
+
+    @Test
+    fun aHeldEnterTurnsOnePageOfTheTour() = inApp(tour = true) {
+        waitFor("1 of 7")
+        onAllNodes(isRoot()).onLast().performKeyInput {
+            keyDown(Key.Enter)
+            advanceEventTime(2_000)
+            keyUp(Key.Enter)
+        }
+        waitFor("2 of 7")
+        // Back goes with the first page, and the keys stay with the tour.
+        tabTo("Back")
+        press(Key.Enter)
+        waitFor("1 of 7")
+        press(Key.DirectionRight)
+        waitFor("2 of 7")
+    }
+
+    private fun inApp(launch: Launch? = null, width: Int = 1440, tour: Boolean = false, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false, tutorialSeen = !tour) }, EnglishChoice.UK) { app ->
+        runDesktopComposeUiTest(width = width, height = 900) {
             setContent {
                 val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
                 DisposableEffect(dispatcher) {
@@ -192,9 +291,9 @@ class KeyboardWayTest {
 
     private fun DesktopComposeUiTest.waitUntilFocused(name: String) = waitUntil("the keyboard on $name", timeoutMillis = 30_000) { name in focused() }
 
-    private fun DesktopComposeUiTest.waitFor(name: String) = waitUntil(name, timeoutMillis = 30_000) {
-        onAllNodes(hasText(name) or hasContentDescription(name)).fetchSemanticsNodes().isNotEmpty()
-    }
+    private fun DesktopComposeUiTest.waitFor(name: String) = waitUntil(name, timeoutMillis = 30_000) { shows(name) }
+
+    private fun DesktopComposeUiTest.shows(name: String) = onAllNodes(hasText(name) or hasContentDescription(name)).fetchSemanticsNodes().isNotEmpty()
 
     private fun DesktopComposeUiTest.waitForRow(name: String) = waitUntil("the row $name", timeoutMillis = 30_000) {
         onAllNodes(hasClickAction()).fetchSemanticsNodes().any { name in said(it) }

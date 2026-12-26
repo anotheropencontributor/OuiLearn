@@ -32,6 +32,11 @@ actual fun RightClickMenu(actions: () -> List<MenuAction>, ofPage: Boolean, cont
 actual fun KeyEvent.isMenuPress(): Boolean =
     type == KeyEventType.KeyDown && (key == Key.Menu || (key == Key.F10 && isShiftPressed))
 
+actual fun KeyEvent.isFromKeyboard(): Boolean =
+    key !in PHONE_BUTTONS && nativeKeyEvent.flags and android.view.KeyEvent.FLAG_SOFT_KEYBOARD == 0
+
+private val PHONE_BUTTONS = setOf(Key.Back, Key.VolumeUp, Key.VolumeDown, Key.VolumeMute, Key.HeadsetHook, Key.MediaPlayPause, Key.MediaPlay, Key.MediaPause)
+
 @Composable
 actual fun SelectableText(parts: Boolean, copy: String?, content: @Composable () -> Unit) = content()
 

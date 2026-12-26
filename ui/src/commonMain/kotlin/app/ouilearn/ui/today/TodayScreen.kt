@@ -14,6 +14,7 @@ package app.ouilearn.ui.today
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -88,8 +89,10 @@ import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ScrollToTopOnReselect
 import app.ouilearn.ui.components.TILE_GAP
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
+import app.ouilearn.ui.components.easesHeight
 import app.ouilearn.ui.components.entrance
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.isPlainPress
@@ -299,35 +302,39 @@ internal fun TodayScreen(
                         tight = tight,
                     )
                 }
-                val nextPanel: @Composable (Modifier) -> Unit = { modifier ->
+                val nextPanel: @Composable (TodaySteps?, Modifier) -> Unit = { picked, modifier ->
                     val ui = steps
-                    val next = chosen?.next
+                    val next = picked?.next
                     if (ui != null && next != null) {
-                        NextPanel(
-                            next, ui, chosen.others, vm.offers, headed = beside,
-                            onOpen = onOpen,
-                            onKnownWords = { onOpen(PickWordsRoute(known = it)) },
-                            onChoose = { step -> step.activity?.let(vm::choose) },
-                            modifier = modifier.entrance(rememberEntrance(1)),
-                            inset = inset,
-                            narrow = maxWidth < NARROW,
-                            opening = opening,
-                            short = layout == TodayLayout.Phone,
-                            tight = tight,
-                            width = (if (beside) half else room) - inset * 2,
-                        )
+                        Eased(modifier.entrance(rememberEntrance(1)), eases = !beside) { panel ->
+                            NextPanel(
+                                next, ui, picked.others, vm.offers, headed = beside,
+                                onOpen = onOpen,
+                                onKnownWords = { onOpen(PickWordsRoute(known = it)) },
+                                onChoose = { step -> step.activity?.let(vm::choose) },
+                                modifier = panel,
+                                inset = inset,
+                                narrow = maxWidth < NARROW,
+                                opening = opening,
+                                short = layout == TodayLayout.Phone,
+                                tight = tight,
+                                width = (if (beside) half else room) - inset * 2,
+                            )
+                        }
                     }
                 }
                 val routineCard: @Composable (Modifier) -> Unit = { modifier ->
                     routine?.let { today ->
                         if (routineNow != null) {
-                            RoutinePanel(
-                                today.routine, routineNow, listed = stepsListed,
-                                width = if (columnsBelow || beside && stepsFirst) half else room,
-                                RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = { onOpen(RoutineAddRoute()) }),
-                                modifier.entrance(rememberEntrance(1)),
-                                started = startedWeek(today, courses),
-                            )
+                            Eased(modifier.entrance(rememberEntrance(1)), eases = !beside) { panel ->
+                                RoutinePanel(
+                                    today.routine, routineNow, listed = stepsListed,
+                                    width = if (columnsBelow || beside && stepsFirst) half else room,
+                                    RoutineActions(open = { onOpen(RoutineRoute) }, openStep = onRoutineStep, add = { onOpen(RoutineAddRoute()) }),
+                                    panel,
+                                    started = startedWeek(today, courses),
+                                )
+                            }
                         }
                     }
                 }
@@ -439,7 +446,7 @@ internal fun TodayScreen(
                                 Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(columnGap)) {
                                     studyPanel(Modifier.weight(1f).fillMaxHeight())
                                     if (stepsFirst) routineCard(Modifier.weight(1f).fillMaxHeight())
-                                    else if (steps == null) Spacer(Modifier.weight(1f)) else nextPanel(Modifier.weight(1f).fillMaxHeight())
+                                    else if (steps == null) Spacer(Modifier.weight(1f)) else nextPanel(chosen, Modifier.weight(1f).fillMaxHeight())
                                 }
                             } else {
                                 Column {
@@ -449,9 +456,19 @@ internal fun TodayScreen(
                                         routineCard(Modifier)
                                     }
                                     if (phone) {
-                                        if (!stepsFirst && chosen?.next != null) {
-                                            Gap(Spacing.s, SECTION_GAP, Spacing.l)
-                                            nextPanel(Modifier)
+                                        if (chosen != null) {
+                                            val asks = !stepsFirst && chosen.next != null
+                                            // It keeps what it said while it folds away.
+                                            var last by remember { mutableStateOf(chosen) }
+                                            if (asks) last = chosen
+                                            Column(Modifier.roomFor(asks)) {
+                                                Unfold(asks) {
+                                                    Column {
+                                                        Gap(Spacing.s, SECTION_GAP, Spacing.l)
+                                                        nextPanel(last, Modifier)
+                                                    }
+                                                }
+                                            }
                                         }
                                         Gap(0.dp, 0.dp, Spacing.s)
                                     }
@@ -459,7 +476,7 @@ internal fun TodayScreen(
                                 if (layout != TodayLayout.Phone && !stepsFirst && chosen?.next != null) {
                                     Column {
                                         SectionHeading(stepLabel(chosen.next))
-                                        nextPanel(Modifier)
+                                        nextPanel(chosen, Modifier)
                                     }
                                 }
                             }
@@ -564,6 +581,12 @@ internal fun TodayScreen(
             }
         }
     }
+}
+
+/** [content] with the [modifier] for its panel, whose height [eases] to a new one where the panel has a row to itself. */
+@Composable
+private fun Eased(modifier: Modifier, eases: Boolean, content: @Composable (Modifier) -> Unit) {
+    if (eases) Box(modifier.easesHeight()) { content(Modifier) } else content(modifier)
 }
 
 /** A tap anywhere else ends moving the tiles, and a sideways swipe does nothing until then. */

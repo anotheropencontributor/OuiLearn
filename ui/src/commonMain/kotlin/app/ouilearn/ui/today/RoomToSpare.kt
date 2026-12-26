@@ -112,6 +112,20 @@ internal fun Gap(least: Dp, usual: Dp, most: Dp) = Spacer(Modifier.roomyHeight(l
 @Composable
 internal fun Modifier.roomyHeight(least: Dp, usual: Dp, most: Dp): Modifier = this then RoomyHeight(LocalRoomToSpare.current, least, usual, most)
 
+/** What folds away needs no room any more, so the others' is worked out once, when it goes, instead of again as it shrinks. */
+internal fun Modifier.roomFor(stays: Boolean): Modifier = this then RoomFor(stays)
+
+private data class RoomFor(val stays: Boolean) : LayoutModifier {
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height) { placeable.placeRelative(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int): Int = if (stays) measurable.minIntrinsicHeight(width) else 0
+
+    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int): Int = minIntrinsicHeight(measurable, width)
+}
+
 private data class RoomyHeight(val room: RoomToSpare, val least: Dp, val usual: Dp, val most: Dp) : LayoutModifier {
     private fun Density.height(own: Int, share: Float): Int =
         maxOf(own, least.roundToPx()) + (RoomToSpare.between(least, usual, most, share) - least).toPx().toInt()

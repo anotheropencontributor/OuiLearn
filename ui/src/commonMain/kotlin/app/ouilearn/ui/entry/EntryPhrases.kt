@@ -72,8 +72,8 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 internal fun EntryPhrases(places: EntryPlaces, settings: Settings, onOpenLink: (AppLink) -> Unit) {
-    val shown = places.phrases.filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
-    if (shown.isEmpty() && places.words.isEmpty() && places.mistakes.isEmpty()) return
+    if (!places.hasPhrases(settings)) return
+    val shown = places.phrasesFor(settings)
     SelectableText(parts = true) {
         Column(Modifier.fillMaxWidth().padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
             RelatedLinks(
@@ -91,6 +91,12 @@ internal fun EntryPhrases(places: EntryPlaces, settings: Settings, onOpenLink: (
         }
     }
 }
+
+private fun EntryPlaces.phrasesFor(settings: Settings): List<Entry> =
+    phrases.filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
+
+/** Whether [EntryPhrases] has anything to show. */
+internal fun EntryPlaces.hasPhrases(settings: Settings): Boolean = words.isNotEmpty() || mistakes.isNotEmpty() || phrasesFor(settings).isNotEmpty()
 
 private val KINDS = listOf(Res.string.phrase_constructions_title to EntryType.Construction, Res.string.phrase_linking_title to EntryType.Connector)
 

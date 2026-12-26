@@ -94,7 +94,10 @@ data class EntryPlaces(
     val phrases: List<Entry> = emptyList(),
     val words: List<MarkWord> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
-)
+) {
+    /** Whether anything but its own examples uses the word. */
+    val hasMeetings: Boolean get() = meetings.sources.isNotEmpty() || situations.isNotEmpty()
+}
 
 /**
  * Sentences from lessons and texts the learner can already read, each with a way there, and a link to

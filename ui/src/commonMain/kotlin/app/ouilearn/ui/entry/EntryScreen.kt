@@ -111,6 +111,7 @@ import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.familyLinks
@@ -575,16 +576,26 @@ private fun EntryPage(
                             onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
                         )
                     }
-                    ready?.let {
-                        val bare = vm.custom && entry.examples.isEmpty()
-                        EntryPhrases(it, state.settings, onOpenLink)
-                        // With a mouse, the text of the page can be selected and copied.
-                        SelectableText(parts = true) {
-                            EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
+                    val bare = vm.custom && entry.examples.isEmpty()
+                    val met = ready != null && (ready.hasPhrases(state.settings) || ready.hasMeetings || bare)
+                    val meetings: @Composable () -> Unit = {
+                        ready?.let {
+                            EntryPhrases(it, state.settings, onOpenLink)
+                            // With a mouse, the text of the page can be selected and copied.
+                            SelectableText(parts = true) {
+                                EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = if (bare) ({ onEdit(EditRoute(id, sentence = true)) }) else null)
+                            }
                         }
                     }
                     if (narrow) {
-                        EntryRows(state, vm, noted, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
+                        // A finger may be on its way to one of the rows, so what comes in above them moves them down
+                        // instead of being there at once.
+                        Column {
+                            Unfold(met) { Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) { meetings() } }
+                            EntryRows(state, vm, noted, writing, onWriting = { writing = it }, onNoteFocusChanged, onReset = { confirmReset = true })
+                        }
+                    } else if (met) {
+                        meetings()
                     }
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {

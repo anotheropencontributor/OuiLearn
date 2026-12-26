@@ -58,6 +58,7 @@ import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
+import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.search_show_all
 import app.ouilearn.ui.res.section_word_by_word
 import app.ouilearn.ui.theme.ExampleStyle
@@ -66,13 +67,12 @@ import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * How a word is used beyond its own meaning: the common mistake about it, then the constructions and the
- * expressions it is in. An expression has its words instead.
+ * How a word is used beyond its own meaning: the common mistake about it, then the constructions, the
+ * linking words, and the expressions it is in. An expression has its words instead.
  */
 @Composable
 internal fun EntryPhrases(places: EntryPlaces, settings: Settings, onOpenLink: (AppLink) -> Unit) {
     val shown = places.phrases.filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
-    val (constructions, expressions) = shown.partition { it.type == EntryType.Construction }
     if (shown.isEmpty() && places.words.isEmpty() && places.mistakes.isEmpty()) return
     SelectableText(parts = true) {
         Column(Modifier.fillMaxWidth().padding(top = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
@@ -86,11 +86,13 @@ internal fun EntryPhrases(places: EntryPlaces, settings: Settings, onOpenLink: (
                 places.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) },
                 onOpenLink,
             )
-            Phrases(stringResource(Res.string.phrase_constructions_title), constructions, settings, onOpenLink)
-            Phrases(stringResource(Res.string.phrase_expressions_title), expressions, settings, onOpenLink)
+            for ((title, type) in KINDS) Phrases(stringResource(title), shown.filter { it.type == type }, settings, onOpenLink)
+            Phrases(stringResource(Res.string.phrase_expressions_title), shown.filter { phrase -> KINDS.none { it.second == phrase.type } }, settings, onOpenLink)
         }
     }
 }
+
+private val KINDS = listOf(Res.string.phrase_constructions_title to EntryType.Construction, Res.string.phrase_linking_title to EntryType.Connector)
 
 /** The first few [phrases], and the rest where they stand once asked for: « coup » is in more than forty. */
 @Composable

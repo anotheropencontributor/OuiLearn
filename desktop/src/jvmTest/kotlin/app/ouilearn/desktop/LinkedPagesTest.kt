@@ -42,6 +42,10 @@ import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.test.withKeyDown
 import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Example
+import app.ouilearn.core.deck.Level
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.MOST_LINKED
 import app.ouilearn.ui.platform.commandIsMeta
@@ -129,6 +133,54 @@ class LinkedPagesTest {
         click("Back")
         waitFor(meaning(2))
         assertFalse(shows(LEAVE))
+    }
+
+    /** A card of one's own opened twice in a row and deleted on the second page: the first one has nothing left to show. */
+    @Test
+    fun aDeletedCardsOtherPagesCloseOnTheWayBack() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        fun card(term: String, meaning: String, example: String) =
+            Entry(id = "", type = EntryType.Word, level = Level.A1, term = term, en = listOf(meaning), examples = listOf(Example(example, "An example.")))
+        val ids = runBlocking {
+            listOf(card("zibouille", "first of my own", "Zabouille !"), card("zabouille", "second of my own", "Zibouille !")).map { app.container.deck.own.save(it) }
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            fun follow(example: String, meaning: String) {
+                val sentence = onAllNodes(hasText(example, substring = true)).onLast()
+                sentence.performScrollTo()
+                // Its words can be tapped once the word list is read.
+                waitUntil("the word's sheet", timeoutMillis = 30_000) {
+                    sentence.performTouchInput { click(Offset(width * 0.2f, height / 2f)) }
+                    waitForIdle()
+                    shows("Open the word")
+                }
+                click("Open the word")
+                waitFor(meaning)
+            }
+            setContent { Screens(app, launch = Launch.LookUp("zibouille"), onLaunchHandled = {}) }
+            click("zibouille")
+            waitFor("Edit")
+            follow("Zabouille", "second of my own")
+            follow("Zibouille", "first of my own")
+            click("Delete")
+            waitFor("Delete this card?")
+            clickLast("Delete")
+            waitFor("second of my own")
+            assertEquals(null, runBlocking { app.container.deck.get(ids.first()) })
+            click("Back")
+            // The list, and not the empty page before it.
+            waitUntil("the list", timeoutMillis = 30_000) { !shows("second of my own") && !shows("Edit") && onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
+    /** « subjonctif » is in the names of many constructions, and whoever types it wants the lesson's point first. */
+    @Test
+    fun aPointOfGrammarComesBeforeTheConstructionsNamedAfterIt() = opened {
+        command(Key.K)
+        onAllNodes(hasSetTextAction()).onFirst().performTextInput("subjonctif")
+        waitFor("Subjonctif présent")
+        waitForIdle()
+        val top = { text: String -> onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().minOf { it.boundsInRoot.top } }
+        assertTrue(top("Subjonctif présent") < top("+ subjonctif"), "the point is under the constructions")
     }
 
     /** A tab keeps its row while another tab is open. */

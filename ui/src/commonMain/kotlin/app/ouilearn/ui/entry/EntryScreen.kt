@@ -57,8 +57,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.conjugation.ConjugationVerb
 import app.ouilearn.core.deck.Entry
@@ -221,7 +224,8 @@ class EntryViewModel(
     /** The infinitive Conjugation asks this verb as, « se réfugier » for réfugier, or null when it doesn't. */
     val askedAs: StateFlow<String?> = _askedAs.asStateFlow()
 
-    private var deleted = false
+    var deleted = false
+        private set
 
     init {
         viewModelScope.launch {
@@ -399,6 +403,11 @@ private fun EntryPage(
     val feedback = rememberFeedback()
     val openNotes = LocalOpenNotes.current
 
+    // A card of one's own can be deleted from a page opened after this one, and going back to it would show nothing.
+    val gone = vm.custom && ui?.let { it.entry == null } == true
+    val inFront by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    LaunchedEffect(gone, inFront) { if (gone && !vm.deleted && inFront == Lifecycle.State.RESUMED) onBack() }
+
     if (!inPane) ComeInWith(ready = ui != null)
     PageScaffold(
         topBar = {
@@ -406,7 +415,7 @@ private fun EntryPage(
                 "",
                 actions = {
                     LeaveLinksButton()
-                    WriteNoteButton(NotePage(NoteLinkKind.Entry, id))
+                    if (!gone) WriteNoteButton(NotePage(NoteLinkKind.Entry, id))
                     OverviewButton()
                     if (!vm.custom) {
                         if (reportButtonsOn()) {
@@ -419,7 +428,7 @@ private fun EntryPage(
                             }
                         }
                     }
-                    if (vm.custom) {
+                    if (vm.custom && !gone) {
                         BarButton(stringResource(Res.string.action_edit), "pencil", onClick = { onEdit(EditRoute(id)) }) {
                             Tip(stringResource(Res.string.action_edit)) {
                                 IconButton(onClick = { onEdit(EditRoute(id)) }) {

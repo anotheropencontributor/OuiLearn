@@ -62,6 +62,15 @@ class RelatedPagesTest : RoundTests() {
         assertEquals(LinkKind.Word, opened.single().kind)
     }
 
+    /** « En raison de » is a linking word in Browse and in the trainer of that name, and no idiom here. */
+    @Test
+    fun linkingWordsHaveAHeadingOfTheirOwn() = play({ EntryScreen("lx-raison-noun", onBack = {}, onEdit = {}, onOpenLink = { opened += it }) }) {
+        waitFor("Linking words")
+        val shown = texts()
+        assertTrue(shown.indexOf("en raison de") > shown.indexOf("Linking words"), "$shown")
+        assertTrue(shown.indexOf("Expressions and idioms") > shown.indexOf("en raison de"), "$shown")
+    }
+
     /** The expressions of the first word opened take a moment to work out, and come in above the note. */
     @Test
     fun nothingMovesWhileANoteIsWritten() = play({ EntryScreen("lx-tete-noun", onBack = {}, onEdit = {}) }) {

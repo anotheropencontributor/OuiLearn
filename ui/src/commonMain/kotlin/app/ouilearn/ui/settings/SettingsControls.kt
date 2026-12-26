@@ -99,6 +99,7 @@ import app.ouilearn.ui.components.smallestLabel
 import app.ouilearn.ui.platform.NotificationPermission
 import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_allow_notifications
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_open_settings
 import app.ouilearn.ui.res.reminder_permission_denied
@@ -223,7 +224,12 @@ internal fun RemindersOff(permission: NotificationPermission, system: SystemSett
     }
     val off = key(seen) { permission.isOff() }
     if (off) {
-        ActionRow(stringResource(Res.string.reminder_permission_denied), stringResource(Res.string.action_open_settings), padding) { system.openNotificationSettings() }
+        val ask = permission.neverAsked()
+        ActionRow(
+            stringResource(Res.string.reminder_permission_denied),
+            stringResource(if (ask) Res.string.action_allow_notifications else Res.string.action_open_settings),
+            padding,
+        ) { if (ask) permission.ask() else system.openNotificationSettings() }
     }
 }
 

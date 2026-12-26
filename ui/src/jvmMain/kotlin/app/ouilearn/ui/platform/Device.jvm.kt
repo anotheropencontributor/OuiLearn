@@ -76,6 +76,9 @@ actual fun hasHardwareKeyboard(): Boolean = true
 
 actual fun commandIsMeta(): Boolean = System.getProperty("os.name").orEmpty().startsWith("Mac")
 
+@Composable
+actual fun deviceVibrates(): Boolean = false
+
 actual fun pointsWithMouse(): Boolean = true
 
 actual fun hearsStatesOnly(): Boolean = true

@@ -18,6 +18,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.os.Vibrator
 import android.provider.Settings
 import android.view.View
 import android.view.accessibility.AccessibilityManager
@@ -148,6 +149,12 @@ actual fun hasHardwareKeyboard(): Boolean {
 }
 
 actual fun commandIsMeta(): Boolean = false
+
+@Composable
+actual fun deviceVibrates(): Boolean {
+    val context = LocalContext.current
+    return remember(context) { context.getSystemService(Vibrator::class.java)?.hasVibrator() == true }
+}
 
 actual fun pointsWithMouse(): Boolean = false
 

@@ -894,6 +894,7 @@
     <string name="settings_appearance_preview">Card preview</string>
     <string name="reminder_permission_denied">Notifications are turned off for OuiLearn</string>
     <string name="action_open_settings">Open settings</string>
+    <string name="action_allow_notifications">Allow notifications</string>
     <string name="stats_lessons">Lessons</string>
     <string name="action_decrease">Decrease</string>
     <string name="action_increase">Increase</string>

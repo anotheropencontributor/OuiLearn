@@ -906,6 +906,7 @@
     <string name="settings_appearance_preview">Aperçu d’une carte</string>
     <string name="reminder_permission_denied">Les notifications sont désactivées pour OuiLearn</string>
     <string name="action_open_settings">Ouvrir les réglages</string>
+    <string name="action_allow_notifications">Autoriser les notifications</string>
     <string name="stats_lessons">Leçons</string>
     <string name="action_decrease">Diminuer</string>
     <string name="action_increase">Augmenter</string>

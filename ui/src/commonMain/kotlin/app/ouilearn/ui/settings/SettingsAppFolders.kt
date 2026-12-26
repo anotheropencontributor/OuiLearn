@@ -40,6 +40,7 @@ import app.ouilearn.ui.platform.Launcher
 import app.ouilearn.ui.platform.LauncherIcon
 import app.ouilearn.ui.platform.LauncherIcons
 import app.ouilearn.ui.platform.appVersion
+import app.ouilearn.ui.platform.deviceVibrates
 import app.ouilearn.ui.platform.folderLabel
 import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.platform.hasHardwareKeyboard
@@ -295,8 +296,7 @@ internal fun EffectsFolder(
     s: Settings,
     vm: SettingsViewModel,
 ) {
-    // A computer has nothing to vibrate.
-    if (!pointsWithMouse()) {
+    if (deviceVibrates()) {
         SwitchRow(
             stringResource(Res.string.settings_haptics),
             s.haptics,

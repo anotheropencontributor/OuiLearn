@@ -14,12 +14,17 @@ package app.ouilearn.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ScaffoldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
@@ -142,7 +147,13 @@ fun PageScaffold(
 ) {
     Scaffold(
         modifier = modifier,
-        topBar = { Box(Modifier.column(LocalBarColumn.current)) { topBar() } },
+        topBar = {
+            Box(Modifier.column(LocalBarColumn.current)) {
+                // A page can leave its bar out, and still has to start below the status bar.
+                Spacer(Modifier.windowInsetsPadding(ScaffoldDefaults.contentWindowInsets.only(WindowInsetsSides.Top)))
+                topBar()
+            }
+        },
         bottomBar = { if (bottomBar != null) Box(Modifier.pageColumn()) { bottomBar() } },
         snackbarHost = { Box(Modifier.pageColumn()) { snackbarHost() } },
         floatingActionButton = floatingActionButton,

@@ -185,6 +185,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - While you type an answer, the letters with accents and **Check** stay in sight above the keyboard, also on a small phone. The keyboard no longer suggests words there, which gave answers away.
 - After you restore a backup with reminders on a new iPhone or iPad, **Settings** has a button to allow notifications.
 - **Vibration** isn't offered on an iPad or a tablet that can't vibrate.
+- In **Lessons**, the words you build a sentence from stay where they are when you choose one.
+- **Today** no longer starts under the clock on a phone held sideways.
 - On Android, listening says why it stopped when a call or another app is using the sound.
 - On Android, a text file can be shared to OuiLearn from another app. If a file is empty or can't be read, OuiLearn says so.
 - The **Look up** shortcut, and a word shared from another app, open the search also when Android had closed OuiLearn in the background. It used to open on the page it was on before.

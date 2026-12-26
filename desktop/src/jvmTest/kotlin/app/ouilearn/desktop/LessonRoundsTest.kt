@@ -13,6 +13,7 @@ package app.ouilearn.desktop
 
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -145,6 +146,33 @@ class LessonRoundsTest : RoundTests() {
             assertTrue(texts().any { it.startsWith("Also right: manqué") }, "${texts()}")
             assertFalse(shows("Count it as right"))
             assertFalse(texts().any { it.startsWith("You answered") })
+        }
+    }
+
+    /** The words left to choose from stay where they are, under the finger that is on its way to one. */
+    @Test
+    fun aChosenWordLeavesItsPlaceEmpty() {
+        fun Exercise.wordsApart() = type == ExerciseType.Build && Lessons.tiles(answer).let { it.toSet().size == it.size }
+        val lesson = runBlocking { container.content.lessons().lessons }.filter { l -> l.exercises.any { it.wordsApart() } }.minBy { l -> l.exercises.indexOfFirst { it.wordsApart() } }
+        val at = lesson.exercises.indexOfFirst { it.wordsApart() }
+        val words = Lessons.tiles(lesson.exercises[at].answer)
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            val start = "Practise (${lesson.exercises.size} questions)"
+            waitUntil(timeoutMillis = 60_000) { onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isNotEmpty() }
+            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText(start))
+            press(start)
+            waitForIdle()
+            lesson.exercises.take(at).forEach {
+                answer(it, right = true)
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            fun places() = words.drop(1).associateWith { word -> onAllNodes(hasText(word) and hasClickAction()).fetchSemanticsNodes().single().positionInRoot }
+            val before = places()
+            press(words.first())
+            waitForIdle()
+            assertEquals(before, places())
         }
     }
 

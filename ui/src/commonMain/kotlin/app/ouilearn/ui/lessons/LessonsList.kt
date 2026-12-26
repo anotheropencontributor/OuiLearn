@@ -97,6 +97,7 @@ import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.fr
+import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
@@ -336,7 +337,7 @@ private fun NextLesson(lesson: Lesson, data: LessonsUi, french: Boolean, modifie
             Text(fr(lesson.goal(french)), style = MaterialTheme.typography.bodyLarge)
             data.points.of(lesson.id)?.let { PointTag(it, french, colors.surface, colors.onSurface) }
             PanelButtons(Modifier.padding(top = Spacing.s)) {
-                Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) {
+                Button(onClick = { onOpen(lesson.id) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp).keepsScrollArrowOff()) {
                     Text(stringResource(Res.string.lessons_start_next), textAlign = TextAlign.Center)
                 }
             }

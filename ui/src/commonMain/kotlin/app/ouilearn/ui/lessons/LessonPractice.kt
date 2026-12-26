@@ -41,8 +41,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.Choices
@@ -255,7 +257,7 @@ internal fun ExerciseCard(
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     shape = MaterialTheme.shapes.medium,
                     border = panelOutline(),
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 68.dp),
                 ) {
                     FlowRow(
                         Modifier.padding(10.dp),
@@ -284,11 +286,11 @@ internal fun ExerciseCard(
                 if (result == null) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         tiles.forEachIndexed { i, tile ->
-                            if (i !in chosenIdx) {
-                                WordTile(fr(tile), enabled = true, Modifier.nextStop(i)) {
-                                    val left = tiles.indices - chosenIdx.toSet() - i
-                                    change(chosenIdx + i, left.firstOrNull { it > i } ?: left.lastOrNull() ?: CHECK)
-                                }
+                            // A chosen tile leaves its place empty, so the others stay under the finger.
+                            val taken = i in chosenIdx
+                            WordTile(fr(tile), enabled = !taken, modifier = if (taken) Modifier.alpha(0f).clearAndSetSemantics {} else Modifier.nextStop(i)) {
+                                val left = tiles.indices - chosenIdx.toSet() - i
+                                change(chosenIdx + i, left.firstOrNull { it > i } ?: left.lastOrNull() ?: CHECK)
                             }
                         }
                     }

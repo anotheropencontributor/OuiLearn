@@ -2879,6 +2879,7 @@
     <string name="damaged_whole">Rien ne semble manquer.</string>
     <string name="damaged_marks">Certaines des marques données à vos mots manquent peut-être.</string>
     <string name="damaged_cut">Dans certaines notes, une partie du texte manque.</string>
+    <string name="damaged_links">Certains des liens de vos notes manquent peut-être.</string>
     <string name="damaged_counts">Vos séries et vos résultats aux exercices sont peut-être incomplets.</string>
     <string name="damaged_latest">Ce que vous avez fait en dernier manque peut-être.</string>
     <string name="damaged_continue_advice">Vous pouvez continuer avec cette progression, ou choisir une sauvegarde si elle est plus complète. OuiLearn crée un nouveau fichier et conserve celui qui est endommagé.</string>

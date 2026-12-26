@@ -15,7 +15,13 @@ package app.ouilearn.data.rescue
  * How much of a table was read: [lost] rows are known to be missing, and [cut] texts lack a part. With
  * [unsure] there may be more, since what would tell how many rows there were is damaged too.
  */
-internal class Reach(val lost: Int, val cut: Int, val unsure: Boolean) {
+internal class Reach(
+    val lost: Int,
+    val cut: Int,
+    val unsure: Boolean,
+    /** Whether a row was read that the whole index of its table doesn't have, so that one of the two is from earlier. */
+    val isOlder: Boolean,
+) {
     val isWhole: Boolean get() = lost == 0 && cut == 0 && !unsure
 }
 
@@ -133,7 +139,27 @@ internal class DamagedDatabase(private val pages: Pages) {
     private fun rowsOf(table: Table<*>): Sequence<Row?> {
         val named = if (table.name in gaps) namedByIndex(table) else null
         return reached[table.name]?.leaves.orEmpty().asSequence().flatMap(trees::rows) +
-            homes(table).asSequence().flatMap(trees::rows).filter { row -> named == null || row != null && row.id in named }
+            homes(table).asSequence().flatMap(trees::rows).filter { row -> named == null || row != null && row.id in named && hasItsKey(table, row) }
+    }
+
+    private val strayKeys = HashMap<String, Map<Long, Row>>()
+
+    /**
+     * Whether a [row] on a stray page has the key that the index has for its number. With the list of the free
+     * pages damaged, a page can be from before a restore, which gave the numbers to other rows.
+     */
+    private fun hasItsKey(table: Table<*>, row: Row): Boolean {
+        val keys = strayKeys.getOrPut(table.name) {
+            val ids = homes(table).flatMapTo(HashSet()) { page -> trees.rows(page).mapNotNull { it?.id } }
+            val found = HashMap<Long, Row>()
+            indexesOf(table).firstOrNull { it.name.startsWith(OF_KEY) }?.let { place ->
+                trees.index(place.root) { entry -> entry.long(entry.size - 1)?.let { if (it in ids) found[it] = entry } }
+            }
+            found
+        }
+        // The columns of the key are the first of each table.
+        val key = keys[row.id] ?: return true
+        return (0 until key.size - 1).all { key.text(it) == row.text(it) }
     }
 
     /** Every row of [table] that can be read, each once. */
@@ -146,11 +172,11 @@ internal class DamagedDatabase(private val pages: Pages) {
     }
 
     /**
-     * Hands every row of [table] that can be read to [visit], each once, and says how much that was. [isLoss]
+     * Hands every row of [table] that can be read to [visit], each once with its number, and says how much that was. [isLoss]
      * gets the number of each row that is missing and what the index of the table's key holds of it, and
      * [onCut] each row with a text that is damaged.
      */
-    fun <T : Any> read(table: Table<T>, isLoss: (id: Long, key: Row) -> Boolean = { _, _ -> true }, onCut: (T) -> Unit = {}, visit: (T) -> Unit): Reach {
+    fun <T : Any> read(table: Table<T>, isLoss: (id: Long, key: Row) -> Boolean = { _, _ -> true }, onCut: (T) -> Unit = {}, visit: (id: Long, T) -> Unit): Reach {
         val seen = RowIds()
         var bad = 0
         var cut = 0
@@ -163,13 +189,13 @@ internal class DamagedDatabase(private val pages: Pages) {
                     cut++
                     onCut(value)
                 }
-                visit(value)
+                visit(row.id, value)
             }
         }
         val missing = RowIds()
         var lost = 0
         val index = follow(table) { id, key -> if (id !in seen && missing.add(id) && isLoss(id, key)) lost++ }
-        return Reach(lost, cut, unsure = index == null && (table.name in gaps || bad > 0))
+        return Reach(lost, cut, unsure = index == null && (table.name in gaps || bad > 0), isOlder = index != null && seen.size + missing.size > index.size)
     }
 
     private fun homes(table: Table<*>): List<Int> = if (table.name in gaps) homes[table.name].orEmpty() else emptyList()

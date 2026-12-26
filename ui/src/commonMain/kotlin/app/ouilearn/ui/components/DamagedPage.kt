@@ -30,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Opening
@@ -60,6 +61,7 @@ import app.ouilearn.ui.res.damaged_cut
 import app.ouilearn.ui.res.damaged_found
 import app.ouilearn.ui.res.damaged_last
 import app.ouilearn.ui.res.damaged_latest
+import app.ouilearn.ui.res.damaged_links
 import app.ouilearn.ui.res.damaged_looking
 import app.ouilearn.ui.res.damaged_marks
 import app.ouilearn.ui.res.damaged_maybe
@@ -124,15 +126,13 @@ fun DamagedPage(
         listOf(stringResource(Res.string.damaged_body)),
         more = {
             val rescued = found
-            when {
-                rescued != null -> RescuedList(rescued)
-                looked -> Text(stringResource(Res.string.damaged_nothing), style = MaterialTheme.typography.bodyLarge)
-                else -> Text(
-                    stringResource(Res.string.damaged_looking),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                )
-            }
+            // One line for all three, so that a screen reader also says what came of it.
+            Text(
+                stringResource(if (rescued != null) Res.string.damaged_found else if (looked) Res.string.damaged_nothing else Res.string.damaged_looking),
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+            if (rescued != null) RescuedList(rescued)
             Text(stringResource(if (rescued != null) Res.string.damaged_continue_advice else Res.string.damaged_advice), style = MaterialTheme.typography.bodyLarge)
             if (settings.autoBackupFolder.isNotEmpty()) Text(backups(settings), style = MaterialTheme.typography.bodyLarge)
         },
@@ -204,7 +204,6 @@ private fun day(at: Long): String =
 /** What was read of the damaged file and what is missing, for the learner to weigh against a backup. */
 @Composable
 private fun RescuedList(found: Rescued) {
-    Text(stringResource(Res.string.damaged_found), style = MaterialTheme.typography.bodyLarge)
     Panel(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = Spacing.l, vertical = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
             RescuedRow(stringResource(Res.string.stats_reviews), found.answers, found.lastAnswer?.let { stringResource(Res.string.damaged_last, day(it)) })
@@ -219,6 +218,7 @@ private fun RescuedList(found: Rescued) {
         Res.string.damaged_whole.takeIf { found.isWhole },
         Res.string.damaged_marks.takeIf { !found.marks.isWhole },
         Res.string.damaged_cut.takeIf { found.cutNotes > 0 },
+        Res.string.damaged_links.takeIf { !found.noteLinksWhole },
         Res.string.damaged_counts.takeIf { !found.countsWhole },
         Res.string.damaged_latest.takeIf { found.latestLost },
     )
@@ -235,13 +235,16 @@ private fun RescuedRow(name: String, share: Share, detail: String? = null) {
         share.unsure -> stringResource(Res.string.damaged_maybe)
         else -> null
     }
-    Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
+    val saved = grouped(share.saved)
+    // Read out with the number right after the name: at the end it would follow that of what is missing.
+    val spoken = listOfNotNull(name, saved, detail, missing).joinToString(", ")
+    Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { contentDescription = spoken }, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         Column(Modifier.weight(1f)) {
             Text(name, style = MaterialTheme.typography.bodyLarge)
             for (line in listOfNotNull(detail, missing)) {
                 Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
-        Text(grouped(share.saved), style = MaterialTheme.typography.titleMedium)
+        Text(saved, style = MaterialTheme.typography.titleMedium)
     }
 }

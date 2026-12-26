@@ -15,6 +15,7 @@ import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Fsrs
 import app.ouilearn.core.srs.Memory
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.StudyRepository.Companion.MASTERED_STABILITY
 import app.ouilearn.data.StudyRepository.Companion.SHAKY_SPREAD_DAYS
 import app.ouilearn.data.StudyRepository.Companion.SHAKY_STABILITY
@@ -23,8 +24,18 @@ import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.ReviewEntity
 
-/** What the indexes still hold of a card whose own row is damaged. Null for what can't be read there either. */
-internal class LostCard(val entryId: String, val direction: Direction, var state: CardState? = null, var due: Long? = null, var introducedAt: Long? = null) {
+/**
+ * What the indexes still hold of a card whose own row is damaged, or from [before] the learner started it. Null
+ * for what can't be read there either.
+ */
+internal class LostCard(
+    val entryId: String,
+    val direction: Direction,
+    var state: CardState? = null,
+    var due: Long? = null,
+    var introducedAt: Long? = null,
+    private val before: CardEntity? = null,
+) {
     val started: Boolean get() = state != null && state != CardState.New
 
     /**
@@ -32,7 +43,10 @@ internal class LostCard(val entryId: String, val direction: Direction, var state
      * any, a started card can only have been marked by the learner, and [other], the word's card in another
      * direction, has the same mark. Null for one that has nothing to say, and then starts as new.
      */
-    fun rebuilt(reviews: List<ReviewEntity>, other: CardEntity?, fsrs: Fsrs, now: Long): CardEntity? {
+    fun rebuilt(reviews: List<ReviewEntity>, other: CardEntity?, fsrs: Fsrs, now: Long): CardEntity? =
+        started(reviews, other, fsrs, now)?.copy(priority = before?.priority ?: 0)
+
+    private fun started(reviews: List<ReviewEntity>, other: CardEntity?, fsrs: Fsrs, now: Long): CardEntity? {
         val mark = other?.flag ?: Flag.None
         if (reviews.isNotEmpty()) return answered(reviews.sortedBy { it.reviewedAt }, fsrs).copy(flag = mark)
         if (!started) return if (mark == Flag.None) null else CardEntity(entryId, direction, flag = mark)
@@ -59,11 +73,28 @@ internal class LostCard(val entryId: String, val direction: Direction, var state
             fsrs.review(memory, Rating.entries.first { it.grade == review.rating }, review.reviewedAt, fuzz = false).memory
         }
         return CardEntity(entryId, direction, introducedAt = introducedAt ?: reviews.first().reviewedAt.takeIf { reviews.first().stateBefore == CardState.New })
-            // The interval that was given is in the review, so the card is due when the learner was told.
-            .withMemory(memory.copy(due = due ?: (last.reviewedAt + last.intervalMinutes * MINUTE)))
-    }
-
-    private companion object {
-        const val MINUTE = 60_000L
+            .withMemory(memory.copy(due = due ?: last.nextTime))
     }
 }
+
+/**
+ * This card as the [later] answers leave it, for one that a page from earlier still has as it was before
+ * them. The indexes have it in [state] and come back at [due], which is right also where the learner marked
+ * the word after the last answer. Null where they can't say.
+ */
+internal fun CardEntity.after(later: List<ReviewEntity>, state: CardState?, due: Long?, fsrs: Fsrs): CardEntity {
+    val answers = later.sortedBy { it.reviewedAt }
+    val last = answers.last()
+    val answered = answers.fold(this) { card, review ->
+        val rating = Rating.entries.first { it.grade == review.rating }
+        StudyRepository.answered(card, fsrs.review(card.memory(), rating, review.reviewedAt, fuzz = false).memory, rating)
+    }
+    if (due == null || due < last.reviewedAt) return answered.copy(due = last.nextTime)
+    val isMarked = due - last.nextTime !in -MINUTE..MINUTE && state == CardState.Review
+    return if (isMarked) answered.copy(state = CardState.Review, step = 0, due = due) else answered.copy(due = due)
+}
+
+/** The interval that was given is in the review, so a card is due when the learner was told. */
+private val ReviewEntity.nextTime: Long get() = reviewedAt + intervalMinutes * MINUTE
+
+private const val MINUTE = 60_000L

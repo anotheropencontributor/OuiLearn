@@ -48,6 +48,8 @@ data class Rescued(
     val texts: Share,
     /** Whether marks, or places among the new cards, can be missing from words that are here. */
     val marks: Share,
+    /** Whether the links of notes and the words added from them are all there. */
+    val noteLinksWhole: Boolean,
     /** Whether the counts, days, and lists of the trainers and the routine are all there. */
     val countsWhole: Boolean,
     /** Whether the changes made last can be missing. */
@@ -57,7 +59,7 @@ data class Rescued(
         get() = answers.saved == 0 && words.saved == 0 && ownCards.saved == 0 && notes.saved == 0 && lessons.saved == 0 && texts.saved == 0
 
     val isWhole: Boolean
-        get() = listOf(answers, words, ownCards, notes, lessons, texts, marks).all { it.isWhole } && cutNotes == 0 && countsWhole && !latestLost
+        get() = listOf(answers, words, ownCards, notes, lessons, texts, marks).all { it.isWhole } && cutNotes == 0 && noteLinksWhole && countsWhole && !latestLost
 }
 
 /**
@@ -71,7 +73,7 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
 
     private fun <T : Any> all(table: Table<T>, onCut: (T) -> Unit = {}): Rows<T> {
         val rows = ArrayList<T>()
-        return Rows(rows, file.read(table, onCut = onCut) { rows += it })
+        return Rows(rows, file.read(table, onCut = onCut) { _, row -> rows += row })
     }
 
     private val own = LinkedHashMap<String, Entry>()
@@ -82,6 +84,8 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
     private val cutNotes = HashSet<String>()
     private val notes = all(Tables.notes) { cutNotes += it.entryId }
     private val freeNotes = all(Tables.freeNotes) { cutNotes += it.id }
+    private val noteLinks = all(Tables.noteLinks)
+    private val noteWords = all(Tables.noteWords)
     private val lessons = all(Tables.lessonRecords)
     private val lessonMarks = all(Tables.lessonMarks)
     private val gender = all(Tables.genderMissed)
@@ -99,7 +103,7 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
 
     init {
         var badEntries = 0
-        val entries = file.read(Tables.entries, { _, key -> key.text(0)?.let(Tables::isOwn) == true }) { entry ->
+        val entries = file.read(Tables.entries, { _, key -> key.text(0)?.let(Tables::isOwn) == true }) { _, entry ->
             if (entry.deck == DeckRepository.SENTENCES_DECK) sentences += entry.id
             if (entry.json != null && Tables.isOwn(entry.id)) {
                 val card = try {
@@ -111,15 +115,34 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
             }
         }
 
+        val states = Indexed(CardState.New)
+        file.index("index_cards_state") { id, entry -> CardState.entries.firstOrNull { it.name == entry.text(0) }?.let { states.add(id, it) } }
+        val dues = Indexed(0L)
+        file.index("index_cards_due") { id, entry -> entry.long(0)?.takeIf(Tables::isTime)?.let { dues.add(id, it) } }
         val known = HashSet<Pair<String, Direction>>()
         val lost = HashMap<Long, LostCard>()
-        val cardReach = file.read(Tables.cards, { id, key -> lostCard(key)?.let { lost[id] = it } != null }) { card ->
-            known += card.key
+        val older = HashMap<Pair<String, Direction>, OlderCard>()
+        var isOlder = false
+        val cardReach = file.read(Tables.cards, { id, key -> lostCard(key)?.let { lost[id] = it } != null }) { id, card ->
+            if (!known.add(card.key)) return@read
             if (card.isTouched || card.entryId in sentences) keep(card)
+            val state = states.sure(id)
+            val due = dues.sure(id)
+            if (!states.differs(id, card.state) && !dues.differs(id, card.due)) return@read
+            isOlder = true
+            if (card.state != CardState.New) {
+                if (due != card.due) older[card.key] = OlderCard(card, state, due)
+            } else if (state != CardState.New && due != 0L) {
+                // The row is from before the word was started, and says no more of it than a lost one.
+                lost[id] = LostCard(card.entryId, card.direction, before = card)
+                known -= card.key
+            }
         }
         if (lost.isNotEmpty()) {
-            file.index("index_cards_state") { id, entry -> lost[id]?.state = CardState.entries.firstOrNull { it.name == entry.text(0) } }
-            file.index("index_cards_due") { id, entry -> lost[id]?.due = entry.long(0)?.takeIf(Tables::isTime) }
+            for ((id, card) in lost) {
+                card.due = dues.likely(id)
+                card.state = states.likely(id) ?: CardState.Review.takeIf { (card.due ?: 0) > 0 }
+            }
             file.index("index_cards_introducedAt") { id, entry -> lost[id]?.introducedAt = entry.long(0)?.takeIf(Tables::isTime) }
         }
         // Where the cards' index is damaged too, the answers say which are missing.
@@ -127,36 +150,75 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
         val answers = HashMap<Pair<String, Direction>, ArrayList<ReviewEntity>>()
         var last = 0L
         var count = 0
-        val reviewReach = file.read(Tables.reviews) { review ->
+        val reviewReach = file.read(Tables.reviews) { _, review ->
             count++
             // A clock that was ahead for a day says nothing about when the learner was last here.
             if (review.reviewedAt in last..now) last = review.reviewedAt
             val key = review.entryId to review.direction
             if (key !in known && (key in byKey || cardReach.unsure)) answers.getOrPut(key) { ArrayList() } += review
+            older[key]?.let { if (review.reviewedAt in (it.card.lastReview ?: -1) + 1..now) it.later += review }
         }
         reviews = count
+        for ((key, card) in older) {
+            if (card.later.isEmpty()) continue
+            if (!card.isReset) keep(card.card.after(card.later, card.state, card.due, fsrs))
+            else if (key.first in sentences) keep(CardEntity(key.first, key.second))
+            else cards -= key
+        }
         for (key in answers.keys) if (key !in byKey) byKey[key] = LostCard(key.first, key.second)
         val gone = byKey.values.filter { card ->
             val other = Direction.entries.firstNotNullOfOrNull { cards[card.entryId to it] }
             val again = card.rebuilt(answers[card.entryId to card.direction].orEmpty(), other, fsrs, now)
             if (again != null) keep(again)
             again == null && card.started
-        }
+        }.map { it.entryId }
 
         val words = cards.values.filter { it.isTouched }.mapTo(HashSet()) { it.entryId }
         account = Rescued(
             answers = Share(count, reviewReach.lost, reviewReach.unsure),
             lastAnswer = last.takeIf { it > 0 },
-            words = Share(words.size, gone.map { it.entryId }.filter { it !in words }.distinct().size, cardReach.unsure),
+            words = Share(words.size, gone.filter { it !in words }.distinct().size, cardReach.unsure),
             ownCards = Share(own.size, entries.lost + badEntries, entries.unsure),
             notes = share(notes.rows.count { it.text.isNotBlank() } + freeNotes.rows.count { it.text.isNotBlank() || it.title.isNotBlank() }, notes.reach, freeNotes.reach),
             cutNotes = cutNotes.size,
             lessons = share(lessons.rows.map { it.lessonId }.union(lessonMarks.rows.map { it.lessonId }).size, lessons.reach, lessonMarks.reach),
             texts = share(readings.rows.size, readings.reach),
             marks = Share(0, byKey.values.mapTo(HashSet()) { it.entryId }.size, cardReach.unsure),
-            countsWhole = listOf(gender.reach, counts.reach, routineDays.reach, goalDays.reach, restDays.reach).all { it.isWhole },
-            latestLost = pages.logCut,
+            noteLinksWhole = noteLinks.reach.isWhole && noteWords.reach.isWhole,
+            countsWhole = listOf(gender.reach, counts.reach, today.reach, routineDays.reach, goalDays.reach, restDays.reach).all { it.isWhole },
+            latestLost = pages.logCut || isOlder || cardReach.isOlder || reviewReach.isOlder,
         )
+    }
+
+    /**
+     * What an index of the cards holds of each row. One that has a page from earlier can name a row twice, and
+     * then it can't be told which is right: [likely] is the one that isn't [new], as nearly every card moves on.
+     */
+    private class Indexed<T : Any>(private val new: T) {
+        private val values = HashMap<Long, T>()
+        private val twice = HashSet<Long>()
+
+        fun add(id: Long, value: T) {
+            val before = values[id]
+            if (before != null && before != value) twice += id
+            if (before == null || value != new) values[id] = value
+        }
+
+        fun likely(id: Long): T? = values[id]
+        fun sure(id: Long): T? = values[id].takeIf { id !in twice }
+        fun differs(id: Long, value: T): Boolean = id in twice || values[id].let { it != null && it != value }
+    }
+
+    /**
+     * A [card] that the indexes have come back at another time, so that its row or the index is from earlier.
+     * [state] and [due] are what they hold, null where that isn't sure.
+     */
+    private class OlderCard(val card: CardEntity, val state: CardState?, val due: Long?) {
+        /** The answers given after the row was written, which show that it is the row. */
+        val later = ArrayList<ReviewEntity>()
+
+        /** A reset leaves the answers, and the card is new again. */
+        val isReset: Boolean get() = state == CardState.New && (due ?: 0) == 0L || state == null && due == 0L
     }
 
     private fun share(saved: Int, vararg reaches: Reach) = Share(saved, reaches.sumOf { it.lost }, reaches.any { it.unsure })
@@ -188,8 +250,8 @@ internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val
             notes.rows.inChunks { database.notes().upsert(it) }
             with(database.freeNotes()) {
                 freeNotes.rows.inChunks { upsert(it) }
-                file.rows(Tables.noteLinks).inChunks { addLinks(it) }
-                file.rows(Tables.noteWords).inChunks { addWords(it) }
+                noteLinks.rows.inChunks { addLinks(it) }
+                noteWords.rows.inChunks { addWords(it) }
                 // A note without them doesn't pass for a newer one than a backup's, which can have all of its text.
                 file.rows(Tables.noteVersions).filter { it.noteId !in cutNotes }.inChunks { addVersions(it) }
                 file.rows(Tables.deletedNotes).inChunks { markDeleted(it) }

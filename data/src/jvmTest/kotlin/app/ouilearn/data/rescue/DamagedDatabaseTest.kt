@@ -19,6 +19,7 @@ import app.ouilearn.core.notes.NoteMerge
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.data.db.NoteVersionEntity
 import app.ouilearn.data.db.OuiDatabase
@@ -35,6 +36,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.AfterClass
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.BeforeClass
 import org.junit.Test
@@ -78,7 +80,7 @@ class DamagedDatabaseTest {
         val reaches = Tables.all.associate { table ->
             val found = ArrayList<Any>()
             rows[table.name] = found
-            table.name to database.read(table) { found += plain(it) }
+            table.name to database.read(table) { _, row -> found += plain(row) }
         }
         Reading(rows, reaches, pages.logCut)
     }
@@ -175,6 +177,8 @@ class DamagedDatabaseTest {
             val found = read(file)
             for (table in Tables.all.map { it.name }) {
                 val rows = truth.rows.getValue(table)
+                // A row there is only the number of a day, so a page of one that lands on another looks right.
+                if (kind == "copy" && table in OF_DAYS) continue
                 val reach = found.reaches.getValue(table)
                 val read = found.rows.getValue(table)
                 val distinct = read.toHashSet()
@@ -293,6 +297,73 @@ class DamagedDatabaseTest {
         }
     }
 
+    /** The leaves of the index [name] in the file, which has it in the same place as [older]. */
+    private fun indexPages(name: String): List<Int> = Pages(whole.path).use { pages ->
+        fun below(number: Int): List<Int> {
+            val page = pages[number]!!
+            if (page.u8(0) == Pages.LEAF_INDEX) return listOf(number)
+            return (0 until page.u16(3)).map { page.i32(page.u16(12 + 2 * it)) }.flatMap(::below) + below(page.i32(8))
+        }
+        below(Trees(pages).run { table(1) { true }.leaves.flatMap { rows(it) } }.map { Tables.schema.read(it!!)!! }.single { it.isIndex && it.name == name }.root)
+    }
+
+    private fun ByteArray.takeFrom(old: ByteArray, pages: List<Int>): Int {
+        val changed = pages.filter { page -> page * PAGE <= old.size && (0 until PAGE).any { this[(page - 1) * PAGE + it] != old[(page - 1) * PAGE + it] } }
+        for (page in changed) page(page) { old[(page - 1) * PAGE + it] }
+        return changed.size
+    }
+
+    private suspend fun rescuedCards(file: File, check: (Rescued) -> Unit): Map<Pair<String, Direction>, CardEntity> {
+        val target = fileDatabase(File(tempDir(), "new.db"))
+        try {
+            progress(file) { found ->
+                check(found.account)
+                runBlocking { found.writeTo(target) }
+            }
+            return target.cards().all().associateBy { it.entryId to it.direction }
+        } finally {
+            target.close()
+        }
+    }
+
+    /** A drive can leave a page as it was days ago. The answers since and the indexes then say where the cards are now. */
+    @Test
+    fun cardsOnAnOutdatedPageCatchUp() = runBlocking<Unit> {
+        val old = older.readBytes()
+        val now = truth.rows.getValue("cards").values.map { it as CardEntity }.filter { it.state != CardState.New }
+        val cards = rescuedCards(copy { assertTrue(it.takeFrom(old, truth.leaves.getValue("cards")) > 5) }) {
+            assertTrue(it.latestLost)
+            assertTrue(it.words.isWhole)
+        }
+        for (card in now) {
+            val again = cards.getValue(card.entryId to card.direction)
+            assertEquals(card.copy(stability = 0.0, difficulty = 0.0), again.copy(stability = 0.0, difficulty = 0.0))
+            assertEquals("$card $again", card.stability, again.stability, card.stability * 0.05)
+        }
+        // With the index outdated instead, there are no answers since, and the cards are right as they are.
+        val kept = rescuedCards(copy { assertTrue(it.takeFrom(old, indexPages("index_cards_due") + indexPages("index_cards_state")) > 5) }) { assertTrue(it.latestLost) }
+        for (card in now) assertEquals(card, kept[card.entryId to card.direction])
+    }
+
+    /** A reset leaves the answers of a word, which mustn't bring its card back. */
+    @Test
+    fun aWordThatWasResetStaysNew() = runBlocking<Unit> {
+        val before = Truth(older.path).rows.getValue("cards")
+        val (id, card) = truth.rows.getValue("cards").mapValues { it.value as CardEntity }.entries.first { (id, card) ->
+            val then = before[id] as? CardEntity
+            then != null && then.state != CardState.New && (card.lastReview ?: 0) > (then.lastReview ?: 0)
+        }
+        val file = copy()
+        val db = fileDatabase(file)
+        db.cards().upsertAll(listOf(CardEntity(card.entryId, card.direction)))
+        db.finishLog()
+        db.close()
+        val old = older.readBytes()
+        val bytes = file.readBytes()
+        file.writeBytes(bytes.also { assertEquals(1, it.takeFrom(old, listOf(truth.pageOf.getValue("cards").getValue(id)))) })
+        assertNull(rescuedCards(file) { assertTrue(it.latestLost) }[card.entryId to card.direction])
+    }
+
     /** The first pages of a long text are better than none of it. */
     @Test
     fun aNoteKeepsWhatIsLeftOfItsText() = runBlocking<Unit> {
@@ -348,6 +419,8 @@ class DamagedDatabaseTest {
 
         /** The tables that take many pages each, or have rows unlike all others. */
         private val LARGE = setOf("entries", "cards", "reviews", "notes", "free_notes", "note_links", "note_words", "lesson_records")
+
+        private val OF_DAYS = setOf("routine_days", "goal_days", "rest_days")
 
         /** The tables that are read, with how many columns each has. */
         private val COLUMNS = mapOf(

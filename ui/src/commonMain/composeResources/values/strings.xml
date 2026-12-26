@@ -2796,6 +2796,7 @@
     <string name="damaged_whole">Nothing seems to be missing.</string>
     <string name="damaged_marks">Some of the marks you gave to words may be missing.</string>
     <string name="damaged_cut">In some notes, part of the text is missing.</string>
+    <string name="damaged_links">Some of the links in your notes may be missing.</string>
     <string name="damaged_counts">Your streaks and your results in the exercises may be incomplete.</string>
     <string name="damaged_latest">What you did last may be missing.</string>
     <string name="damaged_continue_advice">You can continue with this, or choose a backup if it has more. OuiLearn makes a new file and keeps the damaged one.</string>

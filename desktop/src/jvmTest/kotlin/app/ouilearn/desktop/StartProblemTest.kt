@@ -19,6 +19,7 @@ import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -194,15 +195,16 @@ class StartProblemTest {
     fun whatIsMissingIsSaidAndSoIsWhyItCannotGoOn() = runComposeUiTest {
         val some = Rescued(
             answers = Share(12_345, lost = 140), lastAnswer = 1_735_732_800_000, words = Share(900, lost = 2, unsure = true), ownCards = Share(0),
-            notes = Share(8, unsure = true), cutNotes = 1, lessons = Share(20), texts = Share(0), marks = Share(0, lost = 3), countsWhole = false, latestLost = true,
+            notes = Share(8, unsure = true), cutNotes = 1, lessons = Share(20), texts = Share(0), marks = Share(0, lost = 3), noteLinksWhole = false, countsWhole = false, latestLost = true,
         )
         val results = ArrayDeque(listOf(RescueResult.NoRoom(53), RescueResult.ReadLess, RescueResult.NotWritten))
         val looks = mutableListOf<Boolean>()
         setContent { DamagedPage(Settings(), retry = { false }, replace = { false }, look = { again -> looks += again; some }, goOn = { results.removeFirst() }) }
         waitFor("12,345")
-        for (line in listOf("Last one: 1 Jan 2025", "140 missing", "2 missing, maybe more", "Some may be missing", "part of the text is missing", "Some of the marks", "Your streaks", "What you did last")) {
+        for (line in listOf("Last one: 1 Jan 2025", "140 missing", "2 missing, maybe more", "Some may be missing", "part of the text is missing", "Some of the marks", "Some of the links", "Your streaks", "What you did last")) {
             onNodeWithText(line, substring = true).assertExists()
         }
+        onNodeWithContentDescription("Reviews, 12,345, Last one: 1 Jan 2025, 140 missing").assertExists()
         onNodeWithText("Nothing seems to be missing.").assertDoesNotExist()
         onNodeWithText("Your own cards").assertDoesNotExist()
         for (answer in listOf("The new file needs about 53 MB of free space.", "Less could be read this time.", "The new file couldn’t be written.")) {

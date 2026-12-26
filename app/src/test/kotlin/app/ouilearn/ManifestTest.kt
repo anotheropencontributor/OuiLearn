@@ -23,6 +23,7 @@ import app.ouilearn.data.isBeta
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -151,11 +152,21 @@ class ManifestTest {
         const val COMPAT_NEEDED = 0x10000000
     }
 
-    /** A page is drawn anew at another size without starting over, and no window is too small for it. */
+    /** A page is drawn anew at another size without starting over. */
     @Test
     fun aTurnedOrFoldedDeviceKeepsTheActivity() {
         val main = info.activities.orEmpty().single { it.name == "app.ouilearn.OuiLearnActivity" }
         val size = ActivityInfo.CONFIG_ORIENTATION or ActivityInfo.CONFIG_SCREEN_SIZE or ActivityInfo.CONFIG_SMALLEST_SCREEN_SIZE or ActivityInfo.CONFIG_SCREEN_LAYOUT
         assertEquals(size, main.configChanges and size)
+    }
+
+    /**
+     * On a phone, Android 12 and later keep an app out of a split screen when the least height it names is
+     * over 30% of the screen's, or the least width over half of it. No phone is tall enough for a useful one.
+     */
+    @Test
+    fun noLeastSizeKeepsTheAppOutOfASplitScreen() {
+        val main = info.activities.orEmpty().single { it.name == "app.ouilearn.OuiLearnActivity" }
+        assertTrue((main.windowLayout?.minHeight ?: 0) <= 0 && (main.windowLayout?.minWidth ?: 0) <= 0)
     }
 }

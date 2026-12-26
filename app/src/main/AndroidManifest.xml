@@ -46,8 +46,6 @@
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">
-            <!-- The least a window of its own is made on a tablet or a computer. A split screen can still give less. -->
-            <layout android:minWidth="320dp" android:minHeight="360dp" />
             <!-- "OuiLearn" in the menu that appears when text is selected in another app. -->
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />

@@ -181306,8 +181306,8 @@
      "en": "I'm exhausted after this week."
     },
     {
-     "fr": "J'ai un pneu crevé.",
-     "en": "I've got a flat tyre."
+     "fr": "Le ballon est crevé, on ne peut plus jouer.",
+     "en": "The ball's burst, so we can't play any more."
     }
    ],
    "tags": [
@@ -225426,7 +225426,7 @@
    "term": "buanderie",
    "en": [
     "laundry room",
-    "(Québec) laundrette"
+    "(Québec) launderette (UK), laundromat (US)"
    ],
    "pos": "nom",
    "rank": 9242,
@@ -225440,7 +225440,8 @@
     "fréquence"
    ],
    "accept": [
-    "laundry"
+    "laundry",
+    "laundrette"
    ],
    "examples": [
     {
@@ -276684,6 +276685,11 @@
     {
      "fr": "Un businessman occupe tout le dernier étage.",
      "en": "A businessman occupies the whole top floor."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "homme d'affaires"
     }
    ]
   },

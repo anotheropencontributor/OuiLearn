@@ -19,8 +19,10 @@ import androidx.compose.runtime.saveable.SaveableStateRegistry
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.SemanticsNodeInteractionCollection
 import androidx.compose.ui.test.click
@@ -46,6 +48,8 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.MOST_LINKED
 import app.ouilearn.ui.platform.commandIsMeta
@@ -242,6 +246,44 @@ class LinkedPagesTest {
             click(LEAVE)
             waitFor(GRADE)
             waitFor(meaning(1))
+        }
+    }
+
+    /** The end of a session stands where it was left, read down to its last note, once a link of it has been followed. */
+    @Test
+    fun aNoteUnderAMissedWordLeadsBackToItsPlace() = withDesktopApp({ pastSetup(it).copy(firstDays = false, newPerDay = 0) }) { app ->
+        runBlocking {
+            val cards = app.container.data.database.cards()
+            for (word in listOf("lx-rendre-verb", "lx-nombre-noun", "lx-billet-noun", "lx-savoir-verb")) {
+                val card = cards.forEntry(word).first { it.direction == Direction.Recognition }
+                cards.upsert(card.copy(state = CardState.Review, due = 1, stability = 5.0, difficulty = 5.0, reps = 3, lastReview = 1))
+            }
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+            repeat(4) {
+                click("Show answer")
+                val again = hasContentDescription("Again", substring = true) and hasClickAction()
+                waitUntil("the grades", timeoutMillis = 30_000) { onAllNodes(again).fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(again).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+                waitForIdle()
+            }
+            // The foot of the page comes with the day's counts.
+            waitFor("Stop for now")
+            waitFor("retourner")
+            waitForIdle()
+            val page = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy)
+            fun place() = onAllNodes(page).onFirst().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+            onAllNodes(page).onFirst().performSemanticsAction(SemanticsActions.ScrollBy) { val _ = it(0f, 9_000f) }
+            waitForIdle()
+            val left = place()
+            assertTrue(left > 0)
+            onAllNodes(hasText("retourner") and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            waitFor("Add to my cards")
+            click("Back")
+            waitFor("Stop for now")
+            waitForIdle()
+            assertEquals(left, place())
         }
     }
 

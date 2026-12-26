@@ -138,6 +138,9 @@ class StudyViewModel(
     private val _state = MutableStateFlow(StudyUiState())
     val state: StateFlow<StudyUiState> = _state.asStateFlow()
 
+    /** The day's counts as the page last showed them. */
+    internal var countsSeen: TodayProgress? = null
+
     private var cards = SessionCards()
     private val entries = mutableMapOf<String, Entry>()
     private val notes = mutableMapOf<String, String>()

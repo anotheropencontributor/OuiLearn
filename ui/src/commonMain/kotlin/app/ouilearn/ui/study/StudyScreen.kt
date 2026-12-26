@@ -61,6 +61,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -229,8 +230,11 @@ private fun StudyPage(
 
     // Reviews only or new cards only, switched at the top of a session that has both.
     val container = app.ouilearn.ui.components.appContainer()
-    val todayCounts by remember { container.stats.today() }.collectAsStateWithLifecycle(null)
+    // Back from another page, the counts last seen stand there at once. Without them the end of a session
+    // was shorter for a moment, and its list lost its place.
+    val todayCounts by remember { container.stats.today() }.collectAsStateWithLifecycle(vm.countsSeen)
     val counts = todayCounts
+    SideEffect { vm.countsSeen = counts }
     val both = counts != null && counts.dueNow > 0 && counts.newAlone > 0
     // Once on screen the switch stays for the session. Going away when the last review was answered,
     // it moved the card and its buttons.

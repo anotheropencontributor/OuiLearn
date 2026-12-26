@@ -47,12 +47,16 @@ internal suspend fun DatabaseFile.check(database: OuiDatabase) {
  * The same before a new version of the app changes the database's form, whether damage showed or not. An
  * update reads and writes much of the file, and on a damaged one it can fail halfway at each start, or
  * write over what could still be saved. [ask] runs a statement and gives the first value of its result.
+ *
+ * Nearly everyone's database is sound, and Android waits for this with nothing on screen but the app's icon.
+ * So without a sign of damage SQLite only looks at each page, in a fifth of the time that comparing the
+ * indexes takes. One that doesn't fit its table then shows when it is used, and is made again after that.
  */
-fun DatabaseFile.checkBeforeUpdate(ask: (sql: String) -> String) = examine(ask)
+fun DatabaseFile.checkBeforeUpdate(ask: (sql: String) -> String) = examine(quickly = !suspected, ask)
 
-private inline fun DatabaseFile.examine(ask: (sql: String) -> String) {
+private inline fun DatabaseFile.examine(quickly: Boolean = false, ask: (sql: String) -> String) {
     val found = try {
-        val first = ask(CHECK)
+        val first = if (quickly && ask(QUICK_CHECK) == "ok") "ok" else ask(CHECK)
         if (MISFIT in first && makesIndexesAgain { val _ = ask("REINDEX") }) ask(CHECK) else first
     } catch (e: Exception) {
         // The file is busy or the device full, say, which tells nothing about the database.
@@ -71,6 +75,9 @@ private inline fun DatabaseFile.examine(ask: (sql: String) -> String) {
 
 /** Has SQLite look at every page and compare the indexes with their tables, up to the first fault: "ok" for a whole database. */
 private const val CHECK = "PRAGMA integrity_check(1)"
+
+/** The same without the indexes' comparison. */
+private const val QUICK_CHECK = "PRAGMA quick_check(1)"
 
 /** What SQLite's check finds first: "ok" for a whole database, and nothing where it was cut short. */
 internal suspend fun OuiDatabase.firstFault(): String =
@@ -120,15 +127,24 @@ class DatabaseFile(internal val path: String, private val folder: String) {
         if (!noted) noted = suspected || write("")
     }
 
-    /** Notes that a part of the file couldn't be read at this start, and says whether that was so at the last one. */
-    internal fun wasUnread(): Boolean {
-        val before = try {
-            readTextFile(note) == UNREAD_NOTE
-        } catch (_: Exception) {
-            false
-        }
+    private var unreadBefore: Boolean? = null
+
+    /** To call before each attempt to open the database, which may be the learner's second one in the same process. */
+    internal fun beginOpening() {
+        unreadBefore = null
+    }
+
+    /**
+     * Notes that a part of the file couldn't be read this time, and says whether that was so the last time. One
+     * attempt can come here twice, as Android at once opens a database again whose update failed.
+     */
+    internal fun wasUnread(): Boolean = unreadBefore ?: try {
+        readTextFile(note) == UNREAD_NOTE
+    } catch (_: Exception) {
+        false
+    }.also { before ->
+        unreadBefore = before
         if (!before) write(UNREAD_NOTE)
-        return before
     }
 
     private fun write(text: String): Boolean = try {
@@ -141,6 +157,7 @@ class DatabaseFile(internal val path: String, private val folder: String) {
     /** The database was checked and is whole. */
     fun clear() {
         noted = false
+        unreadBefore = null
         deleteFile(note)
     }
 

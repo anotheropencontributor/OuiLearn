@@ -13,6 +13,7 @@ package app.ouilearn.desktop
 
 import app.ouilearn.data.KeyValueStore
 import java.awt.Dimension
+import java.awt.Insets
 import java.awt.Rectangle
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -83,7 +84,7 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
         const val MIN_HEIGHT = 480
 
         /** A phone's width. Even half of a very small screen is no narrower. */
-        private const val PHONE_WIDTH = 360
+        const val PHONE_WIDTH = 360
 
         /** The smallest window on these [screens], where the app draws itself [scale] times as big: no wider than half of any, and never taller. */
         fun smallest(screens: List<Rectangle>, scale: Float = 1f): Dimension {
@@ -93,6 +94,15 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
                 (MIN_WIDTH * scale).roundToInt().coerceAtMost(half).coerceAtLeast((PHONE_WIDTH * scale).roundToInt()),
                 (MIN_HEIGHT * scale).roundToInt().coerceAtMost(tall),
             )
+        }
+
+        /**
+         * [screen] without its [bars]. Some of Linux's window managers name a wrong room for windows, down to
+         * none at all, so one that leaves less than half of the screen isn't believed.
+         */
+        fun usable(screen: Rectangle, bars: Insets): Rectangle {
+            val left = Rectangle(screen.x + bars.left, screen.y + bars.top, screen.width - bars.left - bars.right, screen.height - bars.top - bars.bottom)
+            return if (left.width * 2 < screen.width || left.height * 2 < screen.height) screen else left
         }
 
         /** The first start fills the screen, and this is the size the window is restored to. */

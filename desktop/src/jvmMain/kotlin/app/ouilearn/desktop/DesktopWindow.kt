@@ -359,7 +359,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 val opened = OpenedWindow(place).takeIf { linux }
                 snapshotFlow { Triple(state.placement, state.position, state.size) }.collectLatest {
                     delay(500)
-                    if (opened?.putRight(state, place) != true) savePlace(app, state)
+                    if (opened?.putRight(state, place) != true && !state.widened()) savePlace(app, state)
                 }
             }
             AppMenu(
@@ -436,10 +436,22 @@ private fun OpenedWindow.putRight(state: WindowState, place: WindowPlace): Boole
     return true
 }
 
+/**
+ * Widens a window that was drawn in to less than a phone's width, where the last tab no longer fits; false
+ * when it is wide enough. Java hands Windows the smallest size in the screen's own dots, so at 200% a
+ * window can be made half as wide as it was told.
+ */
+private fun WindowState.widened(): Boolean {
+    if (placement != WindowPlacement.Floating || size.width >= WindowPlace.PHONE_WIDTH.dp) return false
+    size = size.copy(width = WindowPlace.PHONE_WIDTH.dp)
+    return true
+}
+
 @Composable
 private fun FrameWindowScope.AppMenu(
     app: DesktopApp,
     state: WindowState,
+    trayAvailable: Boolean,
     trayOn: Boolean,
     onTray: (Boolean) -> Unit,
     closeToTray: Boolean,
@@ -451,7 +463,6 @@ private fun FrameWindowScope.AppMenu(
     onQuit: () -> Unit,
 ) {
     val container = app.container
-    trayAvailable: Boolean,
     val settings by container.settingsState.collectAsState()
     val scope = rememberCoroutineScope()
     val keys = Mnemonics()
@@ -752,7 +763,7 @@ private class Mnemonics {
 private fun savePlace(app: DesktopApp, state: WindowState) {
     when (state.placement) {
         WindowPlacement.Maximized -> {
-            val place = WindowPlace.read(app.prefs)
+            val place = WindowPlace.read(app.prefs, LinuxScale.rest)
             val covered = state.position.takeIf { it.isSpecified }?.let { Rectangle(it.x.dps(), it.y.dps(), state.size.width.dps(), state.size.height.dps()) }
             (if (covered == null) place else place.onScreenOf(covered, screens())).copy(maximized = true).save(app.prefs)
         }
@@ -782,7 +793,7 @@ private fun screens(): List<Rectangle> = try {
     all.screenDevices.sortedBy { it != all.defaultScreenDevice }.map { screen ->
         val whole = screen.defaultConfiguration.bounds
         val bars = Toolkit.getDefaultToolkit().getScreenInsets(screen.defaultConfiguration)
-        Rectangle(whole.x + bars.left, whole.y + bars.top, whole.width - bars.left - bars.right, whole.height - bars.top - bars.bottom)
+        WindowPlace.usable(whole, bars)
     }
 } catch (_: Exception) {
     emptyList()

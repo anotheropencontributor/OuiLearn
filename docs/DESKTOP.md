@@ -43,13 +43,13 @@ The list of features is the same. This section covers what a computer adds or do
 
 ### The window
 
-The first time, OuiLearn opens maximised, with the taskbar or the Dock still in sight. Restored, the window is 1280 × 820, or nine tenths of a smaller screen. After that, OuiLearn remembers its size and place, and whether it was maximised. A window that was maximised on another screen opens on that screen again. It gets no smaller than 500 × 480, or half the width of a small screen, so it fits beside another window. In a window narrower than 600 the tabs move to the bottom, as on a phone. Leaving full screen goes back to the window it came from. Some Linux window managers open a window a few pixels off the size asked for, or not maximised, and OuiLearn puts that right once (`OpenedWindow`).
+The first time, OuiLearn opens maximised, with the taskbar or the Dock still in sight. Restored, the window is 1280 × 820, or nine tenths of a smaller screen. After that, OuiLearn remembers its size and place, and whether it was maximised. A window that was maximised on another screen opens on that screen again. It gets no smaller than 500 × 480, or half the width of a small screen, so it fits beside another window. Java gives Windows that size in the screen's own dots, so on a scaled screen the window can be made smaller there, and OuiLearn widens it again to a phone's 360. In a window narrower than 600 the tabs move to the bottom, as on a phone. Leaving full screen goes back to the window it came from. Some Linux window managers open a window a few pixels off the size asked for, or not maximised, and OuiLearn puts that right once (`OpenedWindow`).
 
 The title names the open page, such as "Browse – OuiLearn". On a Mac it leaves out the app's name, which the menu bar has.
 
 The app follows the computer between light and dark while it runs, on Linux through the desktop portal (`SystemColors`). The menu bar takes the app's own colours on Linux and Windows (`MenuLook`), and on Windows its font is the one Windows gives its menus. A Mac draws its title bar and file panels to match the theme in Settings, and a theme picked there reaches them at the next start.
 
-Java draws a window on Linux at whole scales only, so at 125, 150, or 175% the app makes up the rest itself (`LinuxScale`).
+Java draws a window on Linux at whole scales only, so at 125, 150, or 175% the app makes up the rest itself (`LinuxScale`). It reads the scale when it starts.
 
 A wide window shows more at once, the same way a tablet does. [Wide screens](FEATURES.md#wide-screens) describes the layouts.
 

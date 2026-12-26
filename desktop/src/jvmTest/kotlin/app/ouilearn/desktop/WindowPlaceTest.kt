@@ -13,6 +13,7 @@ package app.ouilearn.desktop
 
 import app.ouilearn.data.FileKeyValueStore
 import java.awt.Dimension
+import java.awt.Insets
 import java.awt.Rectangle
 import java.io.File
 import java.nio.file.Files
@@ -48,6 +49,14 @@ class WindowPlaceTest {
         assertEquals(Dimension(360, 312), least(640, 312))
         assertEquals(Dimension(750, 720), least(1920, 1040, 1.5f))
         assertEquals(312, WindowPlace.DEFAULT.fitted(listOf(Rectangle(0, 0, 640, 312))).height)
+    }
+
+    /** A window manager without a panel can name no room at all, and the window mustn't open as a sliver. */
+    @Test
+    fun aRoomForWindowsThatCannotBeIsNotBelieved() {
+        val screen = Rectangle(1920, 0, 1920, 1080)
+        assertEquals(Rectangle(1970, 30, 1870, 1050), WindowPlace.usable(screen, Insets(30, 50, 0, 0)))
+        assertEquals(screen, WindowPlace.usable(screen, Insets(0, 0, 1080, 1920)))
     }
 
     @Test

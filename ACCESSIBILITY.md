@@ -89,7 +89,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 
 - Speech depends on the text-to-speech engine installed on the device, so voice quality and whether a Québec voice exists vary from phone to phone.
 - On the desktop, screen reader support comes from Compose Multiplatform. VoiceOver works on macOS. On Windows, NVDA and JAWS read the app through the Java Access Bridge, and Narrator can't, since it doesn't use the bridge. NVDA turns the bridge on by itself. For another reader, make a text file named `.accessibility.properties` in your user folder with the line `assistive_technologies=com.sun.java.accessibility.AccessBridge`, then start OuiLearn again. Linux screen readers such as Orca don't see the app.
-- A computer's own settings for text size and contrast don't reach the app. Those in OuiLearn's Settings do the same.
+- A computer's own settings for text size and contrast don't reach the pages. Those in OuiLearn's Settings do the same. On Linux, a desktop that makes its text larger by raising the fonts' resolution (`Xft.dpi`) makes the whole app larger, from the next start.
 - What Compose Multiplatform doesn't pass on to a computer's screen reader:
   - announcements, so whether an answer was right is on the page to read but isn't said by itself
   - actions such as "Meaning of…" and **Move earlier**. Tab goes to each word, and Enter opens it, but the word isn't named. **Edit** on Today does the same as the actions on tiles.

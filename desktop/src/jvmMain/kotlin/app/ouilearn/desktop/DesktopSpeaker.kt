@@ -94,12 +94,14 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
         scope.launch {
             when (val voice = voice()) {
                 null -> finished(request, NO_FRENCH_VOICE)
-                else -> run(request, voice.command(request.text, accent(settings), settings.speechRate), voice.input(request.text))
+                else -> run(request, voice, settings)
             }
         }
     }
 
-    private fun run(request: Request, command: List<String>, input: String?) {
+    private fun run(request: Request, voice: SpeechEngine, settings: Settings) {
+        val command = voice.command(request.text, accent(settings), settings.speechRate)
+        val input = voice.input(request.text)
         // Speech Dispatcher's cancel silences whatever it is reading when it arrives, so the next
         // text starts once the cancel is through, or the cancel could take that one instead.
         val before = synchronized(this) { silencing }
@@ -127,7 +129,18 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
             started.inputStream.use { it.transferTo(OutputStream.nullOutputStream()) }
         } catch (_: IOException) {
         }
-        finished(request, started.waitFor())
+        val exit = started.waitFor()
+        val other = voice.otherwise
+        if (exit == 0 || other == null || !replace(request, other)) return finished(request, exit)
+        run(request, other, settings)
+    }
+
+    /** Goes over to [other] from now on, unless [request] was stopped, which also ends its command early. */
+    @Synchronized
+    private fun replace(request: Request, other: SpeechEngine): Boolean {
+        if (asked !== request) return false
+        engine = other
+        return true
     }
 
     @Synchronized
@@ -171,6 +184,9 @@ class DesktopSpeaker(private val find: () -> SpeechEngine? = { SpeechEngine.find
 /** What the Windows command exits with when no French voice is installed. */
 private const val NO_FRENCH_VOICE = 3
 
+/** Tells SpVoice that the text isn't XML, also when it begins with « < » (SVSFIsNotXML). */
+private const val PLAIN_TEXT = 16
+
 /** A speech command and how to call it; [command] never puts the text where it could be read as an option. */
 sealed class SpeechEngine {
     /** The command line that reads [text] in [accent] at [rate] (1 is normal speed). */
@@ -185,10 +201,19 @@ sealed class SpeechEngine {
     /** A command that silences speech already handed to a service, which stopping the process doesn't. */
     open fun stopCommand(): List<String>? = null
 
-    /** Speech Dispatcher, which KDE and GNOME both use; it picks the French voice of its own engine. */
-    data class SpeechDispatcher(val path: String) : SpeechEngine() {
+    /** The command to use instead when this one can't read at all. */
+    open val otherwise: SpeechEngine? = null
+
+    /**
+     * Speech Dispatcher, which KDE and GNOME both use; it picks the French voice of its own engine. It can be
+     * installed without starting, and then eSpeak NG reads if it is there ([otherwise]).
+     */
+    data class SpeechDispatcher(val path: String, override val otherwise: ESpeak? = null) : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float) =
-            listOf(path, "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).roundToInt().coerceIn(-100, 100)).toString(), "--", text)
+            listOf(path, "--pipe-mode", "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).roundToInt().coerceIn(-100, 100)).toString())
+
+        // It reads each line on its own, and among arguments a computer without a locale would lose the accents.
+        override fun input(text: String) = text.replace('\n', ' ') + "\n"
 
         override fun stopCommand() = listOf(path, "--cancel")
     }
@@ -213,19 +238,36 @@ sealed class SpeechEngine {
         override fun input(text: String) = text
     }
 
-    /** The Windows speech API, with the first voice for the accent's culture, or any French one. */
+    /**
+     * The Windows speech API, with the first voice for the accent's culture, or any French one. Windows
+     * keeps two lists of voices and System.Speech reads only the older, which has none for Québec, so
+     * the newer list (OneCore) is asked where the older one has no voice for the accent.
+     */
     data object WindowsSpeech : SpeechEngine() {
         override fun command(text: String, accent: VoiceAccent, rate: Float): List<String> {
-            val culture = if (accent == VoiceAccent.Quebec) "fr-CA" else "fr-FR"
-            // System.Speech's rate runs from -10 to 10, 0 being normal.
+            val (culture, code) = if (accent == VoiceAccent.Quebec) "fr-CA" to "C0C" else "fr-FR" to "40C"
+            // Both rates run from -10 to 10, 0 being normal.
             val speed = ((rate - 1f) * 10).roundToInt().coerceIn(-10, 10)
-            val script = "[Console]::InputEncoding = [Text.Encoding]::UTF8; " +
-                "Add-Type -AssemblyName System.Speech; " +
-                "\$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; " +
-                "\$v = \$s.GetInstalledVoices() | ForEach-Object { \$_.VoiceInfo } | Where-Object { \$_.Culture.Name -like 'fr-*' } | " +
-                "Sort-Object { \$_.Culture.Name -ne '$culture' } | Select-Object -First 1; " +
-                "if (-not \$v) { exit $NO_FRENCH_VOICE }; \$s.SelectVoice(\$v.Name); \$s.Rate = $speed; \$s.Speak([Console]::In.ReadToEnd())"
-            return listOf("powershell", "-NoProfile", "-NonInteractive", "-Command", script)
+            val script = $$"""
+                [Console]::InputEncoding = [Text.Encoding]::UTF8;
+                $text = [Console]::In.ReadToEnd();
+                Add-Type -AssemblyName System.Speech;
+                $s = New-Object System.Speech.Synthesis.SpeechSynthesizer;
+                $old = $s.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo } | Where-Object { $_.Culture.Name -like 'fr-*' } |
+                Sort-Object { $_.Culture.Name -ne '$$culture' } | Select-Object -First 1;
+                if (-not $old -or $old.Culture.Name -ne '$$culture') { try {
+                $list = New-Object -ComObject SAPI.SpObjectTokenCategory;
+                $list.SetId('HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Speech_OneCore\Voices', $false);
+                $new = $list.EnumerateTokens() | Where-Object { $_.GetAttribute('Language') -like '*0C' } |
+                Sort-Object { $_.GetAttribute('Language') -ne '$$code' } | Select-Object -First 1;
+                if ($new -and (-not $old -or $new.GetAttribute('Language') -eq '$$code')) {
+                $v = New-Object -ComObject SAPI.SpVoice; $v.Voice = $new; $v.Rate = $$speed;
+                [void]$v.Speak($text, $$PLAIN_TEXT); exit 0 }
+                } catch { } };
+                if (-not $old) { exit $$NO_FRENCH_VOICE };
+                $s.SelectVoice($old.Name); $s.Rate = $$speed; $s.Speak($text)
+            """.trimIndent().replace('\n', ' ')
+            return listOf(windowsProgram("WindowsPowerShell/v1.0/powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script)
         }
 
         override fun input(text: String) = text
@@ -240,27 +282,39 @@ sealed class SpeechEngine {
         ): SpeechEngine? = when {
             os.startsWith("Windows") -> WindowsSpeech
             os.startsWith("Mac") -> macVoices().let { list -> Say(voiceFor(list, "fr_FR"), voiceFor(list, "fr_CA")) }
-            else -> onPath("spd-say")?.let(::SpeechDispatcher)
-                ?: (onPath("espeak-ng") ?: onPath("espeak"))?.let(::ESpeak)
+            else -> {
+                val espeak = (onPath("espeak-ng") ?: onPath("espeak"))?.let(::ESpeak)
+                onPath("spd-say")?.let { SpeechDispatcher(it, espeak) } ?: espeak
+            }
         }
 
         /**
-         * The first voice in `say -v ?`'s list for [locale] that isn't one of [ELOQUENCE], or the first
-         * of those. Each line is a name, a locale, then "#" and a sample.
+         * The best voice in `say -v ?`'s list for [locale]: one the learner downloaded in a better quality,
+         * then any other natural one, and a robotic one only where there is nothing else. Each line is a
+         * name, a locale, then "#" and a sample.
          */
-        fun voiceFor(list: String, locale: String): String? {
-            val names = list.lineSequence()
-                .map { it.substringBefore('#').trimEnd() }
-                .filter { it.endsWith(" $locale") }
-                .map { it.removeSuffix(locale).trim() }
-                .toList()
-            return names.firstOrNull { it.substringBefore(" (") !in ELOQUENCE } ?: names.firstOrNull()
-        }
+        fun voiceFor(list: String, locale: String): String? = list.lineSequence()
+            .map { it.substringBefore('#').trimEnd() }
+            .filter { it.endsWith(" $locale") }
+            .map { it.removeSuffix(locale).trim() }
+            .toList()
+            .minByOrNull { name ->
+                val quality = name.substringAfterLast(" (", "").lowercase()
+                when {
+                    robotic(name) -> 3
+                    quality.startsWith("premium") -> 0
+                    quality.startsWith("enhanced") || "qualité" in quality -> 1
+                    else -> 2
+                }
+            }
 
         /**
-         * The old robotic voices every Mac has since macOS 13, listed as "Eddy (French (France))".
-         * The list is in alphabetical order, so they come before Thomas.
+         * The old robotic voices every Mac has since macOS 13, listed as "Eddy (French (France))". The list is
+         * in alphabetical order, so they come before Thomas. A Mac may translate a name such as Grandma, but
+         * only these have the language and the country in brackets.
          */
+        private fun robotic(name: String) = name.endsWith("))") || name.substringBefore(" (") in ELOQUENCE
+
         private val ELOQUENCE = setOf("Eddy", "Flo", "Grandma", "Grandpa", "Jacques", "Reed", "Rocko", "Sandy", "Shelley")
 
         private fun onPath(name: String): String? = System.getenv("PATH").orEmpty().split(File.pathSeparatorChar)

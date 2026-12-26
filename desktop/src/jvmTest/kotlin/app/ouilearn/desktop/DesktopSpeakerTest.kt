@@ -51,7 +51,7 @@ class DesktopSpeakerTest {
         val voice = script(
             """
             if [ "${'$'}1" = --cancel ]; then sleep 0.3; echo cancel >> "$log"; exit; fi
-            for text; do :; done
+            read -r text
             echo "${'$'}text" >> "$log"
             exec sleep 60
             """.trimIndent(),
@@ -116,6 +116,19 @@ class DesktopSpeakerTest {
         assertEquals(SpeechEnd.NoVoice, end(SpeechEngine.ESpeak(script("exit 3").path)))
         assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak(script("exit 1").path)))
         assertEquals(SpeechEnd.Failed, end(SpeechEngine.ESpeak("/nowhere/espeak-ng")))
+    }
+
+    /** Speech Dispatcher is there and its server isn't. */
+    @Test
+    fun eSpeakReadsWhereSpeechDispatcherCannot() = runBlocking {
+        val log = Files.createTempFile("voice", ".log").toFile().apply { deleteOnExit() }
+        val espeak = SpeechEngine.ESpeak(script("cat >> \"$log\"; echo >> \"$log\"").path)
+        val dispatcher = script("echo tried >> \"$log\"; exit 1").path
+        val speaker = DesktopSpeaker({ SpeechEngine.SpeechDispatcher(dispatcher, espeak) })
+        assertEquals(SpeechEnd.Finished, speaker.read(listOf("un", "deux"), Settings()) {})
+        assertEquals(listOf("tried", "un", "deux"), log.readLines())
+        val alone = DesktopSpeaker({ SpeechEngine.SpeechDispatcher(dispatcher) })
+        assertEquals(SpeechEnd.Failed, alone.read(listOf("un"), Settings()) {})
     }
 
     /** The learner adds a voice as the page says, comes back, and tries again. */

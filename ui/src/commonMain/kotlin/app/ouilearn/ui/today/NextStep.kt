@@ -39,6 +39,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -91,6 +92,7 @@ import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
+import app.ouilearn.ui.components.PausedCardsDialog
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.labelWidths
@@ -112,6 +114,10 @@ import app.ouilearn.ui.res.offer_known_show
 import app.ouilearn.ui.res.offer_known_title
 import app.ouilearn.ui.res.offer_level_move
 import app.ouilearn.ui.res.offer_level_title
+import app.ouilearn.ui.res.offer_paused_leave
+import app.ouilearn.ui.res.offer_paused_line
+import app.ouilearn.ui.res.offer_paused_show
+import app.ouilearn.ui.res.offer_paused_title
 import app.ouilearn.ui.res.reading_form_press_one
 import app.ouilearn.ui.res.reading_known
 import app.ouilearn.ui.res.reading_known_why
@@ -154,7 +160,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /** One thing to do next, or to go on with. */
 sealed interface Step {
-    /** Something the app suggests once: a higher level, or marking easier words as known. */
+    /** Something the app asks once: a higher level, marking easier words as known, or cards that an update paused. */
     data class Offered(val offer: Offer) : Step
 
     /** Whether new words should wait after a break, asked once of someone who studied before they could. */
@@ -369,6 +375,12 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
                 stringResource(Res.string.offer_known_title, offer.known.level.name),
                 stringResource(Res.string.offer_known_body),
             )
+            is Offer.PausedCards -> StepText(
+                Icons.Outlined.School,
+                "",
+                pluralStringResource(Res.plurals.offer_paused_title, offer.cards.size, grouped(offer.cards.size)),
+                pluralStringResource(Res.plurals.offer_paused_line, offer.cards.size),
+            )
         }
         is Step.ToLesson -> {
             val lesson = step.lesson
@@ -513,6 +525,7 @@ internal fun NextPanel(
                 is Step.Offered -> when (val made = step.offer) {
                     is Offer.HigherLevel -> listOf(stringResource(Res.string.offer_level_move, made.next.to.name))
                     is Offer.KnownWords -> listOf(stringResource(Res.string.offer_known_show))
+                    is Offer.PausedCards -> listOf(pluralStringResource(Res.plurals.offer_paused_show, made.cards.size))
                 }
                 Step.NewWait -> listOf(stringResource(Res.string.today_ask_new_yes))
                 is Step.NewBack -> listOf(stringResource(Res.string.today_ask_back_yes))
@@ -527,18 +540,22 @@ internal fun NextPanel(
             }
             val second = when {
                 offer is Offer.KnownWords -> stringResource(Res.string.offer_known_keep)
+                offer is Offer.PausedCards -> pluralStringResource(Res.plurals.offer_paused_leave, offer.cards.size)
                 step == Step.NewWait -> stringResource(Res.string.today_ask_new_no)
                 step is Step.Spread -> stringResource(Res.string.today_ask_spread_no)
                 asks -> stringResource(Res.string.today_not_yet)
                 others.isNotEmpty() -> stringResource(Res.string.today_else)
                 else -> null
             }
+            var showing by rememberSaveable(offer?.key) { mutableStateOf(false) }
+            if (showing && offer is Offer.PausedCards) PausedCardsDialog(offer, offers) { showing = false }
             val look = buttonsLook(labels, second, width, narrow)
             PanelButtons(spacing = look.gap) {
                 StepButton(look.label, look.side) {
                     when (offer) {
                         is Offer.HigherLevel -> offers.moveUp(offer.next)
                         is Offer.KnownWords -> onKnownWords(offer.known.level.name)
+                        is Offer.PausedCards -> showing = true
                         null -> when (step) {
                             Step.NewWait -> offers.answerNewWait(true)
                             is Step.NewBack -> offers.answerNewBack(true)

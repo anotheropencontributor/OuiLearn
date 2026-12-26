@@ -2695,9 +2695,36 @@
     <string name="offer_level_stay">Stay at %1$s</string>
     <string name="offer_known_title">You seem to know the %1$s words</string>
     <string name="offer_known_body">You knew the last ten straight away. Mark the rest as known?</string>
-    <string name="offer_known_dialog">The next page lists the %1$s words left, all selected. Deselect any you want to learn, then choose “I know them”. Known words still come back every few months.</string>
     <string name="offer_known_show">Show the words</string>
     <string name="offer_known_keep">Keep checking them</string>
+    <plurals name="offer_paused_title">
+        <item quantity="one">%1$s card you had started has paused</item>
+        <item quantity="other">%1$s cards you had started have paused</item>
+    </plurals>
+    <plurals name="offer_paused_line">
+        <item quantity="one">An update marked it as specific to the other region, whose cards you don’t study.</item>
+        <item quantity="other">An update marked them as specific to the other region, whose cards you don’t study.</item>
+    </plurals>
+    <plurals name="offer_paused_show">
+        <item quantity="one">Show the card</item>
+        <item quantity="other">Show the cards</item>
+    </plurals>
+    <plurals name="offer_paused_heading">
+        <item quantity="one">%1$s paused card</item>
+        <item quantity="other">%1$s paused cards</item>
+    </plurals>
+    <plurals name="offer_paused_dialog">
+        <item quantity="one">If you keep it, it comes back in your reviews with the progress you had made. If you leave it paused, you can still include it from its page.</item>
+        <item quantity="other">If you keep them, they come back in your reviews with the progress you had made. If you leave them paused, you can still include any of them from its page.</item>
+    </plurals>
+    <plurals name="offer_paused_review">
+        <item quantity="one">Keep it</item>
+        <item quantity="other">Keep them</item>
+    </plurals>
+    <plurals name="offer_paused_leave">
+        <item quantity="one">Leave it paused</item>
+        <item quantity="other">Leave them paused</item>
+    </plurals>
     <string name="unsaved_body">Not saved yet. Your device may be out of space. Keep OuiLearn open.</string>
     <string name="unsaved_still">Still not saved. Free up some space on your device, and keep OuiLearn open meanwhile.</string>
     <string name="unsaved_retry">Try again</string>

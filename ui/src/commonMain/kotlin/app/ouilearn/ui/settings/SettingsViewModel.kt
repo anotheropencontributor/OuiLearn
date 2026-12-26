@@ -82,6 +82,8 @@ class SettingsViewModel(
     private val addListeningCards: suspend () -> Unit = {},
     /** Keeps the words already started going when the learner's level changes. */
     private val levelChanged: suspend (from: Level, to: Level) -> Unit = { _, _ -> },
+    /** Notes that the learner chose to pause the cards of a region. */
+    private val regionPaused: suspend () -> Unit = {},
 ) : ViewModel() {
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -114,10 +116,11 @@ class SettingsViewModel(
     /** A setting and the cards it changes are saved together, even if Settings closes meanwhile. */
     fun update(transform: (Settings) -> Settings) = viewModelScope.launch {
         withContext(NonCancellable) {
-            val before = settingsRepo.current().startLevel
+            val before = settingsRepo.current()
             settingsRepo.update(transform)
-            val now = settingsRepo.current().startLevel
-            if (now != before) levelChanged(before, now)
+            val now = settingsRepo.current()
+            if (now.startLevel != before.startLevel) levelChanged(before.startLevel, now.startLevel)
+            if (!now.regionsToStudy.containsAll(before.regionsToStudy)) regionPaused()
         }
     }
 

@@ -57,6 +57,7 @@ class DeckRepository(
     val own = OwnCards(db, settings, saver, kept, notes)
     val lists = WordLists(db, settings, saver, kept, own, notes)
     val joiner = CardJoiner(db, settings, saver, kept, notes)
+    val paused = PausedCards(db, settings, saver, this)
     val search = SearchTexts(db, kept)
 
     fun observe(id: String): Flow<Entry?> = db.entries().observe(id).map { it?.let { e -> decodeEntry(e.json) } }

@@ -45,7 +45,7 @@ View models don't read platform resources. A message for the screen is an enum, 
 | `mistakes.json` | Common mistakes, their explanations and drills | by hand |
 | `gender.json` | Endings, exceptions, and words that change meaning, for Le or la | by hand |
 | `vocabulary_check.json` | The words of the vocabulary check in setup | `tools/build_vocabulary_check.py` |
-| `ids.json` | Content IDs that were renamed or retired | by hand |
+| `ids.json` | Content IDs that were renamed or retired, and cards that an update gave to one region | by hand |
 
 The format and the build steps are in [CONTENT.md](CONTENT.md).
 

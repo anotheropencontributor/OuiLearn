@@ -2770,9 +2770,43 @@
     <string name="offer_level_stay">Rester au niveau %1$s</string>
     <string name="offer_known_title">Vous semblez connaître les mots du niveau %1$s</string>
     <string name="offer_known_body">Vous connaissiez déjà les dix derniers. Marquer les autres comme connus ?</string>
-    <string name="offer_known_dialog">La page suivante montre les %1$s mots qui restent, tous cochés. Décochez ceux que vous voulez apprendre, puis choisissez « Je les connais ». Les mots connus reviennent quand même à quelques mois d’intervalle.</string>
     <string name="offer_known_show">Voir les mots</string>
     <string name="offer_known_keep">Continuer à les vérifier</string>
+    <plurals name="offer_paused_title">
+        <item quantity="one">%1$s carte commencée est en pause</item>
+        <item quantity="many">%1$s cartes commencées sont en pause</item>
+        <item quantity="other">%1$s cartes commencées sont en pause</item>
+    </plurals>
+    <plurals name="offer_paused_line">
+        <item quantity="one">Une mise à jour l’a marquée comme propre à l’autre région, dont vous n’étudiez pas les cartes.</item>
+        <item quantity="many">Une mise à jour les a marquées comme propres à l’autre région, dont vous n’étudiez pas les cartes.</item>
+        <item quantity="other">Une mise à jour les a marquées comme propres à l’autre région, dont vous n’étudiez pas les cartes.</item>
+    </plurals>
+    <plurals name="offer_paused_show">
+        <item quantity="one">Voir la carte</item>
+        <item quantity="many">Voir les cartes</item>
+        <item quantity="other">Voir les cartes</item>
+    </plurals>
+    <plurals name="offer_paused_heading">
+        <item quantity="one">%1$s carte en pause</item>
+        <item quantity="many">%1$s cartes en pause</item>
+        <item quantity="other">%1$s cartes en pause</item>
+    </plurals>
+    <plurals name="offer_paused_dialog">
+        <item quantity="one">Si vous la gardez, elle revient dans vos révisions avec les progrès que vous aviez faits. Si vous la laissez en pause, vous pourrez toujours l’inclure depuis sa page.</item>
+        <item quantity="many">Si vous les gardez, elles reviennent dans vos révisions avec les progrès que vous aviez faits. Si vous les laissez en pause, vous pourrez toujours inclure chacune depuis sa page.</item>
+        <item quantity="other">Si vous les gardez, elles reviennent dans vos révisions avec les progrès que vous aviez faits. Si vous les laissez en pause, vous pourrez toujours inclure chacune depuis sa page.</item>
+    </plurals>
+    <plurals name="offer_paused_review">
+        <item quantity="one">La garder</item>
+        <item quantity="many">Les garder</item>
+        <item quantity="other">Les garder</item>
+    </plurals>
+    <plurals name="offer_paused_leave">
+        <item quantity="one">La laisser en pause</item>
+        <item quantity="many">Les laisser en pause</item>
+        <item quantity="other">Les laisser en pause</item>
+    </plurals>
     <string name="unsaved_body">Pas encore enregistré. Votre appareil manque peut-être d’espace. Gardez OuiLearn ouvert.</string>
     <string name="unsaved_still">Toujours pas enregistré. Libérez de l’espace sur votre appareil et, en attendant, gardez OuiLearn ouvert.</string>
     <string name="unsaved_retry">Réessayer</string>

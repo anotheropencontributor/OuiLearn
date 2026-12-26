@@ -311,7 +311,10 @@ class EntryViewModel(
     /** Puts the word at the front of the new cards. */
     fun learn() = viewModelScope.launch { study.prioritise(id) }
 
-    fun exclude() = viewModelScope.launch { study.unprioritise(id) }
+    fun exclude() = viewModelScope.launch {
+        study.unprioritise(id)
+        deck.paused.pausedByLearner(only = id)
+    }
 
     fun flag(flag: Flag) = viewModelScope.launch {
         study.setFlag(id, flag, settingsRepo.current())

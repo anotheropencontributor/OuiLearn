@@ -175,6 +175,8 @@ The one rule: an `id` that has shipped keeps its meaning for good, and is never 
 - under `renamed`, mapped to the id that replaces it, when the card lives on under another id (two duplicates merged, or a card rebuilt under a new id). The app then moves the learner's history there.
 - under `retired`, when nothing replaces it. Learners who studied it keep it, and the id is never used again.
 
+A card for both regions that you give to one of them goes under `regional` in the same file, so that learners whose card this pauses are told.
+
 For a split, rename to the closer of the two cards and give the other a new ID. Lesson and topic IDs follow the same rule. [DATA.md](DATA.md#ids) has the details and how progress is merged.
 
 A new deck file needs one line in `index.json`. If it should be optional, it also needs a toggle in Settings (see the *Card sets* chips in `ContentFolder`, `ui/settings/SettingsStudyFolders.kt`). A new topic only needs an entry in `tools/topics/data.py`, since the Topics screen lists whatever `topics.json` contains. New common mistakes only need an entry in `mistakes.json`, and new gender endings or exceptions an entry in `gender.json`.

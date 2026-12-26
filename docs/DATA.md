@@ -197,11 +197,14 @@ A split (one card becoming two) is a rename to the closer of the two, plus a new
  "decks": { "renamed": {}, "retired": [] },
  "readings": { "renamed": {}, "retired": [] },
  "points": { "renamed": {}, "retired": [] },
- "split": { "fin-de-semaine": { "fr": "week-end" } }
+ "split": { "fin-de-semaine": { "fr": "week-end" } },
+ "regional": ["lx-canoe-noun"]
 }
 ```
 
 Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later `b` to `c`); the app follows them to the end. `IdChanges` in core reads the file.
+
+`regional` lists the cards that were for both regions when they shipped and that an update gave to one of them. Add a card's ID there when you give a shipped word a region. `PausedCards` in `data` looks for the ones a learner had started and that paused, and Today asks about them. Its answer is kept as `paused-<id>` in the setting `declined_offers`, so each card is asked about once. Older versions keep these names and don't use them. An ID stays on the list for good, because an old backup can bring its card back.
 
 ### What happens to moved progress
 
@@ -484,6 +487,7 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `IdUpdaterTest` (app) | Progress moves from renamed IDs, chains included, and merges as above |
 | `CardSplitTest` (core), `CardSplitterTest` (data) | What was learnt on a card that showed two words is on both cards after the update or the restore of an older backup, once, and nothing the learner had is changed |
 | `SameWordTest` (core), `JoinedCardsTest` (data), `TwoCardsPagesTest` (desktop) | Only cards that say the same are offered to be joined, joining keeps every review, note, and mark, and Undo brings both back, with what was done since |
+| `PausedCardsTest` (data) | Today asks once about started cards that an update paused, never about those the learner paused, and keeping them leaves their schedule as it was |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |

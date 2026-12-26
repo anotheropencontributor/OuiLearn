@@ -30,6 +30,8 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.Direction
@@ -44,7 +46,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 
 /**
- * What an update leaves behind, on the pages: a card of the learner's own for a word that the deck has now.
+ * What an update leaves behind, on the pages: a card of the learner's own for a word that the deck has now,
+ * and cards that an earlier version paused.
  */
 @OptIn(ExperimentalTestApi::class)
 class TwoCardsPagesTest {
@@ -137,6 +140,48 @@ class TwoCardsPagesTest {
             onAllNodes(hasSetTextAction()).onLast().performTextInput("un coup de chance")
             click("Done")
             waitUntil("the note", timeoutMillis = 30_000) { note(app, own) == "un coup de chance" }
+        }
+    }
+
+    private val inQuebec: (Settings) -> Settings = { past(it).copy(region = Region.Quebec, studyOtherRegion = false) }
+
+    /** Answers « canoë » and « flemme », which were for both regions until an update marked them France. */
+    private fun startPaused(app: DesktopApp) = runBlocking {
+        for (id in listOf("lx-canoe-noun", "lx-flemme-noun")) {
+            val card = app.container.study.cards(id).single { it.direction == Direction.Recognition }
+            app.container.study.grade(card, Rating.Easy, app.container.settings.current(), durationMs = 1000)
+        }
+    }
+
+    private fun priorities(app: DesktopApp) = runBlocking { listOf("lx-canoe-noun", "lx-flemme-noun").map { id -> app.container.study.cards(id).maxOf { it.priority } } }
+
+    @Test
+    fun todayNamesTheCardsAnUpdatePaused() = withDesktopApp(inQuebec) { app ->
+        startPaused(app)
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("2 cards you had started have paused")
+            click("Show the cards")
+            waitFor("canoe")
+            waitFor("laziness")
+            assertEquals(listOf(0, 0), priorities(app))
+            click("Keep them")
+            waitUntil("the question is answered", timeoutMillis = 30_000) { !shows("have paused") }
+            assertTrue(priorities(app).all { it > 0 })
+            assertTrue(runBlocking { app.container.study.cards("lx-canoe-noun") }.any { it.state == CardState.Review }, "with the memory it had")
+            assertEquals(emptySet(), runBlocking { app.container.settings.current() }.declinedOffers)
+        }
+    }
+
+    @Test
+    fun cardsLeftPausedAreNotAskedAboutAgain() = withDesktopApp(inQuebec) { app ->
+        startPaused(app)
+        runDesktopComposeUiTest(width = 360, height = 640) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Leave them paused")
+            waitUntil("the question is answered", timeoutMillis = 30_000) { !shows("have paused") }
+            assertEquals(listOf(0, 0), priorities(app))
+            assertNull(runBlocking { app.container.deck.paused.offer() })
         }
     }
 

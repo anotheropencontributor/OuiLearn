@@ -38,6 +38,8 @@ On a wide window an unfinished lesson or text stands under **Continue** instead.
 
 An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). When there is one of each, the one left on the later day comes first. A lesson opened through a link, to read its rule again, doesn't count (`LessonRoute.lookedAt`) until its questions start. Once every short text is read they come round again, apart from those finished that day. A wide window and an upright tablet show a text's first lines, as many as fit.
 
+The paused cards (`PausedCards` in `data`) are words the learner had started when an update before 2.1.0 gave them to the region they don't study. **Show the cards** lists them, and **Keep them** brings them back into the reviews with their progress. Each card is asked about once. A learner who paused it themselves, by turning the other region off or with **Exclude it again**, isn't asked. [DATA.md](DATA.md#idsjson) says where the list of these words is.
+
 **Something else** offers a lesson, a text, and a drill, with what is unfinished first. The pick is kept in `LastActivityStore` with its study day, on the device only.
 
 ### The tiles

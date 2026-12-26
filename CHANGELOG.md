@@ -21,6 +21,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The words were checked again at every level. Meanings that were unclear, incomplete, or in an unhelpful order are corrected. Synonyms and opposites that didn't fit are gone, so an answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
 - Nearly 70 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, they no longer come up as new cards. Those you've started stay in your reviews, and **Exclude it again** on a card's page stops them.
+- If an earlier update paused words you had started, because they are now marked as said in the other region only, **Today** tells you once. You can see them and keep them in your reviews.
 
 ### A word's page
 

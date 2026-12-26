@@ -375,6 +375,15 @@ interface CardDao {
     )
     suspend fun keepIncluded(ids: List<String>)
 
+    /** Of [ids], those the learner has started that wait only because their region isn't one of [regions]. */
+    @Query(
+        """
+        SELECT entryId FROM cards JOIN entries ON entries.id = entryId WHERE entryId IN (:ids) AND region NOT IN (:regions)
+            GROUP BY entryId HAVING MAX(state != 'New') = 1 AND MAX(flag = 'Ignored') = 0 AND MAX(priority) = 0
+        """
+    )
+    suspend fun pausedAmong(ids: List<String>, regions: List<String>): List<String>
+
     /** Of [ids], the entries whose cards are all still new, unflagged and not asked for. */
     @Query(
         """

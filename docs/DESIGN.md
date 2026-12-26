@@ -404,6 +404,8 @@ In English, a construction is right without the small word it ends in ("to decid
 
 A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. When an update gives a word to the region the learner doesn't study, a word they have started stays in their reviews as if they had included it, because a word that stopped by itself would be forgotten without their knowing. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, since a pair met together is hard to keep apart. *Oignon* and *ognon* are one word with two spellings, and so one card.
 
+Before 2.1.0, an update that gave a word to the other region did stop it. Today tells the learner once which of their cards that happened to and offers to keep them. It asks, because the words may have been paused for months, and thirty of them back in the reviews at once is for the learner to decide. It names only words that an update moved, since they knew what they were doing when they paused a card themselves.
+
 ### Two cards for one word
 
 A learner makes a card for a word that OuiLearn lacks, and a later update brings that word. Then it is asked twice, on two schedules. The page of either card offers to make them one. The built-in card goes on with the progress, because its gender, examples, and meanings are checked and updates improve it. What the learner wrote on their own is kept in the note.

@@ -13,13 +13,17 @@ package app.ouilearn.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Stairs
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,26 +35,28 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.NextLevel
 import app.ouilearn.data.Offer
+import app.ouilearn.data.PausedCards
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.Spread
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.percent
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.offer_known_body
-import app.ouilearn.ui.res.offer_known_dialog
-import app.ouilearn.ui.res.offer_known_keep
-import app.ouilearn.ui.res.offer_known_show
-import app.ouilearn.ui.res.offer_known_title
 import app.ouilearn.ui.res.offer_level_body
 import app.ouilearn.ui.res.offer_level_dialog
 import app.ouilearn.ui.res.offer_level_move
 import app.ouilearn.ui.res.offer_level_stay
 import app.ouilearn.ui.res.offer_level_title
+import app.ouilearn.ui.res.offer_paused_dialog
+import app.ouilearn.ui.res.offer_paused_heading
+import app.ouilearn.ui.res.offer_paused_leave
+import app.ouilearn.ui.res.offer_paused_review
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -60,14 +66,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** The offer to show, and what happens to it. Shared by Today and the lesson list. */
+/** The offer to show, and what happens to it. Shared by Today and the lesson list, which has no [paused] cards to ask about. */
 class Offers(
     private val deckReady: StateFlow<Boolean>,
     private val settingsRepo: SettingsRepository,
     private val study: StudyRepository,
     private val scope: CoroutineScope,
+    private val paused: PausedCards? = null,
 ) {
     private val _current = MutableStateFlow<Offer?>(null)
     val current: StateFlow<Offer?> = _current.asStateFlow()
@@ -78,7 +86,7 @@ class Offers(
         job?.cancel()
         job = scope.launch {
             deckReady.first { it }
-            _current.value = study.offer(settingsRepo.current())
+            _current.value = paused?.offer() ?: study.offer(settingsRepo.current())
         }
     }
 
@@ -87,8 +95,12 @@ class Offers(
         settingsRepo.update { it.copy(startLevel = next.to) }
     }
 
+    fun review(offer: Offer.PausedCards) = change {
+        paused?.review(offer.cards.map { it.id })
+    }
+
     fun decline(offer: Offer) = change {
-        settingsRepo.update { it.copy(declinedOffers = it.declinedOffers + offer.key) }
+        settingsRepo.update { it.copy(declinedOffers = it.declinedOffers + offer.answers) }
     }
 
     /** Whether new words wait after a break, for a learner who hadn't said ([app.ouilearn.data.Settings.newWaitAfterBreak]). */
@@ -119,28 +131,19 @@ class Offers(
     }
 }
 
-/** A row that says what the app suggests; a tap explains it and asks. Tapping outside leaves it for later. */
+/** A row that offers the next level; a tap explains it and asks. Tapping outside leaves it for later. */
 @Composable
-fun OfferRow(offer: Offer, offers: Offers, onShowWords: (level: String) -> Unit, modifier: Modifier = Modifier) {
+fun OfferRow(offer: Offer.HigherLevel, offers: Offers, modifier: Modifier = Modifier) {
     var asking by rememberSaveable(offer.key) { mutableStateOf(false) }
-    val title = when (offer) {
-        is Offer.HigherLevel -> stringResource(Res.string.offer_level_title, offer.next.to.name)
-        is Offer.KnownWords -> stringResource(Res.string.offer_known_title, offer.known.level.name)
-    }
+    val next = offer.next
+    val title = stringResource(Res.string.offer_level_title, next.to.name)
     Panel(onClick = { asking = true }, modifier = modifier.fillMaxWidth()) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Icon(
-                if (offer is Offer.HigherLevel) Icons.Outlined.Stairs else Icons.Outlined.Checklist,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-            )
+            Icon(Icons.Outlined.Stairs, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(title, style = MaterialTheme.typography.titleSmall)
                 Text(
-                    when (offer) {
-                        is Offer.HigherLevel -> stringResource(Res.string.offer_level_body, percent(offer.next.percent / 100.0), offer.next.from.name)
-                        is Offer.KnownWords -> stringResource(Res.string.offer_known_body)
-                    },
+                    stringResource(Res.string.offer_level_body, percent(next.percent / 100.0), next.from.name),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -151,39 +154,42 @@ fun OfferRow(offer: Offer, offers: Offers, onShowWords: (level: String) -> Unit,
     AlertDialog(
         onDismissRequest = { asking = false },
         title = { Text(title) },
-        text = {
-            Text(
-                when (offer) {
-                    is Offer.HigherLevel -> stringResource(Res.string.offer_level_dialog, offer.next.to.name, offer.next.from.name)
-                    is Offer.KnownWords -> stringResource(Res.string.offer_known_dialog, grouped(offer.known.left))
-                },
-            )
-        },
+        text = { Text(stringResource(Res.string.offer_level_dialog, next.to.name, next.from.name)) },
         confirmButton = {
-            TextButton(onClick = {
-                asking = false
-                when (offer) {
-                    is Offer.HigherLevel -> offers.moveUp(offer.next)
-                    is Offer.KnownWords -> onShowWords(offer.known.level.name)
-                }
-            }) {
-                Text(
-                    when (offer) {
-                        is Offer.HigherLevel -> stringResource(Res.string.offer_level_move, offer.next.to.name)
-                        is Offer.KnownWords -> stringResource(Res.string.offer_known_show)
-                    },
-                )
-            }
+            TextButton(onClick = { asking = false; offers.moveUp(next) }) { Text(stringResource(Res.string.offer_level_move, next.to.name)) }
         },
         dismissButton = {
-            TextButton(onClick = { asking = false; offers.decline(offer) }) {
-                Text(
-                    when (offer) {
-                        is Offer.HigherLevel -> stringResource(Res.string.offer_level_stay, offer.next.from.name)
-                        is Offer.KnownWords -> stringResource(Res.string.offer_known_keep)
-                    },
-                )
+            TextButton(onClick = { asking = false; offers.decline(offer) }) { Text(stringResource(Res.string.offer_level_stay, next.from.name)) }
+        },
+    )
+}
+
+/** The cards of [offer] by name, to have back in the reviews or to leave paused. Tapping outside leaves the question for later. */
+@Composable
+internal fun PausedCardsDialog(offer: Offer.PausedCards, offers: Offers, onClose: () -> Unit) {
+    val count = offer.cards.size
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(pluralStringResource(Res.plurals.offer_paused_heading, count, grouped(count))) },
+        text = {
+            val list = rememberLazyListState()
+            LazyScrollCueBox(list, AlertDialogDefaults.containerColor, showArrow = false) {
+                LazyColumn(state = list, contentPadding = PaddingValues(end = Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                    item { Text(pluralStringResource(Res.plurals.offer_paused_dialog, count)) }
+                    items(offer.cards, key = { it.id }) { card ->
+                        Column(Modifier.semantics(mergeDescendants = true) {}) {
+                            Text(fr(card.term), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                            Text(en(card.meaning), style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                }
             }
+        },
+        confirmButton = {
+            TextButton(onClick = { onClose(); offers.review(offer) }) { Text(pluralStringResource(Res.plurals.offer_paused_review, count)) }
+        },
+        dismissButton = {
+            TextButton(onClick = { onClose(); offers.decline(offer) }) { Text(pluralStringResource(Res.plurals.offer_paused_leave, count)) }
         },
     )
 }

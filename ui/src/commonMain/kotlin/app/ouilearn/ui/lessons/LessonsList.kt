@@ -240,7 +240,7 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                 item(key = "search") { SearchDoor(stringResource(Res.string.browse_home_search), onSearch) }
                 item(key = "levels") { LevelChips(level, onPick = { picked = it.name }, maxWidth = Dp.Infinity) }
                 // Only the level matters here; what to do about easier words is Today's.
-                (offer as? Offer.HigherLevel)?.let { item(key = "offer") { OfferRow(it, vm.offers, onShowWords = {}) } }
+                (offer as? Offer.HigherLevel)?.let { item(key = "offer") { OfferRow(it, vm.offers) } }
                 item(key = "progress") { LevelProgressLine(level, done.size, atLevel.size) }
                 // With the whole level done, its lessons are all there is to show.
                 if (done.isNotEmpty() && open.isNotEmpty()) {

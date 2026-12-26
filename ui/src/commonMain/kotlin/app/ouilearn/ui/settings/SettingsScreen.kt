@@ -232,6 +232,7 @@ internal fun settingsViewModel(): SettingsViewModel = appViewModel { c ->
         addPassedLessonSentences = { c.study.addLessonSentences(c.lessonProgress.passed) },
         addListeningCards = { c.study.addListeningCards() },
         levelChanged = c.study::levelChanged,
+        regionPaused = { c.deck.paused.pausedByLearner() },
     )
 }
 

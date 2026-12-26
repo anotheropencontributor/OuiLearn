@@ -109,8 +109,11 @@ data class KnownLevel(val level: Level, val left: Int)
 
 /** Something the app suggests once, when the learner's progress calls for it. */
 sealed interface Offer {
-    /** Kept in [Settings.declinedOffers] when the learner says no, or has marked the words they know. Stored, so never change how one is written. */
+    /** Tells it from the others, and is kept in [Settings.declinedOffers]. Stored, so never change how one is written. */
     val key: String
+
+    /** What is kept there when the learner says no, or has marked the words they know. */
+    val answers: List<String> get() = listOf(key)
 
     data class HigherLevel(val next: NextLevel) : Offer {
         override val key get() = "level-${next.to.name}"
@@ -118,6 +121,16 @@ sealed interface Offer {
 
     data class KnownWords(val known: KnownLevel) : Offer {
         override val key get() = "known-${known.level.name}"
+    }
+
+    /** Cards the learner had started, paused by an update that gave them to the other region. Each is asked about once. */
+    data class PausedCards(val cards: List<PausedCard>) : Offer {
+        override val key get() = "paused"
+        override val answers get() = cards.map { answer(it.id) }
+
+        companion object {
+            fun answer(id: String) = "paused-$id"
+        }
     }
 }
 

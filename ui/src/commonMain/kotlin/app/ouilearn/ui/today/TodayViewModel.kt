@@ -123,7 +123,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
     private val settings = data.settings.settings
     private val lessons = LessonLibrary(data.content, data.deck, data.deckReady, data.lessonProgress, data.settings, viewModelScope)
 
-    val offers = Offers(data.deckReady, data.settings, data.study, viewModelScope)
+    val offers = Offers(data.deckReady, data.settings, data.study, viewModelScope, data.deck.paused)
 
     /** Whether to ask now about a plan for the first weeks. */
     val offersPlan: StateFlow<Boolean> = data.offersFirstWeeks().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)

@@ -230,6 +230,7 @@ A word has been started once any of its cards isn't new or is marked **I know it
 
 `StudyRepository.offer` returns the one thing worth suggesting now, or null:
 
+- `Offer.PausedCards`, when an update before 2.1.0 paused cards the learner had started ([FEATURES.md](FEATURES.md#next-for-you)). Only Today shows it, before the others, and it is settled card by card.
 - `Offer.HigherLevel`, once the learner has started 80 % of the words of their level (`MOST_OF_A_LEVEL`). It names the first level above with fewer started than that.
 - `Offer.KnownWords`, when they knew each of the last ten words of an easier level at once (`KNOWN_RUN`), by an Easy rating or by marking it as known, and at least 20 are left to check (`WORTH_MARKING`). It opens `PickWordsScreen` on that level with every word ticked.
 

@@ -162,6 +162,17 @@ RELATED = {
     "c2-literary-subjunctive": ([], []),
     "c2-inversion": ([], []),
     "c2-literary-ne": (["purpose"], []),
+    "c1-cause-shades": (["cause", "apologise"], ["subjonctif"]),
+    "c1-synthesis": (["contrast", "topic"], []),
+    "c1-adjective-place": ([], ["de-adjectif"]),
+    "c1-verb-prepositions": ([], ["manquer", "penser-a-de", "jouer-a-de", "dependre-de"]),
+    "c1-collocations": ([], ["decision"]),
+    "c1-time-clauses": (["sequence"], ["avant-de", "apres-que", "quand-futur"]),
+    "c1-english-words": ([], ["sens", "digital-numerique", "adresser", "initier", "supporter"]),
+    "c2-hard-agreement": ([], ["accord-cod", "pronominal-accord", "tout-le-monde", "moi-qui-ai"]),
+    "c2-speech": (["politeness", "thank", "conclude"], []),
+    "c2-no-article": ([], ["job-no-article"]),
+    "c2-free-indirect": ([], []),
 }
 
 # lesson id: the families (apply_families.py) it teaches expressions of, at least two of each.
@@ -200,6 +211,8 @@ FAMILIES = {
     "c2-one-phrase-words": ["formal phrases"],
     "b2-faire-faire": ["making things happen"],
     "c1-feedback": ["must and should"],
+    "c1-cause-shades": ["cause and result"],
+    "c1-verb-prepositions": ["wanting and feeling"],
     "c1-subjunctive": ["if and although"],
     "c2-legal": ["must and should"],
 }

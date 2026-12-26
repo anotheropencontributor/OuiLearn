@@ -177,10 +177,12 @@ PLURALS = {
     "mères-grand": "lx-mere-grand-noun",
     "messeigneurs": "lx-monseigneur-noun",
     "monts-de-piété": "lx-mont-de-piete-noun",
+    "mots-clics": "qc-mot-clic",
     "pare-feux": "lx-pare-feu-noun",
     "petits-déjeuners": "breakfast",
     "ponts-levis": "lx-pont-levis-noun",
     "pots-de-vin": "lx-pot-de-vin-noun",
+    "walkies-talkies": "qc-walkie-talkie",
     # Adjectives in -al: Lexique has the feminine alone, or one of two plurals that are both right.
     "boréals": "lx-boreal-adj",
     "choraux": "lx-choral-adj",

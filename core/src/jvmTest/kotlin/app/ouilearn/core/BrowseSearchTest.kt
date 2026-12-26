@@ -166,10 +166,12 @@ class BrowseSearchTest {
     @Test
     fun aMeaningWithABracketIsReadWithItAndWithout() {
         val hand = "to give (someone) a hand, to help (out)"
-        assertEquals(listOf("to give someone a hand", "to help out"), BrowseSearch.phraseMeanings(hand, whole = true))
-        assertEquals(listOf("to give a hand", "to help"), BrowseSearch.phraseMeanings(hand, whole = false))
-        assertEquals(listOf("to run for office, or not"), BrowseSearch.phraseMeanings("to run (for office, or not); to fly", whole = true))
-        assertEquals(emptyList(), BrowseSearch.phraseMeanings("to help", whole = true))
+        assertEquals(listOf("to give someone a hand", "to help out"), BrowseSearch.phraseMeanings(hand).whole)
+        assertEquals(listOf("to give a hand", "to help"), BrowseSearch.phraseMeanings(hand).shortened)
+        assertEquals(listOf("to run for office, or not"), BrowseSearch.phraseMeanings("to run (for office, or not); to fly").whole)
+        // One word is found in the search text as it is.
+        assertEquals(listOf("to run"), BrowseSearch.phraseMeanings("to run (for office, or not); help (out)").shortened)
+        assertEquals(emptyList(), BrowseSearch.phraseMeanings("to help").whole)
     }
 
     /** What a construction takes isn't its name: « nom » is not « tenir à + infinitif / nom ». */

@@ -58,6 +58,7 @@ import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_tenses_title
 import app.ouilearn.ui.res.conj_type_instead
 import app.ouilearn.ui.res.conj_title
+import app.ouilearn.ui.res.draft_title
 import app.ouilearn.ui.res.edit_gender_help
 import app.ouilearn.ui.res.edit_more
 import app.ouilearn.ui.res.gender_feminine_endings
@@ -549,8 +550,14 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         if (folded) click(Res.string.edit_more)
         capture("new-card-details")
         scrollCapture("new-card-details", 3)
+        // Leaves a draft, which Today offers and the form has again.
         back()
+        click(Res.string.nav_today)
+        click(Res.string.action_add_card)
+        waitFor(Res.string.draft_title)
+        capture("new-card-draft")
         click(Res.string.action_discard)
+        back()
     }
 
     private fun study() {

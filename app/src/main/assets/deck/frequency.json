@@ -1,6 +1,6 @@
 {
  "id": "frequency",
- "version": 57,
+ "version": 58,
  "name": "Most frequent words",
  "license": "CC BY-SA 4.0. Adapted from Lexique 4.15 (New, Pallier et al.; frequencies and genders) and from English and French Wiktionary via Kaikki.org (wiktextract, Tatu Ylonen; glosses, examples, synonyms, and opposites), with corrections and additions by OuiLearn, among them many examples. See docs/LICENSING.md.",
  "entries": [
@@ -9342,6 +9342,10 @@
      "term": "nouba",
      "register": "familier",
      "region": "fr"
+    },
+    {
+     "term": "party",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -16404,6 +16408,11 @@
      "term": "tonton",
      "register": "familier",
      "region": "fr"
+    },
+    {
+     "term": "mononcle",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -24426,6 +24435,12 @@
      "fr": "Nous avons gagné le match !",
      "en": "We won the match!"
     }
+   ],
+   "synonyms": [
+    {
+     "term": "joute",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -25296,6 +25311,10 @@
     {
      "term": "fringue",
      "register": "familier"
+    },
+    {
+     "term": "linge",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -26268,6 +26287,11 @@
      "term": "tata",
      "register": "familier",
      "region": "fr"
+    },
+    {
+     "term": "matante",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "accept": [
@@ -28560,6 +28584,12 @@
      "fr": "Il a acheté un costume pour le mariage.",
      "en": "He bought a suit for the wedding."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "habit",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -29934,6 +29964,12 @@
    ],
    "accept": [
     "rock"
+   ],
+   "synonyms": [
+    {
+     "term": "roche",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -36079,6 +36115,12 @@
    "antonyms": [
     {
      "term": "superficiel"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "creux",
+     "region": "qc"
     }
    ]
   },
@@ -48922,6 +48964,14 @@
    ],
    "accept": [
     "waste"
+   ],
+   "synonyms": [
+    {
+     "term": "vidanges",
+     "card": "lx-vidange-noun",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -49677,6 +49727,11 @@
     {
      "term": "dégobiller",
      "register": "familier"
+    },
+    {
+     "term": "renvoyer",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -51859,6 +51914,12 @@
     "cubby",
     "cubbyhole",
     "pigeonhole"
+   ],
+   "synonyms": [
+    {
+     "term": "case",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -53058,6 +53119,12 @@
    ],
    "accept": [
     "cabinet"
+   ],
+   "synonyms": [
+    {
+     "term": "garde-robe",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -57899,6 +57966,10 @@
    "synonyms": [
     {
      "term": "querelle"
+    },
+    {
+     "term": "chicane",
+     "region": "qc"
     }
    ],
    "examples": [
@@ -60265,7 +60336,7 @@
    "term": "lutte",
    "en": [
     "struggle, fight, battle",
-    "wrestling"
+    "wrestling (in Québec, professional wrestling too)"
    ],
    "pos": "nom",
    "rank": 2201,
@@ -60282,6 +60353,10 @@
    "synonyms": [
     {
      "term": "combat"
+    },
+    {
+     "term": "catch",
+     "region": "fr"
     }
    ]
   },
@@ -61468,6 +61543,12 @@
    ],
    "accept": [
     "flat area"
+   ],
+   "synonyms": [
+    {
+     "term": "cabaret",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -65081,6 +65162,12 @@
     {
      "fr": "Le port n'est plus qu'à trois milles.",
      "en": "The port is only three nautical miles away now."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "mile",
+     "region": "fr"
     }
    ]
   },
@@ -73916,6 +74003,13 @@
      "fr": "N'oublie pas de verrouiller la porte.",
      "en": "Don't forget to lock the door."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "barrer",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -76668,6 +76762,12 @@
    ],
    "accept": [
     "bashful"
+   ],
+   "synonyms": [
+    {
+     "term": "gêné",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -94475,6 +94575,12 @@
    "accept": [
     "travel trailer",
     "camper"
+   ],
+   "synonyms": [
+    {
+     "term": "roulotte",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -97421,6 +97527,12 @@
    "explicitAnswers": [
     "(Québec, vulgar, un batte) penis",
     "dick"
+   ],
+   "synonyms": [
+    {
+     "term": "bâton",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -101081,6 +101193,12 @@
      "fr": "Ce puzzle a mille pièces.",
      "en": "This jigsaw puzzle has a thousand pieces."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "casse-tête",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -101744,11 +101862,8 @@
    "synonyms": [
     {
      "term": "gomme à mâcher",
-     "region": "qc"
-    },
-    {
-     "term": "gomme",
-     "region": "qc"
+     "region": "qc",
+     "card": "gomme"
     }
    ],
    "tags": [
@@ -104107,6 +104222,11 @@
     {
      "fr": "Les horaires des trains ont changé.",
      "en": "The train timetables have changed."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "emploi du temps"
     }
    ]
   },
@@ -113704,6 +113824,13 @@
    "accept": [
     "men's underwear",
     "pants"
+   ],
+   "synonyms": [
+    {
+     "term": "bobettes",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -115710,6 +115837,11 @@
    "synonyms": [
     {
      "term": "oncle"
+    },
+    {
+     "term": "mononcle",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -120831,6 +120963,12 @@
      "fr": "Les examens du premier semestre approchent.",
      "en": "The first-semester exams are coming up."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "session",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -123498,6 +123636,12 @@
      "fr": "Un cerf a traversé la route devant nous.",
      "en": "A deer crossed the road in front of us."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "chevreuil",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -123643,6 +123787,12 @@
     {
      "fr": "Elle prépare un master en biologie.",
      "en": "She's doing a master's degree in biology."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "maîtrise",
+     "region": "qc"
     }
    ]
   },
@@ -130930,6 +131080,12 @@
     "stuffed toy",
     "teddy",
     "teddy bear"
+   ],
+   "synonyms": [
+    {
+     "term": "toutou",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -132507,6 +132663,12 @@
    "accept": [
     "TV remote",
     "remote"
+   ],
+   "synonyms": [
+    {
+     "term": "manette",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -137594,6 +137756,12 @@
     {
      "fr": "Les enfants ont déballé leurs cadeaux en une minute.",
      "en": "The children unwrapped their presents in one minute."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "développer",
+     "region": "qc"
     }
    ]
   },
@@ -146730,6 +146898,11 @@
    "synonyms": [
     {
      "term": "SDF"
+    },
+    {
+     "term": "itinérant",
+     "card": "lx-itinerant-adj",
+     "region": "qc"
     }
    ]
   },
@@ -158490,6 +158663,12 @@
     "dry cleaner",
     "dry cleaning",
     "cleaners"
+   ],
+   "synonyms": [
+    {
+     "term": "nettoyeur",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -167053,6 +167232,12 @@
      "fr": "Le ferry part à huit heures du matin.",
      "en": "The ferry leaves at eight in the morning."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "traversier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -170423,6 +170608,12 @@
      "fr": "Mon frère adore regarder le catch à la télé.",
      "en": "My brother loves watching wrestling on TV."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "lutte",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -170580,6 +170771,11 @@
     {
      "term": "chewing-gum",
      "region": "fr"
+    },
+    {
+     "term": "efface",
+     "register": "familier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -170848,6 +171044,12 @@
      "fr": "Au golf, les distances se mesurent en yards.",
      "en": "In golf, distances are measured in yards."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "verge",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -171056,7 +171258,14 @@
      "fr": "La banque a une hypothèque sur la maison.",
      "en": "The bank has a mortgage on the house."
     }
-   ]
+   ],
+   "synonyms": [
+    {
+     "term": "prêt immobilier",
+     "region": "fr"
+    }
+   ],
+   "notes": "In France, « une hypothèque » is the security for a loan, not the loan itself. In Québec, people say it for both, though the exact term for the loan is « un prêt hypothécaire »."
   },
   {
    "id": "lx-minorite-noun",
@@ -173963,7 +174172,7 @@
    "level": "B1",
    "term": "crèche",
    "en": [
-    "day nursery, crèche",
+    "(France) day nursery, crèche",
     "Nativity scene, crib"
    ],
    "pos": "nom",
@@ -173982,6 +174191,16 @@
     "daycare",
     "daycare centre",
     "nursery"
+   ],
+   "synonyms": [
+    {
+     "term": "garderie",
+     "region": "qc"
+    },
+    {
+     "term": "centre de la petite enfance",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -176781,6 +177000,12 @@
      "fr": "Les enfants jouent à cache-cache dans le jardin.",
      "en": "The children are playing hide and seek in the garden."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "cachette",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -179487,7 +179712,8 @@
    "level": "B1",
    "term": "garderie",
    "en": [
-    "day care, day-care centre, nursery"
+    "(Québec) day care, day-care centre, nursery",
+    "(France) care before and after school"
    ],
    "pos": "nom",
    "rank": 6995,
@@ -179499,17 +179725,29 @@
     {
      "term": "centre de la petite enfance",
      "region": "qc"
+    },
+    {
+     "term": "crèche",
+     "region": "fr"
     }
    ],
    "examples": [
     {
      "fr": "Je vais chercher mon fils à la garderie.",
-     "en": "I'm going to pick up my son from nursery."
+     "en": "I'm going to pick up my son from nursery.",
+     "region": "qc"
+    },
+    {
+     "fr": "Après l'école, elle reste à la garderie jusqu'à dix-huit heures.",
+     "en": "After school, she stays in after-school care until six o'clock.",
+     "region": "fr"
     }
    ],
    "accept": [
     "childcare",
-    "crèche"
+    "crèche",
+    "after-school care",
+    "after-school club"
    ]
   },
   {
@@ -184911,6 +185149,16 @@
    ],
    "tags": [
     "fréquence"
+   ],
+   "synonyms": [
+    {
+     "term": "tante"
+    },
+    {
+     "term": "matante",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -191757,6 +192005,12 @@
      "fr": "Mon ordinateur est couvert d'autocollants.",
      "en": "My computer is covered in stickers."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "collant",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -191839,6 +192093,12 @@
    ],
    "accept": [
     "scatterbrained"
+   ],
+   "synonyms": [
+    {
+     "term": "lunatique",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -198302,6 +198562,12 @@
     "roller skate",
     "roller skates",
     "roller skating"
+   ],
+   "synonyms": [
+    {
+     "term": "patin à roues alignées",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -199609,6 +199875,12 @@
      "fr": "Prends un sweat, il fait frais.",
      "en": "Take a sweatshirt, it's chilly.",
      "region": "fr"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "coton ouaté",
+     "region": "qc"
     }
    ]
   },
@@ -204012,6 +204284,12 @@
     "to repeat",
     "to repeat a grade",
     "to resit a year"
+   ],
+   "synonyms": [
+    {
+     "term": "doubler",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -205737,6 +206015,11 @@
    "synonyms": [
     {
      "term": "autocaravane"
+    },
+    {
+     "term": "motorisé",
+     "region": "qc",
+     "card": "lx-motorise-adj"
     }
    ],
    "region": "fr",
@@ -206832,6 +207115,12 @@
      "fr": "J'ai porté mon manteau chez le nettoyeur.",
      "en": "I took my coat to the dry cleaner's.",
      "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "pressing",
+     "region": "fr"
     }
    ]
   },
@@ -218526,6 +218815,13 @@
      "fr": "Le bébé s'est endormi dans la poussette.",
      "en": "The baby fell asleep in the pushchair."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "carrosse",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -224641,6 +224937,10 @@
     },
     {
      "term": "caddy"
+    },
+    {
+     "term": "panier",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -224952,6 +225252,12 @@
    "accept": [
     "ice skating rink",
     "rink"
+   ],
+   "synonyms": [
+    {
+     "term": "aréna",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -226037,7 +226343,7 @@
    "level": "C1",
    "term": "morue",
    "en": [
-    "cod"
+    "cod (in France, mostly salted or dried)"
    ],
    "pos": "nom",
    "rank": 8907,
@@ -226057,6 +226363,12 @@
     {
      "fr": "La morue séchée se conserve longtemps.",
      "en": "Dried cod keeps for a long time."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "cabillaud",
+     "region": "fr"
     }
    ]
   },
@@ -235032,6 +235344,12 @@
    ],
    "accept": [
     "beets"
+   ],
+   "synonyms": [
+    {
+     "term": "bette",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -235134,6 +235452,11 @@
     {
      "fr": "Elle a passé trois jours en réa.",
      "en": "She spent three days in intensive care."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "réanimation"
     }
    ]
   },
@@ -239539,6 +239862,12 @@
      "fr": "Nous avons pique-niqué dans une clairière.",
      "en": "We had a picnic in a clearing."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "éclaircie",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -242667,6 +242996,12 @@
    "accept": [
     "capsicum",
     "pepper"
+   ],
+   "synonyms": [
+    {
+     "term": "piment",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -247341,6 +247676,10 @@
    "synonyms": [
     {
      "term": "beignet"
+    },
+    {
+     "term": "beigne",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -247483,6 +247822,10 @@
     {
      "term": "mixer",
      "region": "fr"
+    },
+    {
+     "term": "mélangeur",
+     "region": "qc"
     }
    ],
    "accept": [
@@ -250513,6 +250856,12 @@
    ],
    "accept": [
     "sled"
+   ],
+   "synonyms": [
+    {
+     "term": "glissade",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -252054,6 +252403,17 @@
     {
      "fr": "On lui a passé une camisole de force.",
      "en": "They put a straitjacket on him."
+    },
+    {
+     "fr": "Il porte une camisole sous sa chemise.",
+     "en": "He's wearing a vest under his shirt.",
+     "region": "qc"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "débardeur",
+     "region": "fr"
     }
    ]
   },
@@ -252103,6 +252463,10 @@
    "synonyms": [
     {
      "term": "mini-fourgon"
+    },
+    {
+     "term": "monospace",
+     "region": "fr"
     }
    ],
    "accept": [
@@ -261397,6 +261761,12 @@
      "fr": "Elle met du miel dans son porridge.",
      "en": "She puts honey in her porridge."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "gruau",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -261580,6 +261950,12 @@
     {
      "fr": "Il a lancé son palet tout près de la cible.",
      "en": "He threw his quoit very close to the target."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "rondelle",
+     "region": "qc"
     }
    ]
   },
@@ -262534,6 +262910,12 @@
     {
      "fr": "Passe la serpillière, le sol colle.",
      "en": "Mop the floor, it's sticky."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "vadrouille",
+     "region": "qc"
     }
    ]
   },
@@ -269289,6 +269671,12 @@
     {
      "fr": "Elle a fait trois strikes de suite.",
      "en": "She got three strikes in a row."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "abat",
+     "region": "qc"
     }
    ]
   },
@@ -280829,6 +281217,12 @@
      "en": "He's hiding a love bite under his scarf.",
      "region": "fr"
     }
+   ],
+   "synonyms": [
+    {
+     "term": "sucette",
+     "region": "fr"
+    }
    ]
   },
   {
@@ -284380,6 +284774,12 @@
      "fr": "Il n'y a plus d'agrafes dans le tiroir.",
      "en": "There are no staples left in the drawer."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "broche",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -286597,6 +286997,12 @@
      "fr": "Mets ta chemise sur un cintre.",
      "en": "Put your shirt on a coat hanger."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "support",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -287461,6 +287867,12 @@
     {
      "fr": "Le teinturier plongeait la laine dans une cuve de teinture bleue.",
      "en": "The dyer dipped the wool in a vat of blue dye."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "nettoyeur",
+     "region": "qc"
     }
    ]
   },
@@ -292556,6 +292968,12 @@
      "fr": "Un grillon chante dans la cuisine.",
      "en": "A cricket is chirping in the kitchen."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "criquet",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -293964,6 +294382,10 @@
    "synonyms": [
     {
      "term": "pénis"
+    },
+    {
+     "term": "yard",
+     "region": "fr"
     }
    ],
    "examples": [
@@ -304151,6 +304573,11 @@
      "fr": "Depuis la faillite, ils sont dans la mouise.",
      "en": "Since the bankruptcy, they've been living in poverty."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "pétrin"
+    }
    ]
   },
   {
@@ -306188,6 +306615,13 @@
      "fr": "Tantine nous a envoyé un colis de Noël.",
      "en": "Auntie sent us a Christmas parcel."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "matante",
+     "register": "familier",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -306535,6 +306969,11 @@
     {
      "fr": "Enlève tes godasses avant d'entrer !",
      "en": "Take your shoes off before you come in!"
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "chaussure"
     }
    ]
   },
@@ -315199,6 +315638,12 @@
     {
      "fr": "Elle a perdu sa pagaie dans les rapides.",
      "en": "She lost her paddle in the rapids."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "aviron",
+     "region": "qc"
     }
    ]
   },
@@ -327235,6 +327680,12 @@
      "fr": "Ce pain est fait avec de la farine de gruau.",
      "en": "This bread is made with fine wheat flour."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "porridge",
+     "region": "fr"
+    }
    ]
   },
   {
@@ -327278,6 +327729,10 @@
     {
      "term": "kinésithérapeute",
      "region": "fr"
+    },
+    {
+     "term": "physiothérapeute",
+     "region": "qc"
     }
    ],
    "examples": [
@@ -327289,7 +327744,8 @@
    "accept": [
     "physical therapist",
     "physiotherapist"
-   ]
+   ],
+   "region": "fr"
   },
   {
    "id": "lx-lagon-noun",
@@ -330744,6 +331200,12 @@
      "fr": "Les courgettes sont en promotion cette semaine.",
      "en": "Courgettes are on special offer this week."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "zucchini",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -331810,6 +332272,12 @@
     {
      "fr": "Une citronnade bien fraîche, s'il vous plaît.",
      "en": "A nice cold lemon squash, please."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "limonade",
+     "region": "qc"
     }
    ]
   },
@@ -336442,6 +336910,13 @@
     {
      "fr": "Il promène le bébé dans son landau.",
      "en": "He's taking the baby out in its pram."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "carrosse",
+     "register": "familier",
+     "region": "qc"
     }
    ]
   },
@@ -346508,6 +346983,10 @@
     {
      "term": "sweat",
      "region": "fr"
+    },
+    {
+     "term": "coton ouaté",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -351638,6 +352117,12 @@
      "fr": "On trempe les nems dans la sauce.",
      "en": "You dip the spring rolls in the sauce."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "rouleau impérial",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -353854,6 +354339,10 @@
     {
      "term": "talkie-walkie",
      "region": "fr"
+    },
+    {
+     "term": "walkie-talkie",
+     "region": "qc"
     }
    ],
    "tags": [
@@ -361176,7 +361665,7 @@
    "level": "C2",
    "term": "vide-grenier",
    "en": [
-    "car boot sale (UK), garage sale (US)"
+    "car boot sale (UK), community garage sale (US)"
    ],
    "pos": "nom",
    "rank": 14590,
@@ -361190,6 +361679,16 @@
      "fr": "On vend nos vieux jouets au vide-grenier.",
      "en": "We're selling our old toys at the car boot sale."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "vente de garage",
+     "region": "qc"
+    }
+   ],
+   "accept": [
+    "flea market",
+    "garage sale"
    ]
   },
   {
@@ -365916,6 +366415,13 @@
      "en": "They're crossing the country in a motorhome.",
      "region": "qc"
     }
+   ],
+   "synonyms": [
+    {
+     "term": "camping-car",
+     "region": "fr",
+     "card": "lx-camping-car-noun"
+    }
    ]
   },
   {
@@ -368146,6 +368652,12 @@
     {
      "fr": "Avec quatre enfants, ils ont dû acheter un monospace.",
      "en": "With four children, they had to buy a people carrier."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "fourgonnette",
+     "region": "qc"
     }
    ]
   },
@@ -396768,6 +397280,12 @@
      "fr": "Le chasse-neige est passé avant l'aube.",
      "en": "The snowplough came through before dawn."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "charrue",
+     "region": "qc"
+    }
    ]
   },
   {
@@ -421715,6 +422233,15 @@
      "fr": "Pépé somnole dans son rocking-chair.",
      "en": "Grandad is dozing in his rocking chair."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "chaise berçante",
+     "region": "qc"
+    },
+    {
+     "term": "fauteuil à bascule"
+    }
    ]
   },
   {
@@ -442506,6 +443033,12 @@
      "fr": "Le plombier a changé le mélangeur de l'évier.",
      "en": "The plumber replaced the mixer tap on the sink."
     }
+   ],
+   "synonyms": [
+    {
+     "term": "mixeur",
+     "region": "fr"
+    }
    ]
   },
   {
@@ -456752,7 +457285,7 @@
    ],
    "examples": [
     {
-     "fr": "La petite suce un berlingot à la menthe.",
+     "fr": "La fillette suce un berlingot à la menthe.",
      "en": "The little girl is sucking a mint boiled sweet."
     }
    ]
@@ -480176,6 +480709,10 @@
    "synonyms": [
     {
      "term": "croc-en-jambe"
+    },
+    {
+     "term": "jambette",
+     "region": "qc"
     }
    ],
    "region": "fr",
@@ -482084,6 +482621,12 @@
     {
      "fr": "Le cabillaud est servi avec des pommes de terre.",
      "en": "The cod is served with potatoes."
+    }
+   ],
+   "synonyms": [
+    {
+     "term": "morue",
+     "region": "qc"
     }
    ]
   },

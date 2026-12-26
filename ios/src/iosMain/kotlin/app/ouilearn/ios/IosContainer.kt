@@ -137,7 +137,7 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
             assets = BundleAssets,
             files = IosDocumentFiles,
             versionName = appVersionName(),
-            store = { name -> FileKeyValueStore("${if (name == AppData.LOOKED_UP) deviceFolder else appFolder}/$name.json") },
+            store = { name -> FileKeyValueStore("${if (name == AppData.LOOKED_UP || name == AppData.FORM_DRAFTS) deviceFolder else appFolder}/$name.json") },
             log = { message, error -> println("OuiLearn: $message: $error") },
             databaseFile = databaseFile,
         )

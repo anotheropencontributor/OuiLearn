@@ -250,7 +250,7 @@ class LearnAndBrowseTest {
         }
     }
 
-    /** The tab a card is written from stands beside it in the folded sidebar, and a click there asks before the card goes. */
+    /** The tab a card is written from stands beside it in the folded sidebar, and a click there leaves a draft. */
     @Test
     fun aHalfWrittenCardIsntLostToTheTabItCameFrom() = withApp { app ->
         runDesktopComposeUiTest(width = 1440, height = 900) {
@@ -260,18 +260,19 @@ class LearnAndBrowseTest {
                 click("Add a card")
                 waitFor("Save")
                 search("dépanneur")
-                click(tab)
-                waitFor("Discard changes?")
-                // The page's own cross is called Cancel too.
-                onNode(hasText("Cancel") and hasClickAction()).performClick()
-                waitForIdle()
-                // Nor is it lost under the search.
+                // Under the search it stays open.
                 click("Search")
                 waitFor("Find a word in French")
                 click(tab)
                 waitFor("dépanneur")
                 click(tab)
+                waitFor("Draft kept")
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Save")).fetchSemanticsNodes().isEmpty() }
+                click("Add a card")
+                waitFor("dépanneur")
                 click("Discard")
+                waitFor("Draft discarded")
+                click(tab)
                 waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Save")).fetchSemanticsNodes().isEmpty() }
             }
         }

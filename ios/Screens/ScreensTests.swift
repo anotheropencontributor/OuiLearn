@@ -48,9 +48,9 @@ final class ScreensTests: XCTestCase {
             shoot("setup-check")
             press("Next")
         }
-        press("Learn my first word")
+        press("Try a first card")
         // The cards are put in place while setup is open, which can take a while on a first start.
-        XCTAssertTrue(appears(button("Show answer"), within: 120), "the first word shows")
+        XCTAssertTrue(appears(button("Show answer"), within: 120), "the first card shows")
         shoot("setup-word")
         press("Show answer")
         shoot("setup-word-answer")
@@ -307,7 +307,6 @@ final class ScreensTests: XCTestCase {
         shoot("card-from-sheet")
         app.navigationBars.buttons.firstMatch.tap()
         sleep(2)
-        if button("Discard").exists { press("Discard") }
         app.tabBars.buttons.element(boundBy: 0).tap()
         sleep(2)
         XCTAssertTrue(tap(labelStartingWith: "Study"), "Today still leads to a session")

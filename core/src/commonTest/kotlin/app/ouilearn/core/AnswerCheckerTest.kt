@@ -22,9 +22,13 @@ import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
+import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.core.text.Punctuation
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTime
 
 class AnswerCheckerTest {
     private val checker = AnswerChecker()
@@ -996,5 +1000,22 @@ class AnswerCheckerTest {
         // The accent goes on the first word alone, and only where the answer has it.
         val has = Entry(id = "h", type = EntryType.Sentence, level = Level.A1, term = "Il a faim.", en = listOf("He's hungry."))
         assertEquals(Verdict.Wrong, checker.checkFrench("Il à faim.", has, Region.France).verdict)
+    }
+
+    /** All of it takes about a second. When the whole page was read, an iPhone took minutes. */
+    @Test
+    fun aPastedPageIsJudgedAtOnce() {
+        val spaced = "l' école est ce que vas tu ".repeat(10_000)
+        val english = "I do have a ' cat and it is a dog ".repeat(10_000)
+        val took = measureTime {
+            assertEquals(Verdict.Wrong, checker.checkFrench(spaced, oasis, Region.France).verdict)
+            assertEquals(Verdict.Wrong, checker.checkFrench(spaced, inLove, Region.France).verdict)
+            assertEquals(Verdict.Wrong, checker.checkHeard(spaced, inLove, Region.France, soundsLike = emptyList()).verdict)
+            assertEquals(Verdict.Wrong, checker.checkEnglish(english, inLove).verdict)
+            BrowseSearch(spaced)
+        }
+        assertTrue(took < 60.seconds, "$took")
+        assertEquals(Verdict.Correct, checker.checkFrench(" ".repeat(5_000) + "une oasis", oasis, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkEnglish("\n".repeat(5_000) + "oasis", oasis).verdict)
     }
 }

@@ -23,6 +23,7 @@ import app.ouilearn.OuiLearnActivity
 import app.ouilearn.data.Settings
 import java.time.LocalTime
 import java.time.ZonedDateTime
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
@@ -97,15 +98,15 @@ class ReminderOnceTest {
     fun oneAlarmWaitsForTheNextReminder() {
         val now = ZonedDateTime.now()
         val times = listOf(now.minusHours(2), now.plusHours(3), now.plusHours(6)).map { it.hour * 60 + it.minute }
+        val next = times.minOf { Reminders.nextAt(now, it) }
+        // The app sets it by itself once the settings are saved, a moment later.
         save { it.copy(reminderTimes = times) }
-        Reminders.apply(app, settings())
+        waitFor { waiting().singleOrNull()?.triggerAtMs == next }
         val alarm = waiting().single()
         assertEquals(AlarmManager.RTC_WAKEUP, alarm.type)
         assertTrue(alarm.isAllowWhileIdle)
-        assertEquals(times.minOf { Reminders.nextAt(now, it) }, alarm.triggerAtMs)
         save { it.copy(remindersEnabled = false) }
-        Reminders.apply(app, settings())
-        assertEquals(0, waiting().size)
+        waitFor { waiting().isEmpty() }
     }
 
     /** After a flight west, the alarm set at home goes off in the early afternoon. */
@@ -121,14 +122,21 @@ class ReminderOnceTest {
 
     private fun waiting() = alarms.scheduledAlarms.filter { shadowOf(it.operation).savedIntent.component?.className == ReminderAlarmReceiver::class.java.name }
 
+    private fun waitFor(condition: () -> Boolean) = runBlocking {
+        withTimeout(30_000) {
+            while (!condition()) {
+                shadowOf(Looper.getMainLooper()).idle()
+                delay(20)
+            }
+        }
+    }
+
     private fun alarm() = runBlocking { Reminders.onAlarm(app) }
 
     private fun job() {
         runBlocking { TestListenableWorkerBuilder<ReminderWorker>(app).build().doWork() }
         shadowOf(Looper.getMainLooper()).idle()
     }
-
-    private fun settings() = runBlocking { app.container.settings.current() }
 
     private fun save(change: (Settings) -> Settings) = runBlocking { app.container.settings.update(change) }
 }

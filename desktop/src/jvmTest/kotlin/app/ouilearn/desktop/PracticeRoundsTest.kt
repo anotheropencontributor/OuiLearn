@@ -248,7 +248,7 @@ class PracticeRoundsTest : RoundTests() {
     @Test
     fun aMistakesRoundScoresFirstTriesAndCountsAsRightWhatTheLearnerSaysWas() {
         val mistakes = runBlocking { container.content.mistakes().mistakes }
-        val mistake = mistakes.first { m -> m.drills.size >= 3 && m.drills.count { !it.isChoice } >= 1 && m.drills.map { it.prompt }.toSet().size == m.drills.size }
+        val mistake = mistakes.first { m -> m.drills.size >= 3 && m.drills.any { !it.isChoice } && m.drills.any { it.isChoice } && m.drills.map { it.prompt }.toSet().size == m.drills.size }
         val byPrompt = mistake.drills.associateBy { plain(it.prompt) }
         play({ DrillScreen(mistake.id, onBack = {}, onOpenMistake = {}) }) {
             val size = mistake.drills.size
@@ -294,9 +294,53 @@ class PracticeRoundsTest : RoundTests() {
             }
             assertTrue(shows("${size - missed.size} out of $size"))
             assertEquals(size + missed.size, place)
-            assertEquals(missed.isNotEmpty(), shows("One to look at again"))
-            assertEquals(missed.isNotEmpty(), shows("Right when it came back"))
+            assertTrue(shows("One to look at again"))
+            assertTrue(shows("Right when it came back"))
             assertEquals(1, container.activityProgress.totals.value.mistakeDrills)
+            // What was missed is a round of its own, which isn't another drill done.
+            press("Practise what you missed")
+            waitForIdle()
+            assertTrue(shows("1 of 1") && plain(missed.single().prompt) in texts(), "${texts()}")
+            leaveAndComeBack(closed = true)
+            waitUntil(timeoutMillis = 30_000) { shows("1 of 1") }
+            press(missed.single().answer)
+            waitForIdle()
+            press("Next")
+            waitForIdle()
+            assertTrue(shows("1 out of 1") && !shows("Practise what you missed"), "${texts()}")
+            assertEquals(1, container.activityProgress.totals.value.mistakeDrills)
+            press("Another round")
+            waitForIdle()
+            assertTrue(shows("1 of $size"), "${texts()}")
+        }
+    }
+
+    @Test
+    fun goingOverAMixLeavesItsResult() {
+        val drills = runBlocking { container.content.mistakes().mistakes }.flatMap { it.drills }.groupBy { plain(it.prompt) }
+        play({ DrillScreen(null, onBack = {}, onOpenMistake = {}) }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 12") }
+            /** Asks for the answer to every typed question and gets the choices wrong the first time. */
+            fun answerAll(right: Boolean) {
+                while (!shows("Another round")) {
+                    val on = texts()
+                    val drill = on.firstNotNullOf { drills[it] }.first { d -> d.choices.all { plain(it) in on } }
+                    press(if (!drill.isChoice) "Show answer" else if (right) drill.answer else drill.choices.first { it != drill.answer })
+                    waitForIdle()
+                    press("Next")
+                    waitForIdle()
+                }
+            }
+            answerAll(right = false)
+            assertTrue(shows("0 out of 12"), "${texts()}")
+            fun result() = runBlocking { container.settings.current() }.trainerResults[Trainer.Mistakes]
+            waitUntil(timeoutMillis = 30_000) { result() != null }
+            val kept = result()
+            press("Practise what you missed")
+            waitForIdle()
+            assertTrue(shows("1 of 12"), "${texts()}")
+            answerAll(right = true)
+            assertEquals(kept, result())
         }
     }
 

@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.1.0 (versionCode 30)
 
-Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). There are 26 new lessons, 22 new texts, and more than 250 new expressions, constructions, and linking phrases. The lessons are in a new order, so that each one builds on those before it. A word's page leads to its synonyms, to the expressions that use it, and to the lessons and texts where it comes up. You can also paste a word list from class and turn it into cards.
+Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). There are 37 new lessons, 22 new texts, and more than 250 new expressions, constructions, and linking phrases. The lessons are in a new order, so that each one builds on those before it. A word's page leads to its synonyms, to the expressions that use it, and to the lessons and texts where it comes up. You can also paste a word list from class and turn it into cards.
 
 Your progress stays as it is.
 
@@ -21,6 +21,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer.
 - The words were checked again at every level. Meanings that were unclear, incomplete, or in an unhelpful order are corrected, and synonyms and opposites that didn't fit are gone.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
+- More than sixty words and expressions that belong to one region have a card of their own, such as « walkie-talkie », « efface », « melon d'eau », and « aréna » for Québec, or « carte bleue » and « faire la manche » for France. Each is linked to what the other region says. More pairs lead to each other from both sides, such as « pressing » and « nettoyeur ».
 - Nearly 70 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, they no longer come up as new cards. Those you've started stay in your reviews, and **Exclude it again** on a card's page stops them.
 - If an earlier update paused words you had started, because they are now marked as said in the other region only, **Today** tells you once. You can see them and keep them in your reviews.
 
@@ -40,7 +41,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The words you looked up in the last week are listed in Browse and in the search. You can also keep them until you clear them, or not at all. The list stays on your device and is never in a backup.
 - The search understands more English. "But" and "because" show « mais » and « parce que » at or near the top, and "went", "wolves", and "bigger" find « aller », « loup », and « grand ». Whole sentences such as "I love you" or "What is your name?" show how to say them in French first.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un ». « Rendez vous » and « aujourdhui » find « rendez-vous » and « aujourd'hui ».
-- The search finds topics by their name or by what is in them, such as "pharmacy". The name of a grammar point, such as « subjonctif », shows the point first.
+- The search finds topics by their name or by what is in them, such as "pharmacy", and a situation by what it is for: "walk into a shop" leads to **Saying hello**. The name of a grammar point, such as « subjonctif », shows the point first.
 - A topic's page also has its lessons and reading texts. Lessons, common mistakes, and the end of a reading text lead to the grammar they show.
 - In **Progress**, the number of words you know and each level open the words they count.
 - « En » and other small words that the word list left out are back.
@@ -53,8 +54,10 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Four more at A1 and A2 teach how French sounds: the letters you don't say, the nasal vowels of « un bon vin blanc », plurals such as « gâteaux » and « journaux », and the liaison, as in « les amis ». They say where France and Québec sound different.
 - Six at A2 and B1 are about « tout » and « tous », « savoir » and « connaître », adverbs, verbs followed by « à » or « de », « plusieurs », « chaque », and « aucun », and « lequel » and « celui-ci ».
 - Twelve lessons from B1 to C2 teach expressions. They cover proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, numbers, the news, ways to say how something was done, and old words that live on in one phrase.
-- **Grammar** in Browse has twelve more points and a new group, **Sounds**. A point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
+- Eleven lessons are for the advanced levels (CEFR C1 and C2). They teach shades of cause, writing a synthesis, adjectives that change meaning with their place, verbs that take « à » or « de », words that go together, time clauses, English words in French, difficult agreements, giving a speech, leaving out the article, and free indirect speech.
+- **Grammar** in Browse has sixteen more points and a new group, **Sounds**. A point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
 - The explanations in the lessons and common mistakes are clearer, and name every tense and mood in French, with a short hint in English the first time. The right choice no longer stands out because it is the longest.
+- After a lesson, a round of common mistakes, or a round on a grammar point, **Practise what you missed** asks only the questions you got wrong. Your score stays as it is.
 - **Another round** has at least three pieces to put in order, and takes other good orders of the words.
 - A lesson you open through a link no longer takes the place of the unfinished one on **Today**.
 - Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed.
@@ -74,6 +77,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - After a long break, when many reviews are waiting, OuiLearn asks once whether to spread them over several days. No card's schedule changes, and you can stop at any time.
 - When you have more reviews than your daily maximum, OuiLearn asks once whether you'd like fewer new words a day. Nothing changes unless you say yes.
 - A ready-made routine for your first two weeks adds a lesson, a short text, or some practice to the flashcards on most days, chosen for your level. If you're new, you find it in **Progress**, and it's always in **My routines**.
+- A week off in a routine with dates no longer ends your days in a row. Its days are rest days, and **Today** and **Progress** say so. To give a class a week off, leave the week without steps and keep its date.
 - If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs, and **Today** offers lessons until you've done three.
 - When you miss a word that is easily mixed up with another, the end of the session says what tells them apart and leads to the other word. If there is a common mistake about the word instead, it leads to that.
 - At the end of a session, OuiLearn can suggest a text at your level that uses some of the words you've just studied.
@@ -120,9 +124,11 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### Backups and your data
 
+- A card, a text of your own, a word list, or a pasted routine that you haven't saved is kept as a draft when you leave the page or the app closes. The page has it when you open it again, and **Today** offers it if the app closed over it. **Discard** throws it away, and can be undone. Drafts stay on your device and aren't in your backups.
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
 - If the file with your progress is damaged, OuiLearn says so, keeps the file, and leads you to your backup. On Android it used to start again empty without a word, and on a computer it didn't open. Backups made before the damage stay.
 - If only the settings are lost, the first page says that your cards and progress are still there. If a restore is interrupted, OuiLearn also brings back the backup's settings the next time it opens.
+- After a restore on a device you were already using, that day counts by the backup's daily goal, and no longer by the one the device had before.
 - On a device that is out of space, the first start, backups, and restores say so.
 - A backup with a password is harder to break into: guessing each password takes about twice as long. Older backups open as before, and older versions open the new ones.
 - **Reset OuiLearn** says that it deletes your texts and routines too, and leaves nothing you wrote in the app's files.
@@ -134,7 +140,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - An answer opens from its first line down, so the meaning is there at once. The word list keeps still while you type a search.
 - Parts of a page that come or go slide into place, and a page no longer jumps to the side as you go back in a wide window. With animations off, a page no longer shows the one before it for an instant.
 - The panel that says what to do next has the same blue on every page. In dark mode, the button **Again** is a quieter red.
-- Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters.
+- Study sessions, **Progress**, **Browse**, and **Le or la?** open faster, and pages change and scroll with fewer stutters. The first search after you open the app gives its results sooner.
 - With very large text, long words stay whole, and the button beside the words at the end of a round goes underneath them.
 
 ### On phones and tablets
@@ -168,7 +174,6 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A frame shows which button, row, or field the keyboard is on. When you go back to a page, the keyboard is where you left it. Where a page opens beside its list, the arrow keys go through the list, Enter goes into the page, and Esc comes back. F6 goes from one side to the other.
 - Shortcuts work on more keyboards: the number keys on a French keyboard on Linux, ⌘ and + on a French Mac keyboard, and the list of shortcuts on a Canadian French one.
 - Holding Enter a little too long after a typed answer no longer skips the page that says whether it was right.
-- OuiLearn asks before it closes when a card, a text, or a list you were writing isn't saved.
 - If OuiLearn can't use its folder, the drive can't lock files, or a newer version has already opened your progress, a window says why. It used to close without a word.
 - With a mouse, you can select French to copy without the page sliding away. A right-click on a paragraph also has **Copy the French**. On a Windows touchscreen, a finger scrolls the pages.
 - On Windows, OuiLearn reads with the Québec voices of Windows. On a Mac, a French voice you downloaded in a better quality is used first. On Linux, OuiLearn reads with eSpeak NG when Speech Dispatcher doesn't start. A voice you add while OuiLearn is open works at once.

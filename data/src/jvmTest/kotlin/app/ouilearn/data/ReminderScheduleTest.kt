@@ -15,6 +15,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.WeeksOff
 import app.ouilearn.data.ReminderSchedule.Says
 import app.ouilearn.data.ReminderSchedule.Slot
 import kotlinx.datetime.LocalDateTime
@@ -100,6 +101,23 @@ class ReminderScheduleTest {
         val everyDay = quiet.copy(routine = routine.copy(remindOnRoutineDaysOnly = false))
         assertEquals(Says.Due(12), ReminderSchedule.saysNow(everyDay, today(routine), progress(due = 12)))
         assertNull(ReminderSchedule.saysNow(everyDay, today(routine), progress(reviewed = 20, due = 12)))
+    }
+
+    /** An iPhone is handed two weeks of reminders at once, so it has to know of the week off before it comes. */
+    @Test
+    fun aWeekOffIsAsQuietAsARestDay() {
+        val lesson = RoutineItem(RoutineKind.NamedLesson, of = "a1-cafe")
+        for (items in listOf(listOf(RoutineItem(RoutineKind.LeOuLa, 15)), listOf(lesson))) {
+            val routine = Routine(items = items, course = "c", week = 1)
+            val before = today(routine).copy(weeksOff = WeeksOff(mapOf(wednesday + 5..wednesday + 11 to 2)))
+            fun later(settings: Settings) = (1L..13L).filter {
+                ReminderSchedule.says(Slot(at("2026-12-16T19:00"), wednesday + it, today = false), settings, before, progress(), 40) is Says.RoutineLeft
+            }
+            assertEquals(listOf(1L, 2, 3, 4, 12, 13), later(Settings(routine = routine)))
+            val everyDay = Settings(routine = routine.copy(remindOnRoutineDaysOnly = false))
+            assertEquals(listOf(1L, 2, 3, 4, 12, 13), later(everyDay))
+            assertEquals(Says.Due(40), ReminderSchedule.says(Slot(at("2026-12-22T19:00"), wednesday + 6, today = false), everyDay, before, progress(), 40))
+        }
     }
 
     @Test

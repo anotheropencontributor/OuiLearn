@@ -24,6 +24,9 @@ interface KeyValueStore {
 
     fun edit(change: Editor.() -> Unit)
 
+    /** False while the last [edit] is only in memory, because the file couldn't be written. */
+    val isStored: Boolean get() = true
+
     interface Editor {
         fun putString(key: String, value: String?)
 

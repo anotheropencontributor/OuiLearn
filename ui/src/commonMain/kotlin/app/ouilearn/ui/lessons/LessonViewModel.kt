@@ -66,6 +66,8 @@ data class LessonUi(
     val stage: LessonStage = LessonStage.Learn,
     val exercises: List<Exercise> = emptyList(),
     val round: Round = Round(0),
+    /** How the round of the lesson went, while the learner goes over what they missed in it. Null in the lesson's own rounds. */
+    val whole: LessonScore? = null,
     val roundId: Int = 0,
     /** Picked anew for each round, so a lesson's answers aren't in the same places on every visit. */
     val roundSeed: Int = 0,
@@ -100,6 +102,9 @@ data class LessonUi(
     val exercise: Exercise? get() = round.current?.let(exercises::get)
 
     val score: LessonScore get() = LessonScore(round.right, round.size)
+
+    /** What the lesson's end goes by: going over what was missed doesn't change how the lesson went. */
+    val result: LessonScore get() = whole ?: score
 
     /** Words never studied, flagged or queued: the ones **Add to my cards** would add. */
     val newWords: List<LessonWord> get() = words.filter { !it.touched }
@@ -177,18 +182,33 @@ class LessonViewModel(
             speaker.stop()
         }
         val seed = Random.nextInt()
-        val exercises = Lessons.round(lesson, more, Random(seed))
         this.more = more
+        only = emptyList()
+        ask(Lessons.round(lesson, more, Random(seed)), seed, whole = null)
+    }
+
+    /** Asks what the round just finished got wrong. The lesson keeps the result it has. */
+    fun practiseMissed() {
+        val s = _state.value
+        val missed = s.round.missed
+        if (s.stage != LessonStage.Finished || missed.isEmpty()) return
+        only = if (only.isEmpty()) missed else missed.map(only::get)
+        ask(missed.map(s.exercises::get), s.roundSeed, whole = s.result)
+    }
+
+    private fun ask(exercises: List<Exercise>, seed: Int, whole: LessonScore?) {
         answeredAt = -1
         _state.update {
             it.copy(
-                stage = LessonStage.Practise, exercises = exercises, round = Round(exercises.size, Round.AT_THE_END),
+                stage = LessonStage.Practise, exercises = exercises, round = Round(exercises.size, Round.AT_THE_END), whole = whole,
                 roundId = it.roundId + 1, roundSeed = seed, streak = 0, newBest = false, given = emptyMap(), joined = emptyList(),
             )
         }
     }
 
     private var more = false
+    /** The places in the lesson's round of the questions asked, when they are those missed in it. */
+    private var only: List<Int> = emptyList()
     /** The place in the round of the last answer, so one question can't be answered twice after a restore. */
     private var answeredAt = -1
     /** A round Android put away with the app, until the lesson is loaded. */
@@ -207,6 +227,8 @@ class LessonViewModel(
             r.putRight.joinToString(","),
             s.given.entries.joinToString("\n") { (at, text) -> if (text == null) "$at" else "$at=" + text.replace('\n', ' ') },
             s.joined.joinToString("\n") { it.fr + "\t" + it.en },
+            only.joinToString(","),
+            s.whole?.let { "${it.correct},${it.total}" }.orEmpty(),
         )
     }
 
@@ -222,7 +244,9 @@ class LessonViewModel(
         fun int(at: Int) = state.getOrNull(at)?.toIntOrNull() ?: 0
         fun numbers(text: String) = text.split(',').mapNotNull { it.toIntOrNull() }
         more = state.getOrNull(2).toBoolean()
-        val exercises = Lessons.round(lesson, more, Random(int(1)))
+        val all = Lessons.round(lesson, more, Random(int(1)))
+        only = numbers(saved[6])
+        val exercises = if (only.isEmpty()) all else only.mapNotNull(all::getOrNull)
         val order = numbers(saved[1])
         // An update may have changed the lesson, and then the round is another one.
         if (order.isEmpty() || order.toSet().size != exercises.size || order.max() >= exercises.size) return
@@ -232,6 +256,7 @@ class LessonViewModel(
                 stage = LessonStage.valueOf(state[0]), exercises = exercises, roundSeed = int(1), roundId = int(3), streak = int(4),
                 newBest = state.getOrNull(5).toBoolean(),
                 round = Round(exercises.size, Round.AT_THE_END, order, int(6), int(7), numbers(saved[2]), numbers(saved[3])),
+                whole = numbers(saved[7]).takeIf { it.size == 2 }?.let { (correct, total) -> LessonScore(correct, total) },
                 given = saved[4].lines().filter { it.isNotEmpty() }.associate { line -> line.substringBefore('=').toInt() to if ('=' in line) line.substringAfter('=') else null },
                 joined = saved[5].lines().filter { '\t' in it }.map { LessonLine(it.substringBefore('\t'), it.substringAfter('\t')) },
             )
@@ -270,6 +295,12 @@ class LessonViewModel(
             return
         }
         val lesson = s.lesson ?: return
+        if (s.whole != null) {
+            _state.update { it.copy(stage = LessonStage.Finished) }
+            suggestNext(lesson)
+            sounds.play(Sound.Done, s.settings)
+            return
+        }
         val newBest = lessonProgress.record(lesson.id, s.score)
         activityProgress.recordLesson()
         _state.update { it.copy(stage = LessonStage.Finished, newBest = newBest, joined = emptyList()) }
@@ -361,6 +392,6 @@ class LessonViewModel(
 }
 
 /** How many texts [LessonViewModel.saved] writes. */
-private const val SAVED_PARTS = 6
+private const val SAVED_PARTS = 8
 private const val SPEECH_START_MS = 3_000L
 private const val LINE_PAUSE_MS = 400L

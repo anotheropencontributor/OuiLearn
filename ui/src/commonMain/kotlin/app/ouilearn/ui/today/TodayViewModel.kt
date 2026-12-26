@@ -26,6 +26,7 @@ import app.ouilearn.data.CardPace
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.FewerNew
 import app.ouilearn.data.FirstWeeksOffer
+import app.ouilearn.data.FormDraft
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Offer
 import app.ouilearn.data.ReadingPosition
@@ -93,6 +94,8 @@ data class StepsUi(
     val day: Long,
     /** How many words of each text at a beginner's level they know, by its ID. */
     val known: Map<String, KnownWords> = emptyMap(),
+    /** What was being written on a page when the app closed. */
+    val draft: FormDraft? = null,
 )
 
 /** What the tiles say under their names. */
@@ -114,6 +117,9 @@ private const val FIRST_DAYS = 6
 
 /** Finished lessons, texts, and rounds of practice after which the page for the first days has done its work. */
 private const val FIRST_DAYS_DONE = 10
+
+/** How long Today offers a draft: two weeks, as it does an unfinished text. It then waits on its page. */
+private const val OFFERED_MILLIS = 14 * 24 * 60 * 60 * 1000L
 
 /** Whether the learner still sees the page for the first days: up to study day six, unless they have found their way already. */
 internal fun inFirstDays(settings: Settings, studiedBefore: Int, practised: Int): Boolean =
@@ -196,8 +202,8 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         ),
         combine(data.activityProgress.totals, data.readingPositions.current, ::Pair),
         combine(data.lastActivity.lesson, data.lastActivity.chosen, data.lastActivity.knownInTexts, ::Triple),
-        combine(day, offers.current, ::Pair),
-    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen, known), (day, offer) ->
+        combine(day, offers.current, data.forms.waiting, ::Triple),
+    ) { (lessons, finished), (texts, own), (totals, positions), (_, chosen, known), (day, offer, drafts) ->
         lessons?.let {
             val unfinished = data.readingPositions.unfinished(totals.readingsDone)
             val left = data.lastActivity.leftLesson()
@@ -205,7 +211,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             StepsUi(
                 it, finished, texts, own, totals, positions, unfinished,
                 left?.id, textIsLater = left != null && textDay != null && textDay > left.day,
-                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known,
+                chosen?.takeIf { choice -> choice.day == day }?.activity, offer, day, known, drafts.firstOrNull { draft -> !draft.left && nowMillis() - draft.changedAt < OFFERED_MILLIS },
             )
         }
     }.shared()

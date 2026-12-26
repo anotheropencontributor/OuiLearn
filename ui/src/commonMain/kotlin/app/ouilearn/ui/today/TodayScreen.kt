@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.tabPageBottom
+import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.pointsWithMouse
@@ -119,6 +120,7 @@ import app.ouilearn.ui.res.today_spread_stopped
 import app.ouilearn.ui.res.today_taken_off
 import app.ouilearn.ui.res.today_your_words
 import app.ouilearn.ui.routine.FirstWeeksQuestion
+import app.ouilearn.ui.sayDiscarded
 import app.ouilearn.ui.settings.SettingsFolder
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.Spacing
@@ -168,6 +170,7 @@ internal fun TodayScreen(
     val words by vm.words.collectAsStateWithLifecycle()
     val routine by container.routine.today.collectAsStateWithLifecycle()
     val inWeeks = routine?.routine?.course != null
+    val notes = LocalOpenNotes.current
     val courses by remember(inWeeks) { if (inWeeks) container.courses.observe() else flowOf(emptyList()) }.collectAsStateWithLifecycle(emptyList())
     LaunchedEffect(Unit) { vm.refresh() }
     val offersPlan by vm.offersPlan.collectAsStateWithLifecycle()
@@ -326,6 +329,10 @@ internal fun TodayScreen(
                                 onOpen = onOpen,
                                 onKnownWords = { onOpen(PickWordsRoute(known = it)) },
                                 onChoose = { step -> step.activity?.let(vm::choose) },
+                                onDiscard = { draft ->
+                                    container.forms.remove(draft)
+                                    notes?.sayDiscarded { container.forms.putBack(draft) }
+                                },
                                 modifier = panel,
                                 inset = inset,
                                 narrow = maxWidth < NARROW,

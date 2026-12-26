@@ -215,7 +215,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
     var rootHasFocus by remember { mutableStateOf(false) }
     // How often the search was asked for while it was open already, which puts the cursor back in its field.
     var searchTicks by remember { mutableIntStateOf(0) }
-    val leaving = remember { LeaveQuestion() }
+    val leaving = remember { Leaving() }
     val openNotes = rememberOpenNotes()
     // The widget or a reminder opened the app, or a question stands over Today, so no page opens over it by itself.
     var cameForToday by rememberSaveable { mutableStateOf(false) }
@@ -231,9 +231,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             return
         }
         // A page opened from another tab waits there until that tab is opened again. Any other would be
-        // gone, so a half-written card or text asks first, and one under the search comes back into view.
+        // gone. A half-written card or text then stays as a draft, and one under the search comes back into view.
         val waits = tabs.any { it !== tab && it.route != TodayRoute && isOpen(it) }
-        if (!waits && (leaving.ask() || nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false) || nav.popBackStack<WordListRoute>(inclusive = false))) return
+        if (!waits && (nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false) || nav.popBackStack<WordListRoute>(inclusive = false))) return
+        if (!waits) leaving.leave()
         haptics.tick()
         if (tab.route == SettingsRoute) settingsResetTick++
         // The tab a page was opened from takes it back to that tab's own page.
@@ -509,7 +510,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         LocalSidebarPadding provides sidebarPadding,
         app.ouilearn.ui.components.LocalSidebar provides sidebar,
         LocalKeyHandlers provides keyHandlers,
-        LocalLeaveQuestion provides leaving,
+        LocalLeaving provides leaving,
         LocalOpenNotes provides openNotes,
         LocalPageKeys provides pageKeys,
         LocalShowShortcuts provides (hasHardwareKeyboard() && layoutSettings?.keyHints != false),

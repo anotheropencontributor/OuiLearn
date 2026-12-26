@@ -25,8 +25,10 @@ import app.ouilearn.core.text.LookupMatches
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.AccentedSearchTexts
+import app.ouilearn.data.CardPhrases
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.ExplicitMeanings
+import app.ouilearn.data.SearchTexts
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
@@ -35,6 +37,7 @@ import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.WordTools
 import app.ouilearn.ui.platform.Speaker
+import kotlin.concurrent.Volatile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -49,6 +52,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
@@ -262,68 +266,11 @@ class BrowseViewModel(
         val byId: Map<String, EntryRow> = rows.associateByTo(HashMap(rows.size * 2)) { it.id }
         val sortKeys: Map<String, String> = rows.associateTo(HashMap(rows.size * 2)) { it.id to BrowseSearch.sortKey(it.term) }
 
-        /** A phrase a card has as its name or a meaning, where it goes in Best match, and how it is written, if that is known. */
-        class Phrase(val id: String, val place: Int, val accented: String?)
+        @Volatile
+        private var phrases: CardPhrases? = null
 
-        /** Phrases as learners type them, without accents ([BrowseSearch.names], [BrowseSearch.phraseMeanings]). */
-        private val phrases: Map<String, List<Phrase>> by lazy {
-            val out = HashMap<String, MutableList<Phrase>>()
-            fun add(id: String, phrase: String, place: Int, accented: Boolean = true) {
-                out.getOrPut(BrowseSearch.normalize(phrase, strictAccents = false)) { ArrayList(1) } += Phrase(id, place, phrase.takeIf { accented })
-            }
-            for (row in rows) {
-                // A lesson's sentence is only found as it is written.
-                if (row.type == EntryType.Sentence.name) continue
-                if (MARKS.any { it in row.term }) BrowseSearch.names(row.term).forEach { add(row.id, it, PLACE_WORD) }
-                if ('(' !in row.searchText) continue
-                BrowseSearch.phraseMeanings(row.gloss, whole = true).forEach { add(row.id, it, PLACE_FIRST_MEANING) }
-                // "To make do" is less likely to be "to make (someone) do".
-                BrowseSearch.phraseMeanings(row.gloss, whole = false).forEach { add(row.id, it, PLACE_OTHER_MEANING) }
-                for (field in row.searchText.split(" | ").drop(1)) {
-                    for (whole in listOf(true, false)) {
-                        BrowseSearch.phraseMeanings(field, whole).forEach { add(row.id, it, PLACE_OTHER_MEANING, accented = false) }
-                    }
-                }
-            }
-            out
-        }
-
-        /** The names of the cards by their letters alone. */
-        private val letters: Map<String, List<Phrase>> by lazy {
-            phrases.entries.flatMap { (name, cards) -> cards.filter { it.place == PLACE_WORD }.map { BrowseSearch.letters(name) to it } }
-                .groupBy({ it.first }, { it.second })
-        }
-
-        /**
-         * The cards [search] names in full, each with its place in Best match. With [byLetters], one typed
-         * without its apostrophe or its hyphens is found too: « aujourdhui », « petitdejeuner ».
-         */
-        fun named(search: BrowseSearch, strict: Boolean, byLetters: Boolean): Map<String, Int> {
-            if (search.isEmpty) return emptyMap()
-            val out = HashMap<String, Int>()
-            for (typed in search.phrases) {
-                for (phrase in phrases[BrowseSearch.normalize(typed, strictAccents = false)].orEmpty()) {
-                    if (!strict || phrase.accented == typed) out[phrase.id] = minOf(out[phrase.id] ?: phrase.place, phrase.place)
-                }
-            }
-            // "Took care" is "to take care (of)".
-            for ((typed, sentence) in search.otherPhrases) {
-                // "To be (a certain age)" isn't what "am" is short for.
-                if (search.isShort && !sentence) continue
-                for (phrase in phrases[typed].orEmpty()) {
-                    if (phrase.place == PLACE_WORD || strict && phrase.accented == null) continue
-                    val place = if (sentence) phrase.place else if (phrase.place == PLACE_FIRST_MEANING) PLACE_OTHER_FORM else PLACE_LATER_FORM
-                    out[phrase.id] = minOf(out[phrase.id] ?: place, place)
-                }
-            }
-            if (out.isNotEmpty() || !byLetters) return out
-            for (typed in search.phraseLetters) {
-                for (phrase in letters[BrowseSearch.normalize(typed, strictAccents = false)].orEmpty()) {
-                    if (!strict || phrase.accented?.let(BrowseSearch::letters) == typed) out[phrase.id] = PLACE_WORD
-                }
-            }
-            return out
-        }
+        /** The phrases of [rows], asked for once and not at every letter. */
+        suspend fun phrases(texts: SearchTexts): CardPhrases = phrases ?: texts.phrases(rows).also { phrases = it }
 
         val unlistedIds: Set<String> = rows.filterTo(ArrayList()) { it.unlisted }.mapTo(HashSet()) { it.id }
 
@@ -386,6 +333,7 @@ class BrowseViewModel(
         viewModelScope.launch(Dispatchers.Default) {
             deckReady.first { it }
             deck.finder.wordMarker().prepareLookup()
+            latestIndex.filterNotNull().first().phrases(deck.search)
             // The next thing opened here is often a word's page.
             delay(USES_AFTER_MS)
             deck.finder.prepareUses()
@@ -518,6 +466,44 @@ class BrowseViewModel(
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
+    /**
+     * The cards [search] names in full, each with its place in Best match. With [byLetters], one typed
+     * without its apostrophe or its hyphens is found too: « aujourdhui », « petitdejeuner ».
+     */
+    private fun CardPhrases.named(search: BrowseSearch, strict: Boolean, byLetters: Boolean): Map<String, Int> {
+        val out = HashMap<String, Int>()
+        for (typed in search.phrases) {
+            for (phrase in of(BrowseSearch.normalize(typed, strictAccents = false))) {
+                if (!strict || phrase.accented == typed) out[phrase.id] = minOf(out[phrase.id] ?: phrase.place, phrase.place)
+            }
+        }
+        // "Took care" is "to take care (of)".
+        for ((typed, sentence) in search.otherPhrases) {
+            // "To be (a certain age)" isn't what "am" is short for.
+            if (search.isShort && !sentence) continue
+            for (phrase in of(typed)) {
+                if (phrase.kind == CardPhrases.Kind.Name || strict && phrase.accented == null) continue
+                val place = if (sentence) phrase.place else if (phrase.place == PLACE_FIRST_MEANING) PLACE_OTHER_FORM else PLACE_LATER_FORM
+                out[phrase.id] = minOf(out[phrase.id] ?: place, place)
+            }
+        }
+        if (out.isNotEmpty() || !byLetters) return out
+        for (typed in search.phraseLetters) {
+            for (phrase in named(BrowseSearch.normalize(typed, strictAccents = false))) {
+                if (!strict || phrase.accented?.let(BrowseSearch::letters) == typed) out[phrase.id] = PLACE_WORD
+            }
+        }
+        return out
+    }
+
+    private val CardPhrases.Phrase.place: Int
+        get() = when (kind) {
+            CardPhrases.Kind.Name -> PLACE_WORD
+            CardPhrases.Kind.FirstMeaning -> PLACE_FIRST_MEANING
+            // "To make do" is less likely to be "to make (someone) do".
+            CardPhrases.Kind.ShortenedFirstMeaning, CardPhrases.Kind.OtherMeaning -> PLACE_OTHER_MEANING
+        }
+
     private suspend fun search(input: Inputs): BrowseResults {
         val context = currentCoroutineContext()
         val idx = input.index
@@ -542,7 +528,7 @@ class BrowseViewModel(
         fun textOf(row: EntryRow): String = ownText(row) + explicit[row.id]?.text(strict).orEmpty()
         // « Poser un lapin » is « poser un lapin à qqn », and goes before « poser » and « lapin ».
         val byLetters = !search.isEmpty && (!lookup.singleWord || lookup.whole.isEmpty() && lookup.grammar.isEmpty())
-        val named = idx.named(search, strict, byLetters)
+        val named = if (search.isEmpty) emptyMap() else idx.phrases(deck.search).named(search, strict, byLetters)
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -775,9 +761,6 @@ class BrowseViewModel(
 
         const val FREQUENCY_PREFIX = "lx-"
         const val TOPIC_PREFIX = "tp-"
-
-        /** What a card's name has when it can be typed another way than it is written. */
-        const val MARKS = " -'’"
 
         /** The places in Best match, first to last. */
         const val PLACE_GRAMMAR_WORD = -1

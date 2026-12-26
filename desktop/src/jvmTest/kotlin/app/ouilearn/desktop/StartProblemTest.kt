@@ -65,10 +65,10 @@ class StartProblemTest {
         folder.deleteRecursively()
     }
 
+    /** The database stays open: a page on screen can be reading from it, and SQLite ends the process if it closes then. */
     private fun DesktopApp.close() {
         notifier.close()
-        container.close()
-        container.data.database.close()
+        container.quit()
     }
 
     private fun ComposeUiTest.waitFor(text: String) =
@@ -90,6 +90,8 @@ class StartProblemTest {
             container.data.database.reviews().insert(ReviewEntity(entryId = "lx-chat-noun", direction = Direction.Recognition, reviewedAt = 1700, rating = 3, stateBefore = CardState.New, intervalMinutes = 1, durationMs = 1))
             container.backups.export(backup.path, null)
             close()
+            // Its files are copied below. No page was opened, so nothing reads it any more.
+            container.data.database.close()
         }
         start.release()
         earlier.copyRecursively(data)

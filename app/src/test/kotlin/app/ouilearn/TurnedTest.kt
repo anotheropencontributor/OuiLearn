@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -33,6 +34,7 @@ import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -70,8 +72,14 @@ class TurnedTest {
                 scenario.turn(size)
                 compose.onNode(french).assertTextContains("une valise")
             }
+            // A turn is no return, so nothing is said about a draft until the page was left.
+            assertTrue(compose.onAllNodesWithText("Not saved yet").fetchSemanticsNodes().isEmpty())
             click("Cancel")
+            click("Add a card")
+            compose.onNode(french).assertTextContains("une valise")
             click("Discard")
+            assertTrue(compose.onAllNodesWithText("Not saved yet").fetchSemanticsNodes().isEmpty())
+            click("Cancel")
 
             click("Settings")
             click("Backups and data")

@@ -85,7 +85,7 @@ class KeyboardWayTest {
     @Test
     fun theSearchHandsOverToItsResults() = inApp {
         waitFor("Conjugation")
-        press(Key.F, Key.CtrlLeft)
+        press(Key.F, commandKey)
         onNode(hasSetTextAction()).performTextInput("maison")
         waitForRow("une maison")
         press(Key.DirectionDown)

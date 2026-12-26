@@ -18,6 +18,7 @@ import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.WeeksOff
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.ActivityCountEntity
 import app.ouilearn.data.db.GoalDayEntity
@@ -218,9 +219,11 @@ class ActivityProgress(
      * at their end. [metSince] gives the days on which the reviews reach the daily goal, from the
      * study day after the one given (all of them for null). It runs with no other save in between,
      * so a restore or reset can't interleave with it; checked days are never worked out again.
+     * Nothing is recorded unless the goal still [holds], as in [catchUpRestDays].
      */
-    suspend fun catchUpGoalDays(today: Long, metSince: suspend (after: Long?) -> Set<Long>) = writer.exclusive {
+    suspend fun catchUpGoalDays(today: Long, holds: suspend (restored: Long) -> Boolean = { true }, metSince: suspend (after: Long?) -> Set<Long>) = writer.exclusive {
         val saved = read()
+        if (!holds(saved.restored)) return@exclusive
         val after = saved.goalChecked.takeIf { it != Long.MIN_VALUE }
         if (after != null && after >= today - 1) {
             // Checked past yesterday: a clock that was ahead, a backup from such a device, or a time
@@ -246,16 +249,28 @@ class ActivityProgress(
      * Today is a rest day if it begins as one, so a routine changed in the evening doesn't make a missed
      * day of it. Changing the routine to one that rests today makes no rest day at once, or trying it
      * and changing back would save a missed day. The next check sees which routine the day ended with.
+     *
+     * The days of the [weeksOff] of its course are rest days too, whichever week is in use. Those on which
+     * the routine was done all the same keep counting.
+     *
+     * This can wait for a restore to end, and then finds the days of the backup. So nothing is recorded
+     * unless the routine still [holds] for them, which is asked with the last restore ([State.restored]).
      */
-    suspend fun catchUpRestDays(today: Long, routine: Routine) = writer.exclusive {
+    suspend fun catchUpRestDays(
+        today: Long,
+        routine: Routine,
+        weeksOff: WeeksOff = WeeksOff(),
+        holds: suspend (restored: Long) -> Boolean = { true },
+    ) = writer.exclusive {
         val saved = read()
+        if (!holds(saved.restored)) return@exclusive
         val after = saved.restChecked.takeIf { it != Long.MIN_VALUE }
         // A day back is a trip west. The day that began before it comes again, and is what it was then.
         if (after == today - 1 || after == today) return@exclusive
         // Before the first day done, the clock is wrong. Going by it would look at the whole history again.
         if ((saved.routineDays.minOrNull() ?: today) > today) return@exclusive
-        fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day))
         fun next(s: State): State {
+            fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day)) || (day in weeksOff && day !in s.routineDays)
             var rest = s.restDays + when {
                 // The card shows up to six days before today.
                 after == null -> (minOf(s.routineDays.minOrNull() ?: today, today - 6).coerceAtLeast(today - MOST_REST_DAYS) until today).filter(::rests)

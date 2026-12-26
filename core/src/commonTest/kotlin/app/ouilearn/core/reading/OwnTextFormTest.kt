@@ -224,6 +224,8 @@ class OwnTextFormTest {
         assertEquals(SharedText.None, OwnTextForm.read("My OuiLearn text: Bonjour"))
         assertEquals(SharedText.Newer, OwnTextForm.read("OuiLearn-text:2:\ntitle | Bonjour\n:end"))
         assertFalse(OwnTextForm.isIn("OuiLearn-routine:1:abc:end"))
+        assertFalse(OwnTextForm.isIn("OuiLearn: text:1:\nfr | Bonjour\n:end"))
+        assertTrue(OwnTextForm.isIn("OuiLearn – text:1:\nfr | Bonjour\n:end"))
     }
 
     @Test

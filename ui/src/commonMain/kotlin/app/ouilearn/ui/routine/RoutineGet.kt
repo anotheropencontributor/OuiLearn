@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -58,6 +59,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
+import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.CourseForm
@@ -67,7 +69,12 @@ import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.core.routine.SharedRoutine
 import app.ouilearn.core.text.withLineEnds
+import app.ouilearn.data.FormKind
 import app.ouilearn.data.hasRoomToUse
+import app.ouilearn.ui.DraftBar
+import app.ouilearn.ui.FormKeeper
+import app.ouilearn.ui.HeldKeeper
+import app.ouilearn.ui.Written
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
 import app.ouilearn.ui.components.PLACE_INSET
@@ -91,6 +98,7 @@ import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.text
 import app.ouilearn.ui.reading.CloseBar
+import app.ouilearn.ui.rememberKeeping
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.phrase_loading
@@ -131,8 +139,11 @@ import org.jetbrains.compose.resources.stringResource
 
 /** The message on the page. It can be longer than what Android lets a page save, as texts can come with a routine. */
 class RoutineMessage(message: String?) : ViewModel() {
+    /** The message the page opened with, which is still where it came from. */
+    val arrived = message.orEmpty().let(::withLineEnds)
+
     /** What the learner sees and can change. */
-    var text by mutableStateOf(message.orEmpty().let(::withLineEnds))
+    var text by mutableStateOf(arrived)
 
     /** What the page says something about, or null while the message is still to be pasted. */
     var asked by mutableStateOf(message?.let(::withLineEnds))
@@ -171,6 +182,21 @@ class RoutineMessage(message: String?) : ViewModel() {
     /** Back to an empty page, to paste a message again. */
     fun again() = write("")
 
+    /** What was written or pasted here, for a draft; null while there is only what the page opened with. */
+    val unsaved: Written? get() = if (text.isBlank() || text == arrived) null else Written(noteFirstLine(text), mapOf(TEXT to text, ASKED to (asked != null).toString()))
+
+    /** Puts a draft in the field. A page made [again] also shows what it said about it. */
+    fun fillIn(fields: Map<String, String>, again: Boolean = false) {
+        text = fields[TEXT].orEmpty()
+        asked = if (again && fields[ASKED].toBoolean()) text else null
+    }
+
+    /** The page as it opened. */
+    fun reset() {
+        text = arrived
+        asked = arrived.ifEmpty { null }
+    }
+
     /** Of a very long message only the routine is kept, which then says that its texts are missing. */
     internal fun kept(): List<String> {
         live = true
@@ -194,6 +220,9 @@ class RoutineMessage(message: String?) : ViewModel() {
     }
 
     private companion object {
+        // The names of the fields in a draft. They are stored.
+        const val TEXT = "text"
+        const val ASKED = "asked"
         const val SAVED = 10_000
 
         /** A routine in weeks is all lines, with no short code to find it by. */
@@ -226,24 +255,47 @@ fun RoutineGetScreen(
     // The code of a routine in weeks is only its start, which says nothing without the message.
     val message = appViewModel(key = "message-$code") { RoutineMessage((if (received) open?.takeReceived() else null) ?: code?.takeUnless(CourseForm::isIn)) }
     rememberSaveable(saver = Saver<Unit, List<String>>(save = { message.kept() }, restore = { message.restore(it) })) { }
+    var draft by rememberSaveable { mutableStateOf<String?>(null) }
+    val keeper = appViewModel(key = "message-draft-$code") { services ->
+        HeldKeeper(FormKeeper(services.forms, FormKind.Routine, given = message.arrived, id = draft).also { new -> new.begin()?.let { message.fillIn(it, new.again) } })
+    }.keeper
+    SideEffect { draft = keeper.id }
+    val leave = rememberKeeping(keeper, { message.fillIn(it) }) { message.unsaved }
+    val close = {
+        leave()
+        onBack()
+    }
+    val done = {
+        keeper.done()
+        onDone()
+    }
+    val saved = {
+        keeper.done()
+        onSaved()
+    }
+    val opened = { id: String, week: Int ->
+        keeper.done()
+        onOpen(id, week)
+    }
+    val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     val asked = message.asked
     val read by produceState<GotRoutine?>(null, asked) { value = asked?.let { vm.read(it) } }
     val got = read
     val found = got?.shared as? SharedRoutine.Read
     val course = got?.course
     if (asked != null && got != null && (found != null || course != null)) {
-        val back = if (code != null) onBack else message::close
-        val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
-        BackHandler(enabled = resumed && code == null, onBack = back)
-        if (course != null) CourseGet(message, course, vm, back, onDone, onSaved, onOpen)
-        else if (found != null) PageColumn(ReadableWidth) { Preview(found, got.texts, got.missing, vm, back, onDone, onSaved) }
+        val back = if (code != null) close else message::close
+        BackHandler(enabled = resumed && (code == null || message.unsaved != null), onBack = back)
+        if (course != null) CourseGet(message, course, vm, back, done, saved, opened)
+        else if (found != null) PageColumn(ReadableWidth) { Preview(found, got.texts, got.missing, vm, back, done, saved) }
         return
     }
     if (code != null && asked != null && got == null) {
         // Just after the app starts this takes a moment, and the page to paste a message would look as if none had come.
-        PageColumn(ReadableWidth) { StillReading(onBack) }
+        PageColumn(ReadableWidth) { StillReading(close) }
         return
     }
+    BackHandler(enabled = resumed && message.unsaved != null, onBack = close)
     PageColumn(ReadableWidth) {
         PasteScreen(
             message.text,
@@ -254,9 +306,16 @@ fun RoutineGetScreen(
                 SharedRoutine.Newer -> Res.string.routine_code_newer
                 else -> null
             },
-            onShow = { if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) onText(it) else message.check(it) },
-            onBack = onBack,
-        )
+            onShow = {
+                if (!RoutineCode.isIn(it) && OwnTextForm.isIn(it)) {
+                    keeper.done()
+                    onText(it)
+                } else {
+                    message.check(it)
+                }
+            },
+            onBack = close,
+        ) { DraftBar(keeper, reset = message::reset) }
     }
 }
 
@@ -282,7 +341,7 @@ private fun StillReading(onClose: () -> Unit) {
 private const val SLOW_MS = 300L
 
 @Composable
-private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringResource?, onShow: (String) -> Unit, onBack: () -> Unit) {
+private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringResource?, onShow: (String) -> Unit, onBack: () -> Unit, draft: @Composable () -> Unit) {
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
     var nothing by remember { mutableStateOf(false) }
@@ -294,6 +353,7 @@ private fun PasteScreen(text: String, onText: (String) -> Unit, problem: StringR
                 Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
             ) {
+                draft()
                 Text(stringResource(Res.string.routine_paste_body), style = MaterialTheme.typography.bodyLarge)
                 OutlinedTextField(
                     value = text,

@@ -121,6 +121,7 @@ class AppData(
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
     override val told = Told(store(TOLD))
+    override val forms = FormDrafts(store(FORM_DRAFTS), scope)
 
     init {
         if (restoreFinished) forgetPlaces()
@@ -178,6 +179,7 @@ class AppData(
         if (finishRestore()) settingsCameLate()
         tried("copy progress to the cards that were split") { if (settings.isRestoring()) finishRestoreLater() else splitter.run() }
         tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
+        tried("drop the drafts of deleted cards and texts") { forms.forgetGone { kind, id -> if (kind == FormKind.Text) texts.get(id) != null else deck.get(id) != null } }
         deckReady.value = true
         try {
             deck.own.refreshSearchTexts()
@@ -210,19 +212,23 @@ class AppData(
      */
     override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
         routine.beforeRestore()
-        backups.import(source, password, replaced = ::forgetPlaces) {
-            // The backup is in by now, so a step that fails is left to the next start.
-            // A backup from an older version can use IDs that have been renamed since.
-            val moved = tried("move progress to renamed IDs") { ids.update() }
-            val raised = tried("put the words asked for first") { earlierAsks.run() }
-            // One from before 2.0.0 has two words on one card.
-            val split = tried("copy progress to the cards that were split") { splitter.run() }
-            val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
-            // A backup made before the days the goal was met were kept has them worked out from its reviews.
-            tried("work out the days the daily goal was met") { routine.catchUpDays() }
-            // The learner's own cards are the backup's now.
-            tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
-            moved && raised && split && added
+        try {
+            backups.import(source, password, replaced = ::forgetPlaces) {
+                // The backup is in by now, so a step that fails is left to the next start.
+                // A backup from an older version can use IDs that have been renamed since.
+                val moved = tried("move progress to renamed IDs") { ids.update() }
+                val raised = tried("put the words asked for first") { earlierAsks.run() }
+                // One from before 2.0.0 has two words on one card.
+                val split = tried("copy progress to the cards that were split") { splitter.run() }
+                val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
+                // A backup made before the days the goal was met were kept has them worked out from its reviews.
+                tried("work out the days the daily goal was met") { routine.catchUpDays() }
+                // The learner's own cards are the backup's now.
+                tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
+                moved && raised && split && added
+            }
+        } finally {
+            routine.afterRestore()
         }
     }
 
@@ -297,6 +303,7 @@ class AppData(
         phraseSetup.clear()
         genderSetup.clear()
         waitingTexts.clear()
+        forms.clear()
         lookUps.clear()
         databaseFile?.deleteKept()
         val _ = tried("wipe what was deleted") { database.wipeDeleted() }
@@ -321,6 +328,7 @@ class AppData(
      * before closing, and SQLite then crashes.
      */
     suspend fun finish() {
+        val _ = forms.saveNow()
         withTimeoutOrNull(FINISH_WAIT_MILLIS) {
             // First, as it tries again what waited for room. Until that is saved, a note would wait in vain.
             progress.flush()
@@ -332,6 +340,8 @@ class AppData(
                 log("Could not copy the log into the database file", e)
             }
         }
+        // A card or text that waited for room may just have been saved, and its draft is no longer one.
+        val _ = forms.saveNow()
     }
 
     companion object {
@@ -345,6 +355,7 @@ class AppData(
         const val WAITING_TEXTS = "waiting_texts"
         const val TOLD = "told"
         const val LOOKED_UP = "looked_up"
+        const val FORM_DRAFTS = "form_drafts"
 
         private const val FINISH_WAIT_MILLIS = 3_000L
     }

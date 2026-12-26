@@ -31,12 +31,14 @@ import app.ouilearn.core.text.TapException
 import app.ouilearn.core.text.WordForms
 import app.ouilearn.core.text.WordMarker
 import java.io.File
+import java.lang.management.ManagementFactory
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.nanoseconds
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.measureTime
 
 class WordMarkerTest {
     private val small = WordMarker(
@@ -1181,6 +1183,14 @@ class WordMarkerTest {
         for (term in Expressions.RULED_TERMS + ALSO_WRITTEN.keys) assertTrue(term in terms, "no card is called « $term »")
     }
 
+    /** How long the processor works on [block]. Other tests that run at the same time can make it wait much longer. */
+    private fun computing(block: () -> Unit): Duration {
+        val thread = ManagementFactory.getThreadMXBean()
+        val before = thread.currentThreadCpuTime
+        block()
+        return (thread.currentThreadCpuTime - before).nanoseconds
+    }
+    
     /** A long text with no full stop must not be read to its end again at every « et si » or « un tel ». */
     @Test
     fun aLongTextWithoutFullStopsIsReadQuickly() {
@@ -1192,8 +1202,8 @@ class WordMarkerTest {
         marker.marks(phrases.joinToString("").repeat(20))
         for (phrase in phrases) {
             val text = phrase.repeat(100_000 / phrase.length)
-            val took = measureTime { marker.marks(text) }
-            assertTrue(took < 5.seconds, "« $phrase »: $took")
+            val took = computing { marker.marks(text) }
+            assertTrue(took < 10.seconds, "« $phrase »: $took")
         }
     }
 
@@ -1203,8 +1213,8 @@ class WordMarkerTest {
         val marker = bundledMarker()
         for (part in listOf("ainsi", "i", "aussi-", "a-t-", "l'", "’", "…", ", ", "« » ", "\n", "😀", "e\u0301", "pas ", "plus ", "il vit très ", "à peine ", "en vouloir ")) {
             val text = part.repeat(50_000 / part.length)
-            val took = measureTime { marker.tappable(text) }
-            assertTrue(took < 5.seconds, "« $part »: $took")
+            val took = computing { marker.tappable(text) }
+            assertTrue(took < 10.seconds, "« $part »: $took")
         }
     }
 
@@ -1881,6 +1891,22 @@ class WordMarkerTest {
         assertEquals("lx-sac-noun", apart["sac"])
         assertEquals("lx-machine-noun", apart["machine"])
         assertTrue(marker.tappable("Je l'ai vu quelque part.").any { it.word?.id == "grammar:quelque part" })
+    }
+
+    @Test
+    fun theMenuLeavesOtherCardsToTheirOwnPage() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String, form: String) = marker.tappable(text).firstOrNull { text.substring(it.start, it.end) == form }?.word?.id
+
+        assertEquals("tp-carte-d-identite", opened("La carte d'identité est là.", "carte d'identité"))
+        assertEquals("tp-carte-postale", opened("J'ai reçu la carte postale.", "carte postale"))
+        assertEquals("tp-carte-de-credit", opened("Où est la carte de crédit ?", "carte de crédit"))
+        assertEquals("tp-carte-bancaire", opened("La carte bancaire ne marche pas.", "carte bancaire"))
+        assertEquals("fr-carte-bleue", opened("Je paie avec la carte bleue.", "carte bleue"))
+        assertEquals("tp-carte-vitale", opened("N'oublie pas la carte Vitale.", "carte Vitale"))
+        assertEquals("tp-carte-menu", opened("On peut voir la carte ?", "la carte"))
+        assertEquals("tp-carte-menu", opened("On peut voir la carte du restaurant ?", "la carte"))
+        assertEquals("tp-carte-menu", opened("Je regarde le menu de la semaine.", "le menu"))
     }
 
     @Test

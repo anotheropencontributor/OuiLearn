@@ -379,11 +379,12 @@ data class Routine(
      * left out, unless the step asks for it [again][RoutineItem.again]. One that [waits][RoutineItem.waits]
      * on [day], the epoch day this is, is left out until its day comes. It is then a step of that day, and
      * of that day of each week until it is done, even when nothing that repeats falls on it. One to do
-     * again isn't done by a look at the text before that day.
+     * again isn't done by a look at the text before that day. A day of a week [off] is a rest day whatever
+     * the steps say, and nothing reminds of them.
      */
-    fun status(counts: Map<RoutineStep, Int>, isoDay: Int, done: Set<RoutineStep> = emptySet(), day: Long = Long.MAX_VALUE): RoutineStatus {
+    fun status(counts: Map<RoutineStep, Int>, isoDay: Int, done: Set<RoutineStep> = emptySet(), day: Long = Long.MAX_VALUE, off: Boolean = false): RoutineStatus {
         val (named, repeating) = items.partition { it.kind.named }
-        val routineDay = enabled && isRoutineDay(isoDay)
+        val routineDay = enabled && !off && isRoutineDay(isoDay)
         fun isDone(item: RoutineItem) = item.step in done && (!item.again || ((counts[item.step] ?: 0) > 0 && !item.waits(day)))
         fun isListed(item: RoutineItem) = if (isDone(item)) (counts[item.step] ?: 0) > 0 else !item.waits(day)
         val namedToday = named.any { (isoDay in it.days.orEmpty() || it.from == day) && isListed(it) }
@@ -403,7 +404,7 @@ data class Routine(
             routineDay = routineDay,
             // Named steps have no streak to make a day of, so they go by the days of the routine. A day
             // when all that are left still wait is like a rest day.
-            reminds = routineDay || (enabled && namedToday) || (enabled && repeating.isEmpty() && isoDay in days && (namedDone || named.any { !isDone(it) && !it.waits(day) } || items.isEmpty())),
+            reminds = routineDay || (enabled && !off && namedToday) || (enabled && !off && repeating.isEmpty() && isoDay in days && (namedDone || named.any { !isDone(it) && !it.waits(day) } || items.isEmpty())),
             finished = enabled && namedDone && repeating.isEmpty(),
             namedDone = namedDone,
         )

@@ -70,7 +70,6 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.SelectableText
 import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.unfolds
-import app.ouilearn.ui.platform.commandIsMeta
 import java.awt.datatransfer.DataFlavor
 import java.awt.datatransfer.Transferable
 import kotlin.test.Test
@@ -160,7 +159,7 @@ class SpokenTest {
             moveTo(Offset(width - 1f, height / 2f))
             release()
         }
-        onRoot().performKeyInput { withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) { pressKey(Key.C) } }
+        onRoot().performKeyInput { withKeyDown(commandKey) { pressKey(Key.C) } }
         waitUntil(timeoutMillis = 30_000) { copied != null }
         assertEquals("Bonjour", (copied?.nativeClipEntry as Transferable).getTransferData(DataFlavor.stringFlavor))
     }

@@ -39,7 +39,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 - `course` gives the course a name, up to 40 characters. Keep the same name in every version, since the app goes by it when a week changes.
 - `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`.
 - The lines under a week are its steps, one on each line, 12 at most. A week lasts until the next one starts.
-- A week with no steps is a week off.
+- A week with no steps is a week off. Write its line all the same, with its date if the other weeks have one: `week 7 | 2027-02-22 | Reading week`. The app goes by that date to count its days as rest days, so students who take the week off keep their streak.
 - Every line has its parts in this order, with `|` between them: when, what, which one, how much.
 
 ### When
@@ -72,7 +72,7 @@ A lesson or a text that was in an earlier week counts as done. To ask for it aga
 - Keep it small: flashcards every day, one or two things that come back, and one or two lessons and texts in all, never more. If a week of the outline has more in it, choose what matters most and name the rest after the block. Students have homework as well.
 - Put a lesson on the day of the class that teaches it, or the day after. Put a text a day or two later.
 - Bring a tense back in the weeks after it is taught, with fewer days.
-- Give an exam week fewer steps, and nothing new. Leave a holiday without steps.
+- Give an exam week fewer steps, and nothing new. Leave a holiday without steps, but keep the line of its week.
 - Texts have their number of words beside them. At A1 and A2, stay under 200.
 - If the outline follows a book, go by the grammar and themes of each unit. OuiLearn has nothing tied to a book.
 - Some texts are from Québec or about France, and are marked. Prefer those of the place the course is about.

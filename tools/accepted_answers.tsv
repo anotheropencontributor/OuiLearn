@@ -3017,9 +3017,14 @@ fr-avoir-la-dalle	to be hungry
 fr-avoir-la-dalle	to be starved
 fr-avoir-la-dalle	to be super hungry
 fr-avoir-la-dalle	I'm starving
+fr-bureau-de-tabac	tobacco shop
 fr-c-est-carre	it's all set
 fr-c-est-carre	it's sorted
 fr-c-est-carre	all good
+fr-casser-sa-pipe	to die
+fr-casser-sa-pipe	to croak
+fr-casser-sa-pipe	to snuff it
+fr-casser-sa-pipe	to pop one's clogs
 fr-faire-la-bise	to greet with a kiss
 fr-faire-la-bise	to greet with a kiss on the cheek
 fr-faire-la-bise	to kiss on both cheeks
@@ -3027,6 +3032,9 @@ fr-faire-la-bise	to kiss on the cheek
 fr-faire-la-bise	to kiss on the cheeks
 fr-faire-la-bise	to give a kiss on the cheek
 fr-faire-la-bise	to kiss hello
+fr-faire-la-manche	to panhandle
+fr-faire-la-manche	to beg for money
+fr-faire-la-manche	to beg in the street
 fr-galerer	to find it hard
 fr-galerer	to have a rough time
 fr-galerer	to have trouble
@@ -3043,6 +3051,8 @@ fr-se-taper-l-affiche	to look like a fool
 fr-se-taper-l-affiche	to look ridiculous
 fr-se-taper-l-affiche	to make a spectacle of oneself
 fr-se-taper-l-affiche	to humiliate oneself
+fr-sopalin	kitchen paper
+fr-sopalin	kitchen towel
 fr-trop-bien	it's so good
 fr-trop-bien	so great
 fr-trop-bien	amazing
@@ -6697,6 +6707,8 @@ lx-garder-verb	to hold on to
 lx-garder-verb	to take care of
 lx-garderie-noun	childcare
 lx-garderie-noun	crèche
+lx-garderie-noun	after-school care
+lx-garderie-noun	after-school club
 lx-gardien-noun	goalie
 lx-gardien-noun	janitor
 lx-gardien-noun	keeper
@@ -10012,6 +10024,8 @@ lx-vexer-verb	to hurt someone's feelings
 lx-vicieux-adj	perverted
 lx-victime-noun	casualty
 lx-vide-adj	vacant
+lx-vide-grenier-noun	flea market
+lx-vide-grenier-noun	garage sale
 lx-vider-verb	to clear out
 lx-vieillard-noun	elderly person
 lx-vieillerie-noun	old stuff
@@ -11027,6 +11041,20 @@ puisque	seeing
 puisse	may it
 puisse	may he
 puisse	may you
+qc-agent-de-bord	cabin crew member
+qc-agent-de-bord	air steward
+qc-agent-de-bord	air hostess
+qc-agent-de-bord	stewardess
+qc-agent-de-bord	steward
+qc-agent-de-bord	cabin crew
+qc-aiguise-crayon	sharpener
+qc-arena	skating rink
+qc-arena	hockey rink
+qc-arena	rink
+qc-avoir-le-pouce-vert	to have a green thumb
+qc-avoir-le-pouce-vert	to be good with plants
+qc-avoir-le-pouce-vert	to be green-fingered
+qc-avoir-le-pouce-vert	to be good at gardening
 qc-balayeuse	hoover
 qc-balayeuse	vacuum
 qc-barrer-la-porte	to lock up
@@ -11036,22 +11064,52 @@ qc-ben-voyons	give me a break
 qc-ben-voyons	oh come on
 qc-ben-voyons	oh please
 qc-ben-voyons	as if
+qc-bobettes	underwear
+qc-bobettes	undies
+qc-bobettes	knickers
+qc-bobettes	panties
+qc-casse-comme-un-clou	dead broke
+qc-casse-comme-un-clou	completely broke
+qc-casse-comme-un-clou	broke
+qc-casse-comme-un-clou	stony broke
+qc-casse-comme-un-clou	skint
+qc-casse-comme-un-clou	penniless
+qc-centre-de-la-petite-enfance	day care
+qc-centre-de-la-petite-enfance	daycare centre
+qc-centre-de-la-petite-enfance	nursery
+qc-centre-de-la-petite-enfance	childcare
+qc-chaise-bercante	rocker
 qc-chandail	jersey
 qc-chandail	sweatshirt
 qc-chicaner	to bicker
 qc-chicaner	to tell off
+qc-coquerelle	roach
+qc-coton-ouate	hoodie
+qc-croustade	fruit crisp
 qc-debarbouillette	face cloth
 qc-ecoeurant	gross
 qc-ecoeurant	nauseating
 qc-ecoeurant	sickening
+qc-en-arracher	to have a rough time
+qc-en-arracher	to have trouble
+qc-en-arracher	to find it hard
+qc-en-arracher	to have a tough time
+qc-en-arracher	to have difficulty
 qc-en-arriere	back
 qc-en-arriere	at the back
 qc-en-arriere	in the rear
 qc-en-arriere	in back
 qc-en-arriere	at the rear
 qc-espadrilles	tennis shoes
+qc-etre-dans-le-jus	to be overwhelmed
+qc-etre-dans-le-jus	to be very busy
+qc-etre-dans-le-jus	to be snowed under
+qc-etre-dans-le-jus	to be run off one's feet
+qc-etre-dans-le-jus	to be overloaded
+qc-etre-dans-le-jus	to be really busy
 qc-etre-de-bonne-heure	to be ahead of time
 qc-etre-de-bonne-heure	to arrive early
+qc-exacto	utility knife
 qc-faire-l-epicerie	to buy groceries
 qc-faire-l-epicerie	to do the food shopping
 qc-faire-l-epicerie	to do the groceries
@@ -11066,8 +11124,18 @@ qc-faire-l-epicerie	to get the groceries
 qc-faire-l-epicerie	to do the food shop
 qc-faire-l-epicerie	to shop for groceries
 qc-faire-l-epicerie	to buy the groceries
+qc-gossant	irritating
 qc-gougounes	thongs
+qc-il-pleut-a-boire-debout	it's bucketing down
+qc-il-pleut-a-boire-debout	it's pouring down
+qc-il-pleut-a-boire-debout	it's pouring rain
+qc-il-pleut-a-boire-debout	it's raining heavily
+qc-il-pleut-a-boire-debout	it's raining hard
 qc-laveuse	washer
+qc-les-yeux-plus-grands-que-la-panse	to bite off more than one can chew
+qc-les-yeux-plus-grands-que-la-panse	to bite off more than you can chew
+qc-les-yeux-plus-grands-que-la-panse	one's eyes are bigger than one's stomach
+qc-mouche-a-feu	lightning bug
 qc-parler-a-travers-son-chapeau	to talk rubbish
 qc-parler-a-travers-son-chapeau	to talk through one's hat
 qc-parler-a-travers-son-chapeau	to not know what one is talking about
@@ -11076,7 +11144,17 @@ qc-parler-a-travers-son-chapeau	to not know what you're talking about
 qc-parler-a-travers-son-chapeau	to speak nonsense
 qc-pate-chinois	cottage pie
 qc-pate-chinois	shepherd's pie
+qc-patin-a-roues-alignees	in-line skating
+qc-physiotherapeute	physio
 qc-placoter	to chatter
+qc-pogner-les-nerfs	to get angry
+qc-pogner-les-nerfs	to blow a fuse
+qc-pogner-les-nerfs	to blow one's top
+qc-pogner-les-nerfs	to freak out
+qc-pogner-les-nerfs	to get mad
+qc-pogner-les-nerfs	to lose one's cool
+qc-pourriel	junk mail
+qc-pourriel	junk email
 qc-prendre-une-marche	to go for a stroll
 qc-prendre-une-marche	to go on a walk
 qc-prendre-une-marche	to have a walk
@@ -11087,10 +11165,21 @@ qc-prendre-une-marche	to have a stroll
 qc-prendre-une-marche	to go out for a walk
 qc-prendre-une-marche	to stroll
 qc-sac-d-ecole	book bag
+qc-se-mettre-les-pieds-dans-les-plats	to put one's foot in one's mouth
 qc-secheuse	dryer
 qc-secheuse	tumble drier
 qc-secheuse	drier
 qc-sloche	slushie
+qc-styromousse	expanded polystyrene
+qc-suce	soother
+qc-tabagie	smoke shop
+qc-tabagie	tobacco shop
+qc-traversier	ferry boat
+qc-urgentologue	emergency doctor
+qc-urgentologue	ER doctor
+qc-vente-de-garage	car boot sale
+qc-vente-de-garage	jumble sale
+qc-walkie-talkie	two-way radio
 qu-est-ce-qu-il-y-a	what's up
 qu-est-ce-qu-il-y-a	what is it
 qu-est-ce-que-c-est	what's this

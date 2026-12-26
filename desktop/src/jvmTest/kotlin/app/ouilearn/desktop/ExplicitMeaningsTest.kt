@@ -110,7 +110,8 @@ class ExplicitMeaningsTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) }
             click("My notes")
-            openNote("brouter", leave = { click("Back") }) { click("Lundi") }.performTextInputSelection(TextRange(3))
+            click("Lundi")
+            noteWith("brouter").performTextInputSelection(TextRange(3))
             waitFor(EXPLICIT)
             assertTrue(shows("to graze"))
             assertFalse(shows("to graze;"))

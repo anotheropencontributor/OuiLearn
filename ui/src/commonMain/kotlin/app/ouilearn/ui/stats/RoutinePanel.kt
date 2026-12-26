@@ -70,6 +70,7 @@ import app.ouilearn.ui.res.routine_goal_reached
 import app.ouilearn.ui.res.routine_more_steps
 import app.ouilearn.ui.res.routine_rest_day
 import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.res.routine_week_off_streak
 import app.ouilearn.ui.res.stats_calendar_studied
 import app.ouilearn.ui.routine.StepMark
 import app.ouilearn.ui.routine.StepName
@@ -146,7 +147,7 @@ internal fun RoutinePanel(
             WeekRow(LocalDate.fromEpochDays(t.today), Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.s)) { day, name -> dayOf(day, name, t, o) }
             if (!t.status.routineDay) {
                 Text(
-                    stringResource(Res.string.routine_rest_day, routineDaysText(routine.days)),
+                    if (t.isWeekOff()) stringResource(Res.string.routine_week_off_streak) else stringResource(Res.string.routine_rest_day, routineDaysText(routine.days)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = Spacing.l, vertical = Spacing.xs),

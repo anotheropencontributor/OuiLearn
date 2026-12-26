@@ -14,9 +14,16 @@ package app.ouilearn.data
 import android.content.Context
 import android.content.SharedPreferences
 
-/** A [KeyValueStore] in one of the app's SharedPreferences files, named [name]. */
-class AndroidKeyValueStore(context: Context, name: String) : KeyValueStore {
+/**
+ * A [KeyValueStore] in one of the app's SharedPreferences files, named [name]. One that [waits] writes
+ * each edit before it goes on, and knows whether that worked ([isStored]).
+ */
+class AndroidKeyValueStore(context: Context, name: String, private val waits: Boolean = false) : KeyValueStore {
     private val prefs: SharedPreferences = context.getSharedPreferences(name, Context.MODE_PRIVATE)
+
+    @Volatile
+    override var isStored = true
+        private set
 
     override fun string(key: String): String? = prefs.getString(key, null)
 
@@ -47,7 +54,7 @@ class AndroidKeyValueStore(context: Context, name: String) : KeyValueStore {
                 editor.clear()
             }
         }.change()
-        editor.apply()
+        if (waits) isStored = editor.commit() else editor.apply()
     }
 }
 

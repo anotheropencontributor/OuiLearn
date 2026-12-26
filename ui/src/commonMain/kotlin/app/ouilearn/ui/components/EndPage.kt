@@ -154,16 +154,17 @@ fun EndLinks(vararg links: Pair<String, () -> Unit>) {
 
 /** The ways on from a round: [onMissed], what the learner missed, comes first where there is something, and else [onAgain], another round. */
 @Composable
-fun EndChoices(onMissed: (() -> Unit)?, onAgain: () -> Unit, onDone: () -> Unit) {
-    val another = stringResource(Res.string.phrase_another_round)
-    val done = stringResource(Res.string.action_done) to onDone
-    if (onMissed == null) {
-        EndButton(another, onAgain)
-        EndLinks(done)
-    } else {
-        EndButton(stringResource(Res.string.phrase_practise_missed), onMissed)
-        EndLinks(another to onAgain, done)
-    }
+fun EndChoices(onMissed: (() -> Unit)?, onAgain: () -> Unit, onDone: () -> Unit) =
+    EndChoices(onMissed, stringResource(Res.string.phrase_another_round) to onAgain, onDone)
+
+/** The same for a round that leads [onward] to something else than another one, or to nothing more. */
+@Composable
+fun EndChoices(onMissed: (() -> Unit)?, onward: Pair<String, () -> Unit>?, onDone: () -> Unit) {
+    val missed = onMissed?.let { stringResource(Res.string.phrase_practise_missed) to it }
+    val choices = listOfNotNull(missed, onward, stringResource(Res.string.action_done) to onDone)
+    val (label, onClick) = choices.first()
+    EndButton(label, onClick)
+    if (choices.size > 1) EndLinks(*choices.drop(1).toTypedArray())
 }
 
 /** How a round went: [right] out of [asked], a [line] on what that means, and at the end of the row what it earned. */

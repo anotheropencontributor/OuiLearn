@@ -601,6 +601,6 @@ object CourseForm {
     private const val SPACE = """\s\u00A0\u202F"""
 
     /** The first line. Programs change a hyphen to a dash, and French ones put a no-break space before a colon. */
-    private val BEGINS = Regex("""OuiLearn[^\p{L}\d:]{0,3}routine[$SPACE]?:[$SPACE]?$FORM[$SPACE]?:""", RegexOption.IGNORE_CASE)
-    private val NEXT = Regex("""OuiLearn[^\p{L}\d:]{0,3}(?:text|routine)[$SPACE]?:[$SPACE]?\d+[$SPACE]?:""", RegexOption.IGNORE_CASE)
+    private val BEGINS = Regex("""OuiLearn(?:(?![\p{L}\d:])[\s\S]){0,3}routine[$SPACE]?:[$SPACE]?$FORM[$SPACE]?:""", RegexOption.IGNORE_CASE)
+    private val NEXT = Regex("""OuiLearn(?:(?![\p{L}\d:])[\s\S]){0,3}(?:text|routine)[$SPACE]?:[$SPACE]?\d+[$SPACE]?:""", RegexOption.IGNORE_CASE)
 }

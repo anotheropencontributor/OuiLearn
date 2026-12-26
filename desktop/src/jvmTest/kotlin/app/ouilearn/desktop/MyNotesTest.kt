@@ -20,7 +20,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.click
@@ -77,7 +76,6 @@ import app.ouilearn.ui.notes.TakeNotesViewModel
 import app.ouilearn.ui.notes.Taking
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.platform.LocalAppServices
-import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.note_deleted
 import java.io.File
@@ -120,7 +118,7 @@ class MyNotesTest {
             val note = free(app).single()
             assertEquals(listOf(NotePage(NoteLinkKind.Lesson, "a1-introduce")), runBlocking { app.container.deck.notes.observePages(note.id).first() })
             // A shortcut with Ctrl (⌘ on a Mac) still works from inside it, and the next page has the note beside it too.
-            onRoot().performKeyInput { withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) { pressKey(Key.Two) } }
+            onRoot().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Two) } }
             click("Count to sixty")
             waitFor("New note")
             onAllNodes(hasSetTextAction() and hasText("je m’appelle")).onFirst().performTextInput(" Anne")
@@ -145,7 +143,8 @@ class MyNotesTest {
             field().performTextInput("bonjour")
             waitUntil(timeoutMillis = 30_000) { free(app).size == 1 }
             click("Back")
-            openNote("bonjour", leave = { click("Back") }) { click("Note") }.performTextClearance()
+            click("Note")
+            noteWith("bonjour").performTextClearance()
             waitFor("Put the text back")
             click("Back")
             click("Undo")
@@ -274,23 +273,18 @@ class MyNotesTest {
         }
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-            openNote("un fauteuil", exact = true, leave = { click("Browse") }) {
-                click("Browse")
-                click("My notes")
-                waitFor("Mardi")
-                onAllNodes(hasSetTextAction()).onFirst().performTextInput("fauteuil")
-                click("Lundi")
-            }.performTextReplacement("une chaise")
+            click("Browse")
+            click("My notes")
+            waitFor("Mardi")
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("fauteuil")
+            click("Lundi")
+            noteWith("un fauteuil", exact = true).performTextReplacement("une chaise")
             waitUntil(timeoutMillis = 30_000) { free(app).any { it.text == "une chaise" } }
             waitForIdle()
             onNode(hasSetTextAction() and hasText("une chaise")).assertExists()
             onAllNodes(hasContentDescription("More options")).onLast().performClick()
             click("Delete note")
-            // The search, and the next note's name and text, which can be empty still (see openNote).
-            waitUntil(timeoutMillis = 30_000) {
-                onAllNodes(hasText("une chaise")).fetchSemanticsNodes().isEmpty() &&
-                    onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText)).fetchSemanticsNodes().size == 3
-            }
+            noteWith("un fauteuil aussi")
             click("Undo")
             waitUntil(timeoutMillis = 30_000) { free(app).size == 2 }
         }
@@ -302,11 +296,10 @@ class MyNotesTest {
         runBlocking { app.container.deck.notes.add("Lundi", "étagère") }
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
-            val note = openNote("étagère", leave = { click("Browse") }) {
-                click("Browse")
-                click("My notes")
-                click("Lundi")
-            }
+            click("Browse")
+            click("My notes")
+            click("Lundi")
+            val note = noteWith("étagère")
             waitFor("Put the cursor on a word to see what it means")
             note.performTouchInput { click(Offset(30f, 30f)) }
             waitFor("Add to my cards")
@@ -322,7 +315,8 @@ class MyNotesTest {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = font)) { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) } }
                 click("My notes")
-                val field = openNote("brouter", leave = { click("Back") }) { click("Lundi, cours de français") }
+                click("Lundi, cours de français")
+                val field = noteWith("brouter")
                 field.performTextInputSelection(TextRange("un chien difficile\nune valise\nbr".length))
                 waitForIdle()
                 waitUntil("the word", timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().isNotEmpty() }
@@ -611,7 +605,8 @@ class MyNotesTest {
             click("Browse")
             click("Search words, lessons, and texts")
             onAllNodes(hasSetTextAction()).onFirst().performTextInput("entendue cafe")
-            openNote("une phrase entendue au café", leave = { click("Back") }) { click("Lundi") }.assertExists()
+            click("Lundi")
+            noteWith("une phrase entendue au café")
         }
     }
 

@@ -258,24 +258,35 @@ class RelatedPagesTest : RoundTests() {
             // The last few of a point go into its last round.
             waitFor("1 of ${questions.size}")
             var asked = 0
-            while (!shows("Done")) {
-                assertTrue(asked++ < 2 * questions.size, "the round never ends: ${texts()}")
-                val shown = texts().toSet()
-                val choice = choices.firstOrNull { (all, _) -> all.all { plain(it) in shown } }
-                when {
-                    shows("Show answer") -> press("Show answer")
-                    choice != null -> press(choice.second)
-                    else -> {
-                        press(tiles.first { plain(it) in shown })
-                        waitForIdle()
-                        press("Check")
+            fun answerAll() {
+                while (!shows("Done")) {
+                    assertTrue(asked++ < 4 * questions.size, "the round never ends: ${texts()}")
+                    val shown = texts().toSet()
+                    val choice = choices.firstOrNull { (all, _) -> all.all { plain(it) in shown } }
+                    when {
+                        shows("Show answer") -> press("Show answer")
+                        choice != null -> press(choice.second)
+                        else -> {
+                            press(tiles.first { plain(it) in shown })
+                            waitForIdle()
+                            press("Check")
+                        }
                     }
+                    waitForIdle()
+                    press("Next")
+                    waitForIdle()
                 }
-                waitForIdle()
-                press("Next")
-                waitForIdle()
             }
-            assertTrue(texts().any { it.endsWith("out of ${questions.size}") }, "${texts()}")
+            answerAll()
+            val score = texts().first { it.endsWith("out of ${questions.size}") }
+            assertTrue(shows("You’ve now had every question on this point."))
+            assertFalse(shows("Another round"))
+            // Those asked for are missed, and no question of the point is new after them either.
+            val missed = questions.size - score.substringBefore(' ').toInt()
+            press("Practise what you missed")
+            waitFor("1 of $missed")
+            answerAll()
+            assertTrue(texts().any { it.endsWith("out of $missed") }, "${texts()}")
             assertTrue(shows("You’ve now had every question on this point."))
             assertFalse(shows("Another round"))
             press("Practise the passé composé")

@@ -444,7 +444,7 @@ internal class PageOwner : ViewModelStoreOwner {
 private val tabRoutes = listOf(TodayRoute, PhrasebookRoute, BrowseRoute, ProgressRoute, SettingsRoute)
 private val tabLabels = listOf(Res.string.nav_today, Res.string.nav_phrasebook, Res.string.nav_browse, Res.string.nav_progress, Res.string.nav_settings)
 
-/** Whether this is a page where a card, a text, or a list is written, which is lost if it is closed. */
+/** Whether this is a page where a card, a text, or a list is written. Closed before it is saved, it stays as a draft. */
 private val Any.isForm: Boolean get() = this is EditRoute || this is OwnTextRoute || this is WordListRoute
 
 /** What the iPad's menu bar and the ⌘ keys offer: search, the five pages in the order of [tabRoutes], and the list of shortcuts. */
@@ -569,14 +569,13 @@ class Pages internal constructor(private val services: IosContainer) {
 
     /**
      * Another tab, or Settings with a backup, would close the task over the tabs. A card or text being
-     * written there comes first: in [front] it asks about unsaved changes, and under the search or another page it
-     * comes back into view. False when there is none to lose.
+     * written there comes first: in [front] it is closed, with its draft kept, and under the search or another page it
+     * comes back into view. False when nothing is in the way any more.
      */
     internal fun cardFirst(front: Page): Boolean {
         val host = host ?: return false
         if (front.route.isForm) {
-            // Its close button asks if anything has changed, and closes the page if not. [Page.holdsBack]
-            // can't tell: it is false while the app comes back from Files with a backup to open.
+            // Its close button keeps the draft, or goes back to the first step of a page that has two.
             front.goBack()
             if (host.front() === front) return true
         }

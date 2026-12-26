@@ -98,7 +98,7 @@ Progress points at content by ID, so an ID that has shipped keeps its meaning fo
 
 The progress stores in the last five rows (`data/Progress.kt`) answer from memory. They save in the background through `ProgressWriter`, one save at a time and in order.
 
-What matters only on one device, such as the choices in a trainer, places in texts, and the words looked up, is not in the database but in small files behind `KeyValueStore` ([DATA.md](DATA.md#where-it-is-stored)).
+What matters only on one device, such as the choices in a trainer, places in texts, the words looked up, and the drafts of cards and texts, is not in the database but in small files behind `KeyValueStore` ([DATA.md](DATA.md#where-it-is-stored)).
 
 `ProgressWriter` is also the `Saver` that `StudyRepository`, `DeckRepository`, and `SettingsRepository` save the learner's changes through. It keeps a change that can't be saved and tries it again ([DATA.md](DATA.md#when-a-change-cant-be-saved)). A new kind of change goes through `saver.save` too. Its block may run a second time, so one that adds a row first looks whether it is there. What the app notes for itself, such as the time of the last backup, uses `SettingsRepository.record`, which fails at once instead.
 
@@ -168,6 +168,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Cards from a list](FEATURES.md#cards-from-a-list) | `ui/wordlist`, `core/wordlist`, `data/WordLists.kt` |
 | [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
+| [Drafts](FEATURES.md#drafts) | `ui/FormKeeper.kt`, `data/FormDrafts.kt` |
 | [Looked-up words](FEATURES.md#looked-up-words) | `ui/lookedup`, `data/LookUps.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
 | [Routine](FEATURES.md#routine) | `core/routine`, `data/RoutineTracker`, `data/Routines`, `data/Courses`, `ui/routine` |
@@ -206,10 +207,11 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Work out a count from the settings | Follow `SettingsRepository.counted`, not `settings`, and compare with `Settings.counted()` |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
 | Add a kind of practice | Add a `RoutineKind` with its line in `activity` (`ui/routine/Activity.kt`), and for Today its case in `Drill` (`ui/today/NextStep.kt`) |
-| Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions |
+| Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions. End it with `EndChoices`, so that what was missed can be practised, and keep no result of that extra round |
 | Rename or remove content | List its ID in `ids.json`. An ID is never used again for something else |
 | Change a table | Add a migration and commit the schema |
 | Write shared code | `commonMain` has no Android or Java in it |
+| Write a pattern (`Regex`) in shared code | An iPhone has an engine of its own. Read no text from an optional group, `(-t)?`, since one that was tried and given up keeps its text there. Put no single character beside `\p{…}` in a negated class, `[^\p{L}«]`, where it is passed over: write `(?![\p{L}«])[\s\S]`. Repeat no group without a limit, `(?:…)*`, on what a learner writes, since each turn goes one call deeper and a long text ends the app: `[\s\S]*?` up to a lookahead doesn't. Use no `(?<=\p{L})` on a text of any length, since each one goes through all the text before it |
 | Give a page another layout at another width | Change sizes, paddings, and places around the page, never what stands above it. An `if (wide)` with the page in both halves makes a new page when the device is turned, and what was typed in it is gone. Android leaves the size to the app (`configChanges`), so nothing brings it back |
 | Pass a function declared inside a composable | Pass a lambda, `{ answer(it) }`. Compose takes `::answer` for unchanged when what it captured has changed, and keeps the old one |
 

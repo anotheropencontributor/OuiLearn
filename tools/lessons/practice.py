@@ -29,6 +29,7 @@ MIN_PHRASES = 3
 
 TENSES = {
     "a1-verbs": ["Present"],
+    "a1-ir-re-verbs": ["Present"],
     "a1-imperative": ["Imperatif"],
     "a2-weekend": ["PasseCompose"],
     "a2-went": ["PasseCompose"],
@@ -56,7 +57,7 @@ TENSES = {
     "c1-subjunctive": ["Subjonctif"],
 }
 
-GENDER = ["a1-articles", "a1-adjectives", "a1-au-du", "a2-possessives", "c1-possessive-pronouns"]
+GENDER = ["a1-articles", "a1-adjectives", "a1-au-du", "a1-ce-cette", "a2-possessives", "c1-possessive-pronouns"]
 
 PHRASES = {
     "a1-time": ["et quart", "et demie", "moins le quart", "à quelle heure ?", "être à l'heure"],
@@ -212,6 +213,8 @@ TEACHES = {
     "a1-articles": ["le", "la", "l'", "les", "un", "une", "des"],
     "a1-au-du": ["au", "aux", "du", "des"],
     "a1-questions": ["est-ce que", "qu'est-ce que", "quel", "quand", "où"],
+    "a1-ce-cette": ["ce", "cet", "cette", "ces", "ça"],
+    "a1-moi-toi": ["moi", "toi", "lui", "elle", "nous", "vous", "eux", "elles", "chez"],
     "a2-object-pronouns": ["le", "la", "les", "lui", "leur", "me", "te"],
     "a2-relatives": ["qui", "que", "où"],
     "a2-possessives": ["mon", "ma", "mes", "ton", "ta", "tes", "son", "sa", "ses", "notre", "nos", "votre", "vos", "leur", "leurs"],

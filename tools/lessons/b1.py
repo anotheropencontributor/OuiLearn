@@ -115,7 +115,8 @@ LESSONS = [
             gap("Qu'est-ce que tu ___ penses ?", "What do you think about it?", ["en", "y", "le"], "en",
                 "You think something « de » a thing, and « de » + a thing becomes « en »."),
             gap("Je ne pense pas qu'il ___ raison.", "I don't think he's right.", ["ait", "aies", "avoir"], "ait",
-                "A negative « penser que » usually takes the subjunctive: qu'il ait. In conversation you'll also hear « qu'il a ».",
+                "A negative « penser que » usually takes the subjunctive: qu'il ait. In conversation you'll also hear « qu'il a ». "
+                "The subjunctive has its own lesson later in B1.",
                 accept=["a"]),
             reply("Tu aimes ce quartier ?", "Do you like this neighbourhood?",
                   ["Oui, je le trouve très agréable.", "Oui, je trouve très agréable.", "Oui, je lui trouve très agréable."], "Oui, je le trouve très agréable.",

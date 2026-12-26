@@ -19,10 +19,11 @@ for a point the level's own lessons use before the end.
 # lesson id: lessons it builds on
 AFTER = {
     "a1-introduce": ["a1-greetings"],
+    "a1-understand": ["a1-introduce"],
     "a1-counting": ["a1-greetings"],
     "a1-articles": ["a1-introduce"],
     "a1-family": ["a1-articles"],
-    "a1-numbers": ["a1-counting"],
+    "a1-numbers": ["a1-counting", "a1-introduce"],
     "a1-cafe": ["a1-articles"],
     "a1-likes": ["a1-articles"],
     "a1-time": ["a1-counting"],
@@ -31,13 +32,16 @@ AFTER = {
     "a1-directions": ["a1-au-du"],
     "a1-home": ["a1-articles"],
     "a1-market": ["a1-articles", "a1-numbers"],
-    "a1-verbs": ["a1-introduce"],
+    "a1-verbs": ["a1-articles"],
     "a1-free-time": ["a1-likes", "a1-au-du"],
     "a1-messages": ["a1-days", "a1-verbs"],
-    "a1-questions": ["a1-introduce"],
-    "a1-imperative": ["a1-verbs"],
+    "a1-questions": ["a1-verbs"],
+    "a1-imperative": ["a1-likes", "a1-ir-re-verbs"],
     "a1-adjectives": ["a1-articles"],
-    "a2-possessives": ["a1-family"],
+    "a1-ir-re-verbs": ["a1-verbs"],
+    "a1-ce-cette": ["a1-articles"],
+    "a1-moi-toi": ["a1-verbs", "a1-likes"],
+    "a2-possessives": ["a1-family", "a1-ce-cette", "a1-moi-toi"],
     "a2-weekend": ["a1-verbs"],
     "a2-times-dates": ["a1-time", "a1-days"],
     "a2-went": ["a2-weekend"],
@@ -100,7 +104,11 @@ AFTER = {
 
 # grammar lesson id: the lesson of its level it goes before
 BEFORE = {
-    "a1-articles": "a1-family",
+    "a1-articles": "a1-verbs",
     "a1-au-du": "a1-directions",
+    "a1-ir-re-verbs": "a1-home",
+    "a1-moi-toi": "a1-weather",
+    "a1-ce-cette": "a1-market",
+    "a2-object-pronouns": "a2-clothes",
     "b1-subjunctive": "b1-feelings",
 }

@@ -35,7 +35,7 @@ WOMEN_RETOLD = [
         ],
         note="Retold in simple A1 French after a fable by Marie de France, written in England around 1180. She is the first known woman poet in French; nothing is known of her life beyond her name and her books. Aesop told the same story with a piece of meat, and La Fontaine told it again centuries later.",
         glossary=[("gueule", "mouth (of an animal)"), ("pont", "bridge"), ("image", "reflection (in water)"), ("saute", "jumps (sauter)")],
-        lessons=["a1-verbs"],
+        lessons=["a1-verbs", "a1-ce-cette"],
         questions=[
             ("Qu'est-ce que le chien a dans la gueule ?", "What does the dog have in his mouth?",
              ["un fromage", "un os", "un poisson"], "un fromage",
@@ -68,7 +68,8 @@ WOMEN_RETOLD = [
         ],
         note="Retold in simple A1 French after a fable by Marie de France, written in England around 1180. The story goes back to Aesop, where the animals are frogs. Marie gives it a political moral for her own time.",
         glossary=[("Destin", "Destiny, Fate"), ("sèche", "dries (sécher)"), ("pousse", "grows (pousser)"),
-                  ("bête", "creature, animal")],
+                  ("bête", "creature, animal"), ("herbe", "grass"), ("morale", "moral (of a story)"),
+                  ("méchant", "cruel, nasty"), ("maître", "master"), ("devenir", "to become")],
         lessons=["a1-weather", "a1-family"],
         questions=[
             ("Qu'est-ce que le soleil veut ?", "What does the sun want?",

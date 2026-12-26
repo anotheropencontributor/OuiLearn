@@ -7,6 +7,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). There are twelve new lessons on expressions, ten new everyday texts, and about 160 new constructions and linking phrases. Expressions are sorted into families, such as animals or food, and have a place of their own in Browse. Synonyms and opposites open with a tap, and a word's page leads to the expressions, common mistakes, lessons, and texts that go with it. You can also paste a word list from class and turn it into cards.
 
 Your progress stays as it is.
+Nearly every word, from beginner to advanced (CEFR levels A1–C2), now has an example sentence, and many more show synonyms and opposites, which open with a tap. Three new lessons for beginners teach everyday verbs and small words, twelve more teach expressions, ten new everyday texts are ready to read, and about 160 constructions and linking phrases are new. In Browse, expressions have a place of their own and are sorted into families. A word's page leads to the expressions, common mistakes, lessons, and texts that go with it. A list of words from your class can become cards. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
 
 If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v2.0.0) first. Those versions can't open your progress once a newer one has.
 
@@ -107,6 +108,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Studying and lessons
 
 - Ten more everyday texts to read, from beginner to intermediate (CEFR levels A1–B1), set in France and in Québec: a café menu, the way to a friend's home, a week at a sports centre, a note about a sick child, a late train, a flat to visit, a sweater to exchange, a job application, a notice about sorting rubbish, and a week without a phone.
+- Three new lessons for beginners (CEFR level A1): « finir », « attendre », « prendre », « venir », and « dire » in the present; « ce », « cet », « cette », and « ces »; and « moi », « toi », « lui », and « eux ».
+- The A1 lessons are in a better order. What to say when you don't understand comes third, and the present of « être », « avoir », « aller », and « faire » comes before the family. At A2, « je le prends » is explained before the lesson on clothes. Lessons you've done stay done.
+- OuiLearn suggests the A1 lessons in their order. It used to go by the words you had started, so the imperative could come before the café. If you start above A1, the core lessons of your level come much sooner. They used to come after many lighter ones, because the lessons they build on belong to a level below yours.
 - Twelve new lessons are about expressions, one at B1, seven at B2, three at C1, and one at C2: proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, saying how something was done, numbers, the news, and old words that live in one phrase. Each has a conversation and exercises, and leads to practice on its expressions.
 - A grammar point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
 - At the end of a study session, OuiLearn suggests a reading text at your level that uses some of the words you've just studied, when it has one you haven't read.

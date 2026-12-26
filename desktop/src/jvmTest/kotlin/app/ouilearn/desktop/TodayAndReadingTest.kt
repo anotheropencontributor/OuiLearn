@@ -24,7 +24,6 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
-import app.ouilearn.core.deck.Level
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.ReadingPosition
 import kotlin.test.Test
@@ -82,7 +81,7 @@ class TodayAndReadingTest {
     /** Only another lesson, or finishing it, takes the place of a lesson left halfway. */
     @Test
     fun aLessonLeftHalfwayStaysOnTodayWhateverIsOpenedNext() = withApp { app ->
-        val finished = runBlocking { app.container.content.lessons().lessons.filter { it.level == Level.A1 }[2] }
+        val finished = runBlocking { app.container.content.lessons().lessons.first { it.id == "a1-counting" } }
         app.container.lessonProgress.mark(finished.id, true)
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }

@@ -35,7 +35,7 @@ RETOLD = [
         ],
         note="Retold in simple A1 French after La Fontaine's fable of 1668, one of the first poems French schoolchildren learn by heart. La Fontaine's own text is in the library too, at B2.",
         glossary=[("corbeau", "crow"), ("renard", "fox"), ("bec", "beak")],
-        lessons=["a1-likes"],
+        lessons=["a1-likes", "a1-ir-re-verbs"],
     ),
     dict(
         id="cigale-fourmi-simple",
@@ -225,7 +225,8 @@ RETOLD = [
              "La Fontaine writes: \"We often need someone smaller than ourselves.\""),
         ],
         note="Retold in simple A1 French after La Fontaine's fable of 1668. The line quoted at the end became a proverb, and so did the two that end the original: « Patience et longueur de temps / Font plus que force ni que rage » (patience and time do more than strength or rage).",
-        glossary=[("patte", "paw"), ("filet", "net"), ("ronger", "to gnaw")],
+        glossary=[("terre", "ground, earth"), ("patte", "paw"), ("filet", "net"), ("crier", "to shout, to roar (animals)"),
+                  ("ronger", "to gnaw"), ("corde", "rope")],
         lessons=["a1-greetings", "a1-days"],
     ),
     dict(

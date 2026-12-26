@@ -55,8 +55,9 @@ _LESSONS = [
         "a1-introduce", "Introduce yourself", "Se présenter",
         "Say your name, where you're from and where you live.",
         "Dire son nom, d'où l'on vient et où l'on habite.",
-        "« Je m'appelle… » literally means 'I call myself…'. Countries take a little word before them: « en » for most feminine "
-        "countries (en France, en Italie), « au » for masculine ones (au Canada, au Japon) and « aux » for plural ones (aux États-Unis). "
+        "« Je m'appelle… » literally means 'I call myself…'. Every French noun is masculine or feminine, even a country, and the "
+        "little word before a country depends on it: « en » for most feminine countries (en France, en Italie), « au » for masculine "
+        "ones (au Canada, au Japon) and « aux » for plural ones (aux États-Unis). "
         "Cities just take « à »: à Paris, à Montréal.",
         "appeler habiter venir nom ville pays anglais",
         [
@@ -89,6 +90,79 @@ _LESSONS = [
                   why="« D'où » is « de » + « où », 'from where'. « Où » alone only asks 'where'."),
             translate("I live in France.", "J'habite en France.", accept=["Je vis en France."],
                       why="La France is feminine, so it takes « en »."),
+        ],
+    ),
+    lesson(
+        "a1-understand", "When you don't understand", "Quand on ne comprend pas",
+        "Ask people to repeat, slow down, spell or explain a word.",
+        "Demander de répéter, de parler plus lentement, d'épeler ou d'expliquer un mot.",
+        "« Pardon ? » is the quickest way to ask someone to say something again, and « Vous pouvez répéter, s'il vous plaît ? » "
+        "is polite with anyone. To learn a word, ask « Comment on dit… en français ? » (How do you say… in French?) or "
+        "« Ça veut dire quoi ? » (What does it mean?). Most people are happy to slow down when you ask.",
+        "comprendre répéter lentement parler dire mot épeler écrire débutant",
+        [
+            ("Pardon ? Je ne comprends pas.", "Sorry? I don't understand.", "To say 'not', put « ne » before the verb and « pas » after it."),
+            ("Vous pouvez répéter, s'il vous plaît ?", "Can you say that again, please?"),
+            ("Vous pouvez parler plus lentement ?", "Can you speak more slowly?"),
+            ("Comment on dit « fork » en français ?", "How do you say 'fork' in French?", ["Comment on dit en français « fork » ?"]),
+            ("Ça veut dire quoi, « bouchon » ?", "What does 'bouchon' mean?"),
+            ("Ça s'écrit comment ?", "How do you spell that?", "Word for word: how is it written?"),
+        ],
+        [
+            ("Le serveur", "Et pour vous, le menu du jour ?", "And for you, the set menu?"),
+            ("Ben", "Pardon ? Vous pouvez répéter plus lentement, s'il vous plaît ?", "Sorry? Can you say that again more slowly, please?"),
+            ("Le serveur", "Bien sûr. Le menu du jour : une entrée, un plat et un dessert.", "Of course. The set menu: a starter, a main course and a dessert."),
+            ("Ben", "D'accord. Et « entrée », ça veut dire quoi ?", "OK. And what does 'entrée' mean?"),
+            ("Le serveur", "C'est le premier plat. Une salade, par exemple.", "It's the first course. A salad, for example."),
+        ],
+        [
+            gap("Vous pouvez parler plus ___, s'il vous plaît ?", "Can you speak more slowly, please?",
+                ["lentement", "lent", "vite"], "lentement",
+                "« Lentement » says how someone speaks. « Lent » is an adjective that describes a thing or a person, and « vite » means fast."),
+            gap("Comment on ___ « spoon » en français ?", "How do you say 'spoon' in French?",
+                ["dit", "parle", "fait"], "dit",
+                "« Comment on dit… ? » asks for a word. « Parler » is to speak a language, and « comment on fait ? » asks how to do something."),
+            gap("Ça ___ comment ?", "How do you spell that?",
+                ["s'écrit", "se dit", "s'appelle"], "s'écrit",
+                "« Ça s'écrit comment ? » asks how a word is written. « Ça se dit comment ? » asks how to say it, and « ça s'appelle comment ? » what something is called."),
+            reply("Vous parlez français ?", "Do you speak French?",
+                  ["Un peu. Je suis débutant.", "Ça s'écrit comment ?", "Au revoir."], "Un peu. Je suis débutant.",
+                  "A little. I'm a beginner.",
+                  "The question is whether you speak French, so you say how much. « Ça s'écrit comment ? » asks for a spelling, and « au revoir » says goodbye."),
+            build("Je ne comprends pas.", "I don't understand.", extra=["comprend"],
+                  why="With « je », « comprendre » ends in -s: « je comprends ». « Il comprend » sounds the same."),
+            build("Vous pouvez parler plus lentement ?", "Can you speak more slowly?", extra=["vite"],
+                  why="« Plus lentement » is 'more slowly'. « Plus vite », 'faster', would ask for the opposite."),
+            translate("What does this word mean?", "Ça veut dire quoi, ce mot ?",
+                      accept=["Qu'est-ce que ce mot veut dire ?", "Que veut dire ce mot ?", "Ce mot veut dire quoi ?",
+                              "Qu'est-ce que ça veut dire, ce mot ?", "Ce mot, ça veut dire quoi ?", "Qu'est-ce que veut dire ce mot ?",
+                              "Que signifie ce mot ?", "Qu'est-ce que ce mot signifie ?", "Ce mot signifie quoi ?",
+                              "Ce mot, qu'est-ce que ça veut dire ?", "Quel est le sens de ce mot ?"],
+                      why="« Ce mot » is 'this word', and « vouloir dire » is to mean. « Ça veut dire quoi » is the everyday "
+                          "way; « que veut dire ce mot ? » is more formal."),
+            translate("I'm a beginner.", "Je suis débutant.", accept=["Je suis débutante.", "Je suis un débutant.", "Je suis une débutante."],
+                      why="A woman says « débutante ». It usually has no article here, as with jobs."),
+        ],
+        more=[
+            section("Spelling", "Épeler",
+                    "To spell a name, French uses the names of the letters. Two are easy to swap: G is « gé » and J is « ji ». E sounds "
+                    "like « euh » and I like the ee in see. W is « double v » and Y is « i grec ». Accents are said too: é is « e accent aigu », "
+                    "è is « e accent grave ».",
+                    [
+                        ("Vous pouvez épeler votre nom ?", "Can you spell your name?"),
+                        ("Ça s'écrit avec deux L.", "It's spelt with two Ls."),
+                        ("C'est un « e » accent aigu.", "It's an e with an acute accent."),
+                        ("Wilson, avec un double v.", "Wilson, with a W."),
+                    ]),
+            section("Checking you understood", "Vérifier qu'on a compris",
+                    "Say back what you heard to check it: « Vous voulez dire… ? » (You mean…?). Tell people you're learning, and they'll "
+                    "often speak more simply: « Je parle un peu français », « Je suis débutant » or, for a woman, « débutante ».",
+                    [
+                        ("Vous voulez dire demain matin ?", "You mean tomorrow morning?"),
+                        ("Je parle un peu français.", "I speak a little French."),
+                        ("Je suis débutante.", "I'm a beginner (a woman speaking)."),
+                        ("Ce mot, ça veut dire quoi ?", "What does this word mean?"),
+                    ]),
         ],
     ),
     lesson(
@@ -128,7 +202,86 @@ _LESSONS = [
                   why="« Dix » is 10, and « deux » is 2. « Dans » + a length of time counts from now."),
             translate("There are twelve of us.", "On est douze.",
                       accept=["Nous sommes douze.", "On est 12.", "Nous sommes 12."],
-                      why="« On est » + a number says how many of you there are. « Il y a » needs a noun: « il y a douze personnes »."),
+                      why="In everyday French, « on » is 'we', and « on est » + a number says how many of you there are. « Il y a » needs "
+                          "a noun: « il y a douze personnes »."),
+        ],
+    ),
+    lesson(
+        "a1-verbs", "Essential verbs in the present", "Les verbes essentiels au présent",
+        "Conjugate être, avoir, aller, faire and regular -er verbs in the present.",
+        "Conjuguer être, avoir, aller, faire et les verbes en -er au présent.",
+        "Most French verbs end in -er and follow one pattern: drop -er and add -e, -es, -e, -ons, -ez, -ent "
+        "(je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent). In speech, the singular forms "
+        "and « ils parlent » all sound identical. Four everyday verbs are irregular and worth learning early: être, avoir, aller, and faire.",
+        "être avoir aller faire parler habiter travailler vouloir pouvoir prêt",
+        [
+            ("Je suis prêt, et toi ?", "I'm ready, and you?"),
+            ("Nous avons deux billets pour ce soir.", "We have two tickets for tonight."),
+            ("Ils vont au travail en métro.", "They go to work by metro."),
+            ("Qu'est-ce que vous faites dimanche ?", "What are you doing on Sunday?"),
+            ("Elle parle français et anglais.", "She speaks French and English."),
+            ("Nous habitons près de la gare.", "We live near the station."),
+        ],
+        [
+            ("Nadia", "Tu travailles aujourd'hui ?", "Are you working today?"),
+            ("Paul", "Non, je suis libre. Je vais au marché avec ma sœur.", "No, I'm free. I'm going to the market with my sister.",
+             ["Non, je suis libre. Je vais avec ma sœur au marché."]),
+            ("Nadia", "Super ! Vous faites un grand repas ce soir ?", "Great! Are you making a big meal tonight?"),
+            ("Paul", "Oui, nous avons des amis à la maison.", "Yes, we're having friends over."),
+        ],
+        [
+            gap("Nous ___ français à la maison.", "We speak French at home.", ["parlons", "parle", "parlent"], "parlons",
+                "With « nous », regular -er verbs end in -ons: « nous parlons »."),
+            gap("Ils ___ deux enfants.", "They have two children.", ["ont", "sont", "vont"], "ont",
+                "« Avoir » with « ils » is « ils ont ». « Ils sont » is 'they are', and « ils vont » is 'they go'."),
+            gap("Elle ___ à Paris demain.", "She is going to Paris tomorrow.", ["va", "a", "est"], "va",
+                "« Aller » with « il », « elle », or « on » is « va ». « Elle a » is 'she has', and « elle est » is 'she is'."),
+            gap("Vous ___ un grand repas ce soir ?", "Are you making a big meal tonight?", ["faites", "faisez", "font"], "faites",
+                "« Faire » with « vous » is irregular: « vous faites », never « faisez »."),
+            gap("Je ___ vous aider ?", "Can I help you?", ["peux", "pouvoir", "peut"], "peux",
+                "« Pouvoir » with « je » is « je peux », followed by the infinitive « aider »."),
+            reply("Qu'est-ce que vous faites ce soir ?", "What are you doing tonight?",
+                  ["Nous allons au cinéma.", "Nous avons vingt ans.", "Je parle anglais."], "Nous allons au cinéma.",
+                  "We're going to the cinema.",
+                  "The question is about your plans tonight. « Nous avons vingt ans » gives your age, and « je parle anglais » says what you speak."),
+            build("Ils vont au travail en métro.", "They go to work by metro.", extra=["font"], accept=["Ils vont en métro au travail."],
+                  why="« Ils vont » is from « aller », 'to go'. « Ils font » is from « faire », 'to do' or 'to make'."),
+            translate("We live near the station.", "Nous habitons près de la gare.",
+                      accept=["On habite près de la gare.", "Nous vivons près de la gare.", "On vit près de la gare."],
+                      why="Regular -er verbs take -ons with « nous » (nous habitons) and -e with « on » (on habite)."),
+        ],
+        more=[
+            section("Être, avoir, aller, faire", "Être, avoir, aller, faire",
+                    "Être (to be): je suis, tu es, il est, nous sommes, vous êtes, ils sont. "
+                    "Avoir (to have): j'ai, tu as, il a, nous avons, vous avez, ils ont. "
+                    "Aller (to go): je vais, tu vas, il va, nous allons, vous allez, ils vont. "
+                    "Faire (to do, to make): je fais, tu fais, il fait, nous faisons, vous faites, ils font. "
+                    "« Elle » and « on » take the same form as « il »: « on va ». In everyday French, « on » is the usual word for 'we'.",
+                    [
+                        ("Vous êtes en vacances ?", "Are you on holiday?"),
+                        ("Tu as un stylo ?", "Do you have a pen?"),
+                        ("On va à la plage.", "We're going to the beach."),
+                        ("Ils font la cuisine ensemble.", "They cook together."),
+                    ]),
+            section("Modal verbs + infinitive", "Pouvoir, vouloir, devoir + infinitif",
+                    "« Pouvoir » (can), « vouloir » (want) and « devoir » (must) are followed straight by a second verb in its "
+                    "dictionary form (the infinitive), with no 'to' in between: « je peux venir », « tu veux manger ». They are "
+                    "irregular: je peux, tu peux, il peut; je veux, tu veux, il veut; je dois, tu dois, il doit. In the "
+                    "plural: nous pouvons, vous pouvez, ils peuvent; nous voulons, vous voulez, ils veulent; nous devons, vous devez, ils doivent.",
+                    [
+                        ("Je peux vous aider ?", "Can I help you?"),
+                        ("Tu veux venir avec nous ?", "Do you want to come with us?"),
+                        ("On doit partir tôt demain.", "We have to leave early tomorrow."),
+                        ("Ils ne peuvent pas venir ce soir.", "They can't come tonight."),
+                    ]),
+            section("Checking any verb's forms", "Vérifier une conjugaison",
+                    "Tap a verb in any sentence, or find it in Browse, and open its full entry to see its forms in every tense. "
+                    "Try it with these three sentences. They use tenses you'll meet later.",
+                    [
+                        ("J'ai eu de la chance.", "I was lucky."),
+                        ("Nous étions en retard.", "We were late."),
+                        ("Tu viendras demain ?", "Will you come tomorrow?"),
+                    ]),
         ],
     ),
     lesson(
@@ -538,84 +691,6 @@ _LESSONS = [
         ],
     ),
     lesson(
-        "a1-verbs", "Essential verbs in the present", "Les verbes essentiels au présent",
-        "Conjugate être, avoir, aller, faire and regular -er verbs in the present.",
-        "Conjuguer être, avoir, aller, faire et les verbes en -er au présent.",
-        "Most French verbs end in -er and follow one pattern: drop -er and add -e, -es, -e, -ons, -ez, -ent "
-        "(je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent). In speech, the singular forms "
-        "and « ils parlent » all sound identical. Four everyday verbs are irregular and worth learning early: être, avoir, aller, and faire.",
-        "être avoir aller faire parler habiter travailler vouloir pouvoir prêt",
-        [
-            ("Je suis prêt, et toi ?", "I'm ready, and you?"),
-            ("Nous avons deux billets pour ce soir.", "We have two tickets for tonight."),
-            ("Ils vont au travail en métro.", "They go to work by metro."),
-            ("Qu'est-ce que vous faites dimanche ?", "What are you doing on Sunday?"),
-            ("Elle parle français et anglais.", "She speaks French and English."),
-            ("Nous habitons près de la gare.", "We live near the station."),
-        ],
-        [
-            ("Nadia", "Tu travailles aujourd'hui ?", "Are you working today?"),
-            ("Paul", "Non, je suis libre. Je vais au marché avec ma sœur.", "No, I'm free. I'm going to the market with my sister.",
-             ["Non, je suis libre. Je vais avec ma sœur au marché."]),
-            ("Nadia", "Super ! Vous faites un grand repas ce soir ?", "Great! Are you making a big meal tonight?"),
-            ("Paul", "Oui, nous avons des amis à la maison.", "Yes, we're having friends over."),
-        ],
-        [
-            gap("Nous ___ français à la maison.", "We speak French at home.", ["parlons", "parle", "parlent"], "parlons",
-                "With « nous », regular -er verbs end in -ons: « nous parlons »."),
-            gap("Ils ___ deux enfants.", "They have two children.", ["ont", "sont", "vont"], "ont",
-                "« Avoir » with « ils » is « ils ont ». « Ils sont » is 'they are', and « ils vont » is 'they go'."),
-            gap("Elle ___ à Paris demain.", "She is going to Paris tomorrow.", ["va", "a", "est"], "va",
-                "« Aller » with « il », « elle », or « on » is « va ». « Elle a » is 'she has', and « elle est » is 'she is'."),
-            gap("Vous ___ un grand repas ce soir ?", "Are you making a big meal tonight?", ["faites", "faisez", "font"], "faites",
-                "« Faire » with « vous » is irregular: « vous faites », never « faisez »."),
-            gap("Je ___ vous aider ?", "Can I help you?", ["peux", "pouvoir", "peut"], "peux",
-                "« Pouvoir » with « je » is « je peux », followed by the infinitive « aider »."),
-            reply("Qu'est-ce que vous faites ce soir ?", "What are you doing tonight?",
-                  ["Nous allons au cinéma.", "Nous avons vingt ans.", "Je parle anglais."], "Nous allons au cinéma.",
-                  "We're going to the cinema.",
-                  "The question is about your plans tonight. « Nous avons vingt ans » gives your age, and « je parle anglais » says what you speak."),
-            build("Ils vont au travail en métro.", "They go to work by metro.", extra=["font"], accept=["Ils vont en métro au travail."],
-                  why="« Ils vont » is from « aller », 'to go'. « Ils font » is from « faire », 'to do' or 'to make'."),
-            translate("We live near the station.", "Nous habitons près de la gare.",
-                      accept=["On habite près de la gare.", "Nous vivons près de la gare.", "On vit près de la gare."],
-                      why="Regular -er verbs take -ons with « nous » (nous habitons) and -e with « on » (on habite)."),
-        ],
-        more=[
-            section("Être, avoir, aller, faire", "Être, avoir, aller, faire",
-                    "Être (to be): je suis, tu es, il est, nous sommes, vous êtes, ils sont. "
-                    "Avoir (to have): j'ai, tu as, il a, nous avons, vous avez, ils ont. "
-                    "Aller (to go): je vais, tu vas, il va, nous allons, vous allez, ils vont. "
-                    "Faire (to do, to make): je fais, tu fais, il fait, nous faisons, vous faites, ils font. "
-                    "« Elle » and « on » take the same form as « il »: « on va ».",
-                    [
-                        ("Vous êtes en vacances ?", "Are you on holiday?"),
-                        ("Tu as un stylo ?", "Do you have a pen?"),
-                        ("On va à la plage.", "We're going to the beach."),
-                        ("Ils font la cuisine ensemble.", "They cook together."),
-                    ]),
-            section("Modal verbs + infinitive", "Pouvoir, vouloir, devoir + infinitif",
-                    "« Pouvoir » (can), « vouloir » (want) and « devoir » (must) are followed straight by a second verb in its "
-                    "dictionary form (the infinitive), with no 'to' in between: « je peux venir », « tu veux manger ». They are "
-                    "irregular: je peux, tu peux, il peut; je veux, tu veux, il veut; je dois, tu dois, il doit. With « ils »: ils "
-                    "peuvent, ils veulent, ils doivent.",
-                    [
-                        ("Je peux vous aider ?", "Can I help you?"),
-                        ("Tu veux venir avec nous ?", "Do you want to come with us?"),
-                        ("On doit partir tôt demain.", "We have to leave early tomorrow."),
-                        ("Ils ne peuvent pas venir ce soir.", "They can't come tonight."),
-                    ]),
-            section("Checking any verb's forms", "Vérifier une conjugaison",
-                    "Tap a verb in any sentence, or find it in Browse, and open its full entry to see its forms in every tense. "
-                    "Try it with these three sentences. They use tenses you'll meet later.",
-                    [
-                        ("J'ai eu de la chance.", "I was lucky."),
-                        ("Nous étions en retard.", "We were late."),
-                        ("Tu viendras demain ?", "Will you come tomorrow?"),
-                    ]),
-        ],
-    ),
-    lesson(
         "a2-plans", "Talk about your plans", "Parler de ses projets",
         "Say what you're going to do, with aller and an infinitive.",
         "Dire ce qu'on va faire, avec le futur proche.",
@@ -674,77 +749,6 @@ _LESSONS = [
                         ("J'aimerais changer de travail.", "I'd like to change jobs."),
                         ("J'espère partir au Québec l'année prochaine.", "I hope to go to Québec next year.",
                          ["J'espère partir l'année prochaine au Québec."]),
-                    ]),
-        ],
-    ),
-    lesson(
-        "a1-understand", "When you don't understand", "Quand on ne comprend pas",
-        "Ask people to repeat, slow down, spell or explain a word.",
-        "Demander de répéter, de parler plus lentement, d'épeler ou d'expliquer un mot.",
-        "« Pardon ? » is the quickest way to ask someone to say something again, and « Vous pouvez répéter, s'il vous plaît ? » "
-        "is polite with anyone. To learn a word, ask « Comment on dit… en français ? » (How do you say… in French?) or "
-        "« Ça veut dire quoi ? » (What does it mean?). Most people are happy to slow down when you ask.",
-        "comprendre répéter lentement parler dire mot épeler écrire débutant",
-        [
-            ("Pardon ? Je ne comprends pas.", "Sorry? I don't understand."),
-            ("Vous pouvez répéter, s'il vous plaît ?", "Can you say that again, please?"),
-            ("Vous pouvez parler plus lentement ?", "Can you speak more slowly?"),
-            ("Comment on dit « fork » en français ?", "How do you say 'fork' in French?", ["Comment on dit en français « fork » ?"]),
-            ("Ça veut dire quoi, « bouchon » ?", "What does 'bouchon' mean?"),
-            ("Ça s'écrit comment ?", "How do you spell that?", "Word for word: how is it written?"),
-        ],
-        [
-            ("Le serveur", "Et pour vous, le menu du jour ?", "And for you, the set menu?"),
-            ("Ben", "Pardon ? Vous pouvez répéter plus lentement, s'il vous plaît ?", "Sorry? Can you say that again more slowly, please?"),
-            ("Le serveur", "Bien sûr. Le menu du jour : une entrée, un plat et un dessert.", "Of course. The set menu: a starter, a main course and a dessert."),
-            ("Ben", "D'accord. Et « entrée », ça veut dire quoi ?", "OK. And what does 'entrée' mean?"),
-            ("Le serveur", "C'est le premier plat. Une salade, par exemple.", "It's the first course. A salad, for example."),
-        ],
-        [
-            gap("Vous pouvez parler plus ___, s'il vous plaît ?", "Can you speak more slowly, please?",
-                ["lentement", "lent", "vite"], "lentement",
-                "« Lentement » says how someone speaks. « Lent » is an adjective that describes a thing or a person, and « vite » means fast."),
-            gap("Comment on ___ « spoon » en français ?", "How do you say 'spoon' in French?",
-                ["dit", "parle", "fait"], "dit",
-                "« Comment on dit… ? » asks for a word. « Parler » is to speak a language, and « comment on fait ? » asks how to do something."),
-            gap("Ça ___ comment ?", "How do you spell that?",
-                ["s'écrit", "se dit", "s'appelle"], "s'écrit",
-                "« Ça s'écrit comment ? » asks how a word is written. « Ça se dit comment ? » asks how to say it, and « ça s'appelle comment ? » what something is called."),
-            reply("Vous parlez français ?", "Do you speak French?",
-                  ["Un peu. Je suis débutant.", "Ça s'écrit comment ?", "Au revoir."], "Un peu. Je suis débutant.",
-                  "A little. I'm a beginner.",
-                  "The question is whether you speak French, so you say how much. « Ça s'écrit comment ? » asks for a spelling, and « au revoir » says goodbye."),
-            build("Je ne comprends pas.", "I don't understand.", extra=["comprend"],
-                  why="With « je », « comprendre » ends in -s: « je comprends ». « Il comprend » sounds the same."),
-            build("Vous pouvez parler plus lentement ?", "Can you speak more slowly?", extra=["vite"],
-                  why="« Plus lentement » is 'more slowly'. « Plus vite », 'faster', would ask for the opposite."),
-            translate("What does this word mean?", "Ça veut dire quoi, ce mot ?",
-                      accept=["Qu'est-ce que ce mot veut dire ?", "Que veut dire ce mot ?", "Ce mot veut dire quoi ?",
-                              "Qu'est-ce que ça veut dire, ce mot ?", "Ce mot, ça veut dire quoi ?", "Qu'est-ce que veut dire ce mot ?",
-                              "Que signifie ce mot ?", "Qu'est-ce que ce mot signifie ?", "Ce mot signifie quoi ?",
-                              "Ce mot, qu'est-ce que ça veut dire ?", "Quel est le sens de ce mot ?"],
-                      why="« Vouloir dire » is to mean. « Ça veut dire quoi » is the everyday way; « que veut dire ce mot ? » is more formal."),
-            translate("I'm a beginner.", "Je suis débutant.", accept=["Je suis débutante.", "Je suis un débutant.", "Je suis une débutante."],
-                      why="A woman says « débutante ». It usually has no article here, as with jobs."),
-        ],
-        more=[
-            section("Spelling", "Épeler",
-                    "To spell a name, French uses the names of the letters. Two are easy to swap: G is « gé » and J is « ji ». E sounds "
-                    "like « euh » and I like the ee in see. W is « double v » and Y is « i grec ». Accents are said too: é is « e accent aigu », "
-                    "è is « e accent grave ».",
-                    [
-                        ("Vous pouvez épeler votre nom ?", "Can you spell your name?"),
-                        ("Ça s'écrit avec deux L.", "It's spelt with two Ls."),
-                        ("C'est un « e » accent aigu.", "It's an e with an acute accent."),
-                        ("Wilson, avec un double v.", "Wilson, with a W."),
-                    ]),
-            section("Checking you understood", "Vérifier qu'on a compris",
-                    "Say back what you heard to check it: « Vous voulez dire… ? » (You mean…?). Tell people you're learning, and they'll "
-                    "often speak more simply: « Je parle un peu français », « Je suis débutant » or, for a woman, « débutante ».",
-                    [
-                        ("Vous voulez dire demain matin ?", "You mean tomorrow morning?"),
-                        ("Je parle un peu français.", "I speak a little French."),
-                        ("Je suis débutante.", "I'm a beginner (a woman speaking)."),
                     ]),
         ],
     ),
@@ -1078,7 +1082,7 @@ LESSONS = extend(_LESSONS, {
                         ("J'aime beaucoup ce quartier.", "I really like this neighbourhood."),
                         ("J'aime bien cuisiner.", "I quite like cooking."),
                         ("Je n'aime pas trop le froid.", "I'm not too keen on the cold."),
-                        ("Je l'aime bien, ton frère.", "I like your brother."),
+                        ("Je l'aime bien, ton frère.", "I like your brother.", "« L' » is 'him' here, and « ton frère » says who you mean."),
                     ]),
             section("Liking to do things", "Aimer faire quelque chose",
                     "After « aimer », « adorer », « préférer » and « détester », a second verb stays in the infinitive, with nothing in between: "
@@ -1179,7 +1183,7 @@ LESSONS = extend(_LESSONS, {
                     "« la semaine dernière ».",
                     [
                         ("Lundi prochain, je commence un nouveau travail.", "Next Monday I start a new job."),
-                        ("Je l'ai vu la semaine dernière.", "I saw him last week."),
+                        ("Je l'ai vu la semaine dernière.", "I saw him last week.", "This is the past, which has its own lessons in A2."),
                         ("L'année prochaine, on va au Japon.", "Next year we're going to Japan."),
                     ]),
             section("Saying the date", "Dire la date",
@@ -1199,8 +1203,7 @@ LESSONS = extend(_LESSONS, {
                         ("On est en 2026.", "It's 2026."),
                         ("Elle est née en 1998.", "She was born in 1998.",
                          "Said « mille neuf cent quatre-vingt-dix-huit » or « dix-neuf cent quatre-vingt-dix-huit »."),
-                        ("Ils ont vécu au Québec de 2010 à 2015.", "They lived in Québec from 2010 to 2015.",
-                         ["Ils ont vécu de 2010 à 2015 au Québec."]),
+                        ("Le musée est fermé de 2026 à 2028.", "The museum is closed from 2026 to 2028."),
                     ]),
         ],
         [
@@ -1219,9 +1222,9 @@ LESSONS = extend(_LESSONS, {
             build("On est le lundi 21 décembre.", "It's Monday 21 December.", extra=["en"],
                   why="A full date is « le », the day, the number, and the month, with no word for 'of'. « En » goes with a month or a year "
                       "alone."),
-            translate("She was born in 1998.", "Elle est née en 1998.",
-                      accept=["Elle est née en mille neuf cent quatre-vingt-dix-huit.", "Elle est née en dix-neuf cent quatre-vingt-dix-huit."],
-                      why="A year takes « en »: « en 1998 »."),
+            translate("It's 2026.", "On est en 2026.",
+                      accept=["Nous sommes en 2026.", "On est en deux mille vingt-six.", "Nous sommes en deux mille vingt-six."],
+                      why="French says 'we are in' the year: « on est » or « nous sommes », then « en »."),
         ],
     ),
     "a1-directions": (

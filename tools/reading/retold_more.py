@@ -101,7 +101,7 @@ MORE_RETOLD = [
         note="Retold in simple A1 French after La Fontaine's 1668 fable, from Aesop. Its moral is still quoted: « En toute chose il faut considérer la fin » (in everything, think of the end).",
         glossary=[("bouc", "billy goat"), ("puits", "well"), ("profond", "deep"), ("pattes", "feet, legs (of an animal)"), ("corde", "rope"),
                   ("cornes", "horns"), ("barbe", "beard"), ("cervelle", "brains")],
-        lessons=["a1-weather"],
+        lessons=["a1-weather", "a1-ir-re-verbs"],
         questions=[
             ("Pourquoi est-ce que le renard et le bouc descendent dans le puits ?", "Why do the fox and the goat go down into the well?",
              ["Ils ont soif.", "Ils ont froid.", "Ils cherchent une corde."], "Ils ont soif.", "« Il fait chaud. Ils ont soif. »"),

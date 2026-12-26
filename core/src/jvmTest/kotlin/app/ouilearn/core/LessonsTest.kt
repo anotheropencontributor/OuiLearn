@@ -411,6 +411,60 @@ class LessonsTest {
     }
 
     @Test
+    fun groundworkBelowTheLearnersLevelHoldsNothingBack() {
+        fun lesson(id: String, level: Level, after: List<String> = emptyList()) =
+            Lesson(id = id, level = level, title = id, goal = id, tip = id, after = after)
+        val verbs = lesson("verbs", Level.A1)
+        val messages = lesson("messages", Level.A1, after = listOf("verbs"))
+        val past = lesson("past", Level.A2, after = listOf("verbs"))
+        val went = lesson("went", Level.A2, after = listOf("past"))
+        val hotel = lesson("hotel", Level.A2)
+        val story = lesson("story", Level.B1, after = listOf("past"))
+        val lessons = listOf(verbs, messages, past, went, hotel, story)
+        fun order(learner: Level, done: Set<String> = emptySet(), share: (Lesson) -> Float = { 0f }) =
+            Lessons.suggest(lessons, learner, done, share, limit = 10).map { it.id }
+        // At A2 the past comes first, although the A1 verbs aren't done. What builds on it waits.
+        assertEquals(listOf("past", "hotel", "verbs", "went", "messages", "story"), order(Level.A2))
+        assertEquals(listOf("went", "hotel", "verbs", "story", "messages"), order(Level.A2, setOf("past")))
+        // At A1 the past still waits for the verbs.
+        assertEquals(listOf("verbs", "hotel", "messages", "past", "went"), order(Level.A1))
+        // A lesson from the level below, offered to catch up, waits for its own groundwork even when all its words are known.
+        assertTrue(order(Level.A2, share = { if (it == messages) 1f else 0f }).let { it.indexOf("verbs") < it.indexOf("messages") })
+    }
+
+    @Test
+    fun aBeginnerFollowsTheOrderOfTheLibrary() {
+        val a1 = data.lessons.filter { it.level == Level.A1 }.map { it.id }
+        // The words of the later lessons are known first, which must not bring these lessons forward.
+        val share = { lesson: Lesson -> if (lesson.level == Level.A1) a1.indexOf(lesson.id) / a1.size.toFloat() else 1f }
+        val seen = mutableSetOf<String>()
+        val path = List(a1.size) { Lessons.suggest(data.lessons, Level.A1, seen, share, limit = 1).single().id.also { seen += it } }
+        assertEquals(a1, path)
+        assertEquals(listOf("a1-greetings", "a1-introduce", "a1-understand"), path.take(3))
+    }
+
+    /** What someone sees who picks a level at setup, and who moves up with half the lessons below done. */
+    @Test
+    fun theCoreGrammarOfALevelComesEarly() {
+        val lessons = data.lessons
+        fun path(learner: Level, done: Set<String>): List<String> {
+            val seen = done.toMutableSet()
+            return List(12) { Lessons.suggest(lessons, learner, seen, { 0f }, limit = 1).single().id.also { seen += it } }
+        }
+        fun half(level: Level) = lessons.filter { it.level == level }.let { all -> all.take(all.size / 2) }.map { it.id }.toSet()
+        for (done in listOf(emptySet(), half(Level.A1))) {
+            assertEquals(listOf("a2-weekend", "a2-went"), path(Level.A2, done).take(2))
+        }
+        for (done in listOf(emptySet(), half(Level.A2))) {
+            assertEquals("b1-story", path(Level.B1, done).first())
+            assertTrue("b1-if" in path(Level.B1, done))
+        }
+        for (done in listOf(emptySet(), half(Level.B1))) {
+            assertTrue(listOf("b2-regrets", "b2-reported").all { it in path(Level.B2, done).take(6) })
+        }
+    }
+
+    @Test
     fun prerequisitesPointToEarlierLessons() {
         val lessons = data.lessons
         val position = lessons.withIndex().associate { it.value.id to it.index }

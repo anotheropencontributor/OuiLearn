@@ -35,7 +35,7 @@ WRITTEN = [
         note="Written for OuiLearn. A note left by one flatmate for another in France. Notice « Salut » and « Bisous », the usual way to start and end a message to a friend, and « ne… plus » for things that have run out.",
         glossary=[("frigo", "fridge (informal)"), ("croquettes", "dry pet food, biscuits"), ("placard", "cupboard"), ("faire les courses", "to do the shopping"),
                   ("bisous", "love, kisses (to end a message)")],
-        lessons=["a1-time", "a1-home"],
+        lessons=["a1-time", "a1-home", "a1-moi-toi"],
         questions=[
             ("Où est la pizza ?", "Where is the pizza?", ["dans le frigo", "dans le placard", "au travail"], "dans le frigo",
              "« Il y a une pizza dans le frigo pour toi. »"),

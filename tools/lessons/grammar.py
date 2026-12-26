@@ -11,9 +11,10 @@
 order.py places them.
 
 The situation lessons in a1.py to c1.py teach grammar where a situation needs it; these cover the
-points a learner otherwise meets only in passing: articles, questions, the imperative, object and
-relative pronouns, possessives, negation, pronoun order, the gérondif, c'est and il est, dont and
-lequel, the passive, the futur antérieur, faire + infinitive and possessive pronouns.
+points a learner otherwise meets only in passing: articles, questions, the imperative, the present
+of -ir and -re verbs, ce and cette, stressed, object, and relative pronouns, possessives, negation,
+pronoun order, the gérondif, c'est and il est, dont and lequel, the passive, the futur antérieur,
+faire + infinitive, and possessive pronouns.
 """
 from model import lesson, section, gap, reply, build, translate
 
@@ -295,17 +296,16 @@ A1 = [
     ),
     lesson(
         "a2-possessives", "Say whose it is", "Dire à qui c'est",
-        "Use mon, ma, mes and ce, cette, ces correctly.",
-        "Employer correctement mon, ma, mes et ce, cette, ces.",
+        "Use mon, ma, mes, and the other possessives, and tell ces from ses.",
+        "Employer correctement mon, ma, mes et les autres possessifs, et distinguer ces et ses.",
         "Possessives agree with the thing owned, not with the owner: « sa mère » is his mother or her mother. Before a feminine word "
-        "starting with a vowel or a silent h, use « mon, ton, son » to make it easier to say: « mon amie ». « Ce » becomes « cet » "
-        "before a masculine word starting with a vowel sound: « cet hôtel ». Add « -ci » or « -là » to the noun to say this one or "
-        "that one: « ce livre-là ».",
+        "starting with a vowel or a silent h, use « mon, ton, son » to make it easier to say: « mon amie ». « Ses » (his, "
+        "her) sounds the same as « ces » (these, those): « ses chaussures » says whose the shoes are, and « ces chaussures » points to them.",
         "frère sœur ami hôtel appartement voiture vélo",
         [
-            ("C'est mon frère et ma sœur.", "This is my brother and my sister."),
-            ("Paul est avec sa mère.", "Paul is with his mother.", "Sa agrees with mère, not with Paul."),
-            ("Je te présente mon amie Julie.", "This is my friend Julie.", "Mon before a vowel, even for a woman."),
+            ("C'est mon frère et ma sœur.", "This is my brother and my sister.", "« Ce sont mon frère et ma sœur » is right too."),
+            ("Paul est avec sa mère.", "Paul is with his mother.", "« Sa » agrees with « mère », not with Paul."),
+            ("Je te présente mon amie Julie.", "This is my friend Julie.", "« Mon » before a vowel, even for a woman."),
             ("Ces chaussures sont trop petites.", "These shoes are too small."),
             ("Cet hôtel est près de la gare.", "This hotel is near the station."),
             ("Vous avez votre billet ?", "Have you got your ticket?"),
@@ -313,18 +313,18 @@ A1 = [
         [
             ("Hôte", "C'est à qui, cette écharpe ?", "Whose scarf is this?"),
             ("Lucie", "C'est l'écharpe de ma sœur.", "It's my sister's scarf."),
-            ("Hôte", "Et ces lunettes, ce sont tes lunettes ?", "And these glasses, are they yours?"),
-            ("Lucie", "Non, ce sont les lunettes de Marc. Il les cherche depuis une heure !", "No, they're Marc's. He's been looking for them for an hour!"),
+            ("Hôte", "Et ces lunettes, elles sont à toi ?", "And these glasses, are they yours?"),
+            ("Lucie", "Non, elles sont à Marc. Il cherche ses lunettes partout !", "No, they're Marc's. He's looking everywhere for his glasses!"),
             ("Hôte", "Et ce parapluie ?", "And this umbrella?"),
             ("Lucie", "Ah, ça, c'est à moi. Merci !", "Oh, that's mine. Thanks!"),
         ],
         [
             gap("Je te présente ___ amie Sarah.", "This is my friend Sarah.", ["mon", "ma", "mes"], "mon",
-                "Amie starts with a vowel, so « mon » even though it is feminine."),
+                "« Amie » starts with a vowel, so « mon » even though it is feminine."),
             gap("Marc cherche ___ clés.", "Marc is looking for his keys.", ["ses", "sa", "leurs"], "ses",
                 "Several keys, one owner: « ses ». « Leurs » is for several owners, and « sa » for one thing."),
             gap("___ hôtel est très calme.", "This hotel is very quiet.", ["Cet", "Ce", "Cette"], "Cet",
-                "Hôtel is masculine and starts with a silent h, so « cet »."),
+                "« Hôtel » is masculine and starts with a silent h, so « cet »."),
             gap("Les voisins promènent ___ chien.", "The neighbours are walking their dog.", ["leur", "leurs", "son"], "leur",
                 "Several owners, one dog: « leur », with no s."),
             reply("C'est à qui, ce sac ?", "Whose bag is this?", ["C'est à moi.", "C'est mon.", "C'est le mien sac."], "C'est à moi.",
@@ -337,6 +337,16 @@ A1 = [
                       why="French has no 's. The thing comes first, then « de » and the owner."),
         ],
         more=[
+            section("My, your, his, her", "Mon, ton, son",
+                    "My: « mon frère, ma sœur, mes parents ». Your, to someone you call « tu »: « ton frère, ta sœur, tes parents ». His or her: "
+                    "« son frère, sa sœur, ses parents ». Use the first of the three with a masculine noun, the second with a feminine one, and "
+                    "the third with a plural.",
+                    [
+                        ("Ta sœur est là ?", "Is your sister here?"),
+                        ("Ton appartement est très joli.", "Your flat is very pretty."),
+                        ("Elle cherche ses clés.", "She's looking for her keys."),
+                        ("Léo habite avec son père.", "Léo lives with his father."),
+                    ]),
             section("Whose is it?", "C'est à qui ?",
                     "To ask who something belongs to, say « c'est à qui ? ». Answer with « à » and a name or a pronoun: à moi, à toi, "
                     "à lui, à elle, à nous, à vous, à eux, à elles. French has no 's: « le vélo de Marc ».",
@@ -346,11 +356,12 @@ A1 = [
                         ("C'est le vélo de mon père.", "It's my father's bike."),
                     ]),
             section("Our, your, their", "Notre, votre, leur",
-                    "For one thing: notre, votre, leur. For several: nos, vos, leurs. « Leur » takes an s only when the things are plural.",
+                    "For one thing: notre, votre, leur. For several: nos, vos, leurs. « Votre » and « vos » go with « vous », for one person or several. "
+                    "« Leur » takes an s only when the things are plural.",
                     [
                         ("Notre appartement est petit.", "Our flat is small."),
                         ("Vos enfants sont adorables.", "Your children are lovely."),
-                        ("Ils ont vendu leur voiture et leurs vélos.", "They sold their car and their bikes."),
+                        ("Ils vendent leur voiture et leurs vélos.", "They're selling their car and their bikes."),
                     ]),
         ],
     ),
@@ -415,6 +426,273 @@ A1 = [
                         ("Le samedi, je joue au foot.", "On Saturdays I play football."),
                         ("Ils jouent aux cartes.", "They're playing cards."),
                         ("Mon fils joue du piano.", "My son plays the piano."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-moi-toi", "Moi, toi, lui, eux", "Moi, toi, lui, eux : les pronoms toniques",
+        "Say with me, at your place, me too, and it's him.",
+        "Dire avec moi, chez toi, moi aussi et c'est lui.",
+        "« Je, tu, il, ils » only go with a verb. After a word such as « avec », « pour », or « chez », after « c'est », or with no verb at "
+        "all, French uses another set: moi, toi, lui, elle, nous, vous, eux, elles. Only four are new, since « elle, nous, vous, elles » "
+        "don't change: je → moi, tu → toi, il → lui, ils → eux.",
+        "ami frère voisin cadeau fête musique faim manger rentrer rester",
+        [
+            ("Tu viens avec moi ?", "Are you coming with me?"),
+            ("Ce cadeau est pour elle.", "This present is for her."),
+            ("On mange chez toi ou chez moi ?", "Shall we eat at your place or mine?",
+             "« Chez » and a person means at that person's home, or to it.", ["On mange chez moi ou chez toi ?"]),
+            ("C'est lui sur la photo.", "That's him in the photo."),
+            ("Moi aussi, j'ai faim.", "I'm hungry too."),
+            ("Mes parents ? J'habite avec eux.", "My parents? I live with them.",
+             "« Eux » is for men or a mixed group. For women only, it's « elles »."),
+        ],
+        [
+            ("Lina", "Samedi, je fais une fête chez moi. Tu viens ?", "I'm having a party at my place on Saturday. Are you coming?"),
+            ("Tom", "Oui, super ! Ton frère vient aussi ?", "Yes, great! Is your brother coming too?"),
+            ("Lina", "Oui, et ses amis viennent avec lui.", "Yes, and his friends are coming with him."),
+            ("Tom", "Moi, j'apporte les boissons. Et eux ?", "I'll bring the drinks. What about them?"),
+            ("Lina", "Eux, ils apportent la musique !", "They're bringing the music!"),
+        ],
+        [
+            gap("Tu viens avec ___ ?", "Are you coming with me?", ["moi", "je", "me"], "moi",
+                "After « avec », 'me' is « moi ». « Je » and « me » only go with a verb."),
+            gap("Ce café est pour ___.", "This coffee is for him.", ["lui", "il", "le"], "lui",
+                "After « pour », « il » becomes « lui ». « Il » only goes with a verb: « il aime le café »."),
+            gap("Paul et Inès sont là. Je mange avec ___.", "Paul and Inès are here. I'm eating with them.", ["eux", "ils", "les"], "eux",
+                "« Ils » becomes « eux » after « avec ». One man in the group is enough for « eux ». Two women would be « elles »."),
+            gap("Marie rentre chez ___.", "Marie is going home.", ["elle", "sa", "la"], "elle",
+                "French says 'to her place': « chez elle ». « Elle » doesn't change after « chez ». « Sa » would need a noun: « chez sa mère »."),
+            reply("Je n'aime pas le froid.", "I don't like the cold.", ["Moi non plus.", "Moi aussi.", "C'est moi."], "Moi non plus.",
+                  "Me neither.",
+                  "The sentence is negative, so you agree with « moi non plus ». « Moi aussi » agrees with a positive one, and « c'est moi » says who you are."),
+            build("C'est lui sur la photo.", "That's him in the photo.", extra=["il"],
+                  why="After « c'est », it's « lui ». « Il » would need a verb of its own: « il est sur la photo »."),
+            build("On mange chez toi ou chez moi ?", "Shall we eat at your place or mine?", extra=["à"], accept=["On mange chez moi ou chez toi ?"],
+                  why="« Chez » already means at someone's place, so there's no « à » before it."),
+            translate("This is for you.", "C'est pour toi.",
+                      accept=["C'est pour vous.", "Ceci est pour toi.", "Ceci est pour vous.", "Ça, c'est pour toi.", "Ça, c'est pour vous."],
+                      why="After « pour », « tu » becomes « toi ». « Vous » stays the same."),
+            translate("I'm hungry too.", "Moi aussi, j'ai faim.", accept=["J'ai faim aussi.", "J'ai faim, moi aussi.", "J'ai aussi faim."],
+                      why="« Moi aussi » is 'me too'. The verb still needs its « je »: « j'ai faim »."),
+        ],
+        more=[
+            section("With me, without her, at home", "Avec moi, sans elle, chez eux",
+                    "Use this set after « avec » (with), « sans » (without), « pour » (for), « chez » (at someone's place), and « de » (from, of). "
+                    "'At home' and 'go home' change with the person: je suis chez moi, tu es chez toi, il est chez lui, elle est chez elle, nous "
+                    "sommes chez nous, vous êtes chez vous, ils sont chez eux, elles sont chez elles. With « on » for 'we', it's « nous »: « on rentre "
+                    "chez nous ».",
+                    [
+                        ("Je rentre chez moi.", "I'm going home."),
+                        ("Il ne part pas sans elle.", "He's not leaving without her."),
+                        ("Ils restent chez eux ce soir.", "They're staying at home tonight.", ["Ils restent ce soir chez eux."]),
+                        ("Vous êtes chez vous ?", "Are you at home?"),
+                    ]),
+            section("Me too, me neither, not me", "Moi aussi, moi non plus, pas moi",
+                    "To agree with a positive sentence, add « aussi ». To agree with a negative one, add « non plus ». To say that it's different "
+                    "for you, use « pas moi » after a positive sentence, and « moi, si » after a negative one. You'll also hear « moi, oui ». It "
+                    "works with the whole set: lui aussi, elle non plus, pas eux.",
+                    [
+                        ("Il est en retard, et elle aussi.", "He's late, and so is she."),
+                        ("Tu n'aimes pas le café ? Moi non plus.", "You don't like coffee? Me neither."),
+                        ("Nous n'avons pas de voiture, et eux non plus.", "We don't have a car, and they don't either."),
+                        ("Il aime le foot, mais pas moi.", "He likes football, but I don't."),
+                        ("Tu n'aimes pas le thé ? Moi, si.", "You don't like tea? I do."),
+                    ]),
+            section("I'm staying, what about you?", "Pour insister",
+                    "To compare two people, English says a word louder: 'I'm staying', with weight on 'I'. French adds a pronoun of this set and keeps the usual one: "
+                    "« moi, je reste ». To ask the question back, « et toi ? » or « et vous ? » is enough.",
+                    [
+                        ("Moi, je reste ici.", "I'm staying here."),
+                        ("Toi, tu parles bien français !", "You speak good French!"),
+                        ("Elle, elle est médecin, et lui, il est infirmier.", "She's a doctor, and he's a nurse."),
+                    ]),
+            section("It's me!", "C'est moi !",
+                    "After « c'est », and in a one-word answer, use the same set. With « eux » and « elles » you'll hear « c'est eux » when people "
+                    "talk, and careful French prefers « ce sont eux ».",
+                    [
+                        ("Allô, c'est moi !", "Hello, it's me!"),
+                        ("C'est toi, Paul ?", "Is that you, Paul?"),
+                        ("Qui veut du gâteau ? Moi !", "Who wants some cake? Me!"),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-ce-cette", "This, that, these, those", "Ce, cet, cette, ces",
+        "Point to things and people with ce, cet, cette, and ces.",
+        "Montrer des choses et des personnes avec ce, cet, cette et ces.",
+        "French has one word for both 'this' and 'that', and it agrees with the noun: « ce livre » (masculine), « cette robe » (feminine), "
+        "« ces livres, ces robes » (plural). Before a masculine noun that starts with a vowel or a silent h, « ce » becomes « cet »: « cet "
+        "appartement ». What counts is the very next word: « ce petit appartement ». « Cet » and « cette » sound the same. The word takes the place of « un » or « le »: « le livre », « ce livre ».",
+        "livre sac robe chaussure photo appartement homme semaine soir pomme",
+        [
+            ("Ce sac est très joli.", "This bag is very pretty."),
+            ("J'aime beaucoup cette photo.", "I really like this photo."),
+            ("Cet appartement est trop petit.", "This flat is too small.", "« Appartement » is masculine and starts with a vowel, so « cet »."),
+            ("Combien coûtent ces chaussures ?", "How much are these shoes?"),
+            ("On part cette semaine.", "We're leaving this week."),
+            ("Je prends cette robe-là.", "I'll take that dress.", "« -là » after the noun shows that you mean that one and not another."),
+        ],
+        [
+            ("Nina", "Regarde cette chaise ! Elle est très jolie.", "Look at this chair! It's very pretty."),
+            ("Sam", "Oui, mais on a déjà six chaises.", "Yes, but we already have six chairs."),
+            ("Nina", "Et cet ordinateur ?", "What about this computer?"),
+            ("Sam", "L'ordinateur à côté de ces livres ? Il est très vieux.", "The computer next to those books? It's very old."),
+            ("Nina", "Bon, alors je prends ce livre-là.", "OK, then I'll take that book."),
+        ],
+        [
+            gap("___ maison est grande.", "This house is big.", ["Cette", "Ce", "Cet"], "Cette",
+                "« Maison » is feminine, so « cette ». « Ce » and « cet » are both masculine."),
+            gap("J'adore ___ film.", "I love this film.", ["ce", "cet", "cette"], "ce",
+                "« Film » is masculine and starts with a consonant, so « ce ». « Cet » is only for a vowel or a silent h."),
+            gap("___ homme s'appelle Marc.", "This man is called Marc.", ["Cet", "Ce", "Cette"], "Cet",
+                "« Homme » is masculine and its h is silent, so « ce » becomes « cet ». « Cette » sounds the same but is feminine. A few words in h keep « ce », like « ce héros »."),
+            gap("___ fleurs sont pour toi.", "These flowers are for you.", ["Ces", "Cette", "C'est"], "Ces",
+                "Several flowers: « ces ». « Cette » is for one, « cette fleur ». « C'est » is 'it is', and it already has a verb in it."),
+            reply("Tu préfères quel sac ?", "Which bag do you prefer?", ["Ce sac-là.", "C'est un sac.", "Ce soir."], "Ce sac-là.",
+                  "That bag.",
+                  "The question is which one, so you point to it: « ce sac-là ». « C'est un sac » says what the thing is, and « ce soir » is tonight."),
+            build("Je prends cette robe-là.", "I'll take that dress.", extra=["ce"],
+                  why="« Robe » is feminine, so « cette », and « -là » goes after the noun."),
+            build("On part cette semaine.", "We're leaving this week.", extra=["dans"],
+                  why="« Cette semaine » needs no other word in front, just like 'this week'."),
+            translate("What are you doing tonight?", "Qu'est-ce que tu fais ce soir ?",
+                      accept=["Qu'est-ce que vous faites ce soir ?", "Tu fais quoi ce soir ?", "Vous faites quoi ce soir ?", "Que fais-tu ce soir ?",
+                              "Que faites-vous ce soir ?", "Ce soir, qu'est-ce que tu fais ?", "Ce soir, qu'est-ce que vous faites ?",
+                              "Ce soir, tu fais quoi ?", "Ce soir, vous faites quoi ?", "Ce soir, que fais-tu ?", "Ce soir, que faites-vous ?",
+                              "Qu'est-ce que tu vas faire ce soir ?", "Qu'est-ce que vous allez faire ce soir ?", "Tu vas faire quoi ce soir ?",
+                              "Vous allez faire quoi ce soir ?", "Que vas-tu faire ce soir ?", "Qu'allez-vous faire ce soir ?"],
+                      why="'Tonight' is « ce soir », this evening. « Soir » is masculine."),
+            translate("How much are these shoes?", "Combien coûtent ces chaussures ?",
+                      accept=["Ces chaussures coûtent combien ?", "Combien est-ce que ces chaussures coûtent ?",
+                              "Combien ces chaussures coûtent-elles ?", "Elles coûtent combien, ces chaussures ?",
+                              "Ces chaussures, elles coûtent combien ?", "C'est combien, ces chaussures ?", "Ces chaussures, c'est combien ?",
+                              "Ces chaussures sont à combien ?", "Combien est-ce que coûtent ces chaussures ?", "Quel est le prix de ces chaussures ?",
+                              "Combien coûtent ces chaussures-là ?", "Combien coûtent ces souliers ?", "C'est combien, ces souliers ?"],
+                      why="« Ces » goes with any plural noun, masculine or feminine."),
+        ],
+        more=[
+            section("This morning, this year", "Ce matin, cette année",
+                    "With a time, « ce, cet, cette » mean the one you're in or the nearest one: « ce matin » (this morning), « ce soir » (tonight), "
+                    "« cette semaine » (this week), « cet été » (this summer), « cette année » (this year). « Cette nuit » can be tonight or last "
+                    "night. To say when, you don't add « à », « en », or « dans »: « je travaille ce matin ».",
+                    [
+                        ("Je travaille ce matin.", "I'm working this morning."),
+                        ("Il fait froid cet hiver.", "It's cold this winter."),
+                        ("Cette année, on apprend le français.", "This year we're learning French."),
+                        ("Elle ne travaille pas ce week-end.", "She isn't working this weekend.", "In Québec: cette fin de semaine."),
+                    ]),
+            section("This one or that one: -ci and -là", "Ce gâteau-ci, ce gâteau-là",
+                    "Most of the time ce, cet, cette, or ces is enough. To tell two things apart, add « -ci » to the noun for the nearer one and « -là » for "
+                    "the other. When people talk, « -là » is common for both.",
+                    [
+                        ("Vous voulez ce gâteau-ci ou ce gâteau-là ?", "Do you want this cake or that cake?"),
+                        ("Cette place-là est libre ?", "Is that seat free?"),
+                        ("Ces pommes-là sont très bonnes.", "Those apples are very good."),
+                    ]),
+            section("Ce, c'est, and ça", "Ce, c'est et ça",
+                    "« Ce, cet, cette, ces » go with a noun. « C'est » is 'this is', 'that is', or 'it is', with the verb inside it. When you point and "
+                    "don't name the thing, 'this' and 'that' are « ça ».",
+                    [
+                        ("Ce café est froid.", "This coffee is cold."),
+                        ("C'est mon café.", "That's my coffee."),
+                        ("Je voudrais ça, s'il vous plaît.", "I'd like that, please."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-ir-re-verbs", "More verbs in the present", "D'autres verbes au présent",
+        "Conjugate finir, attendre, prendre, venir, and dire in the present.",
+        "Conjuguer finir, attendre, prendre, venir et dire au présent.",
+        "After the -er verbs come two smaller groups. For verbs like « finir », drop -ir and add -is, -is, -it, -issons, -issez, -issent. For verbs "
+        "like « attendre », drop -re and add -s, -s, nothing, -ons, -ez, -ent. « Prendre », « venir », and « dire » don't follow either pattern, "
+        "and you'll use them every day.",
+        "finir choisir attendre répondre prendre comprendre apprendre venir dire partir sortir dormir",
+        [
+            ("Je finis à six heures.", "I finish at six."),
+            ("J'attends le bus.", "I'm waiting for the bus.", "« Attendre » is 'to wait for', so nothing goes between it and « le bus »."),
+            ("Vous prenez du sucre ?", "Do you take sugar?"),
+            ("Ils viennent de Montréal.", "They come from Montréal."),
+            ("Qu'est-ce que tu dis ?", "What are you saying?"),
+            ("Elle apprend le français.", "She's learning French.", "« Apprendre » and « comprendre » go like « prendre »."),
+        ],
+        [
+            ("Zoé", "Tu finis à quelle heure ce soir ?", "What time do you finish tonight?", ["Tu finis ce soir à quelle heure ?"]),
+            ("Adam", "Je finis à six heures. Pourquoi ?", "I finish at six. Why?"),
+            ("Zoé", "Karim et Julie viennent manger à la maison.", "Karim and Julie are coming to eat at our place."),
+            ("Adam", "Super ! Ils viennent à quelle heure ?", "Great! What time are they coming?"),
+            ("Zoé", "Ils disent sept heures, mais ils arrivent toujours en retard.", "They say seven, but they always arrive late."),
+            ("Adam", "Parfait ! Je prends un gâteau à la boulangerie.", "Perfect! I'll get a cake from the bakery."),
+        ],
+        [
+            gap("Nous ___ à cinq heures.", "We finish at five.", ["finissons", "finons", "finissez"], "finissons",
+                "« Finir » takes -issons with « nous ». « Finissez » goes with « vous », and « finons » doesn't exist."),
+            gap("Ils ___ le train.", "They're taking the train.", ["prennent", "prendent", "prend"], "prennent",
+                "« Prendre » loses its d in the plural: nous prenons, vous prenez, ils prennent. « Prend » is for « il » or « elle »."),
+            gap("Elle ___ le bus.", "She's waiting for the bus.", ["attend", "attends", "attendent"], "attend",
+                "Verbs like « attendre » add nothing with « il », « elle », or « on ». « Attends » goes with « je » and « tu ». It sounds the same."),
+            gap("Qu'est-ce que vous ___ ?", "What are you saying?", ["dites", "disez", "dit"], "dites",
+                "« Dire » is irregular with « vous »: « vous dites », never « disez »."),
+            gap("Mes parents ___ dimanche.", "My parents are coming on Sunday.", ["viennent", "vient", "venons"], "viennent",
+                "« Mes parents » is several people, so « viennent », with nn. « Vient » is for one person, and « venons » goes with « nous »."),
+            reply("Tu viens au cinéma avec nous ?", "Are you coming to the cinema with us?",
+                  ["Oui, je viens !", "Oui, il vient !", "Oui, je viens de Nantes."], "Oui, je viens !", "Yes, I'm coming!",
+                  "The question says « tu », so you answer with « je viens ». « Je viens de Nantes » says where you're from."),
+            build("Le train part à huit heures.", "The train leaves at eight.", extra=["pars"],
+                  why="« Partir » with « il » or « elle » ends in -t: « le train part ». « Pars » goes with « je » and « tu »."),
+            build("J'attends le bus.", "I'm waiting for the bus.", extra=["pour"],
+                  why="'For' is already part of « attendre », so French says 'I wait the bus'."),
+            translate("I don't understand the question.", "Je ne comprends pas la question.",
+                      why="« Comprendre » goes like « prendre »: je prends, je comprends. « Ne » and « pas » go around the verb."),
+            translate("They're coming tomorrow.", "Ils viennent demain.",
+                      accept=["Elles viennent demain.", "Demain, ils viennent.", "Demain, elles viennent.", "Ils vont venir demain.",
+                              "Elles vont venir demain.", "Ils arrivent demain.", "Elles arrivent demain."],
+                      why="The present is enough for a plan, as in English. « Venir » with « ils » is « ils viennent »."),
+        ],
+        more=[
+            section("Finir and verbs like it", "Finir, choisir, réussir",
+                    "Je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent. « Choisir » (to choose), « réussir » (to succeed), "
+                    "« remplir » (to fill), and « grandir » (to grow) go the same way. The singular forms all sound alike, and you hear the ss "
+                    "only in the plural.",
+                    [
+                        ("Le film finit à dix heures.", "The film finishes at ten."),
+                        ("Nous choisissons un cadeau pour Léa.", "We're choosing a present for Léa."),
+                        ("Vous choisissez un dessert ?", "Are you choosing a dessert?"),
+                        ("Les cours finissent à midi.", "Classes finish at noon."),
+                    ]),
+            section("Partir, sortir, dormir", "Partir, sortir, dormir",
+                    "These common -ir verbs have no -iss-. The singular loses the consonant before -ir, and the plural keeps it: je pars, tu pars, "
+                    "il part, nous partons, vous partez, ils partent. In the same way, je sors and nous sortons, je dors and nous dormons. "
+                    "« Ouvrir » (to open) takes the endings of -er verbs: « j'ouvre ».",
+                    [
+                        ("Le train part à huit heures.", "The train leaves at eight."),
+                        ("On sort ce soir ?", "Shall we go out tonight?"),
+                        ("Vous dormez bien ?", "Do you sleep well?"),
+                        ("Mes voisins partent en vacances demain.", "My neighbours are going on holiday tomorrow.",
+                         ["Mes voisins partent demain en vacances."]),
+                    ]),
+            section("Attendre and verbs like it", "Attendre, répondre, vendre",
+                    "J'attends, tu attends, il attend, nous attendons, vous attendez, ils attendent. « Répondre » (to answer), « entendre » (to "
+                    "hear), « vendre » (to sell), « descendre » (to go down, to get off), and « perdre » (to lose) go the same way. The d is silent "
+                    "in the singular, and you hear it in the plural.",
+                    [
+                        ("Elle attend sa sœur devant la gare.", "She's waiting for her sister outside the station."),
+                        ("Tu ne réponds pas ?", "Aren't you going to answer?"),
+                        ("Je descends à la prochaine station.", "I'm getting off at the next station."),
+                        ("Ils vendent des fruits au marché.", "They sell fruit at the market."),
+                    ]),
+            section("Prendre, venir, dire", "Prendre, venir, dire",
+                    "Prendre (to take): je prends, tu prends, il prend, nous prenons, vous prenez, ils prennent. "
+                    "Venir (to come): je viens, tu viens, il vient, nous venons, vous venez, ils viennent. "
+                    "Dire (to say): je dis, tu dis, il dit, nous disons, vous dites, ils disent. "
+                    "« Ils prennent » and « ils viennent » end in an n sound, and « il prend » and « il vient » don't. "
+                    "« Revenir » (to come back) goes like « venir ». Only three common verbs end in -tes with « vous »: vous êtes, vous "
+                    "faites, vous dites.",
+                    [
+                        ("Ils prennent le train de huit heures.", "They're taking the eight o'clock train."),
+                        ("Nous apprenons beaucoup de mots.", "We're learning lots of words."),
+                        ("Vous venez avec nous ?", "Are you coming with us?"),
+                        ("Vous dites oui ou non ?", "Are you saying yes or no?"),
                     ]),
         ],
     ),

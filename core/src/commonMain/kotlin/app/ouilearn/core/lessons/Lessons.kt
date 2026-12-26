@@ -282,6 +282,9 @@ object Lessons {
     /**
      * The lessons a learner gets the most from next, best first: at their level, or one below or above.
      * With all of those done, the nearest higher level takes over, then the lower ones left.
+     * A lesson waits for the ones it builds on, except those below the learner's level: someone who starts
+     * at A2 would otherwise get the passé composé after everything else, for want of the A1 lessons.
+     * A beginner goes in the order of the library.
      */
     fun suggest(
         lessons: List<Lesson>,
@@ -296,7 +299,10 @@ object Lessons {
         val top = lessons.maxOfOrNull { it.level.ordinal } ?: return emptyList()
         val target = minOf(learner.ordinal, top)
         val open = lessons.filter { it.id !in done }
-        val ids = lessons.mapTo(HashSet()) { it.id }
+        val levels = lessons.associate { it.id to it.level.ordinal }
+        // The commonest words come first in the cards, and most are verbs. Counted at A1, they would put the
+        // imperative before the articles and ordering a coffee two weeks later.
+        val shareWeight = if (target == Level.A1.ordinal) 0f else 0.8f
         val near = open.filter { it.level.ordinal - target in -1..1 }
         val candidates = near.ifEmpty {
             val next = open.filter { it.level.ordinal > target }.minOfOrNull { it.level } ?: open.maxOfOrNull { it.level }
@@ -309,9 +315,11 @@ object Lessons {
                 else -> 1f
             }
             val share = knownShare(l).let { if (it.isFinite()) it else 0f }
-            // A lesson whose groundwork isn't done waits behind the ones that lay it.
-            val missing = l.after.count { it !in done && it in ids }
-            return level + 0.8f * share - missing
+            // A lesson whose groundwork isn't done waits behind the ones that lay it. One from below the
+            // learner's level, offered to catch up, still waits for others of its own level.
+            val from = minOf(target, l.level.ordinal)
+            val missing = l.after.count { it !in done && levels.getOrElse(it) { -1 } >= from }
+            return level + shareWeight * share - missing
         }
         return candidates.sortedByDescending(::score).take(cap)
     }

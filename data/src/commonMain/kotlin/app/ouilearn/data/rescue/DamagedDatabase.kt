@@ -73,6 +73,8 @@ internal class DamagedDatabase(private val pages: Pages) {
     private fun hasGaps(table: Table<*>): Boolean {
         val tree = reached[table.name]
         if (tree == null || tree.broken > 0) return true
+        // If the page that leads to the last answers is outdated along with the indexes, no count shows that they are missing.
+        if (table == Tables.reviews) return true
         // A page that the drive never wrote again is sound, and leaves out what was added below it since.
         val rows = tree.leaves.sumOf { trees.rowCount(it).toLong() }
         return indexesOf(table).any { (trees.count(it.root) ?: 0) > rows }
@@ -103,7 +105,7 @@ internal class DamagedDatabase(private val pages: Pages) {
             val rows = trees.rows(page).toList()
             val whose = open.filter { table -> rows.isNotEmpty() && 2 * rows.count { it != null && table.read(it) != null } > rows.size }
             // Two tables can have rows of the same form. The one whose index names these is theirs.
-            val home = whose.singleOrNull() ?: whose.singleOrNull { table -> namedByIndex(table)?.let { ids -> rows.all { it == null || it.id in ids } } == true }
+            val home = whose.singleOrNull() ?: whose.singleOrNull { table -> namedByIndex(table).any { ids -> rows.all { it == null || it.id in ids } } }
             if (home != null) homes.getOrPut(home.name) { ArrayList() } += page
         }
         return homes
@@ -133,9 +135,10 @@ internal class DamagedDatabase(private val pages: Pages) {
         return trees.index(place.root) { entry -> entry.long(entry.size - 1)?.let { visit(it, entry) } }
     }
 
-    private val named = HashMap<String, RowIds?>()
+    private val named = HashMap<String, List<RowIds>>()
 
-    private fun namedByIndex(table: Table<*>): RowIds? = named.getOrPut(table.name) { follow(table) }
+    /** What each whole index of [table] names. They can be from different times. */
+    private fun namedByIndex(table: Table<*>): List<RowIds> = named.getOrPut(table.name) { indexesOf(table).mapNotNull { follow(table, listOf(it)) } }
 
     /**
      * The number of each row by its key, from the index of the table's key, which is [whole] if all of it was
@@ -160,9 +163,12 @@ internal class DamagedDatabase(private val pages: Pages) {
 
         /**
          * The number of a [row] by now, or null if that isn't sure. Where the index doesn't tell, the row's own
-         * is right if no other key has it, and if the row stands where it belongs.
+         * is right if no other key has it, and if the row stands where it belongs or no row [was renumbered][isRenumbered].
          */
-        fun numberOf(row: Row): Long? = numberOf(of(row)) ?: row.id.takeIf { it !in ids && !whole && !isMisplaced(row) }
+        fun numberOf(row: Row, isRenumbered: Boolean): Long? = numberOf(of(row)) ?: row.id.takeIf { it !in ids && !whole && !(isRenumbered && isMisplaced(row)) }
+
+        /** Whether the index has another number for the [row], or another row for its number. */
+        fun isAnothers(row: Row): Boolean = numbers[of(row)].let { if (it == null) row.id in ids else it != row.id }
     }
 
     /** Null for a table whose key is the row's number itself. Without its index, or with none of that left, no key has a number. */
@@ -193,10 +199,12 @@ internal class DamagedDatabase(private val pages: Pages) {
 
     /** Every row on the pages of [table], with null for each that can't be read. */
     private fun rowsOf(table: Table<*>, keys: Keys?): Sequence<Row?> {
-        val named = if (table.name in gaps) namedByIndex(table) else null
+        val named = if (table.name in gaps) namedByIndex(table) else emptyList()
+        // An answer never gets the number of a deleted one, so an index that ends before it is outdated. An empty one shows that all were deleted.
+        fun isNamed(id: Long) = named.any { id in it || table.numbered && it.size > 0 && id > it.last }
         return reached[table.name]?.leaves.orEmpty().asSequence().flatMap(trees::rows) +
             // With the list of the free pages damaged, a stray page can be from before a restore too.
-            homes(table).asSequence().flatMap(trees::rows).filter { row -> named == null || row != null && row.id in named && keys?.hasOther(row) != true }
+            homes(table).asSequence().flatMap(trees::rows).filter { row -> named.isEmpty() || row != null && isNamed(row.id) && keys?.hasOther(row) != true }
     }
 
     /** Every row of [table] that can be read, each once. Those whose number is another row's come last. */
@@ -209,8 +217,8 @@ internal class DamagedDatabase(private val pages: Pages) {
     private fun <T : Any> found(table: Table<T>, keys: Keys?): Sequence<Found<T>?> = sequence {
         val ids = RowIds()
         val there = HashSet<String>()
-        fun isFirst(row: Row) = if (keys == null) ids.add(row.id) else there.add(keys.of(row))
-        fun numberOf(row: Row) = if (keys == null) row.id else keys.numberOf(row)
+        fun isFirst(row: Row) = if (keys == null) ids.add(row.id) else there.add(keys.of(row)).also { if (it) ids.add(row.id) }
+        fun numberOf(row: Row, isRenumbered: Boolean = true) = if (keys == null) row.id else keys.numberOf(row, isRenumbered)
         val others = ArrayList<Row>()
         for (row in rowsOf(table, keys)) {
             val value = row?.let(table.read)
@@ -221,7 +229,9 @@ internal class DamagedDatabase(private val pages: Pages) {
             }
         }
         if (keys == null) dropRepeated(table, others)
-        for (row in others) if (isFirst(row)) table.read(row)?.let { yield(Found(row, it, numberOf(row), isOther = true)) }
+        // SQLite also moves rows to the page beside theirs, and they keep their numbers. Only a restore gives those to others.
+        val isRenumbered = keys != null && others.any { keys.isAnothers(it) || it.id in ids && keys.of(it) !in there }
+        for (row in others) if (isFirst(row)) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = true)) }
     }
 
     /**

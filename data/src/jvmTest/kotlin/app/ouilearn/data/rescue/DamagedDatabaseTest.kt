@@ -314,6 +314,8 @@ class DamagedDatabaseTest {
         }
     }
 
+    private fun rootOf(name: String, file: File = whole): Int = onFile(file) { prepare("SELECT rootpage FROM sqlite_master WHERE name = '$name'").use { it.step(); it.getInt(0) } }
+
     /** The leaves of the index [name] in the file, which has it in the same place as [older]. */
     private fun indexPages(name: String, file: File = whole): List<Int> = Pages(file.path).use { pages ->
         fun below(number: Int): List<Int> {
@@ -428,7 +430,7 @@ class DamagedDatabaseTest {
         val old = whole.readBytes()
         val ofCards = Truth(file.path).leaves.getValue("cards")
         val ofKeys = indexPages(KEYS, file)
-        val root = onFile(file) { prepare("SELECT rootpage FROM sqlite_master WHERE name = '$KEYS'").use { it.step(); it.getInt(0) } }
+        val root = rootOf(KEYS, file)
         val answered = before.filter { it.reps > 0 }
         val untouched = before.filter { it.state == CardState.New && it.flag == Flag.None && it.priority == 0 }
         for ((what, gone) in mapOf("root" to listOf(root), "half" to ofKeys.filterIndexed { n, _ -> n % 2 == 0 })) for (outdated in listOf(ofCards, ofCards.filterIndexed { n, _ -> n % 2 == 0 })) {
@@ -444,6 +446,36 @@ class DamagedDatabaseTest {
             }
             for (card in untouched) assertEquals("$what: $card", null, cards[card.entryId to card.direction]?.takeIf { it.state != CardState.New })
         }
+    }
+
+    /** Marks have no answers to show them. Rows that grow move to the page beside theirs, and without a restore they keep their numbers. */
+    @Test
+    fun marksAreKeptWithoutTheIndexOfTheKeys() = runBlocking<Unit> {
+        val file = copy()
+        val db = fileDatabase(file)
+        val at = learner.start + DAYS * 86_400_000L
+        val marked = db.cards().all().filter { it.state == CardState.New && it.flag == Flag.None }.filterIndexed { n, _ -> n % 3 == 0 }.map {
+            it.copy(state = CardState.Review, stability = 180.0, difficulty = 2.0, due = at + 180 * 86_400_000L, lastReview = at, flag = Flag.Mastered)
+        }
+        marked.chunked(500).forEach { db.cards().upsertAll(it) }
+        db.finishLog()
+        db.close()
+        val damaged = file.readBytes()
+        assertTrue(damaged.takeFrom(whole.readBytes(), Truth(file.path).leaves.getValue("cards")) > 5)
+        damaged.page(rootOf(KEYS)) { 0 }
+        file.writeBytes(damaged)
+        val cards = rescuedCards(file) { assertTrue(it.latestLost) }
+        assertEquals(emptyList<CardEntity>(), marked.filter { cards[it.entryId to it.direction]?.state != CardState.Review })
+    }
+
+    /** The way to the last answers and the indexes that name them can be outdated together. The answers are still in the file. */
+    @Test
+    fun theLastAnswersAreFoundWithTheirIndexesOutdatedToo() {
+        val indexes = listOf("index_reviews_reviewedAt", "index_reviews_entryId")
+        val outdated = (indexes + "reviews").map { rootOf(it) } + indexes.flatMap { indexPages(it) }
+        val file = copy { assertTrue(it.takeFrom(older.readBytes(), outdated) > 3) }
+        val found = Pages(file.path).use { pages -> DamagedDatabase(pages).rows(Tables.reviews).toSet() }
+        assertEquals(truth.rows.getValue("reviews").values.toSet(), found)
     }
 
     /** A reset leaves the answers of a word, which mustn't bring its card back. */

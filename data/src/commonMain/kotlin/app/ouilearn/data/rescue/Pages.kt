@@ -190,8 +190,13 @@ internal class RowIds {
     var size = 0
         private set
 
+    /** The highest of them. */
+    var last = Long.MIN_VALUE
+        private set
+
     /** False when [id] was there already. */
     fun add(id: Long): Boolean {
+        last = maxOf(last, id)
         val block = blocks.getOrPut(id shr BLOCK_BITS) { LongArray(1 shl BLOCK_BITS - 6) }
         val word = (id shr 6).toInt() and block.size - 1
         val bit = 1L shl (id and 63).toInt()

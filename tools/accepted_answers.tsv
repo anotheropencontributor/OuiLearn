@@ -249,6 +249,10 @@ a-tout-a-l-heure	see you shortly
 a-tout-a-l-heure	see you later on
 a-tout-a-l-heure	catch you later
 a-tout-a-l-heure	see ya later
+a-tout-de-suite	see you in a moment
+a-tout-de-suite	see you in a second
+a-tout-de-suite	see you shortly
+a-tout-de-suite	see you in a bit
 a-vrai-dire	to be honest
 a-vrai-dire	truth be told
 a-vrai-dire	to be frank
@@ -294,6 +298,8 @@ aimer-mieux	to like more
 aller-infinitif	going to
 aller-infinitif	to be gonna
 alors-que	although
+amuse-toi-bien	have a good time
+amuse-toi-bien	enjoy yourselves
 anguille-sous-roche	something's fishy
 anguille-sous-roche	there's something fishy
 anguille-sous-roche	there's something going on
@@ -336,6 +342,8 @@ arome	flavour
 arreter-de	to cease
 arreter-de	to give up
 arreter-de	to discontinue
+asseyez-vous	take a seat
+asseyez-vous	please sit down
 assister-a	to be present at
 attache-ta-tuque	hang on tight
 attache-ta-tuque	fasten your seat belt
@@ -905,6 +913,8 @@ bonne-soiree	enjoy your evening
 bonne-soiree	have a pleasant evening
 bonne-soiree	have a great evening
 bonne-soiree	have a lovely evening
+bonnes-vacances	have a nice holiday
+bonnes-vacances	have a great holiday
 bref	in brief
 bref	to make a long story short
 bref	anyhow
@@ -979,6 +989,9 @@ c-est-la-vie	that's how life is
 c-est-la-vie	that's just life
 c-est-la-vie	that's the way it is
 c-est-la-vie	that's the way life goes
+c-est-moi-qui-invite	my treat
+c-est-moi-qui-invite	this one's on me
+c-est-moi-qui-invite	I'm paying
 c-est-n-importe-quoi	it's rubbish
 c-est-n-importe-quoi	nonsense
 c-est-n-importe-quoi	it's absurd
@@ -1175,6 +1188,8 @@ ca-tombe-bien	that's convenient
 ca-tombe-bien	that's lucky
 ca-tombe-bien	that's perfect timing
 ca-tombe-bien	what good timing
+ca-va	are you all right
+ca-va	how are things
 ca-va-bien	I'm doing well, thanks
 ca-va-bien	I'm fine, thank you
 ca-va-bien	I'm good, thank you
@@ -1917,6 +1932,7 @@ decider-de	to make the decision to
 decider-de	to take the decision to
 demander-de	to request to
 demander-de	to request that
+depeche-toi	be quick
 depuis-quelque-temps	for a while
 depuis-quelque-temps	for a while now
 depuis-quelque-temps	for some time
@@ -1957,6 +1973,8 @@ des-plus	highly
 des-plus	exceedingly
 des-plus	among the most
 des-plus	one of the most
+desole-pour-le-retard	sorry for being late
+desole-pour-le-retard	sorry about the delay
 deux	2
 deux-pieds-dans-la-meme-bottine	to be helpless
 deux-pieds-dans-la-meme-bottine	to be clumsy
@@ -2435,6 +2453,8 @@ et-si-imparfait	why don't we
 et-si-imparfait	suppose
 et-si-imparfait	and what if
 et-si-imparfait	how about if
+et-toi	what about you
+et-toi	and yourself
 etant-donne-que	considering that
 etant-donne-que	seeing as
 etant-donne-que	seeing that
@@ -3331,6 +3351,9 @@ independamment-de	independent of
 independamment-de	irrespective of
 independamment-de	without regard to
 independamment-de	apart from
+j-arrive	coming
+j-arrive	I'm on my way
+j-arrive	on my way
 jamais-deux-sans-trois	bad things come in threes
 jamais-deux-sans-trois	good things come in threes
 jamais-deux-sans-trois	things happen in threes
@@ -3351,7 +3374,11 @@ jambes-a-son-cou	to leg it
 jambes-a-son-cou	to run away as fast as one can
 jaser	to chatter
 jaser	to gossip
+je-dois-y-aller	I need to go
+je-dois-y-aller	I have to leave
+je-dois-y-aller	I must be going
 je-m-appelle	I'm called
+je-m-en-fiche	I couldn't care less
 je-n-en-reviens-pas	that's unbelievable
 je-n-en-reviens-pas	I'm amazed
 je-n-en-reviens-pas	I'm stunned
@@ -3375,6 +3402,12 @@ je-ne-suis-pas-de-cet-avis	I don't agree
 je-ne-suis-pas-de-cet-avis	I have a different opinion
 je-ne-suis-pas-de-cet-avis	I'm of a different opinion
 je-ne-suis-pas-de-cet-avis	I don't agree with that
+je-plaisante	just kidding
+je-plaisante	only joking
+je-plaisante	I'm just joking
+je-reviens-tout-de-suite	I'll be back in a minute
+je-reviens-tout-de-suite	I'll be back in a moment
+je-reviens-tout-de-suite	be right back
 je-suis-d-accord	I'm in agreement
 je-suis-d-accord	I'm with you
 je-suis-d-accord	I am in agreement with you
@@ -10155,6 +10188,9 @@ mener-en-bateau	to fool someone
 mener-en-bateau	to deceive someone
 merci	cheers
 merci	many thanks
+merci-beaucoup	thank you so much
+merci-beaucoup	thanks very much
+merci-beaucoup	many thanks
 merci-infiniment	thank you ever so much
 merci-infiniment	thank you very much
 merci-infiniment	thanks a million
@@ -10553,6 +10589,12 @@ ou-que	no matter where
 ou-que	no matter where one
 ou-que	regardless of where
 ou-que	anywhere that
+ou-sont-les-toilettes	where's the toilet
+ou-sont-les-toilettes	where's the restroom
+ou-sont-les-toilettes	where's the washroom
+ou-sont-les-toilettes	where's the loo
+ou-sont-les-toilettes	where are the restrooms
+ou-sont-les-toilettes	where are the washrooms
 oublier-de	to not remember to
 ours-mal-leche	a boor
 ours-mal-leche	a grump
@@ -10966,6 +11008,7 @@ prendre-une-brosse	to get smashed
 prendre-une-brosse	to get very drunk
 prendre-une-brosse	to go on a binge
 prendre-une-brosse	to get sloshed
+prends-soin-de-toi	look after yourself
 presentement	now
 pretendre	to allege
 promettre-de	to vow to
@@ -11047,10 +11090,14 @@ qc-secheuse	dryer
 qc-secheuse	tumble drier
 qc-secheuse	drier
 qc-sloche	slushie
+qu-est-ce-qu-il-y-a	what's up
+qu-est-ce-qu-il-y-a	what is it
+qu-est-ce-que-c-est	what's this
 qu-est-ce-que-ca-veut-dire	what does it mean
 qu-est-ce-que-ca-veut-dire	what's that mean
 qu-est-ce-que-ca-veut-dire	what is the meaning of that
 qu-est-ce-que-ca-veut-dire	what does this mean
+qu-est-ce-qui-s-est-passe	what's happened
 quand-le-chat-n-est-pas-la	while the cat's away, the mice will play
 quand-le-chat-n-est-pas-la	when the cat's away the mice dance
 quand-les-poules-auront-des-dents	pigs might fly
@@ -11086,6 +11133,8 @@ que-de	so many of
 que-ne	if only you
 que-ne	why didn't
 que-ne	if only one
+quel-age-as-tu	what age are you
+quel-jour-sommes-nous	what day is it today
 quel-que-soit	no matter what
 quel-que-soit	no matter which
 quel-que-soit	regardless of
@@ -11093,6 +11142,7 @@ quel-que-soit	irrespective of
 quel-que-soit	regardless of what
 quel-que-soit	regardless of which
 quel-que-soit	it doesn't matter what
+quel-temps-fait-il	what's the weather
 quelque-chose-de	something that is
 quelque-que	no matter how
 quelque-que	no matter what
@@ -11777,6 +11827,8 @@ sur-son-trente-et-un	to be dressed up
 sur-son-trente-et-un	to be dressed to impress
 sur-son-trente-et-un	to be dolled up
 sur-son-trente-et-un	to be in one's best clothes
+tais-toi	hush
+tais-toi	keep quiet
 tant-bien-que-mal	somehow
 tant-bien-que-mal	with difficulty
 tant-bien-que-mal	as best as one can
@@ -11975,6 +12027,8 @@ tirer-son-epingle-du-jeu	to get out of a tricky situation
 tirer-son-epingle-du-jeu	to come out of it well
 tirer-son-epingle-du-jeu	to come through
 tirer-son-epingle-du-jeu	to extricate oneself
+toi-aussi	same to you
+toi-aussi	you as well
 tomber-a-l-eau	to fall in the water
 tomber-a-l-eau	to come to nothing
 tomber-a-l-eau	to fall in water
@@ -13163,6 +13217,7 @@ vouloir-c-est-pouvoir	you can do anything if you put your mind to it
 vouloir-que	to want that
 vous-n-avez-pas-tort	you're not wrong
 vous-n-avez-pas-tort	you're not wrong, but
+vous-pouvez-m-aider	could you help me
 vouvoyer	to use vous
 vouvoyer	to say vous
 vouvoyer	to call someone vous

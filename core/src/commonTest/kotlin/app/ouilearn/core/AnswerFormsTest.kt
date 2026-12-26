@@ -174,6 +174,7 @@ class AnswerFormsTest {
     fun regionalWordsAreLetOffInsideALongerAnswer() {
         card("aller au cinéma", "to go to the cinema").takes("to go to the movie theater")
         card("Je vais prendre l'ascenseur.", "I'm going to take the lift.", type = EntryType.Sentence).takes("I'm going to take the elevator")
+        card("bonnes vacances !", "have a good holiday!", "enjoy your holiday!").takes("have a good vacation", "enjoy your vacation")
         card("vitrine", "shop window", type = EntryType.Word, gender = Gender.Feminine).takes("store window")
         // "Gas" has other meanings beside petrol, and "fall" beside autumn.
         card("cuisinière à gaz", "gas cooker").refuses("petrol cooker")

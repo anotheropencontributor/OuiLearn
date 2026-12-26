@@ -545,9 +545,6 @@ class PhraseDrill(
             "C'était bien. Quoique… un peu long." to setOf("bien que + subjonctif"),
             // « beaucoup » needs « de » before a noun, and only « en masse » goes after it.
             "Inquiète-toi pas, on a du temps en masse." to setOf("beaucoup", "plein de", "des tonnes de"),
-            // The sentence is about boredom, not bad luck.
-            // « beaucoup » is already in the thanks.
-            "Merci beaucoup !" to setOf("merci beaucoup", "merci bien", "merci infiniment"),
             "Merci infiniment pour votre aide." to setOf("c'est super gentil"),
             "Merci, bonne journée !" to setOf("bon après-midi"),
             // The sentence has its « était » already.

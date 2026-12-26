@@ -34,9 +34,9 @@ internal class Expressions(private val words: WordIndex) {
      */
     private fun saidAloneAt(text: String, tokens: List<Token>, i: Int): Found? {
         val card = words.byId[SAID_ALONE[tokens[i].text] ?: return null] ?: return null
-        val mark = (tokens[i].end until text.length).firstOrNull { !text[it].isWhitespace() }?.let { text[it] }
+        val mark = markRightAfter(text, tokens[i].end)
         val before = if (i > 0 && joinable(text, tokens, i - 1, 2)) tokens[i - 1].text else null
-        return Found(1, card).takeIf { mark != null && mark in ",.:!?…" && (before == null || before in BEFORE_SAID_ALONE) }
+        return Found(1, card).takeIf { mark != null && mark in CLAUSE_MARKS && (before == null || before in BEFORE_SAID_ALONE) }
     }
 
     /** The longest one whose words all stand side by side. */
@@ -387,6 +387,13 @@ internal class Expressions(private val words: WordIndex) {
         return false
     }
 
+    /** What comes right after [from], past the spaces: a mark, or the first letter of the next word. */
+    private fun markRightAfter(text: String, from: Int): Char? =
+        (from until text.length).firstOrNull { !text[it].isWhitespace() }?.let { text[it] }
+
+    /** Whether nothing more is said after [from]: « j'arrive ! », but « j'arrive 5 minutes avant » goes on. */
+    private fun clauseEnds(text: String, from: Int): Boolean = markRightAfter(text, from).let { it == null || it in CLAUSE_MARKS || it in CLOSING_MARKS }
+
     /** The first mark that ends a clause or a sentence after [from], if one is near. */
     private fun markAfter(text: String, from: Int): Char? {
         for (c in from until minOf(text.length, from + MARK_REACH)) if (text[c] in ".;:!?") return text[c]
@@ -511,6 +518,18 @@ internal class Expressions(private val words: WordIndex) {
             "être dans le champ" -> next !in OF && (tokens[i].text == "être" || before in PEOPLE)
             // « Fais comme tu veux », but « comme tu veux partir, partons » gives a reason.
             "comme tu veux / comme vous voulez" -> !infinitiveSoon(following)
+            // « Salut, ça va ? », but « ça va, merci » answers, and « ça va aller » and « comment ça va marcher ? » go on.
+            "ça va ?" -> next == null && markRightAfter(text, last.end) == '?'
+            // « Et toi ? », « et toi, tu viens ? », but « c'est entre elle et toi » and « et vous partez déjà ? ».
+            "et toi ? / et vous ?" -> before == null && next == null && markAfter(text, last.end) == '?'
+            // « Qu'est-ce qu'il y a ? », « qu'est-ce qu'il y a encore ? », but « qu'est-ce qu'il y a dans ce sac ? » asks what there is.
+            "qu'est-ce qu'il y a ?" -> next == null || (following.size == 1 && next in AGAIN)
+            // « Qu'est-ce que c'est ? », « qu'est-ce que c'est que ça ? », but « qu'est-ce que c'est beau ! » exclaims.
+            "qu'est-ce que c'est ?" -> next == null || next in QUE || next == "ça"
+            // « Bon, je dois y aller », but « je dois y aller en train » has a place in mind.
+            "je dois y aller" -> clauseEnds(text, last.end) || next == "maintenant"
+            // « J'arrive ! », « oui, j'arrive », but « quand j'arrive » and « j'arrive à Lyon ».
+            "j'arrive !" -> clauseEnds(text, last.end) && (before == null || before in BEFORE_SAID_ALONE)
             // « Changer de train », but « changer des pneus »; « manquer de temps », but « manquer des cours ».
             "changer de + nom" -> last.text !in CONTRACTED && next != "la" && next != "l"
             // « Ce mur sert de limite », but « servir des fruits », « il sert de la soupe », and « il sert de plus en plus ».
@@ -944,7 +963,7 @@ internal class Expressions(private val words: WordIndex) {
             "mois", "an", "ans", "année", "années", "siècle", "siècles", "temps", "longtemps", "moment", "éternité", "bail", "décennie", "décennies", "quinzaine",
         )
         /** What people say to wish someone something: after « une », most often the thing itself. */
-        private val GREETINGS = setOf("bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !")
+        private val GREETINGS = setOf("bonne journée", "bonne soirée", "bonne nuit", "bon week-end", "bonne fin de semaine", "bonnes vacances !", "bon voyage !", "bonne chance !", "bon courage !", "bon appétit !")
         private val PASS_IT = setOf("passe", "passez")
         /** How far back « souhaiter » can stand: « je vous souhaite à tous une bonne journée ». */
         private const val WISH_REACH = 4
@@ -1003,6 +1022,7 @@ internal class Expressions(private val words: WordIndex) {
         )
         /** Constructions [constructionFits] knows a lookalike of. */
         private val OWN_CHECK = setOf(
+            "ça va ?", "et toi ? / et vous ?", "qu'est-ce qu'il y a ?", "qu'est-ce que c'est ?", "je dois y aller", "j'arrive !",
             "je ne sais pas", "ne quittez pas", "c'est beau", "être dans le champ", "comme tu veux / comme vous voulez",
             "et si + imparfait", "que de + nom", "que ne + verbe", "des plus + adjectif", "n'était / n'eût été + nom", "c'est à qui + futur",
             "pour avoir / être + participe passé", "il reste + nom", "il faut + infinitif / nom", "il y a", "il y avait",
@@ -1065,8 +1085,15 @@ internal class Expressions(private val words: WordIndex) {
         private val WITH_DE = setOf("servir")
         private val SUBJECTS = setOf("je", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles")
         /** Orders of one word that have a card of their own, by its ID. */
-        private val SAID_ALONE = mapOf("tiens" to "tiens-tenez", "tenez" to "tiens-tenez", "vas-y" to "vas-y", "allez-y" to "vas-y")
-        private val BEFORE_SAID_ALONE = setOf("ah", "oh", "eh", "hé", "ben", "bien", "bon", "mais", "et", "allez", "allons", "non", "oui")
+        private val SAID_ALONE = mapOf(
+            "tiens" to "tiens-tenez", "tenez" to "tiens-tenez", "vas-y" to "vas-y", "allez-y" to "vas-y",
+            "dépêche-toi" to "depeche-toi", "dépêchez-vous" to "depeche-toi", "tais-toi" to "tais-toi", "taisez-vous" to "tais-toi",
+            "assieds-toi" to "asseyez-vous", "asseyez-vous" to "asseyez-vous",
+        )
+        private const val CLAUSE_MARKS = ",.:!?…"
+        private const val CLOSING_MARKS = ";»”\")"
+        private val BEFORE_SAID_ALONE = setOf("ah", "oh", "eh", "hé", "ben", "bien", "bon", "mais", "et", "alors", "allez", "allons", "non", "oui")
+        private val AGAIN = setOf("encore", "donc")
         private val PEOPLE = setOf("je", "tu", "t", "on", "nous", "vous")
         private val REFUSALS = setOf("non", "ok", "bon", "correct")
         private val OBJECTS = setOf("le", "la", "l", "les", "me", "m", "te", "t", "se", "s", "nous", "vous")
@@ -1143,6 +1170,12 @@ internal class Expressions(private val words: WordIndex) {
             "venir à + infinitif" to setOf("dîner", "déjeuner", "souper"),
             // « À la limite, je peux venir », but « à la limite de la ville ».
             "à la limite" to setOf("de", "d", "du", "des"),
+            // « Je t'aime bien » is only « I like you ».
+            "je t'aime" to setOf("bien"),
+            // « Vous aussi bien que moi » compares.
+            "toi aussi / vous aussi" to setOf("bien"),
+            // « Qu'est-ce qui se passe si je clique ? » asks what would happen.
+            "qu'est-ce qui se passe ?" to setOf("si", "s", "quand", "lorsque", "lorsqu"),
             // « Voler au secours de la reine » is to go to her aid.
             "au secours !" to setOf("de", "d", "du", "des"),
             // « Ça me va droit au cœur » touches me.

@@ -44,7 +44,7 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
             .distinctBy { it.id }
         val telling = found.filter { it.id !in LIGHT }
         // A linking word around a light one is a fixed phrase: « c'est pourquoi » teaches nothing about « être ».
-        return if (telling.isEmpty() && misread.isEmpty() && phrase.type != EntryType.Connector) found else telling
+        return if (telling.isEmpty() && misread.isEmpty() && phrase.type != EntryType.Connector && phrase.id !in FROZEN) found else telling
     }
 
     companion object {
@@ -54,12 +54,24 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
             "lx-pas-adv", "lx-plus-adv", "lx-moins-adv", "lx-si-adv", "lx-non-adv",
         )
 
+        /** Phrases in which « être » or « avoir » never changes, so that they teach nothing about the verb. */
+        private val FROZEN = setOf(
+            "que-ce-soit", "ne-serait-ce-que", "quoi-que-ce-soit", "ce-n-est-pas-que", "fut-ce", "n-etait",
+            "il-n-est-que-de", "il-n-est-pas-jusqu-a", "c-est-a-qui",
+        )
+
         /**
          * Words that a phrase only looks like it has, by its id, with the one it does have or null: the « somme »
          * of « en somme » isn't « sommer », and « tomber des nues » has the clouds of old, not « nu ».
          */
         internal val MISREAD: Map<String, Map<String, String?>> = mapOf(
             "quitte-a" to mapOf("lx-quitter-verb" to "lx-quitte-adj"),
+            "etre-en-passe-de" to mapOf("passe-pass" to null),
+            "etre-en-droit-de" to mapOf("lx-droit-adj" to "lx-droit-noun"),
+            "etre-a-meme-de" to mapOf("lx-meme-adv" to null),
+            "fort-de" to mapOf("lx-fort-adv" to "lx-fort-adj"),
+            "se-faire-fort-de" to mapOf("lx-fort-adv" to "lx-fort-adj"),
+            "tp-tout-droit" to mapOf("lx-droit-adj" to "lx-droit-adv"),
             "en-somme" to mapOf("lx-sommer-verb" to "le-la-somme"),
             "mis-a-part" to mapOf("lx-partir-verb" to null),
             "sur-le-qui-vive" to mapOf("lx-vif-adj" to null),
@@ -93,7 +105,7 @@ class ExpressionWords(marker: WordMarker, phrases: List<Phrase>) {
             "coup-de-froid" to mapOf("lx-froid-adj" to "lx-froid-noun"),
             "tirer-au-clair" to mapOf("lx-clair-noun" to "lx-clair-adj"),
             "haut-comme-trois-pommes" to mapOf("lx-haut-noun" to "lx-haut-adj"),
-            "tp-avoir-un-petit-creux" to mapOf("lx-petit-noun" to "lx-petit-adj"),
+            "tp-avoir-un-petit-creux" to mapOf("lx-petit-noun" to "lx-petit-adj", "lx-creux-adj" to null),
             "petits-plats-dans-les-grands" to mapOf("lx-grand-noun" to "lx-grand-adj"),
             "raison-du-plus-fort" to mapOf("lx-fort-adv" to "lx-fort-adj", "lx-meilleur-noun" to "meilleur-better"),
             "le-meilleur-des-mondes" to mapOf("lx-meilleur-noun" to "meilleur-better"),

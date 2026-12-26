@@ -73,6 +73,7 @@ class ExpressionWordsTest {
         assertTrue("faire + infinitif" in using("faire", "verbe"))
         assertTrue("se mettre à" in using("mettre", "verbe"))
         assertFalse("c'est pourquoi" in using("être", "verbe"))
+        assertFalse("quoi que ce soit" in using("être", "verbe"))
         for (verb in listOf("être", "avoir", "faire", "aller", "mettre")) {
             assertTrue(using(verb, "verbe").size in 1..15, "$verb: ${using(verb, "verbe")}")
         }
@@ -85,6 +86,8 @@ class ExpressionWordsTest {
         assertFalse("quitte à + infinitif" in using("quitter", "verbe"))
         assertTrue("quitte à + infinitif" in using("quitte", "adjectif"))
         assertFalse("ça caille" in using("caille", "nom"))
+        assertEquals(listOf("droit"), of("être en droit de + infinitif"))
+        assertTrue("être en droit de + infinitif" in using("droit", "nom"))
     }
 
     /** « un coup monté » isn't the crude « monté », and no other expression may lead to a card that no list shows. */

@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "groups": [
   {
    "id": "tenses",
@@ -70,10 +70,21 @@
     "irregular verbs",
     "verbes irréguliers",
     "conjugation",
-    "conjugaison"
+    "conjugaison",
+    "verbes en -ir",
+    "-ir verbs",
+    "verbes en -re",
+    "-re verbs",
+    "finir",
+    "attendre",
+    "prendre",
+    "venir",
+    "dire"
    ],
    "lessons": [
-    "a1-verbs"
+    "a1-verbs",
+    "a1-modals",
+    "a1-ir-re-verbs"
    ],
    "also": [
     "a2-how-long",
@@ -92,6 +103,11 @@
      "id": "chien-fromage-simple",
      "quote": "Le chien regarde l'eau, et il voit un autre fromage.",
      "paragraph": 1
+    },
+    {
+     "id": "corbeau-renard-simple",
+     "quote": "Le renard prend le fromage.",
+     "paragraph": 4
     }
    ]
   },
@@ -369,8 +385,8 @@
     "b1-plus-que-parfait"
    ],
    "also": [
-    "b2-regrets",
-    "b2-reported"
+    "b2-reported",
+    "b2-regrets"
    ],
    "tenses": [
     "PlusQueParfait"
@@ -561,8 +577,8 @@
     "a2-restaurant",
     "b1-complain",
     "b1-if",
-    "b1-email",
     "b1-travel-trouble",
+    "b1-email",
     "b2-hedge",
     "c1-feedback"
    ],
@@ -720,9 +736,9 @@
     "b1-advice",
     "b2-doubt",
     "b2-concession",
+    "b2-purpose",
     "b2-negotiate",
-    "b2-news",
-    "b2-purpose"
+    "b2-news"
    ],
    "mistakes": [
     "subjonctif",
@@ -1119,8 +1135,8 @@
     "c1-persuade"
    ],
    "also": [
-    "b1-cest-il-est",
     "a2-obligation",
+    "b1-cest-il-est",
     "b1-recommend",
     "c1-feedback"
    ],
@@ -1251,7 +1267,7 @@
     "a2-obligation"
    ],
    "also": [
-    "a1-verbs",
+    "a1-modals",
     "b1-advice"
    ],
    "mistakes": [
@@ -1278,7 +1294,7 @@
   {
    "id": "passif",
    "group": "verbs",
-   "level": "B2",
+   "level": "B1",
    "name": "voix passive",
    "name_en": "passive voice",
    "hint": "it was made, it was done by",
@@ -1655,20 +1671,16 @@
    "id": "possessifs",
    "group": "nouns",
    "level": "A1",
-   "name": "possessifs et démonstratifs",
-   "name_en": "possessives and ce, cette",
-   "hint": "my, your, his, her, this, that",
+   "name": "adjectifs possessifs",
+   "name_en": "possessive adjectives",
+   "hint": "my, your, his, her",
    "search": [
-    "adjectifs possessifs",
-    "adjectifs démonstratifs",
     "déterminants possessifs",
-    "déterminants démonstratifs",
-    "possessive adjectives",
-    "demonstrative adjectives",
+    "possessives",
     "mon ma mes",
     "son sa ses",
+    "notre nos",
     "leur leurs",
-    "ce cet cette ces",
     "possession",
     "à moi"
    ],
@@ -1690,14 +1702,46 @@
      "paragraph": 2
     },
     {
+     "id": "renart-anguilles-simple",
+     "quote": "Renart le renard n'a plus rien à manger, et sa famille a faim.",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
+   "id": "demonstratifs",
+   "group": "nouns",
+   "level": "A1",
+   "name": "adjectifs démonstratifs",
+   "name_en": "demonstrative adjectives",
+   "hint": "this, that, these, those: ce, cette",
+   "search": [
+    "déterminants démonstratifs",
+    "demonstratives",
+    "ce cet cette ces",
+    "ce livre-ci",
+    "ce livre-là",
+    "ces ou ses"
+   ],
+   "lessons": [
+    "a1-ce-cette"
+   ],
+   "also": [
+    "a2-possessives"
+   ],
+   "mistakes": [
+    "ces-ses"
+   ],
+   "texts": [
+    {
      "id": "chien-fromage-simple",
      "quote": "Je veux aussi ce fromage.",
      "paragraph": 2
     },
     {
-     "id": "renart-anguilles-simple",
-     "quote": "Renart le renard n'a plus rien à manger, et sa famille a faim.",
-     "paragraph": 0
+     "id": "cigale-fourmi-simple",
+     "quote": "Et cet été, qu'est-ce que tu as fait ?",
+     "paragraph": 4
     }
    ]
   },
@@ -1825,6 +1869,58 @@
      "id": "corbeau-renard-simple",
      "quote": "Bonjour, monsieur le Corbeau ! Vous êtes très beau !",
      "paragraph": 2
+    }
+   ]
+  },
+  {
+   "id": "pronoms-toniques",
+   "group": "pronouns",
+   "level": "A1",
+   "name": "pronoms toniques",
+   "name_en": "stressed pronouns",
+   "hint": "moi, toi, lui, eux: with me, me too",
+   "search": [
+    "moi toi lui eux",
+    "disjunctive pronouns",
+    "pronoms disjoints",
+    "formes disjointes",
+    "emphatic pronouns",
+    "moi aussi",
+    "moi non plus",
+    "me too",
+    "me neither",
+    "with me",
+    "avec moi",
+    "chez moi",
+    "personal pronouns",
+    "pronoms personnels"
+   ],
+   "lessons": [
+    "a1-moi-toi"
+   ],
+   "also": [
+    "a2-possessives",
+    "a1-free-time",
+    "c1-emphasis"
+   ],
+   "mistakes": [
+    "chez"
+   ],
+   "texts": [
+    {
+     "id": "mot-sur-le-frigo",
+     "quote": "Il y a une pizza dans le frigo pour toi.",
+     "paragraph": 1
+    },
+    {
+     "id": "renard-bouc-simple",
+     "quote": "je cherche une corde pour toi",
+     "paragraph": 3
+    },
+    {
+     "id": "petits-poissons-simple",
+     "quote": "Ce n'est pas lui, c'est moi !",
+     "paragraph": 4
     }
    ]
   },
@@ -2007,7 +2103,7 @@
   {
    "id": "y-en",
    "group": "pronouns",
-   "level": "B1",
+   "level": "A2",
    "name": "pronoms y et en",
    "name_en": "y and en",
    "hint": "there, some, of it",
@@ -2092,7 +2188,7 @@
   {
    "id": "dont-lequel",
    "group": "pronouns",
-   "level": "B2",
+   "level": "B1",
    "name": "pronoms relatifs dont, lequel",
    "name_en": "dont and lequel",
    "hint": "whose, of which, on which",
@@ -2131,7 +2227,7 @@
   {
    "id": "pronoms-possessifs",
    "group": "pronouns",
-   "level": "B2",
+   "level": "B1",
    "name": "pronoms possessifs",
    "name_en": "possessive pronouns",
    "hint": "mine, yours, theirs: le mien, le vôtre",
@@ -2317,7 +2413,7 @@
   {
    "id": "discours-indirect",
    "group": "sentences",
-   "level": "B2",
+   "level": "B1",
    "name": "discours indirect",
    "name_en": "reported speech",
    "hint": "he said that: il a dit que",
@@ -2338,8 +2434,8 @@
     "c1-reporting-verbs"
    ],
    "also": [
-    "b1-indirect-questions",
-    "b1-plus-que-parfait"
+    "b1-plus-que-parfait",
+    "b1-indirect-questions"
    ],
    "mistakes": [
     "pretendre"
@@ -2804,8 +2900,8 @@
    "also": [
     "a2-routine",
     "b1-story",
-    "c1-presentation",
-    "c1-essay"
+    "c1-essay",
+    "c1-presentation"
    ],
    "texts": [
     {

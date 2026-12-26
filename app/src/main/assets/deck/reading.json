@@ -1,5 +1,5 @@
 {
- "version": 29,
+ "version": 30,
  "texts": [
   {
    "id": "texto-de-montreal",
@@ -128,7 +128,7 @@
     },
     {
      "fr": "Demain, c'est samedi : on fait les courses ensemble ? Il n'y a plus de lait, plus de pain et plus de fromage !",
-     "en": "Tomorrow is Saturday: shall we go shopping together? There's no milk left, no bread, and no cheese!"
+     "en": "Tomorrow is Saturday: shall we do the shopping together? There's no milk left, no bread, and no cheese!"
     },
     {
      "fr": "Bisous,\nInès",
@@ -160,7 +160,8 @@
    ],
    "lessons": [
     "a1-time",
-    "a1-home"
+    "a1-home",
+    "a1-moi-toi"
    ],
    "topics": [
     "daily",
@@ -179,8 +180,8 @@
      "why": "« Il y a une pizza dans le frigo pour toi. »"
     },
     {
-     "question": "Qu'est-ce qu'il n'y a plus ?",
-     "question_en": "What has run out?",
+     "question": "Qu'est-ce qu'il faut acheter ?",
+     "question_en": "What do they need to buy?",
      "choices": [
       "du lait, du pain et du fromage",
       "du café",
@@ -339,8 +340,8 @@
     }
    ],
    "lessons": [
-    "a1-family",
-    "a1-likes"
+    "a1-adjectives",
+    "a2-compare"
    ],
    "topics": [
     "animals",
@@ -348,7 +349,7 @@
    ],
    "questions": [
     {
-     "question": "Que veut la grenouille ?",
+     "question": "Qu'est-ce que la grenouille veut ?",
      "question_en": "What does the frog want?",
      "choices": [
       "être aussi grande que le bœuf",
@@ -517,7 +518,8 @@
     }
    ],
    "lessons": [
-    "a1-likes"
+    "a1-adjectives",
+    "a1-ir-re-verbs"
    ],
    "topics": [
     "animals",
@@ -699,7 +701,8 @@
     }
    ],
    "lessons": [
-    "a1-verbs"
+    "a1-verbs",
+    "a1-ce-cette"
    ],
    "topics": [
     "animals",
@@ -777,11 +780,14 @@
     {
      "term": "fourmi",
      "en": "ant"
+    },
+    {
+     "term": "danse",
+     "en": "dance (danser)"
     }
    ],
    "lessons": [
-    "a1-weather",
-    "a1-days"
+    "a1-weather"
    ],
    "topics": [
     "animals",
@@ -790,7 +796,7 @@
    ],
    "questions": [
     {
-     "question": "Que fait la cigale pendant l'été ?",
+     "question": "Qu'est-ce que la cigale fait pendant l'été ?",
      "question_en": "What does the cicada do in the summer?",
      "choices": [
       "Elle chante.",
@@ -863,6 +869,26 @@
     {
      "term": "bête",
      "en": "creature, animal"
+    },
+    {
+     "term": "herbe",
+     "en": "grass"
+    },
+    {
+     "term": "morale",
+     "en": "moral (of a story)"
+    },
+    {
+     "term": "méchant",
+     "en": "cruel, nasty"
+    },
+    {
+     "term": "maître",
+     "en": "master"
+    },
+    {
+     "term": "devenir",
+     "en": "to become"
     }
    ],
    "lessons": [
@@ -938,6 +964,10 @@
    ],
    "glossary": [
     {
+     "term": "terre",
+     "en": "ground, earth"
+    },
+    {
      "term": "patte",
      "en": "paw"
     },
@@ -946,13 +976,20 @@
      "en": "net"
     },
     {
+     "term": "crier",
+     "en": "to shout, to roar (animals)"
+    },
+    {
      "term": "ronger",
      "en": "to gnaw"
+    },
+    {
+     "term": "corde",
+     "en": "rope"
     }
    ],
    "lessons": [
-    "a1-greetings",
-    "a1-days"
+    "a1-adjectives"
    ],
    "topics": [
     "animals",
@@ -960,7 +997,7 @@
    ],
    "questions": [
     {
-     "question": "Que fait le lion avec le petit rat ?",
+     "question": "Qu'est-ce que le lion fait avec le petit rat ?",
      "question_en": "What does the lion do with the little rat?",
      "choices": [
       "Il le laisse partir.",
@@ -1149,7 +1186,8 @@
     }
    ],
    "lessons": [
-    "a1-weather"
+    "a1-weather",
+    "a1-ir-re-verbs"
    ],
    "topics": [
     "animals",
@@ -1308,7 +1346,7 @@
    "year": 1858,
    "form": "story",
    "theme": "literature",
-   "note": "Retold in simple A1 French after the first chapter of Les Malheurs de Sophie (1858) by the Comtesse de Ségur, born Sofia Rostopchina in Russia, who settled in Normandy and began writing for her grandchildren in her fifties. Sophie is a small girl whose ideas always go wrong, and French children have read about her for over 150 years. Sophie calls her mother « vous », as children of good families did then. The original opening of this chapter is a B1 text in the library.",
+   "note": "Retold in simple A1 French after the first chapter of Les Malheurs de Sophie (1858) by the Comtesse de Ségur, born Sofia Rostopchina in Russia, who settled in Normandy and began writing for her grandchildren in her fifties. Sophie is a small girl whose ideas always go wrong, and French children have read about her for over 150 years. Sophie calls her mother « vous », as children of upper-class families did then. The original opening of this chapter is a B1 text in the library.",
    "paragraphs": [
     {
      "fr": "Sophie a quatre ans. Son papa est à Paris. Un jour, il envoie une boîte à Sophie. Dans la boîte, il y a une poupée de cire.",
@@ -1974,7 +2012,7 @@
      "why": "« Soudain, ils ont entendu du bruit à la porte. Les deux rats ont eu peur… »"
     },
     {
-     "question": "Que préfère le rat des champs ?",
+     "question": "Qu'est-ce que le rat des champs préfère ?",
      "question_en": "What does the country rat prefer?",
      "choices": [
       "un repas simple et tranquille",
@@ -2147,10 +2185,15 @@
     {
      "term": "récolte",
      "en": "crop, harvest"
+    },
+    {
+     "term": "courage",
+     "en": "here: effort, will to work",
+     "card": ""
     }
    ],
    "lessons": [
-    "a2-went",
+    "a2-weekend",
     "a2-plans"
    ],
    "topics": [
@@ -2540,7 +2583,7 @@
     }
    ],
    "lessons": [
-    "a2-went",
+    "a2-weekend",
     "a2-object-pronouns"
    ],
    "topics": [
@@ -2566,7 +2609,7 @@
      "question_en": "Why does Sophie tell the truth?",
      "choices": [
       "Simon va partir à cause d'elle.",
-      "Sa bonne l'a vue.",
+      "Quelqu'un l'a vue.",
       "Elle veut d'autres poissons."
      ],
      "answer": "Simon va partir à cause d'elle.",
@@ -2643,7 +2686,6 @@
     }
    ],
    "lessons": [
-    "a2-went",
     "a2-plans"
    ],
    "topics": [
@@ -2744,6 +2786,11 @@
     {
      "term": "bêtes",
      "en": "stupid"
+    },
+    {
+     "term": "salades",
+     "en": "here: lettuces",
+     "card": ""
     }
    ],
    "lessons": [
@@ -2930,7 +2977,7 @@
     },
     {
      "fr": "Dans l'autobus, Noémie écrit à son chum : « J'adore mon chandail. Il est bleu, maintenant. »",
-     "en": "On the bus, Noémie writes to her boyfriend: 'I love my sweater. It's blue now.'"
+     "en": "On the bus, Noémie writes to her boyfriend: \"I love my sweater. It's blue now.\""
     }
    ],
    "glossary": [
@@ -2967,8 +3014,8 @@
      "en": "above, up"
     },
     {
-     "term": "ne me va pas",
-     "en": "doesn't suit me (aller à)"
+     "term": "ne me va pas du tout",
+     "en": "doesn't suit me at all (aller à)"
     },
     {
      "term": "il me reste",
@@ -3381,7 +3428,7 @@
     },
     {
      "fr": "« Votre attention, s'il vous plaît. Le train de 17 h 52 à destination de Lyon est annoncé avec un retard de trente minutes environ. Nous vous prions de nous excuser pour la gêne occasionnée. »",
-     "en": "'Your attention, please. The 5.52 p.m. train to Lyon is running approximately thirty minutes late. We apologise for the inconvenience caused.'"
+     "en": "\"Your attention, please. The 5.52 p.m. train to Lyon is running approximately thirty minutes late. We apologise for the inconvenience caused.\""
     },
     {
      "fr": "Yasmine : Mauvaise nouvelle ! Mon train a une demi-heure de retard.\nPaul : Oh non ! Et ta correspondance à Lyon ?\nYasmine : J'avais seulement vingt minutes pour changer. Je vais la rater, c'est sûr.\nPaul : Attends, je regarde les horaires… Il y a un autre train pour Grenoble une heure plus tard, à 21 h 14.",
@@ -3389,7 +3436,7 @@
     },
     {
      "fr": "« Le train à destination de Lyon va entrer en gare, voie 3. Éloignez-vous de la bordure du quai, s'il vous plaît. »",
-     "en": "'The train to Lyon is about to arrive at platform 3. Please stand back from the platform edge.'"
+     "en": "\"The train to Lyon is about to arrive at platform 3. Please stand back from the platform edge.\""
     },
     {
      "fr": "Yasmine : Ça y est, je suis dans le train. Il y a beaucoup de monde, mais j'ai trouvé une place à côté de la fenêtre.\nPaul : Et ton billet ?\nYasmine : J'ai demandé au contrôleur. Je peux prendre le train de 21 h 14 avec le même billet.\nPaul : Tu as mangé ?\nYasmine : Un paquet de biscuits. Il n'y avait plus de sandwichs à la gare…",
@@ -3709,11 +3756,16 @@
     {
      "term": "baiser la main",
      "en": "to kiss someone's hand"
+    },
+    {
+     "term": "en route",
+     "en": "on the way",
+     "card": ""
     }
    ],
    "lessons": [
     "a2-went",
-    "a2-compare"
+    "a2-describe-people"
    ],
    "topics": [
     "emotions",
@@ -3827,7 +3879,7 @@
      "why": "« Je bois plus bas que vous »: the water flows from the wolf to the lamb, not the other way."
     },
     {
-     "question": "Que montre la fin de la fable ?",
+     "question": "Qu'est-ce que la fin de la fable montre ?",
      "question_en": "What does the end of the fable show?",
      "choices": [
       "Le plus fort a toujours raison.",
@@ -3893,6 +3945,19 @@
     {
      "term": "rompre",
      "en": "to break, to snap (literary)"
+    },
+    {
+     "term": "avoir de quoi",
+     "en": "to have good reason to",
+     "card": "avoir-de-quoi",
+     "forms": [
+      "as vraiment de quoi"
+     ]
+    },
+    {
+     "term": "une fois l'orage passé",
+     "en": "once the storm was over",
+     "card": ""
     }
    ],
    "lessons": [
@@ -4000,6 +4065,14 @@
     {
      "term": "époques",
      "en": "ages, periods"
+    },
+    {
+     "term": "dire du mal de",
+     "en": "to speak ill of, say bad things about",
+     "card": "dire-du-mal-de",
+     "forms": [
+      "disait beaucoup de mal des"
+     ]
     }
    ],
    "lessons": [
@@ -4224,11 +4297,15 @@
     {
      "term": "collier",
      "en": "collar"
+    },
+    {
+     "term": "tant que",
+     "en": "so much that",
+     "card": ""
     }
    ],
    "lessons": [
-    "b1-story",
-    "b1-if"
+    "b1-story"
    ],
    "topics": [
     "animals",
@@ -4347,7 +4424,7 @@
      "why": "Monsieur Seguin locks her in, « mais il avait oublié la fenêtre »."
     },
     {
-     "question": "Que fait Blanquette quand le loup arrive ?",
+     "question": "Qu'est-ce que Blanquette fait quand le loup arrive ?",
      "question_en": "What does Blanquette do when the wolf comes?",
      "choices": [
       "Elle se bat toute la nuit.",
@@ -4768,7 +4845,7 @@
    ],
    "lessons": [
     "b1-story",
-    "b1-pronoun-order"
+    "b1-plus-que-parfait"
    ],
    "topics": [
     "law",
@@ -4787,14 +4864,14 @@
      "why": "« il avait volé un pain pour les enfants de sa sœur »"
     },
     {
-     "question": "Que fait l'évêque quand les gendarmes ramènent Valjean ?",
+     "question": "Qu'est-ce que l'évêque fait quand les gendarmes ramènent Valjean ?",
      "question_en": "What does the bishop do when the gendarmes bring Valjean back?",
      "choices": [
-      "Il dit qu'il lui avait donné l'argent, et il ajoute les chandeliers.",
+      "Il dit qu'il lui avait donné les couverts, et il ajoute les chandeliers.",
       "Il demande aux gendarmes de l'arrêter.",
       "Il reprend ses couverts et ferme la porte."
      ],
-     "answer": "Il dit qu'il lui avait donné l'argent, et il ajoute les chandeliers.",
+     "answer": "Il dit qu'il lui avait donné les couverts, et il ajoute les chandeliers.",
      "why": "« je vous avais donné aussi les chandeliers. Pourquoi ne les avez-vous pas emportés ? »"
     }
    ]
@@ -4988,10 +5065,14 @@
     {
      "term": "couvent",
      "en": "convent"
+    },
+    {
+     "term": "le père Latulipe",
+     "en": "old Latulipe (père before a surname: a familiar way to name an older man)",
+     "card": ""
     }
    ],
    "lessons": [
-    "b1-quebec",
     "b1-story"
    ],
    "topics": [
@@ -5222,15 +5303,15 @@
     },
     {
      "fr": "« Je suis d'accord avec Mme Perrin, mais le bac jaune est toujours plein le jeudi. À mon avis, il en faudrait un deuxième. » Karim, quatrième étage",
-     "en": "'I agree with Mme Perrin, but the yellow bin is always full on Thursdays. In my opinion, we could do with a second one.' Karim, fourth floor"
+     "en": "\"I agree with Mme Perrin, but the yellow bin is always full on Thursdays. In my opinion, we could do with a second one.\" Karim, fourth floor"
     },
     {
      "fr": "« Je trouve que des dessins seraient plus utiles qu'un long texte. Je peux les faire ! » Lou, neuf ans, premier étage",
-     "en": "'I think drawings would be more useful than a long text. I can do them!' Lou, aged nine, first floor"
+     "en": "\"I think drawings would be more useful than a long text. I can do them!\" Lou, aged nine, first floor"
     },
     {
      "fr": "« Le canapé est à moi, désolé ! Il est encore en bon état. Si quelqu'un le veut, je le donne. » Antoine, troisième étage",
-     "en": "'The sofa is mine, sorry! It's still in good condition. If anyone wants it, I'm giving it away.' Antoine, third floor"
+     "en": "\"The sofa is mine, sorry! It's still in good condition. If anyone wants it, I'm giving it away.\" Antoine, third floor"
     }
    ],
    "glossary": [
@@ -5397,11 +5478,19 @@
     {
      "term": "pantoufle",
      "en": "slipper"
+    },
+    {
+     "term": "travaux",
+     "en": "here: work, jobs (les travaux de la maison: the housework)",
+     "card": ""
+    },
+    {
+     "term": "a valu",
+     "en": "earned (valoir)"
     }
    ],
    "lessons": [
-    "b1-story",
-    "b1-feelings"
+    "b1-story"
    ],
    "topics": [
     "housing",
@@ -5646,7 +5735,7 @@
    ],
    "lessons": [
     "b1-story",
-    "b1-if"
+    "b1-gerund"
    ],
    "topics": [
     "travel",
@@ -5881,6 +5970,16 @@
     {
      "term": "ivre mort",
      "en": "dead drunk"
+    },
+    {
+     "term": "courir la chasse-galerie",
+     "en": "to fly through the air in a canoe by a pact with the devil (Québec legend)",
+     "card": ""
+    },
+    {
+     "term": "formule",
+     "en": "here: magic words, spell",
+     "card": "lx-formule-noun"
     }
    ],
    "lessons": [
@@ -6190,8 +6289,7 @@
     }
    ],
    "lessons": [
-    "a1-imperative",
-    "a2-invite"
+    "a1-imperative"
    ],
    "topics": [
     "culture"
@@ -6233,7 +6331,7 @@
    "form": "story",
    "theme": "literature",
    "region": "fr",
-   "note": "The opening of Les Malheurs de Sophie (1858) by the Comtesse de Ségur, born Sofia Rostopchina in Saint Petersburg, who settled in Normandy and began writing for her grandchildren in her fifties. The book is written partly as a play, with the speaker's name before each line, which makes it easy to read aloud. Sophie calls her mother and her nanny « vous », as children of good families did. A1 has this chapter retold in simple French: read it first if this feels hard.",
+   "note": "The opening of Les Malheurs de Sophie (1858) by the Comtesse de Ségur, born Sofia Rostopchina in Saint Petersburg, who settled in Normandy and began writing for her grandchildren in her fifties. The book is written partly as a play, with the speaker's name before each line, which makes it easy to read aloud. Sophie calls her mother and her nanny « vous », as children of upper-class families did. A1 has this chapter retold in simple French: read it first if this feels hard.",
    "edition": "Les Malheurs de Sophie, Hachette, 1929",
    "paragraphs": [
     {
@@ -6449,7 +6547,6 @@
     }
    ],
    "lessons": [
-    "b1-quebec",
     "b1-feelings"
    ],
    "topics": [
@@ -6685,8 +6782,7 @@
     }
    ],
    "lessons": [
-    "b2-anecdote",
-    "b2-passive"
+    "b2-anecdote"
    ],
    "topics": [
     "culture"
@@ -6765,7 +6861,7 @@
     },
     {
      "term": "vieil",
-     "en": "old (vieux before a vowel)"
+     "en": "old (vieux before a vowel or a silent h)"
     },
     {
      "term": "télégraphe sans fil",
@@ -6797,7 +6893,7 @@
     }
    ],
    "lessons": [
-    "b2-reported",
+    "b1-plus-que-parfait",
     "b2-anecdote"
    ],
    "topics": [
@@ -6895,7 +6991,7 @@
     }
    ],
    "lessons": [
-    "b2-regrets",
+    "b1-story",
     "b2-anecdote"
    ],
    "topics": [
@@ -7030,7 +7126,7 @@
     }
    ],
    "lessons": [
-    "b2-passive",
+    "b1-plus-que-parfait",
     "b2-reported"
    ],
    "topics": [
@@ -7123,7 +7219,7 @@
     }
    ],
    "lessons": [
-    "b2-regrets",
+    "b1-story",
     "b2-reported"
    ],
    "topics": [
@@ -7340,7 +7436,7 @@
    ],
    "questions": [
     {
-     "question": "Pourquoi la poétesse n'a-t-elle pas pu rapporter les roses ?",
+     "question": "Pourquoi la poète n'a-t-elle pas pu rapporter les roses ?",
      "question_en": "Why couldn't the poet bring the roses?",
      "choices": [
       "Les nœuds de ses ceintures ont éclaté.",
@@ -7480,7 +7576,7 @@
    "year": 1869,
    "form": "poem",
    "theme": "literature",
-   "note": "The first of Baudelaire's prose poems, a form he helped to invent: poetry without rhyme or verse. The questioner says tu, the stranger answers with vous, keeping his distance to the end. Baudelaire had been convicted in 1857 for « outrage à la morale publique et aux bonnes mœurs » over Les Fleurs du mal, and six of its poems stayed banned in France until 1949. The prose poems came out in 1869, two years after his death.",
+   "note": "The first of Baudelaire's prose poems, a form he helped to invent: poetry without rhyme or verse. The questioner says tu, the stranger answers with vous, keeping his distance to the end. Baudelaire had been convicted in 1857 for « outrage à la morale publique et aux bonnes mœurs » over Les Fleurs du mal, and six of its poems stayed banned in France until 1949. Most of the prose poems came out in newspapers and reviews during his lifetime, this one in 1862; the book followed in 1869, two years after his death.",
    "edition": "Petits Poèmes en prose, Michel Lévy frères, 1869",
    "paragraphs": [
     {
@@ -7583,8 +7679,8 @@
     }
    ],
    "lessons": [
-    "b2-reported",
-    "b2-react"
+    "c1-register",
+    "a1-likes"
    ],
    "topics": [
     "culture"
@@ -7697,7 +7793,7 @@
     }
    ],
    "lessons": [
-    "a1-weather",
+    "c1-passe-simple",
     "b1-childhood"
    ],
    "topics": [
@@ -8008,7 +8104,6 @@
     }
    ],
    "lessons": [
-    "b1-quebec",
     "b1-feelings"
    ],
    "topics": [
@@ -8377,8 +8472,7 @@
     }
    ],
    "lessons": [
-    "b2-sound-native",
-    "c1-nominal"
+    "b1-feelings"
    ],
    "topics": [
     "culture",
@@ -8665,8 +8759,8 @@
     }
    ],
    "lessons": [
-    "b2-debate",
-    "b1-opinion"
+    "b2-passive",
+    "c2-legal"
    ],
    "topics": [
     "law",
@@ -8767,8 +8861,8 @@
     }
    ],
    "lessons": [
-    "b2-regrets",
-    "c1-subjunctive"
+    "b1-feelings",
+    "a1-imperative"
    ],
    "topics": [
     "culture",
@@ -8909,7 +9003,7 @@
    ],
    "lessons": [
     "b2-passive",
-    "b2-debate"
+    "c2-legal"
    ],
    "topics": [
     "law",
@@ -9058,15 +9152,15 @@
      "why": "« Travaillons sans raisonner […] c'est le seul moyen de rendre la vie supportable. »"
     },
     {
-     "question": "Que répond Candide à Pangloss ?",
-     "question_en": "What does Candide answer Pangloss?",
+     "question": "Selon Pangloss, qu'est-ce qui a mené Candide jusqu'à ce jardin ?",
+     "question_en": "According to Pangloss, what has brought Candide to this garden?",
      "choices": [
-      "Il faut cultiver notre jardin.",
-      "Tout est pour le mieux.",
-      "Il faut retourner en Eldorado."
+      "une longue suite de malheurs",
+      "un héritage inattendu",
+      "l'invitation d'un ami"
      ],
-     "answer": "Il faut cultiver notre jardin.",
-     "why": "He grants that Pangloss puts it well, « mais il faut cultiver notre jardin »: less theory, more work."
+     "answer": "une longue suite de malheurs",
+     "why": "Each misfortune led to the next: « Tous les événements sont enchaînés dans le meilleur des mondes possibles »."
     }
    ]
   },
@@ -9366,7 +9460,7 @@
    "theme": "rights",
    "region": "qc",
    "licence": "canada-federal-law",
-   "note": "Five sections of the Charter that Canada added to its Constitution in 1982. It was written in French and English, and both versions are equally the law, so the English here is the official wording, not a translation made for OuiLearn.",
+   "note": "Five sections of the Charter that Canada added to its Constitution in 1982. It was written in French and English, and both versions are equally the law, so the English here is the official wording, not a translation made for OuiLearn. Québec's government opposed the 1982 Constitution and has never signed it, though the Charter applies there too.",
    "edition": "Loi constitutionnelle de 1982, partie I, on the Justice Laws Website (laws-lois.justice.gc.ca)",
    "paragraphs": [
     {
@@ -9467,8 +9561,8 @@
     }
    ],
    "lessons": [
-    "b2-debate",
-    "b2-concession"
+    "b2-passive",
+    "c2-legal"
    ],
    "topics": [
     "law",
@@ -9622,7 +9716,7 @@
     }
    ],
    "lessons": [
-    "b2-concession",
+    "b1-if",
     "c1-passe-simple"
    ],
    "topics": [
@@ -9908,11 +10002,16 @@
     {
      "term": "lâches",
      "en": "cowards"
+    },
+    {
+     "term": "jamais voulu que",
+     "en": "never wanted anything but (ne… que: only)",
+     "card": ""
     }
    ],
    "lessons": [
-    "b2-react",
-    "c1-emphasis"
+    "c1-emphasis",
+    "a2-negation"
    ],
    "topics": [
     "politics",
@@ -10066,8 +10165,8 @@
     }
    ],
    "lessons": [
-    "b2-debate",
-    "b2-passive"
+    "b2-passive",
+    "c2-legal"
    ],
    "topics": [
     "law",
@@ -10632,7 +10731,7 @@
     },
     {
      "fr": "À partir de ce moment, l'herbe du clos lui parut fade. L'ennui lui vint. Elle maigrit, son lait se fit rare. C'était pitié de la voir tirer tout le jour sur sa longe, la tête tournée du côté de la montagne, la narine ouverte, en faisant Mê !… tristement.",
-     "en": "From that moment the grass in the field seemed tasteless to her. Boredom set in. She grew thin and gave less milk. It was pitiful to see her pulling on her tether all day long, her head turned towards the mountain, her nostrils wide, going \"Meh!…\" sadly."
+     "en": "From that moment the grass in the field seemed tasteless to her. Boredom set in. She grew thin and gave less milk. It was pitiful to see her pulling on her tether all day long, her head turned towards the mountain, her nostrils wide, going \"Maa!…\" sadly."
     },
     {
      "fr": "M. Seguin s'apercevait bien que sa chèvre avait quelque chose, mais il ne savait pas ce que c'était… Un matin, comme il achevait de la traire, la chèvre se retourna et lui dit dans son patois :",
@@ -10940,7 +11039,7 @@
     },
     {
      "term": "bel",
-     "en": "beautiful (beau before a vowel)",
+     "en": "beautiful (beau before a vowel or a silent h)",
      "card": "lx-beau-adj"
     },
     {
@@ -11278,6 +11377,16 @@
     {
      "term": "E piei lou matin lou loup la mangé",
      "en": "Provençal: and then in the morning the wolf ate her"
+    },
+    {
+     "term": "plus de corde",
+     "en": "no more rope",
+     "card": ""
+    },
+    {
+     "term": "plus de pieu",
+     "en": "no more stake",
+     "card": ""
     }
    ],
    "lessons": [
@@ -11656,8 +11765,7 @@
     }
    ],
    "lessons": [
-    "c1-passe-simple",
-    "b1-quebec"
+    "c1-passe-simple"
    ],
    "topics": [
     "culture"
@@ -11757,8 +11865,8 @@
     }
    ],
    "lessons": [
-    "b2-debate",
-    "c1-nominal"
+    "c1-nominal",
+    "b1-future"
    ],
    "topics": [
     "culture"
@@ -11881,8 +11989,7 @@
     }
    ],
    "lessons": [
-    "c1-register",
-    "b1-story"
+    "c2-figures"
    ],
    "topics": [
     "culture"
@@ -12249,8 +12356,8 @@
     }
    ],
    "lessons": [
-    "c1-passe-simple",
-    "c1-nominal"
+    "c2-inversion",
+    "c1-emphasis"
    ],
    "topics": [
     "animals",
@@ -12386,7 +12493,7 @@
    ],
    "lessons": [
     "b2-passive",
-    "b2-debate"
+    "c2-legal"
    ],
    "topics": [
     "law",
@@ -12517,8 +12624,8 @@
     }
    ],
    "lessons": [
-    "c1-emphasis",
-    "c1-nominal"
+    "a2-obligation",
+    "a1-imperative"
    ],
    "topics": [
     "culture"
@@ -12635,7 +12742,7 @@
    ],
    "lessons": [
     "c1-connectors",
-    "b2-concession"
+    "b1-if"
    ],
    "topics": [
     "politics"
@@ -12755,8 +12862,8 @@
     }
    ],
    "lessons": [
-    "b1-future",
-    "c1-register"
+    "c1-persuade",
+    "a2-plans"
    ],
    "topics": [
     "politics"
@@ -12899,8 +13006,8 @@
     }
    ],
    "lessons": [
-    "b1-quebec",
-    "c1-passe-simple"
+    "c1-passe-simple",
+    "b1-plus-que-parfait"
    ],
    "topics": [
     "people",
@@ -13067,7 +13174,7 @@
    "edition": "Actes et paroles, Avant l'exil, Hetzel",
    "paragraphs": [
     {
-     "fr": "Je ne suis pas, messieurs, de ceux qui croient qu'on peut supprimer la souffrance en ce monde, la souffrance est une loi divine, mais je suis de ceux qui pensent et qui affirment qu'on peut détruire la misère. (Réclamations. ― Violentes dénégations à droite.)",
+     "fr": "Je ne suis pas, messieurs, de ceux qui croient qu'on peut supprimer la souffrance en ce monde, la souffrance est une loi divine, mais je suis de ceux qui pensent et qui affirment qu'on peut détruire la misère. (Réclamations. — Violentes dénégations à droite.)",
      "en": "I am not one of those, gentlemen, who believe that suffering can be done away with in this world; suffering is a divine law; but I am one of those who think and who state that poverty can be destroyed. (Protests. Violent denials from the right.)"
     },
     {
@@ -13334,7 +13441,8 @@
     },
     {
      "term": "gourde",
-     "en": "here: stiff, numb with cold (old adjective gourd)"
+     "en": "here: stiff, numb with cold (old adjective gourd)",
+     "card": ""
     },
     {
      "term": "lanière",
@@ -13350,8 +13458,7 @@
     }
    ],
    "lessons": [
-    "c1-passe-simple",
-    "c1-register"
+    "c1-participles"
    ],
    "topics": [
     "work",
@@ -13910,11 +14017,19 @@
     {
      "term": "rapport",
      "en": "here: connection"
+    },
+    {
+     "term": "piano",
+     "en": "softly (a musical term)",
+     "card": ""
+    },
+    {
+     "term": "enveloppe",
+     "en": "wraps round (envelopper)"
     }
    ],
    "lessons": [
-    "c1-irony",
-    "c1-nominal"
+    "c1-irony"
    ],
    "topics": [
     "culture"
@@ -14100,7 +14215,8 @@
    ],
    "lessons": [
     "c1-connectors",
-    "c1-subjunctive"
+    "c1-subjunctive",
+    "c2-older-french"
    ],
    "topics": [
     "law",
@@ -14143,7 +14259,7 @@
    "form": "essay",
    "theme": "ideas",
    "region": "fr",
-   "note": "From Remarques patriotiques, a pamphlet Olympe de Gouges published in the hard winter of 1788, the year before the Revolution, signed « la Citoyenne ». In it she proposes a voluntary tax for the public good and several kinds of help for the poor: one of the first plans for public welfare written in France, and by a woman with no title or office. She asks her critics whether they reject her ideas « parce que c'est une femme qui les propose ».",
+   "note": "From Remarques patriotiques, a pamphlet Olympe de Gouges published in the hard winter of 1788, the year before the Revolution, signed « la Citoyenne ». In it she proposes a voluntary tax for the public good and several kinds of help for the poor. A playwright with no title or office, she asks her critics whether they reject her ideas « parce que c'est une femme qui les propose ».",
    "edition": "Remarques patriotiques, 1788",
    "paragraphs": [
     {
@@ -14261,7 +14377,8 @@
    ],
    "lessons": [
     "c1-persuade",
-    "b2-cause"
+    "c1-participles",
+    "c2-older-french"
    ],
    "topics": [
     "politics",
@@ -14429,7 +14546,8 @@
    ],
    "lessons": [
     "c1-persuade",
-    "c1-subjunctive"
+    "c1-subjunctive",
+    "c2-older-french"
    ],
    "topics": [
     "politics",
@@ -14664,7 +14782,7 @@
    "form": "novel",
    "theme": "literature",
    "region": "fr",
-   "note": "The start of the second chapter of La Mare au diable (1846), the first of George Sand's country novels set in the Berry, the farming region of central France where she grew up and lived at Nohant. The book opens on an engraving from Holbein's « Dance of Death », in which Death drives an old ploughman's horses; Sand asks why the people who work the land cannot also enjoy it. The rest of the novel is a simple love story between a widowed farmer and a poor young shepherdess. French schools have long used it as a model of clear prose.",
+   "note": "The start of the second chapter of La Mare au diable (1846), one of George Sand's country novels, set in the Berry, the farming region of central France where she grew up and lived at Nohant. The book opens on an engraving from Holbein's « Dance of Death », in which Death drives an old ploughman's horses; Sand asks why the people who work the land cannot also enjoy it. The rest of the novel is a simple love story between a widowed farmer and a poor young shepherdess. French schools have long used it as a model of clear prose.",
    "edition": "La Mare au diable, Quantin, 1889",
    "paragraphs": [
     {
@@ -14769,11 +14887,15 @@
     {
      "term": "ravir",
      "en": "to steal, snatch"
+    },
+    {
+     "term": "une faible part",
+     "en": "a small share",
+     "card": ""
     }
    ],
    "lessons": [
-    "c1-nominal",
-    "b2-cause"
+    "b2-concession"
    ],
    "topics": [
     "work",
@@ -15043,11 +15165,17 @@
     {
      "term": "livre",
      "en": "here: pound (about half a kilo)"
+    },
+    {
+     "term": "tout le long du jour",
+     "en": "all day long",
+     "card": ""
     }
    ],
    "lessons": [
     "c1-passe-simple",
-    "c1-nominal"
+    "c1-participles",
+    "b1-childhood"
    ],
    "topics": [
     "culture"
@@ -15662,8 +15790,8 @@
     }
    ],
    "lessons": [
-    "c1-emphasis",
-    "c1-register"
+    "c2-figures",
+    "c2-older-french"
    ],
    "topics": [
     "money",
@@ -15717,7 +15845,7 @@
    "year": 1767,
    "form": "novel",
    "theme": "ideas",
-   "note": "Voltaire's philosophical tale of 1767 follows a young man raised among the Hurons in Canada who lands in Brittany in 1689 and is soon thrown into the Bastille. There his cellmate Gordon, an old Jansenist, lends him books, and reading and talk turn him into an Enlightenment thinker who questions injustice and dogma. The first paragraph comes from chapter 10 and the rest from the opening of chapter 11; the Ingénu's remarks on the Chinese annals are left out. Author controversy: Several of Voltaire's works contain hostile passages about Jewish people.",
+   "note": "Voltaire's philosophical tale of 1767 follows a young man raised among the Hurons in Canada who lands in Brittany in 1689 and is soon thrown into the Bastille. There his cellmate Gordon, an old Jansenist, lends him books, and reading and talk turn him into an Enlightenment thinker who questions injustice and dogma. The first paragraph comes from chapter 10 and the rest from the opening of chapter 11; some of the Ingénu's remarks on China and on old chronicles are left out. Author controversy: Several of Voltaire's works contain hostile passages about Jewish people.",
    "edition": "Œuvres complètes de Voltaire, tome 21, Garnier, 1879",
    "paragraphs": [
     {
@@ -16100,7 +16228,7 @@
     {
      "term": "triton",
      "en": "sea god blowing a conch",
-     "card": "lx-triton-noun"
+     "card": ""
     },
     {
      "term": "souffrez",
@@ -16341,6 +16469,11 @@
     {
      "term": "affranchissez",
      "en": "free, set free (affranchir)"
+    },
+    {
+     "term": "pas de suite dans les idées",
+     "en": "no consistency in one's ideas",
+     "card": ""
     }
    ],
    "lessons": [
@@ -16519,7 +16652,7 @@
     }
    ],
    "lessons": [
-    "c1-emphasis",
+    "c2-figures",
     "b2-reported"
    ],
    "topics": [
@@ -16746,6 +16879,19 @@
     {
      "term": "ingrat",
      "en": "thankless"
+    },
+    {
+     "term": "prendre à part",
+     "en": "to take (someone) aside",
+     "card": "",
+     "forms": [
+      "prit à part"
+     ]
+    },
+    {
+     "term": "n'importe",
+     "en": "never mind, it doesn't matter",
+     "card": ""
     }
    ],
    "lessons": [
@@ -17035,11 +17181,17 @@
      "term": "se glorifier",
      "en": "to take pride, boast",
      "card": "lx-glorifier-verb"
+    },
+    {
+     "term": "une fois",
+     "en": "once, one time",
+     "card": ""
     }
    ],
    "lessons": [
     "c1-subjunctive",
-    "b2-reported"
+    "b2-reported",
+    "c2-older-french"
    ],
    "topics": [
     "people",
@@ -17223,11 +17375,21 @@
     {
      "term": "discorde",
      "en": "discord, strife"
+    },
+    {
+     "term": "devoirs",
+     "en": "duties",
+     "card": "lx-devoir-noun"
+    },
+    {
+     "term": "pour avoir eu",
+     "en": "so as to have had",
+     "card": ""
     }
    ],
    "lessons": [
     "c1-persuade",
-    "c1-emphasis"
+    "c1-presentation"
    ],
    "topics": [
     "news",
@@ -17980,11 +18142,44 @@
     {
      "term": "familièrement",
      "en": "familiarly, without ceremony"
+    },
+    {
+     "term": "faits pour",
+     "en": "made for",
+     "card": ""
+    },
+    {
+     "term": "attachés",
+     "en": "attachés, members of the minister's staff",
+     "card": ""
+    },
+    {
+     "term": "coupés",
+     "en": "closed horse-drawn cabs",
+     "card": ""
+    },
+    {
+     "term": "cela, une belle",
+     "en": "and a good one (une belle occasion)",
+     "card": ""
+    },
+    {
+     "term": "froissé",
+     "en": "offended, hurt",
+     "card": ""
+    },
+    {
+     "term": "avoir affaire à",
+     "en": "to have dealings with",
+     "card": "",
+     "forms": [
+      "eut affaire aux"
+     ]
     }
    ],
    "lessons": [
     "c1-passe-simple",
-    "c1-nominal"
+    "b2-regrets"
    ],
    "topics": [
     "money",
@@ -18320,7 +18515,7 @@
     },
     {
      "term": "bel",
-     "en": "handsome (beau before a vowel)"
+     "en": "handsome (beau before a vowel or a silent h)"
     },
     {
      "term": "auprès",
@@ -18332,7 +18527,7 @@
     },
     {
      "term": "vieil",
-     "en": "old (vieux before a vowel)"
+     "en": "old (vieux before a vowel or a silent h)"
     },
     {
      "term": "sauvâtes",
@@ -18860,11 +19055,35 @@
     {
      "term": "étouffant",
      "en": "stifling (étouffer)"
+    },
+    {
+     "term": "à cause que",
+     "en": "because (old, now parce que)",
+     "card": ""
+    },
+    {
+     "term": "prendre garde",
+     "en": "to pay attention",
+     "card": ""
+    },
+    {
+     "term": "tant qu'il l'éveilla",
+     "en": "so much that he woke him",
+     "card": ""
+    },
+    {
+     "term": "avoir sujet de",
+     "en": "to have reason to",
+     "card": "",
+     "forms": [
+      "avez sujet de"
+     ]
     }
    ],
    "lessons": [
+    "b2-reported",
     "c1-passe-simple",
-    "b2-reported"
+    "c2-older-french"
    ],
    "topics": [
     "culture",
@@ -19165,7 +19384,8 @@
     }
    ],
    "lessons": [
-    "c1-register",
+    "c2-older-french",
+    "c2-figures",
     "b1-feelings"
    ],
    "topics": [
@@ -19263,7 +19483,7 @@
    ],
    "lessons": [
     "b1-childhood",
-    "c1-passe-simple"
+    "b1-plus-que-parfait"
    ],
    "topics": [
     "daily",
@@ -19385,7 +19605,9 @@
    ],
    "lessons": [
     "c1-persuade",
-    "c1-emphasis"
+    "c1-emphasis",
+    "c2-literary-ne",
+    "c2-older-french"
    ],
    "topics": [
     "politics"
@@ -19517,7 +19739,7 @@
     }
    ],
    "lessons": [
-    "c1-subjunctive",
+    "c2-literary-subjunctive",
     "c1-passe-simple"
    ],
    "topics": [
@@ -19729,7 +19951,8 @@
    ],
    "lessons": [
     "c1-persuade",
-    "c1-irony"
+    "c1-irony",
+    "c2-older-french"
    ],
    "topics": [
     "politics",
@@ -19900,7 +20123,7 @@
    ],
    "lessons": [
     "c1-connectors",
-    "c1-nominal"
+    "c2-older-french"
    ],
    "topics": [
     "politics",
@@ -20098,11 +20321,16 @@
     {
      "term": "scellé",
      "en": "sealed"
+    },
+    {
+     "term": "une fois que",
+     "en": "here: one time when",
+     "card": ""
     }
    ],
    "lessons": [
-    "c1-nominal",
-    "c1-passe-simple"
+    "c1-passe-simple",
+    "b1-childhood"
    ],
    "topics": [
     "people",
@@ -20273,6 +20501,11 @@
     {
      "term": "espèce",
      "en": "species"
+    },
+    {
+     "term": "et ainsi que",
+     "en": "and so that (here ainsi and que are two words)",
+     "card": ""
     }
    ],
    "lessons": [
@@ -20429,7 +20662,8 @@
    ],
    "lessons": [
     "c1-persuade",
-    "c1-connectors"
+    "c1-connectors",
+    "c2-older-french"
    ],
    "topics": [
     "people",
@@ -20467,7 +20701,7 @@
       "erreur"
      ],
      "answer": "faute",
-     "why": "« les philosophes de cette école se servent-ils plus souvent du mot de faute que de celui de crime »"
+     "why": "« aussi les philosophes de cette école se servent-ils plus souvent du mot de faute que de celui de crime »"
     }
    ]
   },
@@ -20585,8 +20819,7 @@
     }
    ],
    "lessons": [
-    "c1-passe-simple",
-    "c1-nominal"
+    "c1-passe-simple"
    ],
    "topics": [
     "animals",
@@ -20773,8 +21006,8 @@
     }
    ],
    "lessons": [
-    "c1-nominal",
-    "c1-subjunctive"
+    "c1-passe-simple",
+    "b1-plus-que-parfait"
    ],
    "topics": [
     "food",
@@ -20987,8 +21220,8 @@
     }
    ],
    "lessons": [
-    "c1-nominal",
-    "c1-connectors"
+    "c1-connectors",
+    "c2-older-french"
    ],
    "topics": [
     "culture",
@@ -21042,7 +21275,7 @@
    "form": "speech",
    "theme": "ideas",
    "region": "qc",
-   "note": "Louis-Joseph Papineau was speaker of the Assembly of Lower Canada and leader of the Patriotes. In the spring of 1837 the British Parliament passed the Russell Resolutions, which let the governor spend public money without the Assembly's vote. At this meeting Papineau first quotes a British member of Parliament who urged the Canadians to resist, then says whether the time for violence has come. The Patriotes were also calling for a boycott of British goods. Six months later the rebellions began; they were put down, and Papineau went into exile until 1845. The speech is known from the account in L.-O. David's Les deux Papineau.",
+   "note": "Louis-Joseph Papineau was speaker of the Assembly of Lower Canada and leader of the Patriotes. In the spring of 1837 the British Parliament passed the Russell Resolutions, which let the governor spend public money without the Assembly's vote. At this meeting Papineau first quotes a British member of Parliament who urged the Canadians to resist, then says whether the time for violence has come. The Patriotes were also calling for a boycott of British goods. Six months later the rebellions began; they were put down, and Papineau went into exile until 1845. The speech was printed that same year; the text here is the one in L.-O. David's Les deux Papineau (1896).",
    "edition": "Les deux Papineau, L.-O. David, Eusèbe Sénécal et Fils, Montréal, 1896",
    "paragraphs": [
     {
@@ -21153,7 +21386,7 @@
    ],
    "lessons": [
     "c1-persuade",
-    "b2-debate"
+    "c1-emphasis"
    ],
    "topics": [
     "politics"

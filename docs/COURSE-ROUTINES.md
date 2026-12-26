@@ -87,7 +87,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 
 ### Tenses
 
-- A1 | présent | what happens now, or in general | also: indicatif présent, present tense, verbes en -er, -er verbs, regular verbs, être, avoir, aller, faire, present continuous, present progressive, modal verbs, can, want to, en train de, pouvoir, vouloir, irregular verbs, verbes irréguliers, conjugation, conjugaison | lesson a1-verbs | conjugation Present
+- A1 | présent | what happens now, or in general | also: indicatif présent, present tense, verbes en -er, -er verbs, regular verbs, être, avoir, aller, faire, present continuous, present progressive, modal verbs, can, want to, en train de, pouvoir, vouloir, irregular verbs, verbes irréguliers, conjugation, conjugaison, verbes en -ir, -ir verbs, verbes en -re, -re verbs, finir, attendre, prendre, venir, dire | lesson a1-verbs, a1-modals, a1-ir-re-verbs | conjugation Present
 - A1 | futur proche et passé récent | going to do, have just done | also: near future, recent past, aller + infinitif, venir de, futur périphrastique | lesson a2-plans | conjugation FuturProche, PasseRecent
 - A2 | passé composé | what happened: a finished action | also: past tense, perfect tense, participe passé, past participle, avoir + participe, j'ai fait | lesson a2-weekend | conjugation PasseCompose
 - A2 | passé composé avec être | je suis allé: the past of verbs of coming and going | also: past tense with être, être ou avoir, auxiliaire être, verbs of movement, verbes de mouvement, house of être, maison d'être, DR MRS VANDERTRAMP | lesson a2-went | conjugation PasseCompose
@@ -122,7 +122,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - A1 | faire de, jouer à, jouer de | sports, games, and instruments | also: playing sports, playing an instrument, loisirs, hobbies, jouer au, jouer du, faire du | lesson a1-free-time
 - A2 | verbes pronominaux (reflexive verbs) | se lever, s'habiller: to do it to oneself | also: verbe pronominal, verbes réfléchis, pronominal verbs, se laver, pronoms réfléchis, reflexive pronouns, réflexif | lesson a2-routine | conjugation Present, PasseCompose
 - A2 | il faut et devoir (must and have to) | what you must do, and don't have to do | also: obligation, interdiction, necessity, nécessité, être obligé de, must not | lesson a2-obligation
-- B2 | voix passive (passive voice) | it was made, it was done by | also: passif, forme passive, tournure passive, phrase passive, se faire | lesson b2-passive
+- B1 | voix passive (passive voice) | it was made, it was done by | also: passif, forme passive, tournure passive, phrase passive, se faire | lesson b2-passive
 - B2 | faire + infinitif (faire + infinitive) | to have something done, to make someone do it | also: faire faire, faire causatif, causative faire, tournure factitive, factitif, se faire, laisser + infinitif, having something done | lesson b2-faire-faire
 - B2 | accord du participe passé (past participle agreement) | when to add -e or -s: les photos que j'ai prises | also: accord avec avoir, accord avec le COD, agreement with avoir | lesson b2-agreement | conjugation PasseCompose, PlusQueParfait
 
@@ -133,28 +133,30 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - A1 | articles contractés (contracted articles) | au, aux, du, des | also: contractions, déterminants contractés, à + le, de + le, au aux du des | lesson a1-au-du
 - A1 | expressions de quantité (quantities with de) | beaucoup de, un kilo de | also: quantity, adverbes de quantité, un peu de, trop de, how much, how many, partitif, déterminants quantitatifs | lesson a1-market
 - A1 | adjectifs (adjectives) | how they agree and where they go | also: accord des adjectifs, place des adjectifs, adjective agreement, adjective position, adjectifs qualificatifs, féminin, feminine, pluriel, plural, colours, couleurs, bel nouvel vieil, masculin, masculine | lesson a1-adjectives
-- A1 | possessifs et démonstratifs (possessives and ce, cette) | my, your, his, her, this, that | also: adjectifs possessifs, adjectifs démonstratifs, déterminants possessifs, déterminants démonstratifs, possessive adjectives, demonstrative adjectives, mon ma mes, son sa ses, leur leurs, ce cet cette ces, possession, à moi | lesson a2-possessives
+- A1 | adjectifs possessifs (possessive adjectives) | my, your, his, her | also: déterminants possessifs, possessives, mon ma mes, son sa ses, notre nos, leur leurs, possession, à moi | lesson a2-possessives
+- A1 | adjectifs démonstratifs (demonstrative adjectives) | this, that, these, those: ce, cette | also: déterminants démonstratifs, demonstratives, ce cet cette ces, ce livre-ci, ce livre-là, ces ou ses | lesson a1-ce-cette
 - A2 | comparatif et superlatif (comparative and superlative) | bigger, better, the best | also: comparaison, comparing, plus que, moins que, aussi que, meilleur, mieux, the most, comparison, bon ou bien, more than, less than | lesson a2-compare
 - B2 | nominalisation | nouns in place of verbs: la fermeture | also: nominalization, nominaliser, verb to noun, du verbe au nom, forme nominale, phrase nominale, formal style, style soutenu, headlines, suffixes | lesson c1-nominal
 
 ### Pronouns
 
 - A1 | tu ou vous (tu or vous) | the two words for you | also: tu vs vous, tutoiement, vouvoiement, tutoyer, vouvoyer, formal and informal, formal you | lesson a1-greetings
+- A1 | pronoms toniques (stressed pronouns) | moi, toi, lui, eux: with me, me too | also: moi toi lui eux, disjunctive pronouns, pronoms disjoints, formes disjointes, emphatic pronouns, moi aussi, moi non plus, me neither, avec moi, chez moi, personal pronouns, pronoms personnels | lesson a1-moi-toi
 - A2 | c'est ou il est (c'est or il est) | it is, he is, she is | also: c'est vs il est, ce sont, elle est, présentatif, c'est un, il est + profession | lesson b1-cest-il-est
 - A2 | pronoms COD (direct object pronouns) | le, la, les: him, her, it, them | also: complément d'objet direct, complément direct, pronoms compléments, le la les, me te nous vous, personal pronouns, pronoms personnels | lesson a2-object-pronouns
 - A2 | pronoms COI (indirect object pronouns) | lui, leur: to him, to her, to them | also: complément d'objet indirect, complément indirect, pronoms compléments, lui leur, verbs with à, personal pronouns, pronoms personnels | lesson a2-phone
 - A2 | pronoms relatifs qui, que, où (relative pronouns) | who, that, where: qui, que, où | also: propositions relatives, subordonnée relative, relative clauses, ce qui, ce que, which, whom | lesson a2-relatives
-- B1 | pronoms y et en (y and en) | there, some, of it | also: pronoms adverbiaux, j'y vais, j'en ai, some of them, il y en a | lesson b1-y-en
+- A2 | pronoms y et en (y and en) | there, some, of it | also: pronoms adverbiaux, j'y vais, j'en ai, some of them, il y en a | lesson b1-y-en
 - B1 | ordre des pronoms (pronoun order) | two pronouns together: je te le donne | also: double pronoms, doubles pronoms, double object pronouns, place des pronoms, je le lui, object pronouns, double pronouns, order of pronouns | lesson b1-pronoun-order
-- B2 | pronoms relatifs dont, lequel (dont and lequel) | whose, of which, on which | also: pronoms relatifs composés, relative pronouns, auquel, duquel, laquelle, avec qui, ce dont | lesson b2-dont-lequel
-- B2 | pronoms possessifs (possessive pronouns) | mine, yours, theirs: le mien, le vôtre | also: la mienne, le tien, le nôtre, le leur, celui de, celle de, pronoms démonstratifs, demonstrative pronouns, celui-ci, celle-là | lesson c1-possessive-pronouns
+- B1 | pronoms relatifs dont, lequel (dont and lequel) | whose, of which, on which | also: pronoms relatifs composés, relative pronouns, auquel, duquel, laquelle, avec qui, ce dont | lesson b2-dont-lequel
+- B1 | pronoms possessifs (possessive pronouns) | mine, yours, theirs: le mien, le vôtre | also: la mienne, le tien, le nôtre, le leur, celui de, celle de, pronoms démonstratifs, demonstrative pronouns, celui-ci, celle-là | lesson c1-possessive-pronouns
 
 ### Building sentences
 
 - A1 | interrogation (questions) | est-ce que, où, quand, combien | also: poser une question, asking questions, question words, mots interrogatifs, qu'est-ce que, quel, phrase interrogative, inversion, who, what, when, where, why, how, qui, quoi, pourquoi, comment | lesson a1-questions
 - A2 | négation (negation) | not, never, nothing, nobody, no longer | also: ne pas, ne jamais, ne rien, ne personne, ne plus, ne que, restriction, negative sentences, phrase négative, only, pas de, négatif | lesson a2-negation
 - B1 | interrogation indirecte (indirect questions) | I wonder if, I don't know what | also: questions indirectes, discours indirect, asking politely, demander si, je voudrais savoir, ce que, ce qui | lesson b1-indirect-questions
-- B2 | discours indirect (reported speech) | he said that: il a dit que | also: discours rapporté, indirect speech, style indirect, concordance des temps, sequence of tenses, reporting verbs, verbes introducteurs, direct speech, discours direct | lesson b2-reported, c1-reporting-verbs | conjugation Imparfait, PlusQueParfait, Conditionnel
+- B1 | discours indirect (reported speech) | he said that: il a dit que | also: discours rapporté, indirect speech, style indirect, concordance des temps, sequence of tenses, reporting verbs, verbes introducteurs, direct speech, discours direct | lesson b2-reported, c1-reporting-verbs | conjugation Imparfait, PlusQueParfait, Conditionnel
 - B2 | mise en relief (adding emphasis) | it's you who, what I like is | also: emphase, cleft sentences, phrase emphatique, phrase clivée, dislocation, c'est qui, c'est que, ce qui c'est, mise en évidence | lesson c1-emphasis
 - B2 | particule interrogative -tu (Québec questions with -tu) | tu viens-tu: are you coming, in casual speech | also: tu interrogatif, c'est-tu, Quebec French, français québécois, spoken Québec French | lesson b2-quebec-speech
 - C2 | inversion du sujet (subject after the verb) | peut-être viendra-t-il: perhaps he will come | also: stylistic inversion, inversion complexe, sans doute, à peine, ainsi, word order | lesson c2-inversion
@@ -231,28 +233,32 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 
 - `a1-greetings` | Say hello and goodbye | Greet people and take your leave politely.
 - `a1-introduce` | Introduce yourself | Say your name, where you're from and where you live.
+- `a1-understand` | When you don't understand | Ask people to repeat, slow down, spell or explain a word.
 - `a1-counting` | Count to sixty | Count to sixty and say how many there are.
 - `a1-articles` | A, the and some | Choose between un, le and du in front of a noun.
-- `a1-family` | Talk about your family | Say who is in your family and how old they are.
-- `a1-numbers` | Numbers and prices | Ask how much something costs and understand the answer.
 - `a1-cafe` | Order at a café | Order a drink and something to eat, then pay.
+- `a1-verbs` | Essential verbs in the present | Conjugate être, avoir, aller, faire and regular -er verbs in the present.
 - `a1-likes` | Say what you like | Talk about what you like, love and can't stand.
+- `a1-modals` | Can, want, must | Say what you can do, want to do, and have to do.
+- `a1-family` | Talk about your family | Say who is in your family and how old they are.
+- `a1-questions` | Ask questions | Ask yes or no questions, and questions with où, quand, comment, combien and pourquoi.
+- `a1-numbers` | Numbers and prices | Ask how much something costs and understand the answer.
 - `a1-time` | Ask the time | Ask what time it is and say when things happen.
+- `a1-adjectives` | Adjectives: agreement and place | Make an adjective agree with its noun and put it in the right place.
 - `a1-days` | Days and plans | Name the days and arrange when to meet.
 - `a1-au-du` | Au, du, aux | Join à and de with le and les: au cinéma, du bureau, aux États-Unis.
 - `a1-directions` | Find your way | Ask where a place is and follow simple directions.
+- `a1-ir-re-verbs` | More verbs in the present | Conjugate finir, attendre, prendre, venir, and dire in the present.
 - `a1-home` | Describe your home | Say where you live and what's in your home.
-- `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
+- `a1-ce-cette` | This, that, these, those | Point to things and people with ce, cet, cette, and ces.
 - `a1-market` | Shop at the market | Ask for quantities of food and pay.
-- `a1-verbs` | Essential verbs in the present | Conjugate être, avoir, aller, faire and regular -er verbs in the present.
-- `a2-plans` | Talk about your plans | Say what you're going to do, with aller and an infinitive.
-- `a1-understand` | When you don't understand | Ask people to repeat, slow down, spell or explain a word.
+- `a1-moi-toi` | Moi, toi, lui, eux | Say with me, at your place, me too, and it's him.
+- `a1-weather` | Talk about the weather | Say what the weather is like and react to it.
+- `a2-possessives` | Say whose it is | Use mon, ma, mes, and the other possessives, and tell ces from ses.
 - `a1-free-time` | Talk about your free time | Say what you do in your free time and how often.
-- `a1-messages` | Send short messages | Write short texts to say you're late and to fix a time and a place.
-- `a1-questions` | Ask questions | Ask yes or no questions, and questions with où, quand, comment, combien and pourquoi.
+- `a2-plans` | Talk about your plans | Say what you're going to do, with aller and an infinitive.
 - `a1-imperative` | Tell someone what to do | Tell someone what to do, and what not to do.
-- `a1-adjectives` | Adjectives: agreement and place | Make an adjective agree with its noun and put it in the right place.
-- `a2-possessives` | Say whose it is | Use mon, ma, mes and ce, cette, ces correctly.
+- `a1-messages` | Send short messages | Write short texts to say you're late and to fix a time and a place.
 
 ### A2 lessons
 
@@ -260,122 +266,122 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `a2-went` | Say where you went | Use être in the past with verbs of movement.
 - `a2-routine` | Describe your day | Talk about your daily routine with reflexive verbs.
 - `a2-restaurant` | Eat at a restaurant | Book a table, order a meal and ask for what you need.
-- `a2-doctor` | See a doctor | Say what hurts and understand simple advice.
-- `a2-train` | Take the train | Buy a ticket and find your train.
-- `a2-times-dates` | Read timetables and write dates | Read times and dates on timetables, signs, and forms, and write them the French way.
-- `a2-hotel` | Check in at a hotel | Book a room, check in and ask about what's included.
-- `a2-invite` | Invite, accept, decline | Suggest an outing and answer an invitation.
+- `a2-object-pronouns` | Use le, la and les | Avoid repeating a noun with le, la, les, me, te, nous and vous.
 - `a2-clothes` | Buy clothes | Ask for a size, try things on and say what fits.
-- `b1-future` | Talk about the future | Use the futur simple for predictions and promises.
-- `a2-compare` | Compare things | Say what is bigger, better or the best.
 - `a2-phone` | Make a phone call | Call someone, ask for a person and leave a message.
+- `a2-negation` | Say never, nothing, nobody | Say never, nothing, nobody, no longer and only.
+- `a2-times-dates` | Read timetables and write dates | Read times and dates on timetables, signs, and forms, and write them the French way.
+- `a2-train` | Take the train | Buy a ticket and find your train.
+- `a2-how-long` | How long: depuis, il y a, pendant, en, dans | Say how long something has lasted, how long ago it happened and when it will happen.
+- `a2-doctor` | See a doctor | Say what hurts and understand simple advice.
+- `a2-compare` | Compare things | Say what is bigger, better or the best.
 - `a2-describe-people` | Describe someone | Say what someone looks like and what they're like.
 - `b1-childhood` | Describe your childhood | Use the imparfait to describe how things used to be.
-- `a2-work-studies` | Talk about work and studies | Say what you do, where you work or study, and your hours.
-- `a2-housing` | Rent a flat | Ask about a flat to rent, the rent and what it includes.
-- `a2-celebrations` | Wishes and holidays | Wish people well for birthdays and holidays, and talk about how you celebrate.
-- `a2-object-pronouns` | Use le, la and les | Avoid repeating a noun with le, la, les, me, te, nous and vous.
-- `a2-relatives` | Link ideas with qui, que and où | Describe people, things and places with qui, que and où.
-- `a2-negation` | Say never, nothing, nobody | Say never, nothing, nobody, no longer and only.
-- `b1-cest-il-est` | C'est or il est? | Choose between c'est and il est, elle est, ils sont.
+- `a2-hotel` | Check in at a hotel | Book a room, check in and ask about what's included.
 - `a2-obligation` | Must, have to, don't have to | Say what you must do, what you mustn't do and what you don't have to do.
-- `a2-how-long` | How long: depuis, il y a, pendant, en, dans | Say how long something has lasted, how long ago it happened and when it will happen.
+- `a2-celebrations` | Wishes and holidays | Wish people well for birthdays and holidays, and talk about how you celebrate.
+- `b1-future` | Talk about the future | Use the futur simple for predictions and promises.
+- `a2-invite` | Invite, accept, decline | Suggest an outing and answer an invitation.
+- `b1-y-en` | Use y and en | Avoid repeating yourself with the pronouns y and en.
+- `a2-housing` | Rent a flat | Ask about a flat to rent, the rent and what it includes.
+- `a2-relatives` | Link ideas with qui, que and où | Describe people, things and places with qui, que and où.
+- `b1-cest-il-est` | C'est or il est? | Choose between c'est and il est, elle est, ils sont.
+- `a2-work-studies` | Talk about work and studies | Say what you do, where you work or study, and your hours.
 
 ### B1 lessons
 
 - `b1-story` | Tell a story | Set the scene with the imparfait, then say what happened with the passé composé.
+- `b1-errands` | The bank, the post office and paperwork | Open an account, send a parcel and get through an appointment with a form.
+- `b1-plus-que-parfait` | What had already happened | Use the plus-que-parfait to go one step further back in the past.
+- `b1-recommend` | Recommend a film, a book or a series | Say what a film, a book or a series is about and whether it's worth it, without giving away the end.
+- `b1-subjunctive` | First steps with the subjunctive | Use the subjunctive after il faut que, je veux que, pour que and avant que.
 - `b1-opinion` | Give your opinion | Say what you think and ask others for their view.
 - `b1-agree` | Agree and disagree | Agree, disagree and partly agree without sounding rude.
-- `b2-cause` | Cause and consequence | Explain why things happen and what follows.
 - `b1-advice` | Give advice | Use the conditional to suggest what someone should do.
-- `b1-complain` | Make a complaint | Explain a problem firmly and politely and ask for a solution.
-- `b1-interview` | Job interview | Present your experience and strengths in an interview.
-- `b1-subjunctive` | First steps with the subjunctive | Use the subjunctive after il faut que, je veux que, pour que and avant que.
-- `b1-feelings` | Express feelings | Say how you feel about something and why.
-- `b2-react` | React to news | React naturally to good, bad and surprising news.
-- `b1-if` | If I were… | Talk about imaginary situations with si + imparfait.
-- `b1-y-en` | Use y and en | Avoid repeating yourself with the pronouns y and en.
-- `b1-quebec` | Chat with Quebecers | Understand and use common Québec everyday expressions.
-- `b1-email` | Write a polite email | Open, structure and close a formal email.
 - `b1-coup` | Expressions with « coup » | Use the everyday « coup de… » expressions that French speakers reach for all the time.
-- `b1-travel-trouble` | Sort out travel problems | Explain a delay, a cancellation or lost luggage, and ask for a new ticket or a refund.
-- `b1-errands` | The bank, the post office and paperwork | Open an account, send a parcel and get through an appointment with a form.
-- `b1-recommend` | Recommend a film, a book or a series | Say what a film, a book or a series is about and whether it's worth it, without giving away the end.
-- `b1-numbers` | Talk about amounts and figures | Say big numbers, rough amounts, fractions, and percentages, and write them the French way.
-- `b1-proverbs` | Proverbs in conversation | Recognise common proverbs, even half said, and use one at the right moment.
-- `b1-pronoun-order` | Put two pronouns together | Use two pronouns together, as in je le lui donne and je t'en parle.
+- `b1-complain` | Make a complaint | Explain a problem firmly and politely and ask for a solution.
+- `b1-feelings` | Express feelings | Say how you feel about something and why.
+- `b1-if` | If I were… | Talk about imaginary situations with si + imparfait.
+- `b2-cause` | Cause and consequence | Explain why things happen and what follows.
+- `b1-interview` | Job interview | Present your experience and strengths in an interview.
 - `b1-gerund` | Say how and while | Use en with an -ant form to say while, by and how.
+- `b2-casual` | Speak casually | Understand and use relaxed everyday spoken French.
+- `b1-quebec` | Chat with Quebecers | Understand and use common Québec everyday expressions.
+- `b1-pronoun-order` | Put two pronouns together | Use two pronouns together, as in je le lui donne and je t'en parle.
+- `b2-sound-native` | Sound like a native | Drop the textbook phrasing and use the set phrases people actually say.
+- `b2-passive` | Use the passive | Use the passive, and the everyday ways French avoids it.
+- `b1-travel-trouble` | Sort out travel problems | Explain a delay, a cancellation or lost luggage, and ask for a new ticket or a refund.
+- `b1-email` | Write a polite email | Open, structure and close a formal email.
+- `c1-possessive-pronouns` | Say mine and yours in a debate | Compare views and things with le mien, le vôtre, and celui de.
+- `b2-react` | React to news | React naturally to good, bad and surprising news.
+- `b2-dont-lequel` | Use dont and lequel | Link ideas with dont, lequel, and its forms.
+- `b1-numbers` | Talk about amounts and figures | Say big numbers, rough amounts, fractions, and percentages, and write them the French way.
 - `b1-indirect-questions` | Asking indirectly | Ask questions politely with je voudrais savoir, tu sais and je me demande, and report what you don't know.
-- `b1-plus-que-parfait` | What had already happened | Use the plus-que-parfait to go one step further back in the past.
+- `b2-reported` | Report what someone said | Use reported speech and shift the tenses.
+- `b1-proverbs` | Proverbs in conversation | Recognise common proverbs, even half said, and use one at the right moment.
 
 ### B2 lessons
 
+- `b2-regrets` | Regrets and reproaches | Talk about what you should have done with the past conditional.
+- `c1-idioms` | Everyday idioms | Understand and use idioms that native speakers use daily.
 - `b2-doubt` | Wishes, doubts, and necessity | Use the subjunctive after wanting, doubting, and needing.
 - `b2-debate` | Build an argument | Structure a point of view with connectors.
-- `b2-regrets` | Regrets and reproaches | Talk about what you should have done with the past conditional.
-- `b2-mood-idioms` | Moods and feelings | Say how you feel with the right verb, and with the right strength.
-- `b2-reported` | Report what someone said | Use reported speech and shift the tenses.
+- `b2-subjunctive-past` | The past subjunctive | Use the past subjunctive for something already done, after feelings, doubts, and bien que.
+- `b2-hedge` | Soften what you say | Hedge, soften, and avoid sounding blunt.
 - `b2-concession` | Concede a point | Say 'although' and 'even so' in several ways.
+- `b2-mood-idioms` | Moods and feelings | Say how you feel with the right verb, and with the right strength.
+- `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
+- `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.
+- `b2-purpose` | Saying why: purpose | Say what you do something for, with pour, afin de, de peur de, de façon à, and en vue de.
+- `b2-love-quarrels` | Love, friends, and quarrels | Talk about falling in love, falling out, and making up, with the right preposition and pronoun.
+- `b2-agreement` | Past participle agreement with avoir | Make a participle agree when its direct object comes before avoir.
+- `b2-meetings` | Take part in a meeting | Open a work meeting, follow it, and have your say.
+- `b2-futur-anterieur` | Say what will have happened | Say what will be done by a point in the future, and guess about the past.
 - `b2-negotiate` | Negotiate | Make offers, set conditions, and reach a compromise.
 - `b2-work-money-idioms` | Work, study, and money idioms | Say that you're busy, broke, or good at something, in words that suit the listener.
-- `b2-meetings` | Take part in a meeting | Open a work meeting, follow it, and have your say.
-- `b2-hedge` | Soften what you say | Hedge, soften, and avoid sounding blunt.
-- `b2-love-quarrels` | Love, friends, and quarrels | Talk about falling in love, falling out, and making up, with the right preposition and pronoun.
-- `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
-- `b2-casual` | Speak casually | Understand and use relaxed everyday spoken French.
-- `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.
-- `c1-passe-simple` | Read literary tenses | Recognise the passé simple and other tenses of written narrative.
-- `b2-animal-idioms` | Animal idioms | Understand and use the animal idioms French speakers use in everyday conversation.
-- `b2-character-idioms` | Looks and character | Describe what someone is like, and know which idioms are compliments.
-- `b2-sound-native` | Sound like a native | Drop the textbook phrasing and use the set phrases people actually say.
-- `b2-food-idioms` | Food and drink idioms | Use food idioms about work, prices, and fuss, and keep the small words that never change.
-- `c1-idioms` | Everyday idioms | Understand and use idioms that native speakers use daily.
-- `b2-body-idioms` | Body idioms | Use everyday body idioms, and choose between « la tête » and « ma tête ».
+- `b2-faire-faire` | Have something done | Say you have something done, or make someone do something.
 - `b2-news` | Follow and discuss the news | Understand how the news reports facts, rumours, and sources, and talk about it.
 - `c1-nominal` | Write in a formal style | Turn verbs into nouns for concise, formal writing.
-- `b2-weather-colour-idioms` | Weather, nature, and colour idioms | Use colours, water, and fire to talk about moods, plans, and risks.
+- `b2-animal-idioms` | Animal idioms | Understand and use the animal idioms French speakers use in everyday conversation.
 - `b2-formal-letter` | Write a cover letter and a formal letter | Open, structure, and close a formal letter, such as a job application.
+- `b2-food-idioms` | Food and drink idioms | Use food idioms about work, prices, and fuss, and keep the small words that never change.
 - `b2-quebec-speech` | Understand spoken Québec French | Follow casual Québec conversation: questions with tu, là, pis, faque, and everyday familiar words.
-- `b2-dont-lequel` | Use dont and lequel | Link ideas with dont, lequel, and its forms.
-- `c1-possessive-pronouns` | Say mine and yours in a debate | Compare views and things with le mien, le vôtre, and celui de.
-- `b2-passive` | Use the passive | Use the passive, and the everyday ways French avoids it.
-- `b2-futur-anterieur` | Say what will have happened | Say what will be done by a point in the future, and guess about the past.
-- `b2-faire-faire` | Have something done | Say you have something done, or make someone do something.
-- `b2-subjunctive-past` | The past subjunctive | Use the past subjunctive for something already done, after feelings, doubts, and bien que.
-- `b2-agreement` | Past participle agreement with avoir | Make a participle agree when its direct object comes before avoir.
-- `b2-purpose` | Saying why: purpose | Say what you do something for, with pour, afin de, de peur de, de façon à, and en vue de.
+- `c1-passe-simple` | Read literary tenses | Recognise the passé simple and other tenses of written narrative.
+- `b2-body-idioms` | Body idioms | Use everyday body idioms, and choose between « la tête » and « ma tête ».
 
 ### C1 lessons
 
 - `c1-register` | Switch registers | Say the same thing formally, neutrally and casually.
-- `c1-persuade` | Persuade | Win people over with formal persuasive language.
-- `c1-presentation` | Give a presentation | Structure a talk and guide the audience through it.
-- `c1-feedback` | Give tactful criticism | Give critical feedback without offending.
-- `c1-irony` | Irony and understatement | Recognise what people mean when they don't say it.
 - `c1-connectors` | Advanced connectors | Link complex ideas with precise, formal connectors.
-- `c1-adverb-phrases` | Say exactly how | Choose the phrase that says how something was done, when it was noticed, or how sure you are.
-- `c1-slang` | Understand slang and verlan | Follow conversations full of slang, verlan and youth language.
-- `c1-number-idioms` | Numbers that don't count | Recognise the numbers French uses for a little, a lot, and never.
 - `c1-subjunctive` | Subtle uses of the subjunctive | Use the subjunctive after superlatives, concessive pronouns and relative clauses.
+- `b2-character-idioms` | Looks and character | Describe what someone is like, and know which idioms are compliments.
+- `c1-persuade` | Persuade | Win people over with formal persuasive language.
 - `c1-essay` | Write an argued essay | Set out a question, argue both sides and reach a nuanced conclusion in formal French.
-- `c1-official-language` | Read official letters | Understand and answer letters from administrations, landlords and companies.
 - `c1-reporting-verbs` | Report what people say, precisely | Choose the reporting verb that shows what you think of a claim: affirmer, prétendre, soutenir, nier, reconnaître.
-- `c1-news-idioms` | Idioms in the news | Follow the battle images of French news, and hear when one takes sides.
+- `c1-slang` | Understand slang and verlan | Follow conversations full of slang, verlan and youth language.
 - `c1-participles` | Participle clauses | Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.
+- `c1-presentation` | Give a presentation | Structure a talk and guide the audience through it.
+- `c1-number-idioms` | Numbers that don't count | Recognise the numbers French uses for a little, a lot, and never.
+- `c1-feedback` | Give tactful criticism | Give critical feedback without offending.
+- `c1-adverb-phrases` | Say exactly how | Choose the phrase that says how something was done, when it was noticed, or how sure you are.
+- `c1-official-language` | Read official letters | Understand and answer letters from administrations, landlords and companies.
+- `b2-weather-colour-idioms` | Weather, nature, and colour idioms | Use colours, water, and fire to talk about moods, plans, and risks.
+- `c1-irony` | Irony and understatement | Recognise what people mean when they don't say it.
+- `c1-news-idioms` | Idioms in the news | Follow the battle images of French news, and hear when one takes sides.
 
 ### C2 lessons
 
 - `c2-nuance` | Argue with nuance | Concede, qualify and conclude like a careful writer: force est de constater, il n'en demeure pas moins, quand bien même.
+- `c2-inversion` | Stylistic inversion | Put the subject after the verb where careful French expects it: after peut-être, sans doute, à peine and aussi, after a quotation and in relative clauses.
 - `c2-press` | Read the press | Decode headlines, the names that stand for institutions and the ways the press avoids repeating itself.
-- `c2-legal` | Read a contract and the law | Understand the set phrases of contracts, terms and conditions and legal texts.
+- `c2-precise-words` | Choose the precise word | Tell apart words that look alike, and avoid saying the same thing twice.
+- `c2-literary-ne` | Ne on its own | Use ne without pas where careful French allows it, and recognise the ne that negates nothing.
 - `c2-figures` | Use figures of speech | Recognise and use euphemism, hyperbole, litotes and oxymoron.
 - `c2-famous-lines` | Catch famous lines | Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.
-- `c2-precise-words` | Choose the precise word | Tell apart words that look alike, and avoid saying the same thing twice.
 - `c2-one-phrase-words` | Words that live in one phrase | Recognise old words that survive in set phrases, and use those phrases in the right register.
 - `c2-older-french` | Read older French | Read texts from the 16th to the 18th century: old spellings, old words and old negations.
 - `c2-literary-subjunctive` | The literary subjunctive | Understand the imperfect and pluperfect subjunctive on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.
-- `c2-inversion` | Stylistic inversion | Put the subject after the verb where careful French expects it: after peut-être, sans doute, à peine and aussi, after a quotation and in relative clauses.
-- `c2-literary-ne` | Ne on its own | Use ne without pas where careful French allows it, and recognise the ne that negates nothing.
+- `c2-legal` | Read a contract and the law | Understand the set phrases of contracts, terms and conditions and legal texts.
 
 ## Texts, for `text`
 

@@ -1,5 +1,5 @@
 {
- "version": 15,
+ "version": 16,
  "words": [
   {
    "id": "lx-chose-noun",
@@ -177,8 +177,8 @@
    "level": "A2"
   },
   {
-   "id": "lx-mouchoir-noun",
-   "term": "mouchoir",
+   "id": "lx-horaire-noun",
+   "term": "horaire",
    "level": "A2"
   },
   {
@@ -227,13 +227,13 @@
    "level": "B1"
   },
   {
-   "id": "lx-conscient-adj",
-   "term": "conscient",
+   "id": "lx-ressortir-verb",
+   "term": "ressortir",
    "level": "B1"
   },
   {
-   "id": "lx-repandre-verb",
-   "term": "répandre",
+   "id": "lx-harceler-verb",
+   "term": "harceler",
    "level": "B1"
   },
   {
@@ -242,8 +242,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-soudain-adv",
-   "term": "soudain",
+   "id": "lx-plaie-noun",
+   "term": "plaie",
    "level": "B1"
   },
   {
@@ -282,8 +282,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-phoque-noun",
-   "term": "phoque",
+   "id": "lx-tablier-noun",
+   "term": "tablier",
    "level": "B1"
   },
   {
@@ -297,8 +297,8 @@
    "level": "B1"
   },
   {
-   "id": "lx-enneige-adj",
-   "term": "enneigé",
+   "id": "lx-tiret-noun",
+   "term": "tiret",
    "level": "B1"
   },
   {
@@ -317,13 +317,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-redonner-verb",
-   "term": "redonner",
+   "id": "lx-pelle-noun",
+   "term": "pelle",
    "level": "B2"
   },
   {
-   "id": "lx-affamer-verb",
-   "term": "affamer",
+   "id": "lx-afficher-verb",
+   "term": "afficher",
    "level": "B2"
   },
   {
@@ -347,13 +347,13 @@
    "level": "B2"
   },
   {
-   "id": "lx-sondage-noun",
-   "term": "sondage",
+   "id": "lx-necessiter-verb",
+   "term": "nécessiter",
    "level": "B2"
   },
   {
-   "id": "lx-berger-noun",
-   "term": "berger",
+   "id": "lx-coque-noun",
+   "term": "coque",
    "level": "B2"
   },
   {
@@ -362,8 +362,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-appui-noun",
-   "term": "appui",
+   "id": "lx-berceau-noun",
+   "term": "berceau",
    "level": "B2"
   },
   {
@@ -372,8 +372,8 @@
    "level": "B2"
   },
   {
-   "id": "lx-poussin-noun",
-   "term": "poussin",
+   "id": "lx-eveque-noun",
+   "term": "évêque",
    "level": "B2"
   },
   {
@@ -437,8 +437,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-eclaire-adj",
-   "term": "éclairé",
+   "id": "lx-affichage-noun",
+   "term": "affichage",
    "level": "C1"
   },
   {
@@ -452,23 +452,23 @@
    "level": "C1"
   },
   {
-   "id": "lx-fougueux-adj",
-   "term": "fougueux",
+   "id": "lx-avancement-noun",
+   "term": "avancement",
    "level": "C1"
   },
   {
-   "id": "lx-divertissant-adj",
-   "term": "divertissant",
+   "id": "lx-eclore-verb",
+   "term": "éclore",
    "level": "C1"
   },
   {
-   "id": "lx-gravure-noun",
-   "term": "gravure",
+   "id": "lx-retenu-adj",
+   "term": "retenu",
    "level": "C1"
   },
   {
-   "id": "lx-paperasserie-noun",
-   "term": "paperasserie",
+   "id": "lx-enoncer-verb",
+   "term": "énoncer",
    "level": "C1"
   },
   {
@@ -477,8 +477,8 @@
    "level": "C1"
   },
   {
-   "id": "lx-eveil-noun",
-   "term": "éveil",
+   "id": "lx-grossierete-noun",
+   "term": "grossièreté",
    "level": "C1"
   },
   {
@@ -532,58 +532,58 @@
    "level": "C2"
   },
   {
-   "id": "lx-demarreur-noun",
-   "term": "démarreur",
+   "id": "lx-roturier-noun",
+   "term": "roturier",
    "level": "C2"
   },
   {
-   "id": "lx-huee-noun",
-   "term": "huée",
+   "id": "lx-guilleret-adj",
+   "term": "guilleret",
    "level": "C2"
   },
   {
-   "id": "lx-mesquinerie-noun",
-   "term": "mesquinerie",
+   "id": "lx-desolant-adj",
+   "term": "désolant",
    "level": "C2"
   },
   {
-   "id": "lx-aiguillage-noun",
-   "term": "aiguillage",
+   "id": "lx-tarin-noun",
+   "term": "tarin",
    "level": "C2"
   },
   {
-   "id": "lx-ricin-noun",
-   "term": "ricin",
+   "id": "lx-glissiere-noun",
+   "term": "glissière",
    "level": "C2"
   },
   {
-   "id": "lx-recoupement-noun",
-   "term": "recoupement",
+   "id": "lx-mousqueton-noun",
+   "term": "mousqueton",
    "level": "C2"
   },
   {
-   "id": "lx-telepherique-noun",
-   "term": "téléphérique",
+   "id": "lx-musque-adj",
+   "term": "musqué",
    "level": "C2"
   },
   {
-   "id": "lx-reveche-adj",
-   "term": "revêche",
+   "id": "lx-pestilence-noun",
+   "term": "pestilence",
    "level": "C2"
   },
   {
-   "id": "lx-abasourdi-adj",
-   "term": "abasourdi",
+   "id": "lx-transi-adj",
+   "term": "transi",
    "level": "C2"
   },
   {
-   "id": "lx-fieffe-adj",
-   "term": "fieffé",
+   "id": "lx-envoutement-noun",
+   "term": "envoûtement",
    "level": "C2"
   },
   {
-   "id": "lx-lechage-noun",
-   "term": "léchage",
+   "id": "lx-hochement-noun",
+   "term": "hochement",
    "level": "C2"
   },
   {
@@ -592,8 +592,8 @@
    "level": "C2"
   },
   {
-   "id": "lx-debouillir-verb",
-   "term": "débouillir",
+   "id": "lx-debouche-noun",
+   "term": "débouché",
    "level": "C2"
   },
   {

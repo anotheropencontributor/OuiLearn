@@ -12870,12 +12870,12 @@
      "term": "valoir la peine"
     }
    ],
+   "uses": [
+    "opinion"
+   ],
    "tags": [
     "coup de",
     "reactions"
-   ],
-   "uses": [
-    "opinion"
    ],
    "accept": [
     "it's worth it"
@@ -15846,11 +15846,11 @@
      "en": "He's tired; that's because he worked all night."
     }
    ],
-   "tags": [
-    "adverb phrases"
-   ],
    "uses": [
     "cause"
+   ],
+   "tags": [
+    "adverb phrases"
    ]
   },
   {
@@ -22701,14 +22701,14 @@
      "en": "He hasn't felt quite himself since this morning."
     }
    ],
+   "uses": [
+    "feelings"
+   ],
    "tags": [
     "food idioms",
     "object idioms",
     "feelings",
     "health and sleep"
-   ],
-   "uses": [
-    "feelings"
    ]
   },
   {
@@ -22945,11 +22945,11 @@
      "term": "en avoir gros sur le cœur"
     }
    ],
-   "tags": [
-    "food idioms",
+   "uses": [
     "feelings"
    ],
-   "uses": [
+   "tags": [
+    "food idioms",
     "feelings"
    ]
   },
@@ -23032,11 +23032,11 @@
     }
    ],
    "notes": "The opposite is être mal dans sa peau, to feel unhappy with oneself.",
-   "tags": [
-    "body idioms",
+   "uses": [
     "feelings"
    ],
-   "uses": [
+   "tags": [
+    "body idioms",
     "feelings"
    ]
   },
@@ -23436,14 +23436,14 @@
      "en": "She plucked up her courage and called him."
     }
    ],
+   "uses": [
+    "encourage"
+   ],
    "tags": [
     "body idioms",
     "number idioms",
     "feelings",
     "effort and trouble"
-   ],
-   "uses": [
-    "encourage"
    ]
   },
   {
@@ -23464,11 +23464,11 @@
      "en": "At the end of the show, I had a lump in my throat."
     }
    ],
-   "tags": [
-    "body idioms",
+   "uses": [
     "feelings"
    ],
-   "uses": [
+   "tags": [
+    "body idioms",
     "feelings"
    ]
   },
@@ -23486,11 +23486,11 @@
      "en": "I had a heavy heart leaving my friends."
     }
    ],
-   "tags": [
-    "body idioms",
+   "uses": [
     "feelings"
    ],
-   "uses": [
+   "tags": [
+    "body idioms",
     "feelings"
    ]
   },
@@ -23757,13 +23757,13 @@
      "en": "Take your time, there's no rush."
     }
    ],
+   "uses": [
+    "reassure"
+   ],
    "tags": [
     "weather and colour idioms",
     "reactions",
     "time phrases"
-   ],
-   "uses": [
-    "reassure"
    ]
   },
   {
@@ -24126,13 +24126,13 @@
      "en": "It's time to roll up our sleeves and get to work."
     }
    ],
+   "uses": [
+    "encourage"
+   ],
    "tags": [
     "clothes idioms",
     "effort and trouble",
     "work and money"
-   ],
-   "uses": [
-    "encourage"
    ]
   },
   {
@@ -24168,12 +24168,12 @@
      "en": "With two jobs, she can barely make ends meet."
     }
    ],
+   "uses": [
+    "difficulty"
+   ],
    "tags": [
     "number idioms",
     "work and money"
-   ],
-   "uses": [
-    "difficulty"
    ]
   },
   {
@@ -24191,11 +24191,11 @@
      "en": "Your story doesn't hold water."
     }
    ],
-   "tags": [
-    "reactions"
-   ],
    "uses": [
     "disagree"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -24244,12 +24244,12 @@
      "register": "familier"
     }
    ],
+   "uses": [
+    "annoyance"
+   ],
    "tags": [
     "object idioms",
     "feelings"
-   ],
-   "uses": [
-    "annoyance"
    ]
   },
   {
@@ -24290,14 +24290,14 @@
      "en": "After three sleepless nights, I'm at the end of my tether."
     }
    ],
+   "uses": [
+    "difficulty"
+   ],
    "tags": [
     "object idioms",
     "feelings",
     "effort and trouble",
     "health and sleep"
-   ],
-   "uses": [
-    "difficulty"
    ]
   },
   {
@@ -24487,11 +24487,11 @@
      "en": "As a student, he struggled to make ends meet."
     }
    ],
-   "tags": [
-    "work and money"
-   ],
    "uses": [
     "difficulty"
+   ],
+   "tags": [
+    "work and money"
    ]
   },
   {
@@ -24619,12 +24619,13 @@
    "level": "C1",
    "term": "être au pied du mur",
    "en": [
+    "to have no choice but to act, to be forced to decide",
     "to have one's back to the wall"
    ],
    "examples": [
     {
      "fr": "Maintenant qu'il est au pied du mur, il doit choisir.",
-     "en": "Now that his back is to the wall, he has to choose."
+     "en": "Now that he can't put it off any longer, he has to choose."
     }
    ],
    "notes": "Mettre qqn au pied du mur is to force someone to act or decide.",
@@ -24728,14 +24729,14 @@
      "en": "The film? It's nothing to write home about."
     }
    ],
+   "uses": [
+    "opinion"
+   ],
    "tags": [
     "animal idioms",
     "body idioms",
     "number idioms",
     "reactions"
-   ],
-   "uses": [
-    "opinion"
    ]
   },
   {
@@ -24764,11 +24765,11 @@
    ],
    "notes": "With que, the subjunctive follows: c'est de valeur qu'il pleuve.",
    "region": "qc",
-   "tags": [
-    "reactions"
-   ],
    "uses": [
     "sympathy"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -24803,11 +24804,11 @@
    ],
    "notes": "Said without ne. Avoir de l'allure is to make sense: ça a de l'allure, that's reasonable.",
    "region": "qc",
-   "tags": [
-    "reactions"
-   ],
    "uses": [
     "disagree"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -24839,11 +24840,11 @@
    ],
    "notes": "In France, correct mostly means right or acceptable (un prix correct).",
    "region": "qc",
-   "tags": [
-    "reactions"
-   ],
    "uses": [
     "reassure"
+   ],
+   "tags": [
+    "reactions"
    ]
   },
   {
@@ -24974,10 +24975,10 @@
    ],
    "notes": "Avoir le motton can also mean to be rolling in money, and faire le motton is to make a lot of money.",
    "region": "qc",
-   "tags": [
+   "uses": [
     "feelings"
    ],
-   "uses": [
+   "tags": [
     "feelings"
    ]
   },
@@ -25147,12 +25148,12 @@
     }
    ],
    "region": "qc",
+   "uses": [
+    "annoyance"
+   ],
    "tags": [
     "clothes idioms",
     "feelings"
-   ],
-   "uses": [
-    "annoyance"
    ]
   },
   {
@@ -25190,11 +25191,11 @@
     }
    ],
    "region": "qc",
-   "tags": [
-    "feelings"
-   ],
    "uses": [
     "annoyance"
+   ],
+   "tags": [
+    "feelings"
    ]
   },
   {
@@ -25542,10 +25543,10 @@
     }
    ],
    "region": "qc",
-   "tags": [
+   "uses": [
     "feelings"
    ],
-   "uses": [
+   "tags": [
     "feelings"
    ]
   },
@@ -25662,12 +25663,12 @@
      "en": "You're making progress every day: slow and steady does it."
     }
    ],
+   "uses": [
+    "encourage"
+   ],
    "tags": [
     "animal idioms",
     "proverbs"
-   ],
-   "uses": [
-    "encourage"
    ]
   },
   {
@@ -25703,11 +25704,11 @@
      "en": "Send in your application: nothing ventured, nothing gained."
     }
    ],
-   "tags": [
-    "proverbs"
-   ],
    "uses": [
     "encourage"
+   ],
+   "tags": [
+    "proverbs"
    ]
   },
   {
@@ -25724,12 +25725,12 @@
      "en": "You bought the same book as me? Great minds think alike!"
     }
    ],
+   "uses": [
+    "agree"
+   ],
    "tags": [
     "reactions",
     "proverbs"
-   ],
-   "uses": [
-    "agree"
    ]
   },
   {
@@ -25746,12 +25747,12 @@
      "en": "You'll make it: where there's a will, there's a way."
     }
    ],
+   "uses": [
+    "encourage"
+   ],
    "tags": [
     "effort and trouble",
     "proverbs"
-   ],
-   "uses": [
-    "encourage"
    ]
   },
   {
@@ -25808,12 +25809,12 @@
      "en": "Take an umbrella: better safe than sorry."
     }
    ],
+   "uses": [
+    "advise"
+   ],
    "tags": [
     "health and sleep",
     "proverbs"
-   ],
-   "uses": [
-    "advise"
    ]
   },
   {
@@ -25830,11 +25831,11 @@
      "en": "We missed the train, but we got there in time. All's well that ends well!"
     }
    ],
-   "tags": [
-    "proverbs"
-   ],
    "uses": [
     "reassure"
+   ],
+   "tags": [
+    "proverbs"
    ]
   },
   {
@@ -25871,11 +25872,11 @@
      "en": "He hasn't called? No news is good news."
     }
    ],
-   "tags": [
-    "proverbs"
-   ],
    "uses": [
     "reassure"
+   ],
+   "tags": [
+    "proverbs"
    ]
   },
   {
@@ -26027,12 +26028,12 @@
      "en": "Keep writing in French: practice makes perfect."
     }
    ],
+   "uses": [
+    "encourage"
+   ],
    "tags": [
     "work and money",
     "proverbs"
-   ],
-   "uses": [
-    "encourage"
    ]
   },
   {
@@ -26068,12 +26069,12 @@
      "en": "Don't decide now, sleep on it."
     }
    ],
+   "uses": [
+    "advise"
+   ],
    "tags": [
     "health and sleep",
     "proverbs"
-   ],
-   "uses": [
-    "advise"
    ]
   },
   {
@@ -26146,12 +26147,12 @@
      "en": "You like this music? Well, there's no accounting for taste."
     }
    ],
+   "uses": [
+    "opinion"
+   ],
    "tags": [
     "weather and colour idioms",
     "proverbs"
-   ],
-   "uses": [
-    "opinion"
    ]
   },
   {
@@ -26208,11 +26209,11 @@
      "en": "They agree? Strike while the iron is hot: sign the contract."
     }
    ],
-   "tags": [
-    "proverbs"
-   ],
    "uses": [
     "advise"
+   ],
+   "tags": [
+    "proverbs"
    ]
   },
   {
@@ -26268,12 +26269,12 @@
      "en": "We'll see tomorrow. One day at a time."
     }
    ],
+   "uses": [
+    "reassure"
+   ],
    "tags": [
     "time phrases",
     "proverbs"
-   ],
-   "uses": [
-    "reassure"
    ]
   },
   {
@@ -32402,6 +32403,11 @@
      "en": "Are you ready? Come on, let's go!"
     }
    ],
+   "synonyms": [
+    {
+     "term": "allons-y !"
+    }
+   ],
    "notes": "As a question, « on y va ? » means shall we go?",
    "tags": [
     "reactions"
@@ -32421,7 +32427,7 @@
      "en": "I'm off to bed. Good night!"
     }
    ],
-   "notes": "Only said before sleep. When you leave someone in the evening, say « bonsoir » or « bonne soirée ».",
+   "notes": "Said when someone is going to bed. When you leave someone in the evening, « bonne soirée » is the usual wish.",
    "uses": [
     "goodbye"
    ],
@@ -32511,7 +32517,7 @@
      "en": "Your message made me really happy."
     }
    ],
-   "notes": "« Ça me fait plaisir ! » can also answer a « merci ».",
+   "notes": "« Ça me fait plaisir ! » also answers a « merci », above all in Québec.",
    "uses": [
     "thank"
    ],

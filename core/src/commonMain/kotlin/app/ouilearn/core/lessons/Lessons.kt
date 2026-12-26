@@ -11,6 +11,7 @@
 
 package app.ouilearn.core.lessons
 
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.mistakes.DrillResult
@@ -47,6 +48,8 @@ data class Lesson(
     val situations: List<String> = emptyList(),
     /** Common mistakes that go with this lesson. */
     val mistakes: List<String> = emptyList(),
+    /** Families of expressions (their tags) the lesson teaches some of. */
+    val families: List<String> = emptyList(),
     /** Lessons that teach what this one builds on. Suggestions prefer a lesson once these are done. */
     val after: List<String> = emptyList(),
     /** Trainers and topics that practise what the lesson teaches. */
@@ -155,6 +158,10 @@ data class LessonRecord(
 }
 
 object Lessons {
+    /** The [lessons] that teach expressions of [family], easiest first. */
+    fun teaching(family: PhraseFamily, lessons: List<Lesson>): List<Lesson> =
+        lessons.filter { family.tag in it.families }.sortedBy { it.level }
+
     /** The lesson that teaches [tense]: the first one that practises it with the fewest others, or null when none does. */
     fun teaching(tense: VerbTense, lessons: List<Lesson>): Lesson? =
         lessons.filter { tense.name in it.practice.tenses }.minByOrNull { it.practice.tenses.size }

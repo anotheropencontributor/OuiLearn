@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 43,
+ "version": 44,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -656,7 +656,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "effort and trouble"
    ]
   },
   {
@@ -2156,6 +2156,7 @@
    ],
    "tags": [
     "weather and colour idioms",
+    "coup de",
     "love and quarrels"
    ]
   },
@@ -2262,7 +2263,8 @@
    ],
    "tags": [
     "body idioms",
-    "food idioms"
+    "food idioms",
+    "talking and lies"
    ]
   },
   {
@@ -2293,7 +2295,7 @@
    ],
    "tags": [
     "food idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -2338,7 +2340,8 @@
     "indifference"
    ],
    "tags": [
-    "feelings"
+    "feelings",
+    "effort and trouble"
    ]
   },
   {
@@ -2548,7 +2551,8 @@
    ],
    "tags": [
     "animal idioms",
-    "body idioms"
+    "body idioms",
+    "talking and lies"
    ]
   },
   {
@@ -2651,7 +2655,7 @@
     }
    ],
    "tags": [
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -2728,7 +2732,8 @@
     "opinion"
    ],
    "tags": [
-    "number idioms"
+    "number idioms",
+    "talking and lies"
    ]
   },
   {
@@ -2761,7 +2766,8 @@
     }
    ],
    "tags": [
-    "object idioms"
+    "object idioms",
+    "talking and lies"
    ]
   },
   {
@@ -2798,7 +2804,8 @@
    ],
    "tags": [
     "weather and colour idioms",
-    "reactions"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -2839,7 +2846,8 @@
     }
    ],
    "tags": [
-    "object idioms"
+    "object idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -2924,7 +2932,8 @@
    "tags": [
     "animal idioms",
     "body idioms",
-    "reactions"
+    "reactions",
+    "talking and lies"
    ]
   },
   {
@@ -2961,7 +2970,8 @@
     "reassure"
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "feelings"
    ]
   },
   {
@@ -3121,7 +3131,8 @@
    ],
    "tags": [
     "food idioms",
-    "reactions"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -3157,6 +3168,7 @@
     "difficulty"
    ],
    "tags": [
+    "effort and trouble",
     "adverb phrases"
    ]
   },
@@ -3328,6 +3340,7 @@
     "opinion"
    ],
    "tags": [
+    "talking and lies",
     "adverb phrases",
     "formal phrases"
    ]
@@ -3411,6 +3424,7 @@
    ],
    "tags": [
     "weather and colour idioms",
+    "health and sleep",
     "daily life"
    ]
   },
@@ -3473,7 +3487,8 @@
     "encourage"
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -3503,7 +3518,8 @@
     "topic"
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "talking and lies"
    ]
   },
   {
@@ -3566,6 +3582,7 @@
    ],
    "tags": [
     "body idioms",
+    "effort and trouble",
     "adverb phrases"
    ]
   },
@@ -3737,7 +3754,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "talking and lies"
    ]
   },
   {
@@ -3775,7 +3793,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "talking and lies",
+    "work and money"
    ]
   },
   {
@@ -3854,7 +3873,8 @@
     "encourage"
    ],
    "tags": [
-    "reactions"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -8130,7 +8150,8 @@
     "indifference"
    ],
    "tags": [
-    "reactions"
+    "reactions",
+    "feelings"
    ]
   },
   {
@@ -8466,7 +8487,8 @@
     "hesitate"
    ],
    "tags": [
-    "reactions"
+    "reactions",
+    "talking and lies"
    ]
   },
   {
@@ -8934,7 +8956,8 @@
     "promise"
    ],
    "tags": [
-    "everyday idioms"
+    "talking and lies",
+    "work and money"
    ]
   },
   {
@@ -9830,7 +9853,8 @@
     "help"
    ],
    "tags": [
-    "work and money"
+    "greetings",
+    "talking and lies"
    ]
   },
   {
@@ -9869,7 +9893,8 @@
     "help"
    ],
    "tags": [
-    "work and money"
+    "greetings",
+    "talking and lies"
    ]
   },
   {
@@ -9898,7 +9923,8 @@
    ],
    "notes": "To ask what a French word means, say qu'est-ce que ça veut dire ?",
    "tags": [
-    "work and money"
+    "greetings",
+    "talking and lies"
    ]
   },
   {
@@ -9930,7 +9956,8 @@
     "help"
    ],
    "tags": [
-    "work and money"
+    "greetings",
+    "talking and lies"
    ]
   },
   {
@@ -10085,7 +10112,8 @@
    ],
    "tags": [
     "food idioms",
-    "work and money"
+    "work and money",
+    "daily life"
    ]
   },
   {
@@ -10116,6 +10144,7 @@
     "order"
    ],
    "tags": [
+    "food idioms",
     "work and money",
     "daily life"
    ]
@@ -10380,7 +10409,8 @@
     "politeness"
    ],
    "tags": [
-    "greetings"
+    "greetings",
+    "health and sleep"
    ]
   },
   {
@@ -10885,7 +10915,8 @@
    ],
    "notes": "Verlan for laisser tomber, made famous by Renaud's song « Laisse béton » (1977). Everyone knows it, but it now sounds dated or jokey.",
    "tags": [
-    "everyday idioms"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -11444,7 +11475,8 @@
     }
    ],
    "tags": [
-    "clothes idioms"
+    "clothes idioms",
+    "talking and lies"
    ]
   },
   {
@@ -11833,7 +11865,7 @@
    ],
    "tags": [
     "coup de",
-    "daily life"
+    "talking and lies"
    ]
   },
   {
@@ -11872,7 +11904,7 @@
    "tags": [
     "weather and colour idioms",
     "coup de",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -11893,7 +11925,7 @@
    "tags": [
     "weather and colour idioms",
     "coup de",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -12064,7 +12096,8 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "news and society"
    ]
   },
   {
@@ -12159,7 +12192,8 @@
    "tags": [
     "weather and colour idioms",
     "object idioms",
-    "coup de"
+    "coup de",
+    "effort and trouble"
    ]
   },
   {
@@ -12201,7 +12235,8 @@
    "tags": [
     "object idioms",
     "coup de",
-    "work and money"
+    "work and money",
+    "daily life"
    ]
   },
   {
@@ -12239,7 +12274,8 @@
    ],
    "tags": [
     "clothes idioms",
-    "coup de"
+    "coup de",
+    "reactions"
    ]
   },
   {
@@ -12258,7 +12294,6 @@
     }
    ],
    "tags": [
-    "weather and colour idioms",
     "coup de",
     "feelings"
    ]
@@ -12352,7 +12387,8 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "talking and lies"
    ]
   },
   {
@@ -12373,6 +12409,7 @@
    "tags": [
     "object idioms",
     "coup de",
+    "feelings",
     "work and money"
    ]
   },
@@ -12455,8 +12492,7 @@
    "notes": "At that very moment, often with the idea that you saw it differently later: sur le coup, je n'ai rien dit. Au début simply means at the beginning.",
    "tags": [
     "coup de",
-    "time phrases",
-    "adverb phrases"
+    "time phrases"
    ]
   },
   {
@@ -12475,8 +12511,7 @@
    ],
    "tags": [
     "coup de",
-    "time phrases",
-    "adverb phrases"
+    "time phrases"
    ]
   },
   {
@@ -12536,7 +12571,8 @@
    ],
    "tags": [
     "coup de",
-    "feelings"
+    "feelings",
+    "effort and trouble"
    ]
   },
   {
@@ -12594,7 +12630,8 @@
     }
    ],
    "tags": [
-    "coup de"
+    "coup de",
+    "effort and trouble"
    ]
   },
   {
@@ -12673,7 +12710,7 @@
    "tags": [
     "animal idioms",
     "body idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -12710,7 +12747,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "talking and lies"
    ]
   },
   {
@@ -12831,7 +12869,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "proverbs"
    ]
   },
   {
@@ -12971,8 +13010,8 @@
    ],
    "tags": [
     "animal idioms",
-    "time phrases",
-    "daily life"
+    "health and sleep",
+    "time phrases"
    ]
   },
   {
@@ -13010,7 +13049,8 @@
    ],
    "tags": [
     "animal idioms",
-    "feelings"
+    "feelings",
+    "talking and lies"
    ]
   },
   {
@@ -13048,7 +13088,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "talking and lies"
    ]
   },
   {
@@ -13066,7 +13107,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "news and society"
    ]
   },
   {
@@ -13085,7 +13127,8 @@
    ],
    "tags": [
     "animal idioms",
-    "looks and character"
+    "looks and character",
+    "talking and lies"
    ]
   },
   {
@@ -13104,7 +13147,8 @@
    ],
    "tags": [
     "animal idioms",
-    "looks and character"
+    "looks and character",
+    "health and sleep"
    ]
   },
   {
@@ -13180,7 +13224,8 @@
    ],
    "tags": [
     "animal idioms",
-    "looks and character"
+    "looks and character",
+    "talking and lies"
    ]
   },
   {
@@ -13199,7 +13244,8 @@
    ],
    "tags": [
     "animal idioms",
-    "feelings"
+    "feelings",
+    "looks and character"
    ]
   },
   {
@@ -13259,7 +13305,8 @@
    "tags": [
     "animal idioms",
     "body idioms",
-    "feelings"
+    "feelings",
+    "health and sleep"
    ]
   },
   {
@@ -13278,7 +13325,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "talking and lies"
    ]
   },
   {
@@ -13337,7 +13385,8 @@
    ],
    "tags": [
     "animal idioms",
-    "food idioms"
+    "food idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -13355,7 +13404,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "talking and lies"
    ]
   },
   {
@@ -13373,7 +13423,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "talking and lies"
    ]
   },
   {
@@ -13392,7 +13443,8 @@
    ],
    "tags": [
     "animal idioms",
-    "body idioms"
+    "body idioms",
+    "time phrases"
    ]
   },
   {
@@ -13469,7 +13521,8 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "talking and lies"
    ]
   },
   {
@@ -13488,7 +13541,7 @@
    ],
    "tags": [
     "animal idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -13660,7 +13713,8 @@
    "region": "fr",
    "tags": [
     "food idioms",
-    "feelings"
+    "feelings",
+    "health and sleep"
    ]
   },
   {
@@ -13680,7 +13734,8 @@
    ],
    "notes": "Telling lies or tall stories on purpose. Dire n'importe quoi is talking nonsense, not necessarily lying.",
    "tags": [
-    "food idioms"
+    "food idioms",
+    "talking and lies"
    ]
   },
   {
@@ -13808,7 +13863,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "feelings"
    ]
   },
   {
@@ -13827,7 +13883,8 @@
    ],
    "tags": [
     "food idioms",
-    "number idioms"
+    "number idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -13867,7 +13924,7 @@
    ],
    "tags": [
     "food idioms",
-    "work and money"
+    "reactions"
    ]
   },
   {
@@ -13907,7 +13964,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -13926,7 +13984,8 @@
    ],
    "tags": [
     "food idioms",
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -13964,7 +14023,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "talking and lies"
    ]
   },
   {
@@ -13983,7 +14043,9 @@
    ],
    "tags": [
     "body idioms",
-    "food idioms"
+    "food idioms",
+    "effort and trouble",
+    "work and money"
    ]
   },
   {
@@ -14024,6 +14086,7 @@
    "tags": [
     "food idioms",
     "weather and colour idioms",
+    "feelings",
     "looks and character"
    ]
   },
@@ -14087,7 +14150,8 @@
    ],
    "notes": "Falling for a trick or a trap. Se faire avoir is broader: being cheated, fooled or caught out.",
    "tags": [
-    "object idioms"
+    "object idioms",
+    "talking and lies"
    ]
   },
   {
@@ -14124,7 +14188,8 @@
    ],
    "tags": [
     "body idioms",
-    "feelings"
+    "feelings",
+    "health and sleep"
    ]
   },
   {
@@ -14211,7 +14276,8 @@
    ],
    "tags": [
     "body idioms",
-    "looks and character"
+    "looks and character",
+    "talking and lies"
    ]
   },
   {
@@ -14229,7 +14295,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "talking and lies"
    ]
   },
   {
@@ -14332,7 +14399,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -14392,7 +14460,6 @@
    ],
    "tags": [
     "body idioms",
-    "weather and colour idioms",
     "feelings"
    ]
   },
@@ -14469,7 +14536,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "health and sleep"
    ]
   },
   {
@@ -14506,7 +14574,7 @@
    ],
    "tags": [
     "body idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -14733,7 +14801,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "talking and lies"
    ]
   },
   {
@@ -14809,7 +14878,7 @@
    ],
    "tags": [
     "weather and colour idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -14865,7 +14934,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -14998,7 +15068,8 @@
    ],
    "tags": [
     "weather and colour idioms",
-    "number idioms"
+    "number idioms",
+    "coup de"
    ]
   },
   {
@@ -15017,7 +15088,8 @@
    ],
    "tags": [
     "animal idioms",
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "talking and lies"
    ]
   },
   {
@@ -15109,7 +15181,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "talking and lies"
    ]
   },
   {
@@ -15208,7 +15280,8 @@
     }
    ],
    "tags": [
-    "object idioms"
+    "object idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -15244,7 +15317,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "talking and lies"
    ]
   },
   {
@@ -15314,7 +15387,8 @@
     }
    ],
    "tags": [
-    "object idioms"
+    "object idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -15351,7 +15425,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "talking and lies"
    ]
   },
   {
@@ -15369,7 +15444,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "talking and lies"
    ]
   },
   {
@@ -15466,8 +15541,7 @@
     }
    ],
    "tags": [
-    "time phrases",
-    "adverb phrases"
+    "time phrases"
    ]
   },
   {
@@ -15566,8 +15640,7 @@
     }
    ],
    "tags": [
-    "time phrases",
-    "adverb phrases"
+    "time phrases"
    ]
   },
   {
@@ -18415,7 +18488,7 @@
    ],
    "notes": "J'en suis sûr: I'm sure of it. Bien sûr means of course.",
    "tags": [
-    "everyday idioms"
+    "reactions"
    ]
   },
   {
@@ -18569,7 +18642,8 @@
    ],
    "notes": "The opposite is dire du bien de qqn.",
    "tags": [
-    "love and quarrels"
+    "love and quarrels",
+    "talking and lies"
    ]
   },
   {
@@ -18628,7 +18702,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "feelings",
+    "effort and trouble"
    ]
   },
   {
@@ -18646,8 +18721,7 @@
     }
    ],
    "tags": [
-    "feelings",
-    "adverb phrases"
+    "feelings"
    ]
   },
   {
@@ -18666,6 +18740,7 @@
    ],
    "notes": "In La Fontaine's fable the cicada really is hungry: elle alla crier famine chez la fourmi.",
    "tags": [
+    "food idioms",
     "work and money"
    ]
   },
@@ -18686,8 +18761,7 @@
    ],
    "notes": "Jour et nuit is said too.",
    "tags": [
-    "time phrases",
-    "adverb phrases"
+    "time phrases"
    ]
   },
   {
@@ -18745,7 +18819,8 @@
     }
    ],
    "tags": [
-    "reactions"
+    "reactions",
+    "talking and lies"
    ]
   },
   {
@@ -18981,7 +19056,8 @@
    ],
    "notes": "The last line of Voltaire's Candide. Cultiver son jardin: to look after your own affairs and lead a quiet, useful life.",
    "tags": [
-    "proverbs"
+    "proverbs",
+    "formal phrases"
    ]
   },
   {
@@ -19022,6 +19098,7 @@
     }
    ],
    "tags": [
+    "coup de",
     "adverb phrases"
    ]
   },
@@ -19182,8 +19259,7 @@
    ],
    "notes": "Un somme is a short sleep; une somme is a sum of money. Faire la sieste means the same.",
    "tags": [
-    "daily life",
-    "formal phrases"
+    "health and sleep"
    ]
   },
   {
@@ -19262,8 +19338,7 @@
    ],
    "notes": "Using it for tout de suite (right away), as in Maria Chapdelaine, is common in speech but criticised in careful French. Coup sur coup adds that things came fast, one after the other.",
    "tags": [
-    "time phrases",
-    "adverb phrases"
+    "time phrases"
    ]
   },
   {
@@ -19320,7 +19395,7 @@
    ],
    "notes": "Tu peux me rendre un service ? : can you do me a favour?",
    "tags": [
-    "everyday idioms"
+    "daily life"
    ]
   },
   {
@@ -19491,7 +19566,7 @@
     }
    ],
    "tags": [
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -19547,7 +19622,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "effort and trouble"
    ]
   },
   {
@@ -19602,7 +19677,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -21028,7 +21104,8 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "love and quarrels",
+    "talking and lies"
    ]
   },
   {
@@ -21062,7 +21139,8 @@
     "encourage"
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -21138,8 +21216,7 @@
     }
    ],
    "tags": [
-    "time phrases",
-    "adverb phrases"
+    "time phrases"
    ]
   },
   {
@@ -21191,7 +21268,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "talking and lies"
    ]
   },
   {
@@ -21245,8 +21322,8 @@
    ],
    "notes": "Both « coûte » are subjunctives, in an old construction with no « que » in front of the verb: let it cost what it may.",
    "tags": [
-    "adverb phrases",
-    "formal phrases"
+    "effort and trouble",
+    "adverb phrases"
    ]
   },
   {
@@ -21276,6 +21353,7 @@
    ],
    "notes": "« Vaille » is the subjunctive of « valoir », in an old construction with no « que » in front of the verb: let it be worth what it may.",
    "tags": [
+    "effort and trouble",
     "adverb phrases",
     "formal phrases"
    ]
@@ -21640,7 +21718,7 @@
    "tags": [
     "object idioms",
     "coup de",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -21660,7 +21738,7 @@
    "notes": "A loir is a dormouse, which sleeps through the winter.",
    "tags": [
     "animal idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -21699,7 +21777,7 @@
    ],
    "tags": [
     "animal idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -21737,7 +21815,9 @@
     }
    ],
    "tags": [
-    "animal idioms"
+    "animal idioms",
+    "effort and trouble",
+    "health and sleep"
    ]
   },
   {
@@ -21776,6 +21856,7 @@
    ],
    "tags": [
     "animal idioms",
+    "effort and trouble",
     "work and money"
    ]
   },
@@ -21798,7 +21879,8 @@
     "animal idioms",
     "body idioms",
     "love and quarrels",
-    "looks and character"
+    "looks and character",
+    "talking and lies"
    ]
   },
   {
@@ -21859,7 +21941,7 @@
     "food idioms",
     "object idioms",
     "feelings",
-    "daily life"
+    "health and sleep"
    ],
    "uses": [
     "feelings"
@@ -21944,7 +22026,8 @@
    ],
    "tags": [
     "food idioms",
-    "reactions"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -21985,7 +22068,8 @@
    ],
    "tags": [
     "food idioms",
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "love and quarrels"
    ]
   },
   {
@@ -22003,7 +22087,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -22045,7 +22130,8 @@
    ],
    "tags": [
     "food idioms",
-    "object idioms"
+    "object idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -22114,7 +22200,8 @@
     }
    ],
    "tags": [
-    "food idioms"
+    "food idioms",
+    "talking and lies"
    ]
   },
   {
@@ -22155,7 +22242,8 @@
    ],
    "notes": "Se creuser la tête is thinking hard to find something. Se casser la tête is also going to a lot of trouble.",
    "tags": [
-    "body idioms"
+    "body idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -22294,7 +22382,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "talking and lies"
    ]
   },
   {
@@ -22454,7 +22543,7 @@
     "body idioms",
     "number idioms",
     "feelings",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -22472,7 +22561,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "talking and lies"
    ]
   },
   {
@@ -22492,7 +22582,8 @@
    ],
    "tags": [
     "body idioms",
-    "looks and character"
+    "looks and character",
+    "talking and lies"
    ]
   },
   {
@@ -22511,7 +22602,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "talking and lies"
    ]
   },
   {
@@ -22529,7 +22621,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "talking and lies"
    ]
   },
   {
@@ -22548,7 +22641,8 @@
    ],
    "tags": [
     "body idioms",
-    "number idioms"
+    "number idioms",
+    "talking and lies"
    ]
   },
   {
@@ -22568,7 +22662,8 @@
    "tags": [
     "body idioms",
     "number idioms",
-    "feelings"
+    "feelings",
+    "effort and trouble"
    ],
    "uses": [
     "encourage"
@@ -22640,7 +22735,8 @@
    "tags": [
     "body idioms",
     "food idioms",
-    "love and quarrels"
+    "love and quarrels",
+    "talking and lies"
    ]
   },
   {
@@ -22658,7 +22754,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -22824,7 +22921,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -22862,7 +22960,8 @@
    ],
    "tags": [
     "body idioms",
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "talking and lies"
    ]
   },
   {
@@ -22907,7 +23006,7 @@
    "tags": [
     "weather and colour idioms",
     "object idioms",
-    "love and quarrels"
+    "feelings"
    ]
   },
   {
@@ -22927,6 +23026,7 @@
    ],
    "tags": [
     "weather and colour idioms",
+    "effort and trouble",
     "adverb phrases"
    ]
   },
@@ -23023,7 +23123,8 @@
    "notes": "In Québec it can also mean that something isn't going as planned.",
    "tags": [
     "weather and colour idioms",
-    "love and quarrels"
+    "love and quarrels",
+    "effort and trouble"
    ]
   },
   {
@@ -23117,7 +23218,8 @@
     }
    ],
    "tags": [
-    "number idioms"
+    "number idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -23162,7 +23264,8 @@
     }
    ],
    "tags": [
-    "object idioms"
+    "object idioms",
+    "talking and lies"
    ]
   },
   {
@@ -23202,7 +23305,8 @@
    ],
    "tags": [
     "clothes idioms",
-    "reactions"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -23220,7 +23324,8 @@
     }
    ],
    "tags": [
-    "object idioms"
+    "object idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -23239,6 +23344,7 @@
    ],
    "tags": [
     "clothes idioms",
+    "effort and trouble",
     "work and money"
    ],
    "uses": [
@@ -23402,7 +23508,9 @@
    ],
    "tags": [
     "object idioms",
-    "feelings"
+    "feelings",
+    "effort and trouble",
+    "health and sleep"
    ],
    "uses": [
     "difficulty"
@@ -23506,7 +23614,8 @@
    ],
    "tags": [
     "body idioms",
-    "daily life"
+    "food idioms",
+    "health and sleep"
    ]
   },
   {
@@ -23613,7 +23722,8 @@
    ],
    "tags": [
     "object idioms",
-    "number idioms"
+    "number idioms",
+    "health and sleep"
    ]
   },
   {
@@ -23670,7 +23780,8 @@
     }
    ],
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -23689,6 +23800,7 @@
     }
    ],
    "tags": [
+    "feelings",
     "time phrases"
    ]
   },
@@ -23708,7 +23820,8 @@
     }
    ],
    "tags": [
-    "object idioms"
+    "object idioms",
+    "talking and lies"
    ]
   },
   {
@@ -23728,7 +23841,8 @@
    "notes": "Mettre qqn au pied du mur is to force someone to act or decide.",
    "tags": [
     "body idioms",
-    "object idioms"
+    "object idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -23804,7 +23918,8 @@
     }
    ],
    "tags": [
-    "body idioms"
+    "body idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -23966,7 +24081,8 @@
    ],
    "region": "qc",
    "tags": [
-    "weather and colour idioms"
+    "weather and colour idioms",
+    "effort and trouble"
    ]
   },
   {
@@ -24001,7 +24117,7 @@
    "region": "qc",
    "tags": [
     "object idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -24037,7 +24153,7 @@
    ],
    "tags": [
     "body idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -24104,7 +24220,8 @@
    "region": "qc",
    "tags": [
     "object idioms",
-    "love and quarrels"
+    "love and quarrels",
+    "talking and lies"
    ]
   },
   {
@@ -24311,6 +24428,7 @@
    "notes": "Also virer une brosse. Être sur la brosse is to be on a bender.",
    "region": "qc",
    "tags": [
+    "food idioms",
     "object idioms",
     "daily life"
    ]
@@ -24486,7 +24604,8 @@
    "region": "qc",
    "tags": [
     "food idioms",
-    "love and quarrels"
+    "love and quarrels",
+    "talking and lies"
    ]
   },
   {
@@ -24804,6 +24923,7 @@
     }
    ],
    "tags": [
+    "reactions",
     "proverbs"
    ],
    "uses": [
@@ -24825,6 +24945,7 @@
     }
    ],
    "tags": [
+    "effort and trouble",
     "proverbs"
    ],
    "uses": [
@@ -24886,6 +25007,7 @@
     }
    ],
    "tags": [
+    "health and sleep",
     "proverbs"
    ],
    "uses": [
@@ -25145,6 +25267,7 @@
     }
    ],
    "tags": [
+    "health and sleep",
     "proverbs"
    ],
    "uses": [
@@ -25185,6 +25308,7 @@
     }
    ],
    "tags": [
+    "food idioms",
     "proverbs"
    ]
   },
@@ -25283,7 +25407,6 @@
     }
    ],
    "tags": [
-    "weather and colour idioms",
     "proverbs"
    ],
    "uses": [
@@ -25386,8 +25509,7 @@
     }
    ],
    "tags": [
-    "body idioms",
-    "formal phrases"
+    "body idioms"
    ]
   },
   {
@@ -25408,7 +25530,7 @@
    "notes": "Faire prendre des vessies pour des lanternes à qqn is to fool someone.",
    "tags": [
     "object idioms",
-    "formal phrases"
+    "talking and lies"
    ]
   },
   {
@@ -25533,6 +25655,7 @@
     }
    ],
    "tags": [
+    "effort and trouble",
     "formal phrases"
    ]
   },
@@ -25574,6 +25697,7 @@
     }
    ],
    "tags": [
+    "love and quarrels",
     "formal phrases"
    ],
    "accept": [
@@ -25596,6 +25720,7 @@
     }
    ],
    "tags": [
+    "effort and trouble",
     "formal phrases"
    ]
   },
@@ -25833,7 +25958,8 @@
     "indifference"
    ],
    "tags": [
-    "everyday idioms"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {

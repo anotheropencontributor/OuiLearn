@@ -16,6 +16,7 @@ import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.notes.FREE_NOTE_PREFIX
@@ -118,6 +119,18 @@ class StoredNamesTest {
     fun routineGoals() = assertEquals(
         listOf("CardsLearned", "StreakDays", "Lessons", "Readings", "Reviews", "RoutineDays", "WordsKnown"),
         GoalKind.entries.map { it.name },
+    )
+
+    /** Cards carry these tags, in the decks and in backups of cards the learner has saved. */
+    @Test
+    fun phraseFamilies() = assertEquals(
+        listOf(
+            "animal idioms", "body idioms", "food idioms", "weather and colour idioms", "clothes idioms", "object idioms", "number idioms",
+            "coup de", "greetings", "reactions", "feelings", "love and quarrels", "looks and character", "talking and lies",
+            "effort and trouble", "health and sleep", "time phrases", "adverb phrases", "work and money", "daily life", "news and society",
+            "proverbs", "formal phrases", "everyday idioms",
+        ),
+        PhraseFamily.entries.map { it.tag },
     )
 
     /** The practice screens keep their last choices by these names, so renaming one would forget them. */

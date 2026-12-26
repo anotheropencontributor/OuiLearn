@@ -67,6 +67,10 @@ interface EntryDao {
     @Query("SELECT id, json FROM entries WHERE json LIKE '%\"explicit\":%'")
     suspend fun withExplicit(): List<EntryJson>
 
+    /** Entries with tags that are neither words nor sentences: the expressions with their families. */
+    @Query("SELECT id, json FROM entries WHERE type NOT IN ('Word', 'Sentence') AND json LIKE '%\"tags\":[%'")
+    suspend fun taggedPhrases(): List<EntryJson>
+
     /** Entries that name another entry as the card of one of their alternatives. */
     @Query("SELECT * FROM entries WHERE json LIKE '%\"card\":\"%'")
     suspend fun withLinks(): List<EntryEntity>

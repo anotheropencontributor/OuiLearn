@@ -67,6 +67,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
@@ -83,6 +84,7 @@ import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LargePageWidth
 import app.ouilearn.ui.components.LocalTabBarClearance
@@ -171,7 +173,8 @@ fun wordsStart(route: WordsRoute, settings: Settings?): BrowseFilter? {
     val group = WordGroup.entries.firstOrNull { it.name == route.show }
     val part = ListPart.entries.firstOrNull { it.name == route.part } ?: ListPart.All
     val level = Level.entries.firstOrNull { it.name == route.level }
-    return (group?.filter ?: BrowseFilter(statuses = if (route.started) begun else emptySet())).copy(query = route.query, part = part, levels = setOfNotNull(level))
+    val family = PhraseFamily.entries.firstOrNull { it.name == route.family }?.takeIf { part == ListPart.Expressions }?.let(::FamilyChoice)
+    return (group?.filter ?: BrowseFilter(statuses = if (route.started) begun else emptySet())).copy(query = route.query, part = part, levels = setOfNotNull(level), family = family)
 }
 
 /** A word the learner keeps forgetting, written with its article. */

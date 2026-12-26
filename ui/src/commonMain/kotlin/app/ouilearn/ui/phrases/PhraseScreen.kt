@@ -48,6 +48,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.phrases.LinkFunction
@@ -56,6 +57,7 @@ import app.ouilearn.core.phrases.PhraseExample
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseItem
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.phrases.PhrasePool
 import app.ouilearn.core.phrases.PhraseQuestion
 import app.ouilearn.core.phrases.PhraseResult
 import app.ouilearn.core.practice.Round
@@ -81,6 +83,8 @@ import app.ouilearn.ui.components.EndLinks
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
+import app.ouilearn.ui.components.FamilyChip
+import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
@@ -112,6 +116,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.choiceLabel
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.familyLabel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.infoItem
@@ -137,6 +142,10 @@ import app.ouilearn.ui.res.action_open_entry
 import app.ouilearn.ui.res.conj_again_badge
 import app.ouilearn.ui.res.conj_change_setup
 import app.ouilearn.ui.res.conj_count_right
+import app.ouilearn.ui.res.family_help_trainer
+import app.ouilearn.ui.res.family_near_levels
+import app.ouilearn.ui.res.family_setup_help
+import app.ouilearn.ui.res.family_setup_title
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.link_addition
 import app.ouilearn.ui.res.link_cause
@@ -239,7 +248,7 @@ data class PhraseResults(val right: Int, val total: Int, val missed: List<Phrase
 /**
  * What a round is made of: the [seed] it is drawn with, the phrases at [levels] and those in [extra]
  * whatever their level, and the kinds of question. [first] asks [extra] before the rest, and [only]
- * leaves out every other phrase. [own] is false for a round that isn't what the trainer is set to.
+ * leaves out every other phrase. With a [family] it asks only about that one's. [own] is false for a round that isn't what the trainer is set to.
  */
 private data class RoundPlan(
     val seed: Int,
@@ -251,9 +260,10 @@ private data class RoundPlan(
     val first: Boolean = false,
     val only: Set<String>? = null,
     val own: Boolean = true,
+    val family: PhraseFamily? = null,
 ) {
     fun saved(): List<String> = listOf(
-        "$seed,$typeGaps,$size,$first,$own",
+        "$seed,$typeGaps,$size,$first,$own,${family?.name.orEmpty()}",
         levels.joinToString(",") { it.name },
         exercises.joinToString(",") { it.name },
         extra.joinToString("\n"),
@@ -276,6 +286,7 @@ private data class RoundPlan(
                 first = n.getOrNull(3).toBoolean(),
                 only = only.lines().filter { it.isNotEmpty() }.toSet().ifEmpty { null },
                 own = n.getOrNull(4).toBoolean(),
+                family = PhraseFamily.entries.firstOrNull { it.name == n.getOrNull(5) },
             )
         }
     }
@@ -293,8 +304,12 @@ class PhraseViewModel(
     private val finished: () -> Unit = {},
     /** Keeps how a round of the trainer's own choices went. */
     private val keepResult: (right: Int, asked: Int) -> Unit = { _, _ -> },
+    family: PhraseFamily? = null,
 ) : ViewModel() {
     val choices: StateFlow<Map<PhraseKind, PhraseChoices>> = setup.choices
+
+    /** The family rounds ask about, or null for every phrase. Kept for this visit only: it isn't one of the trainer's choices. */
+    val family = MutableStateFlow(family)
 
     private val _items = MutableStateFlow<List<PhraseItem>?>(null)
     /** Every phrase this trainer has for the learner's region, at every level; null while loading. */
@@ -358,17 +373,19 @@ class PhraseViewModel(
 
     fun update(change: (PhraseChoices) -> PhraseChoices) = setup.update(kind, change)
 
-    /** The phrases at the levels picked for this trainer. */
-    fun selected(all: List<PhraseItem>, choices: PhraseChoices): List<PhraseItem> {
-        val levels = choices.levelsFor(_level.value, all.map { it.level }.toSet())
-        return all.filter { it.level in levels }
-    }
+    /** The phrases a round draws on, at the levels picked for this trainer and of the family picked. */
+    fun pool(all: List<PhraseItem>, choices: PhraseChoices): PhrasePool =
+        PhrasePool(all, choices.levelsFor(_level.value, all.map { it.level }.toSet()), family.value)
+
+    /** How many phrases can be asked about with the choices made. */
+    fun askablePhrases(all: List<PhraseItem>, choices: PhraseChoices): Int =
+        pool(all, choices).let { it.drill(choices.exercises, choices.typeGaps).askable(it.asked) }
 
     /** Every kind of question that can be asked of the phrases picked, in the order they are listed. */
     fun askable(): List<PhraseExercise> {
         val c = choices()
-        val chosen = selected(_items.value.orEmpty(), c)
-        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.filter { !PhraseDrill(chosen, setOf(it), c.typeGaps).isEmpty }
+        val pool = pool(_items.value.orEmpty(), c)
+        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.filter { pool.drill(setOf(it), c.typeGaps).askable(pool.asked) > 0 }
     }
 
     /** A round of the trainer's choices, or of one kind of question ([exercise]) with the rest of them, which leaves them as they are. */
@@ -379,7 +396,7 @@ class PhraseViewModel(
      * selection for this round even at a level it leaves out, since the lesson has just taught them;
      * the trainer's choices stay as they were.
      */
-    fun startFocused(ids: Set<String>) = begin(newPlan().copy(extra = ids, first = true, own = false))
+    fun startFocused(ids: Set<String>) = begin(newPlan().copy(extra = ids, first = true, own = false, family = null))
 
     /** A round of the phrases just missed, with wrong choices from the whole selection. */
     fun practiseMissed() {
@@ -397,7 +414,7 @@ class PhraseViewModel(
     private fun newPlan(): RoundPlan {
         val c = choices()
         val levels = c.levelsFor(_level.value, _items.value.orEmpty().map { it.level }.toSet())
-        return RoundPlan(Random.nextInt(), levels, c.exercises, c.typeGaps, c.roundSize)
+        return RoundPlan(Random.nextInt(), levels, c.exercises, c.typeGaps, c.roundSize, own = family.value == null, family = family.value)
     }
 
     /** The round before the learner practised only what they missed, which **Another round** goes back to. */
@@ -405,9 +422,10 @@ class PhraseViewModel(
 
     private fun questions(plan: RoundPlan): List<PhraseQuestion> {
         val all = _items.value ?: return emptyList()
-        val drill = PhraseDrill(all.filter { it.level in plan.levels || it.id in plan.extra }, plan.exercises, plan.typeGaps)
+        val pool = PhrasePool(all, plan.levels, plan.family, plan.extra)
+        val drill = pool.drill(plan.exercises, plan.typeGaps)
         if (drill.isEmpty) return emptyList()
-        return drill.round(plan.size, Random(plan.seed), only = plan.only, first = if (plan.first) plan.extra else emptySet())
+        return drill.round(plan.size, Random(plan.seed), only = plan.only ?: pool.asked, first = if (plan.first) plan.extra else emptySet())
     }
 
     private fun begin(plan: RoundPlan) {
@@ -551,12 +569,14 @@ fun PhraseScreen(
     onOpenEntry: (String) -> Unit = {},
     onOpenGrammar: (String) -> Unit = {},
     focus: Set<String> = emptySet(),
+    family: PhraseFamily? = null,
 ) {
     val container = appContainer()
+    // Outlives the page's view model when Android closes the app meanwhile.
+    var picked by rememberSaveable { mutableStateOf(family?.name) }
     val vm = appViewModel(key = "phrases-${kind.name}") {
-        PhraseViewModel(kind, it.activityProgress, it.deck, it.deckReady, it.phraseSetup, it.scope, it.study, { it.lastActivity.finished(ActivityKind.Phrases, kind.name) }) { right, asked ->
-            it.keepResult(Trainer.of(kind), right, asked)
-        }
+        val start = PhraseFamily.entries.firstOrNull { f -> f.name == picked && f.group.type in kind.types }
+        PhraseViewModel(kind, it.activityProgress, it.deck, it.deckReady, it.phraseSetup, it.scope, it.study, { it.lastActivity.finished(ActivityKind.Phrases, kind.name) }, { right, asked -> it.keepResult(Trainer.of(kind), right, asked) }, start)
     }
     val settings by container.settingsState.collectAsStateWithLifecycle()
     val started by vm.started.collectAsStateWithLifecycle()
@@ -625,7 +645,10 @@ fun PhraseScreen(
             val done = results
             CentredColumn(padding, Modifier.imePadding(), overview = if (started && done == null) { { QuestionStatus(vm, change) } } else null) {
                 when {
-                    !started -> Setup(vm, kind)
+                    !started -> Setup(vm, kind) { choice ->
+                        picked = choice?.name
+                        vm.family.value = choice
+                    }
                     done != null -> Results(vm, done, s, open, onDone = leave)
                     else -> Question(vm, s, open)
                 }
@@ -665,9 +688,14 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
     val saved = choiceMap[kind] ?: PhraseChoices.defaults(kind)
     val choices = saved.forLevel(kind, level)
     val levels = choices.levelsFor(level, items.orEmpty().map { it.level }.toSet())
-    val ready = remember(items, choices, level) { items?.let { !PhraseDrill(vm.selected(it, choices), choices.exercises, choices.typeGaps).isEmpty } == true }
-    val askable = remember(items, choices, level) { if (items == null) PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal } else vm.askable() }
-    val result = settings.trainerResults[Trainer.of(kind)]
+    val family by vm.family.collectAsStateWithLifecycle()
+    val pool = remember(items, choices, level, family) { vm.pool(items.orEmpty(), choices) }
+    val phraseCount = remember(items, choices, level, family) { vm.askablePhrases(items.orEmpty(), choices) }
+    val ready = phraseCount > 0
+    val askable = remember(items, choices, level, family) { if (items == null) PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal } else vm.askable() }
+    val result = settings.trainerResults[Trainer.of(kind)].takeIf { family == null }
+    // A family can have fewer phrases than a round has questions.
+    val questionCount = if (family == null || !ready) choices.roundSize else minOf(choices.roundSize, phraseCount)
     val totals by appContainer().activityProgress.totals.collectAsStateWithLifecycle()
     val today = studyToday()
     val phrases = remember(items, level, today) { phrasesOfTheDay(items.orEmpty(), level, today) }
@@ -693,10 +721,11 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
                         PhraseKind.Constructions -> Res.plurals.phrase_card_constructions
                         PhraseKind.LinkingWords -> Res.plurals.phrase_card_linking
                     },
-                    choices.roundSize, choices.roundSize,
+                    questionCount, questionCount,
                 ),
                 lines = listOf(detailLine(
-                    levelSpan(levels).ifEmpty { null },
+                    family?.let { familyLabel(it) },
+                    levelSpan(if (items == null) levels else pool.levels).ifEmpty { null },
                     if (every) {
                         stringResource(Res.string.phrase_card_every)
                     } else {
@@ -819,7 +848,7 @@ private fun functionLabel(name: String): String {
 }
 
 @Composable
-private fun Setup(vm: PhraseViewModel, kind: PhraseKind) {
+private fun Setup(vm: PhraseViewModel, kind: PhraseKind, onFamily: (PhraseFamily?) -> Unit) {
     val all by vm.items.collectAsStateWithLifecycle()
     val choiceMap by vm.choices.collectAsStateWithLifecycle()
     val level by vm.level.collectAsStateWithLifecycle()
@@ -827,8 +856,20 @@ private fun Setup(vm: PhraseViewModel, kind: PhraseKind) {
     val items = all
     val byLevel = items.orEmpty().groupingBy { it.level }.eachCount()
     val levels = choices.levelsFor(level, byLevel.keys)
-    val ready = remember(items, choices, level) { items != null && !PhraseDrill(vm.selected(items, choices), choices.exercises, choices.typeGaps).isEmpty }
+    val family by vm.family.collectAsStateWithLifecycle()
+    val ready = remember(items, choices, level, family) { items != null && vm.askablePhrases(items, choices) > 0 }
+    val families = PhraseFamily.entries.filter { it.group.type in kind.types }
     SetupPage(ready, onStart = { vm.start() }, problem = if (items != null && !ready) stringResource(Res.string.phrase_not_enough) else null) {
+        if (families.isNotEmpty()) {
+            SetupTitle(stringResource(Res.string.family_setup_title))
+            Text(stringResource(Res.string.family_setup_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val counts = remember(items) { items.orEmpty().flatMap { it.families }.groupingBy { FamilyChoice(it) }.eachCount() }
+            FamilyChip(family?.let(::FamilyChoice), families, counts, stringResource(Res.string.family_help_trainer)) { onFamily(it?.family) }
+            val joined = remember(items, choices, level, family) { vm.pool(items.orEmpty(), choices).levels - levels }
+            if (family != null && joined.isNotEmpty()) {
+                Text(stringResource(Res.string.family_near_levels, levelSpan(joined)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
         SetupTitle(stringResource(Res.string.phrase_exercises_title))
         PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.forEach { exercise ->
             val checked = exercise in choices.exercises

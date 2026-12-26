@@ -15,6 +15,7 @@ import app.ouilearn.core.deck.AlsoListedAs
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.idiomsFollowExpressions
 import app.ouilearn.core.deck.withIdiomsMerged
@@ -27,6 +28,7 @@ import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseItem
 import app.ouilearn.core.phrases.PhraseItems
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.phrases.PhrasePool
 import app.ouilearn.core.phrases.PhraseQuestion
 import app.ouilearn.core.phrases.PhraseResult
 import app.ouilearn.core.phrases.PhraseShape
@@ -53,6 +55,45 @@ class PhraseDrillTest {
     private val marker by lazy {
         val words = (core + frequency + topics).map { MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All) }
         WordMarker(words, WordForms.parse(File(dir, "forms.json").readText()), GrammarWords.markWords(grammar))
+    }
+
+    /** A family with few phrases at the levels picked takes in the nearest levels, whole, until there are enough for a round. */
+    @Test
+    fun aSmallFamilyTakesInTheNearestLevels() {
+        var next = 0
+        fun some(count: Int, level: Level, family: PhraseFamily) = List(count) { PhraseItem("e${next++}", "e$next", listOf("m$next"), level, families = setOf(family)) }
+        val animals = some(2, Level.A1, PhraseFamily.Animals) + some(3, Level.B1, PhraseFamily.Animals) + some(6, Level.B2, PhraseFamily.Animals) + some(9, Level.C1, PhraseFamily.Animals)
+        val all = animals + some(30, Level.B1, PhraseFamily.Food)
+        fun levels(vararg picked: Level) = PhrasePool(all, picked.toSet(), PhraseFamily.Animals).levels
+        // A2 and B2 are as near to B1, and A2 has none.
+        assertEquals(setOf(Level.B1, Level.B2, Level.A1), levels(Level.B1))
+        assertEquals(setOf(Level.C1, Level.B2), levels(Level.C1))
+        assertEquals(setOf(Level.B2, Level.C1), levels(Level.B2, Level.C1))
+        assertEquals(setOf(Level.C1, Level.B2), levels(Level.C2))
+        // Without a family the levels are those picked, and every phrase is asked about.
+        val whole = PhrasePool(all, setOf(Level.B1))
+        assertEquals(setOf(Level.B1), whole.levels)
+        assertEquals(null, whole.asked)
+        assertEquals(33, whole.drill(setOf(PhraseExercise.Meaning), typeGaps = false).askable())
+    }
+
+    /** A round on a family asks only about it, and its wrong choices are of the family too, or the answer would stand out. */
+    @Test
+    fun aRoundOnAFamilyAsksAboutThatFamily() {
+        for (region in listOf(Region.France, Region.Quebec)) {
+            val all = items(PhraseKind.Expressions, region)
+            for (family in PhraseFamily.listed(EntryType.Expression)) for (level in Level.entries) {
+                val pool = PhrasePool(all, setOf(level), family)
+                val drill = pool.drill(setOf(PhraseExercise.Meaning, PhraseExercise.InFrench), typeGaps = false)
+                val questions = drill.round(10, Random(level.ordinal), only = pool.asked)
+                assertEquals(minOf(10, drill.askable(pool.asked)), questions.size, "$region $family $level")
+                assertTrue(questions.size >= 5, "$region $family $level: ${questions.size}")
+                assertTrue(questions.all { family in it.item.families }, "$region $family $level")
+                val byText = all.filter { family in it.families }.flatMap { listOf(it.term, it.meaning) }.toSet()
+                val strangers = questions.sumOf { q -> q.choices.count { it !in byText } }
+                assertTrue(strangers * 10 <= questions.size * 4, "$region $family $level: $strangers choices from other families")
+            }
+        }
     }
 
     /** Every expression of the level has its turn before one comes back, and a level without any takes the nearest. */

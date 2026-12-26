@@ -19,6 +19,7 @@ import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.AssetLoader
 import app.ouilearn.data.ContentRepository
@@ -32,6 +33,7 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.WordsRoute
+import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
@@ -115,9 +117,10 @@ class BrowseSortTest {
             Entry(id = "g5", type = EntryType.Word, level = Level.C1, term = "hormu", en = listOf("but")),
             Entry(id = "g6", type = EntryType.Word, level = Level.B2, term = "trusque", en = listOf("very")),
             Entry(id = "g7", type = EntryType.Expression, level = Level.B2, term = "zutalou", en = listOf("come on there, no way")),
-            Entry(id = "e1", type = EntryType.Expression, level = Level.A1, term = "faire zigou", en = listOf("to zigou")),
+            Entry(id = "e1", type = EntryType.Expression, level = Level.A1, term = "faire zigou", en = listOf("to zigou"), tags = listOf(PhraseFamily.Animals.tag, PhraseFamily.Feelings.tag)),
             Entry(id = "e2", type = EntryType.Construction, level = Level.B1, term = "zigou de + infinitif", en = listOf("zigou to")),
             Entry(id = "e3", type = EntryType.Connector, level = Level.B1, term = "zigou donc", en = listOf("zigou then")),
+            Entry(id = "e5", type = EntryType.Expression, level = Level.B1, term = "zagou ma foi", en = listOf("zagou indeed"), tags = listOf(PhraseFamily.Feelings.tag)),
             Entry(id = "e4", type = EntryType.Word, level = Level.A1, term = "zigou", en = listOf("zigou")),
             // « brouter » is listed and « baiser » isn't; « merde » is vulgar in itself.
             Entry(id = "x1", type = EntryType.Word, level = Level.B1, term = "vroupter", en = listOf("to crunt"), explicit = listOf("(vulgar) to squibble")),
@@ -220,6 +223,60 @@ class BrowseSortTest {
         withTimeout(30_000) { this@BrowseSortTest.settings.settings.first { !it.strictAccentsSearch } }
         query("plat")
         assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
+    }
+
+    /** The families of the expressions, with counts that follow the search and the other filters but not the family picked. */
+    @Test
+    fun expressionsCanBeListedByFamily() = browse {
+        val animals = FamilyChoice(PhraseFamily.Animals)
+        val feelings = FamilyChoice(PhraseFamily.Feelings)
+        suspend fun listed() = withTimeout(20_000) { results.filterNotNull().first { it.filter == filter.value } }
+        fun BrowseResults.ids() = items.map { it.key }.toSet()
+
+        assertEquals(emptyMap<FamilyChoice, Int>(), listed().families)
+        part(ListPart.Expressions)
+        assertEquals(mapOf(animals to 1, feelings to 2), listed().families)
+        family(feelings)
+        assertEquals(setOf("e1", "e5"), listed().ids())
+        assertEquals(mapOf(animals to 1, feelings to 2), listed().families)
+        assertTrue(filter.value.narrowed)
+        level(Level.A1)
+        assertEquals(setOf("e1"), listed().ids())
+        assertEquals(mapOf(animals to 1, feelings to 1), listed().families)
+
+        // The kind that has these families keeps the choice, and the others and the words drop it.
+        kind(EntryType.Expression)
+        assertEquals(feelings, filter.value.family)
+        kind(EntryType.Connector)
+        assertNull(filter.value.family)
+        kind(null)
+        family(animals)
+        part(ListPart.Words)
+        assertNull(filter.value.family)
+        part(ListPart.Expressions)
+        family(animals)
+        clearFilters()
+        assertNull(filter.value.family)
+    }
+
+    /** A learner's own expressions have no family, and the filter still leads to them. */
+    @Test
+    fun ownExpressionsAreAChoiceOfTheirOwn() = browse {
+        val own = this@BrowseSortTest.deck.own.save(Entry(id = "", type = EntryType.Expression, level = Level.B1, term = "à la mienne", en = listOf("my way")))
+        part(ListPart.Expressions)
+        family(FamilyChoice.own)
+        val listed = withTimeout(20_000) { results.filterNotNull().first { it.filter == filter.value && it.items.isNotEmpty() } }
+        assertEquals(listOf("à la mienne"), listed.items.map { it.displayTerm })
+        assertEquals(1, listed.families[FamilyChoice.own])
+    }
+
+    /** The tags that are everyday words stay out of the search: "time" isn't after everything said about time. */
+    @Test
+    fun aSearchFindsOnlyTheFamiliesNamedForIt() = browse {
+        query("animal idioms")
+        assertTrue("e1" in items().map { it.key })
+        query("feelings")
+        assertTrue("e1" !in items().map { it.key })
     }
 
     private suspend fun BrowseViewModel.items(): List<BrowseItem> = withTimeout(20_000) {
@@ -447,6 +504,11 @@ class BrowseSortTest {
         assertEquals(BrowseFilter(), wordsStart(WordsRoute(show = "Unheard"), null))
         assertEquals(BrowseFilter(query = "chat", part = ListPart.Expressions), wordsStart(WordsRoute(query = "chat", part = "Expressions"), null))
         assertEquals(BrowseFilter(levels = setOf(Level.A2)), wordsStart(WordsRoute(level = "A2"), null))
+        assertEquals(
+            BrowseFilter(part = ListPart.Expressions, family = FamilyChoice(PhraseFamily.Animals)),
+            wordsStart(WordsRoute(part = "Expressions", family = "Animals"), null),
+        )
+        assertEquals(BrowseFilter(), wordsStart(WordsRoute(family = "Animals"), null))
         val started = wordsStart(WordsRoute(level = "A2", started = true), null)!!
         assertEquals(setOf(Status.Learning, Status.Known, Status.Shaky, Status.Mastered), started.statuses)
     }

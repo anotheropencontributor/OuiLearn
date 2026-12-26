@@ -10,9 +10,9 @@
 
 """Tags every expression of the bundled decks with its families from tools/idioms/families.tsv.
 
-Browse and the Expressions trainer list expressions by family, so each one needs at least one. The
-script stops on an expression without a row, on an unknown family, and on a row whose card is gone or
-was renamed. Its FAMILIES are the tags of ExpressionFamily in core, in the same order (BundledDeckTest).
+Browse and the phrase trainers list cards by family, so every card of a type in FAMILIES needs at
+least one. The script stops on such a card without a row, on an unknown family, and on a row whose card is gone or
+was renamed. Its FAMILIES are the tags of PhraseFamily in core, in the same order (BundledDeckTest).
 build_decks.py runs it.
 """
 import json
@@ -24,16 +24,18 @@ DECK_DIR = ROOT / "app/src/main/assets/deck"
 TABLE = Path(__file__).resolve().parent / "idioms/families.tsv"
 DECKS = ("core", "frequency", "topics")
 
-FAMILIES = (
+FAMILIES = {"expression": (
     # What an expression mentions.
     "animal idioms", "body idioms", "food idioms", "weather and colour idioms", "clothes idioms",
     "object idioms", "number idioms", "coup de",
     # What it is about.
-    "greetings", "reactions", "feelings", "love and quarrels", "looks and character", "time phrases",
-    "adverb phrases", "work and money", "daily life", "news and society",
+    "greetings", "reactions", "feelings", "love and quarrels", "looks and character", "talking and lies",
+    "effort and trouble", "health and sleep", "time phrases", "adverb phrases", "work and money", "daily life",
+    "news and society",
     # The rest.
     "proverbs", "formal phrases", "everyday idioms",
-)
+)}
+EVERY_FAMILY = [name for names in FAMILIES.values() for name in names]
 
 
 def read_table():
@@ -50,7 +52,7 @@ def read_table():
         families = names.split(", ")
         if ident in rows:
             problems.append(f"{ident}: two rows")
-        problems += [f"{ident}: unknown family '{name}'" for name in families if name not in FAMILIES]
+        problems += [f"{ident}: unknown family '{name}'" for name in families if name not in EVERY_FAMILY]
         if len(set(families)) != len(families):
             problems.append(f"{ident}: a family twice")
         rows[ident] = (term, families)
@@ -67,7 +69,7 @@ def main():
         for entry in data["entries"]:
             term, families = rows.get(entry["id"], (None, []))
             if term is None:
-                if entry["type"] == "expression":
+                if entry["type"] in FAMILIES:
                     problems.append(f"{entry['id']}: « {entry['term']} » has no family")
             elif entry["type"] == "word":
                 problems.append(f"{entry['id']}: a word has no family")
@@ -75,7 +77,7 @@ def main():
                 problems.append(f"{entry['id']}: the card is « {entry['term']} », not « {term} »")
             seen.add(entry["id"])
             old = entry.get("tags", [])
-            tags = [tag for tag in old if tag not in FAMILIES] + sorted(families, key=lambda f: FAMILIES.index(f) if f in FAMILIES else 0)
+            tags = [tag for tag in old if tag not in EVERY_FAMILY] + sorted(families, key=lambda f: EVERY_FAMILY.index(f) if f in EVERY_FAMILY else 0)
             if tags != old:
                 if tags:
                     entry["tags"] = tags

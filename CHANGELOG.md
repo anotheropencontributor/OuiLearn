@@ -30,6 +30,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Browse and search
 
 - Expressions have a place of their own in Browse and in the search, with set phrases, constructions, and linking words to choose from.
+- Every expression belongs to one or more families, such as animals, the body, feelings, or work and money. In Browse, choose **Expressions** and then a family to see only its expressions, with the lessons that teach them.
+- **Expressions and idioms** can practise one family. Open it with **Practise** from the family in Browse, or pick a family under **Change**. If few are at your level, expressions from the nearest levels join in.
+- Once you've finished a lesson on expressions, it leads to their families in Browse.
 - The search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » first or nearly so. They used to come after every card that held the English word.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un » or « ne jamais ». An expression you type in full comes before the words in it, even without its article, « se », or « à quelqu'un ».
 - The search also finds words by an English plural, such as "wolves", and by another spelling: "check", "practice", and "meter" find « chèque », « pratiquer », and « mètre ».

@@ -23,6 +23,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.FormatQuote
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Spellcheck
 import androidx.compose.material.icons.outlined.Translate
@@ -52,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
@@ -97,6 +99,8 @@ import app.ouilearn.ui.res.info_topics_title
 import app.ouilearn.ui.res.lesson_practise_step
 import app.ouilearn.ui.res.lesson_practise_tense
 import app.ouilearn.ui.res.links_conjugation_tenses
+import app.ouilearn.ui.res.links_family
+import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_expressions_title
 import app.ouilearn.ui.res.phrase_linking_title
@@ -156,6 +160,8 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     Constructions(RoutineKind.Constructions),
     LinkingWords(RoutineKind.LinkingWords),
     Word,
+    /** The cards of a [PhraseFamily], in the word list. */
+    Family,
 }
 
 /** [asWritten] keeps the label as the deck has it, for the one title that shows both regions' punctuation. */
@@ -179,6 +185,7 @@ fun RelatedLinks(title: String, links: List<AppLink>, onOpen: (AppLink) -> Unit,
                             link.kind.routine?.activity?.icon ?: when (link.kind) {
                                 LinkKind.Topic, LinkKind.TopicPractice -> Icons.Outlined.Category
                                 LinkKind.Grammar -> Icons.Outlined.Spellcheck
+                                LinkKind.Family -> Icons.Outlined.FormatQuote
                                 else -> Icons.Outlined.Translate
                             },
                             contentDescription = null,
@@ -214,6 +221,15 @@ fun practiceLinks(practice: Practice, topics: List<Topic>, french: Boolean): Lis
     }
     topics.forEach { links += AppLink(LinkKind.TopicPractice, it.id, it.title(french)) }
     return links
+}
+
+/** The families of expressions and constructions a lesson teaches some of, by their tags. */
+@Composable
+fun familyLinks(tags: List<String>): List<AppLink> = PhraseFamily.among(tags).map { family ->
+    val kind = PhraseKind.entries.first { family.group.type in it.types }
+    // Shorter than the trainer's own name, which takes in the idioms.
+    val cards = if (kind == PhraseKind.Expressions) Res.string.search_expressions else kind.title
+    AppLink(LinkKind.Family, family.name, stringResource(Res.string.links_family, stringResource(cards), familyLabel(family)), asWritten = true)
 }
 
 /**

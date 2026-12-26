@@ -15,6 +15,7 @@ import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Level
 import kotlin.math.abs
 import kotlin.random.Random
@@ -109,6 +110,7 @@ data class PhraseItem(
     val note: String? = null,
     /** Those of [others] that belong to the other region, which a typed gap doesn't take as right. */
     val elsewhere: Set<String> = emptySet(),
+    val families: Set<PhraseFamily> = emptySet(),
 ) {
     /** The meaning shown in a question: the first two, which is what the card leads with. */
     val meaning: String get() = meanings.take(2).joinToString("; ")
@@ -209,15 +211,55 @@ data class PhraseQuestion(
 enum class PhraseResult { Correct, AccentSlip, AlsoRight, Wrong }
 
 /**
+ * What a round draws on: the phrases at [levels] and those in [extra], for its questions and their wrong
+ * choices. With a [family], it asks only about that one's phrases ([asked]) and takes its wrong choices
+ * from them first.
+ */
+class PhrasePool(all: List<PhraseItem>, levels: Set<Level>, family: PhraseFamily? = null, extra: Set<String> = emptySet()) {
+    private val ofFamily: List<PhraseItem>? = family?.let { ofFamily(all, it, levels) }
+
+    /** The ids a round on a family asks about, or null when it asks about every phrase. */
+    val asked: Set<String>? = ofFamily?.map { it.id }?.toSet()
+
+    /** The levels the questions come from. */
+    val levels: Set<Level> = ofFamily?.map { it.level }?.toSet() ?: levels
+
+    private val items = all.filter { it.level in levels || it.id in extra || asked != null && it.id in asked }
+
+    fun drill(exercises: Set<PhraseExercise>, typeGaps: Boolean) = PhraseDrill(items, exercises, typeGaps, near = asked.orEmpty())
+
+    companion object {
+        /**
+         * The phrases of [family] at [levels]. Where those are too few for the shortest round, the levels
+         * nearest to them join in, one at a time.
+         */
+        fun ofFamily(all: List<PhraseItem>, family: PhraseFamily, levels: Set<Level>): List<PhraseItem> {
+            val byLevel = all.filter { family in it.families }.groupBy { it.level }
+            val taken = byLevel.keys.intersect(levels).toMutableSet()
+            fun distance(level: Level) = levels.minOfOrNull { abs(it.ordinal - level.ordinal) } ?: 0
+            for (level in (byLevel.keys - taken).sortedWith(compareBy({ distance(it) }, { it }))) {
+                if (taken.sumOf { byLevel.getValue(it).size } >= PhraseDrill.ROUND_SIZES.first()) break
+                taken += level
+            }
+            return all.filter { family in it.families && it.level in taken }
+        }
+    }
+}
+
+/**
  * Builds rounds of questions for one trainer from the learner's phrases. Wrong choices come from the
  * same trainer, near the same level, and never from a phrase that could also be right: same words,
  * a listed synonym, a meaning in common, or, for linking words, the same job in the sentence.
  * Nothing here is saved: the trainers are practice beside FSRS, like Conjugation.
+ *
+ * Phrases in [near] come first as wrong choices. In a round on one family they are the rest of it:
+ * a single animal among four choices would give the answer away.
  */
 class PhraseDrill(
     items: List<PhraseItem>,
     exercises: Set<PhraseExercise>,
     private val typeGaps: Boolean = false,
+    private val near: Set<String> = emptySet(),
 ) {
     private val pool: List<PhraseItem> = items.distinctBy { key(it.term) }
     private val exercises: List<PhraseExercise> = PhraseExercise.entries.filter { it in exercises }.ifEmpty { listOf(PhraseExercise.Meaning) }
@@ -228,6 +270,10 @@ class PhraseDrill(
      * example with the phrase in it).
      */
     val isEmpty: Boolean by lazy { pool.size < CHOICES || pool.none { item -> exercises.any { canAsk(item, it) } } }
+
+    /** How many phrases can be asked about, of those in [only] if there is one. */
+    fun askable(only: Set<String>? = null): Int =
+        if (isEmpty) 0 else pool.count { item -> (only == null || item.id in only) && exercises.any { canAsk(item, it) } }
 
     /**
      * Up to [size] questions, each about a different phrase, the kinds of question taking turns.
@@ -352,12 +398,12 @@ class PhraseDrill(
         pool.asSequence().filter { !clashes(item, it) }.take(CHOICES - 1).count() == CHOICES - 1
 
     /**
-     * Three phrases that can't also be right, the closest in level first. Where the choices are
+     * Three phrases that can't also be right, those in [near] and then the closest in level first. Where the choices are
      * French, [byShape] puts the same kind of phrase first, so grammar alone doesn't rule a choice out
      * (« bref » can't go before a noun); English meanings don't give that away.
      */
     private fun distractors(item: PhraseItem, random: Random, byShape: Boolean = false): List<PhraseItem> {
-        val order = compareBy<PhraseItem>({ if (!byShape || it.shape == item.shape) 0 else 1 }, { minOf(abs(it.level.ordinal - item.level.ordinal), 2) })
+        val order = compareBy<PhraseItem>({ it.id !in near }, { if (!byShape || it.shape == item.shape) 0 else 1 }, { minOf(abs(it.level.ordinal - item.level.ordinal), 2) })
         val chosen = mutableListOf<PhraseItem>()
         for (candidate in pool.shuffled(random).sortedWith(order)) {
             if (clashes(item, candidate) || chosen.any { clashes(it, candidate) }) continue

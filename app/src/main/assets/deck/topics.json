@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 35,
+ "version": 36,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1192,7 +1192,7 @@
     }
    ],
    "tags": [
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -1372,7 +1372,7 @@
     }
    ],
    "tags": [
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -1390,7 +1390,7 @@
     }
    ],
    "tags": [
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -1433,7 +1433,7 @@
    ],
    "tags": [
     "body idioms",
-    "daily life"
+    "health and sleep"
    ]
   },
   {
@@ -3644,6 +3644,7 @@
    "gender": "f",
    "tags": [
     "body idioms",
+    "talking and lies",
     "news and society"
    ]
   },
@@ -4922,7 +4923,8 @@
    ],
    "notes": "« Je suis chaud » means 'I'm up for it'. In Québec, « être chaud » usually means being tipsy.",
    "tags": [
-    "reactions"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -5105,7 +5107,8 @@
    ],
    "tags": [
     "food idioms",
-    "reactions"
+    "reactions",
+    "effort and trouble"
    ]
   },
   {
@@ -5127,7 +5130,8 @@
    "region": "fr",
    "notes": "PLS is « position latérale de sécurité », the first-aid recovery position. A joke that became common slang.",
    "tags": [
-    "feelings"
+    "feelings",
+    "health and sleep"
    ]
   },
   {
@@ -5295,7 +5299,7 @@
     }
    ],
    "tags": [
-    "everyday idioms"
+    "effort and trouble"
    ]
   },
   {
@@ -5327,7 +5331,8 @@
     }
    ],
    "tags": [
-    "feelings"
+    "feelings",
+    "health and sleep"
    ]
   },
   {
@@ -7099,7 +7104,8 @@
     }
    ],
    "tags": [
-    "time phrases"
+    "time phrases",
+    "news and society"
    ]
   },
   {

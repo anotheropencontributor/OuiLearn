@@ -79,7 +79,7 @@
 
 Card content and learner progress are kept apart. Decks are plain JSON in the APK, and progress lives in the app's database and points at cards by `id`. So a content update is a data change and a release, with no code involved:
 
-1. Edit the source: a file in `tools/`, or one of the decks written by hand (`core.json` apart from the idiom families, `grammar.json`, `situations.json`, `mistakes.json`, `gender.json`, and `differences.json`).
+1. Edit the source: a file in `tools/`, or one of the decks written by hand (`core.json` apart from the cards of `tools/idioms/data.py`, `grammar.json`, `situations.json`, `mistakes.json`, `gender.json`, and `differences.json`).
 2. Run `python3 tools/build_decks.py` before you commit. It builds the other files again in the right order, about three seconds in all. Each file that differs from the last commit, a hand-written one included, gets a higher version, in `index.json` too. `check_repo.py` fails while one is out of date. It can't tell for `forms.json`, `homophones.json`, and what `frequency.json` takes from Wiktionary, which need the downloads: there, `tools/deck_lock/` holds the reviewed values.
 3. Read what it lists. It records new ids in `tools/known_ids.txt` and names any id that left the content without an entry in `ids.json` (see below). It also names the reviewed values that changed, which `python3 tools/lock_deck.py --update` accepts.
 4. Run `./gradlew :core:jvmTest`. It fails on duplicate ids, blank fields, topics pointing at missing cards, a version mismatch, or ids that left without being renamed or retired.
@@ -107,13 +107,20 @@ Use **Report a problem with this card** in the app, or the *Card correction* iss
 
 ### core.json
 
-Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idiom families below.
+Hand-written: expressions, constructions, idioms, regional pairs, beginner essentials, and the entries behind **Situations**. Edit it directly, except for the idioms below.
 
 The numbers are word cards here too: *un* to *vingt*, the tens up to *quatre-vingt-dix*, *cent*, and *mille* (*million* and *milliard* are nouns). Their part of speech is `numéral`, so they have no gender and no article, and Le or la never asks them. Each takes its digits as an English answer (*2* for *deux*, in `tools/accepted_answers.tsv`), but never as the French one. The card *un* shows *un/une*; a tap reads *un* and *une* as the article, except after a number and *et* (*vingt et un*, *mille et une nuits*). Other compounds (*vingt-deux*, *deux cents*) have no card: a tap opens each part, and the notes on *vingt*, *quatre-vingts*, and *cent* say how they are made. Typed English takes no near miss for a number (*100* for *mille*, *eighty* for *huit*).
 
 The first 58 A1 cards have a `rank`, which here is a place in line and not a frequency: the numbers in counting order, taking turns with the phrases a beginner needs first (*bonjour*, *un*, *merci*, *deux*). A ranked core card comes before the unranked ones of its level among new cards, so a rank on the numbers alone would hold every phrase back until the last number has been started.
 
-The idiom families (*coup de…*, animal, food, body, weather and colour, everyday idioms, adverb phrases such as *peu à peu*, proverbs, and formal phrases for advanced learners) are written in `tools/idioms/data.py`, one row per card. The build merges them into `core.json`. It replaces rows by id and drops family cards that are no longer in the file, so a correction made only in `core.json` is lost. The family name becomes a tag, so a search for « coup de » or « animal idioms » in Browse lists the family.
+Many idioms, proverbs, adverb phrases such as *peu à peu*, and formal phrases are written in `tools/idioms/data.py`, one row per card. The build merges them into `core.json`. It replaces rows by id, so a correction made only in `core.json` is lost. The groups in the file only keep it in order.
+
+Every expression of `core.json`, `topics.json`, and `frequency.json` has one family or more, listed in `tools/idioms/families.tsv` (card id, term, and families). `tools/apply_families.py` writes them on the cards as tags, and stops at an expression without a row. Add a row with each new expression:
+
+- Give it the families of what it mentions (*avoir un chat dans la gorge*: animals, body) and of what it is about (health and sleep).
+- `everyday idioms` is only for an expression that fits no other family.
+- `proverbs` also makes a typed answer be read whole, commas included, so keep it for sayings that are full sentences.
+- The names are stored on learners' phones and are never renamed. What the app calls them is in the string resources (`family_…`). A new family goes in `PhraseFamily` and in the script, in the same place in both.
 
 Write each term the way it can be found in a sentence. Words that depend on the sentence go in brackets (*donner un coup de main (à qqn)*), because a card with *qqn* or *qqch* outside brackets is never matched in a text. A shorter card can claim the start of a longer one, as *d'un coup* would in *d'un coup de baguette*. In that case, write the longer one from that start, or leave the shorter one out, because a text is matched left to right, longest expression first. Don't add a card that repeats a grammar word (*être en train de* is in `grammar.json`).
 
@@ -262,7 +269,7 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 
 `TEACHES` lists the words from `grammar.json` that a lesson is about, so a grammar word's page can list **Lessons that teach it** before the lessons and texts that only use it. Link a phrase card or a grammar word only where the lesson teaches it or practises the same point.
 
-Idioms are taught in lessons by family (*b1-coup*, *b2-animal-idioms*, *b2-sound-native*, *c1-idioms*), with the cards named by `#id` in `words`.
+Idioms are taught in lessons by family (*b1-coup*, *b2-animal-idioms*, *b2-sound-native*, *c1-idioms*), with the cards named by `#id` in `words`. `FAMILIES` in `tools/lessons/related.py` names the families a lesson teaches. The lesson then leads to them in Browse, and they lead to the lesson. The build stops if a lesson teaches fewer than two cards of a family it names.
 
 Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson ids are stored with the learner's scores, so don't rename them. A lesson that moves to another level keeps its id, so `b1-childhood` is an A2 lesson. To move one, cut its block from one level's file and paste it into the other's, then check `order.py`, the levels of its key words, and the cards it names in `practice.py`.
 

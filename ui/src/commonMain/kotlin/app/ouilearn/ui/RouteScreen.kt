@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineCode
@@ -30,6 +31,7 @@ import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.StudyMode
 import app.ouilearn.ui.about.AboutScreen
 import app.ouilearn.ui.browse.BrowseScreen
+import app.ouilearn.ui.browse.ListPart
 import app.ouilearn.ui.browse.WordListScreen
 import app.ouilearn.ui.browse.wordsStart
 import app.ouilearn.ui.components.AppLink
@@ -239,6 +241,7 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
             LinkKind.Constructions -> PhraseRoute(PhraseKind.Constructions.name, link.id)
             LinkKind.LinkingWords -> PhraseRoute(PhraseKind.LinkingWords.name, link.id)
             LinkKind.Word -> EntryRoute(link.id)
+            LinkKind.Family -> WordsRoute(part = ListPart.Expressions.name, family = link.id)
         },
     )
 }
@@ -417,6 +420,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                         onOpenEntry = { nav.open(EntryRoute(it)) },
                         onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
                         focus = Practice.idsOf(route.focus),
+                        family = PhraseFamily.entries.firstOrNull { it.name == route.family },
                     )
                 }
             }
@@ -500,7 +504,8 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     onOpen = { nav.open(EntryRoute(it)) },
                     onAdd = { nav.open(EditRoute(term = it)) },
                     onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
-                    onPractise = { nav.open(PhraseRoute(it.name)) },
+                    onPractise = { kind, family -> nav.open(PhraseRoute(kind.name, family = family?.name)) },
+                    onOpenLink = linkOpener(nav),
                     start = start,
                     byLevel = route.byLevel,
                     onBack = { nav.close() },
@@ -525,7 +530,8 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpen = { nav.open(EntryRoute(it)) },
                 onAdd = { nav.open(EditRoute(term = it)) },
                 onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
-                onPractise = { nav.open(PhraseRoute(it.name)) },
+                onPractise = { kind, family -> nav.open(PhraseRoute(kind.name, family = family?.name)) },
+                onOpenLink = linkOpener(nav),
                 lookUp = route.text,
                 onBack = { nav.close() },
                 wordPane = wordPane,

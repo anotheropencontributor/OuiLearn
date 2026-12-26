@@ -142,6 +142,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.detailLine
 import app.ouilearn.ui.components.en
+import app.ouilearn.ui.components.familyLinks
 import app.ouilearn.ui.components.filledIn
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
@@ -554,14 +555,15 @@ private fun LearnPage(
 }
 
 private fun hasLinks(ui: LessonUi): Boolean =
-    ui.situations.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.readings.isNotEmpty() || (ui.lesson != null && ui.lesson.practice != Practice())
+    ui.situations.isNotEmpty() || ui.mistakes.isNotEmpty() || ui.readings.isNotEmpty() || (ui.lesson != null && (ui.lesson.practice != Practice() || ui.lesson.families.isNotEmpty()))
 
 /** Where else the lesson leads: what goes with it to read, and the trainers for its grammar and words, but [without] the one its own button opens. */
 @Composable
 private fun LessonLinks(ui: LessonUi, french: Boolean, onOpenLink: (AppLink) -> Unit, modifier: Modifier = Modifier, without: AppLink? = null) {
     val further = ui.situations.map { AppLink(LinkKind.Situation, it.id, it.title(french)) } +
         ui.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.title, asWritten = it.verbatim) } +
-        ui.readings.map { AppLink(LinkKind.Reading, it.id, it.title) }
+        ui.readings.map { AppLink(LinkKind.Reading, it.id, it.title) } +
+        familyLinks(ui.lesson?.families.orEmpty())
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         RelatedLinks(stringResource(Res.string.links_go_further), further, onOpenLink)
         ui.lesson?.practice?.takeIf { it != Practice() }?.let {

@@ -24,8 +24,8 @@ import kotlinx.serialization.Serializable
 /** The one search, over words, grammar, lessons, practice, situations, texts, and pages. */
 @Serializable object SearchRoute
 
-/** The word list, with [query] typed. [show] (a [WordGroup] name) opens it on one group, [byLevel] on the learner's level, most common words first, and [part] (a [ListPart] name) on only its words or its expressions. [level] lists that level alone, and of it with [started] only what the learner has begun. */
-@Serializable data class WordsRoute(val query: String = "", val show: String? = null, val byLevel: Boolean = false, val part: String? = null, val level: String? = null, val started: Boolean = false)
+/** The word list, with [query] typed. [show] (a [WordGroup] name) opens it on one group, [byLevel] on the learner's level, most common words first, and [part] (a [ListPart] name) on only its words or its expressions. [level] lists that level alone, and of it with [started] only what the learner has begun. [family] (a [app.ouilearn.core.deck.PhraseFamily] name) lists one family of its part. */
+@Serializable data class WordsRoute(val query: String = "", val show: String? = null, val byLevel: Boolean = false, val part: String? = null, val level: String? = null, val started: Boolean = false, val family: String? = null)
 
 @Serializable object GrammarRoute
 @Serializable data class GrammarPointRoute(val id: String)
@@ -56,8 +56,8 @@ import kotlinx.serialization.Serializable
 /** [tenses] (from Practice.tenseKey) starts one round with those tenses, leaving the learner's own choice alone. [verb] asks only about that infinitive. */
 @Serializable data class ConjugationRoute(val tenses: String? = null, val verb: String? = null)
 
-/** [focus] (from Practice.idKey) is cards to ask first, such as a lesson's own. */
-@Serializable data class PhraseRoute(val kind: String, val focus: String? = null)
+/** [focus] (from Practice.idKey) is cards to ask first, such as a lesson's own. [family] (a [app.ouilearn.core.deck.PhraseFamily] name) opens the trainer set to that family. */
+@Serializable data class PhraseRoute(val kind: String, val focus: String? = null, val family: String? = null)
 
 @Serializable data class GenderDrillRoute(val infinite: Boolean = true, val endingsMode: Boolean = false)
 @Serializable object AboutRoute

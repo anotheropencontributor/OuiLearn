@@ -171,10 +171,10 @@ class WordListPagesTest {
             assertFalse(UnsavedPages.any)
             paste("la gare = station")
             waitFor { UnsavedPages.any }
-            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Four) } }
+            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Four) } }
             waitFor { !shows("Cards from a list") }
             assertTrue(UnsavedPages.any)
-            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Three) } }
+            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Three) } }
             waitFor("Cards from a list")
             click("Close")
             click("Discard")

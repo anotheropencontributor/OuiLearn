@@ -11,11 +11,13 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import app.ouilearn.ui.platform.commandIsMeta
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -60,3 +62,6 @@ internal fun DesktopComposeUiTest.openNote(text: String, exact: Boolean = false,
     waitUntil("the note", timeoutMillis = 30_000) { there() }
     return onNode(field)
 }
+
+/** The key that goes with a shortcut's letter: ⌘ on a Mac, Ctrl elsewhere. */
+internal val commandKey: Key get() = if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft

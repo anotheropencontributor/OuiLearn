@@ -77,7 +77,6 @@ import app.ouilearn.ui.notes.TakeNotesViewModel
 import app.ouilearn.ui.notes.Taking
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.platform.LocalAppServices
-import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.note_deleted
 import java.io.File
@@ -120,7 +119,7 @@ class MyNotesTest {
             val note = free(app).single()
             assertEquals(listOf(NotePage(NoteLinkKind.Lesson, "a1-introduce")), runBlocking { app.container.deck.notes.observePages(note.id).first() })
             // A shortcut with Ctrl (⌘ on a Mac) still works from inside it, and the next page has the note beside it too.
-            onRoot().performKeyInput { withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) { pressKey(Key.Two) } }
+            onRoot().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Two) } }
             click("Count to sixty")
             waitFor("New note")
             onAllNodes(hasSetTextAction() and hasText("je m’appelle")).onFirst().performTextInput(" Anne")

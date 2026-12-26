@@ -53,7 +53,6 @@ import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.MOST_LINKED
-import app.ouilearn.ui.platform.commandIsMeta
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -358,7 +357,7 @@ class LinkedPagesTest {
     }
 
     private fun DesktopComposeUiTest.command(key: Key) {
-        onRoot().performKeyInput { withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) { pressKey(key) } }
+        onRoot().performKeyInput { withKeyDown(commandKey) { pressKey(key) } }
         waitForIdle()
     }
 

@@ -92,8 +92,8 @@ Until the learner ticks or unticks a tense, the tenses follow their level (`Conj
 
 | Level | Tenses |
 | --- | --- |
-| A1 | présent, passé composé, futur proche |
-| A2 | those of A1, with imparfait, futur simple, passé récent, impératif |
+| A1 | présent, futur proche, passé récent |
+| A2 | those of A1, with passé composé, imparfait, futur simple, impératif |
 | B1 | passé composé, imparfait, futur simple, plus-que-parfait, conditionnel, subjonctif |
 | B2 | plus-que-parfait, futur antérieur, conditionnel, conditionnel passé, subjonctif, subjonctif passé |
 | C1, C2 | those of B2, with passé simple |
@@ -181,11 +181,11 @@ Code: `ui/lessons`, `core/lessons`.
 `ContentRepository.lessons()` reads `lessons.json` once.
 
 - The list (`LessonsList`) shows one level at a time, with how many of its lessons are done and the finished ones folded under a button. The next lesson stands in a panel above the others, on the level it belongs to. Each row has the lesson's grammar point.
-- `NextStep.lesson` picks the one next lesson that Learn and Today both show. `LessonLibrary` works out, for each lesson, the share of its words that aren't new to the learner. `Lessons.suggest` then orders them: at the learner's level first, then one below, then one above, with words already started breaking ties. A lesson's page says how many of its words the learner knows, which is a stricter count ([STUDYING.md](STUDYING.md#words-known-and-words-started)).
+- `NextStep.lesson` picks the one next lesson that Learn and Today both show. `LessonLibrary` works out, for each lesson, the share of its words that aren't new to the learner. `Lessons.suggest` then orders them: the learner's level first, then what they left behind one level below, then the level above. Someone who has done less than a quarter of the level below, having started above it, goes straight on to the next level. A level goes in the order of the library. From A2 on, a lesson with more of its words started moves up, past about a third of the level at most; at A1 the words don't count. A lesson waits for those in its `after` that aren't done, unless they are below the learner's level. A lesson's page says how many of its words the learner knows, which is a stricter count ([STUDYING.md](STUDYING.md#words-known-and-words-started)).
 - The reading page has the idea, key phrases with audio, sections of examples, a conversation, and the lesson's words, which can be moved to the front of the new cards.
 - `Lessons.round` builds the practice round from the hand-written exercises. **Practise again** takes four of them and up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example lists only other orders of its own words (`accept` on the line), not every right answer.
 - `Mistakes.check` checks the answers, so typed answers get the same accent leniency. A typed translation marked wrong has **Count it as right**, as in Common mistakes. **Show answer** counts as a miss.
-- The end page (`FinishedPage`) follows the result. Under two stars, its main button is the same lesson with new sentences. From two stars, it is the lesson's trainer where it has one (`practiceStep`), and otherwise the next lesson (`Lessons.follow`). The sentences that joined the cards (`StudyRepository.joinLessonSentences`) are listed after a perfect round.
+- The end page (`FinishedPage`) follows the result. Under two stars, its main button is the same lesson with new sentences. From two stars, it is the lesson's trainer where it has one (`practiceStep`), and otherwise the next lesson (`Lessons.follow`), which is the one that Learn and Today show. After a lesson opened far from where the suggestions are, it is the next one in the library. The sentences that joined the cards (`StudyRepository.joinLessonSentences`) are listed after a perfect round.
 - `LessonProgress` keeps each lesson's best score, run count, last run, and the date it was first finished in the `lesson_records` table. A lesson can also be marked done or not done by hand on its page. `LessonProgress.marks` keeps only the marks that differ from the runs, and a new run drops the lesson's mark. `LessonProgress.done` is what every list and count reads. Scores and stars come from runs alone.
 - Stars, points, and the streak badge show while **Stars and points** is on (`Settings.lessonRewards`, on by default).
 
@@ -245,7 +245,7 @@ Code: `ui/reading/OwnTextScreen.kt`, `ShareTextScreen.kt`, `core/reading/OwnText
 
 **Your texts** stands in the library above the level's texts while no filter is on, the last added first. [DATA.md](DATA.md#the-learners-own-texts) says how they are kept.
 
-- A text of the learner's own is a `ReadingText` with `own` set, so the page, the listening, the places kept, and the marks are those of any text. It has no form, note, glossary, or questions, and the line at its end says that nobody checked its French. There is no report button, since a report would publish the text.
+- A text of the learner's own is a `ReadingText` with `own` set, so the page, the listening, the places kept, and the marks are those of any text. It has no form, note, glossary, or questions, and the line at its end says that nobody checked its French. There is no report button, since a report would publish the text. A tap still finds a word typed without the accent on its capital (« Ecole »), with oe for œ, or with another apostrophe.
 - It is left out of what the app picks or counts by itself: **Next at your level**, the level's numbers, example sentences on word pages, and the picture of progress. Today only offers to finish one that was begun.
 - `OwnTextScreen` adds and changes a text. Paragraphs are parted by empty lines, or are each a line when there are none, and lines that a PDF broke in the middle of a sentence are joined. A line that starts with `en |` is the English of the paragraph above. Where such lines follow each other without empty lines, the line above each is a paragraph of its own.
 - Without a title, a pasted heading becomes the title: a short first line with an empty line under it, not ended like a sentence. Where there is no heading, the first words are the title and stay in the text too. The English title and the source can be given later, under **Change this text**.
@@ -273,9 +273,10 @@ Finds the words of a text and opens a sheet for the one tapped.
 The work is split behind `WordMarker`: `WordIndex` knows every spelling, `Expressions` finds the ones of several words, `WordSenses` picks a word's meaning from the words around it, and `WordLookup` answers searches.
 
 - `WordFinder.wordMarker()` builds an index of every entry, the learner's own cards included, once and off the main thread. Screens that open together wait for the same build.
-- The index has each entry by its dictionary form, with and without its article or reflexive pronoun. It adds the regular plural, feminine, and verb forms. A real dictionary form beats a generated one, and an easier word beats a harder one.
+- The index has each entry by its dictionary form, with and without its article or reflexive pronoun. It adds the regular plural, feminine, and verb forms, and the plurals, singulars, and feminines of nouns of several words (« pommes de terre », « réseau social », « femmes d'affaires »). A real dictionary form beats a generated one, and an easier word beats a harder one.
 - `WordMarker.marks` finds words in a sentence, longest expression first, never across punctuation.
 - `ConstructionForms` adds the other ways a sentence writes a fixed phrase: another person or tense (*il lui arrivait de*, *il fallait que*), a question (*faut-il que*), or the spoken *c'est pas*. The conjugated verbs of the other phrases are read in `Expressions`, whose rules also tell a construction from the same small words side by side by chance. Those rules name a card by its exact term, so change both together.
+- `Expressions.expressionAround` reads an expression around *pas*, *plus*, *très*, *encore*, and a few words like them (*n'ai pas besoin de*, *a très envie de*, *il ne faut pas que*). The word inside keeps its own card, so the expression is tapped in two or three parts, and a trainer's gap takes it whole (`TextWord.until`).
 - A participle can be a verb or an adjective. `WordSenses.other` gives the reading the marker didn't pick, and the sheet offers it.
 - `WordTools` is the helper that lessons, situations, and reading hold in their view model. The trainers, drills, and word pages get theirs from `TapWords`, which makes one the first time it is needed. It exposes `WordMarks` (the marker, a text's own glossary, the learner's level and known words, and whether **Underline words to learn** is on) and the state of the word sheet.
 - The words of each paragraph are found once per open text (`TextWords`), before the text is drawn. The level, known words, and underline setting are applied over them, so adding a word from its sheet doesn't find every word on screen again.
@@ -299,7 +300,7 @@ The page leads with the word, its meaning, and **Add to my cards**, or how its c
 #### Where you'll meet it
 
 - It shows up to three sentences from lessons and texts at the learner's level or below, each with its English and the way to where it comes from. The nearest level comes first, and lessons and texts take turns. With no sentence to show, up to three places that use the word stand there themselves, and more are behind **Everywhere you'll meet it**.
-- `SentencePairs` cuts a paragraph and its English into sentences, and gives them only when both sides have the same number, so a sentence never stands over the wrong English. A sentence shows only when the word finder reads the word there as this card and as nothing else.
+- `SentencePairs` cuts a paragraph and its English into sentences, and gives them only when both sides have the same number, so a sentence never stands over the wrong English. A sentence shows only when the word finder reads the word there as this card and as nothing else. A text whose glossary explains the word as another one is left out.
 - The sentences never become part of a card. A word of the learner's own that is in no lesson or text has a button to write a sentence for it instead.
 
 #### Synonyms, regions, and explicit meanings

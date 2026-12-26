@@ -57,7 +57,7 @@ The parser skips a key it doesn't know, so `BundledDeckTest` fails on one. Other
 
 | `type` | What it is | Examples |
 | --- | --- | --- |
-| `word` | A single word, never a phrase | *courriel* |
+| `word` | A single word, or a noun or adjective of several words that dictionaries treat as one. It has the part of speech and gender of any other word, and its term has no article. A loose combination (*une grande maison*) gets no card. A tap on the words together opens this card, in the plural and the feminine too (*pommes de terre*, *femme d'affaires*), and a tap on one of them elsewhere opens its own. Give an irregular plural in `notes` | *courriel*, *pomme de terre*, *bon marché* |
 | `expression` | A fixed phrase, said the same way every time apart from its verb's tense. Idioms are expressions too: the line between a phrase that means what its words say and one that doesn't isn't a useful one to learn by. The app reads `idiom` as `expression`, so an older deck or a learner's own card still works | *tout à fait*, *poser un lapin* |
 | `construction` | A grammar pattern with a slot to fill, written with the slot | *avoir beau + infinitif*, *tellement… que* |
 | `connector` | A word or phrase that says how two ideas relate, including conjunctions that ask for a mood | *pourtant*, *bien que + subjonctif* |
@@ -397,7 +397,7 @@ A construction says in its note what follows it (infinitive, subjunctive, indica
 
 Idioms are taught in lessons by family, such as *b1-coup*, *b2-body-idioms*, and *c1-number-idioms*, with the cards named by `#id` in `words`. Such a lesson teaches one idea the idioms share: which small word never changes, who is listening, or what a colour or a number stands for. An idiom said in one region only goes in a section, with its region in the translation, and not among the `phrases`, which become cards. `FAMILIES` in `tools/lessons/related.py` names the families a lesson teaches. The lesson then leads to them in Browse, and they lead to the lesson. The build stops if a lesson teaches fewer than two cards of a family it names.
 
-Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson IDs are stored with the learner's scores, so don't rename them. A lesson that moves to another level keeps its id, so `b1-childhood` is an A2 lesson. To move one, cut its block from one level's file and paste it into the other's, then check `order.py`, the levels of its key words, and the cards it names in `practice.py`.
+Write like a person talking: short sentences, real situations, and the French people actually say at that level (*on* rather than *nous* in speech, dropped *ne* in casual lines, and Québec forms where a lesson is about them). Lesson IDs are stored with the learner's scores, so don't rename them. A lesson that moves to another level keeps its id, so `b1-childhood` is an A2 lesson. To move one, change its place in `COURSE`. Then check that its sentences use only grammar taught before it, and that `AFTER`, the levels of its key words, and the cards it names in `practice.py` still fit.
 
 ### points.json
 

@@ -12,13 +12,17 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.routine.Course
 import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import java.io.File
 import kotlinx.coroutines.flow.first
@@ -115,6 +119,16 @@ class FirstWeeksOfferTest {
         val known = data.study.offer(settings)!!
         assertFalse(offered())
         data.settings.update { it.copy(declinedOffers = it.declinedOffers + known.key) }
+        assertTrue(offered())
+
+        val moved = data.deck.getAll(data.content.idChanges().regional).values.first { it.region == Region.France }
+        data.database.cards().upsertAll(
+            listOf(CardEntity(moved.id, Direction.Recognition, CardState.Review, stability = 60.0, difficulty = 5.0, due = now + 30 * day, lastReview = now - 2 * day, reps = 3, introducedAt = now - 3 * day)),
+        )
+        data.settings.update { it.copy(region = Region.Quebec, studyOtherRegion = false) }
+        val paused = data.deck.paused.offer()!!
+        assertFalse(offered())
+        data.settings.update { it.copy(declinedOffers = it.declinedOffers + paused.answers) }
         assertTrue(offered())
     }
 

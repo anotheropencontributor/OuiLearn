@@ -79,5 +79,5 @@ fun DataServices.offersFirstWeeks(): Flow<Boolean> =
             }
             combine(stats.daysStudiedBefore(), done, stats.today(), FirstWeeksOffer::isTime)
         }.distinctUntilChanged()
-        .flatMapLatest { time -> if (time) settings.settings.map { study.offer(it) == null } else flowOf(false) }
+        .flatMapLatest { time -> if (time) settings.settings.map { study.offer(it) == null && deck.paused.offer() == null } else flowOf(false) }
         .distinctUntilChanged()

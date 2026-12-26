@@ -96,7 +96,7 @@ class ContentSearch(
     private val mistakeNames = NameSearch(mistakes) { m ->
         listOf(m.title) + points.forMistake(m.id).flatMap { listOfNotNull(it.name, it.nameEn) } + m.summary
     }
-    private val situationNames = NameSearch(situations) { listOfNotNull(it.title, it.titleFr) }
+    private val situationSearch = SituationSearch(situations)
     private val textNames = NameSearch(texts) { listOf(it.title, it.titleEn, it.author).filter(String::isNotEmpty) }
     private val topicNames = NameSearch(topics) { listOfNotNull(it.title, it.titleFr) }
     private val topicSummaries = NameSearch(topics) { listOfNotNull(it.title, it.titleFr, it.summary, it.summaryFr) }
@@ -113,7 +113,7 @@ class ContentSearch(
             lessons = lessonNames.find(),
             practice = trainerNames.find().map(PracticeHit::Trainer) + tenseNames.find().map(PracticeHit::Tense) +
                 mistakeNames.find().map(PracticeHit::Slip),
-            situations = situationNames.find(),
+            situations = if (named) situationSearch.search(query) else emptyList(),
             texts = textNames.find(),
             topics = if (NOT_A_LETTER.split(query.lowercase()).all { it.isEmpty() || it in SMALL_WORDS }) emptyList() else (topicNames.find() + topicSummaries.find()).distinct(),
             places = placeNames.find(),
@@ -126,7 +126,7 @@ class ContentSearch(
         private val NOT_A_LETTER = Regex("[^\\p{L}]+")
 
         /** Words that most summaries hold, which someone types to find the word itself: « avec », "with". */
-        private val SMALL_WORDS = setOf(
+        internal val SMALL_WORDS = setOf(
             "à", "and", "are", "aux", "avec", "can", "ce", "ces", "chez", "comme", "dans", "de", "des", "du", "each", "elle", "en",
             "entre", "est", "et", "for", "from", "how", "in", "into", "is", "it", "la", "le", "les", "leur", "like", "of", "on",
             "one", "or", "others", "ou", "où", "out", "par", "pas", "pour", "put", "que", "qui", "sa", "sans", "se", "ses", "son",

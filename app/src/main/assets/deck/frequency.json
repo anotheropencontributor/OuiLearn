@@ -88888,8 +88888,8 @@
    ],
    "examples": [
     {
-     "fr": "Le yin et le yang se complètent.",
-     "en": "Yin and yang complement each other."
+     "fr": "Dans la pensée chinoise, le yang est associé au soleil et à la chaleur.",
+     "en": "In Chinese thought, yang is associated with the sun and warmth."
     }
    ]
   },
@@ -295626,7 +295626,7 @@
    "term": "débardeur",
    "en": [
     "(France) vest top (UK), tank top (US)",
-    "docker (dated)"
+    "(dated in France) docker"
    ],
    "pos": "nom",
    "rank": 12268,
@@ -444294,7 +444294,7 @@
    "term": "pécore",
    "en": [
     "(France, informal, pejorative) silly goose",
-    "country bumpkin"
+    "(France, slang) country bumpkin"
    ],
    "pos": "nom",
    "rank": 18583,
@@ -444310,7 +444310,8 @@
     },
     {
      "fr": "Les gens de la ville le traitaient de pécore.",
-     "en": "The townspeople called him a country bumpkin."
+     "en": "The townspeople called him a country bumpkin.",
+     "region": "fr"
     }
    ]
   },
@@ -481924,7 +481925,7 @@
    "term": "baveux",
    "en": [
     "(Québec, informal) cheeky person, smart alec",
-    "(slang) lawyer"
+    "(France, slang) lawyer"
    ],
    "pos": "nom",
    "rank": 20228,
@@ -481944,7 +481945,8 @@
     },
     {
      "fr": "Son baveux lui a conseillé de se taire.",
-     "en": "His lawyer advised him to keep quiet."
+     "en": "His lawyer advised him to keep quiet.",
+     "region": "fr"
     }
    ]
   },

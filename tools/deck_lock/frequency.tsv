@@ -1835,7 +1835,7 @@ lx-bave-noun	bave	nom	C1	f					spittle, drool, dribble, slobber
 lx-baver-verb	baver	verbe	B2						to drool, to slobber | to leak			
 lx-bavette-noun	bavette	nom	C2	f					bib | flank steak, skirt steak	bavoir		
 lx-baveux-adj	baveux	adjectif	C2		baveuse				drooling, slobbery | runny (omelette) | (Québec, informal) cheeky, cocky			
-lx-baveux-noun	baveux	nom	C2	mf	baveuse	populaire			(Québec, informal) cheeky person, smart alec | (slang) lawyer			
+lx-baveux-noun	baveux	nom	C2	mf	baveuse	populaire			(Québec, informal) cheeky person, smart alec | (France, slang) lawyer			
 lx-bavoir-noun	bavoir	nom	C2	m					bib	bavette		
 lx-bavure-noun	bavure	nom	C1	f					blunder, slip-up (bavure policière: police blunder causing injury or death) | smudge, burr			
 lx-bayard-noun	bayard	nom	C2	m					handbarrow (stretcher for heavy loads)	bard		
@@ -4994,7 +4994,7 @@ lx-deballer-verb	déballer	verbe	B2						to unpack, to unwrap		emballer
 lx-debandade-noun	débandade	nom	C2	f					stampede, rout, headlong flight			
 lx-debander-verb	débander	verbe	C2						to remove the bandage from, to remove the blindfold from | to slacken			
 lx-debarbouiller-verb	débarbouiller	verbe	C2						to wash the face of | (se débarbouiller) to wash one's face			
-lx-debardeur-noun	débardeur	nom	C2	m					(France) vest top (UK), tank top (US) | docker (dated)	camisole (region: qc)		
+lx-debardeur-noun	débardeur	nom	C2	m					(France) vest top (UK), tank top (US) | (dated in France) docker	camisole (region: qc)		
 lx-debarquement-noun	débarquement	nom	C1	m					landing (le Débarquement: the D-Day landings) | unloading, disembarkation			
 lx-debarquer-verb	débarquer	verbe	B1						to unload (merchandise), land (troops, passengers) | to fire, sack | to disembark	décharger	embarquer	
 lx-debarras-noun	débarras	nom	C1	m					storeroom, junk room | (bon débarras !) good riddance!			
@@ -13682,7 +13682,7 @@ lx-peaufiner-verb	peaufiner	verbe	C1						to polish, to put the finishing touche
 lx-peche-noun	péché	nom	B2	m					sin			
 lx-pecher-verb	pêcher	verbe	A2						to fish			
 lx-pecheur-noun	pêcheur	nom	B1	mf	pêcheuse				fisherman, angler			
-lx-pecore-noun	pécore	nom	C2	mf					(France, informal, pejorative) silly goose | country bumpkin			
+lx-pecore-noun	pécore	nom	C2	mf					(France, informal, pejorative) silly goose | (France, slang) country bumpkin			
 lx-pectoral-noun	pectoral	nom	C2	m					(les pectoraux) pectorals, chest muscles			
 lx-pecule-noun	pécule	nom	C2	m					savings, nest egg			
 lx-pedagogie-noun	pédagogie	nom	C2	f					pedagogy, teaching methods | teaching skill			

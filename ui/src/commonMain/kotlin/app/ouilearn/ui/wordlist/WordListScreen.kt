@@ -46,6 +46,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -83,9 +84,8 @@ import app.ouilearn.core.wordlist.ListMatch
 import app.ouilearn.core.wordlist.ListProblem
 import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.data.WordPlace
-import app.ouilearn.ui.AskBeforeLeaving
+import app.ouilearn.ui.DraftBar
 import app.ouilearn.ui.components.ChoiceChip
-import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalRegion
@@ -118,10 +118,8 @@ import app.ouilearn.ui.reading.CloseBar
 import app.ouilearn.ui.reading.FormPageLayout
 import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.reading.footStays
+import app.ouilearn.ui.rememberKeeping
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_cancel
-import app.ouilearn.ui.res.action_discard
-import app.ouilearn.ui.res.edit_discard_title
 import app.ouilearn.ui.res.edit_english
 import app.ouilearn.ui.res.edit_gender_ask
 import app.ouilearn.ui.res.gender_feminine
@@ -166,7 +164,6 @@ import app.ouilearn.ui.res.list_too_many
 import app.ouilearn.ui.res.list_unused
 import app.ouilearn.ui.res.list_waiting
 import app.ouilearn.ui.res.list_yours
-import app.ouilearn.ui.res.own_discard
 import app.ouilearn.ui.routine.Quiet
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
@@ -183,9 +180,11 @@ import org.jetbrains.compose.resources.stringResource
 fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> Unit) {
     val open = LocalOpenNotes.current
     val data = appContainer()
-    val vm = appViewModel(key = "word-list") { WordListViewModel(it, if (received) open?.takeReceived() else null) }
+    var draft by rememberSaveable { mutableStateOf<String?>(null) }
+    val vm = appViewModel(key = "word-list") { WordListViewModel(it, if (received) open?.takeReceived() else null, draft) }
+    SideEffect { draft = vm.keeper.id }
+    val leave = rememberKeeping(vm.keeper) { vm.unsaved }
     rememberSaveable(saver = Saver<Unit, List<String>>(save = { vm.kept() }, restore = { vm.restore(it) })) { }
-    var discard by rememberSaveable { mutableStateOf(false) }
     val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     val note = stringResource(Res.string.list_note)
     val add = { check: ListCheck ->
@@ -197,9 +196,15 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val columns = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH * readingScale()
         val second = vm.shown && !columns
-        val close = { if (second) vm.shown = false else if (vm.changed) discard = true else onClose() }
+        val close = {
+            if (second) {
+                vm.shown = false
+            } else {
+                leave()
+                onClose()
+            }
+        }
         BackHandler(enabled = resumed && (second || vm.changed), onBack = close)
-        AskBeforeLeaving(vm.changed, inFront = resumed) { discard = true }
         PageColumn(if (columns) WIDEST else ReadableWidth) {
             PageScaffold(topBar = { CloseBar(stringResource(if (second) Res.string.list_check else Res.string.list_title), close, back = second) }) { padding ->
                 val modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
@@ -218,23 +223,12 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
                     },
                     beside = { Checked(vm, onBack = null, add, Modifier.fillMaxSize()) },
                     share = LIST_SHARE,
-                ) { Fields(vm, if (columns) WIDE_LINES else NARROW_LINES) }
+                ) {
+                    DraftBar(vm.keeper, reset = { vm.fillIn(emptyMap()) }, fill = vm::fillIn)
+                    Fields(vm, if (columns) WIDE_LINES else NARROW_LINES)
+                }
             }
         }
-    }
-    if (discard) {
-        ConfirmDialog(
-            title = stringResource(Res.string.edit_discard_title),
-            text = stringResource(Res.string.own_discard),
-            confirm = stringResource(Res.string.action_discard),
-            cancel = stringResource(Res.string.action_cancel),
-            onConfirm = {
-                discard = false
-                onClose()
-            },
-            onCancel = { discard = false },
-            destructive = true,
-        )
     }
 }
 

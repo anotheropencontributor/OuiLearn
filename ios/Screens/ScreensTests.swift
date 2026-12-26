@@ -307,7 +307,6 @@ final class ScreensTests: XCTestCase {
         shoot("card-from-sheet")
         app.navigationBars.buttons.firstMatch.tap()
         sleep(2)
-        if button("Discard").exists { press("Discard") }
         app.tabBars.buttons.element(boundBy: 0).tap()
         sleep(2)
         XCTAssertTrue(tap(labelStartingWith: "Study"), "Today still leads to a session")

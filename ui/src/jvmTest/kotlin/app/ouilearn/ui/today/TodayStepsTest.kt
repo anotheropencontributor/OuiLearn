@@ -30,6 +30,8 @@ import app.ouilearn.data.ActivityTotals
 import app.ouilearn.data.BackFromBreak
 import app.ouilearn.data.CardPace
 import app.ouilearn.data.ConjugationChoices
+import app.ouilearn.data.FormDraft
+import app.ouilearn.data.FormKind
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.NextLevel
 import app.ouilearn.data.Offer
@@ -71,6 +73,7 @@ class TodayStepsTest {
         textIsLater: Boolean = false,
         chosen: LastActivity? = null,
         offer: Offer? = null,
+        draft: FormDraft? = null,
         routine: Routine = Routine(),
         own: List<ReadingText> = emptyList(),
         // Texts read a while ago, so that the learner is past their first lessons.
@@ -88,6 +91,7 @@ class TodayStepsTest {
         textIsLater = textIsLater,
         chosen = chosen,
         offer = offer,
+        draft = draft,
         day = day,
         known = known,
     )
@@ -145,6 +149,21 @@ class TodayStepsTest {
         assertIs<Step.ToLesson>(steps.next)
         assertEquals("tale", assertIs<Step.ToText>(steps.resume).text.id)
         assertNull(todaySteps(ui(unfinished = listOf("tale")), wide = false).resume)
+    }
+
+    /** What the app closed over is the one thing that would be hunted for, so it comes before what is unfinished and what was picked. */
+    @Test
+    fun aDraftComesRightAfterTheQuestions() {
+        val draft = FormDraft("one", FormKind.Card, name = "chat")
+        val offer = Offer.HigherLevel(NextLevel(Level.A1, Level.A2, 90))
+        val phone = todaySteps(ui(draft = draft, unfinished = listOf("tale"), chosen = LastActivity(ActivityKind.Gender)), wide = false)
+        assertEquals(Step.ToDraft(draft), phone.next)
+        assertTrue(phone.others.any { it is Step.ToText && it.text.id == "tale" })
+        assertIs<Step.Offered>(todaySteps(ui(draft = draft, offer = offer), wide = false).next)
+        // A wide window goes on suggesting something, with the draft under Continue.
+        val wide = todaySteps(ui(draft = draft, unfinished = listOf("tale")), wide = true)
+        assertIs<Step.ToLesson>(wide.next)
+        assertEquals(Step.ToDraft(draft), wide.resume)
     }
 
     @Test

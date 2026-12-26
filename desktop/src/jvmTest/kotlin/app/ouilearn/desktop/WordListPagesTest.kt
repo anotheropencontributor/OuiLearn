@@ -37,8 +37,8 @@ import app.ouilearn.data.LookedUp
 import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.WordPlace
 import app.ouilearn.ui.Launch
-import app.ouilearn.ui.UnsavedPages
 import app.ouilearn.ui.platform.LocalOpenDialog
+import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -119,8 +119,9 @@ class WordListPagesTest {
             waitFor("This list has 501 lines. The most is 500, so add it in parts.")
             assertFalse(shows("Add 3 cards"))
             click("Close")
-            waitFor("What you wrote on this page has not been saved.")
+            waitFor("Draft kept")
             click("Discard")
+            waitFor("Draft discarded")
             waitFor("Add a card")
             assertTrue(app.notes.isEmpty())
         }
@@ -160,24 +161,25 @@ class WordListPagesTest {
         }
     }
 
-    /** Closing the app asks about a list also while another tab shows. */
+    /** A list that waits in another tab is kept as a draft too, and the page there has it. */
     @Test
-    fun aListLeftInAnotherTabIsStillUnsaved() = withApp { app ->
+    fun aListLeftInAnotherTabIsKept() = withApp { app ->
         runDesktopComposeUiTest(width = 1400, height = 1000) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             openList()
-            assertFalse(UnsavedPages.any)
             paste("la gare = station")
-            waitFor { UnsavedPages.any }
             onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Four) } }
             waitFor { !shows("Cards from a list") }
-            assertTrue(UnsavedPages.any)
+            assertFalse(shows("Draft kept"))
+            assertTrue(app.container.forms.saveNow())
+            assertTrue("la gare = station" in File(app.folder, "form_drafts.json").readText())
             onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Three) } }
             waitFor("Cards from a list")
+            assertFalse(shows("Not saved yet"))
             click("Close")
             click("Discard")
             waitFor("Add a card")
-            waitFor { !UnsavedPages.any }
+            waitFor { app.container.forms.saveNow() && "la gare" !in File(app.folder, "form_drafts.json").readText() }
         }
     }
 

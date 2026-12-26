@@ -27,7 +27,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Checklist
+import androidx.compose.material.icons.outlined.EventRepeat
 import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
@@ -78,16 +81,22 @@ import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.AfterBreak
 import app.ouilearn.data.BackFromBreak
+import app.ouilearn.data.FormDraft
+import app.ouilearn.data.FormKind
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Offer
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.StudyDay
 import app.ouilearn.data.routineKind
 import app.ouilearn.ui.ConjugationRoute
+import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.GenderDrillRoute
 import app.ouilearn.ui.LessonRoute
+import app.ouilearn.ui.OwnTextRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.ReadingRoute
+import app.ouilearn.ui.RoutineGetRoute
+import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.Offers
 import app.ouilearn.ui.components.Panel
@@ -107,8 +116,13 @@ import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.reading.label
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
+import app.ouilearn.ui.res.action_discard
+import app.ouilearn.ui.res.draft_waiting
+import app.ouilearn.ui.res.edit_new_title
+import app.ouilearn.ui.res.edit_title
 import app.ouilearn.ui.res.gender_mode_round
 import app.ouilearn.ui.res.interval_spoken_minutes
+import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.offer_known_body
 import app.ouilearn.ui.res.offer_known_keep
 import app.ouilearn.ui.res.offer_known_show
@@ -119,10 +133,13 @@ import app.ouilearn.ui.res.offer_paused_leave
 import app.ouilearn.ui.res.offer_paused_line
 import app.ouilearn.ui.res.offer_paused_show
 import app.ouilearn.ui.res.offer_paused_title
+import app.ouilearn.ui.res.own_change
+import app.ouilearn.ui.res.own_new
 import app.ouilearn.ui.res.reading_form_press_one
 import app.ouilearn.ui.res.reading_known
 import app.ouilearn.ui.res.reading_known_why
 import app.ouilearn.ui.res.routine_kind_new_words
+import app.ouilearn.ui.res.routine_new
 import app.ouilearn.ui.res.today_ask_back_line
 import app.ouilearn.ui.res.today_ask_back_title
 import app.ouilearn.ui.res.today_ask_back_yes
@@ -156,6 +173,7 @@ import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -172,6 +190,9 @@ sealed interface Step {
 
     /** Whether to spread the [waiting] reviews after a long break as [plan] has it. The answer is kept with [from], the last answer before the break. */
     data class Spread(val plan: app.ouilearn.data.Spread, val waiting: Int, val from: Long) : Step
+
+    /** A card, a text, a list, or a routine's message that was being written when the app closed. */
+    data class ToDraft(val draft: FormDraft) : Step
 
     data class ToLesson(val lesson: Lesson, val unfinished: Boolean = false) : Step
 
@@ -218,10 +239,11 @@ data class Drill(val kind: RoutineKind, val tenses: Set<VerbTense> = emptySet(),
 data class TodaySteps(val next: Step?, val resume: Step?, val others: List<Step>)
 
 /**
- * Picks the steps: the questions about the reviews and the new words after a break, then an offer, then what the learner
- * chose today, then something unfinished, then on the first day [back] a very short text, then the
- * lesson or the text that fits. On a [wide] window what is unfinished stands under Continue, so it
- * is not the next step as well. Nothing done or read is ever unfinished, and nothing is named twice.
+ * Picks the steps: the questions about the reviews and the new words after a break, then an offer, then
+ * what was being written when the app closed, then what the learner chose today, then something
+ * unfinished, then on the first day [back] a very short text, then the lesson or the text that fits.
+ * On a [wide] window what is unfinished stands under Continue, so it is not the next step as well.
+ * Nothing done or read is ever unfinished, and nothing is named twice.
  */
 fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySteps {
     val lessons = ui.lessons
@@ -276,8 +298,9 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
         back?.askNewBack == true -> Step.NewBack(back.left, lessons.settings.let { AfterBreak.few(it.newPerDay, it.dailyGoal) })
         else -> null
     }
-    val next = asked ?: ui.offer?.let { Step.Offered(it) } ?: chosen ?: unfinished.firstOrNull().takeIf { !wide } ?: suggestion
-    val resume = unfinished.firstOrNull { it.key != next.key }.takeIf { wide }
+    val draft = ui.draft?.let { Step.ToDraft(it) }
+    val next = asked ?: ui.offer?.let { Step.Offered(it) } ?: draft.takeIf { !wide } ?: chosen ?: unfinished.firstOrNull().takeIf { !wide } ?: suggestion
+    val resume = (listOfNotNull(draft) + unfinished).firstOrNull { it.key != next.key }.takeIf { wide }
     val shown = setOf(next.key, resume?.key)
     // What is unfinished comes first here too, so picking something else on a phone doesn't lose it for the day.
     val others = listOfNotNull(
@@ -305,15 +328,16 @@ private val Step.key: Any
         is Step.Offered -> offer.key
         Step.NewWait, is Step.NewBack -> "new words"
         is Step.Spread -> "spread"
+        is Step.ToDraft -> "draft"
         is Step.ToLesson -> "lesson ${lesson.id}"
         is Step.ToText -> "text ${text.id}"
         is Step.ToDrill -> "drill ${drill.kind}"
     }
 
-/** How the choice of this step is kept for the day, or null for an offer. */
+/** How the choice of this step is kept for the day, or null for one that isn't the learner's to choose there. */
 internal val Step.activity: LastActivity?
     get() = when (this) {
-        is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread -> null
+        is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread, is Step.ToDraft -> null
         is Step.ToLesson -> LastActivity(ActivityKind.Lesson, lesson.id)
         is Step.ToText -> LastActivity(ActivityKind.Reading, text.id)
         is Step.ToDrill -> drill.activity
@@ -322,6 +346,12 @@ internal val Step.activity: LastActivity?
 internal val Step.route: Any?
     get() = when (this) {
         is Step.Offered, Step.NewWait, is Step.NewBack, is Step.Spread -> null
+        is Step.ToDraft -> when (draft.kind) {
+            FormKind.Card -> EditRoute(draft.of)
+            FormKind.Text -> OwnTextRoute(draft.of)
+            FormKind.List -> WordListRoute()
+            FormKind.Routine -> RoutineGetRoute()
+        }
         is Step.ToLesson -> LessonRoute(lesson.id)
         is Step.ToText -> ReadingRoute(text.id)
         is Step.ToDrill -> drill.route
@@ -329,7 +359,7 @@ internal val Step.route: Any?
 
 /** The learner has begun it and not come to its end. */
 internal val Step.leftOpen: Boolean
-    get() = this is Step.ToLesson && unfinished || this is Step.ToText && at != null
+    get() = this is Step.ToDraft || this is Step.ToLesson && unfinished || this is Step.ToText && at != null
 
 /** What the panel of [step] is called: **Next for you**, or **Not finished yet** in its place. */
 @Composable
@@ -383,6 +413,10 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
                 pluralStringResource(Res.plurals.offer_paused_line, offer.cards.size),
             )
         }
+        is Step.ToDraft -> {
+            val page = stringResource(step.draft.page)
+            StepText(step.draft.icon, page.takeIf { step.draft.name.isNotEmpty() }.orEmpty(), step.draft.name.ifEmpty { page }, stringResource(Res.string.draft_waiting))
+        }
         is Step.ToLesson -> {
             val lesson = step.lesson
             val point = ui.lessons.points.of(lesson.id)?.name(french)?.let { fr(it) }
@@ -429,6 +463,23 @@ private fun stepText(step: Step, ui: StepsUi, brief: Boolean = false, short: Boo
     }
 }
 
+/** What the page of this draft is called. */
+private val FormDraft.page: StringResource
+    get() = when (kind) {
+        FormKind.Card -> if (of == null) Res.string.edit_new_title else Res.string.edit_title
+        FormKind.Text -> if (of == null) Res.string.own_new else Res.string.own_change
+        FormKind.List -> Res.string.list_title
+        FormKind.Routine -> Res.string.routine_new
+    }
+
+private val FormDraft.icon: ImageVector
+    get() = when (kind) {
+        FormKind.Card -> Icons.Outlined.Style
+        FormKind.Text -> Icons.Outlined.AutoStories
+        FormKind.List -> Icons.Outlined.Checklist
+        FormKind.Routine -> Icons.Outlined.EventRepeat
+    }
+
 /** What a drill asks, or null when its name says it all. */
 @Composable
 private fun drillLine(drill: Drill): String? = when {
@@ -469,6 +520,7 @@ internal fun NextPanel(
     onOpen: (Any) -> Unit,
     onKnownWords: (level: String) -> Unit,
     onChoose: (Step) -> Unit,
+    onDiscard: (FormDraft) -> Unit,
     modifier: Modifier = Modifier,
     inset: Dp = Spacing.l,
     narrow: Boolean = false,
@@ -531,6 +583,7 @@ internal fun NextPanel(
                 Step.NewWait -> listOf(stringResource(Res.string.today_ask_new_yes))
                 is Step.NewBack -> listOf(stringResource(Res.string.today_ask_back_yes))
                 is Step.Spread -> listOf(stringResource(Res.string.today_ask_spread_yes))
+                is Step.ToDraft -> listOf(stringResource(Res.string.action_continue))
                 is Step.ToLesson ->
                     if (step.unfinished) listOf(stringResource(Res.string.today_keep_lesson), stringResource(Res.string.action_continue))
                     else listOf(stringResource(Res.string.today_start_lesson), stringResource(Res.string.trainer_start))
@@ -545,6 +598,7 @@ internal fun NextPanel(
                 step == Step.NewWait -> stringResource(Res.string.today_ask_new_no)
                 step is Step.Spread -> stringResource(Res.string.today_ask_spread_no)
                 asks -> stringResource(Res.string.today_not_yet)
+                step is Step.ToDraft -> stringResource(Res.string.action_discard)
                 others.isNotEmpty() -> stringResource(Res.string.today_else)
                 else -> null
             }
@@ -565,10 +619,11 @@ internal fun NextPanel(
                         }
                     }
                 }
-                if (second != null && asks) {
+                if (second != null && (asks || step is Step.ToDraft)) {
                     TextButton(
                         onClick = {
                             when {
+                                step is Step.ToDraft -> onDiscard(step.draft)
                                 offer != null -> offers.decline(offer)
                                 step == Step.NewWait -> offers.answerNewWait(false)
                                 step is Step.Spread -> offers.answerSpread(step.from, perDay = null)

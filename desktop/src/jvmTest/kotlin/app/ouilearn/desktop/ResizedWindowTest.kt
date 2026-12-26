@@ -61,8 +61,8 @@ class ResizedWindowTest {
     @Test
     fun aFormBeingWrittenStaysThroughEveryWidth() = window { _, resize ->
         val forms = listOf(
-            Triple("French", listOf("Browse", "Add a card"), listOf("Cancel", "Discard")),
-            Triple("Your list", listOf("Add a card", "Make cards from a list"), listOf("Close", "Discard")),
+            Triple("French", listOf("Browse", "Add a card"), listOf("Cancel")),
+            Triple("Your list", listOf("Add a card", "Make cards from a list"), listOf("Close")),
             Triple("The text", listOf("Learn", "Reading", "Add a text"), emptyList()),
         )
         for ((field, way, back) in forms) {

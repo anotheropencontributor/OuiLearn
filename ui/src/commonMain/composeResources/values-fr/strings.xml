@@ -751,8 +751,14 @@
     <string name="edit_example_alone">Ajoutez aussi la phrase en français. Sans elle, cette traduction n’est pas enregistrée.</string>
     <string name="edit_notes">Notes</string>
     <string name="edit_discard_title">Abandonner les modifications ?</string>
-    <string name="edit_discard_body">Vos modifications de cette carte n’ont pas été enregistrées.</string>
     <string name="action_discard">Abandonner</string>
+    <string name="draft_title">Pas encore enregistré</string>
+    <string name="draft_line">Brouillon · %1$s</string>
+    <string name="draft_changed_line">Brouillon · %1$s. La version enregistrée a changé depuis.</string>
+    <string name="draft_show">Afficher</string>
+    <string name="draft_kept">Brouillon gardé</string>
+    <string name="draft_discarded">Brouillon abandonné</string>
+    <string name="draft_waiting">Vous étiez en train de l’écrire, et ce n’est pas encore enregistré.</string>
 
     <string name="stats_streak">Objectif : jours d’affilée</string>
     <string name="stats_best_streak">Objectif : record</string>
@@ -1993,7 +1999,6 @@
     <string name="own_deleted">Texte supprimé</string>
     <string name="own_unchecked">OuiLearn n’a pas vérifié le français de ce texte.</string>
     <string name="own_source">Vous avez ajouté ce texte. OuiLearn n’en a pas vérifié le français.</string>
-    <string name="own_discard">Ce que vous avez écrit sur cette page n’a pas été enregistré.</string>
     <string name="own_same_title">Vous avez déjà un texte qui porte ce titre.</string>
     <string name="own_replace">Remplacer l’ancien</string>
     <string name="own_replaced">Ancien texte remplacé</string>
@@ -2710,7 +2715,7 @@
     <string name="desktop_minimize">Placer dans le Dock</string>
     <string name="desktop_zoom">Réduire/agrandir</string>
     <string name="desktop_quit">Quitter OuiLearn</string>
-    <string name="desktop_unsaved">Vous n’avez pas enregistré la carte, le texte ou la liste que vous étiez en train d’écrire. Ce travail sera perdu si OuiLearn se ferme maintenant.</string>
+    <string name="desktop_unsaved">OuiLearn n’a pas pu garder de brouillon de la carte, du texte, de la liste ou de la routine que vous étiez en train d’écrire. Ce travail sera perdu si OuiLearn se ferme maintenant.</string>
     <string name="desktop_text_bigger">Agrandir le texte</string>
     <string name="desktop_text_smaller">Réduire le texte</string>
     <string name="desktop_text_default">Taille du texte par défaut</string>

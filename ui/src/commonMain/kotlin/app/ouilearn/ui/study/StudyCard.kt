@@ -83,6 +83,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
@@ -95,6 +96,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.answer.CardPrompt
 import app.ouilearn.core.answer.Verdict
@@ -432,8 +434,15 @@ private fun CardLead(state: StudyUiState, scroll: ScrollState, least: Dp) {
     LaunchedEffect(target) {
         if (state.revealed || state.asksTyping) lead.animateTo(target, spec) else lead.snapTo(target)
     }
+    val moves = LocalAnimations.current
+    // The height is read as the page is laid out, so nothing is composed again on each frame of the movement.
     // The effect runs after a frame is drawn, so without a movement the new place is taken here.
-    Spacer(Modifier.height(if (LocalAnimations.current) lead.value else target))
+    Spacer(
+        Modifier.layout { _, room ->
+            val height = (if (moves) lead.value else target).roundToPx()
+            layout(room.minWidth, room.constrainHeight(height)) {}
+        },
+    )
 }
 
 /**

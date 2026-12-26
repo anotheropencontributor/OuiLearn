@@ -183,6 +183,18 @@ Each file has a `.sha256` file holding its checksum. Download both into the same
 
 If the check fails, download the file again. The checksum comes from the same release page, so it catches a broken or incomplete download.
 
+### Checking who made it
+
+From version 2.1.0 on, GitHub also keeps a signed record that each file was built by OuiLearn’s own workflow from the public source code. To check a file against it you need [GitHub’s command-line tool](https://cli.github.com), signed in to any GitHub account:
+
+`gh attestation verify OuiLearn-Windows-vX.Y.Z.msi --repo anotheropencontributor/OuiLearn`
+
+With your file’s name, it says that the verification succeeded, or that no record was found. It works the same on every system.
+
+The Android app is also signed with OuiLearn’s own key, the same for every version. Android checks this before each update. For the first install you can check it with `apksigner verify --print-certs OuiLearn-Android-vX.Y.Z.apk`, from the Android SDK. The SHA-256 of the certificate is:
+
+`937dcb7169a29c9f835032d92b0918844458218db953bd106a7ba7936f9a7801`
+
 ## More about the desktop app
 
 Its keyboard shortcuts, its tray icon, and the rest are in [DESKTOP.md](DESKTOP.md).

@@ -164,6 +164,8 @@ data class Settings(
     val speechRate: Float = 1.0f,
     val showExamples: Boolean = true,
     val showRegister: Boolean = true,
+    /** Vulgar and sexual meanings of ordinary words, on their cards and in searches. */
+    val showExplicit: Boolean = false,
     val showIntervals: Boolean = true,
     val cardTextScale: Float = 1.0f,
     val dayStartHour: Int = 4,

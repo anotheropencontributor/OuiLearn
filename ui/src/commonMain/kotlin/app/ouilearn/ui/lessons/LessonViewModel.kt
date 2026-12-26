@@ -84,6 +84,8 @@ data class LessonUi(
     val next: Lesson? = null,
     /** The name of the grammar point [next] is about, in the interface's language. */
     val nextPoint: GrammarPoint? = null,
+    /** The grammar point the lesson teaches, if it teaches one. */
+    val point: GrammarPoint? = null,
     val situations: List<Situation> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
     val readings: List<ReadingText> = emptyList(),
@@ -147,7 +149,8 @@ class LessonViewModel(
         val readings = content.reading().texts.filter { lesson.id in it.lessons }
         val topics = content.topics().filter { it.id in lesson.practice.topics }
         val before = library.filter { it.id in lesson.after }
-        _state.update { it.copy(situations = situations, mistakes = mistakes, readings = readings, topics = topics, before = before) }
+        val point = content.grammarPoints().of(lesson.id)
+        _state.update { it.copy(point = point, situations = situations, mistakes = mistakes, readings = readings, topics = topics, before = before) }
     }
 
     private suspend fun loadWords(lesson: Lesson) {

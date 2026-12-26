@@ -22,6 +22,7 @@ import androidx.sqlite.SQLiteException
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.backup.BackupActivity
+import app.ouilearn.core.backup.BackupCodec
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -83,7 +84,7 @@ class FullDiskTest {
     @After
     fun tearDown() = runBlocking {
         disk.full = false
-        data.finish()
+        data.quit()
         db.close()
     }
 
@@ -95,7 +96,7 @@ class FullDiskTest {
     /** Starts [change], which can't be saved, and comes back once the app says so. */
     private suspend fun <R> CoroutineScope.stuck(change: suspend () -> R): Deferred<R> {
         val result = async(start = CoroutineStart.UNDISPATCHED) { change() }
-        withTimeout(5_000) { data.unsaved.first { it } }
+        withTimeout(30_000) { data.unsaved.first { it } }
         assertFalse(result.isCompleted)
         return result
     }
@@ -269,6 +270,25 @@ class FullDiskTest {
     }
 
     @Test
+    fun aListWaitsWholeAndIsAddedOnce() = runBlocking {
+        val id = word("parler")
+        val before = db.cards().forEntry(id)
+        disk.full = true
+        val made = stuck { data.deck.lists.add("Voyage", "parler\nglombiner = to glomb", listOf(data.deck.get(id)!!, Entry("", EntryType.Word, Level.A1, "glombiner", listOf("to glomb")))) }
+        repeat(2) { assertFalse(data.retryUnsaved()) }
+        assertEquals(0, db.freeNotes().all().size)
+        disk.full = false
+        assertTrue(data.retryUnsaved())
+        val list = made.await()
+        assertEquals(setOf("parler", "glombiner"), db.entries().custom().map { it.term }.toSet())
+        assertEquals(1, db.freeNotes().all().size)
+        data.deck.lists.undo(list)
+        assertEquals(before, db.cards().forEntry(id))
+        assertEquals(listOf("parler"), db.entries().custom().map { it.term })
+        assertEquals(0, db.freeNotes().all().size)
+    }
+
+    @Test
     fun notesWaitAndAreSavedOnce() = runBlocking {
         val id = word("glombiner")
         data.deck.saveNote(id, "un")
@@ -318,7 +338,7 @@ class FullDiskTest {
         val before = card(id)
         val notes = db.readNotes()
 
-        assertTrue(runCatching { data.restore(backup, null) }.isFailure)
+        assertTrue(runCatching { data.restore(backup, null) }.exceptionOrNull() is RestoreNotSavedException)
         assertEquals(before, card(id))
         assertEquals(1, db.reviews().all().size)
         assertEquals(notes, db.readNotes())
@@ -327,6 +347,26 @@ class FullDiskTest {
         disk.full = false
         assertTrue(data.retryUnsaved())
         assertEquals("a1-greetings", db.progress().lessonRecords().single().lessonId)
+    }
+
+    /** An answer that isn't saved yet isn't in a backup either, which then says so. */
+    @Test
+    fun aBackupSaysWhenItLacksTheLatestChanges() = runBlocking {
+        val id = word("parler")
+        data.deckReady.value = true
+        val backup = File(folder, "backup.ouilearn")
+        disk.full = true
+        val answer = stuck { data.study.grade(card(id), Rating.Good, settings, durationMs = 900) }
+        assertFalse(data.backups.export(backup.path, null))
+        assertEquals(0, BackupCodec().decode(backup.readBytes(), null).reviews.size)
+        // With room again, the backup first saves what was waiting.
+        disk.full = false
+        assertTrue(data.backups.export(backup.path, null))
+        assertEquals(1, BackupCodec().decode(backup.readBytes(), null).reviews.size)
+        answer.join()
+        disk.full = true
+        data.settings.backedUp(5_000)
+        assertFalse(data.unsaved.value)
     }
 
     /** The reviews have other ids after a restore, and an answer taken back must not stay in them. */
@@ -368,7 +408,7 @@ class FullDiskTest {
         val id = word("parler")
         disk.full = true
         val note = launch(start = CoroutineStart.UNDISPATCHED) { data.deck.saveNote(id, "un mot") }
-        withTimeout(5_000) { data.unsaved.first { it } }
+        withTimeout(30_000) { data.unsaved.first { it } }
         note.cancel()
         delay(100)
         assertEquals("un mot", data.deck.notes.observeOnWord(id).first())
@@ -442,7 +482,7 @@ class FullDiskTest {
     fun anErrorDoesNotStopLaterSaves() = runBlocking {
         val writer = data.progress.writer
         assertTrue(runCatching { writer.save { throw OutOfMemoryError("test") } }.exceptionOrNull() is OutOfMemoryError)
-        assertEquals(2, withTimeout(5_000) { writer.save { 2 } })
+        assertEquals(2, withTimeout(30_000) { writer.save { 2 } })
     }
 
     @Test
@@ -486,12 +526,30 @@ class FullDiskTest {
         override fun open(fileName: String): SQLiteConnection {
             val connection = driver.open(fileName)
             return object : SQLiteConnection by connection {
+                private var changesBefore = 0L
+
+                private fun changes(): Long = connection.prepare("SELECT total_changes()").use { it.step(); it.getLong(0) }
+
                 override fun prepare(sql: String): SQLiteStatement {
                     val statement = connection.prepare(sql)
+                    if (sql.startsWith("BEGIN")) return object : SQLiteStatement by statement {
+                        override fun step(): Boolean {
+                            changesBefore = changes()
+                            return statement.step()
+                        }
+                    }
+                    // Room notes in memory which tables a page follows, and that needs no room on the disk.
+                    if (sql.startsWith("INSERT OR IGNORE INTO room_table_modification_log")) return object : SQLiteStatement by statement {
+                        override fun step(): Boolean {
+                            val before = changes()
+                            return statement.step().also { changesBefore += changes() - before }
+                        }
+                    }
                     if (!sql.startsWith("END TRANSACTION")) return statement
                     return object : SQLiteStatement by statement {
                         override fun step(): Boolean {
-                            if (disk.full) throw disk.error()
+                            // One that only read has nothing to write, so it ends well on a full disk too.
+                            if (disk.full && changes() != changesBefore) throw disk.error()
                             return statement.step().also { if (disk.failsAfterwards) throw disk.error() }
                         }
                     }

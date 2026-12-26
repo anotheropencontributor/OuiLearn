@@ -48,7 +48,8 @@ class CoursesTest {
     private var today = monday
     private fun now() = (today * 24 + 12) * 3_600_000L
     private val courses = Courses(notes, texts, ContentRepository(SourceAssets()), settings, ::now)
-    private val activity by lazy { testProgress(db) { today }.activity }
+    private val progress by lazy { testProgress(db) { today } }
+    private val activity get() = progress.activity
     private val routines by lazy { Routines(settings, activity, ::now, courses::weekOf) }
 
     private val weekdays = setOf(1, 2, 3, 4, 5)
@@ -68,8 +69,12 @@ class CoursesTest {
     @Before
     fun setUp() = runBlocking { settings.update { it.copy(onboarded = true, dayStartHour = 4, routine = mine) } }
 
+    // Progress is written in the background; closing the database under a write crashes SQLite.
     @After
-    fun tearDown() = db.close()
+    fun tearDown() = runBlocking {
+        progress.flush()
+        db.close()
+    }
 
     private suspend fun use(id: String, number: Int) = courses.get(id)!!.let { routines.use(it.week(number)!!.toUse(it.name, id)) }
     private suspend fun routine() = settings.current().routine

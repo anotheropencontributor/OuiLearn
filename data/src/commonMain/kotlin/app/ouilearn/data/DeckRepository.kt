@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Region
@@ -39,13 +40,15 @@ class DeckRepository(
     private val installer = DeckInstaller(db)
     private val kept = KeptLists()
     private val shownTerms = kept.list<Map<String, String>>()
-    private val taughtBeside = kept.list<Map<String, List<Alternative>>>()
+    private val taughtBeside = kept.list<Map<String, List<WordBeside>>>()
+    private val spellings = kept.list<Map<String, List<String>>>()
 
     val finder = WordFinder(db, content, kept)
     val answers = AnswerWords(db, content, kept)
     val trainers = TrainerWords(db, content, finder, kept)
     val notes = Notes(db, saver, content::idChanges)
     val own = OwnCards(db, settings, saver, kept, notes)
+    val lists = WordLists(db, settings, saver, kept, own, notes)
     val search = SearchTexts(db, kept)
 
     fun observe(id: String): Flow<Entry?> = db.entries().observe(id).map { it?.let { e -> decodeEntry(e.json) } }
@@ -78,14 +81,33 @@ class DeckRepository(
      * broue dans le toupet » for « être débordé ». A card lists what its own word has beside it, and
      * its page adds these, so the way back is there without every everyday word listing its regional ones.
      */
-    suspend fun taughtBeside(id: String): List<Alternative> = taughtBeside.get {
-        db.entries().withLinks().map { DeckParser.decodeEntry(it.json) }.filter { it.region != Region.All && !it.unlisted }
-            .flatMap { entry ->
-                val link = Alternative(entry.term, entry.register.takeIf { it != Register.Neutral }, entry.region, gender = entry.gender, card = entry.id)
-                entry.variants.mapNotNull { it.card }.distinct().map { it to link }
-            }
-            .groupBy({ it.first }, { it.second })
+    suspend fun taughtBeside(id: String): List<WordBeside> = taughtBeside.get {
+        val regional = db.entries().withLinks().map { DeckParser.decodeEntry(it.json) }.filter { it.region != Region.All && !it.unlisted }
+        val named = getAll(regional.flatMap { entry -> entry.variants.mapNotNull { it.card } }.distinct())
+        regional.flatMap { entry ->
+            entry.variants.groupBy { it.card }.mapNotNull { (card, names) -> named[card]?.let { it.id to WordBeside.of(entry, names, it) } }
+        }.groupBy({ it.first }, { it.second })
     }[id].orEmpty()
+
+    /**
+     * The cards that [entry]'s synonyms and opposites open, by the word as it is written there. Only
+     * the bundled cards count: a learner's own card may give the word any meaning. What a tap opens is
+     * all this decides, see [AlternativeCards].
+     */
+    suspend fun namedBeside(entry: Entry): Map<String, String> {
+        val named = entry.synonyms + entry.antonyms
+        if (named.isEmpty()) return emptyMap()
+        val ids = spellings.get {
+            db.entries().glosses().filterNot { it.id.startsWith(CUSTOM_PREFIX) }
+                .flatMap { word -> AlternativeCards.keys(word.term).map { it to word.id } }
+                .groupBy({ it.first }, { it.second })
+        }
+        val found = named.associateWith { alt -> AlternativeCards.lookups(alt).flatMap { ids[it].orEmpty() }.distinct() }
+        val cards = getAll(found.values.flatten().distinct())
+        return withContext(Dispatchers.Default) {
+            found.mapNotNull { (alt, ids) -> AlternativeCards.cardFor(alt, entry, ids.mapNotNull(cards::get))?.let { alt.term to it } }.toMap()
+        }
+    }
 
     fun observeNote(id: String): Flow<String?> = db.notes().observe(id)
 
@@ -115,8 +137,11 @@ class DeckRepository(
     fun observeTopicEntries(topic: String): Flow<List<EntryRow>> =
         db.topics().observeEntries(topic, Region.entries.map { it.name })
 
-    /** Installs the bundled decks that are new or have a newer version, and returns their IDs. */
-    suspend fun installBundledDecks(): List<String> = withContext(Dispatchers.IO) {
+    /**
+     * Installs the bundled decks that are new or have a newer version, and returns their IDs.
+     * [beforeUpdate] gets the ID of each deck that is there already, while its old version still is.
+     */
+    suspend fun installBundledDecks(beforeUpdate: suspend (deck: String) -> Unit = {}): List<String> = withContext(Dispatchers.IO) {
         val index = content.bundledDecks()
         // Settings and the database are stored apart, so a restore or a cleared database can leave
         // version numbers behind with no cards. An empty database always gets the decks again.
@@ -124,10 +149,12 @@ class DeckRepository(
         val updated = ArrayList<String>()
         for (file in index) {
             if ((installed[file.id] ?: 0) >= file.version) continue
+            if (file.id in installed) beforeUpdate(file.id)
             installer.install(DeckParser.parse(content.deckJson(file)))
             invalidateCaches()
-            settings.record { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }
+            // Before the version, so that closing the app in between leaves no word without its listening card.
             if (settings.current().listeningCards) db.cards().addListeningCards()
+            settings.record { it.copy(deckVersions = it.deckVersions + (file.id to file.version)) }
             updated += file.id
         }
         updated

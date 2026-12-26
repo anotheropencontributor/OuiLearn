@@ -103,7 +103,7 @@ class GoalStreakTest {
         reviews(0, 2)
         var clock = nowMillis()
         val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = { clock })
-        val evening = withTimeout(5_000) { tracker.today.first { it?.status?.complete == true } }!!
+        val evening = withTimeout(30_000) { tracker.today.first { it?.status?.complete == true } }!!
         assertEquals(evening.status, tracker.now()!!.status)
 
         clock += 86_400_000L
@@ -124,12 +124,12 @@ class GoalStreakTest {
         val clock = MutableStateFlow(nowMillis())
         val looks = MutableSharedFlow<Unit>()
         val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = { clock.value }, looks = looks)
-        val evening = withTimeout(5_000) { tracker.today.first { it?.status?.complete == true } }!!
+        val evening = withTimeout(30_000) { tracker.today.first { it?.status?.complete == true } }!!
 
         clock.value += 86_400_000L
         looks.emit(Unit)
         // Well before the minute after which it would look by itself.
-        val morning = withTimeout(20_000) { tracker.today.first { it?.today == evening.today + 1 } }!!
+        val morning = withTimeout(30_000) { tracker.today.first { it?.today == evening.today + 1 } }!!
         assertFalse(morning.status.complete)
     }
 

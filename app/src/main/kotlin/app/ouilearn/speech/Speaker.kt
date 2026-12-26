@@ -71,8 +71,7 @@ class AndroidSpeaker(private val context: Context) : Speaker {
         stop()
         val quiet = AudioHold(context) { stop() }
         try {
-            // During a call, say.
-            if (!quiet.held) return SpeechEnd.Stopped
+            if (!quiet.held) return SpeechEnd.Busy
             texts.forEachIndexed { i, text ->
                 onStart(i)
                 val end = CompletableDeferred<SpeechEnd>()

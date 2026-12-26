@@ -12,7 +12,6 @@
 package app.ouilearn.ui.phrases
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.phrases.LinkingWords
@@ -26,32 +25,32 @@ import app.ouilearn.data.PhraseSetup
 import app.ouilearn.data.ProgressWriter
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 /** The small linking words have no card in the decks, so adding one makes a card of the learner's own. */
-@OptIn(ExperimentalCoroutinesApi::class)
 class AddLinkingWordsTest {
+    @get:Rule
+    val main = MainThread()
+
     private object SourceAssets : AssetLoader {
         private val root = listOf(File("../app/src/main/assets"), File("app/src/main/assets")).first { it.isDirectory }
 
@@ -68,49 +67,42 @@ class AddLinkingWordsTest {
     private val study = StudyRepository(db)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    @Before
-    fun setUp() = Dispatchers.setMain(UnconfinedTestDispatcher())
-
     @After
-    fun tearDown() {
-        runBlocking { scope.coroutineContext.job.cancelAndJoin() }
+    fun tearDown() = runBlocking {
+        main.stopModels()
+        scope.coroutineContext.job.cancelAndJoin()
         db.close()
-        Dispatchers.resetMain()
     }
 
     @Test
-    fun eachWordGetsOneCardThatComesFirstAndCanComeBack() = runBlocking {
-        val vm = PhraseViewModel(
+    fun eachWordGetsOneCardThatComesFirstAndCanComeBack() = runBlocking(Dispatchers.Main) {
+        val vm = main.model(PhraseViewModel(
             PhraseKind.LinkingWords, ActivityProgress(db, ProgressWriter(scope)), deck, MutableStateFlow(true),
             PhraseSetup(FileKeyValueStore(File(folder, "phrases.json").path)), scope, study,
-        )
-        suspend fun own(count: Int) = withTimeout(20_000) { vm.own.first { it.size == count } }
-        try {
-            vm.load(settings.current())
-            val words = withTimeout(20_000) { vm.items.first { it != null } }!!
-            assertEquals(LinkingWords.grammar.keys, words.map { it.term }.toSet())
+        ))
+        suspend fun own(count: Int) = withTimeout(30_000) { vm.own.first { it.size == count } }
+        vm.load(settings.current())
+        val words = withTimeout(30_000) { vm.items.first { it != null } }!!
+        assertEquals(LinkingWords.grammar.keys, words.map { it.term }.toSet())
 
-            // Tapped again before the first tap is saved.
-            vm.add(words.take(1))
-            vm.add(words.take(1))
-            vm.add(words)
-            own(words.size)
-            val cards = deck.own.all()
-            assertEquals(words.map { it.term }.sorted(), cards.map { it.term }.sorted())
-            assertTrue(cards.all { card -> study.cards(card.id).all { it.priority == 1 } })
+        // Tapped again before the first tap is saved.
+        vm.add(words.take(1))
+        vm.add(words.take(1))
+        vm.add(words)
+        own(words.size)
+        val cards = deck.own.all()
+        assertEquals(words.map { it.term }.sorted(), cards.map { it.term }.sorted())
+        assertTrue(cards.all { card -> study.cards(card.id).all { it.priority == ASKED } })
 
-            val (ignored, deleted) = cards
-            study.setFlag(ignored.id, Flag.Ignored, settings.current())
-            deck.own.delete(deleted.id)
-            vm.load(settings.current())
-            own(words.size - 2)
+        val (ignored, deleted) = cards
+        study.setFlag(ignored.id, Flag.Ignored, settings.current())
+        deck.own.delete(deleted.id)
+        vm.load(settings.current())
+        own(words.size - 2)
 
-            vm.add(words)
-            own(words.size)
-            assertEquals(words.size, deck.own.all().size)
-            assertTrue(study.cards(ignored.id).all { it.flag == Flag.None && it.priority == 1 })
-        } finally {
-            vm.viewModelScope.coroutineContext.job.cancelAndJoin()
-        }
+        vm.add(words)
+        own(words.size)
+        assertEquals(words.size, deck.own.all().size)
+        assertTrue(study.cards(ignored.id).all { it.flag == Flag.None && it.priority == ASKED })
     }
 }

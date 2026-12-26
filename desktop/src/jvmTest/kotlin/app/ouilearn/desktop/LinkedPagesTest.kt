@@ -1,0 +1,331 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.saveable.LocalSaveableStateRegistry
+import androidx.compose.runtime.saveable.SaveableStateRegistry
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.SemanticsNodeInteractionCollection
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.test.withKeyDown
+import androidx.navigationevent.DirectNavigationEventInput
+import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
+import app.ouilearn.ui.Launch
+import app.ouilearn.ui.MOST_LINKED
+import app.ouilearn.ui.platform.commandIsMeta
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import kotlinx.coroutines.runBlocking
+
+/** Going from word to word, there and back. *facile* and *difficile* are each other's opposite, so their pages lead round in a circle. */
+@OptIn(ExperimentalTestApi::class)
+class LinkedPagesTest {
+    private val back = DirectNavigationEventInput()
+
+    @Test
+    fun backGoesOnePageAtATimeRoundACircle() = opened {
+        circle(1..4)
+        for (page in 3 downTo 1) {
+            click("Back")
+            waitFor(meaning(page))
+            assertEquals(page >= 3, shows(LEAVE))
+        }
+        click("Back")
+        waitFor(LIST)
+    }
+
+    @Test
+    fun fromTheThirdPageOneButtonLeavesThemAll() = opened {
+        circle(1..2)
+        assertFalse(shows(LEAVE))
+        circle(3..5)
+        click(LEAVE)
+        waitFor(LIST)
+        // The next row counts from the start.
+        circle(1..2)
+        assertFalse(shows(LEAVE))
+    }
+
+    @Test
+    fun aWordOfAnExampleIsPartOfTheRow() = opened {
+        circle(1..3)
+        val example = onAllNodes(hasText("C’est une question difficile.")).onFirst()
+        example.performScrollTo()
+        // Its words can be tapped once the word list is read.
+        waitUntil("the word's sheet", timeoutMillis = 30_000) {
+            example.performTouchInput { click(Offset(width * 0.38f, height / 2f)) }
+            waitForIdle()
+            shows("Open the word")
+        }
+        click("Open the word")
+        waitFor("une question")
+        assertTrue(shows(LEAVE))
+        click("Back")
+        waitFor(meaning(3))
+        // The word's sheet doesn't come back with the page.
+        assertFalse(shows("Open the word"))
+        click(LEAVE)
+        waitFor(LIST)
+    }
+
+    @Test
+    fun aLongRowKeepsItsLastPagesAndItsStart() = opened {
+        circle(1..MOST_LINKED + 5)
+        val last = MOST_LINKED + 5
+        // The page in front took the place of the ones before it past the limit.
+        click("Back")
+        waitFor(meaning(MOST_LINKED - 1))
+        circle(MOST_LINKED..last)
+        click(LEAVE)
+        waitFor(LIST)
+    }
+
+    /** A search opened over the row starts one of its own, and leaving that one leads back to the first. */
+    @Test
+    fun aSearchOverTheRowGoesBackToIt() = opened {
+        circle(1..3)
+        command(Key.K)
+        onAllNodes(hasSetTextAction()).onFirst().performTextInput("complexe")
+        click("complexe")
+        waitFor("complex, complicated")
+        assertFalse(shows(LEAVE))
+        click("compliqué")
+        waitFor("complicated, intricate, convoluted")
+        click("difficile")
+        waitFor(meaning(1))
+        click(LEAVE)
+        waitFor(LIST)
+        click("Back")
+        waitFor(meaning(3))
+        assertTrue(shows(LEAVE))
+        click("Back")
+        waitFor(meaning(2))
+        assertFalse(shows(LEAVE))
+    }
+
+    /** A tab keeps its row while another tab is open. */
+    @Test
+    fun aRowWaitsInItsTab() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Search words, lessons, and texts")
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("difficile")
+            // They open beside the list.
+            circle(1..4)
+            assertTrue(shows(LEAVE))
+            command(Key.Two)
+            waitUntil("Learn", timeoutMillis = 30_000) { !shows(LEAVE) }
+            command(Key.Three)
+            waitFor(meaning(4))
+            waitFor(LEAVE)
+            paneBack()
+            waitFor(meaning(3))
+            clickLast("facile")
+            waitFor(LEAVE)
+            click(LEAVE)
+            waitFor(LIST)
+            // The word the row began on is still beside its list.
+            waitFor(meaning(1))
+        }
+    }
+
+    /** A note on a word is typed as the learner leaves, on a page that is open twice. */
+    @Test
+    fun aHalfTypedNoteIsKeptOnEveryWayOut() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        fun note() = runBlocking { app.container.deck.notesFor(listOf("lx-difficile-adj")).values.singleOrNull() }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.LookUp("difficile"), onLaunchHandled = {}) }
+            waitFor(LIST)
+            circle(1..3)
+            click("Add a note")
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("comme difficult")
+            click(LEAVE)
+            waitFor(LIST)
+            waitUntil("the note", timeoutMillis = 30_000) { note() == "comme difficult" }
+            circle(1..3)
+            click("Edit note")
+            onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("deux f")
+            click("Back")
+            click("Back")
+            waitFor("deux f")
+            assertEquals("deux f", note())
+        }
+    }
+
+    /** A session waits at the same card, with its answer still shown. */
+    @Test
+    fun theRowLeadsBackToTheSessionItBeganIn() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        runBlocking { app.container.study.prioritise("lx-difficile-adj") }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+            click("Show answer")
+            waitFor(GRADE)
+            click("More options")
+            click("Open full entry")
+            waitFor("Add a note")
+            circle(2..3)
+            click(LEAVE)
+            waitFor(GRADE)
+            waitFor(meaning(1))
+        }
+    }
+
+    private fun DesktopComposeUiTest.command(key: Key) {
+        onRoot().performKeyInput { withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) { pressKey(key) } }
+        waitForIdle()
+    }
+
+    @Test
+    fun besideAListTheRowKeepsToItsPane() = opened(width = 1440) {
+        circle(1..2)
+        // The list is still there, and the word picked in it is the page the row began on.
+        assertTrue(shows(LIST))
+        assertFalse(shows(LEAVE))
+        circle(3..4)
+        click(LEAVE)
+        waitFor(meaning(1))
+        assertTrue(shows(LIST))
+        circle(2..3)
+        for (page in 2 downTo 1) {
+            paneBack()
+            waitFor(meaning(page))
+        }
+        assertEquals(1, onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().size)
+        // Esc and a back swipe take the pane's pages first, then the list.
+        circle(2..2)
+        runOnIdle { back.backCompleted() }
+        waitFor(meaning(1))
+        assertTrue(shows(LIST))
+        // Picking the word in the list goes back to it from wherever its links led.
+        circle(2..2)
+        onAllNodes(hasText("difficile") and hasClickAction() and !hasSetTextAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+        waitFor(meaning(1))
+        assertEquals(1, onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().size)
+    }
+
+    /** What Android puts aside when it closes the app holds the word beside the list, not every one looked at before it. */
+    @Test
+    fun walkingThroughTheListLeavesNothingBehind() = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        val saved = SaveableStateRegistry(null) { true }
+        fun keysIn(value: Any?): List<String> = when (value) {
+            is Map<*, *> -> value.flatMap { (key, inside) -> listOf(key.toString()) + keysIn(inside) }
+            is Iterable<*> -> value.flatMap(::keysIn)
+            is State<*> -> keysIn(value.value)
+            else -> emptyList()
+        }
+        /** The words whose pages are still among what is saved. */
+        fun kept() = keysIn(saved.performSave()).count { "word:" in it }
+        runDesktopComposeUiTest(width = 1440, height = 915) {
+            setContent {
+                CompositionLocalProvider(LocalSaveableStateRegistry provides saved) {
+                    Screens(app, launch = Launch.LookUp("faire"), onLaunchHandled = {})
+                }
+            }
+            waitFor(LIST)
+            click("faire")
+            fun walk(key: Key, times: Int) = repeat(times) {
+                onRoot().performKeyInput { pressKey(key) }
+                waitForIdle()
+            }
+            walk(Key.DirectionDown, 1)
+            val once = runOnIdle { kept() }
+            assertTrue(once > 0, "nothing of the word beside the list is saved")
+            walk(Key.DirectionDown, 12)
+            walk(Key.DirectionUp, 12)
+            assertEquals(once, runOnIdle { kept() }, "it grows with each word")
+        }
+    }
+
+    /** Opens the pages numbered [pages]: the odd ones are *difficile*, from the list first, the even ones *facile*. */
+    private fun DesktopComposeUiTest.circle(pages: IntRange) = pages.forEach {
+        val name = if (it % 2 == 1) "difficile" else "facile"
+        // Beside a list, the word's own row there has the same name.
+        if (it > 1) clickLast(name) else click(name)
+        waitFor(meaning(it))
+    }
+
+    private fun meaning(page: Int) = if (page % 2 == 1) "choosy, fussy, picky" else "easy, simple"
+
+    private fun opened(width: Int = 412, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = width, height = 915) {
+            setContent {
+                val dispatcher = LocalNavigationEventDispatcherOwner.current!!.navigationEventDispatcher
+                DisposableEffect(dispatcher) {
+                    dispatcher.addInput(back)
+                    onDispose { dispatcher.removeInput(back) }
+                }
+                Screens(app, launch = Launch.LookUp("difficile"), onLaunchHandled = {})
+            }
+            waitFor(LIST)
+            test()
+        }
+    }
+
+    private fun DesktopComposeUiTest.shows(text: String) =
+        onAllNodes(hasText(text, substring = true) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
+
+    private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil(text, timeoutMillis = 30_000) { shows(text) }
+
+    /** The arrow of the pane, which is to the right of the list's own. */
+    private fun DesktopComposeUiTest.paneBack() {
+        val arrows = onAllNodes(hasContentDescription("Back") and hasClickAction())
+        val lefts = arrows.fetchSemanticsNodes().map { it.boundsInRoot.left }
+        arrows[lefts.indexOf(lefts.max())].performSemanticsAction(SemanticsActions.OnClick)
+        waitForIdle()
+    }
+
+    private fun DesktopComposeUiTest.clickLast(name: String) = click(name) { onLast() }
+
+    private fun DesktopComposeUiTest.click(name: String, which: SemanticsNodeInteractionCollection.() -> SemanticsNodeInteraction = { onFirst() }) {
+        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction() and !hasSetTextAction()
+        waitUntil(name, timeoutMillis = 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+        val _ = runCatching { onAllNodes(button).which().performScrollTo() }
+        onAllNodes(button).which().performSemanticsAction(SemanticsActions.OnClick)
+        waitForIdle()
+    }
+
+    private companion object {
+        const val LEAVE = "Back to where you started"
+
+        /** One of the grades a session offers once the answer shows. */
+        const val GRADE = "Again, comes back in 1 minute"
+
+        /** The search field of the list the row starts on. */
+        const val LIST = "Clear search"
+    }
+}

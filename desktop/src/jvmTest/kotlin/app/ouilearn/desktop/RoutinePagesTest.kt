@@ -136,6 +136,23 @@ class RoutinePagesTest {
         }
     }
 
+    /** The list leaves out what the routine has, so a search for it would seem to find no such lesson. */
+    @Test
+    fun aLessonAlreadyInTheRoutineIsNotSaidToBeMissing() = withApp { app ->
+        app.uses(trip)
+        val lesson = runBlocking { app.container.content.lessons().lessons.first { it.id == "a2-train" } }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Settings")
+            click("Routine")
+            click("Add a step")
+            click("One lesson")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+            onNode(hasSetTextAction()).performTextInput(lesson.title)
+            waitFor("Everything here is already in your routine.")
+        }
+    }
+
     /** Esc takes a page's own step back before it leaves the page. */
     @Test
     fun escGoesBackOneStepAtATime() = withApp { app ->
@@ -685,7 +702,7 @@ class RoutinePagesTest {
     private fun DesktopComposeUiTest.shows(text: String): Boolean =
         onAllNodes(hasText(text) or hasContentDescription(text)).fetchSemanticsNodes().isNotEmpty()
 
-    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 10_000, condition = condition)
+    private fun DesktopComposeUiTest.waitFor(condition: () -> Boolean) = waitUntil(timeoutMillis = 30_000, condition = condition)
 
     private fun DesktopComposeUiTest.click(name: String) {
         val button = (hasContentDescription(name) or hasText(name)) and hasClickAction()

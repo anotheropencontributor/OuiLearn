@@ -82,6 +82,9 @@ class AppData(
     override val lessonProgress = progress.lessons
     override val activityProgress = progress.activity
 
+    /** Whether this start had to finish a restore. */
+    private var restoreFinished = false
+
     init {
         // Read once here, before the routine follows it, so every screen has progress from its
         // first frame and the routine never sees an empty day that then fills up.
@@ -89,6 +92,8 @@ class AppData(
             runBlockingIo {
                 beforeLoad()
                 progress.load()
+                // Before any page reads the settings, or a restore made in setup would ask for everything again.
+                restoreFinished = finishRestore()
             }
         } catch (e: Exception) {
             // Nothing else has read the database yet, so it can close, and be opened again later.
@@ -108,6 +113,11 @@ class AppData(
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
+
+    init {
+        if (restoreFinished) forgetPlaces()
+    }
+
     override val deckReady = MutableStateFlow(false)
     private val looks = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
@@ -141,20 +151,25 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not move progress to renamed IDs", e)
         }
+        // An update brings the learner only the sentences it adds. One that was there before and isn't among
+        // the new cards was taken out of them, or its lesson passed while Sentences as cards was off.
+        var known = emptySet<String>()
         val installed = try {
-            deck.installBundledDecks()
+            deck.installBundledDecks { id ->
+                if (id == DeckRepository.SENTENCES_DECK) {
+                    val renamed = content.idChanges().entries
+                    known = database.entries().idsInDeck(id).mapTo(HashSet(), renamed::current)
+                }
+            }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             log("Could not install the decks", e)
             if (!hasCards()) return@launch
             emptyList()
         }
-        try {
-            splitter.run()
-        } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            log("Could not copy progress to the cards that were split", e)
-        }
+        // The cards are split by the region in the settings, so a restore that still misses its own comes first.
+        if (finishRestore()) settingsCameLate()
+        tried("copy progress to the cards that were split") { if (settings.isRestoring()) finishRestoreLater() else splitter.run() }
         deckReady.value = true
         try {
             deck.own.refreshSearchTexts()
@@ -162,11 +177,10 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not refresh the search text of the learner's own cards", e)
         }
-        // Only when the sentences arrive or change: on every start it would put back a sentence the
-        // learner took out of their new cards.
+        // Only when the sentences arrive or change, so that a start that brings nothing costs nothing.
         if (DeckRepository.SENTENCES_DECK in installed) {
             try {
-                addPassedLessonSentences()
+                addPassedLessonSentences(except = known)
             } catch (e: Exception) {
                 if (e is CancellationException) throw e
                 log("Could not add the sentences of passed lessons", e)
@@ -187,7 +201,7 @@ class AppData(
      */
     override suspend fun restore(source: String, password: CharArray?): Int = replacingData {
         routine.beforeRestore()
-        backups.import(source, password) {
+        backups.import(source, password, replaced = ::forgetPlaces) {
             // The backup is in by now, so a step that fails is left to the next start.
             // A backup from an older version can use IDs that have been renamed since.
             val moved = tried("move progress to renamed IDs") { ids.update() }
@@ -196,11 +210,43 @@ class AppData(
             val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
             // A backup made before the days the goal was met were kept has them worked out from its reviews.
             tried("work out the days the daily goal was met") { routine.catchUpDays() }
-            triageHistory.clear()
-            lastActivity.clear()
-            readingPositions.clear()
             moved && split && added
         }
+    }
+
+    /** Takes the settings of a restore that was closed after its cards were in. Returns whether there were any. */
+    private suspend fun finishRestore(): Boolean {
+        var taken = false
+        tried("take the settings of a restored backup") {
+            if (settings.isRestoring()) taken = settings.finishRestore(progress.activity.restored())
+        }
+        return taken
+    }
+
+    /**
+     * Tries again until there is room, as a restore that wasn't cut short does. What the learner changes
+     * in Settings meanwhile waits behind it, or the backup's settings would replace it on the next start.
+     */
+    private fun finishRestoreLater() = scope.launch {
+        tried("take the settings of a restored backup") {
+            if (writer.save { settings.finishRestore(progress.activity.restored()) }) settingsCameLate()
+        }
+    }
+
+    /** What a restore does by its settings, for those taken after the decks were installed. */
+    private suspend fun settingsCameLate() {
+        forgetPlaces()
+        tried("add the cards the restored settings ask for") {
+            if (settings.current().listeningCards) study.addListeningCards()
+            addPassedLessonSentences()
+        }
+    }
+
+    /** What the device keeps about progress that a restore or a reset has replaced. */
+    private fun forgetPlaces() {
+        triageHistory.clear()
+        lastActivity.clear()
+        readingPositions.clear()
     }
 
     /** Runs a step that may fail, and says whether it worked. */
@@ -216,18 +262,16 @@ class AppData(
     /**
      * Puts the sentences of passed lessons in the new cards when Sentences as cards is on. Lessons
      * passed before an update that brought the setting, or in a restored backup, would otherwise
-     * never give theirs; sentences already there are left as they are.
+     * never give theirs; sentences already there are left as they are, and so are those in [except].
      */
-    suspend fun addPassedLessonSentences() {
-        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed)
+    suspend fun addPassedLessonSentences(except: Set<String> = emptySet()) {
+        if (settings.current().lessonCards) study.addLessonSentences(lessonProgress.passed, except)
     }
 
     /** Back to a fresh install; the platform then shows setup again. */
     override suspend fun resetEverything() = replacingData {
         backups.reset()
-        triageHistory.clear()
-        lastActivity.clear()
-        readingPositions.clear()
+        forgetPlaces()
         conjugationSetup.clear()
         phraseSetup.clear()
         genderSetup.clear()

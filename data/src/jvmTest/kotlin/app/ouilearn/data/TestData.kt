@@ -21,27 +21,28 @@ import java.io.File
 import java.nio.file.Files
 import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.job
 
 /** A database that lives only for one test, on the same SQLite the desktop build would use. */
 fun memoryDatabase(): OuiDatabase =
     OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
         .setDriver(BundledSQLiteDriver())
-        .setQueryCoroutineContext(Dispatchers.IO)
+        .setQueryCoroutineContext(Watched)
         .build()
 
 /** A database in [file], opened as the desktop does. */
 fun fileDatabase(file: File): OuiDatabase =
     OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(file.absolutePath))
         .setDriver(OuiDatabase.limitWal(BundledSQLiteDriver()))
-        .setQueryCoroutineContext(Dispatchers.IO)
+        .setQueryCoroutineContext(Watched)
         .build()
 
 /** The progress stores on [db], saving in the background as the app does. */
 fun testProgress(db: OuiDatabase, today: () -> Long = { todayEpochDay() }) =
-    Progress(db, CoroutineScope(SupervisorJob() + Dispatchers.IO), today)
+    Progress(db, CoroutineScope(SupervisorJob() + Watched), today)
 
 /**
  * An hour of the day that is twelve hours away. A test that goes by the real clock starts its study
@@ -49,13 +50,28 @@ fun testProgress(db: OuiDatabase, today: () -> Long = { todayEpochDay() }) =
  */
 fun farHour(): Int = (LocalTime.now().hour + 12) % 24
 
+/** Waits for a later time by the clock, so that of two things saved one is the newer. */
+suspend fun aLaterTime() {
+    val before = nowMillis()
+    while (nowMillis() <= before) delay(1)
+}
+
+/**
+ * Ends the app as quitting does, and waits until nothing of it reads the database. Room closes a database
+ * that is still being read, and SQLite then crashes and takes every other test with it.
+ */
+suspend fun AppData.quit() {
+    finish()
+    scope.coroutineContext.job.cancelAndJoin()
+}
+
 /** A folder that is deleted when the JVM exits. */
 fun tempDir(): File = Files.createTempDirectory("ouilearn").toFile().apply { deleteOnExit() }
 
 /** A settings store in its own file, so each test starts from the defaults. */
 fun testSettingsStore(): DataStore<Preferences> {
     val file = File(tempDir(), "settings.preferences_pb")
-    return PreferenceDataStoreFactory.create(produceFile = { file })
+    return PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + Watched), produceFile = { file })
 }
 
 /** Reads the app's bundled assets straight from the source tree, as the APK would hold them. */

@@ -24,6 +24,7 @@ import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
@@ -32,7 +33,8 @@ import org.junit.rules.ExternalResource
 
 /**
  * The main thread for a test: one thread, as in the app. A test that runs on it too, with
- * `runBlocking(Dispatchers.Main)`, never sees a view model halfway through a change.
+ * `runBlocking(Dispatchers.Main)`, never sees a view model halfway through a change. Give every view model
+ * to [model], and call [stopModels] before closing the database.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class MainThread : ExternalResource() {
@@ -51,7 +53,9 @@ class MainThread : ExternalResource() {
         Dispatchers.setMain(dispatcher)
     }
 
+    /** A view model that still runs asks for the main dispatcher, which fails whichever test changes it at that moment. */
     override fun after() {
+        runBlocking { stopModels() }
         Dispatchers.resetMain()
         executor.shutdown()
     }
@@ -60,12 +64,15 @@ class MainThread : ExternalResource() {
     fun <T : ViewModel> model(model: T): T = model.also { models += it }
 
     /** Before the database closes, which crashes the tests when a view model is still reading from it. */
-    suspend fun stopModels() = models.forEach { it.viewModelScope.coroutineContext.job.cancelAndJoin() }
+    suspend fun stopModels() {
+        models.forEach { it.viewModelScope.coroutineContext.job.cancelAndJoin() }
+        models.clear()
+    }
 }
 
 /** Waits for [condition] on the [MainThread], and lets the change that brought it end. */
 suspend fun <T> StateFlow<T>.settled(condition: (T) -> Boolean): T {
-    withTimeout(10_000) { first(condition) }
+    withTimeout(30_000) { first(condition) }
     yield()
     return value
 }

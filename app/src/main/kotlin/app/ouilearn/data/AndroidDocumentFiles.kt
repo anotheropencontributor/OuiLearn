@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import android.content.ContentResolver
 import android.net.Uri
+import android.provider.OpenableColumns
 import java.io.ByteArrayOutputStream
 import java.io.InputStream
 
@@ -20,6 +21,13 @@ import java.io.InputStream
 class AndroidDocumentFiles(private val resolver: ContentResolver) : DocumentFiles<String> {
     override fun readStart(file: String, limit: Int): ByteArray =
         resolver.openInputStream(Uri.parse(file))?.use { it.readUpTo(limit) } ?: error("Cannot open the selected file")
+
+    override fun nameOf(file: String): String = try {
+        resolver.query(Uri.parse(file), arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+    } catch (_: RuntimeException) {
+        // The app that has the file answers this, and may do it badly.
+        null
+    }.orEmpty()
 
     override fun write(file: String, bytes: ByteArray) {
         // "wt" truncates, so a shorter backup doesn't leave the end of a longer one behind.

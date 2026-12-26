@@ -151,11 +151,11 @@ object SharedWords {
 
     /**
      * [entry] as the picture shows it, or null when it can't go there: a sentence or an expression, a
-     * word too long for its card, or one with a crude or a vulgar meaning. A word of the [heavy]
+     * word too long for its card, or one with an explicit or a vulgar meaning. A word of the [heavy]
      * topics or with a meaning like theirs, or one that means something else without its plural, is a spare one.
      */
     fun of(entry: Entry, heavy: Set<String> = emptySet()): SharedWord? {
-        if (entry.type != EntryType.Word || entry.unlisted || entry.crude.isNotEmpty() || entry.register in HIDDEN) return null
+        if (entry.type != EntryType.Word || entry.unlisted || entry.explicitWarning || entry.register in HIDDEN) return null
         val french = withArticle(entry)
         if (french.length > LONGEST || french.any { it == '/' || it == '(' || it == '-' && entry.term.startsWith('-') }) return null
         val meaning = entry.en.firstOrNull().orEmpty()

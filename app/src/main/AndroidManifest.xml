@@ -51,7 +51,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- Sharing a word or phrase to OuiLearn looks it up. -->
+            <!-- Sharing a word or phrase to OuiLearn looks it up. A text file is read as if its text were shared. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />

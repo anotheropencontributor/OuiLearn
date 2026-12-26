@@ -35,6 +35,7 @@ import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.reading.ReadingText
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.LessonProgress
+import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.GroupHeading
@@ -134,7 +135,7 @@ fun GrammarPointScreen(
     val ui by vm.state.collectAsStateWithLifecycle()
     val french = frenchUi()
     if (onBack != null) ComeInWith(ready = ui != null)
-    PageScaffold(topBar = { BackBar(ui?.point?.title(french).orEmpty(), onBack) }) { padding ->
+    PageScaffold(topBar = { BackBar(ui?.point?.title(french).orEmpty(), onBack) { LeaveLinksButton() } }) { padding ->
         val shown = ui ?: return@PageScaffold
         val scroll = rememberScrollState()
         ScrollCueBox(

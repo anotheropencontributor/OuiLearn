@@ -610,6 +610,16 @@ internal fun ShortTextPanel(text: ReadingText, onOpen: (Any) -> Unit, modifier: 
 
 private const val QUOTE_LINES = 2
 
+/** How many lines the whole of [text] takes in a [ShortTextPanel] of this [width]. */
+@Composable
+internal fun shortTextLines(text: ReadingText, width: Dp): Int {
+    val quote = fr(quoteFrom(text, lines = 0, whole = true))
+    val measurer = rememberTextMeasurer()
+    val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
+    val room = with(LocalDensity.current) { Constraints(maxWidth = (width - Spacing.l * 2 - Spacing.m).roundToPx().coerceAtLeast(0)) }
+    return remember(quote, style, room, measurer) { measurer.measure(quote, style, constraints = room).lineCount }
+}
+
 /** « 2 minutes to read », or in [brief] « 2 minutes ». */
 @Composable
 private fun readingTime(text: ReadingText, brief: Boolean): String =

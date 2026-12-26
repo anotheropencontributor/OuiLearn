@@ -294,7 +294,7 @@ FRANCE_ONLY = {("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "n
                ("piaf", "nom"), ("titi", "nom"), ("plumard", "nom"), ("fayot", "nom"), ("beauf", "nom"),
                ("pogne", "nom"), ("flemmard", "nom"), ("nem", "nom"), ("bosseur", "nom"),
                ("pépée", "nom"), ("monospace", "nom"), ("footing", "nom"), ("feignant", "nom"),
-               ("craque", "nom"), ("coquard", "nom"), ("chiqué", "nom"), ("tif", "nom"),
+               ("coquard", "nom"), ("chiqué", "nom"), ("tif", "nom"),
                ("malabar", "nom"), ("nénette", "nom"), ("dérouillée", "nom"), ("fixette", "nom"),
                ("taulier", "nom"), ("charlot", "nom"), ("santiag", "nom"), ("placeur", "nom"),
                ("moutard", "nom"), ("rouste", "nom"), ("troquet", "nom"), ("bidasse", "nom"),
@@ -1706,6 +1706,9 @@ SYNONYM_FIXES = {
     ("orthodoxe", "déviationniste"): None,
     ("hareng", "mac"): None,
     ("maquereau", "mac"): None,
+    # They would give away a meaning that shows only with the explicit ones (tools/explicit_meanings.tsv).
+    ("maquereau", "proxénète"): None,
+    ("jules", "proxénète"): None,
     ("émeraude", "smaragdin"): None,
     ("morpion", "morbaque"): None,
     ("toxicomane", "tox"): None,
@@ -1877,7 +1880,7 @@ SYNONYM_FIXES = {
     ("astronomique", "mirobolant"): {"term": "mirobolant", "register": "familier"},
     ("aisselle", "dessous de bras"): {"term": "dessous de bras", "register": "familier"},
     ("aphrodisiaque", "tue-l'amour"): {"term": "tue-l'amour", "register": "familier"},
-    ("gaule", "trique"): {"term": "trique", "register": "familier"},
+    ("gaule", "trique"): None,
     ("remue-ménage", "chambard"): {"term": "chambard", "register": "familier"},
     ("irascible", "soupe au lait"): {"term": "soupe au lait", "register": "familier"},
     ("pastis", "pastaga"): {"term": "pastaga", "register": "familier"},
@@ -3186,13 +3189,13 @@ PLURAL_NOTES = {
 }
 # Notes on a card that teaches a harmless meaning of a word that is an insult elsewhere.
 WARNING_NOTES = {
-    "gosse": "In Québec, « gosse » is a vulgar word for a testicle: say « enfant » or « jeune » there.",
+    "gosse": "In Québec, say « enfant » or « jeune ».",
     "tapette": "Said of a person, « tapette » is a homophobic slur, and a strong one in Québec. "
                "For the tool, « une tapette à mouches » is always safe.",
     "bamboula": "Said of a person, « bamboula » is a racist slur.",
     "chien": "« Une chienne » is a female dog; said of a woman, it is a vulgar insult.",
-    "chatte": "« Un chat » is the usual word for any cat. « Chatte » is also vulgar slang for the vulva, "
-              "so take care with it out of context.",
+    "chatte": "« Un chat » is the usual word for any cat.",
+    "baiser": "As a verb, « baiser » is vulgar today: to kiss someone is « embrasser ».",
 }
 
 

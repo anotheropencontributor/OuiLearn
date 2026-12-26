@@ -1,0 +1,53 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+
+/** The two ways to ask the computer for a setting that Java can't read: a command, and the desktop portal. */
+object SystemQuestion {
+    /**
+     * What [command] prints, or null when it says no, as `reg` and `defaults` do for a value that
+     * isn't set. Throws when the command can't be started or takes more than two seconds.
+     */
+    fun output(command: List<String>): String? {
+        val process = ProcessBuilder(command).redirectError(ProcessBuilder.Redirect.DISCARD).start()
+        try {
+            // Each answer is one short line, well within what the pipe holds before the program has to wait.
+            if (!process.waitFor(2, TimeUnit.SECONDS)) throw IOException("${command.first()} didn't answer in time")
+            return process.inputStream.bufferedReader().readText().takeIf { process.exitValue() == 0 }
+        } finally {
+            process.destroyForcibly()
+            val _ = runCatching {
+                process.outputStream.close()
+                process.inputStream.close()
+            }
+        }
+    }
+
+    @Volatile
+    private var settings: SettingsPortal? = null
+
+    /** One connection to the portal for as long as it works, opened at the first question. */
+    fun portal(namespace: String, key: String): String? {
+        val open = settings ?: synchronized(this) { settings ?: SettingsPortal.connect().also { settings = it } }
+        return try {
+            open.setting(namespace, key)
+        } catch (e: Exception) {
+            // Connect again next time, in case the bus went away.
+            settings = null
+            open.close()
+            throw e
+        }
+    }
+}

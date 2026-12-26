@@ -126,7 +126,7 @@ class CardSplitterTest {
         db.reviews().insert(ReviewEntity(0, "fin-de-semaine", Direction.Recognition, reviewedAt = now - 17 * day, rating = 3, CardState.Review, intervalMinutes = 1, durationMs = 2_000))
         split()
         assertEquals(listOf("fin-de-semaine"), db.reviews().all().map { it.entryId })
-        assertEquals("it doesn't use up today's new cards", emptyList<String>(), db.cards().metSince(now - day))
+        assertEquals("it doesn't use up today's new cards", emptyList<String>(), db.cards().metSince(now - day, now + day))
         assertEquals(0, StudyRepository(db).observeDueCount(settings.current(), now).first())
     }
 
@@ -290,7 +290,7 @@ class CardSplitterTest {
             app.start().join()
             assertEquals("learned after the reset, so it is its own word", CardState.New, state("week-end"))
         } finally {
-            app.finish()
+            app.quit()
             app.database.close()
         }
     }

@@ -79,6 +79,7 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
 import app.ouilearn.ui.components.AnswerKeys
+import app.ouilearn.ui.components.ExplicitMeanings
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.centredPage
@@ -387,6 +388,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                         textAlign = TextAlign.Center,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    if (ui.settings.showExplicit) ExplicitMeanings(entry.explicit, TextAlign.Center)
                     if (large) about(Modifier.padding(top = 16.dp))
                 }
             }

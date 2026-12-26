@@ -1,9 +1,13 @@
 version: 2
+# A new version waits a week before its pull request, since a harmful one is mostly found and taken
+# down within days. Security updates don't wait.
 updates:
   - package-ecosystem: gradle
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
     groups:
       androidx:
         patterns: ["androidx.*", "com.android.*"]
@@ -15,15 +19,29 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
 
   # Steps shared by CI and releases. Dependabot only reads .github/workflows from "/".
   - package-ecosystem: github-actions
     directory: /.github/actions/android
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
 
   # Steps shared by the iOS workflows.
   - package-ecosystem: github-actions
     directory: /.github/actions/ios
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7
+
+  # Python-Markdown, for the install guide in the Release workflow.
+  - package-ecosystem: pip
+    directory: /tools
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7

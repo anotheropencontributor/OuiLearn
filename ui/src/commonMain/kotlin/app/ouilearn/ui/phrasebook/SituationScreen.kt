@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.phrasebook
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.NotePage
+import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MoreButton
@@ -63,12 +65,14 @@ import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.res.situation_progress
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -142,6 +146,8 @@ data class SituationUi(
     val lessons: List<Lesson> = emptyList(),
     val queued: Set<String> = emptySet(),
     val untouched: Set<String> = emptySet(),
+    /** For each expression, the cards of the other ways to say it, by what they are. */
+    val beside: Map<String, Map<String, String>> = emptyMap(),
 )
 
 class SituationViewModel(
@@ -186,6 +192,7 @@ class SituationViewModel(
             val situation = content.situations().firstOrNull { it.id == id } ?: return@launch
             val all = deck.trainers.situationEntries().filter { id in it.uses }
             val lessons = content.lessons().lessons.filter { id in it.situations }
+            val beside = all.associate { it.id to deck.namedBeside(it) }
             combine(settingsRepo.settings, visits) { settings, _ -> settings }.collect { settings ->
                 val entries = all
                     .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
@@ -196,6 +203,7 @@ class SituationViewModel(
                         situation, entries, settings, lessons,
                         queued = prev?.queued.orEmpty(),
                         untouched = entries.map { it.id }.toSet() - touched,
+                        beside = beside,
                     )
                 }
             }
@@ -352,13 +360,18 @@ private fun ExpressionCard(entry: Entry, s: SituationUi, vm: SituationViewModel,
             val more = alternatives(entry, s.settings)
             if (more.isNotEmpty()) {
                 val room = width?.minus(32.dp)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     more.forEach { alt ->
-                        // Its tags go to the next line with it.
-                        FlowRow(modifier = Modifier.flowItem(room), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                            Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.flowItem(room))
-                            alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
-                            RegionTag(alt.region)
+                        val card = alt.card ?: s.beside[entry.id]?.get(alt.term)
+                        val opens = if (card == null) Modifier else Modifier.clip(MaterialTheme.shapes.small).clickable(role = Role.Button) { onOpenEntry(card) }.heightIn(min = 48.dp)
+                        Row(opens.flowItem(room), verticalAlignment = Alignment.CenterVertically) {
+                            // Its tags go to the next line with it.
+                            FlowRow(Modifier.weight(1f, fill = false), horizontalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+                                Text(fr(alt.term), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.flowItem(room))
+                                alt.register?.takeIf { it != Register.Neutral }?.let { RegisterTag(it) }
+                                RegionTag(alt.region)
+                            }
+                            if (card != null) Chevron(Modifier.padding(start = 8.dp))
                         }
                     }
                 }

@@ -26,7 +26,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
@@ -35,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.noteStart
+import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.grouped
@@ -43,15 +48,23 @@ import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.keep_text_cards
 import app.ouilearn.ui.res.keep_text_confirm
 import app.ouilearn.ui.res.keep_text_title
 import app.ouilearn.ui.res.keep_text_too_long
 import app.ouilearn.ui.res.note_too_long
 import org.jetbrains.compose.resources.stringResource
 
-/** Asks whether to make a note of a text shared from another app, and opens it with its ID. */
+/** Asks whether to make a note of a text shared from another app, and opens it with its ID. One that looks like a list of words can become cards. */
 @Composable
-fun KeepTextDialog(notes: OpenNotes, onOpen: (String) -> Unit) {
+fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Unit) {
+    // Android may close the app while the learner copies something elsewhere, and the question then comes back
+    // with the page. What is too long for a note isn't kept: there is nothing to answer about it.
+    var saved by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(notes) {
+        if (notes.shared == null) notes.shared = saved
+        snapshotFlow { notes.shared }.collect { asked -> saved = asked?.takeIf { it.length <= NoteLimits.TEXT } }
+    }
     val text = notes.shared ?: return
     val name = rememberFullDay()
     val close = { notes.shared = null }
@@ -75,7 +88,18 @@ fun KeepTextDialog(notes: OpenNotes, onOpen: (String) -> Unit) {
                 },
             ) { Text(stringResource(Res.string.keep_text_confirm)) }
         },
-        dismissButton = { TextButton(onClick = close) { Text(stringResource(Res.string.action_cancel)) } },
+        dismissButton = {
+            TextButton(onClick = close) { Text(stringResource(Res.string.action_cancel)) }
+            if (WordList.isLikely(text)) {
+                TextButton(
+                    onClick = {
+                        close()
+                        notes.receive(text)
+                        onCards()
+                    },
+                ) { Text(stringResource(Res.string.keep_text_cards)) }
+            }
+        },
     )
 }
 

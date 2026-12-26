@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
@@ -401,8 +402,8 @@ private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onD
 
 /** What stands at the foot of the page, under what scrolls. */
 @Composable
-internal fun Foot(content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.fillMaxWidth().padding(horizontal = Spacing.l, vertical = Spacing.m),
+internal fun Foot(side: Dp = Spacing.l, content: @Composable ColumnScope.() -> Unit) = Column(
+    Modifier.fillMaxWidth().padding(horizontal = side, vertical = Spacing.m),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(Spacing.s),
     content = content,

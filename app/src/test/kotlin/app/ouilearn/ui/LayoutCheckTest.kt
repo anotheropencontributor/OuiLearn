@@ -927,11 +927,6 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
             val suffix = if (i > 0) "-layer$i" else ""
             val file = "%02d-%s%s".format(++shot, name, suffix)
             File(out, "$file.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            // A smaller copy that CI prints into the log, for reading without the artifact.
-            val small = Bitmap.createScaledBitmap(bitmap, bitmap.width * 2 / 3, bitmap.height * 2 / 3, true)
-            File(out, "small").apply { mkdirs() }.resolve("$file.jpg").outputStream().use {
-                small.compress(Bitmap.CompressFormat.JPEG, 70, it)
-            }
         }
         checkText(name)
     }

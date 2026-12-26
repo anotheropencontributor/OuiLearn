@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.WordKind
+import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.text.Homophones
@@ -35,13 +36,14 @@ data class TypedWord(val term: String, val meanings: List<String>, val differenc
 /** What a learner's typed answer can be, besides the card's own word: another word with its meaning, a form, or a word like it. */
 class AnswerWords internal constructor(private val db: OuiDatabase, private val content: ContentRepository, kept: KeptLists) {
     private val meanings = kept.list<Map<String, List<Meaning>>>()
+    private val oppositeOf = kept.list<Map<String, Set<String>>>()
 
     /**
      * Other French words whose first English meaning matches one of this entry's meanings, so a
      * typed « débuter » for "to begin" counts as another way to say it rather than a mistake. The
      * word has to be of the same kind: « boire », to drink, is not another way to say « boisson »,
-     * a drink. The learner's own cards say too little about their kind, so they match any. A word the
-     * card lists as its opposite is never one, even when the two share an English word.
+     * a drink. The learner's own cards say too little about their kind, so they match any. An
+     * opposite is never one, whichever of the two cards lists it: « ci » and « là » are both "here".
      */
     suspend fun sameMeaning(entry: Entry): List<String> {
         val index = meanings.get(context = Dispatchers.IO) {
@@ -50,7 +52,11 @@ class AnswerWords internal constructor(private val db: OuiDatabase, private val 
             }
         }
         val kind = if (entry.id.startsWith(CUSTOM_PREFIX)) null else WordKind.of(entry)
-        val opposites = entry.antonyms.map { it.term }
+        val named = oppositeOf.get {
+            db.entries().withOpposites().map { DeckParser.decodeEntry(it.json) }
+                .flatMap { card -> card.antonyms.map { it.term to card.term } }.groupBy({ it.first }, { it.second }).mapValues { it.value.toSet() }
+        }
+        val opposites = named[entry.term].orEmpty() + entry.antonyms.map { it.term }
         return meaningKeys(entry)
             .flatMap { index[it].orEmpty() }.filter { kind == null || it.kind == null || it.kind == kind }
             .map { it.term }.plus(content.wordDifferences().eitherFor(entry.id)).distinct().filter { it != entry.term && it !in opposites }

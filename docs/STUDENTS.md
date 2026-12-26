@@ -48,6 +48,8 @@ When a new week starts, Today says so. Open your routine there and choose the bu
 
 Your teacher may also send you a text to read. In Learn, open **Reading**, choose **Add a text**, and paste the whole message. It stays under **Your texts**.
 
+If your teacher sends a list of words, open Browse, choose **Add a card**, then **Make cards from a list**, and paste it. You see the card each word gives before you add them. You need version 2.1.0 or later.
+
 ## Your progress is yours
 
 Nothing you do in the app is sent to your teacher or anyone else. If you want to show how you are doing, **Share my progress** on the Progress page makes a picture.

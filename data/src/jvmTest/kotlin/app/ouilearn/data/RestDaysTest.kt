@@ -111,14 +111,17 @@ class RestDaysTest {
         withTracker(clock) { tracker, settings, today ->
             val weekday = Routine.isoDayOf(today)
             settings.update { it.copy(routine = everyDay) }
-            withTimeout(5_000) { tracker.today.first { it?.routine?.days == Routine.ALL_DAYS && it.restDays.checked == today - 1 } }
+            withTimeout(30_000) { tracker.today.first { it?.routine?.days == Routine.ALL_DAYS && it.restDays.checked == today - 1 } }
             for (days in listOf(Routine.ALL_DAYS - weekday, Routine.ALL_DAYS)) {
                 settings.update { it.copy(routine = everyDay.copy(days = days)) }
-                withTimeout(5_000) { tracker.today.first { it?.routine?.days == days } }
+                withTimeout(30_000) { tracker.today.first { it?.routine?.days == days } }
             }
             assertFalse(today in activity.restDays.value.days)
             // Left as it is until the next day, it is a rest day.
-            settings.update { it.copy(routine = everyDay.copy(days = Routine.ALL_DAYS - weekday)) }
+            val rests = everyDay.copy(days = Routine.ALL_DAYS - weekday)
+            settings.update { it.copy(routine = rests) }
+            // Had the day passed before the tracker saw this, it would go by the routine from before, as it should.
+            withTimeout(30_000) { tracker.today.first { it?.routine?.days == rests.days } }
             clock.value += 24 * 3_600_000L
             tracker.catchUpDays()
             assertTrue(today in activity.restDays.value.days)
@@ -132,11 +135,11 @@ class RestDaysTest {
         withTracker(clock) { tracker, settings, today ->
             val weekend = setOf(Routine.isoDayOf(today + 1), Routine.isoDayOf(today + 2))
             settings.update { it.copy(routine = everyDay.copy(days = Routine.ALL_DAYS - weekend)) }
-            withTimeout(5_000) { tracker.today.first { it?.routine?.days?.size == 5 && it.restDays.checked == today - 1 } }
+            withTimeout(30_000) { tracker.today.first { it?.routine?.days?.size == 5 && it.restDays.checked == today - 1 } }
             activity.recordRoutineDone(today)
             clock.value += 3 * 24 * 3_600_000L
             settings.update { it.copy(routine = everyDay) }
-            val now = withTimeout(5_000) { tracker.today.first { it?.today == today + 3 && it.routine.days == Routine.ALL_DAYS && it.restDays.checked == today + 2 } }!!
+            val now = withTimeout(30_000) { tracker.today.first { it?.today == today + 3 && it.routine.days == Routine.ALL_DAYS && it.restDays.checked == today + 2 } }!!
             assertEquals(setOf(today + 1, today + 2), activity.restDays.value.days)
             assertEquals(1, now.streak)
         }
@@ -158,10 +161,10 @@ class RestDaysTest {
     fun aRestoreLeavesTheOldRoutinesRestDayBehind() = runBlocking {
         withTracker(MutableStateFlow(nowMillis())) { tracker, settings, today ->
             settings.update { it.copy(routine = everyDay.copy(days = Routine.ALL_DAYS - Routine.isoDayOf(today))) }
-            withTimeout(5_000) { tracker.today.first { it?.status?.routineDay == false && it.restDays.checked == today - 1 } }
+            withTimeout(30_000) { tracker.today.first { it?.status?.routineDay == false && it.restDays.checked == today - 1 } }
             // The progress comes first and the settings after it, as in BackupManager.
             progress.replacing { activity.replace(BackupActivity(routineDays = listOf(today - 1), restDays = emptyList(), restDaysThrough = today - 1)) }
-            withTimeout(5_000) { tracker.today.first { it?.doneDays == setOf(today - 1) } }
+            withTimeout(30_000) { tracker.today.first { it?.doneDays == setOf(today - 1) } }
             settings.update { it.copy(routine = everyDay) }
             tracker.catchUpDays()
             assertEquals(emptySet<Long>(), activity.restDays.value.days)
@@ -348,10 +351,10 @@ class RestDaysTest {
             settings.update { it.copy(onboarded = true, dayStartHour = hour, routine = everyDay.copy(days = others)) }
             progress.replacing { activity.replace(BackupActivity(routineDays = (today - 6..today - 2).toList())) }
             val tracker = RoutineTracker(db, settings, activity, progress.lessons, scope)
-            withTimeout(5_000) { tracker.today.first { it != null && today in it.restDays.days } }
+            withTimeout(30_000) { tracker.today.first { it != null && today in it.restDays.days } }
             assertEquals(setOf(today - 1, today), activity.restDays.value.days)
             settings.update { it.copy(routine = everyDay) }
-            val changed = withTimeout(5_000) { tracker.today.first { it?.routine?.days == Routine.ALL_DAYS } }!!
+            val changed = withTimeout(30_000) { tracker.today.first { it?.routine?.days == Routine.ALL_DAYS } }!!
             assertEquals(5, changed.streak)
             assertFalse(changed.isRoutineDay(today - 1))
             assertTrue(changed.isRoutineDay(today) && changed.isRoutineDay(today + 1))

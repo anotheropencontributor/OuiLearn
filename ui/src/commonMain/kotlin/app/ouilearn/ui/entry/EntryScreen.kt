@@ -78,6 +78,7 @@ import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.FreeNoteEntity
 import app.ouilearn.ui.EditRoute
+import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.Chevron
@@ -95,6 +96,7 @@ import app.ouilearn.ui.components.OverviewButton
 import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.OverviewSection
 import app.ouilearn.ui.components.PageScaffold
+import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.ScreenBar
 import app.ouilearn.ui.components.ScrollCueBox
@@ -108,6 +110,7 @@ import app.ouilearn.ui.components.overviewShown
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.feedback.rememberFeedback
+import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.notes.NoteRows
 import app.ouilearn.ui.notes.NoteTooLong
@@ -138,6 +141,7 @@ import app.ouilearn.ui.res.section_my_note
 import app.ouilearn.ui.res.stats_reviews
 import app.ouilearn.ui.res.study_add_note
 import app.ouilearn.ui.res.study_edit_note
+import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -203,6 +207,10 @@ class EntryViewModel(
     private val _participleLink = MutableStateFlow<ParticipleLink?>(null)
     val participleLink: StateFlow<ParticipleLink?> = _participleLink.asStateFlow()
 
+    private val _askable = MutableStateFlow(false)
+    /** Whether Conjugation can ask about this verb. */
+    val askable: StateFlow<Boolean> = _askable.asStateFlow()
+
     private var deleted = false
 
     init {
@@ -224,7 +232,8 @@ class EntryViewModel(
             }
             _verbHomographs.value = homographs
             _participleLink.value = participleLink(entry)
-            _places.value = EntryPlaces(deck.finder.sentences.of(id, settingsRepo.current().startLevel), situations)
+            _places.value = EntryPlaces(deck.finder.sentences.of(id, settingsRepo.current().startLevel), situations, content.topics().filter { id in it.entries })
+            _askable.value = isVerb && deck.trainers.conjugationVerbs(settingsRepo.current(), allLevels = true).any { it.infinitive == entry.term }
         }
     }
 
@@ -312,14 +321,18 @@ fun EntryScreen(
     onOpenLink: (AppLink) -> Unit = {},
     onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
     onOpenNote: (Any) -> Unit = {},
+    /** Opens the setting that shows explicit meanings. */
+    onExplicitSetting: () -> Unit = {},
     onNoteFocusChanged: (Boolean) -> Unit = {},
     inPane: Boolean = false,
+    /** Beside a list, the way back to the word shown there before this one. */
+    onPaneBack: (() -> Unit)? = null,
 ) {
     if (inPane) {
         // Beside the Browse list the word has the pane to itself, in one column.
-        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = true)
+        EntryPage(id, beside = false, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onExplicitSetting, onNoteFocusChanged, inPane = true, onPaneBack)
     } else {
-        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onNoteFocusChanged, inPane = false) }
+        OverviewFrame { beside -> EntryPage(id, beside, onBack, onEdit, onOpenLink, onOpenText, onOpenNote, onExplicitSetting, onNoteFocusChanged, inPane = false, barBack = onBack) }
     }
 }
 
@@ -333,13 +346,17 @@ private fun EntryPage(
     onOpenLink: (AppLink) -> Unit,
     onOpenText: (id: String, paragraph: Int) -> Unit,
     onOpenNote: (Any) -> Unit,
+    onExplicitSetting: () -> Unit,
     onNoteFocusChanged: (Boolean) -> Unit,
     inPane: Boolean,
+    barBack: (() -> Unit)?,
 ) {
     val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val places by vm.places.collectAsStateWithLifecycle()
     val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()
+    val french = frenchUi()
+    val askable by vm.askable.collectAsStateWithLifecycle()
     val participleLink by vm.participleLink.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
@@ -353,6 +370,7 @@ private fun EntryPage(
             ScreenBar(
                 "",
                 actions = {
+                    LeaveLinksButton()
                     WriteNoteButton(NotePage(NoteLinkKind.Entry, id))
                     OverviewButton()
                     if (!vm.custom) {
@@ -383,16 +401,16 @@ private fun EntryPage(
                         }
                     }
                 },
-                onBack = if (inPane) null else onBack,
+                onBack = barBack,
             ) { barActions ->
                 TopAppBar(
                     title = {},
-                    // Beside the Browse list there is nothing to go back to: the list stays in view.
+                    // The first word beside a list has nothing to go back to: the list stays in view.
                     navigationIcon = {
-                        if (!inPane) {
+                        if (barBack != null) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Tip(stringResource(Res.string.action_back)) {
-                                    IconButton(onClick = onBack) {
+                                    IconButton(onClick = barBack) {
                                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
                                     }
                                 }
@@ -418,7 +436,7 @@ private fun EntryPage(
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom)
-                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true)
+                            EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, onExplicitSetting = onExplicitSetting)
                         }
                     }
                     EntryStanding(state, entry, own = vm.custom, onAdd = { vm.learn() }, onMark = { vm.flag(it) })
@@ -437,6 +455,14 @@ private fun EntryPage(
                             under = { WordNoteRows(notes, onOpenNote) },
                         )
                     }
+                    // What is read from the lessons and texts comes later than the word on a slow phone. Everything it
+                    // brings stands under the synonyms and opposites, so none of them moves away from a finger.
+                    SelectableText(parts = true) {
+                        EntryDetails(
+                            entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false,
+                            onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
+                        )
+                    }
                     places?.let {
                         val bare = vm.custom && entry.examples.isEmpty()
                         // With a mouse, the text of the page can be selected and copied.
@@ -449,11 +475,12 @@ private fun EntryPage(
                     }
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs)
-                            EntryDetails(
-                                entry, state.settings, { vm.speak(it) }, meanings = emptyList(), forms = false,
-                                onOpenEntry = { id, term -> onOpenLink(AppLink(LinkKind.Word, id, term)) },
+                            RelatedLinks(
+                                stringResource(Res.string.topics_title),
+                                places?.topics.orEmpty().map { AppLink(LinkKind.Topic, it.id, it.title(french)) },
+                                onOpenLink,
                             )
+                            if (verbHomographs.isNotEmpty()) VerbForms(verbHomographs) { onOpenLink(AppLink(LinkKind.Word, it.id, it.term)) }
                             participleLink?.let { link -> ParticipleRow(link) { onOpenLink(AppLink(LinkKind.Word, link.linkId, link.term)) } }
                             val headTerm = entry.term
                             val conjugation = remember(headTerm, entry.pos) {
@@ -467,6 +494,7 @@ private fun EntryPage(
                                     // A word only the other region uses still gets its English.
                                     englishGloss = ConjugationVerb.glossFor(entry.en, headTerm, state.settings.region)
                                         ?: ConjugationVerb.glossFor(entry.en, headTerm),
+                                    onPractise = if (askable) ({ onOpenLink(AppLink(LinkKind.Verb, headTerm, headTerm)) }) else null,
                                 )
                             }
                         }
@@ -594,20 +622,10 @@ private fun MyNote(note: String, notes: WordNotes, onOpenNote: (Any) -> Unit, on
 
 /** « Also a form of être (to be) », for a word spelled like a verb's form. */
 @Composable
-private fun VerbForms(verbs: List<app.ouilearn.core.text.MarkWord>) {
-    val summary = verbs.map { w -> if (w.gloss.isNotBlank()) "${fr(w.term)} (${en(w.gloss)})" else fr(w.term) }.joinToString(", ")
-    androidx.compose.material3.Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
-        shape = MaterialTheme.shapes.medium,
-        border = panelOutline(),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Text(
-            stringResource(Res.string.entry_also_verb_form, summary),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-        )
+private fun VerbForms(verbs: List<app.ouilearn.core.text.MarkWord>, onOpen: (app.ouilearn.core.text.MarkWord) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    verbs.forEach { w ->
+        val verb = if (w.gloss.isNotBlank()) "${fr(w.term)} (${en(w.gloss)})" else fr(w.term)
+        OtherCardRow(stringResource(Res.string.entry_also_verb_form, verb)) { onOpen(w) }
     }
 }
 
@@ -709,6 +727,12 @@ private fun ParticipleRow(link: ParticipleLink, onOpen: () -> Unit) {
         link.noun -> stringResource(Res.string.entry_participle_noun, link.term, link.participle)
         else -> stringResource(Res.string.entry_participle_adjective, link.term, link.participle)
     }
+    OtherCardRow(text, onOpen)
+}
+
+/** A line about a card close to this one, which a tap opens. */
+@Composable
+private fun OtherCardRow(text: String, onOpen: () -> Unit) {
     val presses = remember { MutableInteractionSource() }
     androidx.compose.material3.Surface(
         onClick = onOpen,

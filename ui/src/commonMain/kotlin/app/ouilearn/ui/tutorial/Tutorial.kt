@@ -79,6 +79,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -152,6 +153,10 @@ private val tourPages = listOf(
     Page(Res.string.tour_settings_title, Res.string.tour_settings_body, tabIndex = 4, tabLabel = Res.string.nav_settings),
 ) + if (pointsWithMouse()) listOf(Page(Res.string.tour_keys_title, Res.string.tour_keys_body, tabIndex = -1, tabLabel = null)) else emptyList()
 
+/** The page of the tour about the tab at [index], for a learner on page [from] who opens that tab: the same one if it is about it. */
+internal fun tourPageAbout(index: Int, from: Int): Int =
+    if (tourPages.getOrNull(from)?.tabIndex == index) from else tourPages.indexOfFirst { it.tabIndex == index }.coerceAtLeast(0)
+
 /** How many pages the tour has, so Settings can say it without a number written into a string. */
 internal val TOUR_PAGES: Int get() = tourPages.size
 
@@ -203,7 +208,8 @@ internal fun tourText(body: String): AnnotatedString = buildAnnotatedString {
  * A short tour of the tabs, shown once after setup and opened again from Settings. Every page can be skipped. Where
  * [tabAt] knows where a page's tab sits in the sidebar (in window coordinates), the card stands
  * beside it with a pointer, on the side away from the sidebar ([sidebarRight]); otherwise it is
- * docked near the bottom.
+ * docked near the bottom. [at] is the page it is on, for whoever shows it to keep while another page
+ * covers the tour, or to turn it.
  */
 @Composable
 fun TutorialDialog(
@@ -213,12 +219,13 @@ fun TutorialDialog(
     sidebarRight: Boolean = false,
     tabOrder: List<Int> = listOf(0, 1, 2, 3, 4),
     swipesBetweenTabs: Boolean = true,
+    at: MutableIntState = rememberSaveable { mutableIntStateOf(0) },
 ) {
     // The tour goes left to right along the tab bar, wherever a platform puts each tab.
     val pages = remember(tabOrder) {
         tourPages.sortedBy { if (it.tabIndex < 0) tabOrder.size else tabOrder.indexOf(it.tabIndex) }
     }
-    var page by rememberSaveable { mutableIntStateOf(0) }
+    var page by at
     val animate = LocalAnimations.current
     val speed = LocalAnimationSpeed.current
     val showTab by rememberUpdatedState(onShowTab)

@@ -10,6 +10,7 @@
     <string name="action_next">Suivant</string>
     <string name="action_cancel">Annuler</string>
     <string name="action_close">Fermer</string>
+    <string name="action_leave_links">Revenir au point de départ</string>
     <string name="action_continue">Continuer</string>
     <string name="action_delete">Supprimer</string>
     <string name="action_done">Terminé</string>
@@ -246,6 +247,7 @@
     <string name="today_short_text">Texte court</string>
     <string name="today_minute">Quand vous avez une minute</string>
     <string name="today_your_words">Vos mots jusqu’ici</string>
+    <string name="today_expressions">Des expressions de votre niveau</string>
     <string name="today_back_title">Quel plaisir de vous revoir</string>
     <plurals name="today_back_line">
         <item quantity="one">%1$d carte vous attend.</item>
@@ -456,7 +458,7 @@
     <string name="flag_shaky_action">À vérifier</string>
     <string name="flag_ignored_action">Ne plus afficher</string>
 
-    <string name="section_regional">En France et au Québec</string>
+    <string name="alternative_for">Pour « %1$s »</string>
     <string name="section_other_ways">Synonymes</string>
     <string name="section_opposites">Contraires</string>
     <string name="section_examples">Exemples</string>
@@ -509,6 +511,7 @@
     <string name="rewards_topics_none">Choisissez un thème pour voir ici les révisions de ses mots</string>
     <string name="conjugation_summary">Auxiliaire : %1$s · Participe passé : %2$s</string>
     <string name="conjugation_no_compound_tenses">Pas de temps composés : le participe passé ne s’emploie pas.</string>
+    <string name="conjugation_practise">S’entraîner sur ce verbe</string>
     <string name="conjugation_other_forms">Autres formes</string>
     <string name="conjugation_show">Afficher la conjugaison</string>
     <string name="conjugation_hide">Masquer la conjugaison</string>
@@ -707,6 +710,7 @@
     <string name="edit_region">Où on le dit</string>
     <string name="edit_example_fr">Phrase d’exemple (français)</string>
     <string name="edit_example_en">Traduction de l’exemple</string>
+    <string name="edit_example_alone">Ajoutez aussi la phrase en français. Sans elle, cette traduction n’est pas enregistrée.</string>
     <string name="edit_notes">Notes</string>
     <string name="edit_discard_title">Abandonner les modifications ?</string>
     <string name="edit_discard_body">Vos modifications de cette carte n’ont pas été enregistrées.</string>
@@ -884,7 +888,7 @@
 
     <string name="settings_region_primary">Votre français</string>
     <string name="settings_show_other_region">Afficher les équivalents régionaux</string>
-    <string name="settings_show_other_region_help">Voir côte à côte, sur chaque carte, les équivalents employés au Québec et en France</string>
+    <string name="settings_show_other_region_help">Inclure les mots, les expressions et les exemples de l’autre région, chacun avec son étiquette</string>
     <string name="settings_study_other_region">Étudier les cartes propres à l’autre région</string>
     <string name="settings_study_other_region_help">Inclure les mots et expressions propres à l’autre région. Sinon, ils restent dans Parcourir et les thèmes, marqués comme exclus, et vous pouvez inclure chacun depuis sa page.</string>
     <string name="settings_tts_unavailable">Les réglages de synthèse vocale ne sont pas disponibles sur cet appareil</string>
@@ -936,6 +940,8 @@
     <string name="settings_show_examples">Afficher les exemples</string>
     <string name="settings_show_register">Afficher les registres</string>
     <string name="settings_show_register_help">Des étiquettes comme soutenu, courant ou familier</string>
+    <string name="settings_show_explicit">Afficher les sens explicites</string>
+    <string name="settings_show_explicit_help">Certains mots courants ont aussi un sens vulgaire ou sexuel. L’afficher sur leurs cartes, et trouver le mot par ce sens dans Parcourir et avec Chercher. Sinon, une carte prévient seulement quand le mot peut facilement être mal compris.</string>
     <string name="settings_show_intervals">Afficher la prochaine révision sur les boutons</string>
     <string name="settings_text_size">Taille du texte des cartes</string>
     <string name="settings_pronunciation">Audio et son</string>
@@ -996,6 +1002,7 @@
     <string name="backup_confirm_body">Votre progression, votre historique, vos propres cartes et vos réglages seront remplacés par ceux de la sauvegarde. Vos notes restent, et celles de la sauvegarde s’y ajoutent. Pensez à exporter une sauvegarde avant.</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
+    <string name="backup_incomplete">Sauvegarde enregistrée sans vos derniers changements. Votre appareil ne les a pas encore enregistrés et manque peut-être d’espace.</string>
     <string name="backup_imported">Sauvegarde restaurée</string>
     <plurals name="backup_imported_notes_kept">
         <item quantity="one">Sauvegarde restaurée. %1$s note qui n’y était pas a été conservée.</item>
@@ -1005,6 +1012,7 @@
     <string name="backup_failed">Impossible d’écrire le fichier</string>
     <string name="backup_unreadable">Impossible de lire ce fichier</string>
     <string name="backup_unsupported">Ce n’est pas une sauvegarde OuiLearn, ou elle vient d’une version plus récente</string>
+    <string name="restore_not_saved">Impossible de restaurer la sauvegarde. Rien n’a été modifié. Votre appareil manque peut-être d’espace.</string>
     <string name="anki_export">Exporter vers Anki</string>
     <string name="anki_export_help">Un fichier texte qu’Anki peut importer (Fichier → Importer)</string>
     <string name="anki_exported">Fichier Anki enregistré</string>
@@ -1022,7 +1030,7 @@
     <string name="about_credits">Réalisé avec</string>
     <!-- About: credits. Library and licence names stay as they are in every language. -->
     <string name="about_credit_lexique">Lexique 4.15 : fréquences, genres et formes des mots (B. New, C. Pallier et al.)</string>
-    <string name="about_credit_wiktionary">Contributeurs du Wiktionary : traductions, exemples, synonymes, via Kaikki.org / wiktextract (T. Ylonen)</string>
+    <string name="about_credit_wiktionary">Contributeurs du Wiktionary anglais et du Wiktionnaire : traductions, exemples, synonymes et contraires, via Kaikki.org / wiktextract (T. Ylonen)</string>
     <string name="about_credit_wikisource">Wikisource en français : transcriptions des textes originaux de Lecture</string>
     <string name="about_credit_fsrs">Algorithme FSRS et paramètres par défaut (open-spaced-repetition)</string>
     <string name="about_credit_icons">Icônes Material</string>
@@ -1459,9 +1467,9 @@
         <item quantity="other">%1$d mots en -%2$s</item>
     </plurals>
     <plurals name="topics_add_next">
-        <item quantity="one">Ajouter %1$d mot</item>
-        <item quantity="many">Ajouter %1$d mots</item>
-        <item quantity="other">Ajouter %1$d mots</item>
+        <item quantity="one">En ajouter %1$d</item>
+        <item quantity="many">En ajouter %1$d</item>
+        <item quantity="other">En ajouter %1$d</item>
     </plurals>
     <plurals name="topics_word_count">
         <item quantity="one">%1$d mot</item>
@@ -1515,8 +1523,11 @@
     <string name="browse_filter_status">Votre progression</string>
     <string name="browse_filter_status_help">Où en est chaque carte dans votre apprentissage : pas commencée, en cours, ou connue d’après vos révisions. « Je connais », « À vérifier » et « Ignorée » sont celles que vous avez marquées vous-même.</string>
     <string name="browse_filter_level">Niveau</string>
-    <string name="browse_filter_type">Catégorie</string>
-    <string name="browse_filter_type_help">Les expressions sont des tournures toutes faites, expressions idiomatiques comprises (tout de suite ; poser un lapin, ne pas venir au rendez-vous). Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant). Choisissez-en plusieurs pour les voir ensemble.</string>
+    <string name="browse_kind_all">Toutes les catégories</string>
+    <string name="browse_kind_shown">Catégorie : %1$s</string>
+    <string name="browse_kind_expressions_help">Des tournures toutes faites, comme « tout de suite » ou « poser un lapin »</string>
+    <string name="browse_kind_constructions_help">Des structures avec une case à remplir, comme « il vaut mieux » + infinitif</string>
+    <string name="browse_kind_linking_help">Ils relient les idées, comme « donc » ou « cependant »</string>
     <string name="browse_filter_region">Propre à une région</string>
     <plurals name="browse_result_count">
         <item quantity="one">%1$s résultat</item>
@@ -1561,11 +1572,18 @@
     <string name="browse_grammar_line">Imparfait, pronoms, négation</string>
     <string name="browse_situations_line">Quoi dire, du soutenu au familier</string>
     <string name="browse_level_line">De A1 à C2, les mots courants d’abord</string>
-    <string name="browse_all_words">Tous les mots</string>
+    <string name="browse_all_words">Mots et expressions</string>
+    <string name="browse_expressions_line">Tournures, constructions et mots de liaison</string>
     <string name="browse_all_words_line">Toutes les cartes, à filtrer et à trier</string>
     <string name="browse_sort_common">Plus courants</string>
     <string name="search_words">Mots</string>
+    <string name="search_expressions">Expressions</string>
     <string name="search_pages">Pages</string>
+    <plurals name="search_all_expressions">
+        <item quantity="one">Voir la %1$s expression</item>
+        <item quantity="many">Voir les %1$s expressions</item>
+        <item quantity="other">Voir les %1$s expressions</item>
+    </plurals>
     <plurals name="search_all_words">
         <item quantity="one">Voir le %1$s mot</item>
         <item quantity="many">Voir les %1$s mots</item>
@@ -1791,6 +1809,11 @@
     <string name="word_form_in_text">Dans le texte : « %1$s » · forme de</string>
     <string name="word_status_new">Vous ne l’avez pas encore étudié.</string>
     <string name="word_status_queued">En tête de vos nouvelles cartes.</string>
+    <string name="explicit_meaning">Explicite\u00a0: %1$s</string>
+    <string name="explicit_hidden">Ce mot peut aussi avoir un sens vulgaire ou sexuel.</string>
+    <string name="explicit_hidden_france">En France, ce mot peut aussi avoir un sens vulgaire ou sexuel.</string>
+    <string name="explicit_hidden_quebec">Au Québec, ce mot peut aussi avoir un sens vulgaire ou sexuel.</string>
+    <string name="explicit_open_setting">ouvrir le réglage qui l’affiche</string>
     <string name="entry_unlisted">Ce mot est exclu de vos niveaux et de vos thèmes : il n’apparaît que si vous l’ajoutez.</string>
     <string name="entry_unlisted_paused">Ce mot est désormais exclu de vos niveaux et de vos thèmes, donc ses révisions sont en pause. Votre progression est conservée.</string>
     <string name="entry_unlisted_keep">Continuer à le réviser</string>
@@ -2013,6 +2036,7 @@
     <string name="listen_stop">Arrêter l’écoute</string>
     <string name="listen_no_voice">Aucune voix française sur cet appareil</string>
     <string name="listen_no_voice_help">Ajoutez-en une dans les réglages de l’appareil, puis revenez. Tout le reste fonctionne sans elle.</string>
+    <string name="listen_busy">Votre appareil utilise le son pour autre chose, un appel par exemple. Réessayez ensuite.</string>
     <string name="conj_title">Conjugaison</string>
     <string name="conj_mode_title">Exercice</string>
     <string name="conj_mode_conjugate">Conjuguer</string>
@@ -2281,6 +2305,7 @@
     <string name="routine_search_lessons">Chercher une leçon</string>
     <string name="routine_search_texts">Chercher un texte</string>
     <string name="routine_full">Une routine peut contenir jusqu’à %1$d étapes. Retirez-en une pour en ajouter une autre.</string>
+    <string name="routine_all_taken">Tout ce qui se trouve ici est déjà dans votre routine.</string>
     <string name="routine_goals_none">Pour ce qui prend des mois, comme connaître 1\u00a0000 mots</string>
     <string name="routine_goals_hint">Vos objectifs restent les vôtres quand vous changez de routine.</string>
     <string name="routine_goal_so_far">%1$s\u00a0: %2$s sur %3$s</string>
@@ -2655,4 +2680,65 @@
     <string name="round_comes_back_here">Vous reviendrez à cette question</string>
     <string name="word_also_be">Cette forme peut aussi être :</string>
     <string name="note_label">Note</string>
+    <string name="list_title">Cartes à partir d’une liste</string>
+    <string name="list_make">Créer des cartes à partir d’une liste</string>
+    <string name="list_make_line">Collez vos mots ou ouvrez un fichier</string>
+    <string name="list_field">Votre liste</string>
+    <string name="list_field_help">Un mot ou une expression par ligne, avec l’anglais après un signe égal ou une tabulation. L’anglais est facultatif si OuiLearn a déjà une carte pour le mot.</string>
+    <string name="list_name">Nom (facultatif)</string>
+    <string name="list_open">Ouvrir plutôt un fichier</string>
+    <string name="list_check">Vérifier la liste</string>
+    <string name="list_nothing_yet">Rien n’est ajouté avant que vous l’ayez vu.</string>
+    <string name="list_preview">Ce que donne chaque ligne s’affiche ici à mesure que vous écrivez.</string>
+    <string name="list_look">À regarder · %1$s</string>
+    <string name="list_has">Cartes de OuiLearn · %1$s</string>
+    <string name="list_new">Vos nouvelles cartes · %1$s</string>
+    <string name="list_new_unchecked">OuiLearn n’a pas vérifié le français de ces cartes.</string>
+    <string name="list_among">Déjà parmi vos cartes · %1$s</string>
+    <string name="list_among_line">%1$s. Rien ne change pour ces mots.</string>
+    <string name="list_unused">Lignes qui ne donnent aucune carte · %1$s</string>
+    <string name="list_several">Plusieurs cartes s’écrivent ainsi. Laquelle voulez-vous ?</string>
+    <string name="list_near">OuiLearn n’a pas de carte écrite exactement ainsi. Vouliez-vous dire ceci ?</string>
+    <string name="list_none">OuiLearn n’a pas de carte pour ce mot. Pour en créer une, donnez l’anglais.</string>
+    <string name="list_differs">Votre liste dit « %1$s ». La carte dit « %2$s ».</string>
+    <string name="list_theirs">La carte de OuiLearn</string>
+    <string name="list_yours">La carte que j’ai</string>
+    <string name="list_mine">Une carte à moi</string>
+    <string name="list_out">Ne pas l’ajouter</string>
+    <string name="list_checking">Vérification de votre liste…</string>
+    <string name="list_ignored">Vous avez choisi de ne plus voir ce mot. Cochez-le pour qu’il revienne.</string>
+    <plurals name="list_add">
+        <item quantity="one">Ajouter %1$d carte</item>
+        <item quantity="many">Ajouter %1$d cartes</item>
+        <item quantity="other">Ajouter %1$d cartes</item>
+    </plurals>
+    <string name="list_comes">Elles passent avant les autres nouveaux mots.</string>
+    <plurals name="list_comes_days">
+        <item quantity="one">Elles passent avant les autres nouveaux mots, réparties sur environ %1$d jour.</item>
+        <item quantity="many">Elles passent avant les autres nouveaux mots, réparties sur environ %1$d jours.</item>
+        <item quantity="other">Elles passent avant les autres nouveaux mots, réparties sur environ %1$d jours.</item>
+    </plurals>
+    <plurals name="list_waiting">
+        <item quantity="one">%1$d ligne attend encore une réponse.</item>
+        <item quantity="many">%1$d lignes attendent encore une réponse.</item>
+        <item quantity="other">%1$d lignes attendent encore une réponse.</item>
+    </plurals>
+    <string name="list_all_among">Il n’y a rien à ajouter. Ces mots sont déjà parmi vos cartes.</string>
+    <string name="list_too_many">Cette liste compte %1$s lignes. Le maximum est de %2$s. Ajoutez-la en plusieurs fois.</string>
+    <string name="list_too_long">Cette liste compte %1$s caractères. Le maximum est de %2$s. Ajoutez-la en plusieurs fois.</string>
+    <plurals name="list_left_out">
+        <item quantity="one">%1$d autre colonne a été laissée de côté. Seuls le français et l’anglais sont utilisés.</item>
+        <item quantity="many">%1$d autres colonnes ont été laissées de côté. Seuls le français et l’anglais sont utilisés.</item>
+        <item quantity="other">%1$d autres colonnes ont été laissées de côté. Seuls le français et l’anglais sont utilisés.</item>
+    </plurals>
+    <string name="list_file_kind">OuiLearn ne peut pas lire ce type de fichier. Enregistrez la liste en texte ou en CSV depuis son logiciel d’origine, ou copiez les cellules et collez-les ici.</string>
+    <string name="list_file_empty">Il n’y a aucun mot dans ce fichier.</string>
+    <string name="list_file_large">Ce fichier est trop volumineux pour une liste de mots.</string>
+    <string name="list_file_failed">Impossible d’ouvrir ce fichier.</string>
+    <string name="list_swap">Inverser le français et l’anglais</string>
+    <string name="list_error_french">Il n’y a pas de français sur cette ligne.</string>
+    <string name="list_error_long">C’est trop long pour une carte. Il y a %1$d caractères, et le maximum est de %2$d.</string>
+    <string name="list_added">Liste ajoutée</string>
+    <string name="list_note">Liste de mots</string>
+    <string name="keep_text_cards">Créer des cartes</string>
 </resources>

@@ -36,6 +36,23 @@ data class WindowPlace(val x: Int?, val y: Int?, val width: Int, val height: Int
         return if (reachable) copy(width = w, height = h) else centred(w, h, largest)
     }
 
+    /**
+     * This place for a window that is maximised over [window] now: the same one on the screen it was on, or
+     * as far into another screen as it was into that one, so the next start opens where the learner left it.
+     * The first of the [screens] is the main one, where a window that was never placed opens anyway.
+     */
+    fun onScreenOf(window: Rectangle, screens: List<Rectangle>): WindowPlace {
+        fun screenOf(place: Rectangle) = screens.firstOrNull { it.contains(place.centerX, place.centerY) }
+        val now = screenOf(window) ?: return this
+        val before = if (x == null || y == null) screens.first() else screenOf(Rectangle(x, y, width, height))
+        if (now == before) return this
+        val right = (now.width - width).coerceAtLeast(0)
+        val down = (now.height - height).coerceAtLeast(0)
+        val fromLeft = if (x == null || before == null) right / 2 else x - before.x
+        val fromTop = if (y == null || before == null) down / 2 else y - before.y
+        return copy(x = now.x + fromLeft.coerceIn(0, right), y = now.y + fromTop.coerceIn(0, down))
+    }
+
     private fun centred(width: Int, height: Int, screen: Rectangle?) = WindowPlace(
         null,
         null,

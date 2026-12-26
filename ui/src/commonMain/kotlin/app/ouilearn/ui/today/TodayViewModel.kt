@@ -222,6 +222,15 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             }
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+    /** Expressions at the learner's level, for a large window on the first day, when there are no words to list yet. */
+    val expressions: StateFlow<List<SlippingWord>?> = combine(
+        settings.map { it.startLevel to it.region }.distinctUntilChanged(),
+        day,
+    ) { (level, region), day ->
+        data.deckReady.first { it }
+        data.deck.trainers.expressionsToRead(level, region, day, WORDS).map { SlippingWord(it.id, it.term, it.meanings.first()) }
+    }.shared()
+
     /**
      * Works out the lists that the pages behind [tiles] start from, for those that aren't kept already.
      * The first time takes up to a second or two, which the page would otherwise be opened with.
@@ -282,7 +291,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
         const val SLIPPING = 4
 
         /** The most words the page for the first days lists. */
-        const val WORDS = 8
+        const val WORDS = 12
         const val YEAR = 365
     }
 }

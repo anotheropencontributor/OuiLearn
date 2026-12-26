@@ -114,4 +114,37 @@ class TourTest {
             assertTrue(onAllNodes(skip).fetchSemanticsNodes().isEmpty(), "the tour is over")
         }
     }
+
+    /**
+     * The card stands over the pages, so it goes along with a shortcut, and is where it was after a search.
+     * The window's menu hears the shortcuts first and sends them on as requests.
+     */
+    @Test
+    fun aShortcutTurnsTheTourAndASearchLeavesItsPlace() = withDesktopApp({ pastSetup(it).copy(tutorialSeen = false, animations = false, firstDays = false) }) { app ->
+        runDesktopComposeUiTest(width = 1280, height = 900) {
+            var launch by mutableStateOf<Launch?>(null)
+            setContent { Screens(app, launch, onLaunchHandled = { launch = null }) }
+            fun shows(page: Int) = onAllNodes(hasText("$page of $TOUR", substring = true)).fetchSemanticsNodes().isNotEmpty()
+            fun turnsTo(page: Int) = waitUntil(timeoutMillis = 30_000) { shows(page) }
+            turnsTo(1)
+            launch = Launch.Page(3)
+            turnsTo(5)
+            launch = Launch.Page(0)
+            turnsTo(1)
+            onNode(hasText("Next")).performClick()
+            turnsTo(2)
+            // Two pages are about Today: it stays on the second.
+            launch = Launch.Page(0)
+            waitForIdle()
+            assertTrue(shows(2))
+            launch = Launch.Find
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Skip the tour")).fetchSemanticsNodes().isEmpty() }
+            onNode(hasContentDescription("Back")).performClick()
+            turnsTo(2)
+        }
+    }
+
+    private companion object {
+        const val TOUR = 7
+    }
 }

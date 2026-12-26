@@ -41,6 +41,9 @@ interface NotificationPermission {
     /** True when the app has to ask before it can show reminders. */
     fun needsAsking(): Boolean
 
+    /** True once it is known that the system shows none of the app's reminders. */
+    fun isOff(): Boolean = needsAsking()
+
     /** Asks, or says no at once where only the system's settings can allow it. The answer goes to the callback given to [rememberNotificationPermission]. */
     fun ask()
 }

@@ -52,6 +52,7 @@ import app.ouilearn.ui.platform.LocalAppServices
 import app.ouilearn.ui.platform.SystemClock
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.OuiLearnTheme
+import app.ouilearn.ui.theme.SystemAnimations
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -80,6 +81,12 @@ class DesktopApp(
             while (true) {
                 SystemTimeZone.refresh()
                 delay(TIME_ZONE_CHECK_MS)
+            }
+        }
+        container.scope.launch(Dispatchers.IO) {
+            while (true) {
+                SystemAnimations.on = SystemMotion.read(last = SystemAnimations.on)
+                delay(MOTION_CHECK_MS)
             }
         }
         container.scope.launch(Dispatchers.IO) {
@@ -112,6 +119,7 @@ class DesktopApp(
         const val KEY_TOLD_TRAY = "told_about_tray"
         const val TIME_ZONE_CHECK_MS = 60_000L
         const val CLOCK_FORMAT_CHECK_MS = 600_000L
+        const val MOTION_CHECK_MS = 60_000L
     }
 }
 

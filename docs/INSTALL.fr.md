@@ -183,6 +183,18 @@ Chaque fichier a un fichier `.sha256` qui contient sa somme de contrôle. Télé
 
 Si la vérification échoue, téléchargez à nouveau le fichier. La somme de contrôle vient de la même page que le fichier : elle repère un téléchargement abîmé ou incomplet.
 
+### Vérifier qui a fait le fichier
+
+À partir de la version 2.1.0, GitHub conserve aussi une preuve signée que chaque fichier a été construit par le workflow de publication de OuiLearn, à partir du code source public. Pour vérifier un fichier, il faut [l’outil en ligne de commande de GitHub](https://cli.github.com), connecté à un compte GitHub, quel qu’il soit :
+
+`gh attestation verify OuiLearn-Windows-vX.Y.Z.msi --repo anotheropencontributor/OuiLearn`
+
+Avec le nom de votre fichier, la commande indique que la vérification a réussi ou qu’aucune preuve n’a été trouvée. Elle est la même sur tous les systèmes.
+
+L’application Android est aussi signée avec la clé de OuiLearn, la même pour toutes les versions. Android le vérifie avant chaque mise à jour. Pour une première installation, vous pouvez le vérifier avec `apksigner verify --print-certs OuiLearn-Android-vX.Y.Z.apk`, un outil du SDK Android. Le SHA-256 du certificat est :
+
+`937dcb7169a29c9f835032d92b0918844458218db953bd106a7ba7936f9a7801`
+
 ## En savoir plus sur l’application de bureau
 
 Ses raccourcis clavier, son icône dans la zone de notification et le reste sont décrits dans [DESKTOP.md](DESKTOP.md) (en anglais).

@@ -20,6 +20,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.toRoute
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.edit_new_title
 import app.ouilearn.ui.res.edit_title
@@ -28,6 +29,7 @@ import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.info_lessons_title
 import app.ouilearn.ui.res.info_reading_title
 import app.ouilearn.ui.res.info_situations_title
+import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.lookup_title
 import app.ouilearn.ui.res.mistakes_title
@@ -42,7 +44,7 @@ import app.ouilearn.ui.res.phrase_linking_title
 import app.ouilearn.ui.res.pick_title
 import app.ouilearn.ui.res.practice_situations
 import app.ouilearn.ui.res.routine_screen_title
-import app.ouilearn.ui.res.search_words
+import app.ouilearn.ui.res.settings_cards
 import app.ouilearn.ui.res.share_title
 import app.ouilearn.ui.res.shortcut_study
 import app.ouilearn.ui.res.sidebar_search
@@ -80,12 +82,13 @@ internal fun windowTitle(destination: NavDestination?): String {
             destination.hasRoute<CourseRoute>() || destination.hasRoute<CourseWeekRoute>() || destination.hasRoute<ShareCourseRoute>() ||
             destination.hasRoute<RoutinePartRoute>() || destination.hasRoute<RoutineShareRoute>() || destination.hasRoute<RoutineGetRoute>() || destination.hasRoute<RoutinesRoute>() -> Res.string.routine_screen_title
         destination.hasRoute<ProgressPartRoute>() -> Res.string.nav_progress
+        destination.hasRoute<CardSettingsRoute>() -> Res.string.settings_cards
         destination.hasRoute<ShareProgressRoute>() -> Res.string.share_title
         destination.hasRoute<TriageRoute>() -> Res.string.triage_title
         destination.hasRoute<PickWordsRoute>() -> Res.string.pick_title
         destination.hasRoute<LookUpRoute>() -> Res.string.lookup_title
         destination.hasRoute<SearchRoute>() -> Res.string.sidebar_search
-        destination.hasRoute<WordsRoute>() -> Res.string.search_words
+        destination.hasRoute<WordsRoute>() -> Res.string.browse_all_words
         destination.hasRoute<NotesRoute>() || destination.hasRoute<NoteRoute>() -> Res.string.notes_title
         destination.hasRoute<GrammarRoute>() || destination.hasRoute<GrammarPointRoute>() -> Res.string.grammar_title
         else -> null
@@ -105,6 +108,7 @@ internal fun argumentTitle(entry: NavBackStackEntry?): String? {
         }
         destination.hasRoute<OwnTextRoute>() -> if (entry.toRoute<OwnTextRoute>().id == null) Res.string.own_add else Res.string.own_change
         destination.hasRoute<ShareTextRoute>() -> Res.string.own_share
+        destination.hasRoute<WordListRoute>() -> Res.string.list_title
         destination.hasRoute<EditRoute>() -> if (entry.toRoute<EditRoute>().id == null) Res.string.edit_new_title else Res.string.edit_title
         else -> return null
     }

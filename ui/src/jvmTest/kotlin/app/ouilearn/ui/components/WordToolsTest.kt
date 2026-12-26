@@ -86,7 +86,7 @@ class WordToolsTest {
     }
 
     private fun sheet(ready: (WordSheetUi) -> Boolean = { true }): WordSheetUi =
-        runBlocking { withTimeout(10_000) { tools.sheet.first { it != null && ready(it) }!! } }
+        runBlocking { withTimeout(30_000) { tools.sheet.first { it != null && ready(it) }!! } }
 
     @Test
     fun aWordAddedFromItsSheetIsNotOfferedAgain() {

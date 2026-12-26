@@ -20,6 +20,7 @@ Cartes
 • Français → anglais, anglais → français, ou les deux, et des cartes d’écoute en option. Retournez la carte ou tapez la réponse, avec vérification du genre et des accents
 • Marquez une carte comme connue, à vérifier ou ignorée
 • Prenez des notes à côté d’une leçon, d’un texte ou d’un mot. Elles s’enregistrent pendant que vous tapez, et leurs mots français peuvent rejoindre vos cartes
+• Collez une liste de mots, comme le vocabulaire d’un cours, et transformez-la en cartes. Vous voyez ce que donne chaque ligne avant de l’ajouter
 
 Routine et progrès
 • Prévoyez des cartes, un temps verbal, un thème, une leçon ou un texte pour les jours de votre choix, avec des jours de repos, des rappels et des objectifs à long terme

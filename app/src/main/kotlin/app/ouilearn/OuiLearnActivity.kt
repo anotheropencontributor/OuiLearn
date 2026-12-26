@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.settingsStore
@@ -58,11 +59,18 @@ import app.ouilearn.ui.theme.isDark
 import app.ouilearn.ui.wrap
 import app.ouilearn.widget.TodayWidget
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class OuiLearnActivity : ComponentActivity() {
     /** A request from outside the app (a looked-up word, a shortcut, the widget) waiting to be opened. */
     private val launch = MutableStateFlow<Launch?>(null)
+
+    /** Reads a text file that was shared, until it is in [launch]. */
+    private var reading: Job? = null
 
     /** The interface language's tag, which the screens' words follow when it changes. */
     private val language = MutableStateFlow(Locale.getDefault().toLanguageTag())
@@ -78,7 +86,7 @@ class OuiLearnActivity : ComponentActivity() {
         // reopening from Recents repeats the intent that first opened the app; only a fresh start
         // carries a new request.
         val fromHistory = (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0
-        if (savedInstanceState?.getBoolean(WAITING) != false && !fromHistory) launch.value = Launch.from(intent)
+        if (savedInstanceState?.getBoolean(WAITING) != false && !fromHistory) open(intent)
         Shortcuts.publish(this)
         language.value = Locale.getDefault().toLanguageTag()
         // The phone's language may have changed while the app was in the background with no screen open.
@@ -221,16 +229,30 @@ class OuiLearnActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        Launch.from(intent)?.let { launch.value = it }
+        open(intent)
+    }
+
+    /** Opens what [intent] asks for. A shared file is read first, away from the screen's thread. */
+    private fun open(intent: Intent) {
+        val file = sharedFile(intent)
+        reading?.cancel()
+        if (file == null) {
+            Launch.from(intent)?.let { launch.value = it }
+            return
+        }
+        reading = lifecycleScope.launch {
+            // One that can't be read leaves the app as its icon opens it.
+            withContext(Dispatchers.IO) { Launch.fromFile(contentResolver, file) }?.let { launch.value = it }
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putBoolean(WAITING, app.opened.value == null)
+        outState.putBoolean(WAITING, app.opened.value == null || reading?.isActive == true)
     }
 
     private companion object {
-        /** Whether the request the activity was opened with still waits for the learner's data. */
+        /** Whether the request the activity was opened with still waits for the learner's data, or for the file in it. */
         const val WAITING = "waiting_for_room"
 
         /** What [enableEdgeToEdge] puts behind the navigation buttons by itself, before Android 10. */

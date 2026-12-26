@@ -163,6 +163,7 @@ import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.PinButton
@@ -172,6 +173,7 @@ import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.conj_start
 import app.ouilearn.ui.res.grammar_builds_on
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.lesson_again
 import app.ouilearn.ui.res.lesson_dialogue
 import app.ouilearn.ui.res.lesson_done_before
@@ -535,9 +537,10 @@ private fun LearnPage(
                         }
                     }
                 }
-                if (ui.before.isNotEmpty() || (ui.done && hasLinks(ui))) {
+                if (ui.point != null || ui.before.isNotEmpty() || (ui.done && hasLinks(ui))) {
                     item {
                         Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                            RelatedLinks(stringResource(Res.string.grammar_title), listOfNotNull(ui.point?.let { AppLink(LinkKind.Grammar, it.id, it.title(french)) }), onOpenLink)
                             RelatedLinks(stringResource(Res.string.grammar_builds_on), ui.before.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, onOpenLink)
                             if (ui.done) LessonLinks(ui, french, onOpenLink)
                         }

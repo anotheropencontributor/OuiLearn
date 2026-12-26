@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -45,7 +46,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -67,6 +70,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.text.plainCharacters
 import app.ouilearn.core.text.stripAccents
@@ -77,8 +81,12 @@ import app.ouilearn.ui.components.StepSlider
 import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.smallestLabel
+import app.ouilearn.ui.platform.NotificationPermission
+import app.ouilearn.ui.platform.SystemSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
+import app.ouilearn.ui.res.action_open_settings
+import app.ouilearn.ui.res.reminder_permission_denied
 import org.jetbrains.compose.resources.stringResource
 
 /** Tracks whether any setting matched the current search pass without triggering an extra frame. */
@@ -143,7 +151,7 @@ fun SectionHeader(text: String) {
 }
 
 @Composable
-fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true) {
+fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true, modifier: Modifier = Modifier) {
     if (!visible(title, summary)) return
     ListItem(
         content = { Text(title) },
@@ -151,19 +159,38 @@ fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summ
         supportingContent = summary?.let { { Text(it) } },
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },
         // Toggleable rather than clickable, so TalkBack says whether the switch is on or off.
-        modifier = Modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
+        modifier = modifier.toggleable(value = checked, enabled = enabled, role = Role.Switch, onValueChange = onChange),
     )
 }
 
 @Composable
-fun ActionRow(title: String, summary: String? = null, onClick: () -> Unit) {
+fun ActionRow(title: String, summary: String? = null, onClick: () -> Unit) = ActionRow(title, summary, ListItemDefaults.ContentPadding, onClick)
+
+/** [padding] is for a page whose rows stand elsewhere than a settings folder's. */
+@Composable
+private fun ActionRow(title: String, summary: String?, padding: PaddingValues, onClick: () -> Unit) {
     if (!visible(title, summary)) return
     ListItem(
         content = { Text(title) },
+        contentPadding = padding,
         colors = RowColors,
         supportingContent = summary?.let { { Text(it) } },
         modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
     )
+}
+
+/** Under a reminder that is on, when the system shows none of the app's: they can be turned off there, or taken back, at any time. */
+@Composable
+internal fun RemindersOff(permission: NotificationPermission, system: SystemSettings, padding: PaddingValues = ListItemDefaults.ContentPadding) {
+    var seen by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        seen++
+        onPauseOrDispose {}
+    }
+    val off = key(seen) { permission.isOff() }
+    if (off) {
+        ActionRow(stringResource(Res.string.reminder_permission_denied), stringResource(Res.string.action_open_settings), padding) { system.openNotificationSettings() }
+    }
 }
 
 @Composable

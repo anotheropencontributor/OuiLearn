@@ -165,7 +165,7 @@ final class ScreensTests: XCTestCase {
 
         // Browse is the last tab, and its word list a page of its own. A scroll that starts on a word
         // moves the list and leaves the word's menu shut.
-        _ = tap(labelStartingWith: "All words")
+        _ = tap(labelStartingWith: "Words and expressions")
         waitWhileLoading()
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
             .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))

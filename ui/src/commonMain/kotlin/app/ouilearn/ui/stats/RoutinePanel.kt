@@ -192,7 +192,7 @@ private fun StepRow(status: ItemStatus, name: StepName, muted: Boolean, onOpen: 
         }
         if (largeText()) {
             // The count goes under a title it leaves too little room for, which would break inside a word.
-            Box(Modifier.weight(1f)) { Beside(title, share) }
+            Box(Modifier.weight(1f)) { Beside(title, side = share) }
         } else {
             Box(Modifier.weight(1f)) { title() }
             share()

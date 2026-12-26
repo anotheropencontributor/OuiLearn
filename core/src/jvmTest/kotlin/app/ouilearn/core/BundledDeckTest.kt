@@ -16,8 +16,11 @@ import app.ouilearn.core.answer.ReformSpelling
 import app.ouilearn.core.answer.Verdict
 import app.ouilearn.core.answer.WordDifferences
 import app.ouilearn.core.deck.AlsoListedAs
+import app.ouilearn.core.deck.Alternative
+import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
@@ -38,6 +41,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.fail
 import kotlinx.serialization.json.Json
@@ -92,7 +96,7 @@ class BundledDeckTest {
         // what was written under it without any error.
         val entryKeys = setOf(
             "id", "type", "level", "term", "en", "gender", "pos", "register", "region", "definition", "examples", "variants",
-            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "feminine", "crude", "accept",
+            "synonyms", "antonyms", "notes", "tags", "uses", "rank", "unlisted", "feminine", "explicit", "explicitWarning", "explicitAnswers", "accept",
         )
         val exampleKeys = setOf("fr", "en", "region")
         val alternativeKeys = setOf("term", "register", "region", "note", "gender", "card")
@@ -108,14 +112,27 @@ class BundledDeckTest {
     }
 
     @Test
-    fun aTapLeavesOutCrudeMeaningsTheCardKeeps() {
-        for (e in all.filter { it.crude.isNotEmpty() }) {
-            assertTrue(e.en.containsAll(e.crude), "${e.id} marks a meaning it doesn't have")
-            assertTrue(e.tapMeanings.isNotEmpty(), "${e.id} would show no meaning when tapped")
+    fun explicitMeaningsAreApartAndStillRightWhenTyped() {
+        val checker = AnswerChecker()
+        val explicit = all.filter { it.explicit.isNotEmpty() }
+        for (e in explicit) {
+            assertTrue(e.en.none { it in e.explicit }, "${e.id} has an explicit meaning among the others too")
+            for (answer in e.explicitAnswers) {
+                val got = checker.checkEnglish(answer, e)
+                assertEquals(Verdict.Correct, got.verdict, "${e.id} “$answer”")
+                assertTrue(got.matched !in e.explicitAnswers, "${e.id} names its explicit meaning after an answer")
+                assertNotEquals(Verdict.Correct, checker.checkEnglish(answer, e.copy(explicitAnswers = emptyList())).verdict, "${e.id} takes “$answer” already")
+            }
         }
-        val brouter = all.first { it.id == "lx-brouter-verb" }
-        assertEquals(listOf("to graze", "to perform cunnilingus"), brouter.en)
-        assertEquals(listOf("to graze"), brouter.tapMeanings)
+        // Slang counts, but an ordinary word a letter away from it isn't a slip for it, and « pied » alone never means what « prendre son pied » does.
+        fun verdict(id: String, typed: String) = checker.checkEnglish(typed, explicit.first { it.id == id }).verdict
+        assertEquals(Verdict.Correct, verdict("lx-banane-noun", "dick"))
+        assertEquals(Verdict.Wrong, verdict("lx-banane-noun", "duck"))
+        assertEquals(Verdict.Wrong, verdict("lx-gaule-noun", "selection"))
+        assertEquals(Verdict.Wrong, verdict("lx-pied-noun", "to have an orgasm"))
+        val brouter = explicit.first { it.id == "lx-brouter-verb" }
+        assertEquals(listOf("to graze"), brouter.meanings(showExplicit = false))
+        assertEquals(listOf("to graze", "(vulgar) to perform cunnilingus"), brouter.meanings(showExplicit = true))
     }
 
     @Test
@@ -234,6 +251,102 @@ class BundledDeckTest {
             }
         }
         assertEquals(emptyList(), wrong)
+    }
+
+    /** Read from either card. Nor is a word listed twice, where a page would show it on two lines. */
+    @Test
+    fun aWordIsNeverBothTheSameAndTheOpposite() {
+        val byId = all.associateBy { it.id }
+        val words = all.filter { it.type != EntryType.Sentence }
+        val byTerm = words.filter { !it.unlisted }.groupBy { it.term to it.pos }
+        val wrong = mutableListOf<String>()
+        for (e in words) {
+            val same = e.variants + e.synonyms
+            same.map { it.term }.intersect(e.antonyms.map { it.term }.toSet()).forEach { wrong += "${e.id}: « $it » is both" }
+            listOf(same, e.antonyms).forEach { list ->
+                list.groupBy { it.term }.filterValues { it.size > 1 }.keys.forEach { wrong += "${e.id} lists « $it » twice" }
+            }
+            for (opposite in e.antonyms) {
+                val card = opposite.card?.let(byId::get) ?: byTerm[opposite.term to e.pos]?.singleOrNull() ?: continue
+                // « Avoir la flemme » is the same as « ne pas avoir le goût de », and names the card without the « ne pas ».
+                if ((card.variants + card.synonyms).any { (it.card == e.id && !it.term.startsWith("ne pas ")) || (it.card == null && it.term == e.term) }) {
+                    wrong += "${card.id} has « ${e.term} » as the same, ${e.id} has « ${opposite.term} » as the opposite"
+                }
+            }
+        }
+        assertEquals(emptyList(), wrong)
+    }
+
+    /** Neither as a slip, as « inutile » for « utile », nor as another way to say it. */
+    @Test
+    fun theOppositeOfAWordIsAWrongAnswer() {
+        val wrong = mutableListOf<String>()
+        for (e in all.filter { it.type != EntryType.Sentence && it.antonyms.isNotEmpty() }) for (checker in listOf(AnswerChecker(), AnswerChecker(strictAccents = true))) {
+            for (opposite in e.antonyms) {
+                val verdict = checker.checkFrench(opposite.term, e, Region.All).verdict
+                if (verdict != Verdict.Wrong) wrong += "${e.id}: « ${opposite.term} » is $verdict"
+            }
+        }
+        assertEquals(emptyList(), wrong.distinct())
+    }
+
+    /** A word linked to its own card counts for this one, also typed with its article as that card shows it. */
+    @Test
+    fun aLinkedWordIsAnotherWayToAnswer() {
+        val byId = all.associateBy { it.id }
+        val checker = AnswerChecker()
+        val wrong = all.filter { it.type != EntryType.Sentence }.flatMap { e ->
+            (e.variants + e.synonyms).filter { it.card != null }.flatMap { alt ->
+                val card = byId.getValue(alt.card!!)
+                // « Une petite amie » isn't « mon chum », so not where the card shows the feminine too.
+                listOfNotNull(alt.term, Articles.withArticle(card).takeIf { alt.term == card.term && card.feminine.isEmpty() })
+                    .filter { checker.checkFrench(it, e, Region.All).verdict != Verdict.Alternative }.map { "${e.id}: « $it »" }
+            }
+        }
+        assertEquals(emptyList(), wrong)
+    }
+
+    private val byKey by lazy {
+        all.filter { it.type != EntryType.Sentence }.flatMap { e -> AlternativeCards.keys(e.term).map { it to e } }.groupBy({ it.first }, { it.second })
+    }
+
+    /** What a tap opens on [id]'s page for each synonym and opposite that has a card. */
+    private fun opened(id: String): Map<String, String> {
+        val entry = all.single { it.id == id }
+        return (entry.synonyms + entry.antonyms).mapNotNull { alt ->
+            AlternativeCards.cardFor(alt, entry, candidates(alt.term))?.let { alt.term to it }
+        }.toMap()
+    }
+
+    private fun candidates(term: String): List<Entry> =
+        AlternativeCards.lookups(Alternative(term)).flatMap { byKey[it].orEmpty() }.distinctBy { it.id }
+
+    @Test
+    fun aSynonymOrOppositeOpensTheCardOfItsOwnKind() {
+        assertEquals("lx-gros-adj", opened("lx-mince-adj")["gros"])
+        assertEquals("lx-fidele-adj", opened("lx-loyal-adj")["fidèle"])
+        assertEquals("lx-mort-noun", opened("lx-trepas-noun")["mort"])
+        assertEquals("lx-mort-adj", opened("lx-vivant-adj")["mort"])
+        assertEquals("lx-tromper-verb", opened("lx-meprendre-verb")["se tromper"])
+        assertEquals("se-rendre-compte", opened("lx-realiser-verb")["se rendre compte"])
+        assertNull(opened("lx-chaussure-noun")["pompe"], "its card is a pump")
+        assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
+        assertNull(opened("lx-gourer-verb")["se planter"], "the card of planter doesn't teach it")
+    }
+
+    /** The list is for words the rules would open. One whose word has gone, or that opens nothing anyway, leaves it. */
+    @Test
+    fun everyWordKeptFromItsCardStillNeedsIt() {
+        val byId = all.associateBy { it.id }
+        val unneeded = AlternativeCards.OTHER_SENSES.flatMap { (id, terms) ->
+            val entry = byId[id]
+            terms.filter { term ->
+                val alt = entry?.let { e -> (e.synonyms + e.antonyms).firstOrNull { it.term == term && it.card == null } }
+                // Under an ID that isn't on the list, only the rules decide.
+                alt == null || AlternativeCards.cardFor(alt, entry.copy(id = "$id-unlisted"), candidates(term).filter { it.id != id }) == null
+            }.map { "$id: $it" }
+        }
+        assertEquals(emptyList(), unneeded, "Remove these from AlternativeCards.OTHER_SENSES")
     }
 
     /** A regional word that has a card is linked from the card that names it, so neither is a dead end. */
@@ -609,6 +722,8 @@ class BundledDeckTest {
         assertEquals(Verdict.Correct, checker.checkFrench("Il est midi moins quart.", noon, Region.Quebec).verdict)
         // Typed without spaces, the time reads the same.
         assertEquals(Verdict.Correct, checker.checkFrench("Il est 6h15", quarter, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("Il est 6:15.", quarter, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("Il est 6:45.", quarter, Region.France).verdict)
         // Another time is still wrong, even one digit away from a right answer.
         assertEquals(Verdict.Wrong, checker.checkFrench("Il est sept heures quinze.", quarter, Region.France).verdict)
         assertEquals(Verdict.Wrong, checker.checkFrench("Il est 6 h 45.", quarter, Region.France).verdict)

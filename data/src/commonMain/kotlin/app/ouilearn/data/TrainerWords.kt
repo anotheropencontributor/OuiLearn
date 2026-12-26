@@ -160,6 +160,18 @@ class TrainerWords internal constructor(
         }
     }
 
+    /**
+     * [count] expressions at [level] to read on [day], without what a question about them needs. Finding the
+     * gaps in the examples would hold up a first start.
+     */
+    suspend fun expressionsToRead(level: Level, region: Region, day: Long, count: Int): List<PhraseItem> {
+        val kind = PhraseKind.Expressions
+        val rows = withContext(Dispatchers.IO) { db.entries().phrases(kind.types.map { it.name }, listOf("")) }
+        return withContext(Dispatchers.Default) {
+            PhraseItems.toRead(PhraseItems.build(kind, region, rows.map { decodeEntry(it.json) }), level, day, count)
+        }
+    }
+
     /** The levels the phrase trainer for [kind] has something at, without reading what. */
     suspend fun phraseLevels(kind: PhraseKind): Set<Level> {
         val found = withContext(Dispatchers.IO) { db.entries().levelsOf(kind.types.map { it.name }) }

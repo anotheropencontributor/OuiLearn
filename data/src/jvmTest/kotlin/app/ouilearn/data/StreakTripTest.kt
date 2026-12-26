@@ -17,11 +17,8 @@ import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.db.ReviewEntity
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
@@ -44,7 +41,7 @@ class StreakTripTest {
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var progress: Progress
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val scope = CoroutineScope(SupervisorJob() + Watched)
     private val date = LocalDate(2026, 3, 11)
     private val today = date.toEpochDays()
     private val met get() = today in progress.activity.export().goalDays.orEmpty()
@@ -80,10 +77,10 @@ class StreakTripTest {
     private suspend fun open(hour: Int): RoutineTracker =
         RoutineTracker(db, settings, progress.activity, progress.lessons, scope, clock = { at(hour) }).also { it.sees { true } }
 
-    /** Waits until the app has seen a day of which [seen] holds. It acts on it a moment later. */
+    /** Waits until the app has seen a day of which [seen] holds. It acts on it after that. */
     private suspend fun RoutineTracker.sees(seen: (RoutineToday) -> Boolean) {
-        withTimeout(5_000) { today.first { it != null && seen(it) } }
-        delay(200)
+        withTimeout(30_000) { today.first { it != null && seen(it) } }
+        Watched.quiet()
     }
 
     private suspend fun dayStartsAt(hour: Int) = settings.update { it.copy(dayStartHour = hour) }

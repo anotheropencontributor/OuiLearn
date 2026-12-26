@@ -159,6 +159,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | [Topics](FEATURES.md#topics) | `ui/topics` |
 | [Tapping words](FEATURES.md#tapping-words) | `core/text/WordMarker.kt`, `ui/components/Words.kt` |
 | [Links and info](FEATURES.md#links-and-info) | `ui/components/Links.kt` |
+| [Cards from a list](FEATURES.md#cards-from-a-list) | `ui/wordlist`, `core/wordlist`, `data/WordLists.kt` |
 | [My notes](FEATURES.md#my-notes) | `ui/notes`, `core/notes`, `data/Notes.kt`, `data/NoteDrafts.kt` |
 | [Browse](FEATURES.md#browse) | `ui/browse`, `core/text/BrowseSearch.kt` |
 | [Search](FEATURES.md#search) | `ui/search`, `core/search` |
@@ -219,7 +220,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 4. A debug build, an unsigned release build so that R8 problems show up before a tag, and lint.
 5. A check that the Room schema in `data/schemas` is committed, with the diff if it isn't, and that every shipped library is GPL-compatible.
 
-The layout check's reports and small screenshots are printed into the log, so reviewers can see them without downloading artifacts.
+The layout check's reports are printed into the log. Its screenshots are in the run's `layout-check` artifact.
 
 `.github/workflows/desktop.yml` builds the unsigned desktop installers on Linux, Windows, and macOS. It also builds the Microsoft Store package, which it installs and opens once on the runner as a check, and the Flatpak bundle. It runs on pull requests that change `desktop` or the Gradle build files, on demand, and from the release workflow. The files are the run's artifacts.
 
@@ -241,7 +242,7 @@ The layout check's reports and small screenshots are printed into the log, so re
 - no release with that tag is published
 - an existing tag is on the commit it builds
 
-Then it waits up to an hour for CI's run on that commit to pass, and stops if it fails. It builds a signed release APK and app bundle from the `RELEASE_KEYSTORE_BASE64` secret. Meanwhile `desktop.yml` builds the desktop packages and `ios-ipa.yml` the unsigned iPhone and iPad app from the same commit. A failed build stops the run before any draft is saved.
+Then it waits up to an hour for CI's run on that commit to pass, and stops if it fails. It builds a release APK and app bundle, and a job with nothing else in it signs them with the key in the `RELEASE_KEYSTORE_BASE64` secret. Meanwhile `desktop.yml` builds the desktop packages and `ios-ipa.yml` the unsigned iPhone and iPad app from the same commit. A failed build stops the run before any draft is saved.
 
 A last job saves a draft release targeting that commit. It holds:
 
@@ -272,4 +273,4 @@ Some other points:
   - native libraries packaged unstripped (`packaging.jniLibs.keepDebugSymbols`), so the APK is the same with or without an Android NDK on the build machine
 - `app/proguard-rules.pro` keeps the signature of `FlowKt__LimitKt.emitAbort`, which R8 otherwise narrowed in some runs and not others. The release build fails if that rule keeps nothing, which R8's `seeds.txt` shows.
 - `app/src/main/baseline-prof.txt` names the app's own code as what Android compiles ahead of time (a baseline profile); the libraries bring theirs. Gradle packs the compiled profile in `assets/dexopt`, where Google Play and the app itself read it. The task `installProfileRelease` packs it once more in `assets/art-profile`, where newer Android versions (seen on Android 17) look as they install an app from anywhere else. Those compile the app's code before its first start. Older ones do it overnight, on the charger.
-- The workflows pin each action to a commit. Dependabot opens monthly grouped updates for them and for the Gradle libraries. The rest of the upkeep is in [MAINTAINING.md](../MAINTAINING.md).
+- The workflows pin each action to a commit. Dependabot opens monthly grouped updates for them and for the Gradle libraries, for versions that are at least a week old. The rest of the upkeep is in [MAINTAINING.md](../MAINTAINING.md).

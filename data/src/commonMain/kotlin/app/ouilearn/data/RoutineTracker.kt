@@ -126,7 +126,7 @@ class RoutineTracker(
         // learner who has started every card at their levels can still finish it.
         // Nor does it ask for more than come after a break, which would leave it open for days.
         val fresh = if (s.routine.items.none { it.kind == RoutineKind.NewWords }) flowOf(Fresh(Int.MAX_VALUE, Int.MAX_VALUE))
-        else combine(study.observeNewPerDay(s, start), study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0)), ::Fresh)
+        else combine(study.observeNewPerDay(s, start), study.observeFreshCount(s, start, s.newPerDay.coerceAtLeast(0), besideReviews = true), ::Fresh)
         return combine(
             combine(db.reviews().observeCountSince(start, end), db.cards().observeIntroducedSince(start, end), fresh, ::Cards),
             activity.daily,

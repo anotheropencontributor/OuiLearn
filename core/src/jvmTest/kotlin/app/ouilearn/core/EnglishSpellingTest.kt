@@ -18,10 +18,16 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
+import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 
 class EnglishSpellingTest {
     private fun us(t: String) = EnglishSpelling.convert(t, EnglishVariant.US)
@@ -177,6 +183,68 @@ class EnglishSpellingTest {
         assertTrue(app.ouilearn.core.text.BrowseSearch("color").matches(text))
         assertEquals(1, app.ouilearn.core.text.BrowseSearch("color").rank(text))
         assertTrue(app.ouilearn.core.text.BrowseSearch("couleur").matches(text))
-        assertFalse(app.ouilearn.core.text.BrowseSearch("colors").matches(text))
+        assertTrue(app.ouilearn.core.text.BrowseSearch("colors").matches(text))
+        assertFalse(app.ouilearn.core.text.BrowseSearch("colorful").matches(text))
+    }
+
+    @Test
+    fun wordsOfTheDeckGetTheirSpelling() {
+        assertEquals("to synchronise, to sterilise, recognisable, tranquilliser", uk("to synchronize, to sterilize, recognizable, tranquilizer"))
+        assertEquals("to synchronize, to sterilize, recognizable, tranquilizer", us("to synchronise, to sterilise, recognisable, tranquilliser"))
+        assertEquals("behavioral, unfavorable, amphitheater, disheveled, to enthrall", us("behavioural, unfavourable, amphitheatre, dishevelled, to enthral"))
+        assertEquals("behavioural, unfavourable, amphitheatre, dishevelled, to enthral", uk("behavioral, unfavorable, amphitheater, disheveled, to enthrall"))
+        assertEquals("arbour, arborist", uk("arbor, arborist"))
+        // French verbs end the same way.
+        assertEquals("(se volatiliser) to vanish", us("(se volatiliser) to vanish"))
+        assertEquals("s'organiser", us("s'organiser"))
+    }
+
+    /**
+     * A word in -ize whose stem isn't in the list would stay American in British English, and one in -ise
+     * British in American English. French verbs end in -iser, so those are left out.
+     */
+    @Test
+    fun everyWordInIzeOfTheContentHasBothSpellings() {
+        val content = generateSequence(File("").absoluteFile) { it.parentFile }.map { File(it, "app/src/main/assets/deck") }.first { File(it, "core.json").isFile }
+        val missing = sortedSetOf<String>()
+        fun look(text: String) = WORD.findAll(FRENCH.replace(text, " ")).map { it.value.lowercase() }.forEach { word ->
+            if (word in ALWAYS_Z) return@forEach
+            val ending = ENDING.find(word)?.value ?: return@forEach
+            if (ending[1] == 'z' && uk(word) == word) missing += word
+            if (ending[1] == 's' && !word.endsWith("iser") && word !in ALWAYS_S && us(word) == word) missing += word
+        }
+        fun walk(element: JsonElement, english: Boolean) {
+            when (element) {
+                is JsonObject -> element.forEach { (key, value) -> walk(value, key in ENGLISH) }
+                is JsonArray -> element.forEach { walk(it, english) }
+                is JsonPrimitive -> if (english && element.isString) look(element.content)
+            }
+        }
+        content.listFiles { file -> file.extension == "json" }!!.forEach { walk(Json.parseToJsonElement(it.readText()), english = false) }
+        assertEquals(emptySet<String>(), missing, "Add the stem in EnglishSpelling, or the word here if it has one spelling")
+    }
+
+    private companion object {
+        val ENGLISH = setOf("en", "notes", "note", "why", "explanation", "summary", "tip", "goal", "title", "title_en", "question_en", "line_en", "name_en", "footnote")
+        val FRENCH = Regex("«[^»]*»")
+        val WORD = Regex("\\p{L}+")
+        val ENDING = Regex("i[sz](e|es|ed|ing|ation|ations|er|ers|able)$")
+        val ALWAYS_Z = "assizes capsize capsized maize oversized prize prized prizes resize resized seize seized seizes seizing size sizes sizing".split(' ')
+
+        /** The French ones are quoted in a note without « ». */
+        val ALWAYS_S = """
+            advertise advertised advertises advertising advisable advise advised advises advising anise appraise arise
+            arises arising assises braise braised bruise chastise circumcise comprise comprised comprises compromise
+            compromised compromising concise cruise cruising demise despise despised despises devise devised devises
+            devising disable disguise disguised disguises disguising enterprise enterprising excise exercise exercised
+            exercises exercising exorcise expertise franchise guise imprecise improvisation improvise improvised
+            improvising incise likewise louise malaise marquise mayonnaise merchandise merchandising noise otherwise
+            paradise porpoise praise praised praises praising precise premise premises promise promised promises
+            promising raise raised raises raising revise revised revises revising rise rises rising sunrise supervise
+            supervised supervises supervising surmise surprise surprised surprises surprising televise tortoise
+            treatise turquoise uncompromising unwise uprising vise wise
+            aise chaise contredise crise emprise française françoise gourmandises grise insoumise marseillaise
+            mauvaise mise mises mouise prise prises reprise reprises siamoises signalisation églises
+        """.trim().split(Regex("\\s+")).toSet()
     }
 }

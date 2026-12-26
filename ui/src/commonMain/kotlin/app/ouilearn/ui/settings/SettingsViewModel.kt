@@ -16,11 +16,13 @@ import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.backup.BackupException
 import app.ouilearn.core.deck.Level
 import app.ouilearn.data.BackupManager
+import app.ouilearn.data.RestoreNotSavedException
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.platform.AutoBackupResult
 import app.ouilearn.ui.platform.Sounds
 import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -40,16 +42,28 @@ sealed interface BackupPrompt {
 /** What the Settings screen tells the learner after a backup, restore or check. The screen picks the words. */
 enum class SettingsMessage {
     BackupExported,
+
+    /** The backup lacks the latest changes, which the device can't save yet. */
+    BackupIncomplete,
     AnkiExported,
     BackupImported,
     BackupFailed,
     BackupUnreadable,
     BackupUnsupported,
+
+    /** The device had no room for the restore, and nothing was changed. */
+    RestoreNotSaved,
     AutoBackupFailed,
 
     /** There was no progress to save, and the folder's earlier backups were left as they are. */
     AutoBackupKept,
     VoiceUnavailable,
+
+    /** Nothing on the device can read French aloud. */
+    NoFrenchVoice,
+
+    /** The device keeps its sound for something else, such as a call. */
+    SoundInUse,
 }
 
 class SettingsViewModel(
@@ -157,6 +171,7 @@ class SettingsViewModel(
 
     private suspend fun autoBackupMessage(): SettingsMessage = when (autoBackup()) {
         AutoBackupResult.Saved -> SettingsMessage.BackupExported
+        AutoBackupResult.Incomplete -> SettingsMessage.BackupIncomplete
         AutoBackupResult.Kept -> SettingsMessage.AutoBackupKept
         AutoBackupResult.Failed -> SettingsMessage.AutoBackupFailed
     }
@@ -185,8 +200,16 @@ class SettingsViewModel(
         _prompt.value = null
     }
 
-    fun testVoice() = viewModelScope.launch {
-        speaker.speak("Bonjour ! On se voit demain matin.", settingsRepo.current())
+    /** Says a sentence, or why it can't. Asked for again meanwhile, it stops. */
+    fun testVoice() {
+        if (speaker.speaking.value != null) return speaker.stop()
+        viewModelScope.launch {
+            when (speaker.read(listOf("Bonjour ! On se voit demain matin."), settingsRepo.current()) {}) {
+                SpeechEnd.NoVoice, SpeechEnd.Failed -> _message.value = SettingsMessage.NoFrenchVoice
+                SpeechEnd.Busy -> _message.value = SettingsMessage.SoundInUse
+                SpeechEnd.Finished, SpeechEnd.Stopped -> Unit
+            }
+        }
     }
 
     /** Plays the right-answer sound at [volume], so the learner hears the volume they picked. */
@@ -203,8 +226,7 @@ class SettingsViewModel(
         }
         // Once started, the export wipes the password itself.
         intoPickedFile(dropped = { password?.fill(' ') }) {
-            backups.export(uri, password)
-            SettingsMessage.BackupExported
+            if (backups.export(uri, password)) SettingsMessage.BackupExported else SettingsMessage.BackupIncomplete
         }
     }
 
@@ -265,6 +287,8 @@ class SettingsViewModel(
                 null
             } catch (e: BackupException) {
                 SettingsMessage.BackupUnsupported
+            } catch (e: RestoreNotSavedException) {
+                SettingsMessage.RestoreNotSaved
             } catch (e: Exception) {
                 SettingsMessage.BackupUnreadable
             }

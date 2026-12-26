@@ -539,6 +539,39 @@ class WordMarkerTest {
         assertEquals("lx-contenir-verb", id("Les mots contenus dans ce texte sont simples.", "contenus"))
         assertEquals("lx-recu-noun", id("J'ai deux reçus dans mon sac.", "reçus"))
         assertEquals("lx-gorgee-noun", id("Je bois une seconde gorgée.", "gorgée"))
+        assertEquals("lx-second-adj", id("Donne-moi une seconde chance.", "seconde"))
+        assertEquals("lx-seconde-noun", id("Attends une seconde.", "seconde"))
+        assertEquals("lx-seconde-noun", id("Chaque seconde compte.", "seconde"))
+        assertEquals("lx-durer-verb", id("Un match de football dure 90 minutes.", "dure"))
+        assertEquals("lx-durer-verb", id("Le voyage dure deux heures.", "dure"))
+        for (long in listOf("une heure", "des heures", "moins d'une heure", "un peu plus de 90 minutes", "trois ou quatre jours", "longtemps", "plus longtemps que prévu", "de longues heures", "au moins deux heures", "jusqu'à midi")) {
+            assertEquals("lx-durer-verb", id("La fête dure $long.", "dure"), long)
+            assertEquals("lx-durer-verb", id("Les fêtes durent $long.", "durent"), long)
+        }
+        assertEquals("lx-durer-verb", id("Combien de temps dure le film ?", "dure"))
+        for (had in listOf("partir", "un jour quitter la ville", "attendre une heure", "longtemps se taire")) {
+            assertEquals("lx-devoir-verb", id("Ils durent $had.", "durent"), had)
+        }
+        assertEquals("lx-durer-verb", id("Les cours durent deux heures pour finir à midi.", "durent"))
+        for (hard in listOf("Une épreuve dure en temps de guerre.", "Une journée dure et une nuit blanche.", "Une terre dure en hiver.")) {
+            assertEquals("lx-dur-adj", id(hard, "dure"), hard)
+        }
+        for (hard in listOf("est dure.", "est dure depuis son départ.", "est plus dure depuis deux ans.", "était dure tout le temps.")) {
+            assertEquals("lx-dur-adj", id("La vie $hard", "dure"), hard)
+        }
+        assertEquals("lx-douter-verb", id("J'en doute.", "doute"))
+        assertEquals("lx-charger-verb", id("Elle s'en charge.", "charge"))
+        assertEquals("lx-voiture-noun", id("Viens avec nous en voiture.", "voiture"))
+        assertEquals("lx-charge-noun", id("Je pars avec elle en charge des bagages.", "charge"))
+        assertEquals("lx-ordinaire-noun", id("D'ordinaire, il arrive tôt.", "ordinaire"))
+        assertEquals("lx-ordinaire-adj", id("Il n'y a rien d'ordinaire ici.", "ordinaire"))
+        assertEquals("lx-ordinaire-adj", id("C'est quelque chose d'ordinaire.", "ordinaire"))
+        assertEquals("lx-ordinaire-adj", id("Il n'y a rien que d'ordinaire dans tout cela.", "ordinaire"))
+        assertEquals("lx-ordinaire-noun", id("Il est plus gai que d'ordinaire.", "ordinaire"))
+        assertEquals("lx-tacher-verb", id("Tâche d'être à l'heure.", "tâche"))
+        assertEquals("lx-tacher-verb", id("Tâche de dormir un peu.", "tâche"))
+        assertEquals("lx-tache-noun", id("La tâche d'être mère n'est pas facile.", "tâche"))
+        assertEquals("lx-degenerer-verb", id("La discussion a vite dégénéré.", "dégénéré"))
         assertEquals("lx-tourner-verb", id("Elle reste là, la tête tournée du côté de la montagne.", "tournée"))
     }
 

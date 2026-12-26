@@ -47,12 +47,12 @@ import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.GZIPOutputStream
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -112,7 +112,7 @@ class BackupManagerTest {
     fun restoreWaitsForTheDecksAndKeepsEverything() = runBlocking {
         val uri = backupFile(card("bundled"), card("from-a-newer-version"))
         val restore = async { manager.import(uri, null) }
-        delay(200)
+        deckReady.subscriptionCount.first { it > 0 }
         assertFalse("restore must wait for the decks", restore.isCompleted)
 
         val entry = Entry(id = "bundled", type = EntryType.Word, level = Level.A1, term = "bus", en = listOf("bus"))
@@ -175,8 +175,9 @@ class BackupManagerTest {
         val backup = Backup(createdAt = 1L, appVersion = "test", cards = listOf(card("bundled")), reviews = reviews)
         val file = File.createTempFile("backup", ".json", tempDir()).apply { writeBytes(BackupCodec().encode(backup)) }
         // A screen watching the reviews, as Today and Progress do.
-        val watching = launch { db.reviews().observeQuarterHours().collect {} }
-        delay(200)
+        val shown = CompletableDeferred<Unit>()
+        val watching = launch { db.reviews().observeQuarterHours().collect { shown.complete(Unit) } }
+        shown.await()
         val started = System.nanoTime()
         manager.import(file, null)
         val seconds = (System.nanoTime() - started) / 1e9
@@ -219,6 +220,8 @@ class BackupManagerTest {
     fun restDaysGoThroughABackup() = runBlocking {
         deckReady.value = true
         suspend fun set(state: ActivityProgress.State) = progress.replacing { ActivityProgress.save(db, state) }
+        // Without the name of the restore that brought it.
+        suspend fun readState() = ActivityProgress.read(db).copy(restored = Long.MIN_VALUE)
         val state = ActivityProgress.State(restDays = setOf(20_801, 20_808), restChecked = 20_807)
         set(state)
         assertFalse("days without anything to do are nothing to back up", manager.hasProgress())
@@ -228,12 +231,16 @@ class BackupManagerTest {
 
         set(ActivityProgress.State(restDays = setOf(1), restChecked = 5))
         manager.import(file, null)
-        assertEquals(state, ActivityProgress.read(db))
+        assertEquals(state, readState())
         assertEquals(state, testProgress(db).also { it.load() }.activity.export().let { ActivityProgress.State(restDays = it.restDays!!.toSet(), restChecked = it.restDaysThrough!!) })
+
+        // A file that was changed by hand can't have days before there were any.
+        manager.import(backupFile(activity = BackupActivity(goalDays = listOf(3), goalDaysThrough = -5, restDays = listOf(3), restDaysThrough = Long.MIN_VALUE + 1)), null)
+        assertEquals(ActivityProgress.State(goalDays = setOf(3), restDays = setOf(3)), readState())
 
         // One from 1.2.0 has none, and those here belonged to the routine that it replaces.
         manager.import(backupFile(activity = BackupActivity()), null)
-        assertEquals(ActivityProgress.State(), ActivityProgress.read(db))
+        assertEquals(ActivityProgress.State(), readState())
         assertNull(activity.export().restDays)
         set(state)
         manager.reset()
@@ -679,6 +686,8 @@ class BackupManagerTest {
             // 2.0.0
             "small_tabs", "trainer_results", "today_tiles", "first_days", "moved_seen", "new_wait_after_break", "notes_tile_offered",
             "saved_routines",
+            // 2.1.0
+            "show_explicit_meanings",
         )
         assertEquals(names, settings.export().keys)
         // 2.0.0, and only there after a break.

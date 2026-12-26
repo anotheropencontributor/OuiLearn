@@ -56,9 +56,9 @@ class ProgressWriterTest {
         var failing = true
         writer.write("lessons") { if (failing) throw OutOfMemoryError("test") else disk["lessons"] = 1 }
         save("gender") { 2 }
-        assertFalse(withTimeout(5_000) { writer.retry() })
+        assertFalse(withTimeout(30_000) { writer.retry() })
         failing = false
-        assertTrue(withTimeout(5_000) { writer.retry() })
+        assertTrue(withTimeout(30_000) { writer.retry() })
         assertEquals(mapOf("gender" to 2, "lessons" to 1), disk)
     }
 

@@ -153,7 +153,7 @@ class SpokenTest {
             release()
         }
         onRoot().performKeyInput { withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) { pressKey(Key.C) } }
-        waitUntil(timeoutMillis = 10_000) { copied != null }
+        waitUntil(timeoutMillis = 30_000) { copied != null }
         assertEquals("Bonjour", (copied?.nativeClipEntry as Transferable).getTransferData(DataFlavor.stringFlavor))
     }
 

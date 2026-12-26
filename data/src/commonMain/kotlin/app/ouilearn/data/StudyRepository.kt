@@ -18,6 +18,7 @@ import app.ouilearn.core.srs.Fsrs
 import app.ouilearn.core.srs.Memory
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.core.srs.Scheduled
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -202,7 +203,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             else -> (settings.newPerDay - introduced).coerceAtLeast(0) + extra.fresh.coerceAtLeast(0)
         }
         // What a new word is kept apart from: the cards above, and what was answered earlier today.
-        val met = if (newLeft == 0) emptySet() else busy + db.cards().metSince(dayStart)
+        val met = if (newLeft == 0) emptySet() else busy + db.cards().metSince(dayStart, day.end(now))
         val metLinks = links(met)
         // Easier words the learner hasn't sorted yet can take a few of today's new-card slots, so
         // they get checked a little at a time instead of in one long sorting session.
@@ -238,7 +239,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             val each = maxOf(directions.size, 2)
             val limit = (freshLeft + easierIds.size) * each + busy.size * (each - 1)
             suspend fun read(sentences: Boolean, among: List<String> = directions) =
-                db.cards().fresh(scope, dayStart, limit, random, part, topic = only, directions = among, sentences = sentences)
+                db.cards().fresh(scope, dayStart, day.end(now), limit, random, part, topic = only, directions = among, sentences = sentences)
             val rows = read(scope.sentences)
             // Sentences queued by lessons sort ahead of ordinary words, and only a share of them is
             // taken each day. After a few lessons they could fill the query on their own, leaving no
@@ -269,7 +270,12 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
             fun group(card: CardEntity): Int {
                 val entry = entries[card.entryId]
                 val level = Level.entries.indexOfFirst { it.name == entry?.level }.let { if (it < 0) Level.entries.size else it }
-                return (if (card.priority > 0) 0 else 1000) + (if (entry?.custom == true) 0 else 100) +
+                val asked = when {
+                    card.priority >= ASKED -> 0
+                    card.priority > 0 -> 1000
+                    else -> 2000
+                }
+                return asked + (if (entry?.custom == true) 0 else 100) +
                     (if (level < startLevel) 10 else 0) + level
             }
             val counts = started ?: startedByLevel().also { started = it }
@@ -317,7 +323,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val held = sentenceIds - askedIds
         val candidates = (asked + first + usual.filter { it.entryId !in held }).distinctBy { it.entryId }
         val starting = asked.filter { !takesTurns || it.direction == Direction.Recognition }.map { it.entryId }.toSet()
-        val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart).toSet()
+        val startedToday = if (askedIds.isEmpty()) emptySet() else db.cards().askedForAndStartedSince(dayStart, day.end(now)).toSet()
         val chosen = apart(candidates, met + easierIds, metLinks + links(easierIds), askedIds, starting, startedToday).take(freshLeft)
         // Those that come back go between the others, so a learner who stops halfway meets new words too.
         val fresh = if (asked.any { it.direction != Direction.Recognition && it.entryId !in sentenceIds }) inTurns(chosen) else chosen
@@ -462,11 +468,13 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         else observeBreak(settings, now).map { AfterBreak.newPerDay(settings, onBreak = it != null, away = it?.away == true) }
 
     /**
-     * How many words a session could start on the study day from [dayStart], by the same rules as
-     * [buildSession], counted up to [limit].
+     * How many words a session could start on the study day of [now], by the same rules as [buildSession],
+     * counted up to [limit]. With [besideReviews] it is a session that has the day's reviews too.
      */
-    fun observeFreshCount(settings: Settings, dayStart: Long, limit: Int): Flow<Int> =
-        db.cards().observeFreshCount(StudyScope(settings), dayStart, limit)
+    fun observeFreshCount(settings: Settings, now: Long, limit: Int, besideReviews: Boolean): Flow<Int> {
+        val day = StudyDay(settings.dayStartHour)
+        return db.cards().observeFreshCount(StudyScope(settings), day.start(now), day.end(now), limit, besideReviews)
+    }
 
     /** When the last answer by the end of the study day of [now] was given, or null when there is none. */
     suspend fun lastAnswer(settings: Settings, now: Long = nowMillis()): Long? = db.reviews().last(before = StudyDay(settings.dayStartHour).end(now))
@@ -612,8 +620,8 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         val gap = rating == Rating.Again && card.state == CardState.New && card.direction == Direction.Recognition && card.priority == 0 &&
             db.entries().levelOf(card.entryId).orEmpty().let { it.isNotEmpty() && it < settings.startLevel.name }
         if (gap) {
-            updated = updated.copy(priority = 1)
-            db.cards().setPriority(card.entryId, 1)
+            updated = updated.copy(priority = ASKED)
+            db.cards().setPriority(card.entryId, ASKED)
         }
         db.cards().upsert(updated)
         val reviewId = db.reviews().insert(
@@ -755,10 +763,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /**
      * Moves the key sentences of passed lessons to the front of the new cards, so they are reviewed
      * in the one queue from then on. Sentences already started, flagged or asked for are left as
-     * they are, and so is an ignored one, so calling it again changes nothing. Returns how many were
-     * added.
+     * they are, and so are an ignored one and those in [except], so calling it again changes nothing.
+     * Returns how many were added.
      */
-    suspend fun addLessonSentences(lessons: Collection<String>): Int = addSentences(lessons).size
+    suspend fun addLessonSentences(lessons: Collection<String>, except: Set<String> = emptySet()): Int = addSentences(lessons, except).size
 
     /** [addLessonSentences] for one lesson, and which of its sentences joined, for its end page to show. */
     suspend fun joinLessonSentences(lesson: String): List<String> = addSentences(listOf(lesson))
@@ -766,11 +774,11 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     /** [addLessonSentences] for the right sentences of the Common mistakes the learner got wrong. */
     suspend fun addMistakeSentences(mistakes: Collection<String>): Int = addSentences(mistakes.map { MISTAKE_TAG + it }).size
 
-    private suspend fun addSentences(sources: Collection<String>): List<String> = saver.save {
+    private suspend fun addSentences(sources: Collection<String>, except: Set<String> = emptySet()): List<String> = saver.save {
         db.writeTransaction {
-            val ids = sources.flatMap { db.entries().sentencesOf(it) }
+            val ids = sources.flatMap { db.entries().sentencesOf(it) } - except
             val fresh = ids.chunked(QUERY_CHUNK).flatMap { db.cards().untouchedAmong(it) }
-            for (id in fresh) db.cards().setPriority(id, 1)
+            for (id in fresh) db.cards().setPriority(id, ASKED)
             fresh
         }
     }
@@ -894,7 +902,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val OPENING_PHRASES = 8
 
         /** The place in the mix of cards that are neither asked for nor the learner's own, before their level is added. */
-        private const val ORDINARY_CARDS = 1100
+        private const val ORDINARY_CARDS = 2100
 
         /** How many new cards past the day's allowance one "more" adds, and how many held-back reviews. */
         const val MORE_NEW = 5

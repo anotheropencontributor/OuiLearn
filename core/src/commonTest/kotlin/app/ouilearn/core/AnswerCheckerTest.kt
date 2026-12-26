@@ -55,6 +55,23 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Alternative, checker.checkFrench("s’éprendre", inLove, Region.France).verdict)
     }
 
+    /** « Décélérer » is two letters from « accélérer », and the opposite. */
+    @Test
+    fun theOppositeIsNoTypo() {
+        val faster = Entry(
+            id = "accelerer", type = EntryType.Word, level = Level.B2, term = "accélérer", en = listOf("to accelerate"),
+            antonyms = listOf(Alternative("décélérer"), Alternative("ralentir")),
+        )
+        assertEquals(Verdict.Wrong, checker.checkFrench("décélérer", faster, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("décelérer", faster, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkFrench("accélérerr", faster, Region.France).verdict)
+        val male = Entry(
+            id = "patriarcat", type = EntryType.Word, level = Level.C1, term = "patriarcat", en = listOf("patriarchy"),
+            gender = Gender.Masculine, antonyms = listOf(Alternative("matriarcat", gender = Gender.Masculine)),
+        )
+        assertEquals(Verdict.Wrong, checker.checkFrench("le matriarcat", male, Region.France).verdict)
+    }
+
     /** « Prendre une cuite » is right French for « prendre une brosse », but it is another card's answer. */
     @Test
     fun aWordWithACardOfItsOwnIsAnotherWayToSayIt() {
@@ -335,6 +352,20 @@ class AnswerCheckerTest {
         val words = mapOf("cou" to listOf("lx-cou-noun"), "foudre" to listOf("lx-foudre-noun"))
         val phraseChecker = AnswerChecker(formsOf = { words[it].orEmpty() })
         assertEquals(Verdict.Close, phraseChecker.checkFrench("cou de foudre", crush, Region.France).verdict)
+    }
+
+    /** The opposite has no card here, as most don't, so nothing else says that it is a word. */
+    @Test
+    fun aNearMissThatIsTheOppositeIsWrong() {
+        val visibly = oasis.copy(
+            id = "lx-visiblement-adv", term = "visiblement", gender = null, pos = "adverbe", antonyms = listOf(Alternative("invisiblement")),
+        )
+        val checker = AnswerChecker()
+        assertEquals(Verdict.Wrong, checker.checkFrench("invisiblement", visibly, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkFrench("visiblemant", visibly, Region.France).verdict)
+        val objectivity = oasis.copy(id = "lx-objectivite-noun", term = "objectivité", gender = Gender.Feminine, antonyms = listOf(Alternative("subjectivité")))
+        assertEquals(Verdict.Wrong, checker.checkFrench("la subjectivite", objectivity, Region.France).verdict)
+        assertEquals(Verdict.Close, checker.checkFrench("l'objectivitée", objectivity, Region.France).verdict)
     }
 
     @Test

@@ -68,7 +68,8 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 
 - Speech depends on the text-to-speech engine installed on the device, so voice quality and whether a Québec voice exists vary from phone to phone.
 - On the desktop, screen reader support comes from Compose Multiplatform. VoiceOver works on macOS, and Windows screen readers need the Java Access Bridge. Linux screen readers such as Orca don't see the app.
-- A computer's own settings for text size, contrast, and motion don't reach the app. Those in OuiLearn's Settings do the same.
+- Reduced motion on the computer turns the app's animations off, as the **Animations** setting does: **Animation effects** on Windows, **Reduce motion** on a Mac, and GNOME's own setting for animations. OuiLearn looks when it starts and once a minute. It doesn't know the setting of other Linux desktops.
+- A computer's own settings for text size and contrast don't reach the app. Those in OuiLearn's Settings do the same.
 - What Compose Multiplatform doesn't pass on to a computer's screen reader:
   - announcements, so whether an answer was right is on the page to read but isn't said by itself
   - actions such as "Meaning of…" and **Move earlier**. Tab goes to each word, and Enter opens it, but the word isn't named. **Edit** on Today does the same as the actions on tiles.

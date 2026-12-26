@@ -56,6 +56,7 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
+import app.ouilearn.ui.LeaveLinksButton
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ComeInWith
@@ -199,7 +200,7 @@ class GrammarWordViewModel(
 @Composable
 fun GrammarWordScreen(
     term: String,
-    onBack: () -> Unit,
+    onBack: (() -> Unit)?,
     onOpenEntry: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit = {},
 ) {
@@ -210,12 +211,13 @@ fun GrammarWordScreen(
     val feedback = rememberFeedback()
     var reportOpen by rememberSaveable { mutableStateOf(false) }
 
-    ComeInWith(ready = ui != null)
+    if (onBack != null) ComeInWith(ready = ui != null)
     PageScaffold(
         topBar = {
             ScreenBar(
                 "",
                 actions = {
+                    LeaveLinksButton()
                     if (reportButtonsOn()) {
                         BarButton(stringResource(Res.string.report_title_word), "flag", onClick = { reportOpen = true }) {
                             Tip(stringResource(Res.string.report_title_word)) {
@@ -231,9 +233,11 @@ fun GrammarWordScreen(
                 TopAppBar(
                     title = {},
                     navigationIcon = {
-                        Tip(stringResource(Res.string.action_back)) {
-                            IconButton(onClick = onBack) {
-                                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+                        if (onBack != null) {
+                            Tip(stringResource(Res.string.action_back)) {
+                                IconButton(onClick = onBack) {
+                                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(Res.string.action_back))
+                                }
                             }
                         }
                     },

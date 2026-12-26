@@ -13,11 +13,14 @@ package app.ouilearn.core.phrases
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.text.GrammarWord
 import app.ouilearn.core.text.GrammarWords
 import app.ouilearn.core.text.WordMarker
+import kotlin.math.abs
+import kotlin.random.Random
 
 /** Turns deck entries into what the phrase trainers ask about. */
 object PhraseItems {
@@ -59,6 +62,19 @@ object PhraseItems {
         }
         return cards + adverbs + words
     }
+
+    /**
+     * [count] of [items] at [level], or the nearest one that has any. Each [day] goes on where the one
+     * before stopped, so none comes back before the others have had their turn.
+     */
+    fun toRead(items: List<PhraseItem>, level: Level, day: Long, count: Int): List<PhraseItem> {
+        val near = items.map { it.level }.toSet().minByOrNull { abs(it.ordinal - level.ordinal) } ?: return emptyList()
+        // In an order of its own, since the deck lists its phrases by subject.
+        val order = items.filter { it.level == near }.sortedBy { it.id }.shuffled(Random(ORDER_SEED))
+        return List(minOf(count, order.size)) { order[(day * count + it).mod(order.size)] }
+    }
+
+    private const val ORDER_SEED = 1
 
     private fun usable(entry: Entry, region: Region): Boolean =
         !entry.unlisted && entry.en.isNotEmpty() && (entry.region == Region.All || entry.region == region) && entry.register !in HIDDEN

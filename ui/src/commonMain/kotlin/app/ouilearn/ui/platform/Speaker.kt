@@ -28,6 +28,9 @@ enum class SpeechEnd {
 
     /** The voice is there, and didn't read. */
     Failed,
+
+    /** The device keeps its sound for something else, such as a call. */
+    Busy,
 }
 
 /** Reads French aloud with the device's text-to-speech voice, one text at a time. */

@@ -1,0 +1,216 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core.wordlist
+
+import app.ouilearn.core.answer.AnswerChecker
+import app.ouilearn.core.answer.ReformSpelling
+import app.ouilearn.core.answer.Verdict
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.PartOfSpeech
+import app.ouilearn.core.deck.TypedNoun
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.REFLEXIVE
+import app.ouilearn.core.text.WordMarker
+import app.ouilearn.core.text.dictionaryForms
+import app.ouilearn.core.text.foldAccents
+import app.ouilearn.core.text.key
+
+/** The cards there are for a word on a list. */
+sealed interface ListMatch {
+    /** One card. With [differs], the list gives it a meaning the card doesn't have. */
+    data class One(val entry: Entry, val differs: Boolean) : ListMatch
+
+    /** Several cards are written this way, and nothing on the line says which one is meant. */
+    data class Several(val entries: List<Entry>) : ListMatch
+
+    /** None is written this way, but the word looks like a form of these, or one of them without its accents. */
+    data class Near(val entries: List<Entry>) : ListMatch
+
+    data object None : ListMatch
+}
+
+/** A word or expression of a list, from the [lines] that have it. */
+data class ListItem(val lines: List<Int>, val french: ListedFrench, val english: List<String>, val match: ListMatch) {
+    /** What the learner's answer about it is kept by, also when another line of the list is corrected. */
+    val key: String get() = french.text.lowercase() + "\t" + french.gender?.name.orEmpty() + "\t" + (english.joinToString(";"))
+
+    /** Whether a card made of it should ask for its gender: it may be a noun, and nothing says which one. */
+    fun asksGender(english: String): Boolean = french.gender == null && (french.noun || ' ' !in french.text) && TypedNoun.mayBe(french.text, english)
+
+    /**
+     * The card of the learner's own that this makes with [english] and [gender]. As with a card made on
+     * its form, a noun is kept without its article. Its id is for whoever saves it.
+     */
+    fun card(english: String, gender: Gender?, level: Level): Entry = Entry(
+        id = "",
+        type = if (gender != null || ' ' !in TypedNoun.read(french.text).word) EntryType.Word else EntryType.Expression,
+        level = level,
+        term = if (gender != null) french.word else french.text,
+        en = english.split(';').map { it.trim() }.filter { it.isNotEmpty() }.distinct(),
+        gender = french.kept(gender),
+        tags = listOf("custom"),
+    )
+}
+
+/** Finds the cards for the words of a list, among the decks and the learner's own that [marker] knows. */
+class ListMatcher(private val marker: WordMarker) {
+    private val checker = AnswerChecker()
+    private val exact = HashMap<String, MutableList<MarkWord>>()
+    private val loose = HashMap<String, MutableList<MarkWord>>()
+
+    init {
+        for (word in marker.deckWords) {
+            val forms = dictionaryForms(word.term)
+            // A card is also found without its « se » or its article, but then the learner is asked.
+            val written = if (word.term in forms) listOf(word.term) else forms + word.term
+            for (key in written.map(::spelling).distinct()) exact.getOrPut(key) { ArrayList(1) } += word
+            for (key in (forms + word.term).map(::looseSpelling).distinct()) loose.getOrPut(key) { ArrayList(1) } += word
+        }
+    }
+
+    /** The cards that [items] needs to compare a list with. */
+    fun wanted(list: WordList, englishFirst: Boolean): Set<String> =
+        list.lines.flatMapTo(HashSet()) { line -> french(line, englishFirst).let { f -> written(f).ifEmpty { near(f) }.map { it.id } } }
+
+    /** Whether the English comes first on the lines of [list], going by all of them. */
+    fun englishFirst(list: WordList): Boolean {
+        list.englishFirst?.let { return it }
+        val pairs = list.lines.mapNotNull { line -> line.second?.let { line.first to it } }
+        fun count(frenchOf: (Pair<String, String>) -> String, englishOf: (Pair<String, String>) -> String) =
+            pairs.count { ENGLISH_START.containsMatchIn(englishOf(it)) || looksFrench(frenchOf(it)) }
+        return count({ it.second }, { it.first }) > count({ it.first }, { it.second })
+    }
+
+    private fun looksFrench(text: String): Boolean = ListedFrench.read(text).let { TypedNoun.read(it.text).article || written(it).isNotEmpty() }
+
+    /** The words of [list] in its order, each once, with [entries] of those [wanted]. */
+    fun items(list: WordList, englishFirst: Boolean, entries: Map<String, Entry>): List<ListItem> {
+        val items = LinkedHashMap<String, ListItem>()
+        for (line in list.lines) {
+            val french = french(line, englishFirst)
+            val english = (if (englishFirst && line.second != null) line.first else line.second).orEmpty()
+                .split(';').map { it.trim() }.filter { part -> part.any { it.isLetterOrDigit() } }
+            val item = ListItem(listOf(line.number), french, english, match(french, english, entries))
+            val same = (item.match as? ListMatch.One)?.takeIf { !it.differs }?.entry?.id ?: (spelling(french.text) + "\t" + french.gender + if (item.match is ListMatch.One) "\t" else "")
+            val before = items[same]
+            items[same] = before?.copy(lines = before.lines + line.number, english = (before.english + english).distinct()) ?: item
+        }
+        return items.values.toList()
+    }
+
+    private fun french(line: ListLine, englishFirst: Boolean) =
+        ListedFrench.read(if (englishFirst && line.second != null) line.second else line.first, line.mark)
+
+    private fun match(french: ListedFrench, english: List<String>, entries: Map<String, Entry>): ListMatch {
+        val written = written(french).mapNotNull { entries[it.id] }.filter { it.type != EntryType.Sentence }.distinct()
+        if (written.isEmpty()) {
+            val near = near(french).mapNotNull { entries[it.id] }.distinct()
+            // « une actrice = actress » is on the card « acteur / actrice », which only says "actor".
+            near.singleOrNull { e -> e.feminine.any { spelling(it) == spelling(french.word) } }?.let { return ListMatch.One(it, differs = false) }
+            // « se tromper = to be wrong » is one of the meanings of « tromper ».
+            val verb = REFLEXIVE.replace(french.text, "")
+            if (verb != french.text && english.isNotEmpty()) {
+                near.singleOrNull { it.term.equals(verb, ignoreCase = true) && agrees(english, it) }?.let { return ListMatch.One(it, differs = false) }
+            }
+            return if (near.isEmpty()) ListMatch.None else ListMatch.Near(near.take(MOST_NEAR))
+        }
+        val fits = fitting(french, written)
+        // « une problème »: the gender on the list is wrong, or it is another word. The learner sees the card's.
+        if (fits.isEmpty()) return ListMatch.Near(written)
+        val left = narrowed(fits, french, english)
+        return left.singleOrNull()?.let { one(it, english) } ?: ListMatch.Several(left)
+    }
+
+    private fun one(entry: Entry, english: List<String>) = ListMatch.One(entry, differs = english.isNotEmpty() && !agrees(english, entry))
+
+    /** Those of [entries] the line can only mean, by its English, its capitals, and its punctuation, and the learner's own card first. */
+    private fun narrowed(entries: List<Entry>, french: ListedFrench, english: List<String>): List<Entry> {
+        var left = entries
+        fun keep(test: (Entry) -> Boolean) {
+            if (left.size > 1) left = left.filter(test).ifEmpty { left }
+        }
+        if (english.isNotEmpty()) keep { agrees(english, it) }
+        keep { it.term == french.text || it.term == french.word }
+        keep { "custom" in it.tags }
+        return left
+    }
+
+    private fun agrees(english: List<String>, entry: Entry): Boolean =
+        (english + english.flatMap { it.split(',', '/') }).any { it.isNotBlank() && checker.checkEnglish(it, entry).verdict !in setOf(Verdict.Wrong, Verdict.Close) }
+
+    /** Those of [entries] that go with the article or the gender on the line. « beau (m.) » is no noun, and stays. */
+    private fun fitting(french: ListedFrench, entries: List<Entry>): List<Entry> {
+        if (!french.noun) return entries
+        val nouns = entries.filter { it.pos == null || it.pos in NOUNS }.ifEmpty { return entries }
+        return nouns.filter {
+            when (it.gender) {
+                null, Gender.Both -> true
+                Gender.Masculine, Gender.MasculinePlural -> french.gender != Gender.Feminine
+                Gender.Feminine, Gender.FemininePlural -> french.gender != Gender.Masculine
+            }
+        }
+    }
+
+    /** The cards written as [french] is, with or without its article, its feminine, and what stands in brackets. */
+    private fun written(french: ListedFrench): List<MarkWord> {
+        for (text in listOf(french.text, french.word)) {
+            val found = exact[spelling(text)].orEmpty()
+            if (found.isNotEmpty()) return found
+            if (' ' !in text) ReformSpelling.spellings(text.lowercase()).firstNotNullOfOrNull { exact[spelling(it)] }?.let { return it }
+        }
+        val short = BRACKET.replace(french.word, "").trim()
+        if (short != french.word && short.isNotEmpty()) exact[spelling(short)]?.let { return it }
+        // « beau, belle » and « acteur/actrice »: the other forms must be forms of the first one's card.
+        val forms = short.split('/', ',').map { it.trim() }.filter { it.isNotEmpty() }
+        if (forms.size > 1) {
+            val rest = forms.drop(1).map { TypedNoun.read(it).word }.filterNot { it.startsWith('-') }
+            return exact[spelling(forms[0])].orEmpty().filter { word -> rest.all { form -> marker.lookup(form, suggestions = false).entries.any { it.id == word.id } } }
+        }
+        return emptyList()
+    }
+
+    /** The cards [french] may be a form of, or be meant for. */
+    private fun near(french: ListedFrench): List<MarkWord> {
+        val found = LinkedHashMap<String, MarkWord>()
+        loose[looseSpelling(french.word)].orEmpty().forEach { found[it.id] = it }
+        loose[looseSpelling(french.text)].orEmpty().forEach { found[it.id] = it }
+        loose[looseSpelling(REFLEXIVE.replace(french.text, ""))].orEmpty().forEach { found[it.id] = it }
+        // « se souvenir de » and « demander qqch à qqn » are on the card of the verb.
+        var verb = french.text
+        while (true) verb = AFTER_VERB.find(verb)?.let { verb.take(it.range.first) } ?: break
+        if (found.isEmpty() && verb != french.text) {
+            for (text in listOf(verb, REFLEXIVE.replace(verb, ""))) loose[looseSpelling(text)].orEmpty().forEach { found[it.id] = it }
+        }
+        if (french.word.none { it == ' ' || it == '\'' || it == '’' }) {
+            marker.lookup(french.word, suggestions = false).entries.forEach { if (it.id !in found) found[it.id] = it }
+        }
+        return found.values.toList()
+    }
+
+    private fun spelling(text: String): String =
+        (key(text, keepElided = true) ?: text.trim().lowercase()).replace("œ", "oe").replace("æ", "ae")
+
+    /** [spelling] without accents, hyphens, and the plural of each word. */
+    private fun looseSpelling(text: String): String =
+        foldAccents(spelling(text)).replace('-', ' ').split(' ').joinToString(" ") { if (it.length > 3) it.trimEnd('s', 'x') else it }
+
+    private companion object {
+        const val MOST_NEAR = 4
+        val NOUNS = setOf(PartOfSpeech.Noun.french, PartOfSpeech.Abbreviation.french)
+        val ENGLISH_START = Regex("^(?:to|the|an?) ", RegexOption.IGNORE_CASE)
+        val AFTER_VERB = Regex(""" (?:de|d['’]|à|qqch|qqn|qch|qn|quelque chose|quelqu['’]un)\.?$""", RegexOption.IGNORE_CASE)
+        val BRACKET = Regex("""\([^()]*\)""")
+    }
+}

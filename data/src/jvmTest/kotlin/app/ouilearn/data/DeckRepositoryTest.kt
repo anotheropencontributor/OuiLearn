@@ -31,6 +31,7 @@ import app.ouilearn.core.deck.Register
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
@@ -101,7 +102,7 @@ class DeckRepositoryTest {
             assertEquals(0, priority)
         }
         assertEquals(2, byId.getValue("finir").flagRank)
-        assertEquals(1, byId.getValue("maison").priority)
+        assertEquals(ASKED, byId.getValue("maison").priority)
         assertEquals(2, byId.getValue("maison").newCards)
         with(byId.getValue("zut")) {
             assertTrue(unlisted)
@@ -130,6 +131,8 @@ class DeckRepositoryTest {
             Entry(id = "piastre", type = EntryType.Word, level = Level.B2, term = "piastre", en = listOf("(Québec, informal) dollar, buck"), pos = "nom", gender = Gender.Feminine),
             Entry(id = "suivre", type = EntryType.Word, level = Level.A1, term = "suivre", en = listOf("to follow", "to take (a course)"), pos = "verbe", antonyms = listOf(Alternative("mener"))),
             Entry(id = "mener", type = EntryType.Word, level = Level.B1, term = "mener", en = listOf("to take, to lead"), pos = "verbe"),
+            Entry(id = "la", type = EntryType.Word, level = Level.A1, term = "là", en = listOf("there", "here"), pos = "adverbe"),
+            Entry(id = "ci", type = EntryType.Word, level = Level.A2, term = "ci", en = listOf("here"), pos = "adverbe", antonyms = listOf(Alternative("là"))),
             Entry(id = "user-1", type = EntryType.Word, level = Level.A1, term = "bibine", en = listOf("drink")),
         )
         val fresh = memoryDatabase()
@@ -148,6 +151,7 @@ class DeckRepositoryTest {
             assertEquals(emptySet<String>(), alsoRight("influence"))
             // Opposites can share an English word.
             assertEquals(emptySet<String>(), alsoRight("suivre"))
+            assertEquals("only the other card lists it", emptySet<String>(), alsoRight("la"))
             // "kind" the adjective and "kind" the noun.
             assertEquals(setOf("aimable"), alsoRight("gentil"))
             assertEquals(emptySet<String>(), alsoRight("genre"))
@@ -268,9 +272,50 @@ class DeckRepositoryTest {
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         val beside = deck.taughtBeside("voiture")
-        assertEquals(setOf("char", "caisse"), beside.map { it.card }.toSet())
-        assertEquals(Alternative("char word", Register.Informal, Region.Quebec, gender = Gender.Masculine, card = "char"), beside.single { it.card == "char" })
-        assertEquals(emptyList<Alternative>(), deck.taughtBeside("char"))
+        assertEquals(setOf("char", "caisse"), beside.map { it.word.card }.toSet())
+        assertEquals(Alternative("char word", Register.Informal, Region.Quebec, gender = Gender.Masculine, card = "char"), beside.single { it.word.card == "char" }.word)
+        assertEquals(emptyList<WordBeside>(), deck.taughtBeside("char"))
+    }
+
+    /** « Être en (beau) fusil » is « être en pétard », which « pétard », a firecracker, isn't by itself. */
+    @Test
+    fun aRegionalWordSaysWhichWordingItStandsFor() = runBlocking {
+        fun idiom(id: String, term: String, vararg names: Alternative, feminine: List<String> = emptyList()) = Entry(
+            id = id, type = EntryType.Expression, level = Level.B1, term = term, en = listOf(id), feminine = feminine,
+            region = if (names.isEmpty()) Region.All else Region.Quebec, variants = names.toList(),
+        )
+        val entries = listOf(
+            idiom("petard", "pétard"), idiom("tomber", "tomber amoureux (de qqn)"), idiom("tong", "tong"), idiom("ami", "petit ami", feminine = listOf("petite amie")),
+            idiom("copain", "mon copain / ma copine"), idiom("mal", "avoir du mal à + infinitif"), idiom("pote", "pote"),
+            idiom("fusil", "être en (beau) fusil", Alternative("être en pétard", card = "petard")),
+            idiom("amour", "tomber en amour", Alternative("tomber amoureux", card = "tomber")),
+            idiom("gougounes", "gougounes", Alternative("tongs", card = "tong")),
+            idiom("misere", "avoir de la misère", Alternative("avoir du mal", card = "mal")),
+            idiom("blonde", "blonde", Alternative("petite amie", card = "ami"), Alternative("copine", card = "copain")),
+            idiom("chum", "chum", Alternative("gars", card = "pote"), Alternative("pote", card = "pote", note = "For the friend sense.")),
+        )
+        DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
+        suspend fun wording(id: String) = deck.taughtBeside(id).single().wording
+        assertEquals("être en pétard", wording("petard"))
+        assertEquals("copine", wording("copain"))
+        assertEquals(listOf(null, null, null, null, null), listOf("tomber", "tong", "ami", "mal", "pote").map { wording(it) })
+        assertEquals("For the friend sense.", deck.taughtBeside("pote").single().word.note)
+    }
+
+    @Test
+    fun aSynonymAndAnOppositeOpenTheirCardsAndChangeNothingElse() = runBlocking {
+        fun word(id: String, term: String, en: String, synonyms: List<String> = emptyList(), antonyms: List<String> = emptyList()) = Entry(
+            id = id, type = EntryType.Word, level = Level.A1, term = term, en = listOf(en), pos = "adjectif",
+            synonyms = synonyms.map { Alternative(it) }, antonyms = antonyms.map { Alternative(it) },
+        )
+        val happy = word("heureux", "heureux", "happy", synonyms = listOf("content", "ravi", "joyeux"), antonyms = listOf("triste"))
+        val entries = listOf(happy, word("content", "content", "pleased"), word("triste", "triste", "sad"), word("${DeckRepository.CUSTOM_PREFIX}1", "joyeux", "mine"))
+        DeckInstaller(db).install(Deck(id = "frequency", version = 1, name = "Frequency", license = "CC BY-SA 4.0", entries = entries))
+        assertEquals("a learner's own card doesn't count", mapOf("content" to "content", "triste" to "triste"), deck.namedBeside(happy))
+        assertEquals(emptyMap<String, String>(), deck.namedBeside(deck.get("triste")!!))
+        // A link in the entry would hold « content » back on the day « heureux » starts.
+        assertEquals(happy, deck.get("heureux"))
+        assertEquals(emptyList<Alternative>(), deck.taughtBeside("content"))
     }
 
     @Test
@@ -294,6 +339,33 @@ class DeckRepositoryTest {
         assertEquals("the deck's card comes before the learner's own", "voile-f", cards["voile" to NounGender.Feminine])
         assertEquals("voile-m", cards["voile" to NounGender.Masculine])
         assertEquals(emptySet<String>(), cards.keys.map { it.first }.filter { it == "foutoir" || it == "maison" }.toSet())
+    }
+
+    /** With the words of the real decks, which share English that no test would think of. */
+    @Test
+    fun anOppositeIsWrongOnBothCards() = runBlocking {
+        val fresh = memoryDatabase()
+        try {
+            val repo = DeckRepository(fresh, SettingsRepository(testSettingsStore()), ContentRepository(SourceAssets()))
+            repo.installBundledDecks()
+            val words = repo.allEntries().filter { it.type != EntryType.Sentence && !it.unlisted }
+            val byTerm = words.groupBy { it.term to it.pos }
+            val pairs = words.flatMap { word ->
+                word.antonyms.flatMap { opposite ->
+                    val card = opposite.card?.let { repo.get(it) } ?: byTerm[opposite.term to word.pos]?.singleOrNull()
+                    listOfNotNull(opposite.term to word, card?.let { word.term to it })
+                }
+            }.distinct()
+            assertTrue("${pairs.size}", pairs.size > 1_000)
+            val wrong = pairs.mapNotNull { (typed, card) ->
+                val checker = AnswerChecker(formsOf = repo.answers.readingsOf(typed))
+                val verdict = checker.checkFrench(typed, card, Region.France, repo.answers.sameMeaning(card), repo.answers.mixedUp(card)).verdict
+                "${card.id}: « $typed » is $verdict".takeIf { verdict != Verdict.Wrong }
+            }
+            assertEquals(emptyList<String>(), wrong)
+        } finally {
+            fresh.close()
+        }
     }
 
     /** The app adds the sentences of passed lessons only when this says the sentences deck came in. */

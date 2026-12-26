@@ -23,14 +23,14 @@ import app.ouilearn.core.text.Punctuation
  */
 object AnkiExporter {
 
-    fun export(entries: List<Entry>): String = buildString {
+    fun export(entries: List<Entry>, showExplicit: Boolean = false): String = buildString {
         appendLine("#separator:tab")
         appendLine("#html:true")
         appendLine("#columns:French\tEnglish\tDetails\tTags")
         appendLine("#tags column:4")
         for (entry in entries) {
             append(clean(front(entry))).append('\t')
-            append(clean(escape(entry.en.joinToString("; ")))).append('\t')
+            append(clean(escape(entry.meanings(showExplicit).joinToString("; ")))).append('\t')
             append(clean(details(entry))).append('\t')
             appendLine(clean(tags(entry)))
         }

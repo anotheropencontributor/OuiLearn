@@ -121,6 +121,8 @@ class AnswerChecker(
             }
         }?.let { return AnswerResult(it.first, expected) }
         val word = readings.first().second
+        // « décélérer » for « accélérer »: a letter or two away, but the opposite is no typo.
+        if (entry.antonyms.any { opposite -> bodies.any { compare(it, opposite.term, keepArticle = phrase) != null } }) return AnswerResult(Verdict.Wrong, null)
         // Another form of the card's own word, « chevaux » for « cheval », is the right word in the wrong form.
         if (isOwnForm(word, entry)) return AnswerResult(Verdict.Close, expected)
         primary.firstOrNull { (candidate, _) -> bodies.any { isClose(it, candidate, keepArticle = phrase) } }?.let { (candidate, _) ->
@@ -202,7 +204,7 @@ class AnswerChecker(
     }
 
     private fun sentenceWords(text: String, accents: Boolean) =
-        normalize(spacedFigures(text.replace(SENTENCE_PUNCT, " ")), accents)
+        normalize(spacedFigures(text).replace(SENTENCE_PUNCT, " "), accents)
 
     /**
      * True when a one-word answer is another French word, not a form of [entry]. In a longer answer one
@@ -293,6 +295,10 @@ class AnswerChecker(
         private val SENTENCE_PUNCT = Regex("[,;:!?.«»\"…]")
         private val GLUED_HOUR = Regex("(?<=\\d)\\s*h\\s*(?![\\p{L}])", RegexOption.IGNORE_CASE)
         private val GLUED_SIGN = Regex("(?<=\\d)\\s*([%€$])")
+        private val CLOCK = Regex("(?<=\\d):(?=[0-5]\\d(?!\\d))")
+
+        /** A number in groups of three, with the space French puts between them, or the comma or point of other languages. */
+        private val THOUSANDS = Regex("(?<![\\d,.])[1-9]\\d{0,2}(?:[ \\u00A0\\u202F,.]\\d{3})+(?!\\d)")
         private val FIGURES = Regex("\\d+")
         /** A slash between two ways to say it, spaced or not: « tu / vous », « stp/svp ». */
         val SLASH = Regex("\\s*/\\s*")
@@ -341,9 +347,13 @@ class AnswerChecker(
             "mais", "maïs", "pêcher", "pécher", "foret", "forêt", "marche", "marché", "pêche", "péché",
         )
 
-        /** « 19h30 » and « 5% » are typed as often as « 19 h 30 » and « 5 % », so both read the same. */
+        /**
+         * « 19h30 », « 19:30 » and « 5% » are typed as often as « 19 h 30 » and « 5 % », and « 1000 » as
+         * « 1 000 », so both read the same. For text that still has its punctuation.
+         */
         internal fun spacedFigures(text: String): String =
-            if (text.none(Char::isDigit)) text else text.replace(GLUED_HOUR, " h ").replace(GLUED_SIGN) { " ${it.groupValues[1]}" }
+            if (text.none(Char::isDigit)) text else text.replace(CLOCK, " h ").replace(GLUED_HOUR, " h ").replace(GLUED_SIGN) { " ${it.groupValues[1]}" }
+                .replace(THOUSANDS) { number -> number.value.filter(Char::isDigit) }
 
         private fun unligature(text: String) = text.replace("œ", "oe").replace("æ", "ae")
 

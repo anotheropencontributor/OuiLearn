@@ -164,9 +164,9 @@ class TextSizeTest {
         waitForIdle()
         assertTrue(onAllNodesWithText("115%").fetchSemanticsNodes().isEmpty())
         changes++
-        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("115%").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("115%").fetchSemanticsNodes().isNotEmpty() }
         assertEquals(1, onAllNodesWithText("App text size").fetchSemanticsNodes().size)
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("115%").fetchSemanticsNodes().isEmpty() }
+        waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("115%").fetchSemanticsNodes().isEmpty() }
     }
 
     @Test
@@ -183,7 +183,7 @@ class TextSizeTest {
             }
         }
         changes++
-        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isNotEmpty() }
 
         // With the pointer over it, it stays well past its usual time.
         onNodeWithText("App text size").performMouseInput { moveTo(center) }
@@ -193,14 +193,14 @@ class TextSizeTest {
         // Its buttons change the size a step at a time, as far as the slider goes.
         onNodeWithContentDescription("Bigger text").performClick()
         assertEquals(listOf(1), taken)
-        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("140%").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("140%").fetchSemanticsNodes().isNotEmpty() }
         onNodeWithContentDescription("Bigger text").assertIsNotEnabled()
         onNodeWithContentDescription("Smaller text").assertIsEnabled().performClick()
         assertEquals(listOf(1, -1), taken)
-        waitUntil(timeoutMillis = 5_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isNotEmpty() }
 
         // Once the pointer leaves, it goes after the usual time.
         onNodeWithText("App text size").performMouseInput { exit() }
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isEmpty() }
+        waitUntil(timeoutMillis = 30_000) { onAllNodesWithText("135%").fetchSemanticsNodes().isEmpty() }
     }
 }

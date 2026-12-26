@@ -58,7 +58,7 @@ object BackupFile {
     const val MAX_JSON_BYTES = 256 * 1024 * 1024
 
     /** The PBKDF2 iterations a new encrypted backup uses. */
-    const val DEFAULT_ITERATIONS = 310_000
+    const val DEFAULT_ITERATIONS = 600_000
 
     /** Iteration counts a reader accepts. Anything else is a damaged header, not a slow password. */
     val ITERATIONS = 10_000..10_000_000

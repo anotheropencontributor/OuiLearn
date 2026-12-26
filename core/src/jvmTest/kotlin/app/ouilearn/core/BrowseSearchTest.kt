@@ -27,12 +27,104 @@ class BrowseSearchTest {
     }
 
     @Test
+    fun anEnglishPluralFindsItsSingular() {
+        val loup = "loup | louve | wolf"
+        assertTrue(BrowseSearch("wolves").matches(loup))
+        assertTrue(BrowseSearch("Wolves", strictAccents = true).matches(loup))
+        assertEquals(2, BrowseSearch("wolves").rank(loup))
+        assertTrue(BrowseSearch("cherries").matches("cerise | (fruit) cherry"))
+        assertTrue(BrowseSearch("houses").matches("maison | house, home | bicoque"))
+        assertTrue(BrowseSearch("boxes").matches("boite | box, tin"))
+        assertTrue(BrowseSearch("colors").matches("couleur | colour"))
+        assertTrue(BrowseSearch("mothers-in-law").matches("belle-mere | mother-in-law | stepmother"))
+        // Only the whole of a meaning, and never the French.
+        assertFalse(BrowseSearch("men").matches("mandat | mandate, term of office"))
+        assertFalse(BrowseSearch("wolves").matches("louche | wolfish"))
+        assertFalse(BrowseSearch("chats").matches("chat | cat"))
+        assertFalse(BrowseSearch("ours").matches("notre | our"))
+        assertFalse(BrowseSearch("thés").matches("le | the"))
+    }
+
+    @Test
+    fun twoFormsLookedUpTogetherFindTheirWord() {
+        val glissant = "glissant | glissante | slippery"
+        assertEquals(0, BrowseSearch("glissant / glissante").rank(glissant))
+        assertTrue(BrowseSearch("glissant/glissante").matches(glissant))
+        assertTrue(BrowseSearch("un auteur / une autrice (auteure)").matches("auteur | autrice | author"))
+        assertFalse(BrowseSearch("glissant / glissante").matches("sol | (sol glissant) floor"))
+    }
+
+    @Test
     fun aWordTheReformRespellsIsFoundEitherWay() {
         assertEquals(0, BrowseSearch("ognon").rank("oignon | onion"))
         assertTrue(BrowseSearch("un nénufar").matches("nenuphar | water lily"))
         assertTrue(BrowseSearch("assoir").matches("s'asseoir | to sit down"))
         assertTrue(BrowseSearch("véto").matches("veto | veto"))
         assertFalse(BrowseSearch("grandmere").matches("grand-mere | grandmother"))
+    }
+
+    /** The decks write British English, where "practice" and "check" are other words as well. */
+    @Test
+    fun americanSpellingsThatAreOtherWordsTooAreFound() {
+        assertEquals(1, BrowseSearch("to practice").rank("pratiquer | to practise"))
+        assertEquals(1, BrowseSearch("practice").rank("pratiquer | to practise"))
+        assertEquals(1, BrowseSearch("check").rank("cheque | cheque"))
+        assertEquals(1, BrowseSearch("check").rank("verifier | to check, to verify"))
+        assertEquals(1, BrowseSearch("meter").rank("metre | metre"))
+        assertEquals(1, BrowseSearch("story").rank("histoire | story, history"))
+        assertTrue(BrowseSearch("tire").matches("pneu | tyre"))
+        assertFalse(BrowseSearch("tiré").matches("pneu | tyre"))
+    }
+
+    @Test
+    fun aPhraseIsFoundAsItIsSaid() {
+        assertEquals(0, BrowseSearch("casser les pieds à quelqu'un").rank("casser les pieds a qqn | to annoy someone"))
+        assertTrue(BrowseSearch("penser à quelque chose").matches("penser a qqch | to think of something"))
+        for (typed in listOf("ne jamais", "ne... jamais", "ne… jamais")) assertEquals(0, BrowseSearch(typed).rank("ne… jamais | never"), typed)
+    }
+
+    @Test
+    fun aPhraseHasTheNamesItIsTypedWith() {
+        fun same(typed: String, term: String) = BrowseSearch(typed).phrases.any { it in BrowseSearch.names(term) }
+        for ((typed, term) in listOf(
+            "poser un lapin" to "poser un lapin à qqn",
+            "casser la tête" to "se casser la tête",
+            "me casser la tête" to "se casser la tête",
+            "se poser un lapin" to "poser un lapin à qqn",
+            "le coup de bol" to "un coup de bol",
+            "rouler quelqu'un dans la farine" to "rouler (qqn) dans la farine",
+            "rouler dans la farine" to "rouler (qqn) dans la farine",
+            "chanter la pomme" to "chanter la pomme (à qqn)",
+            "faire semblant" to "faire semblant (de + infinitif)",
+            "s’il te plaît" to "s'il vous plaît / s'il te plaît",
+            "me régaler" to "se régaler",
+        )) assertTrue(same(typed, term), "$typed: $term")
+        // One word has its own rules: « régaler » is a card of its own, and « carte » isn't only « la carte / le menu ».
+        assertFalse(same("régaler", "se régaler"))
+        assertFalse(same("la carte", "la carte / le menu"))
+        assertFalse(same("poser", "poser un lapin à qqn"))
+    }
+
+    @Test
+    fun aMeaningWithABracketIsReadWithItAndWithout() {
+        val hand = "to give (someone) a hand, to help (out)"
+        assertEquals(listOf("to give someone a hand", "to help out"), BrowseSearch.phraseMeanings(hand, whole = true))
+        assertEquals(listOf("to give a hand", "to help"), BrowseSearch.phraseMeanings(hand, whole = false))
+        assertEquals(listOf("to run for office, or not"), BrowseSearch.phraseMeanings("to run (for office, or not); to fly", whole = true))
+        assertEquals(emptyList(), BrowseSearch.phraseMeanings("to help", whole = true))
+    }
+
+    /** What a construction takes isn't its name: « nom » is not « tenir à + infinitif / nom ». */
+    @Test
+    fun aConstructionIsTheWordsBeforeItsPlus() {
+        val hold = "tenir a + infinitif / nom | to insist on"
+        assertEquals(0, BrowseSearch("tenir à").rank(hold))
+        assertTrue(BrowseSearch("nom").rank(hold) > 0)
+        assertEquals(0, BrowseSearch("à ta place, je").rank("a ta place, je + conditionnel | if i were you"))
+        val realise = "se rendre compte de / que | to realise"
+        assertEquals(0, BrowseSearch("se rendre compte de").rank(realise))
+        assertTrue(BrowseSearch("que").rank(realise) > 0)
+        assertEquals(0, BrowseSearch("vous").rank("tu / vous | you"))
     }
 
     @Test

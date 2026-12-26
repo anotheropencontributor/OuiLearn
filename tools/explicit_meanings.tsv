@@ -1,0 +1,166 @@
+# id	meaning	marks	slang
+# The vulgar and sexual meanings of ordinary words. The build keeps them apart from a card's everyday
+# meanings, and the app shows them only with **Show explicit meanings** on. A meaning is written as in any
+# other card, with its labels first and the French it is used in after them: "(Québec, vulgar, la poche)".
+# Two marks can stand in the third column, with a space between them:
+# - warn, on a card's first row, puts a notice on the card while the meanings are off. Keep it for words a
+#   learner could embarrass themselves with. When all of a card's rows start with "(Québec" or "(France",
+#   the notice names that region.
+# - phrase says that the meaning belongs to a set phrase (prendre son pied), not to the word on the card.
+#   It is shown, but it isn't a right answer for the word. A reflexive verb, a plural, or an object
+#   (s'astiquer, les bonbons, sauter quelqu'un) is still the word.
+# Word a meaning as a dictionary would. The fourth column has English slang that counts when typed and is
+# never shown, with "; " between two. These answers and the meanings count only as they are written, since
+# "duck" isn't a slip for one of them. Medical and neutral words (les règles) go with the other meanings.
+# A word whose main meaning is vulgar keeps it there and goes in unlisted.tsv. No slurs.
+# Apply with tools/apply_explicit_meanings.py; check_repo.py fails on a listed card whose second or later
+# meaning is such slang and isn't here. Keep the rows sorted by id.
+lx-abricot-noun	(France, slang) vulva		pussy
+lx-airbag-noun	(France, slang, les airbags) breasts, boobs		tits
+lx-allumer-verb	(informal, allumer quelqu'un) to arouse, to lead on
+lx-allumeur-noun	(informal, pejorative, une allumeuse) woman who leads men on, tease
+lx-astiquer-verb	(vulgar, s'astiquer) to masturbate		to wank
+lx-baiser-verb	(vulgar, baiser quelqu'un) to have sex with	warn	to fuck; to screw
+lx-balcon-noun	(informal, il y a du monde au balcon) she has large breasts	phrase
+lx-banane-noun	(vulgar) penis		dick
+lx-barre-noun	(France, slang, avoir la barre) to have an erection	phrase
+lx-batte-noun	(Québec, vulgar, un batte) penis		dick
+lx-bijou-noun	(joking, les bijoux de famille) testicles, family jewels	phrase
+lx-bitte-noun	(vulgar, usually written bite) penis	warn	cock; dick
+lx-bon-adj	(France, vulgar, elle est bonne) sexy, hot	warn
+lx-bonbon-noun	(France, slang, les bonbons) testicles		balls
+lx-botte-noun	(Québec, vulgar) sex
+lx-botter-verb	(Québec, vulgar, botter quelqu'un) to have sex with		to fuck; to screw
+lx-boule-noun	(France, vulgar, les boules) testicles		balls
+lx-boule-noun	(Québec, vulgar, les boules) breasts, boobs		tits
+lx-bourrer-verb	(France, vulgar, bourrer quelqu'un) to have sex with		to fuck; to screw
+lx-branle-noun	(vulgar) masturbation		wank
+lx-branler-verb	(vulgar, se branler) to masturbate	warn	to wank
+lx-brouter-verb	(vulgar) to perform cunnilingus	warn
+lx-caisse-noun	(France, vulgar, lâcher une caisse) to fart	phrase
+lx-calice-noun	(Québec, vulgar) damn! (swear word, usually câlice or câlisse)
+lx-calin-noun	(euphemism) sex
+lx-calvaire-noun	(Québec, vulgar) damn! (swear word)
+lx-caresser-verb	(euphemism, se caresser) to masturbate
+lx-cerise-noun	(Québec, vulgar, of a woman) virginity
+lx-chaleur-noun	(informal, of a person, en chaleur) turned on, horny	warn phrase
+lx-chatte-noun	(vulgar) vulva	warn	pussy
+lx-chaud-adj	(informal) turned on, horny	warn
+lx-chauffer-verb	(France, informal, chauffer quelqu'un) to arouse, to lead on
+lx-choper-verb	(France, slang, choper quelqu'un) to pick up, to hook up with
+lx-chose-noun	(joking, la chose) sex
+lx-ciboire-noun	(Québec, vulgar) damn! (swear word)
+lx-cochon-noun	(informal) dirty-minded person
+lx-cochonnerie-noun	(informal, des cochonneries) smut, dirty talk; sexual games
+lx-conclure-verb	(France, informal) to end up having sex
+lx-coup-noun	(vulgar, tirer un coup) to have sex	warn phrase
+lx-coup-noun	(vulgar, un bon coup) someone good in bed	phrase
+lx-craque-noun	(Québec, informal) cleavage; crack between the buttocks
+lx-crisser-verb	(Québec, vulgar) to chuck, to throw
+lx-crisser-verb	(Québec, vulgar, s'en crisser) not to give a damn	phrase
+lx-crosse-noun	(Québec, vulgar) masturbation	warn	wank
+lx-cuisse-noun	(informal, avoir la cuisse légère) to sleep around	phrase
+lx-culbuter-verb	(vulgar, culbuter quelqu'un) to have sex with		to fuck; to screw
+lx-dard-noun	(slang) penis		dick
+lx-debander-verb	(vulgar) to lose one's erection
+lx-decharge-noun	(France, vulgar) ejaculation
+lx-decharger-verb	(vulgar) to ejaculate		to come; to cum
+lx-defoncer-verb	(vulgar, défoncer quelqu'un) to have rough sex with		to fuck
+lx-demonter-verb	(vulgar, démonter quelqu'un) to have rough sex with		to fuck
+lx-doigter-verb	(vulgar) to finger, to stimulate with the fingers	warn
+lx-emballer-verb	(France, informal, emballer quelqu'un) to pick up, to hook up with
+lx-enfiler-verb	(vulgar, enfiler quelqu'un) to have sex with	warn	to fuck; to screw
+lx-engin-noun	(slang) penis		tool; dick
+lx-envoyer-verb	(informal, s'envoyer en l'air) to have sex	phrase
+lx-escorte-noun	escort (sex worker)
+lx-etalon-noun	(informal) stud (man known for sex)
+lx-facile-adj	(pejorative, of a woman) who sleeps around	warn
+lx-faire-verb	(vulgar, se faire quelqu'un) to have sex with	phrase
+lx-farcir-verb	(France, vulgar, se farcir quelqu'un) to have sex with
+lx-fente-noun	(vulgar) vulva		pussy
+lx-fesse-noun	(informal, la fesse) sex
+lx-fourrer-verb	(vulgar, fourrer quelqu'un) to have sex with	warn	to fuck; to screw
+lx-galipette-noun	(France, informal, des galipettes) sex, a roll in the hay
+lx-gaterie-noun	(euphemism) fellatio, cunnilingus	warn
+lx-gaule-noun	(France, vulgar) erection	warn	boner; hard-on
+lx-gicler-verb	(vulgar) to ejaculate		to come; to cum
+lx-gosse-noun	(Québec, vulgar, les gosses, feminine) testicles	warn	ball; balls
+lx-gourdin-noun	(vulgar) penis		dick
+lx-graine-noun	(Québec, vulgar) penis	warn	dick
+lx-hostie-noun	(Québec, vulgar) damn! (swear word, usually ostie)
+lx-jambe-noun	(informal, une partie de jambes en l'air) sex, a roll in the hay	phrase
+lx-jouir-verb	(used alone) to have an orgasm	warn	to come; to cum
+lx-jouissance-noun	orgasm	warn
+lx-joyeux-adj	(France, slang, les joyeuses) testicles	phrase
+lx-jules-noun	(France, dated slang) pimp
+lx-jus-noun	(slang) semen		cum; spunk
+lx-jute-noun	(France, slang, la jute) semen		cum; spunk
+lx-juter-verb	(France, vulgar) to ejaculate	warn	to come; to cum
+lx-kiki-noun	(France, child's word) penis, willy
+lx-lapin-noun	(informal, un chaud lapin) randy man	phrase
+lx-levrette-noun	(en levrette) doggy style (sex position)	warn phrase
+lx-limer-verb	(France, vulgar, limer quelqu'un) to have sex with		to fuck; to screw
+lx-lolo-noun	(France, informal, les lolos) breasts, boobs		tits
+lx-maquereau-noun	(slang) pimp
+lx-melon-noun	(informal, les melons) breasts, boobs		tits
+lx-mettre-verb	(vulgar, se faire mettre) to be penetrated anally; to be conned	phrase
+lx-meule-noun	(France, slang, les meules) buttocks, bum
+lx-miche-noun	(France, slang, les miches) buttocks, bum; breasts
+lx-minette-noun	(France, vulgar, faire minette) to perform cunnilingus	phrase
+lx-minou-noun	(vulgar) vulva	warn	pussy
+lx-missionnaire-noun	(la position du missionnaire) missionary position	phrase
+lx-moineau-noun	(child's word) penis, willy
+lx-morue-noun	(France, vulgar insult) promiscuous woman		slut; tart
+lx-motte-noun	(slang) mons pubis
+lx-mouille-adj	(vulgar, of a woman) wet, aroused	warn
+lx-mouiller-verb	(vulgar, of a woman) to get wet, to be aroused	warn
+lx-moule-noun	(France, vulgar, la moule) vulva	warn	pussy
+lx-noeud-noun	(France, vulgar) penis		knob; dick
+lx-noix-noun	(slang, les noix) testicles		nuts; balls
+lx-nouille-noun	(France, slang) penis		dick
+lx-oignon-noun	(France, slang) anus		arsehole; asshole
+lx-oiseau-noun	(child's word, le petit oiseau) penis, willy	phrase
+lx-panier-noun	(France, vulgar, mettre la main au panier) to grope someone's bottom	phrase
+lx-paquet-noun	(informal) bulge (in a man's trousers)
+lx-partie-noun	(informal, les parties) private parts, genitals
+lx-patin-noun	(France, informal, rouler un patin) to French-kiss	phrase
+lx-pelle-noun	(France, informal, rouler une pelle) to French-kiss	phrase
+lx-petard-noun	(France, slang) buttocks, bum
+lx-pied-noun	(informal, prendre son pied) to have an orgasm	phrase
+lx-pilonner-verb	(vulgar, pilonner quelqu'un) to have sex with		to fuck; to screw
+lx-pipe-noun	(vulgar, faire une pipe) fellatio	warn	blow job
+lx-plan-noun	(vulgar, un plan cul) casual sex, hook-up	phrase
+lx-plume-noun	(France, vulgar, tailler une plume) fellatio	phrase
+lx-poche-noun	(Québec, informal, la poche) scrotum
+lx-poireau-noun	(France, slang) penis		dick
+lx-pomper-verb	(vulgar, pomper quelqu'un) to give oral sex to (a man)		to give a blow job to
+lx-pompier-noun	(France, vulgar, dated) fellatio		blow job
+lx-posseder-verb	(literary, posséder quelqu'un) to have sex with
+lx-prendre-verb	(informal, prendre quelqu'un) to have sex with, to take
+lx-puree-noun	(France, slang) semen		cum; spunk
+lx-queue-noun	(vulgar) penis	warn	cock; dick
+lx-ramoner-verb	(vulgar, ramoner quelqu'un) to have sex with		to fuck; to screw
+lx-rondelle-noun	(France, vulgar) anus		arsehole; asshole
+lx-roulure-noun	(France, vulgar insult) promiscuous woman	warn	slut; tart
+lx-saucisse-noun	(slang) penis		dick
+lx-sauter-verb	(vulgar, sauter quelqu'un) to have sex with	warn	to fuck; to screw
+lx-serrer-verb	(France, slang, serrer quelqu'un) to pick up, to hook up with
+lx-sucer-verb	(vulgar, sucer quelqu'un) to give oral sex to	warn	to give a blow job to; to go down on
+lx-sucette-noun	(France, slang) fellatio		blow job
+lx-suceur-noun	(vulgar) person who gives oral sex	warn
+lx-tabernacle-noun	(Québec, vulgar) damn! (strong swear word, usually tabarnak)
+lx-tailler-verb	(vulgar, tailler une pipe) to give oral sex to a man	phrase
+lx-taper-verb	(vulgar, se taper quelqu'un) to have sex with	warn
+lx-tapin-noun	(France, slang, faire le tapin) to work as a prostitute, to solicit	warn phrase
+lx-teton-noun	(informal) breast, boob		tit
+lx-tirer-verb	(vulgar, tirer un coup) to have sex	warn phrase
+lx-toucher-verb	(euphemism, se toucher) to masturbate	warn
+lx-touffe-noun	(vulgar) bush, pubic hair
+lx-trainee-noun	(vulgar insult) promiscuous woman	warn	slut; tart
+lx-trique-noun	(France, vulgar) erection	warn	hard-on; boner
+lx-trottoir-noun	(informal, faire le trottoir) to walk the streets, to work as a prostitute	warn phrase
+lx-trou-noun	(vulgar, trou du cul) anus	phrase
+lx-venir-verb	(vulgar, from English) to have an orgasm (usually jouir)
+passe-pass	(une passe) paid sex, trick
+tp-cuillere	(la position de la cuillère) spooning (sex position)	phrase
+tp-pogner	(Québec, slang, se pogner) to make out; to masturbate

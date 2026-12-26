@@ -60,7 +60,7 @@ class OwnTextsTest {
     @Test
     fun aChangedTextKeepsItsIdAndPlace() = runBlocking {
         val first = texts.add(poem)
-        Thread.sleep(5)
+        aLaterTime()
         val second = texts.add(poem.copy(title = "Un autre"))
         val before = texts.all()
         assertEquals(listOf(second, first), before.map { it.id })

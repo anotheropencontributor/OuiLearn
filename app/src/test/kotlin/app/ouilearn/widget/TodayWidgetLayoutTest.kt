@@ -38,7 +38,7 @@ import org.robolectric.annotation.GraphicsMode
  * of French, at the default and a large font size. It fails if anything would be cut off, if a word is split
  * across two lines, or if a label is shortened with "…" (the setup message may be). It also finds
  * the narrowest width each layout really needs and writes it in the report. The pictures go to
- * build/layout-check/widget-*, which CI prints and uploads.
+ * build/layout-check/widget-*, which CI uploads.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -77,7 +77,7 @@ class TodayWidgetLayoutTest(private val qualifiers: String, private val fontScal
         system.displayMetrics.scaledDensity = system.displayMetrics.density * fontScale
         RuntimeEnvironment.setQualifiers("+$qualifiers")
         val context: Context = RuntimeEnvironment.getApplication()
-        val out = File("build/layout-check/widget-$qualifiers-$fontScale/small").apply { deleteRecursively(); mkdirs() }
+        val out = File("build/layout-check/widget-$qualifiers-$fontScale").apply { deleteRecursively(); mkdirs() }
         val problems = mutableListOf<String>()
         val needs = mutableListOf<String>()
 
@@ -102,7 +102,7 @@ class TodayWidgetLayoutTest(private val qualifiers: String, private val fontScal
             needs += "${fit.name} needs ${need ?: "more than 500"} dp wide at ${height.toInt()} dp high, " +
                 "${if (need == null) "?" else "%.0f".format(need / fontScale)} dp at the default text size (set to ${fit.minWidthDp.toInt()})"
         }
-        File(out.parentFile, "report.txt").writeText(
+        File(out, "report.txt").writeText(
             "Widget, $qualifiers, font $fontScale: " +
                 (if (problems.isEmpty()) "everything fits\n" else problems.joinToString("\n", postfix = "\n")) +
                 needs.joinToString("\n", postfix = "\n"),

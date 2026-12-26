@@ -24,8 +24,8 @@ import kotlinx.serialization.Serializable
 /** The one search, over words, grammar, lessons, practice, situations, texts, and pages. */
 @Serializable object SearchRoute
 
-/** The word list, with [query] typed. [show] (a [WordGroup] name) opens it on one group, and [byLevel] on the learner's level, most common words first. */
-@Serializable data class WordsRoute(val query: String = "", val show: String? = null, val byLevel: Boolean = false)
+/** The word list, with [query] typed. [show] (a [WordGroup] name) opens it on one group, [byLevel] on the learner's level, most common words first, and [part] (a [ListPart] name) on only its words or its expressions. [level] lists that level alone, and of it with [started] only what the learner has begun. */
+@Serializable data class WordsRoute(val query: String = "", val show: String? = null, val byLevel: Boolean = false, val part: String? = null, val level: String? = null, val started: Boolean = false)
 
 @Serializable object GrammarRoute
 @Serializable data class GrammarPointRoute(val id: String)
@@ -36,6 +36,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class ProgressPartRoute(val part: String)
 @Serializable object ShareProgressRoute
 @Serializable object SettingsRoute
+
+/** The settings for what cards show, over the word page that leads to one of them. */
+@Serializable object CardSettingsRoute
 
 /**
  * [words], ids joined by commas, makes the session free practice of those words. After a break a session
@@ -115,6 +118,8 @@ import kotlinx.serialization.Serializable
 @Serializable data class GrammarWordRoute(val term: String)
 /** The form for a card of the learner's own, new or [id]'s. [sentence] opens it at the example, to add one. */
 @Serializable data class EditRoute(val id: String? = null, val term: String? = null, val sentence: Boolean = false)
+/** The page that makes cards from a list of words. With [received] it opens on the text that `OpenNotes` was handed. */
+@Serializable data class WordListRoute(val received: Boolean = false)
 @Serializable data class LookUpRoute(val text: String)
 
 /** My notes. */

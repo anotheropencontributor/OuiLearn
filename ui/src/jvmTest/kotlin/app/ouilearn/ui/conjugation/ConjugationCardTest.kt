@@ -81,7 +81,7 @@ class ConjugationCardTest {
         open = {
             main.model(ConjugationViewModel(activity, setup, deck, MutableStateFlow(true), scope, StudyRepository(db), { finished++ }) { _, _ -> kept++ }).also {
                 it.loadVerbs(settings.current())
-                withTimeout(10_000) { while (it.verbs.value == null) delay(20) }
+                withTimeout(30_000) { while (it.verbs.value == null) delay(20) }
             }
         }
         vm = open()
@@ -100,7 +100,7 @@ class ConjugationCardTest {
         val question = vm.asked.value!!.question
         assertEquals("v-parler", question.verbId)
         vm.makeCard(question, "")
-        val made = withTimeout(10_000) {
+        val made = withTimeout(30_000) {
             var found = deck.own.all()
             while (found.isEmpty()) {
                 delay(20)

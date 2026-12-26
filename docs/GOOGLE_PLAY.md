@@ -17,7 +17,7 @@ This page lists what Google Play asks for, where each item is in the repository,
 
 `tools/check_store_text.py` checks the text against the stricter limit of the two stores. For the name that is Play's 30 characters, where F-Droid takes 50, and the other limits are the same in both. There are English (`en-US`) and French (`fr-FR`) listings. The French listing uses France spelling, and Play may show it to users in Canada, where the app itself uses Québec French.
 
-Phone screenshots are not in the repository. Play needs at least two, as PNG or JPEG, with each side between 320 and 3,840 pixels and the long side no more than 2.3 times the short one. CI's layout check draws the English screens, prints them in its log, and keeps them as the `layout-check` artifact. A run on `main` keeps the artifact for a day, and a run started by hand from the Actions tab keeps it for five. F-Droid also shows screenshots placed in `fastlane/metadata/android/<language>/images/phoneScreenshots/` as `1.png`, `2.png`, and so on.
+Phone screenshots are not in the repository. Play needs at least two, as PNG or JPEG, with each side between 320 and 3,840 pixels and the long side no more than 2.3 times the short one. CI's layout check draws the English screens and keeps them as the `layout-check` artifact. A run on `main` keeps the artifact for a day, and a run started by hand from the Actions tab keeps it for five. F-Droid also shows screenshots placed in `fastlane/metadata/android/<language>/images/phoneScreenshots/` as `1.png`, `2.png`, and so on.
 
 ## What the app answers
 
@@ -28,8 +28,8 @@ The listing's category is Education, the app is free, and the contact address is
 | Privacy policy | The URL above |
 | Ads | None |
 | App access | Every feature works without an account or special access |
-| Content rating | Category Reference, News, or Educational |
-| Target audience | 13 and over. The reading texts include classic literature, history, and law that deal with war, injustice, death, and religion, though nothing is explicit |
+| Content rating | Category Reference, News, or Educational. The dictionary part has vulgar words and sexual meanings in plain wording, without pictures: vulgar words come up only when searched for in full, and explicit meanings of ordinary words only once **Show explicit meanings** is on |
+| Target audience | 13 and over. The reading texts include classic literature, history, and law that deal with war, injustice, death, and religion, though none of the texts is explicit |
 | Data safety | No data collected and none shared. The app has no internet permission. Backups and Anki exports are files the user saves where they choose, and Android's own device backup is run by Android under the user's Google account, not by OuiLearn |
 | Advertising ID | Not used |
 | Government, financial, health, and news apps | No |

@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 33,
+ "version": 34,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2089,7 +2089,10 @@
      "en": "I need a spoon for the soup."
     }
    ],
-   "notes": "Also spelled cuiller. Une cuillère à soupe: a tablespoon."
+   "notes": "Also spelled cuiller. Une cuillère à soupe: a tablespoon.",
+   "explicit": [
+    "(la position de la cuillère) spooning (sex position)"
+   ]
   },
   {
    "id": "tp-petits-pois",
@@ -3597,7 +3600,7 @@
      "term": "Assemblée nationale",
      "gender": "f",
      "region": "fr",
-     "note": "The nearest French equivalent: the elected lower house.",
+     "note": "The nearest equivalent: the elected lower house.",
      "card": "tp-assemblee-nationale"
     }
    ],
@@ -5144,7 +5147,8 @@
    "term": "pogner",
    "en": [
     "to grab, to catch",
-    "(ça pogne) to be a hit"
+    "(ça pogne) to be a hit",
+    "(se pogner) to quarrel, to fight"
    ],
    "pos": "verbe",
    "examples": [
@@ -5172,6 +5176,12 @@
      "region": "fr",
      "card": "lx-choper-verb"
     }
+   ],
+   "explicit": [
+    "(Québec, slang, se pogner) to make out; to masturbate"
+   ],
+   "explicitAnswers": [
+    "(Québec, slang, se pogner) to make out; to masturbate"
    ]
   },
   {
@@ -6418,12 +6428,10 @@
    "examples": [
     {
      "fr": "Le plan de sobriété énergétique vise à baisser le chauffage.",
-     "en": "The energy-saving plan aims to turn the heating down.",
-     "region": "fr"
+     "en": "The energy-saving plan aims to turn the heating down."
     }
    ],
-   "region": "fr",
-   "notes": "A common phrase in France since 2022."
+   "notes": "Common in the news in France and Québec since 2022."
   },
   {
    "id": "tp-ia-generative",
@@ -6913,8 +6921,7 @@
    ],
    "gender": "f",
    "pos": "nom",
-   "region": "fr",
-   "notes": "Late August to October in France, when most new novels come out, ahead of the big literary prizes of October and November."
+   "notes": "In France, late August to October, when most new novels come out, ahead of the big literary prizes of October and November. Québec's new books come out in the autumn too."
   }
  ],
  "topics": [

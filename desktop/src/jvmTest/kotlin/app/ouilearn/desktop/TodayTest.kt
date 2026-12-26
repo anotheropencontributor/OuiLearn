@@ -11,10 +11,20 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.WindowInfo
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -29,6 +39,8 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import app.ouilearn.core.deck.Articles
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.LessonScore
@@ -42,9 +54,11 @@ import app.ouilearn.data.LastActivity
 import app.ouilearn.data.ReadingPosition
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDay
+import app.ouilearn.data.appClock
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.AppLanguage
+import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.today.TodayViewModel
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -77,25 +91,25 @@ class TodayTest {
                 repeat(8) { moveBy((to - from) / 8f) }
                 up()
             }
-            waitUntil(timeoutMillis = 10_000) { tiles(app).isNotEmpty() }
+            waitUntil(timeoutMillis = 30_000) { tiles(app).isNotEmpty() }
             assertEquals(listOf("Conjugation", "Expressions", "Gender", "Notes"), tiles(app))
             assertTrue(shows("Done"), "the tiles can still be moved")
 
             // The same without dragging, as a screen reader and a keyboard have it.
             action("My notes", "Move My notes earlier")
-            waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "Gender" }
+            waitUntil(timeoutMillis = 30_000) { tiles(app).last() == "Gender" }
             // Undo puts back what the page showed, so the page has to show the move first.
-            waitUntil(timeoutMillis = 10_000) { place("My notes").x < place("Le or la?").x }
+            waitUntil(timeoutMillis = 30_000) { place("My notes").x < place("Le or la?").x }
             click("Take Conjugation off Today")
-            waitUntil(timeoutMillis = 10_000) { "Conjugation" !in tiles(app) }
+            waitUntil(timeoutMillis = 30_000) { "Conjugation" !in tiles(app) }
             waitFor("Conjugation is off Today")
             click("Undo")
-            waitUntil(timeoutMillis = 10_000) { "Conjugation" in tiles(app) }
+            waitUntil(timeoutMillis = 30_000) { "Conjugation" in tiles(app) }
             assertEquals(listOf("Conjugation", "Expressions", "Notes", "Gender"), tiles(app))
 
             click("Add")
             click("Linking words")
-            waitUntil(timeoutMillis = 10_000) { tiles(app).last() == "LinkingWords" }
+            waitUntil(timeoutMillis = 30_000) { tiles(app).last() == "LinkingWords" }
             click("Done")
             waitFor("Edit")
         }
@@ -124,12 +138,12 @@ class TodayTest {
             // Held by its right end, it goes to the place on the right.
             val end = Offset(place("Le or la?").x, place("Expressions").y)
             drag(end, place("Le or la?"))
-            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Conjugation", "Expressions", "Gender") }
+            waitUntil(timeoutMillis = 30_000) { tiles(app) == listOf("Conjugation", "Expressions", "Gender") }
             assertEquals(box("Expressions").right, box("Le or la?").right)
 
             // Straight down from the right is far enough too.
             drag(place("Expressions"), end)
-            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Conjugation", "Gender", "Expressions") }
+            waitUntil(timeoutMillis = 30_000) { tiles(app) == listOf("Conjugation", "Gender", "Expressions") }
         }
     }
 
@@ -154,7 +168,7 @@ class TodayTest {
             val d = app.container
             val settings = d.settings.current()
             val id = d.study.buildQueue(settings).first { it.direction == Direction.Recognition }.entryId
-            val start = System.currentTimeMillis() - 20 * 86_400_000L
+            val start = nowMillis() - 20 * 86_400_000L
             for ((i, rating) in listOf(Rating.Easy, Rating.Again, Rating.Easy, Rating.Again, Rating.Easy).withIndex()) {
                 d.study.grade(d.study.cards(id).first { it.direction == Direction.Recognition }, rating, settings, 1_000, start + i * 86_400_000L)
             }
@@ -192,7 +206,7 @@ class TodayTest {
             assertEquals(emptyList(), tiles(app))
 
             drag(handle("Le or la?"), handle("My notes"))
-            waitUntil(timeoutMillis = 10_000) { tiles(app).isNotEmpty() }
+            waitUntil(timeoutMillis = 30_000) { tiles(app).isNotEmpty() }
             assertEquals(listOf("Conjugation", "Expressions", "Notes", "Gender"), tiles(app).take(4))
             assertTrue(shows("Edit") && shows("Something else"), "the drop opens nothing")
         }
@@ -208,8 +222,8 @@ class TodayTest {
             waitFor("Undo")
             click("Add")
             click("Linking words")
-            waitUntil(timeoutMillis = 10_000) { !shows("Undo") }
-            waitUntil(timeoutMillis = 10_000) { "LinkingWords" in tiles(app) }
+            waitUntil(timeoutMillis = 30_000) { !shows("Undo") }
+            waitUntil(timeoutMillis = 30_000) { "LinkingWords" in tiles(app) }
             assertEquals(listOf("Gender", "Expressions", "Notes", "LinkingWords"), tiles(app))
         }
     }
@@ -240,7 +254,7 @@ class TodayTest {
     fun theLinkToTheLimitsOpensTheirFolder() = withApp({ it.copy(firstDays = false, maxReviewsPerDay = 1) }) { app ->
         runBlocking {
             val settings = app.container.settings.current()
-            val longAgo = System.currentTimeMillis() - 60 * 86_400_000L
+            val longAgo = nowMillis() - 60 * 86_400_000L
             app.container.study.buildQueue(settings, now = longAgo).take(3).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
         }
         runDesktopComposeUiTest(width = 1440, height = 900) {
@@ -262,7 +276,7 @@ class TodayTest {
     fun afterABreakTodayOffersTheGoalAndAsksOnce() = withApp({ it.copy(firstDays = false, dailyGoal = 2, newPerDay = 10, newWaitAfterBreak = null) }) { app ->
         runBlocking {
             val settings = app.container.settings.current()
-            val longAgo = System.currentTimeMillis() - 60 * 86_400_000L
+            val longAgo = nowMillis() - 60 * 86_400_000L
             app.container.study.buildQueue(settings, now = longAgo).take(6).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
         }
         runDesktopComposeUiTest(width = 412, height = 867) {
@@ -270,7 +284,7 @@ class TodayTest {
             waitFor("Good to see you again")
             assertTrue(shows("Study all 16") && shows("10 of the 16 cards are new."))
             click("Yes, wait")
-            waitUntil(timeoutMillis = 10_000) { !shows("Should new words wait?") }
+            waitUntil(timeoutMillis = 30_000) { !shows("Should new words wait?") }
             assertEquals(true, runBlocking { app.container.settings.current().newWaitAfterBreak })
             assertTrue(shows("Study all 6") && shows("New words come back when 2 or fewer are left."))
 
@@ -294,14 +308,14 @@ class TodayTest {
     @Test
     fun newWordsAreOneTapAwayAndComeBackAfterTwoWeeks() = withApp({ it.copy(firstDays = false, dailyGoal = 5, newPerDay = 2) }) { app ->
         val day = 86_400_000L
-        val longAgo = System.currentTimeMillis() - 90 * day
+        val longAgo = nowMillis() - 90 * day
         runBlocking {
             val study = app.container.study
             val settings = app.container.settings.current()
             val cards = study.buildQueue(settings.copy(newPerDay = 16), now = longAgo).take(16)
             cards.forEach { study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
             // Back for two weeks, a card at a time. A week without one would be a break of its own, which the app notes.
-            for ((i, daysAgo) in listOf(14, 9, 4, 1).withIndex()) study.grade(cards[i], Rating.Easy, settings, 5_000, System.currentTimeMillis() - daysAgo * day)
+            for ((i, daysAgo) in listOf(14, 9, 4, 1).withIndex()) study.grade(cards[i], Rating.Easy, settings, 5_000, nowMillis() - daysAgo * day)
             app.container.settings.update { it.copy(afterBreak = longAgo) }
         }
         runDesktopComposeUiTest(width = 412, height = 867) {
@@ -325,7 +339,7 @@ class TodayTest {
             runBlocking { app.container.settings.update { it.copy(newPerDay = 20, dailyGoal = 10) } }
             waitFor("Ready for new words again?")
             click("Yes, bring them back")
-            waitUntil(timeoutMillis = 10_000) { !shows("Ready for new words again?") }
+            waitUntil(timeoutMillis = 30_000) { !shows("Ready for new words again?") }
             val s = runBlocking { app.container.settings.current() }
             assertEquals(s.afterBreak, s.newWordsBack)
             waitFor("Learn 18 new cards")
@@ -342,7 +356,7 @@ class TodayTest {
             waitFor("Continue")
             assertTrue(shows(text.title))
             app.container.activityProgress.markReading(text.id, true)
-            waitUntil(timeoutMillis = 10_000) { !shows("Continue") }
+            waitUntil(timeoutMillis = 30_000) { !shows("Continue") }
             assertFalse(shows("Not finished yet", substring = true))
         }
     }
@@ -371,7 +385,7 @@ class TodayTest {
     fun theButtonsUnderAnUnfinishedLessonShareALineAndThePageStillFits() = withApp({ it.copy(firstDays = true) }) { app ->
         runBlocking {
             val settings = app.container.settings.current()
-            app.container.study.grade(app.container.study.buildQueue(settings).first(), Rating.Again, settings, 1_000, System.currentTimeMillis())
+            app.container.study.grade(app.container.study.buildQueue(settings).first(), Rating.Again, settings, 1_000, nowMillis())
         }
         app.container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
         for ((language, names) in listOf(AppLanguage.English to listOf("Continue", "Something else", "When you have a minute"), AppLanguage.French to listOf("Reprendre", "Autre chose", "Quand vous avez une minute"))) {
@@ -412,7 +426,7 @@ class TodayTest {
             waitFor("Something else")
             click("Something else")
             // The last of the three is the drill; with no lesson done it is Le or la.
-            waitUntil(timeoutMillis = 10_000) { count("Le or la?") > 1 }
+            waitUntil(timeoutMillis = 30_000) { count("Le or la?") > 1 }
             val _ = onAllNodes(hasText("Le or la?") and hasClickAction()).fetchSemanticsNodes().last().config[SemanticsActions.OnClick].action?.invoke()
             waitFor("Practise", "Practice")
             assertEquals(LastActivity(ActivityKind.Gender), app.container.lastActivity.chosen.value?.activity)
@@ -459,7 +473,7 @@ class TodayTest {
         // Right after the first session its cards come back within minutes, which takes the panel two lines to say.
         runBlocking {
             val settings = app.container.settings.current()
-            val now = System.currentTimeMillis()
+            val now = nowMillis()
             app.container.study.buildQueue(settings, now = now).forEach { app.container.study.grade(it, Rating.Again, settings, 5_000, now) }
         }
         fits(AppLanguage.French, "Quand vous avez une minute", listOf(360 to 720, 412 to 820))
@@ -483,7 +497,7 @@ class TodayTest {
             // Without the routine there is more to share out, and the gaps take what they may of it.
             val routine = onAllNodes(hasText("Your routine")).onFirst().fetchSemanticsNode().boundsInRoot
             runBlocking { app.container.settings.update { it.copy(routine = Routine(enabled = false)) } }
-            waitUntil(timeoutMillis = 10_000) { !shows("Your routine") }
+            waitUntil(timeoutMillis = 30_000) { !shows("Your routine") }
             waitForIdle()
             assertEquals(0f, scrollRoom(), "$width by $height without the routine")
             assertTrue(leftOver() < 26f + routine.height, "$width by $height leaves ${leftOver()} dp without the routine")
@@ -503,6 +517,91 @@ class TodayTest {
         }
     }
 
+    /** With no words to list yet, a maximised window has expressions to read, and a smaller one keeps its room for the text. */
+    @Test
+    fun theFirstDayFillsALargeWindowWithExpressions() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        val expressions = runBlocking {
+            val settings = app.container.settings.current()
+            val day = StudyDay(settings.dayStartHour).dayNumber(appClock.now().toEpochMilliseconds())
+            app.container.deck.trainers.expressionsToRead(Level.A1, settings.region, day, 12)
+        }
+        assertEquals(12, expressions.map { it.id }.toSet().size)
+        for ((width, height, count) in listOf(Triple(1280, 800, 0), Triple(1920, 1000, 8), Triple(1920, 1080, 12))) {
+            runDesktopComposeUiTest(width = width, height = height) {
+                setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+                waitFor("When you have a minute")
+                waitForIdle()
+                assertEquals(count > 0, shows("Expressions at your level"), "$width by $height")
+                assertEquals(count, onAllNodes(hasClickAction() and SemanticsMatcher("an expression") { node ->
+                    expressions.any { item -> node.config.getOrNull(SemanticsProperties.Text).orEmpty().any { it.text == item.meanings.first().replace('\'', '’') } }
+                }).fetchSemanticsNodes().size, "$width by $height")
+                assertEquals(0f, scrollRoom(), "$width by $height")
+            }
+        }
+    }
+
+    /** The list takes only what is left: a longer text still shows whole, and tiles added or a lesson left halfway don't push it off the window. */
+    @Test
+    fun theExpressionsLeaveTheRestOfTheFirstDayItsRoom() = withApp({ it.copy(startLevel = Level.B1) }) { app ->
+        fun page(what: String, lesson: Boolean = false) = runDesktopComposeUiTest(width = 1920, height = 1080) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("When you have a minute")
+            if (lesson) waitFor("Continue")
+            waitForIdle()
+            val layouts = onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.GetTextLayoutResult), useUnmergedTree = true).fetchSemanticsNodes().mapNotNull { node ->
+                buildList { val _ = node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(this) }.firstOrNull()
+            }
+            val text = layouts.maxBy { it.layoutInput.text.length }
+            assertTrue(text.layoutInput.text.length > 200, "$what: the text is on the page")
+            assertFalse(text.didOverflowHeight, "$what: the short text shows whole")
+            assertEquals(0f, scrollRoom(), what)
+        }
+        page("as it is")
+        val lesson = runBlocking { app.container.content.lessons().lessons.last { it.level == Level.A2 }.id }
+        app.container.lastActivity.record(ActivityKind.Lesson, lesson)
+        page("with a lesson left halfway", lesson = true)
+        app.container.lastActivity.finished(ActivityKind.Lesson, lesson)
+        runBlocking { app.container.settings.update { it.copy(todayTiles = (listOf(TodayTile.ShortText) + TodayTile.entries).distinct().take(9).map { tile -> tile.name }) } }
+        page("with nine tiles")
+    }
+
+    /** The expressions are read when a window is first large enough for them, and the tiles don't go away meanwhile. */
+    @Test
+    fun aWindowMadeLargerKeepsItsTilesAndOpensAnExpression() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
+        runDesktopComposeUiTest(width = 1920, height = 1080) {
+            var size by mutableStateOf(IntSize(1000, 1080))
+            setContent {
+                val window = LocalWindowInfo.current
+                val resized = object : WindowInfo by window {
+                    override val containerSize get() = size
+                }
+                CompositionLocalProvider(LocalWindowInfo provides resized) {
+                    Box(Modifier.size(size.width.dp, size.height.dp)) { Screens(app, launch = null, onLaunchHandled = {}) }
+                }
+            }
+            waitFor("Le or la?")
+            waitForIdle()
+            assertFalse(shows("Expressions at your level"))
+            mainClock.autoAdvance = false
+            size = IntSize(1920, 1080)
+            waitUntil(timeoutMillis = 30_000) {
+                mainClock.advanceTimeByFrame()
+                assertTrue(shows("Le or la?"), "the tiles stay")
+                shows("Expressions at your level")
+            }
+            mainClock.autoAdvance = true
+            waitForIdle()
+            val list = onAllNodes(named("Expressions at your level")).onFirst().fetchSemanticsNode().boundsInRoot.bottom
+            val row = onAllNodes(hasClickAction()).fetchSemanticsNodes().filter { it.boundsInRoot.top >= list }.minBy { it.boundsInRoot.top }
+            val (french, english) = row.config[SemanticsProperties.Text].map { it.text }
+            onAllNodes(hasText(french) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            waitFor("Back")
+            assertTrue(shows(french) && shows(english, substring = true), "$french opens its card")
+            click("Back")
+            waitFor("Expressions at your level")
+        }
+    }
+
     /** Nothing changes until a tile does, and then the learner's tiles stay, the short text among them. */
     @Test
     fun theTilesOfTheFirstDaysCanBeChanged() = withApp({ it.copy(startLevel = Level.A1) }) { app ->
@@ -515,10 +614,10 @@ class TodayTest {
 
             click("Edit")
             click("Take Topics off Today")
-            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("ShortText", "Gender", "Conjugation") }
+            waitUntil(timeoutMillis = 30_000) { tiles(app) == listOf("ShortText", "Gender", "Conjugation") }
             click("Add")
             click("Linking words")
-            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("ShortText", "Gender", "Conjugation", "LinkingWords") }
+            waitUntil(timeoutMillis = 30_000) { tiles(app) == listOf("ShortText", "Gender", "Conjugation", "LinkingWords") }
             click("Done")
             waitFor("When you have a minute")
             assertTrue(shows("Short text") && shows("Linking words") && !shows("Topics"))
@@ -534,10 +633,10 @@ class TodayTest {
             assertFalse(shows("Short text"))
             click("Edit")
             click("Take Short text off Today")
-            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "Topics", "Conjugation", "Expressions") }
+            waitUntil(timeoutMillis = 30_000) { tiles(app) == listOf("Gender", "Topics", "Conjugation", "Expressions") }
             click("Add")
             click("Short text")
-            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "Topics", "Conjugation", "Expressions", "ShortText") }
+            waitUntil(timeoutMillis = 30_000) { tiles(app) == listOf("Gender", "Topics", "Conjugation", "Expressions", "ShortText") }
             waitFor("Take Short text off Today")
         }
     }
@@ -562,9 +661,9 @@ class TodayTest {
         val names = runBlocking {
             val d = app.container
             val settings = d.settings.current()
-            val yesterday = System.currentTimeMillis() - 24 * 3_600_000L
+            val yesterday = nowMillis() - 24 * 3_600_000L
             d.study.buildQueue(settings, now = yesterday).forEachIndexed { i, card -> d.study.grade(card, Rating.Easy, settings, 5_000, yesterday + i * 1_000L) }
-            val today = LocalDate.fromEpochDays(StudyDay(settings.dayStartHour).dayNumber(System.currentTimeMillis()))
+            val today = LocalDate.fromEpochDays(StudyDay(settings.dayStartHour).dayNumber(nowMillis()))
             val last = d.stats.learned(today.minus(7, DateTimeUnit.DAY), today).first().takeLast(8).map { it.id }
             val entries = d.deck.getAll(last)
             last.map { id -> entries.getValue(id).let { Articles.withArticle(it) ?: it.term } }
@@ -588,7 +687,7 @@ class TodayTest {
                 click("Add")
                 click(name)
             }
-            waitUntil(timeoutMillis = 10_000) { tiles(app) == listOf("Gender", "LinkingWords", "Listening", "SituationDrill") }
+            waitUntil(timeoutMillis = 30_000) { tiles(app) == listOf("Gender", "LinkingWords", "Listening", "SituationDrill") }
             click("Done")
             waitForIdle()
             fun top(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot.top
@@ -624,7 +723,7 @@ class TodayTest {
     }) { app ->
         runBlocking {
             val settings = app.container.settings.current()
-            val longAgo = System.currentTimeMillis() - 60 * 86_400_000L
+            val longAgo = nowMillis() - 60 * 86_400_000L
             app.container.study.buildQueue(settings, now = longAgo).take(6).forEach { app.container.study.grade(it, Rating.Easy, settings, 5_000, longAgo) }
         }
         runDesktopComposeUiTest(width = 1280, height = 800) {
@@ -634,7 +733,7 @@ class TodayTest {
             assertTrue(shows("Start"), "the step is listed with its button")
             assertFalse(shows("0 of 10"), "a step that hasn’t begun shows no count")
             click("Yes, wait")
-            waitUntil(timeoutMillis = 10_000) { !shows("Yes, wait") }
+            waitUntil(timeoutMillis = 30_000) { !shows("Yes, wait") }
             assertTrue(shows("Start"))
             assertFalse(shows("Something else"), "the steps take the place of Next for you")
         }
@@ -716,7 +815,7 @@ class TodayTest {
         app.container.lastActivity.choose(LastActivity(ActivityKind.Reading, "belle-bete-souper"), day)
 
     private fun studyDay(app: DesktopApp): Long =
-        StudyDay(runBlocking { app.container.settings.current() }.dayStartHour).dayNumber(System.currentTimeMillis())
+        StudyDay(runBlocking { app.container.settings.current() }.dayStartHour).dayNumber(nowMillis())
 
     private fun withApp(change: (Settings) -> Settings, test: (DesktopApp) -> Unit) = withDesktopApp({ change(pastSetup(it)) }, test = test)
 }

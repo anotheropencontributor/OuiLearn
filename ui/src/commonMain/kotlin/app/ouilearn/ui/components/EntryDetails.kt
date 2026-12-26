@@ -38,6 +38,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.LocalDensity
@@ -58,9 +59,16 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.text.Inflection
 import app.ouilearn.data.Settings
+import app.ouilearn.data.WordBeside
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_entry
+import app.ouilearn.ui.res.alternative_for
+import app.ouilearn.ui.res.explicit_hidden
+import app.ouilearn.ui.res.explicit_hidden_france
+import app.ouilearn.ui.res.explicit_hidden_quebec
+import app.ouilearn.ui.res.explicit_meaning
+import app.ouilearn.ui.res.explicit_open_setting
 import app.ouilearn.ui.res.forms_also_written
 import app.ouilearn.ui.res.forms_before_vowel
 import app.ouilearn.ui.res.forms_feminine
@@ -72,7 +80,6 @@ import app.ouilearn.ui.res.section_my_note
 import app.ouilearn.ui.res.section_notes
 import app.ouilearn.ui.res.section_opposites
 import app.ouilearn.ui.res.section_other_ways
-import app.ouilearn.ui.res.section_regional
 import app.ouilearn.ui.res.word_my_card
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.HeadwordStyle
@@ -105,15 +112,23 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
             val longest = remember(shown, full, room, measurer) {
                 shown.split(' ').maxOf { measurer.measure(it, full, maxLines = 1, softWrap = false).size.width.toFloat() }
             }
-            val scale = if (shrink >= MIN_HEADWORD_SHRINK) shrink else if (longest > room && room > 0f) room / longest else 1f
-            val style = if (scale < 1f) full.copy(fontSize = full.fontSize * scale, lineHeight = full.lineHeight * scale) else full
+            val single = shrink >= MIN_HEADWORD_SHRINK
+            val style = remember(shown, full, room, measurer) {
+                var scale = if (single) shrink else if (longest > room && room > 0f) room / longest else 1f
+                val whole = if (single) listOf(shown) else shown.split(' ')
+                fun sized() = if (scale < 1f) full.copy(fontSize = full.fontSize * scale, lineHeight = full.lineHeight * scale) else full
+                // Letters don't narrow evenly with their size on every screen. A pixel too wide, and « heureux/heureuse » lost all that follows its slash.
+                while (scale < 1f && scale > MIN_SCALE && whole.any { measurer.measure(it, sized(), maxLines = 1, softWrap = false).size.width > room.toInt() }) scale -= 0.01f
+                sized()
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // The word itself in the middle, not the word and its button, where there is room for that.
                 if (oneLine + with(density) { SPEAK_BUTTON.toPx() } <= room) Spacer(Modifier.width(SPEAK_BUTTON))
                 Text(
                     text = shown,
                     style = style,
-                    maxLines = if (shrink >= MIN_HEADWORD_SHRINK) 1 else Int.MAX_VALUE,
+                    maxLines = if (single) 1 else Int.MAX_VALUE,
+                    softWrap = !single,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f, fill = false),
                 )
@@ -138,6 +153,9 @@ private val SPEAK_BUTTON = 48.dp
 
 /** The smallest a headword shrinks to stay on one line, as a share of its size. */
 private const val MIN_HEADWORD_SHRINK = 0.72f
+
+/** Where looking for a smaller size that fits stops, on a page with next to no room. */
+private const val MIN_SCALE = 0.1f
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -195,25 +213,28 @@ fun EntryDetails(
         val opposites = entry.antonyms.filter(::shown)
         // « avoir la flemme » names « ne pas avoir le goût de »: on the page of « avoir le goût de » it is an opposite.
         val named = entry.variants + entry.synonyms + entry.antonyms
-        val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { link -> shown(link) && named.none { it.card == link.card } }
+        val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
-        val besideTerms = beside.mapTo(HashSet()) { it.term }
-        val regional = entry.variants.filter { it.region != Region.All && shown(it) && it.term !in besideTerms } + beside
-        val others = (entry.variants.filter { it.region == Region.All } + entry.synonyms).filter { shown(it) && it.term !in besideTerms }
-
-        if (regional.isNotEmpty()) {
-            Section(stringResource(Res.string.section_regional)) {
-                regional.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
+        val besideTerms = beside.mapTo(HashSet()) { it.word.term }
+        val cards = if (onOpenEntry != null) namedCards(entry) else emptyMap()
+        // The learner's own region first and the other last. Each word of one region has its label.
+        val listed = (entry.variants + entry.synonyms).filter { shown(it) && it.term !in besideTerms }.map { it to null }
+        val synonyms = (listed + beside.map { it.word to it.wording }).sortedBy { (alt) ->
+            when (alt.region) {
+                settings.region -> 0
+                Region.All -> 1
+                else -> 2
             }
         }
-        if (others.isNotEmpty()) {
+
+        if (synonyms.isNotEmpty()) {
             Section(stringResource(Res.string.section_other_ways)) {
-                others.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
+                synonyms.forEach { (alt, wording) -> AlternativeLine(alt, settings, onSpeak, onOpenEntry, alt.card ?: cards[alt.term], wording) }
             }
         }
         if (opposites.isNotEmpty()) {
             Section(stringResource(Res.string.section_opposites)) {
-                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry) }
+                opposites.forEach { AlternativeLine(it, settings, onSpeak, onOpenEntry, it.card ?: cards[it.term]) }
             }
         }
 
@@ -274,9 +295,19 @@ internal fun ExampleQuote(example: Example, settings: Settings, onSpeak: (String
     }
 }
 
-/** What the word means, and under it the forms that can't be guessed from the headword. */
+/**
+ * What the word means, and under it the forms that can't be guessed from the headword. [onExplicitSetting] opens
+ * the setting that shows its explicit meanings, null where leaving the page would end something.
+ */
 @Composable
-fun EntryMeaning(entry: Entry, settings: Settings, modifier: Modifier = Modifier, meanings: List<String> = entry.en, centred: Boolean = false) {
+fun EntryMeaning(
+    entry: Entry,
+    settings: Settings,
+    modifier: Modifier = Modifier,
+    meanings: List<String> = entry.en,
+    centred: Boolean = false,
+    onExplicitSetting: (() -> Unit)? = null,
+) {
     Column(
         modifier,
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -284,16 +315,71 @@ fun EntryMeaning(entry: Entry, settings: Settings, modifier: Modifier = Modifier
     ) {
         val align = if (centred) TextAlign.Center else TextAlign.Start
         if (meanings.isNotEmpty()) Text(meanings.joinToString("; ") { en(it) }, style = MaterialTheme.typography.titleLarge, textAlign = align)
+        if (settings.showExplicit) {
+            ExplicitMeanings(entry.explicit, align)
+        } else if (entry.explicitWarning) {
+            ExplicitWarning(entry.explicitRegion, align, onExplicitSetting)
+        }
         FormsLine(entry, settings, align)
+    }
+}
+
+/** The explicit [meanings] of a word, on a line apart from its everyday ones. Nothing when it has none. */
+@Composable
+internal fun ExplicitMeanings(meanings: List<String>, align: TextAlign = TextAlign.Start) {
+    if (meanings.isEmpty()) return
+    Text(
+        stringResource(Res.string.explicit_meaning, meanings.joinToString("; ") { en(it) }),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = align,
+    )
+}
+
+/** Says that a word can be vulgar without saying how, for someone who might use it unawares. */
+@Composable
+private fun ExplicitWarning(region: Region, align: TextAlign, onOpenSetting: (() -> Unit)?) {
+    val text = stringResource(
+        when (region) {
+            Region.All -> Res.string.explicit_hidden
+            Region.France -> Res.string.explicit_hidden_france
+            Region.Quebec -> Res.string.explicit_hidden_quebec
+        },
+    )
+    val style = MaterialTheme.typography.bodyMedium
+    val colour = MaterialTheme.colorScheme.onSurfaceVariant
+    if (onOpenSetting == null) {
+        Text(text, style = style, color = colour, textAlign = align)
+        return
+    }
+    Row(
+        Modifier
+            .clip(MaterialTheme.shapes.small)
+            .clickable(role = Role.Button, onClickLabel = stringResource(Res.string.explicit_open_setting), onClick = onOpenSetting)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(text, style = style, color = colour, textAlign = align, modifier = Modifier.weight(1f, fill = false))
+        Chevron()
     }
 }
 
 /** The regional words that have this one for the other region: « un char » on « une voiture ». */
 @Composable
-private fun regionalWords(entry: Entry): List<Alternative> {
+private fun regionalWords(entry: Entry): List<WordBeside> {
     val deck = appContainer().deck
-    val words by produceState(emptyList<Alternative>(), entry.id) { value = deck.taughtBeside(entry.id) }
+    val words by produceState(emptyList<WordBeside>(), entry.id) { value = deck.taughtBeside(entry.id) }
     return words
+}
+
+/** The cards the word's synonyms and opposites open, where the deck doesn't name them: « content » on « heureux ». */
+@Composable
+private fun namedCards(entry: Entry): Map<String, String> {
+    val deck = appContainer().deck
+    val cards by produceState(emptyMap<String, String>(), entry) { value = deck.namedBeside(entry) }
+    return cards
 }
 
 /** What tells the word apart from the ones learners mix up with it: « savoir » and « connaître ». */
@@ -341,8 +427,7 @@ private fun Section(title: String, content: @Composable () -> Unit) {
     Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(
             title,
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.semantics { heading() },
         )
         content()
@@ -351,8 +436,15 @@ private fun Section(title: String, content: @Composable () -> Unit) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (String) -> Unit, onOpenEntry: ((id: String, term: String) -> Unit)?) {
-    val card = alt.card
+private fun AlternativeLine(
+    alt: Alternative,
+    settings: Settings,
+    onSpeak: (String) -> Unit,
+    onOpenEntry: ((id: String, term: String) -> Unit)?,
+    /** The card a tap opens. */
+    card: String? = alt.card,
+    wording: String? = null,
+) {
     val presses = remember { MutableInteractionSource() }
     val open = if (card == null || onOpenEntry == null) {
         Modifier
@@ -377,6 +469,9 @@ private fun AlternativeLine(alt: Alternative, settings: Settings, onSpeak: (Stri
                 alt.gender?.let { GenderTag(it) }
                 if (settings.showRegister) alt.register?.let { RegisterTag(it) }
                 RegionTag(alt.region)
+            }
+            wording?.let {
+                Text(stringResource(Res.string.alternative_for, fr(it)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             alt.note?.let {
                 Text(fr(it), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

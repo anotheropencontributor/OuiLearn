@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 41,
+ "version": 42,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -6647,7 +6647,13 @@
      "en": "She's going through a rough patch."
     }
    ],
-   "notes": "No accent: « le passé » is the past. Un mot de passe: a password. Une mauvaise passe: a rough patch."
+   "notes": "No accent: « le passé » is the past. Un mot de passe: a password. Une mauvaise passe: a rough patch.",
+   "explicit": [
+    "(une passe) paid sex, trick"
+   ],
+   "explicitAnswers": [
+    "(une passe) paid sex, trick"
+   ]
   },
   {
    "id": "fosse-ditch",
@@ -24756,7 +24762,7 @@
      "term": "lycée",
      "gender": "m",
      "region": "fr",
-     "note": "The nearest French equivalent. A cégep comes after five years of secondary school and gives two years of study before university, or a three-year technical diploma.",
+     "note": "The nearest equivalent. A cégep comes after five years of secondary school and gives two years of study before university, or a three-year technical diploma.",
      "card": "lx-lycee-noun"
     }
    ],

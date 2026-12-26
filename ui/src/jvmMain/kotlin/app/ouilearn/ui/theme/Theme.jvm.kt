@@ -13,9 +13,17 @@ package app.ouilearn.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 
 @Composable
 actual fun dynamicColorScheme(dark: Boolean): ColorScheme? = null
 
 @Composable
-actual fun systemAnimations(): Boolean = true
+actual fun systemAnimations(): Boolean = SystemAnimations.on
+
+/** Whether the computer is set to show animations. The desktop app reads it, and they are on until it has. */
+object SystemAnimations {
+    var on: Boolean by mutableStateOf(true)
+}

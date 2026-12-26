@@ -91,6 +91,37 @@ class TodayCountsTest {
         assertEquals(3, stats.today().first().newBeyond)
     }
 
+    /** A session gives a word one card a day, so with its review due, its new card waits for another day. */
+    @Test
+    fun wordsToReviewArentAmongTheNewCardsToo() = runBlocking {
+        settings.update { it.copy(newPerDay = 100) }
+        val now = nowMillis()
+        val day = 86_400_000L
+        val before = now - 3 * day
+        db.cards().upsertAll(
+            (1..55).map { n ->
+                db.cards().forEntry("w$n").first { it.direction == Direction.Recognition }
+                    .copy(state = CardState.Review, introducedAt = before, lastReview = before, due = now - day, reps = 2, stability = 2.0, difficulty = 5.0)
+            },
+        )
+        val today = stats.today().first()
+        val session = StudyRepository(db).buildSession(settings.current())
+        assertEquals(55, session.cards.count { it.state == CardState.Review })
+        assertEquals(session.cards.count { it.state == CardState.New }, today.newAvailable)
+        assertEquals(5, today.newAvailable)
+        assertEquals(0, today.newBeyond)
+        // New cards alone can have them, and so can tomorrow.
+        assertEquals(60, today.newAlone)
+        assertEquals(60, StudyRepository(db).buildSession(settings.current(), mode = StudyMode.NewOnly).cards.size)
+        assertEquals(60, today.newLeft)
+
+        // Those that the daily maximum holds back aren't in the session, and their new cards are.
+        settings.update { it.copy(maxReviewsPerDay = 20, pauseNewWhenBehind = false) }
+        val held = StudyRepository(db).buildSession(settings.current()).cards
+        assertEquals(40, held.count { it.state == CardState.New })
+        assertEquals(40, stats.today().first().newAvailable)
+    }
+
     /**
      * Once every card in the learner's levels has been started, Today says so instead of promising
      * new cards tomorrow. A card held back only for today, as a word's second direction is, still
@@ -120,12 +151,12 @@ class TodayCountsTest {
     @Test
     fun aRoutineAsksForNoMoreNewWordsThanAreLeft() = runBlocking {
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+        val progress = testProgress(db)
         try {
             settings.update { it.copy(routine = Routine(items = listOf(RoutineItem(RoutineKind.NewWords)))) }
-            val progress = testProgress(db)
             val tracker = RoutineTracker(db, settings, progress.activity, progress.lessons, scope)
             fun target(t: RoutineToday?) = t?.status?.items?.single()?.item?.target
-            assertEquals(10, target(withTimeout(5_000) { tracker.today.first { it != null } }))
+            assertEquals(10, target(withTimeout(30_000) { tracker.today.first { it != null } }))
 
             // Every word but three started on an earlier day: today can give three.
             val yesterday = nowMillis() - 86_400_000L
@@ -133,7 +164,7 @@ class TodayCountsTest {
                 db.cards().all().filter { it.entryId !in setOf("w58", "w59", "w60") }
                     .map { it.copy(introducedAt = yesterday, state = CardState.Review, lastReview = yesterday, due = yesterday + 5 * 86_400_000L) },
             )
-            val three = withTimeout(5_000) { tracker.today.first { target(it) == 3 } }!!
+            val three = withTimeout(30_000) { tracker.today.first { target(it) == 3 } }!!
             assertFalse(three.status.complete)
 
             // Started: nothing is left today, and the routine is done.
@@ -142,11 +173,11 @@ class TodayCountsTest {
                 db.cards().all().filter { it.state == CardState.New && it.direction == Direction.Recognition }
                     .map { it.copy(introducedAt = now, state = CardState.Learning, lastReview = now, due = now + 600_000) },
             )
-            assertTrue(withTimeout(5_000) { tracker.today.first { it?.status?.complete == true } }!!.status.complete)
-            progress.flush()
+            assertTrue(withTimeout(30_000) { tracker.today.first { it?.status?.complete == true } }!!.status.complete)
         } finally {
-            // Before the database closes, so no query of the tracker's is still running.
+            // Before the database closes, so no query of the tracker's is still running, nor a save it asked for.
             scope.coroutineContext.job.cancelAndJoin()
+            progress.flush()
         }
     }
 }

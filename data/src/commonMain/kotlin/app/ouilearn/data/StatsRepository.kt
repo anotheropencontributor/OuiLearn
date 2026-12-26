@@ -60,6 +60,11 @@ data class TodayProgress(
      */
     val newBeyond: Int = 0,
     /**
+     * The new words that could be started, counted as far as [newBeyond] is. Unlike the two numbers above,
+     * it has those that wait for another day because a review of the same word is due today.
+     */
+    val newLeft: Int = newAvailable + newBeyond,
+    /**
      * Every card the learner's choices take in (levels, card types, card sets, and topics) has been
      * started, so no new card comes tomorrow either, until they take in more.
      */
@@ -113,8 +118,11 @@ data class BackFromBreak(
 /** The review side of [TodayProgress], read together. [lastStudied] is read only after a break. */
 private data class DueToday(val cards: Due, val steps: StepsWaiting, val lastStudied: StudiedDay?, val askNewBack: Boolean)
 
-/** The new side of [TodayProgress]: the new cards counted for today, and whether any are left at all. */
-private data class Fresh(val count: Int, val anyLeft: Boolean)
+/**
+ * The new side of [TodayProgress]: the words that a session of new cards [alone] could start today, those
+ * that one with all the day's reviews could ([beside]), and whether any new card is left at all.
+ */
+private data class Fresh(val alone: Int, val beside: Int, val anyLeft: Boolean)
 
 data class Overview(
     val daily: List<Pair<LocalDate, Int>>,
@@ -166,14 +174,17 @@ class StatsRepository(
             },
             combine(
                 // Past the day's allowance and one batch of extra cards, the number changes nothing here.
-                db.cards().observeFreshCount(scope, dayStart, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW),
+                study.observeFreshCount(s, now, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW, besideReviews = false),
+                study.observeFreshCount(s, now, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW, besideReviews = true),
                 db.cards().observeAnyFresh(scope),
-            ) { fresh, left -> Fresh(fresh, left > 0) },
+            ) { alone, beside, left -> Fresh(alone, beside, left > 0) },
             db.cards().observeIntroducedSince(dayStart, day.end(now)),
             observeGoalHistory(day),
-        ) { reviewed, due, (fresh, anyLeft), introduced, history ->
+        ) { reviewed, due, (alone, beside, anyLeft), introduced, history ->
             val behind = due.cards.behind
-            val all = minOf(fresh, (s.newPerDay - introduced).coerceAtLeast(0))
+            // A word whose review the daily maximum holds back isn't in the session, so its new card can be.
+            val fresh = maxOf(beside, alone - due.cards.count)
+            val all = minOf(alone, (s.newPerDay - introduced).coerceAtLeast(0))
             val perDay = if (due.cards.fewNew) AfterBreak.few(s.newPerDay, s.dailyGoal) else s.newPerDay
             val available = if (behind) 0 else minOf(fresh, (perDay - introduced).coerceAtLeast(0))
             TodayProgress(
@@ -183,13 +194,14 @@ class StatsRepository(
                 newToday = introduced,
                 streak = streak(history.met(day, s.dailyGoal), day.date(now)),
                 // After a break they still wait once the learner has taken the day's on their own.
-                newPaused = behind && (all > 0 || due.cards.onBreak && s.newPerDay > 0 && fresh > 0),
+                newPaused = behind && (all > 0 || due.cards.onBreak && s.newPerDay > 0 && alone > 0),
                 newWaiting = all - available,
                 waiting = due.steps.count,
                 nextStepAt = due.steps.nextAt,
                 reviewsHeld = due.cards.held,
-                newBeyond = if (behind) 0 else fresh - all,
-                newMore = if (all > 0) 0 else minOf(fresh, StudyRepository.MORE_NEW),
+                newBeyond = if (behind) 0 else fresh - minOf(fresh, (s.newPerDay - introduced).coerceAtLeast(0)),
+                newLeft = if (behind) 0 else alone,
+                newMore = if (all > 0) 0 else minOf(alone, StudyRepository.MORE_NEW),
                 newNoneLeft = !anyLeft,
                 back = if (!due.cards.onBreak) null else BackFromBreak(
                     offered = due.cards.offered(s.dailyGoal, available),
@@ -231,7 +243,7 @@ class StatsRepository(
         val from = day.end(now)
         combine(
             study.observeDue(s, from),
-            db.cards().observeFreshCount(StudyScope(s), from, limit = s.newPerDay.coerceAtLeast(0)),
+            study.observeFreshCount(s, from, limit = s.newPerDay.coerceAtLeast(0), besideReviews = true),
         ) { due, fresh -> due.offered(s.dailyGoal, fresh).cards }
     }.distinctUntilChanged()
 

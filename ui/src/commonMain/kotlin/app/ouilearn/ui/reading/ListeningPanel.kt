@@ -82,6 +82,7 @@ import app.ouilearn.ui.platform.rememberSystemSettings
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.action_open_settings
+import app.ouilearn.ui.res.listen_busy
 import app.ouilearn.ui.res.listen_from_here
 import app.ouilearn.ui.res.listen_next
 import app.ouilearn.ui.res.listen_no_voice
@@ -111,7 +112,7 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, li
         when {
             ui.quiet -> NoVoice(listening)
             short -> Row(Modifier.padding(start = Spacing.l, end = Spacing.xs, top = Spacing.xs, bottom = Spacing.xs), verticalAlignment = Alignment.CenterVertically) {
-                Place(ui, paragraphs, Modifier.weight(1f))
+                if (ui.busy) Busy(Modifier.weight(1f)) else Place(ui, paragraphs, Modifier.weight(1f))
                 Controls(ui, paragraphs, listening, short)
                 Slow(ui, listening)
                 Close(listening)
@@ -122,7 +123,7 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, li
                     Slow(ui, listening)
                     Close(listening, Modifier.offset(x = Spacing.m))
                 }
-                Text(stringResource(pointerWording(Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                if (ui.busy) Busy() else Text(stringResource(pointerWording(Res.string.listen_tap)), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 LinearProgressIndicator(
                     progress = springProgress((ui.at + 1f) / paragraphs),
                     modifier = Modifier.padding(top = Spacing.m).fillMaxWidth().height(6.dp).clip(CircleShape).clearAndSetSemantics {},
@@ -134,6 +135,16 @@ internal fun ListeningPanel(ui: ListeningUi, paragraphs: Int, short: Boolean, li
             }
         }
     }
+}
+
+/** Why nothing is heard, during a call say. */
+@Composable
+private fun Busy(modifier: Modifier = Modifier) {
+    Text(
+        stringResource(Res.string.listen_busy),
+        style = MaterialTheme.typography.bodySmall,
+        modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
+    )
 }
 
 @Composable

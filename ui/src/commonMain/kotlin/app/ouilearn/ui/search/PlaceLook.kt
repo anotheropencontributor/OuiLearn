@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Category
+import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Extension
@@ -59,7 +60,9 @@ import app.ouilearn.ui.TAB_SETTINGS
 import app.ouilearn.ui.TAB_TODAY
 import app.ouilearn.ui.TopicsRoute
 import app.ouilearn.ui.TriageRoute
+import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.WordsRoute
+import app.ouilearn.ui.browse.ListPart
 import app.ouilearn.ui.browse.WordGroup
 import app.ouilearn.ui.phrasebook.LearnSection
 import app.ouilearn.ui.res.Res
@@ -67,6 +70,7 @@ import app.ouilearn.ui.res.about_title
 import app.ouilearn.ui.res.action_add_card
 import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.browse_all_words_line
+import app.ouilearn.ui.res.browse_expressions_line
 import app.ouilearn.ui.res.browse_grammar_line
 import app.ouilearn.ui.res.browse_notes_line
 import app.ouilearn.ui.res.browse_own_cards
@@ -74,6 +78,8 @@ import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.gender_title
 import app.ouilearn.ui.res.grammar_title
+import app.ouilearn.ui.res.list_make_line
+import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.listen_to_text
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
@@ -98,6 +104,7 @@ import app.ouilearn.ui.res.sayit_tab_lessons
 import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
 import app.ouilearn.ui.res.sayit_tab_situations
+import app.ouilearn.ui.res.search_expressions
 import app.ouilearn.ui.res.share_title
 import app.ouilearn.ui.res.topics_title
 import app.ouilearn.ui.res.triage_title
@@ -131,9 +138,12 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Grammar -> PlaceLook(Icons.Outlined.Spellcheck, Res.string.grammar_title, Res.string.browse_grammar_line, GrammarRoute)
         SearchPlace.Situations -> PlaceLook(Icons.Outlined.QuestionAnswer, Res.string.sayit_tab_situations, Res.string.browse_situations_line, SituationsRoute)
         SearchPlace.Words -> PlaceLook(Icons.Outlined.SortByAlpha, Res.string.browse_all_words, Res.string.browse_all_words_line, WordsRoute())
+        SearchPlace.ExpressionList ->
+            PlaceLook(Icons.Outlined.FormatQuote, Res.string.search_expressions, Res.string.browse_expressions_line, WordsRoute(part = ListPart.Expressions.name))
         SearchPlace.MyCards -> PlaceLook(Icons.Outlined.EditNote, Res.string.browse_own_cards, null, WordsRoute(show = WordGroup.Own.name))
         SearchPlace.Notes -> PlaceLook(Icons.AutoMirrored.Outlined.StickyNote2, Res.string.notes_title, Res.string.browse_notes_line, NotesRoute)
         SearchPlace.AddCard -> PlaceLook(Icons.Outlined.Add, Res.string.action_add_card, null, EditRoute())
+        SearchPlace.WordList -> PlaceLook(Icons.Outlined.Checklist, Res.string.list_title, Res.string.list_make_line, WordListRoute())
         SearchPlace.EasierWords -> PlaceLook(Icons.Outlined.FilterList, Res.string.triage_title, null, TriageRoute)
         SearchPlace.Progress -> PlaceLook(Icons.Outlined.Insights, Res.string.nav_progress, null, TAB_PROGRESS)
         SearchPlace.Calendar ->

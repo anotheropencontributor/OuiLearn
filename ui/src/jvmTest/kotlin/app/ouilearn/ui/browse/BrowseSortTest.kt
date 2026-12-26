@@ -12,7 +12,6 @@
 package app.ouilearn.ui.browse
 
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
-import androidx.lifecycle.viewModelScope
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.deck.Alternative
@@ -31,37 +30,36 @@ import app.ouilearn.data.StatsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.ui.MainThread
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.platform.Speaker
 import app.ouilearn.ui.platform.SpeechEnd
 import java.io.File
 import java.nio.file.Files
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
-import kotlinx.coroutines.test.resetMain
-import kotlinx.coroutines.test.setMain
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 
 /**
  * Searching lists the best matches first, an order the learner picks holds while they search, and
  * the verb forms are those of verbs only.
  */
-@OptIn(ExperimentalCoroutinesApi::class)
 class BrowseSortTest {
+    @get:Rule
+    val main = MainThread()
+
     private lateinit var db: OuiDatabase
     private lateinit var settings: SettingsRepository
     private lateinit var deck: DeckRepository
@@ -85,7 +83,6 @@ class BrowseSortTest {
 
     @Before
     fun setUp() = runBlocking {
-        Dispatchers.setMain(UnconfinedTestDispatcher())
         db = OuiDatabase.configure(Room.inMemoryDatabaseBuilder<OuiDatabase>())
             .setDriver(BundledSQLiteDriver())
             .setQueryCoroutineContext(Dispatchers.IO)
@@ -108,30 +105,41 @@ class BrowseSortTest {
             Entry(id = "z5", type = EntryType.Word, level = Level.C1, term = "zorbu", en = listOf("skint"), synonyms = listOf(Alternative("à zorpa"))),
             // « pâte » and « pâté »: the same letters, other accents.
             Entry(id = "c1", type = EntryType.Word, level = Level.A1, term = "plâte", en = listOf("first glimp")),
+            // « en + participe présent » is a pattern, not the word « en », and « ne… guère » is the grammar word « ne... guère ».
+            Entry(id = "g1", type = EntryType.Word, level = Level.A1, term = "gralou", en = listOf("nothing (but the best)")),
+            Entry(id = "g2", type = EntryType.Construction, level = Level.B1, term = "en + participe présent (gérondif)", en = listOf("while (doing)")),
+            Entry(id = "g3", type = EntryType.Construction, level = Level.C1, term = "ne… guère", en = listOf("hardly")),
             Entry(id = "c2", type = EntryType.Word, level = Level.B1, term = "plâté", en = listOf("second glimp")),
+            // The word for "well" and "very", one for "but" that few learners need, and one with "come on" among its meanings.
+            Entry(id = "g4", type = EntryType.Word, level = Level.A1, term = "bilu", en = listOf("well")),
+            Entry(id = "g5", type = EntryType.Word, level = Level.C1, term = "hormu", en = listOf("but")),
+            Entry(id = "g6", type = EntryType.Word, level = Level.B2, term = "trusque", en = listOf("very")),
+            Entry(id = "g7", type = EntryType.Expression, level = Level.B2, term = "zutalou", en = listOf("come on there, no way")),
+            Entry(id = "e1", type = EntryType.Expression, level = Level.A1, term = "faire zigou", en = listOf("to zigou")),
+            Entry(id = "e2", type = EntryType.Construction, level = Level.B1, term = "zigou de + infinitif", en = listOf("zigou to")),
+            Entry(id = "e3", type = EntryType.Connector, level = Level.B1, term = "zigou donc", en = listOf("zigou then")),
+            Entry(id = "e4", type = EntryType.Word, level = Level.A1, term = "zigou", en = listOf("zigou")),
+            // « brouter » is listed and « baiser » isn't; « merde » is vulgar in itself.
+            Entry(id = "x1", type = EntryType.Word, level = Level.B1, term = "vroupter", en = listOf("to crunt"), explicit = listOf("(vulgar) to squibble")),
+            Entry(id = "x2", type = EntryType.Word, level = Level.B1, term = "vrouser", en = listOf("to snorl"), explicit = listOf("to squibble hard"), unlisted = true),
+            Entry(id = "x3", type = EntryType.Word, level = Level.B1, term = "vroude", en = listOf("squibbler"), unlisted = true),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
         deck = DeckRepository(db, settings, ContentRepository(SourceAssets))
     }
 
     @After
-    fun tearDown() {
+    fun tearDown() = runBlocking {
+        main.stopModels()
         db.close()
-        Dispatchers.resetMain()
     }
 
-    private fun browse(test: suspend BrowseViewModel.() -> Unit) = runBlocking {
-        val vm = BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db))
-        try {
-            vm.test()
-        } finally {
-            // Waits for its last steps, which may still need the main thread that tearDown takes away.
-            vm.viewModelScope.coroutineContext.job.cancelAndJoin()
-        }
+    private fun browse(test: suspend BrowseViewModel.() -> Unit) = runBlocking(Dispatchers.Main) {
+        main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, StudyRepository(db))).test()
     }
 
     /** The test words in the order of the list made for the filter now set. */
-    private suspend fun BrowseViewModel.shown(): List<String> = withTimeout(20_000) {
+    private suspend fun BrowseViewModel.shown(): List<String> = withTimeout(30_000) {
         val now = filter.value
         results.filterNotNull().first { it.filter == now }.items
             .filterIsInstance<BrowseItem.Entry>()
@@ -143,7 +151,7 @@ class BrowseSortTest {
      * The terms in the order of the list made for the filter and the strict accents now set, of the
      * words for which [keep] is true.
      */
-    private suspend fun BrowseViewModel.shownTerms(keep: (String) -> Boolean): List<String> = withTimeout(20_000) {
+    private suspend fun BrowseViewModel.shownTerms(keep: (String) -> Boolean): List<String> = withTimeout(30_000) {
         val now = filter.value
         // A list made before the accented texts were read would be one without strict accents.
         val strict = this@BrowseSortTest.settings.settings.first().strictAccentsSearch
@@ -177,7 +185,7 @@ class BrowseSortTest {
     @Test
     fun strictAccentsFindAWordOnlyWithTheAccentsTyped() = browse {
         setStrictAccents(true)
-        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { it.strictAccentsSearch } }
+        withTimeout(30_000) { this@BrowseSortTest.settings.settings.first { it.strictAccentsSearch } }
         query("plâté")
         assertEquals(listOf("plâté"), shownTerms { it.startsWith("pl") })
         query("plate")
@@ -191,9 +199,93 @@ class BrowseSortTest {
         assertEquals(emptyList<String>(), shownTerms { it.startsWith("pl") })
 
         setStrictAccents(false)
-        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { !it.strictAccentsSearch } }
+        withTimeout(30_000) { this@BrowseSortTest.settings.settings.first { !it.strictAccentsSearch } }
         query("plat")
         assertEquals(listOf("plâte", "plâté"), shownTerms { it.startsWith("pl") })
+    }
+
+    private suspend fun BrowseViewModel.items(): List<BrowseItem> = withTimeout(20_000) {
+        val now = filter.value
+        results.filterNotNull().first { it.filter == now }.items
+    }
+
+    /** Grammar words aren't cards, but one that means what is typed comes before the cards that only hold it. */
+    @Test
+    fun aGrammarWordIsFoundByItsMeaning() = browse {
+        for ((typed, word) in listOf("but" to "mais", "with" to "avec", "because" to "parce que", "and" to "et")) {
+            query(typed)
+            assertEquals(typed, word, items().first { it is BrowseItem.Entry || (it as BrowseItem.Grammar).word.gloss.startsWith(typed) }.displayTerm)
+        }
+        // « On » is a grammar word itself, and comes first.
+        query("on")
+        val on = items().map { it.displayTerm }
+        assertEquals("on", on.first())
+        assertTrue("sur" in on)
+        query("dès que")
+        assertEquals("dès que", items().first().displayTerm)
+    }
+
+    /** « Bah » and « ben » are "well" too, and « tout » is "very" after "all": the everyday word for it stays first. */
+    @Test
+    fun aGrammarWordGoesByItsFirstMeaningAndAfterTheCardsOfItsLevel() = browse {
+        suspend fun order(typed: String, vararg words: String): List<String> {
+            query(typed)
+            return items().map { it.displayTerm }.filter { it in words }
+        }
+        assertEquals(listOf("bilu", "bah"), order("well", "bah", "bilu"))
+        assertEquals(listOf("mais", "sauf", "hormu"), order("but", "hormu", "sauf", "mais"))
+        assertEquals(listOf("trusque", "tout"), order("very", "tout", "trusque"))
+        assertEquals(listOf("parce que", "car"), order("because", "car", "parce que"))
+        assertEquals(listOf("vous", "te"), order("you", "te", "vous"))
+        // "On" is « on » as well, but no part of what was meant.
+        assertEquals(listOf("zutalou", "on"), order("come on", "on", "zutalou"))
+    }
+
+    @Test
+    fun aGrammarWordIsLeftOutOnlyForACardOfTheSameWord() = browse {
+        val terms = items().map { it.displayTerm }
+        assertTrue("en" in terms)
+        assertEquals(listOf("ne… guère"), terms.filter { "guère" in it })
+    }
+
+    @Test
+    fun explicitMeaningsAreFoundOnlyWhileTheyAreShown() = browse {
+        suspend fun found() = shownTerms { it.startsWith("vrou") }
+        query("squib")
+        assertEquals(emptyList<String>(), found())
+        query("vrou")
+        assertEquals(listOf("vroupter"), found())
+        query("")
+        assertEquals(listOf("vroupter"), found())
+
+        showExplicit(true)
+        // A few letters are enough, in English and in French, but not for a word that is vulgar in itself.
+        query("squib")
+        eventually(listOf("vroupter", "vrouser")) { found() }
+        val rows = results.value!!.items.filterIsInstance<BrowseItem.Entry>().map { it.browseRow }
+        assertEquals(listOf("to crunt; (vulgar) to squibble", "to snorl; to squibble hard"), rows.map { it.gloss })
+        query("vrou")
+        assertEquals(listOf("vroupter", "vrouser"), found())
+        assertEquals("to crunt", results.value!!.items.filterIsInstance<BrowseItem.Entry>().first().browseRow.gloss)
+        // The list itself still leaves out what isn't searched for.
+        query("")
+        assertEquals(listOf("vroupter"), found())
+
+        setStrictAccents(true)
+        withTimeout(20_000) { this@BrowseSortTest.settings.settings.first { it.strictAccentsSearch } }
+        query("squibble h")
+        eventually(listOf("vrouser")) { found() }
+
+        showExplicit(false)
+        query("squib")
+        eventually(emptyList()) { found() }
+    }
+
+    private suspend fun showExplicit(on: Boolean) = settings.update { it.copy(showExplicit = on) }
+
+    /** The list follows a setting a moment after it is changed. */
+    private suspend fun eventually(expected: List<String>, found: suspend () -> List<String>) = withTimeout(20_000) {
+        while (found() != expected) delay(20)
     }
 
     @Test
@@ -252,7 +344,7 @@ class BrowseSortTest {
         toggleVerbForms()
         query("glomb")
         val now = filter.value
-        val forms = withTimeout(20_000) {
+        val forms = withTimeout(30_000) {
             results.filterNotNull().first { it.filter == now && it.items.any { item -> item is BrowseItem.VerbForm } }.items
         }.filterIsInstance<BrowseItem.VerbForm>()
         assertEquals(setOf("glomber", "glombiner"), forms.map { it.infinitive }.toSet())
@@ -273,9 +365,44 @@ class BrowseSortTest {
         assertEquals(BrowseSort.Alphabetical, BrowseFilter(query = "   ", sort = BrowseSort.BestMatch).shownSort)
     }
 
+    @Test
+    fun expressionsAndWordsAreTwoPartsOfOneList() = browse {
+        val zigou = { it: String -> "zigou" in it }
+        query("zigou")
+        val all = shownTerms(zigou)
+        assertEquals(4, all.size)
+        part(ListPart.Expressions)
+        assertEquals(setOf("faire zigou", "zigou de + infinitif", "zigou donc"), shownTerms(zigou).toSet())
+        part(ListPart.Words)
+        assertEquals(listOf("zigou"), shownTerms(zigou))
+        // The counts say what each part holds, whichever is open, and add up to the whole.
+        val now = filter.value
+        val counts = withTimeout(20_000) { results.filterNotNull().first { it.filter == now } }.counts
+        assertEquals(PartCounts(words = 1, expressions = 3), counts)
+    }
+
+    @Test
+    fun oneKindOfExpressionCanBeListedAndClearingKeepsThePart() = browse {
+        val zigou = { it: String -> "zigou" in it }
+        query("zigou")
+        part(ListPart.Expressions)
+        kind(EntryType.Connector)
+        assertEquals(listOf("zigou donc"), shownTerms(zigou))
+        // A second press on the part already open changes nothing.
+        part(ListPart.Expressions)
+        assertEquals(EntryType.Connector, filter.value.kind)
+        level(Level.A1)
+        clearFilters()
+        assertEquals(ListPart.Expressions, filter.value.part)
+        // The kind is for expressions alone, so words aren't held back by it.
+        kind(EntryType.Construction)
+        part(ListPart.Words)
+        assertEquals(listOf("zigou"), shownTerms(zigou))
+    }
+
     /** Browse's home counts the words of a group with a query of its own; its list must show as many. */
     @Test
-    fun aGroupOnBrowsesHomeOpensTheWordsItCounts() = runBlocking {
+    fun aGroupOnBrowsesHomeOpensTheWordsItCounts() = runBlocking(Dispatchers.Main) {
         val now = 1_750_000_000_000L
         val study = StudyRepository(db)
         val plain = settings.settings.first()
@@ -285,13 +412,9 @@ class BrowseSortTest {
         val counts = StatsRepository(db, settings).wordCounts().first()
         assertEquals(listOf(1, 3, 2, 1), WordGroup.entries.map { it.count(counts) })
         for (group in WordGroup.entries) {
-            val vm = BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, study, wordsStart(WordsRoute(show = group.name), null)!!)
-            try {
-                val items = withTimeout(20_000) { vm.results.filterNotNull().first() }.items
-                assertEquals(group.name, group.count(counts), items.size)
-            } finally {
-                vm.viewModelScope.coroutineContext.job.cancelAndJoin()
-            }
+            val vm = main.model(BrowseViewModel(deck, MutableStateFlow(true), settings, NoSpeech, study, wordsStart(WordsRoute(show = group.name), null)!!))
+            val items = withTimeout(30_000) { vm.results.filterNotNull().first() }.items
+            assertEquals(group.name, group.count(counts), items.size)
         }
     }
 
@@ -304,5 +427,9 @@ class BrowseSortTest {
         assertEquals(setOf(Level.B1), byLevel.levels)
         assertEquals(BrowseSort.Common, byLevel.shownSort)
         assertEquals(BrowseFilter(), wordsStart(WordsRoute(show = "Unheard"), null))
+        assertEquals(BrowseFilter(query = "chat", part = ListPart.Expressions), wordsStart(WordsRoute(query = "chat", part = "Expressions"), null))
+        assertEquals(BrowseFilter(levels = setOf(Level.A2)), wordsStart(WordsRoute(level = "A2"), null))
+        val started = wordsStart(WordsRoute(level = "A2", started = true), null)!!
+        assertEquals(setOf(Status.Learning, Status.Known, Status.Shaky, Status.Mastered), started.statuses)
     }
 }

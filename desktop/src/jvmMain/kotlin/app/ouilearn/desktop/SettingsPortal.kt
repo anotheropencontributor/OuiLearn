@@ -36,8 +36,8 @@ interface PortalSettings : DBusInterface {
 class SettingsPortal private constructor(private val connection: DBusConnection) : AutoCloseable {
     private val portal = connection.getRemoteObject(BUS_NAME, OBJECT_PATH, PortalSettings::class.java)
 
-    /** The setting's text, or null when the portal doesn't have it. Throws when the portal can't be asked. */
-    fun string(namespace: String, key: String): String? {
+    /** The setting as text, `true` or `false` for a switch, or null when the portal doesn't have it. Throws when the portal can't be asked. */
+    fun setting(namespace: String, key: String): String? {
         val value = try {
             try {
                 portal.ReadOne(namespace, key)
@@ -52,7 +52,7 @@ class SettingsPortal private constructor(private val connection: DBusConnection)
         }
         var inner: Any? = value
         while (inner is Variant<*>) inner = inner.value
-        return inner as? String
+        return (inner as? String) ?: (inner as? Boolean)?.toString()
     }
 
     override fun close() {

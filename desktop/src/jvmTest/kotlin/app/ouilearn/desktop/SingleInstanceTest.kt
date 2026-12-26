@@ -11,13 +11,17 @@
 
 package app.ouilearn.desktop
 
+import java.io.File
 import java.nio.file.Files
+import java.nio.file.attribute.PosixFilePermissions
 import kotlin.concurrent.thread
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import org.junit.Assume.assumeTrue
 
 class SingleInstanceTest {
     private val folder = Files.createTempDirectory("ouilearn-instance").toFile()
@@ -29,6 +33,20 @@ class SingleInstanceTest {
         first.release()
         first.channel().close()
         assertNotNull(SingleInstance.acquire(folder)).release()
+    }
+
+    @Test
+    fun aNewDataFolderIsTheLearnersAlone() {
+        assumeTrue("posix" in folder.toPath().fileSystem.supportedFileAttributeViews())
+        fun rights(of: File) = PosixFilePermissions.toString(Files.getPosixFilePermissions(of.toPath()))
+        val made = folder.resolve("share/ouilearn")
+        SingleInstance.acquire(made)!!.release()
+        assertEquals("rwx------", rights(made))
+        // One that is there may be shared on purpose.
+        val shared = folder.resolve("shared").apply { mkdir() }
+        Files.setPosixFilePermissions(shared.toPath(), PosixFilePermissions.fromString("rwxr-xr-x"))
+        SingleInstance.acquire(shared)!!.release()
+        assertEquals("rwxr-xr-x", rights(shared))
     }
 
     @Test

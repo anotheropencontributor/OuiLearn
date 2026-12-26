@@ -58,6 +58,7 @@ import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.IosLanguage
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LookUpRoute
+import app.ouilearn.ui.MOST_LINKED
 import app.ouilearn.ui.MovedRoute
 import app.ouilearn.ui.Navigator
 import app.ouilearn.ui.NotesRoute
@@ -69,10 +70,13 @@ import app.ouilearn.ui.RouteScreen
 import app.ouilearn.ui.RoutineGetRoute
 import app.ouilearn.ui.SearchRoute
 import app.ouilearn.ui.SettingsRoute
+import app.ouilearn.ui.WordListRoute
 import app.ouilearn.ui.StudyRoute
 import app.ouilearn.ui.TabState
 import app.ouilearn.ui.TodayRoute
 import app.ouilearn.ui.WordsRoute
+import app.ouilearn.ui.isLinkedPage
+import app.ouilearn.ui.linkedPlace
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.InterfaceLanguage
@@ -198,7 +202,13 @@ private var lastPageId = 0L
  * view models, which [dispose] lets go once Swift has taken the page away. Its title and buttons go
  * to the native navigation bar.
  */
-class Page internal constructor(internal val route: Any, private val pages: Pages) {
+class Page internal constructor(
+    internal val route: Any,
+    private val pages: Pages,
+    /** The page's place in a row of linked pages, and the page before it there. */
+    private val linked: Int = linkedPlace(route, 0),
+    private val before: Page? = null,
+) {
     val id = ++lastPageId
 
     /** A task, shown over the tabs with a close button rather than pushed on a tab's stack. */
@@ -280,11 +290,26 @@ class Page internal constructor(internal val route: Any, private val pages: Page
     internal val alerts = IosAlerts(this)
 
     internal val navigator = object : Navigator {
-        override fun open(route: Any) = pages.host?.open(this@Page, Page(route, pages)) ?: Unit
+        override fun open(route: Any) {
+            if (route.isLinkedPage && route == this@Page.route) return
+            val host = pages.host ?: return
+            if (route.isLinkedPage && linked == MOST_LINKED) {
+                host.replace(this@Page, Page(route, pages, linked, before))
+            } else {
+                host.open(this@Page, Page(route, pages, linkedPlace(route, linked), this@Page))
+            }
+        }
+
+        override val linked = this@Page.linked
+
+        override fun leaveLinks() {
+            var page: Page? = this@Page
+            while (page != null && page.linked > 0 && pages.host?.close(page) == true) page = page.before
+        }
 
         override fun close(): Boolean = pages.host?.close(this@Page) ?: false
 
-        override fun replace(route: Any) = pages.host?.replace(this@Page, Page(route, pages)) ?: Unit
+        override fun replace(route: Any) = pages.host?.replace(this@Page, Page(route, pages, before = before)) ?: Unit
 
         override fun showTab(index: Int) {
             if (pages.cardFirst(this@Page)) return
@@ -415,8 +440,8 @@ internal class PageOwner : ViewModelStoreOwner {
 private val tabRoutes = listOf(TodayRoute, PhrasebookRoute, BrowseRoute, ProgressRoute, SettingsRoute)
 private val tabLabels = listOf(Res.string.nav_today, Res.string.nav_phrasebook, Res.string.nav_browse, Res.string.nav_progress, Res.string.nav_settings)
 
-/** Whether this is a page where a card or a text is written, which is lost if it is closed. */
-private val Any.isForm: Boolean get() = this is EditRoute || this is OwnTextRoute
+/** Whether this is a page where a card, a text, or a list is written, which is lost if it is closed. */
+private val Any.isForm: Boolean get() = this is EditRoute || this is OwnTextRoute || this is WordListRoute
 
 /** What the iPad's menu bar and the ⌘ keys offer: search, the five pages in the order of [tabRoutes], and the list of shortcuts. */
 private val MENU_ACTIONS = listOf(

@@ -383,6 +383,8 @@ data class WordSheetUi(
     val textNote: String? = null,
     /** Another word the tapped form can be, with a sheet of its own. */
     val other: MarkWord? = null,
+    /** Its explicit meanings, while the learner has them shown. */
+    val explicit: List<String> = emptyList(),
 )
 
 private data class OpenText(val glossary: List<GlossaryItem> = emptyList(), val lines: List<String> = emptyList())
@@ -480,19 +482,19 @@ class WordTools(
 
     private suspend fun showEntry(id: String, surface: String?, textNote: String?, other: MarkWord? = null) {
         val entry = deck.get(id) ?: return
-        val region = settingsRepo.current().region
+        val settings = settingsRepo.current()
         val cards = study.cards(id)
         _sheet.value = WordSheetUi(
             id,
             // With its feminine, as the card shows it: « ami/amie » rather than « ami » marked m./f.
             entry.shownTerm(),
-            // A crude slang meaning stays on the card but not here, where a child may tap « broutait » in a story.
-            entry.tapMeanings.joinToString("; "),
+            entry.en.joinToString("; "),
             entry,
             statusOf(cards),
             surface = surface,
             textNote = textNote?.takeIf { it.isNotBlank() && it !in entry.en },
             other = other,
+            explicit = if (settings.showExplicit) entry.explicit else emptyList(),
         )
     }
 
@@ -718,6 +720,7 @@ fun WordSheet(
                 // What it means here comes before what it can mean elsewhere.
                 ui.textNote?.let { Text(stringResource(Res.string.word_in_this_text, en(it)), style = MaterialTheme.typography.titleMedium) }
                 if (ui.gloss.isNotBlank()) Text(en(ui.gloss), style = MaterialTheme.typography.bodyLarge)
+                ExplicitMeanings(ui.explicit)
                 ui.other?.let { OtherReading(it, onOpenOther) }
                 val entry = ui.entry
                 if (entry != null) {

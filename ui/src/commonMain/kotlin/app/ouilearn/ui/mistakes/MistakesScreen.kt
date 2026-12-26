@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.core.lessons.GrammarPoint
 import app.ouilearn.core.lessons.Lesson
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
@@ -67,6 +68,7 @@ import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
@@ -97,12 +99,14 @@ import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.frenchUi
+import app.ouilearn.ui.grammar.title
 import app.ouilearn.ui.notes.NotesOnPage
 import app.ouilearn.ui.notes.WriteNoteButton
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.gender_title
+import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.links_lessons
 import app.ouilearn.ui.res.links_practise
 import app.ouilearn.ui.res.mistakes_card
@@ -266,6 +270,7 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
     val m = file?.mistakes?.firstOrNull { it.id == id }
     val container = appContainer()
     val lessons by produceState(emptyList<Lesson>(), id) { value = container.content.lessons().lessons.filter { id in it.mistakes } }
+    val points by produceState(emptyList<GrammarPoint>(), id) { value = container.content.grammarPoints().forMistake(id) }
     val french = frenchUi()
     ComeInWith(ready = file != null)
     PageScaffold(
@@ -305,22 +310,23 @@ private fun MistakePage(id: String, beside: Boolean, onBack: () -> Unit, onPract
                     }
                     if (!overviewShown(beside)) {
                         Spacer(Modifier.height(4.dp))
-                        MistakeNext(m, lessons, french, onPractise, onOpenLesson, onOpenLink, Modifier.padding(top = 8.dp))
+                        MistakeNext(m, points, lessons, french, onPractise, onOpenLesson, onOpenLink, Modifier.padding(top = 8.dp))
                     }
                     NotesOnPage(NotePage(NoteLinkKind.Mistake, id), onOpenNote, Modifier.padding(top = 8.dp))
                     Spacer(Modifier.height(24.dp))
                 }
             }
             // Beside the mistake on a wide page: its drill and where it is taught and practised.
-            Overview(beside, readFirst = false) { MistakeNext(m, lessons, french, onPractise, onOpenLesson, onOpenLink) }
+            Overview(beside, readFirst = false) { MistakeNext(m, points, lessons, french, onPractise, onOpenLesson, onOpenLink) }
         }
     }
 }
 
-/** What follows a mistake's explanation: its drill, the lessons that teach it and the trainers that practise it. */
+/** What follows a mistake's explanation: its drill, the grammar behind it, the lessons that teach it and the trainers that practise it. */
 @Composable
 private fun MistakeNext(
     m: Mistake,
+    points: List<GrammarPoint>,
     lessons: List<Lesson>,
     french: Boolean,
     onPractise: (String) -> Unit,
@@ -331,6 +337,7 @@ private fun MistakeNext(
     Button(onClick = { onPractise(m.id) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
         Text(pluralStringResource(Res.plurals.mistakes_practise_this, m.drills.size, m.drills.size), textAlign = TextAlign.Center)
     }
+    RelatedLinks(stringResource(Res.string.grammar_title), points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }, onOpenLink, links)
     RelatedLinks(stringResource(Res.string.links_lessons), lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, { onOpenLesson(it.id) }, links)
     if (m.practice != Practice()) {
         RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(m.practice, emptyList(), french), onOpenLink, links)
@@ -346,13 +353,11 @@ private fun Marked(text: String, right: Boolean) {
             tint = if (right) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             modifier = Modifier.padding(end = 8.dp),
         )
-        Text(
-            text,
-            style = ExampleStyle.copy(
-                fontFamily = LocalCardFont.current,
-                textDecoration = if (right) null else TextDecoration.LineThrough,
-            ),
-            color = if (right) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        val style = ExampleStyle.copy(fontFamily = LocalCardFont.current)
+        if (right) {
+            FrenchText(text, style, answered = true, color = MaterialTheme.colorScheme.onSurface)
+        } else {
+            Text(text, style = style.copy(textDecoration = TextDecoration.LineThrough), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }

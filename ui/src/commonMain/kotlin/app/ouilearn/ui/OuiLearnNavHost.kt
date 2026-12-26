@@ -123,6 +123,7 @@ import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
 import app.ouilearn.ui.theme.screenSpring
+import app.ouilearn.ui.tutorial.tourPageAbout
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -218,7 +219,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // A page opened from another tab waits there until that tab is opened again. Any other would be
         // gone, so a half-written card or text asks first, and one under the search comes back into view.
         val waits = tabs.any { it !== tab && it.route != TodayRoute && isOpen(it) }
-        if (!waits && (leaving.ask() || nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false))) return
+        if (!waits && (leaving.ask() || nav.popBackStack<EditRoute>(inclusive = false) || nav.popBackStack<OwnTextRoute>(inclusive = false) || nav.popBackStack<WordListRoute>(inclusive = false))) return
         haptics.tick()
         if (tab.route == SettingsRoute) settingsResetTick++
         // The tab a page was opened from takes it back to that tab's own page.
@@ -309,6 +310,25 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
 
     var shortcutsOpen by remember { mutableStateOf(false) }
 
+    // The tour's end can take a while to save, or fail on a full device. It must not start again each time a tab comes back.
+    var toured by rememberSaveable { mutableStateOf(false) }
+    // Kept here, so the tour goes on where it was after the search or another page has covered it.
+    val tourPage = rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(layoutSettings?.tutorialSeen) {
+        if (layoutSettings?.tutorialSeen == true) {
+            toured = false
+            tourPage.intValue = 0
+        }
+    }
+    val touring = onboarded && !leavingSetup && !toured && tabPage >= 0 && layoutSettings?.tutorialSeen == false && layoutSettings.movedSeen &&
+        openNotes.shared == null && !opensWaiting
+
+    // By a shortcut, which on the desktop comes through the window's menu, or by the menu itself.
+    fun askForTab(index: Int) {
+        // The tour's card stands over the pages, and goes along to the one asked for.
+        if (touring) tourPage.intValue = tourPageAbout(index, tourPage.intValue)
+        goToTab(tabs[index])
+    }
     fun openSearch() {
         // Over whatever is open, so that going back returns there.
         if (nav.currentDestination?.hasRoute<SearchRoute>() == true) searchTicks++ else nav.navigate(SearchRoute)
@@ -322,7 +342,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         when (action) {
             ShortcutAction.Search -> openSearch()
             ShortcutAction.Shortcuts -> shortcutsOpen = true
-            else -> goToTab(tabs[NAV_SHORTCUTS.indexOf(action) - 1])
+            else -> askForTab(NAV_SHORTCUTS.indexOf(action) - 1)
         }
         true
     }
@@ -336,8 +356,15 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (!rootHasFocus) { val _ = runCatching { rootFocus.requestFocus() } }
     }
 
-    fun navigatorFor(back: NavBackStackEntry, leave: (() -> Boolean)? = null) = object : Navigator {
-        override fun open(route: Any) = nav.push(back, route)
+    fun navigatorFor(back: NavBackStackEntry, here: Any, leave: (() -> Boolean)? = null) = object : Navigator {
+        override fun open(route: Any) = nav.push(back, here, route)
+
+        override val linked = back.linked(here)
+
+        override fun leaveLinks() {
+            if (nav.currentBackStackEntry?.id != back.id) return
+            repeat(linked) { nav.popBackStack() }
+        }
 
         override fun close(): Boolean = leave?.invoke() ?: nav.pop(back)
 
@@ -349,7 +376,8 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             goToTab(tabs[index])
             // A tab comes back with the page it was left on, such as a text in Learn, which would cover
             // the one asked for. A half-written card or text stays.
-            val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess
+            val writing = runCatching { nav.getBackStackEntry<EditRoute>() }.isSuccess || runCatching { nav.getBackStackEntry<OwnTextRoute>() }.isSuccess ||
+                runCatching { nav.getBackStackEntry<WordListRoute>() }.isSuccess
             if (!writing) nav.popBackStack(tabs[index].route, inclusive = false)
         }
 
@@ -383,7 +411,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         // back there on leaving, not to Today. One opened on top of other screens goes back to them.
         val closeApp = if (route is LookUpRoute) rememberCloseApp() else null
         val navigator = remember(back) {
-            navigatorFor(back, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
+            navigatorFor(back, route, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
         }
         RouteScreen(route, navigator, tabState(), swipe = { enabled, content -> SwipeBack(nav, back, enabled, content) })
     }
@@ -489,6 +517,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<ProgressPartRoute>(fullWidth = true) { back -> page(back.toRoute<ProgressPartRoute>(), back) }
                 screen<ShareProgressRoute>(fullWidth = true) { back -> page(ShareProgressRoute, back) }
                 composable<SettingsRoute> { back -> TabBox(tabFrame, reselectTicks[4]) { page(SettingsRoute, back) } }
+                screen<CardSettingsRoute> { back -> page(CardSettingsRoute, back) }
                 screen<AboutRoute>(width = LargePageWidth) { back -> page(AboutRoute, back) }
                 screen<RoutineRoute>(fullWidth = wide) { back -> page(RoutineRoute, back) }
                 screen<RoutineStepRoute>(fullWidth = wide) { back -> page(back.toRoute<RoutineStepRoute>(), back) }
@@ -505,6 +534,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 screen<GrammarWordRoute> { back -> page(back.toRoute<GrammarWordRoute>(), back) }
                 screen<EditRoute>(fullWidth = wide) { back -> page(back.toRoute<EditRoute>(), back) }
                 screen<OwnTextRoute>(fullWidth = wide) { back -> page(back.toRoute<OwnTextRoute>(), back) }
+                screen<WordListRoute>(fullWidth = wide) { back -> page(back.toRoute<WordListRoute>(), back) }
                 screen<ShareTextRoute> { back -> page(back.toRoute<ShareTextRoute>(), back) }
             }
 
@@ -578,15 +608,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             val liveSettings by container.settingsState.collectAsStateWithLifecycle()
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // The tour and the offer of backups below wait for its answer, and for what was shared before setup.
-            KeepTextDialog(openNotes) { nav.navigate(NoteRoute(it)) }
+            KeepTextDialog(openNotes, onCards = { nav.navigate(WordListRoute(received = true)) }) { nav.navigate(NoteRoute(it)) }
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
             liveSettings?.let { TextSizePopup(pinch.changes, it.uiTextScale, pinch.step) }
-            // Its end can take a while to save, or fail on a full device. It must not start again each time a tab comes back.
-            var toured by rememberSaveable { mutableStateOf(false) }
-            LaunchedEffect(liveSettings?.tutorialSeen) { if (liveSettings?.tutorialSeen == true) toured = false }
-            if (onboarded && !leavingSetup && !toured && tabPage >= 0 && liveSettings?.tutorialSeen == false && liveSettings?.movedSeen == true && openNotes.shared == null && !opensWaiting) {
+            if (touring) {
                 app.ouilearn.ui.tutorial.TutorialDialog(
                     onDone = {
                         toured = true
@@ -600,6 +627,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                     },
                     tabAt = { if (sidebarShown && !sidebarFolded) sidebarTabs[it] else null },
                     sidebarRight = railRight,
+                    at = tourPage,
                 )
             }
             // Once setup is done, a copy whose progress goes when it is uninstalled offers
@@ -641,7 +669,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             Launch.Study -> nav.navigate(StudyRoute()) { launchSingleTop = true }
             Launch.Gender -> nav.navigate(GenderRoute) { launchSingleTop = true }
             Launch.Find -> openSearch()
-            is Launch.Page -> tabs.getOrNull(request.index)?.let { goToTab(it) }
+            is Launch.Page -> if (request.index in tabs.indices) askForTab(request.index)
             Launch.About -> nav.navigate(AboutRoute) { launchSingleTop = true }
             Launch.Shortcuts -> shortcutsOpen = true
             is Launch.Received -> nav.navigate(receivedRoute(request.message, openNotes)) {
@@ -697,10 +725,23 @@ private fun SwipeBack(nav: NavController, entry: NavBackStackEntry, enabled: Boo
     ) { content() }
 }
 
-/** Navigates only while [from] is still on top, so a double tap can't stack duplicate screens. */
-private fun NavController.push(from: NavBackStackEntry, route: Any) {
-    if (currentBackStackEntry?.id == from.id) navigate(route)
+/**
+ * Navigates only while [from], which shows [here], is still on top, so a double tap can't stack duplicate
+ * screens. A word or a grammar point that links to itself stays where it is, and past [MOST_LINKED] of
+ * them in a row, the next one takes the place of the one it was opened from.
+ */
+private fun NavController.push(from: NavBackStackEntry, here: Any, route: Any) {
+    if (currentBackStackEntry?.id != from.id || (route.isLinkedPage && route == here)) return
+    val place = from.linked(here)
+    val full = route.isLinkedPage && place == MOST_LINKED
+    navigate(route) { if (full) popUpTo(from.destination.id) { inclusive = true } }
+    if (route.isLinkedPage) currentBackStackEntry?.savedStateHandle?.set(LINKED, linkedPlace(route, place))
 }
+
+/** The place of this entry, which shows [route], in a row of linked pages. It is saved with the entry. */
+private fun NavBackStackEntry.linked(route: Any): Int = if (route.isLinkedPage) savedStateHandle[LINKED] ?: 1 else 0
+
+private const val LINKED = "linked"
 
 /** Pops only while [entry] is still on top, so a double tap on Back or Close can't pop two screens. */
 private fun NavController.pop(entry: NavBackStackEntry): Boolean =

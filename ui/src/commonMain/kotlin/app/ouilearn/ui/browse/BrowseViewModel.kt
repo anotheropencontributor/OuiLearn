@@ -23,6 +23,7 @@ import app.ouilearn.core.text.MarkWord
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.data.AccentedSearchTexts
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.ExplicitMeanings
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
@@ -74,12 +75,20 @@ fun EntryRow.status(): Status = when (flagRank) {
 /** [BestMatch] is only offered while searching: without a search every row matches as well as any other. */
 enum class BrowseSort { BestMatch, Common, Alphabetical, Level, Status }
 
+/**
+ * What a list shows of its cards. An expression is any card that isn't a word: set phrases, constructions,
+ * linking words, and a lesson's sentences, so every card is in one of the two parts.
+ */
+enum class ListPart { All, Words, Expressions }
+
 data class BrowseFilter(
     val query: String = "",
-    // Each group can have several choices (A2 and B1, words and idioms); none chosen means all.
+    val part: ListPart = ListPart.All,
+    /** Among the [ListPart.Expressions], the only kind listed: one of [expressionKinds]. */
+    val kind: EntryType? = null,
+    // Each group can have several choices (A2 and B1); none chosen means all.
     val statuses: Set<Status> = emptySet(),
     val levels: Set<Level> = emptySet(),
-    val types: Set<EntryType> = emptySet(),
     val regions: Set<Region> = emptySet(),
     val customOnly: Boolean = false,
     val includeVerbForms: Boolean = false,
@@ -111,13 +120,23 @@ data class BrowseFilter(
      * they have no progress, aren't the learner's own, and belong to every region.
      */
     val hidesGrammarWords: Boolean
-        get() = statuses.isNotEmpty() || customOnly || (types.isNotEmpty() && EntryType.Word !in types) || regions.isNotEmpty()
+        get() = statuses.isNotEmpty() || customOnly || regions.isNotEmpty()
 
+    /** How many choices the sheet of filters has on; the part and the kind have a place of their own on the page. */
     val activeCount: Int
-        get() = statuses.size + levels.size + types.size + regions.size + listOf(customOnly, includeVerbForms).count { it }
+        get() = statuses.size + levels.size + regions.size + listOf(customOnly, includeVerbForms).count { it }
+
+    /** Whether a choice other than the part leaves cards out. */
+    val narrowed: Boolean
+        get() = activeCount > 0 || kind != null
 
     val canReset: Boolean
-        get() = activeCount > 0 || sort != null
+        get() = narrowed || sort != null
+
+    companion object {
+        /** The kinds of expressions that can be listed alone: every type a learner picks but words. */
+        val expressionKinds: List<EntryType> = EntryType.categories - EntryType.Word
+    }
 }
 
 typealias BrowseSearch = app.ouilearn.core.text.BrowseSearch
@@ -126,7 +145,12 @@ data class BrowseRow(
     val row: EntryRow,
     /** The conjugated or inflected form that matched this entry, when different from its headword. */
     val matchedForm: String? = null,
-)
+    /** The explicit meaning the search found this entry by, when nothing else on it matched. */
+    val matchedMeaning: String? = null,
+) {
+    /** What the row says the word means. */
+    val gloss: String get() = listOfNotNull(row.gloss, matchedMeaning).joinToString("; ") { EnglishChoice.gloss(row.id, it) }
+}
 
 sealed interface BrowseItem {
     val key: String
@@ -176,8 +200,18 @@ sealed interface BrowseItem {
     }
 }
 
+/** How many cards a search and its filters leave in each part, whichever of them is listed. */
+data class PartCounts(val words: Int = 0, val expressions: Int = 0) {
+    fun of(part: ListPart): Int = when (part) {
+        ListPart.All -> words + expressions
+        ListPart.Words -> words
+        ListPart.Expressions -> expressions
+    }
+}
+
 data class BrowseResults(
     val items: List<BrowseItem>,
+    val counts: PartCounts,
     /** The filter the list was made for, which can lag behind the one on screen while typing. */
     val filter: BrowseFilter,
     /** Whether the list was made with **Strict accents in search** on. */
@@ -206,18 +240,60 @@ class BrowseViewModel(
     private class RowsIndex(val rows: List<EntryRow>) {
         val byId: Map<String, EntryRow> = rows.associateByTo(HashMap(rows.size * 2)) { it.id }
         val sortKeys: Map<String, String> = rows.associateTo(HashMap(rows.size * 2)) { it.id to BrowseSearch.sortKey(it.term) }
+
+        /** A phrase a card has as its name or a meaning, where it goes in Best match, and how it is written, if that is known. */
+        class Phrase(val id: String, val place: Int, val accented: String?)
+
+        /** Phrases as learners type them, without accents ([BrowseSearch.names], [BrowseSearch.phraseMeanings]). */
+        private val phrases: Map<String, List<Phrase>> by lazy {
+            val out = HashMap<String, MutableList<Phrase>>()
+            fun add(id: String, phrase: String, place: Int, accented: Boolean = true) {
+                out.getOrPut(BrowseSearch.normalize(phrase, strictAccents = false)) { ArrayList(1) } += Phrase(id, place, phrase.takeIf { accented })
+            }
+            for (row in rows) {
+                // A lesson's sentence is only found as it is written.
+                if (row.type == EntryType.Sentence.name) continue
+                if (' ' in row.term || '\'' in row.term || '’' in row.term) BrowseSearch.names(row.term).forEach { add(row.id, it, PLACE_WORD) }
+                if ('(' !in row.searchText) continue
+                BrowseSearch.phraseMeanings(row.gloss, whole = true).forEach { add(row.id, it, PLACE_FIRST_MEANING) }
+                // "To make do" is less likely to be "to make (someone) do".
+                BrowseSearch.phraseMeanings(row.gloss, whole = false).forEach { add(row.id, it, PLACE_OTHER_MEANING) }
+                for (field in row.searchText.split(" | ").drop(1)) {
+                    for (whole in listOf(true, false)) {
+                        BrowseSearch.phraseMeanings(field, whole).forEach { add(row.id, it, PLACE_OTHER_MEANING, accented = false) }
+                    }
+                }
+            }
+            out
+        }
+
+        /** The cards [search] names in full, each with its place in Best match. */
+        fun named(search: BrowseSearch, strict: Boolean): Map<String, Int> {
+            if (search.isEmpty) return emptyMap()
+            val out = HashMap<String, Int>()
+            for (typed in search.phrases) {
+                for (phrase in phrases[BrowseSearch.normalize(typed, strictAccents = false)].orEmpty()) {
+                    if (!strict || phrase.accented == typed) out[phrase.id] = minOf(out[phrase.id] ?: phrase.place, phrase.place)
+                }
+            }
+            return out
+        }
+
         val unlistedIds: Set<String> = rows.filterTo(ArrayList()) { it.unlisted }.mapTo(HashSet()) { it.id }
 
         /**
          * Terms of the hand-written and own cards. A grammar word with one of these spellings is the same
          * word as the card (« puisque », « afin de »), so it isn't listed twice. A frequency or topic card
          * that shares a spelling is another word (« car », a coach, is not « car », because), and the
-         * grammar word stays.
+         * grammar word stays. So does « en », since « en + participe présent » teaches the pattern and not the word.
          */
         val deckTerms: Set<String> = rows.filter { !it.id.startsWith(FREQUENCY_PREFIX) && !it.id.startsWith(TOPIC_PREFIX) }
-            .mapTo(HashSet()) {
-                it.term.lowercase().replace('’', '\'').substringBefore(" +").substringBefore(" (").trim()
-            }
+            .filterNot { it.type == EntryType.Construction.name && ' ' !in it.term.substringBefore(" +") }
+            .mapTo(HashSet()) { sameWord(it.term.substringBefore(" +").substringBefore(" (")) }
+
+        /** [term] as the grammar words and the cards both write it: « ne… guère » is « ne... guère ». */
+        fun sameWord(term: String): String =
+            term.lowercase().replace('’', '\'').replace("…", "...").trimEnd(' ', '.', '?', '!')
     }
 
     /** The newest rows read from the database, and the rows the list on screen was made from. */
@@ -239,10 +315,12 @@ class BrowseViewModel(
     val settings: StateFlow<Settings?> = settingsRepo.settings
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    /** Words shown with their feminine, as on their cards. */
-    private val shownTerms = flow {
+    /** What the lists add to the rows: [terms] with their feminine, as on their cards, and the [explicit] meanings while they are shown. */
+    private class Extras(val terms: Map<String, String>, val explicit: Map<String, ExplicitMeanings>)
+
+    private val extras = settingsRepo.settings.map { it.showExplicit }.distinctUntilChanged().mapLatest { explicit ->
         deckReady.first { it }
-        emit(deck.shownTerms())
+        Extras(deck.shownTerms(), if (explicit) deck.search.explicit() else emptyMap())
     }
 
     private val wordMarker = flow {
@@ -351,7 +429,7 @@ class BrowseViewModel(
     private class Inputs(
         val index: RowsIndex,
         val filter: BrowseFilter,
-        val terms: Map<String, String>,
+        val extras: Extras,
         val marker: app.ouilearn.core.text.WordMarker,
         val verbForms: List<BrowseItem.VerbForm>,
         val accents: Accents,
@@ -359,8 +437,8 @@ class BrowseViewModel(
 
     private val searchIndex = combine(index, accentedTexts) { idx, accented -> idx to accented }
 
-    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, shownTerms, wordMarker, allVerbForms) { (idx, accented), f, terms, marker, verbForms ->
-        Inputs(idx, f, terms, marker, verbForms, accented)
+    val results: StateFlow<BrowseResults?> = combine(searchIndex, settledFilter, extras, wordMarker, allVerbForms) { (idx, accented), f, extras, marker, verbForms ->
+        Inputs(idx, f, extras, marker, verbForms, accented)
     }
         // A search with strict accents waits for the accented texts; the bar shows meanwhile.
         .filter { !(it.accents.strict && it.accents.texts == null && it.filter.searching) }
@@ -390,7 +468,8 @@ class BrowseViewModel(
         val idx = input.index
         val rows = idx.rows
         val f = input.filter
-        val terms = input.terms
+        val terms = input.extras.terms
+        val explicit = input.extras.explicit
         val marker = input.marker
         val accented = input.accents.texts
         val strict = input.accents.strict
@@ -401,10 +480,13 @@ class BrowseViewModel(
         // read again. So has a card of the learner's edited since: its old text no longer matches the
         // stored one. Only those are edited in the app, and a deck update reads every text again. With
         // nothing typed the text isn't searched, and the accented texts may not be read yet.
-        fun textOf(row: EntryRow): String {
+        fun ownText(row: EntryRow): String {
             if (!strict || search.isEmpty) return row.searchText
             return accented?.of(row.id, row.searchText) ?: BrowseSearch.normalize("${row.term} | ${row.gloss}", strictAccents = true)
         }
+        fun textOf(row: EntryRow): String = ownText(row) + explicit[row.id]?.text(strict).orEmpty()
+        // « Poser un lapin » is « poser un lapin à qqn », and goes before « poser » and « lapin ».
+        val named = idx.named(search, strict)
         val formRank = HashMap<String, Pair<Int, String?>>(lookup.entries.size)
         lookup.entries.forEachIndexed { i, w -> formRank[w.id] = i to w.surface }
 
@@ -414,12 +496,19 @@ class BrowseViewModel(
                 (f.customOnly || !DeckRepository.isEndingRule(row.custom, row.term)) &&
                 (f.statuses.isEmpty() || row.status() in f.statuses) &&
                 (f.levels.isEmpty() || f.levels.any { it.name == row.level }) &&
-                (f.types.isEmpty() || f.types.any { it.name == row.type || it == EntryType.Expression && row.type == EntryType.Idiom.name } || alsoListedAs(row) in f.types) &&
                 (f.regions.isEmpty() || f.regions.any { it.name == row.region })
+
+        fun inPart(row: EntryRow): Boolean = when (f.part) {
+            ListPart.All -> true
+            ListPart.Words -> row.isWord
+            ListPart.Expressions -> if (f.kind == null) !row.isWord else row.kind == f.kind || alsoListedAs(row) == f.kind
+        }
 
         // Profanity and the like are listed only for someone searching for that word, or once started:
         // a child typing « p » shouldn't see them among the results.
         fun started(row: EntryRow) = row.newCards < row.totalCards || row.flagRank > 0
+        // An ordinary word that is left out for its other meaning (« baiser ») is found like any word once that is shown.
+        fun leftOut(row: EntryRow) = row.unlisted && !started(row) && (search.isEmpty || row.id !in explicit)
         // A form match counts only when the query is a whole form of the word (« chiait »), not the
         // first letters of one: « put » must not list « putain », nor « mer » « merdique ». A form that
         // is also a form of an ordinary word (« fous », crazy) is a search for that word, not for « foutre ».
@@ -427,7 +516,7 @@ class BrowseViewModel(
         fun listed(row: EntryRow) = when {
             // A lesson's or mistake's sentence isn't a word: it is found by searching for it, once started.
             row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || search.isWhole(textOf(row)))
-            else -> !row.unlisted || started(row) || search.isWhole(textOf(row)) ||
+            else -> !leftOut(row) || search.isWhole(textOf(row)) ||
                 (row.id in formRank && row.id !in lookup.partial && !ordinaryForm)
         }
 
@@ -439,19 +528,24 @@ class BrowseViewModel(
 
         val order = f.shownSort
         val found = ArrayList<Hit>()
+        var words = 0
+        var expressions = 0
         rows.forEachIndexed { i, row ->
             if (i % 1024 == 0) context.ensureActive()
             val text = textOf(row)
             val textMatch = search.matches(text)
             val form = formRank[row.id]?.first
-            if ((textMatch || form != null) && matchesFilters(row) && listed(row)) {
+            val byName = named[row.id]
+            if ((textMatch || form != null || byName != null) && matchesFilters(row) && listed(row)) {
+                if (row.isWord) words++ else expressions++
+                if (!inPart(row)) return@forEachIndexed
                 val term = terms[row.id]
                 val shown = if (term != null) row.copy(term = term) else row
                 val key = if (term != null) BrowseSearch.sortKey(term) else idx.sortKeys[row.id] ?: BrowseSearch.sortKey(row.term)
                 found += if (order != BrowseSort.BestMatch) {
                     Hit(shown, key, 0, 0)
                 } else {
-                    val byText = if (textMatch) bestMatchPlace(text, search, row) else Int.MAX_VALUE
+                    val byText = if (textMatch) bestMatchPlace(text, search, row.gloss) else Int.MAX_VALUE
                     val byForm = when {
                         form == null -> Int.MAX_VALUE
                         row.id in lookup.partial -> PLACE_FORM_START
@@ -459,6 +553,8 @@ class BrowseViewModel(
                         else -> PLACE_WORD_IN_PHRASE
                     }
                     when {
+                        // After a card written as typed.
+                        byName != null && byName < minOf(byText, byForm) -> Hit(shown, key, byName, if (byName == PLACE_WORD) 4 else 1)
                         // The words the query is a form of go by how common that reading is.
                         form != null && byForm < byText -> Hit(shown, key, byForm, form)
                         // « pâté » before « pâte » for someone who typed the accent, and a word before
@@ -476,44 +572,43 @@ class BrowseViewModel(
 
         // Best match goes by place (see bestMatchPlace). Rows that match equally stay in the database's
         // order, by level and then frequency. The other orders are applied to the whole list below.
-        val sorted: List<Hit> = when (order) {
-            BrowseSort.BestMatch -> found.sortedWith(compareBy<Hit>({ it.place }, { it.tieBreak }))
-            else -> found
-        }
+        if (order == BrowseSort.BestMatch) found.sortWith(compareBy({ it.place }, { it.tieBreak }))
         context.ensureActive()
 
-        val entryItems = sorted.map { hit ->
+        val entryItems = found.map { hit ->
             val surface = formRank[hit.row.id]?.second
             // « amie » found « ami / amie »: the row already shows it.
             val showForm = surface != null && hit.row.term.split(SHOWN_PARTS).none {
                 AnswerChecker.normalize(surface, accents = false) == AnswerChecker.normalize(it, accents = false)
             }
-            BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null), hit.sortKey)
+            val meaning = explicit[hit.row.id]?.takeIf { !search.isEmpty && surface == null && !search.matches(ownText(hit.row)) }?.matching(search)
+            BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null, meaning), hit.sortKey)
         }
 
-        // A Linking words or Constructions filter still lists the grammar words of that kind (« et », « ne… que »).
-        val grammarByType = f.hidesGrammarWords && f.statuses.isEmpty() && !f.customOnly && f.regions.isEmpty() &&
-            (EntryType.Connector in f.types || EntryType.Construction in f.types)
-        val grammarItems = when {
-            f.hidesGrammarWords && !grammarByType -> emptyList()
-            !search.isEmpty -> lookup.grammar.ifEmpty {
-                marker.allGrammarWords().filter { g -> search.matchesText("${g.term} ${g.gloss} ${g.note.orEmpty()}") }
-            }
+        val grammarWords = when {
+            f.hidesGrammarWords -> emptyList()
+            // « on » is a grammar word, and "on" the meaning of another, « sur ».
+            !search.isEmpty -> (lookup.grammar + marker.allGrammarWords().filter { g -> search.matchesText("${g.term} ${g.gloss} ${g.note.orEmpty()}") })
+                .distinctBy { it.id }
             else -> marker.allGrammarWords()
         }.filter { g ->
-            (!grammarByType || AlsoListedAs.typeOf(g.term) in f.types) &&
-                (f.levels.isEmpty() || g.level in f.levels) &&
-                g.term.lowercase().replace('’', '\'') !in idx.deckTerms
-        }.map { BrowseItem.Grammar(it) }
+            (f.levels.isEmpty() || g.level in f.levels) &&
+                idx.sameWord(g.term) !in idx.deckTerms
+        }
+        words += grammarWords.size
+        // Linking words and Constructions also list the grammar words of that kind (« et », « ne… que »).
+        val grammarItems = grammarWords
+            .filter { f.part != ListPart.Expressions || f.kind != null && AlsoListedAs.typeOf(it.term) == f.kind }
+            .map { BrowseItem.Grammar(it) }
 
-        val verbFormItems = if (f.includeVerbForms) {
+        val verbForms = if (f.includeVerbForms) {
             val out = ArrayList<BrowseItem.VerbForm>()
             input.verbForms.forEachIndexed { i, vf ->
                 if (i % 1024 == 0) context.ensureActive()
                 // The forms are made once; the card behind each one is read as it is now.
                 val row = idx.byId[vf.row.id] ?: return@forEachIndexed
                 if (matchesFilters(row) &&
-                    (!row.unlisted || started(row) || (!ordinaryForm && search.isWhole(if (strict) BrowseSearch.normalize(vf.form, strictAccents = true) else vf.normalizedForm))) &&
+                    (!leftOut(row) || (!ordinaryForm && search.isWhole(if (strict) BrowseSearch.normalize(vf.form, strictAccents = true) else vf.normalizedForm))) &&
                     search.matches(if (strict) vf.accentedSearchText else vf.searchText)
                 ) {
                     out += if (row === vf.row) vf else vf.copy(row = row)
@@ -526,11 +621,50 @@ class BrowseViewModel(
             emptyList()
         }
         context.ensureActive()
+        words += verbForms.size
+        val verbFormItems = if (f.part == ListPart.Expressions) emptyList() else verbForms
 
         val all = entryItems + grammarItems + verbFormItems
         val combined: List<BrowseItem> = when (order) {
-            BrowseSort.BestMatch ->
-                if (lookup.singleWord && lookup.grammar.isNotEmpty()) grammarItems + entryItems + verbFormItems else all
+            BrowseSort.BestMatch -> {
+                val typed = lookup.grammar.mapTo(HashSet()) { it.id }
+                fun placed(word: MarkWord): Pair<Int, Int> {
+                    // A single word that is a grammar word or a form of one comes before every card.
+                    if (lookup.singleWord && word.id in typed) return PLACE_GRAMMAR_WORD to 0
+                    val text = listOf(word.term, word.gloss).joinToString(" | ") { BrowseSearch.normalize(it, strict) }
+                    val place = bestMatchPlace(text, search, firstSense(word))
+                    return when {
+                        place == PLACE_WORD -> place to if (search.isExactly(word.term)) 0 else 2
+                        // "On" in "come on" is « on » too: after the cards that hold the phrase.
+                        word.id in typed -> minOf(place, PLACE_GRAMMAR_IN_PHRASE) to 0
+                        else -> place to 0
+                    }
+                }
+                // « mais », "but", before « sauf », "except, but", and « parce que », "because", before « car », "because, for".
+                val small = grammarItems
+                    .sortedWith(compareBy({ search.meaningMatch(firstSense(it.word).substringBefore(',')) }, { firstSense(it.word).count { c -> c == ',' } }))
+                    .map { it to placed(it.word) }
+                    .sortedWith(compareBy({ it.second.first }, { it.second.second }))
+                val merged = ArrayList<BrowseItem>(small.size + entryItems.size + verbFormItems.size)
+                var next = 0
+                // Among equal matches the cards go by level. A grammar word goes after those of its own level, so
+                // "well" is « bien » before « bah », and before the rest, so "so" is « donc » before « tellement ».
+                fun comesBefore(word: BrowseItem.Grammar, place: Pair<Int, Int>, i: Int): Boolean {
+                    val hit = found[i]
+                    return when {
+                        place.first != hit.place -> place.first < hit.place
+                        place.second != hit.tieBreak -> place.second < hit.tieBreak
+                        else -> word.levelOrdinal < entryItems[i].levelOrdinal
+                    }
+                }
+                for (i in entryItems.indices) {
+                    while (next < small.size && comesBefore(small[next].first, small[next].second, i)) merged += small[next++].first
+                    merged += entryItems[i]
+                }
+                while (next < small.size) merged += small[next++].first
+                merged += verbFormItems
+                merged
+            }
             // The database's order within each level, after the grammar words, which are the commonest of all.
             BrowseSort.Common -> (grammarItems + entryItems + verbFormItems).sortedBy { it.levelOrdinal }
             BrowseSort.Alphabetical -> all.sortedWith(compareBy({ it.sortKey }, { it.displayTerm.lowercase() }))
@@ -540,7 +674,7 @@ class BrowseViewModel(
             )
         }
 
-        return BrowseResults(combined, f, strict)
+        return BrowseResults(combined, PartCounts(words, expressions), f, strict)
     }
 
     /** The sheet a grammar word opens when tapped, the same as in a lesson or a story. */
@@ -551,6 +685,7 @@ class BrowseViewModel(
         const val TOPIC_PREFIX = "tp-"
 
         /** The places in Best match, first to last. */
+        const val PLACE_GRAMMAR_WORD = -1
         const val PLACE_WORD = 0
         const val PLACE_FORM = 1
         const val PLACE_FIRST_MEANING = 2
@@ -559,6 +694,7 @@ class BrowseViewModel(
         const val PLACE_WORD_IN_PHRASE = 5
         const val PLACE_WORD_START = 6
         const val PLACE_FORM_START = 7
+        const val PLACE_GRAMMAR_IN_PHRASE = 10
 
         /**
          * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;
@@ -568,8 +704,8 @@ class BrowseViewModel(
          * the word; the start of a form (« firent » for "fire"); the start of another field; the
          * start of a word inside one; anywhere else. The form places come from the word finder.
          */
-        fun bestMatchPlace(text: String, search: BrowseSearch, row: EntryRow): Int = when (val rank = search.rank(text)) {
-            1 -> when (search.meaningMatch(row.gloss)) {
+        fun bestMatchPlace(text: String, search: BrowseSearch, gloss: String): Int = when (val rank = search.rank(text)) {
+            1 -> when (search.meaningMatch(gloss)) {
                 0 -> PLACE_FIRST_MEANING
                 1 -> PLACE_FIRST_MEANING_LEAD
                 // Another field may be French, where "a" was « à »: « à sec » is no meaning "sec".
@@ -577,6 +713,14 @@ class BrowseViewModel(
             }
             else -> place(rank)
         }
+
+        /**
+         * The first meaning of a grammar word, which is what its gloss has before a semicolon, without the notes in
+         * brackets: « tout » is "all" first, so "very" lists it after « très ».
+         */
+        private fun firstSense(word: MarkWord): String = word.gloss.replace(NOTES, "").substringBefore(';')
+
+        private val NOTES = Regex("""\s*\([^)]*\)""")
 
         private fun place(rank: Int): Int = when (rank) {
             0 -> PLACE_WORD
@@ -590,7 +734,8 @@ class BrowseViewModel(
     fun status(s: Status) = filter.update { it.copy(statuses = it.statuses.toggle(s)) }
     fun level(l: Level) = filter.update { it.copy(levels = it.levels.toggle(l)) }
     fun onlyLevel(l: Level) = filter.update { it.copy(levels = setOf(l)) }
-    fun type(t: EntryType) = filter.update { it.copy(types = it.types.toggle(t)) }
+    fun part(p: ListPart) = filter.update { if (it.part == p) it else it.copy(part = p, kind = null) }
+    fun kind(k: EntryType?) = filter.update { it.copy(kind = k) }
     fun region(r: Region) = filter.update { it.copy(regions = it.regions.toggle(r)) }
     private fun <T> Set<T>.toggle(item: T): Set<T> = if (item in this) this - item else this + item
     fun toggleCustom() = filter.update { it.copy(customOnly = !it.customOnly) }
@@ -605,7 +750,7 @@ class BrowseViewModel(
         it.copy(
             statuses = emptySet(),
             levels = emptySet(),
-            types = emptySet(),
+            kind = null,
             regions = emptySet(),
             customOnly = false,
             includeVerbForms = false,
@@ -613,6 +758,12 @@ class BrowseViewModel(
         )
     }
 }
+
+internal val EntryRow.isWord: Boolean get() = type == EntryType.Word.name
+
+internal val BrowseItem.isExpression: Boolean get() = this is BrowseItem.Entry && !browseRow.row.isWord
+
+private val EntryRow.kind: EntryType? get() = EntryType.entries.firstOrNull { it.name == type }?.category
 
 /** The words of a row's term with its feminine: « auteur / autrice (auteure) ». */
 private val SHOWN_PARTS = Regex("\\s*[/()]\\s*")

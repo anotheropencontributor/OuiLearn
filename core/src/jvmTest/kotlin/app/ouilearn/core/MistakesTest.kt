@@ -74,6 +74,16 @@ class MistakesTest {
     fun figuresMayTouchTheirUnit() {
         assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Il est 15 h."), "il est 15h"))
         assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Il est 3 h 50."), "il est 3h50"))
+        fun check(answer: String, typed: String) = Mistakes.check(Drill(prompt = "", answer = answer), typed)
+        assertEquals(DrillResult.Correct, check("Le train part à 8 h 30.", "Le train part à 8:30"))
+        assertEquals(DrillResult.Wrong, check("Le train part à 8 h 30.", "Le train part à 8:35"))
+        assertEquals(DrillResult.Correct, check("Il y a 1 000 places.", "Il y a 1000 places."))
+        assertEquals(DrillResult.Correct, check("Il y a 1000 places.", "Il y a 1\u202F000 places."))
+        // As English and others write it.
+        assertEquals(DrillResult.Correct, check("Il y a 1 000 places.", "Il y a 1,000 places."))
+        assertEquals(DrillResult.Correct, check("Il y a 1 000 000 de places.", "Il y a 1.000.000 de places."))
+        assertEquals(DrillResult.Wrong, check("Il y a 1 000 places.", "Il y a 100 places."))
+        assertEquals(DrillResult.Wrong, check("Il y en a 3, 100 au plus.", "Il y en a 3100 au plus."))
         assertEquals(DrillResult.Correct, Mistakes.check(Drill(prompt = "", answer = "Les prix ont augmenté de 5 %."), "Les prix ont augmenté de 5%."))
         assertEquals(DrillResult.Wrong, Mistakes.check(Drill(prompt = "", answer = "Il est 3 h."), "il est 4h"))
         assertEquals(DrillResult.Wrong, Mistakes.check(Drill(prompt = "", answer = "J'ai 3 heures."), "j'ai 3 h"))

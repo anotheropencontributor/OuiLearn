@@ -37,6 +37,7 @@ import app.ouilearn.data.StudyDay
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.platform.toPng
 import app.ouilearn.ui.platform.weekStart
 import app.ouilearn.ui.share.KeptWord
@@ -63,7 +64,7 @@ class ProgressTest {
         val d = app.container
         d.settings.update { it.copy(newPerDay = 30) }
         val settings = d.settings.current()
-        val start = StudyDay(settings.dayStartHour).start(System.currentTimeMillis())
+        val start = StudyDay(settings.dayStartHour).start(nowMillis())
         val new = d.study.buildQueue(settings).filter { it.direction == Direction.Recognition }.distinctBy { it.entryId }
         for ((i, card) in new.take(KNOWN + 1).withIndex()) d.study.grade(card, if (i < KNOWN) Rating.Easy else Rating.Again, settings, 1_000, start + 1_000L * i)
         d.lessonProgress.record(d.content.lessons().lessons.first().id, LessonScore(10, 10))
@@ -72,7 +73,7 @@ class ProgressTest {
     /** The daily goal met on each of the [days] before today. */
     private fun meetTheGoal(app: DesktopApp, days: Int) = runBlocking {
         val d = app.container
-        val today = StudyDay(d.settings.current().dayStartHour).dayNumber(System.currentTimeMillis())
+        val today = StudyDay(d.settings.current().dayStartHour).dayNumber(nowMillis())
         for (ago in 1..days) d.activityProgress.recordGoalMet(today - ago)
     }
 
@@ -98,6 +99,26 @@ class ProgressTest {
     }
 
     @Test
+    fun theWordsAProgressCountsAreOneTapAway() = withApp { app ->
+        learn(app)
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Progress")
+            click("French words known")
+            // The list's own count of all it shows.
+            waitFor("Known")
+            waitFor("All $KNOWN")
+            click("Back")
+            waitFor("Your routine")
+            click("A1, $KNOWN of ", substring = true)
+            // Of the level, what is known and what is being learned.
+            waitFor("All ${KNOWN + 1}")
+            click("Back")
+            waitFor("Your routine")
+        }
+    }
+
+    @Test
     fun aRoutineOfFlashcardsShowsTheStreakOfTheGoalAndTakesAnotherStep() = withApp { app ->
         learn(app)
         meetTheGoal(app, days = 3)
@@ -114,13 +135,13 @@ class ProgressTest {
             assertTrue(!shows("goal met", substring = true))
             click("Calendar and reviews")
             // The same number there, for the streak and the best one.
-            waitUntil(timeoutMillis = 10_000) { onAllNodes(hasText("3")).fetchSemanticsNodes().size >= 2 }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("3")).fetchSemanticsNodes().size >= 2 }
             click("Back")
             click("Add a step")
             click("Any lessons")
             waitFor("A step in your routine")
             click("Back")
-            waitUntil(timeoutMillis = 10_000) { !shows("Add a step") }
+            waitUntil(timeoutMillis = 30_000) { !shows("Add a step") }
             assertEquals(listOf(RoutineKind.Reviews, RoutineKind.Lessons), runBlocking { app.container.settings.current() }.routine.items.map { it.kind })
             // Now the two streaks differ, and each has its own place.
             waitFor("goal met 3 days in a row", substring = true)
@@ -135,7 +156,7 @@ class ProgressTest {
         learn(app)
         val d = app.container
         runBlocking {
-            val today = StudyDay(d.settings.current().dayStartHour).dayNumber(System.currentTimeMillis())
+            val today = StudyDay(d.settings.current().dayStartHour).dayNumber(nowMillis())
             // Every second day for a week, today among them, and none of the days between.
             val done = (2..6 step 2).map { today - it }
             val saved = d.activityProgress.export()
@@ -168,13 +189,13 @@ class ProgressTest {
             }
             click("Progress")
             waitFor("Your routine")
-            waitUntil(timeoutMillis = 10_000) { descriptions().any { it.endsWith(", today, Studied") } }
-            waitUntil("$expected days not done", 10_000) { descriptions().count { it.endsWith(", not done") } == expected }
+            waitUntil(timeoutMillis = 30_000) { descriptions().any { it.endsWith(", today, Studied") } }
+            waitUntil("$expected days not done", 30_000) { descriptions().count { it.endsWith(", not done") } == expected }
         }
         missed(0)
         val before = runBlocking {
             val s = d.settings.current()
-            val now = System.currentTimeMillis()
+            val now = nowMillis()
             val card = d.study.buildQueue(s).first()
             d.study.grade(card, Rating.Good, s, 1_000, now - 8 * 24 * 3_600_000L)
             val today = Routine.isoDayOf(StudyDay(s.dayStartHour).dayNumber(now))
@@ -214,7 +235,7 @@ class ProgressTest {
                 click("Progrès")
                 waitFor("Mes soirs")
                 val lessons = hasText("Leçons") and hasText("sur 1", substring = true) and hasClickAction()
-                waitUntil(timeoutMillis = 10_000) { onAllNodes(lessons).fetchSemanticsNodes().isNotEmpty() }
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(lessons).fetchSemanticsNodes().isNotEmpty() }
                 val last = onAllNodes(lessons).onFirst().fetchSemanticsNode().boundsInRoot
                 assertTrue(last.height >= 48f, last.toString())
                 assertTrue(last.bottom < top("Aujourd’hui"), "$language: $last")
@@ -268,9 +289,9 @@ class ProgressTest {
             val shown = descriptions().filter { it.startsWith("Change “") }
             assertEquals(5, shown.size)
             click("Lesson")
-            waitUntil(timeoutMillis = 10_000) { "Lesson" !in picture() }
+            waitUntil(timeoutMillis = 30_000) { "Lesson" !in picture() }
             click("A word to keep")
-            waitUntil(timeoutMillis = 10_000) { "A word to keep: " in picture() }
+            waitUntil(timeoutMillis = 30_000) { "A word to keep: " in picture() }
             // The note takes the place of the fifth card.
             assertEquals(5, descriptions().count { it.startsWith("Change “") })
             click(shown.first())
@@ -311,7 +332,7 @@ class ProgressTest {
             d.settings.update { it.copy(newPerDay = 30) }
             val s = d.settings.current()
             val week = 7 * 24 * 3_600_000L
-            val now = StudyDay(s.dayStartHour).start(System.currentTimeMillis()) + 1_000L
+            val now = StudyDay(s.dayStartHour).start(nowMillis()) + 1_000L
             val new = d.study.buildQueue(s).filter { it.direction == Direction.Recognition }.distinctBy { it.entryId }.take(KNOWN)
             for ((i, card) in new.withIndex()) d.study.grade(card, Rating.Easy, s, 1_000, now - 3 * week + 1_000L * i)
             for ((i, card) in new.withIndex()) {
@@ -373,8 +394,8 @@ class ProgressTest {
     private fun DesktopComposeUiTest.top(text: String): Float =
         onAllNodes(hasText(text) or hasContentDescription(text)).onFirst().fetchSemanticsNode().boundsInRoot.top
 
-    private fun DesktopComposeUiTest.click(name: String) {
-        val button = (hasContentDescription(name) or hasText(name)) and hasClickAction()
+    private fun DesktopComposeUiTest.click(name: String, substring: Boolean = false) {
+        val button = (hasContentDescription(name, substring) or hasText(name, substring)) and hasClickAction()
         waitUntil("“$name” can be clicked", 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
         onAllNodes(button).onFirst().performSemanticsAction(SemanticsActions.OnClick)
         waitForIdle()

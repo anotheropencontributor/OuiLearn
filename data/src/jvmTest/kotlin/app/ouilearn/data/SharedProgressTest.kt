@@ -39,14 +39,19 @@ import org.junit.Test
 
 class SharedProgressTest {
     private lateinit var db: OuiDatabase
+    private val progress by lazy { testProgress(db) }
 
     @Before
     fun setUp() {
         db = memoryDatabase()
     }
 
+    // Progress is written in the background; closing the database under a write crashes SQLite.
     @After
-    fun tearDown() = db.close()
+    fun tearDown() = runBlocking {
+        progress.flush()
+        db.close()
+    }
 
     // A Tuesday.
     private val today = LocalDate(2026, 12, 22)
@@ -110,7 +115,6 @@ class SharedProgressTest {
         val content = ContentRepository(SourceAssets())
         val lessons = content.lessons().lessons
         val text = content.reading().texts.first().id
-        val progress = testProgress(db)
         progress.replacing {
             progress.lessons.replace(listOf(BackupLesson(lessons[0].id, 10, 10, lastRun = 1_790_000_000_000)), mapOf(lessons[1].id to true))
             progress.activity.replace(BackupActivity(readingsDone = listOf(text)))
@@ -142,7 +146,8 @@ class SharedProgressTest {
         assertNull("too long", shown(word("anticonstitutionnel")))
         assertNull(shown(word("mot") { copy(register = Register.Vulgar) }))
         assertNull(shown(word("mot") { copy(register = Register.Slang) }))
-        assertNull(shown(word("mot") { copy(crude = listOf("a rude meaning")) }))
+        assertNull(shown(word("mot") { copy(explicit = listOf("a rude meaning"), explicitWarning = true) }))
+        assertEquals("mot", shown(word("mot") { copy(explicit = listOf("a rude meaning")) }))
         assertNull(shown(word("mot") { copy(unlisted = true) }))
         assertNull(shown(word("mot") { copy(type = EntryType.Expression) }))
     }
@@ -157,7 +162,7 @@ class SharedProgressTest {
         for (w in words) {
             val entry = entries.getValue(w.id)
             assertTrue(w.french, w.french.length <= SharedWords.LONGEST)
-            assertFalse(w.french, entry.unlisted || entry.crude.isNotEmpty() || entry.register == Register.Vulgar)
+            assertFalse(w.french, entry.unlisted || entry.explicitWarning || entry.register == Register.Vulgar)
         }
     }
 

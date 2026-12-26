@@ -66,6 +66,7 @@ import app.ouilearn.data.DataServices
 import app.ouilearn.data.StudyDay
 import app.ouilearn.ui.EntryRoute
 import app.ouilearn.ui.NoteRoute
+import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.EndOrUnder
@@ -104,6 +105,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAccents
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -175,7 +177,7 @@ class NotesViewModel(data: DataServices) : ViewModel() {
 
 /** My notes: all of them in one column, with the open one beside it on a wide window. [wordPane] is the page of a word there. */
 @Composable
-fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: (@Composable (String, () -> Unit) -> Unit)?) {
+fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: WordPane?) {
     val vm = appViewModel { NotesViewModel(it) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val query by vm.query.collectAsStateWithLifecycle()
@@ -194,7 +196,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: (@Composabl
         page = { id ->
             val line = lines.firstOrNull { it.id == id }
             if (line?.entryId != null && wordPane != null) {
-                wordPane(line.entryId) {}
+                wordPane(wordInPane(line.entryId)) {}
             } else {
                 NotePane(NoteStart(id, newTitle.takeIf { id == chosen }), write = newTitle != null && id == chosen, onOpen) {
                     newTitle = null
@@ -246,6 +248,7 @@ fun NotesScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, wordPane: (@Composabl
                 }
                 NoteList(now.lines, now.query, grouped = beside, open = shown.takeIf { beside }) { line ->
                     if (beside) {
+                        wordPane?.restart()
                         newTitle = null
                         chosen = line.id
                     } else {

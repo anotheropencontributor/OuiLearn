@@ -12,6 +12,7 @@
     <string name="action_next">Next</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_close">Close</string>
+    <string name="action_leave_links">Back to where you started</string>
     <string name="action_continue">Continue</string>
     <string name="action_delete">Delete</string>
     <string name="action_done">Done</string>
@@ -214,6 +215,7 @@
     <string name="today_short_text">Short text</string>
     <string name="today_minute">When you have a minute</string>
     <string name="today_your_words">Your words so far</string>
+    <string name="today_expressions">Expressions at your level</string>
     <string name="today_back_title">Good to see you again</string>
     <plurals name="today_back_line">
         <item quantity="one">%1$d card came due while you were away.</item>
@@ -396,7 +398,7 @@
     <string name="flag_shaky_action">Not sure</string>
     <string name="flag_ignored_action">Don’t show again</string>
 
-    <string name="section_regional">In France and Québec</string>
+    <string name="alternative_for">For « %1$s »</string>
     <string name="section_other_ways">Synonyms</string>
     <string name="section_opposites">Opposites</string>
     <string name="section_examples">Examples</string>
@@ -442,6 +444,7 @@
     <string name="rewards_topics_none">Put a topic in focus, and reviews of its words show up here</string>
     <string name="conjugation_summary">Auxiliary: %1$s · Past participle: %2$s</string>
     <string name="conjugation_no_compound_tenses">No compound tenses: the past participle isn’t used.</string>
+    <string name="conjugation_practise">Practise this verb</string>
     <string name="conjugation_other_forms">Other forms</string>
     <!-- French names of the forms that take no subject, shown as they are in every language, and their short English hints. -->
     <string name="verb_form_infinitif_passe" translatable="false">Infinitif passé</string>
@@ -713,6 +716,7 @@
     <string name="edit_region">Where it’s said</string>
     <string name="edit_example_fr">Example sentence (French)</string>
     <string name="edit_example_en">Example translation</string>
+    <string name="edit_example_alone">Add the French sentence too. Without it, this translation isn’t saved.</string>
     <string name="edit_notes">Notes</string>
     <string name="edit_discard_title">Discard changes?</string>
     <string name="edit_discard_body">Your edits to this card have not been saved.</string>
@@ -873,7 +877,7 @@
 
     <string name="settings_region_primary">Your French</string>
     <string name="settings_show_other_region">Show region-specific equivalents</string>
-    <string name="settings_show_other_region_help">See Québec and France equivalents side by side on every card</string>
+    <string name="settings_show_other_region_help">Include the other region’s words, phrases, and examples, each with its label</string>
     <string name="settings_study_other_region">Study region-specific cards</string>
     <string name="settings_study_other_region_help">Include words and expressions specific to the other region. When this is off, they stay in Browse and topics with an Excluded tag, and you can include any of them from its page.</string>
     <string name="settings_tts_unavailable">Text-to-speech settings are not available on this device</string>
@@ -925,6 +929,8 @@
     <string name="settings_show_examples">Show examples</string>
     <string name="settings_show_register">Show register labels</string>
     <string name="settings_show_register_help">Labels such as soutenu, courant, or familier</string>
+    <string name="settings_show_explicit">Show explicit meanings</string>
+    <string name="settings_show_explicit_help">Some ordinary words also have a vulgar or sexual meaning. Show it on their cards, and find the word by it in Browse and the search. When this is off, a card only warns you about a word that is easily taken the wrong way.</string>
     <string name="settings_show_intervals">Show next review time on buttons</string>
     <string name="settings_text_size">Card text size</string>
     <string name="settings_pronunciation">Audio and sound</string>
@@ -988,6 +994,7 @@
     <string name="backup_confirm_body">Your current progress, history, own cards, and settings will be replaced by those in the backup. Your notes stay, and those in the backup are added. Consider exporting a backup first.</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>
+    <string name="backup_incomplete">Backup saved without your latest changes. Your device hasn’t saved them yet, and may be out of space.</string>
     <string name="backup_imported">Backup restored</string>
     <plurals name="backup_imported_notes_kept">
         <item quantity="one">Backup restored. %1$s note that wasn’t in it was kept.</item>
@@ -996,6 +1003,7 @@
     <string name="backup_failed">Couldn’t write the file</string>
     <string name="backup_unreadable">Couldn’t read that file</string>
     <string name="backup_unsupported">That isn’t an OuiLearn backup, or it was made by a newer version</string>
+    <string name="restore_not_saved">Couldn’t restore the backup. Nothing was changed. Your device may be out of space.</string>
     <string name="anki_export">Export to Anki</string>
     <string name="anki_export_help">A text file Anki can import (File → Import)</string>
     <string name="anki_exported">Anki file saved</string>
@@ -1013,7 +1021,7 @@
     <string name="about_credits">Built with</string>
     <!-- About: credits. Library and licence names stay as they are in every language. -->
     <string name="about_credit_lexique">Lexique 4.15: frequencies, genders, and word forms (B. New, C. Pallier et al.)</string>
-    <string name="about_credit_wiktionary">Wiktionary contributors: glosses, examples, synonyms, via Kaikki.org / wiktextract (T. Ylonen)</string>
+    <string name="about_credit_wiktionary">English and French Wiktionary contributors: glosses, examples, synonyms, and opposites, via Kaikki.org / wiktextract (T. Ylonen)</string>
     <string name="about_credit_wikisource">French Wikisource: transcriptions of the original texts in Reading</string>
     <string name="about_credit_fsrs">FSRS algorithm and default parameters (open-spaced-repetition)</string>
     <string name="about_credit_jetpack" translatable="false">Android Jetpack (Compose, Material 3, Room, DataStore, WorkManager, Navigation)</string>
@@ -1501,8 +1509,11 @@
     <string name="browse_filter_status">Your progress</string>
     <string name="browse_filter_status_help">Where each card is in your study: not started, being learned, or known from your reviews. “I know it”, “Not sure”, and “Ignored” are the ones you marked yourself.</string>
     <string name="browse_filter_level">Level</string>
-    <string name="browse_filter_type">Kind</string>
-    <string name="browse_filter_type_help">Expressions are set phrases, idioms included (tout de suite, right away; poser un lapin, to stand someone up). Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant). Pick several to see them together.</string>
+    <string name="browse_kind_all">All kinds</string>
+    <string name="browse_kind_shown">Kind: %1$s</string>
+    <string name="browse_kind_expressions_help">Set phrases, such as tout de suite (right away) or poser un lapin (to stand someone up)</string>
+    <string name="browse_kind_constructions_help">Patterns with a slot to fill, such as il vaut mieux + infinitive (it’s better to)</string>
+    <string name="browse_kind_linking_help">They join ideas, such as donc (so) or cependant (however)</string>
     <string name="browse_filter_region">Region-specific</string>
     <plurals name="browse_result_count">
         <item quantity="one">%1$s result</item>
@@ -1544,11 +1555,17 @@
     <string name="browse_grammar_line">Imparfait, object pronouns, negation</string>
     <string name="browse_situations_line">What to say, from formal to casual</string>
     <string name="browse_level_line">A1 to C2, most common words first</string>
-    <string name="browse_all_words">All words</string>
+    <string name="browse_all_words">Words and expressions</string>
+    <string name="browse_expressions_line">Idioms, set phrases, and linking words</string>
     <string name="browse_all_words_line">Every card, to filter and sort</string>
     <string name="browse_sort_common">Most common</string>
     <string name="search_words">Words</string>
+    <string name="search_expressions">Expressions</string>
     <string name="search_pages">Pages</string>
+    <plurals name="search_all_expressions">
+        <item quantity="one">See the %1$s expression</item>
+        <item quantity="other">See all %1$s expressions</item>
+    </plurals>
     <plurals name="search_all_words">
         <item quantity="one">See the %1$s word</item>
         <item quantity="other">See all %1$s words</item>
@@ -1752,6 +1769,11 @@
     <string name="word_form_in_text">In text: “%1$s” · form of</string>
     <string name="word_status_new">You haven’t studied this one yet.</string>
     <string name="word_status_queued">Coming up first in your new cards.</string>
+    <string name="explicit_meaning">Explicit: %1$s</string>
+    <string name="explicit_hidden">This word can also have a vulgar or sexual meaning.</string>
+    <string name="explicit_hidden_france">In France, this word can also have a vulgar or sexual meaning.</string>
+    <string name="explicit_hidden_quebec">In Québec, this word can also have a vulgar or sexual meaning.</string>
+    <string name="explicit_open_setting">open the setting that shows it</string>
     <string name="entry_unlisted">This word is left out of your levels and topics, so it only comes up if you add it.</string>
     <string name="entry_unlisted_paused">This word is now left out of your levels and topics, so its reviews are paused. Your progress is kept.</string>
     <string name="entry_unlisted_keep">Keep reviewing it</string>
@@ -1966,6 +1988,7 @@
     <string name="listen_stop">Stop listening</string>
     <string name="listen_no_voice">No French voice on this device</string>
     <string name="listen_no_voice_help">Add one in the device’s settings, then come back. Everything else works without it.</string>
+    <string name="listen_busy">Your device is using its sound for something else, such as a call. Try again afterwards.</string>
     <string name="conj_title">Conjugation</string>
     <string name="conj_mode_title">What to practise</string>
     <string name="conj_mode_conjugate">Conjugate</string>
@@ -2222,6 +2245,7 @@
     <string name="routine_search_lessons">Search lessons</string>
     <string name="routine_search_texts">Search texts</string>
     <string name="routine_full">A routine has room for %1$d steps. Remove one to add another.</string>
+    <string name="routine_all_taken">Everything here is already in your routine.</string>
     <string name="routine_goals_none">For what takes months, such as knowing 1,000 words</string>
     <string name="routine_goals_hint">Your goals stay yours when you change to another routine.</string>
     <string name="routine_goal_so_far">%1$s: %2$s of %3$s</string>
@@ -2590,4 +2614,61 @@
     <string name="round_comes_back_here">You come back to this question</string>
     <string name="word_also_be">This form can also be:</string>
     <string name="note_label">Note</string>
+    <string name="list_title">Cards from a list</string>
+    <string name="list_make">Make cards from a list</string>
+    <string name="list_make_line">Paste your words, or open a file</string>
+    <string name="list_field">Your list</string>
+    <string name="list_field_help">One word or expression to a line, with its English after an equals sign or a tab. You can leave the English out for a word OuiLearn has.</string>
+    <string name="list_name">Name (optional)</string>
+    <string name="list_open">Open a file instead</string>
+    <string name="list_check">Check the list</string>
+    <string name="list_nothing_yet">Nothing is added before you’ve seen it.</string>
+    <string name="list_preview">What each line gives shows here as you write.</string>
+    <string name="list_look">To look at · %1$s</string>
+    <string name="list_has">Cards OuiLearn has · %1$s</string>
+    <string name="list_new">New cards of your own · %1$s</string>
+    <string name="list_new_unchecked">OuiLearn hasn’t checked the French on these.</string>
+    <string name="list_among">Among your cards already · %1$s</string>
+    <string name="list_among_line">%1$s. Nothing changes for them.</string>
+    <string name="list_unused">Lines that give no card · %1$s</string>
+    <string name="list_several">Several cards are spelled this way. Which do you want?</string>
+    <string name="list_near">OuiLearn has no card written exactly this way. Did you mean this?</string>
+    <string name="list_none">OuiLearn has no card for this. To make one, give its English.</string>
+    <string name="list_differs">Your list says “%1$s”. The card says “%2$s”.</string>
+    <string name="list_theirs">OuiLearn’s card</string>
+    <string name="list_yours">The card I have</string>
+    <string name="list_mine">A card of my own</string>
+    <string name="list_out">Leave it out</string>
+    <string name="list_checking">Checking your list…</string>
+    <string name="list_ignored">You chose not to see this word again. Tick it to bring it back.</string>
+    <plurals name="list_add">
+        <item quantity="one">Add %1$d card</item>
+        <item quantity="other">Add %1$d cards</item>
+    </plurals>
+    <string name="list_comes">They come before other new words.</string>
+    <plurals name="list_comes_days">
+        <item quantity="one">They come before other new words, over about %1$d day.</item>
+        <item quantity="other">They come before other new words, over about %1$d days.</item>
+    </plurals>
+    <plurals name="list_waiting">
+        <item quantity="one">%1$d line still needs an answer.</item>
+        <item quantity="other">%1$d lines still need an answer.</item>
+    </plurals>
+    <string name="list_all_among">There’s nothing to add. These words are among your cards already.</string>
+    <string name="list_too_many">This list has %1$s lines. The most is %2$s, so add it in parts.</string>
+    <string name="list_too_long">This list has %1$s characters. The most is %2$s, so add it in parts.</string>
+    <plurals name="list_left_out">
+        <item quantity="one">%1$d other column was left out. Only the French and the English are used.</item>
+        <item quantity="other">%1$d other columns were left out. Only the French and the English are used.</item>
+    </plurals>
+    <string name="list_file_kind">OuiLearn can’t read this kind of file. Save the list as text or CSV in its own program, or copy the cells and paste them here.</string>
+    <string name="list_file_empty">There are no words in this file.</string>
+    <string name="list_file_large">This file is too large for a list of words.</string>
+    <string name="list_file_failed">This file couldn’t be opened.</string>
+    <string name="list_swap">Swap French and English</string>
+    <string name="list_error_french">There’s no French on this line.</string>
+    <string name="list_error_long">This is too long for a card. It has %1$d characters, and the most is %2$d.</string>
+    <string name="list_added">List added</string>
+    <string name="list_note">Word list</string>
+    <string name="keep_text_cards">Make cards</string>
 </resources>

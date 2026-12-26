@@ -38,7 +38,6 @@ import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Spellcheck
-import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -90,10 +89,16 @@ import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.EnglishChoice
+import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.browse.BrowseFilter
 import app.ouilearn.ui.browse.BrowseItem
 import app.ouilearn.ui.browse.BrowseResults
 import app.ouilearn.ui.browse.BrowseViewModel
+import app.ouilearn.ui.browse.ListPart
+import app.ouilearn.ui.browse.PartCounts
+import app.ouilearn.ui.browse.icon
+import app.ouilearn.ui.browse.isExpression
+import app.ouilearn.ui.browse.label
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -125,6 +130,7 @@ import app.ouilearn.ui.components.tenseLabel
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.grammar.line
 import app.ouilearn.ui.grammar.title
+import app.ouilearn.ui.grammarInPane
 import app.ouilearn.ui.notes.NoteLine
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.res.Res
@@ -140,6 +146,7 @@ import app.ouilearn.ui.res.sayit_tab_practice
 import app.ouilearn.ui.res.sayit_tab_reading
 import app.ouilearn.ui.res.sayit_tab_situations
 import app.ouilearn.ui.res.search_add_own
+import app.ouilearn.ui.res.search_all_expressions
 import app.ouilearn.ui.res.search_all_words
 import app.ouilearn.ui.res.search_hint
 import app.ouilearn.ui.res.search_mistake_line
@@ -148,9 +155,9 @@ import app.ouilearn.ui.res.search_none_help
 import app.ouilearn.ui.res.search_pages
 import app.ouilearn.ui.res.search_pick
 import app.ouilearn.ui.res.search_show_all
-import app.ouilearn.ui.res.search_words
 import app.ouilearn.ui.res.sidebar_search
 import app.ouilearn.ui.theme.Spacing
+import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -163,12 +170,16 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import org.jetbrains.compose.resources.PluralStringResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** A word the search found: one of the deck's or the learner's own, or a grammar word, which has a page but no card. */
-data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String, val region: Region? = null)
+data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String, val region: Region? = null) {
+    /** Its page's name beside the results. */
+    val inPane: String get() = if (id == null) grammarInPane(term) else wordInPane(id)
+}
 
 /** A verb typed whole, which Conjugation can ask about, with its first forms in the present. */
 data class VerbHit(val infinitive: String, val forms: String)
@@ -176,14 +187,17 @@ data class VerbHit(val infinitive: String, val forms: String)
 data class SearchUi(
     val query: String,
     val words: List<WordHit>,
-    /** How many words match in all: [words] are the closest. */
-    val wordCount: Int,
+    val expressions: List<WordHit>,
+    /** How many match in all: [words] and [expressions] are the closest. */
+    val counts: PartCounts,
+    /** An expression is a closer match than any word. */
+    val expressionsFirst: Boolean,
     val verb: VerbHit?,
     val content: ContentHits,
     val points: GrammarPoints,
     val notes: List<NoteLine> = emptyList(),
 ) {
-    val isEmpty: Boolean get() = words.isEmpty() && verb == null && content.isEmpty && notes.isEmpty()
+    val isEmpty: Boolean get() = words.isEmpty() && expressions.isEmpty() && verb == null && content.isEmpty && notes.isEmpty()
 }
 
 /**
@@ -220,21 +234,22 @@ class SearchViewModel(
 
     private suspend fun search(results: BrowseResults, library: Library, settings: Settings): SearchUi {
         val query = results.filter.query
-        if (!results.filter.searching) return SearchUi(query, emptyList(), 0, null, ContentHits(), library.points)
-        val closest = results.items.take(WORDS)
-        val entries = deck.getAll(closest.filterIsInstance<BrowseItem.Entry>().map { it.browseRow.row.id })
-        val words = closest.map { item ->
+        if (!results.filter.searching) return SearchUi(query, emptyList(), emptyList(), PartCounts(), false, null, ContentHits(), library.points)
+        val closest = results.items.filterNot { it.isExpression }.take(WORDS)
+        val expressions = results.items.filter { it.isExpression }.take(WORDS)
+        val entries = deck.getAll((closest + expressions).filterIsInstance<BrowseItem.Entry>().map { it.browseRow.row.id })
+        fun hit(item: BrowseItem): WordHit =
             when (item) {
                 is BrowseItem.Entry -> {
                     val row = item.browseRow.row
                     val written = entries[row.id]?.let { Articles.withArticle(it) }
-                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, EnglishChoice.gloss(row.id, row.gloss), row.regional())
+                    WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional())
                 }
                 is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
                 is BrowseItem.VerbForm -> WordHit(item.entryId, item.form, null, item.gloss)
             }
-        }
-        return SearchUi(query, words, results.items.size, verb(query, settings), library.search.search(query), library.points)
+        val expressionsFirst = results.items.firstOrNull()?.isExpression == true
+        return SearchUi(query, closest.map(::hit), expressions.map(::hit), results.counts, expressionsFirst, verb(query, settings), library.search.search(query), library.points)
     }
 
     private suspend fun verb(query: String, settings: Settings): VerbHit? {
@@ -247,7 +262,7 @@ class SearchViewModel(
     }
 
     companion object {
-        /** How many words the page shows before the link to the word list. */
+        /** How many words, and how many expressions, the page shows before the link to their list. */
         const val WORDS = 5
 
         private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
@@ -272,9 +287,9 @@ fun SearchScreen(
     onOpenPoint: (String) -> Unit,
     onOpenVerb: (String) -> Unit,
     onOpenPlace: (SearchPlace) -> Unit,
-    onAllWords: (String) -> Unit,
+    onAllWords: (String, ListPart) -> Unit,
     onAdd: (String) -> Unit,
-    wordPane: (@Composable (id: String, onClose: () -> Unit) -> Unit)?,
+    wordPane: WordPane?,
     pointPane: @Composable (String) -> Unit,
     situationPane: @Composable (String) -> Unit,
     onOpenNote: (NoteLine) -> Unit,
@@ -290,11 +305,19 @@ fun SearchScreen(
 
     val results: @Composable (Boolean) -> Unit = { beside ->
         fun show(kind: String, id: String, otherwise: (String) -> Unit) = if (beside) open = "$kind:$id" else otherwise(id)
+        fun showWord(hit: WordHit) {
+            if (beside && wordPane != null) {
+                wordPane.restart()
+                open = hit.inPane
+            } else {
+                hit.id?.let(onOpenEntry) ?: onOpenGrammarWord(hit.term)
+            }
+        }
         Results(
             ui,
             typed = query,
             open = open.takeIf { beside },
-            onWord = { hit -> if (hit.id == null) onOpenGrammarWord(hit.term) else if (wordPane != null) show(WORD, hit.id, onOpenEntry) else onOpenEntry(hit.id) },
+            onWord = ::showWord,
             onPoint = { show(POINT, it, onOpenPoint) },
             onSituation = { id -> show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) } },
             onOpenNote = onOpenNote,
@@ -308,9 +331,9 @@ fun SearchScreen(
     val beside: @Composable (String) -> Unit = { key ->
         val id = key.substringAfter(':')
         when (key.substringBefore(':')) {
-            WORD -> wordPane?.invoke(id) { open = null }
             POINT -> pointPane(id)
             SITUATION -> situationPane(id)
+            else -> wordPane?.invoke(key) { open = null }
         }
     }
     // Nothing stands beside a search that has nothing to pick from.
@@ -371,7 +394,6 @@ fun SearchScreen(
     }
 }
 
-private const val WORD = "word"
 private const val POINT = "point"
 private const val SITUATION = "situation"
 
@@ -387,7 +409,7 @@ private fun Results(
     onOpenLink: (AppLink) -> Unit,
     onOpenVerb: (String) -> Unit,
     onOpenPlace: (SearchPlace) -> Unit,
-    onAllWords: (String) -> Unit,
+    onAllWords: (String, ListPart) -> Unit,
     onAdd: (String) -> Unit,
 ) {
     val french = frenchUi()
@@ -443,24 +465,35 @@ private fun Results(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = Spacing.l - PLACE_INSET, end = Spacing.l - PLACE_INSET, top = Spacing.xs, bottom = tabPageBottom(Spacing.xl)),
             ) {
-                if (found.words.isNotEmpty()) {
-                    group(Res.string.search_words, first = true)
-                    items(found.words, key = { "w:${it.id ?: it.term}" }) { word ->
+                fun part(part: ListPart, hits: List<WordHit>, all: PluralStringResource, first: Boolean) {
+                    if (hits.isEmpty()) return
+                    group(part.label, first)
+                    items(hits, key = { "w:${it.id ?: it.term}" }) { word ->
                         PlaceRow(
-                            Icons.Outlined.Style,
+                            part.icon,
                             fr(word.term),
                             listOfNotNull(word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
                             { onWord(word) },
                             french = true,
-                            open = word.id != null && open == "$WORD:${word.id}",
+                            open = open == word.inPane,
                             lines = 1,
                         )
                     }
-                    if (found.wordCount > found.words.size) {
-                        item(key = "all-words") {
-                            SeeAll(pluralStringResource(Res.plurals.search_all_words, found.wordCount, grouped(found.wordCount))) { onAllWords(found.query.trim()) }
+                    val count = found.counts.of(part)
+                    if (count > hits.size) {
+                        item(key = "all-${part.name}") {
+                            SeeAll(pluralStringResource(all, count, grouped(count))) { onAllWords(found.query.trim(), part) }
                         }
                     }
+                }
+                fun words() = part(ListPart.Words, found.words, Res.plurals.search_all_words, first = !found.expressionsFirst)
+                fun expressions() = part(ListPart.Expressions, found.expressions, Res.plurals.search_all_expressions, first = found.expressionsFirst)
+                if (found.expressionsFirst) {
+                    expressions()
+                    words()
+                } else {
+                    words()
+                    expressions()
                 }
                 val hits = found.content
                 fun <T> some(all: List<T>, name: String): List<T> = if (name in whole) all else all.take(SHOWN)

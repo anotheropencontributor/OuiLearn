@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import androidx.navigationevent.NavigationEventInfo
@@ -82,20 +83,26 @@ actual fun rememberSystemSettings(): SystemSettings = remember {
 actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission {
     val result by rememberUpdatedState(onResult)
     // iOS answers whether reminders are allowed only asynchronously, so the answer is read as the
-    // screen opens and kept.
+    // screen opens and each time the learner comes back to it, and kept.
     var allowed by remember { mutableStateOf(false) }
-    DisposableEffect(Unit) {
+    var known by remember { mutableStateOf(false) }
+    LifecycleResumeEffect(Unit) {
         UNUserNotificationCenter.currentNotificationCenter().getNotificationSettingsWithCompletionHandler { settings ->
             val status = settings?.authorizationStatus
             val ok = status == UNAuthorizationStatusAuthorized || status == UNAuthorizationStatusProvisional ||
                 status == UNAuthorizationStatusEphemeral
-            dispatch_async(dispatch_get_main_queue()) { allowed = ok }
+            dispatch_async(dispatch_get_main_queue()) {
+                allowed = ok
+                known = true
+            }
         }
-        onDispose { }
+        onPauseOrDispose { }
     }
     return remember {
         object : NotificationPermission {
             override fun needsAsking(): Boolean = !allowed
+
+            override fun isOff(): Boolean = known && !allowed
 
             override fun ask() {
                 UNUserNotificationCenter.currentNotificationCenter().requestAuthorizationWithOptions(

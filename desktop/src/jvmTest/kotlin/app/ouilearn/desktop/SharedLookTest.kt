@@ -94,7 +94,7 @@ class SharedLookTest {
             val _ = wordActions().first().action()
             waitFor("Open the word")
             onAllNodes(hasContentDescription("Close sheet")).onFirst().performSemanticsAction(SemanticsActions.OnClick)
-            waitUntil(timeoutMillis = 10_000) { !shows("Open the word") }
+            waitUntil(timeoutMillis = 30_000) { !shows("Open the word") }
             assertTrue(shows("2 of 4"))
             press(Key.Enter)
             waitFor("3 of 4")

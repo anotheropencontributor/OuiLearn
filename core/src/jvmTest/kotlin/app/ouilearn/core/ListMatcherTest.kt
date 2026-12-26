@@ -1,0 +1,166 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.core
+
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Gender
+import app.ouilearn.core.deck.Level
+import app.ouilearn.core.deck.Region
+import app.ouilearn.core.export.AnkiExporter
+import app.ouilearn.core.text.MarkWord
+import app.ouilearn.core.text.WordForms
+import app.ouilearn.core.text.WordMarker
+import app.ouilearn.core.wordlist.ListFile
+import app.ouilearn.core.wordlist.ListItem
+import app.ouilearn.core.wordlist.ListMatch
+import app.ouilearn.core.wordlist.ListMatcher
+import app.ouilearn.core.wordlist.WordList
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
+
+/** Lists matched with the real decks. */
+class ListMatcherTest {
+    private fun items(text: String, vararg own: Entry): List<ListItem> {
+        val all = entries + own.associateBy { it.id }
+        val matcher = if (own.isEmpty()) shared else matcher(all.values)
+        val list = WordList.read(text)
+        val englishFirst = matcher.englishFirst(list)
+        return matcher.items(list, englishFirst, matcher.wanted(list, englishFirst).associateWith { all.getValue(it) })
+    }
+
+    private fun match(line: String) = items(line).single().match
+
+    private fun one(line: String): Entry = assertIs<ListMatch.One>(match(line), line).also { assertFalse(it.differs, line) }.entry
+
+    @Test
+    fun aWordIsFoundHoweverAListWritesIt() {
+        for (line in listOf("une valise", "la valise = suitcase", "valise", "Valise (n.f.)", "VALISE = a suitcase", "valise (à roulettes) = suitcase")) {
+            assertEquals("valise", one(line).term, line)
+        }
+        assertEquals("tromper", one("se tromper = to be wrong").term)
+        assertEquals("tromper", one("(se) tromper = to be wrong").term)
+        assertEquals("école", one("l’école = school").term)
+        assertEquals("connaître", one("connaitre = to know").term)
+        assertEquals("sœur", one("une soeur = sister").term)
+        assertEquals("rater son train", one("rater son train = to miss one’s train").term)
+    }
+
+    @Test
+    fun aFeminineFindsTheCardItIsOn() {
+        val actor = one("un acteur = actor")
+        assertEquals(actor.id, one("un acteur / une actrice = actor").id)
+        assertEquals(actor.id, one("acteur, actrice = actor").id)
+        assertEquals(actor.id, one("une actrice = actress").id)
+        assertEquals("beau", one("beau, belle = beautiful").term)
+    }
+
+    @Test
+    fun severalCardsAreToldApartByTheLineOrAskedAbout() {
+        assertEquals(listOf("adjectif", "nom"), assertIs<ListMatch.Several>(match("frais")).entries.map { it.pos }.sortedBy { it })
+        assertEquals("nom", one("les frais").pos)
+        assertEquals("adjectif", one("frais = fresh").pos)
+    }
+
+    @Test
+    fun anotherMeaningIsPointedOut() {
+        assertTrue(assertIs<ListMatch.One>(match("un guichet = ticket window")).differs)
+        assertTrue(assertIs<ListMatch.One>(match("une valise = potato")).differs)
+        assertFalse(assertIs<ListMatch.One>(match("une valise = suitcase, bag")).differs)
+    }
+
+    @Test
+    fun aFormOrAMissingAccentIsOnlyOffered() {
+        fun near(line: String) = assertIs<ListMatch.Near>(match(line), line).entries.map { it.term }
+        assertTrue("cheval" in near("chevaux = horses"))
+        assertTrue("été" in near("ete"))
+        assertTrue("arc-en-ciel" in near("arcs en ciel"))
+        assertTrue("tromper" in near("se tromper"))
+        assertTrue("problème" in near("une problème"))
+    }
+
+    @Test
+    fun aWordWithNoCardMakesOne() {
+        val item = items("une salle d’embarquement géante = a giant departure lounge; big hall").single()
+        assertEquals(ListMatch.None, item.match)
+        val card = item.card(item.english.joinToString("; "), item.french.gender, Level.B1)
+        assertEquals("salle d’embarquement géante", card.term)
+        assertEquals(Gender.Feminine, card.gender)
+        assertEquals(EntryType.Word, card.type)
+        assertEquals(listOf("a giant departure lounge", "big hall"), card.en)
+        assertEquals(listOf("custom"), card.tags)
+        val phrase = items("filer entre les pattes du chat = to slip away").single()
+        assertFalse(phrase.asksGender("to slip away"))
+        assertEquals(EntryType.Expression, phrase.card("to slip away", null, Level.A1).type)
+        assertTrue(items("zorglub = thing").single().asksGender("thing"))
+    }
+
+    @Test
+    fun theSideWithTheEnglishIsFoundFromTheWholeList() {
+        val turned = items("the station = la gare\nto eat = manger\ntrain = train\nsuitcase = valise")
+        assertEquals(listOf("gare", "manger", "train", "valise"), turned.map { assertIs<ListMatch.One>(it.match).entry.term })
+        assertEquals(listOf("train", "orange"), items("train = train\norange = orange").map { it.french.text })
+    }
+
+    @Test
+    fun theWaysATextbookWritesANounFindItsCard() {
+        val written = listOf("un/une élève" to "élève", "le ou la dentiste" to "dentiste", "un(e) ami(e)" to "ami", "élève (un, une)" to "élève", "dentiste, le/la" to "dentiste", "gare (feminine)" to "gare", "école, l’" to "école", "valise, une" to "valise", "gare (la)" to "gare", "une voiture [f]" to "voiture")
+        for ((line, term) in written) {
+            val match = items(line).single().match
+            assertEquals(term, (match as? ListMatch.One)?.entry?.term, "$line: $match")
+        }
+        assertTrue("souvenir" in assertIs<ListMatch.Near>(items("se souvenir de = to remember").single().match).entries.map { it.term.removePrefix("se ") })
+        assertTrue(assertIs<ListMatch.Near>(items("demander qqch à qqn = to ask").single().match).entries.any { it.term == "demander" })
+    }
+
+    @Test
+    fun aWordWrittenTwiceIsThereOnce() {
+        val items = items("une valise = suitcase\nvalise = case\nzorglub = thing\nzorglub = gadget")
+        assertEquals(listOf(listOf(1, 2), listOf(3, 4)), items.map { it.lines })
+        assertEquals(listOf("thing", "gadget"), items[1].english)
+    }
+
+    @Test
+    fun theLearnersOwnCardComesFirst() {
+        val own = Entry("user-1", EntryType.Word, Level.A1, "guichet", listOf("ticket window"), Gender.Masculine, tags = listOf("custom"))
+        assertEquals("user-1", assertIs<ListMatch.One>(items("un guichet = ticket window", own).single().match).entry.id)
+        assertEquals("user-1", assertIs<ListMatch.One>(items("un guichet", own).single().match).entry.id)
+    }
+
+    /** What the app exports for Anki can come back, so nearly every card must be found by its own line. */
+    @Test
+    fun theAppsOwnExportFindsItsCards() {
+        val sample = entries.values.filter { !it.unlisted }.sortedBy { it.id }.filterIndexed { i, _ -> i % 53 == 0 }.take(WordList.LINES)
+        val text = assertIs<ListFile.Read>(ListFile.table(AnkiExporter.export(sample))).text
+        val found = items(text).mapNotNull { (it.match as? ListMatch.One)?.entry?.id }.toSet()
+        val missing = sample.filter { it.id !in found }
+        assertTrue(missing.size <= sample.size / 50, "${missing.size} of ${sample.size}: " + missing.take(30).joinToString { it.shownTerm() + " = " + it.en })
+    }
+
+    private companion object {
+        val entries: Map<String, Entry> by lazy {
+            listOf("core", "topics", "frequency").flatMap { DeckParser.parse(File("../app/src/main/assets/deck/$it.json").readText()).entries }.associateBy { it.id }
+        }
+
+        val forms by lazy { WordForms.parse(File("../app/src/main/assets/deck/forms.json").readText()) }
+
+        val shared by lazy { matcher(entries.values) }
+
+        fun matcher(all: Collection<Entry>) =
+            ListMatcher(WordMarker(all.map { MarkWord(it.id, it.term, it.en.first(), it.level, it.pos, regional = it.region != Region.All) }, forms))
+    }
+}

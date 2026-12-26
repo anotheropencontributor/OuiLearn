@@ -12,6 +12,7 @@
 package app.ouilearn.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -89,6 +90,7 @@ import app.ouilearn.ui.routine.activity
 import app.ouilearn.ui.search.SearchScreen
 import app.ouilearn.ui.search.SearchStart
 import app.ouilearn.ui.search.look
+import app.ouilearn.ui.settings.CardSettingsScreen
 import app.ouilearn.ui.settings.SettingsScreen
 import app.ouilearn.ui.share.ShareProgressScreen
 import app.ouilearn.ui.stats.ProgressPart
@@ -101,6 +103,7 @@ import app.ouilearn.ui.topics.TopicScreen
 import app.ouilearn.ui.topics.TopicsScreen
 import app.ouilearn.ui.triage.PickWordsScreen
 import app.ouilearn.ui.triage.TriageScreen
+import app.ouilearn.ui.wordlist.WordListScreen
 
 /**
  * What a page asks of the navigation around it. The Compose navigation on Android and the desktop
@@ -109,6 +112,12 @@ import app.ouilearn.ui.triage.TriageScreen
 interface Navigator {
     /** Opens [route] over this page. */
     fun open(route: Any)
+
+    /** This page's place in a row of linked pages (see [linkedPlace]). */
+    val linked: Int get() = 0
+
+    /** Leaves all of that row, for the page it began on. */
+    fun leaveLinks() = Unit
 
     /** Leaves this page. False when it was no longer in front, so a double tap can't leave two. */
     fun close(): Boolean
@@ -162,7 +171,7 @@ private val noSwipe: SwipeFrame = { _, content -> content() }
  * a card being written, rather than a page to browse. The iOS app shows these over the tabs.
  */
 fun isTaskRoute(route: Any): Boolean = when (route) {
-    is StudyRoute, is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute -> true
+    is StudyRoute, is DrillRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
     else -> false
 }
 
@@ -181,8 +190,8 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
     PhrasebookRoute, MistakesRoute, is PickWordsRoute, is TopicRoute, is RoutineAddRoute, AboutRoute -> LargePageWidth
-    // The forms for a card and for a text have two columns.
-    is EditRoute, is OwnTextRoute -> if (wide) null else ReadableWidth
+    // The forms for a card, a text, and a list have two columns.
+    is EditRoute, is OwnTextRoute, is WordListRoute -> if (wide) null else ReadableWidth
     else -> ReadableWidth
 }
 
@@ -220,8 +229,11 @@ fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
             LinkKind.Situation -> SituationRoute(link.id)
             LinkKind.Mistake -> MistakeRoute(link.id)
             LinkKind.Reading -> ReadingRoute(link.id)
-            LinkKind.Topic -> StudyRoute(link.id)
+            LinkKind.Topic -> TopicRoute(link.id)
+            LinkKind.TopicPractice -> StudyRoute(link.id)
+            LinkKind.Grammar -> GrammarPointRoute(link.id)
             LinkKind.Conjugation -> ConjugationRoute(link.id)
+            LinkKind.Verb -> ConjugationRoute(verb = link.id)
             LinkKind.Gender -> GenderDrillRoute(infinite = false)
             LinkKind.Expressions -> PhraseRoute(PhraseKind.Expressions.name, link.id)
             LinkKind.Constructions -> PhraseRoute(PhraseKind.Constructions.name, link.id)
@@ -246,12 +258,48 @@ private fun Tappable(nav: Navigator, here: String? = null, page: @Composable () 
     content = page,
 )
 
+private fun textOpener(nav: Navigator) = { text: String, paragraph: Int -> nav.open(ReadingRoute(text, paragraph)) }
+
+@Composable
+private fun PointPage(id: String, nav: Navigator, onBack: (() -> Unit)?) = GrammarPointScreen(id, onBack, linkOpener(nav), textOpener(nav))
+
+@Composable
+private fun GrammarWordPage(term: String, nav: Navigator, onBack: (() -> Unit)?) = GrammarWordScreen(
+    term,
+    onBack = onBack,
+    onOpenEntry = { nav.open(EntryRoute(it)) },
+    onOpenLink = linkOpener(nav),
+)
+
+/** The pages a [WordPane] shows. */
+private val BesideList: @Composable (Any, Navigator, (() -> Unit)?) -> Unit = { route, nav, back ->
+    when (route) {
+        is GrammarWordRoute -> GrammarWordPage(route.term, nav, back)
+        is GrammarPointRoute -> PointPage(route.id, nav, back)
+        is EntryRoute -> Tappable(nav, here = route.id) {
+            EntryScreen(
+                route.id,
+                onBack = { nav.close() },
+                onEdit = { nav.open(it) },
+                onOpenLink = linkOpener(nav),
+                onOpenText = textOpener(nav),
+                onOpenNote = { nav.open(it) },
+                onExplicitSetting = { nav.open(CardSettingsRoute) },
+                inPane = true,
+                onPaneBack = back,
+            )
+        }
+    }
+}
+
 /** The page for [route], with [nav] for where it leads, under a notice while a change couldn't be saved. */
 @Composable
 fun RouteScreen(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFrame = noSwipe) {
     val container = appContainer()
     val unsaved by container.unsaved.collectAsStateWithLifecycle()
-    val page = @Composable { RoutePage(route, nav, tabs, swipe) }
+    val page = @Composable {
+        CompositionLocalProvider(LocalLeaveLinks provides leaveLinks(nav.linked, nav::leaveLinks)) { RoutePage(route, nav, tabs, swipe) }
+    }
     UnsavedNotice(unsaved, container::retryUnsaved) {
         NoteMessages {
             when (route) {
@@ -289,16 +337,9 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         // Today offers to finish this one. Going back to a finished lesson, or looking up a rule, doesn't take its place.
         if (route is LessonRoute && !route.lookedAt && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)
     }
-    val openText = { text: String, paragraph: Int -> nav.open(ReadingRoute(text, paragraph)) }
+    val openText = textOpener(nav)
     // The pages a wide window also shows beside their list, without a way back there.
-    val pointPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
-        GrammarPointScreen(
-            id,
-            onBack = onBack,
-            onOpenLink = openLink,
-            onOpenText = openText,
-        )
-    }
+    val pointPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack -> PointPage(id, nav, onBack) }
     val situationPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack ->
         SituationScreen(
             id,
@@ -323,19 +364,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         else -> nav.open(to)
     }
     // Browse, the search, and Look up keep the whole width: with room, the word opens beside the list.
-    val wordPane: (@Composable (String, () -> Unit) -> Unit)? = if (!LocalWideLayout.current) null else { id, onClose ->
-        Tappable(nav, here = id) {
-            EntryScreen(
-                id,
-                onBack = onClose,
-                onEdit = { nav.open(it) },
-                onOpenLink = openLink,
-                onOpenText = openText,
-                onOpenNote = { nav.open(it) },
-                inPane = true,
-            )
-        }
-    }
+    val wordPane = if (LocalWideLayout.current) rememberWordPane(nav, BesideList) else null
     when (route) {
         OnboardingRoute -> OnboardingScreen(onDone = nav::finishSetup)
         TodayRoute -> TodayScreen(
@@ -414,14 +443,16 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         }
         is MistakeRoute -> {
             swipe(true) {
-                MistakeScreen(
-                    route.id,
-                    onBack = { nav.close() },
-                    onPractise = { nav.open(DrillRoute(it)) },
-                    onOpenLesson = { nav.open(LessonRoute(it)) },
-                    onOpenLink = openLink,
-                    onOpenNote = { nav.open(it) },
-                )
+                Tappable(nav) {
+                    MistakeScreen(
+                        route.id,
+                        onBack = { nav.close() },
+                        onPractise = { nav.open(DrillRoute(it)) },
+                        onOpenLesson = { nav.open(LessonRoute(it)) },
+                        onOpenLink = openLink,
+                        onOpenNote = { nav.open(it) },
+                    )
+                }
             }
         }
         is DrillRoute -> Tappable(nav) {
@@ -443,7 +474,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     onOpenPoint = { nav.open(GrammarPointRoute(it)) },
                     onOpenVerb = { nav.open(ConjugationRoute(verb = it)) },
                     onOpenPlace = ::openPlace,
-                    onAllWords = { nav.open(WordsRoute(query = it)) },
+                    onAllWords = { query, part -> nav.open(WordsRoute(query = query, part = part.name)) },
                     onAdd = { nav.open(EditRoute(term = it)) },
                     wordPane = wordPane,
                     pointPane = { pointPage(it, null) },
@@ -469,6 +500,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                     onOpen = { nav.open(EntryRoute(it)) },
                     onAdd = { nav.open(EditRoute(term = it)) },
                     onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
+                    onPractise = { nav.open(PhraseRoute(it.name)) },
                     start = start,
                     byLevel = route.byLevel,
                     onBack = { nav.close() },
@@ -493,6 +525,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                 onOpen = { nav.open(EntryRoute(it)) },
                 onAdd = { nav.open(EditRoute(term = it)) },
                 onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
+                onPractise = { nav.open(PhraseRoute(it.name)) },
                 lookUp = route.text,
                 onBack = { nav.close() },
                 wordPane = wordPane,
@@ -559,6 +592,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
         PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(onBack = { nav.close() }) } }
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
+            onOpenWords = { nav.open(it) },
             onEditRoutine = { nav.open(RoutineRoute) },
             onAddStep = { nav.open(RoutineAddRoute()) },
             onOpenStep = { openStep(it) },
@@ -590,6 +624,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             resetTick = tabs.settingsResetTick,
             startAt = tabs.settingsFolder,
         )
+        CardSettingsRoute -> swipe(true) { CardSettingsScreen(onBack = { nav.close() }) }
         AboutRoute -> swipe(true) { AboutScreen(onBack = { nav.close() }) }
         RoutineRoute -> swipe(true) { RoutineScreen(onBack = { nav.close() }, open = routineLinks(nav)) }
         is RoutineStepRoute -> swipe(true) {
@@ -659,6 +694,7 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
                         onOpenLink = openLink,
                         onOpenText = openText,
                         onOpenNote = { nav.open(it) },
+                        onExplicitSetting = { nav.open(CardSettingsRoute) },
                         onNoteFocusChanged = { noteFocused = it },
                     )
                 }
@@ -669,18 +705,13 @@ private fun RoutePage(route: Any, nav: Navigator, tabs: TabState, swipe: SwipeFr
             var writing by remember { mutableStateOf(false) }
             swipe(!writing) { NoteScreen(route, onBack = { nav.close() }, onOpen = { nav.open(it) }, onFocus = { writing = it }) }
         }
-        is GrammarWordRoute -> swipe(true) {
-            GrammarWordScreen(
-                route.term,
-                onBack = { nav.close() },
-                onOpenEntry = { nav.open(EntryRoute(it)) },
-                onOpenLink = openLink,
-            )
-        }
-        is EditRoute -> EditEntryScreen(route.id, route.term, route.sentence) { saved ->
+        is GrammarWordRoute -> swipe(true) { GrammarWordPage(route.term, nav) { nav.close() } }
+        is EditRoute -> EditEntryScreen(route.id, route.term, route.sentence, onList = { nav.replace(WordListRoute()) }) { saved ->
             // A new card opens on its page once saved.
             if (saved != null && route.id == null) nav.replace(EntryRoute(saved)) else nav.close()
         }
+        // A list opens as the note that keeps it, which has its words to practise.
+        is WordListRoute -> WordListScreen(route.received, onClose = { nav.close() }, onDone = { nav.replace(NoteRoute(it)) })
         else -> Unit
     }
 }

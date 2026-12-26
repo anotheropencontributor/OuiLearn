@@ -106,6 +106,20 @@ class NewCardTest {
         }
     }
 
+    /** A card shows an example by its French, so the form says that a translation alone goes. */
+    @Test
+    fun aTranslationWithoutItsSentenceIsNotDroppedInSilence() = withApp { app ->
+        runDesktopComposeUiTest(width = 1440, height = 900) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a card")
+            type("Example translation", "The weathervane turns.")
+            val alone = "Add the French sentence too. Without it, this translation isn’t saved."
+            waitFor(alone)
+            type("Example sentence (French)", "La girouette tourne.")
+            waitUntil(timeoutMillis = 30_000) { !shows(alone) }
+        }
+    }
+
     /** What was read from an article goes with it: « des » makes no plural of the word typed after it. */
     @Test
     fun anotherWordStartsAfresh() = withApp { app ->

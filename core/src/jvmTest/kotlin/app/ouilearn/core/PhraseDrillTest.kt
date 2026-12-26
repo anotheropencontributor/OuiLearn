@@ -55,6 +55,21 @@ class PhraseDrillTest {
         WordMarker(words, WordForms.parse(File(dir, "forms.json").readText()), GrammarWords.markWords(grammar))
     }
 
+    /** Every expression of the level has its turn before one comes back, and a level without any takes the nearest. */
+    @Test
+    fun theExpressionsToReadTakeTurns() {
+        fun item(id: Int, level: Level) = PhraseItem("e$id", "e$id", listOf("m$id"), level)
+        val items = (0 until 24).map { item(it, Level.A1) } + item(99, Level.B2)
+        val first = PhraseItems.toRead(items, Level.A1, day = 5, count = 12)
+        val second = PhraseItems.toRead(items, Level.A1, day = 6, count = 12)
+        assertEquals(24, (first + second).toSet().size)
+        assertEquals(listOf("e99"), PhraseItems.toRead(items, Level.C1, day = 5, count = 12).map { it.id })
+        assertEquals(emptyList(), PhraseItems.toRead(emptyList(), Level.A1, day = 5, count = 12))
+        for (level in Level.entries) for (region in listOf(Region.France, Region.Quebec)) {
+            assertEquals(12, PhraseItems.toRead(items(PhraseKind.Expressions, region), level, day = 5, count = 12).size, "$level $region")
+        }
+    }
+
     private fun items(kind: PhraseKind, region: Region) = PhraseItems.build(kind, region, core + topics, frequency, grammar, marker)
 
     @Test

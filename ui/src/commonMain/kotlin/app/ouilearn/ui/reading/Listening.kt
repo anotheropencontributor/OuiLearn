@@ -28,9 +28,10 @@ import kotlinx.coroutines.launch
 
 /**
  * Where a text read aloud is: the paragraph it is [at], counted from 0 over the whole text, and
- * whether it is [playing]. It is [quiet] when the device has no French voice to read it with.
+ * whether it is [playing]. It is [quiet] when the device has no French voice to read it with, and
+ * [busy] when it keeps its sound for something else, such as a call.
  */
-data class ListeningUi(val at: Int, val playing: Boolean, val slow: Boolean = false, val quiet: Boolean = false)
+data class ListeningUi(val at: Int, val playing: Boolean, val slow: Boolean = false, val quiet: Boolean = false, val busy: Boolean = false)
 
 /**
  * Reads a text aloud, one paragraph after the other. A pause goes on from the start of the
@@ -62,7 +63,7 @@ class Listening(private val speaker: Speaker, private val settings: SettingsRepo
     fun moveTo(at: Int) {
         val now = _state.value ?: return
         val to = at.coerceIn(paragraphs.indices)
-        if (now.playing) play(to) else _state.value = now.copy(at = to, quiet = false)
+        if (now.playing) play(to) else _state.value = now.copy(at = to, quiet = false, busy = false)
     }
 
     fun play(from: Int = _state.value?.at ?: 0) {
@@ -88,6 +89,7 @@ class Listening(private val speaker: Speaker, private val settings: SettingsRepo
                 SpeechEnd.NoVoice -> _state.update { it?.copy(playing = false, quiet = true) }
                 // A voice that never said a word is as good as none.
                 SpeechEnd.Failed -> _state.update { it?.copy(playing = false, quiet = !heard) }
+                SpeechEnd.Busy -> _state.update { it?.copy(playing = false, busy = true) }
             }
         }
     }

@@ -147,12 +147,25 @@ data class Entry(
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val feminine: List<String> = emptyList(),
     /**
-     * Sexual or crude slang among [en], beside the everyday meanings (brouter: "to perform
-     * cunnilingus"). The card shows them; the sheet a tap opens in a lesson or text leaves them out
-     * ([tapMeanings]). Written only when there is one, like [unlisted].
+     * Vulgar or sexual meanings the word has beside the everyday ones in [en] (brouter: "to perform
+     * cunnilingus"). They are apart from [en] so that nothing shows one by accident: only what asks for
+     * [meanings] with **Show explicit meanings** on does. Written only when there is one, like [unlisted].
      */
     @EncodeDefault(EncodeDefault.Mode.NEVER)
-    val crude: List<String> = emptyList(),
+    val explicit: List<String> = emptyList(),
+    /**
+     * Whether the card says that it has [explicit] meanings while they are hidden: only for a word
+     * someone could embarrass themselves with. Written only when true, like [unlisted].
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val explicitWarning: Boolean = false,
+    /**
+     * What a typed card takes for its [explicit] meanings: those the word has by itself, not only in a set
+     * phrase (« pied » in « prendre son pied »), and slang for them. The card never shows this list, and
+     * only an answer typed as it is written here counts. Written only when there is one, like [unlisted].
+     */
+    @EncodeDefault(EncodeDefault.Mode.NEVER)
+    val explicitAnswers: List<String> = emptyList(),
     /**
      * English answers a typed card takes besides [en] and doesn't show: a fair way to say a meaning
      * that the card words more exactly ("van" on fourgonnette, "small van"). They are written in the
@@ -161,8 +174,17 @@ data class Entry(
     @EncodeDefault(EncodeDefault.Mode.NEVER)
     val accept: List<String> = emptyList(),
 ) {
-    /** The meanings the sheet a tapped word opens shows: all of [en] but the [crude] ones. */
-    val tapMeanings: List<String> get() = if (crude.isEmpty()) en else en.filterNot { it in crude }
+    /** What the word means, with its [explicit] meanings last when they are to be [shown][showExplicit]. */
+    fun meanings(showExplicit: Boolean): List<String> = if (showExplicit) en + explicit else en
+
+    /** The one region where the word has its [explicit] meanings (gosse in Québec), or all of them. */
+    val explicitRegion: Region
+        get() = when {
+            explicit.isEmpty() -> Region.All
+            explicit.all { it.startsWith("(Québec") } -> Region.Quebec
+            explicit.all { it.startsWith("(France") } -> Region.France
+            else -> Region.All
+        }
 
     /**
      * The headword with its feminine, as a card or a list shows it: « ami / amie », « auteur / autrice

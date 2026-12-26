@@ -163,11 +163,12 @@ class NoteEditor(val draft: NoteDraft, private val data: DataServices, scope: Co
                 return@collectLatest
             }
             val entry = data.deck.get(found.word.id)
+            val explicit = data.settings.current().showExplicit
             data.study.observeCards(found.word.id).collect { cards ->
                 word = FoundWord(
                     found, written,
                     entry?.let { Articles.withArticle(it) ?: it.shownTerm() } ?: found.word.term,
-                    entry?.tapMeanings?.joinToString("; ") ?: found.word.gloss,
+                    entry?.meanings(explicit)?.joinToString("; ") ?: found.word.gloss,
                     WordTools.statusOf(cards),
                 )
             }

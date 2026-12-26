@@ -90,5 +90,5 @@ object Mistakes {
     private val punctuation = Regex("[«»\"“”.!?,;:—–…-]")
 
     private fun clean(text: String, accents: Boolean) =
-        AnswerChecker.normalize(AnswerChecker.spacedFigures(text.replace(punctuation, " ")), accents)
+        AnswerChecker.normalize(AnswerChecker.spacedFigures(text).replace(punctuation, " "), accents)
 }

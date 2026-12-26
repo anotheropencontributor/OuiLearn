@@ -11,36 +11,51 @@
 
 package app.ouilearn.desktop
 
-import app.ouilearn.core.deck.Level
-import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.data.Settings
-import app.ouilearn.data.StudyDay
+import app.ouilearn.data.appClock
 import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.EnglishChoice
 import java.io.File
 import java.nio.file.Files
-import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneOffset
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.time.Clock
+import kotlin.time.Instant
+import kotlin.time.TimeSource
+import kotlin.time.toKotlinInstant
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.job
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 
+/** A Wednesday on which Today suggests a lesson up to B1, and a text from B2. */
+internal val LESSON_DAY: LocalDate = LocalDate.of(2026, 3, 4)
+
+/** The day after, on which Today suggests a text up to B1. */
+internal val TEXT_DAY: LocalDate = LESSON_DAY.plusDays(1)
+
+/** A clock that shows [start] when it is made and goes on from there. */
+internal class ClockFrom(private val start: Instant) : Clock {
+    private val made = TimeSource.Monotonic.markNow()
+    override fun now(): Instant = start + made.elapsedNow()
+}
+
 /** Someone past setup. Nothing moves, so a test finds things where they stay. */
 internal val pastSetup: (Settings) -> Settings = { it.copy(onboarded = true, tutorialSeen = true, animations = false) }
 
 /**
  * Runs [test] with the app in English on the data in [folder], a new one by default, once the decks
- * are ready. It is always noon, on a day when Today suggests a lesson: every third day it suggests a
- * text, and what a test looks for would then not be there.
+ * are ready. It is always noon on [day], so what Today suggests and how long its date is don't depend
+ * on when the tests run.
  */
 internal fun withDesktopApp(
     settings: (Settings) -> Settings = pastSetup,
     english: EnglishChoice? = null,
     folder: File = Files.createTempDirectory("ouilearn").toFile(),
+    day: LocalDate = LESSON_DAY,
     test: (DesktopApp) -> Unit,
 ) {
     // Past setup the pages have a lifecycle, which checks that it is on the main thread; the
@@ -48,9 +63,8 @@ internal fun withDesktopApp(
     InPlace.useAsMain()
     val before = Locale.getDefault()
     val zone = TimeZone.getDefault()
-    // No test runs into the hour its day would change: here that is midnight or 11 PM.
-    TimeZone.setDefault(TimeZone.getTimeZone(ZoneOffset.ofHours(12 - Instant.now().atOffset(ZoneOffset.UTC).hour)))
-    val textDay = NextStep.textDay(Level.A1, StudyDay(0).dayNumber(System.currentTimeMillis()))
+    TimeZone.setDefault(TimeZone.getTimeZone("UTC"))
+    appClock = ClockFrom(day.atTime(12, 0).toInstant(ZoneOffset.UTC).toKotlinInstant())
     val app = DesktopApp(folder, "test")
     try {
         app.languages.defaultOnFirstSetup()
@@ -59,8 +73,7 @@ internal fun withDesktopApp(
         app.start()
         runBlocking {
             withTimeout(180_000) { app.container.deckReady.first { it } }
-            // A day that starts at 11 PM is still the one before at noon.
-            app.container.settings.update { settings(it.copy(dayStartHour = if (textDay) 23 else 0)) }
+            app.container.settings.update(settings)
             // The first screen is chosen once, from this copy, which follows the saved settings.
             val saved = app.container.settings.current()
             app.container.settingsState.first { it == saved }
@@ -70,6 +83,7 @@ internal fun withDesktopApp(
         app.container.quit()
         Locale.setDefault(before)
         TimeZone.setDefault(zone)
+        appClock = Clock.System
     }
 }
 

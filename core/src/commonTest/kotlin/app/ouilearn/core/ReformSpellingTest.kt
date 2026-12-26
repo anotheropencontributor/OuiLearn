@@ -132,6 +132,21 @@ class ReformSpellingTest {
     }
 
     @Test
+    fun pluralsOfJoinedWordsAndGitAreRightEitherWay() {
+        assertTrue(ReformSpelling.same("des plateformes", "des plates-formes"))
+        assertTrue(ReformSpelling.same("des plates-formes", "des plateformes"))
+        assertTrue(ReformSpelling.same("sagefemmes", "sages-femmes"))
+        assertEquals("plates-formes", ReformSpelling.other("plateformes"))
+        assertEquals("chauve-souris", ReformSpelling.other("chauvesouris"))
+        assertEquals(listOf("plateformes"), ReformSpelling.searchSpellings("plates-formes"))
+        assertTrue(ReformSpelling.same("ci-git", "ci-gît"))
+        assertTrue(ReformSpelling.same("là git le problème", "là gît le problème"))
+        // The passé simple keeps its circumflex.
+        assertFalse(ReformSpelling.same("qu'il agit", "qu'il agît"))
+        assertFalse(ReformSpelling.same("il fit", "il fît"))
+    }
+
+    @Test
     fun aReformedWordIsLookedUpAsItWasWritten() {
         assertTrue("connaître" in ReformSpelling.spellings("connaitre"))
         assertTrue("île" in ReformSpelling.spellings("ile"))

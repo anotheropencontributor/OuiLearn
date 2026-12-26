@@ -20,6 +20,7 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
+import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.Flag
@@ -31,6 +32,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
@@ -67,6 +69,27 @@ class StudyRepositoryTest {
         val fresh = repo.buildQueue(settings).filter { it.state == app.ouilearn.core.srs.CardState.New }
         assertEquals(5, fresh.size)
         assertTrue(fresh.none { it.entryId in (1..8).map { n -> "w$n" } })
+    }
+
+    /** Answers dated years ahead, from a clock that was wrong, must not keep a word's other direction away until then. */
+    @Test
+    fun answersFromAClockThatWasAheadHoldNothingBack() = runBlocking {
+        val ahead = noon + 900 * day
+        val both = settings.copy(staggerDirections = true, newPerDay = 40, levels = setOf(Level.A2), types = setOf(EntryType.Word))
+        db.cards().upsertAll(
+            (1..20).map { n ->
+                db.cards().forEntry("w$n").first { it.direction == Direction.Recognition }
+                    .copy(state = CardState.Review, introducedAt = ahead, lastReview = ahead, due = ahead + 3 * day, reps = 1, stability = 3.0, difficulty = 5.0)
+            },
+        )
+        assertEquals(20, freshCount(both))
+        val session = repo.buildQueue(both, now = noon)
+        assertEquals(20, session.size)
+        assertTrue(session.all { it.direction == Direction.Production })
+
+        makeReview("w1", Direction.Production, noon - day)
+        assertEquals(listOf("w1"), repo.buildQueue(both.copy(newPerDay = 0), now = noon).map { it.entryId })
+        assertEquals(1, repo.observeDueCount(both, now = noon).first())
     }
 
     @Test
@@ -254,7 +277,7 @@ class StudyRepositoryTest {
         installFrequent()
         // Two words started on an earlier day: the next phrase comes after two more words, not four.
         listOf("f1", "f2").forEach { makeReview(it, Direction.Recognition, noon + 30 * day) }
-        val queue = repo.buildQueue(settings, now = noon).map { it.entryId }
+        val queue = repo.buildQueue(settings.copy(directions = StudyDirections.FrenchToEnglish), now = noon).map { it.entryId }
         assertEquals(listOf("f3", "f4"), queue.take(2))
         assertTrue(queue[2].startsWith("w"))
         assertEquals(listOf("f5", "f6"), queue.subList(3, 5))
@@ -289,6 +312,9 @@ class StudyRepositoryTest {
         s.regionsToStudy.map { it.name }, s.decksToStudy, s.topics.toList(),
         staggered = s.staggerDirections && s.directions == StudyDirections.Both,
         dayStart = StudyDay(s.dayStartHour).start(now),
+        dayEnd = StudyDay(s.dayStartHour).end(now),
+        dueBefore = 0,
+        includeMastered = s.reviewMastered,
         sentences = s.lessonCards,
         limit = Int.MAX_VALUE,
     ).first()
@@ -369,6 +395,27 @@ class StudyRepositoryTest {
         assertEquals("fin", day(only, noon + 60_000).first())
     }
 
+    /** Only one card of a pair names the other, and either of them can come first. */
+    @Test
+    fun aPairIsKeptApartWhicheverCardHasTheLink() = runBlocking {
+        fun word(id: String, rank: Int, same: String? = null, synonym: String? = null) = Entry(
+            id = id, type = EntryType.Word, level = Level.B1, term = id, en = listOf(id), rank = rank,
+            variants = listOfNotNull(same?.let { Alternative(it, card = it) }), synonyms = listOfNotNull(synonym?.let { Alternative(it, card = it) }),
+        )
+        installFrequency(
+            listOf(
+                word("char", 1, same = "voiture"), word("voiture", 2), word("ordi", 3, synonym = "ordinateur"), word("ordinateur", 4),
+                word("bagnole", 6, synonym = "auto"), word("auto", 5), word("jour", 7), word("nuit", 8),
+            ),
+        )
+        val five = settings.copy(newPerDay = 5, levels = setOf(Level.B1), types = setOf(EntryType.Word), directions = StudyDirections.FrenchToEnglish)
+        assertEquals(listOf("char", "ordi", "auto", "jour", "nuit"), repo.buildQueue(five, now = noon).filter { it.state == CardState.New }.map { it.entryId })
+
+        // « Voiture » doesn't say that « char » was answered today, but « char » does.
+        repo.grade(card("char", Direction.Recognition), Rating.Easy, five, 1_000, now = noon)
+        assertFalse("voiture" in repo.buildQueue(five, now = noon + 60_000).map { it.entryId })
+    }
+
     /** As with the words of the lesson on the weekend, which teaches both. */
     @Test
     fun aPairAskedForTogetherStillTakesTwoDays() = runBlocking {
@@ -418,7 +465,7 @@ class StudyRepositoryTest {
         installFrequency(words("b", Level.B1, 5))
         val b1 = settings.copy(startLevel = Level.B1)
         val (_, undo) = repo.grade(card("w1", Direction.Recognition), Rating.Again, b1, 1_000, now = noon)
-        assertEquals(1, card("w1", Direction.Production).priority)
+        assertEquals(ASKED, card("w1", Direction.Production).priority)
         assertTrue(repo.undo(undo))
         assertEquals(0, card("w1", Direction.Production).priority)
         assertEquals(0, card("w1", Direction.Recognition).priority)
@@ -830,7 +877,7 @@ class StudyRepositoryTest {
         assertTrue("w19" in repo.observeInQueue().first())
         repo.prioritise("w20")
         repo.prioritiseAll(listOf("w19"))
-        assertTrue(db.cards().forEntry("w20").all { it.flag == Flag.None && it.priority == 1 })
+        assertTrue(db.cards().forEntry("w20").all { it.flag == Flag.None && it.priority == ASKED })
         assertEquals("w20", repo.buildQueue(settings).first { it.state == app.ouilearn.core.srs.CardState.New }.entryId)
         assertTrue("other marks stay", db.cards().forEntry("w19").all { it.flag == Flag.Shaky })
         assertTrue("w20" in repo.observeInQueue().first())

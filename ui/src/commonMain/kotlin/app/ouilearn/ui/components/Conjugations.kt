@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -24,6 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -39,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbConjugation
@@ -52,6 +55,7 @@ import app.ouilearn.ui.res.action_listen
 import app.ouilearn.ui.res.conjugation_hide
 import app.ouilearn.ui.res.conjugation_no_compound_tenses
 import app.ouilearn.ui.res.conjugation_other_forms
+import app.ouilearn.ui.res.conjugation_practise
 import app.ouilearn.ui.res.conjugation_show
 import app.ouilearn.ui.res.conjugation_summary
 import app.ouilearn.ui.res.section_conjugations
@@ -122,7 +126,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * Expandable verb conjugation card for [EntryScreen]. Shows the auxiliary and past participle at a
  * glance, and expands to its tenses and moods with audio playback for each person, then the forms
- * that take no subject (infinitif passé, participes, gérondif).
+ * that take no subject (infinitif passé, participes, gérondif). [onPractise] is for a verb Conjugation asks about.
  */
 @Composable
 fun ConjugationSection(
@@ -131,6 +135,7 @@ fun ConjugationSection(
     onSpeak: (String) -> Unit,
     modifier: Modifier = Modifier,
     englishGloss: String? = null,
+    onPractise: (() -> Unit)? = null,
 ) {
     var expanded by rememberSaveable(conjugation.infinitive) { mutableStateOf(false) }
     var chosenTense by rememberSaveable(conjugation.infinitive) { mutableStateOf(VerbTense.Present) }
@@ -256,6 +261,11 @@ fun ConjugationSection(
                                     modifier = Modifier.size(18.dp),
                                 )
                             }
+                        }
+                    }
+                    if (onPractise != null) {
+                        FilledTonalButton(onClick = onPractise, shapes = pressShapes(), border = panelOutline(), modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text(stringResource(Res.string.conjugation_practise), textAlign = TextAlign.Center)
                         }
                     }
                     if (conjugation.otherForms.isNotEmpty()) {

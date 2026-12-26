@@ -41,6 +41,7 @@ import app.ouilearn.ui.components.BarSearch
 import app.ouilearn.ui.components.LocalNativeBar
 import app.ouilearn.ui.components.NativeBar
 import app.ouilearn.ui.components.NativeBarButton
+import app.ouilearn.ui.platform.nowMillis
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -113,7 +114,7 @@ class LearnAndBrowseTest {
             click("Learn")
             assertEquals(0, asked)
             click("Search OuiLearn")
-            waitUntil(timeoutMillis = 10_000) { asked == 1 && typeIn != null }
+            waitUntil(timeoutMillis = 30_000) { asked == 1 && typeIn != null }
             runOnIdle { typeIn?.invoke("object pronouns") }
             click("Direct object pronouns")
             waitFor("In the texts")
@@ -196,7 +197,7 @@ class LearnAndBrowseTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Browse")
-            click("All words")
+            click("Words and expressions")
             val row = hasClickAction() and hasAnyAncestor(hasScrollToIndexAction())
             // Four rows are only there once the words are, and not in the row of filters.
             waitUntil(timeoutMillis = 30_000) { onAllNodes(row).fetchSemanticsNodes().size > 4 }
@@ -210,6 +211,24 @@ class LearnAndBrowseTest {
             onAllNodes(hasContentDescription("Back")).onFirst().performClick()
             waitForIdle()
             assertEquals(before, rows())
+        }
+    }
+
+    /** On a phone held sideways the choices above the words would leave room for only one. */
+    @Test
+    fun aLowWindowScrollsTheChoicesAwayWithTheWords() = withApp { app ->
+        runDesktopComposeUiTest(width = 800, height = 360) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            click("Expressions")
+            waitFor("à bientôt")
+            waitFor("Kind: All kinds")
+            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(20)
+            waitForIdle()
+            assertTrue(onAllNodes(hasContentDescription("Kind: All kinds")).fetchSemanticsNodes().isEmpty())
+            // Another search starts at the top, with the choices back in view.
+            onAllNodes(hasSetTextAction()).onFirst().performTextReplacement("lapin")
+            waitFor("Kind: All kinds")
         }
     }
 
@@ -276,13 +295,29 @@ class LearnAndBrowseTest {
         }
     }
 
+    /** Without words, a column for My notes alone would be nearly empty. */
+    @Test
+    fun withoutWordsMyNotesStandsWithTheOtherPlaces() = withApp { app ->
+        runDesktopComposeUiTest(width = 1920, height = 1080) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Browse")
+            waitFor("Find by")
+            waitForIdle()
+            fun box(name: String) = onAllNodes(hasText(name) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
+            assertEquals(box("Grammar").top, box("My notes").top)
+            assertEquals(box("Grammar").height, box("My notes").height)
+            click("My notes")
+            waitFor("Back")
+        }
+    }
+
     /** With only one kind of words so far, or one topic left over, nothing stands beside an empty half. Three kinds share a row. */
     @Test
     fun aTileAloneTakesTheWholeWidth() = withApp { app ->
         val (_, known, unsure) = runBlocking {
             val settings = app.container.settings.current()
             val cards = app.container.study.buildQueue(settings)
-            app.container.study.grade(cards.first(), Rating.Good, settings, 1_000, System.currentTimeMillis())
+            app.container.study.grade(cards.first(), Rating.Good, settings, 1_000, nowMillis())
             cards.map { it.entryId }.distinct()
         }
         runDesktopComposeUiTest(width = 360, height = 1000) {

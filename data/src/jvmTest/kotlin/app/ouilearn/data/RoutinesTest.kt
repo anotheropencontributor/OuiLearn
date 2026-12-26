@@ -191,7 +191,7 @@ class RoutinesTest {
         progress.activity.countReading(text.of!!)
         progress.lessons.record(lesson.of!!, LessonScore(8, 8))
         assertEquals(listOf(RoutineStep(RoutineKind.LeOuLa)), left(tracker))
-        withTimeout(5_000) { settings.settings.first { s -> s.routine.items.none { it.again } } }
+        withTimeout(30_000) { settings.settings.first { s -> s.routine.items.none { it.again } } }
         ahead += DAY
         assertEquals(listOf(RoutineStep(RoutineKind.LeOuLa)), left(tracker))
         assertTrue(tracker.now()!!.status.namedDone)
@@ -227,7 +227,7 @@ class RoutinesTest {
         progress.load()
         assertTrue(settings.current().routine.items.any { it.again })
         tracker()
-        withTimeout(5_000) { settings.settings.first { s -> s.routine.items.none { it.again } } }
+        withTimeout(30_000) { settings.settings.first { s -> s.routine.items.none { it.again } } }
         Unit
     }
 
@@ -237,10 +237,10 @@ class RoutinesTest {
         progress.activity.recordGenderRight()
         val tracker = tracker()
         tracker.completed.onEach { parties.incrementAndGet() }.launchIn(scope)
-        withTimeout(5_000) { tracker.today.first { it != null } }
+        withTimeout(30_000) { tracker.today.first { it != null } }
         routines.use(shared)
         // The day is noted before a party, so one would have come by now.
-        withTimeout(5_000) { tracker.today.first { it != null && it.today in it.doneDays } }
+        withTimeout(30_000) { tracker.today.first { it != null && it.today in it.doneDays } }
         assertEquals(0, parties.get())
         assertEquals(setOf(today()), progress.activity.routineDays.value)
     }

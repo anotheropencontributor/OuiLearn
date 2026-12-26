@@ -245,6 +245,9 @@ tasks.withType<AbstractJPackageTask>().matching { it.targetFormat == TargetForma
     freeArgs.addAll(rpmResources.map { listOf("--resource-dir", it.asFile.path) })
 }
 
+// Windows shows the description as the program's name: in Task Manager, on the taskbar, above a reminder.
+val packageDescription = if (windows) "OuiLearn" else "French from beginner to advanced, with spaced-repetition flashcards"
+
 compose.desktop {
     application {
         mainClass = "app.ouilearn.desktop.MainKt"
@@ -255,10 +258,12 @@ compose.desktop {
             targetFormats(TargetFormat.Deb, TargetFormat.Rpm, TargetFormat.Msi, TargetFormat.Dmg)
             packageName = "OuiLearn"
             packageVersion = installerVersion
-            description = "French from beginner to advanced, with spaced-repetition flashcards"
+            description = packageDescription
             vendor = "OuiLearn"
             copyright = "Copyright (C) 2026 Adil Amarsi. GPL-3.0-only."
-            licenseFile.set(rootProject.file("LICENSE"))
+            // With a licence file, a Mac shows the whole GPL and asks to agree to it before the .dmg opens.
+            // Nobody has to accept it to run the app, and it is in the app folder's resources anyway.
+            if (!mac) licenseFile.set(rootProject.file("LICENSE"))
             appResourcesRootDir.set(layout.buildDirectory.dir("app-resources"))
             modules(*runtimeModules.toTypedArray())
 
@@ -289,6 +294,8 @@ compose.desktop {
                 packageBuildVersion = appVersionCode
                 dmgPackageVersion = macVersion
                 dmgPackageBuildVersion = appVersionCode
+                // The oldest macOS that the bundled Java and SQLite run on, and the first for Apple silicon.
+                minimumSystemVersion = "11.0"
                 appCategory = "public.app-category.education"
             }
         }

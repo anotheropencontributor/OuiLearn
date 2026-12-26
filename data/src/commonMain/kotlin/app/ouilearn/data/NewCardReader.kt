@@ -77,20 +77,21 @@ internal class NewCardReader(
         // the learner asked for. So when asked-for cards may have filled it, the words are read without them.
         val crowded = full && scope.sentences && topic == null && part != PART_PHRASES && rows.any { it.priority > 0 }
         val words = if (crowded) fresh(sentences = false) else emptyList()
+        // A word that comes back can have two cards here, and a busy one doesn't come today.
         fun short(read: List<CardEntity>, most: Int, kind: (CardEntity) -> Boolean) =
-            turns.staggered && read.size >= limit && read.count(kind) < most
+            turns.staggered && read.size >= limit && read.filter { kind(it) && it.entryId !in busy }.distinctBy { it.entryId }.size < most
         // Turning listening cards on makes hundreds of cards of words already met, which could fill
         // the query in the same way.
         val first = listOf(Direction.Recognition.name)
-        val unmet = if (short(rows, places) { it.isFirstOfWord }) fresh(scope.sentences, first) else emptyList()
+        val unmet = if (short(rows, places) { it.isFirstOfWord }) fresh(scope.sentences, first) else null
         // Sentences that wait would pass for words not met yet, here and in the first rows.
-        val hidden = short(words, places) { it.isFirstOfWord } && (unmet.isEmpty() || holdSentences(unmet))
+        val hidden = short(words, places) { it.isFirstOfWord } && (unmet == null || unmet.size >= limit && holdSentences(unmet))
         val unmetWords = if (hidden) fresh(sentences = false, first) else emptyList()
         // The other way round, words already met can sit far behind a long list of words asked for, and
         // anywhere in a random order.
         val metShort = listOf(rows, words).any { read -> short(read, turns.forMet) { !it.isFirstOfWord } }
         val met = if (metShort) fresh(sentences = false, directions - first.toSet()) else emptyList()
-        return (rows + words + unmet + unmetWords + met).filter { it.entryId !in busy }.distinctBy { it.entryId }
+        return (rows + words + unmet.orEmpty() + unmetWords + met).filter { it.entryId !in busy }.distinctBy { it.entryId }
     }
 
     private suspend fun holdSentences(cards: List<CardEntity>): Boolean =

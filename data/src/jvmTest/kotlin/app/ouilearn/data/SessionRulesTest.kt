@@ -438,6 +438,26 @@ class SessionRulesTest {
         assertEquals("sentences that come back", 2, back())
     }
 
+    /** The first words of the list are reviewed today, so their other direction waits. The last ones were met out of order. */
+    @Test
+    fun wordsReviewedTodayDoNotStandForThoseThatComeBack() = runBlocking {
+        install("frequency", words("f", Level.A2, 60))
+        for (n in 1..60) db.cards().prioritise("f$n", LISTED)
+        for (n in 1..6) start("f$n", at = noon - 9 * day, due = noon - day)
+        for (n in 56..60) start("f$n")
+        assertEquals(listOf("f56", "f7", "f57", "f8", "f58"), fresh())
+    }
+
+    /** With listening cards, a word met has two cards to come and takes one place. */
+    @Test
+    fun aWordThatComesBackCountsOnce() = runBlocking {
+        install("frequency", words("f", Level.A2, 60))
+        repo.addListeningCards()
+        for (n in 1..60) db.cards().prioritise("f$n", LISTED)
+        for (n in (1..3) + (56..60)) start("f$n")
+        assertEquals(listOf("f1", "f2", "f4", "f3", "f56", "f5", "f57", "f58", "f6"), fresh(settings.copy(newPerDay = 9, listeningCards = true)))
+    }
+
     /** With three directions, a sentence and a word not met yet both come every third day. Not on the same one, or the word never would. */
     @Test
     fun theDayOfASentenceMovesPastTheDayOfANewWord() = runBlocking {

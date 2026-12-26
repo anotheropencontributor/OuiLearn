@@ -37,6 +37,7 @@ import platform.AVFAudio.AVAudioSessionRouteChangeReasonKey
 import platform.AVFAudio.AVAudioSessionRouteChangeReasonOldDeviceUnavailable
 import platform.AVFAudio.AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation
 import platform.AVFAudio.AVSpeechBoundary
+import platform.AVFAudio.AVSpeechSynthesisAvailableVoicesDidChangeNotification
 import platform.AVFAudio.AVSpeechSynthesisVoice
 import platform.AVFAudio.AVSpeechSynthesisVoiceQualityEnhanced
 import platform.AVFAudio.AVSpeechSynthesisVoiceQualityPremium
@@ -49,8 +50,8 @@ import platform.AVFAudio.AVSpeechUtteranceMinimumSpeechRate
 import platform.AVFAudio.setActive
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
+import platform.UIKit.UIApplicationWillEnterForegroundNotification
 import platform.darwin.NSObject
-import platform.darwin.NSObjectProtocol
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
 
@@ -68,6 +69,12 @@ class IosSpeaker : Speaker {
     /** What [current] owes its answer to, when it is part of a text being [read]. */
     private var ending: CompletableDeferred<SpeechEnd>? = null
 
+    /** How the audio session is held for reading aloud, or null while it is the quiet one. */
+    private var held: AVAudioSessionCategoryOptions? = null
+
+    /** The voice found for each accent, until the device's voices change: listing them all takes a while. */
+    private val voices = mutableMapOf<VoiceAccent, AVSpeechSynthesisVoice>()
+
     private val delegate = object : NSObject(), AVSpeechSynthesizerDelegateProtocol {
         @ObjCSignatureOverride
         override fun speechSynthesizer(synthesizer: AVSpeechSynthesizer, didFinishSpeechUtterance: AVSpeechUtterance) =
@@ -81,12 +88,14 @@ class IosSpeaker : Speaker {
     init {
         synthesizer.delegate = delegate
         quietSession()
+        watch()
     }
 
     override fun say(text: String, settings: Settings) {
         if (text.isBlank()) return
         if (_speaking.value == text) return stop()
-        stop()
+        // The session is kept from one word to the next, or music would jump up and down between them.
+        hush()
         val _ = playSession(AVAudioSessionCategoryOptionDuckOthers)
         begin(text, settings, voice(accent(settings)), null)
     }
@@ -99,7 +108,6 @@ class IosSpeaker : Speaker {
             quietSession()
             return SpeechEnd.Busy
         }
-        val watching = watchForOtherAudio()
         try {
             texts.forEachIndexed { i, text ->
                 onStart(i)
@@ -115,7 +123,6 @@ class IosSpeaker : Speaker {
             }
             return SpeechEnd.Finished
         } finally {
-            watching.forEach { NSNotificationCenter.defaultCenter.removeObserver(it) }
             // Another text may have started by now, and the session is its own.
             if (current == null) quietSession()
         }
@@ -134,12 +141,18 @@ class IosSpeaker : Speaker {
 
     override fun stop() {
         if (current == null) return
+        hush()
+        quietSession()
+    }
+
+    /** Ends what is being read and leaves the session as it is. */
+    private fun hush() {
+        if (current == null) return
         val end = ending
         current = null
         ending = null
         _speaking.value = null
         synthesizer.stopSpeakingAtBoundary(AVSpeechBoundary.AVSpeechBoundaryImmediate)
-        quietSession()
         end?.complete(SpeechEnd.Stopped)
     }
 
@@ -153,29 +166,34 @@ class IosSpeaker : Speaker {
         if (end == null) quietSession() else end.complete(how)
     }
 
-    /** A call, or headphones pulled out, ends a text being read. */
-    private fun watchForOtherAudio(): List<NSObjectProtocol> {
+    /**
+     * A call, or headphones pulled out, ends what is being read. The voices are looked for again once
+     * the device's own list changes, and after a visit to Settings, where they are downloaded.
+     */
+    private fun watch() {
         val center = NSNotificationCenter.defaultCenter
         val queue = NSOperationQueue.mainQueue
-        return listOf(
-            center.addObserverForName(AVAudioSessionInterruptionNotification, null, queue) { stop() },
-            center.addObserverForName(AVAudioSessionRouteChangeNotification, null, queue) { note ->
-                // Compared as text: the number may come out of the map as an NSNumber or as one of Kotlin's own.
-                val reason = note?.userInfo?.get(AVAudioSessionRouteChangeReasonKey)?.toString()
-                if (reason == AVAudioSessionRouteChangeReasonOldDeviceUnavailable.toString()) stop()
-            },
-        )
+        center.addObserverForName(AVAudioSessionInterruptionNotification, null, queue) { stop() }
+        center.addObserverForName(AVAudioSessionRouteChangeNotification, null, queue) { note ->
+            // Compared as text: the number may come out of the map as an NSNumber or as one of Kotlin's own.
+            val reason = note?.userInfo?.get(AVAudioSessionRouteChangeReasonKey)?.toString()
+            if (reason == AVAudioSessionRouteChangeReasonOldDeviceUnavailable.toString()) stop()
+        }
+        center.addObserverForName(AVSpeechSynthesisAvailableVoicesDidChangeNotification, null, queue) { voices.clear() }
+        center.addObserverForName(UIApplicationWillEnterForegroundNotification, null, queue) { voices.clear() }
     }
 
     /** False when the device keeps its sound for something else, such as a call. */
     private fun playSession(options: AVAudioSessionCategoryOptions): Boolean {
+        if (held == options) return true
         val session = AVAudioSession.sharedInstance()
         session.setCategory(AVAudioSessionCategoryPlayback, AVAudioSessionModeSpokenAudio, options, null)
-        return session.setActive(true, null)
+        return session.setActive(true, null).also { held = if (it) options else null }
     }
 
     /** Back to the session the app's sounds use, which the ring switch silences, letting other audio come back up. */
     private fun quietSession() {
+        held = null
         val session = AVAudioSession.sharedInstance()
         session.setActive(false, AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation, null)
         session.setCategory(AVAudioSessionCategoryAmbient, AVAudioSessionModeDefault, 0u, null)
@@ -186,7 +204,10 @@ class IosSpeaker : Speaker {
         else -> settings.voiceAccent
     }
 
-    private fun voice(accent: VoiceAccent): AVSpeechSynthesisVoice? {
+    private fun voice(accent: VoiceAccent): AVSpeechSynthesisVoice? =
+        voices[accent] ?: best(accent)?.also { voices[accent] = it }
+
+    private fun best(accent: VoiceAccent): AVSpeechSynthesisVoice? {
         val wanted = if (accent == VoiceAccent.Quebec) "fr-CA" else "fr-FR"
         val french = AVSpeechSynthesisVoice.speechVoices().filterIsInstance<AVSpeechSynthesisVoice>()
             .filter { it.language.startsWith("fr") }

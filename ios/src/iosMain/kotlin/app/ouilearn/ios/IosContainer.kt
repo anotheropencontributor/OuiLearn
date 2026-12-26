@@ -46,6 +46,9 @@ import platform.Foundation.stringWithContentsOfFile
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationDidEnterBackgroundNotification
 import platform.UIKit.UIApplicationWillEnterForegroundNotification
+import platform.UIKit.UIBackgroundTaskInvalid
+import platform.darwin.dispatch_async
+import platform.darwin.dispatch_get_main_queue
 
 /**
  * iOS's [AppServices]: the same data as on Android and the desktop ([AppData]), in the app's
@@ -88,13 +91,20 @@ class IosContainer private constructor(val data: AppData) : AppServices, DataSer
             scope.launch { work() }
         }
         events.addObserverForName(UIApplicationDidEnterBackgroundNotification, null, NSOperationQueue.mainQueue) { _ ->
+            // Ended once, on the main thread: by the work, or by iOS when the time runs out, which would
+            // otherwise end the app.
             val app = UIApplication.sharedApplication
-            val task = app.beginBackgroundTaskWithName(name, expirationHandler = null)
+            var task = UIBackgroundTaskInvalid
+            val end = {
+                if (task != UIBackgroundTaskInvalid) app.endBackgroundTask(task)
+                task = UIBackgroundTaskInvalid
+            }
+            task = app.beginBackgroundTaskWithName(name, expirationHandler = end)
             scope.launch {
                 try {
                     work()
                 } finally {
-                    app.endBackgroundTask(task)
+                    dispatch_async(dispatch_get_main_queue(), end)
                 }
             }
         }

@@ -29,7 +29,7 @@ brew install xcodegen
 open ios/OuiLearn.xcodeproj
 ```
 
-Running on a device needs a signing team, picked in Xcode under Signing & Capabilities, for the app and for its widget. Both are signed with the App Group `group.app.ouilearn` (the two `.entitlements` files), which is the folder they share.
+Running on a device needs a signing team, picked in Xcode under Signing & Capabilities, for the app and for its widget. Both are signed with the App Group `group.app.ouilearn` (the two `.entitlements` files), which is the folder they share. The `.ipa` of a release is unsigned: whoever signs it has to give both programs these entitlements and a profile with the App Group, or the widget can only ever say to open OuiLearn.
 
 ## The native frame
 
@@ -89,7 +89,7 @@ The reminders are written again when the app starts, comes back to the front, or
 | `ouilearn://gender` | Le or la |
 | `ouilearn://lookup?q=chat` | The search, for that word |
 | `ouilearn://lookup` | The search, with the cursor in its field |
-| `ouilearn://today` | Today, for the widget and the reminder |
+| `ouilearn://today` | The app where it was left, or Today after a new start, for the widget and the reminder |
 
 `Links` reads them and `Pages.follow` opens the page. It opens over whatever shows, after closing a sheet or alert in front. A second study session is never put over the first, and before setup is done a link does nothing.
 
@@ -100,6 +100,10 @@ A long press on the app's icon offers **Start studying**, **Look up a word**, an
 ### Files and pictures
 
 The app declares `.ouilearn` as its own file type (`app.ouilearn.backup`), so a backup tapped in Files, Mail, or AirDrop can be opened with OuiLearn. iOS hands the app a copy, Settings opens, and the app asks before restoring it, as for a file picked with **Restore backup**. A card with unsaved changes asks about them first. The file waits until that card is saved or closed, and then Settings opens and asks. Before setup is done, setup starts from the file, as it does with **I have a backup**. Once setup has reached the first word, the file waits, and Settings asks about it when setup is done. The copy is deleted when another file is opened.
+
+A backup, an Anki file, or a saved picture is written to a temporary file first, and then iOS's export sheet asks where it goes (`IosDocumentFiles.handOver`). The app says it is saved only once a place was picked.
+
+iOS ends an app in the background when it needs the memory. The app keeps notes, sessions, and progress as they are made, but a card, a text, or a list of words still being written is lost then. Android keeps these through its saved state, which the native frame has nothing for.
 
 The picture of progress goes to iOS's share menu (`Pictures.ios.kt`). **Save Image** there needs `NSPhotoLibraryAddUsageDescription` in `Info.plist`, which says why the app adds to Photos.
 

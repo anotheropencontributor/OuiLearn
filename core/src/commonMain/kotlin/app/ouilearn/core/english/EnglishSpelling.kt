@@ -45,7 +45,8 @@ enum class EnglishVariant {
  *
  * Only spelling changes in text that is shown. Words that differ between countries (*flat* and
  * *apartment*) stay as written, since many have other meanings, and are only accepted in answers.
- * A time gets the point or the colon the variant writes ("7.30 p.m." or "7:30 p.m.").
+ * A time gets the point or the colon the variant writes ("7.30 p.m." or "7:30 p.m."), and *any more*
+ * is one word outside the UK.
  * French inside « » is left alone, and so is a word right after a French article (*le centre*).
  */
 object EnglishSpelling {
@@ -76,7 +77,8 @@ object EnglishSpelling {
             out.append(if (target == null || afterFrenchWord(text, match.range.first)) token else matchCase(token, target))
         }
         out.append(text, last, text.length)
-        return if (variant == EnglishVariant.UK) out.toString() else CLOCK.replace(out, "$1:$2")
+        if (variant == EnglishVariant.UK) return out.toString()
+        return ANY_LONGER.replace(CLOCK.replace(out, "$1:$2"), "$1more")
     }
 
     fun convert(entry: Entry, variant: EnglishVariant): Entry = entry.copy(
@@ -109,10 +111,13 @@ object EnglishSpelling {
      */
     fun otherReading(text: String): String = TOKEN.replace(text) { m -> ALSO_WRITTEN[m.value] ?: m.value }
 
-    /** One spelling for every variant, used to compare answers: American, word by word, in lower case. */
+    /**
+     * One spelling for every variant, used to compare answers: American, word by word, in lower case.
+     * British *any more* is one word in American English, so both are read as *anymore*.
+     */
     fun canonical(text: String): String = TOKEN.replace(text.lowercase()) { m ->
         table[m.value]?.targets?.get(EnglishVariant.US) ?: m.value
-    }
+    }.replace(ANY_MORE, "anymore")
 
     /**
      * Whether a typed answer and an accepted one are the same English, already normalised (lower
@@ -170,6 +175,10 @@ object EnglishSpelling {
         out
     }
     private val TOKEN = Regex("[A-Za-z]+|«|»")
+    private val ANY_MORE = Regex("""\bany more\b""")
+
+    /** *Any more* in the sense of "any longer", the only one the app's texts use outside a comparison. */
+    private val ANY_LONGER = Regex("""\b([Aa]ny) more\b(?! than\b)""")
     private val CONTRACTIONS = listOf(
         "won't" to "will not", "can't" to "cannot", "n't" to " not", "let's" to "let us",
         "i'm" to "i am", "'re" to " are", "'ll" to " will", "'ve" to " have",
@@ -247,6 +256,10 @@ object EnglishSpelling {
         "principal*|headteacher|head teacher|headmaster",
         "mom|mum*|mommy|mummy*",
         "dad|daddy",
+        "mr|mister",
+        "mail|post*",
+        "sweetcorn|corn*",
+        "rental|hire*",
     )
     private val WORD_GROUPS: Map<String, Int>
     private val AMBIGUOUS: Set<String>

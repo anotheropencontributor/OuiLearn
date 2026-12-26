@@ -109,6 +109,35 @@ class EnglishSpellingTest {
     }
 
     @Test
+    fun britishWordsForMailCornAndHireAreRightAnswers() {
+        listOf("post" to "mail", "corn" to "sweetcorn", "hire" to "rental", "mister" to "mr", "mr" to "mister").forEach { (typed, accepted) ->
+            assertTrue(EnglishSpelling.sameAnswer(typed, accepted), "$typed for $accepted")
+        }
+        // A post is also a stake, a corn also grows on a foot, and to hire is also to take on staff.
+        listOf("mail" to "post", "sweetcorn" to "corn", "rental" to "hire").forEach { (typed, accepted) ->
+            assertFalse(EnglishSpelling.sameAnswer(typed, accepted), "$typed for $accepted")
+        }
+    }
+
+    @Test
+    fun anyMoreIsOneWordOrTwo() {
+        assertTrue(EnglishSpelling.sameAnswer("i'm not hungry anymore", "i'm not hungry any more"))
+        assertTrue(EnglishSpelling.sameAnswer("not any more", "not anymore"))
+        assertFalse(EnglishSpelling.sameAnswer("any moreover", "anymoreover"))
+    }
+
+    @Test
+    fun anyMoreIsShownAsOneWordOutsideTheUk() {
+        val text = "I'm not hungry any more."
+        assertEquals(text, EnglishSpelling.convert(text, EnglishVariant.UK))
+        assertEquals("I'm not hungry anymore.", EnglishSpelling.convert(text, EnglishVariant.US))
+        assertEquals("I'm not hungry anymore.", EnglishSpelling.convert(text, EnglishVariant.Canada))
+        // A comparison keeps two words.
+        val comparison = "I don't like it any more than you do."
+        assertEquals(comparison, EnglishSpelling.convert(comparison, EnglishVariant.US))
+    }
+
+    @Test
     fun englishFieldsOfContentAreConverted() {
         val json = """{"title":"Colours","title_fr":"Les couleurs","items":[{"en":"grey","fr":"gris"}],"tip":"« centre » is centre"}"""
         val out = EnglishSpelling.convertJson(json, setOf("title", "en", "tip"), EnglishVariant.US)
@@ -244,7 +273,7 @@ class EnglishSpellingTest {
             revising rise rises rising sunrise supervise supervised supervises supervising surmise surprise surprised
             surprises surprising televise televised tortoise treatise turquoise uncompromising unwise uprising vise
             wise
-            aise chaise contredise crise emprise française françoise gourmandises grise insoumise marseillaise
+            aise bêtises chaise contredise crise emprise française françoise gourmandises grise insoumise marseillaise
             mauvaise mise mises mouise prise prises reprise reprises siamoises signalisation églises
         """.trim().split(Regex("\\s+")).toSet()
     }

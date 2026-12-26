@@ -4061,7 +4061,7 @@
     },
     {
      "term": "déconner",
-     "register": "familier",
+     "register": "populaire",
      "card": "lx-deconner-verb"
     },
     {
@@ -7061,7 +7061,8 @@
    "term": "gêne",
    "en": [
     "embarrassment",
-    "discomfort, trouble"
+    "discomfort, trouble",
+    "(Québec) shyness"
    ],
    "gender": "f",
    "pos": "nom",
@@ -7069,6 +7070,11 @@
     {
      "fr": "Il a souri pour cacher sa gêne.",
      "en": "He smiled to hide his embarrassment."
+    },
+    {
+     "fr": "La gêne l'empêche de poser des questions.",
+     "en": "Shyness keeps him from asking questions.",
+     "region": "qc"
     }
    ],
    "notes": "Circumflex: « un gène » is a gene. Sans gêne: with no manners."
@@ -7289,7 +7295,8 @@
    "term": "comté",
    "en": [
     "county",
-    "Comté (a hard cheese)"
+    "Comté (a hard cheese)",
+    "(Québec) constituency, riding"
    ],
    "gender": "m",
    "pos": "nom",
@@ -7301,6 +7308,11 @@
     {
      "fr": "Un morceau de comté.",
      "en": "A piece of Comté."
+    },
+    {
+     "fr": "Elle est députée du comté depuis six ans.",
+     "en": "She has represented the constituency for six years.",
+     "region": "qc"
     }
    ],
    "notes": "Not « un comte », a count."
@@ -11353,6 +11365,7 @@
    "term": "balayeuse",
    "pos": "nom",
    "gender": "f",
+   "register": "familier",
    "region": "qc",
    "en": [
     "vacuum cleaner (aspirateur in France)"
@@ -11368,6 +11381,32 @@
     {
      "fr": "Je vais passer la balayeuse dans le salon.",
      "en": "I'm going to vacuum the living room."
+    }
+   ]
+  },
+  {
+   "id": "qc-soya",
+   "type": "word",
+   "level": "C1",
+   "term": "soya",
+   "pos": "nom",
+   "gender": "m",
+   "region": "qc",
+   "en": [
+    "soya, soy (soja in France)"
+   ],
+   "variants": [
+    {
+     "term": "soja",
+     "gender": "m",
+     "region": "fr",
+     "card": "lx-soja-noun"
+    }
+   ],
+   "examples": [
+    {
+     "fr": "Elle met du lait de soya dans son café.",
+     "en": "She puts soya milk in her coffee."
     }
    ]
   },
@@ -18535,7 +18574,7 @@
     },
     {
      "fr": "On n'a jamais visité Québec.",
-     "en": "We've never been to Quebec City."
+     "en": "We've never been to Québec City."
     }
    ],
    "notes": "In compound tenses jamais goes before the participle: je n'ai jamais vu. In speech the ne often drops: je bois jamais de café. Without ne, in a question, jamais can mean « ever ».",

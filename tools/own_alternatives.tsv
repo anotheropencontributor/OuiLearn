@@ -556,7 +556,8 @@ lx-beaute-noun		laideur
 lx-bebete-adj	cucul | bêta	
 lx-becqueter-verb	picorer	
 lx-bedaine-noun	bedon	
-lx-beigne-noun	baffe	
+lx-beigne-noun	beignet	
+lx-beignet-noun	beigne	
 lx-belier-noun		brebis
 lx-belliqueux-adj	agressif	pacifique
 lx-bemol-noun		dièse
@@ -589,7 +590,8 @@ lx-bifurcation-noun	embranchement
 lx-bilateral-adj		unilatéral
 lx-binz-noun	bazar	
 lx-bistouri-noun	scalpel	
-lx-bistro-noun	café	
+lx-bistro-noun	café | bistrot	
+lx-bistrot-noun	bistro	
 lx-bite-noun	pénis	
 lx-biter-verb	piger	
 lx-bitume-noun	asphalte	
@@ -606,6 +608,7 @@ lx-blase-adj		enthousiaste
 lx-bleme-adj	livide	
 lx-bleme-noun	problème	
 lx-blockhaus-noun	bunker	
+lx-blog-noun	blogue	
 lx-blogue-noun	blog	
 lx-boheme-noun		bourgeois
 lx-bombe-adj		creux
@@ -690,7 +693,7 @@ lx-caboche-noun	tronche
 lx-cabot-noun	chien	
 lx-cabriolet-noun	décapotable	
 lx-cacahouete-noun	arachide | cacahuète	
-lx-cacahuete-noun	arachide	
+lx-cacahuete-noun	arachide | cacahouète	
 lx-cacher-verb	dissimuler	montrer
 lx-cachot-noun	geôle	
 lx-cadaverique-adj	blafard | blême	
@@ -872,6 +875,7 @@ lx-clarte-noun		obscurité
 lx-classification-noun	classement	
 lx-classifier-verb	classer	
 lx-classique-adj		moderne
+lx-cle-noun	clef	
 lx-clebs-noun	cabot	
 lx-clef-noun	clé	
 lx-clemence-noun	indulgence	sévérité
@@ -1641,6 +1645,7 @@ lx-durcir-verb		ramollir
 lx-durement-adv	sévèrement	
 lx-durete-noun		douceur
 lx-dynamisme-noun	énergie	
+lx-e-mail-noun	email	
 lx-ebahi-adj	sidéré	
 lx-ebahir-verb	stupéfier | épater	
 lx-ebauche-noun	esquisse	
@@ -1729,6 +1734,7 @@ lx-eloignement-noun	distance	proximité
 lx-eloigner-verb		rapprocher | approcher
 lx-elucider-verb	éclaircir | résoudre	
 lx-eluder-verb	esquiver | éviter	
+lx-email-noun	e-mail	
 lx-emancipation-noun	libération	asservissement
 lx-emanciper-verb	affranchir | libérer	asservir
 lx-emballer-verb	envelopper	déballer
@@ -2452,6 +2458,8 @@ lx-habit-noun	vêtement
 lx-habitant-noun	résident	
 lx-habituel-adj		inhabituel
 lx-habituellement-adv	généralement	
+lx-hacker-noun		
+lx-hackeur-noun	hacker	
 lx-haillon-noun	loque	
 lx-haine-noun		amour
 lx-hair-verb	détester	aimer | adorer
@@ -3172,6 +3180,7 @@ lx-metaphoriquement-adv		littéralement
 lx-methodique-adj		désordonné
 lx-meticuleusement-adv	soigneusement | minutieusement	négligemment
 lx-meticuleux-adj	minutieux	négligent
+lx-metier-noun	profession	
 lx-meuf-noun	fille	mec
 lx-meugler-verb	beugler	
 lx-meurtre-noun	assassinat	
@@ -3208,6 +3217,7 @@ lx-miteux-adj	minable	luxueux
 lx-mitonner-verb	mijoter	
 lx-mix-noun	mélange	
 lx-mixer-noun	mixeur	
+lx-mixeur-noun	mixer	
 lx-mobile-adj		fixe
 lx-mobiliser-verb		démobiliser
 lx-mobilite-noun		immobilité
@@ -3464,6 +3474,8 @@ lx-outrepasser-verb	excéder	respecter
 lx-outrer-verb	exagérer	
 lx-ouvertement-adv	franchement	secrètement
 lx-ouvrage-noun	livre	
+lx-ouvre-boite-noun	ouvre-boîtes	
+lx-ouvre-boites-noun	ouvre-boîte	
 lx-ouvre-bouteille-noun	décapsuleur	
 lx-ovation-noun	acclamation	huée
 lx-pacifier-verb	apaiser	
@@ -3471,7 +3483,7 @@ lx-pacifique-adj		violent
 lx-pacifiquement-adv	paisiblement	violemment
 lx-paf-adj	ivre	sobre
 lx-pagaille-noun		ordre
-lx-paie-noun	salaire	
+lx-paie-noun	salaire | paye	
 lx-paien-adj		chrétien
 lx-paisible-adj	calme | tranquille	
 lx-paisiblement-adv	tranquillement	
@@ -3672,6 +3684,8 @@ lx-pompeux-adj		simple
 lx-ponctualite-noun	exactitude	
 lx-pontife-noun	pape	
 lx-pontifical-adj	papal	
+lx-pop-corn-noun	popcorn	
+lx-popcorn-noun	pop-corn	
 lx-popotin-noun	derrière	
 lx-poreux-adj		étanche
 lx-porte-voix-noun	mégaphone	
@@ -4287,6 +4301,7 @@ lx-sanctionner-verb		récompenser
 lx-sangle-noun	courroie	
 lx-sante-noun		maladie
 lx-saoul-adj		sobre
+lx-saouler-verb	soûler	
 lx-sape-noun	vêtement	
 lx-saper-verb	miner	renforcer
 lx-saquer-verb	virer	embaucher
@@ -4301,6 +4316,8 @@ lx-savonnette-noun	savon
 lx-savourer-verb	déguster	
 lx-savoureux-adj	délicieux	fade
 lx-scabreux-adj	osé | grivois	
+lx-scanner-noun	scanneur	
+lx-scanneur-noun	scanner	
 lx-scepticisme-noun	incrédulité	crédulité
 lx-sceptique-adj	incrédule	
 lx-sciemment-adv	délibérément	involontairement
@@ -4387,6 +4404,7 @@ lx-soigne-adj		négligé
 lx-soigneux-adj		négligent
 lx-soir-noun		matin
 lx-soiree-noun		matinée
+lx-soja-noun	soya	
 lx-solder-verb	brader	
 lx-solide-adj		fragile
 lx-solide-noun		liquide
@@ -4419,6 +4437,7 @@ lx-soudoyer-verb	corrompre
 lx-souffrance-noun	douleur	
 lx-souhaitable-adj		indésirable
 lx-souillure-noun	tache	pureté
+lx-souler-verb	saouler	
 lx-soumission-noun	obéissance	
 lx-soupconneux-adj	méfiant	confiant
 lx-soupirant-noun	prétendant	
@@ -4527,7 +4546,7 @@ lx-supplanter-verb	remplacer
 lx-suppleant-noun	remplaçant	titulaire
 lx-supplier-verb	implorer	
 lx-supportable-adj	tolérable	insupportable
-lx-supporteur-noun	fan	
+lx-supporteur-noun	fan | supporter	
 lx-supposement-adv	prétendument	
 lx-supposition-noun	hypothèse	
 lx-suppression-noun	effacement	ajout
@@ -4887,6 +4906,7 @@ lx-vulgairement-adv	grossièrement	poliment
 lx-vulgarite-noun		raffinement
 lx-vulnerabilite-noun	fragilité	
 lx-yang-noun		yin
+lx-yaourt-noun	yogourt	
 lx-yogourt-noun	yaourt	
 lx-zele-noun		négligence
 lx-zig-noun	type | gars	

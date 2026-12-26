@@ -19,16 +19,17 @@ lx-aider-verb	J'aide mon frère à porter ses cartons.
 lx-ailleurs-adv	nulle part ailleurs
 lx-aimer-verb	Je t'aime.
 lx-algebre-noun	J'aime beaucoup les mathématiques, en particulier l'algèbre.
-lx-allemand-adj	J’ai acheté une voiture allemande.
 lx-aller-verb	Je vais au magasin.
 lx-aller-verb	On y va.
 lx-anciennement-adv	Les régions anciennement indépendantes abritent encore des militants rebelles.
+lx-anglais-noun	Il parle anglais.
 lx-apercevoir-verb	Je me suis aperçu de mon erreur.
 lx-aprem-noun	Bon aprèm !
 lx-assister-verb	Nous assistons au match.
 lx-aussi-adv	Moi aussi.
 lx-aussi-adv	Il est aussi grand que moi.
 lx-avant-noun	l'avant de la voiture
+lx-baguette-noun	J'achète une baguette tous les jours.
 lx-baisse-noun	une baisse des prix
 lx-battement-noun	des battements de cœur
 lx-battue-noun	La police a organisé des battues pour retrouver l'enfant disparu.
@@ -42,10 +43,15 @@ lx-bol-noun	un bol de lait
 lx-borgne-adj	changer son cheval borgne pour un cheval aveugle
 lx-borgne-adj	Au royaume des aveugles, les borgnes sont rois.
 lx-bouffer-verb	J'ai la dalle, j'ai pas encore bouffé.
+lx-bouger-verb	Ne bouge pas !
+lx-bouger-verb	La porte ne bouge pas.
 lx-braquage-noun	un braquage de banque
 lx-brique-noun	une brique de lait
+lx-cacher-verb	Je n'ai rien à vous cacher.
+lx-cacher-verb	Où as-tu caché mon cadeau ?
 lx-cajou-noun	Le fruit de l'anacardier est la noix de cajou.
 lx-capituler-verb	Les nazis ont été contraints de capituler.
+lx-car-noun	Les élèves vont à l'école en car.
 lx-caractere-noun	caractère chinois
 lx-carambolage-noun	Les carambolages sont des accidents typiques d'une vitesse excessive et d'un trafic dense. On en voit surtout sur les autoroutes.
 lx-casse-pipe-noun	Ils vont au casse-pipe.
@@ -59,6 +65,7 @@ lx-choper-verb	Il s'est fait choper par les flics en sortant de chez lui.
 lx-chronique-adj	Elle souffre d'une maladie chronique.
 lx-chute-noun	la chute des prix
 lx-ciel-noun	Le ciel est bleu.
+lx-clair-adj	bleu clair
 lx-cliquer-verb	Cliquez sur le bouton rouge.
 lx-combien-adv	C'est combien ?
 lx-commuer-verb	commuer la peine de quelqu'un
@@ -68,12 +75,13 @@ lx-consommer-verb	à consommer avec modération
 lx-contagieux-adj	une maladie contagieuse
 lx-contenir-verb	Cette salle peut contenir deux cents personnes.
 lx-contrevenir-verb	contrevenir à un règlement
-lx-convention-noun	la convention sur l’avenir de l’Europe
 lx-convertir-verb	Elle s'est convertie à l'islam.
 lx-cop-noun	Tu travailles avec les cops de Gatineau ?
 lx-coquette-noun	C'est une vraie coquette.
+lx-cote-noun	Elle est partie de ce côté !
 lx-couper-verb	J'ai besoin de me faire couper les cheveux.
 lx-crache-adj	C'est son père tout craché !
+lx-creux-adj	les heures creuses
 lx-creve-adj	un pneu crevé
 lx-critere-noun	Il n'existe aucun critère précis pour le choix des membres.
 lx-croire-verb	Je crois que c'est vrai.
@@ -81,6 +89,7 @@ lx-croisiere-noun	faire une croisière
 lx-cuisine-noun	Papa est dans la cuisine.
 lx-decider-verb	J'ai décidé d'aller à Paris pour l'été.
 lx-decoller-verb	Cela m'a pris beaucoup de temps de décoller toutes les affiches.
+lx-deconseiller-verb	déconseiller à quelqu'un de faire quelque chose
 lx-degainer-verb	dégainer l'épée
 lx-degainer-verb	dégainer un pistolet
 lx-deja-adv	As-tu déjà visité la Suisse ?
@@ -88,7 +97,7 @@ lx-demain-adv	On se voit demain.
 lx-demain-adv	Demain, c'est dimanche.
 lx-demande-noun	à la demande de mon père
 lx-demarrer-verb	Démarre la voiture !
-lx-demarrer-verb	Fais démarrer la voiture !
+lx-deplacer-verb	Il se déplace en bus.
 lx-dernier-adj	Il est parti le mois dernier.
 lx-deroger-verb	Il a dérogé à son habitude de se retirer à huit heures.
 lx-dessaisir-verb	Le tribunal a été dessaisi de l'affaire.
@@ -104,6 +113,7 @@ lx-donneur-noun	un donneur de sang
 lx-douter-verb	J'en doute.
 lx-douter-verb	Je doute qu'il vienne.
 lx-durer-verb	Un match de football dure 90 minutes.
+lx-ecouter-verb	J'écoute la radio.
 lx-emaner-verb	Les phéromones émanent de glandes exocrines.
 lx-emmerde-noun	Il va avoir des emmerdes.
 lx-emprunter-verb	J'ai emprunté un livre à la bibliothèque.
@@ -113,6 +123,8 @@ lx-encourir-verb	encourir le risque d'être rattrapé
 lx-energie-noun	l'énergie solaire
 lx-enfantin-adj	un jeu enfantin
 lx-espace-noun	Je manque d'espace.
+lx-esperer-verb	J'espère réussir.
+lx-esperer-verb	J'espère qu'il viendra bientôt.
 lx-etayer-verb	étayer la théorie
 lx-exagerer-verb	Je n'ai rien dit quand c'était seulement un peu de jalousie, mais là, tu exagères vraiment.
 lx-examen-noun	un examen médical
@@ -133,6 +145,7 @@ lx-fleuve-noun	L'Amazone est un fleuve d'Amérique du Sud.
 lx-flot-noun	J'ai reçu un flot de lettres.
 lx-fluide-noun	un fluide corporel
 lx-fois-noun	Je lui ai parlé pour la première fois il y a des années.
+lx-formule-noun	Je vais prendre la formule plat-dessert.
 lx-fourmi-noun	Une fourmi m'a piqué.
 lx-fourmi-noun	J'ai des fourmis dans les jambes.
 lx-foutu-adj	T'es foutu, mec !
@@ -141,19 +154,26 @@ lx-francais-adj	Il parle très bien le français.
 lx-franchir-verb	Des milliers de camions franchissent la frontière chaque jour.
 lx-frere-noun	Mon frère n'a rien fait.
 lx-gachis-noun	Quel gâchis !
+lx-gagner-verb	Je gagne 10 euros de l'heure.
 lx-gauche-noun	à votre gauche
 lx-glouton-noun	Le glouton est un animal solitaire.
 lx-gout-noun	Ils ont le même goût musical.
 lx-gouter-verb	Cette tarte goûte la cannelle.
+lx-grand-adj	un garçon grand et maigre
 lx-grandir-verb	Vous avez grandi où ?
 lx-gravite-noun	la gravité de la situation
+lx-grippe-noun	Sophie a eu une mauvaise grippe l'hiver dernier.
+lx-grippe-noun	Comment savoir si vous avez la grippe ou un rhume ?
 lx-guignol-noun	Quel guignol !
 lx-guignol-noun	Vas-tu arrêter de faire le guignol ?
 lx-guise-noun	Fais à ta guise.
 lx-hacher-verb	hacher la viande
 lx-hacher-verb	bœuf haché
+lx-heure-noun	C'est l'heure de partir.
+lx-horloge-noun	L'horloge de l'église sonne toutes les heures.
 lx-hosto-noun	Il a été transporté d'urgence à l'hosto.
 lx-humour-noun	Il n'a aucun sens de l'humour.
+lx-hyper-adv	Tu es hyper sympa !
 lx-imperissable-adj	un souvenir impérissable
 lx-important-adj	Il est important de se brosser les dents.
 lx-impossible-adj	Cet enfant est impossible !
@@ -161,11 +181,14 @@ lx-imprimerie-noun	L'invention de l'imprimerie est une des plus importantes de t
 lx-indifferent-adj	Je lui suis indifférent.
 lx-infonde-adj	La rumeur qu'il était mort se révéla infondée.
 lx-intelligence-noun	l'intelligence artificielle
+lx-interet-noun	Je ne vois vraiment pas l'intérêt de faire ça.
 lx-intestin-noun	gros intestin
 lx-intestin-noun	intestin grêle
 lx-involontairement-adv	Il a renversé le vase involontairement.
+lx-issue-noun	En cas de danger, empruntez l'issue de secours.
 lx-ivre-adj	ivre de bonheur
 lx-jambe-noun	J'ai mal à la jambe.
+lx-jaune-adj	Le citron est un fruit jaune.
 lx-la-adv	Je t'attendrai là.
 lx-la-adv	Je suis toujours là.
 lx-la-bas-adv	Ma maison est là-bas.
@@ -180,15 +203,18 @@ lx-longtemps-adv	C'était comme ça il y a longtemps, mais plus maintenant.
 lx-mademoiselle-noun	Bonjour, mademoiselle !
 lx-magique-adj	une baguette magique
 lx-magnetique-adj	un champ magnétique
-lx-malade-adj	Elle est si malade qu’elle ne peut pas venir.
 lx-maman-noun	Au revoir, maman, je t'appelle demain.
 lx-maman-noun	Ne pleure pas, mon chéri, maman est là.
 lx-manger-noun	Le manger est bon dans cette boulangerie.
 lx-manger-verb	J'ai mangé de la viande à midi.
+lx-manquer-verb	Tu me manques.
 lx-marcher-verb	Il marche au milieu de la rue.
 lx-maudit-adj	Mario est un maudit bon joueur.
+lx-mauvais-adj	Il a choisi la mauvaise réponse.
 lx-medieval-adj	le latin médiéval
+lx-meme-adj	Je l'ai acheté le même jour.
 lx-mener-verb	Louis va mener ce cours.
+lx-mesurer-verb	Il mesure 1,81 mètre.
 lx-miraculeux-adj	Ce fut une guérison miraculeuse.
 lx-monde-noun	C'est la plus belle fille du monde.
 lx-monnaie-noun	Gardez la monnaie.
@@ -197,14 +223,18 @@ lx-musee-noun	Tous les dimanches, nous allons au musée.
 lx-natation-noun	La natation est bonne pour la santé.
 lx-navet-noun	Quel navet, ce film !
 lx-neiger-verb	Il neige.
+lx-nuire-verb	Fumer nuit à la santé.
 lx-numerique-adj	un appareil photo numérique
-lx-offrir-verb	Chaque Noël je lui offre un livre.
+lx-occupe-adj	La place est occupée.
+lx-offrir-verb	Chaque Noël, je lui offre un livre.
+lx-ordinateur-noun	Elle est à l'ordinateur.
 lx-ordre-noun	par ordre alphabétique
 lx-os-noun	Le chien a enterré un os.
 lx-oublier-verb	Ne m'oublie pas.
+lx-pareil-adj	Je n'ai jamais vu une chose pareille.
 lx-parente-noun	J'ai de la parenté en Beauce.
+lx-parole-noun	la parole et l'écriture
 lx-part-noun	une grande part
-lx-parvenir-verb	Je suis parvenu à l'église.
 lx-pas-adv	Je ne sais pas.
 lx-pas-adv	Ma grande sœur n'habite pas avec nous.
 lx-passeport-noun	N'oublie pas ton passeport !
@@ -212,18 +242,22 @@ lx-passionnant-adj	Ce livre est passionnant.
 lx-patience-noun	Il faut de la patience pour apprendre une langue.
 lx-patin-noun	patin à glace
 lx-peche-noun	péché capital
+lx-peinture-noun	Il y a de belles peintures dans ce palais.
 lx-peser-verb	Je pèse 80 kilos.
 lx-petri-adj	Ce type est pétri d'orgueil.
-lx-physique-noun	Certaines personnes jugent les gens seulement sur leur physique.
+lx-peu-adv	Il est peu intelligent.
 lx-piston-noun	Pour trouver un boulot par ici, il faut avoir du piston.
 lx-plan-noun	un plan du métro
 lx-pleuvoir-verb	Il pleut.
+lx-plus-adv	Elle est plus belle que sa cousine.
 lx-pointe-adj	une noire pointée
 lx-pointe-adj	une blanche pointée
+lx-police-noun	police d'assurance
 lx-politique-adj	un parti politique
 lx-politique-noun	politique extérieure, politique étrangère
 lx-pomme-noun	Je mange une pomme.
 lx-pomme-noun	une tarte aux pommes
+lx-poser-verb	Puis-je vous poser une question ?
 lx-poulain-noun	La poulinière a mis bas un beau poulain.
 lx-pourquoi-adv	Pourquoi as-tu fait ça ?
 lx-precoce-adj	des pêches précoces
@@ -233,12 +267,14 @@ lx-prendre-verb	Prends ma main.
 lx-pres-adv	J'habite tout près.
 lx-pres-adv	J'habite près de l'épicerie.
 lx-present-noun	Il faut vivre dans le présent.
+lx-president-noun	Voici le nouveau président de l'association.
 lx-pret-adj	Je ne suis pas prêt.
 lx-proche-adj	L'épicerie est proche.
 lx-proche-adj	L'épicerie est proche de la boulangerie.
 lx-propre-adj	C'est ma propre maison.
 lx-puceau-adj	Il est toujours puceau.
 lx-puceau-adj	Elle est toujours pucelle.
+lx-puer-verb	Cet homme pue l'ail.
 lx-pulser-verb	pulser de l'air chaud
 lx-qualifier-verb	Notre équipe s'est qualifiée pour la finale.
 lx-rab-noun	Je peux avoir du rab ?
@@ -296,6 +332,7 @@ lx-soucier-verb	Il ne se soucie de rien.
 lx-souffler-verb	Souffle tes bougies !
 lx-souper-noun	Veuillez m'excuser, je serai en retard pour le souper.
 lx-souper-verb	J'ai hâte d'aller souper !
+lx-souvenir-noun	J'ai rapporté un souvenir de Paris.
 lx-souvenir-verb	Je me souviens de toi.
 lx-spatial-adj	une navette spatiale
 lx-speculer-verb	spéculer sur le coton

@@ -81,6 +81,8 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  "relâche", "palabre",
                  # Two words of about the same weight on one card: « le physique » and « la physique ».
                  "physique",
+                 # « Un beigne » is a doughnut in Québec, « une beigne » a slap in France.
+                 "beigne",
                  # Usito gives one form for a man or a woman.
                  "saltimbanque", "dirlo", "barjot",
                  "drag"}
@@ -126,7 +128,11 @@ NO_REGISTER = {("chef", "nom"), ("moquer", "verbe"), ("méchant", "adjectif"), (
                ("refait", "adjectif"),
                # Usito or the TLFi gives the word itself no label; « caca d'oie » is a plain colour name.
                ("gibet", "nom"), ("caca", "adjectif"),
-               ("parfaire", "verbe")}
+               ("parfaire", "verbe"),
+               # « Voire » is literary only in its old senses, and Usito gives « tracasser » no label.
+               ("voire", "adverbe"), ("tracasser", "verbe"),
+               # Each of its two meanings has its own region, and only the slap is informal.
+               ("beigne", "nom")}
 # Wiktionary has no label, or a stronger one than the word carries today.
 REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("dépuceler", "verbe"): "familier", ("grognasse", "nom"): "vulgaire",
@@ -227,7 +233,7 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("bull", "nom"): "familier", ("cuite", "nom"): "familier", ("sono", "nom"): "familier",
                   ("british", "adjectif"): "familier", ("galipette", "nom"): "familier",
                   ("jugeote", "nom"): "familier", ("self", "nom"): "familier", ("tacot", "nom"): "familier",
-                  ("carburer", "verbe"): "familier", ("beigne", "nom"): "familier", ("coltiner", "verbe"): "familier",
+                  ("carburer", "verbe"): "familier", ("coltiner", "verbe"): "familier",
                   ("casquer", "verbe"): "familier", ("esquinter", "verbe"): "familier", ("jeunot", "nom"): "familier",
                   ("patraque", "adjectif"): "familier", ("bringue", "nom"): "familier",
                   ("flambeur", "nom"): "familier", ("frisquet", "adjectif"): "familier", ("kiki", "nom"): "familier",
@@ -302,11 +308,15 @@ REGISTER_FIXES = {("truc", "nom"): "familier",
                   ("galopin", "nom"): "familier", ("jouissif", "adjectif"): "familier",
                   ("pouponner", "verbe"): "familier", ("déstresser", "verbe"): "familier",
                   ("resquilleur", "nom"): "familier", ("geignard", "adjectif"): "familier",
-                  ("docu", "nom"): "familier"}
+                  ("docu", "nom"): "familier", ("marrer", "verbe"): "familier",
+                  ("crétin", "nom"): "familier", ("bagarrer", "verbe"): "familier",
+                  ("coke", "nom"): "familier", ("black", "nom"): "familier", ("condo", "nom"): "familier"}
 # Said in France too.
 NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravoir", "verbe"),
              # Said in France: « le running », « un drugstore ».
-             ("drugstore", "nom"), ("running", "nom")}
+             ("drugstore", "nom"), ("running", "nom"),
+             # The doughnut is said in Québec and the slap in France.
+             ("beigne", "nom")}
 # Said in France, not in Québec: Usito or the OQLF marks them as French and European usage (F/E), in
 # every meaning the card shows, and no Québec source uses them so. Neither marks « mail » and « meuf »,
 # which rest on other descriptions of Québec French. Wiktionary's labels give no region, so without
@@ -328,7 +338,7 @@ FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin"
                ("moutard", "nom"), ("rouste", "nom"), ("troquet", "nom"), ("bidasse", "nom"),
                ("caillasse", "nom"), ("gazole", "nom"), ("citronnade", "nom"), ("dancing", "nom"),
                ("nurse", "nom"), ("groom", "nom"), ("gosse", "nom"), ("planton", "nom"),
-               ("mile", "nom"), ("yard", "nom"), ("tata", "nom"), ("came", "nom"), ("beigne", "nom"),
+               ("mile", "nom"), ("yard", "nom"), ("tata", "nom"), ("came", "nom"),
                ("baraka", "nom"), ("loubard", "nom"), ("bonniche", "nom"), ("serpillière", "nom"),
                ("sèche-linge", "nom"), ("lave-linge", "nom"), ("croche-pied", "nom"),
                ("pressing", "nom"), ("pull-over", "nom"), ("camping-car", "nom"), ("roller", "nom"),
@@ -360,11 +370,14 @@ FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin"
                ("cross", "nom"), ("coltiner", "verbe"), ("aérobic", "nom"), ("instit", "nom"), ("mixer", "nom"),
                ("acter", "verbe"), ("parpaing", "nom"), ("visionnage", "nom"), ("muser", "verbe"),
                ("nouba", "nom"), ("dînette", "nom"), ("pichenette", "nom"), ("intox", "nom"),
-               ("maréchaussée", "nom"), ("scanneur", "nom")}
+               ("maréchaussée", "nom"), ("scanneur", "nom"),
+               ("crève", "nom"), ("yaourt", "nom"), ("soja", "nom")}
 # Said in Québec only, though Wiktionary gives no region.
 QUEBEC_ONLY = {("carter", "verbe"), ("caller", "verbe"),
                # Only the taffy is on the card.
-               ("tire", "nom")}
+               ("tire", "nom"),
+               # Usito and the OQLF: « yogourt » in Québec, « yaourt » in France.
+               ("yogourt", "nom")}
 # Lexique writes every lemma in lower case. These cards show their capital; ids and fixes keep the
 # lower-case lemma.
 CAPITALISED = {"noël": "Noël", "das": "DAS"}
@@ -2000,7 +2013,6 @@ SYNONYM_FIXES = {
     # Informal, as their own cards say, which are of another word class.
     ("fou", "taré"): {"term": "taré", "register": "familier"},
     ("dingue", "cinglé"): {"term": "cinglé", "register": "familier"},
-    ("gauche", "empoté"): {"term": "empoté", "register": "familier"},
     ("cinglé", "taré"): {"term": "taré", "register": "familier"},
     ("cinglé", "dingue"): {"term": "dingue", "register": "familier"},
     ("cloche", "empoté"): {"term": "empoté", "register": "familier"},
@@ -2375,6 +2387,9 @@ SYNONYM_FIXES = {
     ("chausson", "savate"): {"term": "pantoufle"},
     ("ami", "adversaire"): {"term": "ennemi"},
     ("continuer", "terminer"): {"term": "arrêter"},
+    ("terminer", "continuer"): {"term": "commencer"},
+    ("affaire", "scandale"): None,
+    ("juste", "rien de plus"): None,
     ("suivre", "mener"): {"term": "précéder"},
     ("droit", "interdiction"): {"term": "devoir"},
     ("doucement", "durement"): {"term": "brusquement"},
@@ -2691,7 +2706,7 @@ SYNONYM_FIXES = {
     ("mater", "reluquer"): {"term": "reluquer", "register": "familier"},
     ("dégoûter", "débecter"): {"term": "débecter", "register": "familier"},
     ("peste", "chipie"): {"term": "chipie", "register": "familier"},
-    ("bazar", "souk"): {"term": "souk", "register": "familier"},
+    ("bazar", "souk"): {"term": "souk", "register": "familier", "region": "fr"},
     ("hilarant", "tordant"): {"term": "tordant", "register": "familier"},
     ("faculté", "fac"): {"term": "fac", "register": "familier"},
     ("sur-le-champ", "illico"): {"term": "illico", "register": "familier"},
@@ -2947,6 +2962,35 @@ SYNONYM_FIXES = {
     ("maid", "soubrette"): None,
     ("refoulement", "non-refoulement"): None,
     ("croquant", "gueux"): None,
+    # Words the app itself tells apart, or that fit only a later meaning of the card.
+    ("gauche", "empoté"): None,
+    # The doughnut and the slap are one card, so the label is written here.
+    ("beignet", "beigne"): {"term": "beigne", "region": "qc"},
+    ("sud", "midi"): None,
+    ("midi", "sud"): None,
+    ("proche", "près"): None,
+    ("loin", "éloigné"): None,
+    ("loin", "proche"): None,
+    ("suivant", "prochain"): None,
+    ("apprendre", "enseigner"): None,
+    ("apprendre", "instruire"): None,
+    ("gauche", "lourd"): None,
+    ("gauche", "maladroit"): None,
+    ("affaire", "société"): None,
+    ("affaire", "entreprise"): None,
+    ("souffrir", "supporter"): None,
+    ("larme", "goutte"): None,
+    ("soir", "soirée"): None,
+    ("matinée", "matin"): None,
+    ("étranger", "inconnu"): None,
+    ("métier", "emploi"): None,
+    ("métier", "travail"): None,
+    ("station-service", "station d’essence"): {"term": "station d'essence"},
+    ("instituteur", "maître d’école"): {"term": "maître d'école"},
+    ("foutre", "ficher"): {"term": "ficher", "register": "familier"},
+    ("turlupiner", "tracasser"): {"term": "tracasser"},
+    # Only the slap.
+    ("beigne", "baffe"): None,
 }
 # Examples are left out when the English swears or the French uses a word from tools/unlisted.tsv,
 # so cards a child may see stay clean. The swearing words themselves are unlisted cards.
@@ -3325,6 +3369,10 @@ WARNING_NOTES = {
     "bamboula": "Also feminine: la bamboula means “a wild party” (informal). Said of a person, « bamboula » is a racist slur.",
     "chien": "« Une chienne » is a female dog; said of a woman, it is a vulgar insult.",
     "chatte": "« Un chat » is the usual word for any cat.",
+    "handicapé": "« Personne handicapée » is preferred today: the noun on its own can offend.",
+    "étage": "In Québec, « le premier étage » is often the ground floor. In France, it is one floor up.",
+    "beigne": "« Un beigne » is the pastry, « une beigne » the slap.",
+    "garde-robe": "In Québec, a closet is usually masculine: « un garde-robe ».",
     "baiser": "As a verb, « baiser » is vulgar today: to kiss someone is « embrasser ».",
 }
 

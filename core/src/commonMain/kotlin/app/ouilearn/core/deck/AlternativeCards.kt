@@ -131,6 +131,7 @@ object AlternativeCards {
         "lx-espadrille-noun" to setOf("basket"),
         "lx-faible-noun" to setOf("fort"),
         "lx-faux-adv" to setOf("juste"),
+        "lx-final-noun" to setOf("finale"),
         "lx-flasher-verb" to setOf("craquer"),
         "lx-gonflant-adj" to setOf("lourd"),
         "lx-imbibe-adj" to setOf("blindé", "bleu"),

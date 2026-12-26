@@ -69,7 +69,9 @@ sealed interface RoundPlace {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RoundBar(name: String, onClose: () -> Unit, place: RoundPlace? = null, menu: List<MenuItem> = emptyList()) {
-    val shown = place.takeUnless { cornerOverview() }
+    // With very large text the score is two numbers alone, and “0 of 0” says nothing.
+    val unanswered = place is RoundPlace.Score && place.answered == 0
+    val shown = place.takeUnless { unanswered || cornerOverview() }
     val title = when (shown) {
         null -> name
         is RoundPlace.Question -> stringResource(Res.string.round_place, shown.position, shown.size)

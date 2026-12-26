@@ -161,6 +161,7 @@ import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.getPluralString
 import org.jetbrains.compose.resources.getString
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -318,6 +319,8 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         }
         File(out, "report.txt").writeText(report)
         println(report)
+        // A step that stops leaves its pages undrawn, so an empty list of text problems would say nothing about them.
+        assertTrue("Steps that could not run:\n" + errors.joinToString("\n"), errors.isEmpty())
     }
 
     /** Setup: the French to learn, the level with its check, the first word, and the pace. */

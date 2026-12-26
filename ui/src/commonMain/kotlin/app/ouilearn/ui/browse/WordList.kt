@@ -11,8 +11,6 @@
 
 package app.ouilearn.ui.browse
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -87,7 +85,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.EntryType
@@ -135,10 +132,12 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.menuState
+import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
+import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.saysInstead
 import app.ouilearn.ui.components.slidIn
@@ -209,7 +208,6 @@ import app.ouilearn.ui.res.today_practise
 import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
-import app.ouilearn.ui.theme.animSpring
 import app.ouilearn.ui.wordInPane
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
@@ -549,9 +547,9 @@ fun WordListScreen(
                                     .semantics { contentDescription = loadingLabel },
                             )
                         }
-                        // Rows slide into place as the search narrows, at the learner's animation speed.
-                        val fade = animSpring<Float>(stiffness = Spring.StiffnessMediumLow)
-                        val move = animSpring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntOffset.VisibilityThreshold)
+                        // Rows slide into place as a filter or the order changes. While something is typed the list
+                        // changes with each letter, and rows still on their way from the last one couldn't be read.
+                        val motion = rememberRowMotion().takeIf { animate && filter.query.isEmpty() && results?.filter?.query.isNullOrEmpty() }
                         app.ouilearn.ui.components.ScrollToTopOnReselect(listState)
                         // A new search, filter or order starts at the top of its list, once that list is shown.
                         var scrolledFor by remember { mutableStateOf(filter) }
@@ -637,7 +635,7 @@ fun WordListScreen(
                                     when (item) {
                                         is BrowseItem.Grammar -> {
                                             val g = item.word
-                                            Column(if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier) {
+                                            Column(moving(motion)) {
                                                 // Laid out like a card's row, and opens a page of its own like a card does.
                                                 ListItem(
                                                     content = { Text(fr(g.term), style = frenchRowStyle) },
@@ -652,7 +650,7 @@ fun WordListScreen(
                                             }
                                         }
                                         is BrowseItem.VerbForm -> {
-                                            Column(if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier) {
+                                            Column(moving(motion)) {
                                                 WordMenu(
                                                     word = { WordMenuState(item.entryId, item.form, canAdd = false, flag = null) },
                                                     onOpen = { openEntry(item, item.entryId) },
@@ -686,7 +684,7 @@ fun WordListScreen(
                                         is BrowseItem.Entry -> {
                                             val browseRow = item.browseRow
                                             val row = browseRow.row
-                                            Column(if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier) {
+                                            Column(moving(motion)) {
                                                 WordMenu(word = { row.menuState() }, onOpen = { openEntry(item, row.id) }) {
                                                     ListItem(
                                                         content = {

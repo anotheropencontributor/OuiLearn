@@ -79,7 +79,9 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.linesToSize
+import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
@@ -103,7 +105,6 @@ import app.ouilearn.ui.res.looked_up_title
 import app.ouilearn.ui.res.routine_remove
 import app.ouilearn.ui.settings.ChoiceRow
 import app.ouilearn.ui.theme.ExampleStyle
-import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
@@ -143,7 +144,7 @@ fun LookedUpScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, onMakeOwn: (String
             val hour = appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: return@PageScaffold
             val days = remember(words, hour) { StudyDay(hour).let { day -> words.groupBy { day.date(it.at) } }.values }
             val list = rememberLazyListState()
-            val animate = LocalAnimations.current
+            val motion = rememberRowMotion()
             LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(), bottomInset = LocalTabBarClearance.current) {
                 LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = tabPageBottom(Spacing.xl))) {
                     item(key = "keep") { LookUpsKeptRow(keeping, trailing = { Chevron() }) { vm.keep(it) } }
@@ -160,7 +161,7 @@ fun LookedUpScreen(onBack: () -> Unit, onOpen: (Any) -> Unit, onMakeOwn: (String
                     for (day in days) {
                         item(key = "day:${day.first().key}") { GroupHeading(noteDay(day.first().at), Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.m, bottom = Spacing.xs)) }
                         items(day, key = { it.key }) { row ->
-                            LookedUpWord(row, vm, open = beside && row.inPane == shown, (if (animate) Modifier.animateItem() else Modifier).padding(horizontal = Spacing.l - PLACE_INSET)) {
+                            LookedUpWord(row, vm, open = beside && row.inPane == shown, moving(motion).padding(horizontal = Spacing.l - PLACE_INSET)) {
                                 val name = row.inPane
                                 if (beside && wordPane != null && name != null) {
                                     wordPane.restart()

@@ -11,8 +11,6 @@
 
 package app.ouilearn.ui.reading
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -37,7 +35,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyGridItemScope
 import androidx.compose.foundation.lazy.grid.LazyGridItemSpanScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -77,7 +74,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -122,8 +118,10 @@ import app.ouilearn.ui.components.bleed
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.levelTitle
+import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
+import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.action_listen
@@ -187,10 +185,8 @@ import app.ouilearn.ui.res.reading_theme_literature
 import app.ouilearn.ui.res.reading_theme_rights
 import app.ouilearn.ui.res.reading_unread_only
 import app.ouilearn.ui.res.sidebar_search
-import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.animSpring
 import app.ouilearn.ui.today.knownWhy
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -306,12 +302,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
             ScrollToTopOnReselect(listState)
             // A filter or a level moves the texts that stay and fades the rest, as in Browse, rather
             // than swapping the whole list in one frame.
-            val animate = LocalAnimations.current
-            val fade = animSpring<Float>(stiffness = Spring.StiffnessMediumLow)
-            val move = animSpring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntOffset.VisibilityThreshold)
-            @Composable
-            fun LazyGridItemScope.motion(): Modifier =
-                if (animate) Modifier.animateItem(fadeInSpec = fade, placementSpec = move, fadeOutSpec = fade) else Modifier
+            val motion = rememberRowMotion()
             LazyGridScrollCueBox(
                 state = listState,
                 fadeColor = MaterialTheme.colorScheme.background,
@@ -327,7 +318,7 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                     horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
                 ) {
                     item(key = TOP_ROW, span = FullLine) {
-                        Row(motion(), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
+                        Row(moving(motion), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalAlignment = Alignment.CenterVertically) {
                             SearchDoor(stringResource(Res.string.sidebar_search), onSearch, Modifier.weight(1f), oneLine = true)
                             LevelButton(Level.valueOf(shownLevel), ui.level) { shownLevel = it.name }
                             if (!side) FiltersButton(filter.count) { filtersOpen = true }
@@ -335,12 +326,12 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                     }
                     if (first != null) {
                         item(key = "first-${first.id}", span = FullLine) {
-                            FirstText(first, positions[first.id].takeIf { first in unfinished }, ui.known[first.id].takeIf { first == mostKnown }, listen, motion()) { onOpen(first.id) }
+                            FirstText(first, positions[first.id].takeIf { first in unfinished }, ui.known[first.id].takeIf { first == mostKnown }, listen, moving(motion)) { onOpen(first.id) }
                         }
                     }
                     if (others.isNotEmpty()) {
                         item(key = "unfinished", span = FullLine) {
-                            Column(motion().bleed(PLACE_INSET)) {
+                            Column(moving(motion).bleed(PLACE_INSET)) {
                                 others.forEachIndexed { i, text ->
                                     if (i > 0) PlaceDivider()
                                     PlaceRow(null, fr(text.title), positions[text.id]?.let { placeIn(text, it) }, { onOpen(text.id) }, french = true)
@@ -355,20 +346,20 @@ fun ReadingList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                         }
                     }
                     if (browsing && (own.isNotEmpty() || onAdd != null)) {
-                        item(key = OWN_ROW, span = FullLine) { OwnHeader(ui.own.isEmpty(), onAdd, motion()) }
+                        item(key = OWN_ROW, span = FullLine) { OwnHeader(ui.own.isEmpty(), onAdd, moving(motion)) }
                         // Their cards differ more than the others, so a row of them is given one height.
                         items(own.chunked(columns), key = { it.first().id }, span = { FullLine() }) { row ->
-                            Row(motion().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
+                            Row(moving(motion).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(CARD_GAP)) {
                                 for (text in row) ReadingCard(text, read = text.id in read, position = positions[text.id], Modifier.weight(1f).fillMaxHeight()) { onOpen(text.id) }
                                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
                     }
                     item(key = LEVEL_ROW, span = FullLine) {
-                        LevelHeader(Level.valueOf(shownLevel), atLevel, read, matches = if (browsing) null else shown.size, motion())
+                        LevelHeader(Level.valueOf(shownLevel), atLevel, read, matches = if (browsing) null else shown.size, moving(motion))
                     }
                     items(shown, key = { it.id }) { text ->
-                        Box(motion()) {
+                        Box(moving(motion)) {
                             ReadingCard(text, read = text.id in read, position = positions[text.id]) { onOpen(text.id) }
                         }
                     }

@@ -187,7 +187,7 @@ fun isTaskRoute(route: Any): Boolean = when (route) {
 /** Whether the screen stays on over [route] when the learner asked for that. The study and reading pages see to it themselves. */
 internal fun staysOn(route: Any): Boolean = when (route) {
     is LessonRoute, is SituationRoute, is MistakeRoute, is GrammarPointRoute -> true
-    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> true
+    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> true
     else -> false
 }
 

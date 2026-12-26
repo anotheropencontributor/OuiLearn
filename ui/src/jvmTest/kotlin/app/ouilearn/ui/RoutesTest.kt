@@ -13,6 +13,7 @@ package app.ouilearn.ui
 
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -27,5 +28,12 @@ class RoutesTest {
         val pages = named("OuiLearnNavHost.kt", """(?m)^ +(?:screen|composable)<(\w+Route)>""")
         assertTrue("Only ${routes.size} routes read", routes.size > 50)
         assertEquals(routes.sorted(), pages.sorted())
+    }
+
+    /** "What would you say?" can be opened for one situation, and is a trainer like the others either way. */
+    @Test
+    fun theScreenStaysOnInTheTrainers() {
+        for (route in listOf(PractiseRoute(), PractiseRoute("thank"), TriageRoute)) assertTrue("$route", staysOn(route))
+        assertFalse(staysOn(TodayRoute))
     }
 }

@@ -29,8 +29,10 @@ lx-apprehender-verb	Le malfaiteur a été appréhendé en douceur.
 lx-aprem-noun	Bon aprèm !
 lx-assister-verb	Nous assistons au match.
 lx-attendu-adj	La tournée en France de ce groupe de rock est très attendue.
+lx-attribution-noun	Je suis désolé, mais cela ne fait pas partie de mes attributions.
 lx-aussi-adv	Moi aussi.
 lx-aussi-adv	Il est aussi grand que moi.
+lx-aviateur-noun	L'aviateur a réussi à quitter son avion juste avant le crash.
 lx-baguette-noun	J'achète une baguette tous les jours.
 lx-barbe-noun	Il a une barbe bien fournie.
 lx-barbe-noun	Je vais peut-être me laisser pousser la barbe.
@@ -53,7 +55,6 @@ lx-cacher-verb	Où as-tu caché mon cadeau ?
 lx-cajou-noun	Le fruit de l'anacardier est la noix de cajou.
 lx-capituler-verb	Les nazis ont été contraints de capituler.
 lx-car-noun	Les élèves vont à l'école en car.
-lx-carambolage-noun	Les carambolages sont des accidents typiques d'une vitesse excessive et d'un trafic dense. On en voit surtout sur les autoroutes.
 lx-casse-croute-noun	On fait la pause casse-croûte.
 lx-casse-croute-noun	Tu as prévu les casse-croûtes pour la route ?
 lx-casse-pipe-noun	Ils vont au casse-pipe.
@@ -64,8 +65,10 @@ lx-chaine-noun	Pouvez-vous changer de chaîne, s'il vous plaît ?
 lx-chaleur-noun	Il craint la chaleur.
 lx-chamailler-verb	Arrêtez de vous chamailler !
 lx-chamailler-verb	Mes enfants ne s'entendent pas du tout ; ils ne font que se chamailler.
+lx-chatouilleux-adj	Fais attention, il est chatouilleux sur ce sujet.
 lx-chaud-adj	Attention, la poêle est chaude !
 lx-chercher-verb	Je cherche du boulot.
+lx-chiffonner-verb	Il y a quelque chose qui me chiffonne dans cette affaire.
 lx-chlinguer-verb	Ça chlingue ici, faut ouvrir les fenêtres, les mecs.
 lx-choper-verb	Il s'est fait choper par les flics en sortant de chez lui.
 lx-chronique-adj	Elle souffre d'une maladie chronique.
@@ -74,6 +77,8 @@ lx-ciel-noun	Le ciel est bleu.
 lx-clair-adj	bleu clair
 lx-cliquer-verb	Cliquez sur le bouton rouge.
 lx-combien-adv	C'est combien ?
+lx-compiler-verb	Je n'arrive pas à compiler ce programme…
+lx-compiler-verb	Peux-tu compiler ces documents pour moi ?
 lx-comprendre-verb	Je ne comprends pas.
 lx-contenir-verb	Cette salle peut contenir deux cents personnes.
 lx-convertir-verb	Elle s'est convertie à l'islam.
@@ -88,6 +93,7 @@ lx-croire-verb	Je crois que c'est vrai.
 lx-cuisine-noun	Papa est dans la cuisine.
 lx-deboire-noun	C'est une affaire qui ne lui a donné que des déboires.
 lx-debouche-noun	Ce produit a trouvé un débouché aux États-Unis.
+lx-deche-noun	Je suis dans la dèche.
 lx-decider-verb	J'ai décidé d'aller à Paris pour l'été.
 lx-decoller-verb	Cela m'a pris beaucoup de temps de décoller toutes les affiches.
 lx-deja-adv	As-tu déjà visité la Suisse ?
@@ -95,6 +101,7 @@ lx-demain-adv	On se voit demain.
 lx-demain-adv	Demain, c'est dimanche.
 lx-demarrer-verb	Démarre la voiture !
 lx-denouement-noun	Le dénouement de la pièce m'a surpris.
+lx-departager-verb	Le maire, par son vote, a départagé le conseil municipal.
 lx-depecher-verb	Je me dépêche.
 lx-deplacer-verb	Il se déplace en bus.
 lx-dernier-adj	Il est parti le mois dernier.
@@ -115,13 +122,17 @@ lx-durer-verb	Un match de football dure 90 minutes.
 lx-ecouter-verb	J'écoute la radio.
 lx-emmerde-noun	Il va avoir des emmerdes.
 lx-emprunter-verb	J'ai emprunté un livre à la bibliothèque.
+lx-enclin-adj	Il est enclin à la rêverie.
+lx-enclin-adj	Il est enclin à suivre son maître.
 lx-energie-noun	l'énergie solaire
 lx-enfouir-verb	Il enfouit son visage dans ses mains.
+lx-entonnoir-noun	Je remplis la bouteille à l'aide d'un entonnoir.
 lx-espace-noun	Je manque d'espace.
 lx-esperer-verb	J'espère réussir.
 lx-esperer-verb	J'espère qu'il viendra bientôt.
 lx-essai-noun	Il a gagné après plusieurs essais.
 lx-essai-noun	Elle a marqué son deuxième essai du match.
+lx-etau-noun	L'étau se resserre.
 lx-eveille-adj	Après être resté éveillé toute la nuit, il est maintenant très fatigué.
 lx-examen-noun	un examen médical
 lx-expres-adv	Je ne l'ai pas fait exprès.
@@ -150,6 +161,7 @@ lx-francais-adj	Il parle très bien le français.
 lx-franchir-verb	Des milliers de camions franchissent la frontière chaque jour.
 lx-frere-noun	Mon frère n'a rien fait.
 lx-fuite-noun	Il y a une fuite dans la salle de bains.
+lx-fuiter-verb	Ça a fuité sur les réseaux.
 lx-gachis-noun	Quel gâchis !
 lx-gagner-verb	Je gagne 10 euros de l'heure.
 lx-gauche-noun	à votre gauche
@@ -166,6 +178,7 @@ lx-guignol-noun	Vas-tu arrêter de faire le guignol ?
 lx-guise-noun	Fais à ta guise.
 lx-hameau-noun	Ils habitent un hameau de quelques maisons.
 lx-heure-noun	C'est l'heure de partir.
+lx-homologue-noun	Le ministre s'est entretenu avec son homologue français.
 lx-horloge-noun	L'horloge de l'église sonne toutes les heures.
 lx-humour-noun	Il n'a aucun sens de l'humour.
 lx-hyper-adv	Tu es hyper sympa !
@@ -234,6 +247,8 @@ lx-peinture-noun	Il y a de belles peintures dans ce palais.
 lx-peser-verb	Je pèse 80 kilos.
 lx-petit-adj	un petit garçon
 lx-petri-adj	Ce type est pétri d'orgueil.
+lx-pieuter-verb	Bonne nuit à tous, je vais me pieuter !
+lx-pieuter-verb	Depuis que je me suis fait virer par mes vieux, je pieute chez ma copine.
 lx-piston-noun	Pour trouver un boulot par ici, il faut avoir du piston.
 lx-plan-noun	un plan du métro
 lx-pleuvoir-verb	Il pleut.
@@ -324,6 +339,7 @@ lx-tantot-adv	On le voit tantôt.
 lx-tantot-adv	Il était tantôt adulé, tantôt critiqué.
 lx-tape-a-l-oeil-adj	C'est un peu trop tape-à-l'œil comme couleur, tu ne trouves pas ?
 lx-tata-noun	Les enfants, aujourd'hui on va voir tata !
+lx-terminal-adj	Le cancer est en phase terminale.
 lx-terrien-adj	C'est un propriétaire terrien.
 lx-territorial-adj	Le rouge-gorge est un oiseau territorial.
 lx-tete-noun	J'ai mal à la tête.
@@ -360,3 +376,4 @@ lx-voir-verb	Je vois ma mère là-bas.
 lx-voire-adv	C'est difficile, voire impossible.
 lx-vouloir-verb	Je veux voir le soleil.
 lx-vrai-adj	C'est vrai ?
+lx-zoner-verb	On a retrouvé la fugueuse, elle zonait sur les quais.

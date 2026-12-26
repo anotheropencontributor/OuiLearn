@@ -195,7 +195,7 @@ TOPICS = [
               [X("J'ai acheté une nouvelle paire de baskets.", "I bought a new pair of trainers.")], region="fr",
               notes="In Québec: des espadrilles. One shoe is une basket."),
             W("sandale", "sandale", "A2", ["sandal"], "f", "nom",
-              [X("Il fait chaud, je mets des sandales.", "It's hot, I'm wearing sandals.")]),
+              [X("Il fait chaud, je mets des sandales.", "It's hot, so I'm putting on sandals.")]),
             W("cordonnier", "cordonnier", "B1", ["shoe repairer, cobbler"], "m", "nom",
               [X("J'ai porté mes bottes chez le cordonnier.", "I took my boots to the shoe repairer.")]),
             E("ca-fait-combien", "ça fait combien ?", "A1", ["how much is that?", "how much does that come to?"],
@@ -1325,8 +1325,8 @@ TOPICS = [
               [X("J'ai le seum, on a perdu en finale.", "I'm gutted, we lost in the final.", "fr")],
               type="expression", register="populaire", region="fr",
               synonyms=[A("être dégoûté", "familier"), A("avoir les boules", "familier", "fr")],
-              notes="From Arabic for 'poison'. It started in suburban youth speech and is now heard from most "
-                    "people under forty in France, but it still sounds like slang."),
+              notes="From Arabic for 'poison'. It started in suburban youth speech and is now common "
+                    "among younger people in France, but it still sounds like slang."),
             E("c-est-chaud", "c'est chaud", "B1", ["it's tough, it's tricky", "it's risky"],
               [X("Finir avant vendredi, ça va être chaud.", "Finishing before Friday is going to be tough.", "fr")],
               register="familier", region="fr", synonyms=[A("c'est compliqué"), A("c'est pas gagné", "familier")],

@@ -510,7 +510,7 @@ WOMEN_ORIGINALS = [
         glossary=[("paria", "pariah, outcast"), ("fonctions", "offices, roles"), ("chair", "flesh"), ("pourriture", "rot"),
                   ("cendre", "ash"), ("cloître", "cloister, convent"), ("macérer", "to mortify (by penance)"), ("macère", "mortify (macérer)"),
                   ("entrailles", "womb, insides"), ("mutilé", "maimed (mutiler)"), ("desséchés", "withered, dried up"),
-                  ("rémission", "forgiveness"), ("annexe", "annex, appendage"), ("faire cas de", "to pay heed to"),
+                  ("rémission", "forgiveness"), ("annexe", "appendage"), ("faire cas de", "to pay heed to"),
                   ("constaté", "established (constater)"), ("pusillanime", "timid, faint-hearted"), ("capricieux", "capricious"),
                   ("volontaire", "wilful, headstrong"), ("affranchissez", "free, set free (affranchir)"), ("pas de suite dans les idées", "no consistency in one's ideas")],
         note="Flora Tristan (1803-1844), born in Paris to a Peruvian father, fled a violent husband who later shot and wounded her, and became a writer and activist. Her Union ouvrière (1843) calls on workers in every trade to form a single union, five years before Marx and Engels's Communist Manifesto, and its third chapter argues that the workers' cause and women's cause are one. The « […] » mark cuts. In the part left out before « Ouvriers, en 91 », she shows how the « proletarians », despised before 1789, proved their worth once they had rights. She writes « en 91 » because the Declaration of 1789 stands at the head of the constitution of 1791. She died on a speaking tour of French towns; workers paid for her grave in Bordeaux. The painter Paul Gauguin was her grandson.",

@@ -788,7 +788,7 @@ A1 = [
         "and the x of « deux ». Four consonants are often said: c, r, f, and l, the ones in the English word 'careful'. You hear them in « avec », "
         "« bonjour », « neuf », and « hôtel ». An -e at the end is silent too, but you say the consonant before it: « anglais » ends in a vowel, "
         "« anglaise » in a z sound.",
-        "lettre fin prénom hôtel ami petit grand étudiant avec",
+        "lettre fin prénom monsieur hôtel ami petit grand étudiant",
         [
             ("Comment ça se prononce ?", "How is it pronounced?", "Ask this when you can read a word but don't know how to say it."),
             ("Ça s'écrit avec un t à la fin.", "It's spelled with a t at the end."),
@@ -1397,7 +1397,7 @@ A2 = [
             gap("Il n'y a ___ dans la rue.", "There's nobody in the street.", ["personne", "rien", "jamais"], "personne",
                 "'Nobody' is « ne… personne ». « Rien » is 'nothing', and « jamais » is 'never'."),
             gap("Désolé, il n'y a ___ de pain.", "Sorry, there's no bread left.", ["plus", "jamais", "personne"], "plus",
-                "None left is « ne… plus ». After a negative, du becomes de."),
+                "'None left' is « ne… plus ». After a negative, du becomes de."),
             reply("Tu veux quelque chose ?", "Do you want anything?", ["Non, rien, merci.", "Non, personne, merci.", "Non, jamais, merci."],
                   "Non, rien, merci.", "No, nothing, thanks.", "« Quelque chose » is 'something', and its opposite is « rien ». « Personne » is the opposite of « quelqu'un », and « jamais » is 'never'."),
             build("Je n'ai jamais pris l'avion.", "I've never flown.", extra=["pas"],
@@ -2861,7 +2861,7 @@ B2 = [
         ],
         [
             ("Nora", "Je suis désolée que tu aies attendu si longtemps.", "I'm sorry you waited so long."),
-            ("Fabien", "Ce n'est rien. Je suis surtout content que tu sois arrivée sans problème.", "It's nothing. I'm mostly glad you got here safely."),
+            ("Fabien", "Ce n'est rien. Je suis surtout content que tu sois arrivée sans problème.", "It's nothing. I'm just glad you got here safely."),
             ("Nora", "Le train s'est arrêté une heure. Je ne pense pas qu'ils aient donné d'explication.", "The train stopped for an hour. I don't think they gave any explanation."),
             ("Fabien", "Classique. Allez, viens, il faut qu'on soit rentrés avant la pluie.", "Typical. Come on, we need to be home before the rain."),
         ],

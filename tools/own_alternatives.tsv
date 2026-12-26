@@ -1354,7 +1354,7 @@ lx-decreter-verb	ordonner
 lx-decroitre-verb	diminuer | baisser	croître | augmenter
 lx-decryptage-noun	décodage	cryptage
 lx-decrypter-verb	déchiffrer	
-lx-decu-adj		enchanté
+lx-decu-adj		satisfait
 lx-dedaigner-verb	mépriser	apprécier
 lx-dedaigneux-adj	méprisant	respectueux
 lx-dedain-noun	mépris	admiration | respect
@@ -1731,7 +1731,6 @@ lx-donner-verb	offrir	recevoir
 lx-donneur-noun		receveur
 lx-dormant-adj	stagnant	courant
 lx-dorsal-adj		ventral
-lx-dos-noun		ventre
 lx-doucement-adv		fort
 lx-douceur-noun		violence
 lx-doue-adj	talentueux	
@@ -1905,7 +1904,7 @@ lx-emprunte-adj	gauche	naturel
 lx-en-cas-noun	collation | casse-croûte	
 lx-encadrement-noun	cadre	
 lx-enchainement-noun	succession	
-lx-enchante-adj	ravi	déçu
+lx-enchante-adj	ravi	
 lx-enchanteur-adj	charmant | ravissant	
 lx-enchanteur-noun	magicien | sorcier	
 lx-encoche-noun	entaille	
@@ -4602,7 +4601,7 @@ lx-saper-verb	miner	renforcer
 lx-saquer-verb	virer	embaucher
 lx-satisfaction-noun		insatisfaction | mécontentement
 lx-satisfaire-verb	contenter	décevoir
-lx-satisfait-adj		mécontent | insatisfait
+lx-satisfait-adj		mécontent | insatisfait | déçu
 lx-saugrenu-adj		sensé
 lx-saut-noun	bond	
 lx-sauvagerie-noun	cruauté | brutalité	
@@ -5148,7 +5147,6 @@ lx-ventilation-noun	aération
 lx-ventiler-verb	aérer	
 lx-ventilo-noun	ventilateur	
 lx-ventral-adj		dorsal
-lx-ventre-noun		dos
 lx-venue-noun		départ
 lx-veracite-noun	vérité | authenticité	fausseté
 lx-verbal-adj	oral	écrit

@@ -888,6 +888,11 @@ FRENCH_WORDS = re.compile(r"\b(le|la|les|un|une|de|du|des|et|est|je|tu|il|elle|o
 SYNONYM_FIXES = {
     # Too narrow, too strong, or another thing than what the everyday word means.
     ("traduire", "interpréter"): None,
+    ("travail", "turbin"): None,
+    ("ventre", "dos"): None,
+    ("dos", "ventre"): None,
+    ("déçu", "enchanté"): None,
+    ("enchanté", "déçu"): None,
     ("juge", "arbitre"): None,
     ("ouvrier", "opérateur"): None,
     ("célibataire", "fiancé"): None,

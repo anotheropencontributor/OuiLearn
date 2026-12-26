@@ -319,7 +319,7 @@ LESSONS = [
             reply("Il faudrait peut-être partir plus tôt pour éviter les bouchons.", "Maybe we should leave earlier to avoid the traffic.",
                   ["C'est pas faux.", "C'est pas donné.", "Bravo, c'est malin !"], "C'est pas faux.",
                   "Fair point.", "« C'est pas faux » agrees in a relaxed way. « C'est pas donné » means it's expensive, and « Bravo, c'est malin ! » would tell the other person they'd done something stupid."),
-            reply("J'apprends que la réunion est annulée. Merci de m'avoir prévenu, surtout !",
+            reply("J'apprends que la réunion est annulée. Merci de m'avoir prévenu, hein !",
                   "I've just found out that the meeting's cancelled. Thanks so much for letting me know!",
                   ["Désolé, ça m'est complètement sorti de la tête.", "De rien, c'est tout à fait normal.",
                    "Avec plaisir, je suis toujours là pour toi."], "Désolé, ça m'est complètement sorti de la tête.",
@@ -348,7 +348,7 @@ LESSONS = [
             section("Mock politeness", "La fausse politesse",
                     "Over-polite phrasing can be a reproach: « Merci de m'avoir prévenu… » to someone who didn't.",
                     [
-                        ("Merci de m'avoir prévenu, surtout.", "Thanks for letting me know, really. (you didn't)"),
+                        ("Merci de m'avoir prévenu, hein !", "Thanks so much for letting me know! (you didn't)"),
                         ("Je t'en prie, fais comme chez toi.", "Please, make yourself at home. (when someone is too relaxed)"),
                         ("Tu es d'une ponctualité remarquable.", "Your punctuality is remarkable. (to someone late)"),
                     ]),
@@ -847,7 +847,7 @@ LESSONS = [
                     [
                         ("En réponse à votre courrier du 4 mai, je vous adresse les pièces demandées.", "In reply to your letter of 4 May, I am sending the documents requested."),
                         ("Je vous serais reconnaissant de bien vouloir réexaminer mon dossier.", "I would be grateful if you would review my file again."),
-                        ("Je reste à votre disposition pour tout renseignement complémentaire.", "I am at your disposal should you need any further information."),
+                        ("Je reste à votre disposition pour tout renseignement complémentaire.", "I am available should you need any further information."),
                     ]),
         ],
     ),

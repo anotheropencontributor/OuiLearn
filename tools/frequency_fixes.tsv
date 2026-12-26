@@ -1719,7 +1719,7 @@ moteur	nom	engine, motor; driving force
 participer	verbe	to take part (participer à: in), to participate; to contribute (to a cost)
 parole	nom	word, remark; speech (the power to speak); (les paroles) lyrics; word, promise (donner sa parole)
 présent	nom	the present; present tense; (literary) gift, present
-réduire	verbe	to reduce, to cut; (réduire à) to reduce to
+réduire	verbe	to reduce, to cut
 démarrer	verbe	to start, to start up (an engine or a computer); to get started, to set off
 déplacer	verbe	to move, to shift; (se déplacer) to move around, to get around, to travel; to relocate
 remonter	verbe	to go back up, to come back up; to rise again; to wind up (a clock); (remonter à) to date back to
@@ -2033,7 +2033,7 @@ capote	nom	(informal) condom; soft top (of a car); greatcoat
 # A meaning that is informal or pejorative says so where the others are not.
 politicien	nom	(sometimes pejorative) politician
 jouable	adjectif	playable; (informal) feasible
-minable	adjectif	(informal) lousy, stinky, rubbish; miserable, pathetic
+minable	adjectif	(informal) lousy, rubbish; miserable, pathetic
 cash	adverbe	in cash (of paying); (France) bluntly, directly, straight up
 fabriquer	verbe	to make, to build, to manufacture; to fabricate; (informal) to be up to
 os	nom	bone; (informal, il y a un os) snag, hitch
@@ -3335,7 +3335,7 @@ suçon	nom	(France, informal) love bite, hickey; (Québec) lollipop
 jouissif	adjectif	hugely enjoyable, delightful, thrilling
 ornement	nom	ornament, embellishment, decoration
 arête	nom	fishbone; ridge, crest (of a mountain); edge
-gobelin	nom	goblin; (les Gobelins) Gobelins tapestry
+gobelin	nom	goblin; Gobelins tapestry
 exténuer	verbe	to exhaust, to wear out
 garou	nom	(loup-garou) werewolf; spurge flax (plant)
 bonnement	adverbe	(tout bonnement) quite simply, purely and simply
@@ -11646,3 +11646,4 @@ pathologie	nom	disease, condition; pathology
 éjectable	adjectif	ejectable; (siège éjectable) ejector seat (UK), ejection seat (US)
 côtelé	adjectif	ribbed; (velours côtelé) corduroy
 stérilet	nom	coil, IUD (contraceptive device)
+muscler	verbe	to build up, to strengthen (a part of the body); (se muscler) to build up one's muscles

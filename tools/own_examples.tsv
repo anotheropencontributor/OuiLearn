@@ -90,6 +90,7 @@ lx-absence-noun	Personne n'a remarqué mon absence.	Nobody noticed my absence.
 lx-absent-adj	Deux élèves sont absents aujourd'hui.	Two pupils are absent today.
 lx-absenteisme-noun	L'absentéisme augmente toujours en hiver.	Absenteeism always goes up in winter.
 lx-absenter-verb	Je dois m'absenter une heure.	I have to leave for an hour.
+lx-absinthe-noun	Les poètes de l'époque buvaient de l'absinthe au café.	The poets of the time drank absinthe in cafés.
 lx-absinthe-noun	L'absinthe est une plante très amère.	Wormwood is a very bitter plant.
 lx-absolu-adj	J'ai une confiance absolue en elle.	I have absolute trust in her.
 lx-absolument-adv	C'est absolument vrai.	It's absolutely true.
@@ -143,6 +144,7 @@ lx-accidente-adj	Le terrain est trop accidenté pour un vélo.	The ground is too
 lx-accidentel-adj	Il s'agit d'une mort accidentelle.	It was an accidental death.
 lx-accidentellement-adv	J'ai accidentellement supprimé tout le dossier.	I accidentally deleted the whole folder.
 lx-accidenter-verb	Il a accidenté la voiture de location en reculant.	He damaged the hire car while reversing.
+lx-acclamation-noun	Les acclamations du public ont couvert sa voix.	The cheers of the crowd drowned out her voice.
 lx-acclamation-noun	Le maire a été élu par acclamation.	The mayor was elected by acclamation.
 lx-acclamer-verb	La foule acclamait les vainqueurs.	The crowd was cheering the winners.
 lx-acclimater-verb	On a acclimaté cette plante à notre région.	This plant has been acclimatised to our region.
@@ -594,7 +596,7 @@ lx-allumer-verb	Elle a allumé une bougie.	She lit a candle.
 lx-allumette-noun	Il reste une seule allumette dans la boîte.	There's only one match left in the box.
 lx-allumeur-noun	Le garagiste a remplacé l'allumeur.	The mechanic replaced the distributor.
 lx-allure-noun	Ce chapeau te donne une allure de détective.	That hat gives you the look of a detective.
-lx-allusion-noun	Il a fait allusion à son âge.	He made an allusion to his age.
+lx-allusion-noun	Il a fait allusion à son âge.	He made a reference to his age.
 lx-almanach-noun	D'après l'almanach, l'hiver sera doux.	According to the almanac, the winter will be mild.
 lx-alors-adv	Il pleut, alors je reste à la maison.	It's raining, so I'm staying at home.
 lx-alouette-noun	Le chant de l'alouette annonce le matin.	The song of the lark announces the morning.
@@ -825,6 +827,7 @@ lx-anneau-noun	Il porte un anneau en argent.	He wears a silver ring.
 lx-annee-lumiere-noun	Cette étoile est à dix années-lumière de la Terre.	This star is ten light years from Earth.
 lx-annee-noun	Je pars en France l'année prochaine.	I'm going to France next year.
 lx-annexe-adj	La bibliothèque est dans le bâtiment annexe.	The library is in the adjoining building.
+lx-annexe-noun	Les archives se trouvent dans l'annexe du musée.	The archives are in the museum's annexe.
 lx-annexe-noun	Vous trouverez le plan en annexe.	You'll find the map in the appendix.
 lx-annexer-verb	L'empereur a annexé trois petits royaumes.	The emperor annexed three small kingdoms.
 lx-annihilation-noun	Le héros empêche l'annihilation de la planète.	The hero prevents the annihilation of the planet.
@@ -1375,6 +1378,8 @@ lx-attrapeur-noun	Un attrapeur de rêves est accroché au-dessus de son lit.	A d
 lx-attrayant-adj	Le prix est attrayant, mais la qualité est moyenne.	The price is attractive, but the quality is average.
 lx-attribuer-verb	Le jury lui a attribué le premier prix.	The jury awarded her first prize.
 lx-attribut-noun	Dans « Paul est grand », « grand » est l'attribut du sujet.	In "Paul is tall", "tall" is the complement of the subject.
+lx-attribution-noun	L'attribution du prix a surpris tout le monde.	The awarding of the prize surprised everyone.
+lx-attribution-noun	Je suis désolé, mais cela ne fait pas partie de mes attributions.	I'm sorry, but that doesn't fall under my remit.
 lx-attrister-verb	Cette nouvelle nous a tous attristés.	This news saddened us all.
 lx-atypique-adj	Il a suivi un parcours atypique.	He has followed an atypical path.
 lx-au-dehors-adv	Il fait plus frais au-dehors.	It's cooler outside.
@@ -1530,6 +1535,7 @@ lx-aveuglement-adv	Ne signe rien aveuglément.	Don't sign anything blindly.
 lx-aveuglement-noun	Dans son aveuglement, il n'a pas vu la trahison venir.	In his blindness, he didn't see the betrayal coming.
 lx-aveugler-verb	Les phares d'en face m'ont aveuglé.	The oncoming headlights blinded me.
 lx-aviaire-adj	La grippe aviaire inquiète les éleveurs.	Bird flu is worrying farmers.
+lx-aviateur-noun	L'aviateur a réussi à quitter son avion juste avant le crash.	The pilot managed to bail out of his plane just before it crashed.
 lx-aviation-noun	L'aviation a fait d'énormes progrès au vingtième siècle.	Aviation made enormous progress in the twentieth century.
 lx-avide-adj	Il est avide de connaissances.	He's eager for knowledge.
 lx-avidite-noun	Son avidité lui a fait perdre tous ses amis.	His greed cost him all his friends.
@@ -2357,8 +2363,8 @@ lx-boulanger-noun	Le boulanger se lève très tôt.	The baker gets up very early
 lx-boulangerie-noun	La boulangerie ouvre à sept heures.	The bakery opens at seven o'clock.
 lx-bouleau-noun	L'écorce du bouleau est blanche.	The bark of the birch tree is white.
 lx-bouledogue-noun	Un bouledogue ronfle dans son panier.	A bulldog is snoring in its basket.
-lx-bouler-verb	Je voulais l'aider, mais il m'a envoyé bouler.	I wanted to help him, but he sent me packing.	fr
 lx-bouler-verb	Le ballon a boulé jusqu'en bas de la pente.	The ball rolled all the way down the slope.
+lx-bouler-verb	Je voulais l'aider, mais il m'a envoyé bouler.	I wanted to help him, but he sent me packing.	fr
 lx-boulet-noun	On voit encore un boulet dans le mur du fort.	You can still see a cannonball in the wall of the fort.
 lx-boulette-noun	Il lançait des boulettes de papier en classe.	He used to throw little balls of paper in class.
 lx-boulevard-noun	Le café est de l'autre côté du boulevard.	The café is on the other side of the boulevard.
@@ -2618,7 +2624,7 @@ lx-buffle-noun	Des buffles se baignent dans la rivière.	Buffalo are bathing in 
 lx-bug-noun	Un bug bloque l'application depuis hier.	A bug has been blocking the app since yesterday.
 lx-buggy-noun	Ils ont traversé les dunes en buggy.	They crossed the dunes in a buggy.
 lx-bugle-noun	Elle joue du bugle dans une fanfare.	She plays the flugelhorn in a brass band.
-lx-building-noun	Des buildings de verre dominent le port.	Glass skyscrapers tower over the port.
+lx-building-noun	Des buildings de verre dominent le port.	Glass high-rises tower over the port.
 lx-buisson-noun	Le ballon a roulé sous un buisson.	The ball rolled under a bush.
 lx-buissonnier-adj	Au lieu d'aller en cours, il fait l'école buissonnière.	Instead of going to class, he's playing truant.
 lx-bulbe-noun	Plantez les bulbes de tulipes en automne.	Plant the tulip bulbs in autumn.
@@ -2951,7 +2957,7 @@ lx-caracteriel-adj	Cette école accueille des enfants caractériels.	This school
 lx-caracteriser-verb	La patience caractérise ce métier.	Patience characterises this profession.
 lx-caracteristique-noun	La générosité est sa principale caractéristique.	Generosity is his main characteristic.
 lx-carafe-noun	Une carafe d'eau, s'il vous plaît.	A carafe of water, please.
-lx-carambolage-noun	Les carambolages sont des accidents typiques d'une vitesse excessive et d'un trafic dense. On en voit surtout sur les autoroutes.	Pile-ups are typical of excessive speed and heavy traffic. They happen most often on motorways.
+lx-carambolage-noun	Un carambolage a bloqué l'autoroute pendant trois heures.	A pile-up blocked the motorway for three hours.
 lx-caramel-noun	J'adore la glace au caramel.	I love caramel ice cream.
 lx-carapace-noun	La tortue a rentré la tête dans sa carapace.	The turtle pulled its head into its shell.
 lx-carat-noun	C'est de l'or à dix-huit carats.	It's eighteen-carat gold.
@@ -3028,6 +3034,7 @@ lx-cartonner-verb	Son nouvel album cartonne partout.	Her new album is a big hit 
 lx-cartoon-noun	Le dimanche matin, on regardait de vieux cartoons.	On Sunday mornings, we used to watch old cartoons.
 lx-cartouche-noun	Il faut changer la cartouche de l'imprimante.	We need to change the printer cartridge.
 lx-cas-noun	Dans ce cas, je reste.	In that case, I'm staying.
+lx-casanier-adj	Il est très casanier, il ne sort presque jamais.	He's a real stay-at-home. He hardly ever goes out.
 lx-casbah-noun	On se perd dans les ruelles de la casbah.	You get lost in the alleys of the casbah.
 lx-cascade-noun	On a pique-niqué près de la cascade.	We had a picnic near the waterfall.
 lx-cascadeur-noun	Une cascadeuse remplace l'actrice dans cette scène.	A stuntwoman replaces the actress in this scene.
@@ -3331,7 +3338,7 @@ lx-charpentier-noun	Un charpentier a réparé notre toit.	A carpenter repaired o
 lx-charpie-noun	Le chien a mis mes pantoufles en charpie.	The dog tore my slippers to shreds.
 lx-charretier-noun	Le charretier guidait ses chevaux sous la pluie.	The carter guided his horses through the rain.
 lx-charrette-noun	Un âne tire la charrette.	A donkey is pulling the cart.
-lx-charrier-verb	Ne te fâche pas, je te charrie !	Don't get mad, I'm pulling your leg!
+lx-charrier-verb	Ne te fâche pas, je te charrie !	Don't be cross, I'm only pulling your leg!
 lx-charrue-noun	Deux chevaux tiraient la charrue.	Two horses were pulling the plough.
 lx-charte-noun	Tous les membres ont signé la charte.	All the members signed the charter.
 lx-charter-noun	Notre charter décolle à minuit.	Our charter flight takes off at midnight.
@@ -3352,6 +3359,8 @@ lx-chatiment-noun	Dans ce conte, le voleur reçoit un châtiment terrible.	In th
 lx-chaton-noun	Notre chatte a eu trois chatons.	Our cat had three kittens.
 lx-chatouille-noun	Mon fils rit dès qu'on lui fait des chatouilles.	My son laughs as soon as you give him a tickle.
 lx-chatouiller-verb	Arrête, tu me chatouilles !	Stop it, you're tickling me!
+lx-chatouilleux-adj	Arrête, je suis très chatouilleux !	Stop it, I'm really ticklish!
+lx-chatouilleux-adj	Fais attention, il est chatouilleux sur ce sujet.	Be careful, he's touchy about that.
 lx-chatoyant-adj	Le paon déploie ses plumes chatoyantes.	The peacock spreads its shimmering feathers.
 lx-chatrer-verb	Le vétérinaire a châtré le poulain.	The vet castrated the colt.
 lx-chatte-noun	Notre chatte a eu quatre petits.	Our female cat has had four kittens.
@@ -3399,7 +3408,7 @@ lx-chenille-noun	La chenille deviendra un papillon.	The caterpillar will turn in
 lx-cheque-noun	Vous acceptez les chèques ?	Do you accept cheques?
 lx-chequier-noun	J'ai laissé mon chéquier dans le tiroir.	I left my chequebook in the drawer.
 lx-cher-adv	Ces chaussures coûtent cher.	These shoes are expensive.
-lx-chercher-verb	Je cherche du boulot.	I'm looking for some work.
+lx-chercher-verb	Je cherche du boulot.	I'm looking for work.
 lx-chercher-verb	Je suis venu chercher mes clés.	I've come to pick up my keys.
 lx-chercheur-noun	Des chercheurs ont découvert une nouvelle planète.	Researchers have discovered a new planet.
 lx-cherement-adv	Cette victoire a été chèrement payée.	This victory was dearly paid for.
@@ -3444,6 +3453,8 @@ lx-chien-noun	Ils ont un chien et deux chats.	They have a dog and two cats.
 lx-chier-verb	Ce pigeon va chier sur ma voiture !	That pigeon is going to poo on my car!
 lx-chiffe-noun	Quelle chiffe molle, il n'ose jamais dire non !	What a drip, he never dares to say no!
 lx-chiffon-noun	Nettoie tes lunettes avec un chiffon doux.	Clean your glasses with a soft cloth.
+lx-chiffonner-verb	Fais attention, tu vas chiffonner ta robe.	Be careful, you'll crease your dress.
+lx-chiffonner-verb	Il y a quelque chose qui me chiffonne dans cette affaire.	Something's bothering me about this whole business.
 lx-chiffonnier-noun	Le chiffonnier passait chaque mois dans le village.	The rag-and-bone man came through the village every month.
 lx-chiffrement-noun	Sans chiffrement, n'importe qui peut lire ces données.	Without encryption, anyone can read this data.
 lx-chiffrer-verb	L'expert a chiffré les dégâts à mille euros.	The expert put a figure of a thousand euros on the damage.
@@ -3529,7 +3540,9 @@ lx-chromer-verb	Il a fait chromer le guidon de sa moto.	He had the handlebars of
 lx-chromosome-noun	Un chromosome contient des milliers de gènes.	A chromosome contains thousands of genes.
 lx-chromosomique-adj	Le test détecte une anomalie chromosomique.	The test detects a chromosomal abnormality.
 lx-chronique-adj	Elle souffre d'une maladie chronique.	She suffers from a chronic illness.
+lx-chronique-noun	Elle signe une chronique politique chaque samedi.	She writes a political column every Saturday.
 lx-chronique-noun	Cette chronique raconte la vie d'un roi du Moyen Âge.	This chronicle recounts the life of a medieval king.
+lx-chroniqueur-noun	Ce chroniqueur parle de cinéma à la radio.	This commentator talks about films on the radio.
 lx-chroniqueur-noun	Ce chroniqueur du Moyen Âge raconte la vie du roi.	This medieval chronicler recounts the king's life.
 lx-chrono-noun	Lance le chrono, je suis prêt !	Start the stopwatch, I'm ready!
 lx-chronologie-noun	Respecte la chronologie des événements.	Stick to the chronology of events.
@@ -3979,6 +3992,8 @@ lx-competitif-adj	Le marché est très compétitif.	The market is very competiti
 lx-competition-noun	Notre équipe a remporté la compétition.	Our team won the competition.
 lx-competitivite-noun	Cette réforme doit améliorer la compétitivité des entreprises.	This reform is meant to improve companies' competitiveness.
 lx-compilation-noun	J'ai acheté une compilation de chansons des années 80.	I bought a compilation of 80s songs.
+lx-compiler-verb	Peux-tu compiler ces documents pour moi ?	Can you compile these documents for me?
+lx-compiler-verb	Je n'arrive pas à compiler ce programme…	I can't get this program to compile…
 lx-complainte-noun	Une vieille complainte raconte le naufrage du navire.	An old lament tells of the ship's sinking.
 lx-complaire-verb	Il se complaît dans son malheur.	He wallows in his misery.
 lx-complaisance-noun	Elle a répondu à toutes nos questions avec complaisance.	She answered all our questions with great kindness.
@@ -5157,6 +5172,7 @@ lx-dechargement-noun	Le déchargement du camion a pris une heure.	Unloading the 
 lx-decharger-verb	Aidez-moi à décharger le camion.	Help me unload the lorry.
 lx-decharne-adj	Un vieux cheval décharné broutait près de la route.	An emaciated old horse was grazing near the road.
 lx-dechausser-verb	Déchaussez-vous avant d'entrer, s'il vous plaît.	Please take your shoes off before you come in.
+lx-deche-noun	Je suis dans la dèche.	I'm flat broke.
 lx-decheance-noun	Ce film raconte la déchéance d'un grand acteur.	This film tells of the decline of a great actor.
 lx-dechet-noun	Jetez vos déchets à la poubelle.	Put your rubbish in the bin.
 lx-dechiffrer-verb	Je n'arrive pas à déchiffrer ton écriture.	I can't decipher your handwriting.
@@ -5233,6 +5249,8 @@ lx-decoration-noun	Les décorations de Noël sont magnifiques cette année.	The 
 lx-decorer-verb	Les enfants ont décoré la classe.	The children decorated the classroom.
 lx-decortiquer-verb	On décortique les crevettes avant de les cuire.	You peel the prawns before cooking them.
 lx-decoucher-verb	Son fils a encore découché hier.	Her son spent the night away from home again yesterday.
+lx-decoudre-verb	J'ai décousu l'ourlet pour rallonger la jupe.	I unpicked the hem to make the skirt longer.
+lx-decoudre-verb	Les deux équipes veulent en découdre.	Both teams are ready to fight it out.
 lx-decouler-verb	Plusieurs problèmes découlent de cette erreur.	Several problems result from this mistake.
 lx-decoupage-noun	Le découpage du poulet demande un bon couteau.	Carving a chicken takes a good knife.
 lx-decoupe-noun	La découpe du tissu demande beaucoup de précision.	Cutting the fabric takes a lot of precision.
@@ -5289,6 +5307,7 @@ lx-deesse-noun	Athéna était la déesse de la sagesse.	Athena was the goddess o
 lx-defaillance-noun	Une défaillance du moteur a causé l'accident.	An engine failure caused the accident.
 lx-defaillant-adj	L'incendie vient d'un appareil défaillant.	The fire was caused by a faulty appliance.
 lx-defaillir-verb	En voyant la facture, il a cru défaillir.	When he saw the bill, he thought he would faint.
+lx-defaire-verb	Défais tes lacets avant d'enlever tes chaussures.	Undo your laces before you take your shoes off.
 lx-defaire-verb	Je n'ai pas encore défait ma valise.	I haven't unpacked my suitcase yet.
 lx-defaite-noun	L'équipe a mal accepté sa défaite.	The team took its defeat badly.
 lx-defaitiste-adj	Son discours défaitiste a découragé l'équipe.	His defeatist speech discouraged the team.
@@ -5564,6 +5583,7 @@ lx-deontologie-noun	Mentir à un patient est contraire à la déontologie.	Lying
 lx-depannage-noun	Le service de dépannage arrive dans une heure.	The breakdown service will be here in an hour.
 lx-depanner-verb	Tu peux me dépanner ?	Can you help me out?
 lx-depart-noun	Le départ est à huit heures.	Departure is at eight o'clock.
+lx-departager-verb	Le maire, par son vote, a départagé le conseil municipal.	The mayor's vote broke the tie on the town council.
 lx-departement-noun	Elle dirige le département d'anglais.	She runs the English department.
 lx-departemental-adj	Prenez la route départementale jusqu'au pont.	Take the departmental road as far as the bridge.
 lx-departir-verb	Il ne se départ jamais de son calme.	He never loses his calm.
@@ -6229,7 +6249,7 @@ lx-dominance-noun	La dominance de ce singe sur le groupe est évidente.	This mon
 lx-dominant-adj	Le bleu est la couleur dominante du tableau.	Blue is the dominant colour in the painting.
 lx-dominateur-adj	Il a un caractère dominateur.	He has a domineering personality.
 lx-dominateur-noun	Les dominateurs du pays ont enfin été chassés.	The rulers of the country were finally driven out.
-lx-domination-noun	Ce peuple refusa la domination étrangère.	This people refused foreign domination.
+lx-domination-noun	Ce peuple refusa la domination étrangère.	The people rejected foreign domination.
 lx-dominer-verb	Notre équipe a dominé tout le match.	Our team dominated the whole match.
 lx-dominicain-adj	La plage dominicaine était presque déserte.	The Dominican beach was almost empty.
 lx-dominical-adj	Nous faisons notre promenade dominicale au bord du canal.	We take our Sunday walk along the canal.
@@ -6869,6 +6889,8 @@ lx-encherisseur-noun	Le dernier enchérisseur a proposé mille euros.	The last b
 lx-enchevetrement-noun	Un enchevêtrement de fils traînait derrière la télé.	There was a tangle of wires behind the TV.
 lx-enclave-noun	Ce petit État forme une enclave au milieu du pays.	This small state forms an enclave in the middle of the country.
 lx-enclencher-verb	Enclenche la première et démarre doucement.	Engage first gear and set off gently.
+lx-enclin-adj	Il est enclin à la rêverie.	He's prone to daydreaming.
+lx-enclin-adj	Il est enclin à suivre son maître.	He is inclined to follow his master.
 lx-enclos-noun	Les poneys courent dans leur enclos.	The ponies are running around in their paddock.
 lx-enclume-noun	Le forgeron pose le fer sur l'enclume.	The blacksmith puts the iron on the anvil.
 lx-encoche-noun	Il fait une encoche dans le bois à chaque victoire.	He cuts a notch in the wood after each win.
@@ -7070,6 +7092,7 @@ lx-entite-noun	Les deux services forment une seule entité.	The two departments 
 lx-entomologie-noun	Sa passion pour l'entomologie date de l'enfance.	His passion for entomology goes back to his childhood.
 lx-entomologiste-noun	L'entomologiste observe une colonie de fourmis.	The entomologist is observing a colony of ants.
 lx-entonner-verb	Le grand-père entonne une vieille chanson.	The grandfather starts singing an old song.
+lx-entonnoir-noun	Je remplis la bouteille à l'aide d'un entonnoir.	I'm filling the bottle using a funnel.
 lx-entortiller-verb	Elle entortille une mèche de cheveux autour de son doigt.	She twists a lock of hair round her finger.
 lx-entourage-noun	Tout son entourage la soutient.	Everyone in her circle supports her.
 lx-entourer-verb	Des montagnes entourent le lac.	Mountains surround the lake.
@@ -7411,6 +7434,8 @@ lx-etang-noun	Des canards nagent sur l'étang.	Ducks are swimming on the pond.
 lx-etape-noun	C'est la première étape du projet.	This is the first stage of the project.
 lx-etat-major-noun	L'état-major a approuvé le plan du général.	The general staff approved the general's plan.
 lx-etat-noun	La voiture est en bon état.	The car is in good condition.
+lx-etau-noun	Serre bien la pièce dans l'étau.	Clamp the part tightly in the vice.
+lx-etau-noun	L'étau se resserre.	The noose is tightening.
 lx-etayer-verb	Elle a étayé sa théorie avec des chiffres.	She backed up her theory with figures.
 lx-eteindre-verb	Éteins la lumière avant de partir.	Turn off the light before you leave.
 lx-eteint-adj	Toutes les lampes étaient éteintes.	All the lamps were off.
@@ -7833,6 +7858,7 @@ lx-fanatisme-noun	Le fanatisme empêche tout dialogue.	Fanaticism makes any dial
 lx-fane-adj	Jette ces fleurs fanées.	Throw out those withered flowers.
 lx-fane-noun	Garde les fanes de radis pour faire une soupe.	Keep the radish tops to make a soup.
 lx-faner-verb	Les tulipes se fanent déjà.	The tulips are already wilting.
+lx-fanfare-noun	La fanfare du village a joué sur la place.	The village brass band played in the square.
 lx-fanfare-noun	Une fanfare a salué l'arrivée du roi.	A fanfare greeted the king's arrival.
 lx-fanfaron-adj	C'est un garçon fanfaron, mais gentil.	He's a boastful boy, but a nice one.
 lx-fanfaron-noun	Ce fanfaron raconte qu'il a battu un champion.	That braggart claims he beat a champion.
@@ -7995,7 +8021,7 @@ lx-ferroviaire-adj	Le transport ferroviaire pollue moins.	Rail transport pollute
 lx-ferry-noun	Le ferry part à huit heures du matin.	The ferry leaves at eight in the morning.
 lx-fertile-adj	La terre est fertile près du fleuve.	The land near the river is fertile.
 lx-fertiliser-verb	Le fumier sert à fertiliser le sol.	Manure is used to fertilise the soil.
-lx-fertilite-noun	Les anciens fêtaient la fertilité de la terre.	The ancients celebrated the fertility of the land.
+lx-fertilite-noun	Les Anciens célébraient la fertilité de la terre.	The ancients celebrated the fertility of the land.
 lx-feru-adj	Mon oncle est féru d'histoire romaine.	My uncle is keen on Roman history.
 lx-fervent-adj	C'est un fervent supporter de cette équipe.	He's a fervent supporter of this team.
 lx-ferveur-noun	La foule chante l'hymne avec ferveur.	The crowd is singing the anthem with fervour.
@@ -8014,7 +8040,7 @@ lx-fetiche-noun	Cette vieille pièce est mon fétiche.	This old coin is my lucky
 lx-fetichiste-adj	Il porte un regard fétichiste sur ses vieux disques.	He looks at his old records in a fetishistic way.
 lx-fetide-adj	Une odeur fétide montait de la cave.	A foul smell was coming up from the cellar.
 lx-feu-adj	Elle était la sœur de feu Jean Dupont.	She was the sister of the late Jean Dupont.
-lx-feu-noun	Le feu est rouge, arrête-toi.	The traffic light is red, stop.
+lx-feu-noun	Le feu est rouge, arrête-toi.	The light's red. Stop!
 lx-feu-noun	On a fait un feu sur la plage.	We made a fire on the beach.
 lx-feuillage-noun	Le feuillage des érables devient rouge.	The foliage of the maples is turning red.
 lx-feuille-noun	Une feuille est tombée de l'arbre.	A leaf fell from the tree.
@@ -8368,6 +8394,7 @@ lx-fouetter-verb	Fouettez la crème jusqu'à ce qu'elle soit ferme.	Whip the cre
 lx-foufou-adj	Il est un peu foufou, mais très gentil.	He is a bit nutty, but very kind.
 lx-foufoune-noun	Il est tombé sur les foufounes.	He fell on his bum.	qc
 lx-foufoune-noun	En France, « foufoune » désigne le sexe de la femme.	In France, "foufoune" means the female genitals.
+lx-fougere-noun	Les fougères poussent bien dans les forêts humides.	Ferns grow well in damp forests.
 lx-fougue-noun	Les jeunes joueurs ont attaqué avec fougue.	The young players attacked with spirit.
 lx-fougueux-adj	Elle monte un cheval jeune et fougueux.	She rides a young, spirited horse.
 lx-fouille-noun	La fouille des bagages a duré une heure.	The search of the luggage lasted an hour.
@@ -8592,6 +8619,7 @@ lx-fuir-verb	Ils ont dû fuir la guerre.	They had to flee the war.
 lx-fuir-verb	Le robinet de la cuisine fuit.	The kitchen tap is leaking.
 lx-fuite-noun	Le voleur a pris la fuite.	The thief ran away.
 lx-fuite-noun	Il y a une fuite dans la salle de bains.	There's a leak in the bathroom.
+lx-fuiter-verb	Ça a fuité sur les réseaux.	It got leaked on social media.
 lx-fulgurant-adj	Ce jeune chanteur a connu un succès fulgurant.	This young singer had a meteoric rise.
 lx-full-noun	Elle a gagné la partie avec un full.	She won the hand with a full house.
 lx-fulminer-verb	Le client fulminait devant le guichet fermé.	The customer was raging in front of the closed counter.
@@ -8866,6 +8894,7 @@ lx-gent-noun	Il se croit irrésistible auprès de la gent féminine.	He thinks h
 lx-gentil-adj	Elle est très gentille.	She is very kind.
 lx-gentil-adj	C'est gentil, merci !	That's kind of you, thank you!
 lx-gentil-noun	Saint Paul prêchait la nouvelle foi aux gentils.	Saint Paul preached the new faith to the gentiles.
+lx-gentilhomme-noun	Ce château appartenait à un gentilhomme breton.	This castle belonged to a Breton nobleman.
 lx-gentilhomme-noun	Il s'est conduit en vrai gentilhomme.	He behaved like a true gentleman.
 lx-gentillesse-noun	Sa gentillesse m'a beaucoup touché.	Her kindness really touched me.
 lx-gentiment-adv	Un monsieur m'a gentiment aidé à porter mes sacs.	A man kindly helped me carry my bags.
@@ -9500,6 +9529,7 @@ lx-herpes-noun	L'herpès provoque de petites cloques douloureuses.	Herpes causes
 lx-herse-noun	Le tracteur tire une herse à travers le champ.	The tractor is pulling a harrow across the field.
 lx-hertz-noun	Cet écran fonctionne à soixante hertz.	This screen runs at sixty hertz.
 lx-hesitant-adj	Sa voix était faible et hésitante.	Her voice was weak and hesitant.
+lx-hesitation-noun	Elle a répondu sans la moindre hésitation.	She answered without the slightest hesitation.
 lx-hesiter-verb	N'hésitez pas à me contacter.	Don't hesitate to contact me.
 lx-hesiter-verb	J'hésite entre les deux.	I can't decide between the two.
 lx-hetero-adj	Il est hétéro.	He's straight.
@@ -9571,6 +9601,7 @@ lx-hommage-noun	Ce film rend hommage aux infirmières.	This film pays tribute to
 lx-homme-noun	Il y a un homme devant la porte.	There's a man outside the door.
 lx-homo-adj	Mon oncle est homo et marié depuis dix ans.	My uncle is gay and has been married for ten years.
 lx-homogene-adj	Mélangez jusqu'à obtenir une pâte homogène.	Mix until you have a smooth dough.
+lx-homologue-noun	Le ministre s'est entretenu avec son homologue français.	The minister held talks with his French counterpart.
 lx-homonyme-noun	Les mots mer et mère sont des homonymes.	The words mer and mère are homonyms.
 lx-homophobe-adj	Le joueur s'est excusé pour ses propos homophobes.	The player apologised for his homophobic remarks.
 lx-homophobie-noun	Il a quitté son club à cause de l'homophobie.	He left his club because of homophobia.
@@ -10181,7 +10212,7 @@ lx-indirect-adj	C'était une critique indirecte de mon travail.	It was an indire
 lx-indirectement-adv	Cette décision nous touche indirectement.	This decision affects us indirectly.
 lx-indiscipline-adj	Cet élève indiscipliné dérange toute la classe.	This undisciplined pupil disturbs the whole class.
 lx-indiscipline-noun	L'indiscipline de l'équipe lui a coûté le match.	The team's lack of discipline cost them the match.
-lx-indiscret-adj	Excusez cette question indiscrète, mais quel âge avez-vous ?	Excuse this indiscreet question, but how old are you?
+lx-indiscret-adj	Excusez cette question indiscrète, mais quel âge avez-vous ?	Excuse the nosy question, but how old are you?
 lx-indiscretion-noun	Pardonnez mon indiscrétion, mais quel âge avez-vous ?	Forgive my indiscretion, but how old are you?
 lx-indiscutable-adj	Son honnêteté est indiscutable.	Her honesty is unquestionable.
 lx-indiscutablement-adv	C'est indiscutablement son meilleur film.	It's indisputably her best film.
@@ -10608,6 +10639,7 @@ lx-intimement-adv	Ces deux questions sont intimement liées.	These two questions
 lx-intimidant-adj	Je trouve cette professeure un peu intimidante.	I find this teacher a bit intimidating.
 lx-intimidation-noun	C'est une tentative d'intimidation.	It's an attempt at intimidation.
 lx-intimider-verb	Sa voix grave intimide les nouveaux élèves.	His deep voice intimidates the new pupils.
+lx-intimite-noun	Des rideaux protègent l'intimité des patients.	Curtains protect the patients' privacy.
 lx-intimite-noun	Une grande intimité s'est créée entre eux.	A great closeness grew between them.
 lx-intituler-verb	Elle a intitulé son livre « Le Phare ».	She titled her book "The Lighthouse".
 lx-intolerable-adj	La douleur était intolérable.	The pain was unbearable.
@@ -10627,6 +10659,7 @@ lx-intraveineux-adj	On lui a fait une injection intraveineuse.	They gave him an 
 lx-intrepide-adj	Une exploratrice intrépide a traversé le désert.	A fearless explorer crossed the desert.
 lx-intrigant-adj	Le roi se méfiait de ce ministre intrigant.	The king was wary of this scheming minister.
 lx-intrigant-noun	Méfie-toi de cet intrigant, il veut ta place.	Beware of that schemer, he wants your job.
+lx-intrigue-noun	L'intrigue de ce roman est trop compliquée.	The plot of this novel is too complicated.
 lx-intrigue-noun	La reine se méfiait des intrigues de la cour.	The queen was wary of court intrigue.
 lx-intriguer-verb	Cette lettre anonyme m'intrigue.	This anonymous letter intrigues me.
 lx-intrinseque-adj	La valeur intrinsèque de ce bijou est faible.	The intrinsic value of this piece of jewellery is low.
@@ -10884,6 +10917,7 @@ lx-joyeux-adj	Les enfants étaient joyeux ce matin.	The children were happy this
 lx-jubilation-noun	Il a annoncé sa victoire avec jubilation.	He announced his victory with jubilation.
 lx-jubile-noun	La reine a fêté son jubilé en juin.	The queen celebrated her jubilee in June.
 lx-jubiler-verb	Elle jubile depuis l'annonce des résultats.	She's been jubilant since the results were announced.
+lx-judaisme-noun	Elle s'est convertie au judaïsme il y a dix ans.	She converted to Judaism ten years ago.
 lx-judas-noun	Regarde par le judas avant d'ouvrir.	Look through the peephole before you open the door.
 lx-judiciaire-adj	Le système judiciaire est très lent.	The judicial system is very slow.
 lx-judicieusement-adv	Il a judicieusement choisi ses mots.	He chose his words wisely.
@@ -11039,6 +11073,7 @@ lx-lache-adj	C'est lâche de partir sans rien dire.	It's cowardly to leave witho
 lx-lache-adj	La corde est trop lâche.	The rope is too loose.
 lx-lachement-adv	Il a lâchement accusé son collègue.	He accused his colleague in a cowardly way.
 lx-lacher-verb	Ne lâche pas ma main !	Don't let go of my hand!
+lx-lachete-noun	Il a gardé le silence par lâcheté.	He kept quiet out of cowardice.
 lx-lacheur-noun	Tu pars déjà ? Quel lâcheur !	You're leaving already? You're letting us down!
 lx-lacrosse-noun	Notre école a une équipe de lacrosse.	Our school has a lacrosse team.
 lx-lacrymal-adj	Le canal lacrymal est bouché.	The lacrimal duct is blocked.
@@ -11239,6 +11274,7 @@ lx-leser-verb	Ce contrat lèse les petits producteurs.	This contract treats smal
 lx-lesiner-verb	Tu n'as pas lésiné sur le beurre !	You didn't skimp on the butter!
 lx-lesion-noun	L'examen a montré une petite lésion au genou.	The scan showed a small lesion in the knee.
 lx-lessive-noun	Il n'y a plus de lessive.	There's no more laundry detergent.
+lx-lessiver-verb	J'ai lessivé les murs avant de les repeindre.	I washed the walls before repainting them.
 lx-lest-noun	On a jeté du lest pour faire monter le ballon.	We threw out ballast to make the balloon rise.
 lx-leste-adj	Il est encore leste pour son âge.	He's still nimble for his age.
 lx-lester-verb	On leste le filet avec des pierres.	They ballast the net with stones.
@@ -11409,6 +11445,7 @@ lx-localisation-noun	Active la localisation sur ton téléphone.	Turn on locatio
 lx-localise-adj	C'est une douleur localisée, juste sous l'épaule.	It's a localised pain, just below the shoulder.
 lx-localiser-verb	La police a localisé le téléphone.	The police have located the phone.
 lx-locataire-noun	Les nouveaux locataires arrivent samedi.	The new tenants are arriving on Saturday.
+lx-loch-noun	Un monstre vivrait dans ce loch écossais.	A monster is said to live in this Scottish loch.
 lx-loch-noun	Le marin lance le loch pour mesurer la vitesse.	The sailor casts the log to measure the speed.
 lx-loco-noun	Mon grand-père conduisait des locos à vapeur.	My grandfather used to drive steam locomotives.
 lx-locomotion-noun	Le crabe a un curieux mode de locomotion.	The crab has a curious form of locomotion.
@@ -11764,6 +11801,7 @@ lx-mandibule-noun	La mandibule est l'os de la mâchoire inférieure.	The mandibl
 lx-mandoline-noun	Un vieil homme jouait de la mandoline sur le port.	An old man was playing the mandolin by the harbour.
 lx-mandragore-noun	Selon la légende, la mandragore crie quand on l'arrache.	According to legend, the mandrake screams when it is pulled up.
 lx-manege-noun	Les petits font encore un tour de manège.	The little ones are having another ride on the merry-go-round.
+lx-manette-noun	Passe-moi la manette, c'est mon tour de jouer.	Pass me the controller. It's my turn to play.
 lx-manette-noun	Tire la manette vers toi pour ouvrir la trappe.	Pull the lever towards you to open the trapdoor.
 lx-manga-noun	Mon fils lit un manga par semaine.	My son reads a manga a week.
 lx-manganese-noun	Cet acier contient un peu de manganèse.	This steel contains a little manganese.
@@ -11959,6 +11997,7 @@ lx-materiel-adj	Heureusement, les dégâts sont seulement matériels.	Luckily, t
 lx-materiel-noun	Tout le matériel est dans le camion.	All the equipment is in the lorry.
 lx-maternel-adj	Quelle est ta langue maternelle ?	What is your mother tongue?
 lx-materner-verb	Arrête de me materner, j'ai trente ans !	Stop mothering me, I'm thirty!
+lx-maternite-noun	Elle est encore à la maternité avec le bébé.	She's still on the maternity ward with the baby.
 lx-maternite-noun	La maternité a changé sa vision du monde.	Motherhood changed the way she sees the world.
 lx-mathematicien-noun	Cette mathématicienne adore les jeux de logique.	This mathematician loves logic games.
 lx-mathematique-adj	C'est un simple problème mathématique.	It's a simple mathematical problem.
@@ -13214,8 +13253,8 @@ lx-offrir-verb	Chaque Noël, je lui offre un livre.	I give him a book every Chri
 lx-offrir-verb	On m'a offert un travail à Lyon.	I was offered a job in Lyon.
 lx-offshore-adj	Les éoliennes offshore produisent beaucoup d'électricité.	Offshore wind turbines produce a lot of electricity.
 lx-offusquer-verb	Ses mots crus ont offusqué ma tante.	His crude words offended my aunt.
-lx-ogive-noun	Les ogives de la voûte datent du treizième siècle.	The diagonal ribs of the vault date from the thirteenth century.
 lx-ogive-noun	Ce missile peut porter une ogive nucléaire.	This missile can carry a nuclear warhead.
+lx-ogive-noun	Les ogives de la voûte datent du treizième siècle.	The diagonal ribs of the vault date from the thirteenth century.
 lx-ogre-noun	L'ogre voulait manger les enfants.	The ogre wanted to eat the children.
 lx-oie-noun	Une oie nous a suivis jusqu'au portail.	A goose followed us to the gate.
 lx-oignon-noun	Les oignons me font pleurer.	Onions make me cry.
@@ -13343,6 +13382,7 @@ lx-organique-adj	Le jardinier met les déchets organiques au compost.	The garden
 lx-organisateur-noun	L'organisateur du concours a annulé l'événement.	The organiser of the competition cancelled the event.
 lx-organisation-noun	Cette organisation aide les réfugiés.	This organisation helps refugees.
 lx-organiser-verb	On organise une fête samedi.	We're organising a party on Saturday.
+lx-organisme-noun	Cet organisme aide les jeunes à trouver un logement.	This organisation helps young people find somewhere to live.
 lx-organisme-noun	L'organisme a besoin d'eau pour fonctionner.	The body needs water to function.
 lx-organiste-noun	L'organiste joue pendant toute la messe.	The organist plays throughout the mass.
 lx-orgasme-noun	Le mot « orgasme » vient du grec.	The word "orgasm" comes from Greek.
@@ -14278,6 +14318,8 @@ lx-piete-noun	Sa piété impressionnait tout le village.	His piety impressed the
 lx-pietiner-verb	Les enfants ont piétiné les fleurs du voisin.	The children trampled on the neighbour's flowers.
 lx-pietre-adj	C'est un piètre cuisinier.	He's a very poor cook.
 lx-pieu-noun	Le fermier a planté un pieu au milieu du champ.	The farmer drove a stake into the middle of the field.
+lx-pieuter-verb	Depuis que je me suis fait virer par mes vieux, je pieute chez ma copine.	My folks kicked me out, so I've been crashing at my girlfriend's.
+lx-pieuter-verb	Bonne nuit à tous, je vais me pieuter !	Goodnight everyone, I'm going to hit the hay!
 lx-pieuvre-noun	La pieuvre a huit bras.	The octopus has eight arms.
 lx-pieux-adj	Sa grand-mère était très pieuse.	Her grandmother was very pious.
 lx-pif-noun	Il a pris le ballon en plein pif.	The ball hit him right on the nose.
@@ -15413,7 +15455,7 @@ lx-pyjama-noun	Il est encore en pyjama à midi.	He's still in his pyjamas at noo
 lx-pylone-noun	La foudre est tombée sur un pylône électrique.	Lightning struck an electricity pylon.
 lx-pyramidal-adj	Le musée a une entrée pyramidale en verre.	The museum has a pyramidal glass entrance.
 lx-pyramide-noun	Nous sommes entrés dans la grande pyramide.	We went inside the great pyramid.
-lx-pyromane-noun	Un pyromane a allumé trois feux.	A pyromaniac started three fires.
+lx-pyromane-noun	Un pyromane a allumé trois feux.	An arsonist started three fires.
 lx-python-noun	Le python avale sa proie entière.	The python swallows its prey whole.
 lx-quadrant-noun	Le point se trouve dans le premier quadrant.	The point is in the first quadrant.
 lx-quadrillage-noun	Trace un quadrillage avant de dessiner.	Draw a grid before you start drawing.
@@ -15701,7 +15743,7 @@ lx-rarissime-adj	Ce papillon est devenu rarissime.	This butterfly has become ext
 lx-ras-adj	Mon père a les cheveux ras depuis l'armée.	My father has had close-cropped hair since the army.
 lx-ras-le-bol-noun	Les infirmières expriment leur ras-le-bol.	The nurses are voicing their exasperation.
 lx-rasade-noun	Le vieux pêcheur avala une rasade de rhum.	The old fisherman took a good swig of rum.
-lx-rasage-noun	Il met une crème après le rasage.	He puts on a cream after shaving.
+lx-rasage-noun	Il met une crème après le rasage.	He puts cream on after shaving.
 lx-raser-verb	Mon père se rase tous les matins.	My father shaves every morning.
 lx-rasoir-noun	Mon rasoir électrique ne marche plus.	My electric razor isn't working any more.
 lx-rassasie-adj	Je n'ai plus faim, je suis rassasié.	I'm not hungry any more, I'm full.
@@ -17632,6 +17674,7 @@ lx-soir-noun	Qu'est-ce que tu fais ce soir ?	What are you doing this evening?
 lx-soiree-noun	Nous passons la soirée chez des amis.	We're spending the evening with friends.
 lx-soixantaine-noun	Une soixantaine d'élèves ont participé au concours.	About sixty pupils took part in the competition.
 lx-soja-noun	Ce yaourt est fait avec du lait de soja.	This yoghurt is made with soya milk.
+lx-sol-noun	Il y a de l'eau sur le sol de la cuisine.	There's water on the kitchen floor.
 lx-sol-noun	Le sol est trop sec pour les tomates.	The soil is too dry for tomatoes.
 lx-solaire-adj	Nous avons des panneaux solaires sur le toit.	We have solar panels on the roof.
 lx-solarium-noun	L'hôtel dispose d'un solarium sur le toit.	The hotel has a solarium on the roof.
@@ -18665,8 +18708,10 @@ lx-ter-adv	J'habite au 12 ter, à côté de la boulangerie.	I live at number 12c
 lx-ter-adv	Le refrain est marqué « ter » : on le chante trois fois.	The refrain is marked "ter": you sing it three times.
 lx-terebenthine-noun	Nettoie tes pinceaux avec de la térébenthine.	Clean your brushes with turpentine.
 lx-tergiverser-verb	Cesse de tergiverser et prends une décision !	Stop dithering and make a decision!
+lx-terme-noun	Je ne connais pas ce terme médical.	I don't know that medical term.
 lx-terme-noun	Les termes du contrat sont clairs.	The terms of the contract are clear.
 lx-terminaison-noun	La terminaison du verbe change avec le sujet.	The ending of the verb changes with the subject.
+lx-terminal-adj	Le cancer est en phase terminale.	The cancer is terminal.
 lx-terminal-noun	Notre vol part du terminal deux.	Our flight leaves from terminal two.
 lx-terminer-verb	J'ai terminé mon travail.	I've finished my work.
 lx-terminer-verb	Le cours se termine à midi.	The class ends at noon.
@@ -19051,7 +19096,7 @@ lx-tranquille-adj	C'est un quartier tranquille.	It's a quiet neighbourhood.
 lx-tranquillement-adv	Nous avons mangé tranquillement sur la terrasse.	We ate peacefully on the terrace.
 lx-tranquillisant-noun	Le vétérinaire a donné un tranquillisant au tigre.	The vet gave the tiger a tranquilliser.
 lx-tranquilliser-verb	Un appel de sa fille l'a tranquillisé.	A call from his daughter reassured him.
-lx-tranquillite-noun	J'aime la tranquillité de la campagne.	I love the tranquillity of the countryside.
+lx-tranquillite-noun	J'aime la tranquillité de la campagne.	I love the peace and quiet of the countryside.
 lx-trans-adj	Une athlète trans raconte son parcours.	A trans athlete tells her story.
 lx-transaction-noun	La transaction a été annulée par la banque.	The transaction was cancelled by the bank.
 lx-transat-noun	Les transats sont alignés au bord de la piscine.	The deckchairs are lined up by the pool.
@@ -20024,6 +20069,7 @@ lx-zombi-noun	Dans ce film, un zombi poursuit le héros.	In this film, a zombie 
 lx-zona-noun	Le zona provoque de vives douleurs.	Shingles causes sharp pain.
 lx-zonage-noun	Le zonage protège les terres agricoles.	Zoning protects farmland.
 lx-zone-noun	C'est une zone sans voitures.	It's a car-free zone.
+lx-zoner-verb	On a retrouvé la fugueuse, elle zonait sur les quais.	We found the runaway girl hanging about on the quayside.
 lx-zoo-noun	Les enfants veulent aller au zoo.	The children want to go to the zoo.
 lx-zoologie-noun	Il a étudié la zoologie à l'université.	He studied zoology at university.
 lx-zoologique-adj	Le parc zoologique ferme à dix-huit heures.	The zoological park closes at six p.m.

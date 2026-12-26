@@ -221,7 +221,7 @@ LESSONS = [
                     [
                         ("À défaut de paiement dans un délai de trente jours, le contrat sera résilié.", "Failing payment within thirty days, the contract will be terminated."),
                         ("En cas de litige, le tribunal de Lyon est seul compétent.", "In the event of a dispute, only the Lyon court has jurisdiction."),
-                        ("Le préavis prend effet à compter de la réception de la lettre.", "The notice period starts from receipt of the letter."),
+                        ("Le préavis court à compter de la réception de la lettre.", "The notice period runs from receipt of the letter."),
                         ("La garantie s'applique sous réserve d'une utilisation normale.", "The warranty applies subject to normal use."),
                     ]),
             section("The présent that gives orders", "Le présent qui oblige",
@@ -229,7 +229,7 @@ LESSONS = [
                     "salarié » means the employer must inform the employee. « Est tenu de » (is required to) and « il appartient à » (it is "
                     "for… to) say the same more explicitly.",
                     [
-                        ("Le vendeur remet à l'acheteur une copie de l'acte.", "The seller gives the buyer a copy of the deed.",
+                        ("Le vendeur remet à l'acheteur une copie de l'acte.", "The seller must give the buyer a copy of the deed.",
                          ["Le vendeur remet une copie de l'acte à l'acheteur."]),
                         ("Le locataire est tenu d'assurer le logement.", "The tenant is required to insure the property."),
                         ("Il appartient au demandeur de prouver le préjudice.", "It is for the claimant to prove the damage."),

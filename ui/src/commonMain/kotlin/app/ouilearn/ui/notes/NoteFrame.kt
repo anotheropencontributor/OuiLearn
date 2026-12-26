@@ -11,8 +11,6 @@
 
 package app.ouilearn.ui.notes
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -85,6 +83,7 @@ import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.OverviewPageWidth
 import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.openness
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.tabletScreen
@@ -96,10 +95,7 @@ import app.ouilearn.ui.res.note_expand
 import app.ouilearn.ui.res.note_label
 import app.ouilearn.ui.res.notes_new
 import app.ouilearn.ui.theme.LocalAccents
-import app.ouilearn.ui.theme.LocalAnimationSpeed
-import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.screenSpring
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
@@ -178,11 +174,7 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
         // The panel keeps what it held while it slides away.
         var held by remember { mutableStateOf(editor) }
         if (editor != null) held = editor
-        val way = animateFloatAsState(
-            if (shown) 1f else 0f,
-            if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, 0.001f) else snap(),
-            label = "note open",
-        )
+        val way = openness(shown, "note open")
         val onRight = appContainer().settingsState.collectAsStateWithLifecycle().value?.railSide != RailSide.Right
         val width = NOTE_WIDTH * scale
         var part by remember { mutableFloatStateOf(HALF) }

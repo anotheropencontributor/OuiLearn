@@ -42,6 +42,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -186,6 +187,20 @@ fun springProgress(target: Float): () -> Float {
     val state = animateFloatAsState(target.coerceIn(0f, 1f), MaterialTheme.motionScheme.defaultSpatialSpec(), label = "progress")
     return { state.value.coerceIn(0f, 1f) }
 }
+
+/**
+ * How far something beside the page has opened, from 0 to 1, on the spring of a screen. With animations off it is
+ * there with the rest of the page: a snap would come a frame later, and the page would jump twice.
+ */
+@Composable
+internal fun openness(open: Boolean, label: String): State<Float> {
+    val target = if (open) 1f else 0f
+    if (!LocalAnimations.current) return rememberUpdatedState(target)
+    return animateFloatAsState(target, screenSpring(LocalAnimationSpeed.current, OPEN_THRESHOLD), label = label)
+}
+
+/** Closer than this to open or shut, it is there: under half a pixel of its way. */
+private const val OPEN_THRESHOLD = 0.001f
 
 /** For a panel whose content changes with something else: its height goes to the new one on the same spring as [Unfold], cut to the panel's shape. */
 @Composable

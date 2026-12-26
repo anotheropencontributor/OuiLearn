@@ -247,14 +247,27 @@ class PagesInMotionTest : RoundTests() {
         assertEquals(left, onNodeWithText("Opened 1 times").getBoundsInRoot().left)
     }
 
+    /** The note and what gives way to it change in one frame, or the page would jump twice. */
+    @Test
+    fun aNoteTakesTheOverviewsPlaceInOneFrameWithAnimationsOff() = play({ PageWithOverview(animations = false) }, width = 1200) {
+        fun page() = onNodeWithText("Opened 1 times").getBoundsInRoot().left
+        mainClock.autoAdvance = false
+        note = true
+        mainClock.advanceTimeByFrame()
+        assertFalse(shows("In the panel"), "the panel is still there")
+        val moved = page()
+        repeat(5) { mainClock.advanceTimeByFrame() }
+        assertEquals(moved, page())
+    }
+
     private var note by mutableStateOf(false)
 
     /** How often the page was composed from nothing. */
     private var made = 0
 
     @Composable
-    private fun PageWithOverview(whole: Dp = 1200.dp, paired: Boolean = false, look: @Composable () -> Unit = {}) {
-        CompositionLocalProvider(LocalWideLayout provides true, LocalAnimations provides true, LocalNoteBeside provides NoteBeside(note, whole)) {
+    private fun PageWithOverview(whole: Dp = 1200.dp, paired: Boolean = false, animations: Boolean = true, look: @Composable () -> Unit = {}) {
+        CompositionLocalProvider(LocalWideLayout provides true, LocalAnimations provides animations, LocalNoteBeside provides NoteBeside(note, whole)) {
             OverviewFrame(paired = paired) { beside ->
                 look()
                 PageScaffold {

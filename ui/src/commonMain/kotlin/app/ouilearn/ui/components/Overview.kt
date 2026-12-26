@@ -12,8 +12,6 @@
 package app.ouilearn.ui.components
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -86,10 +84,7 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.overview_show
 import app.ouilearn.ui.res.round_answered
 import app.ouilearn.ui.res.round_right
-import app.ouilearn.ui.theme.LocalAnimationSpeed
-import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.Spacing
-import app.ouilearn.ui.theme.screenSpring
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 
@@ -111,9 +106,6 @@ private val OVERVIEW_GAP = 4.dp
 
 /** Where most pages start their text under the top bar, so the panel's top edge lines up with it. */
 private val OVERVIEW_TOP = 8.dp
-
-/** Closer than this to open or shut, the panel is there: under half a pixel of its way. */
-private const val OPEN_THRESHOLD = 0.001f
 
 /**
  * The frame of a page that is read, such as a text or a lesson. On a wide layout with room for both,
@@ -147,17 +139,13 @@ fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, paire
         val left = width - OVERVIEW_WIDTH - OVERVIEW_EDGE - OVERVIEW_GAP
         val text = if (paired && left >= PAIRED_FROM * scale) minOf(left, PAIRED_WIDTH * scale) else textWidth * scale
         val panel = (width - text - OVERVIEW_EDGE - OVERVIEW_GAP).coerceIn(OVERVIEW_WIDTH, OVERVIEW_WIDTH * scale)
-        val open = animateFloatAsState(
-            if (beside && shown) 1f else 0f,
-            if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, OPEN_THRESHOLD) else snap(),
-            label = "overview open",
-        )
+        val open = openness(beside && shown, "overview open")
         val gone by remember(open) { derivedStateOf { open.value == 0f } }
         // From the note's coming to its panel's being back, the page moves between its width beside each.
         var yields by remember { mutableStateOf(false) }
         val back = beside && (!shown || open.value == 1f)
         SideEffect { if (leaves) yields = true else if (back) yields = false }
-        val switch = if (beside || leaves && !gone) remember(shown, leaves, panel) { OverviewSwitch(shown && !leaves, panel, open, leaves = leaves) { shown = !shown } } else null
+        val switch = if (beside || leaves && !gone) remember(shown, leaves, panel, open) { OverviewSwitch(shown && !leaves, panel, open, leaves = leaves) { shown = !shown } } else null
         // The text keeps its width while the panel or a note slides, so the columns do too.
         val columns = if (beside && paired && text >= PAIRED_FROM * scale) 2 else 1
         CompositionLocalProvider(LocalOverviewSwitch provides switch, LocalPairedColumns provides columns) {
@@ -203,12 +191,8 @@ fun CentredOverviewFrame(columnWidth: Dp, overview: Boolean = true, page: @Compo
         val column = if (beside) minOf(wanted, spared) else wanted
         val margin = (maxWidth - column) / 2
         val panel = (margin - OVERVIEW_EDGE - OVERVIEW_GAP).coerceAtMost(OVERVIEW_WIDTH * scale)
-        val open = animateFloatAsState(
-            if (beside) 1f else 0f,
-            if (LocalAnimations.current) screenSpring(LocalAnimationSpeed.current, OPEN_THRESHOLD) else snap(),
-            label = "overview open",
-        )
-        val switch = if (beside) remember(panel) { OverviewSwitch(shown = true, panel, open, corner = true) {} } else null
+        val open = openness(beside, "overview open")
+        val switch = if (beside) remember(panel, open) { OverviewSwitch(shown = true, panel, open, corner = true) {} } else null
         val centred = if (LocalWideLayout.current && margin > 0.dp) column else Dp.Unspecified
         CompositionLocalProvider(LocalOverviewSwitch provides switch, LocalCentredColumn provides centred) {
             page(beside, centred)

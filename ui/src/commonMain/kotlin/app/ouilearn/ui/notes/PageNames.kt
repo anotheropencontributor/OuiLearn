@@ -22,7 +22,6 @@ import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,7 +67,6 @@ import app.ouilearn.ui.res.note_kind_situation
 import app.ouilearn.ui.res.note_kind_text
 import app.ouilearn.ui.res.note_kind_word
 import app.ouilearn.ui.res.notes_on_page
-import kotlinx.datetime.LocalDate
 import kotlinx.datetime.daysUntil
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
@@ -130,28 +128,19 @@ private suspend fun nameOf(page: NotePage, data: DataServices, french: Boolean):
     }
 }
 
-/** How [noteDay] writes the days before the last week. */
-class NoteDates(internal val thisYear: (LocalDate) -> String, internal val before: (LocalDate) -> String)
-
-/** Made once for a list and handed to its rows, since finding out how a language writes a date takes a while. */
-@Composable
-fun rememberNoteDates(): NoteDates {
-    val thisYear = rememberDateFormatter(DateStyle.DayMonth)
-    val before = rememberDateFormatter(DateStyle.Medium)
-    return remember(thisYear, before) { NoteDates(thisYear, before) }
-}
-
 /** Writes the day of a note's last change as short as it can be: "Today", "Monday", or "17 Dec". [alone] starts a weekday with a capital. */
 @Composable
-fun noteDay(changed: Long, alone: Boolean = true, dates: NoteDates = rememberNoteDates()): String {
+fun noteDay(changed: Long, alone: Boolean = true): String {
     val hour = appContainer().settingsState.collectAsStateWithLifecycle().value?.dayStartHour ?: return ""
     val day = StudyDay(hour)
     val date = day.date(changed)
     val today = day.date(nowMillis())
+    val thisYear = rememberDateFormatter(DateStyle.DayMonth)
+    val before = rememberDateFormatter(DateStyle.Medium)
     return when (date.daysUntil(today)) {
         in Int.MIN_VALUE..0 -> stringResource(Res.string.nav_today)
         in 1..6 -> dayName(date.dayOfWeek, DayNameStyle.Full).let { if (alone) it.replaceFirstChar(Char::uppercaseChar) else it }
-        else -> if (date.year == today.year) dates.thisYear(date) else dates.before(date)
+        else -> if (date.year == today.year) thisYear(date) else before(date)
     }
 }
 

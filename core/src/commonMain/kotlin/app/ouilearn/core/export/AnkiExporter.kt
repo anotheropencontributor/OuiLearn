@@ -37,7 +37,8 @@ object AnkiExporter {
         // After the headers, which Anki and ListFile look for first.
         appendLine(CREDIT)
         for (entry in entries) {
-            append(clean(front(entry))).append('\t')
+            // Anki takes a line that starts with # for a comment, and a card of the learner's own can be a hashtag.
+            append(clean(front(entry)).let { if (it.startsWith('#')) "&#35;" + it.drop(1) else it }).append('\t')
             append(clean(escape(entry.meanings(showExplicit).joinToString("; ")))).append('\t')
             append(clean(details(entry))).append('\t')
             appendLine(clean(tags(entry, topics[entry.id].orEmpty())))

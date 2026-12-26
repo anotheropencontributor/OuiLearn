@@ -190,6 +190,9 @@ class WordListTest {
     @Test
     fun columnsOfNumbersAndGendersAreNotWords() {
         fun file(text: String) = assertIs<ListFile.Read>(ListFile.read(text.encodeToByteArray(), "a.csv"))
+        // Rows that start with # are no comments, wherever they stand.
+        assertEquals("gare\tstation\nquai\tplatform", file("#1,gare,station\n#2,quai,platform").text)
+        assertEquals("gare\tstation", file("# My list, week 3\n#tags:unit 1\n#1,gare,station").text.lines().last())
         assertEquals(ListFile.Read("gare\tstation\tnf\ntrain\ttrain\tnm"), file("gare;nf;station\ntrain;nm;train"))
         assertEquals("gare\tstation\ntrain\ttrain", file("1;gare;station\n2;train;train").text)
         assertEquals("gare\tstation", file("gare;station;transport").text)

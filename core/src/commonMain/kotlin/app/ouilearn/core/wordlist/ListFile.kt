@@ -59,6 +59,7 @@ sealed interface ListFile {
             while (rest.startsWith('#') || rest.startsWith("sep=", ignoreCase = true)) {
                 val line = rest.substringBefore('\n')
                 if (line.startsWith('#')) {
+                    if (isRow(line, headers["separator"]?.let(::separatorNamed) ?: separatorOf(rest))) break
                     if (':' in line) headers[line.drop(1).substringBefore(':').trim().lowercase()] = line.substringAfter(':')
                 } else {
                     headers["separator"] = line.drop(4).trim()
@@ -93,6 +94,10 @@ sealed interface ListFile {
             }
             return if (out.isEmpty()) Empty else Read(out.joinToString("\n"), leftOut = (others.size - 2).coerceAtLeast(0))
         }
+
+        /** « #1,gare,station », or a word of the learner's own that starts with #, where Anki's headers and comments stand. */
+        private fun isRow(line: String, separator: Char): Boolean =
+            separator in line && !line.startsWith("# ") && HEADERS.none { line.startsWith(it, ignoreCase = true) }
 
         /** The columns called French and English, if there are both. */
         private fun columnsOf(names: List<String>, columns: List<Int>): Pair<Int, Int>? {

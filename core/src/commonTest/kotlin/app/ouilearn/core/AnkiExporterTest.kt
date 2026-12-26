@@ -47,6 +47,15 @@ class AnkiExporterTest {
         assertEquals(ListFile.Read("chat\tcat"), ListFile.read(text.encodeToByteArray(), "words.txt"))
     }
 
+    /** Anki takes a line that starts with # for a comment. */
+    @Test
+    fun aCardThatStartsWithAHashIsNotLeftOut() {
+        val own = Entry("user-1", EntryType.Expression, Level.A2, "#jesuis", listOf("a hashtag"))
+        val text = AnkiExporter.export(listOf(own))
+        assertTrue(notes(text).single().startsWith("&#35;jesuis\t"), text)
+        assertEquals(ListFile.Read("#jesuis\ta hashtag"), ListFile.read(text.encodeToByteArray(), "words.txt"))
+    }
+
     @Test
     fun explicitMeaningsGoOutOnlyWhenTheyAreShown() {
         val word = Entry("lx-mot", EntryType.Word, Level.B1, "mot", listOf("thing"), explicit = listOf("(vulgar) other thing"))

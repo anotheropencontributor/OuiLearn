@@ -176,9 +176,18 @@ class ListMatcher(private val marker: WordMarker) {
         val forms = short.split('/', ',').map { it.trim() }.filter { it.isNotEmpty() }
         if (forms.size > 1) {
             val rest = forms.drop(1).map { TypedNoun.read(it).word }.filterNot { it.startsWith('-') }
-            return exact[spelling(forms[0])].orEmpty().filter { word -> rest.all { form -> marker.lookup(form, suggestions = false).entries.any { it.id == word.id } } }
+            return exact[spelling(forms[0])].orEmpty().filter { word -> rest.all { form -> isForm(form, forms[0], word) } }
         }
         return emptyList()
+    }
+
+    /** Whether [form] is a form of [term], the one on the card of [word]: « présidente de la République » goes word by word. */
+    private fun isForm(form: String, term: String, word: MarkWord): Boolean {
+        fun ids(text: String) = marker.lookup(text, suggestions = false).entries.mapTo(HashSet()) { it.id }
+        if (word.id in ids(form)) return true
+        val words = form.split(' ')
+        val own = term.split(' ')
+        return words.size > 1 && words.size == own.size && words.zip(own).all { (a, b) -> a == b || ids(a).any(ids(b)::contains) }
     }
 
     /** The cards [french] may be a form of, or be meant for. */

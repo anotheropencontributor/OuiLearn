@@ -306,8 +306,14 @@ class StatusNotifierTray private constructor(
             return builder.withShared(false).build()
         }
 
-        private fun hasHost(connection: DBusConnection): Boolean =
-            connection.getRemoteObject("org.freedesktop.DBus", "/org/freedesktop/DBus", DBus::class.java).NameHasOwner(WATCHER)
+        private fun hasHost(connection: DBusConnection): Boolean {
+            if (!connection.getRemoteObject("org.freedesktop.DBus", "/org/freedesktop/DBus", DBus::class.java).NameHasOwner(WATCHER)) return false
+            // The watcher can be there without a panel that shows icons. One that doesn't say counts as having one.
+            val shows = runCatching {
+                connection.getRemoteObject(WATCHER, WATCHER_PATH, Properties::class.java).Get<Any>(WATCHER, "IsStatusNotifierHostRegistered")
+            }.getOrNull()
+            return (if (shows is Variant<*>) shows.value else shows) != false
+        }
 
         /** [image] as the host reads it: ARGB bytes, most significant first, with the transparency kept. */
         fun pixmap(image: BufferedImage): Pixmap {

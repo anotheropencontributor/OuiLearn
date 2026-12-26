@@ -571,6 +571,12 @@ class QuestionFormsTest {
         question("Ça veut dire quoi, « bouchon » ?", right = listOf("Qu'est-ce que ça veut dire, « bouchon » ?", "Qu'est-ce que ça veut dire bouchon ?"))
     }
 
+    /** Nothing limits what a learner writes on a card. A pattern that goes one call deeper for each mark can end the app on an iPhone after about a thousand. */
+    @Test
+    fun aRowOfMarksEndsAQuestion() {
+        question("Tu viens ?" + " 😀 !".repeat(400), right = listOf("Viens-tu ?"), wrong = listOf("Tu viens-tu ?"))
+    }
+
     @Test
     fun aPastedPageIsNoQuestion() {
         assertEquals(Verdict.Wrong, verdict("Où vas-tu ?", "où vas tu ".repeat(20_000)))

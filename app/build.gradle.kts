@@ -41,8 +41,8 @@ android {
         applicationId = "io.github.anotheropencontributor.ouilearn"
         minSdk = libs.versions.androidMinSdk.get().toInt()
         targetSdk = libs.versions.androidTargetSdk.get().toInt()
-        versionCode = 29
-        versionName = "2.0.1"
+        versionCode = 30
+        versionName = "2.1.0"
         // A beta installs beside the normal app, under a name of its own, so that it can never open
         // or replace the progress there. DataFolder does the same for the desktop.
         val beta = "-beta" in versionName.orEmpty()

@@ -14,13 +14,15 @@ Lessons, reading, and grammar
 • Conjugation practice in the tenses you pick, for as long as you like, and trainers for expressions, constructions, and linking words
 
 Flashcards
-• About 20,000 words, most common first, plus hand-written expressions and idioms, constructions (avoir beau, quitte à…), and linking words, with examples, synonyms, and formality labels
+• About 20,000 words, most common first, plus hand-written expressions and idioms, constructions (avoir beau, quitte à…), and linking words, with synonyms, opposites, and formality labels. Nearly every word has an example sentence
+• Expressions sorted into families, such as animals, feelings, or work and money. Browse a family or practise it on its own
+• Many synonyms and opposites have a card of their own, which a click opens. You can go back one word at a time, or straight to where you started. The words you looked up lately stay in a list on your computer
 • 25 topics, from shopping, numbers, and dates to arts and culture, current slang (avoir le seum), and texting. Learn a topic first or mix it in
 • France and Québec French. A word of either region has its own card with a label, and your region’s words and accent come first
 • French to English, English to French, or both, plus optional listening cards. Flip the card or type your answer, with gender and accents checked
 • Mark any card as known, unsure, or ignored
 • Write notes beside a lesson, a text, or a word. They save as you type, and the French words in them can be looked up and added to your cards
-• Paste a list of words, such as the vocabulary for a class, and turn it into cards. You see what each line gives before it is added
+• Paste a list of words, such as the vocabulary for a class, or open it as a text or CSV file, and turn it into cards. You see what each line gives before it is added
 
 Your routine and progress
 • Plan flashcards, a verb tense, a topic, a lesson, or a text for the days you choose, with rest days, reminders, and long-term goals
@@ -30,7 +32,7 @@ Your routine and progress
 • Make a picture of your week, month, or year in French to share. You choose what is on it
 
 Made for a computer
-• Every answer has its own key. Ctrl K searches words, lessons, grammar, and texts from any page, and Ctrl / lists all the shortcuts
+• Every answer has its own key. Ctrl K searches words, expressions, lessons, grammar, and texts from any page, and Ctrl / lists all the shortcuts
 • Right-click a word in Browse or a word list to add it to your cards, mark it, or copy it. You can select and copy the French in lessons and texts
 • Wide windows get a sidebar, pages in two or more columns, lists that show what you pick beside them, and an overview or your notes beside a text, lesson, or word
 • Studying and the trainers keep the card in the middle of the window, with the session’s progress in a small panel in the corner

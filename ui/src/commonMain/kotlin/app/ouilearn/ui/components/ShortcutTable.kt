@@ -21,6 +21,7 @@ import androidx.compose.ui.input.key.isMetaPressed
 import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.utf16CodePoint
 import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
@@ -110,15 +111,20 @@ class KeyCombo(
      * through with the command key, where some layouts need it for the key itself.
      */
     fun matches(event: KeyEvent): Boolean {
-        if (event.type != KeyEventType.KeyDown || event.key != key || event.isAltPressed != alt) return false
+        if (event.type != KeyEventType.KeyDown || event.isAltPressed != alt) return false
         val ctrl = event.isCtrlPressed
         val meta = event.isMetaPressed
+        // « / » is Shift and 3 on a Québec keyboard, and Shift and : on a French one, so it counts by what it writes.
+        val slash = command && event.utf16CodePoint == '/'.code
+        val same = if (key == Key.Slash) slash || event.key == key else !slash && event.key == key
+        if (!same) return false
         return when {
             command && control -> ctrl && meta
             command && commandIsMeta() -> meta && !ctrl
             command -> ctrl || meta
             control -> ctrl && !meta && !event.isShiftPressed
-            else -> !ctrl && !meta && !event.isShiftPressed
+            // On a French keyboard the number row writes its digits with Shift.
+            else -> !ctrl && !meta && (!event.isShiftPressed || event.utf16CodePoint.let { it in '1'.code..'9'.code && it == name.first().code })
         }
     }
 }
@@ -169,7 +175,7 @@ object AppShortcuts {
                     ),
                     desktopOnly = true,
                 ),
-                // F1 too, for keyboards where / needs Shift.
+                // F1 too, for keyboards that have no / at all.
                 Shortcut(ShortcutAction.Shortcuts, Res.string.shortcuts_title, listOf(cmd(Key.Slash, "/"), KeyCombo(Key.F1, "F1", mac = false))),
             ),
         ),

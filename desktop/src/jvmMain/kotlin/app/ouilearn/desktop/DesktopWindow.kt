@@ -67,7 +67,9 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalWindowTitle
+import app.ouilearn.ui.UnsavedPages
 import app.ouilearn.ui.components.AppShortcuts
+import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.DeviceFullPage
 import app.ouilearn.ui.components.Shortcut
 import app.ouilearn.ui.components.ShortcutAction
@@ -75,7 +77,9 @@ import app.ouilearn.ui.platform.AutoBackupResult
 import app.ouilearn.ui.platform.autoBackupResult
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.about_title
+import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
+import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.auto_backup_failed
 import app.ouilearn.ui.res.auto_backup_kept
 import app.ouilearn.ui.res.auto_backup_now
@@ -90,6 +94,8 @@ import app.ouilearn.ui.res.desktop_menu_view
 import app.ouilearn.ui.res.desktop_open
 import app.ouilearn.ui.res.desktop_show_in_tray
 import app.ouilearn.ui.res.desktop_still_running
+import app.ouilearn.ui.res.desktop_unsaved
+import app.ouilearn.ui.res.edit_discard_title
 import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.desktop_study_now
 import app.ouilearn.ui.res.desktop_quit
@@ -99,6 +105,7 @@ import java.awt.Desktop
 import java.awt.Dimension
 import java.awt.Frame
 import java.awt.GraphicsEnvironment
+import java.awt.KeyboardFocusManager
 import java.awt.Rectangle
 import java.awt.Toolkit
 import java.awt.Window as AwtWindow
@@ -106,6 +113,8 @@ import java.awt.event.AWTEventListener
 import java.awt.event.KeyEvent
 import java.awt.event.MouseEvent
 import java.awt.event.MouseWheelEvent
+import java.awt.event.WindowAdapter
+import java.awt.event.WindowEvent
 import java.io.File
 import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
@@ -178,8 +187,20 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         }
     }
 
+    // Whether the learner is asked about what they were writing before the app closes.
+    var asksToClose by remember { mutableStateOf(false) }
+
+    fun quit() {
+        if (UnsavedPages.any) {
+            show()
+            asksToClose = true
+        } else {
+            exitApplication()
+        }
+    }
+
     fun close() {
-        if (trayOn && closeToTray) hideToTray() else exitApplication()
+        if (trayOn && closeToTray) hideToTray() else quit()
     }
 
     // Counted so the screens can show the new size each time it changes from the menu, a key or a zoom.
@@ -213,7 +234,8 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         if (desktop.isSupported(Desktop.Action.APP_PREFERENCES)) desktop.setPreferencesHandler { open(Launch.Page(4)) }
         if (desktop.isSupported(Desktop.Action.APP_QUIT_HANDLER)) {
             // Not answered: macOS waits for the app to end, and cancelQuit would call off the log-out,
-            // restart or shutdown that asked for it.
+            // restart or shutdown that asked for it. A question about unsaved work would hold those up
+            // too, as nothing tells them from Cmd Q.
             desktop.setQuitHandler { _, _ -> exitApplication() }
         }
     }
@@ -228,7 +250,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                     TrayEntry(stringResource(Res.string.desktop_study_now)) { open(Launch.Study) },
                     TrayEntry(stringResource(Res.string.sidebar_search)) { open(Launch.Find) },
                     TrayEntry(null),
-                    TrayEntry(stringResource(Res.string.desktop_quit), ::exitApplication),
+                    TrayEntry(stringResource(Res.string.desktop_quit), ::quit),
                 ),
                 onOpen = ::show,
             )
@@ -262,6 +284,20 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 }
                 Toolkit.getDefaultToolkit().addAWTEventListener(listener, AWTEvent.MOUSE_EVENT_MASK)
                 onDispose { Toolkit.getDefaultToolkit().removeAWTEventListener(listener) }
+            }
+            DisposableEffect(window) {
+                val keys = WindowKeys(linux, mac, ::textSize)
+                val manager = KeyboardFocusManager.getCurrentKeyboardFocusManager()
+                manager.addKeyEventDispatcher(keys)
+                onDispose { manager.removeKeyEventDispatcher(keys) }
+            }
+            // Back from the computer's settings, the app asks at once what may have changed there.
+            DisposableEffect(window) {
+                val listener = object : WindowAdapter() {
+                    override fun windowActivated(event: WindowEvent) = app.cameToFront()
+                }
+                window.addWindowListener(listener)
+                onDispose { window.removeWindowListener(listener) }
             }
             // A trackpad's pinch, which a Mac gives to the window and not to Compose.
             if (mac) {
@@ -304,16 +340,30 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
                 onTextSize = ::textSize,
                 onBack = { backAsEsc(window) },
                 onClose = ::close,
-                onQuit = ::exitApplication,
+                onQuit = ::quit,
             )
             CompositionLocalProvider(LocalWindowTitle provides setTitle) {
                 Box(Modifier.fillMaxSize().scrollZoom(::textSize)) {
-                    Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges)
+                    Screens(app, pending, onLaunchHandled = { pending = null }, textSizeChanges = textSizeChanges) {
+                        if (asksToClose) CloseQuestion(onClose = ::exitApplication, onCancel = { asksToClose = false })
+                    }
                 }
             }
         }
     }
 }
+
+/** Asks before the app closes with something on a page that isn't saved, as the page itself does before it is left. */
+@Composable
+internal fun CloseQuestion(onClose: () -> Unit, onCancel: () -> Unit) = ConfirmDialog(
+    title = stringResource(Res.string.edit_discard_title),
+    text = stringResource(Res.string.desktop_unsaved),
+    confirm = stringResource(Res.string.action_discard),
+    cancel = stringResource(Res.string.action_cancel),
+    onConfirm = onClose,
+    onCancel = onCancel,
+    destructive = true,
+)
 
 /** A window's state at [place]. */
 @Composable
@@ -505,6 +555,7 @@ fun FullDiskPage(start: DesktopStart, onOpened: (DesktopApp) -> Unit) {
                 computer = true,
                 // Elsewhere the learner's folder stays when the app goes.
                 warnOfUninstalling = start.storeCopy,
+                first = remember { start.isFirst() },
                 retry = {
                     val app = withContext(Dispatchers.IO) { start.open() }
                     if (app != null) onOpened(app)

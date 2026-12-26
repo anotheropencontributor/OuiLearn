@@ -16,10 +16,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.staticCompositionLocalOf
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_save
+import app.ouilearn.ui.res.auto_backup_folder
+import app.ouilearn.ui.res.file_open_title
 import java.awt.FileDialog
 import java.awt.Frame
+import java.awt.KeyboardFocusManager
 import java.io.File
 import javax.swing.JFileChooser
+import org.jetbrains.compose.resources.stringResource
 
 // Files and folders are plain paths on the desktop. Files are picked in the system's own dialog
 // (GTK on Linux, the native one on Windows and macOS); folders too on macOS, and elsewhere in Java's
@@ -28,14 +34,16 @@ import javax.swing.JFileChooser
 @Composable
 actual fun rememberCreateDocument(mimeType: String, onResult: (file: String?) -> Unit): Launcher<String> {
     val result by rememberUpdatedState(onResult)
-    return remember { Launcher { name -> result(pickFile(FileDialog.SAVE, name)); true } }
+    val title by rememberUpdatedState(stringResource(Res.string.action_save))
+    return remember { Launcher { name -> result(pickFile(FileDialog.SAVE, title, name)); true } }
 }
 
 @Composable
 actual fun rememberOpenDocument(onResult: (file: String?) -> Unit): Launcher<List<String>> {
     val result by rememberUpdatedState(onResult)
     val ask = LocalOpenDialog.current
-    return remember(ask) { Launcher { _ -> result(ask()); true } }
+    val title by rememberUpdatedState(stringResource(Res.string.file_open_title))
+    return remember(ask) { Launcher { _ -> result(ask(title)); true } }
 }
 
 @Composable
@@ -43,9 +51,10 @@ actual fun rememberBackupFolderPicker(previous: () -> String, onPicked: (folder:
     val start by rememberUpdatedState(previous)
     val picked by rememberUpdatedState(onPicked)
     val failed by rememberUpdatedState(onFailed)
+    val title by rememberUpdatedState(stringResource(Res.string.auto_backup_folder))
     return remember {
         Launcher { _ ->
-            val folder = pickFolder(start().takeIf { it.isNotEmpty() }?.let(::File))
+            val folder = pickFolder(title, start().takeIf { it.isNotEmpty() }?.let(::File))
             when {
                 folder == null -> Unit
                 folder.isDirectory && folder.canWrite() -> picked(folder.absolutePath)
@@ -63,25 +72,32 @@ actual fun folderLabel(folder: String): String {
 }
 
 private val mac = System.getProperty("os.name").orEmpty().startsWith("Mac")
+private val linux = System.getProperty("os.name").orEmpty().startsWith("Linux")
 
-/** Asks for a file to open, in the system's dialog. A test answers for it. */
-val LocalOpenDialog = staticCompositionLocalOf<() -> String?> { { pickFile(FileDialog.LOAD, null) } }
+/** Asks for a file to open, in the system's dialog under the title it is given. A test answers for it. */
+val LocalOpenDialog = staticCompositionLocalOf<(title: String) -> String?> { { pickFile(FileDialog.LOAD, it, null) } }
+
+/** The app's window, which a dialog belongs to. On Linux, a dialog without one could end up behind the app. */
+private fun window(): Frame? =
+    KeyboardFocusManager.getCurrentKeyboardFocusManager().activeWindow as? Frame ?: Frame.getFrames().firstOrNull { it.isShowing }
 
 /** The path picked in the system's file dialog, or null when it was closed without one. */
-private fun pickFile(mode: Int, suggested: String?): String? {
-    val dialog = FileDialog(null as Frame?, "", mode)
+private fun pickFile(mode: Int, title: String, suggested: String?): String? {
+    val dialog = FileDialog(window(), title, mode)
+    // Java moves the dialog to the corner of a Linux screen unless its place is below zero. Then it opens over the app.
+    if (linux) dialog.setLocation(-1, -1)
     if (suggested != null) dialog.file = suggested
     dialog.isVisible = true
     val name = dialog.file ?: return null
     return File(dialog.directory.orEmpty(), name).absolutePath
 }
 
-private fun pickFolder(start: File?): File? {
+private fun pickFolder(title: String, start: File?): File? {
     if (mac) {
         // Only on macOS does the AWT dialog pick folders, when asked through this property.
         System.setProperty("apple.awt.fileDialogForDirectories", "true")
         try {
-            val dialog = FileDialog(null as Frame?, "", FileDialog.LOAD)
+            val dialog = FileDialog(window(), title, FileDialog.LOAD)
             if (start != null) dialog.directory = start.absolutePath
             dialog.isVisible = true
             val name = dialog.file ?: return null
@@ -91,7 +107,8 @@ private fun pickFolder(start: File?): File? {
         }
     }
     val chooser = JFileChooser(start?.takeIf { it.isDirectory })
+    chooser.dialogTitle = title
     chooser.fileSelectionMode = JFileChooser.DIRECTORIES_ONLY
     chooser.isAcceptAllFileFilterUsed = false
-    return if (chooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) chooser.selectedFile else null
+    return if (chooser.showOpenDialog(window()) == JFileChooser.APPROVE_OPTION) chooser.selectedFile else null
 }

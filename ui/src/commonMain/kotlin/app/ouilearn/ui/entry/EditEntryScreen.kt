@@ -232,7 +232,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
     app.ouilearn.ui.platform.BackHandler(enabled = dirty && resumed) { confirmDiscard = true }
-    AskBeforeLeaving(enabled = dirty && resumed) { confirmDiscard = true }
+    AskBeforeLeaving(dirty, inFront = resumed) { confirmDiscard = true }
 
     val frenchHint = KeyboardOptions(
         hintLocales = androidx.compose.ui.text.intl.LocaleList(if (region == Region.Quebec) "fr-CA" else "fr-FR"),

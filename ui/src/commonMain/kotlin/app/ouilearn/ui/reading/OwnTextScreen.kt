@@ -32,6 +32,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -106,6 +107,7 @@ import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
 import app.ouilearn.ui.res.action_discard
@@ -327,7 +329,7 @@ fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (
         }
     }
     BackHandler(enabled = resumed && (asks || (result && !received)), onBack = close)
-    AskBeforeLeaving(enabled = asks && resumed) { discard = true }
+    AskBeforeLeaving(asks, inFront = resumed) { discard = true }
     if (result) PageColumn(ReadableWidth) { ReceivedPage(vm, close, onDone) } else FormPage(vm, id, close, onDone, onRoutine)
     if (discard) {
         ConfirmDialog(
@@ -345,17 +347,17 @@ fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (
     }
 }
 
-/** The bar of a page that is closed rather than left. */
+/** The bar of a page that is closed rather than left. On its second step, [back] goes to the first. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CloseBar(title: String, onClose: () -> Unit) {
+internal fun CloseBar(title: String, onClose: () -> Unit, back: Boolean = false) {
     ScreenBar(title, {}, onClose) { actions ->
         TopAppBar(
             title = { BarTitle(title) },
             actions = actions,
             navigationIcon = {
-                val close = stringResource(Res.string.action_close)
-                Tip(close) { IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, contentDescription = close) } }
+                val close = stringResource(if (back) Res.string.action_back else Res.string.action_close)
+                Tip(close) { IconButton(onClick = onClose) { Icon(if (back) Icons.AutoMirrored.Outlined.ArrowBack else Icons.Outlined.Close, contentDescription = close) } }
             },
         )
     }

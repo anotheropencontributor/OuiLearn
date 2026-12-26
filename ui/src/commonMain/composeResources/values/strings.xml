@@ -23,6 +23,7 @@
     <string name="action_more">More options</string>
     <string name="action_open_entry">Open full entry</string>
     <string name="action_save">Save</string>
+    <string name="file_open_title">Open a file</string>
     <string name="action_undo">Undo</string>
     <string name="action_add_card">Add a card</string>
 
@@ -2543,6 +2544,7 @@
     <string name="desktop_study_now">Study now</string>
     <string name="desktop_close_window">Close window</string>
     <string name="desktop_quit">Quit OuiLearn</string>
+    <string name="desktop_unsaved">A card, a text, or a list you were writing has not been saved. It is lost if OuiLearn closes now.</string>
     <string name="desktop_text_bigger">Bigger text</string>
     <string name="desktop_text_smaller">Smaller text</string>
     <string name="desktop_text_default">Default text size</string>
@@ -2710,6 +2712,7 @@
     <string name="list_error_french">There’s no French on this line.</string>
     <string name="list_error_long">This is too long for a card. It has %1$d characters, and the most is %2$d.</string>
     <string name="list_added">List added</string>
+    <string name="list_replaced">List replaced</string>
     <string name="list_note">Word list</string>
     <string name="keep_text_cards">Make cards</string>
     <!-- The families of expressions, in Browse, the phrase trainers, and lessons. -->

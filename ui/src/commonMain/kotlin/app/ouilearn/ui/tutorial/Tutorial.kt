@@ -153,9 +153,16 @@ private val tourPages = listOf(
     Page(Res.string.tour_settings_title, Res.string.tour_settings_body, tabIndex = 4, tabLabel = Res.string.nav_settings),
 ) + if (pointsWithMouse()) listOf(Page(Res.string.tour_keys_title, Res.string.tour_keys_body, tabIndex = -1, tabLabel = null)) else emptyList()
 
+private val TAB_ORDER = listOf(0, 1, 2, 3, 4)
+
+/** The pages from left to right along the tab bar, wherever a platform puts each tab. */
+private fun pagesAlong(tabOrder: List<Int>) = tourPages.sortedBy { if (it.tabIndex < 0) tabOrder.size else tabOrder.indexOf(it.tabIndex) }
+
 /** The page of the tour about the tab at [index], for a learner on page [from] who opens that tab: the same one if it is about it. */
-internal fun tourPageAbout(index: Int, from: Int): Int =
-    if (tourPages.getOrNull(from)?.tabIndex == index) from else tourPages.indexOfFirst { it.tabIndex == index }.coerceAtLeast(0)
+fun tourPageAbout(index: Int, from: Int, tabOrder: List<Int> = TAB_ORDER): Int {
+    val pages = pagesAlong(tabOrder)
+    return if (pages.getOrNull(from)?.tabIndex == index) from else pages.indexOfFirst { it.tabIndex == index }.coerceAtLeast(0)
+}
 
 /** How many pages the tour has, so Settings can say it without a number written into a string. */
 internal val TOUR_PAGES: Int get() = tourPages.size
@@ -217,14 +224,11 @@ fun TutorialDialog(
     onShowTab: (Int) -> Unit = {},
     tabAt: (Int) -> Rect? = { null },
     sidebarRight: Boolean = false,
-    tabOrder: List<Int> = listOf(0, 1, 2, 3, 4),
+    tabOrder: List<Int> = TAB_ORDER,
     swipesBetweenTabs: Boolean = true,
     at: MutableIntState = rememberSaveable { mutableIntStateOf(0) },
 ) {
-    // The tour goes left to right along the tab bar, wherever a platform puts each tab.
-    val pages = remember(tabOrder) {
-        tourPages.sortedBy { if (it.tabIndex < 0) tabOrder.size else tabOrder.indexOf(it.tabIndex) }
-    }
+    val pages = remember(tabOrder) { pagesAlong(tabOrder) }
     var page by at
     val animate = LocalAnimations.current
     val speed = LocalAnimationSpeed.current

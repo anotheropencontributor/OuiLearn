@@ -48,14 +48,19 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -107,6 +112,7 @@ import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
+import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.reading.CloseBar
 import app.ouilearn.ui.reading.Foot
@@ -147,6 +153,7 @@ import app.ouilearn.ui.res.list_nothing_yet
 import app.ouilearn.ui.res.list_open
 import app.ouilearn.ui.res.list_out
 import app.ouilearn.ui.res.list_preview
+import app.ouilearn.ui.res.list_replaced
 import app.ouilearn.ui.res.list_several
 import app.ouilearn.ui.res.list_swap
 import app.ouilearn.ui.res.list_theirs
@@ -172,7 +179,7 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> Unit) {
     val open = LocalOpenNotes.current
-    val lists = appContainer().deck.lists
+    val data = appContainer()
     val vm = appViewModel(key = "word-list") { WordListViewModel(it, if (received) open?.takeReceived() else null) }
     rememberSaveable(saver = Saver<Unit, List<String>>(save = { vm.kept() }, restore = { vm.restore(it) })) { }
     var discard by rememberSaveable { mutableStateOf(false) }
@@ -180,7 +187,7 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
     val note = stringResource(Res.string.list_note)
     val add = { check: ListCheck ->
         vm.add(check, note) { added ->
-            open?.say(Res.string.list_added) { lists.undo(added) }
+            open?.say(Res.string.list_added) { data.lookUps.removeCards(data.deck.lists.undo(added)) }
             onDone(added.noteId)
         }
     }
@@ -189,9 +196,9 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
         val second = vm.shown && !columns
         val close = { if (second) vm.shown = false else if (vm.changed) discard = true else onClose() }
         BackHandler(enabled = resumed && (second || vm.changed), onBack = close)
-        AskBeforeLeaving(enabled = vm.changed && resumed) { discard = true }
+        AskBeforeLeaving(vm.changed, inFront = resumed) { discard = true }
         PageColumn(if (columns) WIDEST else ReadableWidth) {
-            PageScaffold(topBar = { CloseBar(stringResource(if (second) Res.string.list_check else Res.string.list_title), close) }) { padding ->
+            PageScaffold(topBar = { CloseBar(stringResource(if (second) Res.string.list_check else Res.string.list_title), close, back = second) }) { padding ->
                 val modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
                 when {
                     columns -> Row(modifier.padding(start = Spacing.l, end = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
@@ -242,6 +249,14 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
 
 @Composable
 private fun Fields(vm: WordListViewModel, lines: Int) {
+    // With a keyboard, an empty list is there to be written or pasted straight away.
+    val field = remember { FocusRequester() }
+    val keyboard = hasHardwareKeyboard()
+    LaunchedEffect(Unit) {
+        if (!keyboard || vm.changed) return@LaunchedEffect
+        withFrameNanos {}
+        val _ = runCatching { field.requestFocus() }
+    }
     OutlinedTextField(
         value = vm.typed,
         onValueChange = vm::write,
@@ -260,10 +275,11 @@ private fun Fields(vm: WordListViewModel, lines: Int) {
         keyboardOptions = KeyboardOptions(hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR")),
         minLines = lines,
         maxLines = lines + 4,
-        modifier = Modifier.fillMaxWidth().tabLeavesField(),
+        modifier = Modifier.fillMaxWidth().focusRequester(field).tabLeavesField(),
     )
     OutlinedTextField(vm.name, { vm.name = it.take(NoteLimits.TITLE) }, Modifier.fillMaxWidth(), label = { Text(stringResource(Res.string.list_name)) }, singleLine = true)
-    val files = rememberOpenDocument { file -> file?.let(vm::open) }
+    val open = LocalOpenNotes.current
+    val files = rememberOpenDocument { file -> file?.let { vm.open(it) { undo -> open?.say(Res.string.list_replaced) { undo() } } } }
     Column(verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
         // Any kind: a list exported by another program can have any type, and what can't be read is said.
         IconButtonWithText(Icons.Outlined.FolderOpen, stringResource(Res.string.list_open)) { files.launch(listOf("*/*")) }

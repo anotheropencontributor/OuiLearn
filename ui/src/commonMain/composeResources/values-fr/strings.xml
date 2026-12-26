@@ -21,6 +21,7 @@
     <string name="action_more">Plus d’options</string>
     <string name="action_open_entry">Ouvrir la fiche</string>
     <string name="action_save">Enregistrer</string>
+    <string name="file_open_title">Ouvrir un fichier</string>
     <string name="action_undo">Annuler</string>
     <string name="action_add_card">Ajouter une carte</string>
 
@@ -2618,6 +2619,7 @@
     <string name="desktop_study_now">Étudier maintenant</string>
     <string name="desktop_close_window">Fermer la fenêtre</string>
     <string name="desktop_quit">Quitter OuiLearn</string>
+    <string name="desktop_unsaved">Une carte, un texte ou une liste que vous écriviez n’a pas été enregistré. Vous perdrez ce travail si OuiLearn se ferme maintenant.</string>
     <string name="desktop_text_bigger">Agrandir le texte</string>
     <string name="desktop_text_smaller">Réduire le texte</string>
     <string name="desktop_text_default">Taille du texte par défaut</string>
@@ -2784,6 +2786,7 @@
     <string name="list_error_french">Il n’y a pas de français sur cette ligne.</string>
     <string name="list_error_long">C’est trop long pour une carte. Il y a %1$d caractères, et le maximum est de %2$d.</string>
     <string name="list_added">Liste ajoutée</string>
+    <string name="list_replaced">Liste remplacée</string>
     <string name="list_note">Liste de mots</string>
     <string name="keep_text_cards">Créer des cartes</string>
     <!-- The families of expressions, in Browse, the phrase trainers, and lessons. -->

@@ -27,8 +27,8 @@ import app.ouilearn.ui.platform.AppServices
 import app.ouilearn.ui.platform.IosDocumentFiles
 import app.ouilearn.ui.platform.LauncherIcons
 import app.ouilearn.ui.platform.appFolder
-import app.ouilearn.ui.platform.deviceFolder
 import app.ouilearn.ui.platform.appVersionName
+import app.ouilearn.ui.platform.deviceFolder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.distinctUntilChanged

@@ -22,6 +22,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
+import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import app.ouilearn.core.srs.CardState
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.Direction
@@ -170,6 +171,37 @@ class StartProblemTest {
         blocked.delete()
         val opened = assertNotNull(start.openWithoutDamaged(null))
         assertNull(opened.openedBackup.file)
+        runBlocking { opened.container.deckReady.first { it } }
+        opened.close()
+        start.release()
+    }
+
+    /**
+     * The start of the file is whole, and the page that Room reads next isn't. Room leaves its connection open
+     * then, and Windows moves no file that is open.
+     */
+    @Test
+    fun aFileThatFailsWhileRoomOpensItIsClosedAndCanBeMoved() {
+        val backup = learner()
+        val page = BundledSQLiteDriver().open(database.path).use { db ->
+            db.prepare("SELECT rootpage FROM sqlite_master WHERE name = 'room_master_table'").use { it.step(); it.getLong(0) }
+        }
+        RandomAccessFile(database, "rw").use {
+            it.seek((page - 1) * 4096)
+            it.write(ByteArray(4096) { 7 })
+        }
+        val start = DesktopStart(data, "test", storeCopy = false)
+        repeat(2) { assertNull(start.open()) }
+        assertEquals(StartProblem.Damaged, start.problem)
+        // Only Linux says which files are open. Windows would fail at the move below.
+        val open = File("/proc/self/fd").listFiles().orEmpty()
+            .mapNotNull { runCatching { Files.readSymbolicLink(it.toPath()).toString() }.getOrNull() }
+            .filter { it.startsWith(database.path) }
+        assertEquals(emptyList(), open)
+
+        val opened = assertNotNull(start.openWithoutDamaged(backup.path))
+        assertEquals(backup.path, opened.openedBackup.file)
+        assertEquals(1, data.list()!!.count { it.startsWith("ouilearn-damaged-") })
         runBlocking { opened.container.deckReady.first { it } }
         opened.close()
         start.release()

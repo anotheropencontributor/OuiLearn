@@ -87,18 +87,26 @@ class DesktopContainer private constructor(
         /** The database in [folder] as a file. One set aside stays beside it, where the learner can find it. */
         fun databaseFile(folder: File) = DatabaseFile(File(folder, OuiDatabase.NAME).absolutePath, folder.absolutePath)
 
-        private fun openData(folder: File, versionName: String, settingsStore: DataStore<Preferences>, file: DatabaseFile = databaseFile(folder)) = AppData(
-            database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).absolutePath))
-                .setDriver(OwnDriver(BundledSQLiteDriver(), file::suspect))
-                .setQueryCoroutineContext(Dispatchers.IO)
-                .build(),
-            settingsStore = settingsStore,
-            assets = ClasspathAssets,
-            files = PathFiles,
-            versionName = versionName,
-            store = { name -> store(folder, name) },
-            log = { message, error -> System.err.println("OuiLearn: ${message.replaceFirstChar { it.lowercase() }}: $error") },
-            databaseFile = file,
-        )
+        private fun openData(folder: File, versionName: String, settingsStore: DataStore<Preferences>, file: DatabaseFile = databaseFile(folder)): AppData {
+            val driver = OwnDriver(BundledSQLiteDriver(), file::suspect)
+            return try {
+                AppData(
+                    database = OuiDatabase.configure(Room.databaseBuilder<OuiDatabase>(File(folder, OuiDatabase.NAME).absolutePath))
+                        .setDriver(driver)
+                        .setQueryCoroutineContext(Dispatchers.IO)
+                        .build(),
+                    settingsStore = settingsStore,
+                    assets = ClasspathAssets,
+                    files = PathFiles,
+                    versionName = versionName,
+                    store = { name -> store(folder, name) },
+                    log = { message, error -> System.err.println("OuiLearn: ${message.replaceFirstChar { it.lowercase() }}: $error") },
+                    databaseFile = file,
+                )
+            } catch (e: Exception) {
+                driver.closeLeft()
+                throw e
+            }
+        }
     }
 }

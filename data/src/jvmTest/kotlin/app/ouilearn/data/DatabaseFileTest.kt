@@ -193,6 +193,45 @@ class DatabaseFileTest {
     }
 
     /**
+     * The drive gave nothing sensible, and wouldn't move the file either: the learner's choice is noted, and
+     * nothing has gone. Once the drive is connected again, the file opens.
+     */
+    @Test
+    fun aFileThatCouldNotBeMovedIsLookedAtAgain() = runBlocking<Unit> {
+        learner()
+        val whole = path.readBytes()
+        overwrite(0, 4096)
+        val noted = File(kept, "damage-moving")
+        noted.writeText("ouilearn-damaged-2026-12-26.db")
+        assertEquals(Opening.Damaged, open())
+        assertTrue(path.exists())
+
+        noted.writeText("ouilearn-damaged-2026-12-26.db")
+        path.writeBytes(whole)
+        val data = open().data
+        assertEquals("à revoir", data.database.notes().all().single().text)
+        assertEquals(emptyList<String>(), keptNames())
+        data.close()
+    }
+
+    /** After a power cut, a file that was just written can be empty, or full of zeros on Windows. */
+    @Test
+    fun aNoteThatNamesNoPlaceMovesNothingAndKeepsNobodyOut() = runBlocking<Unit> {
+        learner()
+        for (lost in listOf("", "\u0000\u0000\u0000")) {
+            File(kept, "damage-moving").writeText(lost)
+            val data = open().data
+            assertEquals("à revoir", data.database.notes().all().single().text)
+            data.close()
+        }
+        overwrite(0, 4096)
+        assertEquals(Opening.Damaged, open())
+        file.replace({ 0 }, ::open).data.close()
+        assertEquals(1, keptNames().count { it.endsWith(".db") })
+        assertFalse(File(kept, "damage-moving").exists())
+    }
+
+    /**
      * An index that leads to a card that isn't there breaks every search through it, and SQLite's quicker
      * check says that all is well. The app would open and fail at the same place each time. The cards are
      * all there, so nothing has to be set aside.

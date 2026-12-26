@@ -16,6 +16,7 @@ import androidx.sqlite.SQLiteDriver
 import androidx.sqlite.SQLiteStatement
 import androidx.sqlite.execSQL
 import app.ouilearn.data.isDamaged
+import app.ouilearn.data.locked
 
 /** The database was last opened by a version of the app newer than this one, which gave it the [version] number. */
 class NewerDatabaseException(version: Int) : Exception("The database has version $version, and this app knows ${OuiDatabase.VERSION}")
@@ -29,6 +30,9 @@ class NewerDatabaseException(version: Int) : Exception("The database has version
  * which is a reader when the app's first query is a read.
  */
 class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Unit = {}) : SQLiteDriver by driver {
+    /** The connections that are open. Room opens and closes them on several threads. */
+    private val connections = mutableSetOf<Connection>()
+
     override fun open(fileName: String): SQLiteConnection = watched {
         val connection = driver.open(fileName)
         try {
@@ -36,8 +40,7 @@ class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Un
             // program, such as one that makes backups, holds the file for a moment.
             connection.execSQL("PRAGMA busy_timeout = $BUSY_MILLIS")
             connection.execSQL("PRAGMA journal_size_limit = ${OuiDatabase.WAL_LIMIT_BYTES}")
-            // The first look into the file. Room doesn't close a connection that fails at it, and Windows
-            // won't move a file that is open.
+            // The first look into the file. Room doesn't close a connection that fails at it ([closeLeft]).
             connection.execSQL("SELECT count(*) FROM sqlite_master")
             val version = connection.prepare("PRAGMA user_version").use { if (it.step()) it.getInt(0) else 0 }
             if (version > OuiDatabase.VERSION) throw NewerDatabaseException(version)
@@ -45,8 +48,15 @@ class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Un
             connection.close()
             throw e
         }
-        Connection(connection)
+        Connection(connection).also { locked(connections) { connections += it } }
     }
+
+    /**
+     * Closes what is still open once the database is closed, or couldn't be opened. When Room fails at
+     * setting up its first connection, on a damaged page or in an update, it forgets that connection without
+     * closing it, and Windows won't move a file that is open.
+     */
+    fun closeLeft() = locked(connections) { connections.toList() }.forEach { it.close() }
 
     private inline fun <R> watched(block: () -> R): R = try {
         block()
@@ -57,6 +67,11 @@ class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Un
 
     private inner class Connection(private val connection: SQLiteConnection) : SQLiteConnection by connection {
         override fun prepare(sql: String): SQLiteStatement = watched { Statement(connection.prepare(sql)) }
+
+        override fun close() {
+            locked(connections) { connections -= this }
+            connection.close()
+        }
     }
 
     private inner class Statement(private val statement: SQLiteStatement) : SQLiteStatement by statement {

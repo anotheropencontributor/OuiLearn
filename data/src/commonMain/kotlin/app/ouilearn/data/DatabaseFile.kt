@@ -94,7 +94,7 @@ internal fun saysUnread(found: String): Boolean =
 class DatabaseFile(private val database: String, private val folder: String) {
     private val note = "$folder/damage-seen"
 
-    /** Where the files are being moved to, from before the first of them goes until the last has. */
+    /** Holds the name the files are being moved to, from before the first of them goes until the last has. */
     private val moving = "$folder/damage-moving"
 
     private var noted = false
@@ -140,38 +140,49 @@ class DatabaseFile(private val database: String, private val folder: String) {
      */
     fun setAside(day: LocalDate = LocalDate.fromEpochDays(todayEpochDay())): Boolean {
         return try {
-            writeTextFile(moving, readTextFile(moving) ?: freeName(day))
-            finishSettingAside()
+            val target = target()?.takeIf { fileSize("$folder/$it") == null } ?: freeName(day)
+            writeTextFile(moving, target)
+            move(target)
         } catch (_: Exception) {
             false
         }
     }
 
     /**
-     * Finishes [setAside] where the app was closed in the middle of it. The log goes before the
-     * database: a database left without its log would open again, short of the last changes.
-     * True when nothing was left to do, or all of it worked.
+     * Finishes [setAside] where it stopped with the log gone and the database still there: without its log it
+     * would open again, short of the last changes. True when nothing was left to do, or all of it worked.
      *
-     * With the database at its new place already, the one at the old place is new and stays there: the note
-     * is only still there because the system didn't delete it, or lost that when the power went.
+     * Where nothing has gone yet, nothing goes now, and the file is looked at again. On a drive that was badly
+     * connected, it may be readable by now. With the database at its new place already, the one at the old place
+     * is new and stays too: the note is only still there because the system didn't delete it, or lost that when
+     * the power went.
      */
     fun finishSettingAside(): Boolean {
         val target = try {
-            readTextFile(moving) ?: return true
+            target() ?: return true
         } catch (_: Exception) {
             return false
         }
-        if (fileSize("$folder/$target") == null) {
-            for (suffix in listOf(LOG, JOURNAL, "")) {
-                when (fileSize(database + suffix)) {
-                    null -> continue
-                    0L -> deleteFile(database + suffix)
-                    else -> if (!moveFile(database + suffix, "$folder/$target$suffix")) return false
-                }
+        val begun = fileSize("$folder/$target") == null && listOf(LOG, JOURNAL).any { fileSize("$folder/$target$it") != null }
+        if (begun) return move(target)
+        deleteFile(moving)
+        return true
+    }
+
+    /** Where the database is being moved to. A power cut can leave the note empty or full of zeros, which is no name. */
+    private fun target(): String? = readTextFile(moving)?.takeIf { it.startsWith(KEPT) }
+
+    /** The log goes first, as the database must not go and leave it to the new one. */
+    private fun move(target: String): Boolean {
+        for (suffix in listOf(LOG, JOURNAL, "")) {
+            when (fileSize(database + suffix)) {
+                null -> continue
+                0L -> deleteFile(database + suffix)
+                else -> if (!moveFile(database + suffix, "$folder/$target$suffix")) return false
             }
-            deleteFile(database + SHARED)
-            clear()
         }
+        deleteFile(database + SHARED)
+        clear()
         deleteFile(moving)
         return true
     }

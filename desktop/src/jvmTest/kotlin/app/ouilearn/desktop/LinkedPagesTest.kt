@@ -49,6 +49,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Example
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.data.AnswerMode
 import app.ouilearn.data.db.Direction
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.MOST_LINKED
@@ -284,6 +285,36 @@ class LinkedPagesTest {
             waitFor("Stop for now")
             waitForIdle()
             assertEquals(left, place())
+        }
+    }
+
+    /** The other words of a card open once it is answered. What was typed, its verdict, and the place on the page wait. */
+    @Test
+    fun anAnsweredCardOpensItsOtherWords() = withDesktopApp({ pastSetup(it).copy(firstDays = false, answerMode = AnswerMode.Type) }) { app ->
+        runBlocking { app.container.study.prioritise("lx-difficile-adj") }
+        runDesktopComposeUiTest(width = 360, height = 640) {
+            fun place() = onAllNodes(hasText("facile")).onFirst().fetchSemanticsNode().boundsInRoot.top
+            setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+            waitFor("difficile")
+            assertFalse(shows("facile"))
+            onAllNodes(hasSetTextAction()).onFirst().performTextInput("difficult")
+            click("Check")
+            waitFor(GRADE)
+            waitUntil("the opposite opens", timeoutMillis = 30_000) { onAllNodes(hasText("facile") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+            onAllNodes(hasText("facile")).onFirst().performScrollTo()
+            waitForIdle()
+            val before = place()
+            circle(2..2)
+            assertFalse(shows(GRADE))
+            click("Back")
+            waitFor(GRADE)
+            waitFor("Correct")
+            waitForIdle()
+            assertEquals(before, place(), 1f)
+            click(GRADE)
+            waitUntil("the next card", timeoutMillis = 30_000) { !shows(GRADE) }
+            val answered = runBlocking { app.container.study.cards("lx-difficile-adj") }.filter { it.reps > 0 }
+            assertEquals(listOf(Direction.Recognition to 1), answered.map { it.direction to it.reps })
         }
     }
 

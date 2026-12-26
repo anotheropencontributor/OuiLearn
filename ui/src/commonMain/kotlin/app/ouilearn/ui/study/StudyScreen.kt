@@ -496,7 +496,7 @@ private fun StudyPage(
                         onClose = onClose,
                         words = { SessionWords(state, onOpenEntry, onOpenLink) },
                     )
-                    else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onFoot = { footLine = it }) }
+                    else -> StudyCardMenu(state, vm, onOpenEntry) { CardView(state, vm, afloat = column.isSpecified, underSwitch = switchShown && !panel && !slim, onOpenEntry = onOpenEntry, onFoot = { footLine = it }) }
                 }
                 state.celebration?.let { c ->
                     val haptics = rememberHaptics(state.settings.haptics)

@@ -192,11 +192,10 @@ fun EntryDetails(
     differences: Boolean = true,
     /** Whether to show the forms that can't be guessed, which go with the meaning. */
     forms: Boolean = true,
-    /**
-     * Opens the card of another word named here, from the word's own page, which also names the regional
-     * words that point to it. Null on a study card: opening a page there would leave the session.
-     */
+    /** Opens the card of another word named here. */
     onOpenEntry: ((id: String, term: String) -> Unit)? = null,
+    /** Whether this is the word's own page, which also names the regional words that point to it and links the ones it is mixed up with. */
+    ownPage: Boolean = onOpenEntry != null,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (forms || meanings.isNotEmpty()) EntryMeaning(entry, settings, Modifier.fillMaxWidth(), meanings, centred)
@@ -215,7 +214,7 @@ fun EntryDetails(
         val opposites = entry.antonyms.filter(::shown)
         // « avoir la flemme » names « ne pas avoir le goût de »: on the page of « avoir le goût de » it is an opposite.
         val named = entry.variants + entry.synonyms + entry.antonyms
-        val beside = (if (onOpenEntry != null) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
+        val beside = (if (ownPage) regionalWords(entry) else emptyList()).filter { (link) -> shown(link) && named.none { it.card == link.card } }
         // A synonym that only names the word gives way to the line that opens its card.
         val besideTerms = beside.mapTo(HashSet()) { it.word.term }
         val cards = if (onOpenEntry != null) namedCards(entry) else emptyMap()
@@ -255,7 +254,7 @@ fun EntryDetails(
             }
         }
 
-        if (differences) DifferencesSection(entry, onOpenEntry)
+        if (differences) DifferencesSection(entry, onOpenEntry.takeIf { ownPage })
     }
 }
 

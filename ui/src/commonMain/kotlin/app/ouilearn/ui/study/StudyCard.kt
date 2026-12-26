@@ -208,7 +208,7 @@ internal fun StudyCardMenu(state: StudyUiState, vm: StudyViewModel, onOpenEntry:
 }
 
 @Composable
-internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, underSwitch: Boolean, onFoot: (Float?) -> Unit) {
+internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, underSwitch: Boolean, onOpenEntry: (String) -> Unit, onFoot: (Float?) -> Unit) {
     val entry = state.entry ?: return
     val card = state.card ?: return
     val settings = state.settings
@@ -348,6 +348,9 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                             centred = true,
                             // The answer above already said it.
                             differences = state.typedWord?.difference == null,
+                            // Only here, below the answer. The view model keeps the card while the other word is open.
+                            onOpenEntry = { id, _ -> onOpenEntry(id) },
+                            ownPage = false,
                         )
                         val notes = LocalOpenNotes.current
                         NoteButton(state.note, entry.id) { text -> vm.saveNote(text) { undo -> notes?.say(Res.string.note_deleted, undo) } }

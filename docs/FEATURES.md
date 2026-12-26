@@ -325,7 +325,7 @@ The line under the translation (`core/text/Inflections.kt`) gives the forms a le
 #### Synonyms, regions, and explicit meanings
 
 - **Synonyms** also has what the other region says, each with its label. The words of the learner's region come first, then those both regions use, then the other region's. **Show region-specific equivalents** in Settings leaves the last ones out.
-- A synonym or an opposite opens its card with a tap when `DeckRepository.namedBeside` finds one that is certain (`core/deck/AlternativeCards.kt`). The arrow beside a word shows that it has one. On a study card they stay plain, because a page there would cover the question.
+- A synonym or an opposite opens its card with a tap when `DeckRepository.namedBeside` finds one that is certain (`core/deck/AlternativeCards.kt`). The arrow beside a word shows that it has one. On a study card they are plain until the card is answered, because a page before that could give the answer away. The card opened from there comes back as it was, with its answer and its grades.
 - A card with explicit meanings (`Entry.explicit`) shows them on a line of their own while **Show explicit meanings** is on. While it is off, a word that learners could embarrass themselves with (`Entry.explicitWarning`) has a notice that it can also have a vulgar or sexual meaning, and names France or Québec when it has it only there. A tap on the notice opens the **Cards and lessons** folder of Settings as a page over this one (`CardSettingsScreen`), scrolled to the switch. In a study session the notice is plain text.
 
 #### Notes and going back

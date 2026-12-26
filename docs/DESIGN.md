@@ -310,6 +310,8 @@ Screens move the way they are arranged. A screen you open slides in from the rig
 
 A word leads to its synonyms and opposites, to the expressions it is in, to the words in its examples, and from there to more words, often round in a circle. Back always goes back one page, to the place where that page was left, however many are open and whichever way the learner goes back. A word opened a second time is a new step, as in a browser, so Back never skips a page the learner remembers. From the third word or grammar point in a row, a cross in the top bar leaves them all for the page the row began on. A link to the page already open does nothing. A row keeps 40 pages, because each takes memory. Past that, the next page takes the place of the one in front, and the page the row began on always stays.
 
+A study card leads to other words only once it has been answered. Before that, a word's page would give the answer away, or take the learner off before they had tried. After it, a synonym they don't know is a question that comes up right there. Back returns to the card with its answer still showing, still to be graded.
+
 On a wide window the word opened from a list stands beside it, and what it links to opens there too, so the list isn't lost to the first synonym. The same rules hold in that pane, with an arrow of its own. The word picked in the list is where the row begins, so that is where the cross leads, and picking it again does the same. Lessons, texts, and practice open over the list, since they need the room.
 
 A number that counts words opens those words. In Progress, the words known open the list of them, and each level opens what the learner has begun of it, so the list holds as many as the numbers beside it say.

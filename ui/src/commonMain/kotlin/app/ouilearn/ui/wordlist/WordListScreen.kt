@@ -312,8 +312,8 @@ private fun Checked(vm: WordListViewModel, onBack: (() -> Unit)?, onAdd: (ListCh
         else -> pluralStringResource(Res.plurals.list_comes_days, days, days)
     }
     val waiting = if (cards.waiting > 0) pluralStringResource(Res.plurals.list_waiting, cards.waiting, cards.waiting) else null
-    val foot = @Composable { edge: Dp ->
-        Foot(edge) {
+    val foot = @Composable { edge: Dp, stays: Boolean ->
+        Foot(edge, stays) {
             add(Modifier.fillMaxWidth())
             val said = listOfNotNull(comes, waiting).joinToString(" ")
             if (said.isNotEmpty()) Quiet(said, align = TextAlign.Center)
@@ -326,10 +326,10 @@ private fun Checked(vm: WordListViewModel, onBack: (() -> Unit)?, onAdd: (ListCh
             LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
                 LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = side, end = side, top = Spacing.s, bottom = Spacing.xl)) {
                     groups(vm, check)
-                    if (!stays) item(key = "foot") { foot(0.dp) }
+                    if (!stays) item(key = "foot") { foot(0.dp, false) }
                 }
             }
-            if (stays) foot(side)
+            if (stays) foot(side, true)
         }
     }
 }

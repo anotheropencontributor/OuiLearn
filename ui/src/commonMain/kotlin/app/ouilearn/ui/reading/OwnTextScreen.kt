@@ -108,6 +108,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.errorsAsText
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.saidInFrench
@@ -430,7 +431,7 @@ internal fun FormPageLayout(
                                 verticalArrangement = Arrangement.spacedBy(Spacing.l),
                                 content = fields,
                             )
-                            if (!columns && !stays) Foot(content = foot)
+                            if (!columns && !stays) Foot(stays = false, content = foot)
                         }
                     }
                 }
@@ -467,10 +468,10 @@ internal fun FormPageLayout(
 @Composable
 internal fun BoxWithConstraintsScope.footStays(): Boolean = maxHeight / LocalDensity.current.fontScale >= LOW_PAGE
 
-/** What stands at the foot of the page, under what scrolls. */
+/** What stands at the foot of the page, under what scrolls, or as the end of that where it doesn't [stay][stays]. */
 @Composable
-internal fun Foot(side: Dp = Spacing.l, content: @Composable ColumnScope.() -> Unit) = Column(
-    Modifier.fillMaxWidth().padding(horizontal = side, vertical = Spacing.m),
+internal fun Foot(side: Dp = Spacing.l, stays: Boolean = true, content: @Composable ColumnScope.() -> Unit) = Column(
+    (if (stays) Modifier.pageFoot() else Modifier).fillMaxWidth().padding(horizontal = side, vertical = Spacing.m),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(Spacing.s),
     content = content,

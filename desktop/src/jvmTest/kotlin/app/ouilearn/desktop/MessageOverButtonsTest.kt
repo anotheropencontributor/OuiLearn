@@ -35,7 +35,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 @OptIn(ExperimentalTestApi::class)
 class MessageOverButtonsTest {
     /** A computer with no voice for French. */
-    private object Mute : Speaker {
+    private class Mute : Speaker {
         override val speaking = MutableStateFlow<String?>(null)
         override val unread = MutableSharedFlow<Unit>(replay = 1)
 
@@ -50,13 +50,14 @@ class MessageOverButtonsTest {
 
     @Test
     fun aMissingVoiceIsSaidAboveShowAnswerAndTheRatings() = withDesktopApp { app ->
+        val voice = Mute()
         val mute = object : AppServices by app.container {
-            override val speaker = Mute
+            override val speaker = voice
         }
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { AppScreens(mute, launch = Launch.Study, onLaunchHandled = {}) }
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Show answer") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
-            Mute.say("chien", Settings())
+            voice.say("chien", Settings())
             val said = hasText("No French voice on this device")
             waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
             val show = hasText("Show answer") and hasClickAction()
@@ -75,8 +76,9 @@ class MessageOverButtonsTest {
 
     @Test
     fun itIsSaidAboveTheAnswersToAnEasierWord() = withDesktopApp({ pastSetup(it).copy(startLevel = Level.B1) }) { app ->
+        val voice = Mute()
         val mute = object : AppServices by app.container {
-            override val speaker = Mute
+            override val speaker = voice
         }
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { AppScreens(mute, launch = null, onLaunchHandled = {}) }
@@ -87,13 +89,40 @@ class MessageOverButtonsTest {
             }
             val learn = hasText("Learn it", substring = true) and hasClickAction()
             waitUntil(timeoutMillis = 30_000) { onAllNodes(learn).fetchSemanticsNodes().isNotEmpty() }
-            Mute.say("chien", Settings())
+            voice.say("chien", Settings())
             val said = hasText("No French voice on this device")
             waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
             waitForIdle()
             val edge = onNode(learn).fetchSemanticsNode().boundsInRoot.top
             val foot = onNode(said).fetchSemanticsNode().boundsInRoot.bottom
             assertTrue(foot <= edge, "the answers start at $edge and the message ends at $foot")
+        }
+    }
+
+    /** On a phone the button that adds the cards of a list stands under what scrolls, and so does the one to check the list. */
+    @Test
+    fun itIsSaidAboveTheButtonsOfAList() = withDesktopApp { app ->
+        val voice = Mute()
+        val mute = object : AppServices by app.container {
+            override val speaker = voice
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { AppScreens(mute, launch = Launch.Keep("un gribouillon = a scribbler\nune bricolette = a trinket\nun fouillis = a jumble"), onLaunchHandled = {}) }
+            fun button(name: String) = hasText(name, substring = true) and hasClickAction()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(button("Make cards")).fetchSemanticsNodes().isNotEmpty() }
+            onNode(button("Make cards")).performClick()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(button("Add ")).fetchSemanticsNodes().isNotEmpty() }
+            voice.say("chien", Settings())
+            val said = hasText("No French voice on this device")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+            for (name in listOf("Add ", "Check the list")) {
+                waitUntil(name, timeoutMillis = 30_000) { onAllNodes(button(name)).fetchSemanticsNodes().isNotEmpty() }
+                waitForIdle()
+                val edge = onNode(button(name)).fetchSemanticsNode().boundsInRoot.top
+                val foot = onNode(said).fetchSemanticsNode().boundsInRoot.bottom
+                assertTrue(foot <= edge, "$name starts at $edge and the message ends at $foot")
+                if (name == "Add ") onNode(hasContentDescription("Back") and hasClickAction()).performClick()
+            }
         }
     }
 }

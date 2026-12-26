@@ -102,7 +102,6 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.insertAccent
 import app.ouilearn.ui.components.keepsScrollArrowOff
-import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
@@ -456,7 +455,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                         }
                     }
                 }
-                if (atFoot && footStays) Box(Modifier.pageFoot()) { Foot { foot() } }
+                if (atFoot && footStays) Foot { foot() }
             }
         }
     }

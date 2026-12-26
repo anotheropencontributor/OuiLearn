@@ -115,9 +115,10 @@ The first 58 A1 cards have a `rank`, which here is a place in line and not a fre
 
 Many idioms, proverbs, adverb phrases such as *peu à peu*, and formal phrases are written in `tools/idioms/data.py`, one row per card. The build merges them into `core.json`. It replaces rows by id, so a correction made only in `core.json` is lost. The groups in the file only keep it in order.
 
-Every expression of `core.json`, `topics.json`, and `frequency.json` has one family or more, listed in `tools/idioms/families.tsv` (card id, term, and families). `tools/apply_families.py` writes them on the cards as tags, and stops at an expression without a row. Add a row with each new expression:
+Every expression and construction of `core.json`, `topics.json`, and `frequency.json` has one family or more. Expressions are listed in `tools/idioms/families.tsv` and constructions in `tools/idioms/construction_groups.tsv` (card id, term, and families). `tools/apply_families.py` writes them on the cards as tags, and stops at a card of these types without a row. Add a row with each new one:
 
 - Give it the families of what it mentions (*avoir un chat dans la gorge*: animals, body) and of what it is about (health and sleep).
+- Give a construction the families of what it does in a sentence (*il est temps de*: must and should, time and stages). `everyday basics` is for the small patterns that fit nowhere else (*il reste*, *changer de*).
 - `everyday idioms` is only for an expression that fits no other family.
 - `proverbs` also makes a typed answer be read whole, commas included, so keep it for sayings that are full sentences.
 - The names are stored on learners' phones and are never renamed. What the app calls them is in the string resources (`family_…`). A new family goes in `PhraseFamily` and in the script, in the same place in both.
@@ -268,6 +269,8 @@ The app shows multiple-choice answers in a shuffled order, different on each try
 - `TOPICS` names topics whose words go with the lesson.
 
 `TEACHES` lists the words from `grammar.json` that a lesson is about, so a grammar word's page can list **Lessons that teach it** before the lessons and texts that only use it. Link a phrase card or a grammar word only where the lesson teaches it or practises the same point.
+
+A construction says in its note what follows it (infinitive, subjunctive, indicative, or a noun) and what it is easily confused with. When two constructions can answer the same question, name one as a synonym of the other or add the pair to `Interchangeable.kt`, or the trainer can offer it as a wrong choice. One made of small words (*que de*, *être à*) also needs a look at where it is found in the texts: `Expressions.kt` has the rules that tell it from the same words by chance.
 
 Idioms are taught in lessons by family, such as *b1-coup*, *b2-body-idioms*, and *c1-number-idioms*, with the cards named by `#id` in `words`. Such a lesson teaches one idea the idioms share: which small word never changes, who is listening, or what a colour or a number stands for. An idiom said in one region only goes in a section, with its region in the translation, and not among the `phrases`, which become cards. `FAMILIES` in `tools/lessons/related.py` names the families a lesson teaches. The lesson then leads to them in Browse, and they lead to the lesson. The build stops if a lesson teaches fewer than two cards of a family it names.
 

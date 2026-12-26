@@ -2489,7 +2489,7 @@
     <string name="link_topic">Brings in or changes the topic</string>
     <string name="link_choice">Offers a choice</string>
     <string name="info_expressions_body">Practice with the set phrases and idioms in your cards, at the levels you pick. Under Change, you can also pick one family, such as animals or feelings. A round asks what a phrase means, how to say something in French, or which phrase fills the gap in an example. Expressions include idioms, whose meaning isn’t in their words (poser un lapin, to stand someone up). Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
-    <string name="info_constructions_body">Constructions are sentence patterns with a slot to fill, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Gaps you type train the forms they need. Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_constructions_body">Constructions are sentence patterns with a slot to fill, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Under Change, you can also pick one family, such as comparing or making things happen. Gaps you type train the forms they need. Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="info_linking_body">Linking words join ideas: donc gives a result, cependant sets up a contrast, d’abord puts events in order. A round asks what a linking word means, which one fits a sentence, or what job it does, and the wrong choices are never ones that could also fit. It covers the linking phrases in your cards, the common linking words from the word list, and the small ones taught in lessons. Phrases you miss come back at the end of the round. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="settings_types_help">Expressions include idioms. Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant).</string>
     <string name="phrase_blank" translatable="false">_____</string>
@@ -2678,11 +2678,12 @@
     <string name="family_help_browse">A phrase can be in several families. Each number says how many cards the family has with your search and filters.</string>
     <string name="family_help_trainer">A phrase can be in several families. Each number counts its phrases in this trainer, at every level.</string>
     <string name="family_setup_title">Family</string>
-    <string name="family_setup_help">Practise one family, such as animals or feelings. Your choice lasts for this visit, and the trainer then goes back to all of them.</string>
+    <string name="family_setup_help">Practise one family alone. Your choice lasts for this visit, and the trainer then goes back to all of them.</string>
     <string name="family_near_levels">There are few at your levels, so phrases from %1$s join in.</string>
     <string name="family_group_mentions">What it mentions</string>
     <string name="family_group_about">What it’s about</string>
     <string name="family_group_other">Other groups</string>
+    <string name="family_group_does">What it does</string>
     <string name="family_animals">Animals</string>
     <string name="family_body">The body</string>
     <string name="family_food">Food and drink</string>
@@ -2707,5 +2708,18 @@
     <string name="family_proverbs">Proverbs</string>
     <string name="family_formal">Formal and literary</string>
     <string name="family_other">Other everyday expressions</string>
+    <string name="family_must">Must and should</string>
+    <string name="family_can">Can and may</string>
+    <string name="family_want">Wanting and feeling</string>
+    <string name="family_try">Trying, managing, and habits</string>
+    <string name="family_make">Making things happen</string>
+    <string name="family_stages">Time and stages</string>
+    <string name="family_if">If and although</string>
+    <string name="family_cause">Cause, purpose, and result</string>
+    <string name="family_compare">Comparing</string>
+    <string name="family_no">No, never, and only</string>
+    <string name="family_doubt">Opinion and doubt</string>
+    <string name="family_stress">Stress and questions</string>
+    <string name="family_basics">Everyday basics</string>
     <string name="links_family">%1$s: %2$s</string>
 </resources>

@@ -91,19 +91,42 @@ internal class Expressions(private val words: WordIndex) {
             val before = tokens[i - 1].text
             if (before == "aussi" || words.verbLemmas(before.substringBefore('-'), includeSelf = true).any { it in BIEN_QUE_VERBS }) return false
         }
-        // « le même mot » with no « que » after it is just « the same ».
-        if (word.term.startsWith("le même… que")) {
+        // « le même mot » with no « que » after it is just « the same », and « ça fait trois euros » is no length of time.
+        if (word.term in NEEDS_QUE) {
             val rest = text.substring(tokens[i + n - 1].end).split(SENTENCE_END, limit = 2)[0]
             if (tokens(rest).none { it.text == "que" || it.text == "qu" }) return false
         }
-        val next = tokens.getOrNull(i + n)?.takeIf { joinable(text, tokens, i + n - 1, 2) }?.text ?: return true
+        // « Et si on allait… ? » suggests, « Que de monde ! » exclaims, and « Que n'ai-je écouté… ! » regrets; elsewhere they are just « and if », « that of », and « that… not ».
+        ENDS_WITH[word.term]?.let { mark -> if (text.drop(tokens[i + n - 1].end).firstOrNull { it in ".;:!?" } != mark) return false }
+        val before = if (i > 0 && joinable(text, tokens, i - 1, 2)) tokens[i - 1].text else null
+        if (before in NOT_AFTER[word.term].orEmpty()) return false
+        // « Son accueil est des plus chaleureux », but « une des plus grandes villes ».
+        if (word.term == "des plus + adjectif" && (before == null || "être" !in words.verbLemmas(before, includeSelf = true))) return false
+        // « C'est au bout de la rue », « il demande des sous »: « au » and « des » hold an article, so no infinitive follows.
+        val endsOnInfinitive = word.term.trim().endsWith("+ infinitif")
+        if (endsOnInfinitive && tokens[i + n - 1].text in CONTRACTED) return false
+        val next = tokens.getOrNull(i + n)?.takeIf { joinable(text, tokens, i + n - 1, 2) }?.text ?: return word.term !in NEEDS_MORE
         // « avoir à + infinitif » is not the « avoir à » of « avoir à ma situation », but « quitte à le vexer » is.
-        if (word.term.trim().endsWith("+ infinitif") && next in NOT_AN_INFINITIVE) {
+        if (endsOnInfinitive && next in NOT_AN_INFINITIVE) {
             val after = tokens.getOrNull(i + n + 1)?.takeIf { joinable(text, tokens, i + n, 2) }?.text
             val pronoun = next in OBJECT_OR_ARTICLE && after != null && words.candidates(after).any { it.isInfinitive(after) }
             if (!pronoun) return false
         }
+        // « c'est à Paris », « je pense à Paul », « venir à bout »: the pattern is there only with its infinitive.
+        if (word.term in ONLY_WITH_INFINITIVE && !infinitiveSoon(text, tokens, i + n)) return false
+        // « puni pour avoir menti », but « pour avoir du temps ».
+        if (word.term == "pour avoir / être + participe passé" && words.candidates(next).none { it.hasParticiple(next) }) return false
         return next !in (NOT_BEFORE[word.term] ?: return true)
+    }
+
+    /** Whether an infinitive comes at token [from] or a few words later: « à ne pas manquer », « à toujours tout comprendre ». */
+    private fun infinitiveSoon(text: String, tokens: List<Token>, from: Int): Boolean {
+        for (j in from until minOf(from + INFINITIVE_REACH, tokens.size)) {
+            if (j > from && !joinable(text, tokens, j - 1, 2)) return false
+            val token = tokens[j].text
+            if (words.candidates(token).any { it.isInfinitive(token) }) return true
+        }
+        return false
     }
 
     private fun conjugatedExpression(slice: List<Token>): MarkWord? {
@@ -300,7 +323,25 @@ internal class Expressions(private val words: WordIndex) {
         )
         private val SENTENCE_END = Regex("[.;:!?]")
         /** Linking words that start a clause: « De plus, … » is « moreover », « rien de plus » is not. */
-        private val CLAUSE_START = setOf("de plus", "de même", "que ce soit… ou…")
+        private val CLAUSE_START = setOf("de plus", "de même", "que ce soit… ou…", "n'était / n'eût été + nom", "le temps de + infinitif / que + subjonctif", "fort de + nom", "et si + imparfait")
+        /** Halves that mean something else without their « que »: « le même mot », « ça fait trois euros », « un tel homme ». */
+        private val NEEDS_QUE = setOf("le même… que", "ça fait… que", "un tel… que / une telle… que")
+        /** The mark that ends the sentence these expressions are used in. */
+        private val ENDS_WITH = mapOf("et si + imparfait" to '?', "que ne + verbe" to '!', "que de + nom" to '!')
+        /** « C'est à qui ? » asks whose it is. « C'est à qui criera le plus fort » is the expression. */
+        private val NEEDS_MORE = setOf("c'est à qui + futur")
+        /** Expressions that are something else after these words: « ce qui se passe d'étrange » is not « to do without ». */
+        private val NOT_AFTER = mapOf(
+            "se passer de" to setOf("qui", "que", "ça", "cela", "il"),
+            "se faire à" to setOf("qui", "ça", "cela"),
+            "empêcher (qqn) de + infinitif" to setOf("s"),
+        )
+        private val CONTRACTED = setOf("au", "aux", "du", "des")
+        private val ONLY_WITH_INFINITIVE = setOf(
+            "être à + infinitif", "venir à + infinitif", "penser à + infinitif", "aimer mieux + infinitif", "se voir + infinitif",
+            "se laisser + infinitif", "être loin de + infinitif", "vouloir bien + infinitif", "commencer à + infinitif",
+        )
+        private const val INFINITIVE_REACH = 4
         /** Words that can't start an infinitive, so « avoir à ma situation » is not « avoir à + infinitif ». */
         private val NOT_AN_INFINITIVE = setOf(
             "à", "au", "aux", "de", "d", "du", "des", "le", "la", "l", "les", "un", "une",

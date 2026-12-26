@@ -200,9 +200,9 @@ class BundledDeckTest {
 
     /** Browse and the trainers list phrases by family, so one without would be out of reach there. */
     @Test
-    fun everyExpressionHasAFamily() {
+    fun everyExpressionAndConstructionHasAFamily() {
         val listed = PhraseFamily.entries.map { it.group.type }.toSet()
-        assertTrue(EntryType.Expression in listed)
+        assertEquals(setOf(EntryType.Expression, EntryType.Construction), listed)
         val phrases = decks.flatMap { it.entries }.filter { it.type != EntryType.Word && it.type != EntryType.Sentence }
         for (type in listed) {
             assertEquals(emptyList(), phrases.filter { it.type == type && PhraseFamily.among(it.tags).none { f -> f.group.type == type } }.map { it.id })

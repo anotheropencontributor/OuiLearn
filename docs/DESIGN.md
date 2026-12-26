@@ -126,6 +126,8 @@ Idioms are filed with expressions. The decks couldn't keep a clear line between 
 
 Every expression has at least one family, and Browse and the trainer can list one family alone. A family is something the expression mentions (animals, the body, food), something it is about (feelings, time, work and money), or another group, such as proverbs. An expression can be in several: *avoir le cafard* is under animals and under feelings, since a learner may remember either. Those with no image and no clear subject are under other everyday expressions, so that no filter leaves any out without saying so.
 
+Constructions have families of their own, by what they do: say what someone must do, compare, set a condition. *Avoir beau* mentions nothing and is about nothing in particular, so the families of the expressions would tell a learner little.
+
 A family picked in the trainer lasts for the visit. Kept with the trainer's other choices, it would hide the rest of the expressions the next time someone practises. A family often has few expressions at one level, so a round takes in the nearest levels until there are enough, and says which. Its wrong choices come from the same family, as a single animal among four choices would give the answer away.
 
 A tag such as "feelings" or "time phrases" is also an everyday word. Those families are left out of Browse's search text, where a search for "time" would bring dozens of cards. The names of the others, such as "animal idioms", are searched, and find their cards after every card that has the words typed in its own text.

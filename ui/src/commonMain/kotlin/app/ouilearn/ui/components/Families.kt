@@ -45,31 +45,45 @@ import app.ouilearn.ui.res.browse_my_cards
 import app.ouilearn.ui.res.family_adverbs
 import app.ouilearn.ui.res.family_all
 import app.ouilearn.ui.res.family_animals
+import app.ouilearn.ui.res.family_basics
 import app.ouilearn.ui.res.family_body
+import app.ouilearn.ui.res.family_can
+import app.ouilearn.ui.res.family_cause
 import app.ouilearn.ui.res.family_character
 import app.ouilearn.ui.res.family_clothes
+import app.ouilearn.ui.res.family_compare
 import app.ouilearn.ui.res.family_coup
 import app.ouilearn.ui.res.family_daily
+import app.ouilearn.ui.res.family_doubt
 import app.ouilearn.ui.res.family_effort
 import app.ouilearn.ui.res.family_feelings
 import app.ouilearn.ui.res.family_food
 import app.ouilearn.ui.res.family_formal
 import app.ouilearn.ui.res.family_greetings
 import app.ouilearn.ui.res.family_group_about
+import app.ouilearn.ui.res.family_group_does
 import app.ouilearn.ui.res.family_group_mentions
 import app.ouilearn.ui.res.family_group_other
 import app.ouilearn.ui.res.family_health
+import app.ouilearn.ui.res.family_if
 import app.ouilearn.ui.res.family_love
+import app.ouilearn.ui.res.family_make
+import app.ouilearn.ui.res.family_must
 import app.ouilearn.ui.res.family_news
+import app.ouilearn.ui.res.family_no
 import app.ouilearn.ui.res.family_numbers
 import app.ouilearn.ui.res.family_objects
 import app.ouilearn.ui.res.family_other
 import app.ouilearn.ui.res.family_proverbs
 import app.ouilearn.ui.res.family_reactions
 import app.ouilearn.ui.res.family_shown
+import app.ouilearn.ui.res.family_stages
+import app.ouilearn.ui.res.family_stress
 import app.ouilearn.ui.res.family_talking
 import app.ouilearn.ui.res.family_time
 import app.ouilearn.ui.res.family_title
+import app.ouilearn.ui.res.family_try
+import app.ouilearn.ui.res.family_want
 import app.ouilearn.ui.res.family_weather
 import app.ouilearn.ui.res.family_work
 import app.ouilearn.ui.res.phrase_count
@@ -113,6 +127,19 @@ fun familyLabel(family: PhraseFamily): String = stringResource(
         PhraseFamily.Proverbs -> Res.string.family_proverbs
         PhraseFamily.Formal -> Res.string.family_formal
         PhraseFamily.OtherExpressions -> Res.string.family_other
+        PhraseFamily.MustAndShould -> Res.string.family_must
+        PhraseFamily.CanAndMay -> Res.string.family_can
+        PhraseFamily.WantingAndFeeling -> Res.string.family_want
+        PhraseFamily.TryingAndHabits -> Res.string.family_try
+        PhraseFamily.MakingThingsHappen -> Res.string.family_make
+        PhraseFamily.TimeAndStages -> Res.string.family_stages
+        PhraseFamily.IfAndAlthough -> Res.string.family_if
+        PhraseFamily.CauseAndResult -> Res.string.family_cause
+        PhraseFamily.Comparing -> Res.string.family_compare
+        PhraseFamily.NoAndOnly -> Res.string.family_no
+        PhraseFamily.OpinionAndDoubt -> Res.string.family_doubt
+        PhraseFamily.StressAndQuestions -> Res.string.family_stress
+        PhraseFamily.EverydayBasics -> Res.string.family_basics
     },
 )
 
@@ -206,4 +233,5 @@ private val FamilyGroup.title
         FamilyGroup.Mentions -> Res.string.family_group_mentions
         FamilyGroup.About -> Res.string.family_group_about
         FamilyGroup.Other -> Res.string.family_group_other
+        FamilyGroup.Does -> Res.string.family_group_does
     }

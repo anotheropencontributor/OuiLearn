@@ -526,6 +526,16 @@ class PhraseDrill(
             "Je suis arrivé il y a deux jours." to setOf("il existe"),
             "Pourvu qu'il fasse beau demain !" to setOf("à condition que + subjonctif"),
             "Est-ce que tu viens ce soir ?" to setOf("tu viens ce soir ?", "viens-tu ce soir ?", "tu viens-tu ce soir ?"),
+            "Est-ce que vous avez une réservation ?" to setOf("tu viens ce soir ?", "viens-tu ce soir ?", "tu viens-tu ce soir ?"),
+            // A noun follows here, and these go before a verb.
+            "Il faut du temps pour apprendre." to setOf("on doit + infinitif"),
+            "Il suffit d'un peu de patience." to setOf("il n'y a qu'à + infinitif"),
+            // The adjective is singular after « on ne peut plus » and plural after « des plus ».
+            "Sa réponse est des plus claires." to setOf("on ne peut plus + adjectif"),
+            "Il a été on ne peut plus aimable." to setOf("des plus + adjectif"),
+            // « Unless » here, which « quitte à » never means.
+            "On ne peut pas refuser, sauf à payer une amende." to setOf("quitte à + infinitif"),
+            "Il y a lieu de croire que le train sera en retard." to setOf("il y a de quoi + infinitif"),
             // « Quoique… » on its own takes back what was said; « bien que » needs a clause after it.
             "C'était bien. Quoique… un peu long." to setOf("bien que + subjonctif"),
             // « beaucoup » needs « de » before a noun, and only « en masse » goes after it.

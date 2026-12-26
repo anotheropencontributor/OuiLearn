@@ -8,7 +8,7 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Tags every expression of the bundled decks with its families from tools/idioms/families.tsv.
+"""Tags every expression and construction of the bundled decks with its families, from the TABLES in tools/idioms.
 
 Browse and the phrase trainers list cards by family, so every card of a type in FAMILIES needs at
 least one. The script stops on such a card without a row, on an unknown family, and on a row whose card is gone or
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "app/src/main/assets/deck"
-TABLE = Path(__file__).resolve().parent / "idioms/families.tsv"
+TABLES = {"expression": "families.tsv", "construction": "construction_groups.tsv"}
 DECKS = ("core", "frequency", "topics")
 
 FAMILIES = {"expression": (
@@ -33,25 +33,30 @@ FAMILIES = {"expression": (
     "effort and trouble", "health and sleep", "time phrases", "work and money", "daily life", "news and society",
     # The rest.
     "adverb phrases", "proverbs", "formal phrases", "everyday idioms",
+), "construction": (
+    # What a construction does.
+    "must and should", "can and may", "wanting and feeling", "trying and habits", "making things happen", "time and stages",
+    "if and although", "cause and result", "comparing", "no and only", "opinion and doubt", "stress and questions", "everyday basics",
 )}
 EVERY_FAMILY = [name for names in FAMILIES.values() for name in names]
 
 
-def read_table():
-    """The term and the families of each card, by id, and what is wrong with the table."""
+def read_table(kind):
+    """The term and the families of each card of the type [kind], by id, and what is wrong with its table."""
     rows, problems = {}, []
-    for number, line in enumerate(TABLE.read_text(encoding="utf-8").splitlines(), 1):
+    path = Path(__file__).resolve().parent / "idioms" / TABLES[kind]
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
         parts = line.split("\t")
         if len(parts) != 3:
-            problems.append(f"line {number}: needs an id, a term, and families, with tabs between them")
+            problems.append(f"{TABLES[kind]}, line {number}: needs an id, a term, and families, with tabs between them")
             continue
         ident, term, names = parts
         families = names.split(", ")
         if ident in rows:
             problems.append(f"{ident}: two rows")
-        problems += [f"{ident}: unknown family '{name}'" for name in families if name not in EVERY_FAMILY]
+        problems += [f"{ident}: unknown family '{name}'" for name in families if name not in FAMILIES[kind]]
         if len(set(families)) != len(families):
             problems.append(f"{ident}: a family twice")
         rows[ident] = (term, families)
@@ -59,7 +64,11 @@ def read_table():
 
 
 def main():
-    rows, problems = read_table()
+    rows, problems = {}, []
+    for kind in FAMILIES:
+        found, wrong = read_table(kind)
+        problems += wrong + [f"{ident}: in two tables" for ident in found if ident in rows]
+        rows |= found
     seen, files = set(), []
     for name in DECKS:
         path = DECK_DIR / f"{name}.json"
@@ -86,7 +95,7 @@ def main():
         files.append((path, data, changed))
     problems += [f"{ident}: not in any deck" for ident in rows if ident not in seen]
     if problems:
-        sys.exit("idioms/families.tsv: " + "\n".join(problems))
+        sys.exit("tools/idioms: " + "\n".join(problems))
     for path, data, changed in files:
         if changed:
             path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

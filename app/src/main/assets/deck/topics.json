@@ -73,9 +73,16 @@
     {
      "fr": "J'ai vingt-cinq ans.",
      "en": "I'm twenty-five."
+    },
+    {
+     "fr": "Elle va avoir dix ans en mai.",
+     "en": "She's turning ten in May."
     }
    ],
-   "notes": "French uses avoir, not être, for age: not « je suis vingt-cinq »."
+   "notes": "French uses avoir, not être, for age: not « je suis vingt-cinq ».",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-demi-heure",
@@ -384,9 +391,16 @@
     {
      "fr": "Il fait beau aujourd'hui, on mange dehors ?",
      "en": "The weather's nice today, shall we eat outside?"
+    },
+    {
+     "fr": "Il a fait beau toute la semaine.",
+     "en": "The weather was nice all week."
     }
    ],
-   "notes": "Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent."
+   "notes": "Weather uses il fait: il fait chaud, froid, mauvais, il fait 20 degrés. But il pleut, il neige, il y a du vent.",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-echecs",
@@ -489,9 +503,16 @@
     {
      "fr": "Je fais du sport tous les matins.",
      "en": "I exercise every morning."
+    },
+    {
+     "fr": "Tu fais du sport ?",
+     "en": "Do you do any sport?"
     }
    ],
-   "notes": "Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano)."
+   "notes": "Faire de + a sport (faire du vélo, de la natation); jouer à + a game (jouer au foot, aux cartes); jouer de + an instrument (jouer du piano).",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-supporter",
@@ -1157,7 +1178,10 @@
      "en": "Her back hurts."
     }
    ],
-   "notes": "à + le = au, à + les = aux: j'ai mal au ventre, aux dents."
+   "notes": "à + le = au, à + les = aux: j'ai mal au ventre, aux dents.",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-se-sentir-mal",
@@ -2881,6 +2905,10 @@
     {
      "fr": "On n'a pas le droit de fumer ici.",
      "en": "You're not allowed to smoke here."
+    },
+    {
+     "fr": "J'ai le droit d'amener mon chien ?",
+     "en": "Am I allowed to bring my dog?"
     }
    ],
    "synonyms": [
@@ -2888,6 +2916,10 @@
      "term": "être autorisé à",
      "register": "soutenu"
     }
+   ],
+   "notes": "For permission. Pouvoir says it too, but can also mean « to be able to ». Avoir droit à + nom is to be entitled to something.",
+   "tags": [
+    "can and may"
    ]
   },
   {
@@ -5044,10 +5076,17 @@
     {
      "fr": "Ce week-end, je suis en mode sieste.",
      "en": "This weekend I'm in nap mode."
+    },
+    {
+     "fr": "Elle est en mode panique avant l'examen.",
+     "en": "She's in panic mode before the exam."
     }
    ],
    "register": "familier",
-   "notes": "« En mode vacances », « en mode pro ». Common since the 2010s."
+   "notes": "« En mode vacances », « en mode pro ». Common since the 2010s.",
+   "tags": [
+    "everyday basics"
+   ]
   },
   {
    "id": "tp-j-avoue",

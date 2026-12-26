@@ -21,12 +21,15 @@ enum class FamilyGroup(val type: EntryType) {
 
     /** Kinds of expressions, and those in no other family. */
     Other(EntryType.Expression),
+
+    /** By what a construction does in the sentence. */
+    Does(EntryType.Construction),
 }
 
 /**
- * The families phrases are listed and practised by. Every expression of the decks has at least
- * one, as a [tag] on its card, and can have several. tools/idioms/families.tsv holds them, and
- * tools/apply_families.py writes them on the cards.
+ * The families phrases are listed and practised by. Every expression and construction of the decks
+ * has at least one, as a [tag] on its card, and can have several. families.tsv and
+ * construction_groups.tsv in tools/idioms hold them, and tools/apply_families.py writes them on the cards.
  *
  * Browse finds cards by the tags that are [searched]. The others hold everyday words, and would put
  * a whole family before the cards a search for "time" or "love" is after.
@@ -56,6 +59,19 @@ enum class PhraseFamily(val tag: String, val group: FamilyGroup, val searched: B
     Proverbs("proverbs", FamilyGroup.Other, searched = true),
     Formal("formal phrases", FamilyGroup.Other, searched = true),
     OtherExpressions("everyday idioms", FamilyGroup.Other, searched = true),
+    MustAndShould("must and should", FamilyGroup.Does),
+    CanAndMay("can and may", FamilyGroup.Does),
+    WantingAndFeeling("wanting and feeling", FamilyGroup.Does),
+    TryingAndHabits("trying and habits", FamilyGroup.Does),
+    MakingThingsHappen("making things happen", FamilyGroup.Does),
+    TimeAndStages("time and stages", FamilyGroup.Does),
+    IfAndAlthough("if and although", FamilyGroup.Does),
+    CauseAndResult("cause and result", FamilyGroup.Does),
+    Comparing("comparing", FamilyGroup.Does),
+    NoAndOnly("no and only", FamilyGroup.Does),
+    OpinionAndDoubt("opinion and doubt", FamilyGroup.Does),
+    StressAndQuestions("stress and questions", FamilyGroup.Does),
+    EverydayBasics("everyday basics", FamilyGroup.Does),
     ;
 
     companion object {

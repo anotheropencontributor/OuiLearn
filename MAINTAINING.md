@@ -186,7 +186,7 @@ Card reports arrive as GitHub issues with the **content** label. For each:
 1. Check the claim against a dictionary (Le Robert, Larousse, Usito for Québec, Wiktionnaire).
 2. Fix it where the card comes from:
    - `core.json`, or `tools/idioms/data.py` for a card written there
-   - `tools/idioms/families.tsv` for the families an expression is listed under
+   - `tools/idioms/families.tsv` for the families an expression is listed under, and `construction_groups.tsv` beside it for a construction
    - `tools/topics/data.py`
    - `mistakes.json`
    - `tools/frequency_fixes.tsv`

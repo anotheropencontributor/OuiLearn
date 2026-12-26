@@ -2560,7 +2560,7 @@
     <string name="link_topic">Introduit un sujet ou en change</string>
     <string name="link_choice">Propose un choix</string>
     <string name="info_expressions_body">Un entraînement sur les expressions de vos cartes, aux niveaux de votre choix. Avec Modifier, vous pouvez aussi choisir une seule famille, comme les animaux ou les émotions. Une série demande ce que veut dire une expression, comment dire quelque chose en français, ou quelle expression complète un exemple. Les expressions comprennent les expressions idiomatiques, dont le sens n’est pas dans les mots (poser un lapin, ne pas venir au rendez-vous). Les expressions que vous avez ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
-    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Taper les mots manquants fait travailler les formes que chaque construction demande. Les questions ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
+    <string name="info_constructions_body">Les constructions sont des structures de phrase avec une case à remplir, comme avoir beau + infinitif (malgré tous ses efforts) ou il vaut mieux + infinitif (il est préférable de). Avec Modifier, vous pouvez aussi choisir une seule famille, comme la comparaison. Taper les mots manquants fait travailler les formes que chaque construction demande. Les questions ratées reviennent à la fin de la série, et le résultat les liste pour les revoir ou les étudier. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="info_linking_body">Les mots de liaison relient les idées : donc annonce une conséquence, cependant une opposition, d’abord met les faits dans l’ordre. Une série demande ce que veut dire un mot de liaison, lequel convient à une phrase ou quel est son rôle, et aucun des mauvais choix ne pourrait convenir. Elle reprend les mots de liaison de vos cartes, les plus courants de la liste de mots et les petits mots appris dans les leçons. Les questions ratées reviennent à la fin de la série. Rien ici ne change vos révisions. Vous gagnez une étoile toutes les 20 bonnes réponses du premier coup.</string>
     <string name="settings_types_help">Les expressions comprennent les expressions idiomatiques. Les constructions sont des structures avec une case à remplir (il vaut mieux + infinitif). Les mots de liaison relient les idées (donc, cependant).</string>
     <plurals name="phrase_count">
@@ -2748,11 +2748,12 @@
     <string name="family_help_browse">Une expression peut être dans plusieurs familles. Chaque nombre indique combien de cartes la famille compte avec votre recherche et vos filtres.</string>
     <string name="family_help_trainer">Une expression peut être dans plusieurs familles. Chaque nombre indique combien d’expressions elle compte ici, tous niveaux confondus.</string>
     <string name="family_setup_title">Famille</string>
-    <string name="family_setup_help">Pour travailler une seule famille, comme les animaux ou les émotions. Ce choix vaut pour cette visite, puis toutes les familles reviennent.</string>
+    <string name="family_setup_help">Pour travailler une seule famille. Ce choix vaut pour cette visite, puis toutes les familles reviennent.</string>
     <string name="family_near_levels">Il y en a peu à vos niveaux, alors des expressions de niveau %1$s s’y ajoutent.</string>
     <string name="family_group_mentions">Ce qu’elle mentionne</string>
     <string name="family_group_about">De quoi elle parle</string>
     <string name="family_group_other">Autres groupes</string>
+    <string name="family_group_does">À quoi elle sert</string>
     <string name="family_animals">Animaux</string>
     <string name="family_body">Le corps</string>
     <string name="family_food">Nourriture et boissons</string>
@@ -2777,5 +2778,18 @@
     <string name="family_proverbs">Proverbes</string>
     <string name="family_formal">Langue soutenue et littéraire</string>
     <string name="family_other">Autres expressions courantes</string>
+    <string name="family_must">Obligation et conseil</string>
+    <string name="family_can">Possibilité et permission</string>
+    <string name="family_want">Envies et sentiments</string>
+    <string name="family_try">Efforts et habitudes</string>
+    <string name="family_make">Faire faire et faire en sorte</string>
+    <string name="family_stages">Temps et étapes</string>
+    <string name="family_if">Condition et concession</string>
+    <string name="family_cause">Cause, but et conséquence</string>
+    <string name="family_compare">Comparaison</string>
+    <string name="family_no">Négation et restriction</string>
+    <string name="family_doubt">Opinion et doute</string>
+    <string name="family_stress">Mise en relief et questions</string>
+    <string name="family_basics">Bases de tous les jours</string>
     <string name="links_family">%1$s : %2$s</string>
 </resources>

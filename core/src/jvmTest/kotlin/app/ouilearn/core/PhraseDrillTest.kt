@@ -81,9 +81,9 @@ class PhraseDrillTest {
     /** A round on a family asks only about it, and its wrong choices are of the family too, or the answer would stand out. */
     @Test
     fun aRoundOnAFamilyAsksAboutThatFamily() {
-        for (region in listOf(Region.France, Region.Quebec)) {
-            val all = items(PhraseKind.Expressions, region)
-            for (family in PhraseFamily.listed(EntryType.Expression)) for (level in Level.entries) {
+        for (region in listOf(Region.France, Region.Quebec)) for ((kind, type) in listOf(PhraseKind.Expressions to EntryType.Expression, PhraseKind.Constructions to EntryType.Construction)) {
+            val all = items(kind, region)
+            for (family in PhraseFamily.listed(type)) for (level in Level.entries) {
                 val pool = PhrasePool(all, setOf(level), family)
                 val drill = pool.drill(setOf(PhraseExercise.Meaning, PhraseExercise.InFrench), typeGaps = false)
                 val questions = drill.round(10, Random(level.ordinal), only = pool.asked)
@@ -359,9 +359,9 @@ class PhraseDrillTest {
         val all = items(PhraseKind.Constructions, Region.France)
         fun gaps(id: String) = all.first { it.id == id }.examples.filter { it.hasGap }.map { it.missing }
         assertEquals(listOf("failli", "failli"), gaps("faillir"))
-        assertEquals(listOf("ne bois jamais"), gaps("ne-jamais"))
+        assertEquals(listOf("ne bois jamais", "n'a jamais"), gaps("ne-jamais"))
         assertEquals(listOf("ne manquerai pas de", "Ne manquez pas de"), gaps("manquer-de"))
-        assertEquals(listOf("n'ai pas pu m'empêcher de"), gaps("ne-pas-pouvoir-s-empecher"))
+        assertEquals(listOf("n'ai pas pu m'empêcher de", "ne peut pas s'empêcher de"), gaps("ne-pas-pouvoir-s-empecher"))
         assertEquals(listOf("n'ai aucune"), gaps("ne-aucun"))
         assertEquals(emptyList(), gaps("si-imparfait-conditionnel"))
         // Across a comma, nothing would be left to read around the gap.

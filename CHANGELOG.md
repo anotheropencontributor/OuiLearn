@@ -12,6 +12,10 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - About 17,500 more words have an example sentence with its translation.
 - More than 3,000 words that had no synonyms now show some, and nearly 2,500 that had no opposites do too. A synonym you type counts as another way to say it.
+- About 5,000 more words have an example sentence with its translation.
+- More than 500 words that had no synonyms now show some, and nearly 800 that had no opposites do too. A synonym you type counts as another way to say it.
+- 159 new constructions and linking phrases, from beginner to advanced (CEFR levels A1–C2), such as « il reste », « avoir l'impression de », « tu ferais mieux de », « il est question de », « en être à », and « à en croire ».
+- More than 50 constructions that had little on their card now have a second example, synonyms, or a note on what follows them and what they are easily confused with.
 - Meanings that were unclear, incomplete, or in an unhelpful order are corrected at every level.
 - Synonyms and opposites that didn't fit are gone, so a typed answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
@@ -31,8 +35,10 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - Expressions have a place of their own in Browse and in the search, with set phrases, constructions, and linking words to choose from.
 - Every expression belongs to one or more families, such as animals, the body, feelings, or work and money. In Browse, choose **Expressions** and then a family to see only its expressions, with the lessons that teach them.
-- **Expressions and idioms** can practise one family. Open it with **Practise** from the family in Browse, or pick a family under **Change**. If few are at your level, expressions from the nearest levels join in.
-- Once you've finished a lesson on expressions, it leads to their families in Browse.
+- Constructions have families too, by what they do, such as must and should, comparing, or if and although.
+- **Expressions and idioms** and **Constructions** can practise one family. Open it with **Practise** from the family in Browse, or pick a family under **Change**. If few are at your level, phrases from the nearest levels join in.
+- Once you've finished a lesson on expressions or constructions, it leads to their families in Browse.
+- The page of an expression, a construction, or a linking word leads to the lessons that practise it, their grammar, and its families.
 - The search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » first or nearly so. They used to come after every card that held the English word.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un » or « ne jamais ». An expression you type in full comes before the words in it, even without its article, « se », or « à quelqu'un ».
 - The search also finds words by an English plural, such as "wolves", and by another spelling: "check", "practice", and "meter" find « chèque », « pratiquer », and « mètre ».

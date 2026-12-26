@@ -720,6 +720,48 @@ class WordMarkerTest {
         assertTrue(ids("En allant à la poste, j'ai vu Paul.").none { it.second == "s-en-aller" })
     }
 
+    /** Constructions made of small words, which stand next to each other in plenty of other sentences. */
+    @Test
+    fun constructionsOnlyMatchWhereTheyMeanIt() {
+        val marker = bundledMarker()
+        val used = listOf(
+            "etre-a-infinitif" to "Ce travail peut être à refaire.",
+            "venir-a-infinitif" to "L'argent pourrait venir à manquer.",
+            "penser-a-infinitif" to "Il faut penser à ne pas oublier les clés.",
+            "demander-de" to "Il faut lui demander de le faire.",
+            "ca-fait-que-duree" to "Ça fait trois ans que j'habite ici.",
+            "un-tel-que" to "Il y avait un tel bruit que personne ne dormait.",
+            "que-de" to "Que de monde !",
+            "que-ne" to "Que ne le disiez-vous plus tôt !",
+            "et-si-imparfait" to "Et si on allait au cinéma ?",
+            "des-plus" to "L'accueil a été des plus chaleureux.",
+            "n-etait" to "N'était son accent, on le croirait d'ici.",
+            "pour-avoir-participe" to "Il a été puni pour avoir menti.",
+            "c-est-a-qui" to "C'est à qui criera le plus fort.",
+            "se-passer-de" to "Je peux me passer de voiture.",
+            "se-faire-a" to "Elle s'est faite à cette idée.",
+            "le-meme-que" to "Le même jour que toi.",
+        )
+        val lookalikes = listOf(
+            "etre-a-infinitif" to listOf("Il doit être au bout de la rue.", "Elle veut être à Paris."),
+            "venir-a-infinitif" to listOf("Il faut venir au point de rendez-vous.", "Tu peux venir à midi."),
+            "penser-a-infinitif" to listOf("Elle aime penser à Paul.", "Il faut penser au lendemain."),
+            "demander-de" to listOf("Je vais demander des nouvelles."),
+            "ca-fait-que-duree" to listOf("Ça fait trois euros."),
+            "un-tel-que" to listOf("Je n'ai jamais vu un tel homme."),
+            "que-de" to listOf("Il a moins d'amis que de livres."),
+            "et-si-imparfait" to listOf("Et si tu viens, on sera cinq."),
+            "des-plus" to listOf("C'est une des plus grandes villes du pays."),
+            "n-etait" to listOf("Il n'était pas là."),
+            "pour-avoir-participe" to listOf("Il travaille pour avoir du temps libre."),
+            "c-est-a-qui" to listOf("C'est à qui ?"),
+            "se-passer-de" to listOf("Voilà ce qui se passe d'habitude."),
+            "se-faire-a" to listOf("Le paiement, ça se fait à la caisse."),
+        )
+        for ((id, text) in used) assertTrue(marker.marks(text).any { it.word.id == id }, "$id isn't found in « $text »")
+        for ((id, texts) in lookalikes) for (text in texts) assertTrue(marker.marks(text).none { it.word.id == id }, "$id is found in « $text »")
+    }
+
     @Test
     fun goldOldNegationSiMonsieurAndOtherLookalikes() {
         val marker = bundledMarker(topics = true)

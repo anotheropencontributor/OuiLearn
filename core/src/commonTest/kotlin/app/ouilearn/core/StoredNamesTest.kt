@@ -129,6 +129,8 @@ class StoredNamesTest {
             "coup de", "greetings", "reactions", "feelings", "love and quarrels", "looks and character", "talking and lies",
             "effort and trouble", "health and sleep", "time phrases", "work and money", "daily life", "news and society",
             "adverb phrases", "proverbs", "formal phrases", "everyday idioms",
+            "must and should", "can and may", "wanting and feeling", "trying and habits", "making things happen", "time and stages",
+            "if and although", "cause and result", "comparing", "no and only", "opinion and doubt", "stress and questions", "everyday basics",
         ),
         PhraseFamily.entries.map { it.tag },
     )

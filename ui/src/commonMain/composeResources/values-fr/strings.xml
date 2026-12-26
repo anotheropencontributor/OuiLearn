@@ -1406,6 +1406,7 @@
     <string name="compress_backups_help">Les sauvegardes sans mot de passe prennent bien moins de place, environ huit fois moins avec un long historique. Les versions antérieures à la 1.1.0 ne peuvent pas les restaurer : désactivez l’option pour obtenir un fichier texte que toutes les versions peuvent ouvrir.</string>
     <string name="auto_backup_folder">Dossier des sauvegardes</string>
     <string name="auto_backup_last">Dernière sauvegarde : %1$s</string>
+    <string name="auto_backup_names">Plusieurs appareils peuvent utiliser le même dossier. Les sauvegardes de celui-ci ont « %1$s » dans leur nom.</string>
     <string name="auto_backup_never">Aucune sauvegarde automatique pour l’instant</string>
     <string name="auto_backup_now">Sauvegarder maintenant</string>
     <plurals name="auto_backup_late">

@@ -95,7 +95,28 @@ class DesktopBackupsTest {
         }
         normal.forEach { assertEquals("normal ${it.name}", it.readText()) }
         // The beta wrote today's and let its own eighth go.
-        val own = File(folder, "ouilearn-beta-auto-$today.ouilearn")
-        assertEquals((normal + older.dropLast(1) + own).map { it.name }.sorted(), folder.list().orEmpty().sorted())
+        val own = "ouilearn-beta-${runBlocking { container.settings.current() }.autoBackupTag}-auto-$today.ouilearn"
+        assertEquals((normal + older.dropLast(1) + File(folder, own)).map { it.name }.sorted(), folder.list().orEmpty().sorted())
+    }
+
+    /** A laptop and a phone can save into one synced folder. The one that runs last must not replace the other's day. */
+    @Test
+    fun twoDevicesWithOneFolderKeepBothBackups() {
+        val folder = Files.createTempDirectory("ouilearn-backups").toFile()
+        for (right in 1..2) {
+            val container = DesktopContainer(Files.createTempDirectory("ouilearn").toFile(), "test")
+            try {
+                container.data.start()
+                runBlocking {
+                    withTimeout(180_000) { container.deckReady.first { it } }
+                    container.settings.update { it.withAutoBackupIn(folder.absolutePath) }
+                    repeat(right) { container.activityProgress.recordGenderRight() }
+                    repeat(2) { assertTrue(container.autoBackups.run()) }
+                }
+            } finally {
+                container.quit()
+            }
+        }
+        assertEquals(listOf(1, 2), folder.listFiles().orEmpty().mapNotNull { BackupCodec().decode(it.readBytes(), null).activity?.genderRight }.sorted())
     }
 }

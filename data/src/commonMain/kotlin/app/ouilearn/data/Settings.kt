@@ -193,6 +193,8 @@ data class Settings(
     val autoBackup: Boolean = false,
     val autoBackupFolder: String = "",
     val lastAutoBackup: Long = 0L,
+    /** What sets this device's automatic backups apart from another's in the same folder: a part of their names. Made with the first one. */
+    val autoBackupTag: String = "",
     /** How long the words looked up stay in their list on this device (see [LookUps]). */
     val lookUpsKept: LookUpsKept = LookUpsKept.Week,
     /** Backups without a password are gzipped, which versions before 1.1.0 can't restore. */
@@ -236,6 +238,13 @@ data class Settings(
             .ifEmpty { listOf(reminderMinutes.coerceIn(0, 24 * 60 - 1)) }
         return copy(reminderTimes = clean, reminderMinutes = clean.first())
     }
+
+    /**
+     * Turns automatic backups on, into [folder]. Another folder gets a new tag, since a phone set up from
+     * another one's data has that one's tag, and always has to choose its folder again.
+     */
+    fun withAutoBackupIn(folder: String): Settings =
+        copy(autoBackup = true, autoBackupFolder = folder, autoBackupTag = if (folder == autoBackupFolder) autoBackupTag else "")
 
     /**
      * The same settings with focused topics, chosen decks, and what the routine names under their

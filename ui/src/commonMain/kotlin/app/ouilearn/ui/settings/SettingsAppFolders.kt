@@ -56,6 +56,7 @@ import app.ouilearn.ui.res.auto_backup_folder
 import app.ouilearn.ui.res.auto_backup_help
 import app.ouilearn.ui.res.auto_backup_last
 import app.ouilearn.ui.res.auto_backup_late
+import app.ouilearn.ui.res.auto_backup_names
 import app.ouilearn.ui.res.auto_backup_never
 import app.ouilearn.ui.res.auto_backup_now
 import app.ouilearn.ui.res.backup_export
@@ -355,7 +356,8 @@ internal fun DataFolder(
                     // A daily backup that has stopped, often because the folder went away, is said plainly.
                     AutoBackupSchedule.daysLate(s.lastAutoBackup).let { late ->
                         if (late > 0) "\n" + pluralStringResource(Res.plurals.auto_backup_late, late, late) else ""
-                    }
+                    } +
+                    (if (s.autoBackupTag.isEmpty()) "" else "\n" + stringResource(Res.string.auto_backup_names, s.autoBackupTag))
             } else {
                 stringResource(Res.string.auto_backup_never)
             },

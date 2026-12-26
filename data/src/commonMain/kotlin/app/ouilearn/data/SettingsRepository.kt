@@ -67,6 +67,19 @@ class SettingsRepository(private val store: DataStore<Preferences>, private val 
         }
     }
 
+    /**
+     * The tag in the names of this device's automatic backups, made when it is first asked for. It is
+     * empty when a full device can't keep a new one: one made at each backup would leave a file a day behind.
+     */
+    suspend fun autoBackupTag(): String {
+        try {
+            record { if (it.autoBackupTag.isEmpty()) it.copy(autoBackupTag = AutoBackupSchedule.newTag()) else it }
+        } catch (e: Exception) {
+            if (!ProgressWriter.isStorageFailure(e)) throw e
+        }
+        return current().autoBackupTag
+    }
+
     private suspend fun edit(transform: (Settings) -> Settings) {
         store.edit { prefs -> write(prefs, transform(read(prefs)).sanitized()) }
     }

@@ -77,22 +77,23 @@ object AutoBackup {
                 try {
                     val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
                     val beta = container.beta
-                    val name = AutoBackupSchedule.fileName(LocalDate.now().toKotlinLocalDate(), beta)
-                    val today = name.removeSuffix(EXTENSION)
                     // An app with nothing studied, just reset or installed again, leaves a folder that
                     // already has backups as it is: its empty backup would replace today's and push the
                     // oldest one out.
                     val kept = children(resolver, tree).any { AutoBackupSchedule.isBackup(it.second, beta) }
                     if (kept && !container.backups.hasProgress()) return@withContext true
+                    val tag = container.settings.autoBackupTag()
+                    val name = AutoBackupSchedule.fileName(LocalDate.now().toKotlinLocalDate(), beta, tag)
+                    val today = name.removeSuffix(EXTENSION)
                     // Written under a temporary name first, so a failed run never costs today's earlier backup.
                     children(resolver, tree)
-                        .filter { it.second.startsWith(AutoBackupSchedule.prefix(beta)) && it.second.endsWith(PARTIAL) }
+                        .filter { it.second.endsWith(PARTIAL) && (it.second.startsWith(AutoBackupSchedule.prefix(beta, tag)) || it.second.startsWith(AutoBackupSchedule.prefix(beta))) }
                         .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
                     val partial = DocumentsContract.createDocument(resolver, parent, "application/octet-stream", name + PARTIAL)
                         ?: return@withContext false
                     container.backups.export(partial.toString(), null)
                     // An earlier backup from today, which this one replaces once it is safely written. A
-                    // folder that couldn't rename may have named it "ouilearn-auto-<date> (1).ouilearn".
+                    // folder that couldn't rename may have named it "ouilearn-<tag>-auto-<date> (1).ouilearn".
                     val earlier = children(resolver, tree).filter { it.second.startsWith(today) && it.second.endsWith(EXTENSION) }
                     val renamed = earlier.none { it.second == name } && rename(resolver, partial, name)
                     var finalUri: Uri? = null
@@ -122,7 +123,7 @@ object AutoBackup {
                         DocumentsContract.deleteDocument(resolver, partial)
                     }
                     earlier.filter { it.first != finalUri }.forEach { DocumentsContract.deleteDocument(resolver, it.first) }
-                    AutoBackupSchedule.outdated(children(resolver, tree), LocalDate.now().toKotlinLocalDate(), beta) { it.second }
+                    AutoBackupSchedule.outdated(children(resolver, tree), LocalDate.now().toKotlinLocalDate(), beta, tag) { it.second }
                         .forEach { DocumentsContract.deleteDocument(resolver, it.first) }
                     container.settings.backedUp(System.currentTimeMillis())
                     true

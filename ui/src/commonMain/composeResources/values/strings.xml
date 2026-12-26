@@ -1391,6 +1391,7 @@
     <string name="compress_backups_help">Backups without a password take much less space, about an eighth with a long history. Versions before 1.1.0 can’t restore them, so turn this off for a plain text file that any version can open.</string>
     <string name="auto_backup_folder">Backup folder</string>
     <string name="auto_backup_last">Last backup: %1$s</string>
+    <string name="auto_backup_names">Several devices can use one folder. This one’s backups have “%1$s” in their names.</string>
     <string name="auto_backup_never">No automatic backup yet</string>
     <string name="auto_backup_now">Back up now</string>
     <plurals name="auto_backup_late">

@@ -142,7 +142,7 @@ class SettingsViewModel(
 
     /** Saves the chosen folder, then writes a first backup into it, so the learner sees it works. */
     fun setAutoBackupFolder(uri: String) {
-        val chosen = { s: Settings -> s.copy(autoBackup = true, autoBackupFolder = uri) }
+        val chosen = { s: Settings -> s.withAutoBackupIn(uri) }
         val started = runBusy {
             _message.value = try {
                 // Saved first: the backup reads the folder from settings.

@@ -94,7 +94,8 @@ class IosBackups(private val container: IosContainer) {
                 if (e is CancellationException) throw e
                 println("OuiLearn: backup folder: $e")
             }
-            val name = AutoBackupSchedule.fileName(Clock.System.todayIn(TimeZone.currentSystemDefault()))
+            val tag = container.settings.autoBackupTag()
+            val name = AutoBackupSchedule.fileName(Clock.System.todayIn(TimeZone.currentSystemDefault()), tag = tag)
             // Written in the app's own folder first, so a failed run never costs today's earlier backup.
             val partial = NSTemporaryDirectory() + name
             val scoped = folder.startAccessingSecurityScopedResource()
@@ -103,7 +104,7 @@ class IosBackups(private val container: IosContainer) {
                 if (kept && !container.backups.hasProgress()) return@withDataLock true
                 container.backups.export(partial, null)
                 val saved = putInPlace(NSURL.fileURLWithPath(partial), folder.URLByAppendingPathComponent(name) ?: return@withDataLock false)
-                if (saved) removeOutdated(folder)
+                if (saved) removeOutdated(folder, tag)
                 if (saved) container.settings.backedUp(Clock.System.now().toEpochMilliseconds())
                 saved
             } catch (e: Exception) {
@@ -122,9 +123,9 @@ class IosBackups(private val container: IosContainer) {
         return NSFileManager.defaultManager.contentsOfDirectoryAtPath(path, null)?.filterIsInstance<String>().orEmpty()
     }
 
-    private fun removeOutdated(folder: NSURL) {
+    private fun removeOutdated(folder: NSURL, tag: String) {
         val coordinator = NSFileCoordinator(filePresenter = null)
-        for (old in AutoBackupSchedule.outdated(names(folder))) {
+        for (old in AutoBackupSchedule.outdated(names(folder), tag = tag)) {
             val url = folder.URLByAppendingPathComponent(old) ?: continue
             coordinator.coordinateWritingItemAtURL(url, NSFileCoordinatorWritingForDeleting, null) { target ->
                 if (target != null) NSFileManager.defaultManager.removeItemAtURL(target, null)

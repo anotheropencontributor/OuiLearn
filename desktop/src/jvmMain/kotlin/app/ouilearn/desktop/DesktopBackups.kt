@@ -26,7 +26,7 @@ import kotlinx.coroutines.sync.withLock
 
 /**
  * The daily automatic backup on the desktop: an unencrypted backup in the folder the learner picked,
- * named and kept as on Android (`ouilearn-auto-<date>.ouilearn`, the newest [AutoBackupSchedule.KEEP]).
+ * named and kept as on Android (`ouilearn-<tag>-auto-<date>.ouilearn`, the newest [AutoBackupSchedule.KEEP]).
  * It runs while the app is open: soon after it starts, then whenever a new day has begun.
  */
 class DesktopBackups(private val container: DesktopContainer) {
@@ -55,9 +55,10 @@ class DesktopBackups(private val container: DesktopContainer) {
                 if (!folder.isDirectory) return@withDataLock false
                 val kept = folder.list()?.toList().orEmpty().any { AutoBackupSchedule.isBackup(it, container.beta) }
                 if (kept && !container.backups.hasProgress()) return@withDataLock true
-                val name = fileName(LocalDate.now(), container.beta)
+                val tag = container.settings.autoBackupTag()
+                val name = fileName(LocalDate.now(), container.beta, tag)
                 // Left behind when the app was closed or the computer turned off in the middle of a backup.
-                folder.listFiles().orEmpty().filter { it.name.startsWith(AutoBackupSchedule.prefix(container.beta)) && it.name.endsWith(PARTIAL) }.forEach { it.delete() }
+                folder.listFiles().orEmpty().filter { it.name.endsWith(PARTIAL) && (it.name.startsWith(AutoBackupSchedule.prefix(container.beta, tag)) || it.name.startsWith(AutoBackupSchedule.prefix(container.beta))) }.forEach { it.delete() }
                 // Written under another name first, so a failed run never costs today's earlier backup.
                 val partial = File(folder, name + PARTIAL)
                 try {
@@ -67,7 +68,7 @@ class DesktopBackups(private val container: DesktopContainer) {
                     // On a full disk each day's attempt would otherwise leave a file of its own.
                     partial.delete()
                 }
-                AutoBackupSchedule.outdated(folder.list()?.toList().orEmpty(), beta = container.beta).forEach { File(folder, it).delete() }
+                AutoBackupSchedule.outdated(folder.list()?.toList().orEmpty(), beta = container.beta, tag = tag).forEach { File(folder, it).delete() }
                 container.settings.backedUp(System.currentTimeMillis())
                 true
             } catch (e: Exception) {
@@ -84,8 +85,8 @@ class DesktopBackups(private val container: DesktopContainer) {
     companion object {
         private const val PARTIAL = ".partial"
 
-        fun fileName(day: LocalDate, beta: Boolean = false): String =
-            AutoBackupSchedule.fileName(kotlinx.datetime.LocalDate(day.year, day.monthValue, day.dayOfMonth), beta)
+        fun fileName(day: LocalDate, beta: Boolean = false, tag: String = ""): String =
+            AutoBackupSchedule.fileName(kotlinx.datetime.LocalDate(day.year, day.monthValue, day.dayOfMonth), beta, tag)
 
         /** The automatic backups in a folder listing beyond the newest few, oldest first; other files are never touched. */
         fun outdated(names: List<String>): List<String> = AutoBackupSchedule.outdated(names)

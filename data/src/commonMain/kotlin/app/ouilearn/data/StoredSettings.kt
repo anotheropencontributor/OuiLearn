@@ -153,6 +153,7 @@ internal val STORED_SETTINGS: List<StoredSetting<*>> = listOf(
 internal val DEVICE_SETTINGS: List<StoredSetting<*>> = listOf(
     flag("auto_backup", { autoBackup }) { copy(autoBackup = it) },
     text("auto_backup_folder", { autoBackupFolder }) { copy(autoBackupFolder = it) },
+    text("auto_backup_tag", { autoBackupTag }) { copy(autoBackupTag = it) },
     StoredSetting(longPreferencesKey("last_auto_backup"), String::toLongOrNull, { lastAutoBackup }) { copy(lastAutoBackup = it) },
     // Left out of backups like the list itself: a restore must not begin keeping what someone chose not to keep here.
     choice("look_ups_kept", { lookUpsKept }) { copy(lookUpsKept = it) },

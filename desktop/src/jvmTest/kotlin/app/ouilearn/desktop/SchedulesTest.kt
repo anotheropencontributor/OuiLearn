@@ -125,4 +125,44 @@ class SchedulesTest {
         val days = (15..22).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it)) }
         assertEquals(days.take(1), AutoBackupSchedule.outdated(days, today))
     }
+
+    /** Two devices that save into one folder each keep their own seven. */
+    @Test
+    fun devicesThatShareAFolderDeleteOnlyTheirOwnBackups() {
+        val today = kotlinx.datetime.LocalDate(2026, 12, 21)
+        val here = (1..9).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it), tag = "k7qm") }
+        val there = (1..9).map { DesktopBackups.fileName(LocalDate.of(2026, 12, it), tag = "3xwd") }
+        assertEquals("ouilearn-k7qm-auto-2026-12-01.ouilearn", here.first())
+        assertEquals(here.take(2), AutoBackupSchedule.outdated((here + there).shuffled(), today, tag = "k7qm"))
+        // 2.0.1 deletes what starts with this once there are more than seven.
+        assertFalse(here.any { it.startsWith("ouilearn-auto-") })
+    }
+
+    /** The files of 2.0.1 go one by one as new ones come, and those another device goes on making stay. */
+    @Test
+    fun backupsWithoutATagMakeRoomForTheNewOnes() {
+        fun old(days: IntRange) = days.map { DesktopBackups.fileName(LocalDate.of(2026, 12, it)) }
+        fun new(days: IntRange) = days.map { DesktopBackups.fileName(LocalDate.of(2026, 12, it), tag = "k7qm") }
+        fun outdated(names: List<String>, day: Int) = AutoBackupSchedule.outdated(names.shuffled(), kotlinx.datetime.LocalDate(2026, 12, day), tag = "k7qm")
+        assertEquals(old(1..1), outdated(old(1..7) + new(8..8), 8))
+        assertEquals(old(1..4), outdated(old(1..7) + new(8..11), 11))
+        // The day of the update can have one of each, and 2.0.1 on another device makes the later ones.
+        assertEquals(old(5..5) + new(8..8), outdated(old(5..5) + old(8..15) + new(8..15), 15))
+    }
+
+    @Test
+    fun aBackupIsKnownByItsName() {
+        val day = LocalDate.of(2026, 12, 21)
+        repeat(200) {
+            val tag = AutoBackupSchedule.newTag()
+            for (beta in listOf(false, true)) {
+                assertTrue(AutoBackupSchedule.isBackup(DesktopBackups.fileName(day, beta, tag), beta))
+                assertFalse(AutoBackupSchedule.isBackup(DesktopBackups.fileName(day, beta, tag), !beta))
+            }
+        }
+        assertTrue(AutoBackupSchedule.isBackup("ouilearn-auto-2026-12-21.ouilearn"))
+        for (other in listOf("ouilearn-2026-12-21.ouilearn", "ouilearn-beta-auto-2026-12-21.ouilearn", "ouilearn-k7qm-auto-2026-12-21.ouilearn.partial", "film.ouilearn")) {
+            assertFalse(AutoBackupSchedule.isBackup(other))
+        }
+    }
 }

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -54,6 +53,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
@@ -61,6 +61,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.currentStateAsState
 import app.ouilearn.core.deck.Articles
@@ -397,24 +398,22 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             }
             ScrollCueBox(cueScroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
                 Box(Modifier.fillMaxSize().verticalScroll(cueScroll), contentAlignment = Alignment.TopCenter) {
-                    if (columns) {
-                        Row(
-                            Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l),
-                            horizontalArrangement = Arrangement.spacedBy(Spacing.xl),
-                        ) {
-                            // A screen reader reads one column to its end before the other.
-                            Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-                                needed()
-                                list()
-                            }
-                            Column(Modifier.weight(1f).semantics { isTraversalGroup = true }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) { more() }
-                        }
-                    } else {
-                        Column(
-                            Modifier.widthIn(max = ReadableWidth * readingScale()).fillMaxWidth().padding(Spacing.l),
-                            verticalArrangement = Arrangement.spacedBy(Spacing.m),
-                        ) {
+                    // What is typed in the first column keeps its place when the window changes its width, and the cursor with it.
+                    TwoOrOne(
+                        columns,
+                        if (columns) Modifier.widthIn(max = TwoColumnsMaxWidth * readingScale()).fillMaxWidth().padding(horizontal = 20.dp, vertical = Spacing.l)
+                        else Modifier.widthIn(max = ReadableWidth * readingScale()).fillMaxWidth().padding(Spacing.l),
+                    ) {
+                        // A screen reader reads one column to its end before the other.
+                        Column(Modifier.semantics { isTraversalGroup = columns }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
                             needed()
+                            if (columns) list()
+                        }
+                        Column(Modifier.semantics { isTraversalGroup = columns }, verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+                            if (columns) {
+                                more()
+                                return@Column
+                            }
                             val filled = listOfNotNull(
                                 typeLabel(type),
                                 level.name,
@@ -449,6 +448,19 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             onCancel = { confirmDiscard = false },
             destructive = true,
         )
+    }
+}
+
+/** Two parts of a form, side by side in [columns] or one under the other. */
+@Composable
+private fun TwoOrOne(columns: Boolean, modifier: Modifier, parts: @Composable () -> Unit) = Layout(parts, modifier) { (first, second), constraints ->
+    val gap = (if (columns) Spacing.xl else Spacing.m).roundToPx()
+    val width = if (columns) (constraints.maxWidth - gap) / 2 else constraints.maxWidth
+    val left = first.measure(Constraints.fixedWidth(width))
+    val right = second.measure(Constraints.fixedWidth(width))
+    layout(constraints.maxWidth, if (columns) maxOf(left.height, right.height) else left.height + gap + right.height) {
+        left.placeRelative(0, 0)
+        if (columns) right.placeRelative(width + gap, 0) else right.placeRelative(0, left.height + gap)
     }
 }
 

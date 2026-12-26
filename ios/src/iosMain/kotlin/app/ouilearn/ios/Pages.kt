@@ -42,6 +42,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.window.ComposeUIViewController
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStore
@@ -881,8 +882,7 @@ class Pages internal constructor(private val services: IosContainer) {
                         LocalOpenedBackup provides openedBackup,
                         LocalOpenNotes provides openNotes,
                     ) {
-                        val width = pageMaxWidth(page.route, wide)
-                        if (width == null) Route(page) else PageColumn(width) { Route(page) }
+                        PageColumn(pageMaxWidth(page.route, wide) ?: Dp.Unspecified) { Route(page) }
                     }
                     TextSizePopup(pinch.changes, settings.uiTextScale, pinch.step)
                 }

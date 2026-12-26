@@ -210,6 +210,7 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | Rename or remove content | List its ID in `ids.json`. An ID is never used again for something else |
 | Change a table | Add a migration and commit the schema |
 | Write shared code | `commonMain` has no Android or Java in it |
+| Give a page another layout at another width | Change sizes, paddings, and places around the page, never what stands above it. An `if (wide)` with the page in both halves makes a new page when the device is turned, and what was typed in it is gone. Android leaves the size to the app (`configChanges`), so nothing brings it back |
 | Pass a function declared inside a composable | Pass a lambda, `{ answer(it) }`. Compose takes `::answer` for unchanged when what it captured has changed, and keeps the old one |
 
 ## Builds and CI

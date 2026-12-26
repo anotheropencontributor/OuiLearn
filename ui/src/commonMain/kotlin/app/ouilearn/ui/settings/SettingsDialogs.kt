@@ -74,7 +74,8 @@ import org.jetbrains.compose.resources.stringResource
 
 @Composable
 internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit) {
-    var encrypt by remember { mutableStateOf(false) }
+    // Kept when the device is turned, or the backup would be saved without a password after all.
+    var encrypt by rememberSaveable { mutableStateOf(false) }
     // Plain remember, not rememberSaveable, so a password never goes into the saved state.
     val password = remember { TextFieldState() }
     val repeat = remember { TextFieldState() }

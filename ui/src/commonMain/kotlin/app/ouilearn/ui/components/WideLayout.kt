@@ -60,6 +60,13 @@ fun tabletScreen(): Boolean {
     return with(LocalDensity.current) { minOf(window.width, window.height).toDp() } >= TABLET_DP
 }
 
+/** Under this height a window is a phone on its side, or the low half of a split screen. */
+private val LOW_WINDOW = 480.dp
+
+/** True in a window with so little height that what is read or answered needs all of it. */
+@Composable
+fun lowWindow(): Boolean = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } < LOW_WINDOW
+
 /** Lines longer than this are hard to read, and lists this wide leave the eye a long way to travel. */
 val ReadableWidth = 840.dp
 
@@ -93,15 +100,19 @@ private val LocalBarColumn = compositionLocalOf { Dp.Unspecified }
  * and the page's buttons over its end. Elsewhere the page fills the screen. A page whose column
  * changes its width while it is open gives its top bar a [bar] width of its own, so that the button
  * that was pressed stays under the pointer.
+ *
+ * The page has the same place in the composition at every width. Turned, folded, or made narrow, it
+ * would otherwise start anew, and what was typed in it would be gone.
  */
 @Composable
 fun PageColumn(maxWidth: Dp = ReadableWidth, bar: Dp = maxWidth, content: @Composable () -> Unit) {
-    if (!LocalWideLayout.current) {
-        content()
-        return
-    }
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        CompositionLocalProvider(LocalPageColumn provides maxWidth, LocalBarColumn provides bar, content = content)
+    val wide = LocalWideLayout.current
+    Box(Modifier.fillMaxSize().then(if (wide) Modifier.background(MaterialTheme.colorScheme.background) else Modifier)) {
+        CompositionLocalProvider(
+            LocalPageColumn provides if (wide) maxWidth else Dp.Unspecified,
+            LocalBarColumn provides if (wide) bar else Dp.Unspecified,
+            content = content,
+        )
     }
 }
 

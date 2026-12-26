@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -32,11 +31,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.SwapHoriz
@@ -99,7 +96,6 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PastedErrors
 import app.ouilearn.ui.components.ReadableWidth
 import app.ouilearn.ui.components.RegionTag
-import app.ouilearn.ui.components.ScrollCueBox
 import app.ouilearn.ui.components.ShownError
 import app.ouilearn.ui.components.TWO_PANE_WIDTH
 import app.ouilearn.ui.components.appContainer
@@ -119,7 +115,7 @@ import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.reading.CloseBar
-import app.ouilearn.ui.reading.FieldsOverFoot
+import app.ouilearn.ui.reading.FormPageLayout
 import app.ouilearn.ui.reading.Foot
 import app.ouilearn.ui.reading.footStays
 import app.ouilearn.ui.res.Res
@@ -207,28 +203,22 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
         PageColumn(if (columns) WIDEST else ReadableWidth) {
             PageScaffold(topBar = { CloseBar(stringResource(if (second) Res.string.list_check else Res.string.list_title), close, back = second) }) { padding ->
                 val modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
-                when {
-                    columns -> Row(modifier.padding(start = Spacing.l, end = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                        // A screen reader reads one column to its end before the other.
-                        val scroll = rememberScrollState()
-                        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(LIST_SHARE).fillMaxHeight().semantics { isTraversalGroup = true }) {
-                            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(top = Spacing.s, bottom = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                                Fields(vm, WIDE_LINES)
-                            }
-                        }
-                        Checked(vm, onBack = null, add, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true })
-                    }
-                    second -> Checked(vm, onBack = close, add, modifier)
-                    else -> FieldsOverFoot(
-                        modifier,
-                        foot = {
-                            Button({ vm.shown = true }, enabled = vm.canCheck, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                                Text(stringResource(Res.string.list_check), textAlign = TextAlign.Center)
-                            }
-                            Quiet(stringResource(Res.string.list_nothing_yet), align = TextAlign.Center)
-                        },
-                    ) { Fields(vm, NARROW_LINES) }
+                if (second) {
+                    Checked(vm, onBack = close, add, modifier)
+                    return@PageScaffold
                 }
+                FormPageLayout(
+                    modifier,
+                    columns,
+                    foot = {
+                        Button({ vm.shown = true }, enabled = vm.canCheck, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                            Text(stringResource(Res.string.list_check), textAlign = TextAlign.Center)
+                        }
+                        Quiet(stringResource(Res.string.list_nothing_yet), align = TextAlign.Center)
+                    },
+                    beside = { Checked(vm, onBack = null, add, Modifier.fillMaxSize()) },
+                    share = LIST_SHARE,
+                ) { Fields(vm, if (columns) WIDE_LINES else NARROW_LINES) }
             }
         }
     }

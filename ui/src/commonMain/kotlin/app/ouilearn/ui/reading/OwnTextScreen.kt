@@ -12,6 +12,7 @@
 package app.ouilearn.ui.reading
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
@@ -19,7 +20,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -60,12 +60,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -153,6 +155,7 @@ import app.ouilearn.ui.routine.PaleButton
 import app.ouilearn.ui.routine.Quiet
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
+import kotlin.math.roundToInt
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -378,50 +381,84 @@ private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onD
             PageScaffold(topBar = { CloseBar(stringResource(if (id == null) Res.string.own_add else Res.string.own_change), onClose) }) { padding ->
                 if (!vm.ready) return@PageScaffold
                 val modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize().imePadding()
-                if (columns) {
-                    Row(modifier.padding(start = Spacing.l, end = Spacing.l, bottom = Spacing.l), horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                        // A screen reader reads one column to its end before the other.
-                        val scroll = rememberScrollState()
-                        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) {
-                            Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(top = Spacing.s, bottom = Spacing.l), verticalArrangement = Arrangement.spacedBy(Spacing.l)) {
-                                Fields(vm, lines = WIDE_LINES)
-                            }
-                        }
-                        Beside(vm, id, onDone, onRoutine, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true })
-                    }
-                } else {
-                    FieldsOverFoot(
-                        modifier,
-                        foot = {
-                            FormButton(vm, id, Modifier.fillMaxWidth(), onDone, onRoutine)
-                            if (id == null) Quiet(stringResource(Res.string.own_stays), align = TextAlign.Center)
-                        },
-                    ) { Fields(vm, lines = NARROW_LINES) }
-                }
+                FormPageLayout(
+                    modifier,
+                    columns,
+                    foot = {
+                        FormButton(vm, id, Modifier.fillMaxWidth(), onDone, onRoutine)
+                        if (id == null) Quiet(stringResource(Res.string.own_stays), align = TextAlign.Center)
+                    },
+                    beside = { Beside(vm, id, onDone, onRoutine, Modifier.padding(bottom = Spacing.l).fillMaxSize()) },
+                ) { Fields(vm, lines = if (columns) WIDE_LINES else NARROW_LINES) }
             }
         }
     }
 }
 
-/** A narrow page of [fields] with a [foot]. The foot comes after them in what scrolls where it would leave them no room. */
+/**
+ * The [fields] of a form. In two [columns] they scroll [beside] the other one, and have [share] of its
+ * width. A narrow page has a [foot] under them, which comes after them in what scrolls where it would
+ * leave them no room. The fields keep their place in the composition through all of it: a device turned
+ * or folded, or a keyboard that makes the page low, takes neither the cursor nor the keyboard away.
+ */
 @Composable
-internal fun FieldsOverFoot(modifier: Modifier, foot: @Composable ColumnScope.() -> Unit, fields: @Composable ColumnScope.() -> Unit) {
+internal fun FormPageLayout(
+    modifier: Modifier,
+    columns: Boolean,
+    foot: @Composable ColumnScope.() -> Unit,
+    beside: @Composable () -> Unit,
+    share: Float = 1f,
+    fields: @Composable ColumnScope.() -> Unit,
+) {
     val scroll = rememberScrollState()
     BoxWithConstraints(modifier) {
-        val stays = footStays()
-        Column(Modifier.fillMaxSize()) {
-            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
-                // The fields keep their place here either way, or the one being typed in would lose the keyboard that made the page low.
-                Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
-                    Column(
-                        Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = if (stays) Spacing.xl else Spacing.s),
-                        verticalArrangement = Arrangement.spacedBy(Spacing.l),
-                        content = fields,
-                    )
-                    if (!stays) Foot(content = foot)
+        val stays = !columns && footStays()
+        Layout(
+            content = {
+                // A screen reader reads one column to its end before the other.
+                Box(Modifier.semantics { isTraversalGroup = columns }) {
+                    ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.fillMaxSize()) {
+                        Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+                            Column(
+                                // Beside the other column the scrollbar stands in the room between the two.
+                                Modifier.fillMaxWidth().padding(
+                                    start = Spacing.l,
+                                    end = if (columns) Spacing.xl - Spacing.s else Spacing.l,
+                                    top = Spacing.s,
+                                    bottom = if (columns) Spacing.l else if (stays) Spacing.xl else Spacing.s,
+                                ),
+                                verticalArrangement = Arrangement.spacedBy(Spacing.l),
+                                content = fields,
+                            )
+                            if (!columns && !stays) Foot(content = foot)
+                        }
+                    }
+                }
+                Box(Modifier.semantics { isTraversalGroup = columns }) {
+                    if (columns) Box(Modifier.padding(end = Spacing.l)) { beside() } else if (stays) Foot(content = foot)
+                }
+            },
+        ) { (form, other), constraints ->
+            val width = constraints.maxWidth
+            val height = constraints.maxHeight
+            if (columns) {
+                val edge = Spacing.l.roundToPx()
+                val between = Spacing.xl.roundToPx()
+                val left = edge + between + ((width - edge * 2 - between) * share / (share + 1)).roundToInt()
+                val first = form.measure(Constraints.fixed(left - Spacing.s.roundToPx(), height))
+                val second = other.measure(Constraints.fixed(width - left, height))
+                layout(width, height) {
+                    first.placeRelative(0, 0)
+                    second.placeRelative(left, 0)
+                }
+            } else {
+                val under = other.measure(Constraints(minWidth = width, maxWidth = width, maxHeight = height))
+                val first = form.measure(Constraints.fixed(width, height - under.height))
+                layout(width, height) {
+                    first.placeRelative(0, 0)
+                    under.placeRelative(0, first.height)
                 }
             }
-            if (stays) Foot(content = foot)
         }
     }
 }

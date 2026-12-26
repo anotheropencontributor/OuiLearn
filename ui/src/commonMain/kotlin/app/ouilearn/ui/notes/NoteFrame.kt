@@ -20,10 +20,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -59,6 +62,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
@@ -67,6 +71,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.coerceAtLeast
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -147,6 +152,9 @@ private val NOTE_WIDTH = 368.dp
 private val NOTE_GAP = 20.dp
 private val TALL = 760.dp
 
+/** A note over the lower half keeps at least this much, however little the keyboard leaves. */
+private val NOTE_LEAST = 240.dp
+
 /**
  * [content], a page that can have a note, with the note that is open beside it or over its lower half,
  * where there is room. Its [WriteNoteButton] opens and closes the note, which stays open on the next
@@ -177,15 +185,23 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
         val way = openness(shown, "note open")
         val onRight = appContainer().settingsState.collectAsStateWithLifecycle().value?.railSide != RailSide.Right
         val width = NOTE_WIDTH * scale
+        // A device folded while the note is being written has no room for it here, and it goes on as a page.
+        var writing by remember { mutableStateOf(false) }
+        val wasWriting = remember(place) { writing }
+        LaunchedEffect(place) { if (place == NotePlace.OwnPage && wasWriting) open.beside?.let { goOnAsPage(it, open, nav, write = true) } }
         var part by remember { mutableFloatStateOf(HALF) }
-        val height = maxHeight * part
+        // The page and the note share what the keyboard leaves, so that both can still be read.
+        val keyboard = if (shown && place == NotePlace.Below) WindowInsets.ime.asPaddingValues().calculateBottomPadding() else 0.dp
+        val free = (maxHeight - keyboard).coerceAtLeast(0.dp)
+        val height = (free * part).coerceAtLeast(minOf(NOTE_LEAST, free))
         // Read while the page is laid out, so that nothing else is worked out again as the note slides.
-        val room = Modifier.layout { measurable, constraints ->
+        val leaves = Modifier.layout { measurable, constraints ->
             val full = if (place == NotePlace.OwnPage) 0.dp else if (place == NotePlace.Below) height else width + NOTE_GAP
-            val taken = (full * way.value.coerceIn(0f, 1f)).roundToPx()
+            val taken = (full * way.value.coerceIn(0f, 1f) + keyboard).roundToPx()
             val page = measurable.measure(if (place == NotePlace.Below) constraints.offset(vertical = -taken) else constraints.offset(horizontal = -taken))
             layout(constraints.maxWidth, constraints.maxHeight) { page.place(if (place == NotePlace.Beside && !onRight) taken else 0, 0) }
         }
+        val room = if (shown && place == NotePlace.Below) leaves.consumeWindowInsets(WindowInsets.ime) else leaves
         val whole = maxWidth
         val beside = remember(shown, place, whole) { NoteBeside(shown, whole).takeIf { place == NotePlace.Beside } }
         CompositionLocalProvider(LocalNoteFrame provides state, LocalNoteBeside provides beside) {
@@ -200,7 +216,7 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
         }.semantics {
             isTraversalGroup = true
             traversalIndex = 1f
-        }
+        }.onFocusChanged { writing = it.hasFocus }
         if (place == NotePlace.Beside) {
             Surface(
                 color = LocalAccents.current.note,
@@ -217,7 +233,6 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
                     .fillMaxHeight(),
             ) { OpenNote(note, open, nav) }
         } else {
-            val tall = maxHeight
             Surface(
                 color = LocalAccents.current.note,
                 contentColor = MaterialTheme.colorScheme.onSurface,
@@ -226,7 +241,7 @@ fun NoteFrame(nav: Navigator, least: Dp = READING_LEAST, content: @Composable ()
                 modifier = Modifier.align(Alignment.BottomCenter).then(slides).fillMaxWidth().imePadding().height(height),
             ) {
                 Column(Modifier.windowInsetsPadding(WindowInsets.navigationBars)) {
-                    Handle(tall, part, onPart = { part = it }) {
+                    Handle(free, part, onPart = { part = it }) {
                         part = when {
                             part > MIDDLE_TO_TOP -> MOST
                             part < CLOSES -> HALF.also { open.closeBeside() }
@@ -259,6 +274,12 @@ private fun Handle(tall: Dp, part: Float, onPart: (Float) -> Unit, onLetGo: () -
     }
 }
 
+/** Opens the note [editor] has beside a page on a page of its own instead, with the cursor in its text to [write] on. */
+private fun goOnAsPage(editor: NoteEditor, open: OpenNotes, nav: Navigator, write: Boolean = false) {
+    open.closeBeside(elsewhere = true)
+    nav.open(NoteRoute(editor.id, editor.note.title.takeIf { editor.note.createdAt == null }, editor.page?.kind?.name, editor.page?.id, write))
+}
+
 /** The note beside a page or over its lower half. */
 @Composable
 private fun OpenNote(editor: NoteEditor, open: OpenNotes, nav: Navigator) {
@@ -271,10 +292,7 @@ private fun OpenNote(editor: NoteEditor, open: OpenNotes, nav: Navigator) {
         buttons = {
             val expand = stringResource(Res.string.note_expand)
             Tip(expand) {
-                IconButton(onClick = {
-                    open.closeBeside(elsewhere = true)
-                    nav.open(NoteRoute(editor.id, editor.note.title.takeIf { editor.note.createdAt == null }, editor.page?.kind?.name, editor.page?.id))
-                }) { Icon(Icons.Outlined.OpenInFull, contentDescription = expand) }
+                IconButton(onClick = { goOnAsPage(editor, open, nav) }) { Icon(Icons.Outlined.OpenInFull, contentDescription = expand) }
             }
             val close = stringResource(Res.string.action_close)
             Tip(close) { IconButton(onClick = { open.closeBeside() }) { Icon(Icons.Outlined.Close, contentDescription = close) } }

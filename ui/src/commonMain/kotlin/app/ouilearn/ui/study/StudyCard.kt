@@ -92,7 +92,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
@@ -459,7 +461,8 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
         Text(stringResource(if (note == null) Res.string.study_add_note else Res.string.study_edit_note))
     }
     if (open) {
-        var draft by rememberSaveable(entryId) { mutableStateOf(note.orEmpty()) }
+        var typed by rememberSaveable(entryId, stateSaver = TextFieldValue.Saver) { mutableStateOf(note.orEmpty().let { TextFieldValue(it, TextRange(it.length)) }) }
+        val draft = typed.text
         var tooLong by remember { mutableStateOf(false) }
         val focus = remember { FocusRequester() }
         LaunchedEffect(Unit) { val _ = runCatching { focus.requestFocus() } }
@@ -468,11 +471,11 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
             title = { Text(stringResource(Res.string.section_my_note)) },
             text = {
                 OutlinedTextField(
-                    value = draft,
+                    value = typed,
                     onValueChange = {
-                        if (it == draft) return@OutlinedTextField
-                        tooLong = it.length > NoteLimits.TEXT && it.length > draft.length
-                        if (!tooLong) draft = it
+                        val longer = it.text.length > NoteLimits.TEXT && it.text.length > draft.length
+                        if (it.text != draft) tooLong = longer
+                        if (!longer) typed = it
                     },
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
                     supportingText = if (tooLong) ({ NoteTooLong() }) else null,

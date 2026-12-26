@@ -172,6 +172,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - With TalkBack, French is read with a French voice on every page, also when your phone is in English. In many places it was read as if it were English.
 - On a small phone, checking a typed answer in **Conjugation** could close the app. So could other pages with little height, such as a phone held sideways with the keyboard open.
+- A card, a text, or a list you are writing stays as it is when you turn the phone, fold the device, or change the size of the window. A new card used to come up empty. The cursor and the keyboard stay too.
+- A password for a backup stays switched on when the phone turns while you type it.
+- On a tablet held upright, a note and the page above it share the room the keyboard leaves. On a foldable, a note you are writing goes on as a page when you fold it.
 - On a small phone with very large text, long words stay whole, **Sort** and **Filters** stay in reach in Browse, and the field for a list or a text of your own keeps its room above the keyboard.
 - **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
 - **Settings** says so when reminders are on but notifications are turned off for OuiLearn.

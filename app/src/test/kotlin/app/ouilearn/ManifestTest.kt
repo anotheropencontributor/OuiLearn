@@ -150,4 +150,12 @@ class ManifestTest {
         /** Configuration.SCREENLAYOUT_COMPAT_NEEDED, which Android doesn't publish. */
         const val COMPAT_NEEDED = 0x10000000
     }
+
+    /** A page is drawn anew at another size without starting over, and no window is too small for it. */
+    @Test
+    fun aTurnedOrFoldedDeviceKeepsTheActivity() {
+        val main = info.activities.orEmpty().single { it.name == "app.ouilearn.OuiLearnActivity" }
+        val size = ActivityInfo.CONFIG_ORIENTATION or ActivityInfo.CONFIG_SCREEN_SIZE or ActivityInfo.CONFIG_SMALLEST_SCREEN_SIZE or ActivityInfo.CONFIG_SCREEN_LAYOUT
+        assertEquals(size, main.configChanges and size)
+    }
 }

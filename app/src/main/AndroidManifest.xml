@@ -38,13 +38,16 @@
         <!-- A new interface language is applied in place (OuiLearnActivity.onConfigurationChanged),
              so the screens change their words where they are instead of starting again. The first
              change away from the device's language also clears a flag in Android's screen layout,
-             so that is here too. -->
+             so that is here too. The same goes for a new size, when the device is turned or folded or
+             a window is dragged: the cursor and the keyboard stay where the learner is writing. -->
         <activity
             android:name=".OuiLearnActivity"
-            android:configChanges="locale|layoutDirection|screenLayout"
+            android:configChanges="locale|layoutDirection|screenLayout|orientation|screenSize|smallestScreenSize"
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">
+            <!-- The least a window of its own is made on a tablet or a computer. A split screen can still give less. -->
+            <layout android:minWidth="320dp" android:minHeight="360dp" />
             <!-- "OuiLearn" in the menu that appears when text is selected in another app. -->
             <intent-filter>
                 <action android:name="android.intent.action.PROCESS_TEXT" />

@@ -20,9 +20,10 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.asPaddingValues
@@ -38,6 +39,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Search
@@ -149,7 +152,7 @@ private inline fun <reified T : Any> NavGraphBuilder.screen(
     composable<T> { back ->
         val beside = LocalSidebarPadding.current
         Box(Modifier.fillMaxSize().padding(beside).consumeWindowInsets(beside)) {
-            if (fullWidth) content(back) else PageColumn(width) { content(back) }
+            PageColumn(if (fullWidth) Dp.Unspecified else width) { content(back) }
         }
     }
 }
@@ -613,17 +616,22 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                             ),
                             modifier = Modifier.fillMaxHeight().onSizeChanged { barSize = it },
                         ) {
-                            Spacer(Modifier.weight(1f))
-                            tabs.forEachIndexed { i, tab ->
-                                val selected = i == lastTab
-                                NavigationRailItem(
-                                    selected = selected,
-                                    onClick = { goToTab(tab) },
-                                    icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
-                                    label = { TabLabel(tab) },
-                                )
+                            // scroll-cue: the five tabs fit but in the lowest of windows, where the last one is cut in the middle and says so itself.
+                            Column(
+                                Modifier.weight(1f).verticalScroll(rememberScrollState()),
+                                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                tabs.forEachIndexed { i, tab ->
+                                    val selected = i == lastTab
+                                    NavigationRailItem(
+                                        selected = selected,
+                                        onClick = { goToTab(tab) },
+                                        icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
+                                        label = { TabLabel(tab) },
+                                    )
+                                }
                             }
-                            Spacer(Modifier.weight(1f))
                         }
                     }
                 }

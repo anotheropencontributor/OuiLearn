@@ -170,15 +170,18 @@ object GenderTrainer {
 
     /** Masculine nouns spelled like an adjective with a feminine that name a thing, never a person. */
     private val THING_NOUNS = setOf(
-        "aimant", "baladeur", "bas", "blanc", "bleu", "bon", "brouillon", "capital", "carré", "chaud",
-        "clair", "clignotant", "collant", "complet", "consommé", "courant", "court", "couvert", "cuirassé",
-        "découvert", "désert", "digestif", "direct", "droit", "écrit", "explosif", "exposé", "fait", "feu",
-        "final", "fondant", "fort", "franc", "froid", "gras", "haut", "immobilier", "imparfait", "imprévu",
-        "infini", "instant", "interdit", "latin", "local", "long", "mal", "manuel", "matériel", "mobilier",
-        "moisi", "moral", "moteur", "moyen", "négatif", "objectif", "parfait", "parmesan", "parti", "passé",
-        "personnel", "plan", "plat", "plein", "positif", "précédent", "présent", "prêt", "public",
-        "quotidien", "reçu", "réel", "rond", "secret", "silencieux", "sous-marin", "stupéfiant", "sujet",
-        "surgelé", "terminal", "volant", "vrai",
+        "abrégé", "actif", "aimant", "ascendant", "baladeur", "barbelé", "bas", "blanc", "bleu", "bon",
+        "brouillon", "calculateur", "capital", "carré", "chaud", "clair", "clignotant", "collant", "complet",
+        "consommé", "cordial", "courant", "court", "couvert", "croquant", "cuirassé", "décolleté", "découvert",
+        "désert", "déshabillé", "différentiel", "digestif", "diminutif", "direct", "droit", "écrit",
+        "élévateur", "enregistreur", "explosif", "exposé", "fait", "feu", "final", "fondant", "fort", "franc",
+        "froid", "gras", "haut", "immobilier", "impair", "imparfait", "imprévu", "indicateur", "indicatif",
+        "infini", "instant", "interdit", "latin", "laxatif", "local", "long", "mal", "manuel", "matériel",
+        "mobilier", "moisi", "moral", "mordant", "moteur", "moyen", "négatif", "négligé", "objectif", "parfait",
+        "parmesan", "parti", "passé", "personnel", "plan", "plat", "plein", "positif", "postérieur",
+        "précédent", "présent", "prêt", "public", "purificateur", "quotidien", "reçu", "réel", "remontant",
+        "révélateur", "rond", "salin", "secret", "silencieux", "sous-entendu", "sous-marin", "stabilisateur",
+        "stupéfiant", "sujet", "surgelé", "terminal", "vécu", "volant", "vrai",
     )
 
     /**
@@ -274,8 +277,10 @@ object GenderTrainer {
 
         add(exceptions.filter { it.id in missed }.shuffled(random), size / 5)
         add(exceptions.shuffled(random), size / 5 - picked.size)
-        add(doubles.filter { it.id in missed }.shuffled(random), if (size >= 10) 2 else 0)
-        add(doubles.shuffled(random), if (size >= 10) 2 - picked.values.count { it.kind == GenderQuestion.Kind.Double } else 0)
+        // « la mort » is an exception and changes meaning with its gender: once in a round is enough.
+        val other = doubles.filter { d -> picked.values.none { it.term == d.term } }
+        add(other.filter { it.id in missed }.shuffled(random), if (size >= 10) 2 else 0)
+        add(other.shuffled(random), if (size >= 10) 2 - picked.values.count { it.kind == GenderQuestion.Kind.Double } else 0)
 
         // Words that change meaning with gender are only asked with their meaning, and an exception
         // already in the round isn't asked twice.

@@ -37,6 +37,18 @@ data class ConjugationVerb(val id: String, val infinitive: String, val gloss: St
         /** The first of [senses] that is what [infinitive] itself means, see [VerbSenses.gloss]. */
         fun glossFor(senses: List<String>, infinitive: String = "", region: Region = Region.All): String? =
             VerbSenses.gloss(senses, infinitive, region)
+
+        /**
+         * The verb a card with these [senses] is asked as, or null when it has none to ask. A card whose
+         * verb only means something with « se », such as réfugier, is asked as « se réfugier ».
+         */
+        fun of(id: String, senses: List<String>, infinitive: String, level: Level, region: Region = Region.All): ConjugationVerb? {
+            glossFor(senses, infinitive, region)?.let { return ConjugationVerb(id, infinitive, it, level) }
+            // « il s'ensuit que » is all there is of s'ensuivre.
+            if (FrenchConjugator.thirdPersonOnly(infinitive)) return null
+            val reflexive = VerbSenses.reflexiveOnly(senses, infinitive) ?: return null
+            return glossFor(senses, reflexive, region)?.let { ConjugationVerb(id, reflexive, it, level) }
+        }
     }
 }
 

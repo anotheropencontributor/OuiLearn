@@ -217,9 +217,9 @@ class EntryViewModel(
     private val _participleLink = MutableStateFlow<ParticipleLink?>(null)
     val participleLink: StateFlow<ParticipleLink?> = _participleLink.asStateFlow()
 
-    private val _askable = MutableStateFlow(false)
-    /** Whether Conjugation can ask about this verb. */
-    val askable: StateFlow<Boolean> = _askable.asStateFlow()
+    private val _askedAs = MutableStateFlow<String?>(null)
+    /** The infinitive Conjugation asks this verb as, « se réfugier » for réfugier, or null when it doesn't. */
+    val askedAs: StateFlow<String?> = _askedAs.asStateFlow()
 
     private var deleted = false
 
@@ -261,7 +261,9 @@ class EntryViewModel(
                     mistakes = content.mistakes().mistakes.filter { id in it.words },
                 )
             }
-            _askable.value = isVerb && deck.trainers.conjugationVerbs(settingsRepo.current(), allLevels = true).any { it.infinitive == entry.term }
+            _askedAs.value = if (!isVerb) null else {
+                deck.trainers.conjugationVerbs(settingsRepo.current(), allLevels = true).firstOrNull { it.id == entry.id || it.infinitive == entry.term }?.infinitive
+            }
         }
     }
 
@@ -389,7 +391,7 @@ private fun EntryPage(
     val places by vm.places.collectAsStateWithLifecycle()
     val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()
     val french = frenchUi()
-    val askable by vm.askable.collectAsStateWithLifecycle()
+    val askedAs by vm.askedAs.collectAsStateWithLifecycle()
     val participleLink by vm.participleLink.collectAsStateWithLifecycle()
     var confirmDelete by rememberSaveable { mutableStateOf(false) }
     var confirmReset by rememberSaveable { mutableStateOf(false) }
@@ -543,7 +545,7 @@ private fun EntryPage(
                                     // A word only the other region uses still gets its English.
                                     englishGloss = ConjugationVerb.glossFor(entry.en, headTerm, state.settings.region)
                                         ?: ConjugationVerb.glossFor(entry.en, headTerm),
-                                    onPractise = if (askable) ({ onOpenLink(AppLink(LinkKind.Verb, headTerm, headTerm)) }) else null,
+                                    onPractise = askedAs?.let { verb -> ({ onOpenLink(AppLink(LinkKind.Verb, verb, verb)) }) },
                                 )
                             }
                         }

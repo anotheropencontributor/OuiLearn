@@ -81,7 +81,7 @@ class GenderTrainerTest {
         fun asked(id: String) = GenderTrainer.asks(entries.first { it.id == id }, Region.France, variable)
         // Spelled like an adjective, a verb, or an adverb, but only one gender: la rose, le dîner, le bien.
         // Le plan and le feu name a thing, though plan and feu are adjectives with a feminine too.
-        for (id in listOf("lx-rose-noun", "lx-vache-noun", "lx-fin-noun", "lx-diner-noun", "lx-bien-noun", "oasis", "icone", "lx-plan-noun", "lx-feu-noun")) {
+        for (id in listOf("lx-rose-noun", "lx-vache-noun", "lx-fin-noun", "lx-diner-noun", "lx-bien-noun", "oasis", "icone", "lx-plan-noun", "lx-feu-noun", "lx-decollete-noun")) {
             assertTrue(asked(id), "$id should be asked")
         }
         // Un ouvrier, une ouvrière: no single answer. Interview takes either gender. Le peu and le tout are grammar words
@@ -236,6 +236,15 @@ class GenderTrainerTest {
         assertEquals(4, round.count { it.kind == GenderQuestion.Kind.Exception })
         assertEquals(2, round.count { it.kind == GenderQuestion.Kind.Double })
         assertTrue(GenderTrainer.round(file, emptyList(), emptySet(), 20, Random(1)).size in 1..20)
+    }
+
+    @Test
+    fun aRoundAsksAWordThatIsAnExceptionAndADoubleOnlyAsOne() {
+        repeat(300) { seed ->
+            val round = GenderTrainer.round(file, emptyList(), emptySet(), 20, Random(seed))
+            val exceptions = round.filter { it.kind == GenderQuestion.Kind.Exception }.map { it.term }.toSet()
+            assertTrue(round.none { it.kind == GenderQuestion.Kind.Double && it.term in exceptions }, "seed $seed")
+        }
     }
 
     @Test

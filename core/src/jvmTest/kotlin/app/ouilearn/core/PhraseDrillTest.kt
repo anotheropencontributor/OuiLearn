@@ -132,6 +132,8 @@ class PhraseDrillTest {
         assertEquals(emptyList(), missing, "connector cards need a use that says what they do")
         val terms = frequency.map { it.term }.toSet()
         assertEquals(emptySet(), LinkingWords.words.keys - terms, "linking adverbs must be in the word list")
+        val asked = items(PhraseKind.LinkingWords, Region.France).map { it.term }
+        assertEquals(emptyList(), LinkingWords.words.keys.filter { word -> asked.count { it == word } != 1 }, "each adverb is asked once")
         val grammarTerms = grammar.map { it.term }.toSet()
         assertEquals(emptySet(), LinkingWords.grammar.keys - grammarTerms, "linking grammar words must be in grammar.json")
         (LinkingWords.words.keys + LinkingWords.grammar.keys).forEach {

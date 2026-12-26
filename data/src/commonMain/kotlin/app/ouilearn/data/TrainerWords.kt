@@ -131,8 +131,7 @@ class TrainerWords internal constructor(
             if (entry.register in setOf(Register.Slang, Register.Vulgar)) return@mapNotNull null
             val infinitive = entry.term
             wordings += VerbSenses.wordings(entry.en, infinitive, region)
-            val gloss = ConjugationVerb.glossFor(entry.en, infinitive, region) ?: return@mapNotNull null
-            ConjugationVerb(entry.id, infinitive, gloss, entry.level)
+            ConjugationVerb.of(entry.id, entry.en, infinitive, entry.level, region)
         }
         Verbs(askable, VerbMeanings(wordings))
     }

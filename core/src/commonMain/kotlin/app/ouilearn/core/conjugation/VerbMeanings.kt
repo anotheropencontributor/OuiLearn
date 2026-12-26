@@ -83,6 +83,20 @@ object VerbSenses {
         }
     }
 
+    /** « se réfugier » when a sense of [infinitive] is about its reflexive, with a preposition or without: « (se soucier de) to care about ». */
+    fun reflexiveOnly(senses: List<String>, infinitive: String): String? {
+        val verb = infinitive.trim()
+        return senses.asSequence().filter(::isVerbMeaning).mapNotNull(::otherVerb).firstNotNullOfOrNull { reflexiveOf(it, verb) }
+    }
+
+    /** « se soucier » for « se soucier » and « se soucier de » on the card for soucier; null when [other] is anything else. */
+    private fun reflexiveOf(other: String, verb: String): String? {
+        val se = REFLEXIVE.find(other)?.value ?: return null
+        val rest = other.removePrefix(se)
+        val withPreposition = rest.startsWith("$verb ") && rest.removePrefix("$verb ").split(", ").all { it in PREPOSITIONS }
+        return if (rest == verb || withPreposition) se.replace('’', '\'') + verb else null
+    }
+
     /** [senses] without the wordings a card marks for the other region: "to have dinner (France), to have lunch (Québec)". */
     fun forRegion(senses: List<String>, region: Region): List<String> {
         // « to scold; (se chicaner) to argue » is two senses, on whichever card writes them as one.
@@ -139,11 +153,8 @@ object VerbSenses {
         val own = gloss(senses, infinitive, region)
         return forRegion(senses, region).filter(::isVerbMeaning).flatMap { sense ->
             val other = otherVerb(sense)
-            val belongsTo = when {
-                other == null -> verb
-                REFLEXIVE.containsMatchIn(other) && REFLEXIVE.replace(other, "") == base -> other.replace('’', '\'')
-                else -> return@flatMap emptyList()
-            }
+            val belongsTo = if (other == null) verb else reflexiveOf(other, base) ?: return@flatMap emptyList()
+            val withPreposition = other != null && other.length > belongsTo.length
             // « (se bourrer) (informal) to get drunk » has two.
             var rest = sense
             val leads = generateSequence { LEADING.find(rest)?.also { rest = rest.removeRange(it.range) }?.groupValues?.get(1)?.let(::unlabelled) }.toList()
@@ -156,7 +167,7 @@ object VerbSenses {
             val limited = leads.any { ENGLISH_LIMIT.containsMatchIn(it) }
             split(rest).filter { VERB_MEANING.containsMatchIn(it) }.mapIndexed { i, wording ->
                 val limits = BRACKET.findAll(wording).map { unlabelled(it.groupValues[1]) }.any { it.isNotEmpty() && it !in OPEN && base !in it }
-                VerbWording(belongsTo, wording, first = sense == own && i == 0 && !construction, narrowed = limits || limited || construction)
+                VerbWording(belongsTo, wording, first = sense == own && i == 0 && !construction, narrowed = limits || limited || construction || withPreposition)
             }
         }
     }

@@ -125,5 +125,5 @@ internal fun StartNotices(settings: Settings?, ready: Boolean, notes: OpenNotes)
     }
 }
 
-/** Time for the page to come in, and for iOS to say what it allows. */
+/** Time for the page to come in. */
 private const val SETTLED_MS = 1_000L

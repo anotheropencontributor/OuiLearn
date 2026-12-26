@@ -11,13 +11,11 @@
 
 package app.ouilearn.data
 
-import app.ouilearn.core.deck.Alternative
 import app.ouilearn.core.deck.AlternativeCards
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.deck.Region
-import app.ouilearn.core.deck.Register
 import app.ouilearn.core.deck.SameWord
 import app.ouilearn.core.deck.TypedNoun
 import app.ouilearn.core.english.EnglishSpelling

@@ -98,7 +98,6 @@ import app.ouilearn.core.deck.Region
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.db.EntryRow
-import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.components.AddCardButton
 import app.ouilearn.ui.components.AppLink

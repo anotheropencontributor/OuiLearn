@@ -96,7 +96,6 @@ import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
-import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.LookedUpRoute
 import app.ouilearn.ui.WordPane
 import app.ouilearn.ui.browse.BrowseFilter

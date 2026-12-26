@@ -557,6 +557,20 @@ class QuestionFormsTest {
         assertEquals(Verdict.Close, verdict("Tu fais quoi ?", "Que est-ce que tu fais ?"))
     }
 
+    /** An iPhone keeps the text of a group it tried and gave up, so « as-tu » once seemed to have the « -t- » of « a-t-il ». */
+    @Test
+    fun onlySomeVerbsTakeAT() {
+        question("Tu as faim ?", right = listOf("As-tu faim ?"), wrong = listOf("As-t-tu faim ?", "A-t-tu faim ?"))
+        question("Elle a faim ?", right = listOf("A-t-elle faim ?"), wrong = listOf("A-elle faim ?", "-t-elle faim ?"))
+        question("Il part demain ?", right = listOf("Part-il demain ?"), wrong = listOf("Part-t-il demain ?"))
+    }
+
+    /** « Bouchon » follows a comma and a guillemet, and an iPhone passed over the second. */
+    @Test
+    fun aGuillemetEndsNoClause() {
+        question("Ça veut dire quoi, « bouchon » ?", right = listOf("Qu'est-ce que ça veut dire, « bouchon » ?", "Qu'est-ce que ça veut dire bouchon ?"))
+    }
+
     @Test
     fun aPastedPageIsNoQuestion() {
         assertEquals(Verdict.Wrong, verdict("Où vas-tu ?", "où vas tu ".repeat(20_000)))

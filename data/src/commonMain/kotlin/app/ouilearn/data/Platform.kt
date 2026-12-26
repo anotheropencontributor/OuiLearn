@@ -37,7 +37,7 @@ internal expect fun firstDayOfWeek(): DayOfWeek
 /** Runs [block] on the I/O threads and waits for it, for the few reads the app needs before its first frame. */
 internal expect fun <T> runBlockingIo(block: suspend CoroutineScope.() -> T): T
 
-/** The text of the file at [path], or null if there is none or it can't be read. */
+/** The text of the file at [path], or null if there is none. Throws if it is there and can't be read. */
 internal expect fun readTextFile(path: String): String?
 
 /**

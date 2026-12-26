@@ -100,7 +100,7 @@ class DatabaseFile(private val database: String, private val folder: String) {
     private var noted = false
 
     /** Whether damage showed since the database was last found whole. */
-    val suspected: Boolean get() = readTextFile(note) != null
+    val suspected: Boolean get() = fileSize(note) != null
 
     /** Notes that SQLite found damage. Called for every query that fails, so it writes only once. */
     fun suspect() {
@@ -109,7 +109,11 @@ class DatabaseFile(private val database: String, private val folder: String) {
 
     /** Notes that a part of the file couldn't be read at this start, and says whether that was so at the last one. */
     internal fun wasUnread(): Boolean {
-        val before = readTextFile(note) == UNREAD_NOTE
+        val before = try {
+            readTextFile(note) == UNREAD_NOTE
+        } catch (_: Exception) {
+            false
+        }
         if (!before) write(UNREAD_NOTE)
         return before
     }
@@ -135,9 +139,8 @@ class DatabaseFile(private val database: String, private val folder: String) {
      * won't let it, and a later try goes on from there.
      */
     fun setAside(day: LocalDate = LocalDate.fromEpochDays(todayEpochDay())): Boolean {
-        val target = readTextFile(moving) ?: freeName(day)
         return try {
-            writeTextFile(moving, target)
+            writeTextFile(moving, readTextFile(moving) ?: freeName(day))
             finishSettingAside()
         } catch (_: Exception) {
             false
@@ -153,7 +156,11 @@ class DatabaseFile(private val database: String, private val folder: String) {
      * is only still there because the system didn't delete it, or lost that when the power went.
      */
     fun finishSettingAside(): Boolean {
-        val target = readTextFile(moving) ?: return true
+        val target = try {
+            readTextFile(moving) ?: return true
+        } catch (_: Exception) {
+            return false
+        }
         if (fileSize("$folder/$target") == null) {
             for (suffix in listOf(LOG, JOURNAL, "")) {
                 when (fileSize(database + suffix)) {

@@ -86,4 +86,25 @@ class FileKeyValueStoreTest {
         assertEquals("1", again.string("a"))
         assertEquals("2", again.string("b"))
     }
+
+    /** iOS locks the app's files until the device is unlocked once, and another program can hold a file on a computer. */
+    @Test
+    fun aFileThatCantBeReadYetIsNeverWrittenOver() {
+        FileKeyValueStore(file.path).edit {
+            putString("best", "12")
+            putString("last", "Monday")
+        }
+        var locked = true
+        val store = FileKeyValueStore(file.path) { path -> if (locked) error("locked") else File(path).readText() }
+        assertNull(store.string("best"))
+        store.edit { putString("last", "Tuesday") }
+        assertEquals("Tuesday", store.string("last"))
+        assertEquals("Monday", FileKeyValueStore(file.path).string("last"))
+
+        locked = false
+        assertEquals("12", store.string("best"))
+        store.edit { putString("new", "yes") }
+        val again = FileKeyValueStore(file.path)
+        assertEquals(listOf("12", "Tuesday", "yes"), listOf("best", "last", "new").map(again::string))
+    }
 }

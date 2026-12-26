@@ -13,12 +13,14 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.backup.toByteArray
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.DayOfWeek
 import platform.Foundation.NSCalendar
+import platform.Foundation.NSData
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSFileSize
 import platform.Foundation.NSNumber
@@ -26,8 +28,8 @@ import platform.Foundation.NSRecursiveLock
 import platform.Foundation.NSString
 import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.create
+import platform.Foundation.dataWithContentsOfFile
 import platform.Foundation.stringByDeletingLastPathComponent
-import platform.Foundation.stringWithContentsOfFile
 import platform.Foundation.writeToFile
 
 // One lock for every store: they are small and rarely busy, and a recursive lock lets a store call
@@ -49,8 +51,11 @@ internal actual fun firstDayOfWeek(): DayOfWeek =
 
 internal actual fun <T> runBlockingIo(block: suspend CoroutineScope.() -> T): T = runBlocking(Dispatchers.IO, block)
 
-internal actual fun readTextFile(path: String): String? =
-    NSString.stringWithContentsOfFile(path, NSUTF8StringEncoding, null)
+internal actual fun readTextFile(path: String): String? {
+    val bytes = NSData.dataWithContentsOfFile(path)
+    check(bytes != null || !NSFileManager.defaultManager.fileExistsAtPath(path)) { "Could not read $path" }
+    return bytes?.toByteArray()?.decodeToString()
+}
 
 internal actual fun writeTextFile(path: String, text: String) {
     val folder = NSString.create(string = path).stringByDeletingLastPathComponent

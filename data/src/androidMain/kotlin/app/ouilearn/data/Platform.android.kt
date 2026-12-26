@@ -29,11 +29,7 @@ internal actual fun firstDayOfWeek(): DayOfWeek = DayOfWeek(WeekFields.of(Locale
 
 internal actual fun <T> runBlockingIo(block: suspend CoroutineScope.() -> T): T = runBlocking(Dispatchers.IO, block)
 
-internal actual fun readTextFile(path: String): String? = try {
-    File(path).takeIf { it.isFile }?.readText()
-} catch (_: IOException) {
-    null
-}
+internal actual fun readTextFile(path: String): String? = File(path).takeIf { it.isFile }?.readText()
 
 internal actual fun writeTextFile(path: String, text: String) {
     val file = File(path)

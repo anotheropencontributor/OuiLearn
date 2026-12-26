@@ -2684,9 +2684,12 @@
     <string name="desktop_menu_file">Fichier</string>
     <string name="desktop_menu_view">Affichage</string>
     <string name="desktop_menu_go">Aller</string>
+    <string name="desktop_menu_window">Fenêtre</string>
     <string name="desktop_menu_help">Aide</string>
     <string name="desktop_study_now">Étudier maintenant</string>
     <string name="desktop_close_window">Fermer la fenêtre</string>
+    <string name="desktop_minimize">Placer dans le Dock</string>
+    <string name="desktop_zoom">Réduire/agrandir</string>
     <string name="desktop_quit">Quitter OuiLearn</string>
     <string name="desktop_unsaved">Vous n’avez pas enregistré la carte, le texte ou la liste que vous étiez en train d’écrire. Ce travail sera perdu si OuiLearn se ferme maintenant.</string>
     <string name="desktop_text_bigger">Agrandir le texte</string>
@@ -2700,6 +2703,7 @@
     <string name="desktop_open">Ouvrir OuiLearn</string>
     <string name="desktop_still_running">OuiLearn reste ouvert dans la zone de notification. Pour le quitter, passez par son icône ou par le menu Fichier.</string>
     <string name="desktop_already_open">OuiLearn est déjà ouvert. Cherchez sa fenêtre, ou son icône dans la zone de notification.</string>
+    <string name="desktop_already_open_mac">OuiLearn est déjà ouvert. Cherchez sa fenêtre, ou cliquez sur son icône dans le Dock.</string>
     <string name="stats_tap_day_hint_click">Cliquez sur un jour pour les détails</string>
     <string name="reminder_times_hint_click">Cliquez sur une heure pour la modifier, ou ajoutez-en une autre</string>
     <string name="tour_grading_body_click">Retrouvez la réponse, cliquez sur Voir la réponse, puis indiquez si vous la saviez.\n\nÀ revoir : vous ne la saviez pas.\nDifficile : trouvée, avec effort.\nCorrect : vous la saviez.\nFacile : trop facile, elle attendra plus longtemps.\n\nLe délai sous chaque bouton indique quand la carte revient.</string>

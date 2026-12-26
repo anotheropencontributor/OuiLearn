@@ -123,6 +123,50 @@ class ShortcutsTest {
         assertEquals(5, steps.size)
     }
 
+    /** The codes are those Java's table for the Mac gives the places of a US keyboard. */
+    @Test
+    fun aMacsKeysGoByWhatTheyWrite() {
+        val command = InputEvent.META_DOWN_MASK
+        val shift = InputEvent.SHIFT_DOWN_MASK
+        fun code(code: Int, char: Char, held: Int = command): Int {
+            val event = press(code, char, held)
+            val _ = WindowKeys(linux = false, mac = true) {}.dispatchKeyEvent(event)
+            return event.keyCode
+        }
+        // French: - is at =, = and + are at /, ) is at -, a comma is at M, ; is at the comma, and ^ is at [.
+        assertEquals(KeyEvent.VK_MINUS, code(KeyEvent.VK_EQUALS, '-'))
+        assertEquals(KeyEvent.VK_EQUALS, code(KeyEvent.VK_SLASH, '='))
+        assertEquals(KeyEvent.VK_PLUS, code(KeyEvent.VK_SLASH, '+', command or shift))
+        assertEquals(KeyEvent.VK_COMMA, code(KeyEvent.VK_M, ','))
+        assertEquals(KeyEvent.VK_UNDEFINED, code(KeyEvent.VK_M, '?', command or shift))
+        assertEquals(KeyEvent.VK_SLASH, code(KeyEvent.VK_PERIOD, '/', command or shift))
+        assertEquals(KeyEvent.VK_UNDEFINED, code(KeyEvent.VK_MINUS, ')'))
+        assertEquals(KeyEvent.VK_UNDEFINED, code(KeyEvent.VK_COMMA, ';'))
+        assertEquals(KeyEvent.VK_1, code(KeyEvent.VK_1, '&'))
+        // Canadian French: é is at /.
+        assertEquals(KeyEvent.VK_UNDEFINED, code(KeyEvent.VK_SLASH, 'é'))
+        // US, also with Shift.
+        for ((key, char) in listOf(KeyEvent.VK_MINUS to '-', KeyEvent.VK_EQUALS to '=', KeyEvent.VK_EQUALS to '+', KeyEvent.VK_SLASH to '?', KeyEvent.VK_OPEN_BRACKET to '[', KeyEvent.VK_Q to 'q')) {
+            assertEquals(key, code(key, char))
+        }
+        // Russian writes « б » at the comma and « й » at Q.
+        assertEquals(KeyEvent.VK_COMMA, code(KeyEvent.VK_COMMA, 'б'))
+        assertEquals(KeyEvent.VK_Q, code(KeyEvent.VK_Q, 'й'))
+        // With Control too, the full screen's F writes a control character, and without ⌘ the key is for the page.
+        assertEquals(KeyEvent.VK_F, code(KeyEvent.VK_F, '\u0006', command or InputEvent.CTRL_DOWN_MASK))
+        assertEquals(KeyEvent.VK_EQUALS, code(KeyEvent.VK_EQUALS, '-', 0))
+    }
+
+    @Test
+    fun aFrenchMacMakesTheTextBiggerWithPlus() {
+        val steps = mutableListOf<Int>()
+        val keys = WindowKeys(linux = false, mac = true) { steps += it }
+        assertTrue(keys.dispatchKeyEvent(press(KeyEvent.VK_SLASH, '+', InputEvent.META_DOWN_MASK or InputEvent.SHIFT_DOWN_MASK)))
+        // The menu bar has ⌘ and -.
+        assertFalse(keys.dispatchKeyEvent(press(KeyEvent.VK_EQUALS, '-', InputEvent.META_DOWN_MASK)))
+        assertEquals(listOf(1), steps)
+    }
+
     /** A question about unsaved work must never hold up a Mac that shuts down. */
     @Test
     fun onlyTheKeyItselfAsksBeforeAMacQuits() {

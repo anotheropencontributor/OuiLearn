@@ -3,4 +3,5 @@
 <resources>
     <string name="about_credit_sounds">Sound effects, synthesized for OuiLearn by tools/make_sounds.py</string>
     <string name="mistakes_intro">Each one explains the mistake and the fix, with a few quick drills. Start with the ones you recognize in your own French.</string>
+    <string name="desktop_minimize">Minimize</string>
 </resources>

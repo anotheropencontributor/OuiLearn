@@ -21,6 +21,9 @@ import java.awt.event.KeyEvent
  * never as digits, so nothing that asks for 1 to 9 finds it. The place of the key is the same on every
  * layout, and Java tells it only as part of a longer text.
  *
+ * On a Mac, Java names the letters by what they write, and every other key by what a US keyboard has at
+ * its place, so on a French keyboard ⌘ and - arrived as ⌘ and =. With ⌘ these keys go by what they write.
+ *
  * The menu bar takes one key for a larger text, Ctrl and =. Shift, the keypad, and keyboards with a + of
  * their own give others, which [onTextSize] gets here.
  */
@@ -40,6 +43,9 @@ internal class WindowKeys(
         if (event.id == KeyEvent.KEY_TYPED) return used || (!mac && event.isControlDown && !alt)
         if (mac) quitKey.see(event)
         val command = if (mac) event.isMetaDown else event.isControlDown
+        if (mac && command && !alt && !event.isControlDown && event.keyLocation != KeyEvent.KEY_LOCATION_NUMPAD) {
+            event.keyCode = macCode(event.keyCode, event.keyChar)
+        }
         val steps = if (command && !alt) textSteps(event) else null
         if (event.id == KeyEvent.KEY_PRESSED) {
             used = steps != null
@@ -71,6 +77,32 @@ internal class WindowKeys(
             command && code in TEXT_SIZE_KEYS -> null
             place == LAST_DIGIT -> KeyEvent.VK_0
             else -> KeyEvent.VK_1 + place - FIRST_DIGIT
+        }
+
+        /** What a US keyboard writes with the keys of the app's shortcuts that aren't letters or digits, alone and with Shift. */
+        private val US_KEYS = mapOf(
+            KeyEvent.VK_MINUS to "-_",
+            KeyEvent.VK_EQUALS to "=+",
+            KeyEvent.VK_SLASH to "/?",
+            KeyEvent.VK_COMMA to ",<",
+            KeyEvent.VK_OPEN_BRACKET to "[{",
+        )
+
+        /**
+         * The code of the key that writes [char], which a Mac's Java calls [code]. It is VK_UNDEFINED when the
+         * key only has the place of a shortcut's key. Where the keyboard writes another alphabet, the places count.
+         */
+        fun macCode(code: Int, char: Char): Int {
+            if (char == KeyEvent.CHAR_UNDEFINED || char.isISOControl()) return code
+            if (char == '+') return if (code == KeyEvent.VK_EQUALS) code else KeyEvent.VK_PLUS
+            US_KEYS.entries.firstOrNull { char == it.value.first() }?.let { return it.key }
+            val writes = US_KEYS[code]
+            return when {
+                writes != null && char in writes -> code
+                char.isLetter() && Character.UnicodeScript.of(char.code) != Character.UnicodeScript.LATIN -> code
+                writes != null || (code in KeyEvent.VK_A..KeyEvent.VK_Z && !char.isLetter()) -> KeyEvent.VK_UNDEFINED
+                else -> code
+            }
         }
 
         /** The places of 1 and of 0, with the others between them. */

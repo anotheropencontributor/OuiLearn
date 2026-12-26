@@ -28,6 +28,7 @@ import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.action_undo
 import app.ouilearn.ui.res.desktop_close_window
 import app.ouilearn.ui.res.desktop_full_screen
+import app.ouilearn.ui.res.desktop_minimize
 import app.ouilearn.ui.res.desktop_quit
 import app.ouilearn.ui.res.desktop_study_now
 import app.ouilearn.ui.res.desktop_text_bigger
@@ -83,7 +84,7 @@ import org.jetbrains.compose.resources.stringResource
 /** What a shortcut does. The menu bar, the key handling and the list of shortcuts all name it the same way. */
 enum class ShortcutAction {
     StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts, StartCards,
-    TextBigger, TextSmaller, TextDefault, FullScreen, CloseWindow, Quit,
+    TextBigger, TextSmaller, TextDefault, FullScreen, Minimize, CloseWindow, Quit,
     ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord,
     NextPage, PreviousPage, ReadOn, ReadBack, Listen, ScreenDown, ScreenUp, ToTop, ToEnd,
 }
@@ -247,6 +248,8 @@ object AppShortcuts {
                     listOf(KeyCombo(Key.F11, "F11", mac = false), KeyCombo(Key.F, "F", command = true, control = true, mac = true)),
                     desktopOnly = true,
                 ),
+                // Elsewhere the system has its own keys for it, and no menu of ours names it.
+                Shortcut(ShortcutAction.Minimize, Res.string.desktop_minimize, listOf(cmd(Key.M, "M").macOnly()), desktopOnly = true),
                 Shortcut(ShortcutAction.CloseWindow, Res.string.desktop_close_window, listOf(cmd(Key.W, "W")), desktopOnly = true),
                 Shortcut(ShortcutAction.Quit, Res.string.desktop_quit, listOf(cmd(Key.Q, "Q")), desktopOnly = true),
             ),
@@ -257,9 +260,9 @@ object AppShortcuts {
 
     operator fun get(action: ShortcutAction): Shortcut = all.first { it.action == action }
 
-    /** The groups to list: on Android, without the desktop's window and menu shortcuts. */
+    /** The groups to list: those with a key on this computer, and on Android without the desktop's window and menu shortcuts. */
     fun shown(desktop: Boolean): List<ShortcutGroup> =
-        groups.map { g -> ShortcutGroup(g.title, g.shortcuts.filter { desktop || !it.desktopOnly }) }.filter { it.shortcuts.isNotEmpty() }
+        groups.map { g -> ShortcutGroup(g.title, g.shortcuts.filter { it.keys.isNotEmpty() && (desktop || !it.desktopOnly) }) }.filter { it.shortcuts.isNotEmpty() }
 
     /** The shortcut among [actions] that [event] presses, if any. */
     fun match(event: KeyEvent, actions: Collection<ShortcutAction>): ShortcutAction? =

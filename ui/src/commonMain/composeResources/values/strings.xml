@@ -2604,9 +2604,12 @@
     <string name="desktop_menu_file">File</string>
     <string name="desktop_menu_view">View</string>
     <string name="desktop_menu_go">Go</string>
+    <string name="desktop_menu_window">Window</string>
     <string name="desktop_menu_help">Help</string>
     <string name="desktop_study_now">Study now</string>
     <string name="desktop_close_window">Close window</string>
+    <string name="desktop_minimize">Minimise</string>
+    <string name="desktop_zoom">Zoom</string>
     <string name="desktop_quit">Quit OuiLearn</string>
     <string name="desktop_unsaved">A card, a text, or a list you were writing has not been saved. It will be lost if OuiLearn closes now.</string>
     <string name="desktop_text_bigger">Bigger text</string>
@@ -2620,6 +2623,7 @@
     <string name="desktop_open">Open OuiLearn</string>
     <string name="desktop_still_running">OuiLearn is still open in the system tray. Quit it from its icon there or from the File menu.</string>
     <string name="desktop_already_open">OuiLearn is already open. Look for its window, or for its icon in the system tray.</string>
+    <string name="desktop_already_open_mac">OuiLearn is already open. Look for its window, or click its icon in the Dock.</string>
     <string name="stats_tap_day_hint_click">Click a day for details</string>
     <string name="reminder_times_hint_click">Click a time to change it, or add another</string>
     <string name="tour_grading_body_click">Recall the answer, click Show answer, then rate how well you knew it.\n\nAgain: you didn’t know it.\nHard: you got it, with effort.\nGood: you knew it.\nEasy: too easy, so it waits longer.\n\nThe time under each button shows when the card comes back.</string>

@@ -39,8 +39,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.awt.awtEventOrNull
-import androidx.compose.ui.graphics.painter.BitmapPainter
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyShortcut
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -86,11 +84,13 @@ import app.ouilearn.ui.res.auto_backup_now
 import app.ouilearn.ui.res.backup_exported
 import app.ouilearn.ui.res.backup_incomplete
 import app.ouilearn.ui.res.desktop_already_open
+import app.ouilearn.ui.res.desktop_already_open_mac
 import app.ouilearn.ui.res.desktop_close_to_tray
 import app.ouilearn.ui.res.desktop_menu_file
 import app.ouilearn.ui.res.desktop_menu_go
 import app.ouilearn.ui.res.desktop_menu_help
 import app.ouilearn.ui.res.desktop_menu_view
+import app.ouilearn.ui.res.desktop_menu_window
 import app.ouilearn.ui.res.desktop_open
 import app.ouilearn.ui.res.desktop_show_in_tray
 import app.ouilearn.ui.res.desktop_still_running
@@ -99,6 +99,7 @@ import app.ouilearn.ui.res.edit_discard_title
 import app.ouilearn.ui.res.settings_replay_tour
 import app.ouilearn.ui.res.desktop_study_now
 import app.ouilearn.ui.res.desktop_quit
+import app.ouilearn.ui.res.desktop_zoom
 import app.ouilearn.ui.res.sidebar_search
 import java.awt.AWTEvent
 import java.awt.Desktop
@@ -106,7 +107,10 @@ import java.awt.Dimension
 import java.awt.Frame
 import java.awt.GraphicsEnvironment
 import java.awt.KeyboardFocusManager
+import java.awt.MenuItem
+import java.awt.PopupMenu
 import java.awt.Rectangle
+import java.awt.Taskbar
 import java.awt.Toolkit
 import java.awt.Window as AwtWindow
 import java.awt.event.AWTEventListener
@@ -115,7 +119,9 @@ import java.awt.event.MouseEvent
 import java.awt.event.MouseWheelEvent
 import java.awt.event.WindowAdapter
 import java.awt.event.WindowEvent
+import java.awt.image.BufferedImage
 import java.io.File
+import javax.imageio.ImageIO
 import javax.swing.SwingUtilities
 import kotlin.math.roundToInt
 import kotlin.math.sign
@@ -125,7 +131,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.jetbrains.compose.resources.decodeToImageBitmap
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import app.ouilearn.ui.components.InterfaceLanguage
@@ -159,7 +164,6 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
     var raise by remember { mutableStateOf(0) }
     var title by remember { mutableStateOf("OuiLearn") }
     val setTitle = remember { { page: String -> title = page } }
-    val icon = remember { appIcon() }
     val place = remember { WindowPlace.read(app.prefs).fitted(screens()) }
     val state = rememberPlace(place)
     val scope = rememberCoroutineScope()
@@ -264,13 +268,15 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             )
         }
 
+        if (mac) DockMenu(onStudy = { open(Launch.Study) }, onSearch = { open(Launch.Find) })
+
         Window(
             onCloseRequest = ::close,
             state = state,
             visible = visible,
             title = title,
-            icon = icon,
         ) {
+            WindowIcon()
             LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
             LaunchedEffect(visible, raise) {
                 if (!visible) return@LaunchedEffect
@@ -495,6 +501,17 @@ private fun FrameWindowScope.AppMenu(
             Separator()
             Item(ShortcutAction.Search) { open(Launch.Find) }
         }
+        // Java gives a Mac's menu bar no Window menu, which Mac apps have even with a single window.
+        if (mac) {
+            Menu(stringResource(Res.string.desktop_menu_window)) {
+                Item(ShortcutAction.Minimize) { state.isMinimized = true }
+                Item(
+                    stringResource(Res.string.desktop_zoom),
+                    enabled = state.placement != WindowPlacement.Fullscreen,
+                    onClick = { state.placement = if (state.placement == WindowPlacement.Maximized) WindowPlacement.Floating else WindowPlacement.Maximized },
+                )
+            }
+        }
         val help = stringResource(Res.string.desktop_menu_help)
         Menu(help, mnemonic = keys.next(help)) {
             Item(ShortcutAction.Shortcuts) { open(Launch.Shortcuts) }
@@ -541,7 +558,8 @@ fun ApplicationScope.FullDiskWindow(start: DesktopStart, onOpened: (DesktopApp) 
         }
     }
     val state = rememberPlace(remember { WindowPlace.read(prefs).fitted(screens()) })
-    Window(onCloseRequest = ::exitApplication, state = state, title = "OuiLearn", icon = remember { appIcon() }) {
+    Window(onCloseRequest = ::exitApplication, state = state, title = "OuiLearn") {
+        WindowIcon()
         LaunchedEffect(Unit) { window.minimumSize = Dimension(WindowPlace.MIN_WIDTH, WindowPlace.MIN_HEIGHT) }
         LaunchedEffect(raise) {
             state.isMinimized = false
@@ -581,13 +599,13 @@ fun ApplicationScope.AlreadyOpenWindow() {
         onCloseRequest = ::exitApplication,
         state = rememberWindowState(size = DpSize(460.dp, 200.dp), position = WindowPosition(Alignment.Center)),
         title = "OuiLearn",
-        icon = remember { appIcon() },
         resizable = false,
     ) {
+        WindowIcon()
         MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
             Surface(Modifier.fillMaxSize()) {
                 Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
-                    Text(stringResource(Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(if (mac) Res.string.desktop_already_open_mac else Res.string.desktop_already_open), style = MaterialTheme.typography.bodyLarge)
                     Button(onClick = ::exitApplication) { Text(stringResource(Res.string.action_close)) }
                 }
             }
@@ -724,8 +742,31 @@ private fun screens(): List<Rectangle> = try {
     emptyList()
 }
 
-/** The window's icon (tools/make_desktop_icons.py). */
-private fun appIcon(): Painter {
-    val bytes = DesktopApp::class.java.getResourceAsStream("/ouilearn.png")!!.use { it.readBytes() }
-    return BitmapPainter(bytes.decodeToImageBitmap())
+/** The sizes of the window's icon (tools/make_desktop_icons.py), so that no small one is a big one scaled down. */
+internal fun windowIcons(): List<BufferedImage> =
+    trayImages() + DesktopApp::class.java.getResourceAsStream("/ouilearn.png")!!.use { ImageIO.read(it) }
+
+/**
+ * The icon in the title bar, on the taskbar, and among the open windows. A Mac takes the app's from its
+ * package, and with one here it would show a minimised window as that icon instead of as a small picture.
+ */
+@Composable
+private fun FrameWindowScope.WindowIcon() {
+    if (!mac) remember(window) { window.iconImages = windowIcons() }
+}
+
+/** The app's own items in the menu of its icon in a Mac's Dock, which the tray's menu has on Linux and Windows. */
+@Composable
+private fun DockMenu(onStudy: () -> Unit, onSearch: () -> Unit) {
+    val study = stringResource(Res.string.desktop_study_now)
+    val search = stringResource(Res.string.sidebar_search)
+    LaunchedEffect(study, search) {
+        if (!Taskbar.isTaskbarSupported()) return@LaunchedEffect
+        val dock = Taskbar.getTaskbar()
+        if (!dock.isSupported(Taskbar.Feature.MENU)) return@LaunchedEffect
+        dock.menu = PopupMenu().apply {
+            add(MenuItem(study).apply { addActionListener { onStudy() } })
+            add(MenuItem(search).apply { addActionListener { onSearch() } })
+        }
+    }
 }

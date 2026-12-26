@@ -171,6 +171,15 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
                         Text(pluralStringResource(Res.plurals.progress_words_known, o.wordsKnown), style = MaterialTheme.typography.titleMedium)
                     }
                 },
+                note = {
+                    if (marked > 0) {
+                        Text(
+                            pluralStringResource(Res.plurals.progress_marked, marked, grouped(marked)),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                },
             ) {
                 if (o.learnedLately > 0) {
                     Text(stringResource(Res.string.progress_lately, grouped(o.learnedLately)), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
@@ -178,13 +187,6 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
                 if (learning > 0) {
                     Text(stringResource(Res.string.progress_learning, grouped(learning)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-            }
-            if (marked > 0) {
-                Text(
-                    pluralStringResource(Res.plurals.progress_marked, marked, grouped(marked)),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
             Column(Modifier.padding(top = Spacing.s)) {
                 underWay.forEach { level(it) { growth.value } }
@@ -210,19 +212,29 @@ internal fun KnownPanel(o: Overview, startLevel: Level, onOpenWords: (WordsRoute
     }
 }
 
-/** [side] at the right of [main], its lines ending together, or under it from the left where there is no room for both. */
+/**
+ * [side] at the right of [main], its lines ending together, or under it from the left where there is
+ * no room for both. [note] is about [main], so it comes before a [side] that stands under it.
+ */
 @Composable
-internal fun Beside(main: @Composable () -> Unit, side: @Composable () -> Unit) = Layout(listOf(main, side), Modifier.fillMaxWidth()) { (mains, sides), constraints ->
+internal fun Beside(main: @Composable () -> Unit, note: @Composable () -> Unit = {}, side: @Composable () -> Unit) = Layout(listOf(main, note, side), Modifier.fillMaxWidth()) { (mains, notes, sides), constraints ->
     val loose = constraints.copy(minWidth = 0, minHeight = 0)
     val first = mains.map { it.measure(loose) }
+    val about = notes.map { it.measure(loose) }
     val rest = sides.map { it.measure(loose) }
     val height = first.sumOf { it.height }
+    val said = about.sumOf { it.height }
     val under = rest.sumOf { it.height }
     val fits = first.maxOf { it.width } + (rest.maxOfOrNull { it.width } ?: 0) + 16.dp.roundToPx() <= constraints.maxWidth
     val gap = if (rest.isEmpty()) 0 else Spacing.xs.roundToPx()
-    layout(constraints.maxWidth, if (fits) maxOf(height, under) else height + gap + under) {
-        var y = if (fits) (height - under).coerceAtLeast(0) / 2 else height + gap
+    layout(constraints.maxWidth, said + if (fits) maxOf(height, under) else height + gap + under) {
         first.forEach { it.placeRelative(0, if (fits) (under - height).coerceAtLeast(0) / 2 else 0) }
+        var below = if (fits) maxOf(height, under) else height
+        about.forEach {
+            it.placeRelative(0, below)
+            below += it.height
+        }
+        var y = if (fits) (height - under).coerceAtLeast(0) / 2 else below + gap
         rest.forEach {
             it.placeRelative(if (fits) constraints.maxWidth - it.width else 0, y)
             y += it.height

@@ -159,9 +159,79 @@ class JoinedCardsTest {
         assertEquals(CardState.New, card(id).state)
     }
 
-    /** As when the ID of a word changes: the memory of the last answer goes on, and every review counts. */
+    /** Answers to each card, by how many days ago. Returns the card they make, and the one that all of them given to one card make. */
+    private suspend fun joinedAndOne(own: List<Pair<Double, Rating>>, deck: List<Pair<Double, Rating>>): Pair<CardEntity, CardEntity> {
+        val study = StudyRepository(db)
+        suspend fun answer(id: String, ago: Double, rating: Rating) =
+            study.grade(card(id), rating, Settings(), durationMs = 1000, now = now - (ago * day).toLong())
+        val id = own()
+        install(valise, valise.copy(id = "one", term = "malle", en = listOf("trunk")))
+        for ((ago, rating) in own) answer(id, ago, rating)
+        for ((ago, rating) in deck) answer(valise.id, ago, rating)
+        val firm = if (card(id).stability > card(valise.id).stability) own else deck
+        val since = (own + deck - firm.toSet()).filter { it.first < firm.last().first }
+        for ((ago, rating) in firm + since) answer("one", ago, rating)
+        val counted = db.reviews().all().count { it.entryId != "one" }
+        join(id)
+        assertEquals(counted, card(valise.id).reps)
+        assertEquals(counted, db.reviews().all().count { it.entryId == valise.id })
+        return card(valise.id) to card("one")
+    }
+
+    private val months = listOf(200.0, 199.0, 190.0, 160.0, 30.0).map { it to Rating.Good }
+
+    /** The offer is often found when the deck's card comes up as a new one, for a word known for months. */
     @Test
-    fun ofTwoStartedCardsTheOneAnsweredLastGoesOn() = runBlocking {
+    fun aWordKnownForMonthsIsNotNewAgain() = runBlocking {
+        val (joined, one) = joinedAndOne(own = months, deck = listOf(0.01 to Rating.Good))
+        assertEquals(CardState.Review, joined.state)
+        assertEquals(one.stability, joined.stability, 0.001)
+        assertEquals(one.lastReview, joined.lastReview)
+        assertTrue("due in months", joined.due > now + 100 * day)
+    }
+
+    @Test
+    fun theOwnCardMetTodayKeepsTheDecksMemory() = runBlocking {
+        val (joined, one) = joinedAndOne(own = listOf(3.0 to Rating.Good, 0.02 to Rating.Hard), deck = months)
+        assertEquals(one.stability, joined.stability, 0.001)
+        assertTrue("due in months", joined.due > now + 100 * day)
+    }
+
+    @Test
+    fun aWordJustForgottenOnTheOtherCardComesBackSoon() = runBlocking {
+        val (joined, one) = joinedAndOne(own = months, deck = listOf(5.0 to Rating.Good, 0.01 to Rating.Again))
+        assertEquals(CardState.Relearning, joined.state)
+        assertEquals(one.stability, joined.stability, 0.001)
+        assertTrue("due today", joined.due < now + day)
+    }
+
+    @Test
+    fun answersFromBeforeTheFirmerCardsLastChangeNothing() = runBlocking {
+        val (joined, one) = joinedAndOne(own = months, deck = listOf(40.0 to Rating.Again, 39.0 to Rating.Good))
+        assertEquals(one.stability, joined.stability, 0.001)
+        assertEquals(one.lastReview, joined.lastReview)
+    }
+
+    /** A mark leaves no review to grade again, and is the newest thing the learner said about the word. */
+    @Test
+    fun aMarkMadeSinceGoesOn() = runBlocking {
+        val id = own()
+        install(valise)
+        learn(id, ago = 30, reps = 9) { it.copy(stability = 400.0) }
+        learn(valise.id, ago = 3) { it.copy(stability = 40.0) }
+        StudyRepository(db).setFlag(valise.id, Flag.Shaky, Settings())
+        val marked = card(valise.id)
+        val first = card(id).introducedAt
+        val all = everything()
+        val joined = join(id)
+        assertEquals(marked.copy(priority = LISTED, reps = 13, lapses = 2, introducedAt = first), card(valise.id))
+        deck.joiner.undo(joined)
+        assertEquals(all, everything())
+    }
+
+    /** Reviews that a card says it had and that aren't there, as after a damaged backup: the last answer goes on. */
+    @Test
+    fun ofTwoCardsWithoutTheirReviewsTheOneAnsweredLastGoesOn() = runBlocking {
         for (ownLast in listOf(true, false)) {
             val id = own()
             install(valise)
@@ -232,6 +302,15 @@ class JoinedCardsTest {
         assertEquals(setOf(valise.id), db.notes().all().map { it.entryId }.toSet())
         deck.joiner.undo(joined)
         assertEquals(all, everything())
+    }
+
+    /** The deck has the sentence, but not what the learner wrote under it. */
+    @Test
+    fun theLearnersOwnEnglishOfAnExampleIsKept() = runBlocking {
+        val id = own { it.copy(examples = listOf(Example("Ma valise est lourde.", "My case weighs a ton."))) }
+        install(valise)
+        join(id)
+        assertEquals("Ma valise est lourde.\nMy case weighs a ton.", note(valise.id))
     }
 
     @Test

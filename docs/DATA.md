@@ -216,7 +216,7 @@ Kinds that have no changes can be left out. Renames may chain (`a` to `b`, later
 - Lesson scores: the better of the two best runs, the runs of both added up, the later last run, and the earlier date of finishing. When one of the two was finished on a day nobody knows, before 2.0.0, there is no date.
 - Passages read: the earlier date, in the same way.
 
-When a learner joins a card of their own with the deck's (`CardJoiner`), the cards merge in the same way, except that the times seen and forgotten are added up and the word stays in study whatever its region. Nothing new is stored: the deck's card, its reviews, and its note are ordinary rows, in the database, in backups, and for older versions. The learner's entry is deleted, as with **Delete**. An older backup that still has it brings it back beside the joined card, and its page offers to join them again.
+When a learner joins a card of their own with the deck's (`CardJoiner`), the cards merge in the same way, except for three things. The times seen and forgotten are added up, and the word stays in study whatever its region. Of two studied cards the one with the higher stability goes on, and the reviews of the other made since are graded on it again: a word known for months isn't new because the deck's card for it was met today. Where the last change was a mark (**Not sure** or **I know it**), the card changed last goes on. Nothing new is stored: the deck's card, its reviews, and its note are ordinary rows, in the database, in backups, and for older versions. The learner's entry is deleted, as with **Delete**. An older backup that still has it brings it back beside the joined card, and its page offers to join them again.
 
 ### Cards split by region
 

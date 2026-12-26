@@ -21,6 +21,8 @@ import app.ouilearn.core.notes.NoteMerge
 import app.ouilearn.core.notes.NoteText
 import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Fsrs
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.EntryEntity
@@ -29,7 +31,9 @@ import app.ouilearn.data.db.LISTED
 import app.ouilearn.data.db.NoteLinkEntity
 import app.ouilearn.data.db.NoteWordEntity
 import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReviewEntity
 import app.ouilearn.data.db.writeTransaction
+import kotlin.concurrent.Volatile
 
 /** A card of the learner's [own] and the [deck]'s card that says the same; see [SameWord]. */
 data class SameCards(val own: Entry, val deck: Entry)
@@ -64,12 +68,22 @@ class CardJoiner internal constructor(
     private val kept: KeptLists,
     private val notes: Notes,
 ) {
+    private val study = StudyRepository(db)
+
+    /** The own cards joined since the app started, and the deck's cards they went into. */
+    @Volatile
+    private var into = emptyMap<String, String>()
+
+    /** The deck's card that the learner's card [own] was just joined into, for a session that had it on screen. */
+    fun joinedInto(own: String): String? = into[own]
+
     /** Joins them, or returns null, with nothing changed, when one of the two is gone. */
     suspend fun join(cards: SameCards): JoinedCards? {
         val own = cards.own.id
         val deck = cards.deck.id
         require(own.startsWith(DeckRepository.CUSTOM_PREFIX) && !deck.startsWith(DeckRepository.CUSTOM_PREFIX))
         val now = nowMillis()
+        val fsrs = study.scheduler(settings.current())
         var joined: JoinedCards? = null
         return saver.save {
             // Joined already, before the failure: how the two were before is only known from that time.
@@ -79,8 +93,9 @@ class CardJoiner internal constructor(
                 if (db.entries().get(deck) == null) return@writeTransaction null
                 val ownCards = db.cards().forEntry(own)
                 val before = db.cards().forEntry(deck)
-                val reviews = db.reviews().of(own).map { it.direction to it.reviewedAt }
-                db.cards().upsertAll(joinedCards(ownCards, before, deck))
+                val ownReviews = db.reviews().of(own)
+                val reviews = ownReviews.map { it.direction to it.reviewedAt }
+                db.cards().upsertAll(joinedCards(ownCards, before, deck, ownReviews + db.reviews().of(deck), fsrs))
                 db.cards().deleteFor(listOf(own))
                 db.reviews().move(own, deck)
                 val words = moved(db.freeNotes().wordsNaming(own), db.freeNotes().wordsNaming(deck)) { it.noteId }
@@ -91,6 +106,8 @@ class CardJoiner internal constructor(
                 db.freeNotes().deleteLinksTo(ENTRY, own)
                 val change = joinNotes(cards.copy(own = decodeEntry(entry.json)), now)
                 db.entries().delete(listOf(own))
+                // Before the change is seen: a session that finds its card gone asks for it at once.
+                into = into + (own to deck)
                 JoinedCards(own, deck, entry, ownCards, before, db.cards().forEntry(deck), reviews, change, words, links).also { joined = it }
             }
             kept.clear()
@@ -133,6 +150,7 @@ class CardJoiner internal constructor(
         saver.save {
             db.writeTransaction {
                 if (db.entries().get(own) != null) return@writeTransaction
+                into = into - own
                 db.entries().upsert(listOf(joined.entry))
                 db.cards().upsertAll(joined.ownCards)
                 db.cards().insertIfMissing(DeckInstaller.newCards(own, listening))
@@ -158,13 +176,12 @@ class CardJoiner internal constructor(
         private val ENTRY = NoteLinkKind.Entry.name
 
         /**
-         * The cards of [deck] once they hold the progress of [own] too. Where both have some, the one
-         * answered last goes on, as when the ID of a word changes ([ProgressMerge.card]). The times each
-         * was seen and forgotten are added up, since the reviews of both are there. The word stays in
-         * study, whatever region or list the deck's card belongs to. It is ignored only if the learner
-         * ignored their own and never touched the deck's.
+         * The cards of [deck] once they hold the progress of [own] too. The times each was seen and
+         * forgotten are added up, since the [reviews] of both are there; [goneOn] says which memory goes
+         * on. The word stays in study, whatever region or list the deck's card belongs to. It is ignored
+         * only if the learner ignored their own and never touched the deck's.
          */
-        fun joinedCards(own: List<CardEntity>, deck: List<CardEntity>, id: String): List<CardEntity> {
+        fun joinedCards(own: List<CardEntity>, deck: List<CardEntity>, id: String, reviews: List<ReviewEntity>, fsrs: Fsrs): List<CardEntity> {
             val ignored = own.any { it.flag == Flag.Ignored } && deck.none { it.flag != Flag.Ignored && (it.state != CardState.New || it.flag != Flag.None || it.priority > 0) }
             return (deck + own).map { it.direction }.distinct().mapNotNull { direction ->
                 val ours = own.firstOrNull { it.direction == direction }
@@ -172,7 +189,9 @@ class CardJoiner internal constructor(
                 val card = when {
                     ours == null -> theirs
                     theirs == null -> ours.copy(entryId = id)
-                    else -> ProgressMerge.card(theirs.toBackup(), ours.toBackup()).toEntityOrNull()?.copy(
+                    else -> (goneOn(theirs, ours, reviews, fsrs) ?: ProgressMerge.card(theirs.toBackup(), ours.toBackup()).toEntityOrNull())?.copy(
+                        entryId = id,
+                        priority = maxOf(theirs.priority, ours.priority),
                         reps = theirs.reps + ours.reps,
                         lapses = theirs.lapses + ours.lapses,
                         introducedAt = listOfNotNull(theirs.introducedAt, ours.introducedAt).minOrNull(),
@@ -187,11 +206,32 @@ class CardJoiner internal constructor(
             }
         }
 
+        /**
+         * Of two cards the learner has studied, the one they remember longer, with the answers given to the
+         * other since then. A word known for months isn't new again because the deck's card for it was met
+         * today, and one just forgotten on either card comes back soon. Null when that can't be told: one
+         * was never studied, or the last thing that happened to it was a mark and not an answer.
+         */
+        private fun goneOn(one: CardEntity, two: CardEntity, reviews: List<ReviewEntity>, fsrs: Fsrs): CardEntity? {
+            if (one.state == CardState.New || two.state == CardState.New) return null
+            val (firm, other) = if (two.stability > one.stability) two to one else one to two
+            val until = firm.lastReview ?: return null
+            val last = other.lastReview ?: return null
+            if (last <= until) return firm
+            val since = reviews.filter { it.entryId == other.entryId && it.direction == other.direction && it.reviewedAt > until }.sortedBy { it.reviewedAt }
+            if (since.lastOrNull()?.reviewedAt != last) return null
+            val card = since.fold(firm) { card, review ->
+                val rating = Rating.entries.firstOrNull { it.grade == review.rating } ?: return null
+                StudyRepository.answered(card, fsrs.review(card.memory(), rating, review.reviewedAt, seed = StudyRepository.seed(card)).memory, rating)
+            }
+            return if (card.flag == Flag.None) card.copy(flag = other.flag) else card
+        }
+
         /** What the learner's card says that the deck's doesn't: other meanings, its examples, and its notes. */
         fun written(own: Entry, deck: Entry): List<String> = buildList {
             val meanings = SameWord.ownMeanings(own, deck)
             if (meanings.isNotEmpty()) add("${Articles.withArticle(own.copy(term = TypedNoun.read(own.term).word)) ?: own.term} = ${meanings.joinToString("; ")}")
-            own.examples.filter { mine -> deck.examples.none { it.fr == mine.fr } }.mapTo(this) { listOf(it.fr, it.en).filter(String::isNotBlank).joinToString("\n") }
+            own.examples.filter { mine -> deck.examples.none { it.fr == mine.fr && (mine.en.isBlank() || it.en == mine.en) } }.mapTo(this) { listOf(it.fr, it.en).filter(String::isNotBlank).joinToString("\n") }
             listOfNotNull(own.definition, own.notes).filterTo(this) { it.isNotBlank() }
         }
     }

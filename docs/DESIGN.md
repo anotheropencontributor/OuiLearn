@@ -410,6 +410,8 @@ Before 2.1.0, an update that gave a word to the other region did stop it. Today 
 
 A learner makes a card for a word that OuiLearn lacks, and a later update brings that word. Then it is asked twice, on two schedules. The page of either card offers to make them one. The built-in card goes on with the progress, because its gender, examples, and meanings are checked and updates improve it. What the learner wrote on their own is kept in the note.
 
+Many will notice the second card only when it comes up as a new word, and answer it before they join the two. So the joined card doesn't simply go on with the answer given last, which would make a word known for months start again. The card remembered longer goes on, as if it had been given the later answers too. A word forgotten on either card comes back soon.
+
 The app never joins them by itself. The learner may want both, and only they know what their card was for. So the offer is a quiet panel on the two pages, never on Today or during study, and leaving it alone changes nothing. It stands there only when the French is the same and one card's English is right on the other: « poêle » as "stove" gets no offer to join the frying pan.
 
 ### Cards from a list

@@ -31,6 +31,7 @@ import app.ouilearn.data.SessionCards
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StatsRepository
+import app.ouilearn.data.StudyDay
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.data.TodayProgress
@@ -619,11 +620,13 @@ class StudyViewModel(
         val notReviewed = latest != null && latest.flag == Flag.Mastered && !settings.reviewMastered && !practice
         if (latest == null || entry == null || flaggedOut || latest.flag == Flag.Ignored || notReviewed) {
             cards.remove(id, forget = latest == null || entry == null || latest.flag != Flag.Shaky)
-            showNext()
+            val into = if (latest == null || entry == null) deck.joiner.joinedInto(id) else null
+            if (into != null) goOnWith(into, shown.direction) else showNext()
             return
         }
-        // Answered in another session since this one read it, such as a topic's session opened from the word's page.
-        if (!practice && latest.reps > shown.reps) {
+        // Answered in another session since this one read it, such as a topic's session opened from the word's
+        // page. A review that is still due wasn't: it holds the answers to the learner's own card, just joined.
+        if (!practice && latest.reps > shown.reps && !(latest.state == CardState.Review && dueToday(latest))) {
             cards.answeredElsewhere(latest)
             showNext()
             return
@@ -643,6 +646,15 @@ class StudyViewModel(
             )
         }
     }
+
+    /** The learner's own card on screen was joined into the deck's card [id], which has its turn later in the session. */
+    private fun goOnWith(id: String, direction: Direction) = busy {
+        val card = repo.observeCards(id).first().firstOrNull { it.direction == direction }
+        if (card != null && card.flag != Flag.Ignored && (practice || dueToday(card))) admit(listOf(card))
+        showNext()
+    }
+
+    private fun dueToday(card: CardEntity) = card.due < StudyDay(_state.value.settings.dayStartHour).end(nowMillis())
 
     override fun onCleared() {
         speaker.stop()

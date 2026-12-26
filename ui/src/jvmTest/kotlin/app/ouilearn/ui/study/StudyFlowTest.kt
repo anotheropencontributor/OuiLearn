@@ -433,6 +433,51 @@ class StudyFlowTest {
         assertEquals(NEW_PER_DAY, db.reviews().all().size)
     }
 
+    /** A card of the learner's own for the deck's first word, answered [ago] and due. */
+    private suspend fun ownCardDue(ago: Int): String {
+        val id = deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "mot1", en = listOf("word 1")))
+        val now = appClock.now().toEpochMilliseconds()
+        val card = db.cards().forEntry(id).single { it.direction == Direction.Recognition }
+        StudyRepository(db).grade(card, Rating.Easy, settings.current(), durationMs = 1000, now = now - ago.days.inWholeMilliseconds)
+        return id
+    }
+
+    /** The word's page, opened from the card, offers to join the two. */
+    @Test
+    fun theLearnersCardOnScreenGoesOnAsTheDecks() = runBlocking(Dispatchers.Main) {
+        val id = ownCardDue(ago = 60)
+        settings.update { it.copy(newPerDay = 0) }
+        val session = open()
+        assertEquals(id, session.state.value.card?.entryId)
+
+        val joined = deck.joiner.join(deck.observeSame(id).first()!!)!!
+        val state = session.settled { it.card?.entryId == "w1" }
+        assertEquals(CardState.Review, state.card?.state)
+        assertFalse(state.revealed)
+        assertEquals(1, db.reviews().all().size)
+        assertTrue(session.answer().finished)
+        assertEquals(2, db.cards().forEntry("w1").single { it.direction == Direction.Recognition }.reps)
+
+        deck.joiner.undo(joined)
+        assertEquals("the learner's card is back as it was", 1, db.cards().forEntry(id).sumOf { it.reps })
+        assertEquals(2, db.reviews().all().size)
+    }
+
+    @Test
+    fun theDecksCardOnScreenStaysWhenItTakesOverAReviewStillDue() = runBlocking(Dispatchers.Main) {
+        StudyRepository(db).prioritise("w1")
+        val session = open()
+        assertEquals("w1", session.state.value.card?.entryId)
+        val id = ownCardDue(ago = 60)
+        val token = session.state.value.cardToken
+
+        deck.joiner.join(deck.observeSame(id).first()!!)
+        val state = session.settled { it.card?.reps == 1 }
+        assertEquals("w1", state.card?.entryId)
+        assertEquals(token, state.cardToken)
+        assertEquals(CardState.Review, state.card?.state)
+    }
+
     /** Every mark goes back in the order it was made, with the answers between, and its card comes back on screen. */
     @Test
     fun undoTakesBackMarksAndAnswersInTheirOrder() = runBlocking(Dispatchers.Main) {

@@ -161,6 +161,7 @@ import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -371,21 +372,24 @@ class EntryViewModel(
         val own = cards.own.id
         val into = cards.deck.id
         if (id == own) joinedInto = into
-        val joined = deck.joiner.join(cards)
-        if (joined == null) {
-            joinedInto = null
-            return@launch
-        }
-        val missed = genders.missed()
-        val moved = genders.move(own, into)
-        val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == own || it.word == into }
-        lookUps.rename(IdTable(renamed = mapOf(own to into)))
-        then {
-            joinedInto = null
-            deck.joiner.undo(joined)
-            if (moved && genders.move(into, own) && into in missed) genders.record(into, correct = false)
-            if (lookedUp.none { it.word == into }) lookUps.removeCards(listOf(into))
-            lookUps.putBack(lookedUp)
+        // Leaving the page meanwhile may cost neither the Undo nor what else is kept about the word.
+        withContext(NonCancellable) {
+            val joined = deck.joiner.join(cards)
+            if (joined == null) {
+                joinedInto = null
+                return@withContext
+            }
+            val missed = genders.missed()
+            val moved = genders.move(own, into)
+            val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == own || it.word == into }
+            lookUps.rename(IdTable(renamed = mapOf(own to into)))
+            then {
+                joinedInto = null
+                deck.joiner.undo(joined)
+                if (moved && genders.move(into, own) && into in missed) genders.record(into, correct = false)
+                if (lookedUp.none { it.word == into }) lookUps.removeCards(listOf(into))
+                lookUps.putBack(lookedUp)
+            }
         }
     }
 

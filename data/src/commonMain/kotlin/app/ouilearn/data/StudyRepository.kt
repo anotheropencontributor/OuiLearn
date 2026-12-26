@@ -666,20 +666,10 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
     private suspend fun answer(card: CardEntity, rating: Rating, settings: Settings, durationMs: Long, now: Long): Undo {
         val result = scheduler(settings).review(card.memory(), rating, now, seed = seed(card))
-        var updated = card.withMemory(result.memory)
+        var updated = answered(card, result.memory, rating)
         // Only a card seen for the first time uses up one of today's new cards. A word sorted as
         // shaky or mastered was never introduced, and its later reviews are ordinary reviews.
         if (card.introducedAt == null && card.state == CardState.New) updated = updated.copy(introducedAt = now)
-        // A listening card made by an earlier version could carry its word's Not sure mark from the start.
-        if (card.state == CardState.New && updated.flag == Flag.Shaky) updated = updated.copy(flag = Flag.None)
-        if (updated.flag == Flag.Shaky && updated.state == CardState.Review && updated.stability >= SETTLED_STABILITY) {
-            updated = updated.copy(flag = Flag.None)
-        }
-        // A word marked as mastered that was just forgotten isn't mastered: it goes back to normal
-        // reviews, so turning off "Review mastered words" can't hide a word that needs work.
-        if (updated.flag == Flag.Mastered && rating == Rating.Again) {
-            updated = updated.copy(flag = Flag.None)
-        }
         // An easier word the learner didn't know after all is learned like any other: its other
         // direction, which would come after every harder word, follows in the next days.
         val gap = rating == Rating.Again && card.state == CardState.New && card.direction == Direction.Recognition && card.priority == 0 &&
@@ -1006,6 +996,20 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
 
         /** In the stored entry of a word that names another word's card. */
         private const val LINK = "\"card\":\""
+
+        /** [card] with the [memory] that [rating] left, and without a mark that the answer has settled. */
+        internal fun answered(card: CardEntity, memory: Memory, rating: Rating): CardEntity {
+            val updated = card.withMemory(memory)
+            val settled = when (updated.flag) {
+                // A listening card made by an earlier version could carry its word's Not sure mark from the start.
+                Flag.Shaky -> card.state == CardState.New || updated.state == CardState.Review && updated.stability >= SETTLED_STABILITY
+                // A word marked as mastered that was just forgotten isn't mastered: it goes back to normal
+                // reviews, so turning off "Review mastered words" can't hide a word that needs work.
+                Flag.Mastered -> rating == Rating.Again
+                else -> false
+            }
+            return if (settled) updated.copy(flag = Flag.None) else updated
+        }
 
         /**
          * Seeds the fuzz on a card's next interval, so the buttons show the same interval the card

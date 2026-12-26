@@ -588,8 +588,8 @@
     <string name="entry_include_word_named">Include %1$s</string>
     <string name="entry_include_word">Include this word</string>
     <string name="entry_exclude_again">Exclude it again</string>
-    <string name="entry_same_in_deck">The app has a card for this too: %1$s, “%2$s”. That card can take over your progress. What you wrote on yours stays in a note.</string>
-    <string name="entry_same_own">You also have a card of your own for this: %1$s, “%2$s”. This card can take over its progress. What you wrote on yours stays in a note.</string>
+    <string name="entry_same_in_deck">The app has a card for this too: %1$s, “%2$s”. That card can take the place of yours and keep your progress. What you wrote on yours goes into its note.</string>
+    <string name="entry_same_own">You also have a card of your own for this: %1$s, “%2$s”. This card can take its place and keep its progress. What you wrote on yours goes into the note here.</string>
     <string name="entry_join">Join the two cards</string>
     <string name="entry_joined">The two cards are now one</string>
     <string name="entry_excluded">Region: %1$s. You only study the region-specific words of your own region, so this one is left out of your new cards. Add it to learn it anyway.</string>

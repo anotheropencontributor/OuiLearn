@@ -576,8 +576,8 @@
     <string name="entry_include_word_named">Inclure %1$s</string>
     <string name="entry_include_word">Inclure ce mot</string>
     <string name="entry_exclude_again">L’exclure de nouveau</string>
-    <string name="entry_same_in_deck">L’application a aussi une carte pour cela : %1$s, « %2$s ». Cette carte peut reprendre votre progression. Ce que vous avez écrit sur la vôtre reste dans une note.</string>
-    <string name="entry_same_own">Vous avez aussi une carte à vous pour cela : %1$s, « %2$s ». Celle-ci peut reprendre sa progression. Ce que vous avez écrit sur la vôtre reste dans une note.</string>
+    <string name="entry_same_in_deck">L’application a aussi une carte pour cela : %1$s, « %2$s ». Cette carte peut remplacer la vôtre en gardant votre progression. Ce que vous avez écrit sur la vôtre ira dans sa note.</string>
+    <string name="entry_same_own">Vous avez aussi une carte à vous pour cela : %1$s, « %2$s ». Celle-ci peut la remplacer en gardant sa progression. Ce que vous avez écrit sur la vôtre ira dans sa note.</string>
     <string name="entry_join">Réunir les deux cartes</string>
     <string name="entry_joined">Les deux cartes n’en font plus qu’une</string>
     <string name="entry_excluded">Région : %1$s. Vous n’étudiez que les mots régionaux de votre région, donc celui-ci est exclu de vos nouvelles cartes. Ajoutez-le pour l’apprendre quand même.</string>

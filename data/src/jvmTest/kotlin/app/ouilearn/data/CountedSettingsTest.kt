@@ -64,7 +64,6 @@ class CountedSettingsTest {
         value is Routine -> value.copy(enabled = !value.enabled)
         type == java.lang.Integer::class.java -> 1
         type == java.lang.Long::class.java -> 1L
-        type == java.lang.Integer::class.java -> 1
         type == java.lang.Boolean::class.java -> true
         else -> error("No other value for $type")
     }

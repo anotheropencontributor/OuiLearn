@@ -43,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.ouilearn.data.DeckRepository
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.MenuItem
 import app.ouilearn.ui.components.ScrollCueBox
@@ -170,7 +171,10 @@ fun ReportButton(
     }
 }
 
-/** The same as an entry of a page's ⋮ menu, or null while **Report buttons** is off. It shows the dialog itself. */
+/**
+ * The same as an entry of a page's ⋮ menu, or null while **Report buttons** is off. It shows the dialog itself.
+ * A card of the learner's own has none, as a report is public and nobody else can correct the card. **Le or la?** asks for those too.
+ */
 @Composable
 fun reportItem(
     kind: String,
@@ -179,7 +183,7 @@ fun reportItem(
     dialogTitle: StringResource,
     problems: List<CardProblem> = CardProblem.forTexts,
 ): MenuItem? {
-    if (!reportButtonsOn()) return null
+    if (!reportButtonsOn() || id.startsWith(DeckRepository.CUSTOM_PREFIX)) return null
     val feedback = rememberFeedback()
     var open by rememberSaveable { mutableStateOf(false) }
     if (open) {

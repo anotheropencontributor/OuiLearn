@@ -11,9 +11,11 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
@@ -39,11 +41,14 @@ import app.ouilearn.data.ActivityKind
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
+import app.ouilearn.ui.entry.ReportButton
 import app.ouilearn.ui.gender.GenderDrillScreen
 import app.ouilearn.ui.gender.GenderScreen
 import app.ouilearn.ui.mistakes.DrillScreen
 import app.ouilearn.ui.phrases.PhraseScreen
 import app.ouilearn.ui.reading.ReadingScreen
+import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.report_title_question
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -308,6 +313,25 @@ class PracticeRoundsTest : RoundTests() {
             assertEquals(size, asked.take(size).toSet().size)
             assertTrue(shows("${size - 2} out of $size"))
             assertTrue(missed.all { plain(it) in texts() })
+        }
+    }
+
+    /** Le or la asks for the learner's own nouns too, and a report is a public issue. */
+    @Test
+    fun aQuestionOnACardOfOnesOwnHasNoReport() {
+        val own = runBlocking {
+            container.deck.own.save(Entry(id = "", type = EntryType.Word, term = "ornithorynque", en = listOf("platypus"), level = Level.A1, gender = Gender.Masculine))
+            container.deck.trainers.allGenderWords(container.settings.current()).single { it.term == "ornithorynque" }
+        }
+        play({
+            Row {
+                ReportButton("Le or la question", own.term, own.id, Res.string.report_title_question)
+                ReportButton("Le or la question", "chien", "lx-chien-noun", Res.string.report_title_question)
+            }
+        }) {
+            fun reports() = onAllNodes(hasContentDescription("Report a problem with this question")).fetchSemanticsNodes().size
+            waitUntil(timeoutMillis = 30_000) { reports() > 0 }
+            assertEquals(1, reports())
         }
     }
 

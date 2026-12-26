@@ -165,6 +165,9 @@ object Reminders {
     fun canNotify(context: Context) = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
+    /** Takes away the reminder that was shown last. */
+    fun clear(context: Context) = NotificationManagerCompat.from(context).cancel(NOTIFICATION_ID)
+
     suspend fun show(appContext: Context, says: Says, data: DataServices) {
         // The application context keeps the language it started with; read the current choice.
         val context = AppLanguage.now(appContext)

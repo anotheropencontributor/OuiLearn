@@ -43,6 +43,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.ouilearn.data.Choosing
 import app.ouilearn.ui.components.ChangingContent
 import app.ouilearn.ui.components.LocalPairedColumns
 import app.ouilearn.ui.components.LocalWideLayout
@@ -104,6 +105,8 @@ class PagesInMotionTest : RoundTests() {
     @Test
     fun conjugationOpenedWithAVerbDoesNotShowItsFirstPage() {
         container.lessonProgress.mark("a1-verbs", true)
+        // A new learner would have forms to choose from, without a button that shows the answer.
+        container.conjugationSetup.update { it.copy(choosing = Choosing.Off) }
         play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
             mainClock.autoAdvance = false
             waitUntil(timeoutMillis = 60_000) {

@@ -111,7 +111,9 @@ class ExplicitMeaningsTest {
             setContent { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) }
             click("My notes")
             click("Lundi")
-            onNode(hasSetTextAction() and hasText("brouter")).performTextInputSelection(TextRange(3))
+            val note = hasSetTextAction() and hasText("brouter")
+            waitUntil("the note", timeoutMillis = 30_000) { onAllNodes(note).fetchSemanticsNodes().isNotEmpty() }
+            onNode(note).performTextInputSelection(TextRange(3))
             waitFor(EXPLICIT)
             assertTrue(shows("to graze"))
             assertFalse(shows("to graze;"))

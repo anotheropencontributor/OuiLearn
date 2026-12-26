@@ -2737,6 +2737,7 @@
     <string name="shortcuts_window">Fenêtre et texte</string>
     <string name="shortcuts_next_word">Mot suivant</string>
     <string name="shortcuts_previous_word">Mot précédent</string>
+    <string name="shortcuts_other_side">De la liste à la page à côté, et retour</string>
     <string name="shortcuts_scrolling">Sur une page qui défile</string>
     <string name="shortcuts_screen_down">Un écran plus bas</string>
     <string name="shortcuts_screen_up">Un écran plus haut</string>

@@ -2657,6 +2657,7 @@
     <string name="shortcuts_window">Window and text</string>
     <string name="shortcuts_next_word">Next word</string>
     <string name="shortcuts_previous_word">Previous word</string>
+    <string name="shortcuts_other_side">From the list to the page beside it, and back</string>
     <string name="shortcuts_scrolling">On any page that scrolls</string>
     <string name="shortcuts_screen_down">Down a screen</string>
     <string name="shortcuts_screen_up">Up a screen</string>

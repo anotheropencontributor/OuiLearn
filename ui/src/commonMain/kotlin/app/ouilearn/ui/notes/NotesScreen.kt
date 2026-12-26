@@ -85,6 +85,7 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
+import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
@@ -305,7 +306,7 @@ private fun weekOf(time: Long, day: StudyDay, firstDay: DayOfWeek): Week {
 @Composable
 private fun NoteCard(line: NoteLine, search: NoteSearch?, yellow: Boolean, chosen: Boolean? = null, onClick: () -> Unit) {
     Surface(
-        onClick = onClick,
+        onClick = pressInList(chosen == true, onClick),
         color = if (yellow) LocalAccents.current.note else Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onSurface,
         shape = MaterialTheme.shapes.large,

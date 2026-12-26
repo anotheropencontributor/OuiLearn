@@ -23,13 +23,18 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -143,6 +148,27 @@ class PageKeys {
      */
     var dispatch: (KeyEvent) -> Boolean = { false }
 
+    /** Whether a key was pressed last, and not the mouse or the screen. Only then is the focus worth moving. */
+    var byKeys by mutableStateOf(false)
+        private set
+
+    /** Whether nothing on the page has the focus, so that the app's root holds it. */
+    var idle = false
+        internal set
+
+    /** Goes up with every press, so that what waits a moment can tell whether the learner went on meanwhile. */
+    internal var presses = 0
+        private set
+
+    /** Notes each key before anything uses it. */
+    val watch: Modifier = Modifier.onPreviewKeyEvent { event ->
+        if (event.type == KeyEventType.KeyDown) {
+            byKeys = true
+            presses++
+        }
+        false
+    }
+
     internal fun add(area: PageKeyArea) { areas.add(area) }
 
     internal fun remove(area: PageKeyArea) {
@@ -164,6 +190,8 @@ class PageKeys {
                 while (true) {
                     val event = awaitPointerEvent(PointerEventPass.Initial)
                     if (event.type != PointerEventType.Press) continue
+                    byKeys = false
+                    presses++
                     val at = event.changes.firstOrNull()?.position ?: continue
                     val inWindow = root?.takeIf { it.isAttached }?.localToWindow(at) ?: continue
                     chosen = innermost(shown().filter { (_, b) -> b.contains(inWindow) })

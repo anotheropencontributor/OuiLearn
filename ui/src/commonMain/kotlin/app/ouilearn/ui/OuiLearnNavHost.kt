@@ -56,6 +56,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.AbsoluteAlignment
@@ -77,6 +78,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
@@ -105,7 +108,9 @@ import app.ouilearn.ui.components.TabScrollRoom
 import app.ouilearn.ui.components.TextSizePopup
 import app.ouilearn.ui.components.Swipe
 import app.ouilearn.ui.components.WIDE_SCREEN_DP
+import app.ouilearn.ui.components.keepsFocus
 import app.ouilearn.ui.components.rememberHaptics
+import app.ouilearn.ui.components.rememberKeptFocus
 import app.ouilearn.ui.components.sideStepIn
 import app.ouilearn.ui.components.sideStepOut
 import app.ouilearn.ui.components.sideSwipe
@@ -419,7 +424,9 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         val navigator = remember(back) {
             navigatorFor(back, route, leave = closeApp?.let { close -> { if (nav.previousBackStackEntry == null) { close(); true } else nav.pop(back) } })
         }
-        RouteScreen(route, navigator, tabState(), swipe = { enabled, content -> SwipeBack(nav, back, enabled, content) })
+        GivesFocusBack(pageKeys, wanted = { tabIndex(nav.currentDestination) < 0 }) {
+            RouteScreen(route, navigator, tabState(), swipe = { enabled, content -> SwipeBack(nav, back, enabled, content) })
+        }
     }
 
     // The same list of pages for as long as the layout is the same. NavHost takes another one for a new
@@ -509,10 +516,14 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal))
                 .then(pinch.modifier)
                 .then(swipeTabs)
+                .then(pageKeys.watch)
                 .then(commandKeys)
                 .then(pageKeys.modifier)
                 .onKeyEvent { pageKeys.dispatch(it) }
-                .onFocusChanged { rootHasFocus = it.hasFocus }
+                .onFocusChanged {
+                    rootHasFocus = it.hasFocus
+                    pageKeys.idle = it.isFocused
+                }
                 .focusRequester(rootFocus)
                 .focusTarget(),
         ) {
@@ -748,6 +759,23 @@ private fun SwipeBack(nav: NavController, entry: NavBackStackEntry, enabled: Boo
             if (systemBack != null) systemBack() else nav.popBackStack()
         },
     ) { content() }
+}
+
+/**
+ * A page left with the keyboard has the focus on the same row or button again when the learner comes
+ * back to it, and Tab goes on from there. [wanted] says no to a change of tab, which starts afresh.
+ */
+@Composable
+private fun GivesFocusBack(keys: PageKeys, wanted: () -> Boolean, content: @Composable () -> Unit) {
+    val kept = rememberKeptFocus()
+    val shouldKeep by rememberUpdatedState(wanted)
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { if (keys.byKeys && shouldKeep()) kept.keep() else kept.forget() }
+    LaunchedEffect(kept) {
+        if (!keys.byKeys) return@LaunchedEffect
+        val before = keys.presses
+        kept.giveBack { keys.presses == before }
+    }
+    Box(Modifier.keepsFocus(kept)) { content() }
 }
 
 /**

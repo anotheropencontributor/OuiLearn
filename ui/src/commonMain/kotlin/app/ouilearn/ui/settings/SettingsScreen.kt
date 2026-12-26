@@ -23,7 +23,9 @@ import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Settings
 import app.ouilearn.data.backupPrefix
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.ListPane
 import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.followsTabs
@@ -112,7 +114,9 @@ import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.pointerWording
+import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.regionLabel
+import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
@@ -444,6 +448,7 @@ fun SettingsScreen(
         val s = settings ?: return@PageScaffold
         if (twoPane) {
             val selected = openFolder ?: SettingsFolder.General
+            val panes = rememberPanes(split = true)
             Row(
                 Modifier
                     .padding(padding)
@@ -451,61 +456,65 @@ fun SettingsScreen(
                     .fillMaxSize(),
             ) {
                 val listScroll = rememberScrollState()
-                ScrollCueBox(
-                    state = listScroll,
-                    fadeColor = MaterialTheme.colorScheme.background,
-                    modifier = Modifier.width(FOLDER_LIST_WIDTH).fillMaxHeight(),
-                ) {
-                    Column(
-                        Modifier
-                            .fillMaxSize()
-                            .verticalScroll(listScroll)
-                            .selectableGroup()
-                            .padding(bottom = 24.dp),
-                    ) {
-                        searchField()
-                        SettingsFolder.entries.forEach { folder ->
-                            FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected) {
-                                query = ""
-                                openName = folder.name.takeUnless { folder == SettingsFolder.General }
-                            }
-                            if (folder == SettingsFolder.General) RoutineItem(onRoutine)
-                        }
-                    }
-                }
-                // Searching shows the matching rows of every folder in place of the open one.
-                ChangingContent(
-                    if (trimmedQuery.isEmpty()) selected else null,
-                    label = "settings folder",
-                    change = { sideStep(forward = (targetState?.ordinal ?: -1) > (initialState?.ordinal ?: -1), speed) },
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                ) { shown ->
-                    val match = SearchMatch()
-                    val nav = SettingsNav(trimmedQuery, shown, match)
-                    val scroll = rememberScrollState()
-                    app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+                ListPane(panes, split = true, Modifier.width(FOLDER_LIST_WIDTH).fillMaxHeight()) {
                     ScrollCueBox(
-                        state = scroll,
+                        state = listScroll,
                         fadeColor = MaterialTheme.colorScheme.background,
-                        bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
                         modifier = Modifier.fillMaxSize(),
                     ) {
                         Column(
                             Modifier
                                 .fillMaxSize()
-                                .imePadding()
-                                .verticalScroll(scroll)
-                                .padding(bottom = app.ouilearn.ui.components.tabPageBottom(24.dp)),
+                                .verticalScroll(listScroll)
+                                .selectableGroup()
+                                .padding(bottom = 24.dp),
                         ) {
-                            if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                            if (shown != null) {
-                                Text(
-                                    stringResource(shown.title),
-                                    style = MaterialTheme.typography.titleLarge,
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() },
-                                )
+                            searchField()
+                            SettingsFolder.entries.forEach { folder ->
+                                FolderItem(folder, selected = trimmedQuery.isEmpty() && folder == selected) {
+                                    query = ""
+                                    openName = folder.name.takeUnless { folder == SettingsFolder.General }
+                                }
+                                if (folder == SettingsFolder.General) RoutineItem(onRoutine)
                             }
-                            folders(nav, s)
+                        }
+                    }
+                }
+                PagePane(panes, Modifier.weight(1f).fillMaxHeight()) {
+                    // Searching shows the matching rows of every folder in place of the open one.
+                    ChangingContent(
+                        if (trimmedQuery.isEmpty()) selected else null,
+                        label = "settings folder",
+                        change = { sideStep(forward = (targetState?.ordinal ?: -1) > (initialState?.ordinal ?: -1), speed) },
+                        modifier = Modifier.fillMaxSize(),
+                    ) { shown ->
+                        val match = SearchMatch()
+                        val nav = SettingsNav(trimmedQuery, shown, match)
+                        val scroll = rememberScrollState()
+                        app.ouilearn.ui.components.ScrollToTopOnReselect(scroll)
+                        ScrollCueBox(
+                            state = scroll,
+                            fadeColor = MaterialTheme.colorScheme.background,
+                            bottomInset = app.ouilearn.ui.components.LocalTabBarClearance.current,
+                            modifier = Modifier.fillMaxSize(),
+                        ) {
+                            Column(
+                                Modifier
+                                    .fillMaxSize()
+                                    .imePadding()
+                                    .verticalScroll(scroll)
+                                    .padding(bottom = app.ouilearn.ui.components.tabPageBottom(24.dp)),
+                            ) {
+                                if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                                if (shown != null) {
+                                    Text(
+                                        stringResource(shown.title),
+                                        style = MaterialTheme.typography.titleLarge,
+                                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() },
+                                    )
+                                }
+                                folders(nav, s)
+                            }
                         }
                     }
                 }
@@ -691,7 +700,7 @@ private fun FolderItem(folder: SettingsFolder, selected: Boolean, onClick: () ->
         label = { Text(stringResource(folder.title)) },
         icon = { Icon(folder.icon, contentDescription = null) },
         selected = selected,
-        onClick = onClick,
+        onClick = pressInList(selected, onClick),
         modifier = Modifier.padding(horizontal = 12.dp),
     )
 }

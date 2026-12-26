@@ -57,11 +57,12 @@ fun ListBesidePage(open: String?, page: @Composable (String) -> Unit, nothing: S
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val beside = LocalWideLayout.current && maxWidth >= TWO_PANE_WIDTH
         val split = beside && (open != null || !empty)
+        val panes = rememberPanes(split)
         Row(Modifier.fillMaxSize()) {
-            Box(if (split) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight() else Modifier.fillMaxSize()) { list(beside) }
+            ListPane(panes, split, if (split) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight() else Modifier.fillMaxSize()) { list(beside) }
             if (split) {
                 VerticalDivider()
-                Box(Modifier.weight(1f).fillMaxHeight()) {
+                PagePane(panes, Modifier.weight(1f).fillMaxHeight()) {
                     if (open != null) PageBesideList(open) { page(open) } else NothingOpen(nothing)
                 }
             }
@@ -95,6 +96,7 @@ fun PageBesideList(id: String, page: @Composable () -> Unit) {
             }
         }
         DisposableEffect(owner) { onDispose { owner.viewModelStore.clear() } }
+        StaysInPage(id)
         CompositionLocalProvider(LocalNativeBar provides null, LocalViewModelStoreOwner provides owner, content = page)
     }
 }

@@ -11,6 +11,7 @@
 
 package app.ouilearn.ui.search
 
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,6 +63,9 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
@@ -125,6 +129,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.regionLabel
@@ -347,6 +352,10 @@ fun SearchScreen(
     // What shows beside the results, as the kind and id of a link.
     var open by rememberSaveable { mutableStateOf<String?>(null) }
 
+    // Enter opens the first result: of what is typed, so it can wait a moment for the search.
+    var enter by remember { mutableStateOf<String?>(null) }
+    val firstResult = remember { FocusRequester() }
+
     val results: @Composable (Boolean) -> Unit = { beside ->
         fun show(kind: String, id: String, otherwise: (String) -> Unit) = if (beside) open = "$kind:$id" else otherwise(id)
         fun showWord(hit: WordHit) {
@@ -357,19 +366,42 @@ fun SearchScreen(
                 hit.id?.let(onOpenEntry) ?: onOpenGrammarWord(hit.term)
             }
         }
+        fun showPoint(id: String) = show(POINT, id, onOpenPoint)
+        fun showSituation(id: String) = show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) }
+        val french = frenchUi()
+        LaunchedEffect(ui, enter) {
+            val found = ui?.takeIf { it.query == enter } ?: return@LaunchedEffect
+            enter = null
+            val hits = found.content
+            val words = if (found.expressionsFirst) found.expressions + found.words else found.words + found.expressions
+            when {
+                found.pointsFirst && hits.points.isNotEmpty() -> showPoint(hits.points.first().id)
+                words.isNotEmpty() -> showWord(words.first())
+                found.notes.isNotEmpty() -> onOpenNote(found.notes.first())
+                hits.points.isNotEmpty() -> showPoint(hits.points.first().id)
+                hits.lessons.isNotEmpty() -> hits.lessons.first().let { onOpenLink(AppLink(LinkKind.Lesson, it.id, it.title(french))) }
+                found.verb != null -> onOpenVerb(found.verb.infinitive)
+                hits.practice.isNotEmpty() -> hits.practice.first().open(onOpenLink, onOpenPlace)
+                hits.topics.isNotEmpty() -> hits.topics.first().let { onOpenLink(AppLink(LinkKind.Topic, it.id, it.title(french))) }
+                hits.situations.isNotEmpty() -> showSituation(hits.situations.first().id)
+                hits.texts.isNotEmpty() -> hits.texts.first().let { onOpenLink(AppLink(LinkKind.Reading, it.id, it.title)) }
+                hits.places.isNotEmpty() -> onOpenPlace(hits.places.first())
+            }
+        }
         Results(
             ui,
             typed = query,
             open = open.takeIf { beside },
             onWord = ::showWord,
-            onPoint = { show(POINT, it, onOpenPoint) },
-            onSituation = { id -> show(SITUATION, id) { onOpenLink(AppLink(LinkKind.Situation, it, "")) } },
+            onPoint = ::showPoint,
+            onSituation = ::showSituation,
             onOpenNote = onOpenNote,
             onOpenLink = onOpenLink,
             onOpenVerb = onOpenVerb,
             onOpenPlace = onOpenPlace,
             onAllWords = onAllWords,
             onAdd = onAdd,
+            modifier = Modifier.focusRequester(firstResult).focusGroup(),
         ) {
             // Anyone who opens the search sees these, so an unlisted word waits on the list's own page.
             val inSight = latest.filterNot { it.outOfSight }
@@ -440,9 +472,24 @@ fun SearchScreen(
                     title = {
                         SearchField(
                             query,
-                            { typed = it },
+                            {
+                                typed = it
+                                enter = null
+                            },
                             hint,
-                            Modifier.padding(end = Spacing.m).widthIn(max = ReadableWidth).fillMaxWidth().focusRequester(focus),
+                            Modifier
+                                .padding(end = Spacing.m)
+                                .widthIn(max = ReadableWidth)
+                                .fillMaxWidth()
+                                .focusRequester(focus)
+                                // A soft keyboard's search key only closes it, and is no key press.
+                                .onPreviewKeyEvent { event ->
+                                    event.isPlainPress() && when (event.key) {
+                                        Key.DirectionDown -> firstResult.requestFocus()
+                                        Key.Enter, Key.NumPadEnter -> query.isNotBlank().also { if (it) enter = query }
+                                        else -> false
+                                    }
+                                },
                             name = title,
                         )
                     },
@@ -481,6 +528,7 @@ private fun Results(
     onOpenPlace: (SearchPlace) -> Unit,
     onAllWords: (String, ListPart) -> Unit,
     onAdd: (String) -> Unit,
+    modifier: Modifier,
     /** What shows before anything is typed. */
     before: @Composable () -> Unit,
 ) {
@@ -506,7 +554,7 @@ private fun Results(
             showBusy = true
         }
     }
-    Column(Modifier.fillMaxSize()) {
+    Column(modifier.fillMaxSize()) {
         if (showBusy) {
             val loading = stringResource(Res.string.browse_loading)
             LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = Spacing.l).semantics { contentDescription = loading })
@@ -633,14 +681,14 @@ private fun Results(
                                 Icons.Outlined.Translate,
                                 stringResource(Res.string.links_conjugation_tenses, tenseLabel(hit.tense)),
                                 tenseHelp(hit.tense),
-                                { onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(hit.tense)), "")) },
+                                { hit.open(onOpenLink, onOpenPlace) },
                                 lines = 4,
                             )
                             is PracticeHit.Slip -> PlaceRow(
                                 Icons.Outlined.ErrorOutline,
                                 hit.mistake.shownTitle(),
                                 stringResource(Res.string.search_mistake_line, hit.mistake.level.name),
-                                { onOpenLink(AppLink(LinkKind.Mistake, hit.mistake.id, hit.mistake.title)) },
+                                { hit.open(onOpenLink, onOpenPlace) },
                             )
                         }
                     }
@@ -691,6 +739,12 @@ private val PracticeHit.key: String
         is PracticeHit.Tense -> tense.name
         is PracticeHit.Slip -> mistake.id
     }
+
+private fun PracticeHit.open(onOpenLink: (AppLink) -> Unit, onOpenPlace: (SearchPlace) -> Unit) = when (this) {
+    is PracticeHit.Trainer -> onOpenPlace(place)
+    is PracticeHit.Tense -> onOpenLink(AppLink(LinkKind.Conjugation, Practice.tenseKey(listOf(tense)), ""))
+    is PracticeHit.Slip -> onOpenLink(AppLink(LinkKind.Mistake, mistake.id, mistake.title))
+}
 
 /** How many of a group show before the rest are asked for. */
 private const val SHOWN = 5

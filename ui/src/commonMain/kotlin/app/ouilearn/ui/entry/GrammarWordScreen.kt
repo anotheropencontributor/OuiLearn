@@ -71,7 +71,6 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.pressShapes
-import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.shownTitle
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.feedback.rememberFeedback

@@ -80,6 +80,7 @@ import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.moving
+import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.saidInFrench
@@ -237,7 +238,7 @@ private fun LookedUpWord(row: LookedUpRow, vm: LookedUpViewModel, open: Boolean,
             Modifier
                 .weight(1f)
                 .clip(MaterialTheme.shapes.medium)
-                .clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick)
+                .clickable(presses, LocalIndication.current, role = Role.Button, onClick = pressInList(open, onClick))
                 .semantics { if (open) selected = true }
                 .heightIn(min = 56.dp)
                 .padding(horizontal = PLACE_INSET, vertical = 10.dp),

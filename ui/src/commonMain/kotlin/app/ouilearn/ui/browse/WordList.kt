@@ -58,6 +58,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -65,10 +66,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
@@ -112,8 +115,11 @@ import app.ouilearn.ui.components.LIST_PANE_WIDTH
 import app.ouilearn.ui.components.LevelChips
 import app.ouilearn.ui.components.LevelFilter
 import app.ouilearn.ui.components.LinkKind
+import app.ouilearn.ui.components.ListPane
+import app.ouilearn.ui.components.LocalPageKeys
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.NothingOpen
+import app.ouilearn.ui.components.PagePane
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RelatedLinks
@@ -133,11 +139,13 @@ import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.menuState
 import app.ouilearn.ui.components.moving
+import app.ouilearn.ui.components.pressInList
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readingScale
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.regional
 import app.ouilearn.ui.components.rememberRowMotion
+import app.ouilearn.ui.components.rememberPanes
 import app.ouilearn.ui.components.rowColors
 import app.ouilearn.ui.components.saidInFrench
 import app.ouilearn.ui.components.saysInstead
@@ -210,6 +218,7 @@ import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.wordInPane
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -292,7 +301,14 @@ fun WordListScreen(
                 else -> vm.words.open(word.copy(surface = null))
             }
         }
-        // Up and down move through the words, and the word beside the list follows.
+        val panes = rememberPanes(twoPane)
+        val keys = LocalPageKeys.current
+        // The row with the keyboard focus, if one has it.
+        val focused = remember { mutableStateOf<String?>(null) }
+        val rowFocus = remember { FocusRequester() }
+        var stepping by remember { mutableStateOf<Job?>(null) }
+        // Up and down move through the words. The word beside the list follows, and so does the focus,
+        // unless it is in the search field or in the word's page.
         fun step(by: Int): Boolean {
             val rows = results?.items.orEmpty().withIndex().map { (i, item) ->
                 when (item) {
@@ -302,7 +318,10 @@ fun WordListScreen(
                 }
             }
             if (rows.isEmpty()) return false
-            val at = rows.indexOfFirst { it.value.first.key == selectedRow }
+            val from = focused.value?.takeIf { stepping?.isActive != true } ?: selectedRow
+            val at = rows.indexOfFirst { it.value.first.key == from }
+            if (focused.value != null && at + by < 0) return false
+            val follow = focused.value != null || keys?.idle == true
             val next = if (at < 0) 0 else (at + by).coerceIn(0, rows.lastIndex)
             val (row, picked) = rows[next]
             // Passing a word on the way isn't looking it up.
@@ -312,9 +331,14 @@ fun WordListScreen(
             // What stands above the words in their list has places of its own.
             val index = row + (listState.layoutInfo.totalItemsCount - rows.size).coerceAtLeast(0)
             val visible = listState.layoutInfo.visibleItemsInfo
-            if (visible.none { it.index == index && it.offset >= 0 && it.offset + it.size <= listState.layoutInfo.viewportEndOffset }) {
+            val inView = visible.any { it.index == index && it.offset >= 0 && it.offset + it.size <= listState.layoutInfo.viewportEndOffset }
+            stepping?.cancel()
+            stepping = scope.launch {
                 val to = (index - 2).coerceAtLeast(0)
-                scope.launch { if (animate) listState.animateScrollToItem(to) else listState.scrollToItem(to) }
+                if (!inView) { if (animate) listState.animateScrollToItem(to) else listState.scrollToItem(to) }
+                if (!follow) return@launch
+                withFrameNanos {}
+                val _ = runCatching { rowFocus.requestFocus() }
             }
             return true
         }
@@ -327,9 +351,10 @@ fun WordListScreen(
         }
         KeyHandler(enabled = twoPane, onKey = arrowKey)
         Row(Modifier.fillMaxSize()) {
-            Box(
-                if (twoPane) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight().onPreviewKeyEvent(arrowKey)
-                else Modifier.fillMaxSize(),
+            ListPane(
+                panes,
+                twoPane,
+                if (twoPane) Modifier.width(LIST_PANE_WIDTH).fillMaxHeight().onPreviewKeyEvent(arrowKey) else Modifier.fillMaxSize(),
             ) {
                 PageScaffold(
                     topBar = {
@@ -645,7 +670,7 @@ fun WordListScreen(
                                                         Text(g.level.name, style = MaterialTheme.typography.labelMedium)
                                                     },
                                                     colors = rowColors(twoPane && item.key == selectedRow),
-                                                    modifier = Modifier.openBeside(twoPane && item.key == selectedRow).clickable(role = Role.Button) { openGrammar(item) },
+                                                    modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, rowFocus) { openGrammar(item) },
                                                 )
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
                                             }
@@ -676,7 +701,7 @@ fun WordListScreen(
                                                         // The verb's level and tags: a form of an excluded verb is excluded too.
                                                         trailingContent = { RowTags(item.row, settings) },
                                                         colors = rowColors(twoPane && item.key == selectedRow),
-                                                        modifier = Modifier.openBeside(twoPane && item.key == selectedRow).clickable(role = Role.Button) { openEntry(item, item.entryId) },
+                                                        modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, rowFocus) { openEntry(item, item.entryId) },
                                                     )
                                                 }
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
@@ -709,7 +734,7 @@ fun WordListScreen(
                                                         },
                                                         trailingContent = { RowTags(row, settings) },
                                                         colors = rowColors(twoPane && item.key == selectedRow),
-                                                        modifier = Modifier.openBeside(twoPane && item.key == selectedRow).clickable(role = Role.Button) { openEntry(item, row.id) },
+                                                        modifier = Modifier.wordRow(item.key, twoPane && item.key == selectedRow, focused, rowFocus) { openEntry(item, row.id) },
                                                     )
                                                 }
                                                 HorizontalDivider(Modifier.padding(horizontal = 16.dp))
@@ -724,7 +749,7 @@ fun WordListScreen(
             }
             if (twoPane) {
                 VerticalDivider()
-                Box(Modifier.weight(1f).fillMaxHeight()) {
+                PagePane(panes, Modifier.weight(1f).fillMaxHeight()) {
                     val name = selected
                     if (name == null) {
                         NothingOpen(stringResource(Res.string.browse_pick_word))
@@ -755,8 +780,12 @@ fun WordListScreen(
     }
 }
 
-/** Lets a screen reader say which row is the one open beside the list. */
-private fun Modifier.openBeside(open: Boolean): Modifier = if (open) semantics { selected = true } else this
+/** A press on a row of the list. [focused] is the row with the keyboard focus, and [stepTo] moves it to the one [open] beside the list. */
+@Composable
+private fun Modifier.wordRow(key: String, open: Boolean, focused: MutableState<String?>, stepTo: FocusRequester, onClick: () -> Unit): Modifier =
+    then(if (open) Modifier.semantics { selected = true }.focusRequester(stepTo) else Modifier)
+        .onFocusChanged { if (it.isFocused) focused.value = key else if (focused.value == key) focused.value = null }
+        .clickable(role = Role.Button, onClick = pressInList(open, onClick))
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable

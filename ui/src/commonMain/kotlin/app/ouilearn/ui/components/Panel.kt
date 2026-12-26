@@ -54,7 +54,7 @@ fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
 fun Panel(onClick: () -> Unit, modifier: Modifier = Modifier, open: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val presses = remember { MutableInteractionSource() }
     Card(
-        onClick = onClick,
+        onClick = pressInList(open, onClick),
         modifier = modifier.semantics {
             role = Role.Button
             if (open) selected = true

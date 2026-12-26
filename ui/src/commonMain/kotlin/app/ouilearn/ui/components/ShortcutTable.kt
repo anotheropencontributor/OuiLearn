@@ -61,6 +61,7 @@ import app.ouilearn.ui.res.shortcuts_anywhere
 import app.ouilearn.ui.res.shortcuts_browse
 import app.ouilearn.ui.res.shortcuts_next_question
 import app.ouilearn.ui.res.shortcuts_next_word
+import app.ouilearn.ui.res.shortcuts_other_side
 import app.ouilearn.ui.res.shortcuts_pick_answer
 import app.ouilearn.ui.res.shortcuts_practice
 import app.ouilearn.ui.res.shortcuts_previous_word
@@ -85,7 +86,7 @@ import org.jetbrains.compose.resources.stringResource
 enum class ShortcutAction {
     StudyNow, Search, Today, Learn, Browse, Progress, Settings, Back, Shortcuts, StartCards,
     TextBigger, TextSmaller, TextDefault, FullScreen, Minimize, CloseWindow, Quit,
-    ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord,
+    ShowAnswer, Again, Hard, Good, Easy, Undo, PickAnswer, NextQuestion, NextWord, PreviousWord, OtherSide,
     NextPage, PreviousPage, ReadOn, ReadBack, Listen, ScreenDown, ScreenUp, ToTop, ToEnd,
 }
 
@@ -209,6 +210,7 @@ object AppShortcuts {
             listOf(
                 Shortcut(ShortcutAction.NextWord, Res.string.shortcuts_next_word, listOf(plain(Key.DirectionDown, "↓"))),
                 Shortcut(ShortcutAction.PreviousWord, Res.string.shortcuts_previous_word, listOf(plain(Key.DirectionUp, "↑"))),
+                Shortcut(ShortcutAction.OtherSide, Res.string.shortcuts_other_side, listOf(plain(Key.F6, "F6"))),
             ),
         ),
         // Home and End go to the top and the end of the page, as in a web browser, and so do

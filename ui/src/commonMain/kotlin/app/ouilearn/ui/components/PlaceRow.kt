@@ -65,7 +65,7 @@ fun PlaceRow(
             .fillMaxWidth()
             .clip(MaterialTheme.shapes.medium)
             .then(if (open) Modifier.background(colors.secondaryContainer) else Modifier)
-            .clickable(presses, LocalIndication.current, role = Role.Button, onClick = onClick)
+            .clickable(presses, LocalIndication.current, role = Role.Button, onClick = pressInList(open, onClick))
             .semantics { if (open) selected = true }
             .heightIn(min = 56.dp)
             .padding(horizontal = PLACE_INSET, vertical = 10.dp),

@@ -202,7 +202,8 @@ A path starting with `core`, `data`, or `ui` is under `src/commonMain/kotlin/app
 | --- | --- |
 | Save something the learner did | Go through `saver.save`, which keeps a change that a full disk refuses and tries it again. The block may run twice |
 | Change entries in the database | Call `KeptLists.clear()` after the save (`DeckRepository.invalidateCaches()` from outside its parts), or lists worked out from them stay old |
-| Add a setting | Give it one line in `StoredSettings.kt`. Its key never changes |
+| Add a setting | Give it one line in `StoredSettings.kt`. Its key never changes. One that only changes the look, sound, or feel also goes in `Settings.counted()`, or changing it has every count worked out again |
+| Work out a count from the settings | Follow `SettingsRepository.counted`, not `settings`, and compare with `Settings.counted()` |
 | Count cards, or read them for a session | Pass a `StudyScope`, so the number shown is the number studied |
 | Add a kind of practice | Add a `RoutineKind` with its line in `activity` (`ui/routine/Activity.kt`), and for Today its case in `Drill` (`ui/today/NextStep.kt`) |
 | Ask questions in rounds | Use `Round` (`core/practice`), and keep the round by the ids of its questions |

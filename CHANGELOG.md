@@ -157,6 +157,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Parts of a page that come or go slide into place on **Today**, on a word's page, and when a note opens beside a page. They used to jump.
 - The panel that says what to do next has the same blue in **Learn**, in **Practice**, and on **Today**. In dark mode, the button **Again** is a quieter red.
 - **Common mistakes** has a line between its entries. In a wide window, **Le or la?** has its endings in two or four columns, with the feminine ones first.
+- Pages change and scroll with fewer stutters, and **Le or la?** opens faster.
+- **Progress** and the top of **Browse** count your words faster. Changing a colour, a sound, or an animation in **Settings** no longer makes OuiLearn count everything again.
 - The help on Reading and on **Wide layout** is shorter.
 
 ### On phones and tablets

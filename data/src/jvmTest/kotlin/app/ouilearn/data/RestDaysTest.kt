@@ -188,7 +188,11 @@ class RestDaysTest {
         try {
             val settings = SettingsRepository(testSettingsStore())
             settings.update { it.copy(onboarded = true, dayStartHour = hour) }
-            block(RoutineTracker(db, settings, activity, progress.lessons, scope, clock = { clock.value }), settings, StudyDay(hour).dayNumber(clock.value))
+            val tracker = RoutineTracker(db, settings, activity, progress.lessons, scope, clock = { clock.value })
+            val today = StudyDay(hour).dayNumber(clock.value)
+            // The first look records the rest days of the week before, by the routine it finds.
+            withTimeout(30_000) { tracker.today.first { it?.restDays?.checked == today - 1 } }
+            block(tracker, settings, today)
         } finally {
             scope.coroutineContext.job.cancelAndJoin()
         }

@@ -431,14 +431,18 @@ private val TEXT_WIDTH = 440.dp
 private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) -> Unit) {
     val french = frenchUi()
     val columns = layout != TrainerLayout.One
-    val across = if (layout == TrainerLayout.Large) 2 else 1
+    val across = when (layout) {
+        TrainerLayout.One -> 1
+        TrainerLayout.Two -> 2
+        TrainerLayout.Large -> 4
+    }
     // All of them at once would hold the page up as it slides in, so they wait for that and then come a
     // few in each frame, from the top. Back on the page they are all there, or it would lose its place.
     var shown by rememberSaveable { mutableIntStateOf(0) }
     val rules = remember(file) { file.endings.groupBy { it.gender } }
     val feminine = rules[NounGender.Feminine].orEmpty()
     val masculine = rules[NounGender.Masculine].orEmpty()
-    val rows = if (columns) 2 * maxOf(feminine.size, masculine.size) else feminine.size + masculine.size
+    val rows = feminine.size + masculine.size
     val slidIn = slidIn()
     LaunchedEffect(slidIn) {
         while (slidIn && shown < rows + file.doubles.size) {
@@ -448,8 +452,8 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
         if (slidIn) shown = Int.MAX_VALUE
     }
     @Composable
-    fun Rules(title: StringResource, rules: List<EndingRule>, modifier: Modifier = Modifier) {
-        Column(modifier.readWhole(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    fun Rules(title: StringResource, rules: List<EndingRule>) {
+        Column(Modifier.readWhole(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Section(stringResource(title))
             rules.chunked(across).forEach { row ->
                 if (across == 1) {
@@ -465,15 +469,8 @@ private fun Endings(file: GenderFile, layout: TrainerLayout, onBrowse: (String) 
     }
     Column(Modifier.padding(top = Spacing.xl).widthIn(max = if (columns) Dp.Unspecified else ReadableWidth * readingScale()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(Res.string.gender_intro), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.widthIn(max = ReadableWidth * readingScale()))
-        if (columns) {
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.xl)) {
-                Rules(Res.string.gender_feminine_endings, feminine.take(shown / 2), Modifier.weight(1f))
-                Rules(Res.string.gender_masculine_endings, masculine.take(shown / 2), Modifier.weight(1f))
-            }
-        } else {
-            Rules(Res.string.gender_feminine_endings, feminine.take(shown))
-            if (shown > feminine.size) Rules(Res.string.gender_masculine_endings, masculine.take(shown - feminine.size))
-        }
+        Rules(Res.string.gender_feminine_endings, feminine.take(shown))
+        if (shown > feminine.size) Rules(Res.string.gender_masculine_endings, masculine.take(shown - feminine.size))
         if (shown < rows) return@Column
 
         FlowColumns(minWidth = TEXT_WIDTH, most = 3, gap = Spacing.xxl, spacing = 12.dp) {

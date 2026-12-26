@@ -100,6 +100,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.StartedBar
+import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.appViewModel
@@ -442,7 +443,7 @@ private fun WordRow(word: TopicWord, onAdd: () -> Unit, onOpen: () -> Unit, modi
     val row = word.row
     WordMenu(word = { row.menuState(word.queued) }, onOpen = onOpen) {
         Row(
-            modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen).heightIn(min = 56.dp).padding(vertical = Spacing.s),
+            modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onOpen).heightIn(min = 64.dp).padding(vertical = Spacing.s),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
@@ -473,7 +474,7 @@ private fun WordRow(word: TopicWord, onAdd: () -> Unit, onOpen: () -> Unit, modi
 }
 
 @Composable
-private fun State(text: String) = Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun State(text: String) = Tag(text, MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.onSurfaceVariant)
 
 /** [named] is what a screen reader says: a page full of buttons that all say « Add » tells nothing apart. */
 @Composable

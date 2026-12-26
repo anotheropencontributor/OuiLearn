@@ -16,10 +16,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -27,7 +29,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -66,6 +68,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.BarTitle
+import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
 import app.ouilearn.ui.components.FeatureInfo
 import app.ouilearn.ui.components.FrenchText
@@ -187,9 +190,10 @@ fun MistakesScreen(onBack: () -> Unit, onOpen: (String) -> Unit, onPractiseMix: 
                                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 4.dp).semantics { heading() },
                             )
                         }
-                        items(data.mistakes.filter { it.category == category.id }.chunked(columns), key = { it.first().id }) { row ->
-                            Row {
-                                row.forEach { m -> MistakeRow(m, Modifier.weight(1f).readWhole()) { onOpen(m.id) } }
+                        itemsIndexed(data.mistakes.filter { it.category == category.id }.chunked(columns), key = { _, row -> row.first().id }) { i, row ->
+                            if (i > 0) HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                            Row(Modifier.height(IntrinsicSize.Min)) {
+                                row.forEach { m -> MistakeRow(m, Modifier.weight(1f).fillMaxHeight().readWhole()) { onOpen(m.id) } }
                                 repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
@@ -257,6 +261,7 @@ private fun MistakeRow(m: Mistake, modifier: Modifier, onClick: () -> Unit) {
         }
         Spacer(Modifier.width(12.dp))
         Text(m.level.name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Chevron(Modifier.padding(start = 4.dp))
     }
 }
 

@@ -118,6 +118,7 @@ import app.ouilearn.ui.res.pick_search
 import app.ouilearn.ui.res.pick_select_all
 import app.ouilearn.ui.res.pick_selected
 import app.ouilearn.ui.res.pick_title
+import app.ouilearn.ui.theme.ExampleStyle
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.NonCancellable
@@ -427,11 +428,11 @@ private fun WordRow(word: EasyWord, selected: Boolean, onToggle: () -> Unit, onO
         ) {
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f)) {
-            Text(term, style = MaterialTheme.typography.titleMedium.copy(fontFamily = LocalCardFont.current))
+            Text(term, style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
             Text(meaning, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.width(8.dp))
-        Text(word.level, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(end = 8.dp))
+        Text(word.level, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
         }
     }
 }

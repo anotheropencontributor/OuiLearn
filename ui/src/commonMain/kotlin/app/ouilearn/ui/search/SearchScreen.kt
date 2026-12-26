@@ -188,7 +188,15 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** A word the search found: one of the deck's or the learner's own, or a grammar word, which has a page but no card. */
-data class WordHit(val id: String?, val term: String, val gender: Gender?, val meaning: String, val region: Region? = null) {
+data class WordHit(
+    val id: String?,
+    val term: String,
+    val gender: Gender?,
+    val meaning: String,
+    val region: Region? = null,
+    /** The word whose page has [term], when that is a sentence. */
+    val of: String? = null,
+) {
     /** Its page's name beside the results. */
     val inPane: String get() = if (id == null) grammarInPane(term) else wordInPane(id)
 }
@@ -259,6 +267,8 @@ class SearchViewModel(
                 is BrowseItem.Entry -> {
                     val row = item.browseRow.row
                     val written = entries[row.id]?.let { Articles.withArticle(it) }
+                    // « je t'aime » for "I love you", with the word whose page it is on beside its meaning.
+                    item.browseRow.said?.let { return WordHit(row.id, it, null, item.browseRow.gloss, row.regional(), of = row.term) }
                     WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional())
                 }
                 is BrowseItem.Grammar -> WordHit(null, item.word.term, null, item.word.gloss)
@@ -540,7 +550,7 @@ private fun Results(
                         PlaceRow(
                             part.icon,
                             fr(word.term),
-                            listOfNotNull(word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
+                            listOfNotNull(word.of?.let { fr(it) }, word.gender?.let { genderLabel(it) }, word.region?.let { regionLabel(it) }, en(word.meaning)).joinToString(" · "),
                             { onWord(word) },
                             french = true,
                             open = open == word.inPane,

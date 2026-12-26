@@ -62,7 +62,7 @@ class NameSearch<T>(private val items: List<T>, private val names: (T) -> List<S
 
     private companion object {
         /** The [BrowseSearch.rank] of a query found only inside a word. */
-        const val INSIDE_A_WORD = 5
+        const val INSIDE_A_WORD = 6
 
         val NOT_A_WORD = Regex("[^\\p{L}\\p{N}]+")
 

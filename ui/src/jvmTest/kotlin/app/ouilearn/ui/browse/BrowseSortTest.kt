@@ -133,6 +133,12 @@ class BrowseSortTest {
             Entry(id = "x4", type = EntryType.Word, level = Level.B1, term = "vrimpe", en = listOf("rise")),
             Entry(id = "x5", type = EntryType.Word, level = Level.B1, term = "vrimpé", en = listOf("snorbled", "vrumble"), unlisted = true),
             Entry(id = "x7", type = EntryType.Word, level = Level.B1, term = "vrumblé", en = listOf("murky")),
+            Entry(id = "f1", type = EntryType.Word, level = Level.C1, term = "trobuyer", en = listOf("to buy"), pos = "verbe"),
+            Entry(id = "f2", type = EntryType.Word, level = Level.A1, term = "tropiler", en = listOf("to take", "to buy"), pos = "verbe"),
+            Entry(id = "f3", type = EntryType.Word, level = Level.A1, term = "troboute", en = listOf("boughten bread")),
+            Entry(id = "lx-aimer-verb", type = EntryType.Word, level = Level.A1, term = "aimer", en = listOf("to love, to like"), pos = "verbe"),
+            Entry(id = "f4", type = EntryType.Word, level = Level.A1, term = "tromour", en = listOf("love")),
+            Entry(id = "f5", type = EntryType.Sentence, level = Level.A1, term = "Tu trozailles ?", en = listOf("What’s your trozail?")),
             Entry(id = "x6", type = EntryType.Word, level = Level.B1, term = "vrômpe", en = listOf("glorbled"), unlisted = true),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
@@ -192,6 +198,28 @@ class BrowseSortTest {
         assertEquals("zorpe", shownTerms { it.startsWith("zor") }.first())
         query("to zorpa")
         assertEquals("zorpanter", shownTerms { it.startsWith("zor") }.first())
+    }
+
+    /** "Bought" is « acheter » before « prendre », which can also be "to buy", and before a word that only starts like it. */
+    @Test
+    fun anotherEnglishFormFindsTheWord() = browse {
+        query("bought")
+        assertEquals(listOf("trobuyer", "tropiler", "troboute"), shownTerms { it.startsWith("tro") })
+    }
+
+    /** « Je t'aime » is no card of its own: the page of « aimer » has it, and its row says so. */
+    @Test
+    fun aWholeSayingFindsTheSentence() = browse {
+        query("I love you")
+        val first = items().first() as BrowseItem.Entry
+        assertEquals("aimer" to "je t'aime", first.browseRow.row.term to first.browseRow.said)
+        query("love")
+        assertTrue(items().all { (it as? BrowseItem.Entry)?.browseRow?.said == null })
+        // A sentence of a lesson is listed only for the whole of it, in these words or others.
+        query("what is your trozail")
+        assertEquals("Tu trozailles ?", items().first().displayTerm)
+        query("what is your")
+        assertTrue(items().none { it.displayTerm == "Tu trozailles ?" })
     }
 
     @Test

@@ -201,8 +201,8 @@ class BrowseSearchTest {
     fun aMeaningAmongOthersInAFieldIsAWholeMatch() {
         val search = BrowseSearch("pasta")
         assertEquals(1, search.rank(pate))
-        assertEquals(3, search.rank(pastis))
-        assertEquals(4, search.rank(nouille))
+        assertEquals(4, search.rank(pastis))
+        assertEquals(5, search.rank(nouille))
         assertEquals(listOf(pate, pastis, nouille), listOf(nouille, pastis, pate).sortedBy { search.rank(it) })
         assertEquals(1, BrowseSearch("Noodles").rank(pate))
         assertEquals(1, BrowseSearch("cat").rank("chat | cat (feline) | cat, tom, tomcat"))
@@ -215,7 +215,7 @@ class BrowseSearchTest {
         assertEquals(1, BrowseSearch("run").rank(courir))
         assertEquals(1, BrowseSearch("to run").rank(courir))
         assertEquals(1, BrowseSearch("ocean").rank("mer | sea | the ocean"))
-        assertEquals(3, BrowseSearch("runn").rank("courir | to runner"))
+        assertEquals(4, BrowseSearch("runn").rank("courir | to runner"))
     }
 
     /** Without accents « à sec » reads "a sec": read without "a", it is no meaning "sec". */
@@ -223,7 +223,7 @@ class BrowseSearchTest {
     fun aFrenchPhraseWithAIsNotAnEnglishMeaningWithA() {
         val fauche = "fauche | broke, skint | a sec | sans le sou"
         assertEquals(1, BrowseSearch("sec").rank(fauche))
-        assertEquals(4, BrowseSearch("sec").rank(fauche, leadA = false))
+        assertEquals(5, BrowseSearch("sec").rank(fauche, leadA = false))
         assertEquals(1, BrowseSearch("cat").rank("chat | a cat"))
         assertEquals(1, BrowseSearch("ocean").rank("mer | sea | the ocean", leadA = false))
     }
@@ -232,21 +232,21 @@ class BrowseSearchTest {
     fun aWordStartingWithTheQueryComesAfterAWholeMeaning() {
         val seance = "seance | session"
         val mer = "mer | sea (large body of water) | the ocean"
-        assertEquals(2, BrowseSearch("sea").rank("seance | session"))
+        assertEquals(3, BrowseSearch("sea").rank("seance | session"))
         assertEquals(listOf(mer, seance), listOf(seance, mer).sortedBy { BrowseSearch("sea").rank(it) })
     }
 
     @Test
     fun theTermIsNotSplitAtACommaButIsFreedOfItsBrackets() {
-        assertEquals(2, BrowseSearch("l'addition").rank("l'addition, s'il vous plait | the bill, please"))
+        assertEquals(3, BrowseSearch("l'addition").rank("l'addition, s'il vous plait | the bill, please"))
         assertEquals(0, BrowseSearch("avoir la flemme").rank("avoir la flemme (de + infinitif) | can't be bothered"))
         assertEquals(0, BrowseSearch("je t'en prie").rank("je vous en prie / je t'en prie | you're welcome"))
     }
 
     @Test
     fun aMatchInsideAWordComesLast() {
-        assertEquals(4, BrowseSearch("pasta").rank("penne | penne (pasta)"))
-        assertEquals(5, BrowseSearch("asta").rank(pate))
+        assertEquals(5, BrowseSearch("pasta").rank("penne | penne (pasta)"))
+        assertEquals(6, BrowseSearch("asta").rank(pate))
     }
 
     @Test

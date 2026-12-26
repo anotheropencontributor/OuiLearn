@@ -13,7 +13,9 @@ package app.ouilearn.core.text
 
 import app.ouilearn.core.answer.AnswerChecker
 import app.ouilearn.core.answer.ReformSpelling
+import app.ouilearn.core.english.EnglishInflections
 import app.ouilearn.core.english.EnglishPlurals
+import app.ouilearn.core.english.EnglishSayings
 import app.ouilearn.core.english.EnglishSpelling
 import app.ouilearn.core.english.EnglishVariant
 
@@ -46,8 +48,17 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     /** A word with an accent isn't English. */
     private val maybeEnglish = accented == full || !strictAccents && accented.none { it > 'z' }
 
-    /** English in the plural, « wolves », finds the meaning it is the plural of. */
-    private val singulars = if (maybeEnglish) singulars(full) else emptyList()
+    /** Whether it can be an English word or saying to find in another form. A longer text is none. */
+    private val shortEnglish = maybeEnglish && full.length <= LONGEST_SAYING
+
+    /** English in another form finds the meaning it is a form of: "wolves" « loup », "went" « aller », "bigger" « grand ». */
+    private val plainForms = if (!shortEnglish) emptyList() else singulars(full) + EnglishInflections.meanings(full).flatMap(::inEnglish)
+
+    /** A whole sentence as a card may have it in other words, "what's your name" for "what is your name". */
+    private val sayings = if (!shortEnglish) emptyList() else EnglishSayings.wordings(full).flatMap(::inEnglish)
+
+    /** What was typed is said in French with this, on the page of another word: "I love you", « je t'aime ». */
+    val said: EnglishSayings.Said? = if (shortEnglish) EnglishSayings.said(full) else null
 
     /** An English noun typed with its article, "the cat", without it: found only as a whole meaning, since « a pris » is French. */
     private val nouns = if (!maybeEnglish) emptyList() else {
@@ -65,6 +76,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         if (accented.length > LONGEST_NAME) emptySet() else spellings(accented, strictAccents = true).flatMapTo(LinkedHashSet()) { names(it) + it }
     }
 
+    /** The meanings of the cards that the query is in other words, or another form of, each with whether it is a whole sentence. */
+    val otherPhrases: Map<String, Boolean> get() = plainForms.associateWith { false } + sayings.associateWith { true }
+
     /** The [phrases] by their letters alone, as [letters] leaves them. Two forms typed together are no name. */
     val phraseLetters: Set<String> by lazy { if ('/' in full) emptySet() else phrases.mapTo(HashSet(), ::letters) - "" }
 
@@ -72,14 +86,16 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
      * What every text that [matches] holds, whichever spelling it has: "rendez" for « rendez vous » and
      * « rendez-vous ». Most texts don't, so tens of thousands of them are passed over with one look.
      */
-    private val always: String = if (full.length > LONGEST_NAME) "" else {
-        val any = fulls + bares + listOfNotNull(otherReading) + forms + singulars + nouns
-        var start = any.minBy { it.length }
-        while (any.any { start !in it }) start = start.dropLast(1)
-        start
-    }
+    private val always: String = if (full.length > LONGEST_NAME) "" else shared(fulls + bares + listOfNotNull(otherReading) + forms + nouns)
+
+    /** The meanings found only as a whole, whose letters can be quite others than those typed, and what they all hold. */
+    private val inOtherWords: List<String> = (sayings + plainForms).distinct()
+    private val alwaysInOther: String = if (inOtherWords.isEmpty()) "" else shared(inOtherWords)
 
     val isEmpty get() = full.isEmpty()
+
+    /** Three letters or fewer, which may only be the start of what is being typed. */
+    val isShort get() = full.length < 4
 
     /** Whether [term] is what was typed but for its apostrophes and hyphens: « jusqua » is « jusqu'à ». */
     fun sameLetters(term: String): Boolean = letters(normalize(term, strictAccents)).let { name ->
@@ -88,8 +104,8 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
     fun matches(searchText: String) = isEmpty || always in searchText && (
         fulls.any { it in searchText } || bares.any { it in searchText } ||
-            otherReading != null && startsAWord(searchText, otherReading) || isForm(searchText) || isMeaning(searchText, singulars) || isMeaning(searchText, nouns)
-        )
+            otherReading != null && startsAWord(searchText, otherReading) || isForm(searchText) || isMeaning(searchText, nouns)
+        ) || inOtherWords.isNotEmpty() && alwaysInOther in searchText && isMeaning(searchText, inOtherWords)
 
     /** Whether the word itself, not a meaning or a synonym, is one of the [forms]. */
     private fun isForm(searchText: String): Boolean = forms.any { it == searchText.substringBefore(" | ") }
@@ -116,18 +132,21 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         return fulls.any { it in fields } || bares.any { it == fields.first() } || nouns.isNotEmpty() && fields.drop(1).any { it in nouns }
     }
 
+    /** Whether the query is a sentence that is one of the meanings, in these words or the ones of [EnglishSayings]. */
+    fun isSaying(searchText: String): Boolean = shortEnglish && ' ' in full && isMeaning(searchText, sayings + full)
+
     /**
-     * How closely the entry matches, from 0 to 5:
+     * How closely the entry matches, from 0 to 6:
      * 0. the entry itself (« pâte »);
      * 1. one of its meanings, variants, synonyms or tags, or one of the meanings a field lists, with
      *    brackets, "to", "to be" and "a" or "the" left out: "pasta" in "(les pâtes) pasta, noodles", "run" in "to run";
-     * 2. the start of the entry (« pastis » for « past »);
-     * 3. the start of another field or of one of its meanings (« pastaga », a synonym of « pastis », for "pasta");
-     * 4. the start of a word inside a field;
-     * 5. anywhere else.
-     * A plural of one of its English meanings ranks 2, as « loup » does for "wolves", an English noun typed
-     * with its article ranks as without it, and one of two forms looked up together ranks as the entry
-     * itself. A query that needed its article taken off ranks one lower. With [leadA] off, "a" stays on a
+     * 2. one of its meanings in another form, « loup » for "wolves" and « aller » for "went";
+     * 3. the start of the entry (« pastis » for « past »);
+     * 4. the start of another field or of one of its meanings (« pastaga », a synonym of « pastis », for "pasta");
+     * 5. the start of a word inside a field;
+     * 6. anywhere else.
+     * An English noun typed with its article ranks as without it, and one of two forms looked up together
+     * ranks as the entry itself. A query that needed its article taken off ranks one lower. With [leadA] off, "a" stays on a
      * meaning, since without accents a French « à sec » reads "a sec".
      */
     fun rank(searchText: String, leadA: Boolean = true): Int {
@@ -138,8 +157,8 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         val withArticle = if (otherReading == null || whole < 2) whole else minOf(whole, maxOf(1, rank(fields, otherReading, leads)))
         val best = if (bares.isEmpty()) withArticle else minOf(withArticle, bares.minOf { rank(fields, it, leads) } + 1)
         return when {
-            best > 1 && isMeaning(searchText, nouns) -> 1
-            best > PLURAL_RANK && isMeaning(searchText, singulars) -> PLURAL_RANK
+            best > 1 && (isMeaning(searchText, nouns) || isMeaning(searchText, sayings)) -> 1
+            best > OTHER_FORM && isMeaning(searchText, plainForms) -> OTHER_FORM
             else -> best
         }
     }
@@ -154,7 +173,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     fun meaningMatch(meaning: String): Int {
         if (isEmpty) return 2
         val text = normalize(meaning, strictAccents)
-        val readings = asTyped + listOfNotNull(otherReading)
+        val readings = asTyped + listOfNotNull(otherReading) + sayings
         if (readings.any { it == text }) return 0
         var best = if (text in nouns) 1 else 2
         for (part in meanings(text, head = false, leads = emptyList())) {
@@ -162,6 +181,20 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
             if (best == 2 && (part in nouns || withoutLeads(part).any { it in readings } || withoutLeads(part, ARTICLES).any { it in nouns })) best = 1
         }
         return best
+    }
+
+    /**
+     * How a query that is another form of a word matches [meaning], the first one of a card: 0 as "went" does "to go",
+     * 1 as "I'm late" does "late" (after "to be late"), and 2 when it only matches a later one.
+     */
+    fun formMatch(meaning: String): Int {
+        val text = normalize(meaning, strictAccents)
+        val found = (listOf(text) + meanings(text, head = false)).filter { it in plainForms }
+        return when {
+            found.isEmpty() -> 2
+            ' ' !in full || found.any { it.startsWith("to ") } -> 0
+            else -> 1
+        }
     }
 
     /**
@@ -176,9 +209,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     }
 
     private fun rank(fields: List<String>, q: String, leads: List<String>): Int {
-        var best = 5
+        var best = 6
         for ((i, field) in fields.withIndex()) {
-            // Most fields hold the query only inside a word, if at all, which ranks 5 whatever else is
+            // Most fields hold the query only inside a word, if at all, which ranks 6 whatever else is
             // true, so their meanings aren't worth working out.
             if (best == 0 || !startsAWord(field, q)) continue
             val head = i == 0
@@ -188,13 +221,20 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
                 val parts = meanings(field, head, leads)
                 when {
                     parts.any { it == q } -> if (head) 0 else 1
-                    field.startsWith(q) || parts.any { it.startsWith(q) } -> if (head) 2 else 3
-                    else -> 4
+                    field.startsWith(q) || parts.any { it.startsWith(q) } -> if (head) 3 else 4
+                    else -> 5
                 }
             }
             if (fieldRank < best) best = fieldRank
         }
         return best
+    }
+
+    /** What all of [texts] hold: the start of the shortest that is in each. */
+    private fun shared(texts: List<String>): String {
+        var start = texts.minBy { it.length }
+        while (texts.any { start !in it }) start = start.dropLast(1)
+        return start
     }
 
     /** Whether [q] is somewhere in [field] at the start of a word. */
@@ -208,8 +248,11 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     }
 
     companion object {
-        /** After what matches as it is typed, and before what only holds the letters. */
-        private const val PLURAL_RANK = 2
+        /** The [rank] of a meaning the query is another form of: after what matches as it is typed, and before what only starts with the letters. */
+        const val OTHER_FORM = 2
+
+        /** Longer than any sentence the cards have a meaning for. */
+        private const val LONGEST_SAYING = 60
 
         /** No name of a card has as many letters. Someone who pastes a page isn't typing one, and its spellings would take seconds. */
         private const val LONGEST_NAME = 200
@@ -281,7 +324,8 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
             }
             if (!bracketed && ',' !in field && ';' !in field && '/' !in field && ' ' !in field) return out
             for (part in text.split(',', ';', '/')) {
-                val meaning = part.tidy() ?: continue
+                // "What's your name? (polite)"
+                val meaning = part.tidy()?.trimEnd('?', '!', '.', ' ')?.ifEmpty { null } ?: continue
                 out += meaning
                 out += withoutLeads(meaning, leads)
             }

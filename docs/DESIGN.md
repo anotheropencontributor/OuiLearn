@@ -340,6 +340,8 @@ The words looked up lately are a list of their own, not a kind of card, since lo
 
 One search covers the whole app. A learner who types « imparfait » may want the lesson, the practice, or the word, and shouldn't have to know which part of the app has it. Words come first, because a search is most often for a word.
 
+Someone who looks up a word in English types it as they would say it: "bought", "children", or all of "I love you". A dictionary form is something learners know from French class, not from their own language, so the search undoes the English ending itself. It does so with a few rules and a table of irregular verbs, which are quick enough to run at every letter and work offline. A word that means exactly what was typed still comes first ("left" is *gauche* before *quitter*). A whole sentence leads to the sentence in French, since its words one by one rarely add up to what a French speaker says.
+
 Each point of grammar has a page, although the lessons are named after what they teach to say. Someone who has met object pronouns in a class or a book looks for them by that name, in French or in English. The page only gathers what is there already: the lessons, the common mistakes, the practice, and sentences from the texts. Its round of questions is made of the ones written for those lessons and mistakes. It keeps no score, because a lesson's stars stand for a whole lesson, and a second measure of the same questions would only confuse.
 
 ### Beside a class

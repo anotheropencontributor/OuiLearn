@@ -118,14 +118,15 @@ class BrowseExpressionsTest {
         }
         assertEquals(emptyList<String>(), misplaced.sorted())
 
-        // Its first meaning, after nothing but others that hold the same meaning.
+        // Its first meaning, after nothing but others that hold the same meaning: « il pleut », on the page of
+        // « pleuvoir », is "it's raining" before « il mouille ».
         val meanings = expressions.groupBy({ it.en.first() }, { it.id })
         search(meanings.keys) { query, items ->
             val meaning = BrowseSearch(query)
             val above = items.takeWhile { it !is BrowseItem.Entry || it.browseRow.row.id !in meanings.getValue(query) }
             val other = above.firstOrNull {
                 when (it) {
-                    is BrowseItem.Entry -> !meaning.matches(it.browseRow.row.searchText)
+                    is BrowseItem.Entry -> it.browseRow.said == null && !meaning.matches(it.browseRow.row.searchText)
                     is BrowseItem.Grammar -> !meaning.matchesText(it.word.gloss)
                     is BrowseItem.VerbForm -> true
                 }

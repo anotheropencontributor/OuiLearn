@@ -164,6 +164,8 @@ data class BrowseRow(
     val matchedForm: String? = null,
     /** The explicit meaning the search found this entry by, when nothing else on it matched. */
     val matchedMeaning: String? = null,
+    /** The whole sentence that was typed in English, in French, when this entry's page has it. */
+    val said: String? = null,
 ) {
     /** What the row says the word means. */
     val gloss: String get() = listOfNotNull(row.gloss, matchedMeaning).joinToString("; ") { EnglishChoice.gloss(row.id, it) }
@@ -302,6 +304,14 @@ class BrowseViewModel(
             for (typed in search.phrases) {
                 for (phrase in phrases[BrowseSearch.normalize(typed, strictAccents = false)].orEmpty()) {
                     if (!strict || phrase.accented == typed) out[phrase.id] = minOf(out[phrase.id] ?: phrase.place, phrase.place)
+                }
+            }
+            // "Took care" is "to take care (of)".
+            for ((typed, sentence) in search.otherPhrases) {
+                for (phrase in phrases[typed].orEmpty()) {
+                    if (phrase.place == PLACE_WORD || strict && phrase.accented == null) continue
+                    val place = if (sentence) phrase.place else if (phrase.place == PLACE_FIRST_MEANING) PLACE_OTHER_FORM else PLACE_LATER_FORM
+                    out[phrase.id] = minOf(out[phrase.id] ?: place, place)
                 }
             }
             if (out.isNotEmpty() || !byLetters) return out
@@ -578,7 +588,7 @@ class BrowseViewModel(
             (hasAccents || search.isWhole(BrowseSearch.normalize(row.term, strictAccents = false))) && ordinaryAsTyped
         fun listed(row: EntryRow) = when {
             // A lesson's or mistake's sentence isn't a word: it is found by searching for it, once started.
-            row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || search.isWhole(textOf(row)))
+            row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || textOf(row).let { search.isWhole(it) || search.isSaying(it) })
             else -> !leftOut(row) || (search.isWhole(textOf(row)) && !onlyWithoutAccents(row)) ||
                 (row.id in formRank && row.id !in lookup.partial && !ordinaryForm)
         }
@@ -601,7 +611,8 @@ class BrowseViewModel(
             val textMatch = search.matches(text)
             val form = formRank[row.id]?.first
             val byName = named[row.id]
-            if ((textMatch || form != null || byName != null) && matchesFilters(row) && listed(row)) {
+            val said = search.said?.takeIf { it.card == row.id }
+            if ((textMatch || form != null || byName != null || said != null) && matchesFilters(row) && listed(row)) {
                 if (row.isWord) words++ else expressions++
                 if (!inPart(row)) return@forEachIndexed
                 if (choices.isNotEmpty()) {
@@ -626,6 +637,8 @@ class BrowseViewModel(
                         else -> PLACE_WORD_IN_PHRASE
                     }
                     when {
+                        // Before a card that has only a word of it.
+                        said != null -> Hit(shown, key, PLACE_FIRST_MEANING, 0)
                         // After a card written as typed.
                         byName != null && byName < minOf(byText, byForm) -> Hit(shown, key, byName, if (byName == PLACE_WORD) 4 else 1)
                         // The words the query is a form of go by how common that reading is.
@@ -636,6 +649,7 @@ class BrowseViewModel(
                             val accents = if (search.isExactly(row.term)) 0 else 2
                             Hit(shown, key, byText, accents + if (row.type == EntryType.Sentence.name) 1 else 0)
                         }
+                        byText == PLACE_OTHER_FORM -> Hit(shown, key, byText, search.formMatch(row.gloss))
                         else -> Hit(shown, key, byText, 0)
                     }
                 }
@@ -649,11 +663,12 @@ class BrowseViewModel(
         context.ensureActive()
 
         val entryItems = found.map { hit ->
-            val surface = formRank[hit.row.id]?.second
+            val said = search.said?.takeIf { it.card == hit.row.id }?.french
+            val surface = said ?: formRank[hit.row.id]?.second
             // « coloria » only starts with "color", which « colorier » has among its meanings.
             val showForm = surface != null && !shows(hit.row.term, surface) && !(hit.row.id in lookup.partial && search.matches(ownText(hit.row)))
             val meaning = explicit[hit.row.id]?.takeIf { !search.isEmpty && surface == null && !search.matches(ownText(hit.row)) }?.matching(search)
-            BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null, meaning), hit.sortKey)
+            BrowseItem.Entry(BrowseRow(hit.row, if (showForm) surface else null, meaning, said), hit.sortKey)
         }
 
         val grammarWords = when {
@@ -769,17 +784,20 @@ class BrowseViewModel(
         const val PLACE_FIRST_MEANING = 2
         const val PLACE_FIRST_MEANING_LEAD = 3
         const val PLACE_OTHER_MEANING = 4
-        const val PLACE_WORD_IN_PHRASE = 5
-        const val PLACE_WORD_START = 6
-        const val PLACE_FORM_START = 7
-        const val PLACE_GRAMMAR_IN_PHRASE = 10
-        const val PLACE_FAMILY = 11
+        const val PLACE_OTHER_FORM = 5
+        const val PLACE_LATER_FORM = 6
+        const val PLACE_WORD_IN_PHRASE = 7
+        const val PLACE_WORD_START = 8
+        const val PLACE_FORM_START = 9
+        const val PLACE_GRAMMAR_IN_PHRASE = 12
+        const val PLACE_FAMILY = 13
 
         /**
          * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;
          * a word the query is a form of; a word whose first meaning is the query ("cough", « toux »),
          * then the same once "to" or "a" is left out ("to cough", « tousser »); another meaning, a
-         * variant or a tag; a word of a phrase typed (« aller » in « elle est allée »); the start of
+         * variant or a tag; a word whose first meaning is the query in another form ("bought", « acheter »), then one
+         * with a later meaning that is (« prendre »); a word of a phrase typed (« aller » in « elle est allée »); the start of
          * the word; the start of a form (« firent » for "fire"); the start of another field; the
          * start of a word inside one; anywhere else; only the name of its family. The form places come from the word finder.
          */
@@ -789,6 +807,12 @@ class BrowseViewModel(
                 1 -> PLACE_FIRST_MEANING_LEAD
                 // Another field may be French, where "a" was « à »: « à sec » is no meaning "sec".
                 else -> search.rank(text, leadA = false).let { if (it == 1) PLACE_OTHER_MEANING else place(it) }
+            }
+            BrowseSearch.OTHER_FORM -> when {
+                search.formMatch(gloss) < 2 -> PLACE_OTHER_FORM
+                // "Am" is more often the start of « ami » than a search for every word that can be "to be".
+                search.isShort -> PLACE_FORM_START
+                else -> PLACE_LATER_FORM
             }
             else -> place(rank)
         }
@@ -811,8 +835,9 @@ class BrowseViewModel(
         private fun place(rank: Int): Int = when (rank) {
             0 -> PLACE_WORD
             1 -> PLACE_OTHER_MEANING
-            2 -> PLACE_WORD_START
-            else -> PLACE_FORM_START + rank - 2
+            BrowseSearch.OTHER_FORM -> PLACE_LATER_FORM
+            3 -> PLACE_WORD_START
+            else -> PLACE_FORM_START + rank - 3
         }
     }
 

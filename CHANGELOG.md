@@ -40,6 +40,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » at or near the top. They used to come after every card that held the English word.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un » or « ne jamais ». An expression you type in full comes before the words in it.
 - « Rendez vous », « week end », and « aujourdhui » find « rendez-vous », « week-end », and « aujourd'hui ». English plurals and other spellings find their word too: "wolves" finds « loup », and "check" finds « chèque ». So does a noun with "a" or "the" in front.
+- The search understands more English. "Went", "bought", and "bigger" find « aller », « acheter », and « grand », and whole sentences such as "I love you" or "What is your name?" show how to say them in French first.
 - The name of a grammar point, such as « subjonctif », shows the point before the constructions named after it. "Proverbs" leads to the proverbs.
 - A card of your own that you make while the word list is open is found by its other forms at once.
 - The search finds topics by their name or by what is in them, such as "pharmacy".

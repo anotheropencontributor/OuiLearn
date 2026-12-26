@@ -325,7 +325,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         }
     }
     val touring = onboarded && !leavingSetup && !toured && tabPage >= 0 && layoutSettings?.tutorialSeen == false && layoutSettings.movedSeen &&
-        openNotes.shared == null && !opensWaiting
+        openNotes.shared == null && openNotes.notRead == null && !opensWaiting
 
     // By a shortcut, which on the desktop comes through the window's menu, or by the menu itself.
     fun askForTab(index: Int) {
@@ -641,7 +641,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             // daily backups, once: nothing can warn at the moment it is uninstalled.
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
-                if (onboarded && !leavingSetup && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null && !opensWaiting) {
+                if (onboarded && !leavingSetup && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null && openNotes.notRead == null && !opensWaiting) {
                     app.ouilearn.ui.settings.BackupOfferDialog(offer)
                 }
             }

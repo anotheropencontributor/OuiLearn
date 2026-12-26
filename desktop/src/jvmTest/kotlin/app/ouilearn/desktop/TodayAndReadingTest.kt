@@ -120,6 +120,7 @@ class TodayAndReadingTest {
             waitFor("Not finished yet", "Something else")
             click("Conjugation")
             click("Start")
+            click("Type the answers instead")
             click("Show answer")
             click("See the lesson on this tense")
             waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("See the lesson on this tense", substring = true)).fetchSemanticsNodes().isEmpty() }

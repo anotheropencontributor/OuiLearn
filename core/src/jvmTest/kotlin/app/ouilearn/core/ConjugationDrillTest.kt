@@ -23,6 +23,7 @@ import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.conjugation.VerbMeanings
 import app.ouilearn.core.conjugation.VerbSenses
 import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.text.FrenchConjugator
@@ -836,5 +837,50 @@ class ConjugationDrillTest {
             val keys = generateSequence { session.next()?.also { session.record(it, correct = true) } }.map { it.question.key }.toList()
             assertEquals(forms, keys.toSet().size, "$verb: $keys")
         }
+    }
+
+    /** Every verb of the decks, every tense and person: one of the three forms is right, and the others are forms the verb has. */
+    @Test
+    fun theFormsToChooseFromHoldOneRightAnswer() {
+        val verbs = listOf("core", "frequency").flatMap { DeckParser.parse(File("../app/src/main/assets/deck/$it.json").readText()).entries }
+            .filter { it.type == EntryType.Word && it.pos.orEmpty().startsWith("verbe") }
+            .mapNotNull { ConjugationVerb.of(it.id, it.en, it.term, it.level) }
+        assertTrue(verbs.size > 1_000)
+        val random = Random(4)
+        var without = 0
+        for (verb in verbs.distinctBy { it.infinitive }) {
+            val table = FrenchConjugator.conjugate(verb.infinitive) ?: continue
+            val real = table.tenses.values.flatten().mapTo(HashSet()) { it.form }
+            for (drill in listOf(setOf(VerbTense.Present), VerbTense.entries.toSet()).map { ConjugationDrill(listOf(verb), it, ConjugationMode.Conjugate) }) {
+                repeat(12) {
+                    val q = drill.next(random) ?: return@repeat
+                    val options = drill.options(q, random) ?: return@repeat without++.let { }
+                    assertEquals(3, options.distinct().size, "${q.key} $options")
+                    assertEquals(1, options.count { ConjugationDrill.check(q, it) != ConjugationResult.Wrong }, "${q.key} $options")
+                    assertTrue(real.containsAll(options), "${q.key} $options")
+                }
+            }
+        }
+        assertTrue(without < 20, "$without questions had no forms to choose from")
+    }
+
+    @Test
+    fun theWrongFormsAreOnesALearnerMixesUp() {
+        fun wrong(infinitive: String, practised: Set<VerbTense>, tense: VerbTense, person: Int): Set<String> {
+            val verb = ConjugationVerb("v", infinitive, "to do")
+            val drill = ConjugationDrill(listOf(verb), practised, ConjugationMode.Conjugate)
+            val q = drill.question("v|${tense.name}|$person|false")!!
+            val right = FrenchConjugator.conjugate(infinitive)!!.tenses.getValue(tense)[person].form
+            return (0 until 40).flatMap { drill.options(q, Random(it))!! }.toSet() - right
+        }
+        val present = setOf(VerbTense.Present)
+        // Nothing but the present while that is all they practise.
+        assertEquals(setOf("manges", "mangez", "mangent"), wrong("manger", present, VerbTense.Present, 0))
+        assertEquals(setOf("mangeais"), wrong("manger", present + VerbTense.Imparfait, VerbTense.Present, 0) - setOf("manges", "mangez", "mangent"))
+        assertTrue(wrong("parler", present, VerbTense.FuturSimple, 0).containsAll(setOf("parlerais", "vais parler", "parleras")))
+        // « il parle » is right in both, so the present isn't offered as wrong.
+        assertFalse("parle" in wrong("parler", present, VerbTense.Subjonctif, 2))
+        assertEquals(setOf("fallait", "faille"), wrong("falloir", present, VerbTense.Present, 0))
+        assertEquals(setOf("mangeons", "mangez", "manges"), wrong("manger", present, VerbTense.Imperatif, 0))
     }
 }

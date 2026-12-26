@@ -79,6 +79,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs.
 - When you start at A1, **Today** offers lessons until you've done three, and **Conjugation** starts with the present.
 - With few new cards a day, more of the new words are at your own level. Easier words could take every place. If you're new, or once you change how many new cards you get, they now take about a third at most.
+- In **Conjugation**, beginners choose each new form from three before they type it. The other two are real forms of the same verb. You can go over to typing at any time, or turn this on or off under **Change**.
 - Marking a word **Not sure** no longer brings its listening card before you have studied the word.
 - When more than a few cards are still to come back, a session offers a short break. It used to say that you were almost done.
 - A session left open until the next day offers the new day's cards.

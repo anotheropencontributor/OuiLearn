@@ -2056,6 +2056,8 @@
     <string name="conj_direction_to_french">English to French</string>
     <string name="conj_direction_both">Both, mixed</string>
     <string name="conj_answer_title">How to answer</string>
+    <string name="conj_answer_choose">Choose, then type</string>
+    <string name="conj_answer_choose_help">Pick from three forms while a tense or a verb is new to you, and type them after a few right answers. Answers in English are always typed.</string>
     <string name="conj_answer_typing">Type the answer</string>
     <string name="conj_answer_typing_help">Checked letter by letter, so the endings count</string>
     <string name="conj_answer_card">Flip cards</string>
@@ -2071,6 +2073,7 @@
     <string name="conj_change_setup">Change setup</string>
     <string name="conj_type_french">Type the French</string>
     <string name="conj_type_english">Type the English</string>
+    <string name="conj_type_instead">Type the answers instead</string>
     <string name="conj_show_answer">Show answer</string>
     <string name="conj_knew_it">I knew it</string>
     <string name="conj_not_yet">Not yet</string>
@@ -2088,7 +2091,7 @@
     <string name="conj_form_added">Card made</string>
     <string name="conj_none_left">No more questions with these tenses. Try other tenses.</string>
     <string name="info_conj_title">Conjugation</string>
-    <string name="info_conj_body">Practise verb forms in the tenses you pick, with the most common verbs at your levels. A wrong answer is explained when the trainer can tell why. When you translate, any meaning on the verb’s card counts. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_conj_body">Practise verb forms in the tenses you pick, with the most common verbs at your levels. While a tense or a verb is new to you, you can choose between three forms before you type them. A wrong answer is explained when the trainer can tell why. When you translate, any meaning on the verb’s card counts. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="tense_present_help">je parle · I speak, I am speaking</string>
     <string name="tense_passe_compose_help">j’ai parlé · I spoke, I have spoken</string>
     <string name="tense_imparfait_help">je parlais · I was speaking, I used to speak</string>
@@ -2130,6 +2133,7 @@
     <string name="conj_card_common">common verbs</string>
     <string name="conj_card_levels">verbs at your levels</string>
     <string name="conj_card_both_ways">both ways</string>
+    <string name="conj_card_choose">choose, then type</string>
     <string name="conj_card_typed">typed</string>
     <string name="conj_card_flip">flip cards</string>
     <string name="conj_card_endless">until you stop</string>

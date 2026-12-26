@@ -38,6 +38,7 @@ import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.components.en
+import kotlin.random.Random
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -47,14 +48,14 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** The question on screen, numbered so each one gets fresh input state. */
-data class AskedQuestion(val asked: SessionQuestion, val number: Int) {
+/** The question on screen, numbered so each one gets fresh input state. With [options], the answer is one of them rather than typed. */
+data class AskedQuestion(val asked: SessionQuestion, val number: Int, val options: List<String>? = null) {
     val question: ConjugationQuestion get() = asked.question
     /** False when it came back after a miss: it earns no point. */
     val firstTry: Boolean get() = asked.firstTry
 }
 
-/** How the learner answered: [right] after any override, and what they typed, if they typed. */
+/** How the learner answered: [right] after any override, and what they typed or chose, unless they turned a card. */
 data class Answer(val result: ConjugationResult, val right: Boolean, val typed: String?)
 
 /** How a round with an end went, and the forms missed the first time. */
@@ -116,6 +117,13 @@ class ConjugationViewModel(
     private val _made = MutableStateFlow<Set<String>>(emptySet())
     val made: StateFlow<Set<String>> = _made.asStateFlow()
     private var askedCount = 0
+    private var drill: ConjugationDrill? = null
+
+    /** The verbs the learner has a card of, as it was when the page opened. */
+    private var startedVerbs: Set<String> = emptySet()
+
+    /** The learner has asked to type the rest of the round. */
+    private var typesNow = false
 
     private val _level = MutableStateFlow(Level.A1)
     /** The learner's level, which sets the tenses ticked until they pick their own. */
@@ -137,6 +145,7 @@ class ConjugationViewModel(
             allVerbs = deck.trainers.conjugationVerbs(settings, allLevels = true)
             meanings = deck.trainers.verbMeanings(settings)
             _beginning.value = beginsVerbs()
+            startedVerbs = deck.startedAmong(everyVerb.map { it.id })
             _verbs.value = deck.trainers.conjugationVerbs(settings)
             kept?.let(::goOn)
             pressed?.takeIf { session == null }?.let { start(it) }
@@ -150,10 +159,14 @@ class ConjugationViewModel(
     /** How many questions a round has, or [ConjugationChoices.KEEP_GOING]. */
     val length: Int get() = choices.value.lengthFor(practised)
 
+    /** Whether new forms are chosen before they are typed. */
+    val choosesFirst: Boolean get() = choices.value.choosesFirst(practised, _level.value)
+
     fun update(change: (ConjugationChoices) -> ConjugationChoices) {
         // Settled before anything else is saved, which would make a new learner look like one who has practised.
         val now = length
-        conjugationSetup.update { change(it.copy(length = now)) }
+        val choosing = choices.value.choosing ?: choices.value.copy(typing = true).choosesFirst(practised, _level.value)
+        conjugationSetup.update { change(it.copy(length = now, choosing = choosing)) }
     }
 
     /** Looks for the verb of [day]: one of the learner's own cards, or else a common one at their level. */
@@ -208,6 +221,8 @@ class ConjugationViewModel(
         // One verb can have fewer forms than a round has questions: « il faut » is all of its present.
         val asks = if (of.verb == null || of.length == ConjugationChoices.KEEP_GOING) of else of.copy(length = drill.forms().coerceIn(1, of.length))
         this.asks = asks
+        this.drill = drill
+        typesNow = false
         session = ConjugationSession(drill, length = asks.length.takeIf { it != ConjugationChoices.KEEP_GOING })
         _end.value = null
         showScore()
@@ -234,8 +249,9 @@ class ConjugationViewModel(
         val answer = _answer.value?.let { "${it.result.name}|${it.right}|${it.typed != null}|${it.typed.orEmpty()}" }.orEmpty()
         return listOf(
             a.tenses.joinToString(",") { it.name },
-            listOf(a.mode.name, a.direction.name, a.common, a.length, a.own, askedCount, a.verb.orEmpty()).joinToString(","),
+            listOf(a.mode.name, a.direction.name, a.common, a.length, a.own, askedCount, a.verb.orEmpty(), typesNow).joinToString(","),
             answer,
+            _asked.value?.options.orEmpty().joinToString("|"),
         ) + s.saved()
     }
 
@@ -248,8 +264,8 @@ class ConjugationViewModel(
 
     private fun goOn(saved: List<String>) {
         kept = null
-        if (session != null || saved.size < 3) return
-        val of = saved[1].split(',').takeIf { it.size == 7 } ?: return
+        if (session != null || saved.size < SAVED_LINES) return
+        val of = saved[1].split(',').takeIf { it.size == 8 } ?: return
         val a = Asks(
             tenses = saved[0].split(',').mapNotNullTo(LinkedHashSet()) { name -> VerbTense.entries.firstOrNull { it.name == name } },
             mode = ConjugationMode.entries.firstOrNull { it.name == of[0] } ?: return,
@@ -259,8 +275,11 @@ class ConjugationViewModel(
             own = of[4].toBoolean(),
             verb = of[6].ifEmpty { null },
         )
-        val s = ConjugationSession.restore(drill(a) ?: return, saved.drop(3)) ?: return
+        val d = drill(a) ?: return
+        val s = ConjugationSession.restore(d, saved.drop(SAVED_LINES)) ?: return
         asks = a
+        drill = d
+        typesNow = of[7].toBoolean()
         session = s
         askedCount = of[5].toIntOrNull() ?: s.answered
         showScore()
@@ -269,7 +288,7 @@ class ConjugationViewModel(
         }
         _started.value = true
         val question = s.current
-        if (question != null) _asked.value = AskedQuestion(question, askedCount) else showEnd(s)
+        if (question != null) _asked.value = AskedQuestion(question, askedCount, saved[3].split('|').takeIf { it.size > 1 }) else showEnd(s)
         showPlace()
     }
 
@@ -299,6 +318,7 @@ class ConjugationViewModel(
         _ranOut.value = false
         session = null
         asks = null
+        drill = null
     }
 
     private fun keep(s: ConjugationSession) {
@@ -326,7 +346,7 @@ class ConjugationViewModel(
         if (previous.right) return
         session?.overrule(current.asked)
         _answer.value = previous.copy(right = true)
-        if (current.firstTry) activityProgress.recordConjugationRight(current.question.tense)
+        if (current.firstTry) countRight(current.question.tense)
         showScore()
         showPlace()
     }
@@ -335,9 +355,28 @@ class ConjugationViewModel(
         val current = _asked.value ?: return
         session?.record(current.asked, answer.right)
         _answer.value = answer
-        if (answer.right && current.firstTry) activityProgress.recordConjugationRight(current.question.tense)
+        if (answer.right && current.firstTry) countRight(current.question.tense)
         showScore()
         showPlace()
+    }
+
+    private fun countRight(tense: VerbTense) {
+        if (choosesFirst) conjugationSetup.countRight(tense)
+        activityProgress.recordConjugationRight(tense)
+    }
+
+    /** The forms to choose from, for a question whose forms are new to the learner, or null for one to type. */
+    private fun options(question: ConjugationQuestion): List<String>? {
+        if (typesNow || !choosesFirst) return null
+        if (!ConjugationChoices.isNew(conjugationSetup.rightIn(question.tense), question.verbId in startedVerbs)) return null
+        return drill?.options(question, Random.Default)
+    }
+
+    /** The question on screen is typed instead, and so is the rest of the round. */
+    fun typeInstead() {
+        if (_answer.value != null) return
+        typesNow = true
+        _asked.value = _asked.value?.copy(options = null)
     }
 
     fun next() {
@@ -356,7 +395,7 @@ class ConjugationViewModel(
         }
         _ranOut.value = false
         askedCount++
-        _asked.value = AskedQuestion(question, askedCount)
+        _asked.value = AskedQuestion(question, askedCount, options(question.question))
         showPlace()
     }
 
@@ -393,6 +432,9 @@ class ConjugationViewModel(
         }
     }
 }
+
+/** What the page keeps of a round before the lines of its [ConjugationSession]. */
+private const val SAVED_LINES = 4
 
 /** How many of the most common verbs at the learner's levels the verb of the day is picked from while they have none of their own. */
 private const val COMMON_VERBS = 60

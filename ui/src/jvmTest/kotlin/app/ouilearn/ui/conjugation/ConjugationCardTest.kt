@@ -14,6 +14,8 @@ package app.ouilearn.ui.conjugation
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.room.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import app.ouilearn.core.conjugation.ConjugationDrill
+import app.ouilearn.core.conjugation.ConjugationResult
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
@@ -148,5 +150,32 @@ class ConjugationCardTest {
         vm.next()
         vm.selfGrade(true)
         assertEquals(before.first + 1 to before.second + 1, vm.score.value)
+    }
+
+    /** The one verb has no card of the learner's, so it is chosen until the tense was right twenty times. */
+    @Test
+    fun formsAreChosenUntilTheTenseIsKnown() = runBlocking(Dispatchers.Main) {
+        vm.update { it.copy(length = 20) }
+        vm.start(setOf(VerbTense.Present))
+        repeat(20) {
+            assertEquals(3, vm.asked.value!!.options!!.size)
+            vm.submit(vm.asked.value!!.options!!.first { form -> ConjugationDrill.check(vm.asked.value!!.question, form) == ConjugationResult.Correct }, strictAccents = true)
+            vm.next()
+        }
+        assertEquals(20, vm.end.value!!.right)
+        vm.again()
+        assertEquals(null, vm.asked.value!!.options)
+        vm.stop()
+        // Another tense is new again, unless the learner types.
+        vm.start(setOf(VerbTense.Imparfait))
+        assertEquals(3, vm.asked.value!!.options!!.size)
+        vm.typeInstead()
+        assertEquals(null, vm.asked.value!!.options)
+        val again = open()
+        again.restore(vm.saved())
+        assertEquals(null, again.asked.value!!.options)
+        vm.selfGrade(true)
+        vm.next()
+        assertEquals("for the rest of the round", null, vm.asked.value!!.options)
     }
 }

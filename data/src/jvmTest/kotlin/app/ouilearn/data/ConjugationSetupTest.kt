@@ -12,6 +12,7 @@
 package app.ouilearn.data
 
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.text.VerbTense
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -83,6 +84,40 @@ class ConjugationSetupTest {
         assertEquals(20, ConjugationSetup(store).choices.value.lengthFor(practised = true))
         setup.update { it.copy(length = ConjugationChoices.KEEP_GOING) }
         assertEquals(ConjugationChoices.KEEP_GOING, ConjugationSetup(store).choices.value.lengthFor(practised = false))
+    }
+
+    /** Before 2.1.0 every form was typed, and still is for those who practised then and from B1 up. */
+    @Test
+    fun beginnersChooseAFormBeforeTheyTypeIt() {
+        val store = MemoryStore()
+        val setup = ConjugationSetup(store)
+        val new = setup.choices.value
+        assertTrue(new.choosesFirst(practised = false, Level.A2))
+        assertFalse(new.choosesFirst(practised = false, Level.B1))
+        assertFalse(new.choosesFirst(practised = true, Level.A1))
+        assertFalse("cards are turned", new.copy(typing = false, choosing = true).choosesFirst(practised = false, Level.A1))
+
+        setup.update { it.copy(choosing = true) }
+        assertTrue(ConjugationSetup(store).choices.value.choosesFirst(practised = true, Level.C2))
+        setup.update { it.copy(choosing = false) }
+        assertFalse(ConjugationSetup(store).choices.value.choosesFirst(practised = false, Level.A1))
+    }
+
+    /** After a round of right answers in a tense only new verbs are chosen, and after two none. */
+    @Test
+    fun aTenseIsNewUntilItWasRightAFewTimes() {
+        val store = MemoryStore()
+        val setup = ConjugationSetup(store)
+        repeat(9) { setup.countRight(VerbTense.Present) }
+        assertEquals(9, ConjugationSetup(store).rightIn(VerbTense.Present))
+        assertEquals(0, setup.rightIn(VerbTense.Imparfait))
+        setup.countRight(VerbTense.Imparfait)
+        assertEquals(listOf(9, 1), listOf(VerbTense.Present, VerbTense.Imparfait).map(setup::rightIn))
+        assertEquals(listOf(true, true, false, true, false), listOf(9 to true, 9 to false, 10 to true, 19 to false, 20 to false).map { (right, started) -> ConjugationChoices.isNew(right, started) })
+        repeat(30) { setup.countRight(VerbTense.Present) }
+        assertEquals("it stops there", 20, setup.rightIn(VerbTense.Present))
+        store.values["right_by_tense"] = "Present=x,Sometime=4,Imparfait=2,"
+        assertEquals(listOf(0, 2), listOf(VerbTense.Present, VerbTense.Imparfait).map(setup::rightIn))
     }
 
     /** Le or la opened with nouns without an end up to 1.2.0, and still does for those who practised then. */

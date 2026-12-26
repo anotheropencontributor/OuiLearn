@@ -56,6 +56,7 @@ import app.ouilearn.ui.res.browse_find_by
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.conj_show_answer
 import app.ouilearn.ui.res.conj_tenses_title
+import app.ouilearn.ui.res.conj_type_instead
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.edit_gender_help
 import app.ouilearn.ui.res.edit_more
@@ -461,7 +462,7 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         back()
     }
 
-    /** Conjugation: its first page, every choice behind Change, and the first question, which is typed by default. */
+    /** Conjugation: its first page, every choice behind Change, and the first question, chosen from three forms and then typed. */
     private fun conjugation() {
         click(Res.string.nav_phrasebook)
         click(Res.string.sayit_tab_practice)
@@ -476,6 +477,9 @@ class LayoutCheckTest(private val language: String, private val fontScale: Float
         scrollCapture("conjugation-setup", 3)
         back()
         click(Res.string.trainer_start)
+        waitFor(Res.string.conj_type_instead)
+        capture("conjugation-choices")
+        click(Res.string.conj_type_instead)
         waitFor(Res.string.conj_show_answer)
         capture("conjugation-question")
     }

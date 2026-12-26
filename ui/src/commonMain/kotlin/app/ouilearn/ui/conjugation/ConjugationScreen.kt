@@ -26,6 +26,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,6 +56,8 @@ import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AddButton
+import app.ouilearn.ui.components.AnswerChoice
+import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
 import app.ouilearn.ui.components.AnswerPanel
 import app.ouilearn.ui.components.Ask
@@ -132,6 +135,7 @@ import app.ouilearn.ui.res.conj_tense_lesson
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.conj_type_english
 import app.ouilearn.ui.res.conj_type_french
+import app.ouilearn.ui.res.conj_type_instead
 import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.key_space
 import app.ouilearn.ui.res.mistakes_accent
@@ -320,13 +324,16 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
     val current = asked ?: return
     val q = current.question
     val key = current.number
+    val options = current.options
     val lesson = remember(lessons, q.tense) { Lessons.teaching(q.tense, lessons) }
     var revealed by rememberSaveable(key) { mutableStateOf(false) }
     val speak: (String) -> Unit = { container.speaker.speak(it, settings) }
 
-    // With a keyboard, as on a study card: Space or Enter shows the answer, 1 is Not yet and 2 is I
+    // With forms to choose from, their numbers pick one. Otherwise, as on a study card: Space or Enter shows the answer, 1 is Not yet and 2 is I
     // knew it, then Space or Enter goes on.
-    KeyHandler { event ->
+    if (options != null) {
+        AnswerKeys(options.size, choosing = answer == null, onChoose = { vm.submit(options[it], settings.strictAccents) }, onNext = vm::next)
+    } else KeyHandler { event ->
         when {
             answer != null -> event.isNextKey().also { if (it) vm.next() }
             choices.typing -> false
@@ -351,10 +358,11 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
                 Feedback(
                     q, a,
                     firstTry = current.firstTry,
+                    chosen = options != null,
                     onListen = if (q.answerInEnglish) null else { { speak(q.french) } },
                     links = listOfNotNull(
                         AnswerLink(stringResource(if (queued) Res.string.gender_in_fsrs else Res.string.word_add), done = queued) { vm.studyVerb(q.verbId) },
-                        if (!a.right && !a.typed.isNullOrBlank()) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
+                        if (!a.right && !a.typed.isNullOrBlank() && options == null) AnswerLink(stringResource(Res.string.conj_count_right), onClick = vm::overrule) else null,
                         // The verb's own page; the drill keeps its place.
                         AnswerLink(stringResource(Res.string.action_open_entry)) { onOpenEntry(q.verbId) },
                         AnswerLink(if (cardMade) stringResource(Res.string.conj_form_added) else stringResource(Res.string.conj_add_form, fr(q.french)), done = cardMade) { vm.makeCard(q, note) },
@@ -369,7 +377,17 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
     ) {
         Prompt(current, choices.mode, answered = answer != null || (revealed && !choices.typing), onSpeak = speak)
 
-        if (choices.typing) {
+        if (options != null) {
+            options.forEachIndexed { index, form ->
+                val right = answer != null && ConjugationDrill.check(q, form) != ConjugationResult.Wrong
+                AnswerChoice(fr(form), index, answered = answer != null, right = right, wrong = !right && form == answer?.typed) { vm.submit(form, settings.strictAccents) }
+            }
+            if (answer == null) {
+                TextButton(onClick = vm::typeInstead, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(stringResource(Res.string.conj_type_instead))
+                }
+            }
+        } else if (choices.typing) {
             TypedAnswer(
                 key,
                 label = stringResource(if (q.answerInEnglish) Res.string.conj_type_english else Res.string.conj_type_french),
@@ -465,6 +483,7 @@ private fun Feedback(
     q: ConjugationQuestion,
     answer: Answer,
     firstTry: Boolean,
+    chosen: Boolean,
     onListen: (() -> Unit)?,
     links: List<AnswerLink>,
     rule: RuleLink?,
@@ -496,7 +515,8 @@ private fun Feedback(
         if (otherForm) Text(stringResource(Res.string.conj_also_right), style = MaterialTheme.typography.bodySmall)
         ExpectedAnswer(q)
         slipText(slip)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-        if (!good && !typed.isNullOrBlank()) {
+        // A form that was chosen stands above with its cross.
+        if (!good && !typed.isNullOrBlank() && !chosen) {
             Text(stringResource(Res.string.mistakes_you_answered, typed), style = MaterialTheme.typography.bodySmall)
         }
         if (!good && firstTry) Text(stringResource(Res.string.conj_comes_back), style = MaterialTheme.typography.bodySmall)

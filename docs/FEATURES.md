@@ -100,6 +100,21 @@ Until the learner ticks or unticks a tense, the tenses follow their level (`Conj
 
 No level ticks the passé antérieur, the imparfait du subjonctif, or the plus-que-parfait du subjonctif, which are there for whoever wants them.
 
+#### Choosing or typing
+
+Up to A2, a new learner first chooses each French form from three (`ConjugationOptions`), and types it once they know the tense:
+
+| Right answers in the tense | What is chosen |
+| --- | --- |
+| Fewer than 10 | every form |
+| 10 to 19 | the forms of verbs with no card started yet |
+| 20 and more | none |
+
+- The two wrong forms are real ones of the same verb. One is the same tense for someone else, from the three that look most like the right one. The other is the same person in a tense that is easily mixed up with it. While only the present is practised, both are in the present. A form that would count as right is never among them. The forms have no subject.
+- Answers in English are always typed. So are the forms of the few verbs that don't have two wrong ones to offer.
+- **Type the answers instead** goes over to typing for the rest of the round. For good, it is **How to answer** under **Change**: **Choose, then type**, **Type the answer**, or **Flip cards** (`ConjugationChoices.choosing`, which is unset until the learner picks one).
+- The right answers in each tense are counted in `ConjugationSetup.rightIn`, up to 20.
+
 #### Checking an answer
 
 - The drill checks French answers itself rather than with `AnswerChecker`, because a one-letter slip in an ending is the mistake being trained. It accepts the answer with or without its subject, and elle, on, or iel for il (elles or iels for ils). It also accepts the participles that être allows for that subject, and the other correct forms that `FrenchConjugator.alternatives` lists: *je paye* for *je paie*, *j'assois* for *j'assieds*, *je puis*, *il cherra* for *il choira*, and *il a dissout*. A verb that dictionaries give with both auxiliaries (*disparaître*, *demeurer*, *déchoir*) takes either.

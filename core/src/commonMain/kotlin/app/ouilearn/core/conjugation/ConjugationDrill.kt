@@ -205,6 +205,16 @@ class ConjugationDrill(
     private fun thirdPersonOnly(verb: ConjugationVerb): Boolean =
         FrenchConjugator.thirdPersonOnly(verb.infinitive) || THINGS_ONLY[verb.infinitive]?.let { verb.gloss.startsWith(it) } == true
 
+    /**
+     * Three forms to choose from for a [question] of this drill that is answered in French, the right one among
+     * them, or null when its verb has too few others.
+     */
+    fun options(question: ConjugationQuestion, random: Random): List<String>? {
+        if (question.answerInEnglish) return null
+        val verb = pool.firstOrNull { it.id == question.verbId } ?: return null
+        return ConjugationOptions.of(question, tenses.toSet(), thirdPersonOnly(verb), random)
+    }
+
     /** The question kept as [saved] ([ConjugationQuestion.saved]), or null when its verb isn't among this drill's any more. */
     fun question(saved: String): ConjugationQuestion? {
         val parts = saved.split('|').takeIf { it.size == 4 } ?: return null
@@ -274,7 +284,7 @@ class ConjugationDrill(
         /** How many of them go to a verb not asked lately, and to a question not asked at all, before any will do. */
         private const val TRIES_FOR_ANOTHER_VERB = 30
         private const val TRIES_FOR_NEW = 50
-        private val THIRD_PERSONS = listOf(2, 5)
+        internal val THIRD_PERSONS = listOf(2, 5)
         private val THINGS_ONLY = mapOf("importer" to "to matter")
 
         /** With common verbs first: how often a question uses one of the most frequent verbs. */
@@ -457,7 +467,7 @@ class ConjugationDrill(
         }
 
         /** The line of [tense] for the subject of line [person] in [asked]: the imperative has only tu, nous and vous. */
-        private fun samePerson(asked: VerbTense, person: Int, tense: VerbTense, size: Int): Int? = when {
+        internal fun samePerson(asked: VerbTense, person: Int, tense: VerbTense, size: Int): Int? = when {
             size == 1 || (asked == VerbTense.Imperatif) == (tense == VerbTense.Imperatif) -> person
             tense == VerbTense.Imperatif -> IMPERATIVE_PERSONS.indexOf(person).takeIf { it >= 0 }
             else -> IMPERATIVE_PERSONS.getOrNull(person)

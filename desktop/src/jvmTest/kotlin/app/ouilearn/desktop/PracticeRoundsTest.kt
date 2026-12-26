@@ -37,6 +37,8 @@ import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.mistakes.Drill
 import app.ouilearn.core.phrases.PhraseExercise
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.text.FrenchConjugator
+import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.data.ActivityKind
@@ -368,7 +370,7 @@ class PracticeRoundsTest : RoundTests() {
     }
 
     @Test
-    fun aConjugationRoundSurvivesTheAppBeingClosedAndShowAnswerEarnsNothing() = play({ ConjugationScreen(onBack = {}) }) {
+    fun aConjugationRoundSurvivesTheAppBeingClosedAndShowAnswerEarnsNothing() = typing({ ConjugationScreen(onBack = {}) }) {
         waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         press("Start")
         waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
@@ -404,7 +406,7 @@ class PracticeRoundsTest : RoundTests() {
 
     /** The link goes once it's used, and Enter stays with Next instead of opening the word's page from the link beside it. */
     @Test
-    fun countingAnAnswerAsRightLeavesEnterToNext() = play({ ConjugationScreen(onBack = {}) }) {
+    fun countingAnAnswerAsRightLeavesEnterToNext() = typing({ ConjugationScreen(onBack = {}) }) {
         waitUntil(timeoutMillis = 60_000) { onAllNodes(hasText("Start") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         press("Start")
         waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
@@ -453,8 +455,53 @@ class PracticeRoundsTest : RoundTests() {
         waitUntil(timeoutMillis = 60_000) { shows("1 of 6") }
     }
 
+    /** A beginner picks from three forms, by a tap or by number, until they ask to type. */
+    @Test
+    fun aBeginnerChoosesAFormAndCanTypeInstead() = play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+        waitUntil(timeoutMillis = 60_000) { shows("1 of 6") }
+        val table = FrenchConjugator.conjugate("finir")!!.tenses.getValue(VerbTense.Present)
+        val forms = table.map { it.form }.toSet()
+        fun offered() = texts().filter { it in forms }
+        fun right() = texts().first { it.endsWith(" …") }.removeSuffix(" …").let { subject -> table.first { plain(it.pronoun) == subject }.form }
+        assertEquals(3, offered().size, "${texts()}")
+        assertTrue(right() in offered() && !shows("Show answer"), "${texts()}")
+        press(right())
+        waitForIdle()
+        assertTrue(shows("Right"))
+        press("Next")
+        waitForIdle()
+        assertEquals(1, container.activityProgress.totals.value.conjugationRight)
+
+        // A wrong one is explained, and can't be counted as right. The round is the same once the app comes back.
+        val before = offered()
+        leaveAndComeBack(closed = true)
+        waitUntil(timeoutMillis = 30_000) { shows("2 of 6") }
+        assertEquals(before, offered())
+        val wrong = offered().first { it != right() }
+        press(wrong)
+        waitForIdle()
+        assertTrue(shows("Not quite") && texts().any { it.startsWith("That form goes with ") } && !shows("Count it as right"), "${texts()}")
+        press("Next")
+        waitForIdle()
+
+        press("Type the answers instead")
+        waitForIdle()
+        assertTrue(shows("Type the French") && shows("Show answer"), "${texts()}")
+        press("Show answer")
+        waitForIdle()
+        press("Next")
+        waitForIdle()
+        assertTrue(shows("Type the French"), "for the rest of the round")
+    }
+
+    /** As someone who has practised before, or chose to type. */
+    private fun typing(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) {
+        container.conjugationSetup.update { it.copy(length = 10, choosing = false) }
+        play(page, test = test)
+    }
+
     private fun pastThePresent(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) {
         container.lessonProgress.mark("a1-verbs", true)
-        play(page, test = test)
+        typing(page, test)
     }
 }

@@ -107,10 +107,13 @@ import app.ouilearn.ui.res.conj_all_tenses
 import app.ouilearn.ui.res.conj_all_tenses_line
 import app.ouilearn.ui.res.conj_answer_card
 import app.ouilearn.ui.res.conj_answer_card_help
+import app.ouilearn.ui.res.conj_answer_choose
+import app.ouilearn.ui.res.conj_answer_choose_help
 import app.ouilearn.ui.res.conj_answer_title
 import app.ouilearn.ui.res.conj_answer_typing
 import app.ouilearn.ui.res.conj_answer_typing_help
 import app.ouilearn.ui.res.conj_card_both_ways
+import app.ouilearn.ui.res.conj_card_choose
 import app.ouilearn.ui.res.conj_card_common
 import app.ouilearn.ui.res.conj_card_endless
 import app.ouilearn.ui.res.conj_card_every_tense
@@ -186,7 +189,7 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
                 lines = listOfNotNull(if (choices.tensesPicked) null else tenseNames(tenses), detailLine(
                     if (choices.mode == ConjugationMode.Translate) directionName(choices.direction) else null,
                     stringResource(if (choices.commonVerbsFirst(level)) Res.string.conj_card_common else Res.string.conj_card_levels),
-                    stringResource(if (choices.typing) Res.string.conj_card_typed else Res.string.conj_card_flip),
+                    stringResource(if (!choices.typing) Res.string.conj_card_flip else if (vm.choosesFirst) Res.string.conj_card_choose else Res.string.conj_card_typed),
                     lengthName(vm.length),
                 )),
                 label = if (choices.tensesPicked) Res.string.trainer_last_choice else Res.string.trainer_at_level,
@@ -477,8 +480,11 @@ internal fun ConjugationSetupPage(vm: ConjugationViewModel) {
             }
         }
         SetupTitle(stringResource(Res.string.conj_answer_title))
-        OptionRow(stringResource(Res.string.conj_answer_typing), stringResource(Res.string.conj_answer_typing_help), choices.typing) {
-            vm.update { it.copy(typing = true) }
+        OptionRow(stringResource(Res.string.conj_answer_choose), stringResource(Res.string.conj_answer_choose_help), vm.choosesFirst) {
+            vm.update { it.copy(typing = true, choosing = true) }
+        }
+        OptionRow(stringResource(Res.string.conj_answer_typing), stringResource(Res.string.conj_answer_typing_help), choices.typing && !vm.choosesFirst) {
+            vm.update { it.copy(typing = true, choosing = false) }
         }
         OptionRow(stringResource(Res.string.conj_answer_card), stringResource(Res.string.conj_answer_card_help), !choices.typing) {
             vm.update { it.copy(typing = false) }

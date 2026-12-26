@@ -444,7 +444,7 @@ LESSONS = [
                   accept=["Elle a remplacé au pied levé un collègue."],
                   why="« Au pied levé » is without time to prepare. « À main levée » is another phrase: by a show of hands, or freehand."),
             build("Ils sont arrivés à l'improviste.", "They arrived unexpectedly.", extra=["imprévu"],
-                  why="« À l'improviste » is fixed. « Imprévu » is an adjective: « une visite imprévue »."),
+                  why="« À l'improviste » is fixed. « Imprévu » is an adjective (« une visite imprévue ») or a noun, « un imprévu », something you didn't expect."),
             translate("He accepted reluctantly.", "Il a accepté à contrecœur.",
                       accept=["Il a accepté à regret.", "Il a accepté du bout des lèvres.", "Il a accepté à son corps défendant.", "Il a accepté de mauvaise grâce.",
                               "Il a accepté de mauvais gré.", "Il a accepté à reculons.", "Il a accepté malgré lui.",

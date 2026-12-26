@@ -1133,7 +1133,7 @@ LESSONS = [
                   ["Oui, elle a la langue bien pendue.", "Oui, elle a un cœur de pierre.", "Oui, elle est sur son trente-et-un."], "Oui, elle a la langue bien pendue.",
                   "Yes, she's quite a talker.", "A tongue that hangs well is one that talks easily. « Un cœur de pierre » is no pity, and « sur son trente-et-un » is about clothes."),
             build("Mon oncle a les pieds sur terre.", "My uncle is down-to-earth.", extra=["la"],
-                  why="In this idiom, « terre » has no article. « Sur la terre » would be on the planet."),
+                  why="In this idiom, « terre » has no article. « Sur la terre » would only mean on the ground."),
             build("Il a un cœur de pierre.", "He has a heart of stone.", extra=["est"],
                   why="The heart is something he has, so the verb is « avoir ». With « est », he would be the heart."),
             translate("What's he like?", "Il est comment ?",

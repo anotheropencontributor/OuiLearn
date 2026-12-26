@@ -35,12 +35,15 @@ class DeckInstaller(private val db: OuiDatabase) {
 
     suspend fun install(deck: Deck, now: Long = nowMillis()) = db.writeTransaction {
         val incoming = deck.entries.map { it.toEntity(deck.id, custom = false, now) }
-        // An update changes a few hundred of some twenty thousand entries, and writing the rest again
-        // took most of its time; an entry that is the same, apart from when it was written, stays.
+        // Writing takes most of an update's time, so an entry that is the same, apart from when it was
+        // written, stays. An upsert tries to insert first and fails on each entry that is there, which
+        // takes far longer than the update after it.
         incoming.chunked(CHUNK).forEach { chunk ->
             val stored = db.entries().getAll(chunk.map { it.id }).associateBy { it.id }
             val changed = chunk.filter { stored[it.id]?.copy(updatedAt = it.updatedAt) != it }
-            if (changed.isNotEmpty()) db.entries().upsert(changed)
+            val (known, new) = changed.partition { it.id in stored }
+            if (known.isNotEmpty()) db.entries().update(known)
+            if (new.isNotEmpty()) db.entries().upsert(new)
         }
         incoming.chunked(CHUNK).forEach { chunk -> db.cards().insertIfMissing(chunk.flatMap { newCards(it.id) }) }
 

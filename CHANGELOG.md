@@ -4,18 +4,18 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.1.0 (versionCode 30)
 
-Nearly every word from beginner to upper intermediate (CEFR levels A1–B2) now has an example sentence, and many more show synonyms and opposites, which open with a tap. A list of words from your class can become cards. Browse has a place for expressions, and the search finds small words, plurals, and whole phrases. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
+Nearly every word, from beginner to advanced (CEFR levels A1–C2), now has an example sentence, and many more show synonyms and opposites, which open with a tap. A list of words from your class can become cards. Browse has a place for expressions, and the search finds small words, plurals, and whole phrases. The words, expressions, lessons, and reading texts were checked again. Your progress stays as it is.
 
 If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://github.com/anotheropencontributor/OuiLearn/releases/tag/v2.0.0) first. Those versions can't open your progress once a newer one has.
 
 ### Words and expressions
 
-- About 5,000 more words have an example sentence with its translation.
-- More than 500 words that had no synonyms now show some, and nearly 800 that had no opposites do too. A synonym you type counts as another way to say it.
+- About 17,500 more words have an example sentence with its translation.
+- More than 3,000 words that had no synonyms now show some, and nearly 2,500 that had no opposites do too. A synonym you type counts as another way to say it.
 - Meanings that were unclear, incomplete, or in an unhelpful order are corrected at every level.
 - Synonyms and opposites that didn't fit are gone, so a typed answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
-- 17 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, these cards pause. Your progress is kept, and **Include this word** on a card's page starts its reviews again.
+- 50 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, these cards pause. Your progress is kept, and **Include this word** on a card's page starts its reviews again.
 
 ### Word pages
 
@@ -54,6 +54,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Twelve cards, such as « brouter » and « levrette », showed a meaning like that before. It is now hidden until you turn the setting on. Your progress on these cards stays the same.
 - While the setting is off, a word that is easily taken the wrong way says so on its card. On the word's page, a tap on that line opens the setting.
 - Typed as an answer, an explicit meaning of the word itself counts as right whether the setting is on or off.
+- A search for an everyday word no longer lists a crude one because it is its synonym or differs from it only by an accent.
 - More neutral meanings are on their cards and always show, such as « les règles » and « faire l'amour ».
 
 ### Studying and lessons

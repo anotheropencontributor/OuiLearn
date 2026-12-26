@@ -513,10 +513,18 @@ class BrowseViewModel(
         // first letters of one: « put » must not list « putain », nor « mer » « merdique ». A form that
         // is also a form of an ordinary word (« fous », crazy) is a search for that word, not for « foutre ».
         val ordinaryForm = lookup.entries.any { it.id !in lookup.partial && it.id !in idx.unlistedIds }
+        // Accents are left out of a search, but « monte », goes up, is no search for the crude « monté », nor
+        // « troublé » for a crude word that means "trouble".
+        val ordinaryAsTyped by lazy(LazyThreadSafetyMode.NONE) {
+            marker.lookup(f.query, suggestions = false, strictAccents = true).entries.any { it.id !in idx.unlistedIds }
+        }
+        val hasAccents = BrowseSearch.normalize(f.query, strictAccents = true) != BrowseSearch.normalize(f.query, strictAccents = false)
+        fun onlyWithoutAccents(row: EntryRow) = !search.isExactly(row.term) &&
+            (hasAccents || search.isWhole(BrowseSearch.normalize(row.term, strictAccents = false))) && ordinaryAsTyped
         fun listed(row: EntryRow) = when {
             // A lesson's or mistake's sentence isn't a word: it is found by searching for it, once started.
             row.type == EntryType.Sentence.name -> !search.isEmpty && (started(row) || search.isWhole(textOf(row)))
-            else -> !leftOut(row) || search.isWhole(textOf(row)) ||
+            else -> !leftOut(row) || (search.isWhole(textOf(row)) && !onlyWithoutAccents(row)) ||
                 (row.id in formRank && row.id !in lookup.partial && !ordinaryForm)
         }
 

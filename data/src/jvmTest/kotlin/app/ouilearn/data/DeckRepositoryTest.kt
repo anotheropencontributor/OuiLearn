@@ -31,6 +31,7 @@ import app.ouilearn.core.deck.Register
 import app.ouilearn.core.gender.NounGender
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Flag
 import app.ouilearn.data.db.OuiDatabase
@@ -46,6 +47,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -517,6 +519,26 @@ class DeckRepositoryTest {
             }
         }
         assertTrue(checked > 20_000)
+    }
+
+    @Test
+    fun anUnlistedWordIsNotFoundByItsSynonymsOrTags() {
+        val word = Entry(id = "x", type = EntryType.Word, level = Level.B1, term = "vroude", en = listOf("squibbler"), synonyms = listOf(Alternative("zorglub")), tags = listOf("fréquence"))
+        assertTrue(BrowseSearch("zorglub").isWhole(SearchTexts.of(word)))
+        val unlisted = word.copy(unlisted = true)
+        for (text in listOf(SearchTexts.of(unlisted), SearchTexts.accentedOf(DeckParser.encodeEntry(unlisted)))) {
+            assertFalse(BrowseSearch("zorglub").matches(text))
+            assertFalse(BrowseSearch("fréquence").matches(text))
+            assertTrue(BrowseSearch("vroude").isWhole(text))
+            assertTrue(BrowseSearch("squibbler").isWhole(text))
+        }
+        val sentence = Entry(
+            id = "ls-x", type = EntryType.Sentence, level = Level.A1, term = "Tu veux du pain ?", en = listOf("Do you want some bread?"),
+            synonyms = listOf(Alternative("Vous voulez du pain ?")), unlisted = true,
+        )
+        for (text in listOf(SearchTexts.of(sentence), SearchTexts.accentedOf(DeckParser.encodeEntry(sentence)))) {
+            assertTrue(BrowseSearch("vous voulez du pain").matches(text))
+        }
     }
 
     /**

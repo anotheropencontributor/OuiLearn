@@ -13,6 +13,7 @@ package app.ouilearn.data
 
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
 import app.ouilearn.data.db.OuiDatabase
@@ -75,14 +76,21 @@ class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLi
 
         private val SEARCH_FIELDS_JSON = Json { ignoreUnknownKeys = true }
 
-        /** What Browse searches in an entry; without [accents] unless the learner asked for them (see [accented]). */
+        /**
+         * What Browse searches in an entry; without [accents] unless the learner asked for them (see [accented]).
+         * An unlisted word isn't found by its synonyms or its tags: « sein » is no search for a crude word that means
+         * the same, nor « fréquence » for all of them. A lesson's sentence is unlisted too, and is
+         * still found by the other sentences that say the same.
+         */
         fun of(entry: Entry, accents: Boolean = false): String = buildList {
             add(entry.term)
             addAll(entry.feminine)
             addAll(entry.en)
             entry.variants.forEach { add(it.term) }
-            entry.synonyms.forEach { add(it.term) }
-            addAll(entry.tags)
+            if (!entry.unlisted || entry.type == EntryType.Sentence) {
+                entry.synonyms.forEach { add(it.term) }
+                addAll(entry.tags)
+            }
         }.joinToString(" | ") { BrowseSearch.normalize(it, strictAccents = accents) }
 
         /** [of] with accents, from an entry's json, decoding only the fields it reads. */
@@ -97,8 +105,10 @@ class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLi
                 addAll(e.feminine)
                 addAll(e.en)
                 e.variants.forEach { add(it.term) }
-                e.synonyms.forEach { add(it.term) }
-                addAll(e.tags)
+                if (!e.unlisted || e.type == EntryType.Sentence) {
+                    e.synonyms.forEach { add(it.term) }
+                    addAll(e.tags)
+                }
             }
         }
     }
@@ -132,12 +142,14 @@ class ExplicitMeanings(val meanings: List<String>) {
 /** The fields of an entry's json that Browse searches (see [SearchTexts.of]). */
 @Serializable
 private class SearchFields(
+    val type: EntryType,
     val term: String,
     val en: List<String> = emptyList(),
     val feminine: List<String> = emptyList(),
     val variants: List<SearchAlternative> = emptyList(),
     val synonyms: List<SearchAlternative> = emptyList(),
     val tags: List<String> = emptyList(),
+    val unlisted: Boolean = false,
 )
 
 @Serializable

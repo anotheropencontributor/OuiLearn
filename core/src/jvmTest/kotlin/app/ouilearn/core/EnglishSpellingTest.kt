@@ -233,16 +233,17 @@ class EnglishSpellingTest {
 
         /** The French ones are quoted in a note without « ». */
         val ALWAYS_S = """
-            advertise advertised advertises advertising advisable advise advised advises advising anise appraise arise
-            arises arising assises braise braised bruise chastise circumcise comprise comprised comprises compromise
-            compromised compromising concise cruise cruising demise despise despised despises devise devised devises
-            devising disable disguise disguised disguises disguising enterprise enterprising excise exercise exercised
-            exercises exercising exorcise expertise franchise guise imprecise improvisation improvise improvised
-            improvising incise likewise louise malaise marquise mayonnaise merchandise merchandising noise otherwise
-            paradise porpoise praise praised praises praising precise premise premises promise promised promises
-            promising raise raised raises raising revise revised revises revising rise rises rising sunrise supervise
-            supervised supervises supervising surmise surprise surprised surprises surprising televise tortoise
-            treatise turquoise uncompromising unwise uprising vise wise
+            advertise advertised advertises advertising advisable advise advised advises advising anise appraise
+            arise arises arising assises braise braised bruise bruised chastise circumcise circumcised comprise
+            comprised comprises compromise compromised compromising concise cruise cruising demise despise despised
+            despises devise devised devises devising disable disguise disguised disguises disguising enterprise
+            enterprising excise exercise exercised exercises exercising exorcise expertise franchise guise imprecise
+            improvisation improvise improvised improvising incise likewise louise malaise marquise mayonnaise
+            merchandise merchandising noise otherwise paradise porpoise praise praised praises praising precise
+            premise premises promise promised promises promising raise raised raises raising revise revised revises
+            revising rise rises rising sunrise supervise supervised supervises supervising surmise surprise surprised
+            surprises surprising televise televised tortoise treatise turquoise uncompromising unwise uprising vise
+            wise
             aise chaise contredise crise emprise française françoise gourmandises grise insoumise marseillaise
             mauvaise mise mises mouise prise prises reprise reprises siamoises signalisation églises
         """.trim().split(Regex("\\s+")).toSet()

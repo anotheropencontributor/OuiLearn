@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 10,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -29877,6 +29877,271 @@
    }
   },
   {
+   "id": "c1-cause-shades",
+   "level": "C1",
+   "title": "Shades of cause",
+   "title_fr": "Les nuances de la cause",
+   "goal": "Say why, and show what you think of the reason.",
+   "goal_fr": "Dire pourquoi en montrant ce qu'on pense de la raison.",
+   "tip": "« Parce que » gives a cause and nothing more. Other connectors judge it as well. « Sous prétexte que » says the reason is only an excuse, « à force de » that something was done again and again until it had a result, and « d'autant plus que » (all the more because) that one reason makes another stronger. « Ce n'est pas que » (it's not that) turns a reason down before you give the real one, so it takes the subjonctif (subjunctive). « Sous prétexte que » and « d'autant plus que » take the indicatif (the usual form), and « à force de » an infinitive or a noun.",
+   "words": [
+    "sous-pretexte-que",
+    "a-force-de",
+    "ce-n-est-pas-que",
+    "d-autant-plus-que",
+    "pour-avoir-participe"
+   ],
+   "phrases": [
+    {
+     "fr": "Il est parti tôt sous prétexte qu'il avait mal à la tête.",
+     "en": "He left early, using a headache as an excuse.",
+     "note": "« Parce que » would simply give the reason. « Sous prétexte que » says you don't quite believe it."
+    },
+    {
+     "fr": "À force de répéter, elle connaît son texte par cœur.",
+     "en": "She has rehearsed so much that she knows her lines by heart."
+    },
+    {
+     "fr": "Ce n'est pas que ce soit difficile, mais c'est long.",
+     "en": "It's not that it's difficult, but it takes a long time."
+    },
+    {
+     "fr": "C'est d'autant plus surprenant qu'il n'avait rien dit.",
+     "en": "It's all the more surprising because he hadn't said anything."
+    },
+    {
+     "fr": "Il a été condamné pour avoir volé un tableau.",
+     "en": "He was convicted of stealing a painting."
+    },
+    {
+     "fr": "Faute d'avoir réservé, nous avons mangé debout.",
+     "en": "As we hadn't booked, we ate standing up.",
+     "note": "« Faute de » says that something was missing or wasn't done."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Reasons you turn down",
+     "title_fr": "Écarter une raison",
+     "text": "« Ce n'est pas que » is right anywhere. « Non que » and « non pas que » say the same in a more formal way, mostly in writing. All three take the subjonctif. The real reason comes next, after « mais » or « c'est que ».",
+     "examples": [
+      {
+       "fr": "Elle se tait, non qu'elle soit timide, mais par prudence.",
+       "en": "She says nothing, not because she's shy, but to be careful."
+      },
+      {
+       "fr": "Non que je doute de sa parole, mais je préfère vérifier.",
+       "en": "Not that I doubt his word, but I'd rather check."
+      },
+      {
+       "fr": "Ce n'est pas que nous manquions d'idées, c'est que nous manquons d'argent.",
+       "en": "It's not that we're short of ideas, it's that we're short of money."
+      }
+     ]
+    },
+    {
+     "title": "Before a noun or an infinitive",
+     "title_fr": "Devant un nom ou un infinitif",
+     "text": "« À force de » also takes a noun: « à force de patience » (through sheer patience). « Sous prétexte de » takes an infinitive when both verbs have the same subject. For thanks, praise, and blame, use « pour » + « avoir » or « être » + past participle.",
+     "examples": [
+      {
+       "fr": "À force de patience, il a apprivoisé le chat.",
+       "en": "Through sheer patience, he tamed the cat."
+      },
+      {
+       "fr": "Elle m'a retenu une heure sous prétexte de demander un conseil.",
+       "en": "She kept me for an hour on the pretext of asking for advice."
+      },
+      {
+       "fr": "Il a reçu une médaille pour avoir sauvé un enfant.",
+       "en": "He got a medal for saving a child."
+      }
+     ]
+    },
+    {
+     "title": "All the more, all the less",
+     "title_fr": "D'autant plus, d'autant moins",
+     "text": "« D'autant plus… que » goes round an adjective, an adverb, or « de » + a noun. « D'autant plus que » can also follow a whole clause, after a comma. « D'autant moins » is the same idea with less, and « d'autant que » on its own just adds a further reason.",
+     "examples": [
+      {
+       "fr": "Je n'ai pas insisté, d'autant plus qu'il était déjà tard.",
+       "en": "I didn't insist, especially as it was already late."
+      },
+      {
+       "fr": "Il a d'autant moins d'excuses qu'on l'avait prévenu.",
+       "en": "He has even less of an excuse because he had been warned."
+      },
+      {
+       "fr": "Prends ton temps, d'autant que rien ne presse.",
+       "en": "Take your time, especially as there's no hurry."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Inès",
+     "fr": "Paul ne vient pas, sous prétexte qu'il a un rapport à finir.",
+     "en": "Paul isn't coming. His excuse is that he has a report to finish."
+    },
+    {
+     "speaker": "Marc",
+     "fr": "À force de refuser, il ne sera plus invité.",
+     "en": "If he keeps saying no, people will stop inviting him."
+    },
+    {
+     "speaker": "Inès",
+     "fr": "Ce n'est pas qu'il soit impoli, mais les soirées le fatiguent.",
+     "en": "It's not that he's rude, but parties tire him out."
+    },
+    {
+     "speaker": "Marc",
+     "fr": "C'est d'autant plus dommage que tout le monde l'aime bien.",
+     "en": "It's all the more of a shame because everyone likes him."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "___ de crier, il a perdu la voix.",
+     "en": "He shouted so much that he lost his voice.",
+     "choices": [
+      "À force",
+      "Faute",
+      "Sous prétexte"
+     ],
+     "answer": "À force",
+     "why": "« À force de » says that repeating something had a result. « Faute de crier » would mean because he didn't shout, and « sous prétexte de crier » that shouting was his excuse."
+    },
+    {
+     "type": "gap",
+     "fr": "Ce n'est pas que le film ___ mauvais, mais il est trop long.",
+     "en": "It's not that the film is bad, but it's too long.",
+     "choices": [
+      "soit",
+      "est",
+      "sera"
+     ],
+     "answer": "soit",
+     "why": "« Ce n'est pas que » turns a reason down, so the verb is in the subjonctif. « Est » and « sera » would present it as a fact."
+    },
+    {
+     "type": "gap",
+     "fr": "Il refuse de payer, ___ que le café était froid.",
+     "en": "He refuses to pay, using the cold coffee as an excuse.",
+     "choices": [
+      "sous prétexte",
+      "à force",
+      "faute"
+     ],
+     "answer": "sous prétexte",
+     "why": "« Sous prétexte que » shows that you find the reason weak. « À force » and « faute » take « de », never « que ».",
+     "accept": [
+      "au prétexte",
+      "sous le prétexte"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Je suis d'autant plus inquiète ___ son téléphone est éteint.",
+     "en": "I'm all the more worried because his phone is switched off.",
+     "choices": [
+      "que",
+      "parce que",
+      "car"
+     ],
+     "answer": "que",
+     "why": "« D'autant plus » and « que » work as a pair, and « que » is enough to mean because. « Parce que » and « car » would break the pair."
+    },
+    {
+     "type": "reply",
+     "line": "Pourquoi a-t-il eu une amende ?",
+     "line_en": "Why did he get a fine?",
+     "choices": [
+      "Pour avoir garé sa voiture devant l'hôpital.",
+      "Pour que sa voiture soit garée devant l'hôpital.",
+      "Pour garer sa voiture devant l'hôpital."
+     ],
+     "answer": "Pour avoir garé sa voiture devant l'hôpital.",
+     "en": "For parking in front of the hospital.",
+     "why": "« Pour avoir » + past participle gives the reason for a fine, a prize, or thanks. « Pour garer » and « pour que » give an aim: in order to park."
+    },
+    {
+     "type": "reply",
+     "line": "Tu n'aimes pas cuisiner ?",
+     "line_en": "Don't you like cooking?",
+     "choices": [
+      "Ce n'est pas que je n'aime pas ça, mais je manque de temps.",
+      "D'autant plus que je n'aime pas ça, alors je n'ai jamais le temps.",
+      "À force de cuisiner, je n'ai jamais appris."
+     ],
+     "answer": "Ce n'est pas que je n'aime pas ça, mais je manque de temps.",
+     "en": "It's not that I don't like it, but I'm short of time.",
+     "why": "« Ce n'est pas que » sets one reason aside, then « mais » gives the real one. « D'autant plus que » adds to something already said, and « à force de cuisiner » would explain why you did learn."
+    },
+    {
+     "type": "build",
+     "en": "It's not that it's difficult, but it takes a long time.",
+     "answer": "Ce n'est pas que ce soit difficile, mais c'est long.",
+     "extra": [
+      "est"
+     ],
+     "why": "After « ce n'est pas que », the verb is in the subjonctif: « ce soit ». The real reason, after « mais », is a fact: « c'est long »."
+    },
+    {
+     "type": "build",
+     "en": "As we hadn't booked, we ate standing up.",
+     "answer": "Faute d'avoir réservé, nous avons mangé debout.",
+     "extra": [
+      "pas"
+     ],
+     "why": "« Faute de » already says that something wasn't done, so there's no « pas ». « Avoir » + past participle puts it before the meal."
+    },
+    {
+     "type": "translate",
+     "en": "He was punished for lying.",
+     "answer": "Il a été puni pour avoir menti.",
+     "accept": [
+      "On l'a puni pour avoir menti.",
+      "Il s'est fait punir pour avoir menti.",
+      "Il a été puni parce qu'il avait menti.",
+      "Il a été puni parce qu'il a menti.",
+      "Il a été puni car il avait menti.",
+      "Il a été puni car il a menti.",
+      "On l'a puni parce qu'il avait menti.",
+      "On l'a puni parce qu'il a menti.",
+      "Il s'est fait punir parce qu'il avait menti.",
+      "Il a été sanctionné pour avoir menti.",
+      "Il fut puni pour avoir menti."
+     ],
+     "why": "The reason for a punishment is « pour » + « avoir » or « être » + past participle. « Pour mentir » would mean in order to lie."
+    }
+   ],
+   "situations": [
+    "cause",
+    "apologise"
+   ],
+   "mistakes": [
+    "subjonctif"
+   ],
+   "families": [
+    "cause and result"
+   ],
+   "after": [
+    "c1-connectors",
+    "c1-subjunctive"
+   ],
+   "practice": {
+    "linking": [
+     "sous-pretexte-que",
+     "a-force-de",
+     "non-que",
+     "d-autant-plus-que",
+     "faute-de"
+    ]
+   }
+  },
+  {
    "id": "c1-essay",
    "level": "C1",
    "title": "Write an argued essay",
@@ -30338,6 +30603,267 @@
    }
   },
   {
+   "id": "c1-synthesis",
+   "level": "C1",
+   "title": "Write a synthesis of two texts",
+   "title_fr": "Rédiger une synthèse de documents",
+   "goal": "Bring two texts together in one neutral summary, as the DALF C1 exam asks.",
+   "goal_fr": "Réunir deux textes en un seul résumé neutre, comme au DALF C1.",
+   "tip": "A « synthèse » turns several documents into one new text. Build it by idea, not by document: when both authors deal with the same point, put them in the same paragraph. Say who thinks what (« selon le premier article », « l'auteure du second document »), use your own words, and add no opinion or fact of your own, so « je » and « à mon avis » stay out. The DALF C1 exam then asks for an essay, and that is the place for your opinion.",
+   "words": [
+    "lx-document-noun",
+    "lx-auteur-noun",
+    "lx-souligner-verb",
+    "lx-opposer-verb",
+    "lx-commun-adj"
+   ],
+   "phrases": [
+    {
+     "fr": "Les deux documents abordent la question du télétravail.",
+     "en": "Both documents deal with the question of remote work."
+    },
+    {
+     "fr": "Selon le premier article, la mesure est un succès.",
+     "en": "According to the first article, the measure is a success."
+    },
+    {
+     "fr": "Le second texte est plus nuancé.",
+     "en": "The second text takes a more balanced view.",
+     "note": "« Second » is usual when there are only two."
+    },
+    {
+     "fr": "Les deux auteurs s'accordent sur un point.",
+     "en": "The two authors agree on one point."
+    },
+    {
+     "fr": "Leurs avis divergent sur les causes.",
+     "en": "Their views differ on the causes."
+    },
+    {
+     "fr": "L'un insiste sur le coût, l'autre sur les bénéfices.",
+     "en": "One stresses the cost, the other the benefits."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Say whose idea it is",
+     "title_fr": "Attribuer une idée",
+     "text": "Every idea in a synthesis needs an owner. « Selon », « d'après », and « pour » + the author open the sentence. A well-chosen verb does the rest: « constater » (to note), « souligner » (to stress), « déplorer » (to deplore). It shows the author's attitude, so you don't show yours.",
+     "examples": [
+      {
+       "fr": "D'après l'auteure, le problème est ancien.",
+       "en": "According to the author, the problem isn't new."
+      },
+      {
+       "fr": "Pour le journaliste, la loi arrive trop tard.",
+       "en": "In the journalist's view, the law comes too late."
+      },
+      {
+       "fr": "Le rapport constate une nette amélioration.",
+       "en": "The report notes a clear improvement.",
+       "accept": [
+        "Le rapport constate une amélioration nette."
+       ]
+      },
+      {
+       "fr": "Les deux textes déplorent le manque de moyens.",
+       "en": "Both texts deplore the lack of resources."
+      }
+     ]
+    },
+    {
+     "title": "Set the documents side by side",
+     "title_fr": "Confronter les documents",
+     "text": "« Tous deux » (both) marks what the documents share. « Tandis que » and « alors que » (whereas), « quant à » (as for), and « à l'inverse » (conversely) mark what sets them apart.",
+     "examples": [
+      {
+       "fr": "Tous deux s'inquiètent pour l'avenir des petits commerces.",
+       "en": "Both are worried about the future of small shops."
+      },
+      {
+       "fr": "Quant au second article, il donne la parole aux habitants.",
+       "en": "As for the second article, it lets the residents speak."
+      },
+      {
+       "fr": "Le rapport est optimiste, alors que l'enquête l'est beaucoup moins.",
+       "en": "The report is optimistic, whereas the survey is much less so."
+      },
+      {
+       "fr": "À l'inverse, le sociologue y voit une chance.",
+       "en": "Conversely, the sociologist sees it as an opportunity."
+      }
+     ]
+    },
+    {
+     "title": "Use your own words",
+     "title_fr": "Reformuler",
+     "text": "Changing one word for another isn't enough. Change the shape of the sentence too: turn a verb into a noun, make an active sentence passive, or replace three examples with the word that covers them all.",
+     "examples": [
+      {
+       "fr": "La hausse des loyers inquiète les étudiants.",
+       "en": "The rise in rents worries students.",
+       "note": "The text said: « les étudiants ont peur, car les loyers augmentent »."
+      },
+      {
+       "fr": "Les transports en commun manquent de moyens.",
+       "en": "Public transport is short of money.",
+       "note": "« Les transports en commun » covers « les bus, les trams et les trains »."
+      },
+      {
+       "fr": "Le projet est contesté par les habitants.",
+       "en": "The project is opposed by the residents.",
+       "note": "The text said: « les habitants contestent le projet »."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Étudiant",
+     "fr": "J'ai résumé le premier texte, puis le second. Ça va ?",
+     "en": "I summarised the first text, then the second. Is that all right?"
+    },
+    {
+     "speaker": "Professeure",
+     "fr": "Pas tout à fait : regroupez plutôt les idées communes.",
+     "en": "Not quite. Group the shared ideas together instead.",
+     "accept": [
+      "Pas tout à fait : regroupez les idées communes plutôt."
+     ]
+    },
+    {
+     "speaker": "Étudiant",
+     "fr": "Et je peux dire avec quel auteur je suis d'accord ?",
+     "en": "And can I say which author I agree with?"
+    },
+    {
+     "speaker": "Professeure",
+     "fr": "Non, une synthèse reste neutre. Gardez votre avis pour l'essai.",
+     "en": "No, a synthesis stays neutral. Keep your opinion for the essay."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Les deux articles se ___ sur ce point.",
+     "en": "The two articles agree on this point.",
+     "choices": [
+      "rejoignent",
+      "contredisent",
+      "distinguent"
+     ],
+     "answer": "rejoignent",
+     "why": "« Se rejoindre » is literally to meet, so here to agree. « Se contredire » and « se distinguer » would mark a difference.",
+     "accept": [
+      "recoupent",
+      "retrouvent"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Le premier texte critique la mesure, ___ que le second la défend.",
+     "en": "The first text criticises the measure, whereas the second defends it.",
+     "choices": [
+      "tandis",
+      "malgré",
+      "selon"
+     ],
+     "answer": "tandis",
+     "why": "« Tandis que » sets two facts side by side. « Malgré » and « selon » go before a noun, not before « que ».",
+     "accept": [
+      "alors"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "L'auteure ___ en doute les chiffres officiels.",
+     "en": "The author casts doubt on the official figures.",
+     "choices": [
+      "met",
+      "fait",
+      "prend"
+     ],
+     "answer": "met",
+     "why": "The set phrase is « mettre en doute ». « Faire » and « prendre » don't go with « en doute ».",
+     "accept": [
+      "remet"
+     ]
+    },
+    {
+     "type": "reply",
+     "line": "Que disent les deux documents sur les loyers ?",
+     "line_en": "What do the two documents say about rents?",
+     "choices": [
+      "Tous deux constatent une hausse, mais ils l'expliquent différemment.",
+      "À mon avis, la hausse est scandaleuse, et les deux auteurs ont bien raison.",
+      "Le premier a tort, et le second aussi."
+     ],
+     "answer": "Tous deux constatent une hausse, mais ils l'expliquent différemment.",
+     "en": "Both note a rise, but they explain it differently.",
+     "why": "A synthesis reports what the documents say and compares them. The other two answers give an opinion."
+    },
+    {
+     "type": "reply",
+     "line": "En quoi les deux articles diffèrent-ils ?",
+     "line_en": "How do the two articles differ?",
+     "choices": [
+      "Le premier décrit les faits, le second propose des solutions.",
+      "Le premier décrit les faits, et le second les décrit lui aussi.",
+      "Je les ai lus tous les deux hier soir."
+     ],
+     "answer": "Le premier décrit les faits, le second propose des solutions.",
+     "en": "The first describes the facts, the second suggests solutions.",
+     "why": "The question asks for a difference. The second answer gives something they share, and the third only says that you've read them."
+    },
+    {
+     "type": "build",
+     "en": "One stresses the cost, the other the benefits.",
+     "answer": "L'un insiste sur le coût, l'autre sur les bénéfices.",
+     "extra": [
+      "autres"
+     ],
+     "why": "« L'un… l'autre » sets two people or two texts side by side. The verb isn't repeated in the second half."
+    },
+    {
+     "type": "build",
+     "en": "Their views differ on the causes.",
+     "answer": "Leurs avis divergent sur les causes.",
+     "extra": [
+      "leur"
+     ],
+     "why": "There are several views, so « leurs avis ». « Diverger » takes « sur » for the point of disagreement."
+    },
+    {
+     "type": "translate",
+     "en": "The two authors agree on one point.",
+     "answer": "Les deux auteurs s'accordent sur un point.",
+     "accept": [
+      "Les deux auteurs sont d'accord sur un point.",
+      "Les deux auteurs s'entendent sur un point.",
+      "Les deux auteurs se rejoignent sur un point.",
+      "Les deux auteurs tombent d'accord sur un point.",
+      "Les deux auteures s'accordent sur un point.",
+      "Les deux autrices s'accordent sur un point.",
+      "Les deux auteures sont d'accord sur un point.",
+      "Les deux autrices sont d'accord sur un point."
+     ],
+     "why": "« S'accorder sur » is the more formal way to say « être d'accord sur »."
+    }
+   ],
+   "situations": [
+    "contrast",
+    "topic"
+   ],
+   "after": [
+    "c1-reporting-verbs"
+   ],
+   "practice": {
+    "topics": [
+     "news"
+    ]
+   }
+  },
+  {
    "id": "c1-slang",
    "level": "C1",
    "title": "Understand slang and verlan",
@@ -30572,6 +31098,264 @@
      "slang"
     ]
    }
+  },
+  {
+   "id": "c1-adjective-place",
+   "level": "C1",
+   "title": "Adjectives that change meaning",
+   "title_fr": "La place de l'adjectif",
+   "goal": "Put an adjective before or after the noun, depending on what you mean.",
+   "goal_fr": "Placer l'adjectif avant ou après le nom selon le sens.",
+   "tip": "Most adjectives follow the noun, and a few short ones come before it. Some can do both, and the meaning changes. After the noun, the adjective keeps its literal sense: « un hôpital ancien » is an old hospital, « une chambre propre » a clean room. Before it, the sense is looser: « un ancien hôpital » is a former hospital, « ma propre chambre » my own room. Adjectives that say which kind of thing it is, such as « routier » (of roads) or « ministériel », always follow the noun.",
+   "words": [
+    "lx-ancien-adj",
+    "lx-propre-adj",
+    "lx-pauvre-adj",
+    "lx-seul-adj",
+    "lx-simple-adj"
+   ],
+   "phrases": [
+    {
+     "fr": "C'est un ancien hôpital transformé en hôtel.",
+     "en": "It's a former hospital that has been turned into a hotel."
+    },
+    {
+     "fr": "Elle a enfin sa propre chambre.",
+     "en": "She finally has her own room."
+    },
+    {
+     "fr": "Le pauvre homme a tout perdu.",
+     "en": "The poor man has lost everything.",
+     "note": "You feel sorry for him. « Un homme pauvre » has little money."
+    },
+    {
+     "fr": "Nous avons de bons amis à Québec.",
+     "en": "We have good friends in Quebec City."
+    },
+    {
+     "fr": "C'est une simple formalité.",
+     "en": "It's just a formality.",
+     "note": "« Une formalité simple » would be an easy one."
+    },
+    {
+     "fr": "Un seul témoin a parlé.",
+     "en": "Only one witness spoke."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Four more pairs",
+     "title_fr": "Quatre autres paires",
+     "text": "« Un cher ami » is a dear friend, « un hôtel cher » an expensive hotel. « Un grand homme » is a great man, « un homme grand » a tall one. « Un certain courage » is some courage, « une preuve certaine » proof beyond doubt. « La dernière semaine » ends a series, « la semaine dernière » has just gone by.",
+     "examples": [
+      {
+       "fr": "Mon cher ami, ce restaurant est bien trop cher !",
+       "en": "My dear friend, this restaurant is far too expensive!"
+      },
+      {
+       "fr": "Charles de Gaulle était un homme très grand.",
+       "en": "Charles de Gaulle was a very tall man."
+      },
+      {
+       "fr": "Le Panthéon est dédié aux grands hommes.",
+       "en": "The Panthéon is dedicated to great men."
+      },
+      {
+       "fr": "Il faut un certain courage pour dire non.",
+       "en": "It takes some courage to say no."
+      }
+     ]
+    },
+    {
+     "title": "An impression, or a fact",
+     "title_fr": "Une impression ou un fait",
+     "text": "An adjective that usually follows the noun can move in front when it gives an impression. This is mostly for writing: « une violente tempête », « une agréable soirée ». Nationalities, colours, and shapes normally stay after the noun, and so do adjectives that say which kind of thing it is.",
+     "examples": [
+      {
+       "fr": "Nous avons passé une agréable soirée.",
+       "en": "We spent a pleasant evening.",
+       "accept": [
+        "Nous avons passé une soirée agréable."
+       ]
+      },
+      {
+       "fr": "Une violente tempête a traversé la région.",
+       "en": "A violent storm crossed the region.",
+       "accept": [
+        "Une tempête violente a traversé la région."
+       ]
+      },
+      {
+       "fr": "Le réseau routier est en mauvais état.",
+       "en": "The road network is in poor condition.",
+       "note": "« Routier » says which network. It can't move, and it can't take « très »."
+      }
+     ]
+    },
+    {
+     "title": "De bons amis",
+     "title_fr": "« Des » devient « de »",
+     "text": "Before an adjective and a plural noun, careful French turns « des » into « de », or « d' » before a vowel or a silent h: « de bons amis », « d'excellents résultats ». « Des » stays when the adjective and the noun make up one name: « des petits pois » (peas), « des grands-pères ».",
+     "examples": [
+      {
+       "fr": "Elle a obtenu d'excellents résultats.",
+       "en": "She got excellent results."
+      },
+      {
+       "fr": "Ils ont vécu de belles années ici.",
+       "en": "They spent some wonderful years here.",
+       "accept": [
+        "Ils ont vécu ici de belles années."
+       ]
+      },
+      {
+       "fr": "On a mangé des petits pois du jardin.",
+       "en": "We ate peas from the garden."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Agente",
+     "fr": "Voici l'ancienne école du village.",
+     "en": "This is the former village school."
+    },
+    {
+     "speaker": "Visiteur",
+     "fr": "Les murs sont anciens, mais tout est propre !",
+     "en": "The walls are old, but everything's clean!"
+    },
+    {
+     "speaker": "Agente",
+     "fr": "Et chaque appartement a sa propre entrée.",
+     "en": "And each flat has its own entrance."
+    },
+    {
+     "speaker": "Visiteur",
+     "fr": "Alors, une simple question : est-ce que c'est cher ?",
+     "en": "Then just one question: is it expensive?"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "C'est mon ___ : il enseigne ailleurs maintenant.",
+     "en": "He's my former teacher. He teaches somewhere else now.",
+     "choices": [
+      "ancien professeur",
+      "professeur ancien",
+      "vieux professeur"
+     ],
+     "answer": "ancien professeur",
+     "why": "Before the noun, « ancien » means former. « Vieux » would say that he's old, and after the noun « ancien » describes old things, not people.",
+     "accept": [
+      "ancien prof",
+      "ancien enseignant"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Ils habitent enfin leur ___ : ils ne sont plus locataires.",
+     "en": "They're finally living in their own house. They aren't tenants any more.",
+     "choices": [
+      "propre maison",
+      "maison propre",
+      "maison ancienne"
+     ],
+     "answer": "propre maison",
+     "why": "Before the noun, « propre » means own. After it, it means clean. « Maison ancienne » would be an old house."
+    },
+    {
+     "type": "gap",
+     "fr": "C'est la ___ de vacances : lundi, on reprend.",
+     "en": "It's the last week of the holidays. We're back on Monday.",
+     "choices": [
+      "dernière semaine",
+      "semaine dernière",
+      "semaine passée"
+     ],
+     "answer": "dernière semaine",
+     "why": "Before « semaine », « dernière » means the last of a series. « La semaine dernière » and « la semaine passée » are the week that has just gone by."
+    },
+    {
+     "type": "gap",
+     "fr": "En français soigné : « Ce sont ___ bons amis. »",
+     "en": "In careful French: 'They're good friends.'",
+     "choices": [
+      "de",
+      "des",
+      "les"
+     ],
+     "answer": "de",
+     "why": "In careful French, « des » becomes « de » when the adjective comes before a plural noun. « Des bons amis » is heard in everyday speech, and « les » would mean the good friends."
+    },
+    {
+     "type": "reply",
+     "line": "C'est un homme seul, ton voisin ?",
+     "line_en": "Is your neighbour a lonely man?",
+     "choices": [
+      "Oui, il ne voit presque personne.",
+      "Oui, c'est le seul homme de tout l'immeuble, je crois.",
+      "Non, il est tout seul."
+     ],
+     "answer": "Oui, il ne voit presque personne.",
+     "en": "Yes, he hardly sees anyone.",
+     "why": "After the noun, « seul » means alone or lonely. « Le seul homme » would be the only man, and « non » doesn't go with « tout seul »."
+    },
+    {
+     "type": "reply",
+     "line": "Vous habitez une ancienne ferme ?",
+     "line_en": "Do you live in a former farm?",
+     "choices": [
+      "Oui, il n'y a plus d'animaux depuis longtemps.",
+      "Oui, nous y élevons une centaine de vaches et des poules.",
+      "Oui, elle vient d'être construite."
+     ],
+     "answer": "Oui, il n'y a plus d'animaux depuis longtemps.",
+     "en": "Yes, there haven't been any animals for a long time.",
+     "why": "« Une ancienne ferme » used to be a farm and isn't one any more, so nobody keeps cows there. It can't be a new building either."
+    },
+    {
+     "type": "build",
+     "en": "It's a former hospital that has been turned into a hotel.",
+     "answer": "C'est un ancien hôpital transformé en hôtel.",
+     "extra": [
+      "vieux"
+     ],
+     "why": "« Ancien » goes before the noun to mean former. « Vieux » would only give its age, and it becomes « vieil » before a vowel or a silent h."
+    },
+    {
+     "type": "build",
+     "en": "She finally has her own room.",
+     "answer": "Elle a enfin sa propre chambre.",
+     "extra": [
+      "son"
+     ],
+     "why": "« Propre » goes between « sa » and the noun when it means own. « Chambre » is feminine: « sa »."
+    },
+    {
+     "type": "translate",
+     "en": "Only one witness spoke.",
+     "answer": "Un seul témoin a parlé.",
+     "accept": [
+      "Un témoin seulement a parlé.",
+      "Seul un témoin a parlé.",
+      "Il n'y a qu'un témoin qui a parlé.",
+      "Il n'y a qu'un témoin qui ait parlé.",
+      "Un seul témoin s'est exprimé.",
+      "Il n'y a qu'un seul témoin qui a parlé.",
+      "Il n'y a qu'un seul témoin qui ait parlé.",
+      "Un seul témoin a pris la parole.",
+      "Seulement un témoin a parlé.",
+      "Un seul témoin parla."
+     ],
+     "why": "Before the noun, « seul » means only. « Un témoin seul » would be a witness who was alone."
+    }
+   ],
+   "mistakes": [
+    "de-adjectif"
+   ]
   },
   {
    "id": "c1-participles",
@@ -31302,6 +32086,283 @@
    }
   },
   {
+   "id": "c1-verb-prepositions",
+   "level": "C1",
+   "title": "One verb, two prepositions",
+   "title_fr": "Un verbe, deux prépositions",
+   "goal": "Choose between à and de when the choice changes the verb's meaning.",
+   "goal_fr": "Choisir entre à et de quand le sens du verbe en dépend.",
+   "tip": "With some verbs, the preposition decides the meaning. « Tenir à ses amis » is to care about them, « tenir de sa mère » to take after her. « Manquer de temps » is to be short of time, « manquer à sa parole » to break your word. With a person, « manquer à » turns English round: « tu me manques » is I miss you. « Servir à » says what a thing is for, « servir de » what it is used as. Learn each verb with its preposition and an example. A dictionary treats each pair as a meaning of its own.",
+   "words": [
+    "tenir-a",
+    "manquer-de-nom",
+    "manquer-a",
+    "servir-a",
+    "servir-de"
+   ],
+   "phrases": [
+    {
+     "fr": "Je tiens beaucoup à cette vieille montre.",
+     "en": "I'm very attached to this old watch."
+    },
+    {
+     "fr": "Elle tient de sa grand-mère.",
+     "en": "She takes after her grandmother."
+    },
+    {
+     "fr": "On ne manque de rien ici.",
+     "en": "We have everything we need here.",
+     "accept": [
+      "On ne manque ici de rien."
+     ]
+    },
+    {
+     "fr": "Il a manqué à sa parole.",
+     "en": "He broke his word."
+    },
+    {
+     "fr": "Cette chaise me sert de table de nuit.",
+     "en": "I use this chair as a bedside table."
+    },
+    {
+     "fr": "À quoi sert ce bouton ?",
+     "en": "What's this button for?"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Five more verbs",
+     "title_fr": "Cinq autres verbes",
+     "text": "« Répondre à » is to answer, « répondre de » to vouch for. « Profiter de » is to make the most of something, « profiter à » to be of benefit to someone. « Veiller à » is to make sure, « veiller sur » to watch over. « Traiter quelqu'un de » + a word, usually an insult, is to call them that, and « traiter de » + a subject is to deal with it. « Se passer de » is to do without.",
+     "examples": [
+      {
+       "fr": "Je réponds de lui comme de moi-même.",
+       "en": "I can vouch for him as I would for myself."
+      },
+      {
+       "fr": "Cette réforme profite surtout aux grandes entreprises.",
+       "en": "This reform mostly benefits large companies."
+      },
+      {
+       "fr": "Veillez à fermer la porte à clé.",
+       "en": "Make sure you lock the door."
+      },
+      {
+       "fr": "Il a traité son frère de menteur.",
+       "en": "He called his brother a liar."
+      }
+     ]
+    },
+    {
+     "title": "Before an infinitive",
+     "title_fr": "Devant un infinitif",
+     "text": "« Tenir à » + infinitive is to be keen to do something, and it opens many formal thank-yous. When someone or something else is the subject, use « tenir à ce que » + subjonctif (subjunctive). « Ne pas manquer de » is to be sure to do something. « Tarder à » is to take a long time to do something. « Il me tarde de » is a formal way to say you can't wait to.",
+     "examples": [
+      {
+       "fr": "Je tiens à vous remercier de votre aide.",
+       "en": "I would like to thank you for your help."
+      },
+      {
+       "fr": "Je tiens à ce que tout soit prêt.",
+       "en": "I want everything to be ready."
+      },
+      {
+       "fr": "La réponse tarde à venir.",
+       "en": "The answer is a long time coming."
+      },
+      {
+       "fr": "Il me tarde de vous revoir.",
+       "en": "I can't wait to see you again."
+      }
+     ]
+    },
+    {
+     "title": "When a thing is the subject",
+     "title_fr": "Quand le sujet est une chose",
+     "text": "With a thing as the subject, « tenir à » gives a cause: it is due to. « Échapper à » says that something slips past you, such as a name you can't remember or a detail nobody saw. In Québec, and in parts of France, « échapper » also takes a direct object and means to drop by accident.",
+     "examples": [
+      {
+       "fr": "Le succès du film tient à ses dialogues.",
+       "en": "The film owes its success to its dialogue."
+      },
+      {
+       "fr": "Votre nom m'échappe.",
+       "en": "Your name escapes me."
+      },
+      {
+       "fr": "Ce détail a échappé à tout le monde.",
+       "en": "Nobody noticed that detail."
+      },
+      {
+       "fr": "J'ai échappé mon verre.",
+       "en": "I dropped my glass.",
+       "note": "Québec, and some regions of France. Elsewhere: « j'ai laissé tomber mon verre »."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Juliette",
+     "fr": "Tu tiens vraiment à garder cette armoire ?",
+     "en": "Do you really want to keep this wardrobe?"
+    },
+    {
+     "speaker": "Son père",
+     "fr": "J'y tiens beaucoup : elle vient de ma mère.",
+     "en": "I'm very attached to it. It came from my mother."
+    },
+    {
+     "speaker": "Juliette",
+     "fr": "Mais elle ne sert à rien !",
+     "en": "But it's no use at all!"
+    },
+    {
+     "speaker": "Son père",
+     "fr": "Mais si, elle me sert de bibliothèque.",
+     "en": "Of course it is. I use it as a bookcase."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Ce vieux drap nous sert ___ rideau.",
+     "en": "We use this old sheet as a curtain.",
+     "choices": [
+      "de",
+      "à",
+      "en"
+     ],
+     "answer": "de",
+     "why": "« Servir de » says what a thing is used as. « Servir à » says what it's for: « servir à cacher la fenêtre »."
+    },
+    {
+     "type": "gap",
+     "fr": "Cet outil sert ___ couper le métal.",
+     "en": "This tool is for cutting metal.",
+     "choices": [
+      "à",
+      "de",
+      "en"
+     ],
+     "answer": "à",
+     "why": "« Servir à » + infinitive says what a thing is for. « Servir de » takes a noun."
+    },
+    {
+     "type": "gap",
+     "fr": "Il tient ___ son père : même rire, même caractère.",
+     "en": "He takes after his father: same laugh, same character.",
+     "choices": [
+      "de",
+      "à",
+      "avec"
+     ],
+     "answer": "de",
+     "why": "« Tenir de » is to take after someone. « Tenir à son père » would mean that he's very fond of him."
+    },
+    {
+     "type": "gap",
+     "fr": "Je tiens à ce que tu ___ là.",
+     "en": "I really want you to be there.",
+     "choices": [
+      "sois",
+      "es",
+      "seras"
+     ],
+     "answer": "sois",
+     "why": "« Tenir à ce que » expresses a wish, so it takes the subjonctif. « Es » and « seras » would state a fact."
+    },
+    {
+     "type": "reply",
+     "line": "Pourquoi es-tu si triste ?",
+     "line_en": "Why are you so sad?",
+     "choices": [
+      "Mes enfants me manquent.",
+      "Je manque mes enfants, qui sont partis hier.",
+      "Mes enfants manquent de moi."
+     ],
+     "answer": "Mes enfants me manquent.",
+     "en": "I miss my children.",
+     "why": "The person who is missed is the subject, and « me » is the one who feels it. « Je manque mes enfants » copies the English order, and « manquer de » is to be short of something."
+    },
+    {
+     "type": "reply",
+     "line": "Tu pourrais te passer de ta voiture ?",
+     "line_en": "Could you do without your car?",
+     "choices": [
+      "Non, j'en ai besoin tous les jours.",
+      "Non, elle passe devant chez moi tous les jours à midi.",
+      "Oui, je te la passe demain."
+     ],
+     "answer": "Non, j'en ai besoin tous les jours.",
+     "en": "No, I need it every day.",
+     "why": "« Se passer de » is to do without. « Passer » alone is another verb: to go past in the second answer, to lend in the third."
+    },
+    {
+     "type": "build",
+     "en": "I use this chair as a bedside table.",
+     "answer": "Cette chaise me sert de table de nuit.",
+     "extra": [
+      "à"
+     ],
+     "why": "« Servir de » + noun with no article says what a thing is used as. The person who uses it is an indirect object: « me »."
+    },
+    {
+     "type": "build",
+     "en": "I'll be sure to let you know.",
+     "answer": "Je ne manquerai pas de vous prévenir.",
+     "extra": [
+      "à"
+     ],
+     "why": "« Ne pas manquer de » + infinitive is to be sure to do something. It's polite and a little formal."
+    },
+    {
+     "type": "translate",
+     "en": "What's this button for?",
+     "answer": "À quoi sert ce bouton ?",
+     "accept": [
+      "Ce bouton sert à quoi ?",
+      "À quoi ce bouton sert-il ?",
+      "À quoi est-ce que ce bouton sert ?",
+      "À quoi est-ce que sert ce bouton ?",
+      "Il sert à quoi, ce bouton ?",
+      "Ça sert à quoi, ce bouton ?",
+      "À quoi ça sert, ce bouton ?",
+      "À quoi il sert, ce bouton ?",
+      "Ce bouton, il sert à quoi ?",
+      "Ce bouton, ça sert à quoi ?",
+      "C'est pour quoi, ce bouton ?",
+      "Ce bouton, c'est pour quoi ?"
+     ],
+     "why": "« Servir à » says what something is for. In a careful question, the preposition comes first: « à quoi »."
+    }
+   ],
+   "mistakes": [
+    "manquer",
+    "penser-a-de",
+    "jouer-a-de",
+    "dependre-de"
+   ],
+   "families": [
+    "wanting and feeling"
+   ],
+   "after": [
+    "a2-verbs-a-de"
+   ],
+   "practice": {
+    "constructions": [
+     "tenir-a",
+     "tenir-a-ce-que",
+     "manquer-de-nom",
+     "manquer-a",
+     "manquer-de",
+     "servir-de",
+     "servir-a",
+     "se-passer-de"
+    ]
+   }
+  },
+  {
    "id": "c1-feedback",
    "level": "C1",
    "title": "Give tactful criticism",
@@ -31512,6 +32573,270 @@
      "il-me-semble"
     ]
    }
+  },
+  {
+   "id": "c1-collocations",
+   "level": "C1",
+   "title": "Words that go together",
+   "title_fr": "Les mots qui vont ensemble",
+   "goal": "Pick the verb or the adverb a French reader expects.",
+   "goal_fr": "Choisir le verbe ou l'adverbe attendu.",
+   "tip": "You may know both words and still not know that they go together. In a report, « une erreur » goes with « commettre », « un bilan » (an assessment) with « dresser », and « un défi » (a challenge) with « relever ». « Faire » often works too, as in « faire une erreur », but the precise verb is what careful writing uses. Adverbs are choosy as well: « grièvement blessé » (seriously injured), but « gravement malade » (seriously ill). Learn the two words as a pair.",
+   "words": [
+    "lx-susciter-verb",
+    "lx-commettre-verb",
+    "lx-bilan-noun",
+    "lx-defi-noun",
+    "lx-lacune-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Nous avons commis une erreur.",
+     "en": "We made a mistake."
+    },
+    {
+     "fr": "Il est temps de dresser un bilan.",
+     "en": "It's time to take stock."
+    },
+    {
+     "fr": "Son discours a suscité de vives réactions.",
+     "en": "His speech provoked strong reactions."
+    },
+    {
+     "fr": "Elle a relevé le défi.",
+     "en": "She rose to the challenge."
+    },
+    {
+     "fr": "Il reste des lacunes à combler.",
+     "en": "There are still gaps to fill."
+    },
+    {
+     "fr": "Deux passagers sont grièvement blessés.",
+     "en": "Two passengers are seriously injured."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Verbs for a report",
+     "title_fr": "Les verbes d'un rapport",
+     "text": "In a report or an article, each noun has its verb: « exercer une pression » (to put pressure), « mener une enquête » (to run an investigation), « trancher » (to settle a question for good), « porter atteinte à » (to harm).",
+     "examples": [
+      {
+       "fr": "Le comité exerce une forte pression sur le gouvernement.",
+       "en": "The committee is putting strong pressure on the government."
+      },
+      {
+       "fr": "La police mène l'enquête.",
+       "en": "The police are investigating."
+      },
+      {
+       "fr": "Le tribunal devra trancher.",
+       "en": "The court will have to decide."
+      },
+      {
+       "fr": "Ces rumeurs portent atteinte à sa réputation.",
+       "en": "These rumours are damaging her reputation."
+      }
+     ]
+    },
+    {
+     "title": "The adverb that fits",
+     "title_fr": "L'adverbe qui convient",
+     "text": "Many adverbs have a fixed partner too: « vivement conseillé » (strongly advised), « formellement interdit » (strictly forbidden), « remercier chaleureusement » (to thank warmly), « profondément déçu » (deeply disappointed).",
+     "examples": [
+      {
+       "fr": "Il est formellement interdit de fumer.",
+       "en": "Smoking is strictly forbidden."
+      },
+      {
+       "fr": "Nous vous remercions chaleureusement.",
+       "en": "We thank you warmly."
+      },
+      {
+       "fr": "Il est vivement conseillé de réserver.",
+       "en": "Booking is strongly advised."
+      }
+     ]
+    },
+    {
+     "title": "When things go badly",
+     "title_fr": "Quand les choses vont mal",
+     "text": "Bad news has verbs of its own. You « subissez » a defeat or a loss, you « essuyez » a refusal or criticism, and a project « accuse » a delay. Nobody is being accused here: « accuser » means to show.",
+     "examples": [
+      {
+       "fr": "L'équipe a subi une lourde défaite.",
+       "en": "The team suffered a heavy defeat."
+      },
+      {
+       "fr": "Le chantier accuse trois mois de retard.",
+       "en": "The building work is three months behind."
+      },
+      {
+       "fr": "Le ministre a essuyé de nombreuses critiques.",
+       "en": "The minister came in for a lot of criticism."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Rédactrice",
+     "fr": "« Le projet a fait de l'intérêt » : ça se dit ?",
+     "en": "« Le projet a fait de l'intérêt »: can you say that?"
+    },
+    {
+     "speaker": "Correcteur",
+     "fr": "Non, un projet suscite de l'intérêt.",
+     "en": "No, a project arouses interest: « susciter »."
+    },
+    {
+     "speaker": "Rédactrice",
+     "fr": "Et « faire une erreur » ?",
+     "en": "And « faire une erreur »?"
+    },
+    {
+     "speaker": "Correcteur",
+     "fr": "C'est juste, mais dans un rapport, on écrit plutôt « commettre ».",
+     "en": "That's right, but in a report you'd rather write « commettre »."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Cette décision a ___ un vif débat.",
+     "en": "This decision sparked a lively debate.",
+     "choices": [
+      "suscité",
+      "dressé",
+      "commis"
+     ],
+     "answer": "suscité",
+     "why": "« Susciter » is to give rise to a debate, interest, or a reaction. You « dressez » a list or an assessment, and « commettez » a mistake or a crime.",
+     "accept": [
+      "provoqué",
+      "déclenché",
+      "soulevé",
+      "entraîné",
+      "ouvert",
+      "lancé",
+      "engendré"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Il faut ___ des conclusions de cet échec.",
+     "en": "We need to draw conclusions from this failure.",
+     "choices": [
+      "tirer",
+      "dessiner",
+      "pousser"
+     ],
+     "answer": "tirer",
+     "why": "French pulls its conclusions: « tirer des conclusions ». « Dessiner » is to draw a picture, and « pousser » to push."
+    },
+    {
+     "type": "gap",
+     "fr": "La ministre a enfin ___ le silence.",
+     "en": "The minister has finally broken the silence.",
+     "choices": [
+      "rompu",
+      "cassé",
+      "coupé"
+     ],
+     "answer": "rompu",
+     "why": "The set phrase is « rompre le silence ». « Casser » goes with objects, and « couper » is to cut.",
+     "accept": [
+      "brisé"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Il est ___ malade depuis un mois.",
+     "en": "He has been seriously ill for a month.",
+     "choices": [
+      "gravement",
+      "grièvement",
+      "fortement"
+     ],
+     "answer": "gravement",
+     "why": "« Grièvement » is only for wounds and burns. « Gravement » goes with illness, and with wounds as well. « Fortement » doesn't go with « malade ».",
+     "accept": [
+      "sérieusement"
+     ]
+    },
+    {
+     "type": "reply",
+     "line": "Alors, cette demande de prêt ?",
+     "line_en": "So, how did the loan application go?",
+     "choices": [
+      "Nous avons essuyé un refus.",
+      "Nous avons nettoyé un refus, malheureusement.",
+      "Nous avons relevé un refus."
+     ],
+     "answer": "Nous avons essuyé un refus.",
+     "en": "We were turned down.",
+     "why": "« Essuyer », to wipe, also means to meet with something unpleasant: « essuyer un refus ». « Nettoyer » has no such sense, and « relever » goes with a challenge."
+    },
+    {
+     "type": "reply",
+     "line": "Le rapport est prêt ?",
+     "line_en": "Is the report ready?",
+     "choices": [
+      "Presque : il reste une lacune à combler.",
+      "Presque : il reste une lacune à commettre demain matin.",
+      "Presque : il reste une lacune à rompre."
+     ],
+     "answer": "Presque : il reste une lacune à combler.",
+     "en": "Almost. There's still one gap to fill.",
+     "why": "You fill a gap: « combler une lacune ». You « commettez » a mistake and « rompez » the silence."
+    },
+    {
+     "type": "build",
+     "en": "His speech provoked strong reactions.",
+     "answer": "Son discours a suscité de vives réactions.",
+     "extra": [
+      "fait"
+     ],
+     "why": "« Susciter » is the verb that goes with « réactions ». « De » replaces « des » because the adjective comes before a plural noun."
+    },
+    {
+     "type": "build",
+     "en": "It's time to take stock.",
+     "answer": "Il est temps de dresser un bilan.",
+     "extra": [
+      "à"
+     ],
+     "why": "« Il est temps » takes « de » + infinitive, and « bilan » goes with « dresser »."
+    },
+    {
+     "type": "translate",
+     "en": "We made a mistake.",
+     "answer": "Nous avons commis une erreur.",
+     "accept": [
+      "Nous avons fait une erreur.",
+      "On a fait une erreur.",
+      "On a commis une erreur.",
+      "Nous avons fait une faute.",
+      "On a fait une faute.",
+      "Nous avons commis une faute.",
+      "On a commis une faute.",
+      "On s'est trompés.",
+      "On s'est trompé.",
+      "On s'est trompées.",
+      "Nous nous sommes trompés.",
+      "Nous nous sommes trompées.",
+      "Nous avons fait erreur.",
+      "On a fait erreur."
+     ],
+     "why": "« Commettre une erreur » is the careful pair, « faire une erreur » the everyday one."
+    }
+   ],
+   "mistakes": [
+    "decision"
+   ],
+   "after": [
+    "c1-register"
+   ]
   },
   {
    "id": "c1-adverb-phrases",
@@ -31789,6 +33114,290 @@
      "a-coup-sur",
      "bon-gre-mal-gre",
      "a-bon-escient"
+    ]
+   }
+  },
+  {
+   "id": "c1-time-clauses",
+   "level": "C1",
+   "title": "Before, after, and as long as",
+   "title_fr": "Les subordonnées de temps",
+   "goal": "Link two events in time, with the right mood.",
+   "goal_fr": "Relier deux événements dans le temps, avec le bon mode.",
+   "tip": "The connector decides the mood. « Avant que » (before), « jusqu'à ce que » (until), « en attendant que » (while waiting for), and « d'ici à ce que » (by the time) point to something that hasn't happened yet when the main action takes place, so they take the subjonctif (subjunctive), even in a story about the past. « Après que » (after), « dès que » (as soon as), « tant que » (as long as), and « à mesure que » (as, step by step) take the indicatif (the usual form), even about the future: « dès que tu arriveras ». « Après que » with the subjonctif is common in speech, but careful writing keeps the indicatif.",
+   "words": [
+    "tant-que",
+    "a-mesure-que",
+    "d-ici-a-ce-que",
+    "a-peine-que"
+   ],
+   "phrases": [
+    {
+     "fr": "Rentrons avant qu'il ne pleuve.",
+     "en": "Let's go home before it rains.",
+     "note": "This « ne » isn't negative, and you can leave it out."
+    },
+    {
+     "fr": "J'ai attendu jusqu'à ce qu'elle réponde.",
+     "en": "I waited until she answered."
+    },
+    {
+     "fr": "Tant que tu seras là, tout ira bien.",
+     "en": "As long as you're here, all will be well."
+    },
+    {
+     "fr": "À mesure que le temps passe, l'espoir diminue.",
+     "en": "As time goes by, hope fades."
+    },
+    {
+     "fr": "D'ici à ce qu'il réponde, on aura trouvé une solution.",
+     "en": "By the time he answers, we'll have found a solution."
+    },
+    {
+     "fr": "Sitôt arrivés, ils se sont mis au travail.",
+     "en": "As soon as they arrived, they set to work."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Still to come",
+     "title_fr": "Ce qui n'est pas encore arrivé",
+     "text": "After « avant que », careful French often adds a « ne » that isn't negative: « avant qu'il ne soit trop tard ». You never have to. « Le temps que » + subjonctif means for as long as it takes to do something, and it's an everyday phrase. When both verbs have the same subject, use « avant de » or « en attendant de » + infinitive.",
+     "examples": [
+      {
+       "fr": "Agissons avant qu'il ne soit trop tard.",
+       "en": "Let's act before it's too late."
+      },
+      {
+       "fr": "Asseyons-nous en attendant que la salle ouvre.",
+       "en": "Let's sit down until the room opens."
+      },
+      {
+       "fr": "Attends-moi ici, le temps que je trouve une place.",
+       "en": "Wait for me here while I find a parking space."
+      },
+      {
+       "fr": "Réfléchis bien avant de répondre.",
+       "en": "Think carefully before you answer."
+      }
+     ]
+    },
+    {
+     "title": "At the same time",
+     "title_fr": "En même temps",
+     "text": "« Au fur et à mesure que » is a longer form of « à mesure que ». With a negative, « tant que » means until: « tant que tu n'as pas fini » is literally as long as you haven't finished. When the main verb is in the futur, the verb after « tant que » goes in the futur too, or in the futur antérieur (will have done), where English keeps the present.",
+     "examples": [
+      {
+       "fr": "Je coche les noms au fur et à mesure que les gens arrivent.",
+       "en": "I tick off the names as people arrive."
+      },
+      {
+       "fr": "Tu ne sortiras pas tant que tu n'auras pas fini.",
+       "en": "You're not going out until you've finished."
+      },
+      {
+       "fr": "Tant qu'on n'a pas essayé, on ne peut pas savoir.",
+       "en": "Until you've tried, you can't know."
+      }
+     ]
+    },
+    {
+     "title": "Straight after",
+     "title_fr": "Tout de suite après",
+     "text": "« Sitôt » + past participle is a short way to say as soon as, and mostly written. « À peine… que » says that the second event came at once. « Pas de sitôt » means not for a long while.",
+     "examples": [
+      {
+       "fr": "Sitôt le repas fini, il s'est endormi.",
+       "en": "As soon as the meal was over, he fell asleep."
+      },
+      {
+       "fr": "Il était à peine sorti que le téléphone a sonné.",
+       "en": "He had hardly gone out when the phone rang."
+      },
+      {
+       "fr": "On n'oubliera pas cette soirée de sitôt.",
+       "en": "We won't forget that evening in a hurry.",
+       "accept": [
+        "On n'oubliera pas de sitôt cette soirée."
+       ]
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Nora",
+     "fr": "On attend que Luc arrive pour manger ?",
+     "en": "Shall we wait for Luc to arrive before we eat?"
+    },
+    {
+     "speaker": "Élie",
+     "fr": "D'ici à ce qu'il arrive, tout sera froid !",
+     "en": "By the time he gets here, everything will be cold!"
+    },
+    {
+     "speaker": "Nora",
+     "fr": "En attendant qu'il soit là, coupons au moins le pain.",
+     "en": "Until he's here, let's at least cut the bread.",
+     "accept": [
+      "En attendant qu'il soit là, coupons le pain au moins."
+     ]
+    },
+    {
+     "speaker": "Élie",
+     "fr": "Attention : tant qu'il y aura du pain, j'en mangerai.",
+     "en": "Careful: as long as there's bread, I'll keep eating it."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Reste ici jusqu'à ce que je ___.",
+     "en": "Stay here until I come back.",
+     "choices": [
+      "revienne",
+      "reviens",
+      "reviendrai"
+     ],
+     "answer": "revienne",
+     "why": "« Jusqu'à ce que » looks ahead to something that hasn't happened yet, so it takes the subjonctif. « Reviens » and « reviendrai » are in the indicatif.",
+     "accept": [
+      "rentre",
+      "sois de retour",
+      "sois revenu",
+      "sois revenue"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Tant qu'il ___ de la neige, la route restera fermée.",
+     "en": "As long as there's snow, the road will stay closed.",
+     "choices": [
+      "y aura",
+      "y ait",
+      "y avait"
+     ],
+     "answer": "y aura",
+     "why": "« Tant que » takes the indicatif, and the futur simple (will do) when the main verb is in the futur. « Y ait » is the subjonctif, and « y avait » is in the past.",
+     "accept": [
+      "y a",
+      "reste",
+      "restera"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "___ que la nuit tombait, la ville s'illuminait.",
+     "en": "As night fell, the city lit up.",
+     "choices": [
+      "À mesure",
+      "Avant",
+      "Jusqu'à ce"
+     ],
+     "answer": "À mesure",
+     "why": "« À mesure que » follows two changes step by step. « Avant que » and « jusqu'à ce que » would need the subjonctif, « tombe ».",
+     "accept": [
+      "Au fur et à mesure",
+      "Alors",
+      "Tandis",
+      "Pendant"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Range ta chambre ___ que les invités arrivent.",
+     "en": "Tidy your room before the guests arrive.",
+     "choices": [
+      "avant",
+      "après",
+      "dès"
+     ],
+     "answer": "avant",
+     "why": "The tidying comes first, so « avant que ». « Après que » and « dès que » would put the guests first."
+    },
+    {
+     "type": "reply",
+     "line": "Tu pars maintenant ?",
+     "line_en": "Are you leaving now?",
+     "choices": [
+      "Non, j'attends qu'il fasse jour.",
+      "Non, j'attends jusqu'à ce qu'il fait jour, c'est plus sûr.",
+      "Non, j'attends sitôt qu'il fasse jour."
+     ],
+     "answer": "Non, j'attends qu'il fasse jour.",
+     "en": "No, I'm waiting for it to get light.",
+     "why": "« Attendre que » and « jusqu'à ce que » both take the subjonctif: « fasse », not « fait ». « Sitôt que » means as soon as, and doesn't follow « attendre »."
+    },
+    {
+     "type": "reply",
+     "line": "Tu crois qu'elle va nous pardonner ?",
+     "line_en": "Do you think she'll forgive us?",
+     "choices": [
+      "Pas de sitôt : elle est furieuse.",
+      "Dès que possible : elle ne veut plus jamais nous voir.",
+      "Tant que oui : elle est furieuse."
+     ],
+     "answer": "Pas de sitôt : elle est furieuse.",
+     "en": "Not any time soon. She's furious.",
+     "why": "« Pas de sitôt » means not for a long while. « Dès que possible » (as soon as possible) doesn't go with the rest of the answer, and « tant que » needs a verb."
+    },
+    {
+     "type": "build",
+     "en": "By the time he answers, we'll have found a solution.",
+     "answer": "D'ici à ce qu'il réponde, on aura trouvé une solution.",
+     "extra": [
+      "répond"
+     ],
+     "why": "« D'ici à ce que » takes the subjonctif, since the answer is still to come. The verb after it says what will be done by then."
+    },
+    {
+     "type": "build",
+     "en": "As time goes by, hope fades.",
+     "answer": "À mesure que le temps passe, l'espoir diminue.",
+     "extra": [
+      "passait"
+     ],
+     "why": "'As', when one thing changes along with another, is « à mesure que ». « Diminue » is in the présent (present tense), so « passe » is too."
+    },
+    {
+     "type": "translate",
+     "en": "I waited until she answered.",
+     "answer": "J'ai attendu jusqu'à ce qu'elle réponde.",
+     "accept": [
+      "J'ai attendu qu'elle réponde.",
+      "J'ai attendu jusqu'à ce qu'elle ait répondu.",
+      "J'ai attendu qu'elle ait répondu.",
+      "J'ai patienté jusqu'à ce qu'elle réponde.",
+      "J'ai attendu jusqu'au moment où elle a répondu.",
+      "J'attendis qu'elle réponde.",
+      "J'attendis jusqu'à ce qu'elle réponde."
+     ],
+     "why": "« Jusqu'à ce que » takes the subjonctif, even in a story about the past. « Attendre que » says the same thing."
+    }
+   ],
+   "situations": [
+    "sequence"
+   ],
+   "mistakes": [
+    "avant-de",
+    "apres-que",
+    "quand-futur"
+   ],
+   "after": [
+    "b2-futur-anterieur",
+    "c1-subjunctive"
+   ],
+   "practice": {
+    "tenses": [
+     "Subjonctif",
+     "FuturAnterieur"
+    ],
+    "linking": [
+     "d-ici-a-ce-que",
+     "tant-que",
+     "a-mesure-que",
+     "une-fois-que",
+     "en-attendant"
     ]
    }
   },
@@ -32288,6 +33897,273 @@
      "huile-sur-le-feu",
      "la-goutte-d-eau",
      "rire-jaune"
+    ]
+   }
+  },
+  {
+   "id": "c1-english-words",
+   "level": "C1",
+   "title": "English words in French",
+   "title_fr": "Les mots anglais en français",
+   "goal": "Know which English words are used in France, which in Québec, and which aren't really English.",
+   "goal_fr": "Savoir quels mots anglais s'emploient en France ou au Québec, et lesquels n'en sont pas vraiment.",
+   "tip": "French borrows from English on both sides of the Atlantic, but not the same words. « Le week-end », « le parking », « le shopping », and « un mail » are everyday words in France. In Québec, « la fin de semaine », « le stationnement », « le magasinage », and « un courriel » are preferred, but some everyday phrases there copy English word for word, such as « prendre une marche » (to go for a walk). And a few 'English' words were made in French, so they mean something else in English, or nothing at all.",
+   "words": [
+    "courriel",
+    "stationnement",
+    "lx-annuler-verb"
+   ],
+   "phrases": [
+    {
+     "fr": "Il portait un smoking et un nœud papillon.",
+     "en": "He was wearing a dinner jacket and a bow tie.",
+     "note": "« Un smoking » is a tuxedo. In English, the word means something else."
+    },
+    {
+     "fr": "Elle s'est fait faire un brushing.",
+     "en": "She had a blow-dry."
+    },
+    {
+     "fr": "La réunion de lundi est annulée.",
+     "en": "Monday's meeting has been cancelled."
+    },
+    {
+     "fr": "Nous mettrons l'accent sur la qualité.",
+     "en": "We'll put the emphasis on quality."
+    },
+    {
+     "fr": "Le bogue a été corrigé hier.",
+     "en": "The bug was fixed yesterday.",
+     "note": "« Un bug » is common in France. « Un bogue » is the recommended form in both France and Québec."
+    },
+    {
+     "fr": "J'ai raté une belle occasion.",
+     "en": "I missed a great opportunity.",
+     "note": "« Opportunité » is common in this sense, but it's sometimes criticised as English."
+    }
+   ],
+   "sections": [
+    {
+     "title": "One thing, two words",
+     "title_fr": "Une chose, deux mots",
+     "text": "In Québec, the Office québécois de la langue française (OQLF) gives advice on English words and suggests French ones. « Un courriel » is an everyday word there, and it is also the official word in France, where most people still say « un mail ».",
+     "examples": [
+      {
+       "fr": "Je t'envoie un mail ce soir.",
+       "en": "I'll email you this evening.",
+       "note": "France.",
+       "accept": [
+        "Je t'envoie ce soir un mail."
+       ]
+      },
+      {
+       "fr": "Je t'envoie un courriel ce soir.",
+       "en": "I'll email you this evening.",
+       "note": "Québec, and official texts in France.",
+       "accept": [
+        "Je t'envoie ce soir un courriel."
+       ]
+      },
+      {
+       "fr": "On va magasiner samedi ?",
+       "en": "Shall we go shopping on Saturday?",
+       "note": "Québec. In France: « faire du shopping » or « faire les magasins »."
+      },
+      {
+       "fr": "Le stationnement du centre est complet.",
+       "en": "The town-centre car park is full.",
+       "note": "Québec. In France: « le parking »."
+      }
+     ]
+    },
+    {
+     "title": "English that isn't English",
+     "title_fr": "Les faux anglicismes",
+     "text": "« Un smoking », « un brushing », and « un footing » look English, but English says dinner jacket, blow-dry, and jog. « Un camping » is a campsite, and « relooker » (casual) is to give someone or something a new look.",
+     "examples": [
+      {
+       "fr": "Il fait son footing tous les matins.",
+       "en": "He goes jogging every morning.",
+       "note": "France. « Jogging » is understood everywhere."
+      },
+      {
+       "fr": "Le camping est complet tout l'été.",
+       "en": "The campsite is full all summer.",
+       "accept": [
+        "Le camping est tout l'été complet."
+       ]
+      },
+      {
+       "fr": "Ils ont relooké le salon.",
+       "en": "They gave the living room a new look.",
+       "note": "Casual."
+      }
+     ]
+    },
+    {
+     "title": "Phrases copied from English",
+     "title_fr": "Les calques",
+     "text": "A « calque » translates an English phrase word for word. « Prendre une marche » is casual in Québec. « Faire du sens » is heard in Québec and in Europe. Both are criticised, so write « faire une promenade » and « avoir du sens ». « Réaliser » for to realise is standard now, though some still object to it.",
+     "examples": [
+      {
+       "fr": "On va prendre une marche après le souper.",
+       "en": "We're going for a walk after dinner.",
+       "note": "Casual in Québec. In careful French: « faire une promenade »."
+      },
+      {
+       "fr": "Ce choix a du sens.",
+       "en": "That choice makes sense."
+      },
+      {
+       "fr": "Il a réalisé son erreur trop tard.",
+       "en": "He realised his mistake too late.",
+       "note": "« Il s'est rendu compte de son erreur » means the same."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Camille, de Lyon",
+     "fr": "On fait du shopping ce week-end ?",
+     "en": "Shall we go shopping this weekend?"
+    },
+    {
+     "speaker": "Maude, de Québec",
+     "fr": "Du magasinage, tu veux dire ! Désolée, je travaille en fin de semaine.",
+     "en": "Magasinage, you mean! Sorry, I'm working at the weekend."
+    },
+    {
+     "speaker": "Camille, de Lyon",
+     "fr": "Alors je t'envoie un mail pour trouver une autre date.",
+     "en": "Then I'll email you to find another date."
+    },
+    {
+     "speaker": "Maude, de Québec",
+     "fr": "Un courriel, parfait. Je l'attends !",
+     "en": "An email, perfect. I'll look out for it!"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "À Paris, on cherche un parking ; à Montréal, un ___.",
+     "en": "In Paris you look for a « parking ». In Montréal, the car park has another name.",
+     "choices": [
+      "stationnement",
+      "parc",
+      "garage"
+     ],
+     "answer": "stationnement",
+     "why": "In Québec, a car park is « un stationnement ». « Un parc » is a park, and « un garage » is where a car is kept or repaired.",
+     "accept": [
+      "terrain de stationnement",
+      "parc de stationnement"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Le rendez-vous a été ___.",
+     "en": "The appointment has been cancelled.",
+     "choices": [
+      "annulé",
+      "cancellé",
+      "effacé"
+     ],
+     "answer": "annulé",
+     "why": "« Canceller » is heard in Québec, but it's criticised as English. « Annuler » is right everywhere. « Effacer » is to wipe or rub out.",
+     "accept": [
+      "décommandé"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Il faut mettre ___ sur la prévention.",
+     "en": "We need to put the emphasis on prevention.",
+     "choices": [
+      "l'accent",
+      "l'emphase",
+      "la phrase"
+     ],
+     "answer": "l'accent",
+     "why": "In careful French, it's « mettre l'accent sur ». « Mettre l'emphase sur », copied from English, is criticised: « l'emphase » is a pompous tone."
+    },
+    {
+     "type": "reply",
+     "line": "Tu as vu mon smoking ?",
+     "line_en": "Have you seen my dinner jacket?",
+     "choices": [
+      "Oui, il est dans l'armoire.",
+      "Non, il est interdit de fumer dans toute la maison.",
+      "Oui, j'ai arrêté le mois dernier."
+     ],
+     "answer": "Oui, il est dans l'armoire.",
+     "en": "Yes, it's in the wardrobe.",
+     "why": "« Un smoking » is a dinner jacket. The other two answers talk about cigarettes."
+    },
+    {
+     "type": "reply",
+     "line": "À Québec, le serveur répond « bienvenue » à mon merci. Pourquoi ?",
+     "line_en": "In Quebec City, the waiter answers « bienvenue » when I say thank you. Why?",
+     "choices": [
+      "Ça veut dire « de rien ».",
+      "Il te souhaite la bienvenue dans son restaurant et dans sa ville.",
+      "Il veut un pourboire."
+     ],
+     "answer": "Ça veut dire « de rien ».",
+     "en": "It means « de rien » (you're welcome).",
+     "why": "In Québec, « bienvenue » is a common everyday answer to « merci », modelled on 'you're welcome'. Careful French has « je vous en prie » or « de rien »."
+    },
+    {
+     "type": "build",
+     "en": "She had a blow-dry.",
+     "answer": "Elle s'est fait faire un brushing.",
+     "extra": [
+      "faite"
+     ],
+     "why": "« Se faire faire » is to have something done for you. « Fait » never agrees before an infinitive."
+    },
+    {
+     "type": "build",
+     "en": "We'll put the emphasis on quality.",
+     "answer": "Nous mettrons l'accent sur la qualité.",
+     "extra": [
+      "en"
+     ],
+     "why": "« Mettre l'accent sur » is the French phrase for to put the emphasis on. The preposition is « sur »."
+    },
+    {
+     "type": "translate",
+     "en": "That choice makes sense.",
+     "answer": "Ce choix a du sens.",
+     "accept": [
+      "Ce choix-là a du sens.",
+      "Ce choix est logique.",
+      "Ce choix est sensé.",
+      "Ce choix se tient.",
+      "Ce choix se défend.",
+      "C'est un choix logique.",
+      "C'est un choix sensé.",
+      "C'est un choix qui a du sens.",
+      "Ce choix se comprend."
+     ],
+     "why": "French says « avoir du sens ». « Faire du sens » copies to make sense word for word, and it's criticised."
+    }
+   ],
+   "mistakes": [
+    "sens",
+    "digital-numerique",
+    "adresser",
+    "initier",
+    "supporter"
+   ],
+   "after": [
+    "b1-quebec"
+   ],
+   "practice": {
+    "topics": [
+     "texting",
+     "shopping"
     ]
    }
   },
@@ -33454,6 +35330,267 @@
    }
   },
   {
+   "id": "c2-hard-agreement",
+   "level": "C2",
+   "title": "Difficult agreements",
+   "title_fr": "Les accords difficiles",
+   "goal": "Make the verb agree when grammar and meaning pull in different directions.",
+   "goal_fr": "Accorder le verbe quand la grammaire et le sens ne vont pas dans la même direction.",
+   "tip": "« La plupart des » looks singular, but it means many people or things, so the verb is plural: « la plupart sont partis ». « Plus d'un » means at least two and takes the singular, while « moins de deux » takes the plural. With « une foule de » and « une majorité de », both are right: the singular looks at the group, the plural at the people in it. Choose one and keep it to the end of the sentence.",
+   "words": [
+    "lx-accord-noun",
+    "lx-pluriel-noun",
+    "lx-majorite-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "La plupart des invités sont déjà partis.",
+     "en": "Most of the guests have already left."
+    },
+    {
+     "fr": "Plus d'un lecteur s'y est trompé.",
+     "en": "More than one reader has been caught out."
+    },
+    {
+     "fr": "Moins de deux heures ont suffi.",
+     "en": "Less than two hours was enough."
+    },
+    {
+     "fr": "Ni le froid ni la pluie ne les arrêtent.",
+     "en": "Neither the cold nor the rain stops them.",
+     "accept": [
+      "Ni la pluie ni le froid ne les arrêtent."
+     ]
+    },
+    {
+     "fr": "C'est une des lettres qui ont disparu.",
+     "en": "It's one of the letters that went missing.",
+     "note": "Several letters went missing, so the verb is plural."
+    },
+    {
+     "fr": "Elles se sont succédé à la tête de l'entreprise.",
+     "en": "They ran the company one after the other."
+    }
+   ],
+   "sections": [
+    {
+     "title": "A group, or many people",
+     "title_fr": "L'ensemble ou le nombre",
+     "text": "With « une foule de », « une majorité de », or « un grand nombre de », choose the singular or the plural. With « nombre de » and « bon nombre de », which have no article, the verb is always plural. « La plupart du » + singular noun keeps it singular.",
+     "examples": [
+      {
+       "fr": "Une foule de curieux attendait devant la porte.",
+       "en": "A crowd of onlookers was waiting at the door.",
+       "note": "« Attendaient » is right too."
+      },
+      {
+       "fr": "Bon nombre d'entre eux ignorent cette règle.",
+       "en": "A good many of them don't know this rule."
+      },
+      {
+       "fr": "La plupart du travail est fait.",
+       "en": "Most of the work is done.",
+       "note": "Right, but « la plus grande partie du travail » is more usual."
+      },
+      {
+       "fr": "La plupart d'entre nous ont voté contre.",
+       "en": "Most of us voted against it.",
+       "note": "The verb is nearly always in the third person, « ont ». « Avons » is possible but rare."
+      }
+     ]
+    },
+    {
+     "title": "With a verb in « se »",
+     "title_fr": "Avec un verbe pronominal",
+     "text": "Ask what « se » stands for. « Elles se sont vues »: one sees someone, so « se » is a direct object and the participle agrees. « Elles se sont parlé »: one speaks « à » someone, so it doesn't. « Se succéder », « se plaire », « se mentir », « se nuire », and « se rendre compte » never agree.",
+     "examples": [
+      {
+       "fr": "Elles se sont vues, mais elles ne se sont pas parlé.",
+       "en": "They saw each other, but they didn't speak."
+      },
+      {
+       "fr": "Trois directrices se sont succédé en un an.",
+       "en": "There were three directors in one year."
+      },
+      {
+       "fr": "Elle s'est rendu compte de son erreur.",
+       "en": "She realised her mistake."
+      }
+     ]
+    },
+    {
+     "title": "C'est or ce sont",
+     "title_fr": "« C'est » ou « ce sont »",
+     "text": "Before a plural noun, and before « eux » or « elles », careful French prefers « ce sont ». « C'est » is common in speech. It is the only choice before « nous » and « vous », and before a preposition.",
+     "examples": [
+      {
+       "fr": "Ce sont elles qui ont trouvé la solution.",
+       "en": "They were the ones who found the solution."
+      },
+      {
+       "fr": "C'est nous qui avons tort.",
+       "en": "We're the ones who are wrong."
+      },
+      {
+       "fr": "C'est à eux de décider.",
+       "en": "It's up to them to decide."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Correctrice",
+     "fr": "« La plupart du travail est fait » : tu laisses le singulier ?",
+     "en": "« La plupart du travail est fait »: are you leaving the singular?"
+    },
+    {
+     "speaker": "Collègue",
+     "fr": "Oui, « travail » est au singulier, donc le verbe aussi.",
+     "en": "Yes, « travail » is singular, so the verb is too."
+    },
+    {
+     "speaker": "Correctrice",
+     "fr": "Et « une foule de gens attend » ? Ou « attendent » ?",
+     "en": "And « une foule de gens attend »? Or « attendent »?"
+    },
+    {
+     "speaker": "Collègue",
+     "fr": "Les deux se défendent. Choisis, puis ne change plus.",
+     "en": "There's a case for both. Choose one, then don't change."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "La plupart ___ d'accord avec toi.",
+     "en": "Most of them agree with you.",
+     "choices": [
+      "sont",
+      "est",
+      "a"
+     ],
+     "answer": "sont",
+     "why": "On its own, « la plupart » means most of the people we're talking about, so the verb is plural. « Être d'accord » takes « être », not « avoir »."
+    },
+    {
+     "type": "gap",
+     "fr": "Plus d'un candidat ___ renoncé.",
+     "en": "More than one candidate has given up.",
+     "choices": [
+      "a",
+      "ont",
+      "sont"
+     ],
+     "answer": "a",
+     "why": "« Plus d'un » is followed by a singular noun, and the verb is singular too, even though the meaning is plural. « Renoncer » takes « avoir »."
+    },
+    {
+     "type": "gap",
+     "fr": "Elles se sont ___ pendant des heures.",
+     "en": "They talked to each other for hours.",
+     "choices": [
+      "parlé",
+      "parlées",
+      "parlés"
+     ],
+     "answer": "parlé",
+     "why": "One talks « à » someone, so « se » is an indirect object and the participle doesn't agree."
+    },
+    {
+     "type": "gap",
+     "fr": "Les lettres qu'ils se sont ___ ont été publiées.",
+     "en": "The letters they wrote to each other have been published.",
+     "choices": [
+      "écrites",
+      "écrit",
+      "écrits"
+     ],
+     "answer": "écrites",
+     "why": "« Se » is indirect (to each other), but the direct object, « les lettres », comes before the verb through « que ». The participle agrees with it.",
+     "accept": [
+      "envoyées",
+      "adressées"
+     ]
+    },
+    {
+     "type": "reply",
+     "line": "Qui a gagné, Léa ou Tom ?",
+     "line_en": "Who won, Léa or Tom?",
+     "choices": [
+      "Ni l'un ni l'autre n'a gagné.",
+      "Ni l'un ni l'autre ont gagné, je crois bien.",
+      "Ni l'un ni l'autre a gagné."
+     ],
+     "answer": "Ni l'un ni l'autre n'a gagné.",
+     "en": "Neither of them won.",
+     "why": "« Ni… ni » needs « ne » before the verb. After « ni l'un ni l'autre », the verb can be singular or plural: « n'a gagné » or « n'ont gagné »."
+    },
+    {
+     "type": "reply",
+     "line": "Qui vous a aidé à déménager ?",
+     "line_en": "Who helped you move?",
+     "choices": [
+      "Ce sont mes voisins qui m'ont aidé.",
+      "Ce sont mes voisins qui m'a aidé toute la journée.",
+      "C'est mes voisins qui m'a aidé."
+     ],
+     "answer": "Ce sont mes voisins qui m'ont aidé.",
+     "en": "It was my neighbours who helped me.",
+     "why": "After « qui », the verb agrees with « mes voisins »: « ont ». Careful French has « ce sont » before a plural noun, and « c'est » is common in speech."
+    },
+    {
+     "type": "build",
+     "en": "Neither the cold nor the rain stops them.",
+     "answer": "Ni le froid ni la pluie ne les arrêtent.",
+     "accept": [
+      "Ni la pluie ni le froid ne les arrêtent."
+     ],
+     "extra": [
+      "pas"
+     ],
+     "why": "« Ni… ni… ne » is the whole negation, so there's no « pas ». Two subjects normally give a plural verb."
+    },
+    {
+     "type": "build",
+     "en": "Less than two hours was enough.",
+     "answer": "Moins de deux heures ont suffi.",
+     "extra": [
+      "a"
+     ],
+     "why": "« Moins de deux » takes the plural, even though it's less than two. English uses the singular here."
+    },
+    {
+     "type": "translate",
+     "en": "Most of the guests have already left.",
+     "answer": "La plupart des invités sont déjà partis.",
+     "accept": [
+      "La plupart des invités sont partis déjà.",
+      "La plupart des invitées sont déjà parties.",
+      "La plupart des convives sont déjà partis.",
+      "La majorité des invités sont déjà partis.",
+      "La majorité des invités est déjà partie.",
+      "La plupart des invités s'en sont déjà allés."
+     ],
+     "why": "After « la plupart des » + plural noun, both the verb and the participle are plural."
+    }
+   ],
+   "mistakes": [
+    "accord-cod",
+    "pronominal-accord",
+    "tout-le-monde",
+    "moi-qui-ai"
+   ],
+   "after": [
+    "b2-agreement"
+   ],
+   "practice": {
+    "tenses": [
+     "PasseCompose"
+    ]
+   }
+  },
+  {
    "id": "c2-precise-words",
    "level": "C2",
    "title": "Choose the precise word",
@@ -34164,6 +36301,263 @@
    }
   },
   {
+   "id": "c2-speech",
+   "level": "C2",
+   "title": "Give a speech",
+   "title_fr": "Prononcer un discours",
+   "goal": "Open, pace, and end a speech for a wedding, a prize, or a farewell.",
+   "goal_fr": "Ouvrir, rythmer et conclure un discours de mariage, de remise de prix ou de départ.",
+   "tip": "A French speech opens by the rules. You greet the audience (« Mesdames, Messieurs »), thank them for coming, and say why you have the floor. After that, rhythm matters most. An « anaphore » starts several sentences with the same words, and a « gradation » climbs from a weak word to a strong one. A « question rhétorique » lets the audience answer in silence. Good written French avoids repeating itself, but listeners can't turn back a page, so a speech repeats on purpose.",
+   "words": [
+    "lx-discours-noun",
+    "lx-honneur-noun",
+    "lx-ceremonie-noun",
+    "lx-remercier-verb"
+   ],
+   "phrases": [
+    {
+     "fr": "Mesdames, Messieurs, je vous remercie d'être venus si nombreux.",
+     "en": "Ladies and gentlemen, thank you all for coming in such numbers."
+    },
+    {
+     "fr": "J'ai l'honneur d'ouvrir cette cérémonie.",
+     "en": "It is my honour to open this ceremony."
+    },
+    {
+     "fr": "Je tiens à saluer le travail de toute l'équipe.",
+     "en": "I would like to pay tribute to the work of the whole team."
+    },
+    {
+     "fr": "Ayons une pensée pour ceux qui nous ont quittés.",
+     "en": "Let us remember those who are no longer with us."
+    },
+    {
+     "fr": "Qui aurait cru que nous serions ici ce soir ?",
+     "en": "Who would have thought we'd be here tonight?",
+     "accept": [
+      "Qui aurait cru que nous serions ce soir ici ?"
+     ]
+    },
+    {
+     "fr": "Levons nos verres à votre avenir !",
+     "en": "Let's raise our glasses to your future!"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Taking the floor",
+     "title_fr": "Prendre la parole",
+     "text": "Greet people in order of rank, the highest first, by title, and everyone else last: « Madame la Maire, chers collègues, chers amis ». « Mesdames, Messieurs » and « Mesdames et Messieurs » are both right. « C'est avec » + feeling + « que » is a classic first line.",
+     "examples": [
+      {
+       "fr": "Madame la Maire, chers collègues, chers amis, bonsoir.",
+       "en": "Madam Mayor, dear colleagues, dear friends, good evening.",
+       "note": "In Québec, « Madame la Mairesse » is usual. In France, you'll also hear « Madame le Maire »."
+      },
+      {
+       "fr": "C'est avec une grande émotion que je prends la parole.",
+       "en": "It is with great emotion that I speak to you."
+      },
+      {
+       "fr": "Permettez-moi de saluer nos invités.",
+       "en": "Allow me to welcome our guests."
+      }
+     ]
+    },
+    {
+     "title": "Three figures for rhythm",
+     "title_fr": "Trois figures pour le rythme",
+     "text": "The first example repeats its opening words (« anaphore »), the second climbs (« gradation »), and the third asks a question that everyone in the room can answer (« question rhétorique »).",
+     "examples": [
+      {
+       "fr": "Nous voulons la paix, nous voulons la justice, nous voulons vivre ensemble.",
+       "en": "We want peace, we want justice, we want to live together."
+      },
+      {
+       "fr": "Je l'ai demandé, je l'ai réclamé, je l'ai exigé.",
+       "en": "I asked for it, I called for it, I demanded it."
+      },
+      {
+       "fr": "Allons-nous rester les bras croisés ?",
+       "en": "Are we going to stand by and do nothing?"
+      }
+     ]
+    },
+    {
+     "title": "The last words",
+     "title_fr": "Le mot de la fin",
+     "text": "End with a toast, a wish, or a cheer. « Que » + subjonctif (subjunctive) at the start of a sentence makes a wish. « Vive » cheers someone or something, and it usually stays singular: « vive les mariés ! »",
+     "examples": [
+      {
+       "fr": "Vive les mariés !",
+       "en": "Here's to the newlyweds!"
+      },
+      {
+       "fr": "Que cette année vous apporte la santé et la joie !",
+       "en": "May this year bring you health and joy!",
+       "accept": [
+        "Que cette année vous apporte la joie et la santé !"
+       ]
+      },
+      {
+       "fr": "Il ne me reste plus qu'à vous souhaiter une belle soirée.",
+       "en": "It only remains for me to wish you a lovely evening."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Oratrice",
+     "fr": "Mes chers amis, nous avons douté, nous avons lutté, nous avons gagné.",
+     "en": "My dear friends, we doubted, we fought, we won."
+    },
+    {
+     "speaker": "Son frère",
+     "fr": "Trois fois « nous avons » : ça ne fait pas trop ?",
+     "en": "« Nous avons » three times: isn't that too much?"
+    },
+    {
+     "speaker": "Oratrice",
+     "fr": "Non, c'est voulu : ça donne le rythme.",
+     "en": "No, it's deliberate. It sets the rhythm."
+    },
+    {
+     "speaker": "Son frère",
+     "fr": "Alors finis là-dessus, et lève ton verre !",
+     "en": "Then end on that, and raise your glass!"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Je vous remercie d'être venus si ___.",
+     "en": "Thank you for coming in such numbers.",
+     "choices": [
+      "nombreux",
+      "nombre",
+      "beaucoup"
+     ],
+     "answer": "nombreux",
+     "why": "« Venir nombreux » is the set phrase, with an adjective that agrees with the people. « Si » can't go before « beaucoup » or a noun."
+    },
+    {
+     "type": "gap",
+     "fr": "J'ai le ___ de vous accueillir ce soir.",
+     "en": "It's my pleasure to welcome you this evening.",
+     "choices": [
+      "plaisir",
+      "merci",
+      "désir"
+     ],
+     "answer": "plaisir",
+     "why": "« J'ai le plaisir de » opens a speech or an introduction. « J'ai le désir de » would mean that you'd like to, and « merci » doesn't follow « j'ai le ».",
+     "accept": [
+      "bonheur",
+      "privilège"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "C'est une bonne idée, une grande idée, une idée ___ !",
+     "en": "It's a good idea, a great idea, a brilliant idea!",
+     "choices": [
+      "géniale",
+      "correcte",
+      "acceptable"
+     ],
+     "answer": "géniale",
+     "why": "A « gradation » climbs, so the last word has to be the strongest. « Correcte » and « acceptable » would bring the sentence down.",
+     "accept": [
+      "brillante",
+      "formidable",
+      "extraordinaire",
+      "exceptionnelle",
+      "lumineuse",
+      "merveilleuse",
+      "fantastique",
+      "remarquable"
+     ]
+    },
+    {
+     "type": "reply",
+     "line": "Et qui a rendu tout cela possible ?",
+     "line_en": "And who made all this possible?",
+     "choices": [
+      "Vous, et vous seuls.",
+      "Je ne sais pas du tout, je vais me renseigner.",
+      "Ce n'est pas mon problème."
+     ],
+     "answer": "Vous, et vous seuls.",
+     "en": "You, and you alone.",
+     "why": "A speaker who asks this already has the answer, and gives it at once. The other two would leave the audience puzzled."
+    },
+    {
+     "type": "reply",
+     "line": "Quelques mots pour les mariés ?",
+     "line_en": "A few words for the newlyweds?",
+     "choices": [
+      "Volontiers ! Levons nos verres à leur bonheur.",
+      "Volontiers ! Je vous prie d'agréer mes salutations distinguées.",
+      "Volontiers ! Toutes mes condoléances."
+     ],
+     "answer": "Volontiers ! Levons nos verres à leur bonheur.",
+     "en": "With pleasure! Let's raise our glasses to their happiness.",
+     "why": "A wedding speech ends with a toast. « Je vous prie d'agréer… » closes a formal letter, and « condoléances » are for a death."
+    },
+    {
+     "type": "build",
+     "en": "Let's raise our glasses to your future!",
+     "answer": "Levons nos verres à votre avenir !",
+     "extra": [
+      "pour"
+     ],
+     "why": "A toast is « lever son verre à » someone or something. The imperative « levons » includes the speaker."
+    },
+    {
+     "type": "build",
+     "en": "I would like to pay tribute to the work of the whole team.",
+     "answer": "Je tiens à saluer le travail de toute l'équipe.",
+     "extra": [
+      "tout"
+     ],
+     "why": "« Tenir à » + infinitive is to be keen to do something. « Équipe » is feminine: « toute l'équipe »."
+    },
+    {
+     "type": "translate",
+     "en": "Ladies and gentlemen, thank you for coming.",
+     "answer": "Mesdames et Messieurs, merci d'être venus.",
+     "accept": [
+      "Mesdames, Messieurs, merci d'être venus.",
+      "Mesdames et Messieurs, je vous remercie d'être venus.",
+      "Mesdames, Messieurs, je vous remercie d'être venus.",
+      "Mesdames et Messieurs, merci de votre présence.",
+      "Mesdames, Messieurs, merci de votre présence.",
+      "Mesdames et Messieurs, merci pour votre présence.",
+      "Mesdames, Messieurs, merci pour votre présence.",
+      "Mesdames et Messieurs, je vous remercie de votre présence.",
+      "Mesdames, Messieurs, je vous remercie de votre présence.",
+      "Mesdames et Messieurs, merci à vous d'être venus.",
+      "Mesdames, Messieurs, merci à vous d'être venus.",
+      "Mesdames et Messieurs, nous vous remercions d'être venus.",
+      "Mesdames, Messieurs, nous vous remercions d'être venus.",
+      "Mesdames et Messieurs, merci d'être là.",
+      "Mesdames, Messieurs, merci d'être là."
+     ],
+     "why": "For something already done, « merci de » takes « être » or « avoir » + past participle, and « venir » goes with « être »."
+    }
+   ],
+   "situations": [
+    "politeness",
+    "thank",
+    "conclude"
+   ],
+   "after": [
+    "c1-presentation",
+    "c2-figures"
+   ]
+  },
+  {
    "id": "c2-famous-lines",
    "level": "C2",
    "title": "Catch famous lines",
@@ -34383,6 +36777,254 @@
      "culture"
     ]
    }
+  },
+  {
+   "id": "c2-no-article",
+   "level": "C2",
+   "title": "When French drops the article",
+   "title_fr": "L'absence d'article",
+   "goal": "Leave the article out, and hear what changes when it's there.",
+   "goal_fr": "Supprimer l'article et entendre ce qui change quand il est là.",
+   "tip": "French puts an article before almost every noun, so a noun without one stands out. After « avec » and « sans », a bare noun says how something is done: « avec patience », « sans bruit ». Add an adjective and the article usually comes back: « avec une patience infinie ». A thing keeps its article after « avec »: « un café avec du lait », but « sans lait ». « Par » with no article counts: « trois fois par semaine ». And a noun placed beside a name to say who or what it is often has none: « Paris, capitale de la France ».",
+   "words": [
+    "lx-patience-noun",
+    "lx-bruit-noun",
+    "lx-capitale-noun",
+    "lx-article-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Il a répondu avec patience à toutes nos questions.",
+     "en": "He patiently answered all our questions.",
+     "accept": [
+      "Il a répondu à toutes nos questions avec patience."
+     ]
+    },
+    {
+     "fr": "Elle a écouté avec une patience infinie.",
+     "en": "She listened with endless patience."
+    },
+    {
+     "fr": "Ils sont partis sans bruit.",
+     "en": "They left without a sound."
+    },
+    {
+     "fr": "Elle s'entraîne trois fois par semaine.",
+     "en": "She trains three times a week."
+    },
+    {
+     "fr": "Québec, capitale de la province, a été fondée en 1608.",
+     "en": "Quebec City, the capital of the province, was founded in 1608."
+    },
+    {
+     "fr": "Il a pris congé sans dire un mot.",
+     "en": "He took his leave without a word."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Sans and ni",
+     "title_fr": "Avec « sans » et « ni »",
+     "text": "« Sans » and « ni… ni » drop « un », « une », « du », « de la », and « des »: « sans sucre », « ni thé ni café ». After « être », the article stays: « ce n'est ni du thé ni du café ». After « sans », sense decides the number. A tree has many leaves, so « un arbre sans feuilles », but a question has one answer: « sans réponse ».",
+     "examples": [
+      {
+       "fr": "Je prends mon café sans sucre.",
+       "en": "I take my coffee without sugar."
+      },
+      {
+       "fr": "Il ne boit ni thé ni café.",
+       "en": "He drinks neither tea nor coffee.",
+       "accept": [
+        "Il ne boit ni café ni thé."
+       ]
+      },
+      {
+       "fr": "Un arbre sans feuilles se dressait dans la cour.",
+       "en": "A tree with no leaves stood in the courtyard."
+      }
+     ]
+    },
+    {
+     "title": "Beside a name",
+     "title_fr": "En apposition",
+     "text": "Set between commas, a noun with no article adds a description: « Marie Curie, physicienne et chimiste ». With « le » or « la », it says which person we mean: « Louis, le frère de ma voisine ». It can also open the sentence.",
+     "examples": [
+      {
+       "fr": "Marie Curie, physicienne et chimiste, a reçu deux prix Nobel.",
+       "en": "Marie Curie, a physicist and chemist, won two Nobel Prizes."
+      },
+      {
+       "fr": "Louis, le frère de ma voisine, est pilote.",
+       "en": "Louis, my neighbour's brother, is a pilot."
+      },
+      {
+       "fr": "Simple employé, il est devenu directeur.",
+       "en": "He started as an ordinary employee and became director."
+      }
+     ]
+    },
+    {
+     "title": "En, set phrases, and lists",
+     "title_fr": "« En », locutions et énumérations",
+     "text": "« En » is nearly always followed by a bare noun: « en colère ». With an adjective, some phrases keep it (« en mauvais état », « en pleine forme »), and others change the preposition: « dans une colère noire ». Many set phrases have no article (« prendre congé », « rendre service »), and in a story, a list without articles moves faster.",
+     "examples": [
+      {
+       "fr": "Il est entré dans une colère noire.",
+       "en": "He flew into a rage."
+      },
+      {
+       "fr": "Elle nous a rendu service plus d'une fois.",
+       "en": "She has helped us more than once.",
+       "accept": [
+        "Elle nous a plus d'une fois rendu service."
+       ]
+      },
+      {
+       "fr": "Hommes, femmes, enfants, tous dansaient.",
+       "en": "Men, women, children, everyone was dancing."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Touriste",
+     "fr": "Vous faites cette visite tous les jours ?",
+     "en": "Do you give this tour every day?"
+    },
+    {
+     "speaker": "Guide",
+     "fr": "Deux fois par jour, avec plaisir et sans micro !",
+     "en": "Twice a day, with pleasure and without a microphone!"
+    },
+    {
+     "speaker": "Touriste",
+     "fr": "Et avec un enthousiasme incroyable !",
+     "en": "And with incredible enthusiasm!"
+    },
+    {
+     "speaker": "Guide",
+     "fr": "Merci ! Voici Lyon, ancienne capitale des Gaules.",
+     "en": "Thank you! This is Lyon, the former capital of Gaul."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Elle nous a aidés avec ___ gentillesse rare.",
+     "en": "She helped us with rare kindness.",
+     "choices": [
+      "une",
+      "la",
+      "de"
+     ],
+     "answer": "une",
+     "why": "An adjective after the noun brings the article back: « avec gentillesse », but « avec une gentillesse rare »."
+    },
+    {
+     "type": "gap",
+     "fr": "Il a accepté avec ___.",
+     "en": "He accepted with pleasure.",
+     "choices": [
+      "plaisir",
+      "le plaisir",
+      "un plaisir"
+     ],
+     "answer": "plaisir",
+     "why": "After « avec », a noun with no article says how something is done. « Un plaisir » would need an adjective: « avec un plaisir évident »."
+    },
+    {
+     "type": "gap",
+     "fr": "Le loyer est de 800 euros ___ mois.",
+     "en": "The rent is 800 euros a month.",
+     "choices": [
+      "par",
+      "pour",
+      "dans"
+     ],
+     "answer": "par",
+     "why": "« Par » + noun with no article says how much for each month, week, or person."
+    },
+    {
+     "type": "gap",
+     "fr": "Victor Hugo, ___ des Misérables, est né à Besançon.",
+     "en": "Victor Hugo, author of Les Misérables, was born in Besançon.",
+     "choices": [
+      "auteur",
+      "un auteur",
+      "d'auteur"
+     ],
+     "answer": "auteur",
+     "why": "Between commas, the noun that says who someone is can do without its article. « L'auteur » is right too. « Un auteur » would mean that the book had several.",
+     "accept": [
+      "l'auteur"
+     ]
+    },
+    {
+     "type": "reply",
+     "line": "Tu as fait tout ça sans aide ?",
+     "line_en": "Did you do all that without help?",
+     "choices": [
+      "Oui, sans l'aide de personne.",
+      "Oui, sans de l'aide et sans du matériel non plus.",
+      "Oui, sans une aide."
+     ],
+     "answer": "Oui, sans l'aide de personne.",
+     "en": "Yes, without anyone's help.",
+     "why": "« Sans » alone takes a bare noun: « sans aide ». When you say whose help it is, « l' » comes back. « Sans de l'aide » isn't said."
+    },
+    {
+     "type": "reply",
+     "line": "Comment a-t-elle réagi ?",
+     "line_en": "How did she react?",
+     "choices": [
+      "Avec un calme surprenant.",
+      "Avec calme surprenant, comme elle le fait toujours.",
+      "Avec le calme."
+     ],
+     "answer": "Avec un calme surprenant.",
+     "en": "With surprising calm.",
+     "why": "« Avec calme » has no article, but « avec un calme surprenant » needs one, because of the adjective."
+    },
+    {
+     "type": "build",
+     "en": "She listened with endless patience.",
+     "answer": "Elle a écouté avec une patience infinie.",
+     "extra": [
+      "la"
+     ],
+     "why": "With an adjective, « avec » takes « un » or « une ». Without one, you'd say « avec patience »."
+    },
+    {
+     "type": "build",
+     "en": "She trains three times a week.",
+     "answer": "Elle s'entraîne trois fois par semaine.",
+     "extra": [
+      "une"
+     ],
+     "why": "« Par » takes a noun with no article when it means each. English has 'a' here."
+    },
+    {
+     "type": "translate",
+     "en": "They left without a sound.",
+     "answer": "Ils sont partis sans bruit.",
+     "accept": [
+      "Ils sont partis sans faire de bruit.",
+      "Elles sont parties sans bruit.",
+      "Elles sont parties sans faire de bruit.",
+      "Ils sont partis sans un bruit.",
+      "Elles sont parties sans un bruit.",
+      "Ils sont partis en silence.",
+      "Elles sont parties en silence.",
+      "Ils partirent sans bruit.",
+      "Elles partirent sans bruit."
+     ],
+     "why": "« Sans » + noun with no article. « Sans un bruit » is possible too, and stronger: not a single sound."
+    }
+   ],
+   "mistakes": [
+    "job-no-article"
+   ]
   },
   {
    "id": "c2-one-phrase-words",
@@ -34644,6 +37286,257 @@
      "avoir-voix-au-chapitre",
      "de-charybde-en-scylla",
      "tant-s-en-faut"
+    ]
+   }
+  },
+  {
+   "id": "c2-free-indirect",
+   "level": "C2",
+   "title": "Free indirect speech",
+   "title_fr": "Le style indirect libre",
+   "goal": "Hear a character's thoughts inside the narration, and read the tenses historians and novelists play with.",
+   "goal_fr": "Entendre les pensées d'un personnage dans le récit et lire les temps dont jouent historiens et romanciers.",
+   "tip": "Novels often give a character's thoughts with no « il pensa que » and no quotation marks: « Elle relut la lettre. Qu'allait-elle répondre ? » The narrator still says « elle », but the question is hers. This is « le style indirect libre ». The tenses move back as in reported speech: the imparfait (past, a scene or a habit) for what she thinks now, the conditionnel (would do) for what comes later. Look for questions, exclamations, and spoken words such as « décidément » in the middle of the story. If you miss them, you may take a character's opinion for the author's.",
+   "words": [
+    "lx-recit-noun",
+    "lx-personnage-noun",
+    "lx-pensee-noun",
+    "lx-narrateur-noun"
+   ],
+   "phrases": [
+    {
+     "fr": "Elle relut la lettre. Qu'allait-elle répondre ?",
+     "en": "She read the letter again. What was she going to answer?"
+    },
+    {
+     "fr": "Il soupira. Décidément, rien ne marchait aujourd'hui !",
+     "en": "He sighed. Nothing was going right today, was it!"
+    },
+    {
+     "fr": "Elle hésita : demain, il serait trop tard.",
+     "en": "She hesitated. Tomorrow would be too late."
+    },
+    {
+     "fr": "Né en 1802, Victor Hugo mourra en 1885.",
+     "en": "Born in 1802, Victor Hugo died in 1885.",
+     "note": "A « futur historique »: the historian looks ahead from 1802."
+    },
+    {
+     "fr": "Dix ans plus tard, elle deviendra ministre.",
+     "en": "Ten years later, she would become a minister."
+    },
+    {
+     "fr": "Le lendemain, il quittait la ville pour toujours.",
+     "en": "The next day, he left the town for ever.",
+     "note": "An « imparfait narratif »: one finished event, told as if you were watching it."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Three ways to give a thought",
+     "title_fr": "Trois façons de rapporter une pensée",
+     "text": "Direct speech quotes the exact words. Indirect speech puts them after « que ». Free indirect speech keeps the tenses and the person of indirect speech, and the exclamation marks and the tone of direct speech.",
+     "examples": [
+      {
+       "fr": "Il pensa : « Je suis perdu ! »",
+       "en": "He thought, 'I'm lost!'",
+       "note": "Direct."
+      },
+      {
+       "fr": "Il pensa qu'il était perdu.",
+       "en": "He thought that he was lost.",
+       "note": "Indirect."
+      },
+      {
+       "fr": "Il s'arrêta. Il était perdu !",
+       "en": "He stopped. He was lost!",
+       "note": "Free indirect."
+      }
+     ]
+    },
+    {
+     "title": "In Madame Bovary",
+     "title_fr": "Dans Madame Bovary",
+     "text": "Flaubert's novel (1857) made this style famous. In these lines, nobody is quoted, but it is Emma who finds that her life has let her down. The narrator doesn't say that he agrees.",
+     "examples": [
+      {
+       "fr": "N'importe ! elle n'était pas heureuse, ne l'avait jamais été.",
+       "en": "No matter! She wasn't happy, and never had been."
+      },
+      {
+       "fr": "Oh ! quelle impossibilité !",
+       "en": "Oh, how impossible it was!"
+      },
+      {
+       "fr": "Rien, d'ailleurs, ne valait la peine d'une recherche ; tout mentait !",
+       "en": "Besides, nothing was worth looking for; everything was a lie!"
+      }
+     ]
+    },
+    {
+     "title": "Tenses that travel",
+     "title_fr": "Des temps qui voyagent",
+     "text": "The « futur historique » looks ahead from the past: this is what came next. The « imparfait narratif » does the opposite of what you were taught. With a precise date or time, it tells one finished event, and gives it weight.",
+     "examples": [
+      {
+       "fr": "La ville ne s'en remettra jamais.",
+       "en": "The city would never recover."
+      },
+      {
+       "fr": "Elle publiera encore trois romans.",
+       "en": "She would go on to publish three more novels."
+      },
+      {
+       "fr": "À midi pile, le train entrait en gare.",
+       "en": "At twelve on the dot, the train pulled into the station."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Élève",
+     "fr": "« Quelle journée ! Et demain, ce serait pire. » C'est l'auteure qui parle ?",
+     "en": "« Quelle journée ! Et demain, ce serait pire. » Is that the author speaking?"
+    },
+    {
+     "speaker": "Professeur",
+     "fr": "Non, c'est son héroïne. L'auteure nous met dans sa tête.",
+     "en": "No, it's her heroine. The author puts us inside her head."
+    },
+    {
+     "speaker": "Élève",
+     "fr": "Pourtant, il n'y a ni guillemets ni « pensa-t-elle ».",
+     "en": "But there are no quotation marks and no « pensa-t-elle »."
+    },
+    {
+     "speaker": "Professeur",
+     "fr": "Justement. Regardez l'exclamation, puis le conditionnel.",
+     "en": "Exactly. Look at the exclamation, then at the conditionnel."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Elle ferma la porte. Demain, elle ___ tout à sa mère.",
+     "en": "She closed the door. Tomorrow she would tell her mother everything.",
+     "choices": [
+      "dirait",
+      "dira",
+      "disait"
+     ],
+     "answer": "dirait",
+     "why": "She is thinking of the next day, and the story is in the past, so the futur moves back to the conditionnel. « Disait » wouldn't look ahead.",
+     "accept": [
+      "raconterait",
+      "avouerait",
+      "révélerait",
+      "confierait"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Il regarda sa montre. Que ___-elle ? Elle avait une heure de retard.",
+     "en": "He looked at his watch. What was she doing? She was an hour late.",
+     "choices": [
+      "faisait",
+      "fait",
+      "fera"
+     ],
+     "answer": "faisait",
+     "why": "The question is in his head, in the past, so the présent (present tense) of his thought becomes the imparfait. « Fait » would need quotation marks.",
+     "accept": [
+      "fabriquait"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Né en 1802, Victor Hugo ___ en 1885.",
+     "en": "Born in 1802, Victor Hugo died in 1885.",
+     "choices": [
+      "mourra",
+      "mourir",
+      "meure"
+     ],
+     "answer": "mourra",
+     "why": "The « futur historique » takes the date of birth as its starting point and looks ahead. It's the futur simple (will do). « Mourir » is the infinitive, and « meure » the subjonctif (subjunctive), which nothing here calls for.",
+     "accept": [
+      "meurt",
+      "mourut",
+      "est mort",
+      "mourait",
+      "mourrait",
+      "s'éteindra",
+      "décédera"
+     ]
+    },
+    {
+     "type": "reply",
+     "line": "« Il rentra. Encore cette musique ! » Qui se plaint ?",
+     "line_en": "« Il rentra. Encore cette musique ! » Who is complaining?",
+     "choices": [
+      "Le personnage, dans sa tête.",
+      "L'auteur, qui n'aime pas la musique de ses voisins.",
+      "Personne, il n'y a pas de guillemets."
+     ],
+     "answer": "Le personnage, dans sa tête.",
+     "en": "The character, in his head.",
+     "why": "The exclamation in the middle of the story is the character's own thought. Free indirect speech needs no quotation marks."
+    },
+    {
+     "type": "reply",
+     "line": "Pourquoi écrire « il perdra la guerre » ? C'est du passé !",
+     "line_en": "Why write « il perdra la guerre »? It's in the past!",
+     "choices": [
+      "L'historienne se place avant la défaite et regarde la suite.",
+      "L'historienne croit que la guerre n'est pas encore terminée aujourd'hui.",
+      "L'historienne se trompe de temps."
+     ],
+     "answer": "L'historienne se place avant la défaite et regarde la suite.",
+     "en": "The historian places herself before the defeat and looks at what follows.",
+     "why": "The « futur historique » tells what came later, seen from a moment in the past. It's common in biographies and history books, and it isn't a mistake."
+    },
+    {
+     "type": "build",
+     "en": "She read the letter again. What was she going to answer?",
+     "answer": "Elle relut la lettre. Qu'allait-elle répondre ?",
+     "extra": [
+      "va"
+     ],
+     "why": "Her thought was « Que vais-je répondre ? ». In the story, « vais » becomes « allait » and « je » becomes « elle »."
+    },
+    {
+     "type": "build",
+     "en": "Ten years later, she would become a minister.",
+     "answer": "Dix ans plus tard, elle deviendra ministre.",
+     "extra": [
+      "devienne"
+     ],
+     "why": "French can use the futur simple here to look ahead from a point in the past. English says 'would become'."
+    },
+    {
+     "type": "translate",
+     "en": "What was she going to say?",
+     "answer": "Qu'allait-elle dire ?",
+     "accept": [
+      "Qu'est-ce qu'elle allait dire ?",
+      "Elle allait dire quoi ?",
+      "Qu'allait-elle raconter ?",
+      "Qu'allait-elle répondre ?",
+      "Qu'est-ce qu'elle allait répondre ?"
+     ],
+     "why": "In a story, this can be the character's own question. The « va » of her thought has become « allait »."
+    }
+   ],
+   "after": [
+    "b2-reported",
+    "c1-passe-simple"
+   ],
+   "practice": {
+    "tenses": [
+     "Imparfait",
+     "Conditionnel",
+     "FuturSimple"
     ]
    }
   },

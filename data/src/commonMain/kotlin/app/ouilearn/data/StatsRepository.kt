@@ -287,7 +287,7 @@ class StatsRepository(
         combine(
             observeGoalHistory(),
             db.cards().observeUpcoming(scope, until = day.startOf(today.plus(FORECAST_DAYS, DateTimeUnit.DAY))),
-            db.cards().observeMaturity(),
+            db.cards().observeMaturity(StudyRepository.SETTLED_STABILITY),
             db.reviews().observeMatureReviews(monthAgo),
             db.reviews().observeMaturePasses(monthAgo),
         ) { history, upcoming, cards, matureReviews, passes ->
@@ -309,7 +309,7 @@ class StatsRepository(
                 minutesStudied = days.sumOf { it.millis } / 60_000,
                 totalReviews = days.sumOf { it.count },
                 retention = if (matureReviews >= 10) passes.toDouble() / matureReviews else null,
-                counts = cards.groupingBy { classify(it.state, it.flag, it.stability) }.eachCount(),
+                counts = cards.filter { it.cards > 0 }.groupingBy { classify(it.state, it.flag, it.settled) }.fold(0) { sum, kind -> sum + kind.cards },
                 streak = streak(met, today),
                 calendar = calendar,
                 goalDays = calendar.mapNotNullTo(HashSet()) { (date, _) -> date.takeIf { it.toEpochDays() in met } },
@@ -402,13 +402,13 @@ class StatsRepository(
         }.flatMapLatest { now -> block(s, now).flowOn(context) }
     }
 
-    private fun classify(state: String, flag: String, stability: Double) = when {
+    private fun classify(state: String, flag: String, settled: Boolean) = when {
         flag == "Ignored" -> Maturity.Ignored
         flag == "Mastered" -> Maturity.Mastered
         flag == "Shaky" -> Maturity.Shaky
         state == "New" -> Maturity.New
         state == "Learning" || state == "Relearning" -> Maturity.Learning
-        stability >= StudyRepository.SETTLED_STABILITY -> Maturity.Mature
+        settled -> Maturity.Mature
         else -> Maturity.Young
     }
 

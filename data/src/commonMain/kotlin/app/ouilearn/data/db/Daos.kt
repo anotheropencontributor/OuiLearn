@@ -217,6 +217,14 @@ private const val SUMMED_CARDS = """
 private const val CARD_SUMMARY = "$SUMMED_CARDS GROUP BY entryId"
 
 /**
+ * True for a card that says more of its word than that it is new. For a question about the words a
+ * learner has met or marked, summing up only these cards gives the same answer as summing up all of
+ * them, and is much quicker, as most of the cards are new. Only the numbers of new and of all cards come
+ * out lower, by as many each, so they can be compared but not shown.
+ */
+private const val SAYS_MORE = "(state != 'New' OR flag != 'None' OR priority > 0)"
+
+/**
  * The one rule for a word the learner knows, over a [CARD_SUMMARY] called `a` (docs/STUDYING.md): it
  * is marked I know it ([MARKED]), or one of its cards is past its first steps ([LEARNED]). Forgetting
  * a card doesn't undo that, and a word marked Not sure or Ignored isn't known. Browse's list says the
@@ -773,8 +781,19 @@ interface CardDao {
     )
     fun observeUpcoming(until: Long, directions: List<String>, regions: List<String>, includeMastered: Boolean): Flow<List<Long>>
 
-    @Query("SELECT state, flag, stability FROM cards")
-    fun observeMaturity(): Flow<List<CardMaturity>>
+    /**
+     * How many cards there are of each kind, by state, mark, and whether they are [settled] or more
+     * stable. Most are new without a mark. Those are counted on their own, since grouping sorts every
+     * card it is given, and by going through the table, which is quicker here than the index by state.
+     */
+    @Query(
+        """
+        SELECT state, flag, stability >= :settled AS settled, COUNT(*) AS cards FROM cards
+        WHERE state != 'New' OR flag != 'None' GROUP BY state, flag, stability >= :settled
+        UNION ALL SELECT 'New', 'None', 0, COUNT(*) FROM cards NOT INDEXED WHERE state = 'New' AND flag = 'None'
+        """
+    )
+    fun observeMaturity(settled: Double): Flow<List<CardMaturity>>
 
     /**
      * The words of each level for Progress: those of the learner's lists, and any other they have
@@ -785,7 +804,7 @@ interface CardDao {
         SELECT e.level AS level, COUNT(*) AS total, COALESCE(SUM($LEARNED), 0) AS learned, COALESCE(SUM($MARKED), 0) AS marked,
             COALESCE(SUM(a.flagRank = 0 AND a.learnedCards = 0 AND a.newCards < a.totalCards), 0) AS learning,
             COALESCE(SUM(a.flagRank = 1), 0) AS unsure
-        FROM entries e LEFT JOIN ($CARD_SUMMARY) a ON a.entryId = e.id
+        FROM entries e LEFT JOIN ($SUMMED_CARDS WHERE $SAYS_MORE GROUP BY entryId) a ON a.entryId = e.id
         WHERE e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%')
             AND ((e.region IN (:regions) AND e.deck != 'topics' AND NOT ($UNLISTED)) OR a.newCards < a.totalCards OR a.flagRank = 2 OR a.priority > 0)
         GROUP BY e.level
@@ -807,7 +826,9 @@ interface CardDao {
         FROM (
             SELECT a.flagRank, a.learnedCards, a.newCards, a.totalCards, e.custom,
                 e.type != 'Sentence' AND NOT (e.custom = 1 AND e.term LIKE '-%') AS word
-            FROM entries e JOIN ($CARD_SUMMARY) a ON a.entryId = e.id
+            FROM entries e JOIN (
+                $SUMMED_CARDS WHERE $SAYS_MORE OR entryId IN (SELECT id FROM entries WHERE custom = 1) GROUP BY entryId
+            ) a ON a.entryId = e.id
             WHERE a.newCards < a.totalCards OR a.flagRank > 0 OR e.custom = 1
         ) w
         """
@@ -869,7 +890,7 @@ interface CardDao {
     suspend fun levelStarted(level: String, regions: List<String>): LevelCount
 }
 
-data class CardMaturity(val state: String, val flag: String, val stability: Double)
+data class CardMaturity(val state: String, val flag: String, val settled: Boolean, val cards: Int)
 
 @Dao
 interface ReviewDao {

@@ -198,7 +198,7 @@ TOPICS = [
               [X("Il fait chaud, je mets des sandales.", "It's hot, so I'm putting on sandals.")]),
             W("cordonnier", "cordonnier", "B1", ["shoe repairer, cobbler"], "m", "nom",
               [X("J'ai porté mes bottes chez le cordonnier.", "I took my boots to the shoe repairer.")]),
-            E("ca-fait-combien", "ça fait combien ?", "A1", ["how much is that?", "how much does that come to?"],
+            E("ca-fait-combien", "ça fait combien ?", "A1", ["how much is that?, how much does that come to?"],
               [X("Bonjour, ça fait combien pour les deux ?", "Hello, how much is it for both?")],
               synonyms=[A("c'est combien ?", "familier"), A("combien je vous dois ?")]),
             E("quelle-taille", "vous faites quelle taille ?", "A2", ["what size are you?"],

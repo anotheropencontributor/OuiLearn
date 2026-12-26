@@ -1906,6 +1906,10 @@ class WordMarkerTest {
         assertEquals("tp-carte-vitale", opened("N'oublie pas la carte Vitale.", "carte Vitale"))
         assertEquals("tp-carte-menu", opened("On peut voir la carte ?", "la carte"))
         assertEquals("tp-carte-menu", opened("On peut voir la carte du restaurant ?", "la carte"))
+        assertEquals("tp-carte-menu", opened("Voici la carte du jour.", "la carte"))
+        for (map in listOf("La carte du monde est au mur.", "Regarde la carte du métro.", "Où est la carte SIM ?", "J'ai oublié la carte routière.")) {
+            assertEquals("lx-carte-noun", opened(map, "carte"), map)
+        }
         assertEquals("tp-carte-menu", opened("Je regarde le menu de la semaine.", "le menu"))
     }
 

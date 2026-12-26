@@ -658,7 +658,12 @@ internal class Expressions(private val words: WordIndex) {
             // « La petite souris est passée » for a tooth, but « une petite souris grise » is a small mouse.
             "petite souris" -> before == "la" || (before == null && next == null)
             // « On peut voir la carte ? » asks for the menu, but « la carte postale » and « la carte de crédit » are cards of their own.
-            "la carte / le menu" -> last.text != "carte" || next !in OTHER_CARDS
+            // « La carte du restaurant » is its menu too, but « la carte du monde » and « la carte du métro » are maps.
+            // [following] ends before a name, and « SIM » looks like one, so the word after it is read here.
+            "la carte / le menu" -> last.text != "carte" || when (val after = tokens.getOrNull(i + n)?.takeIf { joinable(text, tokens, i + n - 1, 2) }?.text) {
+                "du" -> following.getOrNull(1) in MENU_OF
+                else -> after !in OTHER_CARDS
+            }
             // « Bonne journée ! », « je vous souhaite une bonne journée », « passez une bonne soirée ! », but « ce fut une bonne journée ».
             // « J'ai bon appétit » says one is hungry.
             in GREETINGS -> before !in AVOIR_AUX && before !in DETERMINERS || (maxOf(0, i - WISH_REACH) until i).any { "souhaiter" in words.verbLemmas(tokens[it].text, includeSelf = true) } ||
@@ -1041,7 +1046,14 @@ internal class Expressions(private val words: WordIndex) {
             "tout le temps", "on y va !", "ça suffit !", "pleuvoir", "plaire",
             "cinq à sept", "petite souris", "la carte / le menu",
         ) + GREETINGS
-        private val OTHER_CARDS = setOf("bancaire", "bleue", "grise", "postale", "soleil", "vitale", "de", "d")
+        private val OTHER_CARDS = setOf(
+            "bancaire", "bleue", "grise", "postale", "soleil", "vitale", "sim", "mémoire", "cadeau", "opus",
+            "routière", "géographique", "géologique", "topographique", "météo", "de", "d",
+        )
+        private val MENU_OF = setOf(
+            "restaurant", "resto", "bistrot", "bistro", "bar", "café", "traiteur", "chef", "jour", "midi", "soir",
+            "déjeuner", "dîner", "souper", "petit", "petit-déjeuner",
+        )
         /** Expressions that are something else after these words: « ce qui se passe d'étrange » is not « to do without ». */
         private val NOT_AFTER = mapOf(
             // « Rien de nouveau », « quoi de nouveau ? »: new.

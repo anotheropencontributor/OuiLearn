@@ -4653,9 +4653,7 @@
    "level": "B1",
    "term": "lâche pas !",
    "en": [
-    "hang in there!",
-    "don't give up!",
-    "keep it up!"
+    "hang in there!, don't give up!, keep it up!"
    ],
    "register": "familier",
    "region": "qc",
@@ -8707,9 +8705,7 @@
    "level": "B1",
    "term": "sans blague ?",
    "en": [
-    "no kidding?",
-    "really?",
-    "you're joking!"
+    "no kidding?, really?, you're joking!"
    ],
    "register": "familier",
    "examples": [
@@ -8765,8 +8761,7 @@
    "level": "A2",
    "term": "ah bon ?",
    "en": [
-    "really?",
-    "oh?"
+    "really?, oh?"
    ],
    "examples": [
     {
@@ -8959,8 +8954,7 @@
    "level": "B2",
    "term": "chapeau !",
    "en": [
-    "hats off!",
-    "well done!"
+    "hats off!, well done!"
    ],
    "register": "familier",
    "examples": [
@@ -9057,8 +9051,7 @@
    "level": "B1",
    "term": "pas de chance !",
    "en": [
-    "bad luck!",
-    "tough luck"
+    "bad luck!, tough luck"
    ],
    "examples": [
     {
@@ -10115,8 +10108,7 @@
    "level": "A2",
    "term": "bon courage !",
    "en": [
-    "good luck!",
-    "hang in there!"
+    "good luck!, hang in there!"
    ],
    "examples": [
     {
@@ -10948,8 +10940,7 @@
    "rank": 13,
    "term": "comment ça va ?",
    "en": [
-    "how are you?",
-    "how's it going?"
+    "how are you?, how's it going?"
    ],
    "examples": [
     {
@@ -26526,8 +26517,7 @@
    "term": "quoi de neuf ?",
    "register": "familier",
    "en": [
-    "what's new?",
-    "what's up?"
+    "what's new?, what's up?"
    ],
    "examples": [
     {
@@ -33465,8 +33455,7 @@
    "level": "A2",
    "term": "c'est parti !",
    "en": [
-    "here we go!",
-    "off we go!"
+    "here we go!, off we go!"
    ],
    "examples": [
     {

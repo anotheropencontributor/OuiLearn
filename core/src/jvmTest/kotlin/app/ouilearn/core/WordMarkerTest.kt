@@ -33,6 +33,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.measureTime
 
 class WordMarkerTest {
     private val small = WordMarker(
@@ -741,25 +743,76 @@ class WordMarkerTest {
             "se-passer-de" to "Je peux me passer de voiture.",
             "se-faire-a" to "Elle s'est faite à cette idée.",
             "le-meme-que" to "Le même jour que toi.",
+            "que-de" to "Mon Dieu, que de souvenirs !",
+            "que-ne" to "Ah ! que ne peut-on revenir en arrière ?",
+            "des-plus" to "Ce fut une soirée des plus réussies.",
+            "des-plus" to "Ce repas n'est pas des plus légers.",
+            "se-passer-de" to "Ça se passe de commentaires.",
+            "s-en-vouloir-de" to "Tu t'en veux d'avoir crié ?",
+            "s-en-vouloir-de" to "Nous nous en voulons de l'avoir cru.",
+            "se-servir-de" to "Nous nous servons de cet outil.",
+            "se-servir-de" to "Vous vous êtes servis de la voiture ?",
+            "se-servir-de" to "Il est venu nous parler sans se servir de ses notes.",
+            "il-reste" to "Il reste du pain.",
+            "il-reste" to "Il reste encore deux jours.",
+            "il-reste" to "Il reste 3 places.",
+            "il-faut-infinitif" to "Il faut vraiment partir.",
+            "il-appartient-a" to "Il appartient au juge de décider.",
+            "il-incombe-a" to "Il incombe à l'employeur de le prouver.",
+            "le-fait-de" to "Le fait que tu sois là m'aide.",
+            "faire-en-sorte-que" to "Fais en sorte d'arriver à l'heure.",
+            "etre-content-de" to "Elle est contente de te voir.",
+            "etre-content-de" to "Elles sont contentes que tu viennes.",
+            "etre-oblige-de" to "Nous avons été obligés de partir.",
+            "etre-cense" to "Elle est censée travailler.",
+            "fort-de" to "Forts de cette victoire, ils avancent.",
+            "comme-si" to "Il parle comme s'il savait tout.",
+            "se-demander-si" to "Je me demande s'ils viennent.",
         )
         val lookalikes = listOf(
-            "etre-a-infinitif" to listOf("Il doit être au bout de la rue.", "Elle veut être à Paris."),
-            "venir-a-infinitif" to listOf("Il faut venir au point de rendez-vous.", "Tu peux venir à midi."),
-            "penser-a-infinitif" to listOf("Elle aime penser à Paul.", "Il faut penser au lendemain."),
+            "etre-a-infinitif" to listOf("Il doit être au bout de la rue.", "Elle veut être à Paris.", "Il doit être à Lyon pour travailler."),
+            "venir-a-infinitif" to listOf("Il faut venir au point de rendez-vous.", "Tu peux venir à midi.", "Il veut venir à Paris voir sa mère."),
+            "penser-a-infinitif" to listOf("Elle aime penser à Paul.", "Il faut penser au lendemain.", "Elle doit penser à Paul avant de partir."),
             "demander-de" to listOf("Je vais demander des nouvelles."),
-            "ca-fait-que-duree" to listOf("Ça fait trois euros."),
-            "un-tel-que" to listOf("Je n'ai jamais vu un tel homme."),
-            "que-de" to listOf("Il a moins d'amis que de livres."),
-            "et-si-imparfait" to listOf("Et si tu viens, on sera cinq."),
-            "des-plus" to listOf("C'est une des plus grandes villes du pays."),
-            "n-etait" to listOf("Il n'était pas là."),
+            "ca-fait-que-duree" to listOf("Ça fait trois euros.", "Ça fait plaisir de voir que tu vas mieux.", "Ça fait partie des choses que j'aime."),
+            "un-tel-que" to listOf("Je n'ai jamais vu un tel homme.", "Un tel succès, je pense que personne n'y croyait."),
+            "que-de" to listOf("Il a moins d'amis que de livres.", "Il y a plus de clients que de places !", "Que des mensonges !"),
+            "et-si-imparfait" to listOf("Et si tu viens, on sera cinq.", "Et si tu viens, tu manges avec nous ?"),
+            "des-plus" to listOf("C'est une des plus grandes villes du pays.", "Voici une liste des plus grandes villes."),
+            "n-etait" to listOf("Il n'était pas là.", "Ce livre, je crois, n'était pas cher."),
             "pour-avoir-participe" to listOf("Il travaille pour avoir du temps libre."),
-            "c-est-a-qui" to listOf("C'est à qui ?"),
-            "se-passer-de" to listOf("Voilà ce qui se passe d'habitude."),
+            "c-est-a-qui" to listOf("C'est à qui ?", "C'est à qui le tour ?"),
+            "se-passer-de" to listOf("Voilà ce qui se passe d'habitude.", "Nous passons de bonnes vacances.", "L'action se passe de nos jours."),
+            "que-ne" to listOf("Il est plus fort que ne le croyait son père !"),
+            "s-en-vouloir-de" to listOf("Elle m'en veut d'avoir oublié.", "Je t'en veux de m'avoir menti."),
+            "se-servir-de" to listOf("Cette boîte me sert de table.", "Nous servons des repas chauds.", "Ce canapé nous sert de lit."),
+            "se-demander-si" to listOf("Vous me demandez si c'est vrai."),
+            "il-reste" to listOf("Il reste calme.", "Il reste chez nous.", "Il reste le plus fort."),
+            "il-faut-infinitif" to listOf("Il faut absolument que tu viennes."),
+            "il-appartient-a" to listOf("Ce livre est vieux, il appartient à mon frère."),
+            "le-fait-de" to listOf("C'est le fait du hasard."),
+            "le-temps-de" to listOf("Le temps de cuisson est de vingt minutes."),
+            "sauf-a" to listOf("C'est ouvert tous les jours, sauf à Noël."),
+            "avoir-tout-pour" to listOf("Il a tout pour lui."),
+            "changer-de" to listOf("Il va changer des pneus."),
+            "manquer-de-nom" to listOf("Il ne faut pas manquer des cours."),
+            "quelque-chose-de" to listOf("Rapportez-moi quelque chose de vos voyages."),
+            "si-seulement" to listOf("Je viendrai si seulement tu m'invites."),
+            "en-avoir-pour" to listOf("J'en ai pour toi aussi."),
             "se-faire-a" to listOf("Le paiement, ça se fait à la caisse."),
         )
         for ((id, text) in used) assertTrue(marker.marks(text).any { it.word.id == id }, "$id isn't found in « $text »")
         for ((id, texts) in lookalikes) for (text in texts) assertTrue(marker.marks(text).none { it.word.id == id }, "$id is found in « $text »")
+    }
+
+    /** A long text with no full stop must not be read to its end again at every « et si » or « un tel ». */
+    @Test
+    fun aLongTextWithoutFullStopsIsReadQuickly() {
+        val marker = bundledMarker()
+        val text = "et si que de que ne le même ça fait un tel ".repeat(1000)
+        marker.marks(text.take(5000))
+        val took = measureTime { marker.marks(text) }
+        assertTrue(took < 5.seconds, "$took")
     }
 
     @Test

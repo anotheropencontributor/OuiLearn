@@ -165,10 +165,6 @@ val TAP_EXCEPTIONS: List<TapException> = listOf(
         "The Québec question particle « -tu » splits « c'est le fun », so the expression isn't found. « Fun » here is that expression: is it fun?",
     ),
     TapException(
-        "suis [tannée]", "etre-tanne", "C'est pas pire. Mais là, je suis tannée du trafic.",
-        "« tannée » is read as a form of « tanner » (to tan leather). « Je suis tanné(e) de » is the Québec « être tanné »: fed up with.",
-    ),
-    TapException(
         "le [fait] plier", "lx-faire-verb", "Le moindre vent le fait plier.",
         "After « le », « fait » is read as the noun (a fact). Here « le » is the object pronoun and « faire plier » is the verb: makes it bend.",
     ),

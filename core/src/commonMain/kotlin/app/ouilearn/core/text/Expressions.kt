@@ -49,6 +49,11 @@ internal class Expressions(private val words: WordIndex) {
             if (slice.last().text in ELIDED_FINAL) {
                 words.lookupExpression("${key}e")?.takeIf { fits(text, tokens, i, n, it) }?.let { return n to it }
             }
+            // « comme s'il dormait », « je me demande s'ils viennent »: « s' » before « il » is « si ».
+            if (slice.last().text == "s" && tokens.getOrNull(i + n)?.text in IL_ILS) {
+                val whole = slice.dropLast(1) + slice.last().copy(text = "si")
+                (words.lookupExpression("${key}i") ?: conjugatedExpression(whole))?.takeIf { fits(text, tokens, i, n, it) }?.let { return n to it }
+            }
             // Match conjugated verbal expressions as one unit: « j'ai beau » -> « avoir beau »,
             // « j'en ai marre » -> « en avoir marre », « je me rends compte » -> « se rendre compte »,
             // « chacun se mit à » -> « se mettre à », « il a eu beau » -> « avoir beau »,
@@ -91,42 +96,164 @@ internal class Expressions(private val words: WordIndex) {
             val before = tokens[i - 1].text
             if (before == "aussi" || words.verbLemmas(before.substringBefore('-'), includeSelf = true).any { it in BIEN_QUE_VERBS }) return false
         }
-        // « le même mot » with no « que » after it is just « the same », and « ça fait trois euros » is no length of time.
-        if (word.term in NEEDS_QUE) {
-            val rest = text.substring(tokens[i + n - 1].end).split(SENTENCE_END, limit = 2)[0]
-            if (tokens(rest).none { it.text == "que" || it.text == "qu" }) return false
-        }
-        // « Et si on allait… ? » suggests, « Que de monde ! » exclaims, and « Que n'ai-je écouté… ! » regrets; elsewhere they are just « and if », « that of », and « that… not ».
-        ENDS_WITH[word.term]?.let { mark -> if (text.drop(tokens[i + n - 1].end).firstOrNull { it in ".;:!?" } != mark) return false }
+        if (tokens[i].text in REFLEXIVE_PRONOUNS && REFLEXIVE.containsMatchIn(word.term) && ' ' in REFLEXIVE.replace(word.term, "").trim() &&
+            !reflexiveHere(text, tokens, i)
+        ) return false
+        if (word.term in NEEDS_QUE && !queFollows(text, tokens, i + n, word.term)) return false
         val before = if (i > 0 && joinable(text, tokens, i - 1, 2)) tokens[i - 1].text else null
-        if (before in NOT_AFTER[word.term].orEmpty()) return false
-        // « Son accueil est des plus chaleureux », but « une des plus grandes villes ».
-        if (word.term == "des plus + adjectif" && (before == null || "être" !in words.verbLemmas(before, includeSelf = true))) return false
-        // « C'est au bout de la rue », « il demande des sous »: « au » and « des » hold an article, so no infinitive follows.
-        val endsOnInfinitive = word.term.trim().endsWith("+ infinitif")
-        if (endsOnInfinitive && tokens[i + n - 1].text in CONTRACTED) return false
-        val next = tokens.getOrNull(i + n)?.takeIf { joinable(text, tokens, i + n - 1, 2) }?.text ?: return word.term !in NEEDS_MORE
-        // « avoir à + infinitif » is not the « avoir à » of « avoir à ma situation », but « quitte à le vexer » is.
-        if (endsOnInfinitive && next in NOT_AN_INFINITIVE) {
-            val after = tokens.getOrNull(i + n + 1)?.takeIf { joinable(text, tokens, i + n, 2) }?.text
-            val pronoun = next in OBJECT_OR_ARTICLE && after != null && words.candidates(after).any { it.isInfinitive(after) }
-            if (!pronoun) return false
+        val following = following(text, tokens, i + n)
+        val next = following.firstOrNull()
+        if (before in NOT_AFTER[word.term].orEmpty() && next !in STILL_BEFORE[word.term].orEmpty()) return false
+        if (word.term in OWN_CHECK && !constructionFits(text, tokens, i, n, word, before, following)) return false
+        val last = tokens[i + n - 1].text
+        if ("+ infinitif" in word.term && "nom" !in word.term) {
+            if ("à… de" in word.term) {
+                // « Il appartient au juge de décider », but « ce livre est vieux, il appartient à mon frère ».
+                val de = following.indexOfFirst { it == "de" || it == "d" }
+                return de > 0 && infinitiveSoon(following.drop(de + 1))
+            }
+            // « C'est au bout de la rue », « il demande des sous »: « au » and « des » hold an article, so no infinitive follows.
+            if (last in CONTRACTED) return false
+            // « C'est à Paris », « sauf à Noël », « il a tout pour lui »: the pattern is there only with its infinitive.
+            if (next != null && (last in BEFORE_INFINITIVE || word.term in ONLY_WITH_INFINITIVE) && !infinitiveSoon(following)) return false
         }
-        // « c'est à Paris », « je pense à Paul », « venir à bout »: the pattern is there only with its infinitive.
-        if (word.term in ONLY_WITH_INFINITIVE && !infinitiveSoon(text, tokens, i + n)) return false
-        // « puni pour avoir menti », but « pour avoir du temps ».
-        if (word.term == "pour avoir / être + participe passé" && words.candidates(next).none { it.hasParticiple(next) }) return false
-        return next !in (NOT_BEFORE[word.term] ?: return true)
+        return next == null || next !in (NOT_BEFORE[word.term] ?: return true)
     }
 
-    /** Whether an infinitive comes at token [from] or a few words later: « à ne pas manquer », « à toujours tout comprendre ». */
-    private fun infinitiveSoon(text: String, tokens: List<Token>, from: Int): Boolean {
-        for (j in from until minOf(from + INFINITIVE_REACH, tokens.size)) {
-            if (j > from && !joinable(text, tokens, j - 1, 2)) return false
-            val token = tokens[j].text
-            if (words.candidates(token).any { it.isInfinitive(token) }) return true
+    /** The words from token [from] on that only spaces and apostrophes separate from each other and from the word before. */
+    private fun following(text: String, tokens: List<Token>, from: Int): List<String> {
+        val out = ArrayList<String>(FOLLOWING)
+        var j = from
+        while (j < tokens.size && out.size < FOLLOWING && joinable(text, tokens, j - 1, 2)) out += tokens[j++].text
+        return out
+    }
+
+    /**
+     * Whether [words] start with an infinitive, or have one after pronouns, negations, and adverbs only:
+     * « à ne pas manquer », « à toujours tout comprendre », but not « à Lyon pour travailler ».
+     */
+    private fun infinitiveSoon(following: List<String>): Boolean {
+        for (word in following) {
+            val candidates = words.candidates(word)
+            if (candidates.any { it.isInfinitive(word) }) return true
+            if (candidates.isEmpty()) return INFINITIVE_ENDINGS.any { word.endsWith(it) }
+            if (word !in BEFORE_VERB && candidates.none { it.isAdverb() }) return false
         }
         return false
+    }
+
+    /** Whether a « que » that belongs to [term] comes after token [from]. */
+    private fun queFollows(text: String, tokens: List<Token>, from: Int, term: String): Boolean {
+        val lasting = term == "ça fait… que"
+        var time = false
+        for (j in from until tokens.size) {
+            for (c in tokens[j - 1].end until tokens[j].start) {
+                val mark = text[c]
+                // « Un tel succès, je pense que… »: the « que » past a comma belongs to something else.
+                if (mark in ".;:!?" || (mark == ',' && term != "le même… que")) return false
+            }
+            val word = tokens[j].text
+            // « Ça fait trois ans que… », but « ça fait plaisir de voir que… ».
+            if (word == "que" || word == "qu") return !lasting || time
+            if (word in LENGTHS) time = true
+        }
+        return false
+    }
+
+    /** The first mark that ends a clause or a sentence after [from]. */
+    private fun markAfter(text: String, from: Int): Char? {
+        for (c in from until text.length) if (text[c] in ".;:!?") return text[c]
+        return null
+    }
+
+    /**
+     * Whether the pronoun at [i] goes with the subject and its verb, as in « je me sers de ». It doesn't
+     * in « nous servons des repas » (the subject), « ça me sert de table », or « elle m'en veut de ».
+     */
+    private fun reflexiveHere(text: String, tokens: List<Token>, i: Int): Boolean {
+        val pronoun = tokens[i].text
+        if (pronoun == "se" || pronoun == "s") return true
+        var v = i + 1
+        while (v < tokens.size - 1 && (tokens[v].text == "en" || tokens[v].text == "y")) v++
+        val verb = tokens[v].text
+        if (verb.endsWith("ant") || words.candidates(verb).any { it.isInfinitive(verb) }) return true
+        val before = if (i > 0 && joinable(text, tokens, i - 1, 2)) tokens[i - 1].text else null
+        val subject = if ((before == "ne" || before == "n") && i > 1 && joinable(text, tokens, i - 2, 2)) tokens[i - 2].text else before
+        return when (pronoun) {
+            "me", "m" -> subject !in OTHER_THAN_JE && NOT_WITH_JE.none { verb.endsWith(it) }
+            "te", "t" -> subject !in OTHER_THAN_TU && (verb.endsWith("s") || verb.endsWith("x"))
+            "nous" -> (verb.endsWith("ons") || verb.endsWith("mes")) && (before == "nous" || before == "ne" || before == "n")
+            else -> (verb.endsWith("ez") || verb.endsWith("tes")) && (before == "vous" || before == "ne" || before == "n")
+        }
+    }
+
+    /** What tells constructions made of small words from the same words side by side by chance. */
+    private fun constructionFits(text: String, tokens: List<Token>, i: Int, n: Int, word: MarkWord, before: String?, following: List<String>): Boolean {
+        val last = tokens[i + n - 1]
+        val next = following.firstOrNull()
+        val opens = before == null || before == "et" || before == "mais"
+        return when (word.term) {
+            // « Et si on allait au cinéma ? » suggests. « Et si tu viens ? » only asks.
+            "et si + imparfait" -> markAfter(text, last.end) == '?' && following.any(::isImparfait)
+            // « Que de monde ! » and « Que ne le disiez-vous ! », but « plus d'amis que de livres » and « plus que ne le croit Paul ».
+            "que de + nom" -> opens && last.text !in CONTRACTED && (startsSentence(text, tokens[i].start) || markAfter(text, last.end) == '!')
+            "que ne + verbe" -> opens && (startsSentence(text, tokens[i].start) || markAfter(text, last.end) == '!')
+            "des plus + adjectif" -> desPlus(text, tokens, i, following)
+            // « N'était la pluie », but « ce livre, je crois, n'était pas cher ».
+            "n'était / n'eût été + nom" -> next in DETERMINERS
+            // « C'est à qui criera le plus fort », but « c'est à qui, ce sac ? » and « c'est à qui le tour ? ».
+            "c'est à qui + futur" -> following.any { w -> (w.endsWith("ra") || w.endsWith("ront")) && words.verbLemmas(w).isNotEmpty() }
+            // « Puni pour avoir menti », but « pour avoir du temps ».
+            "pour avoir / être + participe passé" -> next != null && words.candidates(next).any { it.hasParticiple(next) }
+            // « Il reste du pain », « il reste encore trois jours », but « il reste calme » and « il reste chez nous ».
+            "il reste + nom" -> {
+                val noun = following.dropWhile { it in STILL }
+                val first = noun.firstOrNull()
+                if (first == null) following.isEmpty() && text.substring(last.end).trimStart().firstOrNull()?.isDigit() == true
+                else (first in DETERMINERS && noun.getOrNull(1) !in SUPERLATIVE) || first in QUANTITIES || words.candidates(first).any { it.isNumber() }
+            }
+            // « Il faut absolument que tu viennes » is « il faut que ».
+            "il faut + infinitif / nom" -> {
+                val rest = following.dropWhile { w -> words.candidates(w).firstOrNull()?.isAdverb() == true }
+                rest.size == following.size || (rest.firstOrNull() != "que" && rest.firstOrNull() != "qu")
+            }
+            "le temps de + infinitif / que + subjonctif" -> last.text != "que" && last.text != "qu"
+            // « On se fait à tout », but « le paiement se fait à la caisse ».
+            "se faire à" -> (tokens[i].text != "se" && tokens[i].text != "s") || "idée" in following ||
+                before == null || words.candidates(before).firstOrNull()?.isNoun() != true
+            // « Je me passe de café », but « la scène se passe de nuit » and « ça s'est passé de la même façon ».
+            "se passer de" -> following.take(4).none { it in HOW_OR_WHEN }
+            // « Changer de train », but « changer des pneus »; « manquer de temps », but « manquer des cours ».
+            "changer de + nom" -> last.text !in CONTRACTED
+            "manquer de + nom" -> last.text != "des"
+            "quelque chose de + adjectif" -> last.text !in CONTRACTED && next !in DETERMINERS
+            // « J'en ai pour une heure », but « j'en ai pour toi ».
+            "en avoir pour…" -> next !in STRONG_PRONOUNS
+            else -> true
+        }
+    }
+
+    /**
+     * « Son accueil est des plus chaleureux », « une soirée des plus réussies », but « une des plus grandes
+     * villes » and « une liste des plus grandes villes ».
+     */
+    private fun desPlus(text: String, tokens: List<Token>, i: Int, following: List<String>): Boolean {
+        if (i == 0 || !joinable(text, tokens, i - 1, 2)) return false
+        val j = if (tokens[i - 1].text in AROUND_ETRE && i > 1 && joinable(text, tokens, i - 2, 2)) i - 2 else i - 1
+        if ("être" in words.verbLemmas(tokens[j].text, includeSelf = true)) return true
+        val noun = j > 0 && tokens[j - 1].text in setOf("un", "une") && joinable(text, tokens, j - 1, 2) && words.candidates(tokens[j].text).any { it.isNoun() }
+        val after = following.getOrNull(1)
+        return noun && following.isNotEmpty() && (after == null || after in words.grammar)
+    }
+
+    private fun isImparfait(word: String): Boolean =
+        word !in PRESENT_IN_AIT && IMPARFAIT_ENDINGS.any { word.endsWith(it) } && words.candidates(word).firstOrNull()?.isVerb() == true
+
+    /** [word] as a masculine singular, for « elle est contente de » and « forts de »: the longest ending first. */
+    private fun unagreed(word: String): List<String> = when {
+        word.endsWith("es") -> listOf(word.dropLast(2), word.dropLast(1))
+        word.endsWith("e") || word.endsWith("s") -> listOf(word.dropLast(1))
+        else -> emptyList()
     }
 
     private fun conjugatedExpression(slice: List<Token>): MarkWord? {
@@ -196,15 +323,21 @@ internal class Expressions(private val words: WordIndex) {
         if (slice.size >= 3 || slice[1].text !in BARE_PREPOSITIONS) {
             val rest = slice.drop(1).joinToString(" ") { it.text }
             val restElided = if (slice.last().text in ELIDED_FINAL) "${rest}e" else null
+            if (first in ETRE_AUX) agreedAfterEtre(slice.drop(1))?.let { return it }
             for (lemma in words.verbLemmas(first)) {
                 words.lookupExpression("$lemma $rest")?.let { return it }
                 if (restElided != null) words.lookupExpression("$lemma $restElided")?.let { return it }
             }
         }
+        // « Forte de son expérience », « forts de cette victoire ».
+        if (slice.size == 2 && first in FORT) {
+            words.lookupExpression("fort ${slice[1].text}${if (slice[1].text == "d") "e" else ""}")?.let { return it }
+        }
         // Compound-tense non-reflexive verbal expressions (« il a eu beau », « elle a fait semblant », « il a pris soin de »).
         if (slice.size >= 3 && first in COMPOUND_AUX) {
             val tail = slice.drop(2).joinToString(" ") { it.text }
             val tailElided = if (slice.last().text in ELIDED_FINAL) "${tail}e" else null
+            if (slice[1].text == "été") agreedAfterEtre(slice.drop(2))?.let { return it }
             if (slice.size >= 4 || slice[2].text !in BARE_PREPOSITIONS) {
                 for (lemma in words.verbLemmas(slice[1].text, includeSelf = true)) {
                     words.lookupExpression("$lemma $tail")?.let { return it }
@@ -224,7 +357,7 @@ internal class Expressions(private val words: WordIndex) {
         }
         if (first in REFLEXIVE_PRONOUNS) {
             // Compound-tense reflexive + clitic « en » / « y » (« il s'en est allé », « je m'en suis rendu compte »).
-            if (slice.size >= 4 && first in STRICT_REFLEXIVE && (slice[1].text == "en" || slice[1].text == "y") && slice[2].text in ETRE_AUX) {
+            if (slice.size >= 4 && (slice[1].text == "en" || slice[1].text == "y") && slice[2].text in ETRE_AUX) {
                 val pronoun = slice[1].text
                 val tail = slice.drop(4).joinToString(" ") { it.text }
                 val tailElided = if (tail.isNotEmpty() && slice.last().text in ELIDED_FINAL) "${tail}e" else null
@@ -234,7 +367,7 @@ internal class Expressions(private val words: WordIndex) {
                     if (tailElided != null) words.lookupExpression("s $pronoun $lemma $tailElided")?.let { return it }
                 }
             }
-            if (slice.size >= 3 && first in STRICT_REFLEXIVE && (slice[1].text == "en" || slice[1].text == "y")) {
+            if (slice.size >= 3 && (slice[1].text == "en" || slice[1].text == "y")) {
                 val pronoun = slice[1].text
                 val tail = slice.drop(3).joinToString(" ") { it.text }
                 val tailElided = if (tail.isNotEmpty() && slice.last().text in ELIDED_FINAL) "${tail}e" else null
@@ -293,6 +426,16 @@ internal class Expressions(private val words: WordIndex) {
         return null
     }
 
+    /** « elle est contente de », « nous sommes obligés de », and « ils ont été tenus de », whose cards have the masculine « être content de ». */
+    private fun agreedAfterEtre(rest: List<Token>): MarkWord? {
+        val tail = rest.drop(1).joinToString("") { " " + it.text }
+        for (base in unagreed(rest[0].text)) {
+            words.lookupExpression("être $base$tail")?.let { return it }
+            if (rest.last().text in ELIDED_FINAL) words.lookupExpression("être $base${tail}e")?.let { return it }
+        }
+        return null
+    }
+
     /**
      * Resolves [token] to a verb if [token] is its past participle (including -e/-s/-es agreement),
      * verified via [FrenchConjugator] so nouns like « peur » or « faim » after « avoir » never merge.
@@ -321,33 +464,61 @@ internal class Expressions(private val words: WordIndex) {
         private val BIEN_QUE_VERBS = setOf(
             "savoir", "vouloir", "voir", "apercevoir", "sentir", "comprendre", "penser", "croire", "entendre", "remarquer", "deviner", "douter",
         )
-        private val SENTENCE_END = Regex("[.;:!?]")
-        /** Linking words that start a clause: « De plus, … » is « moreover », « rien de plus » is not. */
-        private val CLAUSE_START = setOf("de plus", "de même", "que ce soit… ou…", "n'était / n'eût été + nom", "le temps de + infinitif / que + subjonctif", "fort de + nom", "et si + imparfait")
+        /** Phrases that start a clause: « De plus, … » is « moreover », « rien de plus » is not. */
+        private val CLAUSE_START = setOf(
+            "de plus", "de même", "que ce soit… ou…", "n'était / n'eût été + nom", "le temps de + infinitif / que + subjonctif",
+            "fort de + nom", "et si + imparfait", "si seulement + imparfait", "non que + subjonctif",
+        )
         /** Halves that mean something else without their « que »: « le même mot », « ça fait trois euros », « un tel homme ». */
         private val NEEDS_QUE = setOf("le même… que", "ça fait… que", "un tel… que / une telle… que")
-        /** The mark that ends the sentence these expressions are used in. */
-        private val ENDS_WITH = mapOf("et si + imparfait" to '?', "que ne + verbe" to '!', "que de + nom" to '!')
-        /** « C'est à qui ? » asks whose it is. « C'est à qui criera le plus fort » is the expression. */
-        private val NEEDS_MORE = setOf("c'est à qui + futur")
+        private val LENGTHS = setOf(
+            "seconde", "secondes", "minute", "minutes", "heure", "heures", "jour", "jours", "journée", "journées", "nuit", "nuits", "semaine", "semaines",
+            "mois", "an", "ans", "année", "années", "siècle", "siècles", "temps", "longtemps", "moment", "éternité", "bail", "décennie", "décennies", "quinzaine",
+        )
+        /** Constructions [constructionFits] knows a lookalike of. */
+        private val OWN_CHECK = setOf(
+            "et si + imparfait", "que de + nom", "que ne + verbe", "des plus + adjectif", "n'était / n'eût été + nom", "c'est à qui + futur",
+            "pour avoir / être + participe passé", "il reste + nom", "il faut + infinitif / nom", "le temps de + infinitif / que + subjonctif",
+            "se faire à", "se passer de", "changer de + nom", "manquer de + nom", "quelque chose de + adjectif", "en avoir pour…",
+        )
         /** Expressions that are something else after these words: « ce qui se passe d'étrange » is not « to do without ». */
         private val NOT_AFTER = mapOf(
             "se passer de" to setOf("qui", "que", "ça", "cela", "il"),
             "se faire à" to setOf("qui", "ça", "cela"),
             "empêcher (qqn) de + infinitif" to setOf("s"),
         )
+        /** « Ça se passe de commentaires » is « to do without » even so. */
+        private val STILL_BEFORE = mapOf("se passer de" to setOf("commentaire", "commentaires", "explication", "explications", "présentation", "présentations"))
+        private val HOW_OR_WHEN = setOf("façon", "manière", "nuit", "jour", "jours")
         private val CONTRACTED = setOf("au", "aux", "du", "des")
-        private val ONLY_WITH_INFINITIVE = setOf(
-            "être à + infinitif", "venir à + infinitif", "penser à + infinitif", "aimer mieux + infinitif", "se voir + infinitif",
-            "se laisser + infinitif", "être loin de + infinitif", "vouloir bien + infinitif", "commencer à + infinitif",
+        /** The words an infinitive follows in the cards that name one: « commencer à », « essayer de », « en profiter pour ». */
+        private val BEFORE_INFINITIVE = setOf("à", "de", "d", "pour")
+        private val ONLY_WITH_INFINITIVE = setOf("aimer mieux + infinitif", "se voir + infinitif", "se laisser + infinitif", "vouloir bien + infinitif")
+        /** How many words after an expression its checks can read. */
+        private const val FOLLOWING = 12
+        private val INFINITIVE_ENDINGS = listOf("er", "ir", "re")
+        /** Words between a preposition and its infinitive: « de ne plus y penser », « à tout faire ». */
+        private val BEFORE_VERB = setOf(
+            "ne", "n", "pas", "plus", "jamais", "rien", "tout", "tous", "toutes", "y", "en", "le", "la", "les", "l", "lui", "leur",
+            "me", "m", "te", "t", "se", "s", "nous", "vous",
         )
-        private const val INFINITIVE_REACH = 4
-        /** Words that can't start an infinitive, so « avoir à ma situation » is not « avoir à + infinitif ». */
-        private val NOT_AN_INFINITIVE = setOf(
-            "à", "au", "aux", "de", "d", "du", "des", "le", "la", "l", "les", "un", "une",
-            "mon", "ton", "son", "ma", "ta", "sa", "mes", "tes", "ses", "notre", "votre", "nos", "vos", "leurs",
-            "ce", "cet", "cette", "ces",
+        private val DETERMINERS = setOf(
+            "le", "la", "l", "les", "un", "une", "du", "de", "d", "des", "ce", "cet", "cette", "ces",
+            "mon", "ton", "son", "ma", "ta", "sa", "mes", "tes", "ses", "notre", "votre", "nos", "vos", "leur", "leurs",
         )
+        private val STILL = setOf("encore", "toujours", "juste", "seulement", "donc", "aussi", "bien")
+        private val QUANTITIES = setOf("quelques", "plusieurs", "beaucoup", "peu", "assez", "trop", "plus", "moins", "tant", "tellement")
+        private val SUPERLATIVE = setOf("plus", "moins", "même", "mêmes", "meilleur", "meilleure")
+        private val STRONG_PRONOUNS = setOf("moi", "toi", "lui", "elle", "nous", "vous", "eux", "elles")
+        private val AROUND_ETRE = setOf("pas", "jamais", "toujours", "vraiment", "certes")
+        private val IMPARFAIT_ENDINGS = listOf("ais", "ait", "ions", "iez", "aient")
+        private val PRESENT_IN_AIT = setOf("fais", "fait", "sais", "sait", "vais", "plait", "hais", "hait", "tais", "tait")
+        private val FORT = setOf("forte", "forts", "fortes")
+        private val IL_ILS = setOf("il", "ils")
+        private val OTHER_THAN_JE = setOf("tu", "il", "elle", "on", "nous", "vous", "ils", "elles", "ça", "cela", "ce")
+        private val OTHER_THAN_TU = setOf("je", "j", "il", "elle", "on", "nous", "vous", "ils", "elles", "ça", "cela", "ce")
+        /** Endings no verb has after « je ». */
+        private val NOT_WITH_JE = listOf("t", "d", "a", "ez", "ons")
         /** Expressions that are something else before these words: « je te tiens au courant » is not « tenir à », « j'avoue qu'il » not the slang. */
         private val NOT_BEFORE = mapOf(
             "tenir à + infinitif / nom" to setOf("courant"),
@@ -367,8 +538,7 @@ internal class Expressions(private val words: WordIndex) {
             "venir", "apparaître", "parvenir", "intervenir", "repartir", "redevenir", "ressortir",
             "retomber", "décéder", "redescendre", "remonter", "survenir", "advenir",
         )
-        private val STRICT_REFLEXIVE = setOf("me", "m", "te", "t", "se", "s")
-        private val REFLEXIVE_PRONOUNS = STRICT_REFLEXIVE + setOf("nous", "vous")
+        private val REFLEXIVE_PRONOUNS = setOf("me", "m", "te", "t", "se", "s", "nous", "vous")
         private val BARE_PREPOSITIONS = setOf("à", "de", "d", "en", "par", "pour", "sur")
     }
 }

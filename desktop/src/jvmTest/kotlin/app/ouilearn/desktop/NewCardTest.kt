@@ -28,6 +28,7 @@ import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -68,6 +69,21 @@ class NewCardTest {
             assertEquals("girouette", card.term)
             assertEquals(Gender.Feminine, card.gender)
             assertEquals(listOf("weathervane"), card.en)
+        }
+    }
+
+    /** The key at the end of the French goes on to the English, and there a new line is a new meaning. */
+    @Test
+    fun aNewLineSeparatesMeanings() = withApp { app ->
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            click("Add a card")
+            type("French", "un chien")
+            onNode(hasSetTextAction() and hasText("French")).performImeAction()
+            waitForIdle()
+            onNode(hasSetTextAction() and isFocused()).performTextInput("dog\nhound; mutt\n")
+            save()
+            assertEquals(listOf("dog", "hound", "mutt"), own(app).single().en)
         }
     }
 

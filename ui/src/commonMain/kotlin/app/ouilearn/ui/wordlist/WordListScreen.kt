@@ -263,7 +263,7 @@ private fun Fields(vm: WordListViewModel, lines: Int) {
                 },
             )
         },
-        keyboardOptions = KeyboardOptions(hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR")),
+        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR")),
         minLines = lines,
         maxLines = lines + 4,
         modifier = Modifier.fillMaxWidth().focusRequester(field).tabLeavesField(),

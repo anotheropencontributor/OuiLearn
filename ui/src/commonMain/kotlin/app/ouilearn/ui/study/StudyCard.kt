@@ -489,7 +489,7 @@ private fun NoteButton(note: String?, entryId: String, onSave: (String) -> Unit)
                     supportingText = if (tooLong) ({ NoteTooLong() }) else null,
                     placeholder = { Text(stringResource(Res.string.note_hint)) },
                     minLines = 3,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, autoCorrectEnabled = false),
                 )
             },
             confirmButton = {

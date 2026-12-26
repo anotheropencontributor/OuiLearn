@@ -510,7 +510,7 @@ private fun FormButton(vm: OwnTextViewModel, id: String?, modifier: Modifier, on
 
 @Composable
 private fun Fields(vm: OwnTextViewModel, lines: Int) {
-    val french = KeyboardOptions(hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"))
+    val french = KeyboardOptions(autoCorrectEnabled = false, hintLocales = LocaleList(if (LocalRegion.current == Region.Quebec) "fr-CA" else "fr-FR"))
     val long = vm.tooLong
     // With a keyboard, an empty field is there to be written or pasted into straight away.
     val field = remember { FocusRequester() }

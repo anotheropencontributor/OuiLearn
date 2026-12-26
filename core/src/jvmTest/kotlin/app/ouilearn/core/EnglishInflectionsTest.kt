@@ -13,6 +13,7 @@ package app.ouilearn.core
 
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.english.EnglishInflections
+import app.ouilearn.core.english.EnglishPlurals
 import app.ouilearn.core.english.EnglishSayings
 import app.ouilearn.core.text.BrowseSearch
 import java.io.File
@@ -33,7 +34,25 @@ class EnglishInflectionsTest {
             "died" to "to die", "lying" to "to lie", "making" to "to make", "goes" to "to go", "watches" to "to watch", "gave up" to "to give up",
             "bigger" to "big", "easiest" to "easy", "nicer" to "nice", "newer" to "new", "left" to "to leave", "found" to "to find",
             "i'm tired" to "tired", "i'm tired" to "to be tired", "she went" to "to go", "i need" to "to need",
+            "i'm working" to "to work", "i'm looking for" to "to look for", "it's late" to "late", "i'm a teacher" to "teacher", "boxes" to "to box",
         )) assertTrue(meaning in EnglishInflections.meanings(typed), "$typed: ${EnglishInflections.meanings(typed)}")
+    }
+
+    /** The time is late, not someone. "It's a" is not over, and what is interesting interests nobody yet. */
+    @Test
+    fun aSentenceGivesWhatItSays() {
+        assertEquals(listOf("late"), EnglishInflections.meanings("it's late"))
+        assertEquals(emptyList(), EnglishInflections.meanings("it's a"))
+        assertEquals(listOf("interesting"), EnglishInflections.meanings("it's interesting"))
+        assertEquals("to eat", EnglishInflections.meanings("i'm eating").first())
+    }
+
+    /** Only some words take "es": "interes" is on the way to "interest", and no form of "inter". */
+    @Test
+    fun aHalfTypedWordIsNoForm() {
+        for ((typed, word) in listOf("interes" to "to inter", "hostes" to "to host")) assertTrue(word !in EnglishInflections.meanings(typed), typed)
+        assertEquals(listOf("hoste"), EnglishPlurals.singulars("hostes"))
+        assertEquals(listOf("boxe", "box"), EnglishPlurals.singulars("boxes"))
     }
 
     /** These only look like forms. */
@@ -67,9 +86,34 @@ class EnglishInflectionsTest {
         )) assertEquals(1, BrowseSearch(typed).rank(card), typed)
         assertTrue(BrowseSearch("how are you doing").isSaying("comment allez-vous ? | how are you?"))
         assertTrue(!BrowseSearch("how").isSaying("comment | how"))
+        // "I'd" alone is only the start of one.
+        assertEquals(emptyList(), EnglishSayings.wordings("i would"))
+        // A part of a sentence isn't the sentence.
+        assertTrue(BrowseSearch("happy new year").isSaying("bonne annee ! | happy new year!"))
+        assertTrue(!BrowseSearch("happy new year").isSaying("bonne annee, et meilleurs voeux ! | happy new year, and best wishes!"))
+        // Commas and "please" may be typed or not.
+        assertEquals("attends-moi !", BrowseSearch("Wait for me, please").said?.french)
+        assertTrue("no thank you" in EnglishSayings.wordings("no, thank you"))
+        assertEquals(1, BrowseSearch("can you repeat that, please?").rank("vous pouvez repeter ? | could you repeat that, please"))
         assertEquals("je t'aime", BrowseSearch("I love you").said?.french)
         assertNull(BrowseSearch("I love").said)
         assertEquals("victoria's day off", EnglishSayings.opened("victoria's day off"))
+    }
+
+    /** Of several cards that hold what was typed, the one that is first of all that. */
+    @Test
+    fun theFirstMeaningIsTheClosest() {
+        fun BrowseSearch.order(vararg meanings: String) = meanings.sortedBy { meaningMatch(it) }.first()
+        assertEquals("how much is that?", BrowseSearch("how much is that").order("how much is it?", "how much is that?"))
+        assertEquals("kindness, goodness", BrowseSearch("goodness").order("goodness!, oh dear!", "kindness, goodness"))
+        assertEquals("no way!, you're kidding!", BrowseSearch("no way").order("come on!, no way!, for heaven's sake!", "no way!, you're kidding!"))
+        assertEquals("I'm coming!, I'll be right there!", BrowseSearch("i'm coming").order("I would come", "I'm coming!, I'll be right there!"))
+        fun BrowseSearch.form(vararg meanings: String) = meanings.sortedBy { formMatch(it) }.first()
+        assertEquals(1, BrowseSearch("I'm sick").formMatch("to vomit, to be sick"))
+        assertEquals("to be late", BrowseSearch("I'm late").form("late", "to be late"))
+        assertEquals(0, BrowseSearch("I have to").formMatch("must, to have to"))
+        assertEquals("leaf", BrowseSearch("leaves").form("to leave", "leaf"))
+        assertEquals("to leave", BrowseSearch("left").form("to leave", "leaf"))
     }
 
     /** A saying whose card lost its French, or a wording no card has, would find nothing. */

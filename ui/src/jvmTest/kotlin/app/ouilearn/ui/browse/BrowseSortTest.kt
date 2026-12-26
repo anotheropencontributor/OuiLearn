@@ -139,6 +139,8 @@ class BrowseSortTest {
             Entry(id = "lx-aimer-verb", type = EntryType.Word, level = Level.A1, term = "aimer", en = listOf("to love, to like"), pos = "verbe"),
             Entry(id = "f4", type = EntryType.Word, level = Level.A1, term = "tromour", en = listOf("love")),
             Entry(id = "f5", type = EntryType.Sentence, level = Level.A1, term = "Tu trozailles ?", en = listOf("What’s your trozail?")),
+            Entry(id = "f6", type = EntryType.Word, level = Level.A1, term = "trovoir", en = listOf("to own", "to be (a certain age)"), pos = "verbe"),
+            Entry(id = "f7", type = EntryType.Word, level = Level.C1, term = "amtrozi", en = listOf("companion")),
             Entry(id = "x6", type = EntryType.Word, level = Level.B1, term = "vrômpe", en = listOf("glorbled"), unlisted = true),
         )
         DeckInstaller(db).install(Deck(id = "core", version = 1, name = "Core", license = "CC BY-SA 4.0", entries = entries))
@@ -205,6 +207,13 @@ class BrowseSortTest {
     fun anotherEnglishFormFindsTheWord() = browse {
         query("bought")
         assertEquals(listOf("trobuyer", "tropiler", "troboute"), shownTerms { it.startsWith("tro") })
+    }
+
+    /** "Am" may be the start of a word, so it comes before a verb that is only "to be" further down. */
+    @Test
+    fun aShortFormLeadsToTheWordsItStarts() = browse {
+        query("am")
+        assertEquals("amtrozi", shownTerms { it == "amtrozi" || it == "trovoir" }.first())
     }
 
     /** « Je t'aime » is no card of its own: the page of « aimer » has it, and its row says so. */

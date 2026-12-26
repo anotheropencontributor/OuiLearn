@@ -30,6 +30,8 @@ class BrowseSearchTest {
     fun aHyphenAndASpaceAreTheSame() {
         assertEquals(0, BrowseSearch("rendez vous").rank("rendez-vous | appointment"))
         assertEquals(1, BrowseSearch("un petit déjeuner").rank("petit-dejeuner | breakfast"))
+        // Further down a card, it isn't taken for another form.
+        assertEquals(BrowseSearch.OTHER_FORM + 1, BrowseSearch("un petit déjeuner").rank("dejeuner | lunch | petit-dejeuner"))
         assertEquals(1, BrowseSearch("mother in law").rank("belle-mere | mother-in-law"))
         assertEquals(1, BrowseSearch("living-room").rank("salon | living room"))
         assertEquals(2, BrowseSearch("show off").meaningMatch("show-off"), "the verb comes first")

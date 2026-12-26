@@ -132,8 +132,16 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         return fulls.any { it in fields } || bares.any { it == fields.first() } || nouns.isNotEmpty() && fields.drop(1).any { it in nouns }
     }
 
-    /** Whether the query is a sentence that is one of the meanings, in these words or the ones of [EnglishSayings]. */
-    fun isSaying(searchText: String): Boolean = shortEnglish && ' ' in full && isMeaning(searchText, sayings + full)
+    /**
+     * Whether the query is the whole of a sentence one of the fields has, in these words or the ones of [EnglishSayings].
+     * "Thank you" isn't the whole of "That's all, thank you".
+     */
+    fun isSaying(searchText: String): Boolean {
+        if (!shortEnglish || ' ' !in full) return false
+        val sentences = sayings + full
+        return sentences.any { it in searchText } &&
+            searchText.split(" | ").drop(1).any { field -> field.replace(BRACKETED, " ").tidy()?.trimEnd('?', '!', ' ') in sentences }
+    }
 
     /**
      * How closely the entry matches, from 0 to 6:
@@ -155,7 +163,9 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         if (isForm(searchText)) return 0
         val whole = fulls.minOf { rank(fields, it, leads) }
         val withArticle = if (otherReading == null || whole < 2) whole else minOf(whole, maxOf(1, rank(fields, otherReading, leads)))
-        val best = if (bares.isEmpty()) withArticle else minOf(withArticle, bares.minOf { rank(fields, it, leads) } + 1)
+        // One lower, but past [OTHER_FORM], which a meaning without its article is not.
+        val withoutArticle = if (bares.isEmpty()) 6 else bares.minOf { rank(fields, it, leads) }.let { if (it == 1) OTHER_FORM + 1 else it + 1 }
+        val best = minOf(withArticle, withoutArticle)
         return when {
             best > 1 && (isMeaning(searchText, nouns) || isMeaning(searchText, sayings)) -> 1
             best > OTHER_FORM && isMeaning(searchText, plainForms) -> OTHER_FORM
@@ -169,15 +179,21 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
      * "to", "to be", "a" or "the" is left out ("cough" in "to cough"), 2 otherwise. Tells a word whose first
      * meaning is the query from one with the query further down its list, and the noun from the verb: "an
      * interview" is 1 for "interview" and 2 for "to interview". One that only differs by a hyphen is 2 as well.
+     * A sentence in other words is 1, and so is what is called out: "goodness" is "kindness, goodness" before "goodness!".
      */
     fun meaningMatch(meaning: String): Int {
         if (isEmpty) return 2
         val text = normalize(meaning, strictAccents)
-        val readings = asTyped + listOfNotNull(otherReading) + sayings
+        val readings = asTyped + listOfNotNull(otherReading)
         if (readings.any { it == text }) return 0
-        var best = if (text in nouns) 1 else 2
+        var best = if (text in nouns || text in sayings) 1 else 2
         for (part in meanings(text, head = false, leads = emptyList())) {
-            if (readings.any { it == part }) return 0
+            if (readings.any { it == part }) {
+                val calledOut = "$part?" in text || "$part!" in text
+                if (!calledOut || ' ' in part && text.startsWith(part)) return 0
+                best = 1
+            }
+            if (part in sayings) best = 1
             if (best == 2 && (part in nouns || withoutLeads(part).any { it in readings } || withoutLeads(part, ARTICLES).any { it in nouns })) best = 1
         }
         return best
@@ -185,14 +201,17 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
     /**
      * How a query that is another form of a word matches [meaning], the first one of a card: 0 as "went" does "to go",
-     * 1 as "I'm late" does "late" (after "to be late"), and 2 when it only matches a later one.
+     * 1 as "I'm late" does "late" (after "to be late") or "leaves" does "to leave" (after "leaf"), and 2 when it only
+     * matches a later one.
      */
     fun formMatch(meaning: String): Int {
         val text = normalize(meaning, strictAccents)
         val found = (listOf(text) + meanings(text, head = false)).filter { it in plainForms }
         return when {
             found.isEmpty() -> 2
-            ' ' !in full || found.any { it.startsWith("to ") } -> 0
+            ' ' !in full -> if (EnglishPlurals.isIrregular(full) && found.none { it in singulars(full) }) 1 else 0
+            // "To vomit, to be sick" isn't first what someone sick is.
+            found.any { it.startsWith("to ") && (!it.startsWith("to be ") || text.startsWith(it)) } -> 0
             else -> 1
         }
     }
@@ -325,7 +344,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
             if (!bracketed && ',' !in field && ';' !in field && '/' !in field && ' ' !in field) return out
             for (part in text.split(',', ';', '/')) {
                 // "What's your name? (polite)"
-                val meaning = part.tidy()?.trimEnd('?', '!', '.', ' ')?.ifEmpty { null } ?: continue
+                val meaning = part.tidy()?.trimEnd('?', '!', ' ')?.ifEmpty { null } ?: continue
                 out += meaning
                 out += withoutLeads(meaning, leads)
             }

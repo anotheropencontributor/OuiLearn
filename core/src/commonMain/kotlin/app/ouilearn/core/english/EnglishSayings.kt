@@ -17,7 +17,7 @@ object EnglishSayings {
     data class Said(val french: String, val card: String)
 
     /** The sayings whose French is no card of its own, but an example on the card of its main word. */
-    fun said(text: String): Said? = SAID[opened(text)]
+    fun said(text: String): Said? = bare(opened(text)).firstNotNullOfOrNull { SAID[it] }
 
     /**
      * [text] as a card may write it, without [text] itself: with its short forms opened ("I am") and closed
@@ -27,9 +27,13 @@ object EnglishSayings {
     fun wordings(text: String): List<String> {
         if (' ' !in text) return emptyList()
         val open = opened(text)
-        val other = SAME[open]
-        return listOfNotNull(open, closed(open), other, other?.let(::closed)).distinct() - text
+        val bare = bare(open)
+        return (listOf(open) + bare + listOfNotNull(bare.firstNotNullOfOrNull { SAME[it] }))
+            .flatMap { listOfNotNull(it, closed(it).takeIf { short -> ' ' in short }) }.distinct() - text
     }
+
+    /** [open] without its commas, then without "please" as well: "No, thank you", "Sit down, please". */
+    private fun bare(open: String): List<String> = open.replace(",", "").let { listOf(it, it.removeSuffix(" please")) }.distinct()
 
     /** "What's" and "don't" in full, also typed without the apostrophe where that is no other word. */
     internal fun opened(text: String): String =
@@ -77,7 +81,10 @@ object EnglishSayings {
         "nice to meet you" to "pleased to meet you|good to meet you",
         "are you joking" to "are you kidding",
         "you are joking" to "you are kidding",
-        "hello" to "good afternoon",
+        "good morning" to "good afternoon",
+        "i do not mind" to "i do not care",
+        "to be afraid of" to "i am afraid|i am scared|i am frightened",
+        "to look forward" to "i am excited",
     ).flatMap { (card, others) -> others.split('|').map { it to card } }.toMap()
 
     /** By what is typed in English, opened. A test checks that the page of the card has the French. */
@@ -89,6 +96,7 @@ object EnglishSayings {
             "where is the toilet|where are the toilets|where is the bathroom|where is the restroom|where is the washroom|where is the loo",
         Said("il fait quel temps ?", "lx-temps-noun") to "what is the weather like|how is the weather",
         Said("quel jour sommes-nous ?", "lx-jour-noun") to "what day is it",
+        Said("je n'ai plus faim", "lx-rassasie-adj") to "i am full",
         Said("j'ai soif", "lx-soif-noun") to "i am thirsty",
         Said("je m'ennuie", "lx-ennuyer-verb") to "i am bored",
         Said("je m'en fiche", "lx-ficher-verb") to "i do not care",

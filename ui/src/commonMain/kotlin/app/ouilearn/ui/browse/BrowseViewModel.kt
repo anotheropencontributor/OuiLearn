@@ -308,6 +308,8 @@ class BrowseViewModel(
             }
             // "Took care" is "to take care (of)".
             for ((typed, sentence) in search.otherPhrases) {
+                // "To be (a certain age)" isn't what "am" is short for.
+                if (search.isShort && !sentence) continue
                 for (phrase in phrases[typed].orEmpty()) {
                     if (phrase.place == PLACE_WORD || strict && phrase.accented == null) continue
                     val place = if (sentence) phrase.place else if (phrase.place == PLACE_FIRST_MEANING) PLACE_OTHER_FORM else PLACE_LATER_FORM

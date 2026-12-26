@@ -408,4 +408,34 @@ GLOSSARY_CARDS = {
     "louise-michel-proces": {
         "jamais voulu que": "",
     },
+    "ou-est-le-gateau": {
+        "policière": "lx-policier-noun",
+    },
+    "la-valise-grise": {
+        "exprès": "lx-expres-adv",
+    },
+    "repondre-a-tous": {
+        "étiqueté": "lx-etiqueter-verb",
+        "conforme à": "lx-conforme-adj",
+        "personnel": "lx-personnel-noun",
+        "précédent": "lx-precedent-adj",
+    },
+    "nuit-en-souffleuse": {
+        "cabine": "",
+    },
+    "boite-a-livres": {
+        "cache": "lx-cacher-verb",
+        "codes-barres": "lx-code-barres-noun",
+        "courage": "lx-courage-noun",
+    },
+    "trop-beau-pour-etre-vrai": {
+        "Taché": "",
+        "voyage": "lx-voyager-verb",
+    },
+    "quatrieme-etage": {
+        "mort": "lx-mort-adj",
+    },
+    "file-d-attente": {
+        "avance": "lx-avancer-verb",
+    },
 }

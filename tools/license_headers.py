@@ -77,6 +77,7 @@ CONTENT = {
     "tools/reading/retold_women.py": WRITTEN,
     "tools/reading/topics.py": WRITTEN,
     "tools/reading/written.py": WRITTEN,
+    "tools/reading/written_more.py": WRITTEN,
     "tools/sentence_address.tsv": WRITTEN,
     "tools/sentence_gender.tsv": WRITTEN,
     "tools/sentence_numbers.tsv": WRITTEN,

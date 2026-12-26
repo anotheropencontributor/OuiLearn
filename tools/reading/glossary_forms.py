@@ -92,4 +92,32 @@ GLOSSARY_FORMS = {
     "cite-des-dames-simple": {"dire du mal de": ["disait beaucoup de mal des"]},
     "chene-roseau-simple": {"avoir de quoi": ["as vraiment de quoi"]},
     "la-parure": {"avoir affaire à": ["eut affaire aux"]},
+    "perroquet-madame-gagnon": {"s'occuper de": ["s'occupe de"]},
+    "repondre-a-tous": {"être gonflé": ["est gonflée"]},
+    "nuit-en-souffleuse": {"envoyer la main": ["envoie la main", "envoyez-lui la main"]},
+    "boite-a-livres": {
+        "en dire long sur": ["en dit long sur"],
+        "tenir en": ["tient en"],
+        "hausser les épaules": ["hausse les épaules"],
+    },
+    "la-carotte": {"dispenser de": ["dispense de"]},
+    "rendez-moi-mon-vous": {"s'en remettre": ["s'en est remis"]},
+    "trop-beau-pour-etre-vrai": {
+        "y aller de": ["y va de"],
+        "se faire l'écho de": ["s'en fait l'écho"],
+        "tenir de": ["tenez-vous cela", "tiens ça d'où"],
+    },
+    "quatrieme-etage": {
+        "il m'arrivait de": ["Il m'arrivait bien de"],
+        "en vouloir à": ["lui en vouloir", "lui en voulus"],
+        "advenir de": ["adviendrait de"],
+        "prendre garde de": ["prenant garde de"],
+    },
+    "file-d-attente": {
+        "prendre goût à": ["y prendre goût"],
+        "se gâter": ["se gâte"],
+        "faire commerce de": ["en font commerce"],
+        "tenir registre de": ["tenons registre"],
+        "songer à": ["y avons plus songé"],
+    },
 }

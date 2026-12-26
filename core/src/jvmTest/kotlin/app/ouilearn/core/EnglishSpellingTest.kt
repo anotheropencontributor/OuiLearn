@@ -262,7 +262,7 @@ class EnglishSpellingTest {
 
         /** The French ones are quoted in a note without « ». */
         val ALWAYS_S = """
-            advertise advertised advertises advertising advisable advise advised advises advising anise appraise
+            advertise advertised advertisers advertises advertising advisable advise advised advises advising anise appraise
             arise arises arising assises braise braised bruise bruised chastise circumcise circumcised comprise
             comprised comprises compromise compromised compromising concise cruise cruising demise despise despised
             despises devise devised devises devising disable disguise disguised disguises disguising enterprise
@@ -274,7 +274,7 @@ class EnglishSpellingTest {
             surprises surprising televise televised tortoise treatise turquoise uncompromising unwise uprising vise
             wise
             aise bêtises chaise contredise crise crises emprise française françoise gourmandises grise insoumise marseillaise
-            mauvaise mise mises mouise prise prises reprise reprises siamoises signalisation églises
+            mauvaise mise mises mouise prise prises reprise reprises siamoises signalisation valise églises
         """.trim().split(Regex("\\s+")).toSet()
     }
 }

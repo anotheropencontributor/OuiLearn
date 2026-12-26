@@ -67,6 +67,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.phrases.PhraseKind
+import app.ouilearn.core.reading.ReadingForm
 import app.ouilearn.core.reading.ReadingKind
 import app.ouilearn.core.reading.ReadingLibrary
 import app.ouilearn.core.reading.ReadingText
@@ -110,6 +111,7 @@ import app.ouilearn.ui.res.offer_known_show
 import app.ouilearn.ui.res.offer_known_title
 import app.ouilearn.ui.res.offer_level_move
 import app.ouilearn.ui.res.offer_level_title
+import app.ouilearn.ui.res.reading_form_press_one
 import app.ouilearn.ui.res.routine_kind_new_words
 import app.ouilearn.ui.res.today_ask_back_line
 import app.ouilearn.ui.res.today_ask_back_title
@@ -396,10 +398,12 @@ private fun drillLine(drill: Drill): String? = when {
     else -> null
 }
 
-/** "A2 tale", or « conte A2 » in French. */
+/** "A2 tale", or « conte A2 » in French. The filter's "Press and radio" names a group, so one such text has its own name. */
 @Composable
-internal fun levelAndForm(text: ReadingText): String =
-    stringResource(Res.string.today_level_form, text.level.name, stringResource(text.form.label).lowercase())
+internal fun levelAndForm(text: ReadingText): String {
+    val form = if (text.form == ReadingForm.Press) Res.string.reading_form_press_one else text.form.label
+    return stringResource(Res.string.today_level_form, text.level.name, stringResource(form).lowercase())
+}
 
 /** How much of a text **Next for you** shows. */
 internal sealed interface Opening {

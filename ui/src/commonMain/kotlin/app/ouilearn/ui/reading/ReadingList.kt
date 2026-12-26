@@ -147,6 +147,7 @@ import app.ouilearn.ui.res.reading_form_letter
 import app.ouilearn.ui.res.reading_form_novel
 import app.ouilearn.ui.res.reading_form_play
 import app.ouilearn.ui.res.reading_form_poem
+import app.ouilearn.ui.res.reading_form_press
 import app.ouilearn.ui.res.reading_form_song
 import app.ouilearn.ui.res.reading_form_speech
 import app.ouilearn.ui.res.reading_form_story
@@ -678,6 +679,7 @@ internal val ReadingForm.label: StringResource
         ReadingForm.Speech -> Res.string.reading_form_speech
         ReadingForm.Essay -> Res.string.reading_form_essay
         ReadingForm.Law -> Res.string.reading_form_law
+        ReadingForm.Press -> Res.string.reading_form_press
         ReadingForm.Everyday -> Res.string.reading_form_everyday
     }
 

@@ -461,6 +461,7 @@ Built by `build_reading.py` from the files in `tools/reading/`:
 - `originals_women.py`: originals of every kind by women writers, from Marie de France to Colette, including the long read *La Belle aux cheveux d'or*.
 - `retold.py`, `retold_more.py`, and `retold_women.py`: retellings in simple French, written for OuiLearn after public-domain stories.
 - `written.py`: everyday texts written for OuiLearn (notes, messages, small ads, menus, notices, conversations, letters, and short accounts), credited to OuiLearn.
+- `written_more.py`: more texts written for OuiLearn, credited the same way: short stories at A1 and A2, and today's French from B2 to C2 (emails, articles, a review, an opinion piece, an interview, a podcast, a story, and an essay).
 - `authors.py`: the one sentence on an author's record that ends the note of each of their texts (see the end of this section).
 - `glossary_cards.py`: the card a glossary word opens, by text, where the app can't tell it from the meanings (see the glossary below).
 - `glossary_forms.py`: how a text writes a glossary entry that the app can't find by its term, such as an expression with a conjugated verb.
@@ -470,7 +471,7 @@ Each text has these fields:
 - `id`, `level`, `title`, and `title_en`
 - `kind`: `original`, `retold`, or `written`
 - `author`, `work`, and `year`
-- `form`: fable, tale, story, novel, poem, song, play, letter, speech, essay, law, or everyday
+- `form`: fable, tale, story, novel, poem, song, play, letter, speech, essay, law, press (articles, reviews, opinion, interviews, and podcasts), or everyday
 - `theme`: `literature`, `ideas`, `rights`, or `everyday`
 - an optional `region`: `fr` or `qc`. The library files texts without one under France.
 - `licence`, left out for the public domain
@@ -516,7 +517,7 @@ Comprehension questions sit with each text under `questions` (for the first text
 
 The texts of a level ship as a path through it, and the library's suggested order follows it. Texts written or retold for learners come first, then the originals, each group shortest first, and long reads last.
 
-Retellings go from A1 to B2, and written texts from A1 to B1. Originals start at B2, apart from songs and pieces of 160 words or fewer at B1 (`ReadingTest` checks this). Every level has at least nine texts.
+Retellings go from A1 to B2, and written texts from A1 to C2. Originals start at B2, apart from songs and pieces of 160 words or fewer at B1 (`ReadingTest` checks this). Every level has at least nine texts.
 
 Licences:
 

@@ -181,7 +181,7 @@ Stars, points, and the streak badge are on by default. They show how a lesson we
 An A2 learner can't read a fable in seventeenth-century verse, so Reading has three kinds of text:
 
 - from A1 to B2, stories retold in simple French in our own words (the stories themselves are in the public domain)
-- from A1 to B1, everyday texts written for the app, such as a note on the fridge or a text message from Montréal
+- texts written for the app: everyday ones from A1 to B1, such as a note on the fridge or a text message from Montréal, and from B2, the French of today that classics don't have, such as office emails, a radio interview, or a restaurant review
 - from B2, the originals, with a glossary for the old words, and at B1 a few songs and very short pieces
 
 Authentic texts are preferred, even though that puts most of them at the higher levels. They range from fables, songs, and poems to plays, stories, and novels. There is also philosophy, politics, and law from France, Québec, and Canada, from Montaigne's friend La Boétie to Papineau. The originals are in the public domain, with two exceptions: the French Constitution, reused under the Licence Ouverte, and the Canadian Charter, which Canada lets anyone reproduce. So they can all ship with the app, and each one says where it comes from. Québec's own laws are left out because reproducing them needs a licence.

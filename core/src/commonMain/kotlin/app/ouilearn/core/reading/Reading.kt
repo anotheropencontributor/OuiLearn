@@ -47,6 +47,9 @@ enum class ReadingForm {
     @SerialName("speech") Speech,
     @SerialName("essay") Essay,
     @SerialName("law") Law,
+
+    /** Articles, reviews, opinion pieces, interviews and podcasts. */
+    @SerialName("press") Press,
     @SerialName("everyday") Everyday,
 }
 

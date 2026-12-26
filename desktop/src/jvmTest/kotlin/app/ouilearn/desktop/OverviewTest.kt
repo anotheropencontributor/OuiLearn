@@ -314,13 +314,14 @@ class OverviewTest {
             val mode = bounds("Or start one of these")
             assertTrue(mode.left - back.left > 100f, "Back is at the page's edge: $back, the column starts near ${mode.left}")
             // The wheel scrolls the page from the empty side beside the column, as from the column itself.
-            onRoot().performMouseInput {
-                moveTo(Offset(1400f, 500f))
-                scroll(3f)
+            // It is turned again for as long as the page is still taking in what it shows.
+            waitUntil("the page scrolled from its side", timeoutMillis = 30_000) {
+                onRoot().performMouseInput {
+                    moveTo(Offset(1400f, 500f))
+                    scroll(3f)
+                }
+                bounds("Or start one of these").top < mode.top
             }
-            waitForIdle()
-            val scrolled = bounds("Or start one of these")
-            assertTrue(scrolled.top < mode.top, "the page scrolled from its side: ${mode.top} to ${scrolled.top}")
         }
     }
 

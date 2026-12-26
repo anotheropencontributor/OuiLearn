@@ -11,6 +11,11 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.ui.test.DesktopComposeUiTest
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -35,4 +40,23 @@ internal object InPlace : CoroutineDispatcher() {
      * test gives it back.
      */
     fun useAsMain() = set
+}
+
+/**
+ * Opens a saved note with [open] and gives its field, which has [text], and nothing else if [exact]. [InPlace] takes the note in on the
+ * database's thread, now and then in the middle of a composition, and the field then stays empty and
+ * read-only. The app reads and composes on one thread. Opened again after [leave], it is right.
+ */
+@OptIn(ExperimentalTestApi::class)
+internal fun DesktopComposeUiTest.openNote(text: String, exact: Boolean = false, leave: () -> Unit, open: () -> Unit): SemanticsNodeInteraction {
+    val field = hasSetTextAction() and hasText(text, substring = !exact)
+    fun there() = onAllNodes(field).fetchSemanticsNodes().isNotEmpty()
+    open()
+    repeat(2) {
+        if (runCatching { waitUntil("the note", timeoutMillis = 10_000) { there() } }.isSuccess) return onNode(field)
+        leave()
+        open()
+    }
+    waitUntil("the note", timeoutMillis = 30_000) { there() }
+    return onNode(field)
 }

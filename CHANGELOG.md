@@ -189,6 +189,11 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - On an iPhone or iPad, music no longer jumps up and down between two words read aloud, reminders of past days leave Notification Centre when you open OuiLearn, and an action under the app's icon also works once iOS has closed the app in the background.
 - **Easier words** shows its word on a phone held sideways, with the four answers in one row. On some phones it closed the app. A study session keeps more of its height for the card there.
 - A text you are reading stays at its paragraph when you turn the phone or fold the device.
+- The home-screen widget no longer goes blank after an update. It used to stay empty, with a **Study** button that did nothing, until you opened OuiLearn or half an hour had passed.
+- With larger text, the widget keeps your daily goal and **Study** at sizes where they fit.
+- The widget has your palette or your wallpaper's colours on Android 12 and newer, and you can see how far your daily goal still is. A widget one row high has a **Study** button too, and the smallest fits in a single cell.
+- When your cards are done, the widget shows a check mark and how many cards come tomorrow.
+- The widget no longer starts OuiLearn every half hour. It refreshes when you leave the app and when a new study day starts.
 - With **Keep the screen on while studying**, looking up a word from another app no longer keeps the screen on for longer than it should.
 
 ### On a computer

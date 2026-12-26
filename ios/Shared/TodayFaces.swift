@@ -17,7 +17,7 @@ enum TodayFace {
     case small, medium, large, circular, rectangular, inline
 }
 
-/** The colours of Android's widget, light and dark, so the two look alike. */
+/** The app's Classic colours, light and dark, as Android's widget has them. */
 struct TodayColours {
     let background: Color
     let text: Color
@@ -27,12 +27,12 @@ struct TodayColours {
     let track: Color
 
     init(dark: Bool) {
-        background = Self.colour(dark ? 0x1B1B21 : 0xFBF8FF)
-        text = Self.colour(dark ? 0xE4E1E9 : 0x1B1B21)
-        secondary = Self.colour(dark ? 0xC6C5D0 : 0x46464F)
-        accent = Self.colour(dark ? 0xB3C5FF : 0x1F3A7A)
-        onAccent = Self.colour(dark ? 0x102F68 : 0xFFFFFF)
-        track = Self.colour(dark ? 0x34343B : 0xE3E1EC)
+        background = Self.colour(dark ? 0x1A1B21 : 0xFAF8FF)
+        text = Self.colour(dark ? 0xE3E2E9 : 0x1A1B21)
+        secondary = Self.colour(dark ? 0xC5C6D0 : 0x44464F)
+        accent = Self.colour(dark ? 0xAFC6FF : 0x34569A)
+        onAccent = Self.colour(dark ? 0x032D6A : 0xFFFFFF)
+        track = Self.colour(dark ? 0x33353A : 0xE3E2E9)
     }
 
     private static func colour(_ rgb: UInt32) -> Color {

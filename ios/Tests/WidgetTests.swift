@@ -50,7 +50,7 @@ final class WidgetTests: XCTestCase {
             XCTAssertFalse(day.shortLabel.isEmpty)
             XCTAssertFalse(day.goal.isEmpty)
             XCTAssertFalse(day.spoken.isEmpty)
-            XCTAssertEqual(day.parts.isEmpty, day.left == 0)
+            if day.left > 0 { XCTAssertFalse(day.parts.isEmpty) }
         }
         XCTAssertEqual(snapshot.day(at: Date())?.from, snapshot.days[0].from)
         XCTAssertEqual(snapshot.day(at: Date(timeIntervalSince1970: snapshot.days[3].from + 60))?.from, snapshot.days[3].from)

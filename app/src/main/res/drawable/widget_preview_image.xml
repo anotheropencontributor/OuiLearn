@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What the widget picker shows before Android 12, which can't draw a layout there: the widget at its usual
+  size, without a word to translate.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="130dp"
+    android:viewportWidth="200"
+    android:viewportHeight="130">
+    <path
+        android:fillColor="@color/widget_background"
+        android:pathData="M24,0H176A24,24 0,0 1,200 24V106A24,24 0,0 1,176 130H24A24,24 0,0 1,0 106V24A24,24 0,0 1,24 0Z" />
+    <!-- 12 -->
+    <path
+        android:pathData="M20,28L27,23V48M20,48H34M41,30C41,20 57,20 57,30C57,36 41,42 41,48H57"
+        android:strokeColor="@color/widget_accent"
+        android:strokeWidth="4" />
+    <path
+        android:pathData="M74,30H160M74,42H124"
+        android:strokeAlpha="0.7"
+        android:strokeColor="@color/widget_text_secondary"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+    <path
+        android:pathData="M19,65H181"
+        android:strokeColor="@color/widget_track"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M19,65H83"
+        android:strokeColor="@color/widget_accent"
+        android:strokeLineCap="round"
+        android:strokeWidth="6" />
+    <path
+        android:pathData="M19,98H78"
+        android:strokeAlpha="0.7"
+        android:strokeColor="@color/widget_text_secondary"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+    <path
+        android:fillColor="@color/widget_accent"
+        android:pathData="M126,80H166A18,18 0,0 1,166 116H126A18,18 0,0 1,126 80Z" />
+    <path
+        android:pathData="M130,98H162"
+        android:strokeColor="@color/widget_on_accent"
+        android:strokeLineCap="round"
+        android:strokeWidth="5" />
+</vector>

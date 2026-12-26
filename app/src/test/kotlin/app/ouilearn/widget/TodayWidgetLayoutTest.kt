@@ -19,7 +19,9 @@ import android.graphics.Canvas
 import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.widget.RemoteViews
 import android.widget.TextView
+import app.ouilearn.R
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Streak
 import app.ouilearn.data.TodayProgress
@@ -35,14 +37,14 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * Draws each of the widget's layouts at the smallest size it is picked for, in English and both kinds
- * of French, at the default and a large font size. It fails if anything would be cut off, if a word is split
- * across two lines, or if a label is shortened with "…" (the setup message may be). It also finds
- * the narrowest width each layout really needs and writes it in the report. The pictures go to
+ * of French, at the default and two larger font sizes. It fails if anything would be cut off, if a word is split
+ * across two lines, or if a label is shortened with "…" (the line that asks to open the app may be). It also finds
+ * the narrowest and the lowest each layout could go, and writes both in the report. The pictures go to
  * build/layout-check/widget-*, which CI uploads.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], qualifiers = "xhdpi", application = Application::class)
+@Config(sdk = [30, 36], qualifiers = "xhdpi", application = Application::class)
 class TodayWidgetLayoutTest(private val qualifiers: String, private val fontScale: Float) {
 
     companion object {
@@ -56,17 +58,27 @@ class TodayWidgetLayoutTest(private val qualifiers: String, private val fontScal
             arrayOf("fr-rCA", 1.0f),
             arrayOf("fr-rCA", 1.3f),
             arrayOf("en-night", 1.0f),
+            arrayOf("en", 2.0f),
+            arrayOf("fr", 2.0f),
+            arrayOf("fr-rCA", 2.0f),
         )
 
-        /** The smallest the launcher lets the widget be (minResizeWidth and minResizeHeight). */
-        private const val NARROWEST_DP = 100f
+        /** The smallest cell of a launcher with many of them, and the lowest the widget can be made (minResizeHeight). */
+        private const val NARROWEST_DP = 56f
         private const val LOWEST_DP = 50f
+        private const val SETUP = "setup"
     }
 
     private val settings = Settings(onboarded = true, dailyGoal = 30)
     private val busy = TodayProgress(reviewedToday = 12, dueNow = 148, newAvailable = 20, newToday = 0, streak = Streak(128, 128, false))
     private val done = TodayProgress(reviewedToday = 34, dueNow = 0, newAvailable = 0, newToday = 20, streak = Streak(5, 9, true))
-    private val states = listOf("busy" to busy, "done" to done, "setup" to null)
+    private val nothing = TodayProgress(reviewedToday = 0, dueNow = 0, newAvailable = 0, newToday = 0, streak = Streak(0, 9, false))
+    private val states: List<Pair<String, (Context, Fit) -> RemoteViews>> = listOf(
+        "busy" to { context, fit -> TodayWidget.views(context, settings, busy, 0, fit) },
+        "done" to { context, fit -> TodayWidget.views(context, settings, done, 112, fit) },
+        "nothing" to { context, fit -> TodayWidget.views(context, settings, nothing, 0, fit) },
+        SETUP to { context, fit -> TodayWidget.asking(context, settings, R.string.widget_setup, fit) },
+    )
 
     @Test
     fun everyLayoutFitsTheSmallestSizeItIsPickedFor() {
@@ -77,30 +89,33 @@ class TodayWidgetLayoutTest(private val qualifiers: String, private val fontScal
         system.displayMetrics.scaledDensity = system.displayMetrics.density * fontScale
         RuntimeEnvironment.setQualifiers("+$qualifiers")
         val context: Context = RuntimeEnvironment.getApplication()
-        val out = File("build/layout-check/widget-$qualifiers-$fontScale").apply { deleteRecursively(); mkdirs() }
+        val out = File("build/layout-check/widget-$qualifiers-$fontScale-${android.os.Build.VERSION.SDK_INT}").apply { deleteRecursively(); mkdirs() }
         val problems = mutableListOf<String>()
         val needs = mutableListOf<String>()
 
+        val textScale = TodayWidget.textScale(context)
         for (fit in Fit.entries) {
-            val height = maxOf(fit.minHeightDp * fontScale, LOWEST_DP)
-            val narrowest = maxOf(fit.minWidthDp * fontScale, NARROWEST_DP)
+            val height = maxOf(fit.minHeightDp(textScale), LOWEST_DP)
+            val narrowest = maxOf(fit.minWidthDp(textScale), NARROWEST_DP)
             // The narrowest width it is picked for, and a typical phone width for four cells.
             for (width in listOf(narrowest, 300f)) {
-                for ((state, today) in states) {
+                if (width < narrowest) continue
+                for ((state, views) in states) {
                     val name = "${fit.name.lowercase()}-${width.toInt()}x${height.toInt()}-$state"
-                    val view = draw(context, fit, today, width, height)
-                    problems(view, shortenedIsFine = today == null).forEach { problems += "$qualifiers $fontScale $name: $it" }
+                    val view = draw(context, views(context, fit), width, height)
+                    problems(view, shortenedIsFine = state == SETUP).forEach { problems += "$qualifiers $fontScale $name: $it" }
                     val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
                     view.draw(Canvas(bitmap))
                     File(out, "$name.jpg").outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 85, it) }
                 }
             }
-            // How narrow it could go: the first width, in steps of 5 dp, where every state draws cleanly.
-            val need = (NARROWEST_DP.toInt()..500 step 5).firstOrNull { w ->
-                states.all { (_, today) -> problems(draw(context, fit, today, w.toFloat(), height), shortenedIsFine = today == null).isEmpty() }
+            fun drawsCleanly(width: Float, height: Float) = states.all { (state, views) ->
+                problems(draw(context, views(context, fit), width, height), shortenedIsFine = state == SETUP).isEmpty()
             }
-            needs += "${fit.name} needs ${need ?: "more than 500"} dp wide at ${height.toInt()} dp high, " +
-                "${if (need == null) "?" else "%.0f".format(need / fontScale)} dp at the default text size (set to ${fit.minWidthDp.toInt()})"
+            // How small it could go, in steps of 4 dp: first as narrow, at the height it is picked from, then as low.
+            val width = (NARROWEST_DP.toInt()..600 step 4).firstOrNull { drawsCleanly(it.toFloat(), height) }
+            val low = (LOWEST_DP.toInt()..600 step 4).firstOrNull { drawsCleanly(narrowest, it.toFloat()) }
+            needs += "${fit.name} is picked from ${narrowest.toInt()} by ${height.toInt()} dp and needs ${width ?: "more than 600"} by ${low ?: "more than 600"}, text x${"%.2f".format(textScale)}"
         }
         File(out, "report.txt").writeText(
             "Widget, $qualifiers, font $fontScale: " +
@@ -110,8 +125,8 @@ class TodayWidgetLayoutTest(private val qualifiers: String, private val fontScal
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
     }
 
-    private fun draw(context: Context, fit: Fit, today: TodayProgress?, widthDp: Float, heightDp: Float): View {
-        val view = TodayWidget.views(context, settings, today, fit).apply(context, FrameLayout(context))
+    private fun draw(context: Context, views: RemoteViews, widthDp: Float, heightDp: Float): View {
+        val view = views.apply(context, FrameLayout(context))
         val density = context.resources.displayMetrics.density
         val w = (widthDp * density).toInt()
         val h = (heightDp * density).toInt()

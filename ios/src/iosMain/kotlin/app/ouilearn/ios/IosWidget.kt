@@ -21,6 +21,8 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.shortcut_study
 import app.ouilearn.ui.res.streak_days
 import app.ouilearn.ui.res.today_goal_met
+import app.ouilearn.ui.res.today_nothing_title
+import app.ouilearn.ui.res.today_tomorrow
 import app.ouilearn.ui.res.widget_breakdown
 import app.ouilearn.ui.res.widget_done
 import app.ouilearn.ui.res.widget_goal
@@ -106,14 +108,14 @@ class IosWidget(private val container: IosContainer) {
                 WidgetDays.later(ahead, from, settings, progress, container.study.observeDue(settings, from).first())
             }
         }
-        return mapOf("study" to study, "days" to days.map { words(it) })
+        return mapOf("study" to study, "days" to days.mapIndexed { i, day -> words(day, next = days.getOrNull(i + 1)) })
     }
 
-    /** A day as the widget's file has it: seconds for the time, and every line ready to show. */
-    private suspend fun words(day: WidgetDays.Day): Map<String, Any> {
+    /** A day as the widget's file has it: seconds for the time, and every line ready to show. A day with nothing left says what the [next] one brings. */
+    private suspend fun words(day: WidgetDays.Day, next: WidgetDays.Day?): Map<String, Any> {
         val left = day.left
         val toStudy = getString(Res.string.widget_to_study)
-        val done = getString(Res.string.widget_done)
+        val done = getString(if (day.reviewed > 0) Res.string.widget_done else Res.string.today_nothing_title)
         return mapOf(
             "from" to day.from / 1000.0,
             "left" to left,
@@ -122,7 +124,11 @@ class IosWidget(private val container: IosContainer) {
             "goal" to if (day.goalMet) getString(Res.string.today_goal_met) else getString(Res.string.widget_goal, day.reviewed, day.goal),
             "fraction" to day.fraction,
             "streak" to if (day.streak > 0) getPluralString(Res.plurals.streak_days, day.streak, day.streak) else "",
-            "parts" to if (left > 0) getString(Res.string.widget_breakdown, day.due, day.fresh) else "",
+            "parts" to when {
+                left > 0 -> getString(Res.string.widget_breakdown, day.due, day.fresh)
+                next != null && next.left > 0 -> getPluralString(Res.plurals.today_tomorrow, next.left, next.left)
+                else -> ""
+            },
             "spoken" to if (left > 0) "$left $toStudy" else done,
         )
     }

@@ -906,22 +906,29 @@ Code: `Launch.kt` in the app and in `ui`, `Shortcuts.kt` in the app.
 
 Code: `widget/TodayWidget.kt` in the app.
 
-A plain `RemoteViews` widget, so no extra library. It shows the cards left today (due plus new, or after a break as many as the daily goal), progress to the daily goal, and a Study button.
+A plain `RemoteViews` widget, so no extra library. It shows the cards left today (due plus new, or after a break as many as the daily goal), progress to the daily goal, and a Study button. Once nothing is left it shows a check mark and, where there is room, how many cards come tomorrow. The words are those of Today: all done if something was reviewed, nothing to review otherwise.
 
-- It is refreshed when the learner leaves the app (`OuiLearnActivity.onStop`) and when the reminder worker runs. It also has an alarm of its own (`TodayWidget.scheduleNext`, set at each refresh), half an hour later or as the next study day starts, whichever is sooner.
-- The alarm doesn't wake the phone. It is delivered when the phone is next awake, so the count is brought up to date soon after the screen comes on. Android keeps an app with a widget on the home screen in its active standby bucket, so the alarm isn't held back further when the app itself is seldom opened.
+- The count takes in every card due until the study day ends, so it only changes when the learner studies or a new study day starts. It is refreshed when the learner leaves the app (`OuiLearnActivity.onStop`), when the reminder worker runs, and by an alarm of its own at the start of the next study day (`TodayWidget.scheduleNext`). A refresh that doesn't finish is tried again half an hour later.
+- The alarm doesn't wake the phone. It is delivered when the phone is next awake, so the new day's count is there soon after the screen comes on. Android keeps an app with a widget on the home screen in its active standby bucket, so the alarm isn't held back further when the app itself is seldom opened.
 - `updatePeriodMillis` is 0, since the system's timer woke a sleeping phone every half hour. Android still sends an update when a widget is added, after a restart, and after an app update, which sets the alarm again.
+- Each of those three leaves the widget blank until it is drawn, and after an app update the decks can take a while to go in. The widget doesn't wait for them. It shows the numbers of the cards already there, as Today does, and `WidgetWorker` draws it again once the decks are in. When there is nothing to show yet, it asks to open the app.
 
-It has five layouts, each drawn for its size rather than one layout with parts hidden (`TodayWidget.Fit`):
+It has seven layouts, each drawn for its size rather than one layout with parts hidden (`TodayWidget.Fit`):
 
 | Layout | What it shows |
 | --- | --- |
-| `widget_today_tiny` | The count alone, or a check mark, with the label read out by screen readers |
+| `widget_today_tiny` | The count alone, down to a single cell, or a check mark, with the label read out by screen readers |
 | `widget_today_small` | One row, short label |
 | `widget_today_square` | Narrow, short label, no button |
-| `widget_today` | The usual three by two, with Study beside the goal |
+| `widget_today_wide` | One row, short label, and Study at its end |
+| `widget_today_wide_goal` | The same with the goal's bar, where the row is high enough |
+| `widget_today` | The usual three by two on a phone with small cells, with Study beside the goal |
 | `widget_today_tall` | The streak at the top, with reviews and new cards counted apart |
 
-Each has a smallest width and height, both raised with the system font size. Android 12 and newer get all five as a size map and switch as the widget is resized. Older versions get the one matching the portrait size reported in `onAppWidgetOptionsChanged`.
+Each has a smallest width and height, in two parts: one that stays as it is, and one that grows with the system font size by as much as the text really does (`TodayWidget.textScale`). Android 12 and newer get all of them as a size map and switch as the widget is resized. The launcher takes the nearest size that fits, so `TodayWidget.sizes` has two of the layouts at two widths. Older versions get one layout for the upright home screen and one for its side, from the sizes reported in `onAppWidgetOptionsChanged`.
 
-`TodayWidgetLayoutTest` draws every layout at its smallest size in English and French, at the default and a large font. It fails if anything is cut off, a word is split across lines, or a label ends in "…". It reports the narrowest width each layout really needs, and saves the pictures with the layout check's.
+`WidgetColours` gives it the learner's palette or the wallpaper's colours, with pure black and higher contrast. Light or dark follows the phone, like the rest of the home screen. Android 11 and older can't set both, so there the widget keeps the Classic colours of `colors.xml`, which a test holds to those of the app.
+
+The widget picker shows `widget_today_preview` from Android 12 on, and the drawing `widget_preview_image` before that. The launcher puts an update into the views it already shows, so `views` and `asking` each set everything that the other changes.
+
+`TodayWidgetLayoutTest` draws every layout at its smallest size in English and French, at the default and two larger fonts, on Android 11 and 16. It fails if anything is cut off, a word is split across lines, or a label ends in "…". It reports how narrow and how low each layout could go, and saves the pictures with the layout check's.

@@ -18,11 +18,19 @@
     <color name="launcher_wallpaper_accent">#FF2FA55A</color>
     <color name="launcher_wallpaper_accent_last">#FF1E7E43</color>
     <color name="launcher_wallpaper_halo">#FFCDEFD8</color>
-    <!-- Home-screen widget, matching the app's light theme. -->
-    <color name="widget_background">#FFFBF8FF</color>
-    <color name="widget_text">#FF1B1B21</color>
-    <color name="widget_text_secondary">#FF46464F</color>
-    <color name="widget_accent">#FF1F3A7A</color>
+    <!-- Home-screen widget: the app's Classic colours. Android 12 and newer replace them with the learner's (WidgetColours). -->
+    <color name="widget_background">#FFFAF8FF</color>
+    <color name="widget_text">#FF1A1B21</color>
+    <color name="widget_text_secondary">#FF44464F</color>
+    <color name="widget_accent">#FF34569A</color>
     <color name="widget_on_accent">#FFFFFFFF</color>
-    <color name="widget_track">#FFE3E1EC</color>
+    <color name="widget_track">#FFE3E2E9</color>
+    <!-- The same from the wallpaper. Only Android 12 and newer have those colours (values-v31) and ask for these. -->
+    <color name="widget_wallpaper_background">@color/widget_background</color>
+    <color name="widget_wallpaper_text">@color/widget_text</color>
+    <color name="widget_wallpaper_text_secondary">@color/widget_text_secondary</color>
+    <color name="widget_wallpaper_accent">@color/widget_accent</color>
+    <color name="widget_wallpaper_on_accent">@color/widget_on_accent</color>
+    <color name="widget_wallpaper_track">@color/widget_track</color>
+    <color name="widget_wallpaper_background_black">@color/widget_background</color>
 </resources>

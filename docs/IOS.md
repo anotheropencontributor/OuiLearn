@@ -113,7 +113,7 @@ iOS reads the names of the Shortcuts actions, their phrases, the file type's nam
 
 ## The Today widget and the app icon
 
-The widget shows the cards left today and progress to the daily goal. The larger sizes add the goal in words, the streak, the reviews and new cards counted separately, and a **Study** button that opens a session (`ouilearn://study`). It comes in the Home Screen's small, medium, and large sizes, and in the Lock Screen's round, rectangular, and one-line ones. The colours are those of Android's widget, light and dark. On a tinted Home Screen, iOS colours it itself.
+The widget shows the cards left today and progress to the daily goal. The larger sizes add the goal in words, the streak, the reviews and new cards counted separately, and a **Study** button that opens a session (`ouilearn://study`). It comes in the Home Screen's small, medium, and large sizes, and in the Lock Screen's round, rectangular, and one-line ones. The colours are the app's Classic ones, light and dark. Once nothing is left, a check mark stands where the count was, and the large size says how many cards come tomorrow. On a tinted Home Screen, iOS colours it itself.
 
 A widget is a separate program that can't open the learner's data, and iOS doesn't run the app to refresh it. So `IosWidget` writes `widget.json` into the folder the app and the widget share. The file holds today's numbers, and the numbers of the next eight days as they will stand if the app isn't opened before then. `WidgetDays` in `data` works those out: the cards due by that day, a day's new cards, nothing reviewed yet, and a streak that lasts one more day only if today's goal was met. Every line is already in the app's language.
 
@@ -194,6 +194,6 @@ The privacy manifest (`PrivacyInfo.xcprivacy`) declares the system calls that Ap
 - Speech: `AVSpeechSynthesizer`, with the best French voice installed for the accent (France or Canada), so a learner who downloads an enhanced voice in Settings hears it. The robotic voices iOS 16 added, such as Eddy and Flo, come last. Words read on request play even when the ring switch is on silent, and lower other audio while they play. A text read aloud from Reading pauses other audio instead, and stops for a call or when headphones are pulled out.
 - Sounds: the same three sounds, which follow the ring switch and mix with other audio.
 - Haptics: UIKit's feedback generators.
-- Reminders and the widget: both are worked out ahead, when the app is open ([above](#reminders)). Android decides a reminder when it is due, and its app fills in the widget every half hour while the phone is awake.
+- Reminders and the widget: both are worked out ahead, when the app is open ([above](#reminders)). Android decides a reminder when it is due, and its app fills in the widget as each study day starts.
 - Windows: one window on iPad. The app is not offered on Apple silicon Macs; the desktop app is the Mac app.
 - Reduce Motion in the system's accessibility settings turns off the app's animations, as the animation setting does on Android.

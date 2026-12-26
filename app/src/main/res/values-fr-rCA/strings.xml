@@ -43,13 +43,21 @@
         <item quantity="other">Série de %1$d jours</item>
     </plurals>
     <string name="today_goal_met">Objectif du jour atteint</string>
-    <string name="widget_breakdown">À revoir : %1$d · Nouvelles cartes : %2$d</string>
+    <string name="today_nothing_title">Rien à revoir aujourd’hui</string>
+    <plurals name="today_tomorrow">
+        <item quantity="one">%1$d carte demain</item>
+        <item quantity="many">%1$d cartes demain</item>
+        <item quantity="other">%1$d cartes demain</item>
+    </plurals>
+    <string name="widget_breakdown">À revoir : %1$d · Nouvelles cartes : %2$d</string>
     <string name="widget_description">Les cartes qu’il reste aujourd’hui, votre objectif du jour et votre série</string>
     <string name="widget_done">C’est tout pour aujourd’hui</string>
-    <string name="widget_goal">Aujourd’hui : %1$d sur %2$d</string>
+    <string name="widget_goal">Aujourd’hui : %1$d sur %2$d</string>
     <string name="widget_name">Cartes du jour</string>
-    <string name="widget_preview_goal">Aujourd’hui : 12 sur 30 · Série de 5 jours</string>
+    <string name="widget_open">Ouvrir</string>
+    <string name="widget_preview_goal">Aujourd’hui : 12 sur 30</string>
     <string name="widget_setup">Ouvrez OuiLearn pour le configurer</string>
     <string name="widget_to_study">à étudier aujourd’hui</string>
     <string name="widget_to_study_short">à étudier</string>
+    <string name="widget_waiting">Ouvrez OuiLearn pour voir les cartes du jour</string>
 </resources>

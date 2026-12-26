@@ -521,6 +521,17 @@ class DeckRepositoryTest {
         assertTrue(checked > 20_000)
     }
 
+    /** The finder reads one field from the middle of each stored entry: it must be the entry's own, for every one there is. */
+    @Test
+    fun theWordFinderReadsThePartOfSpeechAsStored() = runBlocking {
+        val shipped = ContentRepository(SourceAssets()).bundledDecks().flatMap { DeckParser.parse(SourceAssets().read("deck/${it.file}")).entries }
+        val own = Entry(id = "own", type = EntryType.Word, level = Level.A1, term = "dire", en = listOf("he said \"pos\":\"x\""), pos = "n. m.")
+        val entries = shipped.distinctBy { it.pos } + own + own.copy(id = "none", pos = null)
+        db.entries().upsert(entries.map { it.toEntity("core", custom = false, now = 0) })
+        val read = db.entries().markWords().associate { it.id to it.pos?.substringBefore('"') }
+        for (e in entries) if (e.type != EntryType.Sentence) assertEquals(e.id, e.pos, read[e.id])
+    }
+
     @Test
     fun anUnlistedWordIsNotFoundByItsSynonymsOrTags() {
         val word = Entry(id = "x", type = EntryType.Word, level = Level.B1, term = "vroude", en = listOf("squibbler"), synonyms = listOf(Alternative("zorglub")), tags = listOf("fréquence"))

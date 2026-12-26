@@ -39,6 +39,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -351,6 +352,9 @@ class BrowseViewModel(
         viewModelScope.launch(Dispatchers.Default) {
             deckReady.first { it }
             deck.finder.wordMarker().prepareLookup()
+            // The next thing opened here is often a word's page.
+            delay(USES_AFTER_MS)
+            deck.finder.prepareUses()
         }
     }
 
@@ -727,6 +731,9 @@ class BrowseViewModel(
     val words = WordTools(deck, deckReady, settingsRepo, speaker, study, viewModelScope)
 
     private companion object {
+        /** Once the list is on screen and the first letters are typed. */
+        const val USES_AFTER_MS = 2_000L
+
         const val FREQUENCY_PREFIX = "lx-"
         const val TOPIC_PREFIX = "tp-"
 

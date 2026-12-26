@@ -29,6 +29,8 @@ import app.ouilearn.data.DeckRepository.Companion.QUERY_CHUNK
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.withContext
 
 /** Finds the words of running text, and the texts that use a word. */
@@ -51,12 +53,15 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     suspend fun wordMarker(): WordMarker = marker.get {
         val grammarJson = withContext(Dispatchers.IO) { content.grammarJson() }
         val forms = content.wordForms()
+        // Some twenty parts of speech for twenty thousand words, each kept once.
+        val kinds = HashMap<String, String>()
         val words = db.entries().markWords().mapNotNull { w ->
+            val pos = w.pos?.substringBefore('"')?.let { kinds.getOrPut(it) { it } }
             runCatching { Level.valueOf(w.level) }.getOrNull()?.let {
                 MarkWord(
-                    w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, POS.find(w.json)?.groupValues?.get(1),
+                    w.id, w.term, if (w.id.startsWith(CUSTOM_PREFIX)) w.gloss else Spelling.spell(w.gloss), it, pos,
                     regional = w.region != Region.All.name,
-                    feminine = if (' ' in w.term) feminines(w.json) else emptyList(),
+                    feminine = w.feminineIn?.let(::feminines).orEmpty(),
                 )
             }
         }
@@ -121,6 +126,12 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         content.lessons().lessons.map { l -> Source(l.id, l.examples.map { it.fr }) }
     }
 
+    /** Looks through the texts and lessons ahead of time: right after a start it is most of the wait on the first word's page. */
+    suspend fun prepareUses() {
+        textUses()
+        lessonUses()
+    }
+
     /** The expressions each word is in, and the words of each expression, with the [wordMarker]. */
     suspend fun expressionWords(): ExpressionWords {
         val marker = wordMarker()
@@ -138,20 +149,19 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         return list.get(key = marker) { usesIn(marker, sources()) }
     }
 
-    private suspend fun usesIn(marker: WordMarker, sources: List<Source>): WordUses {
+    /** The marker only reads what it was made with, so several texts are gone through side by side. */
+    private suspend fun usesIn(marker: WordMarker, sources: List<Source>): WordUses = withContext(readers) {
         val found = sources.map { source ->
-            val words = GlossedWords(source.glossary, marker)
-            source.id to source.lines.flatMap(words::of)
-        }
+            async { GlossedWords(source.glossary, marker).let { words -> source.lines.flatMap(words::of) } }
+        }.awaitAll()
         // Only the words a glossary explains need their meanings read.
-        val explained = found.flatMapTo(HashSet()) { (_, words) -> words.mapNotNull { w -> w.word.word?.id.takeIf { w.item != null } } }
+        val explained = found.flatMapTo(HashSet()) { words -> words.mapNotNull { w -> w.word.word?.id.takeIf { w.item != null } } }
         val meanings = meanings(explained)
         val out = HashMap<String, MutableList<String>>()
-        for ((sourceId, words) in found) {
-            val ids = words.mapNotNullTo(LinkedHashSet()) { w -> w.card { meanings[it].orEmpty() } }
-            for (id in ids) out.getOrPut(id) { ArrayList(2) } += sourceId
+        sources.forEachIndexed { i, source ->
+            for (id in found[i].mapNotNullTo(LinkedHashSet()) { w -> w.card { meanings[it].orEmpty() } }) out.getOrPut(id) { ArrayList(2) } += source.id
         }
-        return WordUses(out)
+        WordUses(out)
     }
 
     /** What [usesIn] reads: a lesson's examples, or a text with its glossary. */
@@ -161,8 +171,8 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
         /** One word in common is chance. */
         const val FEWEST_WORDS = 2
 
-        /** The part of speech in an entry's stored json, e.g. "pos":"n. m.". */
-        private val POS = Regex("\"pos\"\\s*:\\s*\"([^\"]*)\"")
+        /** Three at a time, so that a phone with four cores has one left for the page that is sliding in. */
+        private val readers = Dispatchers.Default.limitedParallelism(3)
 
         /** The feminines in an entry's stored json, e.g. "feminine":["petite amie"]. */
         private val FEMININE = Regex("\"feminine\"\\s*:\\s*\\[([^\\]]*)\\]")

@@ -139,8 +139,8 @@ data class EasyWord(val id: String, val term: String, val gloss: String, val lev
 /** An entry's id and its full json, for work that reads one field of every entry. */
 data class EntryJson(val id: String, val json: String)
 
-/** A deck entry as the word finder needs it: the full json carries the part of speech. */
-data class MarkRow(val id: String, val term: String, val gloss: String, val level: String, val region: String, val json: String)
+/** A deck entry as the word finder needs it. [pos] is its part of speech with some of what follows it in the json, or null when it has none, and [feminineIn] the json of a term of several words that has a feminine. */
+data class MarkRow(val id: String, val term: String, val gloss: String, val level: String, val region: String, val pos: String?, val feminineIn: String?)
 
 /** An expression, a construction, or a linking word, for the words it is made of. */
 data class PhraseRow(val id: String, val term: String, val type: String)

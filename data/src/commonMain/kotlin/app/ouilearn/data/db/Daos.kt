@@ -54,9 +54,17 @@ interface EntryDao {
 
     /**
      * Every entry, the learner's own cards included, light: what the app needs to find words in a text.
-     * Le or la ending rules made into cards (« -ence ») aren't words, so they are left out.
+     * Le or la ending rules made into cards (« -ence ») aren't words, so they are left out. Of the json, only
+     * the part of speech is read, and all of it for the few terms of several words with a feminine: the examples
+     * and the rest are several times the size of what is needed.
      */
-    @Query("SELECT id, term, gloss, level, region, json FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'")
+    @Query(
+        """
+        SELECT id, term, gloss, level, region, CASE WHEN instr(json, '"pos":"') > 0 THEN substr(json, instr(json, '"pos":"') + 7, $POS_LENGTH) END AS pos,
+            CASE WHEN instr(term, ' ') > 0 AND instr(json, '"feminine":') > 0 THEN json END AS feminineIn
+        FROM entries WHERE NOT (custom = 1 AND term LIKE '-%') AND type != 'Sentence'
+        """,
+    )
     suspend fun markWords(): List<MarkRow>
 
     /** Expressions, constructions, and linking words, the easiest first, without the crude ones no list shows. */
@@ -179,6 +187,9 @@ interface EntryDao {
     )
     fun observeRows(): Flow<List<EntryRow>>
 }
+
+/** More than the longest part of speech of the decks. */
+private const val POS_LENGTH = 60
 
 /** True for a card that answers took past its first steps, forgotten since or not. */
 private const val PAST_STEPS = "(state IN ('Review', 'Relearning') AND reps > 0)"

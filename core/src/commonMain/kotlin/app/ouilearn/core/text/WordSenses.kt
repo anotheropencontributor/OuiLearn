@@ -60,7 +60,9 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
         ) {
             words.candidates(tokens[i].text).firstOrNull { it.isNumber() }?.let { return it }
         }
-        return single(tokens[i].text, around(text, tokens, i))
+        // Most words of a text are in no glossary of it, so what stands around them isn't looked at.
+        val candidates = words.candidates(tokens[i].text)
+        return if (candidates.isEmpty()) null else single(tokens[i].text, around(text, tokens, i), candidates)
     }
 
     /**
@@ -111,8 +113,7 @@ internal class WordSenses(private val words: WordIndex, exceptions: List<TapExce
     }
 
     /** What one word means, most likely first: see the notes of [WordMarker] on nouns and determiners. */
-    private fun single(text: String, around: Around): MarkWord? {
-        val candidates = words.candidates(text)
+    private fun single(text: String, around: Around, candidates: List<MarkWord> = words.candidates(text)): MarkWord? {
         if (candidates.isEmpty()) return null
         // « une seconde chance »: before its noun, the ordinal, not the unit of time. « Chaque seconde compte » is the unit.
         if (text == "seconde" && around.before in DETERMINERS && around.before != "chaque" && around.nextIsNoun) words.candidates("second").firstOrNull { it.isAdjective() }?.let { return it }

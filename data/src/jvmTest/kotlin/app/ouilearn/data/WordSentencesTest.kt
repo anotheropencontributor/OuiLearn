@@ -77,6 +77,13 @@ class WordSentencesTest {
         assertTrue(meetings("mimer", "verbe", Level.C2).sources.any { it.id == "albatros" })
     }
 
+    /** The finder reads the feminine of a noun of several words from its stored card. */
+    @Test
+    fun aFeminineOfSeveralWordsOpensItsNoun() = runBlocking {
+        val id = db.entries().withTerms(listOf("petit ami")).single().id
+        assertEquals(listOf(id), deck.finder.wordMarker().marks("ma petite amie").map { it.word.id })
+    }
+
     @Test
     fun aWordsPageFindsItsExpressionsTheEasiestFirst() = runBlocking {
         val expressions = deck.finder.expressionWords()

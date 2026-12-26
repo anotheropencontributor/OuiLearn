@@ -126,7 +126,7 @@ private const val OPEN_THRESHOLD = 0.001f
  * the panel with what room is left, so neither is squeezed for the other.
  *
  * A page of short things, such as phrases or cards, is [paired]: a large window gives it room for two
- * of them side by side, and the page asks [pairedColumns] how many to put there.
+ * of them side by side, and [LocalPairedColumns] tells the page how many to put there.
  *
  * The [OverviewButton] in the page's top bar sets the panel aside: the frame closes to the text,
  * which comes to the middle, and the page asks [overviewShown] for what to keep at its end. That
@@ -158,7 +158,9 @@ fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, paire
         val back = beside && (!shown || open.value == 1f)
         SideEffect { if (leaves) yields = true else if (back) yields = false }
         val switch = if (beside || leaves && !gone) remember(shown, leaves, panel) { OverviewSwitch(shown && !leaves, panel, open, leaves = leaves) { shown = !shown } } else null
-        CompositionLocalProvider(LocalOverviewSwitch provides switch) {
+        // The text keeps its width while the panel or a note slides, so the columns do too.
+        val columns = if (beside && paired && text >= PAIRED_FROM * scale) 2 else 1
+        CompositionLocalProvider(LocalOverviewSwitch provides switch, LocalPairedColumns provides columns) {
             val moving = leaves || yields && !back
             val column = when {
                 switch == null -> ReadableWidth
@@ -170,9 +172,8 @@ fun OverviewFrame(textWidth: Dp = ReadableWidth, overview: Boolean = true, paire
     }
 }
 
-/** How many short things stand side by side in a [paired][OverviewFrame] page that is this [width]. */
-@Composable
-fun pairedColumns(width: Dp): Int = if (LocalWideLayout.current && width >= PAIRED_FROM * readingScale()) 2 else 1
+/** How many short things stand side by side in a [paired][OverviewFrame] page. */
+val LocalPairedColumns = compositionLocalOf { 1 }
 
 /** Between two of them, wide enough for the speaker of the first not to seem the second's. */
 val PairedGap = 28.dp

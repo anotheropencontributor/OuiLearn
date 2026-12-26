@@ -20,6 +20,7 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloatAsState
@@ -194,7 +195,7 @@ fun Modifier.easesHeight(): Modifier =
 
 /**
  * How the rows of a list make room for one another: those that stay slide to their new places, new ones
- * fade in, and those that go are gone before the new ones can be read, so no two texts lie over each other.
+ * fade in once those that go have faded away, so no two texts lie over each other.
  */
 class RowMotion internal constructor(internal val comes: FiniteAnimationSpec<Float>, internal val goes: FiniteAnimationSpec<Float>, internal val moves: FiniteAnimationSpec<IntOffset>)
 
@@ -203,9 +204,9 @@ class RowMotion internal constructor(internal val comes: FiniteAnimationSpec<Flo
 fun rememberRowMotion(): RowMotion? {
     if (!LocalAnimations.current) return null
     val goes = animMs(ROW_GOES_MS)
-    val comes = animSpring<Float>(stiffness = Spring.StiffnessMediumLow)
+    val comes = animMs(ROW_COMES_MS)
     val moves = animSpring(stiffness = Spring.StiffnessMediumLow, visibilityThreshold = IntOffset.VisibilityThreshold)
-    return remember(goes, comes, moves) { RowMotion(comes, tween(goes), moves) }
+    return remember(goes, comes, moves) { RowMotion(tween(comes, delayMillis = goes, easing = LinearOutSlowInEasing), tween(goes), moves) }
 }
 
 fun LazyItemScope.moving(motion: RowMotion?): Modifier =
@@ -215,6 +216,7 @@ fun LazyGridItemScope.moving(motion: RowMotion?): Modifier =
     if (motion == null) Modifier else Modifier.animateItem(fadeInSpec = motion.comes, placementSpec = motion.moves, fadeOutSpec = motion.goes)
 
 private const val ROW_GOES_MS = 90
+private const val ROW_COMES_MS = 210
 
 /**
  * A note that lies over the page for a moment while there is a [value] for it. It rises into place as a new

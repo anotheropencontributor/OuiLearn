@@ -757,7 +757,7 @@ They float at the bottom in `TabPill` (`ui/TabPill.kt`): five icons with their n
 A text, a lesson, a situation, a common mistake, and a word's page wrap themselves in `OverviewFrame`. When there is room, the frame tells the page to leave out of its column what the overview shows. The page gives its text `Modifier.overviewRoom`, and puts it and an `Overview` panel (328 dp) in an `OverviewBox`.
 
 - `OverviewBox` is a traversal group of its own, so a screen reader orders the panel against the text and not against the top bar. It meets the panel where a narrow page has its contents (`traversalIndex`): before the text on a text, a lesson, and a situation, and after it on a word's page and a common mistake (`readFirst = false`). In the code the panel comes after the text, so the page's own list stays the first node that scrolls.
-- A lesson and a situation (`paired = true`) get a wider column from 1040 dp of text room, with their phrases and expressions in pairs (`pairedColumns`). Paragraphs keep to a readable width.
+- A lesson and a situation (`paired = true`) get a wider column from 1040 dp of text room, with their phrases and expressions in pairs (`LocalPairedColumns`). Paragraphs keep to a readable width.
 - The widths are for the usual text size. `readingScale` (the font scale, never under 1) widens the text's column with the text, and the panel takes up to the same share of what the window has left.
 - The panel goes on the rail's side. `OverviewButton`, over it in the top bar, sets it aside for the visit (`LocalOverviewSwitch`), which isn't a setting. The page then keeps what it has at its end on a phone.
 

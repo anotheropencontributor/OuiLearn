@@ -14,10 +14,13 @@ package app.ouilearn.desktop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -38,8 +41,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.ui.components.ChangingContent
+import app.ouilearn.ui.components.LocalPairedColumns
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.OverviewBox
@@ -47,7 +52,9 @@ import app.ouilearn.ui.components.OverviewFrame
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.easesHeight
+import app.ouilearn.ui.components.moving
 import app.ouilearn.ui.components.overviewRoom
+import app.ouilearn.ui.components.rememberRowMotion
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.conjugation.ConjugationScreen
 import app.ouilearn.ui.notes.LocalNoteBeside
@@ -165,6 +172,60 @@ class PagesInMotionTest : RoundTests() {
         assertEquals(200.dp, top())
     }
 
+    /** Rows of another level take the place of those there were, and the two would lie over each other. */
+    @Test
+    fun rowsAreGoneBeforeNewOnesTakeTheirPlace() = runDesktopComposeUiTest(width = 100, height = 100) {
+        var level by mutableIntStateOf(0)
+        setContent {
+            CompositionLocalProvider(LocalAnimations provides true) {
+                val motion = rememberRowMotion()
+                LazyColumn(Modifier.fillMaxSize().background(Color.Black)) {
+                    items(listOf(level), key = { it }) { row ->
+                        // The first row fills the left half, and the second one the right.
+                        Row(moving(motion)) {
+                            Box(Modifier.size(50.dp).background(if (row == 0) Color.Red else Color.Transparent))
+                            Box(Modifier.size(50.dp).background(if (row == 1) Color.Green else Color.Transparent))
+                        }
+                    }
+                }
+            }
+        }
+        waitForIdle()
+        mainClock.autoAdvance = false
+        level = 1
+        repeat(40) { frame ->
+            mainClock.advanceTimeByFrame()
+            val drawn = onRoot().captureToImage().toPixelMap()
+            assertTrue(drawn[10, 10].red < 0.05f || drawn[60, 10].green < 0.05f, "both show in frame $frame")
+        }
+        assertEquals(Color.Green, onRoot().captureToImage().toPixelMap()[60, 10])
+    }
+
+    /** While the panel leaves for a note, the page is wide for a moment, but its phrases stay in their one column. */
+    @Test
+    fun aNoteBesideThePageDoesNotPairItsPhrases() {
+        val seen = mutableSetOf<Int>()
+        play({ PageWithOverview(whole = 1300.dp, paired = true) { seen += LocalPairedColumns.current } }, width = 1300) {
+            mainClock.autoAdvance = false
+            listOf(true, false).forEach {
+                note = it
+                repeat(40) { mainClock.advanceTimeByFrame() }
+            }
+            assertEquals(setOf(1), seen)
+        }
+    }
+
+    @Test
+    fun aLargeWindowPairsPhrasesBesideTheOverview() {
+        var columns = 0
+        play({ PageWithOverview(whole = 1500.dp, paired = true) { columns = LocalPairedColumns.current } }, width = 1500) {
+            assertEquals(2, columns)
+            note = true
+            waitForIdle()
+            assertEquals(1, columns)
+        }
+    }
+
     /** The overview slides out as a note comes in beside the page, and the page keeps what it held. */
     @Test
     fun aNoteBesideThePageSendsTheOverviewOut() = play({ PageWithOverview() }, width = 1200) {
@@ -192,9 +253,10 @@ class PagesInMotionTest : RoundTests() {
     private var made = 0
 
     @Composable
-    private fun PageWithOverview() {
-        CompositionLocalProvider(LocalWideLayout provides true, LocalAnimations provides true, LocalNoteBeside provides NoteBeside(note, 1200.dp)) {
-            OverviewFrame { beside ->
+    private fun PageWithOverview(whole: Dp = 1200.dp, paired: Boolean = false, look: @Composable () -> Unit = {}) {
+        CompositionLocalProvider(LocalWideLayout provides true, LocalAnimations provides true, LocalNoteBeside provides NoteBeside(note, whole)) {
+            OverviewFrame(paired = paired) { beside ->
+                look()
                 PageScaffold {
                     OverviewBox {
                         Box(Modifier.fillMaxSize().overviewRoom(beside)) { Text("Opened ${remember { ++made }} times") }

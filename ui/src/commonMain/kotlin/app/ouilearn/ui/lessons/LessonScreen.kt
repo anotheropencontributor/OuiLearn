@@ -15,7 +15,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -108,7 +107,7 @@ import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LinkKind
-import app.ouilearn.ui.components.LocalOverviewSwitch
+import app.ouilearn.ui.components.LocalPairedColumns
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MarkedText
 import app.ouilearn.ui.components.MenuItem
@@ -151,7 +150,6 @@ import app.ouilearn.ui.components.keepsScrollArrowOff
 import app.ouilearn.ui.components.levelTitle
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
-import app.ouilearn.ui.components.pairedColumns
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.practiceLinks
@@ -400,9 +398,8 @@ private fun LearnPage(
 ) {
     val cueList = androidx.compose.foundation.lazy.rememberLazyListState()
     val panel = overviewShown(beside)
-    BoxWithConstraints {
-        // The page keeps its width while the overview opens and closes, so the columns do too.
-        val columns = pairedColumns(maxWidth - (if (beside) LocalOverviewSwitch.current?.room ?: 0.dp else 0.dp))
+    Box {
+        val columns = LocalPairedColumns.current
         val parts = lessonParts(lesson, ui, french, beside, columns)
         LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
             val readable = Modifier.widthIn(max = ReadableWidth * readingScale())

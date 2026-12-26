@@ -47,6 +47,7 @@ import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.data.NotePage
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.LocalPairedColumns
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.MoreButton
 import app.ouilearn.ui.components.Overview
@@ -59,7 +60,6 @@ import app.ouilearn.ui.components.WordMarks
 import app.ouilearn.ui.components.infoItem
 import app.ouilearn.ui.components.overviewRoom
 import app.ouilearn.ui.components.overviewShown
-import app.ouilearn.ui.components.pairedColumns
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.mistakes.BackBar
@@ -280,7 +280,7 @@ private fun SituationPage(
         OverviewBox(Modifier.padding(padding)) {
             LazyScrollCueBox(state = cueList, fadeColor = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize().overviewRoom(beside)) {
                 BoxWithConstraints {
-                    val columns = pairedColumns(maxWidth)
+                    val columns = LocalPairedColumns.current
                     LazyColumn(
                         Modifier.fillMaxSize(), state = cueList,
                         // Beside the overview the first card starts level with it.

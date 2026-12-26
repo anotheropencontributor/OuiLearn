@@ -43,7 +43,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     private val bares = if (bare == full) emptyList() else spellings(bare, strictAccents)
 
     /** The query as a word British English spells another way, "check" as "cheque", which only counts in a meaning. « Tiré » isn't "tire". */
-    private val otherReading = EnglishSpelling.otherReading(accented).takeIf { it != accented }
+    private val otherReading = if (accented.length > LONGEST_NAME) null else EnglishSpelling.otherReading(accented).takeIf { it != accented }
 
     /** A word with an accent isn't English. */
     private val maybeEnglish = accented == full || !strictAccents && accented.none { it > 'z' }
@@ -61,7 +61,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     val said: EnglishSayings.Said? = if (shortEnglish) EnglishSayings.said(full) else null
 
     /** An English noun typed with its article, "the cat", without it: found only as a whole meaning, since « a pris » is French. */
-    private val nouns = if (!maybeEnglish) emptyList() else {
+    private val nouns = if (!maybeEnglish || full.length > LONGEST_NAME) emptyList() else {
         val noun = ENGLISH_ARTICLE.replaceFirst(full, "")
         if (noun == full) emptyList() else (inEnglish(noun) + EnglishSpelling.otherReading(noun) + singulars(noun)).distinct()
     }
@@ -413,7 +413,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         }
 
         /** « l' école » and « aujourd' hui » as some keyboards type them, with a space after the apostrophe. */
-        private fun elided(query: String): String = if ("' " in query) query.replace(SPACE_AFTER_ELISION, "$1'") else query
+        private fun elided(query: String): String = if ("' " in query && query.length <= LONGEST_NAME) query.replace(SPACE_AFTER_ELISION, "$1'") else query
 
         private val SPACE_AFTER_ELISION = Regex("(?<!\\p{L})(c|d|j|l|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu|presqu|quelqu|aujourd)' +(?=\\p{L})")
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")

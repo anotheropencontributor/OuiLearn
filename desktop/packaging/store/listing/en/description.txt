@@ -6,7 +6,7 @@ Setup asks how much French you know and teaches you a first word. If you aren’
 
 Words and expressions
 • About 20,000 words, most common first. Nearly every one has an example sentence with its translation, and many have synonyms and opposites that open with a click. After several, one button takes you back to where you started
-• 700+ expressions, such as “tomber dans les pommes” (to faint, literally “to fall in the apples”). They are sorted into families such as food, animals, and feelings, and you can read or practise one family at a time
+• 800+ expressions, such as “tomber dans les pommes” (to faint, literally “to fall in the apples”). They are sorted into families such as food, animals, and feelings, and you can read or practise one family at a time
 • Sentence patterns such as “il vaut mieux” (it’s better to), and linking words such as “pourtant” (and yet)
 • The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked
 • 25 topics, from shopping and health to slang and texting. Put one in focus before a trip or a new job, and its words come first
@@ -25,14 +25,17 @@ For your class, or your own plan
 • Add texts of your own, such as song lyrics or a message, to look up their words and hear them read aloud. You can send a text to someone else who uses OuiLearn
 • Write notes beside a lesson, a text, or a word. They save as you type
 • Make a routine: a tense on Monday, a text on Thursday, a day off on Sunday. It can change from week to week, for instance to follow a course. You can keep several, and send one to someone as a message
+• If you are new, a ready-made plan for two weeks adds a lesson, a text, or some practice to the flashcards on most days
 
 Studying
 • French to English, English to French, or both. Flip the card, or type the answer and have gender and accents checked. Listening cards are optional
 • See how many words you know at each level, and go over the ones that keep slipping
+• When you miss a word that is easily mixed up with another, the end of the session says what tells them apart
+• After a long break, you can spread the waiting reviews over several days
 • Set goals, keep a streak, and look back on a study calendar. You can also share a picture of your week, month, or year in French
 
 On your computer
-• Every answer has its own key. Ctrl K searches from any page, and Ctrl / lists all the shortcuts
+• Every answer has its own key. Ctrl K searches from any page, in French or English, and Ctrl / lists all the shortcuts
 • A large window shows more at once: a list with the word you picked beside it, or a text with your notes
 • Right-click a word in a list to add it to your cards, mark it as known, or copy it
 • Change the text size with Ctrl and the mouse wheel, or with a pinch on the touchpad

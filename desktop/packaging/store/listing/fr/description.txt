@@ -6,7 +6,7 @@ Au départ, OuiLearn vous demande votre niveau et vous apprend un premier mot. S
 
 Mots et expressions
 • Environ 20 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et à leurs contraires. Un bouton vous ramène ensuite à votre point de départ
-• Plus de 700 expressions, comme « tomber dans les pommes », classées par famille : nourriture, animaux, sentiments… Vous pouvez lire ou travailler une seule famille à la fois
+• Plus de 800 expressions, comme « tomber dans les pommes », classées par famille : nourriture, animaux, sentiments… Vous pouvez lire ou travailler une seule famille à la fois
 • Des constructions comme « il vaut mieux » et des mots de liaison comme « pourtant »
 • Le français de France ou celui du Québec, au choix. Les mots de votre région viennent d’abord, ceux de l’autre sont signalés
 • 25 thèmes, des achats et de la santé à l’argot et aux textos. Avant un voyage ou un nouvel emploi, faites passer un thème en premier
@@ -25,14 +25,17 @@ Pour un cours, ou à votre façon
 • Ajoutez vos propres textes, une chanson ou un message par exemple, pour y chercher des mots et les écouter en entier. Vous pouvez envoyer un texte à une autre personne qui utilise OuiLearn
 • Prenez des notes à côté d’une leçon, d’un texte ou d’un mot. Elles s’enregistrent à mesure que vous écrivez
 • Composez une routine : conjugaison le lundi, lecture le jeudi, repos le dimanche. Elle peut changer chaque semaine, pour suivre un cours par exemple. Vous pouvez en garder plusieurs, et en envoyer une par message
+• Pour débuter, un plan de deux semaines ajoute presque chaque jour une leçon, un texte ou un exercice aux cartes
 
 Au quotidien
 • Du français vers l’anglais, l’inverse, ou les deux. Retournez la carte, ou tapez la réponse pour vérifier aussi le genre et les accents. Les cartes d’écoute sont en option
 • Voyez combien de mots vous connaissez à chaque niveau, et revoyez ceux qui vous échappent encore
+• Quand vous ratez un mot facile à confondre avec un autre, la fin de la séance explique ce qui les distingue
+• Après une longue pause, vous pouvez répartir les révisions en attente sur plusieurs jours
 • Fixez-vous des objectifs, suivez votre série de jours d’étude et retrouvez vos séances dans un calendrier. Vous pouvez aussi partager une image de votre semaine, de votre mois ou de votre année en français
 
 Sur l’ordinateur
-• Chaque réponse a sa touche. Ctrl K lance une recherche depuis n’importe quelle page, et Ctrl / affiche tous les raccourcis
+• Chaque réponse a sa touche. Ctrl K lance une recherche depuis n’importe quelle page, en français ou en anglais, et Ctrl / affiche tous les raccourcis
 • Une grande fenêtre en montre plus : une liste avec le mot choisi à côté, ou un texte avec vos notes
 • Un clic droit sur un mot dans une liste permet de l’ajouter à vos cartes, de le marquer comme connu ou de le copier
 • La taille du texte se règle avec Ctrl et la molette, ou en pinçant le pavé tactile

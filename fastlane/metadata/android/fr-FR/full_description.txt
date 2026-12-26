@@ -5,7 +5,7 @@
 <p><b>Mots et expressions</b></p>
 <ul>
 <li>Environ 20 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et contraires</li>
-<li>Plus de 700 expressions, comme <i>tomber dans les pommes</i>, classées par famille : nourriture, animaux, sentiments…</li>
+<li>Plus de 800 expressions, comme <i>tomber dans les pommes</i>, classées par famille : nourriture, animaux, sentiments…</li>
 <li>Des constructions comme <i>il vaut mieux</i> et des mots de liaison comme <i>pourtant</i></li>
 <li>Le français de France ou celui du Québec, au choix. Les mots de votre région viennent d’abord, ceux de l’autre sont signalés</li>
 <li>25 thèmes, des achats et de la santé à l’argot et aux textos</li>
@@ -15,17 +15,17 @@
 <ul>
 <li>Plus de 140 leçons. La plupart partent de ce qu’on veut dire : commander au café ou exprimer poliment son désaccord. D’autres portent sur la grammaire ou les expressions. Chacune a des exemples, une conversation et des exercices corrigés et expliqués</li>
 <li>Plus de 150 textes avec des questions, à lire ou à écouter. D’abord des messages du quotidien et des histoires en français simple, puis, dès le B2, surtout des originaux de Molière, Hugo, George Sand ou Colette</li>
-<li>Touchez un mot dans une leçon ou un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Cherchez aussi un mot sélectionné dans une autre application</li>
+<li>Touchez un mot dans une leçon ou un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Cherchez aussi un mot depuis une autre application</li>
 <li>Une page par point de grammaire, avec ses leçons, ses exercices et les erreurs fréquentes</li>
 <li>Des exercices sur la conjugaison, les expressions, le genre des noms et plus de 100 erreurs fréquentes des anglophones, comme <i>je suis 20 ans</i></li>
 </ul>
 
 <p><b>Pour un cours, ou à votre façon</b></p>
 <ul>
-<li>Collez la liste de vocabulaire du cours et faites-en des cartes. Vous voyez chaque carte avant de l’ajouter</li>
+<li>Collez la liste de vocabulaire du cours et faites-en des cartes. Vous voyez les cartes avant de les ajouter</li>
 <li>Ajoutez vos propres textes (chanson, message…) pour les écouter et en chercher les mots</li>
 <li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot</li>
-<li>Composez une routine : conjugaison le lundi, lecture le jeudi, repos le dimanche. Elle peut changer chaque semaine et s’envoyer par message</li>
+<li>Composez une routine : conjugaison le lundi, lecture le jeudi, repos le dimanche. Elle peut changer chaque semaine et se partager. Un plan de deux semaines aide à débuter</li>
 </ul>
 
 <p><b>Au quotidien</b></p>
@@ -38,7 +38,7 @@
 <p><b>Vos données</b></p>
 <ul>
 <li>Aucun accès à Internet. Tout fonctionne hors ligne, sans compte, publicité ni pistage</li>
-<li>Les mises à jour conservent votre progression. Une sauvegarde, avec ou sans mot de passe, se restaure sur un autre téléphone ou ordinateur</li>
+<li>Les mises à jour conservent votre progression. Une sauvegarde, avec ou sans mot de passe, se restaure sur un autre appareil</li>
 <li>Vos cartes s’exportent vers Anki</li>
 </ul>
 

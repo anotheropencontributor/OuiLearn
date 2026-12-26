@@ -1,11 +1,11 @@
-<p>OuiLearn teaches French to English speakers, from beginner to advanced (CEFR levels A1–C2). Use it on its own, or alongside a class.</p>
+<p>OuiLearn teaches French to English speakers, from beginner to advanced (CEFR levels A1–C2). Use it on its own or with a class.</p>
 
 <p>Each word you learn becomes a flashcard. It comes back just before you’d forget it, and the wait grows each time you remember it (spaced repetition, using the same FSRS algorithm as Anki). Each day you see how many cards are ready, about how long they take, and one lesson, text, or exercise to do next. After a week or more away, you start again with a day’s worth of cards, not the whole pile.</p>
 
 <p><b>Words and expressions</b></p>
 <ul>
-<li>About 20,000 words, most common first. Nearly every one has an example sentence with its translation, and many have synonyms and opposites that open with a tap</li>
-<li>700+ expressions, such as <i>tomber dans les pommes</i> (to faint, literally “to fall in the apples”), sorted into families such as food, animals, and feelings</li>
+<li>About 20,000 words, most common first. Nearly every one has a translated example sentence, and many have synonyms and opposites that open with a tap</li>
+<li>800+ expressions, such as <i>tomber dans les pommes</i> (to faint, literally “to fall in the apples”), sorted into families such as food, animals, and feelings</li>
 <li>Sentence patterns such as <i>il vaut mieux</i> (it’s better to), and linking words such as <i>pourtant</i> (and yet)</li>
 <li>The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked</li>
 <li>25 topics, from shopping and health to slang and texting</li>
@@ -25,7 +25,7 @@
 <li>Paste the word list your teacher gave you, and turn it into cards. You see every card before it is added</li>
 <li>Add texts of your own, such as song lyrics or a message, to look up their words and hear them read aloud</li>
 <li>Write notes beside a lesson, a text, or a word</li>
-<li>Make a routine: a tense on Monday, a text on Thursday, a day off on Sunday. It can change each week, and you can send it to someone</li>
+<li>Make a routine: a tense on Monday, a text on Thursday, a day off on Sunday. It can change each week, and be sent to someone. New learners can follow a two-week plan</li>
 </ul>
 
 <p><b>Studying</b></p>

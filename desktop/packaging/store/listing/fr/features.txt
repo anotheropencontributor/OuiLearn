@@ -1,6 +1,6 @@
 Des cartes qui reviennent juste avant l’oubli (répétition espacée, avec FSRS)
 Environ 20 000 mots traduits en anglais, les plus courants d’abord, presque tous avec une phrase d’exemple
-Plus de 700 expressions classées par famille : nourriture, animaux, sentiments…
+Plus de 800 expressions classées par famille : nourriture, animaux, sentiments…
 Le français de France ou du Québec, avec les mots de votre région d’abord
 Plus de 140 leçons, de la commande au café à la lecture d’un contrat, avec des exercices corrigés et expliqués
 Plus de 150 textes avec des questions, du mot sur le frigo à Molière, Hugo et Proust
@@ -13,7 +13,7 @@ Plus de 100 erreurs fréquentes des anglophones, expliquées et travaillées
 La liste de vocabulaire du cours transformée en cartes, que vous voyez avant de les ajouter
 Vos propres textes, et des notes à côté de chaque leçon, texte ou mot
 Des réponses tapées, avec vérification du genre et des accents, ou des cartes à retourner
-Une routine pour les jours de votre choix, qui peut changer chaque semaine et s’envoyer à quelqu’un
+Une routine pour les jours de votre choix, et un plan tout prêt pour les deux premières semaines
 Une touche pour chaque réponse, et des raccourcis pour chaque page
 Des sauvegardes avec ou sans mot de passe, quotidiennes si vous voulez, et l’export vers Anki
 Une interface en anglais ou en français (France ou Québec), en clair, sombre ou noir pur

@@ -172,6 +172,11 @@ internal class DamagedDatabase(private val pages: Pages) {
 
         /** Whether the index has another number for the [row], or another row for its number. */
         fun isAnothers(row: Row): Boolean = numbers[of(row)].let { if (it == null) row.id in ids else it != row.id }
+
+        private val ofOwn by lazy { numbers.filterKeys(Tables::isOwn).values.toHashSet() }
+
+        /** Whether the index has the number [id] for a word that the learner didn't make. */
+        fun isDecks(id: Long): Boolean = id in ids && id !in ofOwn
     }
 
     /** Null for a table whose key is the row's number itself. Without its index, or with none of that left, no key has a number. */
@@ -236,10 +241,10 @@ internal class DamagedDatabase(private val pages: Pages) {
         }
         if (keys == null) dropRepeated(table, others)
         // SQLite also moves rows to the page beside theirs, and they keep their numbers. Only a restore gives those to others,
-        // and then also a row that stands where it belongs can be from before it. Its number can be what shows that. A card the
-        // learner made shows nothing: once it is deleted, the next one gets its number.
+        // and then also a row that stands where it belongs can be from before it. Its number can be what shows that. Once a card
+        // the learner made is deleted, though, the next one they make gets its number.
         val isRenumbered = keys != null && (others + unnamed).any {
-            !Tables.isOwn(keys.of(it)) && (keys.isAnothers(it) || it.id in ids && keys.of(it) !in there || isAnother(table.read(it)!!, it.id))
+            if (Tables.isOwn(keys.of(it))) keys.isDecks(it.id) else keys.isAnothers(it) || it.id in ids && keys.of(it) !in there || isAnother(table.read(it)!!, it.id)
         }
         for (row in unnamed) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = isRenumbered)) }
         for (row in others) if (isFirst(row)) table.read(row)?.let { yield(Found(row, it, numberOf(row, isRenumbered), isOther = true)) }

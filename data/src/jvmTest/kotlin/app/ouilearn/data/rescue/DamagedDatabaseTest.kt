@@ -14,6 +14,9 @@ package app.ouilearn.data.rescue
 import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import androidx.sqlite.execSQL
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
 import app.ouilearn.core.notes.LearnerNotes
 import app.ouilearn.core.notes.NoteMerge
 import app.ouilearn.core.srs.CardState
@@ -32,6 +35,7 @@ import app.ouilearn.data.fileDatabase
 import app.ouilearn.data.readNotes
 import app.ouilearn.data.schedulerFor
 import app.ouilearn.data.tempDir
+import app.ouilearn.data.toEntity
 import java.io.File
 import java.io.RandomAccessFile
 import kotlin.math.abs
@@ -450,6 +454,28 @@ class DamagedDatabaseTest {
         for (every in listOf(2, 10)) assertOwnProgress("one in $every", file, now, before, older, first, ofKeys.filterIndexed { n, _ -> n % every != 0 })
     }
 
+    /** The learner's own cards can fill pages of their own. If words of the decks have their numbers now, those pages are from before a restore. */
+    @Test
+    fun pagesOfTheLearnersOwnCardsCanShowARestoreToo() = runBlocking<Unit> {
+        val file = copy()
+        val db = fileDatabase(file)
+        val own = List(300) { "${DeckRepository.CUSTOM_PREFIX}more-$it" }
+        db.entries().upsert(own.map { Entry(it, EntryType.Word, Level.A1, "mon mot", listOf("my word")).toEntity(DeckRepository.CUSTOM_DECK, custom = true, learner.start) })
+        db.cards().insertIfMissing(own.flatMap(DeckInstaller::newCards))
+        db.addWords(5000)
+        mark(db)
+        db.finishLog()
+        db.close()
+        restore(file)
+        val old = File(tempDir(), "old.db").apply { writeBytes(file.readBytes()) }
+        val before = restore(file) { it.shuffled(Random(9)) }
+        val then = Truth(old.path)
+        val others = then.rows.getValue("cards").filterValues { !Tables.isOwn((it as CardEntity).entryId) }.keys.mapTo(HashSet()) { then.pageOf.getValue("cards").getValue(it) }
+        val ofOwn = then.leaves.getValue("cards").filter { it !in others }.intersect(Truth(file.path).leaves.getValue("cards").toSet()).toList()
+        assertTrue(ofOwn.size > 2)
+        assertOwnProgress("own", file, file.readBytes(), before, old, ofOwn, indexPages(KEYS, file).filterIndexed { n, _ -> n % 2 != 0 })
+    }
+
     /** Rescues [file] as it is [now], with the [outdated] pages from [old] and without those that are [gone], and compares the cards with those [before] the damage. */
     private suspend fun assertOwnProgress(what: String, file: File, now: ByteArray, before: List<CardEntity>, old: File, outdated: List<Int>, gone: List<Int>) {
         val bytes = now.copyOf()
@@ -478,15 +504,21 @@ class DamagedDatabaseTest {
         db.cards().insertIfMissing(own.flatMap { DeckInstaller.newCards("${DeckRepository.CUSTOM_PREFIX}new-$it") })
     }) { indexPages(KEYS, it).dropLast(1) }
 
-    /** Marks words, makes the [change], and then loses the pages [gone] while all those of the cards are from before. */
-    private fun assertMarksKept(change: suspend (OuiDatabase) -> Unit = {}, gone: (File) -> List<Int>) = runBlocking<Unit> {
-        val file = copy()
-        val db = fileDatabase(file)
+    /** Marks a third of the words of the decks that are still new, and returns their cards. */
+    private suspend fun mark(db: OuiDatabase): List<CardEntity> {
         val at = learner.start + DAYS * 86_400_000L
         val marked = db.cards().all().filter { it.state == CardState.New && it.flag == Flag.None && !Tables.isOwn(it.entryId) }.filterIndexed { n, _ -> n % 3 == 0 }.map {
             it.copy(state = CardState.Review, stability = 180.0, difficulty = 2.0, due = at + 180 * 86_400_000L, lastReview = at, flag = Flag.Mastered)
         }
         marked.chunked(500).forEach { db.cards().upsertAll(it) }
+        return marked
+    }
+
+    /** Marks words, makes the [change], and then loses the pages [gone] while all those of the cards are from before. */
+    private fun assertMarksKept(change: suspend (OuiDatabase) -> Unit = {}, gone: (File) -> List<Int>) = runBlocking<Unit> {
+        val file = copy()
+        val db = fileDatabase(file)
+        val marked = mark(db)
         change(db)
         db.finishLog()
         db.close()

@@ -2020,10 +2020,15 @@
     <string name="routine_share_long">Ensemble, les textes de cette routine sont trop longs pour un seul message. Retirez-en un, ou partagez les textes séparément.</string>
     <string name="reading_continue">Reprendre la lecture</string>
     <string name="reading_next_up">Le prochain à votre niveau</string>
+    <plurals name="reading_known">
+        <item quantity="one">Vous connaissez déjà %1$d mot de ce texte</item>
+        <item quantity="many">Vous connaissez déjà %1$d mots de ce texte</item>
+        <item quantity="other">Vous connaissez déjà %1$d mots de ce texte</item>
+    </plurals>
     <plurals name="reading_known_why">
-        <item quantity="one">Vous connaissez %1$d de ses %2$d mots. C’est pourquoi ce texte vient ensuite.</item>
-        <item quantity="many">Vous connaissez %1$d de ses %2$d mots. C’est pourquoi ce texte vient ensuite.</item>
-        <item quantity="other">Vous connaissez %1$d de ses %2$d mots. C’est pourquoi ce texte vient ensuite.</item>
+        <item quantity="one">Vous connaissez déjà %1$d mot de ce texte. C’est pourquoi il vient ensuite.</item>
+        <item quantity="many">Vous connaissez déjà %1$d mots de ce texte. C’est pourquoi il vient ensuite.</item>
+        <item quantity="other">Vous connaissez déjà %1$d mots de ce texte. C’est pourquoi il vient ensuite.</item>
     </plurals>
     <string name="reading_page_of">Page %1$d sur %2$d</string>
     <string name="reading_long_meta">%1$d pages · environ %2$d min en tout</string>

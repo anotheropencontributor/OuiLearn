@@ -156,6 +156,8 @@ class ReadingLibraryTest {
         // Too little is known to tell the texts apart, or the learner is past the start.
         assertEquals(emptyList(), first(Level.A1, Region.France, known.mapValues { it.value.copy(known = 5) }))
         assertEquals(emptyList(), first(Level.A1, Region.France, emptyMap()))
+        // Knowing much of the other region's text is no reason to start with one they hardly know.
+        assertEquals(emptyList(), first(Level.A1, Region.France, mapOf("texto" to KnownWords(40, 50), "fable" to KnownWords(3, 50))))
         assertEquals(emptyList(), first(Level.B2, Region.France, texts.associate { it.id to KnownWords(9, 10) }))
     }
 

@@ -106,7 +106,6 @@ import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_continue
 import app.ouilearn.ui.res.gender_mode_round
 import app.ouilearn.ui.res.interval_spoken_minutes
-import app.ouilearn.ui.res.lessons_known_words
 import app.ouilearn.ui.res.offer_known_body
 import app.ouilearn.ui.res.offer_known_keep
 import app.ouilearn.ui.res.offer_known_show
@@ -114,6 +113,7 @@ import app.ouilearn.ui.res.offer_known_title
 import app.ouilearn.ui.res.offer_level_move
 import app.ouilearn.ui.res.offer_level_title
 import app.ouilearn.ui.res.reading_form_press_one
+import app.ouilearn.ui.res.reading_known
 import app.ouilearn.ui.res.reading_known_why
 import app.ouilearn.ui.res.routine_kind_new_words
 import app.ouilearn.ui.res.today_ask_back_line
@@ -645,11 +645,11 @@ internal fun shortTextLines(text: ReadingText, width: Dp): Int {
 }
 
 @Composable
-private fun knownWords(known: KnownWords): String = pluralStringResource(Res.plurals.lessons_known_words, known.known, known.known, known.words)
+private fun knownWords(known: KnownWords): String = pluralStringResource(Res.plurals.reading_known, known.known, known.known)
 
 /** How many of a text's words the learner knows, as the reason to read it next. */
 @Composable
-internal fun knownWhy(known: KnownWords): String = pluralStringResource(Res.plurals.reading_known_why, known.known, known.known, known.words)
+internal fun knownWhy(known: KnownWords): String = pluralStringResource(Res.plurals.reading_known_why, known.known, known.known)
 
 /** « 2 minutes to read », or in [brief] « 2 minutes ». */
 @Composable

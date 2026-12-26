@@ -113,10 +113,10 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     val ready: Boolean get() = marker.current() != null
 
     /** How many of its words the learner knows, for each text of [level], by its ID. */
-    suspend fun knownIn(level: Level): Map<String, KnownWords> {
+    suspend fun knownIn(level: Level): Map<String, KnownWords> = withContext(Dispatchers.Default) {
         val words = levelUses(level).inEach(textsAt(level).map { it.id })
         val known = words.values.flatMapTo(HashSet()) { it }.chunked(QUERY_CHUNK).flatMapTo(HashSet()) { db.cards().knownAmong(it) }
-        return words.mapValues { (_, ids) -> KnownWords(ids.count { it in known }, ids.size) }
+        words.mapValues { (_, ids) -> KnownWords(ids.count { it in known }, ids.size) }
     }
 
     private suspend fun textsAt(level: Level): List<ReadingText> = content.reading().texts.filter { it.level == level }

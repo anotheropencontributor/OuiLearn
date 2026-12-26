@@ -329,8 +329,8 @@ private fun Drill(vm: ConjugationViewModel, settings: Settings, onOpenEntry: (St
     var revealed by rememberSaveable(key) { mutableStateOf(false) }
     val speak: (String) -> Unit = { container.speaker.speak(it, settings) }
 
-    // With forms to choose from, their numbers pick one. Otherwise, as on a study card: Space or Enter shows the answer, 1 is Not yet and 2 is I
-    // knew it, then Space or Enter goes on.
+    // With forms to choose from, their numbers pick one. Otherwise it is as on a study card: Space or Enter
+    // shows the answer, 1 is Not yet and 2 is I knew it, then Space or Enter goes on.
     if (options != null) {
         AnswerKeys(options.size, choosing = answer == null, onChoose = { vm.submit(options[it], settings.strictAccents) }, onNext = vm::next)
     } else KeyHandler { event ->

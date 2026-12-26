@@ -23,12 +23,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
+ * Whether new forms are chosen before they are typed. [Beginner] is for someone who started here as a new
+ * learner and hasn't picked: they choose up to A2, and type from B1. [stored] is never changed.
+ */
+enum class Choosing(internal val stored: String) { On("on"), Off("off"), Beginner("beginner") }
+
+/**
  * How the learner last set up Conjugation practice: [typing] false means flip cards. Until they tick
  * or untick a tense ([tensesPicked]), the tenses follow their level: see [tensesFor]. [commonVerbs]
  * is null until the learner turns common verbs first on or off themselves; until then it also follows
  * their level (see [commonVerbsFirst]). [length] is how many questions a round has, [KEEP_GOING] for
  * one without an end, and null until the first round (see [lengthFor]). [choosing] is whether new forms
- * are chosen from three before they are typed, and null until the first round too (see [choosesFirst]).
+ * are chosen from three before they are typed, and null until then too (see [choosesFirst]).
  */
 data class ConjugationChoices(
     val mode: ConjugationMode = ConjugationMode.Conjugate,
@@ -38,7 +44,7 @@ data class ConjugationChoices(
     val tensesPicked: Boolean = false,
     val commonVerbs: Boolean? = null,
     val length: Int? = null,
-    val choosing: Boolean? = null,
+    val choosing: Choosing? = null,
 ) {
     /** [beginning] is as in [beginsVerbs]. */
     fun tensesFor(level: Level, beginning: Boolean): Set<VerbTense> = if (tensesPicked) tenses else ConjugationDrill.defaultTenses(level, beginning)
@@ -52,12 +58,15 @@ data class ConjugationChoices(
      */
     fun lengthFor(practised: Boolean): Int = length ?: if (practised) KEEP_GOING else LENGTHS.first()
 
-    /**
-     * Whether a new form is chosen from three before it is typed: on for beginners, up to [CHOOSING_BY_DEFAULT_UP_TO].
-     * Anyone who had [practised] before it existed goes on typing, until they choose.
-     */
-    fun choosesFirst(practised: Boolean, level: Level): Boolean =
-        typing && (choosing ?: (!practised && level <= CHOOSING_BY_DEFAULT_UP_TO))
+    /** [choosing] before it is saved: anyone who had [practised] before it existed goes on typing. */
+    fun choosingFor(practised: Boolean): Choosing = choosing ?: if (practised) Choosing.Off else Choosing.Beginner
+
+    /** Whether a new form is chosen from three before it is typed, for a learner at [level]. */
+    fun choosesFirst(practised: Boolean, level: Level): Boolean = typing && when (choosingFor(practised)) {
+        Choosing.On -> true
+        Choosing.Off -> false
+        Choosing.Beginner -> level <= CHOOSING_BY_DEFAULT_UP_TO
+    }
 
     companion object {
         val CHOOSING_BY_DEFAULT_UP_TO = Level.A2
@@ -110,13 +119,13 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
                 else -> putString(KEY_COMMON_VERBS, if (next.commonVerbs) ON else OFF)
             }
             putString(KEY_LENGTH, next.length?.toString())
-            putString(KEY_CHOOSING, next.choosing?.let { if (it) ON else OFF })
+            putString(KEY_CHOOSING, next.choosing?.stored)
         }
         _choices.value = next
     }
 
     /**
-     * How many answers in [tense] were right on the first try since the learner began with choosing, up to
+     * How many French answers in [tense] were right on the first try since the learner began with choosing, up to
      * [ConjugationChoices.MOST_COUNTED]. It only says when to stop helping, and nothing about what they know.
      */
     fun rightIn(tense: VerbTense): Int = locked(this) { counted()[tense.name] ?: 0 }
@@ -154,16 +163,14 @@ class ConjugationSetup(private val prefs: KeyValueStore) {
             tenses = tenses ?: defaults.tenses,
             // Before levels set the tenses, a set other than the old default could only be the learner's own.
             tensesPicked = prefs.boolean(KEY_TENSES_PICKED, tenses != null && tenses != ConjugationDrill.DEFAULT_TENSES),
-            commonVerbs = onOrOff(KEY_COMMON_VERBS),
+            commonVerbs = when (prefs.string(KEY_COMMON_VERBS)) {
+                ON -> true
+                OFF -> false
+                else -> null
+            },
             length = prefs.string(KEY_LENGTH)?.toIntOrNull()?.takeIf { it in ConjugationChoices.LENGTHS },
-            choosing = onOrOff(KEY_CHOOSING),
+            choosing = prefs.string(KEY_CHOOSING)?.let { stored -> Choosing.entries.firstOrNull { it.stored == stored } },
         )
-    }
-
-    private fun onOrOff(key: String): Boolean? = when (prefs.string(key)) {
-        ON -> true
-        OFF -> false
-        else -> null
     }
 
     private companion object {

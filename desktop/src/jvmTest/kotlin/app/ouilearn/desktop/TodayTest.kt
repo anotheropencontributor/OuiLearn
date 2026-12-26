@@ -825,12 +825,12 @@ class TodayTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             // A phone of this height has no line to spare for it, so it stands beside the panel's name.
-            waitFor("Next for you · You know ${known.known} of ${known.words} words")
+            waitFor("Next for you · You already know ${known.known} words in it")
             assertTrue(shows(title))
             assertEquals(0f, scrollRoom())
             click("Learn")
             click("Reading")
-            waitFor("You know ${known.known} of its ${known.words} words, so it comes next.")
+            waitFor("You already know ${known.known} words in it, so it comes next.")
             assertTrue(shows("Next at your level") && shows(title))
         }
     }

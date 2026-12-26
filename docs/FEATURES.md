@@ -110,10 +110,10 @@ Up to A2, a new learner first chooses each French form from three (`ConjugationO
 | 10 to 19 | the forms of verbs with no card started yet |
 | 20 and more | none |
 
-- The two wrong forms are real ones of the same verb. One is the same tense for someone else, from the three that look most like the right one. The other is the same person in a tense that is easily mixed up with it. While only the present is practised, both are in the present. A form that would count as right is never among them. The forms have no subject.
+- The two wrong forms are real ones of the same verb. One is the same tense for someone else, from the three that look most like the right one. The other is the same person in a tense that is easily mixed up with it, one the learner practises if there is one. While only the present is practised, both are in the present. A form that would count as right is never among them. The forms have no subject.
 - Answers in English are always typed. So are the forms of the few verbs that don't have two wrong ones to offer.
-- **Type the answers instead** goes over to typing for the rest of the round. For good, it is **How to answer** under **Change**: **Choose, then type**, **Type the answer**, or **Flip cards** (`ConjugationChoices.choosing`, which is unset until the learner picks one).
-- The right answers in each tense are counted in `ConjugationSetup.rightIn`, up to 20.
+- **Type the answers instead** goes over to typing for the rest of the round. For good, it is **How to answer** under **Change**: **Choose, then type**, **Type the answer**, or **Flip cards** (`ConjugationChoices.choosing`). A first round saves `Beginner` for a new learner, which is choosing up to A2 and typing from B1, and `Off` for someone who practised before.
+- The right answers in each tense are counted in `ConjugationSetup.rightIn`, up to 20. Those in English don't count.
 
 #### Checking an answer
 
@@ -226,7 +226,7 @@ Code: `ui/reading`, `core/reading`.
 
 - `ReadingList` starts with one row: the way into the search, the level, and **Filters** (unread only, kind, form, theme, France or Québec, length, and the order). At desktop widths the filters stay open beside the list instead. The choices survive rotation and the app being closed in the background.
 - Under it is one text to go on with, in a panel: the unfinished text read last, or **Next at your level** with none. Up to two more unfinished texts follow, with a button for the rest. A short text is dropped 14 days after it was left, as on Today, and a long read stays. With a filter on, only the list shows.
-- At A1 and A2 the next text is the unread short one with the largest share of words the learner knows (`ReadingLibrary.mostKnown`), and a line says how many of its words that is. An everyday text about the other region comes after the others. The count is of words with a card, each once, and known as in Progress (`WordFinder.knownIn`). While they know less than a fifth of every text, and from B1, it is the first unread text in the suggested order (`ReadingLibrary.next`). Today suggests the same text.
+- At A1 and A2 the next text is the unread short one with the largest share of words the learner knows (`ReadingLibrary.mostKnown`), and a line says how many of its words they know. An everyday text about the other region comes after the others. The count is of words with a card, each once, and known as in Progress (`WordFinder.knownIn`). While they know less than a fifth of that text, and from B1, it is the first unread text in the suggested order (`ReadingLibrary.next`). Today suggests the same text.
 - `countKnownInTexts` counts again each time Today or Reading opens, once the word finder is there, which every study session builds. The last count is kept on the device (`LastActivityStore.knownInTexts`), so the suggestion is there as the app opens and doesn't change a moment later.
 - `ReadingLibrary.apply` does the filtering and sorting. The suggested order is the order `reading.json` ships in, and the sort by author goes by last name (`authorKey`).
 - Each card shows the two titles and one line with the form, a Québec tag, the page count of a long read, the author with the year (after the author, for a retelling), and the reading time. A read text has a tick, and one left halfway has a ring for how far it got.

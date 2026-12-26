@@ -28,6 +28,7 @@ import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.requestFocus
+import app.ouilearn.core.conjugation.ConjugationMode
 import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.Gender
@@ -42,6 +43,7 @@ import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.DeckRepository
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.Choosing
 import app.ouilearn.data.LastActivity
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.conjugation.ConjugationScreen
@@ -494,9 +496,25 @@ class PracticeRoundsTest : RoundTests() {
         assertTrue(shows("Type the French"), "for the rest of the round")
     }
 
+    /** What a form means in English doesn't show that the learner can find it, so it isn't a step towards typing it. */
+    @Test
+    fun answersInEnglishDontEndTheChoosing() {
+        container.conjugationSetup.update { it.copy(mode = ConjugationMode.Translate, length = 10, choosing = Choosing.Beginner) }
+        play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+            waitUntil(timeoutMillis = 60_000) { shows("1 of 6") }
+            onNode(hasSetTextAction()).performTextInput("finish")
+            press("Check")
+            waitForIdle()
+            if (shows("Count it as right")) press("Count it as right")
+            waitForIdle()
+            assertEquals(1, container.activityProgress.totals.value.conjugationRight)
+            assertEquals(0, container.conjugationSetup.rightIn(VerbTense.Present))
+        }
+    }
+
     /** As someone who has practised before, or chose to type. */
     private fun typing(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) {
-        container.conjugationSetup.update { it.copy(length = 10, choosing = false) }
+        container.conjugationSetup.update { it.copy(length = 10, choosing = Choosing.Off) }
         play(page, test = test)
     }
 

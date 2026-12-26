@@ -105,7 +105,7 @@ object ReadingLibrary {
     /**
      * The unread short texts at a beginner's [level], the one with the largest share of words they know
      * first, by how much they know of each ([known], by ID). One about the other region waits until the
-     * rest have been read. Empty from B1, and while they know less than [ENOUGH] of every text: someone
+     * rest have been read. Empty from B1, and while they know less than [ENOUGH] of the first: someone
      * who starts at A2 knows many words that no card has asked yet, so a low count says nothing.
      */
     fun mostKnown(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region, known: Map<String, KnownWords>): List<ReadingText> {
@@ -113,7 +113,7 @@ object ReadingLibrary {
         fun share(text: ReadingText) = known[text.id]?.share ?: 0f
         val unread = texts.filter { it.level == level && !it.paged && it.id !in read }
             .sortedWith(compareBy<ReadingText> { !suits(it, region) }.thenByDescending(::share))
-        return unread.takeIf { ordered -> ordered.any { share(it) >= ENOUGH } }.orEmpty()
+        return unread.takeIf { ordered -> ordered.isNotEmpty() && share(ordered.first()) >= ENOUGH }.orEmpty()
     }
 
     /** Whether the words a learner at [level] knows choose the text to read next. Later on, any text of the level has enough of them. */

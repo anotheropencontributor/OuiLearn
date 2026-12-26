@@ -68,6 +68,7 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.notes.NoteLinkKind
 import app.ouilearn.core.text.ConjugatedLine
 import app.ouilearn.core.text.VerbTense
+import app.ouilearn.data.Choosing
 import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
@@ -481,10 +482,10 @@ internal fun ConjugationSetupPage(vm: ConjugationViewModel) {
         }
         SetupTitle(stringResource(Res.string.conj_answer_title))
         OptionRow(stringResource(Res.string.conj_answer_choose), stringResource(Res.string.conj_answer_choose_help), vm.choosesFirst) {
-            vm.update { it.copy(typing = true, choosing = true) }
+            vm.update { it.copy(typing = true, choosing = Choosing.On) }
         }
         OptionRow(stringResource(Res.string.conj_answer_typing), stringResource(Res.string.conj_answer_typing_help), choices.typing && !vm.choosesFirst) {
-            vm.update { it.copy(typing = true, choosing = false) }
+            vm.update { it.copy(typing = true, choosing = Choosing.Off) }
         }
         OptionRow(stringResource(Res.string.conj_answer_card), stringResource(Res.string.conj_answer_card_help), !choices.typing) {
             vm.update { it.copy(typing = false) }

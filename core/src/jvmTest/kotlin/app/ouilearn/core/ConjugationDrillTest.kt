@@ -878,6 +878,8 @@ class ConjugationDrillTest {
         assertEquals(setOf("manges", "mangez", "mangent"), wrong("manger", present, VerbTense.Present, 0))
         assertEquals(setOf("mangeais"), wrong("manger", present + VerbTense.Imparfait, VerbTense.Present, 0) - setOf("manges", "mangez", "mangent"))
         assertTrue(wrong("parler", present, VerbTense.FuturSimple, 0).containsAll(setOf("parlerais", "vais parler", "parleras")))
+        // The conditionnel waits until they practise it, when there is a tense they have met.
+        assertEquals(setOf("vais parler", "parleras", "parlera", "parlerez"), wrong("parler", present + VerbTense.FuturProche, VerbTense.FuturSimple, 0))
         // « il parle » is right in both, so the present isn't offered as wrong.
         assertFalse("parle" in wrong("parler", present, VerbTense.Subjonctif, 2))
         assertEquals(setOf("fallait", "faille"), wrong("falloir", present, VerbTense.Present, 0))

@@ -95,11 +95,16 @@ class ConjugationSetupTest {
         assertTrue(new.choosesFirst(practised = false, Level.A2))
         assertFalse(new.choosesFirst(practised = false, Level.B1))
         assertFalse(new.choosesFirst(practised = true, Level.A1))
-        assertFalse("cards are turned", new.copy(typing = false, choosing = true).choosesFirst(practised = false, Level.A1))
+        assertFalse("cards are turned", new.copy(typing = false, choosing = Choosing.On).choosesFirst(practised = false, Level.A1))
 
-        setup.update { it.copy(choosing = true) }
+        // Saved with the first round, it still ends with A2, unlike a choice of their own.
+        setup.update { it.copy(choosing = it.choosingFor(practised = false)) }
+        val saved = ConjugationSetup(store).choices.value
+        assertTrue(saved.choosesFirst(practised = true, Level.A2))
+        assertFalse(saved.choosesFirst(practised = true, Level.B1))
+        setup.update { it.copy(choosing = Choosing.On) }
         assertTrue(ConjugationSetup(store).choices.value.choosesFirst(practised = true, Level.C2))
-        setup.update { it.copy(choosing = false) }
+        setup.update { it.copy(choosing = Choosing.Off) }
         assertFalse(ConjugationSetup(store).choices.value.choosesFirst(practised = false, Level.A1))
     }
 

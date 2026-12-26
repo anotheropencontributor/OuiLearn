@@ -165,7 +165,7 @@ class ConjugationViewModel(
     fun update(change: (ConjugationChoices) -> ConjugationChoices) {
         // Settled before anything else is saved, which would make a new learner look like one who has practised.
         val now = length
-        val choosing = choices.value.choosing ?: choices.value.copy(typing = true).choosesFirst(practised, _level.value)
+        val choosing = choices.value.choosingFor(practised)
         conjugationSetup.update { change(it.copy(length = now, choosing = choosing)) }
     }
 
@@ -346,7 +346,7 @@ class ConjugationViewModel(
         if (previous.right) return
         session?.overrule(current.asked)
         _answer.value = previous.copy(right = true)
-        if (current.firstTry) countRight(current.question.tense)
+        if (current.firstTry) countRight(current.question)
         showScore()
         showPlace()
     }
@@ -355,14 +355,15 @@ class ConjugationViewModel(
         val current = _asked.value ?: return
         session?.record(current.asked, answer.right)
         _answer.value = answer
-        if (answer.right && current.firstTry) countRight(current.question.tense)
+        if (answer.right && current.firstTry) countRight(current.question)
         showScore()
         showPlace()
     }
 
-    private fun countRight(tense: VerbTense) {
-        if (choosesFirst) conjugationSetup.countRight(tense)
-        activityProgress.recordConjugationRight(tense)
+    private fun countRight(question: ConjugationQuestion) {
+        // Reading a form in French says nothing yet about finding it.
+        if (choosesFirst && !question.answerInEnglish) conjugationSetup.countRight(question.tense)
+        activityProgress.recordConjugationRight(question.tense)
     }
 
     /** The forms to choose from, for a question whose forms are new to the learner, or null for one to type. */

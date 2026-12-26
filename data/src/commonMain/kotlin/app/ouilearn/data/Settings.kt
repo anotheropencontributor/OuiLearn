@@ -74,7 +74,7 @@ data class Settings(
     val reviewMastered: Boolean = true,
     /** Let a few unsorted easier words take some of each day's new-card slots. */
     val mixEasierWords: Boolean = true,
-    val easierPerDay: Int = 5,
+    val easierPerDay: Int = EASIER_AT_FIRST,
     /**
      * Whether easier words also take no more than about a third of the day's new cards, however few those are
      * ([mostEasier]). On for new learners, and false once a learner has set [easierPerDay] themselves. Null for
@@ -241,12 +241,15 @@ data class Settings(
     val easierShown: Int
         get() = if (easierFollowsPace == true) minOf(easierPerDay, maxOf(1, (newPerDay + 1) / 3)) else easierPerDay
 
-    /** Another number of new cards a day. Easier words follow it from then on, unless the learner has set how many. */
+    /**
+     * Another number of new cards a day. Easier words follow it from then on, unless the learner has set how
+     * many. Someone from before [easierFollowsPace] did when they have another number than the app started with.
+     */
     fun withNewPerDay(count: Int): Settings =
-        if (count == newPerDay) this else copy(newPerDay = count, easierFollowsPace = easierFollowsPace ?: true)
+        if (count == newPerDay) this else copy(newPerDay = count, easierFollowsPace = easierFollowsPace ?: (easierPerDay == EASIER_AT_FIRST))
 
     /** The learner's own number of easier words a day, which another pace leaves as it is. */
-    fun withEasierPerDay(count: Int): Settings = copy(easierPerDay = count, easierFollowsPace = false)
+    fun withEasierPerDay(count: Int): Settings = if (count == easierShown) this else copy(easierPerDay = count, easierFollowsPace = false)
 
     val regionsToStudy: List<Region>
         get() = if (studyOtherRegion) Region.entries else listOf(Region.All, region)
@@ -321,5 +324,8 @@ data class Settings(
     private companion object {
         /** More than there are tiles, with room for those of a newer version. */
         const val MOST_TILES = 40
+
+        /** The number of easier words a day before the learner sets one. */
+        const val EASIER_AT_FIRST = 5
     }
 }

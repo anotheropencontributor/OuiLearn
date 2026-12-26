@@ -261,6 +261,12 @@ class SettingsRepositoryTest {
         assertEquals("never more than they had", 5, settings.current().easierShown)
         settings.update { it.withEasierPerDay(12).withNewPerDay(20) }
         assertEquals(listOf(false, 12), settings.current().let { listOf(it.easierFollowsPace, it.easierShown) })
+        // A number they set before this existed is theirs too, and a slider let go where it was sets none.
+        settings.import(mapOf("new_per_day" to "15", "easier_per_day" to "9"))
+        settings.update { it.withEasierPerDay(9) }
+        assertEquals(null, settings.current().easierFollowsPace)
+        settings.update { it.withNewPerDay(20) }
+        assertEquals(listOf(false, 9), settings.current().let { listOf(it.easierFollowsPace, it.easierShown) })
         settings.reset()
         assertEquals("a new learner", true, settings.current().easierFollowsPace)
     }

@@ -27,7 +27,8 @@ internal object ConjugationOptions {
      * The right form for [question] among two others of the same verb, in any order, or null when the verb
      * hasn't got two. The others are what a learner takes for it: the same tense for someone else
      * (« manges » or « mangent » for « je mange »), and the same person in a tense that is easily mixed up
-     * with it. While only the present is [practised], both are in the present.
+     * with it, one they have [practised] where there is one: « parlerais » says little to someone who hasn't
+     * met the conditionnel. While only the present is practised, both are in the present.
      *
      * The subject stands in the question, so the forms come without one: « nous mangez » isn't French.
      */
@@ -46,7 +47,8 @@ internal object ConjugationOptions {
         val persons = lines.indices.filter { !thirdPersonOnly || it in ConjugationDrill.THIRD_PERSONS }.map { lines[it].form }
             .filter(::wrong).distinct().sortedBy { AnswerChecker.levenshtein(right, it) }.take(CLOSEST).shuffled(random)
         val close = MIXED_UP.getValue(question.tense)
-        val tenses = inOther(if (question.tense == VerbTense.Present) close.filter { it in practised } else close).shuffled(random)
+        val met = inOther(close.filter { it in practised })
+        val tenses = met.ifEmpty { if (question.tense == VerbTense.Present) met else inOther(close) }.shuffled(random)
         // « Il faut » has one person, and « résulter » two.
         val wrong = (tenses.take(1) + persons + tenses.drop(1) + inOther(close)).distinct().take(WRONG)
         return if (wrong.size < WRONG) null else (wrong + right).shuffled(random)

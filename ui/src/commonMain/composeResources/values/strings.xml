@@ -1968,9 +1968,13 @@
     <string name="routine_share_long">Together, the texts in this routine are too long for one message. Take one out, or share the texts on their own.</string>
     <string name="reading_continue">Continue reading</string>
     <string name="reading_next_up">Next at your level</string>
+    <plurals name="reading_known">
+        <item quantity="one">You already know %1$d word in it</item>
+        <item quantity="other">You already know %1$d words in it</item>
+    </plurals>
     <plurals name="reading_known_why">
-        <item quantity="one">You know %1$d of its %2$d words, so it comes next.</item>
-        <item quantity="other">You know %1$d of its %2$d words, so it comes next.</item>
+        <item quantity="one">You already know %1$d word in it, so it comes next.</item>
+        <item quantity="other">You already know %1$d words in it, so it comes next.</item>
     </plurals>
     <string name="reading_page_of">Page %1$d of %2$d</string>
     <string name="reading_long_meta">%1$d pages · about %2$d min in all</string>

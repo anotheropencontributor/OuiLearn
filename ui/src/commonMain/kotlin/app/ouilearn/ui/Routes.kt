@@ -88,11 +88,13 @@ import kotlinx.serialization.Serializable
 @Serializable data class RoutineGetRoute(val code: String? = null, val listed: Boolean = false, val received: Boolean = false)
 @Serializable object RoutinesRoute
 @Serializable object PhrasebookRoute
-@Serializable object PractiseRoute
+
+/** What would you say?, which asks [situation] first when it is given. */
+@Serializable data class PractiseRoute(val situation: String? = null)
 @Serializable object TriageRoute
 @Serializable data class SituationRoute(val id: String)
 
-/** [lookedAt] is a lesson opened from a question or a note, for its rule: it isn't what Today offers to finish. */
+/** [lookedAt] is a lesson opened by a link, to look something up: it isn't what Today offers to finish until its questions start. */
 @Serializable data class LessonRoute(val id: String, val lookedAt: Boolean = false)
 
 /** Easier words to pick from a list; with [known], a level whose words all start out ticked. */

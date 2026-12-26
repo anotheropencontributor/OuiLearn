@@ -15,6 +15,8 @@ import app.ouilearn.core.conjugation.ConjugationDrill
 import app.ouilearn.core.conjugation.ConjugationMode
 import app.ouilearn.core.conjugation.TranslationDirection
 import app.ouilearn.core.deck.Level
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.text.VerbTense
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -36,7 +38,8 @@ data class ConjugationChoices(
     val commonVerbs: Boolean? = null,
     val length: Int? = null,
 ) {
-    fun tensesFor(level: Level): Set<VerbTense> = if (tensesPicked) tenses else ConjugationDrill.defaultTenses(level)
+    /** [beginning] is as in [beginsVerbs]. */
+    fun tensesFor(level: Level, beginning: Boolean): Set<VerbTense> = if (tensesPicked) tenses else ConjugationDrill.defaultTenses(level, beginning)
 
     /** Whether common verbs come first for a learner at [level]: their own choice, or on up to B1. */
     fun commonVerbsFirst(level: Level): Boolean = commonVerbs ?: (level <= ConjugationDrill.COMMON_BY_DEFAULT_UP_TO)
@@ -50,6 +53,15 @@ data class ConjugationChoices(
     companion object {
         const val KEEP_GOING = 0
         val LENGTHS = listOf(10, 20, KEEP_GOING)
+
+        /**
+         * Whether the learner has yet to meet the forms of a verb: the lesson on the present isn't among those
+         * [done], and fewer than [SOME_ROUNDS] answers here were [right].
+         */
+        fun beginsVerbs(lessons: List<Lesson>, done: Set<String>, right: Int): Boolean =
+            right < SOME_ROUNDS && Lessons.teaching(VerbTense.Present, lessons)?.let { it.id !in done } == true
+
+        private const val SOME_ROUNDS = 30
     }
 }
 

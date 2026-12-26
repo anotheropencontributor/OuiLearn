@@ -87,8 +87,9 @@ import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.SentenceStyle
 import org.jetbrains.compose.resources.stringResource
 
+/** The word as large as it fits, with what reads it aloud and its tags. Where it [titlesPage], a screen reader can go to it as a heading. */
 @Composable
-fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false) {
+fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifier: Modifier = Modifier, own: Boolean = false, titlesPage: Boolean = false) {
     val term = entry.headwordFor(settings)
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         val base = if (entry.type == EntryType.Sentence) SentenceStyle else HeadwordStyle
@@ -130,7 +131,7 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
                     maxLines = if (single) 1 else Int.MAX_VALUE,
                     softWrap = !single,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f, fill = false),
+                    modifier = Modifier.weight(1f, fill = false).then(if (titlesPage) Modifier.semantics { heading() } else Modifier),
                 )
                 Tip(stringResource(Res.string.action_listen)) {
                     IconButton(onClick = { onSpeak(term) }) {
@@ -466,6 +467,7 @@ private fun AlternativeLine(
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     fr(alt.term),

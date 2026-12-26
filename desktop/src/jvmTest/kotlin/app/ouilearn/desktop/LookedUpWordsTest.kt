@@ -101,7 +101,7 @@ class LookedUpWordsTest {
 
             click("Keep looked-up words")
             click("Don’t keep them")
-            waitFor("No list is kept")
+            waitFor("OuiLearn isn’t keeping the words")
             assertEquals(emptyList(), words(app))
             assertEquals(LookUpsKept.None, runBlocking { app.container.settings.current().lookUpsKept })
             click("Back")

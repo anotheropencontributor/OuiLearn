@@ -20,7 +20,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - The words were checked again at every level. Meanings that were unclear, incomplete, or in an unhelpful order are corrected. Synonyms and opposites that didn't fit are gone, so an answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
-- Nearly 60 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, these cards pause. Your progress on them is kept, and **Include this word** on a card's page starts its reviews again.
+- Nearly 60 more words and expressions used mostly in France are marked France. If you learn Québec French with **Study region-specific cards** off, they no longer come up as new cards. Those you've started stay in your reviews, and **Exclude it again** on a card's page stops them.
 
 ### A word's page
 
@@ -72,6 +72,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
 - Sentences from lessons no longer take the place of new words. When many of them were waiting, a day could have hardly a word you hadn't met.
 - If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs.
+- When you start at A1, **Today** offers lessons until you've done three, and **Conjugation** starts with the present.
 - With few new cards a day, or with **Light** chosen in setup, more of the new words are at your own level. Easier words could take every place.
 - Marking a word **Not sure** no longer brings its listening card before you have studied the word.
 - When more than a few cards are still to come back, a session offers a short break. It used to say that you were almost done.
@@ -79,12 +80,14 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - A study session starts faster, most of all when you've chosen topics to come first.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer. If that topic is set to come first, its new words come before the others again.
 - **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
-- **Conjugation** also asks about verbs used only with « se », such as « se réfugier ». At A1 it starts with the present, the futur proche, and the passé récent. The passé composé joins at A2, with its lessons. The tenses you picked yourself stay.
+- **Conjugation** also asks about verbs used only with « se », such as « se réfugier ». At A1 the futur proche and the passé récent come after the present, and the passé composé joins at A2, with its lessons. The tenses you picked yourself stay.
 - **Linking words** has nine more, such as « car » and « auparavant ». Situations have about 140 more things to say.
 - Listening cards and dictation know nearly 40 more words that sound like another, such as « né » and « nez ».
 - The phrase trainers no longer offer a wrong choice that would also fit.
 - The phrase trainers say how many questions a round has, and offer a round of one kind of question only when there are enough of them.
-- **Practise again** in a lesson has at least three pieces to put in order, and none that is only punctuation. It takes other good orders of the words, such as « J'ai vécu pendant deux ans à Québec » for « J'ai vécu à Québec pendant deux ans ».
+- **Another round** in a lesson has at least three pieces to put in order, and none that is only punctuation. It takes other good orders of the words, such as « J'ai vécu pendant deux ans à Québec » for « J'ai vécu à Québec pendant deux ans ».
+- **Show answer** no longer says that you got it wrong.
+- A lesson you open through a link no longer takes the place of the unfinished one on **Today**.
 - **Le or la?** remembers that you added an ending's rule to your cards.
 - **Keep the screen on while studying** also works in lessons, trainers, situations, common mistakes, and sorting.
 - A card of your own no longer has the button to report a problem, which would have made its text public.
@@ -107,7 +110,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - In Browse, choose **Add a card**, then **Make cards from a list**. Paste the list, or open a text or CSV file. Each line has one word, with its English after an equals sign or a tab. On Android, you can also share a list or a CSV file to OuiLearn from another app.
 - You see the card each line gives before anything is added. If OuiLearn has a card for the word, you get that card. If not, the word becomes a card of your own.
 - OuiLearn asks you when several cards fit, when your English differs from the card, or when a word is close to one it knows. Lines it can't use are listed with the reason.
-- The words of a list come before other new words. A word you add from a lesson or a text still goes ahead of a long list.
+- The words of a list come before other new words. A word you add from a lesson or a text still goes ahead of a long list, and so do the words you asked for in an earlier version.
 - The list is kept in **My notes**, where you can practise its words on their own. **Undo** takes the whole list back.
 
 ### Explicit meanings
@@ -132,6 +135,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### On phones and tablets
 
+- On a small phone with very large text, long words stay whole, **Sort** and **Filters** stay in reach in Browse, and the field for a list or a text of your own keeps its room above the keyboard.
+- **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
 - **Settings** says so when reminders are on but notifications are turned off for OuiLearn.
 - On Android, listening says why it stopped when a call or another app is using the sound.
 - On Android, a text file can be shared to OuiLearn from another app. If a file is empty or can't be read, OuiLearn says so.

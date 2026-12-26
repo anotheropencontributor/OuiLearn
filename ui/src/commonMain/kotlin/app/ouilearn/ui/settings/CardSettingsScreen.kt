@@ -38,6 +38,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -82,10 +84,13 @@ fun CardSettingsScreen(onBack: () -> Unit) {
         val s = settings ?: return@PageScaffold
         val scroll = rememberScrollState()
         val row = remember { BringIntoViewRequester() }
+        val focus = remember { FocusRequester() }
         var marked by rememberSaveable { mutableStateOf(true) }
         LaunchedEffect(Unit) {
             if (!marked) return@LaunchedEffect
             row.bringIntoView()
+            // A screen reader and the Tab key start there too, not at the top of the page.
+            focus.requestFocus()
             delay(MARKED_MILLIS)
             marked = false
         }
@@ -100,7 +105,7 @@ fun CardSettingsScreen(onBack: () -> Unit) {
             modifier = Modifier.padding(padding).consumeWindowInsets(padding).fillMaxSize(),
         ) {
             Column(Modifier.fillMaxSize().verticalScroll(scroll).navigationBarsPadding().padding(bottom = 24.dp)) {
-                CardsFolder(s, vm, explicitRow = Modifier.bringIntoViewRequester(row).background(mark))
+                CardsFolder(s, vm, explicitRow = Modifier.bringIntoViewRequester(row).background(mark).focusRequester(focus))
             }
         }
     }

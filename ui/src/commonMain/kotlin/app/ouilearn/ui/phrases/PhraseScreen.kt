@@ -86,6 +86,7 @@ import app.ouilearn.ui.components.EndSound
 import app.ouilearn.ui.components.FamilyChip
 import app.ouilearn.ui.components.FamilyChoice
 import app.ouilearn.ui.components.FeatureInfo
+import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.InfoButton
 import app.ouilearn.ui.components.KeepRound
@@ -171,6 +172,7 @@ import app.ouilearn.ui.res.phrase_card_expressions
 import app.ouilearn.ui.res.phrase_card_linking
 import app.ouilearn.ui.res.phrase_card_typed
 import app.ouilearn.ui.res.phrase_choice_gloss
+import app.ouilearn.ui.res.phrase_choice_yours
 import app.ouilearn.ui.res.phrase_comes_back
 import app.ouilearn.ui.res.phrase_constructions_title
 import app.ouilearn.ui.res.phrase_day_another_construction
@@ -829,7 +831,7 @@ private fun PhrasePanel(item: PhraseItem, settings: Settings) {
     val example = item.examples.first { it.hasGap }
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     NotePanel(
-        french = { FrenchText(fr(item.term), MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), answered = true) },
+        french = { FrenchHeading(fr(item.term)) },
         onListen = { container.speaker.speak("${item.term}. ${example.fr}", settings) },
         pin = { PinButton(item.term, listOf(en(item.meaning), fr(example.fr), en(example.en)).joinToString("\n"), NotePage(NoteLinkKind.Entry, item.id)) },
     ) {
@@ -1035,7 +1037,7 @@ private fun Prompt(q: PhraseQuestion, repeat: Boolean, answered: Boolean, onSpea
                 PhraseExercise.Function -> Res.string.phrase_q_function
             },
         ),
-        length = shown.length,
+        asked = shown,
         onListen = if (gap || q.exercise == PhraseExercise.InFrench) null else { { onSpeak(q.item.term) } },
         tags = {
             Tag(q.item.level.name, MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
@@ -1127,6 +1129,7 @@ private fun Feedback(
         next = next,
         onListen = onListen,
         links = listOfNotNull(add, countRight, showOthers, open),
+        asked = !good && answer.given.isBlank(),
     ) {
         if (q.typed && answer.result == PhraseResult.AlsoRight) {
             Text(stringResource(Res.string.phrase_sentence_used, fr(q.example?.missing.orEmpty())), style = MaterialTheme.typography.bodySmall)
@@ -1138,7 +1141,7 @@ private fun Feedback(
                 Text(q.item.functions.sortedBy { it.ordinal }.map { functionLabel(it.name) }.joinToString(" · "), style = MaterialTheme.typography.bodySmall)
             }
         }
-        picked.forEach { ChoiceGloss(q, it) }
+        picked.forEach { YourChoice(q, it) }
         q.item.note?.let { Text(fr(it), style = MaterialTheme.typography.bodySmall) }
         // A gap's sentence is whole again in the question above.
         q.example?.takeIf { q.exercise != PhraseExercise.Gap }?.let { ex ->
@@ -1156,6 +1159,18 @@ private fun Feedback(
         }
         if (!good && firstTry) Text(stringResource(Res.string.phrase_comes_back), style = MaterialTheme.typography.bodySmall)
     }
+}
+
+/** The wrong [choice] the learner made, with what it is, so it doesn't read as one more meaning of the right phrase. */
+@Composable
+private fun YourChoice(q: PhraseQuestion, choice: String) {
+    val gloss = q.glosses.getValue(choice)
+    val line = when (q.exercise) {
+        PhraseExercise.Meaning -> stringResource(Res.string.phrase_choice_yours, en(choice), fr(gloss))
+        PhraseExercise.Function -> stringResource(Res.string.phrase_choice_yours, functionLabel(choice), fr(gloss))
+        else -> stringResource(Res.string.phrase_choice_yours, fr(choice), en(gloss))
+    }
+    Text(line, style = MaterialTheme.typography.bodySmall)
 }
 
 /** What a wrong [choice] is: the phrase it means, or what it means itself. */

@@ -107,5 +107,5 @@ fun ShortcutHint(
     color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
 ) {
     if (!LocalShowShortcuts.current) return
-    Text(keys, style = MaterialTheme.typography.labelMedium, color = color, modifier = modifier)
+    Text(keys, style = MaterialTheme.typography.labelMedium, color = color, modifier = Modifier.goneWithoutRoom().then(modifier))
 }

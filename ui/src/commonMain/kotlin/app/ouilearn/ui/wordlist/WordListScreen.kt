@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -34,6 +33,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -67,9 +67,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -105,6 +107,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.posLabel
 import app.ouilearn.ui.components.pressShapes
@@ -115,7 +118,9 @@ import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberOpenDocument
 import app.ouilearn.ui.reading.CloseBar
+import app.ouilearn.ui.reading.FieldsOverFoot
 import app.ouilearn.ui.reading.Foot
+import app.ouilearn.ui.reading.footStays
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_discard
@@ -129,6 +134,7 @@ import app.ouilearn.ui.res.list_added
 import app.ouilearn.ui.res.list_all_among
 import app.ouilearn.ui.res.list_among
 import app.ouilearn.ui.res.list_among_line
+import app.ouilearn.ui.res.list_back
 import app.ouilearn.ui.res.list_check
 import app.ouilearn.ui.res.list_checking
 import app.ouilearn.ui.res.list_comes
@@ -209,24 +215,18 @@ fun WordListScreen(received: Boolean, onClose: () -> Unit, onDone: (String) -> U
                                 Fields(vm, WIDE_LINES)
                             }
                         }
-                        Column(Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true }) { Checked(vm, wide = true, add) }
+                        Checked(vm, onBack = null, add, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true })
                     }
-                    second -> Column(modifier) { Checked(vm, wide = false, add) }
-                    else -> Column(modifier) {
-                        val scroll = rememberScrollState()
-                        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
-                            Column(
-                                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
-                                verticalArrangement = Arrangement.spacedBy(Spacing.l),
-                            ) { Fields(vm, NARROW_LINES) }
-                        }
-                        Foot {
+                    second -> Checked(vm, onBack = close, add, modifier)
+                    else -> FieldsOverFoot(
+                        modifier,
+                        foot = {
                             Button({ vm.shown = true }, enabled = vm.canCheck, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                                 Text(stringResource(Res.string.list_check), textAlign = TextAlign.Center)
                             }
                             Quiet(stringResource(Res.string.list_nothing_yet), align = TextAlign.Center)
-                        }
-                    }
+                        },
+                    ) { Fields(vm, NARROW_LINES) }
                 }
             }
         }
@@ -295,22 +295,20 @@ private fun IconButtonWithText(icon: ImageVector, text: String, onClick: () -> U
         Text(text)
     }
 
-/** What each line gives, with the button that adds the cards under it. */
+/** What each line gives, with the button that adds the cards under it. [onBack] leads to the list where it isn't beside this. */
 @Composable
-private fun ColumnScope.Checked(vm: WordListViewModel, wide: Boolean, onAdd: (ListCheck) -> Unit) {
+private fun Checked(vm: WordListViewModel, onBack: (() -> Unit)?, onAdd: (ListCheck) -> Unit, modifier: Modifier) {
     // The answers stay in sight while a letter is typed in the list beside them.
+    val wide = onBack == null
     val check = if (wide) vm.check?.takeIf { vm.canCheck } else vm.current
     val side = if (wide) 0.dp else Spacing.l
     if (check == null) {
-        Quiet(stringResource(if (vm.canCheck) Res.string.list_checking else Res.string.list_preview), Modifier.padding(horizontal = side, vertical = Spacing.l).semantics { liveRegion = LiveRegionMode.Polite })
+        Quiet(stringResource(if (vm.canCheck) Res.string.list_checking else Res.string.list_preview), modifier.padding(horizontal = side, vertical = Spacing.l).semantics { liveRegion = LiveRegionMode.Polite })
         return
     }
-    val list = rememberLazyListState()
-    LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
-        LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = side, end = side, top = Spacing.s, bottom = Spacing.xl)) { groups(vm, check) }
-    }
     val cards = vm.cards(check)
-    val add = @Composable { modifier: Modifier ->
+    val add = @Composable add@{ modifier: Modifier ->
+        if (cards.new == 0 && onBack != null) return@add Button(onBack, shapes = pressShapes(), modifier = modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.list_back), textAlign = TextAlign.Center) }
         Button({ vm.current?.let(onAdd) }, enabled = cards.new > 0 && vm.current != null, shapes = pressShapes(), modifier = modifier.heightIn(min = 48.dp)) {
             Text(pluralStringResource(Res.plurals.list_add, cards.new, cards.new), textAlign = TextAlign.Center)
         }
@@ -323,10 +321,25 @@ private fun ColumnScope.Checked(vm: WordListViewModel, wide: Boolean, onAdd: (Li
         else -> pluralStringResource(Res.plurals.list_comes_days, days, days)
     }
     val waiting = if (cards.waiting > 0) pluralStringResource(Res.plurals.list_waiting, cards.waiting, cards.waiting) else null
-    Foot(side) {
-        add(Modifier.fillMaxWidth())
-        val said = listOfNotNull(comes, waiting).joinToString(" ")
-        if (said.isNotEmpty()) Quiet(said, align = TextAlign.Center)
+    val foot = @Composable { edge: Dp ->
+        Foot(edge) {
+            add(Modifier.fillMaxWidth())
+            val said = listOfNotNull(comes, waiting).joinToString(" ")
+            if (said.isNotEmpty()) Quiet(said, align = TextAlign.Center)
+        }
+    }
+    val list = rememberLazyListState()
+    BoxWithConstraints(modifier) {
+        val stays = footStays()
+        Column(Modifier.fillMaxSize()) {
+            LazyScrollCueBox(list, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
+                LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(start = side, end = side, top = Spacing.s, bottom = Spacing.xl)) {
+                    groups(vm, check)
+                    if (!stays) item(key = "foot") { foot(0.dp) }
+                }
+            }
+            if (stays) foot(side)
+        }
     }
 }
 
@@ -454,12 +467,12 @@ private fun LookAt(vm: WordListViewModel, check: ListCheck, item: ListItem) {
         }
         val mine = answer.pick == WordListViewModel.MINE
         if (choices.isNotEmpty()) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+            FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 for ((entry, text) in choices) {
-                    ChoiceChip(card?.id == entry.id, { vm.answer(item, answer.copy(pick = entry.id)) }, { Text(text, Modifier.padding(vertical = CHIP_PADDING)) }, trailingIcon = if (entry.region == Region.All) null else ({ RegionTag(entry.region) }))
+                    AnswerChip(text, card?.id == entry.id, entry.region) { vm.answer(item, answer.copy(pick = entry.id)) }
                 }
-                ChoiceChip(mine, { vm.answer(item, answer.copy(pick = WordListViewModel.MINE)) }, { Text(stringResource(Res.string.list_mine), Modifier.padding(vertical = CHIP_PADDING)) })
-                ChoiceChip(answer.pick == WordListViewModel.OUT, { vm.answer(item, answer.copy(pick = WordListViewModel.OUT)) }, { Text(stringResource(Res.string.list_out), Modifier.padding(vertical = CHIP_PADDING)) })
+                AnswerChip(stringResource(Res.string.list_mine), mine) { vm.answer(item, answer.copy(pick = WordListViewModel.MINE)) }
+                AnswerChip(stringResource(Res.string.list_out), answer.pick == WordListViewModel.OUT) { vm.answer(item, answer.copy(pick = WordListViewModel.OUT)) }
             }
         }
         if (item.english.isEmpty() && (mine || match == ListMatch.None)) {
@@ -467,6 +480,24 @@ private fun LookAt(vm: WordListViewModel, check: ListCheck, item: ListItem) {
         }
         if (card != null && card.id.isEmpty()) GenderChips(vm, item, card.en.joinToString("; "))
     }
+}
+
+/** One of the answers to a line, of which only one is chosen. With large text the tag of its [region] goes under its words, which would break beside it. */
+@Composable
+private fun AnswerChip(text: String, chosen: Boolean, region: Region = Region.All, onClick: () -> Unit) {
+    val under = largeText()
+    ChoiceChip(
+        selected = chosen,
+        onClick = onClick,
+        label = {
+            Column(Modifier.padding(vertical = CHIP_PADDING), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(text)
+                if (under) RegionTag(region)
+            }
+        },
+        modifier = Modifier.semantics { role = Role.RadioButton },
+        trailingIcon = if (under || region == Region.All) null else ({ RegionTag(region) }),
+    )
 }
 
 /** What tells a card from the others that a word could be: its meanings and its part of speech, after the [word] itself if it isn't written the same. */

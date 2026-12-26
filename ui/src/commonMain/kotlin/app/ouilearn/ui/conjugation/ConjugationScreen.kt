@@ -50,6 +50,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.text.VerbAuxiliary
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.ActivityKind
+import app.ouilearn.data.ConjugationChoices
 import app.ouilearn.data.Settings
 import app.ouilearn.data.Trainer
 import app.ouilearn.ui.components.AddButton
@@ -156,7 +157,11 @@ import org.jetbrains.compose.resources.stringResource
 fun ConjugationScreen(onBack: () -> Unit, onOpenEntry: (String) -> Unit = {}, onOpenLesson: (String) -> Unit = {}, preset: Set<VerbTense> = emptySet(), verb: String? = null) {
     val container = appContainer()
     val vm = appViewModel {
-        ConjugationViewModel(it.activityProgress, it.conjugationSetup, it.deck, it.deckReady, it.scope, it.study, { it.lastActivity.finished(ActivityKind.Conjugation) }) { right, asked ->
+        ConjugationViewModel(
+            it.activityProgress, it.conjugationSetup, it.deck, it.deckReady, it.scope, it.study,
+            finished = { it.lastActivity.finished(ActivityKind.Conjugation) },
+            beginsVerbs = { ConjugationChoices.beginsVerbs(it.content.lessons().lessons, it.lessonProgress.finished().keys, it.activityProgress.totals.value.conjugationRight) },
+        ) { right, asked ->
             it.keepResult(Trainer.Conjugation, right, asked)
         }
     }
@@ -403,7 +408,7 @@ private fun Prompt(asked: AskedQuestion, mode: ConjugationMode, answered: Boolea
     val shown = if (q.answerInEnglish) fr(q.french) else if (conjugate) fr(q.infinitive) else en(q.english)
     Ask(
         line = null,
-        length = shown.length,
+        asked = shown,
         onListen = if (q.answerInEnglish) { { onSpeak(q.french) } } else if (conjugate) { { onSpeak(q.infinitive) } } else null,
         tags = {
             Tag(tenseLabelWithHint(q.tense), MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer)
@@ -482,6 +487,7 @@ private fun Feedback(
         onListen = onListen,
         links = links,
         rule = rule.takeIf { !good },
+        asked = !good && typed.isNullOrBlank(),
     ) {
         // « je paye » was right and the form below is « je paie »: say so, or it reads as a correction.
         if (otherForm) Text(stringResource(Res.string.conj_also_right), style = MaterialTheme.typography.bodySmall)

@@ -74,7 +74,7 @@ fun PlaceRow(
     ) {
         if (icon != null) Icon(icon, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(24.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(name, style = if (french) ExampleStyle.copy(fontFamily = LocalCardFont.current) else MaterialTheme.typography.titleSmall)
+            WholeText(name, style = if (french) ExampleStyle.copy(fontFamily = LocalCardFont.current) else MaterialTheme.typography.titleSmall)
             if (!line.isNullOrEmpty()) {
                 Text(line, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant, maxLines = if (largeText()) maxOf(lines, LARGE_LINES) else lines, overflow = TextOverflow.Ellipsis)
             }

@@ -88,6 +88,7 @@ import app.ouilearn.ui.browse.status
 import app.ouilearn.ui.browse.statusLabel
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.ComeInWith
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LazyScrollCueBox
@@ -99,6 +100,7 @@ import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.RowDivider
 import app.ouilearn.ui.components.StartedBar
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.WordMenu
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.en
@@ -413,23 +415,22 @@ private fun TopicBeyond(ui: TopicUi, french: Boolean, onOpenLink: (AppLink) -> U
 @Composable
 private fun WordsHeading(title: String, words: List<TopicWord>, onAdd: (List<String>) -> Unit) {
     val next = words.filter { it.canAdd }.take(BATCH).map { it.row.id }
-    Row(
-        Modifier.fillMaxWidth().padding(top = Spacing.l).heightIn(min = 48.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(Spacing.m),
-    ) {
-        GroupHeading(title, Modifier.weight(1f))
-        if (next.isNotEmpty()) {
-            TextButton(
-                onClick = { onAdd(next) },
-                shape = MaterialTheme.shapes.extraSmall,
-                contentPadding = PaddingValues(vertical = Spacing.s),
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(pluralStringResource(Res.plurals.topics_add_next, next.size, next.size))
+    EndOrUnder(
+        end = {
+            if (next.isNotEmpty()) {
+                TextButton(
+                    onClick = { onAdd(next) },
+                    shape = MaterialTheme.shapes.extraSmall,
+                    contentPadding = PaddingValues(vertical = Spacing.s),
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(pluralStringResource(Res.plurals.topics_add_next, next.size, next.size))
+                }
             }
-        }
-    }
+        },
+        modifier = Modifier.fillMaxWidth().padding(top = Spacing.l).heightIn(min = 48.dp),
+        under = 0.dp,
+    ) { GroupHeading(title) }
 }
 
 /**
@@ -446,7 +447,7 @@ private fun WordRow(word: TopicWord, onAdd: () -> Unit, onOpen: () -> Unit, modi
             horizontalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
             Column(Modifier.weight(1f)) {
-                Text(fr(row.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                WholeText(fr(row.term), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                 Text(
                     listOfNotNull(row.regional()?.let { regionLabel(it) }, en(EnglishChoice.gloss(row.id, row.gloss))).joinToString(" · "),
                     style = MaterialTheme.typography.bodySmall,

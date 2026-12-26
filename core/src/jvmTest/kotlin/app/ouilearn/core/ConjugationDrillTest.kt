@@ -247,6 +247,8 @@ class ConjugationDrillTest {
         assertTrue(VerbTense.Present in ConjugationDrill.defaultTenses(Level.A1))
         assertFalse(VerbTense.Present in ConjugationDrill.defaultTenses(Level.B2))
         assertTrue(VerbTense.PasseSimple in ConjugationDrill.defaultTenses(Level.C1))
+        assertEquals(setOf(VerbTense.Present), ConjugationDrill.defaultTenses(Level.A1, beginning = true))
+        assertEquals(ConjugationDrill.defaultTenses(Level.A2), ConjugationDrill.defaultTenses(Level.A2, beginning = true))
     }
 
     @Test

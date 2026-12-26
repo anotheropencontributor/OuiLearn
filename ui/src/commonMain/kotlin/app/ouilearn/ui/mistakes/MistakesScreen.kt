@@ -348,7 +348,7 @@ private fun MistakeNext(
     RelatedLinks(stringResource(Res.string.grammar_title), points.map { AppLink(LinkKind.Grammar, it.id, it.title(french)) }, onOpenLink, links)
     RelatedLinks(stringResource(Res.string.links_lessons), lessons.map { AppLink(LinkKind.Lesson, it.id, it.title(french)) }, { onOpenLesson(it.id) }, links)
     if (m.practice != Practice()) {
-        RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(m.practice, emptyList(), french), onOpenLink, links)
+        RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(m.practice), onOpenLink, links)
     }
     RelatedLinks(stringResource(Res.string.mistakes_words), words, onOpenLink, links)
 }

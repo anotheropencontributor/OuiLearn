@@ -14,6 +14,7 @@ package app.ouilearn.data
 import app.ouilearn.core.deck.Deck
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.Region
 import app.ouilearn.data.db.CardEntity
 import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.EntryEntity
@@ -29,12 +30,22 @@ import app.ouilearn.data.db.writeTransaction
  * - entries are upserted, so corrected text replaces the old text and keeps the same cards;
  * - cards are only inserted if missing, so existing scheduling state is never reset;
  * - an entry that left the deck is deleted only if the learner never studied, flagged, prioritised
- *   or wrote a note on it.
+ *   or wrote a note on it;
+ * - a word the learner has started stays in their reviews when the update gives it to the region they
+ *   don't study.
  */
 class DeckInstaller(private val db: OuiDatabase) {
 
-    /** [finish] gets the entries the deck had before, and is saved with it or not at all. */
-    suspend fun install(deck: Deck, now: Long = nowMillis(), finish: suspend (before: Set<String>) -> Unit = {}) = db.writeTransaction {
+    /**
+     * [regions] are those the learner studies, by name. [finish] gets the entries the deck had before, and is
+     * saved with it or not at all.
+     */
+    suspend fun install(
+        deck: Deck,
+        now: Long = nowMillis(),
+        regions: Collection<String> = Region.entries.map { it.name },
+        finish: suspend (before: Set<String>) -> Unit = {},
+    ) = db.writeTransaction {
         val before = db.entries().idsInDeck(deck.id).toSet()
         val incoming = deck.entries.map { it.toEntity(deck.id, custom = false, now) }
         // Writing takes most of an update's time, so an entry that is the same, apart from when it was
@@ -46,6 +57,8 @@ class DeckInstaller(private val db: OuiDatabase) {
             val (known, new) = changed.partition { it.id in stored }
             if (known.isNotEmpty()) db.entries().update(known)
             if (new.isNotEmpty()) db.entries().upsert(new)
+            val left = known.filter { stored.getValue(it.id).region in regions && it.region !in regions }.map { it.id }
+            if (left.isNotEmpty()) db.cards().keepIncluded(left)
         }
         incoming.chunked(CHUNK).forEach { chunk -> db.cards().insertIfMissing(chunk.flatMap { newCards(it.id) }) }
 

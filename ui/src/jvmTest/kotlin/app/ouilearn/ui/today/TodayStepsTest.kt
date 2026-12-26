@@ -71,12 +71,14 @@ class TodayStepsTest {
         offer: Offer? = null,
         routine: Routine = Routine(),
         own: List<ReadingText> = emptyList(),
+        // Texts read a while ago, so that the learner is past their first lessons.
+        earlier: Set<String> = setOf("first", "second", "third"),
     ) = StepsUi(
         lessons = LessonsUi(lessons, emptyMap(), Settings(startLevel = Level.A1, routine = routine), GrammarPoints(GrammarPointFile(1, emptyList(), emptyList())), emptyMap(), emptyMap(), done.associateWith { true }),
         finished = done.associateWith { 1L },
         texts = texts,
         ownTexts = own,
-        totals = ActivityTotals(readingsDone = read),
+        totals = ActivityTotals(readingsDone = read + earlier),
         positions = unfinished.associateWith { ReadingPosition(0, 2) },
         unfinished = unfinished,
         leftLesson = leftLesson,
@@ -94,6 +96,13 @@ class TodayStepsTest {
         assertEquals("tale", assertIs<Step.ToText>(todaySteps(ui(unfinished = left), wide = false).next).text.id)
         assertEquals("hello", assertIs<Step.ToLesson>(todaySteps(ui(), wide = false).next).lesson.id)
         assertIs<Step.ToText>(todaySteps(ui(day = TEXT_DAY), wide = false).next)
+    }
+
+    @Test
+    fun aBeginnerGetsLessonsUntilThreeThingsAreDone() {
+        for (day in 0L..9L) assertIs<Step.ToLesson>(todaySteps(ui(day = day, earlier = setOf("first", "second")), wide = false).next, "day $day")
+        // The texts are still there to pick.
+        assertTrue(todaySteps(ui(day = TEXT_DAY, earlier = emptySet()), wide = false).others.any { it is Step.ToText })
     }
 
     @Test
@@ -337,11 +346,22 @@ class TodayStepsTest {
     @Test
     fun theConjugationTileAsksAboutTheLastLessonsTensesUnlessTheLearnerPickedTheirOwn() {
         val finished = mapOf("past" to 5L, "food" to 9L)
-        val level = TileTenses.of(Level.A1, ConjugationChoices(), lessons, emptyMap())
+        val level = TileTenses.of(Level.A1, ConjugationChoices(), lessons, emptyMap(), right = 40)
         assertEquals(TileTenses(ConjugationDrill.defaultTenses(Level.A1), fromLesson = false, level = Level.A1), level)
-        assertEquals(TileTenses(setOf(VerbTense.PasseCompose), fromLesson = true), TileTenses.of(Level.A1, ConjugationChoices(), lessons, finished))
+        assertEquals(TileTenses(setOf(VerbTense.PasseCompose), fromLesson = true), TileTenses.of(Level.A1, ConjugationChoices(), lessons, finished, right = 0))
         val own = ConjugationChoices(tenses = setOf(VerbTense.Subjonctif), tensesPicked = true)
-        assertEquals(TileTenses(setOf(VerbTense.Subjonctif), fromLesson = false), TileTenses.of(Level.A1, own, lessons, finished))
+        assertEquals(TileTenses(setOf(VerbTense.Subjonctif), fromLesson = false), TileTenses.of(Level.A1, own, lessons, finished, right = 0))
+    }
+
+    @Test
+    fun conjugationStartsWithThePresentUntilItsLessonIsDone() {
+        val present = lesson("verbs", Practice(tenses = listOf(VerbTense.Present.name)))
+        fun tenses(finished: Map<String, Long>, right: Int, level: Level = Level.A1) = TileTenses.of(level, ConjugationChoices(), lessons + present, finished, right).tenses
+        assertEquals(setOf(VerbTense.Present), tenses(emptyMap(), right = 0))
+        assertEquals(setOf(VerbTense.Present), tenses(emptyMap(), right = 29))
+        // Someone who has practised before the update keeps the tenses they had.
+        assertEquals(ConjugationDrill.defaultTenses(Level.A1), tenses(emptyMap(), right = 30))
+        assertEquals(ConjugationDrill.defaultTenses(Level.A2), tenses(emptyMap(), right = 0, level = Level.A2))
     }
 
     @Test

@@ -78,14 +78,14 @@
         <item quantity="other">about %1$d minutes</item>
     </plurals>
     <string name="today_study_button">Study</string>
-    <string name="today_first_title">Your first words</string>
+    <string name="today_first_title">Your first cards</string>
     <plurals name="today_first_line">
-        <item quantity="one">%1$d word is ready.</item>
-        <item quantity="other">%1$d words are ready.</item>
+        <item quantity="one">%1$d card is ready.</item>
+        <item quantity="other">%1$d cards are ready.</item>
     </plurals>
     <plurals name="today_first_waiting">
-        <item quantity="one">%1$d word ready, %2$d more in a few minutes.</item>
-        <item quantity="other">%1$d words ready, %2$d more in a few minutes.</item>
+        <item quantity="one">%1$d card ready, %2$d more in a few minutes.</item>
+        <item quantity="other">%1$d cards ready, %2$d more in a few minutes.</item>
     </plurals>
     <string name="today_first_note">Stop whenever you like. Every answer is saved.</string>
     <string name="today_goal_title">Today’s goal is reached</string>
@@ -144,12 +144,12 @@
     <string name="today_choose_more">Choose more words</string>
     <string name="today_goal_reached">Goal reached</string>
     <plurals name="today_goal_start">
-        <item quantity="one">%1$d to reach today’s goal</item>
-        <item quantity="other">%1$d to reach today’s goal</item>
+        <item quantity="one">%1$d card to reach today’s goal</item>
+        <item quantity="other">%1$d cards to reach today’s goal</item>
     </plurals>
     <plurals name="today_goal_more">
-        <item quantity="one">%1$d more for today’s goal</item>
-        <item quantity="other">%1$d more for today’s goal</item>
+        <item quantity="one">%1$d more card for today’s goal</item>
+        <item quantity="other">%1$d more cards for today’s goal</item>
     </plurals>
     <string name="today_count_of">%1$s of %2$s</string>
     <plurals name="today_streak">
@@ -393,6 +393,7 @@
     <string name="verdict_typed_means">« %1$s » means “%2$s”.</string>
     <string name="verdict_close">Almost: %1$s</string>
     <string name="verdict_wrong">Not quite</string>
+    <string name="verdict_shown">Here’s the answer</string>
     <string name="verdict_wrong_accents">Not quite, because of the accents: %1$s</string>
 
     <string name="flag_mastered_action">I know it</string>
@@ -412,8 +413,8 @@
     <string name="entry_participle_noun">Noun: %1$s. The present participle is %2$s.</string>
     <string name="entry_participle_adjective_noun">Adjective and noun: %1$s. The present participle is %2$s.</string>
     <string name="entry_participle_from_verb">From the verb %1$s, whose present participle is %2$s.</string>
-    <string name="rewards_sheet_intro">Optional points and stars earned across your daily reviews, lessons, and practice. Spaced repetition remains your main study queue.</string>
-    <string name="rewards_row_reviews">Card reviews (FSRS)</string>
+    <string name="rewards_sheet_intro">You earn these in reviews, lessons, reading, and practice. They don’t change when your cards come back.</string>
+    <string name="rewards_row_reviews">Flashcard reviews</string>
     <plurals name="rewards_count_reviews">
         <item quantity="one">%1$d review</item>
         <item quantity="other">%1$d reviews</item>
@@ -553,12 +554,13 @@
     <string name="browse_pick_word">Pick a word in the list to see it here.</string>
     <string name="browse_matched_form">Matches “%1$s”</string>
     <string name="browse_include_verb_forms">Conjugated verb forms</string>
-    <string name="browse_include_verb_forms_help">Conjugated forms like aboie, irai, or suis alongside base verbs</string>
+    <string name="browse_include_verb_forms_help">List forms such as aboie, irai, or suis as well as their verbs.</string>
     <string name="browse_include_verb_forms_chip">+ Verb forms</string>
     <string name="browse_strict_accents_chip">Strict accents in search</string>
     <string name="browse_strict_accents_off">Turn off</string>
     <string name="browse_also_include">Also include in list</string>
-    <string name="browse_also_include_help">Adds extra entries to the list instead of narrowing it.</string>
+    <string name="browse_filter_search">Search</string>
+    <string name="browse_also_include_help">These add to the list instead of narrowing it.</string>
     <string name="browse_verb_form">Verb form</string>
     <string name="browse_verb_form_of">%1$s · %2$s</string>
     <string name="browse_loading">Looking through the words…</string>
@@ -569,7 +571,7 @@
     <string name="entry_exclude_again">Exclude it again</string>
     <string name="entry_excluded">Region: %1$s. You only study the region-specific words of your own region, so this one is left out of your new cards. Add it to learn it anyway.</string>
     <string name="entry_excluded_paused">Region: %1$s. You only study the region-specific words of your own region, so this one’s reviews are paused. Your progress is kept.</string>
-    <string name="entry_excluded_included">Region: %1$s. You included this word, so you learn and review it even though you only study the region-specific words of your own region.</string>
+    <string name="entry_excluded_included">Region: %1$s. This word is included, so you learn and review it even though you only study the region-specific words of your own region.</string>
     <string name="browse_empty">No cards match.</string>
 
     <string name="status_new">New</string>
@@ -584,7 +586,7 @@
     <string name="entry_flags_help">“I know it” (called Mastered before) brings the card back every few months. “Not sure” (called Shaky before) brings it back within three days, then often until it settles. “Ignored” keeps it out of study.</string>
     <string name="entry_reset">Reset progress</string>
     <string name="entry_reset_title">Reset this card?</string>
-    <string name="entry_reset_body">Both directions go back to new. Your review history stays in your statistics.</string>
+    <string name="entry_reset_body">All of this word’s cards go back to new. Your review history stays in Progress.</string>
     <string name="note_with">With %1$s</string>
     <string name="note_saved">saved</string>
     <string name="note_unsaved">not saved yet</string>
@@ -625,7 +627,7 @@
     <string name="notes_on_page">Your notes</string>
     <string name="notes_last_week">Last week</string>
     <string name="notes_earlier">Earlier</string>
-    <string name="notes_take">Take notes from a backup</string>
+    <string name="notes_take">Get notes from a backup</string>
     <string name="notes_take_help">Adds the notes in a backup to yours and changes nothing else</string>
     <string name="notes_take_title">Add these notes?</string>
     <string name="notes_take_only">Only the notes come from this backup. Your progress stays as it is.</string>
@@ -665,7 +667,7 @@
     <string name="direction_listening">Listening</string>
     <string name="directions_both">Both directions</string>
     <string name="card_not_started">Not started</string>
-    <string name="card_summary">Next review %1$s · reviews: %2$d · lapses: %3$d</string>
+    <string name="card_summary">Next review %1$s · reviews: %2$d · forgotten: %3$d</string>
 
     <!-- A word's page -->
     <string name="word_in_cards">In my cards</string>
@@ -725,9 +727,9 @@
     <string name="edit_discard_body">Your edits to this card have not been saved.</string>
     <string name="action_discard">Discard</string>
 
-    <string name="stats_streak">Streak</string>
-    <string name="stats_best_streak">Best streak</string>
-    <string name="stats_retention">Retention</string>
+    <string name="stats_streak">Goal streak</string>
+    <string name="stats_best_streak">Best goal streak</string>
+    <string name="stats_retention">Remembered</string>
     <string name="stats_reviews">Reviews</string>
     <string name="stats_minutes">Minutes</string>
     <string name="stats_last_30">Last 30 days</string>
@@ -905,11 +907,11 @@
     <string name="settings_max_reviews">Maximum reviews per day</string>
     <string name="settings_daily_goal">Daily goal</string>
     <string name="settings_retention">Memory target</string>
-    <string name="settings_retention_help">How likely you should be to remember a card when it comes back. Higher means more reviews.</string>
+    <string name="settings_retention_help">How likely you should be to remember a card when it comes back. Higher means more reviews. Progress shows what you really remember.</string>
     <string name="settings_study_days">Count time in study days</string>
     <string name="settings_study_days_help">A review last night and one this morning count as a day apart. When this is off, the exact hours count, so cards studied late in the day come back a little sooner.</string>
     <string name="settings_pause_new">Pause new cards while reviews are waiting</string>
-    <string name="settings_pause_new_help">When more reviews are due than your daily maximum, new cards wait until you catch up, so the pile stops growing. Topic practice still gets new cards, and so does their button on Today.</string>
+    <string name="settings_pause_new_help">When more reviews are due than your daily maximum, new cards wait until you catch up, so the pile stops growing. You can still get new cards from a topic, or with the new-cards button on Today.</string>
     <string name="settings_new_wait">New words wait after a break</string>
     <string name="settings_new_wait_help">When you come back after a week or more to many reviews, new words wait until the number left is down to your daily goal. If that takes more than two weeks, Today asks whether a few a day should come back.</string>
     <string name="settings_new_wait_off">“Pause new cards while reviews are waiting” is off, so new words never wait.</string>
@@ -926,7 +928,7 @@
     <string name="deck_core">Expressions and idioms</string>
     <string name="deck_frequency">20,000 most frequent words</string>
     <string name="settings_review_mastered">Review cards marked “I know it”</string>
-    <string name="settings_review_mastered_help">Check in on them every few months. This mark was called Mastered before.</string>
+    <string name="settings_review_mastered_help">Check in on them every few months.</string>
     <string name="settings_day_start">New day starts at</string>
     <string name="settings_cards">Cards and lessons</string>
     <string name="settings_show_examples">Show examples</string>
@@ -978,8 +980,8 @@
     <string name="settings_folder_general">Language, your French, reminders, and gestures</string>
     <string name="settings_effects">Motion and vibration</string>
     <string name="settings_motion">Motion</string>
-    <string name="settings_folder_effects">Vibration, animations, and celebrations</string>
-    <string name="settings_folder_motion">Animations and celebrations</string>
+    <string name="settings_folder_effects">Vibration, animations, and confetti</string>
+    <string name="settings_folder_motion">Animations and confetti</string>
 
     <string name="backup_export">Export backup</string>
     <string name="backup_export_help">Progress, history, notes, your own texts and cards, routines, and settings</string>
@@ -1019,7 +1021,7 @@
     <string name="about_privacy">OuiLearn has no internet permission, no ads, and no tracking. Your progress is saved on your device. It goes elsewhere only in a backup, or when you export or share it.</string>
     <string name="about_teacher">Using OuiLearn with a teacher</string>
     <string name="about_content_title">Card content</string>
-    <string name="about_content_body">Cards, lessons, and translations are shared under CC BY-SA 4.0. The expressions, idioms, situations, and lessons, and the simple retellings and everyday texts in Reading, were written for OuiLearn. The original texts in Reading are in the public domain, copied from the printed edition named under each one as transcribed on French Wikisource. There are two exceptions: the French Constitution, from Légifrance, is reused under the Licence Ouverte 2.0, and the Canadian Charter of Rights and Freedoms is reproduced in both its official languages under Canada’s Reproduction of Federal Law Order. The frequency word list is adapted from Lexique 4.15 and from the English and French Wiktionary. Many of its example sentences, and some of its meanings, synonyms, and opposites, were written or chosen for OuiLearn. The word forms that let you tap any word in a sentence come from Lexique 4.15 too. Corrections are very welcome.</string>
+    <string name="about_content_body">Cards, lessons, and translations are shared under CC BY-SA 4.0. The expressions, situations, lessons, retellings, and everyday texts were written for OuiLearn, and so were many of the example sentences.\n\nThe word list is adapted from Lexique 4.15 and from the English and French Wiktionary. The original texts are in the public domain, from French Wikisource, except the French Constitution (Légifrance, Licence Ouverte 2.0) and the Canadian Charter of Rights and Freedoms (Reproduction of Federal Law Order). Corrections are very welcome.</string>
     <string name="about_licensing">Which licence covers what</string>
     <string name="about_ai_title">AI disclosure</string>
     <string name="about_ai_body">Parts of OuiLearn’s code and content were written with the help of AI tools. Everything made with them was reviewed and edited by hand. The maintainer, %1$s, develops the app, directs the project, and decides what ships.</string>
@@ -1076,7 +1078,7 @@
     <string name="selfcheck_c2">Understand practically everything, including slang and wordplay</string>
     <string name="selfcheck_step_prompt">Level %1$s (%2$d of %3$d) · Can you read and say something like this comfortably?</string>
     <string name="selfcheck_start_here">Start at this level</string>
-    <string name="selfcheck_too_easy">Comfortable, next</string>
+    <string name="selfcheck_too_easy">Yes, next level</string>
     <string name="selfcheck_result">Suggested level: %1$s</string>
     <string name="selfcheck_restart">Check again</string>
     <string name="selfcheck_current">Current level: %1$s</string>
@@ -1097,7 +1099,7 @@
     <string name="setup_level_fluent_summary">C1 and C2 · nuance, literature, idioms</string>
     <string name="setup_level_check">Not sure? Check with a few words</string>
     <string name="setup_level_suggested">Your answers suggest %1$s. You can still pick another level.</string>
-    <string name="setup_learn_word">Learn my first word</string>
+    <string name="setup_learn_word">Try a first card</string>
     <string name="setup_check">Which of these do you know?</string>
     <string name="setup_check_body">Pick the ones you could use in a sentence.</string>
     <string name="setup_check_page">Page %1$d of %2$d, from easy to hard</string>
@@ -1105,10 +1107,11 @@
     <string name="setup_tip_front">Then turn the card. It’s fine not to know it yet.</string>
     <string name="setup_tip_back_title">How well did you know it?</string>
     <string name="setup_tip_back">Your answer decides when the word comes back. The time is on each button.</string>
-    <string name="setup_done">That’s your first word</string>
+    <string name="setup_done">That’s your first card</string>
     <string name="setup_done_soon">« %1$s » comes back in a few minutes. Each time you remember it, the wait gets longer.</string>
     <string name="setup_done_later">« %1$s » comes back in %2$s. Each time you remember it, the wait gets longer.</string>
     <string name="setup_pace">How much a day?</string>
+    <string name="setup_pace_line">Each word has two cards: first in French, then in English from the next day.</string>
     <string name="setup_remind">Remind me each day</string>
     <string name="setup_remind_at">At %1$s, only if your goal isn’t met and cards are waiting</string>
     <string name="setup_remind_open">At %1$s while OuiLearn is open, only if your goal isn’t met and cards are waiting</string>
@@ -1130,6 +1133,8 @@
     <string name="moved_open_spoken">Open: %1$s</string>
     <string name="moved_again">You can read this again in Settings, under Help and about.</string>
     <string name="settings_moved_summary">Where things are since 2.0.0, for anyone who used OuiLearn before</string>
+    <string name="settings_whats_new">What’s new</string>
+    <string name="settings_whats_new_summary">The release notes for %1$s, in your browser</string>
     <string name="settings_level_check_summary">Compare sample sentences from A1 to C2 to pick or update your level</string>
     <string name="tour_counter">%1$d of %2$d</string>
     <string name="tour_skip">Skip the tour</string>
@@ -1223,7 +1228,7 @@
     <string name="mistakes_correct">Right</string>
     <string name="mistakes_accent">Right, but check the accents</string>
     <string name="mistakes_incorrect">Not quite</string>
-    <string name="mistakes_also">Also correct: %1$s</string>
+    <string name="mistakes_also">Also right: %1$s</string>
     <string name="topics_title">Topics</string>
     <string name="topics_intro">Open one to see its words, practise them, or put them first.</string>
     <string name="topics_focused">In focus</string>
@@ -1232,12 +1237,11 @@
     <string name="topics_practice_counts_on">Your answers change when each word comes up for review</string>
     <string name="topics_free_note">Free practice: this won’t change your reviews</string>
     <string name="topics_how">How should its words come into your new cards?</string>
-    <string name="topics_stop">Stop focusing</string>
+    <string name="topics_stop">Stop focusing on it</string>
     <string name="topics_first">This topic first</string>
     <string name="topics_first_help">After any words you added yourself, your new cards come from this topic until you’ve started all its words at your levels. Then everything else carries on.</string>
     <string name="topics_mixed">Mix it in</string>
     <string name="topics_mixed_help">Its words join your new cards along with everything else.</string>
-    <string name="topics_started_of">%1$s of %2$s</string>
     <plurals name="topics_words_started">
         <item quantity="one">%1$d of %2$d words started</item>
         <item quantity="other">%1$d of %2$d words started</item>
@@ -1254,7 +1258,11 @@
         <item quantity="one">%1$d known</item>
         <item quantity="other">%1$d known</item>
     </plurals>
-    <string name="topics_put_in_focus">Put in focus</string>
+    <string name="topics_put_in_focus">Focus on this</string>
+    <plurals name="topics_started_of">
+        <item quantity="one">%1$s of %2$s started</item>
+        <item quantity="other">%1$s of %2$s started</item>
+    </plurals>
     <string name="topics_in_focus_first">In focus, comes first</string>
     <string name="topics_in_focus_mixed">In focus, mixed in</string>
     <string name="topics_add_named">Add %1$s</string>
@@ -1263,7 +1271,7 @@
     <string name="topics_word_excluded">Excluded</string>
     <string name="settings_topics_summary">Health, texting, travel, in the news, and more: choose what to focus on</string>
     <string name="settings_topic_practice_counts">Topic practice counts as reviews</string>
-    <string name="settings_topic_practice_counts_help">Turned off, practising a topic is free practice: your answers don’t change when words come back, your daily goal, or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
+    <string name="settings_topic_practice_counts_help">When this is off, topic practice is free: your answers don’t change when words come back, your daily goal, or your streak. What you mark from the ⋮ menu and your notes are still saved.</string>
     <string name="settings_gender_advanced">Rarer gender exceptions (C1–C2)</string>
     <string name="settings_gender_advanced_help">Adds the rarer exceptions to the endings, such as le trampoline and la brebis, to the “Le or la?” lesson and practice, and shows the C1 and C2 nouns under each ending. On from level C1 unless you change it.</string>
     <string name="today_triage_title">Easier words</string>
@@ -1274,12 +1282,12 @@
     <string name="practise_register_neutral">an everyday way</string>
     <string name="practise_register_informal">a casual way</string>
     <string name="practise_register_slang">a slang way</string>
-    <string name="practise_register_vulgar">a blunt way</string>
+    <string name="practise_register_vulgar">a vulgar way</string>
     <string name="practise_register_literary">a literary way</string>
     <string name="practise_register_technical">a technical way</string>
     <string name="practise_reveal">Show expressions</string>
     <string name="practise_next">Next situation</string>
-    <string name="practise_hint">Say your answer out loud before you reveal. To browse every situation, open Situations in the Browse tab.</string>
+    <string name="practise_hint">Say your answer out loud before you look. To browse every situation, open Situations in the Browse tab.</string>
 
     <string name="report_title">Report a problem with this card</string>
     <string name="report_comment">What should it say? (optional)</string>
@@ -1308,7 +1316,7 @@
     <string name="report_title_topic">Report a problem with this topic</string>
     <string name="feedback_feature">Suggest a feature</string>
     <string name="feedback_bug">Report a bug</string>
-    <string name="feedback_help">Opens the project’s issue tracker in your browser</string>
+    <string name="feedback_help">Opens the project’s page for ideas and problems in your browser</string>
     <string name="feedback_bug_title_hint">Short summary of the bug</string>
     <string name="feedback_bug_body_hint">What happened, and how to reproduce it</string>
     <string name="feedback_feature_title_hint">Short summary of the idea</string>
@@ -1339,7 +1347,7 @@
     <string name="triage_ignore">Don’t show again</string>
     <string name="triage_ignore_help">Keep it out of study</string>
     <string name="settings_mix_easier">Mix easier words into new cards</string>
-    <string name="settings_mix_easier_help">A few unsorted easier words take some of each day’s new-card slots</string>
+    <string name="settings_mix_easier_help">Each day, a few easier words you haven’t sorted yet take the place of new cards.</string>
     <string name="study_type_answers">Type the answers</string>
     <string name="study_new_word">New word</string>
     <string name="study_new_other">New</string>
@@ -1375,8 +1383,8 @@
     <string name="settings_folder_cards">What cards show, lesson stars, and underlined words</string>
     <string name="settings_folder_pronunciation">Reading aloud, accent, speed, and sound effects</string>
     <string name="settings_folder_appearance">Theme, colours, text size, fonts, and tabs</string>
-    <string name="settings_folder_data">Back up, restore, take notes from a backup, export to Anki, or start over</string>
-    <string name="settings_folder_about">Feedback, the tour, what has moved, licences, and credits</string>
+    <string name="settings_folder_data">Back up, restore, get notes back, export to Anki, or start over</string>
+    <string name="settings_folder_about">What’s new, feedback, the tour, what has moved, licences, and credits</string>
     <plurals name="study_wait_body">
         <item quantity="one">%1$d card is due again today. It comes back in %2$s.</item>
         <item quantity="other">%1$d cards are due again today. The next one comes back in %2$s.</item>
@@ -1421,8 +1429,8 @@
     <string name="settings_sounds_help">Soft sounds for right answers, finished lessons, and your daily goal. Silent when your device is on silent or vibrate.</string>
     <string name="settings_sound_volume">Sound volume</string>
     <string name="settings_animation_speed">Animation speed</string>
-    <string name="settings_celebrations">Celebrations</string>
-    <string name="settings_celebrations_help">Confetti when you reach your daily goal or a new best streak, and at the end of a lesson with stars</string>
+    <string name="settings_celebrations">Confetti</string>
+    <string name="settings_celebrations_help">When you reach your daily goal or a new best streak, and at the end of a lesson with stars</string>
     <string name="settings_swipe">Swipe gestures</string>
     <string name="settings_swipe_help">Swipe sideways to change tabs, leave a screen, or move on to the next question</string>
     <string name="settings_colours">Colours</string>
@@ -1506,7 +1514,7 @@
     <string name="gender_double_question">Which gender gives this meaning?</string>
     <string name="gender_double_hint">%1$s changes meaning with its gender. Le %1$s: %2$s. La %1$s: %3$s.</string>
     <string name="gender_elision_hint">Learn it with un or une (%1$s): le or la would become l’ and hide the gender.</string>
-    <string name="gender_comes_back">This one will come back later in the round.</string>
+    <string name="gender_comes_back">This one comes back later.</string>
     <string name="review_show_more">Show %1$d more</string>
     <string name="gender_empty">No nouns match your levels yet. Add levels in Settings.</string>
     <string name="gender_pick_m" translatable="false">le · un</string>
@@ -1514,7 +1522,7 @@
     <!-- Looking up a word selected or shared in another app, launcher shortcuts and the widget -->
     <string name="lookup_title">Look up</string>
     <string name="browse_add_own">Add “%1$s” as your own card</string>
-    <string name="browse_my_cards">My cards</string>
+    <string name="browse_my_cards">My own cards</string>
     <string name="browse_filters">Filters</string>
     <string name="browse_filters_count">Filters (%1$d)</string>
     <string name="browse_clear_filters">Clear all</string>
@@ -1539,7 +1547,6 @@
         <item quantity="one">%1$s result</item>
         <item quantity="other">%1$s results</item>
     </plurals>
-    <string name="learn_search">Search OuiLearn</string>
     <string name="lessons_next">Next lesson</string>
     <string name="lessons_start_next">Start the lesson</string>
     <string name="lessons_done">Done</string>
@@ -1567,16 +1574,15 @@
     <string name="browse_home_search">Search words, lessons, and texts</string>
     <string name="browse_your_words">Your words</string>
     <string name="browse_known">Known</string>
-    <string name="browse_own_cards">My own cards</string>
     <string name="browse_slipping">Still slipping</string>
     <string name="browse_find_by">Find by</string>
     <string name="browse_topics_line">Health, texting, travel, and %1$d more</string>
-    <string name="browse_notes_line">Your own notes, and the sentences you kept</string>
+    <string name="browse_notes_line">Your notes, and sentences you kept</string>
     <string name="browse_grammar_line">Imparfait, object pronouns, negation</string>
     <string name="browse_situations_line">What to say, from formal to casual</string>
     <string name="browse_level_line">A1 to C2, most common words first</string>
     <string name="browse_all_words">Words and expressions</string>
-    <string name="browse_expressions_line">Idioms, set phrases, and linking words</string>
+    <string name="browse_expressions_line">Idioms, constructions, and linking words</string>
     <string name="browse_all_words_line">Every card, to filter and sort</string>
     <string name="browse_sort_common">Most common</string>
     <string name="search_words">Words</string>
@@ -1601,12 +1607,12 @@
     <string name="looked_up_clear">Clear the list</string>
     <string name="looked_up_cleared">List cleared</string>
     <string name="looked_up_empty">Words you open from a search, from Browse, or in a text will be listed here.</string>
-    <string name="looked_up_not_kept">No list is kept of the words you look up.</string>
+    <string name="looked_up_not_kept">OuiLearn isn’t keeping the words you look up.</string>
     <string name="looked_up_keep">Keep looked-up words</string>
     <string name="looked_up_keep_none">Don’t keep them</string>
     <string name="looked_up_keep_week">For one week</string>
     <string name="looked_up_keep_always">Until I clear them</string>
-    <string name="looked_up_keep_help">Words you open, for example from a search, from Browse, or in a text, are listed in Browse and in the search. The list stays on this device and is never in a backup. If you choose not to keep them, the list is deleted. If you choose one week, words older than that are deleted.</string>
+    <string name="looked_up_keep_help">Browse and the search list the words you open. The list stays on this device and is never in a backup. If you choose not to keep them, it is deleted. With one week, older words are deleted.</string>
     <string name="search_pick">Pick a result to see it here.</string>
     <string name="search_none">Nothing found for “%1$s”</string>
     <string name="search_none_help">Check the spelling, or try the word in English or French.</string>
@@ -1674,7 +1680,7 @@
     <string name="lesson_play_conversation">Play the conversation</string>
     <string name="lesson_stop_conversation">Stop</string>
     <string name="lesson_words">Words in this lesson</string>
-    <string name="lesson_words_help">Ticked words are ones you have already studied.</string>
+    <string name="lesson_words_help">The marked words are ones you’ve already studied.</string>
     <string name="lesson_word_studied">Already studied</string>
     <string name="lesson_words_added">Added. They come first among your new cards.</string>
     <string name="lesson_words_all_known">You already know every word here.</string>
@@ -1691,7 +1697,6 @@
     <string name="lesson_practise_step">Practise: %1$s</string>
     <string name="lesson_practise_tense">Practise the %1$s</string>
     <string name="lesson_review">Read the lesson</string>
-    <string name="lesson_again">Practise again</string>
     <string name="lesson_start_next">Start the next lesson</string>
     <string name="lesson_next_short">Next lesson</string>
     <string name="lesson_kind">Lesson</string>
@@ -1721,23 +1726,23 @@
     <string name="lesson_end_words_none">None are in your cards yet</string>
     <string name="lesson_end_words_add">Add %1$d</string>
     <string name="settings_lesson_rewards">Stars and points</string>
-    <string name="settings_lesson_rewards_summary">Optional stars and points across reviews, lessons, reading, and practice drills. Flashcard scheduling always stays your main focus.</string>
+    <string name="settings_lesson_rewards_summary">Show the stars and points you earn in reviews, lessons, reading, and practice. They don’t change when your cards come back.</string>
     <string name="settings_lesson_cards">Sentences as cards</string>
-    <string name="settings_lesson_cards_help">When you pass a lesson, its key sentences join your new cards, and so do the right sentences of a Common mistake you get wrong. They’re reviewed with your words and take at most a third of a day’s new cards. Turning this off starts no more of them and keeps the ones you’ve started.</string>
+    <string name="settings_lesson_cards_help">When you pass a lesson, its key sentences join your new cards, and so do the right sentences of a Common mistake you get wrong. They’re reviewed with your words and take at most a third of a day’s new cards. When this is off, no more of them are added, and the ones you’ve started stay.</string>
     <string name="settings_lesson_translations">English under lesson sentences</string>
-    <string name="settings_lesson_translations_help">When off, the English stays hidden until you tap Show English, so you can try to understand the French first.</string>
+    <string name="settings_lesson_translations_help">When this is off, the English stays hidden until you tap Show English, so you can try to understand the French first.</string>
     <string name="settings_lesson_typed_gaps">Type the gaps from B1</string>
     <string name="settings_lesson_typed_gaps_help">In B1 lessons and above, type the missing word instead of picking it from a list.</string>
     <string name="stats_rewards_title">Stars and points</string>
     <string name="stats_rewards_breakdown">Reviews, lessons, reading, Le or la, conjugation, and drills</string>
     <string name="today_easier_pick">Pick from a list</string>
     <string name="pick_title">Pick easier words</string>
-    <string name="pick_intro">Every word below your level that you haven’t sorted yet. Tick the ones you want, then choose what to do with them.</string>
-    <string name="pick_intro_known">The %1$s words you haven’t sorted yet. Untick any you want to learn, then choose “I know them”.</string>
+    <string name="pick_intro">Every word below your level that you haven’t sorted yet. Choose the ones you want, then what to do with them.</string>
+    <string name="pick_intro_known">The %1$s words you haven’t sorted yet. Deselect any you want to learn, then choose “I know them”.</string>
     <string name="pick_search">Find a word</string>
     <string name="pick_all_levels">All</string>
     <string name="pick_select_all">Select all</string>
-    <string name="pick_clear">Clear</string>
+    <string name="pick_clear">Clear all</string>
     <string name="pick_learn">Learn</string>
     <string name="pick_known">I know them</string>
     <string name="pick_hide">Don’t show again</string>
@@ -1794,7 +1799,7 @@
     <string name="settings_mark_words">Underline words to learn</string>
     <string name="settings_mark_words_summary">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations, and reading. Tap any word to see what it means.</string>
     <string name="settings_auto_mark_readings">Mark texts as read at the end</string>
-    <string name="settings_auto_mark_readings_help">A text counts as read once you scroll to the bottom of it. Turn this off to mark texts yourself with the check mark.</string>
+    <string name="settings_auto_mark_readings_help">A text counts as read once you scroll to the bottom of it. Turn this off to mark texts as read yourself.</string>
     <string name="grammar_word_tag">Grammar word</string>
     <string name="grammar_word_open_card">Open my card</string>
     <string name="word_add">Add to my cards</string>
@@ -1832,13 +1837,14 @@
     <string name="links_lessons">Lessons on this</string>
     <string name="links_where_used">Where you’ll meet it</string>
     <string name="links_practise">Practise it</string>
+    <string name="links_more_practice">More practice</string>
     <string name="links_taught_in">Lessons that teach it</string>
     <string name="links_conjugation_tenses">Conjugation: %1$s</string>
     <string name="info_about">About %1$s</string>
     <string name="info_settings">Settings</string>
     <string name="info_settings_elsewhere">These are also in Settings.</string>
     <string name="info_lessons_title">Lessons</string>
-    <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Tap a word in an example to see what it means and add it to your new cards. “Practise it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
+    <string name="info_lessons_body">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you know, but every lesson is open. Tap a word in an example to see what it means and add it to your cards. After the questions, “Practise it” leads to exercises on the same point.</string>
     <string name="info_situations_title">Situations</string>
     <string name="info_situations_body">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Tap one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_title">Reading</string>
@@ -1850,7 +1856,7 @@
     <string name="info_gender_title">Le or la?</string>
     <string name="info_gender_body">The endings that give a noun’s gender away, how reliable each one is, and the usual exceptions. The rounds bring back the nouns you missed first.</string>
     <string name="info_topics_title">Topics</string>
-    <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practise it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Stories in Reading link to Arts and culture.</string>
+    <string name="info_topics_body">Word lists by theme, each with how many of its words you have started. Open a topic to see its words, practise it on its own, or put it in focus, which adds its words to your new cards, first or mixed in. Its page also has the lessons and the texts on it.</string>
     <string name="sayit_tab_reading">Reading</string>
     <string name="reading_card_retold">After %1$s, %2$d · %3$d min</string>
     <string name="reading_card_original">%1$s, %2$d · %3$d min</string>
@@ -1861,6 +1867,7 @@
     <string name="reading_byline_retold">Retold in simple French, after %1$s (%2$d)</string>
     <string name="reading_byline_original">Original text: %1$s, %2$s (%3$d)</string>
     <string name="reading_tap_hint">Tap a word for its meaning. Tap the speaker to hear a paragraph.</string>
+    <string name="reading_dash_hint">A dashed line marks the ones you haven’t learned yet.</string>
     <string name="reading_glossary">Words to know</string>
     <string name="reading_questions">Did you understand?</string>
     <string name="reading_questions_help">A few questions on the text, to check you followed it. They don’t change your cards.</string>
@@ -1963,7 +1970,7 @@
     <string name="reading_unread_only">Unread only</string>
     <string name="reading_group_kind">Kind</string>
     <string name="reading_group_form">Form</string>
-    <string name="reading_group_theme">Theme</string>
+    <string name="reading_group_theme">Subject</string>
     <string name="reading_group_from">From</string>
     <string name="reading_group_length">Length</string>
     <string name="reading_kind_retold">Retold</string>
@@ -1988,7 +1995,7 @@
     <string name="reading_from_france">France</string>
     <string name="reading_from_quebec">Québec and Canada</string>
     <string name="reading_length_short">Short</string>
-    <string name="reading_length_long">Long read</string>
+    <string name="reading_length_long">Long</string>
     <string name="reading_sort_suggested">Suggested order</string>
     <string name="reading_sort_shortest">Shortest first</string>
     <string name="reading_sort_author">By author</string>
@@ -2072,7 +2079,7 @@
     <string name="conj_form_added">Card made</string>
     <string name="conj_none_left">No more questions with these tenses. Try other tenses.</string>
     <string name="info_conj_title">Conjugation</string>
-    <string name="info_conj_body">Practice of verb forms in the tenses you pick, with the verbs at your levels, the most common first. A round has 10 or 20 questions, or goes on until you stop. Questions you miss come back a few questions later. A wrong typed answer is explained where the trainer can tell why: another tense, another subject, or the other auxiliary. When you translate, any meaning on the verb’s card counts, and so does another verb that means the same. Nothing here changes your reviews: add a verb, or one of its forms, to study it with spaced repetition. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_conj_body">Practise verb forms in the tenses you pick, with the most common verbs at your levels. A wrong answer is explained when the trainer can tell why. When you translate, any meaning on the verb’s card counts. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="tense_present_help">je parle · I speak, I am speaking</string>
     <string name="tense_passe_compose_help">j’ai parlé · I spoke, I have spoken</string>
     <string name="tense_imparfait_help">je parlais · I was speaking, I used to speak</string>
@@ -2150,7 +2157,7 @@
     <string name="routine_kind_mistakes">Common mistakes rounds</string>
     <string name="routine_kind_situations">Situation phrases practised</string>
     <string name="routine_goal_cards">Cards learned</string>
-    <string name="routine_goal_streak">Days in a row at the daily goal</string>
+    <string name="routine_goal_streak">Days in a row reaching the daily goal</string>
     <string name="routine_goal_lessons">Lessons finished</string>
     <string name="routine_goal_readings">Texts read</string>
     <string name="routine_goal_reviews">Reviews in all</string>
@@ -2239,8 +2246,8 @@
         <item quantity="other">%1$d rounds</item>
     </plurals>
     <plurals name="routine_amount_phrases">
-        <item quantity="one">%1$d phrase</item>
-        <item quantity="other">%1$d phrases</item>
+        <item quantity="one">%1$d situation</item>
+        <item quantity="other">%1$d situations</item>
     </plurals>
     <string name="routine_until_finished">until it’s finished</string>
     <string name="routine_until_read">until you’ve read it</string>
@@ -2255,7 +2262,7 @@
     <string name="routine_label_answers">Right answers</string>
     <string name="routine_label_words">Words</string>
     <string name="routine_label_rounds">Rounds</string>
-    <string name="routine_label_phrases">Phrases</string>
+    <string name="routine_label_phrases">Situations</string>
     <string name="routine_each_day">On each of its days</string>
     <string name="routine_cards_hint">These are the same numbers as in Settings. They stay yours when you change to another routine.</string>
     <string name="routine_about_tense">Every answer in this tense that is right on the first try counts, also when you start Conjugation from Learn.</string>
@@ -2264,7 +2271,7 @@
     <string name="routine_about_lessons">A lesson counts when you finish its exercises.</string>
     <string name="routine_about_texts">A text counts once a day, when you reach its end.</string>
     <string name="routine_about_rounds">A round of Common mistakes counts when you reach its end.</string>
-    <string name="routine_about_phrases">Each phrase counts when you show its answer.</string>
+    <string name="routine_about_phrases">Each situation counts when you show its expressions.</string>
     <string name="routine_about_lesson">It stays on your list until you pass the lesson. Your streak doesn’t wait for it.</string>
     <string name="routine_about_text">It stays on your list until you reach the end of the text. Your streak doesn’t wait for it.</string>
     <string name="routine_about_text_check">It stays on your list until you mark the text as read. Your streak doesn’t wait for it.</string>
@@ -2463,12 +2470,12 @@
     <string name="phrase_ex_gap">Fill the gap</string>
     <string name="phrase_ex_gap_help">An example sentence with the phrase taken out</string>
     <string name="phrase_ex_function">What it does</string>
-    <string name="phrase_ex_function_help">Pick the job it does in a sentence: adding an idea, giving a cause, setting up a contrast… Left off at first from B2 on.</string>
+    <string name="phrase_ex_function_help">Pick the job it does in a sentence: adding an idea, giving a cause, setting up a contrast… Off from B2 unless you change it.</string>
     <string name="phrase_gaps_title">Gaps</string>
     <string name="phrase_gaps_choose">Pick from four</string>
     <string name="phrase_gaps_choose_help">Choose the missing words from four phrases</string>
     <string name="phrase_gaps_type">Type the missing words</string>
-    <string name="phrase_gaps_type_help">Write them as the sentence needs them, so verb forms and agreement count. A synonym from the card counts too. Chosen at first from B2 on.</string>
+    <string name="phrase_gaps_type_help">Write them as the sentence needs them, so verb forms and agreement count. A synonym from the card counts too. On from B2 unless you change it.</string>
     <string name="phrase_levels_title">Levels</string>
     <string name="phrase_levels_help">Pick at least one. Until you change them, they follow your level: yours and the one below.</string>
     <string name="phrase_levels_for">Use the levels for %1$s</string>
@@ -2490,6 +2497,7 @@
     <string name="phrase_sentence_used">The sentence used: %1$s</string>
     <string name="phrase_other_choices">Other choices</string>
     <string name="phrase_choice_gloss">%1$s · %2$s</string>
+    <string name="phrase_choice_yours">Your choice: %1$s (%2$s)</string>
     <string name="phrase_see_results">See results</string>
     <string name="phrase_results_all_right">Every one right first time.</string>
     <string name="phrase_study_all">Add them all</string>
@@ -2529,9 +2537,9 @@
     <string name="link_rephrasing">Explains, specifies, or gives an example</string>
     <string name="link_topic">Brings in or changes the topic</string>
     <string name="link_choice">Offers a choice</string>
-    <string name="info_expressions_body">Practice with the set phrases and idioms in your cards, at the levels you pick. Under Change, you can also pick one family, such as animals or feelings. A round asks what a phrase means, how to say something in French, or which phrase fills the gap in an example. Expressions include idioms, whose meaning isn’t in their words (poser un lapin, to stand someone up). Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
-    <string name="info_constructions_body">Constructions are sentence patterns with a slot to fill, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Under Change, you can also pick one family, such as comparing or making things happen. Gaps you type train the forms they need. Phrases you miss come back at the end of the round, and the results list them so you can practise them again or study them. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
-    <string name="info_linking_body">Linking words join ideas: donc gives a result, cependant sets up a contrast, d’abord puts events in order. A round asks what a linking word means, which one fits a sentence, or what job it does, and the wrong choices are never ones that could also fit. It covers the linking phrases in your cards, the common linking words from the word list, and the small ones taught in lessons. Phrases you miss come back at the end of the round. Nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_expressions_body">Practise the idioms and set phrases in your cards: what they mean, how to say them, and where they fit. An idiom’s meaning isn’t in its words (poser un lapin, to stand someone up). Change lets you pick one family, such as animals or feelings. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_constructions_body">Constructions are patterns you complete, such as avoir beau + infinitive (however much…) or il vaut mieux + infinitive (it’s better to). Typing the gaps practises the forms they need. Change lets you pick one family, such as comparing. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
+    <string name="info_linking_body">Linking words join ideas: donc gives a result, cependant sets up a contrast, d’abord puts events in order. A round asks what one means, which one fits, or what job it does. What you miss comes back, and nothing here changes your reviews. Every 20 right answers on the first try earn a star.</string>
     <string name="settings_types_help">Expressions include idioms. Constructions are patterns with a slot to fill (il vaut mieux + infinitive). Linking words join ideas (donc, cependant).</string>
     <string name="phrase_blank" translatable="false">_____</string>
     <plurals name="phrase_count">
@@ -2566,9 +2574,9 @@
     <string name="tour_settings_body_click">Change your level, pace, colours, sounds, and reminders, back up your progress, or replay this tour.\n\nThe Go menu and its shortcuts move between pages.</string>
     <string name="lesson_tap_hint_click">Click any French word to see what it means.</string>
     <string name="lesson_build_tap_click">Click the words below to build the sentence.</string>
-    <string name="settings_lesson_translations_help_click">When off, the English stays hidden until you click Show English, so you can try to understand the French first.</string>
+    <string name="settings_lesson_translations_help_click">When this is off, the English stays hidden until you click Show English, so you can try to understand the French first.</string>
     <string name="settings_mark_words_summary_click">A dashed line under words at or above your level that you haven’t learned yet, in lessons, situations, and reading. Click any word to see what it means.</string>
-    <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you already know, but every lesson is open. Click a word in an example to see what it means and add it to your new cards. “Practise it”, after the questions, opens Conjugation in the lesson’s tenses, Le or la, a trainer that starts with the lesson’s own phrases, or the words of a topic, without changing your choices there.</string>
+    <string name="info_lessons_body_click">Each lesson is about something you’ll want to say. Read the idea and the examples, listen to them, then practise. The next one is chosen for your level and the words you know, but every lesson is open. Click a word in an example to see what it means and add it to your cards. After the questions, “Practise it” leads to exercises on the same point.</string>
     <string name="info_situations_body_click">Ways to say the same thing, from formal to casual, grouped by what you want to do: thank someone, disagree, change the subject. Click one to open it, or add it to your new cards. The drill describes a moment: think of what you would say, then compare it with the expressions that fit.</string>
     <string name="info_reading_body_click">Stories, poems, speeches, essays, and laws that anyone may share, from A1 to C2. The easier levels have retellings in simple French and everyday texts written for OuiLearn; from B2, and for a few short texts at B1, you read the originals. Long texts are read a page at a time, and Reading remembers where you stopped. Listen reads a text aloud, one paragraph at a time. Click any word for its meaning, gender, and formality (register), and add it to your new cards. The translation button shows the English under each paragraph.</string>
     <string name="reading_tap_hint_click">Click a word for its meaning. Click the speaker to hear a paragraph.</string>
@@ -2634,7 +2642,7 @@
     <string name="offer_level_stay">Stay at %1$s</string>
     <string name="offer_known_title">You seem to know the %1$s words</string>
     <string name="offer_known_body">You knew the last ten straight away. Mark the rest as known?</string>
-    <string name="offer_known_dialog">The next page lists the %1$s words left, all ticked. Untick any you want to learn, then choose “I know them”. Known words still come back every few months.</string>
+    <string name="offer_known_dialog">The next page lists the %1$s words left, all selected. Deselect any you want to learn, then choose “I know them”. Known words still come back every few months.</string>
     <string name="offer_known_show">Show the words</string>
     <string name="offer_known_keep">Keep checking them</string>
     <string name="unsaved_body">Not saved yet. Your device may be out of space. Keep OuiLearn open.</string>
@@ -2685,7 +2693,7 @@
     <string name="list_mine">A card of my own</string>
     <string name="list_out">Leave it out</string>
     <string name="list_checking">Checking your list…</string>
-    <string name="list_ignored">You chose not to see this word again. Tick it to bring it back.</string>
+    <string name="list_ignored">You chose not to see this word again. Select it to bring it back.</string>
     <plurals name="list_add">
         <item quantity="one">Add %1$d card</item>
         <item quantity="other">Add %1$d cards</item>
@@ -2700,6 +2708,7 @@
         <item quantity="other">%1$d lines still need an answer.</item>
     </plurals>
     <string name="list_all_among">There’s nothing to add. These words are among your cards already.</string>
+    <string name="list_back">Back to the list</string>
     <string name="list_too_many">This list has %1$s lines. The most is %2$s, so add it in parts.</string>
     <string name="list_too_long">This list has %1$s characters. The most is %2$s, so add it in parts.</string>
     <plurals name="list_left_out">

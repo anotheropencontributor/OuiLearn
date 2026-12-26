@@ -142,7 +142,7 @@ class LessonRoundsTest : RoundTests() {
             press("Next")
             waitForIdle()
             type("manqué")
-            assertTrue(texts().any { it.startsWith("Also correct: manqué") }, "${texts()}")
+            assertTrue(texts().any { it.startsWith("Also right: manqué") }, "${texts()}")
             assertFalse(shows("Count it as right"))
             assertFalse(texts().any { it.startsWith("You answered") })
         }
@@ -158,7 +158,7 @@ class LessonRoundsTest : RoundTests() {
             assertTrue(shows("One to look at again"))
             waitUntil(timeoutMillis = 30_000) { shows("Start the next lesson") }
             assertTrue(shows("Next for you"))
-            assertTrue(shows("Practise again"))
+            assertTrue(shows("Another round"))
             assertTrue(shows("Done"))
             waitUntil(timeoutMillis = 30_000) { texts().any { it.endsWith("sentences join your cards") } }
             press("Start the next lesson")
@@ -175,7 +175,7 @@ class LessonRoundsTest : RoundTests() {
             waitUntil(timeoutMillis = 30_000) { shows("Next lesson") }
             assertTrue(shows("Start practising"))
             assertTrue(shows("Practise the passé composé"), "${texts()}")
-            assertTrue(shows("Practise again"))
+            assertTrue(shows("Another round"))
             assertFalse(shows("Start the next lesson"))
         }
     }

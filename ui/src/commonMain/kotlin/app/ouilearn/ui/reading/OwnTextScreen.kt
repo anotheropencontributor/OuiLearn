@@ -13,6 +13,7 @@ package app.ouilearn.ui.reading
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -56,6 +57,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
@@ -383,24 +385,45 @@ private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onD
                         Beside(vm, id, onDone, onRoutine, Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true })
                     }
                 } else {
-                    val scroll = rememberScrollState()
-                    Column(modifier) {
-                        ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
-                            Column(
-                                Modifier.fillMaxSize().verticalScroll(scroll).padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = Spacing.xl),
-                                verticalArrangement = Arrangement.spacedBy(Spacing.l),
-                            ) { Fields(vm, lines = NARROW_LINES) }
-                        }
-                        Foot {
+                    FieldsOverFoot(
+                        modifier,
+                        foot = {
                             FormButton(vm, id, Modifier.fillMaxWidth(), onDone, onRoutine)
                             if (id == null) Quiet(stringResource(Res.string.own_stays), align = TextAlign.Center)
-                        }
-                    }
+                        },
+                    ) { Fields(vm, lines = NARROW_LINES) }
                 }
             }
         }
     }
 }
+
+/** A narrow page of [fields] with a [foot]. The foot comes after them in what scrolls where it would leave them no room. */
+@Composable
+internal fun FieldsOverFoot(modifier: Modifier, foot: @Composable ColumnScope.() -> Unit, fields: @Composable ColumnScope.() -> Unit) {
+    val scroll = rememberScrollState()
+    BoxWithConstraints(modifier) {
+        val stays = footStays()
+        Column(Modifier.fillMaxSize()) {
+            ScrollCueBox(scroll, MaterialTheme.colorScheme.background, Modifier.weight(1f).fillMaxWidth()) {
+                // The fields keep their place here either way, or the one being typed in would lose the keyboard that made the page low.
+                Column(Modifier.fillMaxSize().verticalScroll(scroll)) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(start = Spacing.l, end = Spacing.l, top = Spacing.s, bottom = if (stays) Spacing.xl else Spacing.s),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.l),
+                        content = fields,
+                    )
+                    if (!stays) Foot(content = foot)
+                }
+            }
+            if (stays) Foot(content = foot)
+        }
+    }
+}
+
+/** Whether the page is tall enough for its foot to stay in view, which it isn't with the keyboard up at a large text size. */
+@Composable
+internal fun BoxWithConstraintsScope.footStays(): Boolean = maxHeight / LocalDensity.current.fontScale >= LOW_PAGE
 
 /** What stands at the foot of the page, under what scrolls. */
 @Composable
@@ -652,4 +675,7 @@ private fun AddButtons(vm: OwnTextViewModel, text: OwnText, panel: Boolean, onDo
 
 private val WIDEST = 1_200.dp
 private const val NARROW_LINES = 10
+
+/** A page lower than this, at the usual text size, keeps nothing at its foot: the keyboard leaves about 300 dp of a phone. */
+private val LOW_PAGE = 260.dp
 private const val WIDE_LINES = 16

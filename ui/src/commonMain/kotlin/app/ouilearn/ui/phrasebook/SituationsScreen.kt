@@ -67,11 +67,11 @@ import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.ScrollToTopOnReselect
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.tabPageBottom
-import app.ouilearn.ui.components.readAs
 import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.mistakes.BackBar
@@ -216,18 +216,13 @@ private fun Situations(
                     items(inFolder, key = { it.id }) { s ->
                         Panel(onClick = { onOpen(s.id) }, modifier = Modifier.fillMaxWidth(), open = s.id == shown) {
                             Column(Modifier.padding(16.dp)) {
-                                Row {
-                                    Text(fr(s.title(french)), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                                    Spacer(Modifier.width(12.dp))
-                                    val count = b.counts[s.id] ?: 0
-                                    val spoken = pluralStringResource(Res.plurals.phrasebook_expression_count, count, count)
-                                    Text(
-                                        "$count",
-                                        style = MaterialTheme.typography.labelLarge,
-                                        color = MaterialTheme.colorScheme.primary,
-                                        modifier = Modifier.readAs(spoken),
-                                    )
-                                }
+                                WholeText(fr(s.title(french)), style = MaterialTheme.typography.titleMedium)
+                                val count = b.counts[s.id] ?: 0
+                                Text(
+                                    pluralStringResource(Res.plurals.phrasebook_expression_count, count, count),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                                 Spacer(Modifier.height(4.dp))
                                 Text(fr(s.prompt(french)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
@@ -259,7 +254,7 @@ private fun FolderHeader(title: String, count: Int, open: Boolean, onToggle: () 
             Spacer(Modifier.width(12.dp))
             // The count goes under the title, so a long title has the row's width at large text sizes.
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.typography.titleMedium)
+                WholeText(title, MaterialTheme.typography.titleMedium)
                 Text(
                     pluralStringResource(Res.plurals.phrasebook_folder_count, count, count),
                     style = MaterialTheme.typography.bodySmall,
@@ -291,7 +286,7 @@ private fun Shortcut(
         ) {
             Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall)
+                WholeText(title, MaterialTheme.typography.titleSmall)
                 Text(
                     body,
                     style = MaterialTheme.typography.bodySmall,

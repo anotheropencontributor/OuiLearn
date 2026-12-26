@@ -102,7 +102,7 @@ import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.unfolds
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.learn_search
+import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.lesson_stars
 import app.ouilearn.ui.res.lessons_done
 import app.ouilearn.ui.res.lessons_hide_done
@@ -237,7 +237,7 @@ fun LessonsList(onSearch: () -> Unit, onOpen: (String) -> Unit, contentPadding: 
                 contentPadding = contentPadding,
                 verticalArrangement = Arrangement.spacedBy(CARD_GAP),
             ) {
-                item(key = "search") { SearchDoor(stringResource(Res.string.learn_search), onSearch) }
+                item(key = "search") { SearchDoor(stringResource(Res.string.browse_home_search), onSearch) }
                 item(key = "levels") { LevelChips(level, onPick = { picked = it.name }, maxWidth = Dp.Infinity) }
                 // Only the level matters here; what to do about easier words is Today's.
                 (offer as? Offer.HigherLevel)?.let { item(key = "offer") { OfferRow(it, vm.offers, onShowWords = {}) } }

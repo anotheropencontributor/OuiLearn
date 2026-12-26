@@ -75,6 +75,7 @@ import app.ouilearn.data.db.LevelProgress
 import app.ouilearn.ui.WordsRoute
 import app.ouilearn.ui.browse.WordGroup
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.WordMenu
@@ -84,6 +85,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.inWords
 import app.ouilearn.ui.components.labelWidths
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readAs
@@ -258,7 +260,8 @@ private fun TextLink(text: String, open: Boolean, onClick: () -> Unit) {
 /**
  * A level's share as a bar: what is done in the main colour, then what is [learning] in a paler one, so
  * words that are on their way show too. The numbers take [room], the same on every line, so the bars
- * are as long as each other. [grown] is how far the bars have grown as the page opens.
+ * are as long as each other. With large text, which would leave a bar only a few dp, it goes under them.
+ * [grown] is how far the bars have grown as the page opens.
  */
 @Composable
 internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room: Dp, onOpen: (() -> Unit)? = null, grown: () -> Float) {
@@ -267,6 +270,18 @@ internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room:
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     val share = stringResource(Res.string.progress_share, grouped(done), grouped(total))
     val spoken = "$level, $share" + if (learning > 0) ", " + stringResource(Res.string.progress_learning, grouped(learning)) else ""
+    val bar = @Composable { modifier: Modifier ->
+        Canvas(modifier.height(8.dp).clip(CircleShape)) {
+            drawRect(track)
+            if (total == 0) return@Canvas
+            // Even one word shows, as wide as the bar is high.
+            fun width(n: Int) = if (n == 0) 0f else (size.width * n / total * grown()).coerceAtLeast(size.height).coerceAtMost(size.width)
+            // Next to a bar that short, the paler part still has to show.
+            if (learning > 0) drawRect(pale, size = Size(maxOf(width(done + learning), width(done) + size.height / 2), size.height))
+            drawRoundRect(fill, size = Size(width(done), size.height), cornerRadius = CornerRadius(size.height / 2))
+        }
+    }
+    val large = largeText()
     Row(
         if (onOpen == null) {
             Modifier.fillMaxWidth().readAs(spoken)
@@ -276,17 +291,20 @@ internal fun LevelRow(level: String, done: Int, learning: Int, total: Int, room:
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
-        Text(level, style = MaterialTheme.typography.labelLarge, modifier = Modifier.widthIn(min = 28.dp))
-        Canvas(Modifier.weight(1f).height(8.dp).clip(CircleShape)) {
-            drawRect(track)
-            if (total == 0) return@Canvas
-            // Even one word shows, as wide as the bar is high.
-            fun width(n: Int) = if (n == 0) 0f else (size.width * n / total * grown()).coerceAtLeast(size.height).coerceAtMost(size.width)
-            // Next to a bar that short, the paler part still has to show.
-            if (learning > 0) drawRect(pale, size = Size(maxOf(width(done + learning), width(done) + size.height / 2), size.height))
-            drawRoundRect(fill, size = Size(width(done), size.height), cornerRadius = CornerRadius(size.height / 2))
+        val name = @Composable { modifier: Modifier -> Text(level, style = MaterialTheme.typography.labelLarge, modifier = modifier) }
+        val numbers = @Composable { modifier: Modifier ->
+            Text(share, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End, modifier = modifier)
         }
-        Text(share, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End, modifier = Modifier.width(room))
+        if (large) {
+            Column(Modifier.weight(1f).padding(vertical = Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                EndOrUnder(end = { numbers(Modifier) }) { name(Modifier) }
+                bar(Modifier.fillMaxWidth())
+            }
+        } else {
+            name(Modifier.widthIn(min = 28.dp))
+            bar(Modifier.weight(1f))
+            numbers(Modifier.width(room))
+        }
         if (onOpen != null) Chevron()
     }
 }

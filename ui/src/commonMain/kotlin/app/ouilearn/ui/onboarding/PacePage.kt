@@ -43,6 +43,7 @@ import app.ouilearn.ui.res.setup_done_later
 import app.ouilearn.ui.res.setup_done_soon
 import app.ouilearn.ui.res.setup_go
 import app.ouilearn.ui.res.setup_pace
+import app.ouilearn.ui.res.setup_pace_line
 import app.ouilearn.ui.res.setup_remind
 import app.ouilearn.ui.res.setup_remind_at
 import app.ouilearn.ui.res.setup_remind_open
@@ -83,6 +84,7 @@ internal fun PacePage(
                 Pace.Intense -> stringResource(Res.string.pace_intense) to stringResource(Res.string.pace_intense_summary)
             }
         }
+        Text(stringResource(Res.string.setup_pace_line), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = Spacing.s))
         SetupGap()
         val at = timeOfDay(Settings().reminderMinutes)
         Row(

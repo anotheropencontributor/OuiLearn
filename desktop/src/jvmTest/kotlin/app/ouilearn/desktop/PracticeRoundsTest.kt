@@ -12,7 +12,9 @@
 package app.ouilearn.desktop
 
 import androidx.compose.foundation.layout.Row
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -85,7 +87,7 @@ class PracticeRoundsTest : RoundTests() {
                 press(if (masculine) "Masculine" else "Feminine")
                 waitForIdle()
                 assertTrue(shows(if (wrong) "Not quite" else "Right"), "$place $term ${texts()}")
-                assertEquals(wrong && !again, shows("This one will come back later in the round."))
+                assertEquals(wrong && !again, shows("This one comes back later."))
                 if (!again && wrong) missed += question.id
                 if (!again && !wrong) right++
                 asked += question.id
@@ -372,7 +374,7 @@ class PracticeRoundsTest : RoundTests() {
         waitUntil(timeoutMillis = 30_000) { shows("1 of 10") }
         press("Show answer")
         waitForIdle()
-        assertTrue(shows("Not quite"))
+        assertTrue(shows("Here’s the answer") && !shows("Not quite"))
         assertEquals(0, container.activityProgress.totals.value.conjugationRight)
         // The link to the lesson shows once the lessons are read, which can be after the answer.
         val link = "See the lesson on this tense"
@@ -419,7 +421,7 @@ class PracticeRoundsTest : RoundTests() {
 
     /** A verb opened from the search is the only one asked, also after the app was closed, and leaves the learner's own result alone. */
     @Test
-    fun aRoundWithOneVerbAsksOnlyThatVerb() = play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+    fun aRoundWithOneVerbAsksOnlyThatVerb() = pastThePresent({ ConjugationScreen(onBack = {}, verb = "finir") }) {
         waitUntil(timeoutMillis = 60_000) { shows("1 of 10") }
         assertTrue(shows("finir"), "${texts()}")
         leaveAndComeBack(closed = true)
@@ -441,7 +443,18 @@ class PracticeRoundsTest : RoundTests() {
 
     /** « falloir » has one form in each of an A1 learner's three tenses, so the round has three questions, and not the same ones over again. */
     @Test
-    fun aRoundWithOneVerbIsNoLongerThanTheVerbHasForms() = play({ ConjugationScreen(onBack = {}, verb = "falloir") }) {
+    fun aRoundWithOneVerbIsNoLongerThanTheVerbHasForms() = pastThePresent({ ConjugationScreen(onBack = {}, verb = "falloir") }) {
         waitUntil(timeoutMillis = 60_000) { shows("1 of 3") }
+    }
+
+    /** Before the lesson on the present, a round asks for that alone: « finir » has six forms in it. */
+    @Test
+    fun aBeginnersRoundAsksForThePresent() = play({ ConjugationScreen(onBack = {}, verb = "finir") }) {
+        waitUntil(timeoutMillis = 60_000) { shows("1 of 6") }
+    }
+
+    private fun pastThePresent(page: @Composable () -> Unit, test: DesktopComposeUiTest.() -> Unit) {
+        container.lessonProgress.mark("a1-verbs", true)
+        play(page, test = test)
     }
 }

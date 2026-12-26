@@ -19,24 +19,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.PlayCircle
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -54,6 +49,7 @@ import app.ouilearn.ui.components.GroupHeading
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.LocalWideLayout
 import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PanelButtons
 import app.ouilearn.ui.components.PlaceDivider
 import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.ScrollCueBox
@@ -67,6 +63,7 @@ import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.practiceLinks
+import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.readWhole
 import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.res.Res
@@ -74,7 +71,9 @@ import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.practice_listening
 import app.ouilearn.ui.res.practice_phrases
 import app.ouilearn.ui.res.practice_suggested
+import app.ouilearn.ui.res.trainer_start
 import app.ouilearn.ui.search.look
+import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -139,22 +138,20 @@ fun PracticeList(onOpen: (Any) -> Unit, onOpenLink: (AppLink) -> Unit, contentPa
 @Composable
 private fun Suggested(lesson: Lesson, onOpenLink: (AppLink) -> Unit) {
     val french = frenchUi()
-    val link = practiceLinks(lesson.practice, emptyList(), french).first()
+    val link = practiceLinks(lesson.practice).first()
     val colors = MaterialTheme.colorScheme
-    Card(
-        onClick = { onOpenLink(link) },
-        shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(colors.secondaryContainer, colors.onSecondaryContainer),
-        border = panelOutline(),
-        modifier = Modifier.fillMaxWidth().semantics { role = Role.Button },
-    ) {
-        Row(Modifier.padding(Spacing.l), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(Res.string.practice_suggested), style = MaterialTheme.typography.bodyMedium)
-                Text(fr(lesson.title(french)), style = MaterialTheme.typography.titleMedium)
-                Text(link.label, style = MaterialTheme.typography.bodyMedium)
+    Surface(color = colors.secondaryContainer, contentColor = colors.onSecondaryContainer, shape = MaterialTheme.shapes.large, border = panelOutline()) {
+        Column(Modifier.fillMaxWidth().padding(Spacing.l), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(Res.string.practice_suggested), style = MaterialTheme.typography.labelLarge)
+            Text(
+                fr(lesson.title(french)),
+                style = MaterialTheme.typography.headlineSmall.copy(fontFamily = LocalCardFont.current),
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(link.label, style = MaterialTheme.typography.bodyMedium)
+            PanelButtons(Modifier.padding(top = Spacing.s)) {
+                Button(onClick = { onOpenLink(link) }, shapes = pressShapes(), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.trainer_start)) }
             }
-            Icon(Icons.Outlined.PlayCircle, contentDescription = null, modifier = Modifier.size(40.dp))
         }
     }
 }

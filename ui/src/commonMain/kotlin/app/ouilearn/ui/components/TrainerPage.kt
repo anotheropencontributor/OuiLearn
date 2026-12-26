@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.Settings
 import app.ouilearn.data.StudyDay
@@ -168,7 +169,12 @@ fun TrainerCard(
     Surface(Modifier.fillMaxWidth(), MaterialTheme.shapes.large, colors.primaryContainer, colors.onPrimaryContainer, border = panelOutline()) {
         Column(Modifier.padding(horizontal = Spacing.l, vertical = 14.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(stringResource(label), style = MaterialTheme.typography.bodySmall)
-            Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineSmall.linesToSize(),
+                modifier = Modifier.semantics { heading() },
+                autoSize = WholeWords(min = 12.sp, max = MaterialTheme.typography.headlineSmall.fontSize),
+            )
             lines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }
             if (result != null) Text(lastResult(result), style = MaterialTheme.typography.bodyMedium)
             if (problem != null) Text(problem, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = Spacing.xs))

@@ -78,6 +78,7 @@ import app.ouilearn.ui.components.CheckRow
 import app.ouilearn.ui.components.Chevron
 import app.ouilearn.ui.components.ExampleTile
 import app.ouilearn.ui.components.ExampleTileGrid
+import app.ouilearn.ui.components.FrenchHeading
 import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LocalWideLayout
@@ -91,6 +92,7 @@ import app.ouilearn.ui.components.TrainerCard
 import app.ouilearn.ui.components.TrainerHeading
 import app.ouilearn.ui.components.TrainerLayout
 import app.ouilearn.ui.components.TrainerPage
+import app.ouilearn.ui.components.WholeText
 import app.ouilearn.ui.components.answerStyle
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.detailLine
@@ -165,7 +167,8 @@ internal fun ConjugationStart(vm: ConjugationViewModel, padding: PaddingValues, 
     val level by vm.level.collectAsStateWithLifecycle()
     val verbs by vm.verbs.collectAsStateWithLifecycle()
     val written by vm.written.collectAsStateWithLifecycle()
-    val tenses = choices.tensesFor(level)
+    val beginning by vm.beginning.collectAsStateWithLifecycle()
+    val tenses = choices.tensesFor(level, beginning)
     val day = studyToday()
     var lookingUp by rememberSaveable { mutableStateOf(false) }
     // All 17 can be open here, and leave the verb's panel as it is.
@@ -299,7 +302,7 @@ private fun VerbPanel(written: WrittenVerb, tense: VerbTense, second: VerbTense?
     NotePanel(
         french = {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.m), itemVerticalAlignment = Alignment.CenterVertically) {
-                FrenchText(fr(verb.infinitive), MaterialTheme.typography.titleLarge.copy(fontFamily = LocalCardFont.current), answered = true)
+                FrenchHeading(fr(verb.infinitive))
                 if (second != null) Text(meaning, style = MaterialTheme.typography.bodyMedium, color = quiet)
             }
         },
@@ -408,7 +411,7 @@ private fun VerbSheet(verbs: List<ConjugationVerb>, onDismiss: () -> Unit, onOpe
                 items(found, key = { it.id }) { verb ->
                     PressRow({ onOpen(verb.id) }, Modifier.padding(horizontal = Spacing.xs)) {
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(fr(verb.infinitive), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+                            WholeText(fr(verb.infinitive), style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
                             Text(en(verb.gloss), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         Chevron()
@@ -433,7 +436,8 @@ internal fun findVerbs(verbs: List<ConjugationVerb>, query: String): List<Conjug
 internal fun ConjugationSetupPage(vm: ConjugationViewModel) {
     val choices by vm.choices.collectAsStateWithLifecycle()
     val level by vm.level.collectAsStateWithLifecycle()
-    val tenses = choices.tensesFor(level)
+    val beginning by vm.beginning.collectAsStateWithLifecycle()
+    val tenses = choices.tensesFor(level, beginning)
     val verbs by vm.verbs.collectAsStateWithLifecycle()
     SetupPage(
         ready = !verbs.isNullOrEmpty(),
@@ -449,7 +453,7 @@ internal fun ConjugationSetupPage(vm: ConjugationViewModel) {
                 vm.update { it.copy(tenses = if (on) tenses + tense else tenses - tense, tensesPicked = true) }
             }
         }
-        if (choices.tensesPicked && tenses != ConjugationDrill.defaultTenses(level)) {
+        if (choices.tensesPicked && tenses != ConjugationDrill.defaultTenses(level, beginning)) {
             TextButton(
                 onClick = { vm.update { it.copy(tensesPicked = false) } },
                 modifier = Modifier.heightIn(min = 48.dp),

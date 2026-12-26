@@ -219,11 +219,14 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
     val later = ui.textsForLater
     val daily = ReadingLibrary.daily(ui.texts, level, read)
         .filter { it.id !in started && it.id !in later && ui.totals.readingDates[it.id]?.let(studyDay::dayNumber) != ui.day }
-    fun text(after: Int = 0) = daily.getOrNull((ui.day + after).mod(daily.size.coerceAtLeast(1)))
+    val done = lessons.done.size + read.size
+    // The first texts of all are the ones the library starts with.
+    val first = if (NextStep.beginning(level, done)) daily.take(FIRST_TEXTS) else daily
+    fun text(after: Int = 0) = first.getOrNull((ui.day + after).mod(first.size.coerceAtLeast(1)))
     val drill = NextStep.practice(lessons.lessons, ui.finished)?.let { Drill.of(it.practice) } ?: Drill(RoutineKind.LeOuLa)
 
     val byTurns = listOfNotNull(nextLesson?.let { Step.ToLesson(it) }, text()?.let { Step.ToText(it) })
-        .let { if (NextStep.textDay(level, ui.day)) it.asReversed() else it }
+        .let { if (NextStep.textDay(level, ui.day, done)) it.asReversed() else it }
     val short = daily.takeIf { back?.firstDay == true }.orEmpty()
         .filter { it.level == level && it.minutes <= SHORT_MINUTES && it.id !in read }
         .let { texts -> texts.getOrNull(ui.day.mod(texts.size.coerceAtLeast(1))) }
@@ -262,6 +265,9 @@ fun todaySteps(ui: StepsUi, wide: Boolean, back: BackFromBreak? = null): TodaySt
 
 /** The longest a text to get back into French takes. */
 private const val SHORT_MINUTES = 2
+
+/** How many texts take turns for someone who has barely begun. */
+private const val FIRST_TEXTS = 3
 
 private fun otherDrill(drill: Drill): Drill =
     if (drill.kind == RoutineKind.LeOuLa) Drill(RoutineKind.Conjugation) else Drill(RoutineKind.LeOuLa)

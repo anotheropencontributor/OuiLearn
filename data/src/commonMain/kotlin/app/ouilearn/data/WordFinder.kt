@@ -84,21 +84,23 @@ class WordFinder internal constructor(private val db: OuiDatabase, private val c
     }
 
     /**
-     * An unread text of [level] that uses at least [FEWEST_WORDS] of the words just studied, the one with the
-     * most of them, or null when none does. Of those with as many, one that isn't about the other region
-     * than the learner's [region] comes first. The words that most texts of the level have are no reason to read one.
+     * An unread text of [level] that uses at least [FEWEST_WORDS] of the words just studied, or null when none
+     * does. The two with the most of them take turns by the [day], so one that is left unread doesn't come
+     * back each time. A text about the other region than the learner's [region] has no turn while another has as
+     * many of the words. The words that most texts of the level have are no reason to read one.
      */
-    suspend fun textWith(words: Set<String>, level: Level, read: Set<String>, region: Region): SuggestedText? {
+    suspend fun textWith(words: Set<String>, level: Level, read: Set<String>, region: Region, day: Long): SuggestedText? {
         if (words.size < FEWEST_WORDS) return null
         val texts = textsAt(level)
         val unread = texts.filter { it.id !in read }.ifEmpty { return null }
         val uses = levelUses(level)
         val ids = texts.mapTo(HashSet()) { it.id }
         val found = words.map { word -> uses.of(word).filter { it in ids } }.filter { it.size <= texts.size / 2 }.flatten().groupingBy { it }.eachCount()
-        val most = unread.maxOf { found[it.id] ?: 0 }
-        val text = checkNotNull(ReadingLibrary.next(unread.filter { (found[it.id] ?: 0) == most }, level, read, region))
-        val count = found[text.id] ?: 0
-        return if (count < FEWEST_WORDS) null else SuggestedText(text, count)
+        val suited = unread.map { SuggestedText(it, found[it.id] ?: 0) }.filter { it.words >= FEWEST_WORDS }.sortedByDescending { it.words }
+        val (own, other) = suited.partition { ReadingLibrary.suits(it.text, region) }
+        val most = own.firstOrNull()?.words ?: 0
+        val best = suited.filter { it !in other || it.words > most }.take(2)
+        return best.getOrNull(day.mod(best.size.coerceAtLeast(1)))
     }
 
     /** Reads the texts that [textWith] chooses from ahead of time, unless the learner has read them all. */

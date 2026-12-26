@@ -200,29 +200,29 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 ## Topics, for `topic`
 
 - `people` | Introducing yourself and others | Names, age, nationality, family, looks, and personality.
-- `daily` | Daily life and routine | The time of day, the week, getting up, chores and habits.
-- `dates` | Dates, numbers and measures | Months, years, counting, amounts, weights and sizes.
-- `colours` | Colours and shapes | Colours, light and dark shades, shapes and sizes.
-- `town` | In town and finding the way | Places in town, asking the way and following directions.
-- `shopping` | Shopping and services | Shops, sizes, paying and returns, clothes, the post office and repairs.
+- `daily` | Daily life and routine | The time of day, the week, getting up, chores, and habits.
+- `dates` | Dates, numbers, and measures | Months, years, counting, amounts, weights, and sizes.
+- `colours` | Colours and shapes | Colours, light and dark shades, shapes, and sizes.
+- `town` | In town and finding the way | Places in town, asking the way, and following directions.
+- `shopping` | Shopping and services | Shops, sizes, paying and returns, clothes, the post office, and repairs.
 - `weather` | Weather and seasons | The forecast, rain and sun, heat and cold, and the four seasons.
-- `leisure` | Sport and free time | Sports, games, hobbies, going out and holidays.
-- `work` | Work and careers | Jobs, the office, meetings, contracts and job hunting.
-- `health` | Health and medicine | The body, symptoms and illnesses, seeing a doctor, the pharmacy and the hospital.
-- `travel` | Travel and transport | Trains, planes, hotels, directions and getting around.
-- `food` | Food and cooking | Meals, shopping for food, recipes and restaurants.
-- `housing` | Home and housing | Renting, moving, rooms and fixing things at home.
-- `money` | Money and banking | Bank accounts, payments, loans, budgets and taxes.
+- `leisure` | Sport and free time | Sports, games, hobbies, going out, and holidays.
+- `work` | Work and careers | Jobs, the office, meetings, contracts, and job hunting.
+- `health` | Health and medicine | The body, symptoms and illnesses, seeing a doctor, the pharmacy, and the hospital.
+- `travel` | Travel and transport | Trains, planes, hotels, directions, and getting around.
+- `food` | Food and cooking | Meals, shopping for food, recipes, and restaurants.
+- `housing` | Home and housing | Renting, moving, rooms, and fixing things at home.
+- `money` | Money and banking | Bank accounts, payments, loans, budgets, and taxes.
 - `law` | Law and paperwork | Paperwork, rights, crime, the courts, and official procedures.
-- `tech` | Technology and the internet | Phones, computers, apps, accounts and online life.
-- `environment` | Nature and the environment | Climate, pollution, recycling and the natural world.
-- `animals` | Animals | Pets, farm animals, wild animals, birds and insects.
-- `politics` | Politics and institutions | Elections, parliaments and government in France, Québec and Canada, and the words of political debate.
-- `emotions` | Feelings and relationships | Moods, emotions, friendship, love and conflict.
-- `education` | School and studies | School, university, exams and learning.
+- `tech` | Technology and the internet | Phones, computers, apps, accounts, and online life.
+- `environment` | Nature and the environment | Climate, pollution, recycling, and the natural world.
+- `animals` | Animals | Pets, farm animals, wild animals, birds, and insects.
+- `politics` | Politics and institutions | Elections, parliaments, and government in France, Québec, and Canada, and the words of political debate.
+- `emotions` | Feelings and relationships | Moods, emotions, friendship, love, and conflict.
+- `education` | School and studies | School, university, exams, and learning.
 - `slang` | Slang and modern expressions | Casual French heard among friends today, in France and Québec, with a note on how casual or edgy each one is.
-- `texting` | Texting, abbreviations and online life | Abbreviations, texting shortcuts, short forms like resto and RDV, and words for apps and social media.
-- `news` | In the news | Words that keep coming up in the news: the economy, work, health, migration, climate and technology.
+- `texting` | Texting, short forms, and online life | Abbreviations, texting shortcuts, short forms like resto and RDV, and words for apps and social media.
+- `news` | In the news | Words that keep coming up in the news: the economy, work, health, migration, climate, and technology.
 - `culture` | Arts and culture | Books, theatre, film, music, museums, and the words for talking about a story or a poem.
 
 ## Lessons, for `lesson`

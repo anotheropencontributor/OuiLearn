@@ -50,6 +50,7 @@ import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.mistakes.DrillResult
 import app.ouilearn.data.Autoplay
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.components.AlsoRight
 import app.ouilearn.ui.components.AnswerChoice
 import app.ouilearn.ui.components.AnswerKeys
 import app.ouilearn.ui.components.AnswerLink
@@ -60,6 +61,7 @@ import app.ouilearn.ui.components.FrenchText
 import app.ouilearn.ui.components.Overview
 import app.ouilearn.ui.components.QuestionPage
 import app.ouilearn.ui.components.RoundOverview
+import app.ouilearn.ui.components.RuleLink
 import app.ouilearn.ui.components.ShowAnswer
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.TypedAnswer
@@ -82,7 +84,6 @@ import app.ouilearn.ui.res.lesson_reply_prompt
 import app.ouilearn.ui.res.lesson_streak
 import app.ouilearn.ui.res.lesson_translate_prompt
 import app.ouilearn.ui.res.mistakes_accent
-import app.ouilearn.ui.res.mistakes_also
 import app.ouilearn.ui.res.mistakes_correct
 import app.ouilearn.ui.res.mistakes_incorrect
 import app.ouilearn.ui.res.mistakes_type_here
@@ -138,6 +139,7 @@ internal fun ExerciseCard(
     onOverruled: () -> Unit,
     onNext: () -> Unit,
     onSpeak: (String) -> Unit,
+    rule: RuleLink? = null,
 ) {
     var result by rememberSaveable(key) { mutableStateOf<DrillResult?>(null) }
     var picked by rememberSaveable(key) { mutableStateOf<String?>(null) }
@@ -171,7 +173,7 @@ internal fun ExerciseCard(
         feedback = {
             result?.let { r ->
                 Feedback(
-                    r, exercise, picked, typedGap, comesBack = !repeat, onSpeak = onSpeak, onNext = onNext,
+                    r, exercise, picked, typedGap, comesBack = !repeat, rule = rule, onSpeak = onSpeak, onNext = onNext,
                     onCountRight = {
                         result = DrillResult.Correct
                         onOverruled()
@@ -197,7 +199,7 @@ internal fun ExerciseCard(
                     ExerciseType.Translate -> Res.string.lesson_translate_prompt
                 },
             ),
-            length = shown.length,
+            asked = shown,
             onListen = if (exercise.type == ExerciseType.Reply) { { onSpeak(exercise.line.orEmpty()) } } else null,
             tags = if (!repeat && !rewarded) null else {
                 {
@@ -325,6 +327,7 @@ private fun Feedback(
     picked: String?,
     typed: Boolean,
     comesBack: Boolean,
+    rule: RuleLink?,
     onSpeak: (String) -> Unit,
     onNext: () -> Unit,
     onCountRight: () -> Unit,
@@ -345,15 +348,15 @@ private fun Feedback(
         ),
         onListen = { onSpeak(exercise.sentence) },
         links = listOfNotNull(overrule),
+        rule = rule,
+        asked = !good && picked.isNullOrBlank(),
     ) {
         if (exercise.type != ExerciseType.Gap || result != DrillResult.Correct) {
             FrenchText(fr(if (exercise.type == ExerciseType.Gap) exercise.answer else exercise.sentence), ExampleStyle.copy(fontFamily = LocalCardFont.current), answered = true)
         }
         if (exercise.type == ExerciseType.Reply) Text(en(exercise.en), style = MaterialTheme.typography.bodySmall)
-        if ((typed || !exercise.isChoice) && exercise.accept.isNotEmpty()) {
-            Text(stringResource(Res.string.mistakes_also, exercise.accept.map { fr(it) }.joinToString(" · ")), style = MaterialTheme.typography.bodySmall)
-        }
         exercise.why?.let { Text(fr(it), style = MaterialTheme.typography.bodyMedium) }
+        if (typed || !exercise.isChoice) AlsoRight(exercise.accept.map { fr(it) })
         if (!good && !picked.isNullOrBlank() && (typed || !exercise.isChoice)) {
             Text(stringResource(Res.string.mistakes_you_answered, fr(picked)), style = MaterialTheme.typography.bodySmall)
         }

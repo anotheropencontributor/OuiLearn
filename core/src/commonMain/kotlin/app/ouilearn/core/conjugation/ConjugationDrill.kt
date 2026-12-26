@@ -243,9 +243,10 @@ class ConjugationDrill(
         /**
          * The tenses ticked at first for a learner at [level]: what that level is working on, not
          * what it already knows, so B2 starts past the present. The learner can tick any others.
+         * [beginning] is for someone who hasn't seen a verb's forms yet, and starts A1 with the present.
          */
-        fun defaultTenses(level: Level): Set<VerbTense> = when (level) {
-            Level.A1 -> setOf(VerbTense.Present, VerbTense.FuturProche, VerbTense.PasseRecent)
+        fun defaultTenses(level: Level, beginning: Boolean = false): Set<VerbTense> = when (level) {
+            Level.A1 -> if (beginning) setOf(VerbTense.Present) else setOf(VerbTense.Present, VerbTense.FuturProche, VerbTense.PasseRecent)
             Level.A2 -> setOf(
                 VerbTense.Present, VerbTense.PasseCompose, VerbTense.Imparfait, VerbTense.FuturProche,
                 VerbTense.FuturSimple, VerbTense.PasseRecent, VerbTense.Imperatif,

@@ -113,6 +113,7 @@ import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.centredPage
 import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.isCommandPress
+import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.springProgress
 import app.ouilearn.ui.entry.ReportDialog
@@ -167,6 +168,7 @@ fun StudyScreen(
     onClose: () -> Unit,
     onOpenEntry: (String) -> Unit,
     onOpenText: (String) -> Unit = {},
+    onOpenLesson: (String) -> Unit = {},
     /** Opens another session in this one's place; true to start it with the next batch past the day's limits. */
     onStudyMode: (app.ouilearn.data.StudyMode, Boolean) -> Unit = { _, _ -> },
     /** Words to practise freely, joined by commas, instead of the day's cards. */
@@ -189,7 +191,7 @@ fun StudyScreen(
     // A card has the session's overview beside it. The end of a session and the wait for a
     // learning step are pages of their own, with nothing to put there.
     CentredOverviewFrame(FocusWidth, overview = !state.finished && state.waitingUntil == null) { beside, column ->
-        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onStudyMode)
+        StudyPage(vm, topic, mode, beside, column, onClose, onOpenEntry, onOpenText, onOpenLesson, onStudyMode)
     }
 }
 
@@ -204,6 +206,7 @@ private fun StudyPage(
     onClose: () -> Unit,
     onOpenEntry: (String) -> Unit,
     onOpenText: (String) -> Unit,
+    onOpenLesson: (String) -> Unit,
     onStudyMode: (StudyMode, Boolean) -> Unit,
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -381,7 +384,7 @@ private fun StudyPage(
                 TopAppBar(
                     title = {
                         if (slim) {
-                            if (showCard) SessionLine(done, title)
+                            if (showCard) SessionLine(done, state.remaining, title)
                             return@TopAppBar
                         }
                         // The page's name and the count of cards change places as the overview opens and folds.
@@ -470,7 +473,7 @@ private fun StudyPage(
                             onPractise = vm::practiseSlipped,
                             words = {
                                 SessionWords(state, onOpenEntry)
-                                TextToRead(state, onOpenText)
+                                WhatNext(state, onOpenText, onOpenLesson)
                             },
                         )
                     }
@@ -559,9 +562,9 @@ private fun MenuCheck(label: String, on: Boolean, onToggle: () -> Unit) {
     )
 }
 
-/** How far the session is, in the top bar of a narrow page: a bar and how many cards are [left]. */
+/** How far the session is, in the top bar of a narrow page: a bar and how many cards are [left]. With large text the number stands alone, since the bar has no room for a second line. */
 @Composable
-private fun SessionLine(done: Float, left: String) {
+private fun SessionLine(done: Float, left: Int, words: String) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
         LinearProgressIndicator(
             progress = springProgress(done),
@@ -569,7 +572,13 @@ private fun SessionLine(done: Float, left: String) {
             trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
             drawStopIndicator = {},
         )
-        Text(left, style = MaterialTheme.typography.labelLarge, maxLines = 2, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            if (largeText()) grouped(left) else words,
+            style = MaterialTheme.typography.labelLarge,
+            maxLines = 2,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.semantics { contentDescription = words },
+        )
     }
 }
 

@@ -101,7 +101,7 @@ TOPICS = [
     {
         "id": "daily",
         "title": "Daily life and routine",
-        "summary": "The time of day, the week, getting up, chores and habits.",
+        "summary": "The time of day, the week, getting up, chores, and habits.",
         "title_fr": "Vie quotidienne",
         "summary_fr": "Moments de la journée, semaine, lever, tâches ménagères et habitudes.",
         "words": """journée matin matinée midi après-midi soir soirée nuit heure minute semaine #fin-de-semaine #week-end lundi mardi mercredi jeudi vendredi samedi dimanche
@@ -123,8 +123,8 @@ TOPICS = [
     },
     {
         "id": "dates",
-        "title": "Dates, numbers and measures",
-        "summary": "Months, years, counting, amounts, weights and sizes.",
+        "title": "Dates, numbers, and measures",
+        "summary": "Months, years, counting, amounts, weights, and sizes.",
         "title_fr": "Dates, nombres et mesures",
         "summary_fr": "Mois, années, nombres, quantités, poids et tailles.",
         "words": """mois janvier février mars avril mai juin juillet août septembre octobre novembre décembre année an siècle
@@ -140,7 +140,7 @@ TOPICS = [
     {
         "id": "colours",
         "title": "Colours and shapes",
-        "summary": "Colours, light and dark shades, shapes and sizes.",
+        "summary": "Colours, light and dark shades, shapes, and sizes.",
         "title_fr": "Couleurs et formes",
         "summary_fr": "Couleurs, teintes claires et foncées, formes et tailles.",
         "words": """couleur rouge vert:adjectif jaune noir:adjectif blanc:adjectif bleu:adjectif gris rose:adjectif
@@ -152,7 +152,7 @@ TOPICS = [
     {
         "id": "town",
         "title": "In town and finding the way",
-        "summary": "Places in town, asking the way and following directions.",
+        "summary": "Places in town, asking the way, and following directions.",
         "title_fr": "En ville",
         "summary_fr": "Lieux de la ville, demander son chemin et suivre un itinéraire.",
         "words": """ville rue avenue boulevard place quartier centre mairie église cathédrale gare poste:nom banque pharmacie boulangerie musée parc pont
@@ -175,7 +175,7 @@ TOPICS = [
     {
         "id": "shopping",
         "title": "Shopping and services",
-        "summary": "Shops, sizes, paying and returns, clothes, the post office and repairs.",
+        "summary": "Shops, sizes, paying and returns, clothes, the post office, and repairs.",
         "title_fr": "Achats et services",
         "summary_fr": "Magasins, tailles, paiement et retours, vêtements, la poste et les réparations.",
         "words": """magasin boutique commerce centre vendeur client caisse caissier prix étiquette taille pointure essayer cabine
@@ -267,7 +267,7 @@ TOPICS = [
     {
         "id": "leisure",
         "title": "Sport and free time",
-        "summary": "Sports, games, hobbies, going out and holidays.",
+        "summary": "Sports, games, hobbies, going out, and holidays.",
         "title_fr": "Sport et loisirs",
         "summary_fr": "Sports, jeux, passe-temps, sorties et vacances.",
         "words": """loisir sport football foot tennis natation nager courir course match équipe joueur entraîneur entraînement stade piscine
@@ -327,7 +327,7 @@ TOPICS = [
     {
         "id": "work",
         "title": "Work and careers",
-        "summary": "Jobs, the office, meetings, contracts and job hunting.",
+        "summary": "Jobs, the office, meetings, contracts, and job hunting.",
         "title_fr": "Travail et carrière",
         "summary_fr": "Emplois, bureau, réunions, contrats et recherche d’emploi.",
         "words": """emploi poste entreprise collègue patron salaire réunion entretien candidature embaucher
@@ -441,7 +441,7 @@ TOPICS = [
     {
         "id": "health",
         "title": "Health and medicine",
-        "summary": "The body, symptoms and illnesses, seeing a doctor, the pharmacy and the hospital.",
+        "summary": "The body, symptoms and illnesses, seeing a doctor, the pharmacy, and the hospital.",
         "title_fr": "Santé et médecine",
         "summary_fr": "Le corps, symptômes et maladies, chez le médecin, pharmacie et hôpital.",
         "words": """médecin santé maladie douleur fièvre rhume grippe toux blessure ordonnance médicament pharmacie
@@ -554,7 +554,7 @@ TOPICS = [
     {
         "id": "travel",
         "title": "Travel and transport",
-        "summary": "Trains, planes, hotels, directions and getting around.",
+        "summary": "Trains, planes, hotels, directions, and getting around.",
         "title_fr": "Voyages et transports",
         "summary_fr": "Trains, avions, hôtels, itinéraires et déplacements.",
         "words": """voyage billet gare aéroport vol valise bagage passeport réservation correspondance quai retard
@@ -646,7 +646,7 @@ TOPICS = [
     {
         "id": "food",
         "title": "Food and cooking",
-        "summary": "Meals, shopping for food, recipes and restaurants.",
+        "summary": "Meals, shopping for food, recipes, and restaurants.",
         "title_fr": "Cuisine et alimentation",
         "summary_fr": "Repas, courses, recettes et restaurants.",
         "words": """repas petit-déjeuner déjeuner dîner cuisine recette plat entrée dessert boulangerie épicerie
@@ -738,7 +738,7 @@ TOPICS = [
     {
         "id": "housing",
         "title": "Home and housing",
-        "summary": "Renting, moving, rooms and fixing things at home.",
+        "summary": "Renting, moving, rooms, and fixing things at home.",
         "title_fr": "Logement et maison",
         "summary_fr": "Location, déménagement, pièces et petits travaux.",
         "words": """logement appartement loyer propriétaire locataire bail déménager quartier voisin chambre salon
@@ -817,7 +817,7 @@ TOPICS = [
     {
         "id": "money",
         "title": "Money and banking",
-        "summary": "Bank accounts, payments, loans, budgets and taxes.",
+        "summary": "Bank accounts, payments, loans, budgets, and taxes.",
         "title_fr": "Argent et banque",
         "summary_fr": "Comptes, paiements, prêts, budget et impôts.",
         "words": """argent banque compte monnaie payer dépenser économiser prêt:nom emprunt intérêt dette facture impôt
@@ -925,7 +925,7 @@ TOPICS = [
     {
         "id": "tech",
         "title": "Technology and the internet",
-        "summary": "Phones, computers, apps, accounts and online life.",
+        "summary": "Phones, computers, apps, accounts, and online life.",
         "title_fr": "Technologie et Internet",
         "summary_fr": "Téléphones, ordinateurs, applis, comptes et vie en ligne.",
         "words": """ordinateur portable écran clavier logiciel application fichier télécharger réseau imprimante
@@ -977,7 +977,7 @@ TOPICS = [
     {
         "id": "environment",
         "title": "Nature and the environment",
-        "summary": "Climate, pollution, recycling and the natural world.",
+        "summary": "Climate, pollution, recycling, and the natural world.",
         "title_fr": "Nature et environnement",
         "summary_fr": "Climat, pollution, recyclage et monde naturel.",
         "words": """environnement nature climat réchauffement pollution déchet recycler énergie ressource espèce
@@ -1035,7 +1035,7 @@ TOPICS = [
     {
         "id": "animals",
         "title": "Animals",
-        "summary": "Pets, farm animals, wild animals, birds and insects.",
+        "summary": "Pets, farm animals, wild animals, birds, and insects.",
         "title_fr": "Animaux",
         "summary_fr": "Animaux de compagnie, de la ferme et sauvages, oiseaux et insectes.",
         "words": """animal chien chat:nom chaton cheval jument poney lapin cochon:nom mouton vache:nom veau chèvre poule coq
@@ -1054,7 +1054,7 @@ TOPICS = [
     {
         "id": "politics",
         "title": "Politics and institutions",
-        "summary": "Elections, parliaments and government in France, Québec and Canada, and the words of political debate.",
+        "summary": "Elections, parliaments, and government in France, Québec, and Canada, and the words of political debate.",
         "title_fr": "Politique et institutions",
         "summary_fr": "Élections, parlements et gouvernements en France, au Québec et au Canada, et le vocabulaire du débat politique.",
         "words": """gouvernement élection vote voter député ministre président parti citoyen manifestation réforme
@@ -1159,7 +1159,7 @@ TOPICS = [
     {
         "id": "emotions",
         "title": "Feelings and relationships",
-        "summary": "Moods, emotions, friendship, love and conflict.",
+        "summary": "Moods, emotions, friendship, love, and conflict.",
         "title_fr": "Sentiments et relations",
         "summary_fr": "Humeurs, émotions, amitié, amour et conflits.",
         "words": """heureux triste fâché inquiet fier jaloux déçu gêné colère peur honte fierté confiance ami couple
@@ -1206,7 +1206,7 @@ TOPICS = [
     {
         "id": "education",
         "title": "School and studies",
-        "summary": "School, university, exams and learning.",
+        "summary": "School, university, exams, and learning.",
         "title_fr": "École et études",
         "summary_fr": "École, université, examens et apprentissage.",
         "words": """école lycée université étudiant professeur cours examen note bourse inscription réussir échouer
@@ -1406,7 +1406,7 @@ TOPICS = [
     },
     {
         "id": "texting",
-        "title": "Texting, abbreviations and online life",
+        "title": "Texting, short forms, and online life",
         "summary": "Abbreviations, texting shortcuts, short forms like resto and RDV, and words for apps and social media.",
         "title_fr": "Textos, abréviations et vie en ligne",
         "summary_fr": "Abréviations, raccourcis de texto, formes courtes comme resto et RDV, et mots des applis et des réseaux sociaux.",
@@ -1526,7 +1526,7 @@ TOPICS = [
     {
         "id": "news",
         "title": "In the news",
-        "summary": "Words that keep coming up in the news: the economy, work, health, migration, climate and technology.",
+        "summary": "Words that keep coming up in the news: the economy, work, health, migration, climate, and technology.",
         "title_fr": "Dans l’actualité",
         "summary_fr": "Les mots qui reviennent sans cesse dans l’actualité : économie, travail, santé, migrations, climat et technologie.",
         "words": """économie croissance dette impôt crise bilan grève syndicat retraite chômage immigration réfugié asile

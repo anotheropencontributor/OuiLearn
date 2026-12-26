@@ -54,6 +54,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.lessons.Lesson
+import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.data.Extra
 import app.ouilearn.data.StudyMode
 import app.ouilearn.data.SuggestedText
@@ -77,6 +79,8 @@ import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.rememberEntrance
 import app.ouilearn.ui.components.rememberHaptics
 import app.ouilearn.ui.components.springProgress
+import app.ouilearn.ui.components.studyToday
+import app.ouilearn.ui.frenchUi
 import app.ouilearn.ui.platform.nowMillis
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_done
@@ -84,6 +88,7 @@ import app.ouilearn.ui.res.celebrate_goal
 import app.ouilearn.ui.res.celebrate_more
 import app.ouilearn.ui.res.celebrate_record
 import app.ouilearn.ui.res.celebrate_streak
+import app.ouilearn.ui.res.lesson_next_short
 import app.ouilearn.ui.res.study_batch_done
 import app.ouilearn.ui.res.study_batch_rest
 import app.ouilearn.ui.res.study_done_body
@@ -341,20 +346,37 @@ internal fun SessionWords(state: StudyUiState, onOpenEntry: (String) -> Unit) {
 }
 
 /**
- * A text to read next that uses some of the session's words. It comes in with the page or not at all, so
- * that nothing moves under a finger, and nothing stands here when no unread text at the learner's level fits.
+ * A text to read next that uses some of the session's words, or the next lesson for someone who has barely
+ * begun. It comes in with the page or not at all, so that nothing moves under a finger, and nothing stands
+ * here when no unread text at the learner's level fits.
  */
 @Composable
-internal fun TextToRead(state: StudyUiState, onOpenText: (String) -> Unit) {
+internal fun WhatNext(state: StudyUiState, onOpenText: (String) -> Unit, onOpenLesson: (String) -> Unit) {
     val container = appContainer()
     val totals by container.activityProgress.totals.collectAsStateWithLifecycle(null)
     val read = totals?.readingsDone
+    val level = state.settings.startLevel
+    val day = studyToday()
+    var lesson by remember { mutableStateOf<Lesson?>(null) }
     val found by produceState<SuggestedText?>(null, state.answeredWords, read == null) {
-        value = read?.let {
-            withContext(Dispatchers.Default) {
-                withTimeoutOrNull(TEXT_WAIT_MS) { container.deck.finder.textWith(state.answeredWords, state.settings.startLevel, it, state.settings.region) }
-            }
+        if (read == null) return@produceState
+        val done = container.lessonProgress.finished().keys
+        if (NextStep.beginning(level, done.size + read.size)) {
+            lesson = NextStep.lesson(container.content.lessons().lessons, level, done) { 0f }
+            return@produceState
         }
+        value = withContext(Dispatchers.Default) {
+            withTimeoutOrNull(TEXT_WAIT_MS) { container.deck.finder.textWith(state.answeredWords, level, read, state.settings.region, day) }
+        }
+    }
+    lesson?.let {
+        PageRow(
+            requireNotNull(LinkKind.Lesson.routine?.activity?.icon),
+            fr(it.title(frenchUi())),
+            { onOpenLesson(it.id) },
+            Modifier.entrance(rememberEntrance(3)),
+            detail = stringResource(Res.string.lesson_next_short),
+        )
     }
     val suggested = found ?: return
     PageRow(

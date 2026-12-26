@@ -143,6 +143,9 @@ class AppData(
     /** Copies progress to words that have had a card of their own since 2.0.0; see [CardSplitter]. */
     private val splitter = CardSplitter(database, settings, progress, content::idChanges)
 
+    /** Puts the words asked for before 2.1.0 before those of a list; see [EarlierAsks]. */
+    private val earlierAsks = EarlierAsks(database, progress)
+
     /**
      * Moves progress to renamed IDs, then installs or updates the bundled decks. Either can fail
      * without keeping the app from opening; both run again on the next start. Progress moves first,
@@ -157,6 +160,8 @@ class AppData(
             if (e is CancellationException) throw e
             log("Could not move progress to renamed IDs", e)
         }
+        // Before the decks, which include some words with the priority this raises.
+        tried("put the words asked for first") { earlierAsks.run() }
         try {
             deck.installBundledDecks { id, before -> if (id == DeckRepository.SENTENCES_DECK) addNewLessonSentences(before) }
         } catch (e: Exception) {
@@ -204,6 +209,7 @@ class AppData(
             // The backup is in by now, so a step that fails is left to the next start.
             // A backup from an older version can use IDs that have been renamed since.
             val moved = tried("move progress to renamed IDs") { ids.update() }
+            val raised = tried("put the words asked for first") { earlierAsks.run() }
             // One from before 2.0.0 has two words on one card.
             val split = tried("copy progress to the cards that were split") { splitter.run() }
             val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
@@ -211,7 +217,7 @@ class AppData(
             tried("work out the days the daily goal was met") { routine.catchUpDays() }
             // The learner's own cards are the backup's now.
             tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
-            moved && split && added
+            moved && raised && split && added
         }
     }
 

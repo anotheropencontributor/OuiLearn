@@ -25,6 +25,7 @@ import app.ouilearn.core.lessons.LessonLine
 import app.ouilearn.core.lessons.LessonRecord
 import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.lessons.Lessons
+import app.ouilearn.core.lessons.NextStep
 import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.practice.Round
 import app.ouilearn.core.reading.ReadingText
@@ -91,7 +92,9 @@ data class LessonUi(
     val readings: List<ReadingText> = emptyList(),
     /** The lessons this one builds on. */
     val before: List<Lesson> = emptyList(),
-    /** The topics the lesson's "Practise it" links open. */
+    /** Whether the learner is at their first lessons, see [NextStep.beginning]. Set with [next]. */
+    val beginning: Boolean = false,
+    /** The topics the lesson's words belong to. */
     val topics: List<Topic> = emptyList(),
 ) {
     val exercise: Exercise? get() = round.current?.let(exercises::get)
@@ -289,7 +292,8 @@ class LessonViewModel(
         val next = Lessons.follow(library, lesson, _state.value.settings.startLevel, done) { l ->
             if (l.words.isEmpty()) 0f else l.words.count { it in startedWords }.toFloat() / l.words.size
         }
-        _state.update { it.copy(next = next, nextPoint = null) }
+        val beginning = NextStep.beginning(_state.value.settings.startLevel, done.size + activityProgress.totals.value.readingsDone.size)
+        _state.update { it.copy(next = next, nextPoint = null, beginning = beginning) }
         if (next != null) viewModelScope.launch {
             val point = content.grammarPoints().of(next.id)
             _state.update { if (it.next == next) it.copy(nextPoint = point) else it }

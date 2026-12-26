@@ -182,6 +182,20 @@ class WordListPagesTest {
     }
 
     @Test
+    fun aListThatGivesNothingNewLeadsBackToIt() = withApp { app ->
+        runBlocking { app.container.study.prioritise("lx-billet-noun") }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            openList()
+            paste("un billet")
+            click("Check the list")
+            waitFor("Nothing changes for")
+            click("Back to the list")
+            waitFor("Check the list")
+        }
+    }
+
+    @Test
     fun aListWithNoWordsCantBeChecked() = withApp { app ->
         runDesktopComposeUiTest(width = 412, height = 1600) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }

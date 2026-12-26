@@ -18,7 +18,9 @@ import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.text.VerbTense
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class NextStepTest {
     private fun lesson(id: String, level: Level = Level.A1, practice: Practice = Practice()) =
@@ -61,9 +63,17 @@ class NextStepTest {
 
     @Test
     fun fromB2ATextComesUpMoreOftenThanALesson() {
-        fun texts(level: Level) = (0L until 30L).count { NextStep.textDay(level, it) }
+        fun texts(level: Level) = (0L until 30L).count { NextStep.textDay(level, it, done = 3) }
         assertEquals(listOf(10, 10, 10, 20, 20, 20), Level.entries.map(::texts))
         // A clock set before 1970 has days below zero.
-        assertEquals(10, (-30L until 0L).count { NextStep.textDay(Level.A1, it) })
+        assertEquals(10, (-30L until 0L).count { NextStep.textDay(Level.A1, it, done = 3) })
+    }
+
+    @Test
+    fun theFirstThreeThingsAtA1AreLessons() {
+        for (done in 0..2) assertTrue((0L until 30L).none { NextStep.textDay(Level.A1, it, done) }, "$done done")
+        // At any other level the learner can read something already.
+        assertEquals(10, (0L until 30L).count { NextStep.textDay(Level.A2, it, done = 0) })
+        assertFalse(NextStep.beginning(Level.A1, done = 3))
     }
 }

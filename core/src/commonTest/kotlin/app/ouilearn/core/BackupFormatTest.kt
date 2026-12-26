@@ -355,6 +355,17 @@ class BackupFormatTest {
         assertEquals(true, BackupFile.decodeJson(json).activity?.cardsSplit)
     }
 
+    /** A backup without it is from before lists of words, so the words it has waiting were asked for one by one. */
+    @Test
+    fun raisedAsksAreNotedOnlyOnceTheyHaveBeenRaised() {
+        val backup = read("1.0.0-rc.12.ouilearn")
+        val activity = assertNotNull(backup.activity)
+        assertEquals(false, activity.asksRaised)
+        assertTrue("asksRaised" !in BackupFile.encodeJson(backup))
+        val json = BackupFile.encodeJson(backup.copy(activity = activity.copy(asksRaised = true)))
+        assertEquals(true, BackupFile.decodeJson(json).activity?.asksRaised)
+    }
+
     /** When the format gains a field, add a backup from that version and point this test at it. */
     @Test
     fun theAppWritesTheNewestFormat() {

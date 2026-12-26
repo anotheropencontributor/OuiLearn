@@ -78,7 +78,7 @@ class SetupTest {
     fun skipLeavesTheSameSettingsFromEveryPage() {
         val toLevel: DesktopComposeUiTest.() -> Unit = { click("Continue") }
         val toCheck: DesktopComposeUiTest.() -> Unit = { toLevel(); click("Not sure? Check with a few words"); waitFor("Which of these do you know?") }
-        val toWord: DesktopComposeUiTest.() -> Unit = { toLevel(); click("Learn my first word"); waitFor("Show answer") }
+        val toWord: DesktopComposeUiTest.() -> Unit = { toLevel(); click("Try a first card"); waitFor("Show answer") }
         val toAnswer: DesktopComposeUiTest.() -> Unit = { toWord(); click("Show answer"); waitFor("How well did you know it?") }
         withApp { app ->
             for (way in listOf({ }, toLevel, toCheck, toWord, toAnswer)) {
@@ -125,7 +125,7 @@ class SetupTest {
             key(Key.Spacebar)
             waitFor("How well did you know it?")
             key(Key.Three)
-            waitFor("That’s your first word")
+            waitFor("That’s your first card")
             assertTrue(shows("« Bonjour » comes back in a few minutes", substring = true))
             assertFalse(shows("Skip"))
             assertEquals(skipped(app), settings(app))
@@ -145,10 +145,10 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Continue")
-            click("Learn my first word")
+            click("Try a first card")
             click("Show answer")
             click("Good", substring = true)
-            waitFor("That’s your first word")
+            waitFor("That’s your first card")
             waitForIdle()
             assertFalse(shows("Skip the tour"), "the page after the first word comes first")
             click("Go to Today")
@@ -187,12 +187,12 @@ class SetupTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Continue")
             click("I’m comfortable")
-            click("Learn my first word")
+            click("Try a first card")
             waitFor("Show answer")
             assertTrue(shows("B2"))
             click("Show answer")
             click("Easy", substring = true)
-            waitFor("That’s your first word")
+            waitFor("That’s your first card")
             assertTrue(shows("comes back in", substring = true) && !shows("a few minutes", substring = true))
         }
     }
@@ -204,7 +204,7 @@ class SetupTest {
             click("Québec")
             click("Continue")
             click("I’m fluent")
-            click("Learn my first word")
+            click("Try a first card")
             click("Show answer")
             waitFor("How well did you know it?")
         }
@@ -294,13 +294,13 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { CompositionLocalProvider(LocalOpenedBackup provides opened) { Screens(app, launch = null, onLaunchHandled = {}) } }
             click("Continue")
-            click("Learn my first word")
+            click("Try a first card")
             click("Show answer")
             click("Good", substring = true)
-            waitFor("That’s your first word")
+            waitFor("That’s your first card")
             opened.file = "/mine.ouilearn"
             waitForIdle()
-            assertTrue(shows("That’s your first word"))
+            assertTrue(shows("That’s your first card"))
             assertEquals("/mine.ouilearn", opened.file, "Settings asks about it, as it would replace the first word")
         }
     }
@@ -442,10 +442,10 @@ class SetupTest {
         runDesktopComposeUiTest(width = 412, height = 867) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Continue")
-            click("Learn my first word")
+            click("Try a first card")
             click("Show answer")
             waitFor("How well did you know it?")
-            tapWhilePagesMove("Good", until = "That’s your first word", then = "Easy")
+            tapWhilePagesMove("Good", until = "That’s your first card", then = "Easy")
             click("Go to Today")
             waitFor("Something else")
             assertEquals(1, reviews(app))
@@ -500,7 +500,7 @@ class SetupTest {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             click("Québec")
             click("Continue")
-            click("Learn my first word")
+            click("Try a first card")
             click("Show answer")
             waitFor("Bonjour madame, comment allez-vous?")
         }
@@ -587,10 +587,10 @@ class SetupTest {
             runDesktopComposeUiTest(width = 412, height = 1200) {
                 setContent { Screens(again, launch = null, onLaunchHandled = {}) }
                 click("Continue")
-                click("Learn my first word")
+                click("Try a first card")
                 click("Show answer")
                 click("Good", substring = true)
-                waitFor("That’s your first word")
+                waitFor("That’s your first card")
                 assertFalse(shows("Avant le voyage"))
             }
             // The first word is saved by now, so the app starts on Today.
@@ -617,14 +617,14 @@ class SetupTest {
             share(Launch.shared(sharedRoutine))
             // A shortcut has nothing to lose.
             share(Launch.Study)
-            click("Learn my first word")
+            click("Try a first card")
             click("Show answer")
             click("Good", substring = true)
-            waitFor("That’s your first word")
+            waitFor("That’s your first card")
             // The app counts as set up by now, but this page is still part of setup.
             share(Launch.shared(sharedText))
             waitForIdle()
-            assertTrue(shows("That’s your first word"))
+            assertTrue(shows("That’s your first card"))
             click("Go to Today")
             waitFor("Avant le voyage")
             assertFalse(shows("Une fin de semaine"))

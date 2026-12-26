@@ -679,6 +679,7 @@ fun WordSheet(
     onSpeak: (String) -> Unit,
     onOpenEntry: ((String) -> Unit)?,
     onMakeOwn: ((String) -> Unit)?,
+    onOpenGrammar: ((String) -> Unit)? = null,
     onOpenOther: () -> Unit = {},
 ) {
     AppSheet(onDismissRequest = onDismiss, fullHeight = true) {
@@ -761,8 +762,10 @@ fun WordSheet(
                 if (canQuickAdd) {
                     Button(onClick = onLearn, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(Res.string.word_add)) }
                 }
-                if (ui.id != null && onOpenEntry != null) {
-                    OutlinedButton(onClick = { onOpenEntry(ui.id) }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                // A small word has no card, but a page with the lessons and the rules about it.
+                val open = if (ui.id != null) onOpenEntry?.let { go -> { go(ui.id) } } else if (ui.status == WordStatus.Grammar) onOpenGrammar?.let { go -> { go(ui.term) } } else null
+                if (open != null) {
+                    OutlinedButton(onClick = open, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                         Text(stringResource(Res.string.word_open))
                     }
                 }
@@ -824,7 +827,14 @@ private fun WordSheetUi.lookedUp(): LookedUp? = when {
  * The sheet for [tools], shown while a word is open. The word joins those looked up, if it is [recorded].
  */
 @Composable
-fun WordSheetHost(tools: WordTools, sheet: WordSheetUi?, onOpenEntry: ((String) -> Unit)?, onMakeOwn: ((String) -> Unit)?, recorded: Boolean = true) {
+fun WordSheetHost(
+    tools: WordTools,
+    sheet: WordSheetUi?,
+    onOpenEntry: ((String) -> Unit)?,
+    onMakeOwn: ((String) -> Unit)?,
+    onOpenGrammar: ((String) -> Unit)?,
+    recorded: Boolean = true,
+) {
     if (recorded) RecordLookUp(sheet?.lookedUp())
     val open = sheet ?: return
     WordSheet(
@@ -835,6 +845,7 @@ fun WordSheetHost(tools: WordTools, sheet: WordSheetUi?, onOpenEntry: ((String) 
         onSpeak = tools::speak,
         onOpenEntry = onOpenEntry?.let { go -> { id: String -> tools.close(); go(id) } },
         onMakeOwn = onMakeOwn?.let { go -> { term: String -> tools.close(); go(term) } },
+        onOpenGrammar = onOpenGrammar?.let { go -> { term: String -> tools.close(); go(term) } },
         onOpenOther = tools::openOther,
     )
 }

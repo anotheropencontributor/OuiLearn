@@ -193,6 +193,7 @@ import app.ouilearn.ui.res.reading_byline_original
 import app.ouilearn.ui.res.reading_byline_retold
 import app.ouilearn.ui.res.reading_byline_written
 import app.ouilearn.ui.res.reading_contents
+import app.ouilearn.ui.res.reading_dash_hint
 import app.ouilearn.ui.res.reading_edition
 import app.ouilearn.ui.res.reading_glossary
 import app.ouilearn.ui.res.reading_long_meta
@@ -462,7 +463,7 @@ private fun ReadingPage(
     // A text deleted from another window, or by a backup that was restored, closes its page.
     LaunchedEffect(ui.gone) { if (ui.gone) onBack() }
 
-    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn)
+    WordSheetHost(vm.words, sheet, onOpenEntry = onOpenEntry, onMakeOwn = onMakeOwn, onOpenGrammar = { onOpenLink(AppLink(LinkKind.GrammarWord, it, it)) })
     ComeInWith(ready = ui.text != null)
     PageScaffold(
         topBar = {
@@ -764,7 +765,7 @@ private fun ReadingPage(
                                 if (at == 0 && beside) {
                                     item(key = "hint") {
                                         Column {
-                                            if (heard?.quiet != false) WordHint()
+                                            if (heard?.quiet != false) WordHint(dashes = settings?.markHardWords == true)
                                             listenTop()
                                         }
                                     }
@@ -784,7 +785,7 @@ private fun ReadingPage(
                                             }
                                         }
                                     }
-                                    item(key = "hint") { if (heard?.quiet != false) WordHint() }
+                                    item(key = "hint") { if (heard?.quiet != false) WordHint(dashes = settings?.markHardWords == true) }
                                 } else if (beside && panel) {
                                     onPage.title?.let { title -> item(key = "page-head") { PartTitle(title) } }
                                 } else {
@@ -1012,9 +1013,12 @@ private fun TextOverview(text: ReadingText, pages: List<ReadingPage>, page: Int,
 }
 
 @Composable
-private fun WordHint() {
+private fun WordHint(dashes: Boolean) {
     Text(
-        stringResource(pointerWording(Res.string.reading_tap_hint)),
+        listOfNotNull(
+            stringResource(pointerWording(Res.string.reading_tap_hint)),
+            if (dashes) stringResource(Res.string.reading_dash_hint) else null,
+        ).joinToString(" "),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

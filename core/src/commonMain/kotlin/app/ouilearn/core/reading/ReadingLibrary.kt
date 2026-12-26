@@ -94,8 +94,11 @@ object ReadingLibrary {
      */
     fun next(texts: List<ReadingText>, level: Level, read: Set<String>, region: Region): ReadingText? {
         val unread = texts.filter { it.level == level && it.id !in read }
-        return unread.firstOrNull { it.kind != ReadingKind.Written || it.region == null || it.region == region } ?: unread.firstOrNull()
+        return unread.firstOrNull { suits(it, region) } ?: unread.firstOrNull()
     }
+
+    /** Whether [text] isn't an everyday text from the other region than the learner's [region]. */
+    fun suits(text: ReadingText, region: Region): Boolean = text.kind != ReadingKind.Written || text.region == null || text.region == region
 
     /**
      * The short texts Today picks from, one for each study day: those at [level] not yet in [read],

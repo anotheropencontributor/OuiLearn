@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.core.phrases.PhraseKind
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.data.LessonProgress
 import app.ouilearn.ui.phrases.title
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.lessons_points
@@ -112,6 +113,8 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
     val fsrsReviews = overview?.totalReviews ?: 0
     val fsrsPoints = fsrsReviews * 2
     val otherReviews = (fsrsReviews - topicReviews).coerceAtLeast(0)
+    val marks by container.lessonProgress.marks.collectAsStateWithLifecycle()
+    val lessonsDone = LessonProgress.done(records, marks).size
     val lessonPoints = records.values.sumOf { it.points }
     val lessonStars = records.values.sumOf { it.stars }
     val totalPoints = fsrsPoints + lessonPoints + activity.practicePoints
@@ -181,7 +184,7 @@ fun RewardsBreakdownSheet(onDismiss: () -> Unit) {
                 )
                 RewardRow(
                     label = stringResource(RoutineKind.Lessons.activity.title),
-                    detail = pluralStringResource(Res.plurals.rewards_count_lessons, records.size, grouped(records.size)),
+                    detail = pluralStringResource(Res.plurals.rewards_count_lessons, lessonsDone, grouped(lessonsDone)),
                     points = lessonPoints,
                     stars = lessonStars,
                 )

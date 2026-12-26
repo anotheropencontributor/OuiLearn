@@ -77,6 +77,7 @@ import app.ouilearn.ui.res.gender_in_fsrs
 import app.ouilearn.ui.res.missed_one
 import app.ouilearn.ui.res.missed_put_right
 import app.ouilearn.ui.res.missed_several
+import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.mistakes_you_answered
 import app.ouilearn.ui.res.next_for_you
 import app.ouilearn.ui.res.review_show_more
@@ -208,6 +209,8 @@ class MissedSentence(
     val putRight: Boolean = false,
     /** The page the sentence is kept from in My notes; null where it can't be. */
     val page: NotePage? = null,
+    /** Opens the page that explains it; null on a round about that page alone. */
+    val onRule: (() -> Unit)? = null,
 )
 
 /** [sentences] on a yellow panel each, those put right after the others. */
@@ -227,6 +230,9 @@ fun MissedSentences(sentences: List<MissedSentence>, onListen: (String) -> Unit)
                     Icon(Icons.Outlined.Check, contentDescription = null, modifier = Modifier.size(16.dp))
                     Text(stringResource(Res.string.missed_put_right), style = MaterialTheme.typography.bodySmall)
                 }
+            }
+            missed.onRule?.let { open ->
+                TextButton(onClick = open, contentPadding = PaddingValues(0.dp), modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(Res.string.mistake_rule)) }
             }
         }
     }

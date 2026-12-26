@@ -13,6 +13,7 @@ package app.ouilearn.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -63,6 +64,7 @@ import app.ouilearn.ui.res.reset_confirm
 import app.ouilearn.ui.res.reset_confirm_body
 import app.ouilearn.ui.res.reset_confirm_title
 import app.ouilearn.ui.res.reset_understand
+import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -83,7 +85,7 @@ internal fun ExportDialog(onDismiss: () -> Unit, onConfirm: (CharArray?) -> Unit
             val cueScroll = androidx.compose.foundation.rememberScrollState()
             ScrollCueBox(state = cueScroll, fadeColor = MaterialTheme.colorScheme.surfaceContainerHigh) {
                 Column(Modifier.verticalScroll(cueScroll), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SwitchRow(stringResource(Res.string.backup_encrypt), encrypt, { encrypt = it }, stringResource(Res.string.backup_encrypt_help))
+                    SwitchRow(stringResource(Res.string.backup_encrypt), encrypt, { encrypt = it }, stringResource(Res.string.backup_encrypt_help), padding = PaddingValues(vertical = Spacing.s))
                     if (encrypt) {
                         OutlinedSecureTextField(
                             password,

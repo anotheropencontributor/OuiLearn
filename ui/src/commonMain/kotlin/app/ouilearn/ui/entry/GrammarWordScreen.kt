@@ -54,6 +54,7 @@ import app.ouilearn.core.mistakes.Mistake
 import app.ouilearn.core.text.MarkWord
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.StudyRepository
 import app.ouilearn.ui.LeaveLinksButton
@@ -85,7 +86,6 @@ import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.grammar_word_open_card
 import app.ouilearn.ui.res.grammar_word_tag
 import app.ouilearn.ui.res.links_taught_in
-import app.ouilearn.ui.res.links_where_used
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.report_title_word
 import app.ouilearn.ui.res.word_add
@@ -106,8 +106,9 @@ data class GrammarWordUi(
     /** The points of grammar those lessons teach. */
     val points: List<GrammarPoint> = emptyList(),
     val mistakes: List<Mistake> = emptyList(),
-    /** Other lessons, and texts, that use it. */
-    val links: List<EntryLink> = emptyList(),
+    /** Where it is met, null until that is known. */
+    val places: EntryPlaces? = null,
+    val settings: Settings = Settings(),
     /** The learner's own card for this word, once they added one. */
     val ownCardId: String? = null,
 )
@@ -141,19 +142,14 @@ class GrammarWordViewModel(
             val word = marker.allGrammarWords().firstOrNull { it.term == term } ?: return@launch
             _state.value = GrammarWordUi(word, ownCardId = deck.own.idForTerm(term))
             val lessons = content.lessons().lessons
-            val reading = content.reading().texts
             val taught = lessons.filter { term in it.teaches }
-            val usedInLessons = deck.finder.lessonUses().of(word.id).toSet()
-            val usedInTexts = deck.finder.textUses().of(word.id).toSet()
-            val inLessons = lessons.filter { it !in taught && it.id in usedInLessons }
-            val inTexts = reading.filter { it.id in usedInTexts }
-            val links = inLessons.take(6).map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) } +
-                inTexts.take(6).map { EntryLink(LinkKind.Reading, it.id, it.title, it.title) }
+            val settings = settingsRepo.current()
+            val meetings = deck.finder.sentences.of(word.id, settings.startLevel)
             val grammar = content.grammarPoints()
             val points = taught.mapNotNull { grammar.of(it.id) }.distinct()
             val mistakes = content.mistakes().mistakes.filter { term in it.grammarWords }
             _state.update { ui ->
-                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, links = links)
+                ui?.copy(taught = taught.map { EntryLink(LinkKind.Lesson, it.id, it.title, it.titleFr) }, points = points, mistakes = mistakes, places = EntryPlaces(meetings, situations = emptyList()), settings = settings)
             }
         }
     }
@@ -202,6 +198,7 @@ fun GrammarWordScreen(
     onBack: (() -> Unit)?,
     onOpenEntry: (String) -> Unit,
     onOpenLink: (AppLink) -> Unit = {},
+    onOpenText: (id: String, paragraph: Int) -> Unit = { _, _ -> },
 ) {
     val vm = appViewModel(key = "grammar:$term") { GrammarWordViewModel(it.content, it.deck, it.deckReady, it.settings, it.speaker, it.study, term) }
     val ui by vm.state.collectAsStateWithLifecycle()
@@ -286,7 +283,7 @@ fun GrammarWordScreen(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) { Text(stringResource(Res.string.grammar_word_open_card)) }
                 }
-                if (state.taught.isNotEmpty() || state.mistakes.isNotEmpty() || state.links.isNotEmpty()) HorizontalDivider()
+                if (state.taught.isNotEmpty() || state.mistakes.isNotEmpty() || state.places?.meetings?.sources?.isNotEmpty() == true) HorizontalDivider()
                 RelatedLinks(
                     stringResource(Res.string.links_taught_in),
                     state.taught.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) },
@@ -298,13 +295,7 @@ fun GrammarWordScreen(
                     state.mistakes.map { AppLink(LinkKind.Mistake, it.id, it.shownTitle(), asWritten = true) },
                     onOpenLink,
                 )
-                if (state.links.isNotEmpty()) {
-                    RelatedLinks(
-                        stringResource(Res.string.links_where_used),
-                        state.links.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) },
-                        onOpenLink,
-                    )
-                }
+                state.places?.let { EntryMeetings(it, state.settings, onOpenLink, onOpenText, onAddSentence = null) }
             }
         }
     }

@@ -75,8 +75,8 @@ import app.ouilearn.ui.res.browse_all_words
 import app.ouilearn.ui.res.browse_all_words_line
 import app.ouilearn.ui.res.browse_expressions_line
 import app.ouilearn.ui.res.browse_grammar_line
+import app.ouilearn.ui.res.browse_my_cards
 import app.ouilearn.ui.res.browse_notes_line
-import app.ouilearn.ui.res.browse_own_cards
 import app.ouilearn.ui.res.browse_situations_line
 import app.ouilearn.ui.res.conj_title
 import app.ouilearn.ui.res.family_proverbs
@@ -135,7 +135,7 @@ val SearchPlace.look: PlaceLook
         SearchPlace.LinkingWords ->
             PlaceLook(Icons.Outlined.Link, Res.string.phrase_linking_title, Res.string.practice_linking_line, PhraseRoute(PhraseKind.LinkingWords.name))
         SearchPlace.Listening -> PlaceLook(Icons.Outlined.Headphones, Res.string.listen_to_text, Res.string.practice_listen_line, ListenRoute)
-        SearchPlace.SituationDrill -> PlaceLook(Icons.Outlined.QuestionAnswer, Res.string.practice_situations, Res.string.practice_situations_line, PractiseRoute)
+        SearchPlace.SituationDrill -> PlaceLook(Icons.Outlined.QuestionAnswer, Res.string.practice_situations, Res.string.practice_situations_line, PractiseRoute())
         SearchPlace.Today -> PlaceLook(Icons.Outlined.WbSunny, Res.string.nav_today, null, TAB_TODAY)
         SearchPlace.Lessons -> PlaceLook(Icons.Outlined.School, Res.string.sayit_tab_lessons, null, LearnSection.Lessons)
         SearchPlace.Reading -> PlaceLook(Icons.Outlined.AutoStories, Res.string.sayit_tab_reading, null, LearnSection.Reading)
@@ -146,11 +146,9 @@ val SearchPlace.look: PlaceLook
         SearchPlace.Words -> PlaceLook(Icons.Outlined.SortByAlpha, Res.string.browse_all_words, Res.string.browse_all_words_line, WordsRoute())
         SearchPlace.ExpressionList ->
             PlaceLook(Icons.Outlined.FormatQuote, Res.string.search_expressions, Res.string.browse_expressions_line, WordsRoute(part = ListPart.Expressions.name))
-        SearchPlace.Proverbs -> PlaceLook(
-            Icons.Outlined.FormatQuote, Res.string.family_proverbs, null,
-            WordsRoute(part = ListPart.Expressions.name, family = PhraseFamily.Proverbs.name),
-        )
-        SearchPlace.MyCards -> PlaceLook(Icons.Outlined.EditNote, Res.string.browse_own_cards, null, WordsRoute(show = WordGroup.Own.name))
+        SearchPlace.Proverbs ->
+            PlaceLook(Icons.Outlined.FormatQuote, Res.string.family_proverbs, null, WordsRoute(part = ListPart.Expressions.name, family = PhraseFamily.Proverbs.name))
+        SearchPlace.MyCards -> PlaceLook(Icons.Outlined.EditNote, Res.string.browse_my_cards, null, WordsRoute(show = WordGroup.Own.name))
         SearchPlace.Notes -> PlaceLook(Icons.AutoMirrored.Outlined.StickyNote2, Res.string.notes_title, Res.string.browse_notes_line, NotesRoute)
         SearchPlace.LookedUp -> PlaceLook(Icons.Outlined.History, Res.string.looked_up_title, Res.string.looked_up_line, LookedUpRoute)
         SearchPlace.AddCard -> PlaceLook(Icons.Outlined.Add, Res.string.action_add_card, null, EditRoute())

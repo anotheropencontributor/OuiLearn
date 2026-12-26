@@ -29,6 +29,8 @@ import app.ouilearn.data.Palette
 import app.ouilearn.data.RailSide
 import app.ouilearn.data.Settings
 import app.ouilearn.data.ThemeMode
+import app.ouilearn.ui.about.releaseNotes
+import app.ouilearn.ui.about.rememberLinkOpener
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.tabletScreen
 import app.ouilearn.ui.notes.TakeNotesDialogs
@@ -37,6 +39,7 @@ import app.ouilearn.ui.notes.rememberTakeNotes
 import app.ouilearn.ui.platform.Launcher
 import app.ouilearn.ui.platform.LauncherIcon
 import app.ouilearn.ui.platform.LauncherIcons
+import app.ouilearn.ui.platform.appVersion
 import app.ouilearn.ui.platform.folderLabel
 import app.ouilearn.ui.platform.commandIsMeta
 import app.ouilearn.ui.platform.hasHardwareKeyboard
@@ -117,6 +120,8 @@ import app.ouilearn.ui.res.settings_text_size
 import app.ouilearn.ui.res.settings_theme
 import app.ouilearn.ui.res.settings_ui_text_size
 import app.ouilearn.ui.res.settings_ui_text_size_pinch
+import app.ouilearn.ui.res.settings_whats_new
+import app.ouilearn.ui.res.settings_whats_new_summary
 import app.ouilearn.ui.res.settings_wide_layout
 import app.ouilearn.ui.res.settings_wide_layout_help
 import app.ouilearn.ui.res.store_backup_note
@@ -405,6 +410,9 @@ internal fun AboutFolder(
         vm.update { it.copy(tutorialSeen = false) }
         onTutorial()
     }
+    val openUrl = rememberLinkOpener()
+    val version = appVersion()
+    ActionRow(stringResource(Res.string.settings_whats_new), stringResource(Res.string.settings_whats_new_summary, version)) { openUrl(releaseNotes(version)) }
     ActionRow(stringResource(Res.string.moved_title), stringResource(Res.string.settings_moved_summary), onMoved)
     ActionRow(stringResource(Res.string.about_title), stringResource(Res.string.about_summary), onAbout)
 }

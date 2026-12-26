@@ -97,14 +97,18 @@ class WordSentencesTest {
     @Test
     fun aSuggestedTextIsUnreadAtTheLevelAndUsesTheWords() = runBlocking {
         val words = listOf("fromage", "corbeau", "renard").mapTo(LinkedHashSet()) { idOf(it, "nom") }
-        val first = checkNotNull(deck.finder.textWith(words, Level.A1, emptySet(), Region.France))
+        val first = checkNotNull(deck.finder.textWith(words, Level.A1, emptySet(), Region.France, day = 0))
         assertEquals(Level.A1, first.text.level)
         assertTrue(words.count { first.text.id in deck.finder.textUses().of(it) } == first.words && first.words >= 2)
-        val next = deck.finder.textWith(words, Level.A1, setOf(first.text.id), Region.France)
+        val next = deck.finder.textWith(words, Level.A1, setOf(first.text.id), Region.France, day = 0)
         assertTrue(next?.text?.id != first.text.id)
+        // The day after, words that two texts have don't lead to the same one.
+        val more = words + listOf("train", "gare", "billet").map { idOf(it, "nom") }
+        val days = (0L..3L).map { checkNotNull(deck.finder.textWith(more, Level.A1, emptySet(), Region.France, day = it)).text.id }
+        assertTrue(days[0] != days[1] && days[0] == days[2] && days[1] == days[3])
         // One word, or words that most texts have, are no reason to read a text.
-        assertEquals(null, deck.finder.textWith(setOf(words.first()), Level.A1, emptySet(), Region.France))
-        assertEquals(null, deck.finder.textWith(setOf(idOf("être", "verbe"), idOf("avoir", "verbe")), Level.A1, emptySet(), Region.France))
+        assertEquals(null, deck.finder.textWith(setOf(words.first()), Level.A1, emptySet(), Region.France, day = 0))
+        assertEquals(null, deck.finder.textWith(setOf(idOf("être", "verbe"), idOf("avoir", "verbe")), Level.A1, emptySet(), Region.France, day = 0))
     }
 
     @Test
@@ -118,8 +122,10 @@ class WordSentencesTest {
         val france = texts.first { t -> t.region == Region.France && (words.getValue(t.id) intersect words.getValue(quebec.id)).count { t.id in uses.of(it) && quebec.id in uses.of(it) } > 3 }
         val others = texts.map { it.id }.toSet() - quebec.id - france.id
         val both = (words.getValue(france.id) intersect words.getValue(quebec.id)).filter { t -> france.id in uses.of(t) && quebec.id in uses.of(t) }.toSet()
-        assertEquals(quebec.id, deck.finder.textWith(both, Level.A2, others, Region.Quebec)?.text?.id)
-        assertEquals(france.id, deck.finder.textWith(both, Level.A2, others, Region.France)?.text?.id)
+        for (day in 0L..1L) {
+            assertEquals(quebec.id, deck.finder.textWith(both, Level.A2, others, Region.Quebec, day)?.text?.id)
+            assertEquals(france.id, deck.finder.textWith(both, Level.A2, others, Region.France, day)?.text?.id)
+        }
     }
 
     @Test

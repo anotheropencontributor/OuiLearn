@@ -179,7 +179,7 @@ private val noSwipe: SwipeFrame = { _, content -> content() }
  * a card being written, rather than a page to browse. The iOS app shows these over the tabs.
  */
 fun isTaskRoute(route: Any): Boolean = when (route) {
-    is StudyRoute, is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
+    is StudyRoute, is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute, is EditRoute, is OwnTextRoute, is WordListRoute -> true
     else -> false
 }
 
@@ -200,7 +200,7 @@ fun pageMaxWidth(route: Any, wide: Boolean): Dp? = when (route) {
     // So does a page that asks one thing at a time, such as a card or a trainer's question. Its
     // column keeps to the middle of the page (CentredOverviewFrame).
     is ReadingRoute, is LessonRoute, is SituationRoute, is MistakeRoute, is EntryRoute, is StudyRoute -> null
-    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, PractiseRoute, TriageRoute -> null
+    is DrillRoute, is PointPracticeRoute, is GenderDrillRoute, is ConjugationRoute, is PhraseRoute, is PractiseRoute, TriageRoute -> null
     // Browse and its pages show what is open beside their list.
     BrowseRoute, SearchRoute, is WordsRoute, GrammarRoute, SituationsRoute, TopicsRoute, NotesRoute, LookedUpRoute, ListenRoute, is LookUpRoute, RoutineRoute, is RoutineStepRoute, is CourseRoute, is CourseWeekRoute, is RoutineGetRoute -> if (wide) null else ReadableWidth
     // These have more columns the wider the window.
@@ -240,12 +240,11 @@ private fun phraseKind(route: PhraseRoute) = PhraseKind.entries.firstOrNull { it
 fun linkOpener(nav: Navigator): (AppLink) -> Unit = { link ->
     nav.open(
         when (link.kind) {
-            LinkKind.Lesson -> LessonRoute(link.id)
+            LinkKind.Lesson -> LessonRoute(link.id, lookedAt = true)
             LinkKind.Situation -> SituationRoute(link.id)
             LinkKind.Mistake -> MistakeRoute(link.id)
             LinkKind.Reading -> ReadingRoute(link.id)
             LinkKind.Topic -> TopicRoute(link.id)
-            LinkKind.TopicPractice -> StudyRoute(link.id)
             LinkKind.Grammar -> GrammarPointRoute(link.id)
             LinkKind.Conjugation -> ConjugationRoute(link.id)
             LinkKind.Verb -> ConjugationRoute(verb = link.id)
@@ -272,6 +271,7 @@ private fun Centred(page: @Composable () -> Unit) = CentredOverviewFrame(FocusWi
 private fun Tappable(nav: Navigator, here: String? = null, page: @Composable () -> Unit) = TapWords(
     onOpenEntry = { if (it != here) nav.open(EntryRoute(it)) },
     onMakeOwn = { nav.open(EditRoute(term = it)) },
+    onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
     content = page,
 )
 
@@ -287,6 +287,7 @@ private fun GrammarWordPage(term: String, nav: Navigator, onBack: (() -> Unit)?)
     onBack = onBack,
     onOpenEntry = { nav.open(EntryRoute(it)) },
     onOpenLink = linkOpener(nav),
+    onOpenText = textOpener(nav),
 )
 
 /** The pages a [WordPane] shows. */
@@ -373,10 +374,11 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             else -> openActivity(step.kind)
         }
     }
-    LaunchedEffect(route) {
-        // Today offers to finish this one. Going back to a finished lesson, or looking up a rule, doesn't take its place.
-        if (route is LessonRoute && !route.lookedAt && route.id !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, route.id)
+    /** Today offers to finish this lesson. Going back to a finished one doesn't take its place. */
+    fun nowUnfinished(lesson: String) {
+        if (lesson !in container.lessonProgress.finished()) container.lastActivity.record(ActivityKind.Lesson, lesson)
     }
+    LaunchedEffect(route) { if (route is LessonRoute && !route.lookedAt) nowUnfinished(route.id) }
     val openText = textOpener(nav)
     // The pages a wide window also shows beside their list, without a way back there.
     val pointPage: @Composable (String, (() -> Unit)?) -> Unit = { id, onBack -> PointPage(id, nav, onBack) }
@@ -385,8 +387,10 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             id,
             onBack = onBack,
             onOpenEntry = { nav.open(EntryRoute(it)) },
-            onOpenLesson = { nav.open(LessonRoute(it)) },
+            onOpenLesson = { nav.open(LessonRoute(it, lookedAt = true)) },
             onMakeOwn = { nav.open(EditRoute(term = it)) },
+            onOpenGrammar = { nav.open(GrammarWordRoute(it)) },
+            onPractise = { nav.open(PractiseRoute(id)) },
             onOpenNote = { nav.open(it) },
         )
     }
@@ -490,7 +494,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                         route.id,
                         onBack = { nav.close() },
                         onPractise = { nav.open(DrillRoute(it)) },
-                        onOpenLesson = { nav.open(LessonRoute(it)) },
+                        onOpenLesson = { nav.open(LessonRoute(it, lookedAt = true)) },
                         onOpenLink = openLink,
                         onOpenNote = { nav.open(it) },
                     )
@@ -501,7 +505,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             Centred { DrillScreen(route.mistakeId, onBack = { nav.close() }, onOpenMistake = { nav.open(MistakeRoute(it)) }) }
         }
         is PointPracticeRoute -> Tappable(nav) {
-            Centred { PointPracticeScreen(route.id, onBack = { nav.close() }, onOpenMistake = { nav.open(MistakeRoute(it)) }) }
+            Centred { PointPracticeScreen(route.id, onBack = { nav.close() }, onOpenMistake = { nav.open(MistakeRoute(it)) }, onOpenLesson = { nav.open(LessonRoute(it, lookedAt = true)) }, onOpenLink = openLink) }
         }
         TopicsRoute -> swipe(true) {
             TopicsScreen(onBack = { nav.close() }, onOpen = { nav.open(TopicRoute(it)) }, pane = { topicPage(it, null) })
@@ -563,7 +567,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             SituationsScreen(
                 onBack = { nav.close() },
                 onOpen = { nav.open(SituationRoute(it)) },
-                onPractise = { nav.open(PractiseRoute) },
+                onPractise = { nav.open(PractiseRoute()) },
                 pane = { situationPage(it, null) },
             )
         }
@@ -599,6 +603,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 onOpenEntry = { nav.open(EntryRoute(it)) },
                 onMakeOwn = { nav.open(EditRoute(term = it)) },
                 onOpenNote = { nav.open(it) },
+                onStarted = { nowUnfinished(route.id) },
             )
         }
         is PickWordsRoute -> swipe(true) { PickWordsScreen(known = route.known, onBack = { nav.close() }, onOpenEntry = { nav.open(EntryRoute(it)) }) }
@@ -637,7 +642,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
             onRoutine = { nav.replace(receivedRoute(it, openNotes)) },
         )
         is ShareTextRoute -> swipe(true) { ShareTextScreen(route.id, onBack = { nav.close() }) }
-        PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(onBack = { nav.close() }) } }
+        is PractiseRoute -> Tappable(nav) { Centred { PractiseScreen(route.situation, onBack = { nav.close() }) } }
         ProgressRoute -> StatsScreen(
             onOpenEntry = { nav.open(EntryRoute(it)) },
             onOpenWords = { nav.open(it) },
@@ -725,6 +730,7 @@ private fun RoutePage(route: Any, nav: LookUpNavigator, tabs: TabState, swipe: S
                 onClose = { nav.close() },
                 onOpenEntry = { nav.open(EntryRoute(it)) },
                 onOpenText = { nav.open(ReadingRoute(it)) },
+                onOpenLesson = { nav.open(LessonRoute(it)) },
                 // The next session takes this one's place, so Close still goes back where it started. A kind
                 // of card picked in the menu is all of them, and going on after a break is as many as the goal.
                 onStudyMode = { next, more -> nav.replace(StudyRoute(route.topic, next.name, more, whole = !more)) },

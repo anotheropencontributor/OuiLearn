@@ -115,7 +115,7 @@ class LearnAndBrowseTest {
             setContent { CompositionLocalProvider(LocalNativeBar provides bar) { Screens(app, launch = null, onLaunchHandled = {}) } }
             click("Learn")
             assertEquals(0, asked)
-            click("Search OuiLearn")
+            click("Search words, lessons, and texts")
             waitUntil(timeoutMillis = 30_000) { asked == 1 && typeIn != null }
             runOnIdle { typeIn?.invoke("object pronouns") }
             click("Direct object pronouns")
@@ -286,7 +286,7 @@ class LearnAndBrowseTest {
             waitFor("Open one to see its words")
             click("Health and medicine", substring = true)
             waitFor("Count as reviews")
-            click("Put in focus")
+            click("Focus on this")
             waitFor("How should its words come into your new cards?")
             click("This topic first", substring = true)
             waitUntil(timeoutMillis = 30_000) { "health" in runBlocking { app.container.settings.current() }.topics }

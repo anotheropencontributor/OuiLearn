@@ -160,7 +160,9 @@ class DeckRepository(
         val updated = ArrayList<String>()
         for (file in index) {
             if ((installed[file.id] ?: 0) >= file.version) continue
-            installer.install(DeckParser.parse(content.deckJson(file))) { before -> finish(file.id, if (file.id in installed) before else emptySet()) }
+            installer.install(DeckParser.parse(content.deckJson(file)), regions = settings.current().regionsToStudy.map { it.name }) { before ->
+                finish(file.id, if (file.id in installed) before else emptySet())
+            }
             invalidateCaches()
             // Before the version, so that closing the app in between leaves no word without its listening card.
             if (settings.current().listeningCards) db.cards().addListeningCards()

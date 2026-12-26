@@ -118,6 +118,7 @@ class PractiseViewModel(
     private val deckReady: StateFlow<Boolean>,
     private val settingsRepo: SettingsRepository,
     private val speaker: Speaker,
+    private val first: String? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow<Drill?>(null)
     val state: StateFlow<Drill?> = _state.asStateFlow()
@@ -132,15 +133,19 @@ class PractiseViewModel(
                 .filter { settings.showOtherRegion || it.region == Region.All || it.region == settings.region }
             pool = content.situations()
                 .associateWith { s -> entries.filter { s.id in it.uses } }
-                .filterValues { it.size >= 2 }
-            next()
+                .filterValues { it.size >= LEAST }
+            ask(pool.entries.firstOrNull { it.key.id == first } ?: return@launch next())
         }
     }
 
     fun next() {
         // A different situation each time, when there is more than one.
         val previous = _state.value?.situation
-        val (situation, entries) = pool.entries.filter { it.key != previous }.randomOrNull() ?: pool.entries.randomOrNull() ?: return
+        ask(pool.entries.filter { it.key != previous }.randomOrNull() ?: pool.entries.randomOrNull() ?: return)
+    }
+
+    private fun ask(asked: Map.Entry<Situation, List<Entry>>) {
+        val (situation, entries) = asked
         val registers = entries.map { it.register }.distinct()
         val register = registers.random()
         _state.value = Drill(
@@ -165,12 +170,17 @@ class PractiseViewModel(
     override fun onCleared() {
         speaker.stop()
     }
+
+    companion object {
+        /** The fewest expressions a situation needs, so that there is a choice of how to say it. */
+        const val LEAST = 2
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun PractiseScreen(onBack: () -> Unit) {
-    val vm = appViewModel { PractiseViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.settings, it.speaker) }
+fun PractiseScreen(situation: String? = null, onBack: () -> Unit) {
+    val vm = appViewModel { PractiseViewModel(it.activityProgress, it.content, it.deck, it.deckReady, it.settings, it.speaker, situation) }
     val drill by vm.state.collectAsStateWithLifecycle()
     // Nothing here is lost on leaving, so a swipe to the right goes back; once the answers show, a
     // swipe to the left brings another situation.
@@ -196,7 +206,7 @@ fun PractiseScreen(onBack: () -> Unit) {
                 val prompt = fr(d.situation.prompt(frenchUi()))
                 Ask(
                     line = fr(d.situation.title(frenchUi())),
-                    length = prompt.length,
+                    asked = prompt,
                     under = {
                         Text(
                             stringResource(

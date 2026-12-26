@@ -53,6 +53,7 @@ import app.ouilearn.data.WordSentence
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.AppSheet
 import app.ouilearn.ui.components.FrenchText
+import app.ouilearn.ui.components.LinkChips
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.components.RelatedLinks
 import app.ouilearn.ui.components.ScrollCueBox
@@ -115,7 +116,7 @@ internal fun EntryMeetings(
     val links = meetings.sources.map { it.link(french) } + situations.map { AppLink(it.kind, it.id, if (french) it.titleFr ?: it.title else it.title) }
     if (links.isEmpty() && onAddSentence == null) return
     // With no sentence to show, a few places stand on the page itself instead of behind a link.
-    val few = meetings.sentences.isEmpty() && links.size in 1..3
+    val few = meetings.sentences.isEmpty() && links.size in 1..FEW
     var listed by rememberSaveable { mutableStateOf(false) }
     Column(Modifier.padding(top = Spacing.s)) {
         Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
@@ -124,6 +125,7 @@ internal fun EntryMeetings(
             } else {
                 Text(stringResource(Res.string.links_where_used), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             }
+            if (!few && meetings.sentences.isEmpty() && meetings.more.isNotEmpty()) LinkChips(meetings.more.take(FEW).map { it.link(french) }, onOpenLink)
             meetings.sentences.forEach {
                 Sentence(it, settings) {
                     val paragraph = it.paragraph
@@ -158,6 +160,9 @@ internal fun EntryMeetings(
         }
     }
 }
+
+/** How many places stand on the page when none of them gives a sentence. */
+private const val FEW = 3
 
 @Composable
 private fun moreLabel(meetings: WordMeetings): String {

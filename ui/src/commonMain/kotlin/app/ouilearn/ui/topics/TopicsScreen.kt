@@ -241,7 +241,7 @@ internal val TopicCount.progress: Float?
 @Composable
 private fun startedShort(count: TopicCount): String =
     if (count.started == 0) pluralStringResource(Res.plurals.topics_word_count, count.total, grouped(count.total))
-    else stringResource(Res.string.topics_started_of, grouped(count.started), grouped(count.total))
+    else pluralStringResource(Res.plurals.topics_started_of, count.started, grouped(count.started), grouped(count.total))
 
 @Composable
 internal fun startedInWords(count: TopicCount): String =

@@ -118,7 +118,8 @@ fun KeyHint(key: String, modifier: Modifier = Modifier) {
     }
 }
 
-private fun Modifier.goneWithoutRoom() = layout { measurable, constraints ->
+/** Takes itself out where it would wrap: the key is a help, and the button beside it has the name. */
+internal fun Modifier.goneWithoutRoom() = layout { measurable, constraints ->
     if (measurable.maxIntrinsicWidth(constraints.maxHeight) > constraints.maxWidth) return@layout layout(0, 0) {}
     val placeable = measurable.measure(constraints)
     layout(placeable.width, placeable.height) { placeable.place(0, 0) }

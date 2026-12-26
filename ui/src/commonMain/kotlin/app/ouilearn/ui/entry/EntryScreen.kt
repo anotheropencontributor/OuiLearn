@@ -253,7 +253,10 @@ class EntryViewModel(
                 val expressions = deck.finder.expressionWords()
                 val using = expressions.using(id)
                 val phrases = deck.getAll(using)
-                val lessons = Lessons.practising(id, content.lessons().lessons)
+                val all = content.lessons().lessons
+                // A card made from a small word keeps what the word's own page says about it.
+                val small = if (custom) marker.allGrammarWords().firstOrNull { it.term == entry.term }?.term else null
+                val lessons = if (small != null) all.filter { small in it.teaches } else Lessons.practising(id, all)
                 EntryPlaces(
                     meetings = meetings.await(),
                     situations = situations,
@@ -262,7 +265,7 @@ class EntryViewModel(
                     points = if (lessons.isEmpty()) emptyList() else content.grammarPoints().let { points -> lessons.mapNotNull { points.of(it.id) }.distinct() },
                     phrases = using.mapNotNull { phrases[it] },
                     words = expressions.of(id),
-                    mistakes = content.mistakes().mistakes.filter { id in it.words },
+                    mistakes = content.mistakes().mistakes.filter { id in it.words || small != null && small in it.grammarWords },
                 )
             }
             _askedAs.value = if (!isVerb) null else {
@@ -479,7 +482,7 @@ private fun EntryPage(
                     val narrow = !overviewShown(beside)
                     SelectableText(parts = true) {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom)
+                            Headword(entry, state.settings, { vm.speak(it) }, Modifier.fillMaxWidth(), own = vm.custom, titlesPage = true)
                             EntryMeaning(entry, state.settings, Modifier.fillMaxWidth(), centred = true, onExplicitSetting = onExplicitSetting)
                         }
                     }

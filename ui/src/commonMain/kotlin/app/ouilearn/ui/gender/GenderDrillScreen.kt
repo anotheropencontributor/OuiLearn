@@ -421,7 +421,7 @@ private fun EndingsFlashcardScreen(
                         }
                     },
                 ) {
-                    Ask(stringResource(Res.string.gender_ending_prompt), rule.ending.length) { style -> Text("-${rule.ending}", style = style) }
+                    Ask(stringResource(Res.string.gender_ending_prompt), "-${rule.ending}") { style -> Text("-${rule.ending}", style = style) }
                     GenderChoiceRow(picked = picked, correct = rule.gender, onPick = { answer(it) })
                 }
             }
@@ -550,7 +550,7 @@ private fun Question(
         val double = question.kind == GenderQuestion.Kind.Double
         Ask(
             line = if (double) stringResource(Res.string.gender_double_question) else null,
-            length = question.term.length,
+            asked = question.term,
             under = if (question.meaning.isBlank()) null else {
                 {
                     Text(

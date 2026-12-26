@@ -70,6 +70,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.ouilearn.ui.theme.LocalAnimations
 import app.ouilearn.ui.theme.LocalHighContrast
 
@@ -214,9 +215,11 @@ fun ConnectedChoices(
             chosenIcon -> sharedLabelSize(names, room, style)
             else -> sharedLabelSize(names, room, style, min = smallestLabel() * 0.8f)
         }
+        // One size for the counts too, and never larger than the names over them: 13,482 broke inside the number.
         val countStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Normal)
-        val counts = choices.map { choice -> choice.count?.let { grouped(it) }.orEmpty() }
-        val countSize = if (allIcons) countStyle.fontSize else sharedLabelSize(counts, room, countStyle, min = smallestLabel() * 0.8f)
+        val countRoom = if (allIcons) iconNameRoom(maxWidth, choices.size) else choiceNameRoom(maxWidth, choices.size)
+        val fitting = sharedLabelSize(choices.mapNotNull { choice -> choice.count?.let { grouped(it) } }, countRoom, countStyle, min = smallestLabel())
+        val countSize = minOf(fitting.value, nameSize.value).sp
         val chosenWidth = if (allIcons) CHOSEN_WIDTH_ICONS else if (chosenIcon) CHOSEN_WIDTH else 1f
         Row(
             horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
@@ -267,7 +270,7 @@ fun ConnectedChoices(
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(choice.label, fontSize = nameSize, textAlign = TextAlign.Center, maxLines = 2)
                         if (counted) {
-                            Text(counts[i], style = countStyle, fontSize = countSize, maxLines = 1, softWrap = false)
+                            Text(choice.count?.let { grouped(it) }.orEmpty(), style = countStyle, fontSize = countSize, maxLines = 1, softWrap = false)
                         }
                     }
                 }

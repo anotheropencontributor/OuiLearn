@@ -45,7 +45,7 @@ The counts of cards introduced, reviews against the limit, and reviews towards t
 
 ## The order of new cards
 
-1. Cards the learner added on purpose. **Learn** when sorting sets `priority` to 2 (`ASKED`), and so does **Add to my cards** in a lesson, a text, a situation, or on a word's page. The words of [a list](FEATURES.md#cards-from-a-list) get 1 (`LISTED`), so a word added while a long list is being learned doesn't wait for its end. A card asked for already never moves back. Words added before 2.1.0 all have 1, and take their turn with those of a list.
+1. Cards the learner added on purpose. **Learn** when sorting sets `priority` to 2 (`ASKED`), and so does **Add to my cards** in a lesson, a text, a situation, or on a word's page. The words of [a list](FEATURES.md#cards-from-a-list) get 1 (`LISTED`), so a word added while a long list is being learned doesn't wait for its end. A card asked for already never moves back. Before 2.1.0 there was one priority, 1, so the words asked for until then were raised to 2 by the update (`EarlierAsks`).
 2. The learner's own cards.
 3. Cards at or above the learner's level.
 4. Level.
@@ -67,7 +67,7 @@ Within that, **New card order** (`Settings.newCardOrder`) decides.
 
 A card with a priority skips the level, type, region, deck, and topic filters, since the learner asked for it. Once learned, it keeps coming back for review, even if it belongs to the region the learner doesn't study. Cards from the topics deck otherwise appear only if their topic is focused.
 
-When the learner doesn't study the other region (`Settings.excludes`), its words still show in Browse and in a topic's word list, with an Excluded tag. Including one gives it a priority, which `EntryRow.priority` shows. **Exclude it again** on its page sets the priority back to 0 (`StudyRepository.unprioritise`). Ignored words show in topic lists with their tag. The topic list's **Add 5 to my cards** button leaves out both kinds.
+When the learner doesn't study the other region (`Settings.excludes`), its words still show in Browse and in a topic's word list, with an Excluded tag. Including one gives it a priority, which `EntryRow.priority` shows. **Exclude it again** on its page sets the priority back to 0 (`StudyRepository.unprioritise`). When a deck update moves a word the learner has started to the other region, `DeckInstaller` includes it, so its reviews go on. Ignored words show in topic lists with their tag. The topic list's **Add 5 to my cards** button leaves out both kinds.
 
 Entries marked `unlisted`, such as swear words and the letter a, never come up as new cards. They don't appear in levels, topics, sorting, or Le or la either. Their reviews pause unless the learner gave them a priority. Browse shows them only once started, or when the whole word or one of its meanings is searched for:
 

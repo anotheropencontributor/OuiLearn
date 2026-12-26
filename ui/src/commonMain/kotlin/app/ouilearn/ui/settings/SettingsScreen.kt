@@ -15,7 +15,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -23,11 +22,13 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.NavigationDrawerItem
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import app.ouilearn.data.Settings
 import app.ouilearn.data.backupPrefix
+import app.ouilearn.ui.components.PLACE_INSET
+import app.ouilearn.ui.components.PlaceDivider
+import app.ouilearn.ui.components.PlaceRow
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.LocalWideLayout
@@ -62,7 +63,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SnackbarDuration
@@ -212,6 +212,7 @@ import app.ouilearn.ui.res.theme_system_light
 import app.ouilearn.ui.res.voice_follow_region
 import app.ouilearn.ui.theme.LocalAnimationSpeed
 import app.ouilearn.ui.theme.LocalAnimations
+import app.ouilearn.ui.theme.Spacing
 import kotlin.time.Instant
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
@@ -550,20 +551,14 @@ fun SettingsScreen(
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                     if (shown == null) searchField()
                     if (nav.query.isEmpty() && shown == null) {
-                        SettingsFolder.entries.forEach { folder ->
-                            ListItem(
-                                leadingContent = { Icon(folder.icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-                                content = { Text(stringResource(folder.title)) },
-                                supportingContent = { Text(stringResource(folder.summary)) },
-                                modifier = Modifier.clickable(role = Role.Button) { openName = folder.name },
-                            )
-                            if (folder == SettingsFolder.General) {
-                                ListItem(
-                                    leadingContent = { Icon(Icons.Outlined.EventRepeat, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-                                    content = { Text(stringResource(Res.string.settings_routine)) },
-                                    supportingContent = { Text(stringResource(Res.string.settings_routine_summary)) },
-                                    modifier = Modifier.clickable(role = Role.Button, onClick = onRoutine),
-                                )
+                        Column(Modifier.padding(horizontal = Spacing.l - PLACE_INSET)) {
+                            SettingsFolder.entries.forEach { folder ->
+                                if (folder != SettingsFolder.entries.first()) PlaceDivider()
+                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(folder.summary), { openName = folder.name })
+                                if (folder == SettingsFolder.General) {
+                                    PlaceDivider()
+                                    PlaceRow(Icons.Outlined.EventRepeat, stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)
+                                }
                             }
                         }
                     }

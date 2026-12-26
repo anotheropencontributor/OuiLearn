@@ -9247,7 +9247,7 @@
   {
    "id": "daily",
    "title": "Daily life and routine",
-   "summary": "The time of day, the week, getting up, chores and habits.",
+   "summary": "The time of day, the week, getting up, chores, and habits.",
    "entries": [
     "lx-journee-noun",
     "lx-matin-noun",
@@ -9376,8 +9376,8 @@
   },
   {
    "id": "dates",
-   "title": "Dates, numbers and measures",
-   "summary": "Months, years, counting, amounts, weights and sizes.",
+   "title": "Dates, numbers, and measures",
+   "summary": "Months, years, counting, amounts, weights, and sizes.",
    "entries": [
     "lx-mois-noun",
     "lx-janvier-noun",
@@ -9552,7 +9552,7 @@
   {
    "id": "colours",
    "title": "Colours and shapes",
-   "summary": "Colours, light and dark shades, shapes and sizes.",
+   "summary": "Colours, light and dark shades, shapes, and sizes.",
    "entries": [
     "lx-couleur-noun",
     "lx-rouge-adj",
@@ -9633,7 +9633,7 @@
   {
    "id": "town",
    "title": "In town and finding the way",
-   "summary": "Places in town, asking the way and following directions.",
+   "summary": "Places in town, asking the way, and following directions.",
    "entries": [
     "lx-ville-noun",
     "lx-rue-noun",
@@ -9764,7 +9764,7 @@
   {
    "id": "shopping",
    "title": "Shopping and services",
-   "summary": "Shops, sizes, paying and returns, clothes, the post office and repairs.",
+   "summary": "Shops, sizes, paying and returns, clothes, the post office, and repairs.",
    "entries": [
     "lx-magasin-noun",
     "lx-boutique-noun",
@@ -10086,7 +10086,7 @@
   {
    "id": "leisure",
    "title": "Sport and free time",
-   "summary": "Sports, games, hobbies, going out and holidays.",
+   "summary": "Sports, games, hobbies, going out, and holidays.",
    "entries": [
     "lx-loisir-noun",
     "lx-sport-noun",
@@ -10373,7 +10373,7 @@
   {
    "id": "work",
    "title": "Work and careers",
-   "summary": "Jobs, the office, meetings, contracts and job hunting.",
+   "summary": "Jobs, the office, meetings, contracts, and job hunting.",
    "entries": [
     "lx-emploi-noun",
     "le-la-poste",
@@ -10676,7 +10676,7 @@
   {
    "id": "health",
    "title": "Health and medicine",
-   "summary": "The body, symptoms and illnesses, seeing a doctor, the pharmacy and the hospital.",
+   "summary": "The body, symptoms and illnesses, seeing a doctor, the pharmacy, and the hospital.",
    "entries": [
     "lx-medecin-noun",
     "lx-sante-noun",
@@ -11012,7 +11012,7 @@
   {
    "id": "travel",
    "title": "Travel and transport",
-   "summary": "Trains, planes, hotels, directions and getting around.",
+   "summary": "Trains, planes, hotels, directions, and getting around.",
    "entries": [
     "lx-voyage-noun",
     "lx-billet-noun",
@@ -11231,7 +11231,7 @@
   {
    "id": "food",
    "title": "Food and cooking",
-   "summary": "Meals, shopping for food, recipes and restaurants.",
+   "summary": "Meals, shopping for food, recipes, and restaurants.",
    "entries": [
     "lx-repas-noun",
     "breakfast",
@@ -11650,7 +11650,7 @@
   {
    "id": "housing",
    "title": "Home and housing",
-   "summary": "Renting, moving, rooms and fixing things at home.",
+   "summary": "Renting, moving, rooms, and fixing things at home.",
    "entries": [
     "lx-logement-noun",
     "lx-appartement-noun",
@@ -11904,7 +11904,7 @@
   {
    "id": "money",
    "title": "Money and banking",
-   "summary": "Bank accounts, payments, loans, budgets and taxes.",
+   "summary": "Bank accounts, payments, loans, budgets, and taxes.",
    "entries": [
     "lx-argent-noun",
     "lx-banque-noun",
@@ -12246,7 +12246,7 @@
   {
    "id": "tech",
    "title": "Technology and the internet",
-   "summary": "Phones, computers, apps, accounts and online life.",
+   "summary": "Phones, computers, apps, accounts, and online life.",
    "entries": [
     "lx-ordinateur-noun",
     "lx-portable-adj",
@@ -12396,7 +12396,7 @@
   {
    "id": "environment",
    "title": "Nature and the environment",
-   "summary": "Climate, pollution, recycling and the natural world.",
+   "summary": "Climate, pollution, recycling, and the natural world.",
    "entries": [
     "lx-environnement-noun",
     "lx-nature-noun",
@@ -12589,7 +12589,7 @@
   {
    "id": "animals",
    "title": "Animals",
-   "summary": "Pets, farm animals, wild animals, birds and insects.",
+   "summary": "Pets, farm animals, wild animals, birds, and insects.",
    "entries": [
     "lx-animal-noun",
     "lx-chien-noun",
@@ -12770,7 +12770,7 @@
   {
    "id": "politics",
    "title": "Politics and institutions",
-   "summary": "Elections, parliaments and government in France, Québec and Canada, and the words of political debate.",
+   "summary": "Elections, parliaments, and government in France, Québec, and Canada, and the words of political debate.",
    "entries": [
     "lx-gouvernement-noun",
     "lx-election-noun",
@@ -12933,7 +12933,7 @@
   {
    "id": "emotions",
    "title": "Feelings and relationships",
-   "summary": "Moods, emotions, friendship, love and conflict.",
+   "summary": "Moods, emotions, friendship, love, and conflict.",
    "entries": [
     "lx-heureux-adj",
     "lx-triste-adj",
@@ -13206,7 +13206,7 @@
   {
    "id": "education",
    "title": "School and studies",
-   "summary": "School, university, exams and learning.",
+   "summary": "School, university, exams, and learning.",
    "entries": [
     "lx-ecole-noun",
     "lx-lycee-noun",
@@ -13572,7 +13572,7 @@
   },
   {
    "id": "texting",
-   "title": "Texting, abbreviations and online life",
+   "title": "Texting, short forms, and online life",
    "summary": "Abbreviations, texting shortcuts, short forms like resto and RDV, and words for apps and social media.",
    "entries": [
     "lx-texto-noun",
@@ -13639,7 +13639,7 @@
   {
    "id": "news",
    "title": "In the news",
-   "summary": "Words that keep coming up in the news: the economy, work, health, migration, climate and technology.",
+   "summary": "Words that keep coming up in the news: the economy, work, health, migration, climate, and technology.",
    "entries": [
     "lx-economie-noun",
     "lx-croissance-noun",

@@ -41,6 +41,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.ouilearn.core.routine.GoalProgress
 import app.ouilearn.core.routine.ItemStatus
@@ -48,6 +49,7 @@ import app.ouilearn.core.routine.RoutineStep
 import app.ouilearn.data.Overview
 import app.ouilearn.data.RoutineToday
 import app.ouilearn.ui.components.Chevron
+import app.ouilearn.ui.components.EndOrUnder
 import app.ouilearn.ui.components.Panel
 import app.ouilearn.ui.components.PressRow
 import app.ouilearn.ui.components.grouped
@@ -109,8 +111,8 @@ internal fun RoutinePanel(
     val titles = rememberStepTitles(routine)
     Panel(modifier.fillMaxWidth()) {
         Column(Modifier.padding(top = Spacing.xs, bottom = Spacing.s)) {
-            Row(Modifier.padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.weight(1f).padding(vertical = Spacing.s)) {
+            val heading = @Composable { within: Modifier ->
+                Box(within.padding(vertical = Spacing.s)) {
                     Beside(
                         main = {
                             Text(routine.name ?: stringResource(Res.string.routine_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
@@ -119,9 +121,23 @@ internal fun RoutinePanel(
                         if (streak > 0) StreakLine(pluralStringResource(Res.plurals.celebrate_streak, streak, streak))
                     }
                 }
+            }
+            val change = @Composable { gap: Dp ->
                 val edit = stringResource(Res.string.routine_edit)
-                TextButton(onClick = onEdit, contentPadding = PaddingValues(start = 20.dp), modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).semantics { contentDescription = edit }) {
+                TextButton(onClick = onEdit, contentPadding = PaddingValues(start = gap), modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp).semantics { contentDescription = edit }) {
                     Text(stringResource(Res.string.action_edit))
+                }
+            }
+            if (largeText()) {
+                // Beside them, the button would leave the name and the streak too little room for their words.
+                Column(Modifier.padding(horizontal = Spacing.l)) {
+                    heading(Modifier)
+                    change(0.dp)
+                }
+            } else {
+                Row(Modifier.padding(horizontal = Spacing.l), verticalAlignment = Alignment.CenterVertically) {
+                    heading(Modifier.weight(1f))
+                    change(20.dp)
                 }
             }
             WeekRow(LocalDate.fromEpochDays(t.today), Modifier.padding(start = Spacing.l, end = Spacing.l, top = Spacing.xs, bottom = Spacing.s)) { day, name -> dayOf(day, name, t, o) }
@@ -215,13 +231,14 @@ private fun LinkRow(text: String, onClick: () -> Unit, plus: Boolean = false) {
 private fun GoalRow(p: GoalProgress) {
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
-            Text(goalLabel(p.goal.kind), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        EndOrUnder(end = {
             Text(
                 if (p.complete) stringResource(Res.string.routine_goal_reached) else stringResource(Res.string.progress_share, grouped(p.value), grouped(p.goal.target)),
                 style = MaterialTheme.typography.bodyMedium,
                 color = if (p.complete) scheme.primary else scheme.onSurfaceVariant,
             )
+        }) {
+            Text(goalLabel(p.goal.kind), style = MaterialTheme.typography.bodyMedium, color = scheme.onSurfaceVariant)
         }
         LinearProgressIndicator(
             progress = { p.fraction },

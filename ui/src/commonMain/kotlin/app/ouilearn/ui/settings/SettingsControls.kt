@@ -150,11 +150,13 @@ fun SectionHeader(text: String) {
     )
 }
 
+/** [padding] is for a dialog, whose text stands at its edge already. */
 @Composable
-fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true, modifier: Modifier = Modifier) {
+fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, summary: String? = null, enabled: Boolean = true, modifier: Modifier = Modifier, padding: PaddingValues = ListItemDefaults.ContentPadding) {
     if (!visible(title, summary)) return
     ListItem(
         content = { Text(title) },
+        contentPadding = padding,
         colors = RowColors,
         supportingContent = summary?.let { { Text(it) } },
         trailingContent = { Switch(checked = checked, onCheckedChange = null, enabled = enabled) },

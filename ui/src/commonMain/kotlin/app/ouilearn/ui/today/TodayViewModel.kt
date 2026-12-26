@@ -200,7 +200,7 @@ class TodayViewModel(private val data: DataServices) : ViewModel() {
             untriaged = untriaged,
             topics = topics.filter { it.id in settings.topics },
             phraseLevels = PhraseKind.entries.associateWith { phrases.getValue(it).levelsFor(settings.startLevel, available.getValue(it)) },
-            tenses = TileTenses.of(settings.startLevel, conjugation, data.content.lessons().lessons, finished),
+            tenses = TileTenses.of(settings.startLevel, conjugation, data.content.lessons().lessons, finished, data.activityProgress.totals.value.conjugationRight),
             note = notes.firstOrNull(),
         )
     }.shared()

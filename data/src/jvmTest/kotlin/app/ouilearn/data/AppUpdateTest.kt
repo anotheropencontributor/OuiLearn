@@ -26,6 +26,7 @@ import app.ouilearn.core.srs.CardState
 import app.ouilearn.core.srs.Rating
 import app.ouilearn.data.db.ASKED
 import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.LISTED
 import app.ouilearn.data.db.OuiDatabase
 import java.io.File
 import kotlinx.coroutines.flow.first
@@ -126,7 +127,8 @@ class AppUpdateTest {
         assertEquals(999, SettingsRepository(settings).current().deckVersions[DeckRepository.SENTENCES_DECK])
         val after = read(file)
         fun Tables.sentence(id: String) = table("cards").filter { it[0] == id }
-        for (id in listOf(studied, waiting, takenOut)) assertEquals(id, before.sentence(id), after.sentence(id))
+        for (id in listOf(studied, waiting, takenOut)) assertEquals(id, before.sentence(id).map(::asked), after.sentence(id))
+        assertEquals("a sentence waiting is one the learner asked for", List(2) { "$ASKED" }, after.sentence(waiting).map { it.last() })
         assertEquals("the lesson was passed, so a new one joins", List(2) { "$ASKED" }, after.sentence(added).map { it.last() })
     }
 
@@ -168,8 +170,8 @@ class AppUpdateTest {
         val settings = settings(version)
         start(file, settings)
         val after = read(file)
-        // Every card as it was, and everything the learner answered and wrote.
-        assertEquals(emptySet<Any>(), before.table("cards").filter { it[0] !in splitTo }.toSet() - after.table("cards").toSet())
+        // Every card as it was, but for the place of those asked for, and everything the learner answered and wrote.
+        assertEquals(emptySet<Any>(), before.table("cards").filter { it[0] !in splitTo }.map(::asked).toSet() - after.table("cards").toSet())
         assertEquals(before.table("reviews"), after.table("reviews"))
         for (table in listOf("notes", "goal_days", "routine_days", "gender_missed")) {
             assertTrue(table, after.table(table).containsAll(before.table(table)))
@@ -199,6 +201,9 @@ class AppUpdateTest {
             assertTrue(next.due > card.due)
         }
     }
+
+    /** A card's row as the update leaves it: one the learner asked for comes before a list's. */
+    private fun asked(card: List<String?>) = if (card.last() == "$LISTED") card.dropLast(1) + "$ASKED" else card
 
     /** The rows of each table, as text. */
     private class Tables(private val rows: Map<String, List<List<String?>>>) {

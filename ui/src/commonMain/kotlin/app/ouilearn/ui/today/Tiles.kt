@@ -143,11 +143,12 @@ import org.jetbrains.compose.resources.stringResource
 data class TileTenses(val tenses: Set<VerbTense>, val fromLesson: Boolean, val level: Level? = null) {
     companion object {
         /** The learner's own tenses if they ticked any, then those of the last lesson that taught some, then the ones for their level. */
-        fun of(level: Level, choices: ConjugationChoices, lessons: List<Lesson>, finished: Map<String, Long>): TileTenses {
+        fun of(level: Level, choices: ConjugationChoices, lessons: List<Lesson>, finished: Map<String, Long>, right: Int): TileTenses {
             val taught = lessons.filter { it.id in finished && it.practice.verbTenses.isNotEmpty() }
                 .asReversed().maxByOrNull { finished.getValue(it.id) }
-            return if (taught == null || choices.tensesPicked) TileTenses(choices.tensesFor(level), fromLesson = false, level = level.takeIf { !choices.tensesPicked })
-            else TileTenses(taught.practice.verbTenses.toSet(), fromLesson = true)
+            if (taught != null && !choices.tensesPicked) return TileTenses(taught.practice.verbTenses.toSet(), fromLesson = true)
+            val beginning = ConjugationChoices.beginsVerbs(lessons, finished.keys, right)
+            return TileTenses(choices.tensesFor(level, beginning), fromLesson = false, level = level.takeIf { !choices.tensesPicked })
         }
     }
 }

@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -54,7 +55,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.PhraseFamily
-import app.ouilearn.core.deck.Topic
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.Practice
 import app.ouilearn.core.mistakes.Mistake
@@ -131,6 +131,7 @@ import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_ui_text_size
 import app.ouilearn.ui.routine.activity
+import app.ouilearn.ui.theme.Spacing
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -150,8 +151,6 @@ enum class LinkKind(val routine: RoutineKind? = null) {
     Reading(RoutineKind.Readings),
     /** A topic's page. */
     Topic,
-    /** The words of a topic, asked at once. */
-    TopicPractice,
     Grammar,
     Conjugation(RoutineKind.Conjugation),
     /** Questions on one verb. */
@@ -193,7 +192,7 @@ fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
                 leadingIcon = {
                     Icon(
                         link.kind.routine?.activity?.icon ?: when (link.kind) {
-                            LinkKind.Topic, LinkKind.TopicPractice -> Icons.Outlined.Category
+                            LinkKind.Topic -> Icons.Outlined.Category
                             LinkKind.Grammar -> Icons.Outlined.Spellcheck
                             LinkKind.Family -> Icons.Outlined.FormatQuote
                             else -> Icons.Outlined.Translate
@@ -209,11 +208,11 @@ fun LinkChips(links: List<AppLink>, onOpen: (AppLink) -> Unit) {
 
 /**
  * The "Practise it" links for a lesson or a mistake: Conjugation with its tenses, Le or la, the
- * phrase trainers with its own cards first, and [topics]. Labels are already in the interface's
- * language and spacing, so they are shown as written.
+ * phrase trainers with its own cards first. Labels are already in the interface's language and
+ * spacing, so they are shown as written.
  */
 @Composable
-fun practiceLinks(practice: Practice, topics: List<Topic>, french: Boolean): List<AppLink> {
+fun practiceLinks(practice: Practice): List<AppLink> {
     val tenses = practice.verbTenses
     val tenseNames = tenses.map { tenseLabel(it) }.joinToString(", ")
     val links = mutableListOf<AppLink>()
@@ -228,7 +227,6 @@ fun practiceLinks(practice: Practice, topics: List<Topic>, french: Boolean): Lis
             links += AppLink(linkKind, Practice.idKey(ids), stringResource(kind.title), asWritten = true)
         }
     }
-    topics.forEach { links += AppLink(LinkKind.TopicPractice, it.id, it.title(french)) }
     return links
 }
 
@@ -242,12 +240,11 @@ fun familyLinks(tags: List<String>): List<AppLink> = PhraseFamily.among(tags).ma
 }
 
 /**
- * The first trainer a passed lesson leads to, named as the thing to do, or null when it has none. Topics
- * stay links: a topic's words aren't practice of what the lesson taught.
+ * The first trainer a passed lesson leads to, named as the thing to do, or null when it has none.
  */
 @Composable
 fun practiceStep(practice: Practice): AppLink? {
-    val link = practiceLinks(practice, emptyList(), french = false).firstOrNull() ?: return null
+    val link = practiceLinks(practice).firstOrNull() ?: return null
     val tenses = practice.verbTenses.map { tenseLabel(it).replaceFirstChar(Char::lowercase) }
     if (tenses.isEmpty()) return link.copy(label = stringResource(Res.string.lesson_practise_step, link.label))
     val names = if (tenses.size == 2) stringResource(Res.string.conj_card_two, tenses[0], tenses[1]) else tenses.joinToString(", ")
@@ -431,6 +428,8 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                             content = { Text(stringResource(setting.title)) },
                             supportingContent = { Text(stringResource(pointerWording(setting.summary))) },
                             trailingContent = { Switch(checked = on, onCheckedChange = null) },
+                            // The sheet has its own margin.
+                            contentPadding = PaddingValues(vertical = Spacing.s),
                             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
                             modifier = Modifier.toggleable(value = on, role = Role.Switch, onValueChange = { vm.set(setting, it) }),
                         )
@@ -438,7 +437,7 @@ private fun InfoSheet(info: FeatureInfo, onDismiss: () -> Unit) {
                     info.sliders.forEach { slider ->
                         val current = slider.get(s).coerceIn(slider.range.start, slider.range.endInclusive)
                         var local by androidx.compose.runtime.remember(current) { androidx.compose.runtime.mutableFloatStateOf(current) }
-                        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                        Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                             androidx.compose.foundation.layout.Row(
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,

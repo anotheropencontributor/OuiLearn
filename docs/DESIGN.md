@@ -85,7 +85,7 @@ The level doesn't have to be right for good. Once the learner has started most o
 
 Today answers three questions in order: what to study, what to do after that, and what else there is. Cards come first, because reviews that wait are the ones that get lost. The panel that starts them is the only coloured one and has the page's only filled button. It says how many cards are ready, about how long they take, and how far the goal is. The time comes from the learner's own answers, so there is none until three days have some.
 
-**Next for you** names one thing, not a list, so nobody has to choose before they start. An unfinished text or lesson comes first, under the heading **Not finished yet** instead, since both headings would say the same thing twice. Otherwise it is the lesson or text that fits. **Something else** offers three others, and the one picked stays until the study day ends. Something that has been read or done leaves the page at once, and so does a trainer after a round. A text that the routine has waiting for a later day isn't offered before it.
+**Next for you** names one thing, not a list, so nobody has to choose before they start. An unfinished text or lesson comes first, under the heading **Not finished yet** instead, since both headings would say the same thing twice. Otherwise it is the lesson or text that fits. **Something else** offers three others, and the one picked stays until the study day ends. Something that has been read or done leaves the page at once, and so does a trainer after a round. A text that the routine has waiting for a later day isn't offered before it. A beginner at A1 is offered lessons alone until three lessons or texts are done. Before that, a text of a hundred words has too few they can know.
 
 **Your routine** stands right under the cards, for everyone, since a plan nobody sees isn't followed. Until it has steps of its own, one line says that it is only flashcards, with **Add** beside it. Steps left today take the place of **Next for you**: the learner has already chosen what comes next. Only a question the app has to ask goes before them.
 
@@ -198,7 +198,7 @@ Texts travel as lines anyone can read and write, not as a code, because people w
 
 Any text can be listened to. The voice reads one paragraph at a time and the page follows it, so a learner can read along, look away, or go back to a sentence they missed. The controls stay under the text and leave the words alone: while they are open, a tap picks the paragraph to hear, and closing them brings back the meanings. Slow is one button, because a voice that is right for a word is often too fast for a page. Hearing a text to its end counts as reading it.
 
-The end of a study session can suggest a text, because words just reviewed are easiest to recognise in a story the same day. The text has to be unread, at the learner's level, and hold at least two of the session's words. Words that more than half the texts of that level have don't count. When nothing fits, nothing is suggested, and the line never takes the place of the main button.
+The end of a study session can suggest a text, because words just reviewed are easiest to recognise in a story the same day. The text has to be unread, at the learner's level, and hold at least two of the session's words. Words that more than half the texts of that level have don't count. The two texts with the most of them take turns by the day, so one that is left unread doesn't come back each evening. When nothing fits, nothing is suggested, and the line never takes the place of the main button.
 
 ### Tapping a word, and the underline
 
@@ -320,7 +320,7 @@ Card meanings and explanations stay in English in every interface language, on p
 
 Some everyday words also have a sexual or vulgar meaning. A learner needs to know that there is one, or they may say something they don't mean. They may also be 13, or using the app in class. So the card of such a word says that it can be vulgar without saying how, and one switch in Settings spells it out everywhere. Many more words have an explicit meaning that nobody would stumble into (*la cerise*). They have no notice, since one on every other card would soon go unread. The switch is off until the learner turns it on, for people who had the app before as well.
 
-The notice on the card leads to that switch, because someone who reads it is likely to wonder what the meaning is. It doesn't during a study session, where opening a page would end the session.
+The notice on the card leads to that switch, because someone who reads it is likely to wonder what the meaning is. It doesn't during a study session, where a page over the card would take the learner away from the question.
 
 An explicit meaning typed as an answer is right even with the switch off. The learner knows the word, and marking it wrong would be false. It has to be a meaning of the word itself: *pied* doesn't mean what *prendre son pied* does. A near miss of one stays wrong, because many of these words are a letter away from an ordinary one, and a learner who typed the ordinary one would be told they were close.
 
@@ -375,7 +375,7 @@ A one- or two-letter typo is reported as close, unless it is another word in the
 
 ### Regional forms
 
-A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, since a pair met together is hard to keep apart. *Oignon* and *ognon* are one word with two spellings, and so one card.
+A card is one word, and shows the same word to everyone. *Week-end* and *fin de semaine* are two words, so they are two cards, each labelled with its region and linked to the other on its page. When an update gives a word to the region the learner doesn't study, a word they have started stays in their reviews as if they had included it, because a word that stopped by itself would be forgotten without their knowing. The learner's own region comes first in new cards, and two words for one thing don't start on the same day, since a pair met together is hard to keep apart. *Oignon* and *ognon* are one word with two spellings, and so one card.
 
 ### Cards from a list
 

@@ -521,7 +521,7 @@ class Pages internal constructor(private val services: IosContainer) {
     val tabCount = tabRoutes.size
 
     /** SF Symbols for the tabs, in order. */
-    val tabSymbols = listOf("sun.max", "book", "magnifyingglass", "chart.line.uptrend.xyaxis", "gearshape")
+    val tabSymbols = listOf("sun.max", "book", "square.grid.2x2", "chart.line.uptrend.xyaxis", "gearshape")
 
     /** Index of the search tab, which iOS shows apart from the others. */
     val searchTab = tabRoutes.indexOf(BrowseRoute)

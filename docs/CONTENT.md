@@ -323,7 +323,7 @@ Cards from the topics deck are only studied when their topic is focused, or in a
 
 #### Slang and texting
 
-The *Slang and modern expressions* and *Texting, abbreviations and online life* topics go out of date fastest, so they follow stricter rules:
+The *Slang and modern expressions* and *Texting, short forms, and online life* topics go out of date fastest, so they follow stricter rules:
 
 - Every slang card has a register (`familier` for casual, `populaire` for slang that sounds rough or very young) and a note on who says it, how edgy it is, or whether it is going out of fashion.
 - A word is tagged `fr` or `qc` only when it is typical of that region, and the note says how it is heard in the other one. Québec-only cards name the word everyone else uses, as a variant with a link to its card, or as a synonym where it has none, as everywhere in the app.
@@ -378,7 +378,7 @@ Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the
   - `build`: put the shuffled words in order. `extra` adds decoy tiles, and `accept` lists other orders of the same words that are right too.
   - `translate`: type the French for `en`. `accept` lists other correct answers.
 
-**Practise again** also asks for the lines of the phrases, sections, and dialogue, to be rebuilt from their words. `accept` on a line lists the other orders that are as good (*J'ai vécu pendant deux ans à Québec*), as a list at the end of the line in the Python files. The learner sees them as “Also correct”, so leave out an order that is only just possible. A key phrase's card takes them too.
+**Another round** also asks for the lines of the phrases, sections, and dialogue, to be rebuilt from their words. `accept` on a line lists the other orders that are as good (*J'ai vécu pendant deux ans à Québec*), as a list at the end of the line in the Python files. The learner sees them as “Also correct”, so leave out an order that is only just possible. A key phrase's card takes them too.
 
 The app shows multiple-choice answers in a shuffled order, different on each try, so the order in the file doesn't matter. Every exercise needs a `why`, shown after each answer, that says why the answer is right and, for multiple choice, what is wrong with the others. The build script checks that the words exist in the decks (hand-written entries are preferred over the frequency list), that choices contain the answer, that a gap has exactly one blank, and the France-style spacing. `LessonsTest` checks the rest: at least ten lessons per level, and in each lesson twelve examples, seven exercises, a four-line dialogue, and every exercise type.
 

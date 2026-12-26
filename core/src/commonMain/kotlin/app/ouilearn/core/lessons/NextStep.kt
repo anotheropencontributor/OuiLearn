@@ -25,8 +25,23 @@ object NextStep {
     fun lesson(lessons: List<Lesson>, learner: Level, done: Set<String>, startedShare: (Lesson) -> Float): Lesson? =
         Lessons.suggest(lessons, learner, done, startedShare, limit = 1).firstOrNull()
 
-    /** Whether Today suggests a text rather than a lesson on the study day numbered [day]: one day in three, or two from B2. */
-    fun textDay(learner: Level, day: Long): Boolean = if (learner >= MORE_TEXTS_FROM) day.mod(3) != 0 else day.mod(3) == 0
+    /**
+     * Whether someone has barely begun: at A1, with fewer than [BEGUN] lessons and texts [done] in all. A lesson
+     * then helps more than anything else, since a text of a hundred words has little in it they can know.
+     */
+    fun beginning(learner: Level, done: Int): Boolean = learner == Level.A1 && done < BEGUN
+
+    private const val BEGUN = 3
+
+    /**
+     * Whether Today suggests a text rather than a lesson on the study day numbered [day]: one day in three, or
+     * two from B2, but none while the learner is [beginning]. [done] is as for that.
+     */
+    fun textDay(learner: Level, day: Long, done: Int): Boolean = when {
+        beginning(learner, done) -> false
+        learner >= MORE_TEXTS_FROM -> day.mod(3) != 0
+        else -> day.mod(3) == 0
+    }
 
     /**
      * The lesson whose grammar or phrases to practise: the last one [finished] (when, by lesson id)

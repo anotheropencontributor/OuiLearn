@@ -11,14 +11,18 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.DesktopComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.lessons.ExerciseType
@@ -26,11 +30,21 @@ import app.ouilearn.core.lessons.LessonScore
 import app.ouilearn.core.lessons.Lessons
 import app.ouilearn.core.lessons.PointPractice
 import app.ouilearn.core.lessons.PointQuestion
+import app.ouilearn.data.ActivityKind
+import app.ouilearn.ui.EntryRoute
+import app.ouilearn.ui.GrammarWordRoute
+import app.ouilearn.ui.LessonRoute
+import app.ouilearn.ui.Navigator
+import app.ouilearn.ui.PractiseRoute
+import app.ouilearn.ui.RouteScreen
+import app.ouilearn.ui.SituationRoute
+import app.ouilearn.ui.TabState
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.LinkKind
 import app.ouilearn.ui.entry.EntryScreen
 import app.ouilearn.ui.grammar.GrammarPointScreen
 import app.ouilearn.ui.grammar.PointPracticeScreen
+import app.ouilearn.ui.linkOpener
 import app.ouilearn.ui.study.StudyScreen
 import app.ouilearn.ui.topics.TopicScreen
 import kotlin.test.Test
@@ -43,6 +57,21 @@ import kotlinx.coroutines.runBlocking
 @OptIn(ExperimentalTestApi::class)
 class RelatedPagesTest : RoundTests() {
     private val opened = mutableListOf<AppLink>()
+
+    /** The pages opened from a whole page of the app. */
+    private val routes = mutableListOf<Any>()
+
+    private val nav = object : Navigator {
+        override fun open(route: Any) { routes += route }
+        override fun close() = true
+        override fun replace(route: Any) { routes += route }
+        override fun showTab(index: Int) = Unit
+        override fun openSettings(folder: String) = Unit
+        override fun finishSetup() = Unit
+        override fun restart() = Unit
+    }
+
+    private fun page(route: Any): @Composable () -> Unit = { RouteScreen(route, nav, TabState(learnTab = 0, onLearnTab = {})) }
 
     private fun DesktopComposeUiTest.waitFor(text: String) = waitUntil("shows $text", timeoutMillis = 30_000) { texts().any { it == text } }
 
@@ -112,6 +141,71 @@ class RelatedPagesTest : RoundTests() {
         assertEquals("lx-regarder-verb", opened.single().id)
     }
 
+    /** A lesson looked at through a link leaves the one under way on Today, until its own questions start. */
+    @Test
+    fun aLessonOpenedByALinkIsUnderWayOnceItsQuestionsStart() {
+        linkOpener(nav)(AppLink(LinkKind.Lesson, "b2-dont-lequel", ""))
+        val link = routes.single()
+        container.lastActivity.record(ActivityKind.Lesson, "a1-greetings")
+        play(page(link)) {
+            waitFor("Key phrases")
+            assertEquals("a1-greetings", container.lastActivity.current.value?.targetId)
+            onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText("Practise (8 questions)"))
+            press("Practise (8 questions)")
+            waitForIdle()
+            assertEquals("b2-dont-lequel", container.lastActivity.current.value?.targetId)
+        }
+    }
+
+    /** The card a learner makes from a small word leads to the word's grammar, as the word's own page does. */
+    @Test
+    fun aCardOfASmallWordKeepsItsGrammar() {
+        play(page(GrammarWordRoute("dont"))) {
+            waitFor("Add to my cards")
+            press("Add to my cards")
+            waitFor("Open my card")
+            press("Open my card")
+        }
+        val card = routes.single() as EntryRoute
+        routes.clear()
+        play(page(card)) {
+            waitFor("Use dont and lequel")
+            assertTrue(shows("Grammar"))
+            onAllNodesWithText("Use dont and lequel").onFirst().performScrollTo()
+            press("Use dont and lequel")
+            assertEquals(LessonRoute("b2-dont-lequel", lookedAt = true), routes.single())
+        }
+    }
+
+    /** A small word's page shows it in sentences near the learner's level, as a card's page does. */
+    @Test
+    fun aSmallWordIsShownInSentences() {
+        val sentence = runBlocking {
+            val word = container.deck.finder.wordMarker().allGrammarWords().first { it.term == "avec" }
+            container.deck.finder.sentences.of(word.id, container.settings.current().startLevel).sentences.first()
+        }
+        play(page(GrammarWordRoute("avec"))) { waitFor(plain(sentence.en)) }
+    }
+
+    @Test
+    fun aSituationAsksItsOwnExpressionsFirst() {
+        play(page(SituationRoute("apologise"))) {
+            waitFor("What would you say?")
+            press("What would you say?")
+            assertEquals(PractiseRoute("apologise"), routes.single())
+        }
+    }
+
+    @Test
+    fun whatWouldYouSayStartsWithTheSituationItCameFrom() = play(page(PractiseRoute("thank"))) {
+        waitFor("Thanking, and replying to thanks")
+        press("Show expressions")
+        waitForIdle()
+        press("Next situation")
+        waitForIdle()
+        assertFalse(shows("Thanking, and replying to thanks"), texts().toString())
+    }
+
     @Test
     fun aGrammarPointLeadsToItsSmallWords() = play({ GrammarPointScreen("dont-lequel", onBack = {}, onOpenLink = { opened += it }, onOpenText = { _, _ -> }, onPractise = {}) }) {
         waitFor("The words it’s about")
@@ -157,7 +251,7 @@ class RelatedPagesTest : RoundTests() {
         val tiles = questions.mapNotNull { (it as? PointQuestion.OfLesson)?.exercise?.takeIf { e -> e.type == ExerciseType.Build }?.answer }.flatMap(Lessons::tiles).toSet()
         val lessons = container.lessonProgress.export()
         val activity = container.activityProgress.export()
-        play({ PointPracticeScreen("passe-compose", onBack = {}, onOpenMistake = {}) }) {
+        play({ PointPracticeScreen("passe-compose", onBack = {}, onOpenMistake = {}, onOpenLesson = {}, onOpenLink = { opened += it }) }) {
             // The last few of a point go into its last round.
             waitFor("1 of ${questions.size}")
             var asked = 0
@@ -181,6 +275,8 @@ class RelatedPagesTest : RoundTests() {
             assertTrue(texts().any { it.endsWith("out of ${questions.size}") }, "${texts()}")
             assertTrue(shows("You’ve now had every question on this point."))
             assertFalse(shows("Another round"))
+            press("Practise the passé composé")
+            assertEquals(LinkKind.Conjugation, opened.single().kind)
         }
         assertEquals(lessons, container.lessonProgress.export())
         assertEquals(activity, container.activityProgress.export())
@@ -192,6 +288,8 @@ class RelatedPagesTest : RoundTests() {
         runBlocking {
             container.settings.update { it.copy(newPerDay = 3) }
             container.study.prioritiseAll(listOf("lx-fromage-noun", "lx-renard-noun", "lx-corbeau-noun"))
+            // At A1 the first lessons come before any text.
+            for (id in listOf("a1-bonjour", "a1-verbs", "a1-numbers")) container.lessonProgress.mark(id, true)
             // A session has been through its cards for a while by then.
             container.deck.finder.prepareTexts(Level.A1, emptySet())
         }

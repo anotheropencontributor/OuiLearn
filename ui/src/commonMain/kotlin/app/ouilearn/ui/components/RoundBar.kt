@@ -81,7 +81,11 @@ fun RoundBar(name: String, onClose: () -> Unit, place: RoundPlace? = null, menu:
                 when (shown) {
                     null -> BarTitle(name)
                     is RoundPlace.Question -> Progress(shown, title)
-                    is RoundPlace.Score -> PlaceText(title)
+                    is RoundPlace.Score -> {
+                        // The bar has no room for a second line, so large text has the two numbers alone.
+                        val short = if (largeText()) stringResource(Res.string.round_place, shown.right, shown.answered) else title
+                        PlaceText(short, Modifier.semantics { contentDescription = title })
+                    }
                 }
             },
             actions = actions,

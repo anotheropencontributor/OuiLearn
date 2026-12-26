@@ -65,7 +65,7 @@ data class WrittenVerb(val verb: ConjugationVerb, val table: VerbConjugation, va
 
 /**
  * [keepResult] is told how the learner's own choice went, but not a single tense or a lesson's practice.
- * [finished] is told of every round.
+ * [finished] is told of every round. [beginsVerbs] says whether the learner has yet to meet the forms of a verb.
  */
 class ConjugationViewModel(
     private val activityProgress: ActivityProgress,
@@ -75,6 +75,7 @@ class ConjugationViewModel(
     private val appScope: CoroutineScope,
     private val study: StudyRepository,
     private val finished: () -> Unit = {},
+    private val beginsVerbs: suspend () -> Boolean = { false },
     private val keepResult: (right: Int, asked: Int) -> Unit = { _, _ -> },
 ) : ViewModel() {
     val choices: StateFlow<ConjugationChoices> = conjugationSetup.choices
@@ -122,6 +123,9 @@ class ConjugationViewModel(
 
     /** The tenses pressed before the verbs were there, which start once they are. */
     private var pressed: Set<VerbTense>? = null
+    private val _beginning = MutableStateFlow(false)
+    /** Whether the page starts with the present alone. It stays as it was when the page opened. */
+    val beginning: StateFlow<Boolean> = _beginning.asStateFlow()
 
     fun loadVerbs(settings: Settings) {
         _level.value = settings.startLevel
@@ -132,6 +136,7 @@ class ConjugationViewModel(
             deckReady.first { it }
             allVerbs = deck.trainers.conjugationVerbs(settings, allLevels = true)
             meanings = deck.trainers.verbMeanings(settings)
+            _beginning.value = beginsVerbs()
             _verbs.value = deck.trainers.conjugationVerbs(settings)
             kept?.let(::goOn)
             pressed?.takeIf { session == null }?.let { start(it) }
@@ -191,7 +196,7 @@ class ConjugationViewModel(
         val c = choices.value
         val one = verb?.takeIf { v -> everyVerb.any { it.infinitive == v } }
         val common = one == null && c.commonVerbsFirst(_level.value)
-        begin(Asks(tenses ?: c.tensesFor(_level.value), c.mode, c.direction, common, length, own = tenses == null && one == null, one))
+        begin(Asks(tenses ?: c.tensesFor(_level.value, _beginning.value), c.mode, c.direction, common, length, own = tenses == null && one == null, one))
     }
 
     fun again() {

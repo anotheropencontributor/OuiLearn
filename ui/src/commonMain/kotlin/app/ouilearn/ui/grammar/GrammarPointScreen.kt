@@ -70,7 +70,7 @@ import app.ouilearn.ui.res.grammar_practise
 import app.ouilearn.ui.res.grammar_practise_few
 import app.ouilearn.ui.res.grammar_practise_note
 import app.ouilearn.ui.res.lessons_done
-import app.ouilearn.ui.res.links_practise
+import app.ouilearn.ui.res.links_more_practice
 import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.mistakes_words
 import app.ouilearn.ui.res.sayit_tab_lessons
@@ -114,7 +114,7 @@ class GrammarPointViewModel(content: ContentRepository, lessonProgress: LessonPr
             lessons = lessons,
             before = before.mapNotNull(library::get),
             mistakes = content.mistakes().mistakes.filter { it.id in point.mistakes },
-            practice = practice(point, lessons),
+            practice = practiceOn(point, lessons),
             quotes = point.texts.mapNotNull { quote -> texts[quote.id]?.let { quote to it } },
             words = point.lessons.flatMap { library[it]?.teaches.orEmpty() }.distinct(),
             also = (point.also - before).mapNotNull(library::get),
@@ -122,18 +122,18 @@ class GrammarPointViewModel(content: ContentRepository, lessonProgress: LessonPr
             questions = content.questionsOn(point).size,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+}
 
-    /** The point's own tenses, and what else its lessons practise. A lesson's topics are about its words, not its grammar. */
-    private fun practice(point: GrammarPoint, lessons: List<Lesson>): Practice {
-        val all = lessons.map { it.practice }
-        return Practice(
-            tenses = point.tenses,
-            gender = all.any { it.gender },
-            expressions = all.flatMap { it.expressions }.distinct(),
-            constructions = all.flatMap { it.constructions }.distinct(),
-            linking = all.flatMap { it.linking }.distinct(),
-        )
-    }
+/** The [point]'s own tenses, and what else its [lessons] practise. A lesson's topics are about its words, not its grammar. */
+internal fun practiceOn(point: GrammarPoint, lessons: List<Lesson>): Practice {
+    val all = lessons.map { it.practice }
+    return Practice(
+        tenses = point.tenses,
+        gender = all.any { it.gender },
+        expressions = all.flatMap { it.expressions }.distinct(),
+        constructions = all.flatMap { it.constructions }.distinct(),
+        linking = all.flatMap { it.linking }.distinct(),
+    )
 }
 
 /**
@@ -175,7 +175,7 @@ fun GrammarPointScreen(
                     }
                 }
                 PractisePoint(shown.questions, onPractise)
-                RelatedLinks(stringResource(Res.string.links_practise), practiceLinks(shown.practice, emptyList(), french), onOpenLink)
+                RelatedLinks(stringResource(Res.string.links_more_practice), practiceLinks(shown.practice), onOpenLink)
                 RelatedLinks(stringResource(Res.string.mistakes_words), shown.words.map { AppLink(LinkKind.GrammarWord, it, it) }, onOpenLink)
                 if (shown.quotes.isNotEmpty()) {
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.m)) {

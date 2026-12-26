@@ -39,10 +39,11 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Insights
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.WbSunny
+import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
@@ -123,7 +124,7 @@ internal fun inBrowse(destination: NavDestination): Boolean =
 internal val tabs = listOf(
     Tab(TodayRoute, Res.string.nav_today, Icons.Outlined.WbSunny, Icons.Filled.WbSunny) { it.hasRoute<TodayRoute>() },
     Tab(PhrasebookRoute, Res.string.nav_phrasebook, OpenBook, Icons.AutoMirrored.Filled.MenuBook) { it.hasRoute<PhrasebookRoute>() },
-    Tab(BrowseRoute, Res.string.nav_browse, Icons.Outlined.Search, Icons.Filled.Search) { it.hasRoute<BrowseRoute>() },
+    Tab(BrowseRoute, Res.string.nav_browse, Icons.Outlined.GridView, Icons.Filled.GridView) { it.hasRoute<BrowseRoute>() },
     Tab(ProgressRoute, Res.string.nav_progress, Icons.Outlined.Insights, Icons.Filled.Insights) { it.hasRoute<ProgressRoute>() },
     Tab(SettingsRoute, Res.string.nav_settings, Icons.Outlined.Settings, Icons.Filled.Settings) { it.hasRoute<SettingsRoute>() },
 )

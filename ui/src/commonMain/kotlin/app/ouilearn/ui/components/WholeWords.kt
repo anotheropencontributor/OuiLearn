@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
@@ -125,6 +126,22 @@ internal fun longestWord(texts: List<String>, style: TextStyle): Dp {
     return remember(texts, style, density, measurer) {
         with(density) { (texts.maxOfOrNull { measurer.measure(it, style).multiParagraph.intrinsics.minIntrinsicWidth } ?: 0f).toDp() }
     }
+}
+
+/** A [text] that stands alone, such as a word or the title of a row, made a little smaller where its longest word would break at a large text size. */
+@Composable
+fun WholeText(text: String, style: TextStyle, modifier: Modifier = Modifier) =
+    Text(text, modifier, style = style.linesToSize(), autoSize = WholeWords(min = style.fontSize * LEAST_WHOLE, max = style.fontSize))
+
+/** Below this share of its size, a word is better broken. */
+private const val LEAST_WHOLE = 0.6f
+
+/** This style, made smaller where the [longest] word at its own size is wider than [room], though never by more than half. */
+internal fun TextStyle.keepingWhole(longest: Dp, room: Dp): TextStyle {
+    if (longest <= room) return this
+    // Letters don't narrow evenly with their size, so a little is left over.
+    val scale = (room / longest * 0.98f).coerceAtLeast(0.5f)
+    return copy(fontSize = fontSize * scale, lineHeight = lineHeight * scale)
 }
 
 private fun TextMeasurer.fit(labels: List<String>, style: TextStyle, width: Float): Boolean =

@@ -32,11 +32,11 @@ A pale button beside **Study** starts today's new cards alone (`StudyMode.NewOnl
 3. What the learner picked that day under **Something else**, until it is done
 4. A lesson or text left unfinished
 5. On the first day back from a break, an unread text of two minutes or less at the learner's level
-6. A lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`)
+6. A lesson or text that fits. A text comes one day in three, and two days in three from B2 (`NextStep.textDay`), but not before three lessons or texts are done at A1 (`NextStep.beginning`)
 
 On a wide window an unfinished lesson or text stands under **Continue** instead. Nothing is named twice, and nothing already done counts as unfinished. A text that the routine has waiting for a later day isn't suggested before it.
 
-An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). When there is one of each, the one left on the later day comes first. A lesson opened from a wrong answer or a note, to read its rule again, doesn't count. Once every short text is read they come round again, apart from those finished that day. A wide window and an upright tablet show a text's first lines, as many as fit.
+An unfinished lesson is the one opened last (`LastActivityStore`), for two weeks, as with texts (`ReadingPositions`). When there is one of each, the one left on the later day comes first. A lesson opened through a link, to read its rule again, doesn't count (`LessonRoute.lookedAt`) until one of its questions is answered. Once every short text is read they come round again, apart from those finished that day. A wide window and an upright tablet show a text's first lines, as many as fit.
 
 **Something else** offers a lesson, a text, and a drill, with what is unfinished first. The pick is kept in `LastActivityStore` with its study day, on the device only.
 
@@ -77,7 +77,7 @@ The endings, and practice of the nouns or of the endings themselves: until the l
 - Exceptions at C1 and C2 carry a `level` in `gender.json`. They stay out of the lesson, the rounds, and an ending's sheet (`GenderFile.withExceptions`) unless `Settings.genderAdvancedExceptions` (key `gender_advanced_exceptions`) is on. The key is stored only once the learner sets it. Until then, `genderAdvancedExceptionsOn` follows the level and is on from C1.
 - `GenderTrainer.round` puts missed words, exceptions, and words that change meaning first. Half of what is left comes from every noun up to one level above the learner's, and the rest from the most frequent nouns.
 - After each answer the trainer explains the ending rule, with the ending's `note` where it has one (-eur, where meaning splits the words better than counting does). For a word that changes meaning with its gender, the meaning asked about stands out, and the sentence for the right gender is in bold (`boldPart`). Where l' hides the gender, it suggests un or une.
-- **Add this ending to my cards** saves the rule as one of the learner's own cards, with a fixed ID for each ending (`DeckRepository.endingRuleId`), so adding it twice keeps one card. Those cards start with a hyphen (*-ence*). Browse leaves them out unless the **My cards** filter is on, and word taps never match them.
+- **Add this ending to my cards** saves the rule as one of the learner's own cards, with a fixed ID for each ending (`DeckRepository.endingRuleId`), so adding it twice keeps one card. Those cards start with a hyphen (*-ence*). Browse leaves them out unless the **My own cards** filter is on, and word taps never match them.
 - Missed words are kept in `GenderHistory`: the `gender_missed` table, newest last, 200 at most. They go into backups and Android's own backup, and Reset clears them.
 
 ### Conjugation
@@ -92,7 +92,7 @@ Until the learner ticks or unticks a tense, the tenses follow their level (`Conj
 
 | Level | Tenses |
 | --- | --- |
-| A1 | présent, futur proche, passé récent |
+| A1 | présent, futur proche, passé récent. The present alone until its lesson is done or 30 answers were right (`ConjugationChoices.beginsVerbs`) |
 | A2 | those of A1, with passé composé, imparfait, futur simple, impératif |
 | B1 | passé composé, imparfait, futur simple, plus-que-parfait, conditionnel, subjonctif |
 | B2 | plus-que-parfait, futur antérieur, conditionnel, conditionnel passé, subjonctif, subjonctif passé |
@@ -183,7 +183,7 @@ Code: `ui/lessons`, `core/lessons`.
 - The list (`LessonsList`) shows one level at a time, with how many of its lessons are done and the finished ones folded under a button. The next lesson stands in a panel above the others, on the level it belongs to. Each row has the lesson's grammar point.
 - `NextStep.lesson` picks the one next lesson that Learn and Today both show. `LessonLibrary` works out, for each lesson, the share of its words that aren't new to the learner. `Lessons.suggest` then orders them: the learner's level first, then what they left behind one level below, then the level above. Someone who has done less than a quarter of the level below, having started above it, goes straight on to the next level. A level goes in the order of the library. From A2 on, a lesson with more of its words started moves up, past about a third of the level at most; at A1 the words don't count. A lesson waits for those in its `after` that aren't done, unless they are below the learner's level. A lesson's page says how many of its words the learner knows, which is a stricter count ([STUDYING.md](STUDYING.md#words-known-and-words-started)).
 - The reading page has the idea, key phrases with audio, sections of examples, a conversation, and the lesson's words, which can be moved to the front of the new cards.
-- `Lessons.round` builds the practice round from the hand-written exercises. **Practise again** takes four of them and up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example lists only other orders of its own words (`accept` on the line), not every right answer.
+- `Lessons.round` builds the practice round from the hand-written exercises. **Another round** takes four of them and up to ten build-the-sentence exercises made from the examples. These aren't typed translations, since an example lists only other orders of its own words (`accept` on the line), not every right answer.
 - `Mistakes.check` checks the answers, so typed answers get the same accent leniency. A typed translation marked wrong has **Count it as right**, as in Common mistakes. **Show answer** counts as a miss.
 - The end page (`FinishedPage`) follows the result. Under two stars, its main button is the same lesson with new sentences. From two stars, it is the lesson's trainer where it has one (`practiceStep`), and otherwise the next lesson (`Lessons.follow`), which is the one that Learn and Today show. After a lesson opened far from where the suggestions are, it is the next one in the library. The sentences that joined the cards (`StudyRepository.joinLessonSentences`) are listed after a perfect round.
 - `LessonProgress` keeps each lesson's best score, run count, last run, and the date it was first finished in the `lesson_records` table. A lesson can also be marked done or not done by hand on its page. `LessonProgress.marks` keeps only the marks that differ from the runs, and a new run drops the lesson's mark. `LessonProgress.done` is what every list and count reads. Scores and stars come from runs alone.
@@ -306,7 +306,7 @@ The page leads with the word, its meaning, and **Add to my cards**, or how its c
 #### Synonyms, regions, and explicit meanings
 
 - **Synonyms** also has what the other region says, each with its label. The words of the learner's region come first, then those both regions use, then the other region's. **Show region-specific equivalents** in Settings leaves the last ones out.
-- A synonym or an opposite opens its card with a tap when `DeckRepository.namedBeside` finds one that is certain (`core/deck/AlternativeCards.kt`). The arrow beside a word shows that it has one. On a study card they stay plain, because opening a page there would leave the session.
+- A synonym or an opposite opens its card with a tap when `DeckRepository.namedBeside` finds one that is certain (`core/deck/AlternativeCards.kt`). The arrow beside a word shows that it has one. On a study card they stay plain, because a page there would cover the question.
 - A card with explicit meanings (`Entry.explicit`) shows them on a line of their own while **Show explicit meanings** is on. While it is off, a word that learners could embarrass themselves with (`Entry.explicitWarning`) has a notice that it can also have a vulgar or sexual meaning, and names France or Québec when it has it only there. A tap on the notice opens the **Cards and lessons** folder of Settings as a page over this one (`CardSettingsScreen`), scrolled to the switch. In a study session the notice is plain text.
 
 #### Notes and going back
@@ -388,7 +388,7 @@ The tab's first page (`BrowseScreen`) has the way into the search, four counts o
 `WordListScreen` (`WordsRoute`) has the filters and the order. `wordsStart` gives what it opens on.
 
 - Under the search field the list is split in three: all, words, and expressions (`ListPart`), each with how many it holds for the search and filters now set (`PartCounts`). Every card that isn't of the type Word is an expression. Among the expressions, one kind can be listed alone (`BrowseFilter.kind`), and **Practise** opens the trainer for it.
-- A second choice lists one family of them (`BrowseFilter.family`, `FamilyChip`). Its sheet names every family of the kind shown, under the headings of `FamilyGroup`, with its count. The learner's own expressions have no family and are listed there as **My cards**. The lessons that teach the family picked come before its cards.
+- A second choice lists one family of them (`BrowseFilter.family`, `FamilyChip`). Its sheet names every family of the kind shown, under the headings of `FamilyGroup`, with its count. The learner's own expressions have no family and are listed there as **My own cards**. The lessons that teach the family picked come before its cards.
 - The filter sheet allows several statuses, levels, and regions at once. Each is a set in `BrowseFilter`, and an empty set means all. Clear all leaves the part of the list as it is, and on the page of a level the level and its order (`BrowseFilter.byLevel`, `listSort`).
 - A word used in one region has the region beside it in every list, since two words for one thing have the same meaning beside them.
 - In a low window, or with very large text, the parts and filters scroll away with the words, which would otherwise have no room.

@@ -238,7 +238,8 @@ private const val UNLISTED = """e.json LIKE '%"unlisted":true%'"""
 /**
  * The priority of a card the learner asked for, higher than that of one that came with a whole list
  * ([app.ouilearn.data.WordLists]), so that a word added while a long list is being learned doesn't wait
- * for its end. Until 2.1.0 there was only [LISTED], and any number above 0 means asked for.
+ * for its end. Until 2.1.0 there was only [LISTED] ([app.ouilearn.data.EarlierAsks]), and any number
+ * above 0 means asked for.
  */
 const val ASKED = 2
 const val LISTED = 1
@@ -350,6 +351,21 @@ interface CardDao {
      */
     @Query("UPDATE cards SET priority = MAX(priority, :priority), flag = CASE WHEN flag = 'Ignored' THEN 'None' ELSE flag END WHERE entryId = :entryId")
     suspend fun prioritise(entryId: String, priority: Int = ASKED)
+
+    /** Puts every word asked for before those of a list; see [app.ouilearn.data.EarlierAsks]. */
+    @Query("UPDATE cards SET priority = $ASKED WHERE priority = $LISTED")
+    suspend fun raiseListed()
+
+    /**
+     * Includes those of [ids] that the learner has started, as if they had asked for them. An ignored word stays out.
+     */
+    @Query(
+        """
+        UPDATE cards SET priority = $LISTED WHERE priority = 0 AND entryId IN (:ids)
+            AND entryId IN (SELECT entryId FROM cards WHERE entryId IN (:ids) GROUP BY entryId HAVING MAX(state != 'New') = 1 AND MAX(flag = 'Ignored') = 0)
+        """
+    )
+    suspend fun keepIncluded(ids: List<String>)
 
     /** Of [ids], the entries whose cards are all still new, unflagged and not asked for. */
     @Query(

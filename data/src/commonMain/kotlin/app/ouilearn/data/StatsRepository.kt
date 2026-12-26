@@ -167,15 +167,16 @@ class StatsRepository(
         val day = StudyDay(s.dayStartHour)
         val dayStart = day.start(now)
         val scope = StudyScope(s)
+        // Past the day's allowance and one batch of extra cards, the number of new cards changes nothing here.
+        val enough = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW
         combine(
             db.reviews().observeCountSince(dayStart, day.end(now)),
             combine(study.observeDue(s, now), study.observeStepsWaiting(s, now)) { cards, steps ->
                 DueToday(cards, steps, if (cards.onBreak) study.lastStudied(s, now) else null, asksForNewWords(s, cards, now))
             },
             combine(
-                // Past the day's allowance and one batch of extra cards, the number changes nothing here.
-                study.observeFreshCount(s, now, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW, besideReviews = false),
-                study.observeFreshCount(s, now, limit = s.newPerDay.coerceAtLeast(0) + StudyRepository.MORE_NEW, besideReviews = true),
+                study.observeFreshCount(s, now, limit = enough, besideReviews = false),
+                study.observeFreshCount(s, now, limit = enough, besideReviews = true),
                 db.cards().observeAnyFresh(scope),
             ) { alone, beside, left -> Fresh(alone, beside, left > 0) },
             db.cards().observeIntroducedSince(dayStart, day.end(now)),
@@ -183,7 +184,10 @@ class StatsRepository(
         ) { reviewed, due, (alone, beside, anyLeft), introduced, history ->
             val behind = due.cards.behind
             // A word whose review the daily maximum holds back isn't in the session, so its new card can be.
-            val fresh = maxOf(beside, alone - due.cards.count)
+            // The session's reviews come off all there are, which the first number stops short of.
+            val counted = if (due.cards.held > 0 && alone == enough && beside < enough)
+                study.observeFreshCount(s, now, limit = enough + due.cards.count, besideReviews = false).first() else alone
+            val fresh = maxOf(beside, counted - due.cards.count)
             val all = minOf(alone, (s.newPerDay - introduced).coerceAtLeast(0))
             val perDay = if (due.cards.fewNew) AfterBreak.few(s.newPerDay, s.dailyGoal) else s.newPerDay
             val available = if (behind) 0 else minOf(fresh, (perDay - introduced).coerceAtLeast(0))

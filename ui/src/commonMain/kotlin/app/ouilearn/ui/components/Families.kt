@@ -123,9 +123,9 @@ private fun label(choice: FamilyChoice?): String = when {
     else -> familyLabel(choice.family)
 }
 
-/** The family picked, which opens a sheet with all the [families]. [counts] says how many phrases each has, and [help] which ones those are. */
+/** The family picked, which opens a sheet with all the [families]. [counts] says how many phrases each has, or is null until they are counted, and [help] says which ones those are. */
 @Composable
-fun FamilyChip(picked: FamilyChoice?, families: List<PhraseFamily>, counts: Map<FamilyChoice, Int>, help: String, onPick: (FamilyChoice?) -> Unit) {
+fun FamilyChip(picked: FamilyChoice?, families: List<PhraseFamily>, counts: Map<FamilyChoice, Int>?, help: String, onPick: (FamilyChoice?) -> Unit) {
     var open by rememberSaveable { mutableStateOf(false) }
     val name = label(picked)
     val description = stringResource(Res.string.family_shown, name)
@@ -153,7 +153,7 @@ fun FamilyChip(picked: FamilyChoice?, families: List<PhraseFamily>, counts: Map<
 private fun FamilySheet(
     picked: FamilyChoice?,
     families: List<PhraseFamily>,
-    counts: Map<FamilyChoice, Int>,
+    counts: Map<FamilyChoice, Int>?,
     help: String,
     onDismiss: () -> Unit,
     onPick: (FamilyChoice?) -> Unit,
@@ -168,9 +168,9 @@ private fun FamilySheet(
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(stringResource(Res.string.family_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
                     Text(help, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    ChoiceChip(selected = picked == null, onClick = { onPick(null) }, label = { Text(label(null)) })
+                    ChoiceChip(selected = picked == null, onClick = { onPick(null) }, label = { Text(label(null)) }, modifier = Modifier.semantics { role = Role.RadioButton })
                 }
-                val own = FamilyChoice.own.takeIf { it in counts || picked == it }
+                val own = FamilyChoice.own.takeIf { counts?.contains(it) == true || picked == it }
                 families.groupBy { it.group }.forEach { (group, ofGroup) ->
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(
@@ -179,16 +179,18 @@ private fun FamilySheet(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.semantics { heading() },
                         )
-                        // Each chip is 48 dp to touch, which already keeps the rows apart.
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        // With large text a chip of two lines fills all its height, so the rows need a gap of their own.
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             (ofGroup.map(::FamilyChoice) + listOfNotNull(own.takeIf { group == families.last().group })).forEach { choice ->
-                                val count = counts[choice] ?: 0
+                                val count = counts?.let { it[choice] ?: 0 }
                                 val name = label(choice)
-                                val counted = "$name, ${pluralStringResource(Res.plurals.phrase_count, count, grouped(count))}"
+                                val counted = if (count == null) name else "$name, ${pluralStringResource(Res.plurals.phrase_count, count, grouped(count))}"
                                 ChoiceChip(
                                     selected = picked == choice,
                                     onClick = { onPick(choice) },
-                                    label = { Text("$name · ${grouped(count)}", Modifier.semantics { contentDescription = counted }) },
+                                    label = { Text(if (count == null) name else "$name\u00A0·\u00A0${grouped(count)}", Modifier.semantics { contentDescription = counted }) },
+                                    // Picking one leaves the others, which a chip's own role, a tick box, wouldn't say.
+                                    modifier = Modifier.semantics { role = Role.RadioButton },
                                 )
                             }
                         }

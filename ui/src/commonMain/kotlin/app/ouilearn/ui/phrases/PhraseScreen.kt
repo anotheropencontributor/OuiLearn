@@ -377,15 +377,19 @@ class PhraseViewModel(
     fun pool(all: List<PhraseItem>, choices: PhraseChoices): PhrasePool =
         PhrasePool(all, choices.levelsFor(_level.value, all.map { it.level }.toSet()), family.value)
 
-    /** How many phrases can be asked about with the choices made. */
-    fun askablePhrases(all: List<PhraseItem>, choices: PhraseChoices): Int =
-        pool(all, choices).let { it.drill(choices.exercises, choices.typeGaps).askable(it.asked) }
+    /** How many questions a round starts with, 0 when nothing can be asked. A family can have fewer phrases than a round has questions. */
+    fun questionCount(all: List<PhraseItem>, choices: PhraseChoices): Int {
+        val pool = pool(all, choices)
+        val drill = pool.drill(choices.exercises, choices.typeGaps)
+        if (pool.asked == null) return if (drill.isEmpty) 0 else choices.roundSize
+        return drill.askable(pool.asked, atMost = choices.roundSize)
+    }
 
     /** Every kind of question that can be asked of the phrases picked, in the order they are listed. */
     fun askable(): List<PhraseExercise> {
         val c = choices()
         val pool = pool(_items.value.orEmpty(), c)
-        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.filter { pool.drill(setOf(it), c.typeGaps).askable(pool.asked) > 0 }
+        return PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal }.filter { pool.drill(setOf(it), c.typeGaps).askable(pool.asked, atMost = 1) > 0 }
     }
 
     /** A round of the trainer's choices, or of one kind of question ([exercise]) with the rest of them, which leaves them as they are. */
@@ -690,12 +694,11 @@ private fun Start(vm: PhraseViewModel, kind: PhraseKind, padding: PaddingValues,
     val levels = choices.levelsFor(level, items.orEmpty().map { it.level }.toSet())
     val family by vm.family.collectAsStateWithLifecycle()
     val pool = remember(items, choices, level, family) { vm.pool(items.orEmpty(), choices) }
-    val phraseCount = remember(items, choices, level, family) { vm.askablePhrases(items.orEmpty(), choices) }
-    val ready = phraseCount > 0
+    val asks = remember(items, choices, level, family) { vm.questionCount(items.orEmpty(), choices) }
+    val ready = asks > 0
     val askable = remember(items, choices, level, family) { if (items == null) PhraseChoices.exercisesFor(kind).sortedBy { it.ordinal } else vm.askable() }
     val result = settings.trainerResults[Trainer.of(kind)].takeIf { family == null }
-    // A family can have fewer phrases than a round has questions.
-    val questionCount = if (family == null || !ready) choices.roundSize else minOf(choices.roundSize, phraseCount)
+    val questionCount = if (ready) asks else choices.roundSize
     val totals by appContainer().activityProgress.totals.collectAsStateWithLifecycle()
     val today = studyToday()
     val phrases = remember(items, level, today) { phrasesOfTheDay(items.orEmpty(), level, today) }
@@ -857,13 +860,13 @@ private fun Setup(vm: PhraseViewModel, kind: PhraseKind, onFamily: (PhraseFamily
     val byLevel = items.orEmpty().groupingBy { it.level }.eachCount()
     val levels = choices.levelsFor(level, byLevel.keys)
     val family by vm.family.collectAsStateWithLifecycle()
-    val ready = remember(items, choices, level, family) { items != null && vm.askablePhrases(items, choices) > 0 }
+    val ready = remember(items, choices, level, family) { items != null && vm.questionCount(items, choices) > 0 }
     val families = PhraseFamily.entries.filter { it.group.type in kind.types }
     SetupPage(ready, onStart = { vm.start() }, problem = if (items != null && !ready) stringResource(Res.string.phrase_not_enough) else null) {
         if (families.isNotEmpty()) {
             SetupTitle(stringResource(Res.string.family_setup_title))
             Text(stringResource(Res.string.family_setup_help), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            val counts = remember(items) { items.orEmpty().flatMap { it.families }.groupingBy { FamilyChoice(it) }.eachCount() }
+            val counts = remember(items) { items?.flatMap { it.families }?.groupingBy { FamilyChoice(it) }?.eachCount() }
             FamilyChip(family?.let(::FamilyChoice), families, counts, stringResource(Res.string.family_help_trainer)) { onFamily(it?.family) }
             val joined = remember(items, choices, level, family) { vm.pool(items.orEmpty(), choices).levels - levels }
             if (family != null && joined.isNotEmpty()) {

@@ -2746,11 +2746,11 @@
     <string name="family_all">Toutes les familles</string>
     <string name="family_shown">Famille : %1$s</string>
     <string name="family_help_browse">Une expression peut être dans plusieurs familles. Chaque nombre indique combien de cartes la famille compte avec votre recherche et vos filtres.</string>
-    <string name="family_help_trainer">Une expression peut être dans plusieurs familles. Chaque nombre indique combien de ses expressions peuvent être demandées ici.</string>
+    <string name="family_help_trainer">Une expression peut être dans plusieurs familles. Chaque nombre indique combien d’expressions elle compte ici, tous niveaux confondus.</string>
     <string name="family_setup_title">Famille</string>
     <string name="family_setup_help">Pour travailler une seule famille, comme les animaux ou les émotions. Ce choix vaut pour cette visite, puis toutes les familles reviennent.</string>
     <string name="family_near_levels">Il y en a peu à vos niveaux, alors des expressions de niveau %1$s s’y ajoutent.</string>
-    <string name="family_group_mentions">Ce qu’elle évoque</string>
+    <string name="family_group_mentions">Ce qu’elle mentionne</string>
     <string name="family_group_about">De quoi elle parle</string>
     <string name="family_group_other">Autres groupes</string>
     <string name="family_animals">Animaux</string>

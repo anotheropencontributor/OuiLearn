@@ -520,6 +520,12 @@ class BrowseViewModel(
             if (choice.family == null) row.custom && families == null else families != null && choice.family in families
         }
 
+        // « à pied » is one of the "body idioms", and goes after every card that says "body" itself.
+        fun onlyByFamily(row: EntryRow, text: String): Boolean {
+            val tags = input.extras.families[row.id]?.filter { it.searched }?.map { it.tag }
+            return !tags.isNullOrEmpty() && !search.matches(text.split(" | ").filter { it !in tags }.joinToString(" | "))
+        }
+
         fun inPart(row: EntryRow): Boolean = when (f.part) {
             ListPart.All -> true
             ListPart.Words -> row.isWord
@@ -581,7 +587,11 @@ class BrowseViewModel(
                 found += if (order != BrowseSort.BestMatch) {
                     Hit(shown, key, 0, 0)
                 } else {
-                    val byText = if (textMatch) bestMatchPlace(text, search, row.gloss) else Int.MAX_VALUE
+                    val byText = when {
+                        !textMatch -> Int.MAX_VALUE
+                        onlyByFamily(row, text) -> PLACE_FAMILY
+                        else -> bestMatchPlace(text, search, row.gloss)
+                    }
                     val byForm = when {
                         form == null -> Int.MAX_VALUE
                         row.id in lookup.partial -> PLACE_FORM_START
@@ -731,6 +741,7 @@ class BrowseViewModel(
         const val PLACE_WORD_START = 6
         const val PLACE_FORM_START = 7
         const val PLACE_GRAMMAR_IN_PHRASE = 10
+        const val PLACE_FAMILY = 11
 
         /**
          * Where a row goes in Best match from its search [text] ([BrowseSearch.rank]), first to last: the word itself;
@@ -738,7 +749,7 @@ class BrowseViewModel(
          * then the same once "to" or "a" is left out ("to cough", « tousser »); another meaning, a
          * variant or a tag; a word of a phrase typed (« aller » in « elle est allée »); the start of
          * the word; the start of a form (« firent » for "fire"); the start of another field; the
-         * start of a word inside one; anywhere else. The form places come from the word finder.
+         * start of a word inside one; anywhere else; only the name of its family. The form places come from the word finder.
          */
         fun bestMatchPlace(text: String, search: BrowseSearch, gloss: String): Int = when (val rank = search.rank(text)) {
             1 -> when (search.meaningMatch(gloss)) {

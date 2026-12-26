@@ -1,6 +1,6 @@
 {
  "id": "topics",
- "version": 36,
+ "version": 37,
  "name": "Topics",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -1768,8 +1768,8 @@
    ],
    "pos": "adverbe",
    "tags": [
-    "adverb phrases",
-    "daily life"
+    "daily life",
+    "adverb phrases"
    ]
   },
   {

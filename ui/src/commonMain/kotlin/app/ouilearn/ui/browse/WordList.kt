@@ -408,7 +408,7 @@ fun WordListScreen(
                                     }
                                     if (filter.families.isNotEmpty()) {
                                         item(key = "family") {
-                                            FamilyChip(filter.family, filter.families, results?.families.orEmpty(), stringResource(Res.string.family_help_browse), vm::family)
+                                            FamilyChip(filter.family, filter.families, results?.takeIf { it.filter.part == filter.part && it.filter.kind == filter.kind }?.families, stringResource(Res.string.family_help_browse), vm::family)
                                         }
                                     }
                                     item {

@@ -74,7 +74,8 @@ class PhraseDrillTest {
         val whole = PhrasePool(all, setOf(Level.B1))
         assertEquals(setOf(Level.B1), whole.levels)
         assertEquals(null, whole.asked)
-        assertEquals(33, whole.drill(setOf(PhraseExercise.Meaning), typeGaps = false).askable())
+        assertEquals(33, whole.drill(setOf(PhraseExercise.Meaning), typeGaps = false).askable(atMost = 100))
+        assertEquals(10, whole.drill(setOf(PhraseExercise.Meaning), typeGaps = false).askable(atMost = 10))
     }
 
     /** A round on a family asks only about it, and its wrong choices are of the family too, or the answer would stand out. */
@@ -86,7 +87,7 @@ class PhraseDrillTest {
                 val pool = PhrasePool(all, setOf(level), family)
                 val drill = pool.drill(setOf(PhraseExercise.Meaning, PhraseExercise.InFrench), typeGaps = false)
                 val questions = drill.round(10, Random(level.ordinal), only = pool.asked)
-                assertEquals(minOf(10, drill.askable(pool.asked)), questions.size, "$region $family $level")
+                assertEquals(drill.askable(pool.asked, atMost = 10), questions.size, "$region $family $level")
                 assertTrue(questions.size >= 5, "$region $family $level: ${questions.size}")
                 assertTrue(questions.all { family in it.item.families }, "$region $family $level")
                 val byText = all.filter { family in it.families }.flatMap { listOf(it.term, it.meaning) }.toSet()

@@ -271,9 +271,12 @@ class PhraseDrill(
      */
     val isEmpty: Boolean by lazy { pool.size < CHOICES || pool.none { item -> exercises.any { canAsk(item, it) } } }
 
-    /** How many phrases can be asked about, of those in [only] if there is one. */
-    fun askable(only: Set<String>? = null): Int =
-        if (isEmpty) 0 else pool.count { item -> (only == null || item.id in only) && exercises.any { canAsk(item, it) } }
+    /**
+     * How many phrases can be asked about, of those in [only] if there is one. It stops at [atMost]: finding
+     * wrong choices for every phrase of the decks takes long enough to hold up a page.
+     */
+    fun askable(only: Set<String>? = null, atMost: Int): Int =
+        if (isEmpty) 0 else pool.asSequence().filter { item -> (only == null || item.id in only) && exercises.any { canAsk(item, it) } }.take(atMost).count()
 
     /**
      * Up to [size] questions, each about a different phrase, the kinds of question taking turns.

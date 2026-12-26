@@ -2676,7 +2676,7 @@
     <string name="family_all">All families</string>
     <string name="family_shown">Family: %1$s</string>
     <string name="family_help_browse">A phrase can be in several families. Each number says how many cards the family has with your search and filters.</string>
-    <string name="family_help_trainer">A phrase can be in several families. Each number says how many of its phrases this trainer can ask about.</string>
+    <string name="family_help_trainer">A phrase can be in several families. Each number counts its phrases in this trainer, at every level.</string>
     <string name="family_setup_title">Family</string>
     <string name="family_setup_help">Practise one family, such as animals or feelings. Your choice lasts for this visit, and the trainer then goes back to all of them.</string>
     <string name="family_near_levels">There are few at your levels, so phrases from %1$s join in.</string>

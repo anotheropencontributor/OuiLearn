@@ -127,8 +127,8 @@ class StoredNamesTest {
         listOf(
             "animal idioms", "body idioms", "food idioms", "weather and colour idioms", "clothes idioms", "object idioms", "number idioms",
             "coup de", "greetings", "reactions", "feelings", "love and quarrels", "looks and character", "talking and lies",
-            "effort and trouble", "health and sleep", "time phrases", "adverb phrases", "work and money", "daily life", "news and society",
-            "proverbs", "formal phrases", "everyday idioms",
+            "effort and trouble", "health and sleep", "time phrases", "work and money", "daily life", "news and society",
+            "adverb phrases", "proverbs", "formal phrases", "everyday idioms",
         ),
         PhraseFamily.entries.map { it.tag },
     )

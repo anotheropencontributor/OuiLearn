@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 44,
+ "version": 45,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -14517,8 +14517,8 @@
    ],
    "tags": [
     "body idioms",
-    "adverb phrases",
-    "work and money"
+    "work and money",
+    "adverb phrases"
    ]
   },
   {
@@ -18319,8 +18319,8 @@
    "notes": "French says à pied and à vélo, but en voiture, en bus and en train.",
    "tags": [
     "body idioms",
-    "adverb phrases",
-    "daily life"
+    "daily life",
+    "adverb phrases"
    ]
   },
   {
@@ -19217,8 +19217,8 @@
     }
    ],
    "tags": [
-    "adverb phrases",
     "news and society",
+    "adverb phrases",
     "formal phrases"
    ]
   },
@@ -19756,7 +19756,8 @@
    ],
    "notes": "À bout de souffle: out of breath.",
    "tags": [
-    "feelings"
+    "feelings",
+    "health and sleep"
    ]
   },
   {
@@ -21983,8 +21984,8 @@
    ],
    "tags": [
     "food idioms",
-    "adverb phrases",
-    "work and money"
+    "work and money",
+    "adverb phrases"
    ]
   },
   {
@@ -22900,8 +22901,8 @@
     }
    ],
    "tags": [
+    "food idioms",
     "weather and colour idioms",
-    "object idioms",
     "love and quarrels"
    ]
   },

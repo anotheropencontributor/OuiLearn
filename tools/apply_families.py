@@ -30,10 +30,9 @@ FAMILIES = {"expression": (
     "object idioms", "number idioms", "coup de",
     # What it is about.
     "greetings", "reactions", "feelings", "love and quarrels", "looks and character", "talking and lies",
-    "effort and trouble", "health and sleep", "time phrases", "adverb phrases", "work and money", "daily life",
-    "news and society",
+    "effort and trouble", "health and sleep", "time phrases", "work and money", "daily life", "news and society",
     # The rest.
-    "proverbs", "formal phrases", "everyday idioms",
+    "adverb phrases", "proverbs", "formal phrases", "everyday idioms",
 )}
 EVERY_FAMILY = [name for names in FAMILIES.values() for name in names]
 

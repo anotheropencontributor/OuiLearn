@@ -121,6 +121,7 @@ class BrowseSortTest {
             Entry(id = "e2", type = EntryType.Construction, level = Level.B1, term = "zigou de + infinitif", en = listOf("zigou to")),
             Entry(id = "e3", type = EntryType.Connector, level = Level.B1, term = "zigou donc", en = listOf("zigou then")),
             Entry(id = "e5", type = EntryType.Expression, level = Level.B1, term = "zagou ma foi", en = listOf("zagou indeed"), tags = listOf(PhraseFamily.Feelings.tag)),
+            Entry(id = "a1", type = EntryType.Word, level = Level.C2, term = "vrazon", en = listOf("microanimal")),
             Entry(id = "e4", type = EntryType.Word, level = Level.A1, term = "zigou", en = listOf("zigou")),
             // « brouter » is listed and « baiser » isn't; « merde » is vulgar in itself.
             Entry(id = "x1", type = EntryType.Word, level = Level.B1, term = "vroupter", en = listOf("to crunt"), explicit = listOf("(vulgar) to squibble")),
@@ -277,6 +278,13 @@ class BrowseSortTest {
         assertTrue("e1" in items().map { it.key })
         query("feelings")
         assertTrue("e1" !in items().map { it.key })
+    }
+
+    /** « faire zigou » is an animal idiom, and goes after every card that has "animal" in it, however hidden. */
+    @Test
+    fun aFamilyGoesAfterTheWordsSearchedFor() = browse {
+        query("animal")
+        assertEquals(listOf("a1", "e1"), items().map { it.key })
     }
 
     private suspend fun BrowseViewModel.items(): List<BrowseItem> = withTimeout(20_000) {

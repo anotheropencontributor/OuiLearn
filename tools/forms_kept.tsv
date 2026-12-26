@@ -74,6 +74,7 @@ critique	le-la-critique critique-critical lx-critiquer-verb
 crue	lx-croire-verb lx-cru-adj lx-croitre-verb lx-crue-noun
 crues	lx-cru-adj lx-crue-noun lx-croire-verb lx-croitre-verb
 crèches	lx-creche-noun lx-crecher-verb
+cuisinières	cuisiniere lx-cuisinier-noun
 câline	lx-calin-noun lx-caliner-verb
 danses	lx-danse-noun lx-danser-verb
 disparus	lx-disparu-noun lx-disparu-adj lx-disparaitre-verb
@@ -314,6 +315,9 @@ visses	lx-visser-verb lx-voir-verb
 vit	lx-voir-verb lx-vivre-verb
 vive	lx-vif-adj lx-vivre-verb
 vives	lx-vif-adj lx-vivre-verb
+vouvoyant	vouvoyer
+vouvoyons	vouvoyer
+vouvoyés	vouvoyer
 vue	lx-vue-noun lx-voir-verb
 élue	lx-elire-verb lx-elu-noun
 élues	lx-elu-noun lx-elire-verb

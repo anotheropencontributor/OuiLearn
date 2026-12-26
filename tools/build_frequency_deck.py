@@ -348,7 +348,7 @@ NO_REGION = {("gérant", "nom"), ("caribou", "nom"), ("emplette", "nom"), ("ravo
 FRANCE_ONLY = {("grognasse", "nom"), ("mec", "nom"), ("pote", "nom"), ("frangin", "nom"), ("clope", "nom"),
                ("toubib", "nom"), ("nana", "nom"), ("bosser", "verbe"), ("môme", "nom"), ("mouflet", "nom"),
                ("flingue", "nom"), ("enfoiré", "nom"), ("salopard", "nom"), ("nichon", "nom"),
-               ("gonzesse", "nom"), ("tonton", "nom"), ("branleur", "nom"), ("emmerde", "nom"),
+               ("gonzesse", "nom"), ("tonton", "nom"), ("branleur", "nom"), ("emmerde", "nom"), ("keum", "nom"),
                ("costard", "nom"), ("pépé", "nom"), ("tong", "nom"), ("bide", "nom"), ("jules", "nom"),
                ("gnôle", "nom"), ("lèche", "nom"), ("mixeur", "nom"), ("bibine", "nom"),
                ("mioche", "nom"), ("mouise", "nom"), ("tantine", "nom"), ("godasse", "nom"),
@@ -875,6 +875,8 @@ FRENCH_WORDS = re.compile(r"\b(le|la|les|un|une|de|du|des|et|est|je|tu|il|elle|o
 SYNONYM_FIXES = {
     # Too narrow, too strong, or another thing than what the everyday word means.
     ("traduire", "interpréter"): None,
+    ("juge", "arbitre"): None,
+    ("ouvrier", "opérateur"): None,
     ("célibataire", "fiancé"): None,
     ("pirate", "corsaire"): None,
     ("pirate", "boucanier"): None,
@@ -3428,6 +3430,19 @@ WARNING_NOTES = {
     "amérindien": "In Québec, « les Amérindiens » is now often replaced by « les Premières Nations » or "
                   "« les Autochtones », because the older name is considered inaccurate, even pejorative.",
 }
+# Notes on one card of a word that has several, such as the adjective « marron » beside the noun.
+CARD_NOTES = {
+    ("marron", "adjectif"): "In Québec, « brun » is more common.",
+    ("demi", "adjectif"): "Before a noun, it never changes: une demi-heure. After « et », it takes an e with a feminine "
+                          "noun: une heure et demie, but un an et demi.",
+    ("comédien", "nom"): "A comedian, who makes people laugh, is « un comique » or « un humoriste ».",
+    ("cuisinier", "nom"): "« Une cuisinière » is also the cooker in a kitchen.",
+    ("hurricane", "nom"): "The usual word is « ouragan ».",
+    ("martyre", "nom"): "« Une martyre » is a woman who is a martyr. A man is « un martyr », without the e.",
+    ("mi-temps", "nom"): "« Un mi-temps » is a part-time job. Travailler à mi-temps: to work part-time.",
+    ("mousse", "nom"): "« Un mousse » is a cabin boy, a boy who works on a ship.",
+    ("pendule", "nom"): "« Une pendule » is a small clock, on a wall or a mantelpiece.",
+}
 
 
 def grammar_meanings():
@@ -3518,6 +3533,8 @@ def build_entry(lemma, cgram, rank, kaikki, genders):
         for extra in (PLURAL_NOTES.get(lemma), WARNING_NOTES.get(lemma)):
             if extra:
                 entry["notes"] = f"{entry['notes']} {extra}" if entry.get("notes") else extra
+    if (lemma, POS[cgram][1]) in CARD_NOTES:
+        entry["notes"] = CARD_NOTES[lemma, POS[cgram][1]]
     register = REGISTER_FIXES.get((lemma, POS[cgram][1])) or register_for(first_tags)
     if register and (lemma, POS[cgram][1]) not in NO_REGISTER:
         entry["register"] = register

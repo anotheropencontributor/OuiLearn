@@ -174,7 +174,8 @@ object EnglishSpelling {
         for ((word, spelling) in table) spelling.targets.values.forEach { if (it !in table && it != word) out.getOrPut(it) { word } }
         out
     }
-    private val TOKEN = Regex("[A-Za-z]+|«|»")
+    /** Accented letters belong to the word, or « s'évaporer » would hold an English *vapor*. */
+    private val TOKEN = Regex("[A-Za-zÀ-ÖØ-öø-ÿœ]+|«|»")
     private val ANY_MORE = Regex("""\bany more\b""")
 
     /** *Any more* in the sense of "any longer", the only one the app's texts use outside a comparison. */
@@ -446,7 +447,7 @@ object EnglishSpelling {
         same("hemorrhoid", "hemorrhoid", "haemorrhoid"); same("hemorrhoids", "hemorrhoids", "haemorrhoids")
         same("hemoglobin", "hemoglobin", "haemoglobin"); same("hematocrit", "hematocrit", "haematocrit")
         same("hemophilia", "hemophilia", "haemophilia"); same("hemophiliac", "hemophiliac", "haemophiliac")
-        same("leukemia", "leukemia", "leukaemia"); same("leukocyte", "leukocyte", "leucocyte")
+        same("leukemia", "leukemia", "leukaemia"); same("leukocyte", "leukocyte", "leucocyte"); same("leukocytes", "leukocytes", "leucocytes")
         same("septicemia", "septicemia", "septicaemia"); same("glycemia", "glycemia", "glycaemia")
         same("hypoglycemia", "hypoglycemia", "hypoglycaemia"); same("hyperglycemia", "hyperglycemia", "hyperglycaemia")
         same("ischemia", "ischemia", "ischaemia"); same("ischemic", "ischemic", "ischaemic")
@@ -463,6 +464,7 @@ object EnglishSpelling {
         same("hematoma", "hematoma", "haematoma")
         same("encyclopedia", "encyclopedia", "encyclopaedia")
         same("paleontology", "paleontology", "palaeontology"); same("paleontologist", "paleontologist", "palaeontologist")
+        same("paleontologists", "paleontologists", "palaeontologists")
         same("cesium", "cesium", "caesium"); same("ruble", "ruble", "rouble"); same("rubles", "rubles", "roubles")
         same("mom", "mom", "mum"); same("moms", "moms", "mums")
         same("pajama", "pyjama", "pyjama")

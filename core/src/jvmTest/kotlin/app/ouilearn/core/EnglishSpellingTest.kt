@@ -83,6 +83,7 @@ class EnglishSpellingTest {
         assertEquals("« le centre » means the center", us("« le centre » means the centre"))
         assertEquals("near le centre commercial", us("near le centre commercial"))
         assertEquals("une civilisation", us("une civilisation"))
+        assertEquals("(s'évaporer) to evaporate", uk("(s'évaporer) to evaporate"))
     }
 
     @Test

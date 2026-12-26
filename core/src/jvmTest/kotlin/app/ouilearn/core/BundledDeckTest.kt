@@ -350,7 +350,7 @@ class BundledDeckTest {
         assertEquals("se-rendre-compte", opened("lx-realiser-verb")["se rendre compte"])
         assertNull(opened("lx-chaussure-noun")["pompe"], "its card is a pump")
         assertEquals("lx-trouver-verb", opened("lx-etre-verb")["se trouver"])
-        assertNull(opened("lx-gourer-verb")["se planter"], "the card of planter doesn't teach it")
+        assertEquals("lx-planter-verb", opened("lx-gourer-verb")["se planter"])
     }
 
     /** The list is for words the rules would open. One whose word has gone, or that opens nothing anyway, leaves it. */
@@ -434,7 +434,12 @@ class BundledDeckTest {
             "tp-faire-des-heures-sup: faire des heures supplémentaires", "tp-faire-du-stop: faire de l'auto-stop",
             "tp-bande-dessinee: BD",
         )
-        val regional = setOf("char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande", "s-en-mordre-les-doigts: s'en mordre les pouces")
+        val regional = setOf(
+            "char: caisse", "piasse: balle", "qc-poudrerie: chasse-neige", "qc-tourtiere: tourte à la viande",
+            "s-en-mordre-les-doigts: s'en mordre les pouces",
+            // The card for « poêle » is the frying pan, « la poêle ».
+            "cuisiniere: poêle",
+        )
         val found = written.flatMap { e -> e.variants.filter { it.card == null }.map { "${e.id}: ${it.term}" } }.toSet()
         assertEquals(same + regional, found)
     }

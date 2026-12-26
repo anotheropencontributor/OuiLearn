@@ -4850,7 +4850,7 @@
      "card": "lx-meuf-noun"
     }
    ],
-   "notes": "Has nothing to do with hair colour."
+   "notes": "Here it has nothing to do with hair colour. In France and Québec, « une blonde » is also a woman with fair hair, or a lager."
   },
   {
    "id": "depanneur",
@@ -4858,8 +4858,7 @@
    "level": "B1",
    "term": "dépanneur",
    "en": [
-    "convenience store",
-    "corner store"
+    "convenience store, corner shop"
    ],
    "region": "qc",
    "gender": "m",
@@ -4886,7 +4885,10 @@
      "card": "lx-epicerie-noun"
     }
    ],
-   "notes": "Often shortened to dép. In France, un dépanneur is a repairman or breakdown truck."
+   "notes": "Often shortened to dép. In France, un dépanneur is a repairman or breakdown truck.",
+   "accept": [
+    "corner store"
+   ]
   },
   {
    "id": "fin-de-semaine",
@@ -4992,8 +4994,7 @@
    "level": "A2",
    "term": "cellulaire",
    "en": [
-    "mobile phone",
-    "cellphone"
+    "mobile phone (UK), cell phone (US)"
    ],
    "region": "qc",
    "gender": "m",
@@ -5269,8 +5270,10 @@
    "level": "B1",
    "term": "essence",
    "en": [
-    "petrol",
-    "gas (fuel)"
+    "petrol (UK), gas (US)",
+    "essence (nature of a thing)",
+    "species (of tree)",
+    "essential oil, extract"
    ],
    "gender": "f",
    "pos": "nom",
@@ -5678,8 +5681,7 @@
    "level": "A2",
    "term": "autoroute",
    "en": [
-    "motorway",
-    "highway"
+    "motorway (UK), highway, freeway (US)"
    ],
    "gender": "f",
    "pos": "nom",
@@ -6186,7 +6188,7 @@
    "term": "côte",
    "en": [
     "coast",
-    "rib; chop",
+    "rib, chop",
     "slope, hill"
    ],
    "gender": "f",
@@ -9823,8 +9825,7 @@
    "rank": 3,
    "term": "merci",
    "en": [
-    "thank you",
-    "thanks"
+    "thank you, thanks"
    ],
    "examples": [
     {
@@ -11238,7 +11239,7 @@
    "gender": "m",
    "region": "qc",
    "en": [
-    "sweater, jumper, T-shirt (everyday in Québec)"
+    "jumper, sweater, T-shirt (everyday in Québec)"
    ],
    "variants": [
     {
@@ -11264,7 +11265,7 @@
    "gender": "fpl",
    "region": "qc",
    "en": [
-    "running shoes, sneakers, trainers (in Québec)"
+    "trainers, running shoes, sneakers (in Québec)"
    ],
    "variants": [
     {
@@ -11317,7 +11318,7 @@
    "gender": "f",
    "region": "qc",
    "en": [
-    "washcloth, face flannel (gant de toilette in France)"
+    "face flannel, washcloth (gant de toilette in France)"
    ],
    "variants": [
     {
@@ -11494,7 +11495,7 @@
    "gender": "m",
    "region": "qc",
    "en": [
-    "corn, sweetcorn (maïs in France)"
+    "sweetcorn, corn (maïs in France)"
    ],
    "variants": [
     {
@@ -27576,8 +27577,7 @@
    "level": "A2",
    "term": "heure avancée",
    "en": [
-    "daylight saving time",
-    "summer time"
+    "summer time (UK), daylight saving time (US)"
    ],
    "region": "qc",
    "gender": "f",
@@ -27748,8 +27748,7 @@
    "level": "A2",
    "term": "heure d'été",
    "en": [
-    "daylight saving time",
-    "summer time"
+    "summer time (UK), daylight saving time (US)"
    ],
    "gender": "f",
    "pos": "nom",
@@ -29581,7 +29580,7 @@
    "en": [
     "to persist in (doing)",
     "to insist on (doing)",
-    "to keep (doing), stubbornly"
+    "to keep on (doing)"
    ],
    "pos": "verbe pronominal",
    "examples": [
@@ -32920,6 +32919,54 @@
    "tags": [
     "adverb phrases"
    ]
+  },
+  {
+   "id": "vouvoyer",
+   "type": "word",
+   "level": "B1",
+   "term": "vouvoyer",
+   "en": [
+    "to address someone as « vous », to use « vous » with"
+   ],
+   "pos": "verbe",
+   "examples": [
+    {
+     "fr": "Je vouvoie toujours mes voisins.",
+     "en": "I always use \"vous\" with my neighbours."
+    }
+   ],
+   "antonyms": [
+    {
+     "term": "tutoyer",
+     "card": "lx-tutoyer-verb"
+    }
+   ]
+  },
+  {
+   "id": "cuisiniere",
+   "type": "word",
+   "level": "A2",
+   "term": "cuisinière",
+   "en": [
+    "cooker (UK), stove (US)"
+   ],
+   "gender": "f",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "La casserole est sur la cuisinière.",
+     "en": "The saucepan is on the cooker."
+    }
+   ],
+   "variants": [
+    {
+     "term": "poêle",
+     "gender": "m",
+     "region": "qc",
+     "note": "Also a stove that heats a room, everywhere."
+    }
+   ],
+   "notes": "« Une cuisinière » is also a woman who cooks: the feminine of « cuisinier »."
   }
  ]
 }

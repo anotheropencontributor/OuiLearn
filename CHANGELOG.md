@@ -22,6 +22,7 @@ This version fills in the word cards. Thousands of everyday words that had no ex
 
 - On a word's page, synonyms and opposites that have a card of their own open it when you tap them. After several words opened one from the other, a button goes straight back to where you started. **Back** still goes one page at a time.
 - On a tablet or computer, a synonym you open stays beside the list, with its own way back.
+- A long word is always shown whole. On some screens its second half was missing, as in « heureux/heureuse ».
 - What the other region says is now under **Synonyms**, with its label. It also says which wording it stands for: on the page of « pétard », « être en (beau) fusil » stands for « être en pétard ».
 - Expressions have a place of their own in Browse and in the search, with set phrases, constructions, and linking words to choose from.
 - Search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » first or nearly so, where they came after every card that held the English word.

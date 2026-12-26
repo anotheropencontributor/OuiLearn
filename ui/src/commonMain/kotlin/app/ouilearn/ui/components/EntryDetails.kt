@@ -112,15 +112,23 @@ fun Headword(entry: Entry, settings: Settings, onSpeak: (String) -> Unit, modifi
             val longest = remember(shown, full, room, measurer) {
                 shown.split(' ').maxOf { measurer.measure(it, full, maxLines = 1, softWrap = false).size.width.toFloat() }
             }
-            val scale = if (shrink >= MIN_HEADWORD_SHRINK) shrink else if (longest > room && room > 0f) room / longest else 1f
-            val style = if (scale < 1f) full.copy(fontSize = full.fontSize * scale, lineHeight = full.lineHeight * scale) else full
+            val single = shrink >= MIN_HEADWORD_SHRINK
+            val style = remember(shown, full, room, measurer) {
+                var scale = if (single) shrink else if (longest > room && room > 0f) room / longest else 1f
+                val whole = if (single) listOf(shown) else shown.split(' ')
+                fun sized() = if (scale < 1f) full.copy(fontSize = full.fontSize * scale, lineHeight = full.lineHeight * scale) else full
+                // Letters don't narrow evenly with their size on every screen. A pixel too wide, and « heureux/heureuse » lost all that follows its slash.
+                while (scale < 1f && scale > MIN_SCALE && whole.any { measurer.measure(it, sized(), maxLines = 1, softWrap = false).size.width > room.toInt() }) scale -= 0.01f
+                sized()
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // The word itself in the middle, not the word and its button, where there is room for that.
                 if (oneLine + with(density) { SPEAK_BUTTON.toPx() } <= room) Spacer(Modifier.width(SPEAK_BUTTON))
                 Text(
                     text = shown,
                     style = style,
-                    maxLines = if (shrink >= MIN_HEADWORD_SHRINK) 1 else Int.MAX_VALUE,
+                    maxLines = if (single) 1 else Int.MAX_VALUE,
+                    softWrap = !single,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f, fill = false),
                 )
@@ -145,6 +153,9 @@ private val SPEAK_BUTTON = 48.dp
 
 /** The smallest a headword shrinks to stay on one line, as a share of its size. */
 private const val MIN_HEADWORD_SHRINK = 0.72f
+
+/** Where looking for a smaller size that fits stops, on a page with next to no room. */
+private const val MIN_SCALE = 0.1f
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

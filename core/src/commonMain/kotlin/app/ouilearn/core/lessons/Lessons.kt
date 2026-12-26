@@ -280,11 +280,13 @@ object Lessons {
     }
 
     /**
-     * The lessons a learner gets the most from next, best first: at their level, or one below or above.
-     * With all of those done, the nearest higher level takes over, then the lower ones left.
-     * A lesson waits for the ones it builds on, except those below the learner's level: someone who starts
+     * The lessons a learner gets the most from next, best first: those of their level, then what they left behind one
+     * level below, then the level above. After those come the higher levels, and at the end the lower ones.
+     * Someone who has done less than a quarter of the level below started above it, so it isn't offered between
+     * their own level and the next.
+     * A level goes in the order of the library. From A2 on, a lesson moves up a little when more of its words are
+     * started. A lesson waits for the ones it builds on, except those below the learner's level: someone who starts
      * at A2 would otherwise get the passé composé after everything else, for want of the A1 lessons.
-     * A beginner goes in the order of the library.
      */
     fun suggest(
         lessons: List<Lesson>,
@@ -300,39 +302,49 @@ object Lessons {
         val target = minOf(learner.ordinal, top)
         val open = lessons.filter { it.id !in done }
         val levels = lessons.associate { it.id to it.level.ordinal }
+        val places = lessons.groupBy { it.level }.values
+            .flatMap { level -> level.mapIndexed { i, l -> l.id to i / level.size.toFloat() } }.toMap()
         // The commonest words come first in the cards, and most are verbs. Counted at A1, they would put the
-        // imperative before the articles and ordering a coffee two weeks later.
-        val shareWeight = if (target == Level.A1.ordinal) 0f else 0.8f
-        val near = open.filter { it.level.ordinal - target in -1..1 }
+        // imperative before the articles and ordering a coffee two weeks later. Above it, a lesson with all of its
+        // words started passes about a third of its level at most, or the grammar would crowd together at the front.
+        val shareWeight = if (target == Level.A1.ordinal) 0f else 0.3f
+        val below = lessons.filter { it.level.ordinal == target - 1 }.let { all -> all.any() && 4 * all.count { it.id in done } >= all.size }
+        val near = open.filter { it.level.ordinal - target in (if (below) -1 else 0)..1 }
         val candidates = near.ifEmpty {
             val next = open.filter { it.level.ordinal > target }.minOfOrNull { it.level } ?: open.maxOfOrNull { it.level }
             open.filter { it.level == next }
         }
         fun score(l: Lesson): Float {
-            val level = when (l.level.ordinal - target) {
-                -1 -> 0.6f
-                1 -> 0.3f
-                else -> 1f
+            val turn = when (l.level.ordinal - target) {
+                0 -> 0
+                -1 -> 1
+                else -> 2
             }
-            val share = knownShare(l).let { if (it.isFinite()) it else 0f }
+            val share = knownShare(l).let { if (it.isFinite()) it.coerceIn(0f, 1f) else 0f }
             // A lesson whose groundwork isn't done waits behind the ones that lay it. One from below the
             // learner's level, offered to catch up, still waits for others of its own level.
             val from = minOf(target, l.level.ordinal)
             val missing = l.after.count { it !in done && levels.getOrElse(it) { -1 } >= from }
-            return level + shareWeight * share - missing
+            // The words and the place differ by less than 2 between any two lessons, so a level stays together.
+            // Missing groundwork weighs more than the turn of a level.
+            return shareWeight * share - places.getValue(l.id) - 2f * turn - 6f * missing
         }
-        return candidates.sortedByDescending(::score).take(cap)
+        val best = candidates.sortedByDescending(::score).take(cap)
+        // The last lessons of a level aren't always enough to fill the list. What comes after them does.
+        if (best.isEmpty() || best.size == cap) return best
+        return best + suggest(lessons, learner, done + best.map { it.id }, knownShare, cap - best.size)
     }
 
     /**
-     * What to do after [lesson]: the best suggestion while the learner works near their own level. Further
-     * away they are following an order of their own, a course's or a teacher's, so it is the next lesson
-     * in the library.
+     * What to do after [lesson]: the best suggestion, the same as on Today, while the learner works near their own
+     * level or where the suggestions have led them. Anywhere else they are following an order of their own, a
+     * course's or a teacher's, so it is the next lesson in the library.
      */
     fun follow(lessons: List<Lesson>, lesson: Lesson, learner: Level, done: Set<String>, knownShare: (Lesson) -> Float): Lesson? {
-        val suggested = suggest(lessons.filter { it.id != lesson.id }, learner, done, knownShare, limit = 1).firstOrNull()
+        fun best(done: Set<String>) = suggest(lessons, learner, done, knownShare, limit = 1).firstOrNull()
         val near = lesson.level.ordinal - learner.ordinal in -1..1
-        return if (near && suggested != null) suggested else next(lessons, lesson.id, done)
+        val suggested = if (near || best(done - lesson.id)?.level == lesson.level) best(done + lesson.id) else null
+        return suggested ?: next(lessons, lesson.id, done)
     }
 
     /** The lesson after [id] in the library, at any level, that isn't in [done]. */

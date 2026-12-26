@@ -375,7 +375,7 @@ LESSONS = [
             section("Announcements", "Les annonces",
                     "Station announcements follow a pattern you can learn to catch: the train number, the destination, the track and any delay.",
                     [
-                        ("Le train à destination de Bordeaux partira voie B.", "The train to Bordeaux will leave from platform B."),
+                        ("Le train à destination de Bordeaux partira voie B.", "The train to Bordeaux will leave from platform B.", "« Partira » is « partir » in the future, which announcements use a lot."),
                         ("Attention à la fermeture des portes.", "Mind the closing doors."),
                         ("Votre train est annulé.", "Your train is cancelled."),
                         ("Nous arrivons en gare de Tours.", "We are arriving at Tours station."),
@@ -749,7 +749,7 @@ LESSONS = [
             ("Julien", "Tu préfères Lyon ou Marseille ?", "Do you prefer Lyon or Marseille?"),
             ("Amira", "Marseille. Il fait plus chaud et la mer est plus proche.", "Marseille. It's warmer and the sea is closer."),
             ("Julien", "Mais Lyon est plus calme, non ?", "But Lyon is quieter, isn't it?"),
-            ("Amira", "C'est vrai. Et on y mange mieux !", "True. And the food's better there!"),
+            ("Amira", "C'est vrai. Et on mange mieux à Lyon !", "True. And the food's better in Lyon!"),
         ],
         [
             gap("C'est un ___ restaurant que l'autre.", "It's a better restaurant than the other one.", ["meilleur", "plus bon", "mieux"], "meilleur",
@@ -846,7 +846,7 @@ LESSONS = [
                     "Voicemail is « la messagerie » in France and « la boîte vocale » in Québec.",
                     [
                         ("Je suis tombé sur sa messagerie.", "I got his voicemail."),
-                        ("Envoie-moi un texto quand tu arriveras.", "Text me when you arrive."),
+                        ("Envoie-moi un texto ce soir.", "Text me tonight."),
                         ("Je n'ai plus de batterie.", "My battery's dead."),
                     ]),
         ],

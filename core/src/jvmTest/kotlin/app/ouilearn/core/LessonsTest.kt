@@ -12,6 +12,7 @@
 package app.ouilearn.core
 
 import app.ouilearn.core.answer.Choices
+import app.ouilearn.core.conjugation.ConjugationDrill
 import app.ouilearn.core.deck.DeckParser
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.PhraseFamily
@@ -58,6 +59,15 @@ class LessonsTest {
         assertTrue((0 until 20).map { Choices.order(e.choices, "1-$it") }.toSet().size > 1)
     }
 
+    /** Conjugation starts with the tenses of the learner's level, so a lesson at that level or below has to teach each. */
+    @Test
+    fun theTensesOfALevelAreTaughtByThen() {
+        for (level in Level.entries) for (tense in ConjugationDrill.defaultTenses(level)) {
+            val lesson = Lessons.teaching(tense, data.lessons) ?: error("no lesson teaches $tense")
+            assertTrue(lesson.level <= level, "$level starts with $tense, which ${lesson.id} teaches at ${lesson.level}")
+        }
+    }
+
     /** A family leads to the lessons that teach it, and the lesson back, so each must have some of it. */
     @Test
     fun aLessonTeachesTheFamiliesItNames() {
@@ -70,7 +80,7 @@ class LessonsTest {
             assertTrue(ids.count { family.tag in cards[it]?.tags.orEmpty() } >= 2, "${lesson.id}: $tag")
             assertTrue(lesson in Lessons.teaching(family, data.lessons))
         }
-        assertEquals(listOf("b2-animal-idioms", "c1-idioms"), Lessons.teaching(PhraseFamily.Animals, data.lessons).map { it.id })
+        assertEquals(listOf("c1-idioms", "b2-animal-idioms"), Lessons.teaching(PhraseFamily.Animals, data.lessons).map { it.id })
     }
 
     @Test
@@ -323,9 +333,12 @@ class LessonsTest {
         val lessons = data.lessons
         val b1 = Lessons.suggest(lessons, Level.B1, emptySet(), { 0f })
         assertTrue(b1.all { it.level == Level.B1 })
-        // A lesson whose words the learner knows rises to the top of its level.
-        val known = lessons.last { it.level == Level.B1 && it.after.isEmpty() }
-        assertEquals(known, Lessons.suggest(lessons, Level.B1, emptySet(), { if (it == known) 1f else 0f }).first())
+        // A lesson whose words the learner knows comes forward, by a third of its level at most.
+        val own = lessons.filter { it.level == Level.B1 }
+        val known = own.last { it.after.isEmpty() }
+        fun place(share: Float) =
+            Lessons.suggest(lessons, Level.B1, emptySet(), { if (it == known) share else 0f }, limit = own.size).indexOf(known)
+        assertTrue(place(1f) in place(0f) - own.size / 3 until place(0f), "${place(0f)} to ${place(1f)}")
         // Done lessons aren't suggested, and C2 learners get C2 lessons.
         val done = lessons.filter { it.level == Level.C2 }.take(3).map { it.id }.toSet()
         val c2 = Lessons.suggest(lessons, Level.C2, done, { 0f })
@@ -365,6 +378,25 @@ class LessonsTest {
         val b2 = first(Level.B2)
         assertEquals(lessons[lessons.indexOf(b2) + 1], Lessons.follow(lessons, b2, Level.A1, done + b2.id, { 0f }))
         assertEquals(null, Lessons.follow(lessons, greetings, Level.A1, lessons.map { it.id }.toSet(), { 0f }))
+    }
+
+    /** The end of a lesson and Today name the same next lesson, and Today has a second one until a single lesson is left. */
+    @Test
+    fun theEndOfALessonAgreesWithToday() {
+        val lessons = data.lessons
+        // Some words started here and there, so the lessons don't simply follow the library.
+        val share = { lesson: Lesson -> (lessons.indexOf(lesson) * 7 % 10) / 10f }
+        for (learner in Level.entries) {
+            val done = mutableSetOf<String>()
+            while (done.size < lessons.size) {
+                val today = Lessons.suggest(lessons, learner, done, share, limit = 2)
+                assertEquals(minOf(2, lessons.size - done.size), today.distinct().size, "$learner after ${done.size}")
+                val lesson = today.first()
+                done += lesson.id
+                val next = Lessons.suggest(lessons, learner, done, share, limit = 1).firstOrNull()
+                assertEquals(next, Lessons.follow(lessons, lesson, learner, done, share), "$learner after ${lesson.id}")
+            }
+        }
     }
 
     @Test
@@ -424,12 +456,43 @@ class LessonsTest {
         fun order(learner: Level, done: Set<String> = emptySet(), share: (Lesson) -> Float = { 0f }) =
             Lessons.suggest(lessons, learner, done, share, limit = 10).map { it.id }
         // At A2 the past comes first, although the A1 verbs aren't done. What builds on it waits.
-        assertEquals(listOf("past", "hotel", "verbs", "went", "messages", "story"), order(Level.A2))
-        assertEquals(listOf("went", "hotel", "verbs", "story", "messages"), order(Level.A2, setOf("past")))
+        assertEquals(listOf("past", "hotel", "went", "story", "verbs", "messages"), order(Level.A2))
+        assertEquals(listOf("went", "hotel", "story", "verbs", "messages"), order(Level.A2, setOf("past")))
+        // Someone who did part of A1 gets the rest of it after A2, and before B1.
+        assertEquals(listOf("went", "hotel", "messages", "story"), order(Level.A2, setOf("verbs", "past")))
         // At A1 the past still waits for the verbs.
-        assertEquals(listOf("verbs", "hotel", "messages", "past", "went"), order(Level.A1))
+        assertEquals(listOf("verbs", "hotel", "messages", "past", "went", "story"), order(Level.A1))
         // A lesson from the level below, offered to catch up, waits for its own groundwork even when all its words are known.
-        assertTrue(order(Level.A2, share = { if (it == messages) 1f else 0f }).let { it.indexOf("verbs") < it.indexOf("messages") })
+        val greetings = lesson("greetings", Level.A1)
+        val rest = Lessons.suggest(lessons + greetings, Level.A2, setOf("greetings"), { if (it == messages) 1f else 0f }, limit = 10)
+        assertTrue(rest.indexOf(verbs) in 0 until rest.indexOf(messages))
+    }
+
+    /** Once a level is done the next one follows, in its own order, whatever words are started. */
+    @Test
+    fun theNextLevelFollowsALevelThatIsDone() {
+        val lessons = data.lessons
+        fun ids(level: Level) = lessons.filter { it.level == level }.map { it.id }
+        fun path(learner: Level, done: Set<String>, size: Int): List<String> {
+            val seen = done.toMutableSet()
+            return List(size) {
+                Lessons.suggest(lessons, learner, seen, { if (it.level < learner) 1f else 0f }, limit = 1).single().id.also { seen += it }
+            }
+        }
+        for (level in listOf(Level.A2, Level.B1, Level.B2, Level.C1)) {
+            val course = ids(level) + ids(Level.entries[level.ordinal + 1])
+            assertEquals(course, path(level, emptySet(), course.size), "started at $level")
+            val left = ids(Level.entries[level.ordinal - 1]).let { it.drop(it.size / 2) }
+            val done = ids(Level.entries[level.ordinal - 1]) - left.toSet()
+            assertEquals((ids(level) + left).toSet(), path(level, done.toSet(), level.let(::ids).size + left.size).toSet(), "moved up to $level")
+            assertEquals(ids(level), path(level, done.toSet(), ids(level).size))
+        }
+        // One look at an easy lesson doesn't count as having started there.
+        val curious = ids(Level.A2) + ids(Level.B1)
+        assertEquals(curious, path(Level.A2, setOf("a1-greetings"), curious.size))
+        // The levels below someone's start come once everything above is done.
+        val above = lessons.filter { it.level >= Level.A2 }.map { it.id }.toSet()
+        assertEquals(ids(Level.A1), path(Level.A2, above, ids(Level.A1).size))
     }
 
     @Test
@@ -460,8 +523,27 @@ class LessonsTest {
             assertTrue("b1-if" in path(Level.B1, done))
         }
         for (done in listOf(emptySet(), half(Level.B1))) {
-            assertTrue(listOf("b2-regrets", "b2-reported").all { it in path(Level.B2, done).take(6) })
+            assertEquals("b2-regrets", path(Level.B2, done).first())
+            assertTrue(listOf("b2-doubt", "b2-subjunctive-past").all { it in path(Level.B2, done).take(6) })
         }
+    }
+
+    /** Words the learner has started bring a lesson forward within its level, and never ahead of the level itself. */
+    @Test
+    fun everyLevelFollowsTheOrderOfTheLibrary() {
+        for (level in Level.entries) {
+            val own = data.lessons.filter { it.level == level }.map { it.id }
+            fun path(share: (Lesson) -> Float): List<String> {
+                val seen = mutableSetOf<String>()
+                return List(own.size) { Lessons.suggest(data.lessons, level, seen, share, limit = 1).single().id.also { seen += it } }
+            }
+            assertEquals(own, path { 0f })
+            assertEquals(own, path { 1f })
+        }
+        val b1 = data.lessons.filter { it.level == Level.B1 }
+        val late = b1.last { lesson -> b1.none { it.id in lesson.after } }
+        val place = Lessons.suggest(data.lessons, Level.B1, emptySet(), { if (it == late) 0.5f else 0f }, limit = b1.size).indexOf(late)
+        assertTrue(place in 1 until b1.indexOf(late), "$place")
     }
 
     @Test

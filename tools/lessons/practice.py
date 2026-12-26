@@ -29,6 +29,7 @@ MIN_PHRASES = 3
 
 TENSES = {
     "a1-verbs": ["Present"],
+    "a1-modals": ["Present"],
     "a1-ir-re-verbs": ["Present"],
     "a1-imperative": ["Imperatif"],
     "a2-weekend": ["PasseCompose"],

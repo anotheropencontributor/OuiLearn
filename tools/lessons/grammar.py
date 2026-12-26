@@ -7,12 +7,11 @@
 # Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
 # the GPL allows.
 
-"""Grammar lessons, one point each, added to the end of each level by build_lessons.py, or where
-order.py places them.
+"""Grammar lessons, one point each, placed among the others by order.py.
 
 The situation lessons in a1.py to c1.py teach grammar where a situation needs it; these cover the
-points a learner otherwise meets only in passing: articles, questions, the imperative, the present
-of -ir and -re verbs, ce and cette, stressed, object, and relative pronouns, possessives, negation,
+points a learner otherwise meets only in passing: articles, questions, the imperative, pouvoir,
+vouloir, and devoir, the present of -ir and -re verbs, ce and cette, stressed, object, and relative pronouns, possessives, negation,
 pronoun order, the gérondif, c'est and il est, dont and lequel, the passive, the futur antérieur,
 faire + infinitive, and possessive pronouns.
 """
@@ -83,6 +82,85 @@ A1 = [
                         ("Je prends du sucre dans mon café.", "I take sugar in my coffee."),
                         ("Elle achète de la farine et des œufs.", "She's buying flour and eggs."),
                         ("Il boit beaucoup de lait.", "He drinks a lot of milk."),
+                    ]),
+        ],
+    ),
+    lesson(
+        "a1-modals", "Can, want, must", "Pouvoir, vouloir, devoir",
+        "Say what you can do, want to do, and have to do.",
+        "Dire ce qu'on peut faire, ce qu'on veut faire et ce qu'on doit faire.",
+        "« Pouvoir » (can), « vouloir » (to want), and « devoir » (must, to have to) go straight before a second verb in its dictionary form "
+        "(the infinitive), with no 'to' in between: « je peux venir », « tu veux manger ». For something you ask for, « je voudrais » "
+        "(I would like) is more polite than « je veux ».",
+        "pouvoir vouloir devoir boire fermer porte inviter",
+        [
+            ("Je ne peux pas venir demain.", "I can't come tomorrow."),
+            ("Tu veux manger avec nous ?", "Do you want to eat with us?"),
+            ("On doit travailler samedi.", "We have to work on Saturday."),
+            ("Vous pouvez fermer la porte ?", "Can you close the door?"),
+            ("Mes enfants veulent un chien.", "My children want a dog.", "« Vouloir » can also go before a noun."),
+            ("Qu'est-ce que tu veux boire ?", "What do you want to drink?"),
+        ],
+        [
+            ("Inès", "Tu veux regarder un film ce soir ?", "Do you want to watch a film tonight?"),
+            ("Marc", "Je ne peux pas, je dois travailler.", "I can't, I have to work."),
+            ("Inès", "Et demain ?", "What about tomorrow?"),
+            ("Marc", "Demain, je peux ! On peut inviter Julie ?", "Tomorrow I can! Can we invite Julie?"),
+            ("Inès", "Bien sûr. Elle adore le cinéma !", "Of course. She loves the cinema!"),
+        ],
+        [
+            gap("Je ___ vous aider ?", "Can I help you?", ["peux", "pouvoir", "peut"], "peux",
+                "« Pouvoir » with « je » is « je peux », followed by the infinitive « aider ». « Peut » goes with « il », « elle », or « on »."),
+            gap("Ils ___ un café.", "They want a coffee.", ["veulent", "veut", "voulent"], "veulent",
+                "« Vouloir » with « ils » is « ils veulent ». « Veut » is for « il », « elle », or « on », and « voulent » doesn't exist."),
+            gap("On ___ partir demain.", "We have to leave tomorrow.", ["doit", "dois", "devons"], "doit",
+                "« On » takes the same form as « il »: « on doit ». « Dois » goes with « je » or « tu », and « devons » with « nous »."),
+            gap("Tu veux ___ avec nous ?", "Do you want to eat with us?", ["manger", "manges", "à manger"], "manger",
+                "The second verb stays in the infinitive, with nothing in between: « tu veux manger »."),
+            reply("Tu veux un café ?", "Do you want a coffee?",
+                  ["Non merci, je ne peux pas rester.", "Oui, tu veux un café.", "Non merci, tu ne dois pas rester."], "Non merci, je ne peux pas rester.",
+                  "No thanks, I can't stay.",
+                  "The question is about you, so you answer with « je ». « Tu ne dois pas rester » tells the other person not to stay."),
+            build("Je ne peux pas venir demain.", "I can't come tomorrow.", extra=["viens"],
+                  why="« Ne » and « pas » go around « peux », and « venir » stays in the infinitive."),
+            build("Mes enfants veulent un chien.", "My children want a dog.", extra=["veut"],
+                  why="« Mes enfants » is several people, so « veulent ». « Veut » is for one person."),
+            translate("I have to work.", "Je dois travailler.",
+                      accept=["Il faut que je travaille.", "Je suis obligé de travailler.", "Je suis obligée de travailler.", "Moi, je dois travailler."],
+                      why="« Devoir » with « je » is « je dois », and the second verb is in the infinitive."),
+            translate("Do you want to eat with us?", "Tu veux manger avec nous ?",
+                      accept=["Est-ce que tu veux manger avec nous ?", "Veux-tu manger avec nous ?", "Vous voulez manger avec nous ?",
+                              "Est-ce que vous voulez manger avec nous ?", "Voulez-vous manger avec nous ?"],
+                      why="French has no word for the 'to' of 'want to': « tu veux manger »."),
+        ],
+        more=[
+            section("The forms", "Les formes",
+                    "Pouvoir: je peux, tu peux, il peut, nous pouvons, vous pouvez, ils peuvent. Vouloir: je veux, tu veux, il veut, nous voulons, "
+                    "vous voulez, ils veulent. Devoir: je dois, tu dois, il doit, nous devons, vous devez, ils doivent. The forms for « je », « tu », "
+                    "and « il » sound the same.",
+                    [
+                        ("Je peux vous aider ?", "Can I help you?"),
+                        ("Tu veux venir avec nous ?", "Do you want to come with us?"),
+                        ("On doit partir tôt demain.", "We have to leave early tomorrow."),
+                        ("Ils ne peuvent pas venir ce soir.", "They can't come tonight."),
+                        ("Nous voulons visiter le musée.", "We want to visit the museum."),
+                    ]),
+            section("Asking, offering, and saying no", "Demander, proposer, refuser",
+                    "« Je peux… ? » asks if you may do something, and « tu peux… ? » or « vous pouvez… ? » asks someone else to do it. « Tu veux… ? » "
+                    "offers something. To say no, « ne » and « pas » go around the first verb and leave the second alone: « je ne peux pas rester ».",
+                    [
+                        ("Je peux entrer ?", "Can I come in?"),
+                        ("Tu veux un café ?", "Do you want a coffee?"),
+                        ("Je ne peux pas rester.", "I can't stay."),
+                        ("Elle ne veut pas danser.", "She doesn't want to dance."),
+                    ]),
+            section("Must, must not, and owing", "Devoir : obligation, interdiction, dette",
+                    "« Tu dois » is 'you must' or 'you have to'. « Tu ne dois pas » is 'you mustn't', not 'you don't have to'. Before an amount, "
+                    "« devoir » is 'to owe', so « je vous dois combien ? » asks what you have to pay.",
+                    [
+                        ("Je dois téléphoner à ma mère.", "I have to phone my mother."),
+                        ("Vous ne devez pas fumer ici.", "You mustn't smoke here."),
+                        ("Tu dois vingt euros à Paul.", "You owe Paul twenty euros.", ["Tu dois à Paul vingt euros."]),
                     ]),
         ],
     ),
@@ -245,7 +323,7 @@ A1 = [
             ("Paris est une belle ville.", "Paris is a beautiful city."),
         ],
         [
-            ("Chloé", "Tu as vu la nouvelle voisine ?", "Have you seen the new neighbour?"),
+            ("Chloé", "Tu connais la nouvelle voisine ?", "Do you know the new neighbour?"),
             ("Malik", "La jeune femme avec le grand chien noir ?", "The young woman with the big black dog?"),
             ("Chloé", "C'est ça. Elle est très sympa.", "That's her. She's really nice."),
             ("Malik", "Et le chien, il est gentil ?", "And the dog, is he friendly?"),
@@ -290,7 +368,7 @@ A1 = [
                     [
                         ("Ils ont un bel appartement.", "They have a lovely flat."),
                         ("C'est mon nouvel ami, Hugo.", "This is my new friend, Hugo."),
-                        ("Un vieil homme attend le bus.", "An old man is waiting for the bus."),
+                        ("Un vieil homme traverse la rue.", "An old man is crossing the street."),
                     ]),
         ],
     ),
@@ -1444,7 +1522,7 @@ B1 = [
                     "« Si » + plus-que-parfait is a regret about the past: « si j'avais su ! » (if only I'd known!). In reported speech, "
                     "a passé composé becomes a plus-que-parfait: « J'ai fini » becomes « il a dit qu'il avait fini ».",
                     [
-                        ("Si j'avais su, je serais venu plus tôt.", "If I'd known, I'd have come earlier."),
+                        ("Ah, si j'avais su !", "Oh, if only I'd known!"),
                         ("Il m'a dit qu'il avait trouvé un appartement.", "He told me he had found a flat."),
                         ("Elle pensait qu'on était déjà partis.", "She thought we had already left."),
                     ]),

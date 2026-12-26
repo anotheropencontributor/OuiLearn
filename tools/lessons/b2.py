@@ -20,7 +20,8 @@ LESSONS = [
             ("Il faut que nous partions avant midi.", "We have to leave before noon."),
             ("Je doute qu'il sache la vérité.", "I doubt he knows the truth."),
             ("Je souhaite que tout se passe bien.", "I hope everything goes well."),
-            ("Il est possible qu'elle soit déjà partie.", "She may already have left."),
+            ("Il est possible qu'elle soit déjà partie.", "She may already have left.",
+             "« Soit partie » is the past subjunctive, because she would have left before now."),
             ("Il n'est pas nécessaire que tu viennes.", "You don't need to come."),
         ],
         [

@@ -364,7 +364,7 @@ The practice rounds draw everyday nouns from the decks, plus about four exceptio
 
 ### lessons.json
 
-Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the helpers in `tools/lessons/model.py`. There is one file per level, `a1.py` to `c2.py`, and `grammar.py`. Each lesson in `grammar.py` takes one grammar point and goes at the end of its level, or before the lesson that `BEFORE` in `tools/lessons/order.py` names. Edit the Python files, not the JSON. Each lesson has:
+Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the helpers in `tools/lessons/model.py`. The lessons on situations and expressions are in `a1.py` to `c2.py`, and most of those that take one grammar point are in `grammar.py`. The level and the place of every lesson come from `COURSE` in `tools/lessons/order.py`, not from the file it is in. Edit the Python files, not the JSON. Each lesson has:
 
 - an `id` (`a2-restaurant`), a `title` and `goal` in English and French, and a `tip`
 - `words`: deck terms, or `#id` when a term is ambiguous
@@ -382,7 +382,7 @@ Built by `build_lessons.py` from the Python files in `tools/lessons/`, using the
 
 The app shows multiple-choice answers in a shuffled order, different on each try, so the order in the file doesn't matter. Every exercise needs a `why`, shown after each answer, that says why the answer is right and, for multiple choice, what is wrong with the others. The build script checks that the words exist in the decks (hand-written entries are preferred over the frequency list), that choices contain the answer, that a gap has exactly one blank, and the France-style spacing. `LessonsTest` checks the rest: at least ten lessons per level, and in each lesson twelve examples, seven exercises, a four-line dialogue, and every exercise type.
 
-`tools/lessons/related.py` links every lesson to the situations and common mistakes on the same point, and the build fails on a lesson missing from it. `tools/lessons/order.py` lists the lessons each one builds on, which the suggestions wait for, from *a1-greetings* on: counting comes before prices and the time, and « le » and « un » before the family. Each of those must come earlier in the library. `tools/lessons/points.py` says which grammar point a lesson teaches, or that it has none (see [points.json](#pointsjson)).
+`tools/lessons/related.py` links every lesson to the situations and common mistakes on the same point, and the build fails on a lesson missing from it. `tools/lessons/order.py` holds the course. `COURSE` lists every lesson once, under its level and in order, and the build fails on a lesson missing from it. `AFTER` lists the lessons each one builds on, which the suggestions wait for: counting comes before prices, and « le » and « un » before the family. Each of those must come earlier in the course. Put a new lesson after those that teach the grammar its sentences use, and before the first one that uses its own. `tools/lessons/points.py` says which grammar point a lesson teaches, or that it has none (see [points.json](#pointsjson)).
 
 `tools/lessons/practice.py` lists where else a lesson can be practised, written to the lesson's `practice` and `teaches`. The lesson page shows the first as a **Practise it** row of links, all of them practice beside FSRS:
 

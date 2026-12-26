@@ -213,7 +213,7 @@ _LESSONS = [
         "Most French verbs end in -er and follow one pattern: drop -er and add -e, -es, -e, -ons, -ez, -ent "
         "(je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent). In speech, the singular forms "
         "and « ils parlent » all sound identical. Four everyday verbs are irregular and worth learning early: être, avoir, aller, and faire.",
-        "être avoir aller faire parler habiter travailler vouloir pouvoir prêt",
+        "être avoir aller faire parler habiter travailler prêt",
         [
             ("Je suis prêt, et toi ?", "I'm ready, and you?"),
             ("Nous avons deux billets pour ce soir.", "We have two tickets for tonight."),
@@ -238,8 +238,10 @@ _LESSONS = [
                 "« Aller » with « il », « elle », or « on » is « va ». « Elle a » is 'she has', and « elle est » is 'she is'."),
             gap("Vous ___ un grand repas ce soir ?", "Are you making a big meal tonight?", ["faites", "faisez", "font"], "faites",
                 "« Faire » with « vous » is irregular: « vous faites », never « faisez »."),
-            gap("Je ___ vous aider ?", "Can I help you?", ["peux", "pouvoir", "peut"], "peux",
-                "« Pouvoir » with « je » is « je peux », followed by the infinitive « aider »."),
+            gap("Tu ___ un frère ?", "Do you have a brother?", ["as", "es", "a"], "as",
+                "« Avoir » with « tu » is « tu as ». « Tu es » is 'you are', and « a » goes with « il », « elle », or « on »."),
+            gap("Nous ___ en vacances.", "We're on holiday.", ["sommes", "avons", "sont"], "sommes",
+                "« Être » with « nous » is « nous sommes ». « Nous avons » is 'we have', and « sont » goes with « ils » or « elles »."),
             reply("Qu'est-ce que vous faites ce soir ?", "What are you doing tonight?",
                   ["Nous allons au cinéma.", "Nous avons vingt ans.", "Je parle anglais."], "Nous allons au cinéma.",
                   "We're going to the cinema.",
@@ -263,24 +265,13 @@ _LESSONS = [
                         ("On va à la plage.", "We're going to the beach."),
                         ("Ils font la cuisine ensemble.", "They cook together."),
                     ]),
-            section("Modal verbs + infinitive", "Pouvoir, vouloir, devoir + infinitif",
-                    "« Pouvoir » (can), « vouloir » (want) and « devoir » (must) are followed straight by a second verb in its "
-                    "dictionary form (the infinitive), with no 'to' in between: « je peux venir », « tu veux manger ». They are "
-                    "irregular: je peux, tu peux, il peut; je veux, tu veux, il veut; je dois, tu dois, il doit. In the "
-                    "plural: nous pouvons, vous pouvez, ils peuvent; nous voulons, vous voulez, ils veulent; nous devons, vous devez, ils doivent.",
-                    [
-                        ("Je peux vous aider ?", "Can I help you?"),
-                        ("Tu veux venir avec nous ?", "Do you want to come with us?"),
-                        ("On doit partir tôt demain.", "We have to leave early tomorrow."),
-                        ("Ils ne peuvent pas venir ce soir.", "They can't come tonight."),
-                    ]),
             section("Checking any verb's forms", "Vérifier une conjugaison",
                     "Tap a verb in any sentence, or find it in Browse, and open its full entry to see its forms in every tense. "
-                    "Try it with these three sentences. They use tenses you'll meet later.",
+                    "Try it with these three sentences. Their verbs are irregular too.",
                     [
-                        ("J'ai eu de la chance.", "I was lucky."),
-                        ("Nous étions en retard.", "We were late."),
-                        ("Tu viendras demain ?", "Will you come tomorrow?"),
+                        ("Elle prend le bus.", "She takes the bus."),
+                        ("Nous lisons le journal.", "We're reading the newspaper."),
+                        ("Ils boivent du thé.", "They're drinking tea."),
                     ]),
         ],
     ),
@@ -1183,7 +1174,7 @@ LESSONS = extend(_LESSONS, {
                     "« la semaine dernière ».",
                     [
                         ("Lundi prochain, je commence un nouveau travail.", "Next Monday I start a new job."),
-                        ("Je l'ai vu la semaine dernière.", "I saw him last week.", "This is the past, which has its own lessons in A2."),
+                        ("La photo est de l'année dernière.", "The photo is from last year."),
                         ("L'année prochaine, on va au Japon.", "Next year we're going to Japan."),
                     ]),
             section("Saying the date", "Dire la date",
@@ -1202,7 +1193,7 @@ LESSONS = extend(_LESSONS, {
                     [
                         ("On est en 2026.", "It's 2026."),
                         ("Elle est née en 1998.", "She was born in 1998.",
-                         "Said « mille neuf cent quatre-vingt-dix-huit » or « dix-neuf cent quatre-vingt-dix-huit »."),
+                         "« Né » is 'born', and « née » for a woman. The year is said « mille neuf cent quatre-vingt-dix-huit » or « dix-neuf cent quatre-vingt-dix-huit »."),
                         ("Le musée est fermé de 2026 à 2028.", "The museum is closed from 2026 to 2028."),
                     ]),
         ],

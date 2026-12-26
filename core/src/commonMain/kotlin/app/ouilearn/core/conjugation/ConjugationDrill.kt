@@ -245,7 +245,7 @@ class ConjugationDrill(
          * what it already knows, so B2 starts past the present. The learner can tick any others.
          */
         fun defaultTenses(level: Level): Set<VerbTense> = when (level) {
-            Level.A1 -> setOf(VerbTense.Present, VerbTense.PasseCompose, VerbTense.FuturProche)
+            Level.A1 -> setOf(VerbTense.Present, VerbTense.FuturProche, VerbTense.PasseRecent)
             Level.A2 -> setOf(
                 VerbTense.Present, VerbTense.PasseCompose, VerbTense.Imparfait, VerbTense.FuturProche,
                 VerbTense.FuturSimple, VerbTense.PasseRecent, VerbTense.Imperatif,

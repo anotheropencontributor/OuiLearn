@@ -111,6 +111,7 @@ RELATED = {
     "a1-au-du": ([], ["places", "au-du", "chez"]),
     "a1-moi-toi": (["agree"], ["chez"]),
     "a1-ce-cette": ([], ["ces-ses"]),
+    "a1-modals": (["help", "politeness"], ["ne-pas-devoir"]),
     "a1-ir-re-verbs": ([], ["no-preposition"]),
     "c1-essay": (["opinion", "concede", "contrast", "conclude", "add"], ["davantage", "definitivement"]),
     "c1-official-language": (["politeness", "condition"], ["pallier"]),

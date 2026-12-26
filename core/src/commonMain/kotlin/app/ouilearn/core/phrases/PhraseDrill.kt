@@ -533,6 +533,8 @@ class PhraseDrill(
             // The adjective is singular after « on ne peut plus » and plural after « des plus ».
             "Sa réponse est des plus claires." to setOf("on ne peut plus + adjectif"),
             "Il a été on ne peut plus aimable." to setOf("des plus + adjectif"),
+            // It says what something is here, not what it is about.
+            "Il s'agit d'une erreur." to setOf("il est question de", "ça parle de"),
             // « Unless » here, which « quitte à » never means.
             "On ne peut pas refuser, sauf à payer une amende." to setOf("quitte à + infinitif"),
             "Il y a lieu de croire que le train sera en retard." to setOf("il y a de quoi + infinitif"),

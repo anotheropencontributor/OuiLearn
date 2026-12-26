@@ -739,7 +739,7 @@ A2 = [
         "English uses for, ago and in where French has five words. « Depuis » + present is for something still going on (« j'habite ici "
         "depuis deux ans »). « Il y a » + past is ago (« je suis arrivé il y a deux ans »). « Pendant » measures a period with a start and an end, "
         "often one that is over (« j'ai habité là pendant deux ans »). « En » says how long something takes, and « dans » when it will happen from now.",
-        "depuis #il-y-a durer an semaine mois heure",
+        "depuis #il-y-a #ca-fait-que-duree durer an semaine mois heure",
         [
             ("J'apprends le français depuis six mois.", "I've been learning French for six months."),
             ("Je suis arrivé il y a trois jours.", "I arrived three days ago."),

@@ -140,6 +140,7 @@ internal object Interchangeable {
         listOf("ne pas tarder à + infinitif", "avoir vite fait de + infinitif"),
         listOf("risquer de + infinitif", "il se peut que + subjonctif", "il y a des chances que + subjonctif", "il n'est pas exclu que + subjonctif"),
         listOf("à en croire + nom", "à en juger par"),
+        listOf("quitte à + infinitif", "tant qu'à + infinitif"),
         listOf("ce n'est pas la peine de + infinitif", "rien ne sert de + infinitif", "à quoi bon + infinitif", "il n'y a pas de raison de + infinitif / que + subjonctif"),
         listOf("éviter de + infinitif", "se garder de + infinitif", "s'abstenir de", "n'avoir garde de + infinitif"),
         listOf("ne faire que + infinitif", "se contenter de"),

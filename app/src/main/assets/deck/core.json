@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 45,
+ "version": 46,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -28,12 +28,9 @@
     {
      "term": "même si (+ indicatif)",
      "note": "More neutral: Même si je lui explique, il ne comprend rien."
-    },
-    {
-     "term": "quoi que je fasse"
     }
    ],
-   "notes": "The result is always disappointing or surprising. Avoir agrees with the subject; beau never changes.",
+   "notes": "The result is always disappointing or surprising. Avoir agrees with the subject; beau never changes. No mais before the second part.",
    "uses": [
     "annoyance",
     "concede"
@@ -340,8 +337,8 @@
      "en": "He had hardly arrived when he left again."
     },
     {
-     "fr": "Il était à peine arrivé qu'il est reparti.",
-     "en": "He had barely arrived when he left again."
+     "fr": "J'avais à peine fermé la porte que le téléphone a sonné.",
+     "en": "I had hardly closed the door when the phone rang."
     }
    ],
    "synonyms": [
@@ -404,7 +401,8 @@
    "term": "quitte à + infinitif",
    "en": [
     "even if it means",
-    "at the risk of"
+    "at the risk of",
+    "if one is going to (do) anyway"
    ],
    "pos": "locution",
    "examples": [
@@ -450,6 +448,10 @@
     {
      "fr": "Vous n'êtes pas sans savoir que les délais sont serrés.",
      "en": "As you're no doubt aware, the deadlines are tight."
+    },
+    {
+     "fr": "Vous n'êtes pas sans savoir qu'il a démissionné.",
+     "en": "You surely know that he has resigned."
     }
    ],
    "synonyms": [
@@ -461,7 +463,7 @@
      "register": "familier"
     }
    ],
-   "notes": "Classic trap: it means 'you know', not 'you don't know'. A common slip is « vous n'êtes pas sans ignorer », which literally says the opposite.",
+   "notes": "Classic trap: it means « you know », not « you don't know ». A common slip is « vous n'êtes pas sans ignorer », which literally says the opposite.",
    "uses": [
     "opinion"
    ],
@@ -576,7 +578,7 @@
    "uses": [
     "concede"
    ],
-   "notes": "Si goes before an adjective or an adverb. The subjunctive follows, with ne no part of it. In everyday French: il a beau être intelligent.",
+   "notes": "Si goes before an adjective or an adverb. The subjunctive follows. Also without que: si intelligent soit-il. In everyday French: il a beau être intelligent.",
    "tags": [
     "if and although"
    ]
@@ -867,8 +869,8 @@
      "en": "He left without anyone noticing."
     },
     {
-     "fr": "Elle a tout préparé sans que je lui demande.",
-     "en": "She got everything ready without my asking her."
+     "fr": "Elle a tout préparé sans que je l'aide.",
+     "en": "She got everything ready without my helping her."
     }
    ],
    "synonyms": [
@@ -916,7 +918,8 @@
    "tags": [
     "no and only",
     "opinion and doubt"
-   ]
+   ],
+   "notes": "It turns down a conclusion one might draw. It goes with a negative or with sans, often at the end of the sentence."
   },
   {
    "id": "a-moins-que",
@@ -1029,7 +1032,8 @@
    "en": [
     "it's about",
     "it's a matter of",
-    "it's a question of"
+    "it's a question of",
+    "it is (saying what something is)"
    ],
    "pos": "loc. impersonnelle",
    "examples": [
@@ -1040,6 +1044,10 @@
     {
      "fr": "Il s'agit de ne pas se tromper.",
      "en": "The thing is not to get it wrong."
+    },
+    {
+     "fr": "Il s'agit d'une erreur.",
+     "en": "It's a mistake."
     }
    ],
    "synonyms": [
@@ -1342,7 +1350,7 @@
     },
     {
      "term": "réaliser",
-     "note": "Réaliser in the sense of 'realise' is common but considered an anglicism by some."
+     "note": "Réaliser in the sense of « to realise » is common but considered an anglicism by some."
     }
    ],
    "notes": "The past participle rendu does not agree: elle s'est rendu compte.",
@@ -9032,7 +9040,7 @@
    "uses": [
     "advise"
    ],
-   "notes": "The conditionnel follows, since it's something you'd do in their shoes. Place is for a person, not « à ta position ».",
+   "notes": "The conditionnel follows, since it's something you'd do in their shoes. To name the person: à la place de Paul, je….",
    "tags": [
     "must and should",
     "if and although"
@@ -9065,7 +9073,7 @@
    "uses": [
     "reproach"
    ],
-   "notes": "Often a reproach, as here. It can also be a plain possibility: tu aurais pu gagner, you could have won.",
+   "notes": "Often a reproach. It can also be a plain possibility: tu aurais pu gagner, you could have won.",
    "tags": [
     "must and should",
     "can and may",
@@ -10634,7 +10642,7 @@
      "term": "commencer à + infinitif"
     }
    ],
-   "notes": "Followed by an infinitive or a noun: il s'est mis à pleuvoir, it started to rain; chacun se mit à travailler, everyone set to work.",
+   "notes": "Followed by an infinitive or a noun: se mettre au travail, to get down to work; se mettre au sport, to take up sport.",
    "tags": [
     "time and stages"
    ]
@@ -17301,8 +17309,7 @@
    ],
    "synonyms": [
     {
-     "term": "mieux vaut + infinitif",
-     "register": "soutenu"
+     "term": "mieux vaut + infinitif"
     }
    ],
    "uses": [
@@ -17539,7 +17546,7 @@
      "en": "If you came, we'd be happy."
     }
    ],
-   "notes": "Never the conditional right after si. For the past: si + plus-que-parfait, conditionnel passé (si j'avais su, je serais venu).",
+   "notes": "Never the conditional right after the si of a condition. For the past: si + plus-que-parfait, conditionnel passé (si j'avais su, je serais venu).",
    "uses": [
     "condition"
    ],
@@ -17626,7 +17633,7 @@
      "en": "Practice makes perfect (it's by forging that you become a blacksmith)."
     }
    ],
-   "notes": "Form the participle from the nous form: nous parlons → en parlant. Exceptions: en étant, en ayant, en sachant.",
+   "notes": "The same person does both: je l'ai vu en sortant means I was the one going out. Form the participle from the nous form: nous parlons → en parlant. Exceptions: en étant, en ayant, en sachant.",
    "uses": [
     "sequence"
    ],
@@ -17655,7 +17662,7 @@
      "en": "He made me laugh."
     }
    ],
-   "notes": "The past participle fait never agrees here: la voiture que j'ai fait réparer.",
+   "notes": "Pronouns go before faire: je la fais réparer. The past participle fait never agrees here: la voiture que j'ai fait réparer.",
    "tags": [
     "making things happen"
    ]
@@ -17758,7 +17765,7 @@
      "en": "We started by visiting the museum."
     }
    ],
-   "notes": "Commencer à + infinitive means « to start to do »: il commence à pleuvoir.",
+   "notes": "Commencer à + infinitif means « to start to do »: il commence à pleuvoir.",
    "uses": [
     "sequence"
    ],
@@ -17785,7 +17792,7 @@
      "en": "Do you need help?"
     }
    ],
-   "notes": "Followed by a noun, a pronoun, or an infinitive: j'ai besoin de dormir. After de, leave out du, de la, and des: j'ai besoin d'eau, not « de l'eau ».",
+   "notes": "Followed by a noun, a pronoun, or an infinitive: j'ai besoin de dormir. For an amount, leave out du, de la, and des: j'ai besoin d'eau, not « de l'eau ». For a particular thing, keep the article: j'ai besoin de la voiture.",
    "uses": [
     "help"
    ],
@@ -17885,8 +17892,8 @@
      "en": "I'm used to getting up early."
     },
     {
-     "fr": "Ils ont l'habitude de dîner tard.",
-     "en": "They usually have dinner late."
+     "fr": "Ils ont l'habitude de manger tard.",
+     "en": "They usually eat late."
     }
    ],
    "synonyms": [
@@ -17946,18 +17953,17 @@
     "you'd better"
    ],
    "pos": "loc. verbale",
-   "register": "familier",
    "examples": [
     {
      "fr": "Tu as intérêt à réviser si tu veux réussir.",
      "en": "You'd better revise if you want to pass."
     },
     {
-     "fr": "On a intérêt à partir tôt.",
-     "en": "We'd better leave early."
+     "fr": "Vous avez intérêt à comparer les prix.",
+     "en": "It's worth your while to compare prices."
     }
    ],
-   "notes": "Often a friendly warning: t'as intérêt à être là ! Stronger than tu devrais: it hints that there will be trouble if you don't.",
+   "notes": "It says what would do you good. In casual speech it is often a warning, stronger than tu devrais: t'as intérêt à être là !",
    "uses": [
     "advise"
    ],
@@ -18152,7 +18158,7 @@
     "apologise",
     "annoyance"
    ],
-   "notes": "Without exprès, French can say sans le vouloir, « by accident ».",
+   "notes": "The opposite is sans le faire exprès or sans le vouloir, « by accident ».",
    "tags": [
     "trying and habits"
    ]
@@ -18427,7 +18433,7 @@
      "en": "It was in Paris that I met him."
     }
    ],
-   "notes": "This stresses one part of the sentence (mise en relief). Qui stands for the subject, and the verb agrees with it: c'est nous qui sommes. Que stands for anything else: c'est à Paris que je l'ai rencontré.",
+   "notes": "This stresses one part of the sentence (mise en relief). Qui stands for the subject, and the verb agrees with it: c'est nous qui sommes. Que stands for anything else, places included: c'est ici que j'habite, not « où ».",
    "uses": [
     "opinion"
    ],
@@ -18454,9 +18460,13 @@
     {
      "fr": "Dis-moi ce que tu veux.",
      "en": "Tell me what you want."
+    },
+    {
+     "fr": "Il est en retard, ce qui m'inquiète.",
+     "en": "He's late, which worries me."
     }
    ],
-   "notes": "Ce qui is a subject (ce qui se passe); ce que is an object (ce que je dis). With de verbs: ce dont j'ai besoin. With tout: tout ce que tu veux. Never « quoi » in the middle of a sentence: je sais ce que tu veux, not « quoi tu veux ».",
+   "notes": "Ce qui is a subject (ce qui se passe); ce que is an object (ce que je dis). With de verbs: ce dont j'ai besoin. With tout: tout ce que tu veux. Before a subject and a verb, use ce que and not « quoi »: je sais ce que tu veux. Quoi stays before an infinitive (je ne sais pas quoi faire) and after a preposition (à quoi tu penses).",
    "tags": [
     "stress and questions"
    ]
@@ -19826,7 +19836,7 @@
      "term": "faire office de"
     }
    ],
-   "notes": "No article after de. Servir à + infinitive: to be used for. Ça ne sert à rien: it's no use.",
+   "notes": "No article after de. Servir à + infinitif: to be used for. Ça ne sert à rien: it's no use.",
    "tags": [
     "everyday basics"
    ]
@@ -21255,7 +21265,7 @@
      "en": "Prices tend to go up in summer."
     }
    ],
-   "notes": "No article: avoir tendance à. A habit you may not notice; avoir l'habitude de is one you know you have.",
+   "notes": "No article: avoir tendance à. It says what usually happens, to people or things. Avoir l'habitude de is only for someone's habits.",
    "tags": [
     "trying and habits"
    ]
@@ -27475,9 +27485,9 @@
      "term": "énormément de + nom"
     }
    ],
-   "notes": "Always de or d', never des: beaucoup d'amis. The same goes for trop de (too much), assez de (enough), peu de (little, few), and combien de (how much, how many).",
+   "notes": "De or d' before the noun, not des: beaucoup d'amis. The same goes for trop de (too much), assez de (enough), peu de (little, few), and combien de (how much, how many).",
    "tags": [
-    "comparing"
+    "everyday basics"
    ]
   },
   {
@@ -27510,7 +27520,7 @@
      "term": "on doit + infinitif"
     }
    ],
-   "notes": "Il never changes: it stands for no one. Il ne faut pas means « mustn't », not « don't have to », which is on n'est pas obligé de. With two different people in mind, use il faut que + subjonctif.",
+   "notes": "Il never changes: it stands for no one. Il ne faut pas means « mustn't », not « don't have to », which is on n'est pas obligé de. To say who has to, use il faut que + subjonctif: il faut que tu réserves.",
    "uses": [
     "advise"
    ],
@@ -27637,7 +27647,7 @@
      "term": "arrêter de + infinitif"
     }
    ],
-   "notes": "À and de mean the same here, and à is more common in speech.",
+   "notes": "À and de mean the same here. The choice is often one of sound: continuer d'aimer, continuer à demander.",
    "uses": [
     "sequence"
    ],
@@ -27894,7 +27904,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "The verb stays in the present for something that is still going on: que j'habite, not « que j'ai habité ». It says the same as depuis: j'habite ici depuis deux ans.",
+   "notes": "The verb stays in the present for something that is still going on: que j'habite, not « que j'ai habité ». For something that hasn't happened, the passé composé with ne… pas is fine: que je ne l'ai pas vu. It says the same as depuis: j'habite ici depuis deux ans.",
    "tags": [
     "time and stages"
    ]
@@ -27950,7 +27960,7 @@
      "register": "soutenu"
     }
    ],
-   "notes": "English often says only « to »; French needs pour to give a purpose. In the negative: pour ne pas être en retard. With two different people, use pour que + subjonctif.",
+   "notes": "English often says only « to »; French needs pour to give a purpose. After aller and venir, leave it out: je vais acheter du pain. In the negative: pour ne pas être en retard. With two different people, use pour que + subjonctif.",
    "uses": [
     "purpose"
    ],
@@ -28317,8 +28327,8 @@
    "pos": "loc. verbale",
    "examples": [
     {
-     "fr": "Tu as eu raison de lui dire.",
-     "en": "You were right to tell him."
+     "fr": "Tu as eu raison de l'appeler.",
+     "en": "You were right to call him."
     },
     {
      "fr": "Elle a raison de se méfier.",
@@ -28720,8 +28730,7 @@
    ],
    "synonyms": [
     {
-     "term": "saisir l'occasion de + infinitif",
-     "register": "soutenu"
+     "term": "saisir l'occasion de + infinitif"
     }
    ],
    "notes": "Profiter de + nom names the thing itself: profiter du soleil, to make the most of the sun.",
@@ -29179,8 +29188,8 @@
      "en": "I was about to leave when you called."
     },
     {
-     "fr": "La ville s'apprête à fêter la musique.",
-     "en": "The city is getting ready to celebrate music."
+     "fr": "La ville s'apprête à accueillir un festival.",
+     "en": "The city is getting ready to host a festival."
     }
    ],
    "synonyms": [
@@ -29419,13 +29428,7 @@
      "en": "We'll do without dessert."
     }
    ],
-   "synonyms": [
-    {
-     "term": "faire sans",
-     "register": "familier"
-    }
-   ],
-   "notes": "Followed by a noun or an infinitive. The thing becomes en: je m'en passe très bien. Se passer alone is to happen.",
+   "notes": "Followed by a noun or an infinitive. The thing becomes en: je m'en passe très bien. In speech, faire sans says it with nothing after it: on fera sans. Se passer alone is to happen.",
    "tags": [
     "no and only"
    ]
@@ -30070,6 +30073,11 @@
    ],
    "tags": [
     "if and although"
+   ],
+   "synonyms": [
+    {
+     "term": "quitte à + infinitif"
+    }
    ]
   },
   {
@@ -30134,7 +30142,6 @@
     "it's possible to"
    ],
    "pos": "loc. impersonnelle",
-   "register": "familier",
    "examples": [
     {
      "fr": "Il y a moyen de payer moins cher ?",
@@ -30217,7 +30224,6 @@
     "to have every right to"
    ],
    "pos": "loc. verbale",
-   "register": "soutenu",
    "examples": [
     {
      "fr": "Vous êtes en droit de demander un remboursement.",
@@ -30230,8 +30236,7 @@
    ],
    "synonyms": [
     {
-     "term": "avoir le droit de + infinitif",
-     "register": "courant"
+     "term": "avoir le droit de + infinitif"
     }
    ],
    "notes": "About a right you can claim. Avoir le droit de also covers simple permission.",
@@ -30627,7 +30632,7 @@
      "register": "courant"
     }
    ],
-   "notes": "The pronoun says who: il lui tarde de, il nous tarde de. The verb is always il tarde. It has nothing to do with being late.",
+   "notes": "The pronoun says who: il lui tarde de, il nous tarde de. The subject is always il, in any tense: il me tardait de partir. It has nothing to do with being late.",
    "uses": [
     "feelings"
    ],
@@ -30941,7 +30946,7 @@
      "en": "That answer surprised more than one person."
     }
    ],
-   "notes": "The verb stays singular, even though the meaning is plural. After moins de deux, it is plural.",
+   "notes": "The verb usually stays singular, even though the meaning is plural. After moins de deux, it is plural.",
    "tags": [
     "comparing"
    ]
@@ -31001,7 +31006,7 @@
      "term": "on ne peut plus + adjectif"
     }
    ],
-   "notes": "The adjective is usually written in the plural, since it means « among the most ». It agrees in gender with the noun: une réponse des plus claires.",
+   "notes": "The adjective is usually written in the plural, since it means « among the most ». It agrees in gender with the noun: une réponse des plus claires. After ce or cela, it stays masculine singular: c'est des plus simple.",
    "tags": [
     "comparing"
    ]
@@ -31012,8 +31017,7 @@
    "level": "C1",
    "term": "autant… autant…",
    "en": [
-    "as much as…, …",
-    "while… very much, … not at all"
+    "as much as…, just as much…"
    ],
    "pos": "corrélation",
    "examples": [
@@ -31167,7 +31171,7 @@
      "en": "He didn't care about money."
     }
    ],
-   "notes": "No pas. Que here is the old « what »: one has nothing to do with it. In speech: je me moque de.",
+   "notes": "No pas. Que here is the old « what »: there is nothing one would do with it. In speech: je me moque de.",
    "uses": [
     "indifference"
    ],
@@ -31535,7 +31539,7 @@
      "en": "Clever as he is, he got it wrong."
     }
    ],
-   "notes": "The fact is real, hence the indicative. The subjunctive is also found, after the model of si… que. Before a feminine adjective that starts with a consonant, tout becomes toute: toute riche qu'elle est.",
+   "notes": "The fact is real, hence the indicative. The subjunctive is also found, after the model of si… que. Before a feminine adjective that starts with a consonant or an aspirated h, tout becomes toute: toute riche qu'elle est.",
    "uses": [
     "concede"
    ],
@@ -31571,7 +31575,7 @@
      "term": "aussi + adjectif + que + subjonctif"
     }
    ],
-   "notes": "Very formal. With a noun, pour peu que is another phrase: it only takes… for.",
+   "notes": "Very formal. Pour peu que + subjonctif is another phrase: it means « as long as » or « if at all ».",
    "uses": [
     "concede"
    ],
@@ -31687,7 +31691,7 @@
      "en": "He will not rest until he has found the truth."
     },
     {
-     "fr": "Elle n'eut de cesse que justice soit faite.",
+     "fr": "Elle n'eut de cesse que justice fût faite.",
      "en": "She did not rest until justice was done."
     }
    ],
@@ -31726,7 +31730,7 @@
    "id": "il-n-est-pas-jusqu-a",
    "type": "construction",
    "level": "C2",
-   "term": "il n'est pas jusqu'à… qui + (ne) subjonctif",
+   "term": "il n'est pas jusqu'à… qui ne + subjonctif",
    "en": [
     "even… (does)"
    ],
@@ -31770,7 +31774,7 @@
    ],
    "notes": "The optional ne doesn't make the verb negative. Alone at the end, peu s'en faut is « or very nearly »: cent ans, ou peu s'en faut.",
    "tags": [
-    "opinion and doubt"
+    "time and stages"
    ]
   },
   {
@@ -31861,7 +31865,7 @@
    ],
    "notes": "Not « doesn't let »: the thing does happen, in spite of everything or without end.",
    "tags": [
-    "stress and questions"
+    "if and although"
    ]
   },
   {
@@ -31907,7 +31911,7 @@
    "examples": [
     {
      "fr": "Que ne le disiez-vous plus tôt !",
-     "en": "If only you had said so sooner!"
+     "en": "Why didn't you say so sooner!"
     },
     {
      "fr": "Que n'ai-je écouté vos conseils !",

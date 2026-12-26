@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -10799,6 +10799,7 @@
    "words": [
     "lx-depuis-adv",
     "il-y-a",
+    "ca-fait-que-duree",
     "lx-durer-verb",
     "lx-an-noun",
     "lx-semaine-noun",

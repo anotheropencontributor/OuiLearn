@@ -1,41 +1,42 @@
-OuiLearn enseigne le français aux anglophones, de débutant à avancé (niveaux A1 à C2 du CECRL). Les traductions et les explications sont en anglais. On s’en sert seul ou en complément d’un cours.
+OuiLearn enseigne le français aux anglophones, du niveau débutant au niveau avancé (A1 à C2 du CECRL). Les traductions et les explications sont en anglais. L’application s’utilise seule ou en complément d’un cours.
 
-Chaque mot appris devient une carte. Elle revient au moment où vous risquez de l’oublier, puis de plus en plus rarement si vous vous en souvenez (répétition espacée, avec le même algorithme FSRS qu’Anki). Chaque jour, vous voyez les cartes qui vous attendent, le temps qu’il faut à peu près et une leçon, un texte ou un exercice à faire ensuite. Après une longue pause, vous reprenez avec quelques cartes, pas avec toute la pile.
+Chaque mot appris devient une carte. Elle revient au moment où vous risquez de l’oublier, puis de plus en plus rarement tant que vous vous en souvenez (répétition espacée, avec le même algorithme FSRS qu’Anki). Chaque jour, vous voyez combien de cartes vous attendent, le temps à prévoir, et une leçon, un texte ou un exercice pour la suite. Après une semaine d’absence ou plus, vous reprenez avec l’équivalent d’une journée, pas avec toute la pile.
 
-Au départ, OuiLearn vous demande votre niveau et vous apprend un premier mot. Si vous hésitez, un petit test de vocabulaire vous propose un niveau. Vous pouvez aussi trier les mots plus faciles dans une liste, pour n’étudier que ceux qui vous manquent.
+Au départ, OuiLearn vous demande votre niveau et vous apprend un premier mot. Si vous hésitez, un petit test de 18 mots au plus vous propose un niveau. Vous pouvez ensuite parcourir la liste des mots plus faciles et marquer ceux que vous connaissez, pour n’étudier que les autres.
 
 Mots et expressions
-• Environ 20 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup mènent à leurs synonymes et à leurs contraires. Un bouton vous ramène à votre point de départ
-• Plus de 700 expressions, comme tomber dans les pommes, classées par famille (nourriture, animaux, sentiments…). On peut lire ou travailler une seule famille à la fois
-• Des constructions comme il vaut mieux, et des mots de liaison comme pourtant
+• Environ 20 000 mots, les plus courants d’abord. Presque tous ont une phrase d’exemple traduite, et beaucoup renvoient à leurs synonymes et à leurs contraires. Un bouton vous ramène ensuite à votre point de départ
+• Plus de 700 expressions, comme « tomber dans les pommes », classées par famille : nourriture, animaux, sentiments… Vous pouvez lire ou travailler une seule famille à la fois
+• Des constructions comme « il vaut mieux » et des mots de liaison comme « pourtant »
 • Le français de France ou celui du Québec, au choix. Les mots de votre région viennent d’abord, ceux de l’autre sont signalés
 • 25 thèmes, des achats et de la santé à l’argot et aux textos. Avant un voyage ou un nouvel emploi, faites passer un thème en premier
 
 Leçons et lecture
-• Plus de 130 leçons. La plupart partent de ce qu’on veut dire : commander au café, raconter une histoire, exprimer poliment son désaccord. Chacune a des exemples, une conversation et des exercices, et chaque réponse est expliquée
-• Plus de 140 textes, avec des questions. D’abord des messages du quotidien et des histoires en français simple, puis, dès le B2, des originaux de Voltaire, Hugo, George Sand, Colette ou Proust, avec un peu de philosophie et de droit de France, du Québec et du Canada. Les longs récits s’ouvrent là où vous vous étiez arrêté
+• Plus de 130 leçons. La plupart partent de ce qu’on veut dire : commander au café, raconter une histoire, exprimer poliment son désaccord. D’autres portent sur la grammaire ou les expressions. Chacune a des exemples, une conversation et des exercices corrigés et expliqués
+• Plus de 140 textes avec des questions. D’abord des messages du quotidien et des histoires en français simple, puis, à partir du B2, surtout des textes originaux, de Molière, Voltaire, Hugo, George Sand, Colette ou Proust, et d’auteurs québécois comme Émile Nelligan. On y trouve aussi un peu de philosophie et de droit. Les longs récits s’ouvrent là où vous vous étiez arrêté
+• Chaque texte peut être lu à voix haute, un paragraphe à la fois, et plus lentement si vous le souhaitez
 • Cliquez sur un mot dans une leçon ou un texte pour voir son sens, son genre et son registre, et l’ajouter à vos cartes. Les mots consultés depuis une semaine restent dans une liste
 • Une page par point de grammaire, avec ses leçons, ses exercices, les erreurs fréquentes et des phrases tirées des textes
-• Des exercices de conjugaison, sur le ou la, sur les expressions et sur plus de 100 erreurs d’anglophones, comme je suis 20 ans
+• Des exercices sur la conjugaison, les expressions et plus de 100 erreurs fréquentes des anglophones, comme « je suis 20 ans ». « Le ou la ? » apprend à reconnaître le genre d’un nom à sa terminaison
 • Plusieurs façons de remercier, d’exprimer un désaccord ou de changer de sujet, de la plus soutenue à la plus familière
 
 Pour un cours, ou à votre façon
-• Collez la liste de vocabulaire du cours, ou ouvrez-la en fichier texte ou CSV, et faites-en des cartes. Rien n’est ajouté avant que vous l’ayez vu
-• Ajoutez vos propres textes, une chanson ou un message par exemple, pour chercher leurs mots et les écouter
+• Collez la liste de vocabulaire du cours, ou ouvrez-la en fichier texte ou CSV, et faites-en des cartes. Vous voyez chaque carte avant de l’ajouter
+• Ajoutez vos propres textes, une chanson ou un message par exemple, pour y chercher des mots et les écouter en entier. Vous pouvez envoyer un texte à une autre personne qui utilise OuiLearn
 • Prenez des notes à côté d’une leçon, d’un texte ou d’un mot. Elles s’enregistrent à mesure que vous écrivez
-• Composez une routine : conjugaison le lundi, lecture le jeudi, repos le dimanche. Elle peut changer chaque semaine, pour suivre un cours par exemple, et s’envoyer par message
+• Composez une routine : conjugaison le lundi, lecture le jeudi, repos le dimanche. Elle peut changer chaque semaine, pour suivre un cours par exemple. Vous pouvez en garder plusieurs, et en envoyer une par message
 
 Au quotidien
 • Du français vers l’anglais, l’inverse, ou les deux. Retournez la carte, ou tapez la réponse pour vérifier aussi le genre et les accents. Les cartes d’écoute sont en option
 • Voyez combien de mots vous connaissez à chaque niveau, et revoyez ceux qui vous échappent encore
-• Fixez-vous des objectifs, suivez votre série de jours et retrouvez vos séances dans un calendrier
+• Fixez-vous des objectifs, suivez votre série de jours d’étude et retrouvez vos séances dans un calendrier. Vous pouvez aussi partager une image de votre semaine, de votre mois ou de votre année en français
 
 Sur l’ordinateur
 • Chaque réponse a sa touche. Ctrl K lance une recherche depuis n’importe quelle page, et Ctrl / affiche tous les raccourcis
 • Une grande fenêtre en montre plus : une liste avec le mot choisi à côté, ou un texte avec vos notes
 • Un clic droit sur un mot dans une liste permet de l’ajouter à vos cartes, de le marquer comme connu ou de le copier
 • La taille du texte se règle avec Ctrl et la molette, ou en pinçant le pavé tactile
-• Les rappels sont des notifications Windows. Ils arrivent quand OuiLearn est ouvert ou dans la zone de notification
+• Les rappels arrivent en notifications Windows quand OuiLearn est ouvert ou dans la zone de notification
 • Thèmes clair, sombre et noir pur, neuf palettes, et réglages du contraste, de la police, des animations et des sons
 
 Vos données
@@ -44,6 +45,6 @@ Vos données
 • Désinstaller l’application du Store efface votre progression. OuiLearn propose donc une sauvegarde quotidienne dans le dossier de votre choix
 • Vos cartes s’exportent vers Anki, une autre application de cartes
 
-L’application est en anglais, en français de France ou en français du Québec, et l’anglais peut suivre l’orthographe des États-Unis, du Canada ou du Royaume-Uni. Les cartes d’écoute et la lecture à voix haute utilisent les voix françaises installées dans Windows.
+L’application est en anglais (orthographe des États-Unis, du Canada ou du Royaume-Uni), en français de France ou en français du Québec. Les cartes d’écoute et la lecture à voix haute utilisent les voix françaises installées dans Windows.
 
-OuiLearn est un logiciel libre (GPL v3). Les cartes, les leçons, les traductions et les adaptations en français simple sont sous CC BY-SA 4.0. La liste de mots est adaptée de Lexique 4.15 et de Wiktionary (via Kaikki.org). Les textes originaux sont dans le domaine public, sauf la Constitution (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. Une erreur ? Cliquez sur « Signaler un problème sur cette carte ».
+OuiLearn est un logiciel libre (GPL v3). Les cartes, les leçons, les traductions et les adaptations en français simple sont sous CC BY-SA 4.0. La liste de mots est adaptée de Lexique 4.15 et de Wiktionary (via Kaikki.org). Les textes originaux sont dans le domaine public, sauf la Constitution française (Licence Ouverte 2.0) et la Charte canadienne, reproduite comme le permet la loi. Une erreur ? Cliquez sur « Signaler un problème sur cette carte ».

@@ -14,7 +14,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - About 17,500 more words have an example sentence with its translation.
 - More than 3,000 words that had no synonyms now show some, and nearly 2,500 have their first opposites. A synonym you type counts as another way to say it.
-- There are 159 new constructions and linking phrases, from « il reste » and « avoir l'impression de » to « il est question de » and « à en croire ». More than 50 older ones now have a second example, synonyms, or a note on what follows them.
+- There are 159 new constructions (sentence patterns) and linking phrases, from « il reste » and « avoir l'impression de » to « il est question de » and « à en croire ». More than 50 older ones now have a second example, synonyms, or a note on what follows them.
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - The words were checked again at every level. Meanings that were unclear, incomplete, or in an unhelpful order are corrected. Synonyms and opposites that didn't fit are gone, so an answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.
@@ -24,7 +24,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - Synonyms and opposites that have a card of their own open it when you tap them. **Back** goes one page at a time, and after several words a button takes you straight back to where you started. On a tablet or computer, the word you open stays beside the list.
 - The page shows the constructions and expressions that use the word, such as « avoir besoin de » on the page of « besoin ». An expression's page leads to its main words, its families, and the lessons that practise it.
-- If there is a common mistake about a word, its page leads there. It also leads to the word's topics, and a verb's page to practice on that verb. A grammar word leads to its grammar points.
+- The page also leads to the word's topics and to any common mistake about it. From a verb, you can go on to practice on that verb, and from a grammar word to its grammar points.
 - The other words under **Easily mixed up** open their own page.
 - Synonyms, opposites, and examples now come before the sentences from lessons and texts, so you see them without scrolling.
 - What the other region says is now under **Synonyms**, with its label and the wording it stands for. On the page of « pétard », « être en (beau) fusil » stands for « être en pétard ».
@@ -69,7 +69,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The phrase trainers no longer offer a wrong choice that would also fit.
 - **Today** no longer promises more new cards than a session holds near the end of a level.
 - A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
-- A clock that had been set ahead no longer holds words back.
+- If your device's clock was ahead for a while, the words you answered then no longer wait for that date before they are asked the other way round.
 - British spelling covers many more words, such as "synchronise".
 
 ### Cards from a list
@@ -91,7 +91,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### Backups and export
 
-- If a restore is interrupted, the settings of the backup are taken over too the next time OuiLearn opens.
+- If a restore is interrupted, OuiLearn now also brings back the backup's settings the next time it opens.
 - Backups and restores say what went wrong on a device that is out of space.
 - A backup with a password is harder to break into: guessing each password takes about twice as long. Older backups open as before, and older versions open the new ones.
 - In the Anki export, a card says how casual or formal it is and has its topics as tags. The file names its sources and licence.

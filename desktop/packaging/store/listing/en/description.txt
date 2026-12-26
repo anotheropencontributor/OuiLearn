@@ -1,41 +1,42 @@
 OuiLearn teaches French to English speakers, from beginner to advanced (CEFR levels A1–C2). Use it on its own, or alongside a class.
 
-Each word you learn becomes a flashcard. It comes back just before you’d forget it, and the wait grows each time you remember it (spaced repetition, using the same FSRS algorithm as Anki). Each day you see how many cards are ready, about how long they take, and one lesson, text, or exercise to do next. If you’ve been away for a while, you start again with a few cards, not the whole pile.
+Each word you learn becomes a flashcard. It comes back just before you’d forget it, and the wait grows each time you remember it (spaced repetition, using the same FSRS algorithm as Anki). Each day you see how many cards are ready, about how long they take, and one lesson, text, or exercise to do next. After a week or more away, you start again with a day’s worth of cards, not the whole pile.
 
-Setup asks how much French you know and teaches you a first word. If you aren’t sure of your level, a quick check of a few words suggests one. You can sort the easier words in a list, so you only study the ones you don’t know.
+Setup asks how much French you know and teaches you a first word. If you aren’t sure of your level, a quick check of up to 18 words suggests one. You can then go through the easier words in a list and mark the ones you know, so you only study the rest.
 
 Words and expressions
-• About 20,000 words, most common first. Nearly every one has an example sentence with its translation, and many have synonyms and opposites that open with a click. One button takes you back to where you started
-• 700+ expressions, such as tomber dans les pommes (to faint). They are sorted into families, such as food, animals, and feelings, and you can read or practise one family at a time
-• Sentence patterns such as il vaut mieux (it’s better to), and linking words such as pourtant (and yet)
+• About 20,000 words, most common first. Nearly every one has an example sentence with its translation, and many have synonyms and opposites that open with a click. After several, one button takes you back to where you started
+• 700+ expressions, such as “tomber dans les pommes” (to faint, literally “to fall in the apples”). They are sorted into families such as food, animals, and feelings, and you can read or practise one family at a time
+• Sentence patterns such as “il vaut mieux” (it’s better to), and linking words such as “pourtant” (and yet)
 • The French of France or of Québec, as you choose. Your region’s words come first, and words from the other region are marked
 • 25 topics, from shopping and health to slang and texting. Put one in focus before a trip or a new job, and its words come first
 
 Lessons and reading
-• 130+ lessons. Most are about something you’ll want to say: order at a café, tell a story, disagree politely. Each has examples, a conversation, and exercises, and every answer is explained
-• 140+ texts with questions. Early ones are everyday notes and stories retold in simple French. From B2 you read the originals, by authors such as Voltaire, Hugo, George Sand, Colette, and Proust, with some philosophy and law from France, Québec, and Canada. Long stories open where you stopped
+• 130+ lessons. Most start from something you’ll want to say: order at a café, tell a story, disagree politely. Others explain grammar or expressions. Each has examples, a conversation, and exercises, and every answer is explained
+• 140+ texts with questions. Early ones are everyday notes and stories retold in simple French. From level B2, most are originals, by authors such as Molière, Voltaire, Hugo, George Sand, Colette, and Proust, and Québec writers such as Émile Nelligan. There is some philosophy and law too. Long stories open where you stopped
+• Any text can be read aloud, one paragraph at a time, and more slowly if you like
 • Click any word in a lesson or a text to see what it means, whether it is masculine or feminine, and how formal it is. One more click adds it to your cards. The words you looked up in the last week stay in a list
 • A page for each point of grammar, with its lessons, exercises, common mistakes, and sentences from the texts
-• Exercises on verb tenses, on le or la, on expressions, and on 100+ mistakes English speakers make, such as je suis 20 ans
+• Practice on verb tenses, on expressions, and on 100+ mistakes English speakers make, such as “je suis 20 ans” for “I’m 20”. “Le or la?” teaches the endings that show a noun’s gender
 • Ways to thank someone, disagree, or change the subject, from formal to casual
 
 For your class, or your own plan
 • Paste the word list your teacher gave you, or open it as a text or CSV file, and turn it into cards. You see every card before it is added
-• Add texts of your own, such as song lyrics or a message, to look up their words and hear them read aloud
+• Add texts of your own, such as song lyrics or a message, to look up their words and hear them read aloud. You can send a text to someone else who uses OuiLearn
 • Write notes beside a lesson, a text, or a word. They save as you type
-• Make a routine: a tense on Monday, a text on Thursday, a day off on Sunday. It can change from week to week, for instance to follow a course, and you can send it to someone as a message
+• Make a routine: a tense on Monday, a text on Thursday, a day off on Sunday. It can change from week to week, for instance to follow a course. You can keep several, and send one to someone as a message
 
 Studying
 • French to English, English to French, or both. Flip the card, or type the answer and have gender and accents checked. Listening cards are optional
 • See how many words you know at each level, and go over the ones that keep slipping
-• Set goals, keep a streak, and look back on a study calendar
+• Set goals, keep a streak, and look back on a study calendar. You can also share a picture of your week, month, or year in French
 
 On your computer
 • Every answer has its own key. Ctrl K searches from any page, and Ctrl / lists all the shortcuts
 • A large window shows more at once: a list with the word you picked beside it, or a text with your notes
 • Right-click a word in a list to add it to your cards, mark it as known, or copy it
 • Change the text size with Ctrl and the mouse wheel, or with a pinch on the touchpad
-• Reminders are Windows notifications. They come while OuiLearn is open or in the tray
+• Reminders arrive as Windows notifications while OuiLearn is open or in the tray
 • Light, dark, and pure black themes, nine colour sets, and settings for contrast, font, animations, and sounds
 
 Your data
@@ -44,6 +45,6 @@ Your data
 • Uninstalling the Store app deletes your progress, so OuiLearn offers to save a backup every day to a folder you choose
 • Your cards can be exported to Anki, another flashcard app
 
-The app itself is in English, French, or Québec French, and the English can use US, Canadian, or UK spelling. Listening cards and reading aloud use the French voices installed in Windows.
+The app itself is in English (US, Canadian, or UK spelling), French, or Québec French. Listening cards and reading aloud use the French voices installed in Windows.
 
 OuiLearn is free software (GPL v3). Cards, lessons, translations, and the simple retellings are under CC BY-SA 4.0. The word list is adapted from Lexique 4.15 and Wiktionary (via Kaikki.org). The original texts are in the public domain, except the French Constitution (Licence Ouverte 2.0) and the Canadian Charter, reproduced as the law allows. If you find a mistake, click “Report a problem with this card”.

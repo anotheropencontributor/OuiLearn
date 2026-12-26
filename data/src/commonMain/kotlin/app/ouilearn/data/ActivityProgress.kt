@@ -545,6 +545,12 @@ class ActivityProgress(
         const val ASKS_RAISED = "asks_raised"
         const val RESTORED = "restored"
 
+        /** All of them, apart from those that begin with [DAY_PREFIX]. */
+        internal val COUNTS = setOf(
+            GENDER, MISTAKES, SITUATIONS, CONJUGATION, EXPRESSIONS, CONSTRUCTIONS, LINKING, DAY, READ_TODAY_DAY,
+            CELEBRATED, GOAL_CHECKED, REST_CHECKED, CARDS_SPLIT, ASKS_RAISED, RESTORED,
+        )
+
         internal suspend fun save(db: OuiDatabase, s: State) {
             db.progress().replaceActivity(
                 counts = toCounts(s).map { (name, value) -> ActivityCountEntity(name, value) },

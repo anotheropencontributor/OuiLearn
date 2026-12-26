@@ -1,0 +1,241 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.data.rescue
+
+import app.ouilearn.core.deck.DeckParser
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.srs.CardState
+import app.ouilearn.core.srs.Fsrs
+import app.ouilearn.data.ActivityProgress
+import app.ouilearn.data.DeckInstaller
+import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.GenderHistory
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
+import app.ouilearn.data.db.Flag
+import app.ouilearn.data.db.OuiDatabase
+import app.ouilearn.data.db.ReviewEntity
+import app.ouilearn.data.db.writeTransaction
+import app.ouilearn.data.toEntity
+
+/** Of one kind of thing, how many were [saved] and how many are known to be [lost]. With [unsure], more may be. */
+data class Share(val saved: Int, val lost: Int = 0, val unsure: Boolean = false) {
+    val isWhole: Boolean get() = lost == 0 && !unsure
+}
+
+/** What can be read of a damaged database, for the learner to choose by. */
+data class Rescued(
+    val answers: Share,
+    /** When the last of the answers was given, in milliseconds since 1970. */
+    val lastAnswer: Long?,
+    /** Words studied or marked. One whose card was worked out again from its answers counts as saved. */
+    val words: Share,
+    val ownCards: Share,
+    /** Notes on words and free ones, texts of the learner's own among them. */
+    val notes: Share,
+    /** Notes whose end is missing. */
+    val cutNotes: Int,
+    val lessons: Share,
+    val texts: Share,
+    /** Whether marks, or places among the new cards, can be missing from words that are here. */
+    val marks: Share,
+    /** Whether the counts, days, and lists of the trainers and the routine are all there. */
+    val countsWhole: Boolean,
+    /** Whether the changes made last can be missing. */
+    val latestLost: Boolean,
+) {
+    val isEmpty: Boolean
+        get() = answers.saved == 0 && words.saved == 0 && ownCards.saved == 0 && notes.saved == 0 && lessons.saved == 0 && texts.saved == 0
+
+    val isWhole: Boolean
+        get() = listOf(answers, words, ownCards, notes, lessons, texts, marks).all { it.isWhole } && cutNotes == 0 && countsWhole && !latestLost
+}
+
+/**
+ * The progress in a damaged database, read from the [pages] and checked like that of a backup. All of it is
+ * kept here apart from the reviews, of which there can be millions: [writeTo] goes through those once more.
+ */
+internal class DamagedProgress(pages: Pages, private val fsrs: Fsrs, private val now: Long) {
+    private val file = DamagedDatabase(pages)
+
+    private class Rows<T>(val rows: List<T>, val reach: Reach)
+
+    private fun <T : Any> all(table: Table<T>, onCut: (T) -> Unit = {}): Rows<T> {
+        val rows = ArrayList<T>()
+        return Rows(rows, file.read(table, onCut = onCut) { rows += it })
+    }
+
+    private val own = LinkedHashMap<String, Entry>()
+    private val sentences = HashSet<String>()
+
+    /** The cards with progress, and every sentence's: one the learner took out has a card without any. */
+    private val cards = LinkedHashMap<Pair<String, Direction>, CardEntity>()
+    private val cutNotes = HashSet<String>()
+    private val notes = all(Tables.notes) { cutNotes += it.entryId }
+    private val freeNotes = all(Tables.freeNotes) { cutNotes += it.id }
+    private val lessons = all(Tables.lessonRecords)
+    private val lessonMarks = all(Tables.lessonMarks)
+    private val gender = all(Tables.genderMissed)
+    private val readings = all(Tables.readingsDone)
+    private val today = all(Tables.readingsToday)
+    private val counts = all(Tables.activityCounts)
+    private val routineDays = all(Tables.routineDays)
+    private val goalDays = all(Tables.goalDays)
+    private val restDays = all(Tables.restDays)
+
+    /** How many of the reviews were read. */
+    val reviews: Int
+
+    val account: Rescued
+
+    init {
+        var badEntries = 0
+        val entries = file.read(Tables.entries, { _, key -> key.text(0)?.let(Tables::isOwn) == true }) { entry ->
+            if (entry.deck == DeckRepository.SENTENCES_DECK) sentences += entry.id
+            if (entry.json != null && Tables.isOwn(entry.id)) {
+                val card = try {
+                    DeckParser.decodeEntry(entry.json)
+                } catch (_: IllegalArgumentException) {
+                    null
+                }
+                if (card?.id == entry.id) own[entry.id] = card else badEntries++
+            }
+        }
+
+        val known = HashSet<Pair<String, Direction>>()
+        val lost = HashMap<Long, LostCard>()
+        val cardReach = file.read(Tables.cards, { id, key -> lostCard(key)?.let { lost[id] = it } != null }) { card ->
+            known += card.key
+            if (card.isTouched || card.entryId in sentences) keep(card)
+        }
+        if (lost.isNotEmpty()) {
+            file.index("index_cards_state") { id, entry -> lost[id]?.state = CardState.entries.firstOrNull { it.name == entry.text(0) } }
+            file.index("index_cards_due") { id, entry -> lost[id]?.due = entry.long(0)?.takeIf(Tables::isTime) }
+            file.index("index_cards_introducedAt") { id, entry -> lost[id]?.introducedAt = entry.long(0)?.takeIf(Tables::isTime) }
+        }
+        // Where the cards' index is damaged too, the answers say which are missing.
+        val byKey = lost.values.associateByTo(HashMap()) { it.entryId to it.direction }
+        val answers = HashMap<Pair<String, Direction>, ArrayList<ReviewEntity>>()
+        var last = 0L
+        var count = 0
+        val reviewReach = file.read(Tables.reviews) { review ->
+            count++
+            // A clock that was ahead for a day says nothing about when the learner was last here.
+            if (review.reviewedAt in last..now) last = review.reviewedAt
+            val key = review.entryId to review.direction
+            if (key !in known && (key in byKey || cardReach.unsure)) answers.getOrPut(key) { ArrayList() } += review
+        }
+        reviews = count
+        for (key in answers.keys) if (key !in byKey) byKey[key] = LostCard(key.first, key.second)
+        val gone = byKey.values.filter { card ->
+            val other = Direction.entries.firstNotNullOfOrNull { cards[card.entryId to it] }
+            val again = card.rebuilt(answers[card.entryId to card.direction].orEmpty(), other, fsrs, now)
+            if (again != null) keep(again)
+            again == null && card.started
+        }
+
+        val words = cards.values.filter { it.isTouched }.mapTo(HashSet()) { it.entryId }
+        account = Rescued(
+            answers = Share(count, reviewReach.lost, reviewReach.unsure),
+            lastAnswer = last.takeIf { it > 0 },
+            words = Share(words.size, gone.map { it.entryId }.filter { it !in words }.distinct().size, cardReach.unsure),
+            ownCards = Share(own.size, entries.lost + badEntries, entries.unsure),
+            notes = share(notes.rows.count { it.text.isNotBlank() } + freeNotes.rows.count { it.text.isNotBlank() || it.title.isNotBlank() }, notes.reach, freeNotes.reach),
+            cutNotes = cutNotes.size,
+            lessons = share(lessons.rows.map { it.lessonId }.union(lessonMarks.rows.map { it.lessonId }).size, lessons.reach, lessonMarks.reach),
+            texts = share(readings.rows.size, readings.reach),
+            marks = Share(0, byKey.values.mapTo(HashSet()) { it.entryId }.size, cardReach.unsure),
+            countsWhole = listOf(gender.reach, counts.reach, routineDays.reach, goalDays.reach, restDays.reach).all { it.isWhole },
+            latestLost = pages.logCut,
+        )
+    }
+
+    private fun share(saved: Int, vararg reaches: Reach) = Share(saved, reaches.sumOf { it.lost }, reaches.any { it.unsure })
+
+    private val CardEntity.key get() = entryId to direction
+
+    private val CardEntity.isTouched get() = state != CardState.New || flag != Flag.None || priority != 0
+
+    /** A card of a word the learner made goes with the word, since nothing could show it. */
+    private fun keep(card: CardEntity) {
+        if (!Tables.isOwn(card.entryId) || card.entryId in own) cards[card.key] = card
+    }
+
+    private fun lostCard(key: Row): LostCard? {
+        val direction = Direction.entries.firstOrNull { it.name == key.text(1) } ?: return null
+        return key.text(0)?.let { LostCard(it, direction) }
+    }
+
+    /**
+     * Writes it all to the new and empty [database]. The decks, and the cards of the words not started yet, come
+     * with the app's next start. Returns how many reviews went in, which is fewer than [reviews] if the
+     * damaged file got worse since they were counted.
+     */
+    suspend fun writeTo(database: OuiDatabase): Int {
+        database.writeTransaction {
+            own.values.inChunks { some -> database.entries().upsert(some.map { it.toEntity(DeckRepository.CUSTOM_DECK, custom = true, now) }) }
+            cards.values.inChunks { database.cards().upsertAll(it) }
+            own.keys.inChunks { ids -> database.cards().insertIfMissing(ids.flatMap { DeckInstaller.newCards(it) }) }
+            notes.rows.inChunks { database.notes().upsert(it) }
+            with(database.freeNotes()) {
+                freeNotes.rows.inChunks { upsert(it) }
+                file.rows(Tables.noteLinks).inChunks { addLinks(it) }
+                file.rows(Tables.noteWords).inChunks { addWords(it) }
+                // A note without them doesn't pass for a newer one than a backup's, which can have all of its text.
+                file.rows(Tables.noteVersions).filter { it.noteId !in cutNotes }.inChunks { addVersions(it) }
+                file.rows(Tables.deletedNotes).inChunks { markDeleted(it) }
+            }
+            database.progress().replaceLessons(lessons.rows.distinctBy { it.lessonId }, lessonMarks.rows.distinctBy { it.lessonId })
+            val missed = gender.rows.sortedWith(compareBy({ it.seq }, { it.entryId })).map { it.entryId }.distinct().takeLast(GenderHistory.MAX)
+            database.progress().replaceGenderMissed(with(GenderHistory) { missed.toRows() })
+            ActivityProgress.save(database, activity())
+        }
+        var written = 0
+        for (some in file.rows(Tables.reviews).chunked(AT_ONCE)) {
+            database.writeTransaction { some.inChunks { database.reviews().insertAll(it) } }
+            written += some.size
+        }
+        return written
+    }
+
+    private fun activity(): ActivityProgress.State {
+        val state = ActivityProgress.fromCounts(
+            counts.rows.associate { it.name to it.value },
+            readingsDone = readings.rows.mapTo(LinkedHashSet()) { it.readingId },
+            readToday = today.rows.mapTo(LinkedHashSet()) { it.readingId },
+            routineDays = routineDays.rows.mapTo(LinkedHashSet()) { it.day },
+        )
+        // What is done once to the cards of an older version was done to those of this one, unless the database is older.
+        val done = !counts.reach.isWhole && file.mayHave(Tables.restDays)
+        return state.copy(
+            totals = state.totals.copy(readingDates = readings.rows.mapNotNull { r -> r.doneAt?.let { r.readingId to it } }.toMap()),
+            goalDays = goalDays.rows.mapTo(HashSet()) { it.day },
+            restDays = restDays.rows.mapTo(HashSet()) { it.day },
+            // Days that are missing are worked out again, those of the goal from the reviews.
+            goalChecked = if (goalDays.reach.isWhole) state.goalChecked else Long.MIN_VALUE,
+            restChecked = if (restDays.reach.isWhole) state.restChecked else Long.MIN_VALUE,
+            cardsSplit = state.cardsSplit || done,
+            asksRaised = state.asksRaised || done,
+        )
+    }
+
+    private companion object {
+        /** Android 11 and older allow at most 999 values in one query. */
+        const val CHUNK = 500
+
+        /** Reviews saved in one transaction. All of them in one would need the room for them twice. */
+        const val AT_ONCE = 20_000
+
+        suspend fun <T> Iterable<T>.inChunks(write: suspend (List<T>) -> Unit) = chunked(CHUNK).forEach { write(it) }
+        suspend fun <T> Sequence<T>.inChunks(write: suspend (List<T>) -> Unit) = chunked(CHUNK).forEach { write(it) }
+    }
+}

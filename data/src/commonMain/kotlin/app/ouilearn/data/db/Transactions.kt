@@ -36,3 +36,7 @@ suspend fun OuiDatabase.wipeDeleted() {
 suspend fun OuiDatabase.copyLog() {
     useWriterConnection { it.usePrepared("PRAGMA wal_checkpoint(PASSIVE)") { result -> result.step() } }
 }
+
+/** Copies all of the write-ahead log into the database file and empties it, or returns false. */
+internal suspend fun OuiDatabase.finishLog(): Boolean =
+    useWriterConnection { it.usePrepared("PRAGMA wal_checkpoint(TRUNCATE)") { result -> result.step() && result.getLong(0) == 0L } }

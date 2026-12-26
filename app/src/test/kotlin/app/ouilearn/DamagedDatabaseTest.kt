@@ -13,6 +13,7 @@ package app.ouilearn
 
 import android.app.Activity
 import android.content.Intent
+import android.database.sqlite.SQLiteDatabase
 import android.net.Uri
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
@@ -25,6 +26,8 @@ import androidx.work.testing.WorkManagerTestInitHelper
 import app.ouilearn.data.AutoBackupWorker
 import app.ouilearn.data.SettingsRepository
 import app.ouilearn.data.databaseFile
+import app.ouilearn.data.db.CardEntity
+import app.ouilearn.data.db.Direction
 import app.ouilearn.data.db.NoteEntity
 import app.ouilearn.data.db.OuiDatabase
 import app.ouilearn.data.openDatabase
@@ -35,6 +38,8 @@ import java.util.Locale
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -90,6 +95,38 @@ class DamagedDatabaseTest {
             scenario.recreate()
             compose.waitUntil(10_000) { !shows("Nothing has been deleted.") }
         }
+    }
+
+    /** Room runs the check and the repair through Android's own SQLite here, and through the bundled one elsewhere. */
+    @Test
+    fun anIndexThatDoesNotFitItsTableIsMadeAgain() {
+        val index = "index_cards_state"
+        fun onFile(use: (SQLiteDatabase) -> Unit) = SQLiteDatabase.openDatabase(file.path, null, SQLiteDatabase.OPEN_READWRITE).use(use)
+        val databaseFile = databaseFile(app)
+        assertTrue(databaseFile.setAside())
+        runBlocking {
+            val db = openDatabase(app, databaseFile)
+            repeat(50) { db.cards().upsert(CardEntity("w$it", Direction.Recognition)) }
+            db.close()
+        }
+        var made = ""
+        var root = 0L
+        onFile { db ->
+            db.rawQuery("SELECT sql, rootpage FROM sqlite_master WHERE name = '$index'", null).use { it.moveToFirst(); made = it.getString(0); root = it.getLong(1) }
+            db.execSQL("PRAGMA writable_schema = ON")
+            db.execSQL("DELETE FROM sqlite_master WHERE name = '$index'")
+        }
+        onFile { it.execSQL("UPDATE cards SET rowid = 9000 WHERE rowid = (SELECT min(rowid) FROM cards)") }
+        onFile {
+            it.execSQL("PRAGMA writable_schema = ON")
+            it.execSQL("INSERT INTO sqlite_master(type, name, tbl_name, rootpage, sql) VALUES ('index', '$index', 'cards', $root, '$made')")
+        }
+
+        databaseFile.suspect()
+        val opened = runBlocking { app.openAgain() }
+        assertNotNull(opened)
+        assertFalse(databaseFile.suspected)
+        onFile { db -> db.rawQuery("PRAGMA integrity_check(1)", null).use { it.moveToFirst(); assertEquals("ok", it.getString(0)) } }
     }
 
     @Test

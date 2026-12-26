@@ -280,7 +280,10 @@ class ProgressWriter(scope: CoroutineScope) : Saver {
         internal fun isFull(e: Throwable): Boolean = comesFrom(e) { code(it) == FULL }
 
         /** Whether SQLite found the database damaged. */
-        internal fun isDamage(e: Throwable): Boolean = comesFrom(e) { code(it) in DAMAGE_CODES }
+        internal fun isDamage(e: Throwable): Boolean = comesFrom(e) { code(it)?.let(::isDamageCode) == true }
+
+        /** Whether SQLite's error number [code] stands for a damaged database. */
+        internal fun isDamageCode(code: Int): Boolean = code and 0xff in DAMAGE_CODES
 
         private fun code(e: Throwable): Int? =
             // The low byte is the kind of error; the rest says more about it.

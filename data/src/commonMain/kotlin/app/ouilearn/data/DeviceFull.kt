@@ -21,7 +21,7 @@ const val SPACE_NEEDED_MB = 20
 const val FIRST_SPACE_NEEDED_MB = 40
 
 /** With less free space than this, an error from the storage is put down to a full device. */
-private const val ALMOST_FULL_BYTES = 10_000_000L
+internal const val ALMOST_FULL_BYTES = 10_000_000L
 
 /** What came of an attempt to open the learner's data. */
 sealed interface Opening<out T : Any> {

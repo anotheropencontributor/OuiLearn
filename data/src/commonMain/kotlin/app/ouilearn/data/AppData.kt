@@ -96,10 +96,7 @@ class AppData(
         // first frame and the routine never sees an empty day that then fills up.
         try {
             runBlockingIo {
-                if (databaseFile?.suspected == true) {
-                    database.checkWhole()
-                    databaseFile.clear()
-                }
+                databaseFile?.check(database)
                 beforeLoad()
                 progress.load()
                 // Before any page reads the settings, or a restore made in setup would ask for everything again.
@@ -160,7 +157,7 @@ class AppData(
      * disk say, the learner studies the cards already there.
      */
     fun start(): Job = scope.launch {
-        tried("keep the backups of a lost database") { if (!hasCards()) settings.keepBackupsSoFar() }
+        tried("keep the backups of a lost database") { if (database.cards().count() == 0) settings.keepBackupsSoFar() }
         try {
             ids.update()
         } catch (e: Exception) {

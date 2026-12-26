@@ -215,7 +215,7 @@ If a page says that your device or your disk is full, OuiLearn doesn’t have th
 
 If a page says that your progress can’t be opened, the file it is kept in is damaged. OuiLearn hasn’t deleted it. Choose **Try again** first. If that doesn’t help, choose **Choose a backup** and pick your newest one. OuiLearn keeps the damaged file, as `ouilearn-damaged-` and the date. On a computer, it is in the folder with your progress.
 
-On a computer, OuiLearn can also say that it can’t use its folder, for example because it was once started with `sudo`. Give the folder back to your account, then choose **Try again**.
+On a computer, OuiLearn can also say that it can’t use its folder, for example because it was once started with `sudo`. Give the folder back to your account, then choose **Try again**. Another program can also be using the files at that moment, such as one that makes backups. Wait until it has finished.
 
 ## Checking the download (optional)
 

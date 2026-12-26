@@ -88,8 +88,8 @@ class DesktopStart(
      */
     @Synchronized
     fun openWithoutDamaged(backup: String?): DesktopApp? = app ?: run {
-        chosen = backup ?: chosen
-        take { file.replace(::tryOpening) }
+        chosen = backup
+        take { file.replace(::freeSpace, ::tryOpening) }
     }
 
     private fun findLock(): StartProblem? = try {
@@ -109,7 +109,9 @@ class DesktopStart(
         else -> StartProblem.Library(temporary)
     }
 
-    private fun tryOpening(): Opening<DesktopApp> = openData(file, { folder.usableSpace }) { DesktopApp(folder, version, languages, storeCopy, settingsStore) }
+    private fun freeSpace(): Long = folder.usableSpace
+
+    private fun tryOpening(): Opening<DesktopApp> = openData(file, ::freeSpace) { DesktopApp(folder, version, languages, storeCopy, settingsStore) }
 
     private fun take(opening: () -> Opening<DesktopApp>): DesktopApp? = try {
         when (val result = opening()) {

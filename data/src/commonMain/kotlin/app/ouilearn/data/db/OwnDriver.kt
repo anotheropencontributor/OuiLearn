@@ -29,6 +29,9 @@ class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Un
     override fun open(fileName: String): SQLiteConnection = watched {
         val connection = driver.open(fileName)
         try {
+            // Room sets the same, but only after the look below, which would then fail at once while another
+            // program, such as one that makes backups, holds the file for a moment.
+            connection.execSQL("PRAGMA busy_timeout = $BUSY_MILLIS")
             connection.execSQL("PRAGMA journal_size_limit = ${OuiDatabase.WAL_LIMIT_BYTES}")
             // The first look into the file. Room doesn't close a connection that fails at it, and Windows
             // won't move a file that is open.
@@ -53,5 +56,9 @@ class OwnDriver(private val driver: SQLiteDriver, private val onDamage: () -> Un
 
     private inner class Statement(private val statement: SQLiteStatement) : SQLiteStatement by statement {
         override fun step(): Boolean = watched { statement.step() }
+    }
+
+    private companion object {
+        const val BUSY_MILLIS = 3_000
     }
 }

@@ -158,9 +158,6 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         )
     }
 
-    /** Whether any card was ever answered here. */
-    suspend fun hasReviews(): Boolean = db.reviews().countSince(0, Long.MAX_VALUE) > 0
-
     suspend fun buildQueue(
         settings: Settings,
         topic: String? = null,

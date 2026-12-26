@@ -85,9 +85,12 @@ object OuiLearnApp {
     private fun openWithoutDamaged(backup: String?): Boolean {
         if (container != null) return true
         // The backup waits like one opened from Files, also while there is no room for a new database.
-        if (backup != null && chosen == null) whenOpen { chosen?.let(pages::openBackup) }
-        chosen = backup ?: chosen
-        return take(file.replace(::tryOpening)) || !damaged
+        if (backup != null) whenOpen {
+            chosen?.let(pages::openBackup)
+            chosen = null
+        }
+        chosen = backup
+        return take(file.replace(::freeSpace, ::tryOpening)) || !damaged
     }
 
     private var chosen: String? = null

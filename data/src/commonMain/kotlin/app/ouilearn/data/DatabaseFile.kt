@@ -12,6 +12,8 @@
 package app.ouilearn.data
 
 import androidx.room.useReaderConnection
+import androidx.room.useWriterConnection
+import androidx.sqlite.SQLiteException
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.datetime.LocalDate
 
@@ -24,11 +26,61 @@ class DamagedDatabaseException(found: String) : Exception("The database is damag
  */
 fun isDamaged(e: Throwable): Boolean = e is DamagedDatabaseException || ProgressWriter.isDamage(e)
 
-/** Has SQLite read the whole database, and throws [DamagedDatabaseException] if it finds a fault. */
-internal suspend fun OuiDatabase.checkWhole() {
-    val found = useReaderConnection { it.usePrepared("PRAGMA quick_check(1)") { row -> if (row.step()) row.getText(0) else "no answer" } }
-    if (found != "ok") throw DamagedDatabaseException(found)
+/**
+ * Where damage showed before, has SQLite read the whole [database] and compare each index with its table,
+ * and throws [DamagedDatabaseException] if it finds a fault. Its quicker check leaves the indexes out, and
+ * one that points to a row that isn't there fails each search that uses it.
+ *
+ * An index holds nothing of its own, so one that doesn't fit its table is made again, in one transaction.
+ * The check looks at every page before it compares them, so by then the pages themselves are known to be
+ * sound: with those damaged, SQLite could write over what is still good.
+ *
+ * SQLite also lists a page it couldn't read among the faults. A drive that was busy or badly connected may do
+ * better the next time, so only a second start in a row with one counts as damage.
+ */
+internal suspend fun DatabaseFile.check(database: OuiDatabase) {
+    if (!suspected) return
+    val found = try {
+        val first = database.firstFault()
+        if (MISFIT in first) {
+            if (database.makeIndexesAgain()) database.firstFault() else first
+        } else {
+            first
+        }
+    } catch (e: Exception) {
+        // The file is busy or the device full, say, which tells nothing about the database.
+        if (isStorageFailure(e)) return
+        throw e
+    }
+    when {
+        found == "ok" -> clear()
+        found.isEmpty() || saysUnread(found) && !wasUnread() -> return
+        else -> throw DamagedDatabaseException(found)
+    }
 }
+
+/** What SQLite's check finds first: "ok" for a whole database, and nothing where it was cut short. */
+private suspend fun OuiDatabase.firstFault(): String =
+    useReaderConnection { it.usePrepared("PRAGMA integrity_check(1)") { row -> if (row.step()) row.getText(0) else "" } }
+
+/** False when a table holds a row twice that its index allows only once: SQLite then leaves all as it was. */
+private suspend fun OuiDatabase.makeIndexesAgain(): Boolean = try {
+    useWriterConnection { it.usePrepared("REINDEX") { all -> all.step() } }
+    true
+} catch (e: SQLiteException) {
+    if (isStorageFailure(e)) throw e
+    false
+}
+
+/** How SQLite's check says that an index and its table don't hold the same rows. */
+private val MISFIT = Regex("""^(row \d+ missing from index|wrong # of entries in index) """)
+
+/** How SQLite's check says that it couldn't read a page, with the number of the error or without. */
+private val UNREAD = Regex("""failed to get page|error code[ =](\d+)""")
+
+/** Whether SQLite's check [found] no fault in the file, but a page that it couldn't read. */
+internal fun saysUnread(found: String): Boolean =
+    UNREAD.find(found)?.let { it.groupValues[1].toIntOrNull()?.let(ProgressWriter::isDamageCode) != true } ?: false
 
 /**
  * The [database] as a file, and what to do with it once it is damaged. It holds everything the learner
@@ -52,13 +104,21 @@ class DatabaseFile(private val database: String, private val folder: String) {
 
     /** Notes that SQLite found damage. Called for every query that fails, so it writes only once. */
     fun suspect() {
-        if (noted) return
-        noted = true
-        try {
-            writeTextFile(note, "")
-        } catch (_: Exception) {
-            noted = false
-        }
+        if (!noted) noted = suspected || write("")
+    }
+
+    /** Notes that a part of the file couldn't be read at this start, and says whether that was so at the last one. */
+    internal fun wasUnread(): Boolean {
+        val before = readTextFile(note) == UNREAD_NOTE
+        if (!before) write(UNREAD_NOTE)
+        return before
+    }
+
+    private fun write(text: String): Boolean = try {
+        writeTextFile(note, text)
+        true
+    } catch (_: Exception) {
+        false
     }
 
     /** The database was checked and is whole. */
@@ -88,18 +148,23 @@ class DatabaseFile(private val database: String, private val folder: String) {
      * Finishes [setAside] where the app was closed in the middle of it. The log goes before the
      * database: a database left without its log would open again, short of the last changes.
      * True when nothing was left to do, or all of it worked.
+     *
+     * With the database at its new place already, the one at the old place is new and stays there: the note
+     * is only still there because the system didn't delete it, or lost that when the power went.
      */
     fun finishSettingAside(): Boolean {
         val target = readTextFile(moving) ?: return true
-        for (suffix in listOf(LOG, JOURNAL, "")) {
-            when (fileSize(database + suffix)) {
-                null -> continue
-                0L -> deleteFile(database + suffix)
-                else -> if (!moveFile(database + suffix, "$folder/$target$suffix")) return false
+        if (fileSize("$folder/$target") == null) {
+            for (suffix in listOf(LOG, JOURNAL, "")) {
+                when (fileSize(database + suffix)) {
+                    null -> continue
+                    0L -> deleteFile(database + suffix)
+                    else -> if (!moveFile(database + suffix, "$folder/$target$suffix")) return false
+                }
             }
+            deleteFile(database + SHARED)
+            clear()
         }
-        deleteFile(database + SHARED)
-        clear()
         deleteFile(moving)
         return true
     }
@@ -117,6 +182,7 @@ class DatabaseFile(private val database: String, private val folder: String) {
     }
 
     private companion object {
+        const val UNREAD_NOTE = "unread"
         const val KEPT = "ouilearn-damaged-"
         const val LOG = "-wal"
         const val JOURNAL = "-journal"
@@ -126,10 +192,16 @@ class DatabaseFile(private val database: String, private val folder: String) {
 
 /**
  * Goes on without the damaged database: sets it aside and opens a new one with [open]. If it can be
- * read after all, it is the one that opens. [Opening.Damaged] means that it couldn't be moved.
+ * read after all, it is the one that opens. [Opening.Damaged] means that it couldn't be moved, unless
+ * there isn't even room to note where it goes ([freeSpace], in bytes).
  */
-fun <T : Any> DatabaseFile.replace(open: () -> Opening<T>): Opening<T> {
+fun <T : Any> DatabaseFile.replace(freeSpace: () -> Long, open: () -> Opening<T>): Opening<T> {
     val again = open()
     if (again != Opening.Damaged) return again
-    return if (setAside()) open() else Opening.Damaged
+    return when {
+        setAside() -> open()
+        // A place that can't tell its free space says 0.
+        freeSpace() in 1 until ALMOST_FULL_BYTES -> Opening.Full
+        else -> Opening.Damaged
+    }
 }

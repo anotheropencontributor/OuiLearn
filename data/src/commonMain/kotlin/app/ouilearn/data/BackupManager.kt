@@ -117,8 +117,13 @@ class BackupManager<F>(
      * The automatic backups ask, so an app that was just reset or installed again never replaces
      * the backups of real progress in its folder with empty ones.
      */
-    suspend fun hasProgress(): Boolean = withContext(Dispatchers.IO) {
+    suspend fun hasProgress(): Boolean {
         deckReady.first { it }
+        return hasProgressSoFar()
+    }
+
+    /** The same while an update of the decks can still be going on, as on the first page of setup. */
+    suspend fun hasProgressSoFar(): Boolean = withContext(Dispatchers.IO) {
         progress.lessons.export().isNotEmpty() ||
             progress.lessons.exportMarks().isNotEmpty() ||
             progress.gender.missed().isNotEmpty() ||

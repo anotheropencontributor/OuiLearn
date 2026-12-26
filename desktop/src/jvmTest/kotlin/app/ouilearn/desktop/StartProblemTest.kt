@@ -156,6 +156,25 @@ class StartProblemTest {
         start.release()
     }
 
+    /** The backup chosen first is forgotten once the learner starts without one, or Settings would ask about it later. */
+    @Test
+    fun theLastChoiceCounts() {
+        val backup = damagedLearner()
+        val start = DesktopStart(data, "test", storeCopy = false)
+        assertNull(start.open())
+        // Something is in the way of the move the first time.
+        val blocked = File(data, "damage-moving.tmp").apply { mkdirs() }
+        assertNull(start.openWithoutDamaged(backup.path))
+        assertEquals(StartProblem.Damaged, start.problem)
+        assertTrue(database.exists())
+        blocked.delete()
+        val opened = assertNotNull(start.openWithoutDamaged(null))
+        assertNull(opened.openedBackup.file)
+        runBlocking { opened.container.deckReady.first { it } }
+        opened.close()
+        start.release()
+    }
+
     /** Setup starts again, but it must not look as if everything were gone, nor put a backup over it without asking. */
     @Test
     fun lostSettingsDoNotLookLikeLostProgress() = runComposeUiTest {
@@ -171,6 +190,24 @@ class StartProblemTest {
         onNodeWithText("Cancel").performClick()
         waitForIdle()
         assertEquals("newer", runBlocking { opened.container.data.database.notes().all() }.single().text)
+        waitUntil(timeoutMillis = 60_000) { opened.container.deckReady.value }
+        opened.close()
+        start.release()
+    }
+
+    /** Notes and finished lessons are progress too, without a single card answered. */
+    @Test
+    fun notesAloneAreNotReplacedWithoutAsking() = runComposeUiTest {
+        val backup = learner()
+        File(data, "settings.preferences_pb").writeText("not settings")
+        val start = DesktopStart(data, "test", storeCopy = false)
+        val opened = assertNotNull(start.open())
+        runBlocking { opened.container.data.database.reviews().deleteAll() }
+        setContent { CompositionLocalProvider(LocalOpenedBackup provides opened.openedBackup) { Screens(opened, null, onLaunchHandled = {}) } }
+        waitFor("Your cards and progress are still here.")
+        opened.openedBackup.file = backup.path
+        waitFor("Replace progress on this device?")
+        waitUntil(timeoutMillis = 60_000) { opened.container.deckReady.value }
         opened.close()
         start.release()
     }

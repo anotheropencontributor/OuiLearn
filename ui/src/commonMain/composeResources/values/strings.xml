@@ -2763,7 +2763,7 @@
     <string name="damaged_not_moved">The damaged file couldn’t be moved. Restart your device, then try again.</string>
     <string name="start_folder_title">OuiLearn can’t use its folder</string>
     <string name="start_folder_body">Your progress is kept in %1$s, and OuiLearn can’t read or write there. Nothing has been deleted.</string>
-    <string name="start_folder_advice">Check that the folder belongs to your account and that you’re allowed to change the files in it.</string>
+    <string name="start_folder_advice">Check that the folder belongs to your account and that you’re allowed to change the files in it. If another program is using them, such as one that makes backups, wait until it has finished.</string>
     <string name="start_folder_still">The folder still can’t be used.</string>
     <string name="start_folder_trying">Checking the folder…</string>
     <string name="start_locks_title">Your progress isn’t safe in this folder</string>

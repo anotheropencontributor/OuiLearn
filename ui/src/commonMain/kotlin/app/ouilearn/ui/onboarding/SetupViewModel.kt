@@ -77,11 +77,11 @@ internal class SetupViewModel(private val data: DataServices, private val speake
 
     private val _progress = MutableStateFlow<Boolean?>(null)
 
-    /** Whether there are answers here from before, as when only the settings were lost. Null until that is known. */
+    /** Whether there is progress here from before, as when only the settings were lost. Null until that is known. */
     val progress: StateFlow<Boolean?> = _progress.asStateFlow()
 
     init {
-        viewModelScope.launch { _progress.value = data.study.hasReviews() }
+        viewModelScope.launch { _progress.value = data.backups.hasProgressSoFar() }
     }
 
     private var finding: Job? = null

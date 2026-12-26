@@ -2845,7 +2845,7 @@
     <string name="damaged_not_moved">Impossible de déplacer le fichier endommagé. Redémarrez votre appareil, puis réessayez.</string>
     <string name="start_folder_title">OuiLearn n’a pas accès à son dossier</string>
     <string name="start_folder_body">Votre progression est conservée dans %1$s, mais OuiLearn ne peut ni y lire ni y écrire. Rien n’a été supprimé.</string>
-    <string name="start_folder_advice">Vérifiez que ce dossier appartient à votre compte et que vous avez le droit d’en modifier les fichiers.</string>
+    <string name="start_folder_advice">Vérifiez que ce dossier appartient à votre compte et que vous avez le droit d’en modifier les fichiers. Si un autre programme les utilise, par exemple pour les sauvegarder, attendez qu’il ait terminé.</string>
     <string name="start_folder_still">Le dossier est toujours inaccessible.</string>
     <string name="start_folder_trying">Vérification du dossier…</string>
     <string name="start_locks_title">Votre progression n’est pas en sécurité dans ce dossier</string>

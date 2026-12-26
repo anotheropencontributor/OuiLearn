@@ -108,7 +108,7 @@ open class OuiLearnApp : Application(), WorkConfiguration.Provider {
 
     /** Sets a damaged database aside, as the learner asked, and opens a new one. Null when it couldn't be moved. */
     suspend fun openWithoutDamaged(): AppContainer? = opened.value ?: withContext(Dispatchers.IO) {
-        opening.withLock { opened.value ?: take(file.replace(::tryOpening)) }
+        opening.withLock { opened.value ?: take(file.replace(::freeSpace, ::tryOpening)) }
     }
 
     private fun begin(container: AppContainer) {

@@ -25,8 +25,8 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts", "looked_up"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS, AppData.LOOKED_UP),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts", "told", "looked_up"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS, AppData.TOLD, AppData.LOOKED_UP),
     )
 
     @Test

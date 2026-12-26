@@ -895,6 +895,7 @@
     <string name="reminder_permission_denied">Notifications are turned off for OuiLearn</string>
     <string name="action_open_settings">Open settings</string>
     <string name="action_allow_notifications">Allow notifications</string>
+    <string name="reminders_not_allowed">Reminders need your permission</string>
     <string name="stats_lessons">Lessons</string>
     <string name="action_decrease">Decrease</string>
     <string name="action_increase">Increase</string>
@@ -1440,6 +1441,7 @@
         <item quantity="other">No automatic backup for %1$d days. Choose the folder again or back up now.</item>
     </plurals>
     <string name="auto_backup_failed">Couldn’t save to that folder. Choose it again.</string>
+    <string name="backup_folder_lost">Automatic backups can’t reach their folder</string>
     <string name="auto_backup_kept">Nothing to back up yet. The backups already in this folder were left as they are.</string>
     <string name="store_backup_title">Keep a copy of your progress</string>
     <string name="store_backup_body">This copy of OuiLearn comes from the Microsoft Store. When it’s uninstalled, Windows deletes your progress with it, and OuiLearn can’t warn you at that moment.\n\nAutomatic backups save a copy once a day to a folder you choose, such as Documents, which stays when the app is removed. Restore backup in Settings brings everything back.</string>

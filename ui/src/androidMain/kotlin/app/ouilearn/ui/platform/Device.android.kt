@@ -87,17 +87,28 @@ fun canNotify(context: Context): Boolean {
 private fun canAsk(context: Context): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
     context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
 
+private const val ASKED = "asked"
+
 @Composable
 actual fun rememberNotificationPermission(onResult: (granted: Boolean) -> Unit): NotificationPermission {
     val context = LocalContext.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission(), onResult)
     val answer by rememberUpdatedState(onResult)
     return remember(context, launcher) {
+        // Of this installation alone: Android's backup leaves the file out.
+        val asked = context.getSharedPreferences("notifications", Context.MODE_PRIVATE)
         object : NotificationPermission {
             override fun needsAsking(): Boolean = !canNotify(context)
 
+            override fun neverAsked(): Boolean = canAsk(context) && !asked.getBoolean(ASKED, false)
+
             override fun ask() {
-                if (canAsk(context)) launcher.launch(Manifest.permission.POST_NOTIFICATIONS) else answer(canNotify(context))
+                if (canAsk(context)) {
+                    asked.edit().putBoolean(ASKED, true).apply()
+                    launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    answer(canNotify(context))
+                }
             }
         }
     }

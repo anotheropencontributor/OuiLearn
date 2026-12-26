@@ -70,6 +70,7 @@ interface DataServices {
 
     /** What was shared from other apps before setup was done. */
     val waitingTexts: WaitingTexts
+    val told: Told
     val triageHistory: TriageHistory
 
     /** The words looked up lately, kept on this device for as long as the learner chose. */

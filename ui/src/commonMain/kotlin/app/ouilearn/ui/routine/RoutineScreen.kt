@@ -119,9 +119,11 @@ import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.mistakes.BackBar
 import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.platform.rememberNotificationPermission
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_save
+import app.ouilearn.ui.res.reminder_permission_denied
 import app.ouilearn.ui.res.routine_add_step
 import app.ouilearn.ui.res.routine_carry_on
 import app.ouilearn.ui.res.routine_change
@@ -156,6 +158,7 @@ import app.ouilearn.ui.res.routine_title
 import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week
 import app.ouilearn.ui.res.routine_week_started
+import app.ouilearn.ui.settings.isOffNow
 import app.ouilearn.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -498,6 +501,7 @@ private fun Parts(s: Settings, goals: List<GoalProgress>, onOpen: (RoutinePart) 
     val when_ = stringResource(
         when {
             !s.remindersEnabled -> Res.string.routine_reminder_off
+            rememberNotificationPermission {}.isOffNow() -> Res.string.reminder_permission_denied
             s.routine.enabled && s.routine.remindOnRoutineDaysOnly -> Res.string.routine_reminder_days
             else -> Res.string.routine_reminder_every
         },

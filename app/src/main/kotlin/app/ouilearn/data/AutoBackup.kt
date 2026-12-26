@@ -63,6 +63,10 @@ object AutoBackup {
         work.enqueueUniquePeriodicWork(WORK_NAME, policy, request)
     }
 
+    /** Whether [settings] name a folder this installation was never given, or no longer has. */
+    fun folderLost(context: Context, settings: Settings): Boolean = settings.autoBackup && settings.autoBackupFolder.isNotEmpty() &&
+        context.contentResolver.persistedUriPermissions.none { it.isWritePermission && it.uri.toString() == settings.autoBackupFolder }
+
     /**
      * Writes today's backup now. Returns false if the folder can't be written to any more, and true
      * without writing when there is no progress to save and the folder already has backups.

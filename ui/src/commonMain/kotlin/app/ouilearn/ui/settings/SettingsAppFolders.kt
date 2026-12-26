@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -65,6 +66,7 @@ import app.ouilearn.ui.res.auto_backup_never
 import app.ouilearn.ui.res.auto_backup_now
 import app.ouilearn.ui.res.backup_export
 import app.ouilearn.ui.res.backup_export_help
+import app.ouilearn.ui.res.backup_folder_lost
 import app.ouilearn.ui.res.backup_import
 import app.ouilearn.ui.res.backup_import_help
 import app.ouilearn.ui.res.colours_wallpaper
@@ -354,9 +356,11 @@ internal fun DataFolder(
             (if (appContainer().backupOffer != null) "\n" + stringResource(Res.string.store_backup_note) else ""),
     )
     if (s.autoBackup) {
+        val container = appContainer()
+        val lost by produceState(false, s.autoBackupFolder) { value = container.backupFolderLost() }
         ActionRow(
             stringResource(Res.string.auto_backup_folder),
-            folderLabel(s.autoBackupFolder) + "\n" + if (s.lastAutoBackup > 0) {
+            folderLabel(s.autoBackupFolder) + "\n" + (if (lost) stringResource(Res.string.backup_folder_lost) + "\n" else "") + if (s.lastAutoBackup > 0) {
                 stringResource(Res.string.auto_backup_last, dateTimeLabel(s.lastAutoBackup)) +
                     // A daily backup that has stopped, often because the folder went away, is said plainly.
                     AutoBackupSchedule.daysLate(s.lastAutoBackup).let { late ->

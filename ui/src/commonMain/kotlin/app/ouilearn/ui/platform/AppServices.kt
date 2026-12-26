@@ -27,6 +27,12 @@ interface AppServices : DataServices {
     /** Writes a backup to the automatic backup folder now; false when it couldn't. */
     suspend fun autoBackupNow(): Boolean
 
+    /**
+     * Whether automatic backups are on for a folder the app has no way into. Android takes the settings
+     * along to a new phone, and leaves behind the right to the folder.
+     */
+    suspend fun backupFolderLost(): Boolean = false
+
     /** The app icon choice in Settings, or null where the platform has no home-screen icon to change. */
     val launcherIcons: LauncherIcons? get() = null
 

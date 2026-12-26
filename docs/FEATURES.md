@@ -844,7 +844,7 @@ A backup has the settings, cards, reviews, the learner's own cards, notes, lesso
 
 - `BackupFile` in core reads and writes the JSON and defines the encrypted layout. `BackupCodec` (one for the JVM, one for iOS) does the compression and the encryption. `data/BackupRecords.kt` converts between database rows and backup records.
 - Restoring replaces progress after a confirmation. Notes stay, the backup's are added, and the message at the end says how many the backup didn't have. `BackupManager.readNotes` reads only the notes of a backup, for `Notes.take`.
-- Automatic backups (`data/AutoBackup.kt`) are a daily WorkManager job. It writes an unencrypted backup into a folder picked with the system folder picker and keeps the newest seven. Its names tell one device's files from another's, for a folder that several share. A file dated after tomorrow was made with the clock set ahead and counts as the oldest. An app with no progress yet writes none into a folder that already has backups.
+- Automatic backups (`data/AutoBackup.kt`) are a daily WorkManager job. It writes an unencrypted backup into a folder picked with the system folder picker and keeps the newest seven. Its names tell one device's files from another's, for a folder that several share. A file dated after tomorrow was made with the clock set ahead and counts as the oldest. An app with no progress yet writes none into a folder that already has backups. Android's move to a new phone takes the setting along but not the right to the folder. `StartNotices` then says so once, with a button that opens the folder picker, and Settings says so until a folder is chosen.
 - **Reset** (`BackupManager.reset`) erases progress, notes, own cards, texts, routines, and settings after a tick-box confirmation, then restarts setup. It also wipes what was deleted from the database's files (`OuiDatabase.wipeDeleted`). On Android it empties the folder of shared pictures and gives back the access to the backup folder. The interface language and the English spelling go back to following the device.
 
 ### Anki export
@@ -872,7 +872,8 @@ Code: `ui/platform/Speaker.kt`, `speech/Speaker.kt` in the app.
 
 The screens use the `Speaker` interface. The app's `AndroidSpeaker` is Android text-to-speech with a fr-FR or fr-CA voice, picked from the learner's region unless overridden.
 
-- `speak` reads a word or a line, and the same one again stops it.
+- `speak` reads a word or a line, and the same one again stops it. On Android and iOS other apps' sound is lowered meanwhile. Android keeps it low for a second longer, in case another word follows.
+- Without a French voice nothing is read, since any other would say the French as its own language. `unread` tells the nav host, which says so once each time the app is opened (`StartNotices`). iOS always has a French voice.
 - `read` reads several paragraphs one after the other, as they are written, and says how that ended (`SpeechEnd`): finished, stopped, no French voice, or failed. It holds other apps' audio back for the whole of it. On Android and iOS a call or headphones pulled out ends it.
 
 ### Reminders
@@ -891,6 +892,7 @@ One periodic WorkManager job for each reminder time, up to five, and one alarm f
 - With a routine, a reminder lists what is left of the day's routine, and nothing once that is done. Without one, it notifies only while the daily goal is unmet and cards are waiting. It asks `RoutineTracker.now()`, which counts the day afresh, since the app may last have looked at it before a night asleep.
 - Opening the app takes away the notification that is showing. A word looked up over another app leaves it.
 - Notifications can be turned off in the system's settings while the reminder stays on in OuiLearn. Settings and the routine page then say so under the reminder, with a way to those settings (`RemindersOff`).
+- Reminders can be on where the system never asked, as after a move to a new phone. `StartNotices` then offers once to ask, and so does the line under the reminder (`NotificationPermission.neverAsked`).
 - The app applies the setting on every start. It only schedules a job again when its time changed or it is off by more than a minute, so that being late once doesn't make every day late. One that is due, or due within a quarter of an hour, stays, or today's reminder would be dropped.
 - A daily job repeats 24 hours after its last run, so a change of the clocks, or a run Android held back, would move it until the app next started. So each reminder, once it has run, has the jobs checked against the clock a minute later (`RealignWorker`). A change of the time zone does the same at once (`ClockChangeReceiver`). Android counts a job's wait in time passed, so after a change of the clock itself every job that isn't due is scheduled again, though its time looks right.
 - `ReminderSchedule` in `data` holds the same rules for iOS, which sets its reminders ahead of time ([IOS.md](IOS.md#reminders)).

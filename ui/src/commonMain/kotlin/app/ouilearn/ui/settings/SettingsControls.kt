@@ -214,16 +214,21 @@ internal fun reminderHelp(routine: Boolean): String = stringResource(
     },
 )
 
-/** Under a reminder that is on, when the system shows none of the app's: they can be turned off there, or taken back, at any time. */
+/** [NotificationPermission.isOff], asked again each time the learner comes back to the page. */
 @Composable
-internal fun RemindersOff(permission: NotificationPermission, system: SystemSettings, padding: PaddingValues = ListItemDefaults.ContentPadding) {
+internal fun NotificationPermission.isOffNow(): Boolean {
     var seen by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
         seen++
         onPauseOrDispose {}
     }
-    val off = key(seen) { permission.isOff() }
-    if (off) {
+    return key(seen) { isOff() }
+}
+
+/** Under a reminder that is on, when the system shows none of the app's: they can be turned off there, or taken back, at any time. */
+@Composable
+internal fun RemindersOff(permission: NotificationPermission, system: SystemSettings, padding: PaddingValues = ListItemDefaults.ContentPadding) {
+    if (permission.isOffNow()) {
         val ask = permission.neverAsked()
         ActionRow(
             stringResource(Res.string.reminder_permission_denied),

@@ -72,4 +72,16 @@ class NotificationPermissionTest {
         permission.ask()
         assertEquals(listOf(false), answers)
     }
+
+    /** A restored backup brings its reminders to a phone that was never asked. */
+    @Test
+    @Config(sdk = [36])
+    fun aNewPhoneIsAskedOnce() {
+        val permission = permission()
+        assertFalse("allowed", permission.neverAsked())
+        shadowOf(app).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        assertTrue(permission.neverAsked())
+        permission.ask()
+        assertFalse(permission.neverAsked())
+    }
 }

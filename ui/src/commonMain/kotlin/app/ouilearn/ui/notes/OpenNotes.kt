@@ -53,8 +53,8 @@ import org.jetbrains.compose.resources.StringResource
 /** A note to open: one that is there, or a new one with its [title]. */
 data class NoteStart(val id: String, val title: String? = null)
 
-/** A line at the foot of the page in front, with one thing to do about it. */
-class NoteMessage(val text: StringResource, val action: StringResource, val act: suspend () -> Unit)
+/** A line at the foot of the page in front, with at most one thing to do about it. */
+class NoteMessage(val text: StringResource, val action: StringResource? = null, val act: suspend () -> Unit = {})
 
 /**
  * The note open beside the pages, which stays open from page to page, and what is said after a note was
@@ -157,6 +157,10 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
     /** Shows [text] with **Undo**, which does [undo]. */
     fun say(text: StringResource, undo: suspend () -> Unit) {
         _message.value = NoteMessage(text, Res.string.action_undo, undo)
+    }
+
+    fun say(message: NoteMessage) {
+        _message.value = message
     }
 
     fun said(message: NoteMessage) = _message.update { if (it === message) null else it }

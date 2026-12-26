@@ -80,6 +80,8 @@ class AppContainer private constructor(
     /** Writes today's automatic backup now; false when the folder can't be written to. */
     override suspend fun autoBackupNow(): Boolean = AutoBackup.run(context, this)
 
+    override suspend fun backupFolderLost(): Boolean = AutoBackup.folderLost(context, settings.current())
+
     /** Serializes backups against restore and reset so a backup never reads a half-replaced database. */
     suspend fun <T> withDataLock(block: suspend () -> T): T = data.withDataLock(block)
 

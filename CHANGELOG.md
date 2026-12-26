@@ -183,7 +183,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - **What's new** in **Settings**, under **Help and about**, opens these notes in your browser.
 - **Settings** says so when reminders are on but notifications are turned off for OuiLearn.
 - While you type an answer, the letters with accents and **Check** stay in sight above the keyboard, also on a small phone. The keyboard no longer suggests words there, which gave answers away.
-- After you restore a backup with reminders on a new iPhone or iPad, **Settings** has a button to allow notifications.
+- After a move to a new phone or tablet, OuiLearn asks for what the old one allowed: notifications, if reminders are on, and on Android the folder for automatic backups. Backups used to stop without a word.
 - **Vibration** isn't offered on an iPad or a tablet that can't vibrate.
 - In **Lessons**, the words you build a sentence from stay where they are when you choose one.
 - A message at the foot of a page, such as the one with **Undo** after a note, comes in above **Show answer** and the grades instead of over them.
@@ -193,6 +193,8 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The **Look up** shortcut, and a word shared from another app, open the search also when Android had closed OuiLearn in the background. It used to open on the page it was on before.
 - On Android, a reminder also comes while the phone lies unused. It could wait until you picked the phone up. It is also on time after the phone's clock was changed, and one late reminder no longer makes the next ones late.
 - The reminder leaves the notifications when you open OuiLearn, and at the end of the day. It no longer comes while you have OuiLearn open.
+- Without a French voice on your device, a word is no longer read aloud as if it were English. OuiLearn says once that a voice is missing, and on Android a button opens the settings for voices.
+- On Android, music is lowered while a word is read aloud.
 - On an iPhone or iPad, **Make it my own card** opens the card for a word you tapped in a text. It could stay closed, and then no session opened until you started OuiLearn again.
 - On an iPhone or iPad, music no longer jumps up and down between two words read aloud, reminders of past days leave Notification Centre when you open OuiLearn, and an action under the app's icon also works once iOS has closed the app in the background.
 - **Easier words** shows its word on a phone held sideways, with the four answers in one row. On some phones it closed the app. A study session keeps more of its height for the card there.

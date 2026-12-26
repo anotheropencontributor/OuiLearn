@@ -120,6 +120,7 @@ class AppData(
     override val lastActivity = LastActivityStore(store(LAST_ACTIVITY), today)
     override val readingPositions = ReadingPositions(store(READING_POSITIONS), today)
     override val waitingTexts = WaitingTexts(store(WAITING_TEXTS))
+    override val told = Told(store(TOLD))
 
     init {
         if (restoreFinished) forgetPlaces()
@@ -258,6 +259,7 @@ class AppData(
         triageHistory.clear()
         lastActivity.clear()
         readingPositions.clear()
+        told.clear()
     }
 
     /** A looked-up word whose card is gone can't be shown, so it couldn't be removed or cleared either. */
@@ -341,6 +343,7 @@ class AppData(
         const val LAST_ACTIVITY = "last_activity"
         const val READING_POSITIONS = "reading_positions"
         const val WAITING_TEXTS = "waiting_texts"
+        const val TOLD = "told"
         const val LOOKED_UP = "looked_up"
 
         private const val FINISH_WAIT_MILLIS = 3_000L

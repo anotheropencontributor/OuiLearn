@@ -151,7 +151,7 @@ fun NoteMessages(content: @Composable () -> Unit) {
         val lifecycle = LocalLifecycleOwner.current.lifecycle
         val unhurried = screenReaderOn()
         val text = message?.let { stringResource(it.text) }
-        val action = message?.let { stringResource(it.action) }
+        val action = message?.action?.let { stringResource(it) }
         LaunchedEffect(message, lifecycle) {
             val now = message ?: return@LaunchedEffect
             lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {

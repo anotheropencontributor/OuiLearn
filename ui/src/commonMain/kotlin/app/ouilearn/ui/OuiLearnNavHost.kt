@@ -681,9 +681,12 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             }
             // Once setup is done, a copy whose progress goes when it is uninstalled offers
             // daily backups, once: nothing can warn at the moment it is uninstalled.
+            val nothingAsked = onboarded && !leavingSetup && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true &&
+                openNotes.shared == null && openNotes.notRead == null && !opensWaiting
+            StartNotices(liveSettings, nothingAsked, openNotes)
             container.backupOffer?.let { offer ->
                 val answered by offer.answered.collectAsStateWithLifecycle()
-                if (onboarded && !leavingSetup && showBar && liveSettings?.tutorialSeen == true && liveSettings?.movedSeen == true && !answered && openNotes.shared == null && openNotes.notRead == null && !opensWaiting) {
+                if (nothingAsked && !answered) {
                     app.ouilearn.ui.settings.BackupOfferDialog(offer)
                 }
             }

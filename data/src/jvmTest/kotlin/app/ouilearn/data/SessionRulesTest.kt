@@ -155,7 +155,7 @@ class SessionRulesTest {
     @Test
     fun topicsPutFirstTakeTurnsByName() = runBlocking {
         install("frequency", words("f", Level.A2, 20))
-        install("topics", words("h", Level.A2, 9) + words("k", Level.A2, 9), mapOf("work" to (1..9).map { "k$it" }, "health" to (1..9).map { "h$it" }))
+        install("topics", words("k", Level.A2, 9) + words("h", Level.B1, 9), mapOf("work" to (1..9).map { "k$it" }, "health" to (1..9).map { "h$it" }))
         val both = settings.copy(topics = setOf("work", "health"), firstTopics = setOf("work", "health"))
         assertEquals(listOf("h1", "k1", "h2", "k2", "h3"), fresh(both))
     }

@@ -1021,7 +1021,7 @@
     <string name="about_credits">Built with</string>
     <!-- About: credits. Library and licence names stay as they are in every language. -->
     <string name="about_credit_lexique">Lexique 4.15: frequencies, genders, and word forms (B. New, C. Pallier et al.)</string>
-    <string name="about_credit_wiktionary">Wiktionary contributors: glosses, examples, synonyms, via Kaikki.org / wiktextract (T. Ylonen)</string>
+    <string name="about_credit_wiktionary">English and French Wiktionary contributors: glosses, examples, synonyms, and opposites, via Kaikki.org / wiktextract (T. Ylonen)</string>
     <string name="about_credit_wikisource">French Wikisource: transcriptions of the original texts in Reading</string>
     <string name="about_credit_fsrs">FSRS algorithm and default parameters (open-spaced-repetition)</string>
     <string name="about_credit_jetpack" translatable="false">Android Jetpack (Compose, Material 3, Room, DataStore, WorkManager, Navigation)</string>

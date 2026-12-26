@@ -1030,7 +1030,7 @@
     <string name="about_credits">Réalisé avec</string>
     <!-- About: credits. Library and licence names stay as they are in every language. -->
     <string name="about_credit_lexique">Lexique 4.15 : fréquences, genres et formes des mots (B. New, C. Pallier et al.)</string>
-    <string name="about_credit_wiktionary">Contributeurs du Wiktionary : traductions, exemples, synonymes, via Kaikki.org / wiktextract (T. Ylonen)</string>
+    <string name="about_credit_wiktionary">Contributeurs du Wiktionary anglais et du Wiktionnaire : traductions, exemples, synonymes et contraires, via Kaikki.org / wiktextract (T. Ylonen)</string>
     <string name="about_credit_wikisource">Wikisource en français : transcriptions des textes originaux de Lecture</string>
     <string name="about_credit_fsrs">Algorithme FSRS et paramètres par défaut (open-spaced-repetition)</string>
     <string name="about_credit_icons">Icônes Material</string>

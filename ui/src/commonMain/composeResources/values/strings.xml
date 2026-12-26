@@ -655,6 +655,7 @@
     <string name="notes_untaken">Your notes are as they were before</string>
     <string name="keep_text_title">Keep this text in My notes?</string>
     <string name="keep_text_confirm">Make a note</string>
+    <string name="shared_file_kind">OuiLearn can read text and CSV files. This file is of another kind.</string>
     <string name="keep_text_too_long">This text is too long for a note. It has %1$s characters, and a note holds up to %2$s. Share a shorter part of it.</string>
     <string name="entry_deleted">Card deleted</string>
     <string name="entry_delete_title">Delete this card?</string>

@@ -51,11 +51,15 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
             </intent-filter>
-            <!-- Sharing a word or phrase to OuiLearn looks it up. A text file is read as if its text were shared. -->
+            <!-- Sharing a word or phrase to OuiLearn looks it up. A text file is read as if its text were shared.
+                 A list from a spreadsheet is a CSV file, which older versions of Android call the second name. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="text/plain" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="text/comma-separated-values" />
+                <data android:mimeType="text/tab-separated-values" />
             </intent-filter>
         </activity>
 

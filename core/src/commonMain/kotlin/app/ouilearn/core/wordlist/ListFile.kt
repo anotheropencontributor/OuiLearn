@@ -31,14 +31,15 @@ sealed interface ListFile {
 
         /** Reads the first [BYTES] + 1 bytes of the file called [name]. */
         fun read(bytes: ByteArray, name: String): ListFile {
-            if (bytes.size > BYTES) return if (isOtherKind(bytes)) OtherKind else TooLarge(BYTES)
-            if (isOtherKind(bytes)) return OtherKind
-            val text = withLineEnds(decode(bytes))
-            if ('\u0000' in text) return OtherKind
+            if (bytes.size > BYTES && !isOtherKind(bytes)) return TooLarge(BYTES)
+            val text = textOf(bytes) ?: return OtherKind
             if (text.isBlank()) return Empty
             val kind = name.substringAfterLast('.', "").lowercase()
             return if (kind == "csv" || kind == "tsv" || isTable(text)) table(text) else Read(text.trim('\n'))
         }
+
+        /** The text of a file with these [bytes], or null when it holds something else. */
+        fun textOf(bytes: ByteArray): String? = if (isOtherKind(bytes)) null else withLineEnds(decode(bytes)).takeIf { '\u0000' !in it }
 
         /** Whether [text] was exported by a program, with marks of its own that a learner doesn't write. */
         fun isTable(text: String): Boolean {

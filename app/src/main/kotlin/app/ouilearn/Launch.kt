@@ -15,11 +15,10 @@ import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
 import androidx.core.content.IntentCompat
+import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.data.AndroidDocumentFiles
 import app.ouilearn.ui.Launch
 import java.io.IOException
-import java.nio.ByteBuffer
-import java.nio.charset.CharacterCodingException
 
 /** What [intent] asks the app to open, or null for a plain launch. */
 fun Launch.Companion.from(intent: Intent?): Launch? {
@@ -45,34 +44,33 @@ fun sharedFile(intent: Intent?): Uri? {
     return file?.takeIf { it.scheme == ContentResolver.SCHEME_CONTENT }
 }
 
-/** What to open for the text in [file], or null when it can't be read or is empty. Not for the main thread. */
-fun Launch.Companion.fromFile(resolver: ContentResolver, file: Uri): Launch? {
-    val bytes = try {
-        AndroidDocumentFiles(resolver).readStart(file.toString(), MOST_SHARED)
+/**
+ * What to open for [file]: its text as if that were shared, or the words of a table that a spreadsheet
+ * saved. Not for the main thread.
+ */
+fun Launch.Companion.fromFile(resolver: ContentResolver, file: Uri): Launch {
+    val files = AndroidDocumentFiles(resolver)
+    val bytes: ByteArray
+    val isTable: Boolean
+    try {
+        bytes = files.readStart(file.toString(), ListFile.BYTES + 1)
+        // Apps don't agree on the type of such a file, and some call it plain text.
+        isTable = resolver.getType(file) in TABLE_TYPES || files.nameOf(file.toString()).substringAfterLast('.').lowercase() in TABLE_ENDINGS
     } catch (_: IOException) {
-        return null
+        return Launch.NotRead()
     } catch (_: RuntimeException) {
         // The other app's side of it can fail in any way, or not allow it.
-        return null
+        return Launch.NotRead()
     }
-    return decoded(bytes).takeIf { it.isNotBlank() }?.let(Launch::shared)
+    if (isTable) return ListFile.read(bytes, "shared.csv").let { if (it is ListFile.Read) Launch.Keep(it.text) else Launch.NotRead(it) }
+    // A file cut at the limit is far too long for a note, which is said of it. It may end inside a letter, so its last one goes.
+    val whole = if (bytes.size <= ListFile.BYTES) bytes else bytes.copyOf(bytes.indexOfLast { it.toInt() and 0xC0 != 0x80 }.coerceAtLeast(0))
+    val text = ListFile.textOf(whole) ?: return Launch.NotRead(ListFile.OtherKind)
+    return if (text.isBlank()) Launch.NotRead(ListFile.Empty) else Launch.shared(text)
 }
 
-/** Many times the longest note, so what is cut here is still said to be too long for one. */
-private const val MOST_SHARED = 1_000_000
-
-/** Text as an editor saved it: UTF-8, or UTF-16 with its mark, or else what Windows wrote French in before. */
-private fun decoded(bytes: ByteArray): String {
-    val starts = { a: Int, b: Int -> bytes.size >= 2 && bytes[0] == a.toByte() && bytes[1] == b.toByte() }
-    if (starts(0xFE, 0xFF) || starts(0xFF, 0xFE)) return bytes.toString(Charsets.UTF_16)
-    // A file cut at the limit may end inside a letter, so its last one goes.
-    val whole = if (bytes.size < MOST_SHARED) bytes.size else bytes.size - bytes.takeLast(4).reversed().indexOfFirst { it.toInt() and 0xC0 != 0x80 } - 1
-    return try {
-        Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes, 0, whole)).toString().removePrefix("\uFEFF")
-    } catch (_: CharacterCodingException) {
-        bytes.toString(charset("windows-1252"))
-    }
-}
+private val TABLE_TYPES = setOf("text/csv", "text/comma-separated-values", "text/tab-separated-values")
+private val TABLE_ENDINGS = setOf("csv", "tsv")
 
 private fun asksForToday(intent: Intent): Boolean = try {
     intent.getBooleanExtra(Launch.EXTRA_TODAY, false)

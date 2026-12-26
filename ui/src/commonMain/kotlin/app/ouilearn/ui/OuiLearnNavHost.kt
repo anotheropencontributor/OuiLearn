@@ -111,6 +111,7 @@ import app.ouilearn.ui.components.sideSwipe
 import app.ouilearn.ui.components.textSizePinch
 import app.ouilearn.ui.notes.KeepTextDialog
 import app.ouilearn.ui.notes.LocalOpenNotes
+import app.ouilearn.ui.notes.NotReadDialog
 import app.ouilearn.ui.notes.rememberOpenNotes
 import app.ouilearn.ui.platform.hasHardwareKeyboard
 import app.ouilearn.ui.platform.rememberCloseApp
@@ -611,6 +612,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
             val scope = androidx.compose.runtime.rememberCoroutineScope()
             // The tour and the offer of backups below wait for its answer, and for what was shared before setup.
             KeepTextDialog(openNotes, onCards = { nav.navigate(WordListRoute(received = true)) }) { nav.navigate(NoteRoute(it)) }
+            NotReadDialog(openNotes)
             // Confetti over whatever screen is open, the moment the day's routine is done.
             if (onboarded) app.ouilearn.ui.routine.RoutineCelebration()
             if (shortcutsOpen) ShortcutSheet(onDismiss = { shortcutsOpen = false })
@@ -682,6 +684,10 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 // The question stands over the page that is open.
                 if (onToday()) cameForToday = true
             }
+            is Launch.NotRead -> {
+                openNotes.notRead = request
+                if (onToday()) cameForToday = true
+            }
         }
     }
 
@@ -692,7 +698,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
         if (openedAtStart) {
             // Already open: it was the first screen.
             openedAtStart = false
-        } else if (onboarded && nav.currentDestination?.hasRoute<OnboardingRoute>() != true) {
+        } else if (request is Launch.NotRead || (onboarded && nav.currentDestination?.hasRoute<OnboardingRoute>() != true)) {
             follow(request)
         } else {
             request.waiting()?.let(container.waitingTexts::add)

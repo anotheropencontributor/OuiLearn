@@ -13,6 +13,7 @@ package app.ouilearn.ui
 
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.routine.RoutineCode
+import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.data.SharedKind
 import app.ouilearn.data.WaitingText
 
@@ -45,6 +46,9 @@ sealed interface Launch {
 
     /** A [message] shared from another app with a routine or a text for Reading in it. */
     data class Received(val message: String) : Launch
+
+    /** A shared file that gives nothing to open: [why], or null when it couldn't be opened at all. */
+    data class NotRead(val why: ListFile? = null) : Launch
 
     /** The list of keyboard shortcuts. */
     data object Shortcuts : Launch

@@ -39,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.noteStart
+import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.followsTabs
@@ -52,7 +53,11 @@ import app.ouilearn.ui.res.keep_text_cards
 import app.ouilearn.ui.res.keep_text_confirm
 import app.ouilearn.ui.res.keep_text_title
 import app.ouilearn.ui.res.keep_text_too_long
+import app.ouilearn.ui.res.list_file_empty
+import app.ouilearn.ui.res.list_file_failed
+import app.ouilearn.ui.res.list_file_large
 import app.ouilearn.ui.res.note_too_long
+import app.ouilearn.ui.res.shared_file_kind
 import org.jetbrains.compose.resources.stringResource
 
 /** Asks whether to make a note of a text shared from another app, and opens it with its ID. One that looks like a list of words can become cards. */
@@ -104,6 +109,24 @@ fun KeepTextDialog(notes: OpenNotes, onCards: () -> Unit, onOpen: (String) -> Un
 }
 
 private const val SHOWN = 240
+
+/** Says why a file shared from another app gives nothing to open. */
+@Composable
+fun NotReadDialog(notes: OpenNotes) {
+    val file = notes.notRead ?: return
+    val close = { notes.notRead = null }
+    val why = when (file.why) {
+        ListFile.OtherKind -> Res.string.shared_file_kind
+        ListFile.Empty -> Res.string.list_file_empty
+        is ListFile.TooLarge -> Res.string.list_file_large
+        else -> Res.string.list_file_failed
+    }
+    AlertDialog(
+        onDismissRequest = close,
+        text = { Text(stringResource(why)) },
+        confirmButton = { TextButton(onClick = close) { Text(stringResource(Res.string.action_close)) } },
+    )
+}
 
 /** Under a field for the note on a word, when what was put in it didn't fit. */
 @Composable

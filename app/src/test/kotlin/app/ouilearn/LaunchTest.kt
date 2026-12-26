@@ -12,8 +12,13 @@
 package app.ouilearn
 
 import android.app.Application
+import android.content.ContentProvider
+import android.content.ContentValues
 import android.content.Intent
+import android.database.Cursor
+import android.database.MatrixCursor
 import android.net.Uri
+import android.provider.OpenableColumns
 import app.ouilearn.core.reading.OwnParagraph
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.OwnTextForm
@@ -21,6 +26,7 @@ import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.ui.Launch
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -30,6 +36,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowContentResolver
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.measureTime
 
@@ -78,7 +85,7 @@ class LaunchTest {
     fun aSharedTextFileIsRead() {
         val resolver = RuntimeEnvironment.getApplication().contentResolver
         val file = Uri.parse("content://org.example.files/cours.txt")
-        fun shared(bytes: ByteArray): Launch? {
+        fun shared(bytes: ByteArray): Launch {
             shadowOf(resolver).registerInputStream(file, bytes.inputStream())
             return Launch.fromFile(resolver, file)
         }
@@ -91,13 +98,50 @@ class LaunchTest {
         assertEquals(Launch.Keep(text), shared(text.toByteArray(charset("windows-1252"))))
         assertEquals(Launch.LookUp("grenouille"), shared("grenouille\n".toByteArray()))
         // One that is far too long comes cut, never inside a letter.
-        assertEquals(499_999, (shared("é".repeat(700_000).toByteArray()) as Launch.Keep).text.length)
+        assertEquals(500_000, (shared("é".repeat(700_000).toByteArray()) as Launch.Keep).text.length)
         assertEquals(500_000, (shared(("a" + "é".repeat(700_000)).toByteArray()) as Launch.Keep).text.length)
-        assertEquals(null, shared(ByteArray(0)))
-        assertEquals(null, Launch.fromFile(resolver, Uri.parse("content://org.example.files/gone.txt")))
+        assertEquals(Launch.NotRead(ListFile.Empty), shared(ByteArray(0)))
+        assertEquals(Launch.NotRead(ListFile.Empty), shared(" \r\n".toByteArray()))
+        assertEquals(Launch.NotRead(), Launch.fromFile(resolver, Uri.parse("content://org.example.files/gone.txt")))
+        // Something else that is called a text file.
+        assertEquals(Launch.NotRead(ListFile.OtherKind), shared(byteArrayOf(0x42, 0, 0x17, 0x7F)))
+        assertEquals(Launch.NotRead(ListFile.OtherKind), shared("%PDF-1.7\n%âãÏÓ".toByteArray()))
+        assertEquals(Launch.NotRead(ListFile.OtherKind), shared(text.toByteArray(Charsets.UTF_16LE)))
         // The text beside a file comes first, and only another app's file is read.
         assertEquals(null, sharedFile(Intent(intent).putExtra(Intent.EXTRA_TEXT, "chat")))
         assertEquals(null, sharedFile(Intent(intent).putExtra(Intent.EXTRA_STREAM, Uri.parse("file:///data/data/app.ouilearn/files/x"))))
+    }
+
+    /** A spreadsheet's list comes as its words, whether the other app names its type or only the file. */
+    @Test
+    fun aSharedTableIsRead() {
+        val resolver = RuntimeEnvironment.getApplication().contentResolver
+        fun shared(type: String, name: String, bytes: ByteArray): Launch {
+            val file = Uri.parse("content://org.example.sheets/1")
+            ShadowContentResolver.registerProviderInternal("org.example.sheets", OneFile(type, name))
+            shadowOf(resolver).registerInputStream(file, bytes.inputStream())
+            return Launch.fromFile(resolver, file)
+        }
+        val words = Launch.Keep("French\tEnglish\nla gare\tstation, terminal\nle quai\tplatform")
+        val commas = "French,English\r\nla gare,\"station, terminal\"\r\nle quai,platform\r\n".toByteArray()
+        assertEquals(words, shared("text/csv", "Leçon 4", commas))
+        assertEquals(words, shared("text/comma-separated-values", "mots.csv", commas))
+        assertEquals(words, shared("text/plain", "mots.CSV", commas))
+        assertEquals(words, shared("text/tab-separated-values", "mots.tsv", "French\tEnglish\nla gare\tstation, terminal\nle quai\tplatform".toByteArray()))
+        // A text file is kept as it is written.
+        assertEquals(Launch.Keep("gare, station\nquai, platform"), shared("text/plain", "mots.txt", "gare, station\nquai, platform".toByteArray()))
+        assertEquals(Launch.NotRead(ListFile.TooLarge(ListFile.BYTES)), shared("text/csv", "mots.csv", ByteArray(ListFile.BYTES + 1) { 65 }))
+    }
+
+    /** An app that shares one file, called [name]. */
+    private class OneFile(private val type: String, private val name: String) : ContentProvider() {
+        override fun onCreate() = true
+        override fun getType(uri: Uri) = type
+        override fun query(uri: Uri, projection: Array<String>?, selection: String?, selectionArgs: Array<String>?, sortOrder: String?): Cursor =
+            MatrixCursor(arrayOf(OpenableColumns.DISPLAY_NAME)).apply { addRow(arrayOf(name)) }
+        override fun insert(uri: Uri, values: ContentValues?): Uri? = null
+        override fun delete(uri: Uri, selection: String?, selectionArgs: Array<String>?) = 0
+        override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<String>?) = 0
     }
 
     /** A routine someone sent opens as one, shared or selected, whatever stands around its code. */

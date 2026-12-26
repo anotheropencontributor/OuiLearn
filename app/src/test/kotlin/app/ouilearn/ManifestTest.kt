@@ -13,6 +13,7 @@ package app.ouilearn
 
 import android.Manifest
 import android.app.Application
+import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.ComponentInfo
 import android.content.pm.PackageManager
@@ -57,6 +58,14 @@ class ManifestTest {
             "${context.packageName}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
         )
         assertEquals(expected, info.requestedPermissions.orEmpty().toSet())
+    }
+
+    /** A list of words often comes from a spreadsheet, and older versions of Android have another name for its type. */
+    @Test
+    fun textAndTablesCanBeShared() {
+        for (type in listOf("text/plain", "text/csv", "text/comma-separated-values", "text/tab-separated-values")) {
+            assertEquals(type, 1, context.packageManager.queryIntentActivities(Intent(Intent.ACTION_SEND).setType(type).setPackage(context.packageName), 0).size)
+        }
     }
 
     /**

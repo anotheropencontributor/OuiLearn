@@ -242,8 +242,7 @@ class OuiLearnActivity : ComponentActivity() {
             return
         }
         reading = lifecycleScope.launch {
-            // One that can't be read leaves the app as its icon opens it.
-            withContext(Dispatchers.IO) { Launch.fromFile(contentResolver, file) }?.let { launch.value = it }
+            launch.value = withContext(Dispatchers.IO) { Launch.fromFile(contentResolver, file) }
         }
     }
 

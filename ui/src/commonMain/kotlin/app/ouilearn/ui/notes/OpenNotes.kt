@@ -68,6 +68,9 @@ class OpenNotes(private val data: DataServices) : ViewModel() {
     /** A text shared from another app, until the learner says whether to make a note of it. */
     var shared by mutableStateOf<String?>(null)
 
+    /** A file shared from another app that gave nothing to open, until the learner has read so. */
+    var notRead by mutableStateOf<Launch.NotRead?>(null)
+
     private var received: String? = null
 
     /** Hands a [message] with a text or a routine to the page that shows it. It can be longer than what the address of a page may hold. */

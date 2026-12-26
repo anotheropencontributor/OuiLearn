@@ -646,6 +646,7 @@
     <string name="notes_untaken">Vos notes sont de nouveau comme avant</string>
     <string name="keep_text_title">Garder ce texte dans Mes notes ?</string>
     <string name="keep_text_confirm">Créer une note</string>
+    <string name="shared_file_kind">OuiLearn peut lire les fichiers texte et CSV. Ce fichier est d’un autre type.</string>
     <string name="keep_text_too_long">Ce texte est trop long pour une note. Il compte %1$s caractères, et une note en contient jusqu’à %2$s. Partagez-en une partie plus courte.</string>
     <string name="entry_deleted">Carte supprimée</string>
     <string name="entry_delete_title">Supprimer cette carte ?</string>

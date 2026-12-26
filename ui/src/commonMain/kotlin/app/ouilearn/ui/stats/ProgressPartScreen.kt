@@ -181,7 +181,7 @@ internal fun ForecastCard(o: Overview) {
         title = stringResource(Res.string.stats_forecast),
         values = o.forecast,
         labels = forecastDates.map(shortDate),
-        color = MaterialTheme.colorScheme.tertiary,
+        color = comingFill(),
         startLabel = stringResource(Res.string.nav_today),
         midLabel = forecastDates.getOrNull(forecastDates.size / 2)?.let(shortDate).orEmpty(),
         endLabel = forecastDates.lastOrNull()?.let(shortDate) ?: stringResource(Res.string.stats_in_14_days),

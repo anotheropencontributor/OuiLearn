@@ -290,7 +290,7 @@ The chips that join screens, and the info sheets.
 
 - `AppLink` and `RelatedLinks` are the chips that join lessons, situations, mistakes, reading, and topics. The nav host turns a link into a route in one place (`openLink`).
 - A topic's link opens its page, except under a lesson's **Practise it**, where it starts a session with the topic's words (`LinkKind.TopicPractice`).
-- Lessons and common mistakes link to the grammar point they are about (`GrammarPoints.of` and `forMistake`). A word's page links to its topics and, inside a verb's conjugation, to questions on that verb if Conjugation asks about it.
+- Lessons and common mistakes link to the grammar point they are about (`GrammarPoints.of` and `forMistake`). A word's page links to its topics and, inside a verb's conjugation, to questions on that verb if Conjugation asks about it. A verb whose card only has a meaning with *se* is asked that way (`ConjugationVerb.of`): the page of *réfugier* leads to *se réfugier*.
 - In a situation, another way to say an expression opens its card when it has one (`DeckRepository.namedBeside`).
 - Lessons list their situations, mistakes, and families of expressions and constructions (`tools/lessons/related.py`), and reading texts list their lessons and topics. A text also ends with up to three of the grammar points that quote it. The reverse links are worked out when a screen opens.
 - A word's page has up to three sentences from lessons and texts under **Where you'll meet it** ([A word's page](#a-words-page)), and a link to every lesson and text that uses the word, from `WordFinder.lessonUses()` and `textUses()`. Every text, or every lesson example, is read with the word finder once, on the first page that needs it. The result is kept with that finder, so it is worked out again only when the finder is.
@@ -342,7 +342,7 @@ Code: `ui/search`, `core/search`.
 One search for the whole app (`SearchScreen`). It opens from Learn, Browse, the sidebar, and Ctrl K.
 
 - Words come from the word list's own search (`BrowseViewModel`), so both find the same ones in the same order. Words and expressions are two groups of up to five, the one with the best match first, each with a link to the rest in the word list.
-- `ContentSearch` finds what ships with the app: grammar points, lessons, practice, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
+- `ContentSearch` finds what ships with the app: grammar points, lessons, practice, topics, situations, texts, and pages such as Settings. It goes by names in both languages (`NameSearch`), a text by its author too, a topic by its summary (*pharmacy* finds Health and medicine), and a lesson or a common mistake by the names of its grammar point. One or two letters find only words and grammar.
 - `SearchPlace` lists the pages and trainers it can find, with their other names. `PlaceLook` gives each an icon, a title, and what it opens, and `PlaceLookTest` checks that every one has a page.
 - The learner's own texts are found by their titles, with the other texts.
 - The learner's notes are found by any word in their title or text, with or without accents (`NoteSearch`).
@@ -690,7 +690,7 @@ Settings, cards, reviews, the learner's own cards, notes, lesson scores, missed 
 
 Code: `core/export/AnkiExporter.kt`.
 
-A tab-separated file with Anki's header lines, one note per entry.
+A tab-separated file with Anki's header lines, one note per entry. Its tags are the type, the level, the region, the card's own tags, and its topics (`topic::health`). The details start with the register of a word that isn't neutral.
 
 ### Feedback
 

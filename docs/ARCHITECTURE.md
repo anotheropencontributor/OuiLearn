@@ -38,7 +38,7 @@ There is no dependency injection framework. `AppData` in `data` builds the repos
 | `core.json` | Hand-written expressions (idioms among them), constructions, linking words, and beginner essentials | by hand |
 | `frequency.json` | The word list: about 19,700 cards for the most frequent lemmas of Lexique | `tools/build_frequency_deck.py` |
 | `sentences.json` | Lesson key phrases and corrected Common mistakes examples, as cards | `tools/build_sentences.py` |
-| `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` |
+| `topics.json` | Topic lists and topic-only cards | `tools/build_topics.py` from `tools/topics/` |
 | `situations.json` | Situations for **Browse** → **Situations** | by hand |
 | `lessons.json` | Lessons for **Learn** → **Lessons** | `tools/build_lessons.py` from `tools/lessons/` |
 | `points.json` | Grammar points for **Browse** → **Grammar**, each with its names, lessons, common mistakes, tenses, and sentences from the texts | `tools/build_points.py` from `tools/lessons/points.py` |

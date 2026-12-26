@@ -45,6 +45,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » first or nearly so. They used to come after every card that held the English word.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un » or « ne jamais ». An expression you type in full comes before the words in it, even without its article, « se », or « à quelqu'un ».
 - The search also finds words by an English plural, such as "wolves", and by another spelling: "check", "practice", and "meter" find « chèque », « pratiquer », and « mètre ».
+- The search finds topics too, by their name or by what is in them, such as "pharmacy".
 - « En » and other small words that the search left out are listed again, and « ne… guère » is listed once.
 - The words you looked up lately are listed in Browse and in the search, so you can go back to them or add them to your cards. They stay for one week. You can keep them until you clear them, or not at all, and remove one word or all of them. The list stays on your device.
 - In **Progress**, the number of words you know and each level open the words they count.
@@ -82,6 +83,12 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
 - British spelling covers many more words, such as "synchronise".
 - **Today** no longer promises more new cards than a session holds near the end of a level.
+- Topics hold about twice as many words and expressions, all from the word list. Your progress on them counts already, so a topic you had finished may have new words to offer.
+- **Le or la** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
+- **Conjugation** also asks about verbs used only with « se », such as « se réfugier » and « se bagarrer ».
+- **Linking words** has six more, such as « car », « concernant », and « auparavant ». Situations have about 70 more things to say.
+- Listening cards and dictation know about 40 more words that sound like another, such as « né » and « nez ».
+- When you mix up two words such as « poivre » and « poivron » or « rendre » and « retourner », the answer says what tells them apart, for 27 more groups of words.
 - A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
 - A clock that had been set ahead no longer holds words back.
 - Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed. The phrase trainers no longer offer a wrong choice that would also fit.
@@ -95,6 +102,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - If a restore is interrupted, the settings of the backup are taken over too the next time OuiLearn opens.
 - Backups and restores say what went wrong on a device that is out of space.
 - A backup with a password is harder to break into: guessing each password takes about twice as long. Older backups open as before, and older versions open the new ones.
+- In the Anki export, a card says how casual or formal it is and has its topics as tags.
 
 ### On phones and tablets
 

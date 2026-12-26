@@ -4,7 +4,7 @@ What changed in each version. The short summary F-Droid shows is in `fastlane/me
 
 ## 2.1.0 (versionCode 30)
 
-Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). The lessons are in a new order, so that each one builds on those before it. There are 26 new lessons, 22 new texts, and more than 220 new expressions, constructions, and linking phrases. Expressions are sorted into families, such as animals or food, and have a place of their own in Browse. Synonyms and opposites open with a tap, and a word's page leads to the expressions, common mistakes, lessons, and texts that go with it. You can also paste a word list from class and turn it into cards.
+Nearly every word now has an example sentence, from beginner to advanced (CEFR levels A1–C2). The lessons are in a new order, so that each one builds on those before it. There are 26 new lessons, 22 new texts, and more than 250 new expressions, constructions, and linking phrases. Expressions are sorted into families, such as animals or food, and have a place of their own in Browse. Synonyms and opposites open with a tap, and a word's page leads to the expressions, common mistakes, lessons, and texts that go with it. You can also paste a word list from class and turn it into cards.
 
 Your progress stays as it is.
 
@@ -16,7 +16,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - More than 3,000 words that had no synonyms now show some, and more than 2,600 have their first opposites. A synonym you type counts as another way to say it.
 - There are about 160 new constructions (sentence patterns) and linking phrases, from « il reste » and « avoir l'impression de » to « il est question de » and « à en croire ». More than 50 older ones now have a second example, synonyms, or a note on what follows them.
 - More than 90 everyday expressions are new, such as « je t'aime », « tomber malade », « changer d'avis », « ça me va », « ne quittez pas », and « bon rétablissement ! ». Browse has three new situations: **On the phone**, **Being ill or hurt**, and **Inviting, accepting, and declining**.
-- 72 nouns and phrases of several words now have a card, such as « pomme de terre », « salle à manger », and « permis de conduire ». Tap one in a text to open it, in the plural too.
+- About 70 nouns and phrases of several words now have a card, such as « pomme de terre », « salle à manger », and « permis de conduire ». Tap one in a text to open it, in the plural too.
 - Every expression and construction belongs to one or more families. Expressions go by what they mention or are about, such as animals, feelings, or work and money. Constructions go by what they do, such as comparing.
 - The words were checked again at every level. Meanings that were unclear, incomplete, or in an unhelpful order are corrected. Synonyms and opposites that didn't fit are gone, so an answer that is only loosely related no longer counts as right.
 - A synonym or an opposite that is informal, formal, or said mostly in France or in Québec is marked, as it is on its own card.

@@ -197,7 +197,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 
 ## Topics, for `topic`
 
-- `people` | Introducing yourself and others | Names, age, family, looks and personality.
+- `people` | Introducing yourself and others | Names, age, nationality, family, looks, and personality.
 - `daily` | Daily life and routine | The time of day, the week, getting up, chores and habits.
 - `dates` | Dates, numbers and measures | Months, years, counting, amounts, weights and sizes.
 - `colours` | Colours and shapes | Colours, light and dark shades, shapes and sizes.
@@ -211,7 +211,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - `food` | Food and cooking | Meals, shopping for food, recipes and restaurants.
 - `housing` | Home and housing | Renting, moving, rooms and fixing things at home.
 - `money` | Money and banking | Bank accounts, payments, loans, budgets and taxes.
-- `law` | Law and paperwork | Paperwork, rights, the courts and official procedures.
+- `law` | Law and paperwork | Paperwork, rights, crime, the courts, and official procedures.
 - `tech` | Technology and the internet | Phones, computers, apps, accounts and online life.
 - `environment` | Nature and the environment | Climate, pollution, recycling and the natural world.
 - `animals` | Animals | Pets, farm animals, wild animals, birds and insects.
@@ -302,6 +302,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b1-errands` | The bank, the post office and paperwork | Open an account, send a parcel and get through an appointment with a form.
 - `b1-recommend` | Recommend a film, a book or a series | Say what a film, a book or a series is about and whether it's worth it, without giving away the end.
 - `b1-numbers` | Talk about amounts and figures | Say big numbers, rough amounts, fractions, and percentages, and write them the French way.
+- `b1-proverbs` | Proverbs in conversation | Recognise common proverbs, even half said, and use one at the right moment.
 - `b1-pronoun-order` | Put two pronouns together | Use two pronouns together, as in je le lui donne and je t'en parle.
 - `b1-gerund` | Say how and while | Use en with an -ant form to say while, by and how.
 - `b1-indirect-questions` | Asking indirectly | Ask questions politely with je voudrais savoir, tu sais and je me demande, and report what you don't know.
@@ -312,20 +313,27 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `b2-doubt` | Wishes, doubts, and necessity | Use the subjunctive after wanting, doubting, and needing.
 - `b2-debate` | Build an argument | Structure a point of view with connectors.
 - `b2-regrets` | Regrets and reproaches | Talk about what you should have done with the past conditional.
+- `b2-mood-idioms` | Moods and feelings | Say how you feel with the right verb, and with the right strength.
 - `b2-reported` | Report what someone said | Use reported speech and shift the tenses.
 - `b2-concession` | Concede a point | Say 'although' and 'even so' in several ways.
 - `b2-negotiate` | Negotiate | Make offers, set conditions, and reach a compromise.
+- `b2-work-money-idioms` | Work, study, and money idioms | Say that you're busy, broke, or good at something, in words that suit the listener.
 - `b2-meetings` | Take part in a meeting | Open a work meeting, follow it, and have your say.
 - `b2-hedge` | Soften what you say | Hedge, soften, and avoid sounding blunt.
+- `b2-love-quarrels` | Love, friends, and quarrels | Talk about falling in love, falling out, and making up, with the right preposition and pronoun.
 - `c1-emphasis` | Add emphasis | Highlight what matters with cleft sentences and dislocation.
 - `b2-casual` | Speak casually | Understand and use relaxed everyday spoken French.
 - `b2-anecdote` | Tell an anecdote | Tell a short, lively story that keeps people listening.
 - `c1-passe-simple` | Read literary tenses | Recognise the passé simple and other tenses of written narrative.
 - `b2-animal-idioms` | Animal idioms | Understand and use the animal idioms French speakers use in everyday conversation.
+- `b2-character-idioms` | Looks and character | Describe what someone is like, and know which idioms are compliments.
 - `b2-sound-native` | Sound like a native | Drop the textbook phrasing and use the set phrases people actually say.
+- `b2-food-idioms` | Food and drink idioms | Use food idioms about work, prices, and fuss, and keep the small words that never change.
 - `c1-idioms` | Everyday idioms | Understand and use idioms that native speakers use daily.
+- `b2-body-idioms` | Body idioms | Use everyday body idioms, and choose between « la tête » and « ma tête ».
 - `b2-news` | Follow and discuss the news | Understand how the news reports facts, rumours, and sources, and talk about it.
 - `c1-nominal` | Write in a formal style | Turn verbs into nouns for concise, formal writing.
+- `b2-weather-colour-idioms` | Weather, nature, and colour idioms | Use colours, water, and fire to talk about moods, plans, and risks.
 - `b2-formal-letter` | Write a cover letter and a formal letter | Open, structure, and close a formal letter, such as a job application.
 - `b2-quebec-speech` | Understand spoken Québec French | Follow casual Québec conversation: questions with tu, là, pis, faque, and everyday familiar words.
 - `b2-dont-lequel` | Use dont and lequel | Link ideas with dont, lequel, and its forms.
@@ -345,11 +353,14 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c1-feedback` | Give tactful criticism | Give critical feedback without offending.
 - `c1-irony` | Irony and understatement | Recognise what people mean when they don't say it.
 - `c1-connectors` | Advanced connectors | Link complex ideas with precise, formal connectors.
+- `c1-adverb-phrases` | Say exactly how | Choose the phrase that says how something was done, when it was noticed, or how sure you are.
 - `c1-slang` | Understand slang and verlan | Follow conversations full of slang, verlan and youth language.
+- `c1-number-idioms` | Numbers that don't count | Recognise the numbers French uses for a little, a lot, and never.
 - `c1-subjunctive` | Subtle uses of the subjunctive | Use the subjunctive after superlatives, concessive pronouns and relative clauses.
 - `c1-essay` | Write an argued essay | Set out a question, argue both sides and reach a nuanced conclusion in formal French.
 - `c1-official-language` | Read official letters | Understand and answer letters from administrations, landlords and companies.
 - `c1-reporting-verbs` | Report what people say, precisely | Choose the reporting verb that shows what you think of a claim: affirmer, prétendre, soutenir, nier, reconnaître.
+- `c1-news-idioms` | Idioms in the news | Follow the battle images of French news, and hear when one takes sides.
 - `c1-participles` | Participle clauses | Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.
 
 ### C2 lessons
@@ -360,6 +371,7 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c2-figures` | Use figures of speech | Recognise and use euphemism, hyperbole, litotes and oxymoron.
 - `c2-famous-lines` | Catch famous lines | Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.
 - `c2-precise-words` | Choose the precise word | Tell apart words that look alike, and avoid saying the same thing twice.
+- `c2-one-phrase-words` | Words that live in one phrase | Recognise old words that survive in set phrases, and use those phrases in the right register.
 - `c2-older-french` | Read older French | Read texts from the 16th to the 18th century: old spellings, old words and old negations.
 - `c2-literary-subjunctive` | The literary subjunctive | Understand the imperfect and pluperfect subjunctive on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.
 - `c2-inversion` | Stylistic inversion | Put the subject after the verb where careful French expects it: after peut-être, sans doute, à peine and aussi, after a quotation and in relative clauses.
@@ -371,69 +383,69 @@ Each has its title, its author, and its number of words. Some name the topics th
 
 ### A1 texts
 
-- `texto-de-montreal` | Un texto de Montréal | OuiLearn | 60 | Québec
-- `mot-sur-le-frigo` | Un mot sur le frigo | OuiLearn | 60 | France
-- `petites-annonces` | Petites annonces | OuiLearn | 60 | France
-- `grenouille-boeuf-simple` | La grenouille et le bœuf | Jean de La Fontaine, retold | 80
-- `laitiere-simple` | La laitière et le pot au lait | Jean de La Fontaine, retold | 80
-- `corbeau-renard-simple` | Le corbeau et le renard | Jean de La Fontaine, retold | 90
-- `loup-cigogne-simple` | Le loup et la cigogne | Jean de La Fontaine, retold | 90
-- `chien-fromage-simple` | Le chien et le fromage | Marie de France, retold | 90
-- `cigale-fourmi-simple` | La cigale et la fourmi | Jean de La Fontaine, retold | 90
-- `soleil-mariage-simple` | Le soleil veut se marier | Marie de France, retold | 90
-- `lion-rat-simple` | Le lion et le rat | Jean de La Fontaine, retold | 100
-- `poule-oeufs-or-simple` | La poule aux œufs d'or | Jean de La Fontaine, retold | 100
-- `renard-bouc-simple` | Le renard et le bouc | Jean de La Fontaine, retold | 110
+- `texto-de-montreal` | Un texto de Montréal | OuiLearn | 60 | Québec | goes with weather, texting, leisure
+- `mot-sur-le-frigo` | Un mot sur le frigo | OuiLearn | 60 | France | goes with daily, food
+- `petites-annonces` | Petites annonces | OuiLearn | 60 | France | goes with shopping, housing
+- `grenouille-boeuf-simple` | La grenouille et le bœuf | Jean de La Fontaine, retold | 80 | goes with animals
+- `laitiere-simple` | La laitière et le pot au lait | Jean de La Fontaine, retold | 80 | goes with money, animals
+- `corbeau-renard-simple` | Le corbeau et le renard | Jean de La Fontaine, retold | 90 | goes with animals, food
+- `loup-cigogne-simple` | Le loup et la cigogne | Jean de La Fontaine, retold | 90 | goes with animals, health
+- `chien-fromage-simple` | Le chien et le fromage | Marie de France, retold | 90 | goes with animals, food
+- `cigale-fourmi-simple` | La cigale et la fourmi | Jean de La Fontaine, retold | 90 | goes with animals, weather
+- `soleil-mariage-simple` | Le soleil veut se marier | Marie de France, retold | 90 | goes with weather
+- `lion-rat-simple` | Le lion et le rat | Jean de La Fontaine, retold | 100 | goes with animals
+- `poule-oeufs-or-simple` | La poule aux œufs d'or | Jean de La Fontaine, retold | 100 | goes with animals, money
+- `renard-bouc-simple` | Le renard et le bouc | Jean de La Fontaine, retold | 110 | goes with animals
 - `ardoise-du-cafe` | Le menu du Café de la Gare | OuiLearn | 110 | France | goes with food
-- `poupee-cire-simple` | La poupée de cire | Comtesse de Ségur, retold | 110
+- `poupee-cire-simple` | La poupée de cire | Comtesse de Ségur, retold | 110 | goes with weather
 - `semaine-centre-sportif` | La semaine au centre sportif | OuiLearn | 120 | France | goes with leisure
 - `chemin-de-la-maison` | Pour venir chez nous | OuiLearn | 120 | Québec | goes with town
 
 ### A2 texts
 
-- `courriel-proprietaire` | Un courriel au propriétaire | OuiLearn | 80 | France
-- `carte-postale-bretagne` | Une carte postale de Bretagne | OuiLearn | 90 | France
-- `lievre-tortue-simple` | Le lièvre et la tortue | Jean de La Fontaine, retold | 110
-- `rat-ville-champs-simple` | Le rat de ville et le rat des champs | Jean de La Fontaine, retold | 110
-- `cabane-a-sucre` | À la cabane à sucre | OuiLearn | 120 | Québec
-- `laboureur-enfants-simple` | Le laboureur et ses enfants | Jean de La Fontaine, retold | 120
-- `renard-cigogne-simple` | Le renard et la cigogne | Jean de La Fontaine, retold | 130
-- `meunier-ane-simple` | Le meunier, son fils et l'âne | Jean de La Fontaine, retold | 130
-- `renart-anguilles-simple` | Renart et les anguilles | Anonyme, retold | 140
-- `petits-poissons-simple` | Les petits poissons | Comtesse de Ségur, retold | 160
+- `courriel-proprietaire` | Un courriel au propriétaire | OuiLearn | 80 | France | goes with housing
+- `carte-postale-bretagne` | Une carte postale de Bretagne | OuiLearn | 90 | France | goes with travel, weather, leisure
+- `lievre-tortue-simple` | Le lièvre et la tortue | Jean de La Fontaine, retold | 110 | goes with animals
+- `rat-ville-champs-simple` | Le rat de ville et le rat des champs | Jean de La Fontaine, retold | 110 | goes with animals, food, town
+- `cabane-a-sucre` | À la cabane à sucre | OuiLearn | 120 | Québec | goes with food, leisure, weather
+- `laboureur-enfants-simple` | Le laboureur et ses enfants | Jean de La Fontaine, retold | 120 | goes with work, money
+- `renard-cigogne-simple` | Le renard et la cigogne | Jean de La Fontaine, retold | 130 | goes with animals, food
+- `meunier-ane-simple` | Le meunier, son fils et l'âne | Jean de La Fontaine, retold | 130 | goes with animals, people
+- `renart-anguilles-simple` | Renart et les anguilles | Anonyme, retold | 140 | goes with animals, food
+- `petits-poissons-simple` | Les petits poissons | Comtesse de Ségur, retold | 160 | goes with animals, food, emotions
 - `souhaits-ridicules-simple` | Les souhaits ridicules | Charles Perrault, retold | 170
-- `cadichon-simple` | Cadichon au marché | Comtesse de Ségur, retold | 170
+- `cadichon-simple` | Cadichon au marché | Comtesse de Ségur, retold | 170 | goes with animals, food, shopping
 - `hugo-est-malade` | Hugo est malade | OuiLearn | 180 | France | goes with health
 - `chandail-trop-petit` | Le chandail trop petit | OuiLearn | 190 | Québec | goes with shopping, money
 - `belle-bois-dormant-simple` | La Belle au bois dormant | Charles Perrault, retold | 190
-- `belle-cheveux-or-simple` | La Belle aux cheveux d'or | Madame d'Aulnoy, retold | 190
+- `belle-cheveux-or-simple` | La Belle aux cheveux d'or | Madame d'Aulnoy, retold | 190 | goes with animals, emotions
 - `chaperon-rouge-simple` | Le Petit Chaperon rouge | Charles Perrault, retold | 200
 - `train-en-retard` | Le train de 17 h 52 | OuiLearn | 200 | France | goes with travel, texting
 - `appartement-a-visiter` | Un appartement à visiter | OuiLearn | 210 | France | goes with housing
-- `prince-desir-simple` | Le Prince Désir | Jeanne-Marie Leprince de Beaumont, retold | 210
+- `prince-desir-simple` | Le Prince Désir | Jeanne-Marie Leprince de Beaumont, retold | 210 | goes with emotions
 
 ### B1 texts
 
-- `loup-agneau-simple` | Le loup et l'agneau | Jean de La Fontaine, retold | 140
-- `chene-roseau-simple` | Le chêne et le roseau | Jean de La Fontaine, retold | 150
+- `loup-agneau-simple` | Le loup et l'agneau | Jean de La Fontaine, retold | 140 | goes with animals, law
+- `chene-roseau-simple` | Le chêne et le roseau | Jean de La Fontaine, retold | 150 | goes with environment, weather
 - `cite-des-dames-simple` | La Cité des dames | Christine de Pizan, retold | 160 | goes with politics
-- `voitures-centre-ville` | Faut-il interdire les voitures en centre-ville ? | OuiLearn | 160 | France
-- `loup-chien-simple` | Le loup et le chien | Jean de La Fontaine, retold | 200
-- `chevre-seguin-simple` | La chèvre de monsieur Seguin | Alphonse Daudet, retold | 200
-- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec
-- `bisclavret-simple` | Bisclavret | Marie de France, retold | 210
-- `chat-botte-simple` | Le Chat botté | Charles Perrault, retold | 220
-- `eveque-chandeliers-simple` | Les chandeliers de l'évêque | Victor Hugo, retold | 220
+- `voitures-centre-ville` | Faut-il interdire les voitures en centre-ville ? | OuiLearn | 160 | France | goes with town, environment
+- `loup-chien-simple` | Le loup et le chien | Jean de La Fontaine, retold | 200 | goes with animals
+- `chevre-seguin-simple` | La chèvre de monsieur Seguin | Alphonse Daudet, retold | 200 | goes with animals
+- `premier-juillet` | Le 1er juillet, jour du déménagement | OuiLearn | 200 | Québec | goes with housing, town
+- `bisclavret-simple` | Bisclavret | Marie de France, retold | 210 | goes with emotions, animals
+- `chat-botte-simple` | Le Chat botté | Charles Perrault, retold | 220 | goes with animals
+- `eveque-chandeliers-simple` | Les chandeliers de l'évêque | Victor Hugo, retold | 220 | goes with law
 - `ourson-simple` | Ourson | Comtesse de Ségur, retold | 220
 - `rose-latulipe-simple` | Rose Latulipe | Philippe Aubert de Gaspé fils, retold | 230 | Québec
 - `lettre-candidature` | Une lettre de candidature | OuiLearn | 230 | France | goes with work
 - `affiche-poubelles` | L'affiche du local à poubelles | OuiLearn | 240 | France | goes with environment, housing
-- `cendrillon-simple` | Cendrillon | Charles Perrault, retold | 240
-- `oiseau-bleu-simple` | L'Oiseau bleu | Madame d'Aulnoy, retold | 250
-- `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260
+- `cendrillon-simple` | Cendrillon | Charles Perrault, retold | 240 | goes with housing, emotions
+- `oiseau-bleu-simple` | L'Oiseau bleu | Madame d'Aulnoy, retold | 250 | goes with animals, emotions
+- `tour-du-monde-simple` | Le Tour du monde en quatre-vingts jours | Jules Verne, retold | 260 | goes with travel
 - `fees-simple` | Les fées | Charles Perrault, retold | 260
-- `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec
-- `belle-bete-simple` | La Belle et la Bête | Jeanne-Marie Leprince de Beaumont, retold | 270
+- `chasse-galerie-simple` | La chasse-galerie | Honoré Beaugrand, retold | 260 | Québec | goes with travel
+- `belle-bete-simple` | La Belle et la Bête | Jeanne-Marie Leprince de Beaumont, retold | 270 | goes with emotions
 - `semaine-sans-cellulaire` | Une semaine sans cellulaire | OuiLearn | 300 | Québec | goes with tech, daily
 - `au-clair-de-la-lune` | Au clair de la lune | Chanson populaire | 70 | France
 - `sophie-poupee` | La poupée de cire | Comtesse de Ségur | 120 | France
@@ -443,37 +455,37 @@ Each has its title, its author, and its number of words. Some name the topics th
 
 - `micromegas-simple` | Micromégas | Voltaire, retold | 270
 - `trois-mousquetaires-simple` | Trois duels pour un seul jour | Alexandre Dumas, retold | 280
-- `lupin-arrestation-simple` | L'arrestation d'Arsène Lupin | Maurice Leblanc, retold | 270
-- `parure-simple` | La parure | Guy de Maupassant, retold | 290
+- `lupin-arrestation-simple` | L'arrestation d'Arsène Lupin | Maurice Leblanc, retold | 270 | goes with travel, law
+- `parure-simple` | La parure | Guy de Maupassant, retold | 290 | goes with money, emotions
 - `fantome-opera-simple` | Le Fantôme de l'Opéra | Gaston Leroux, retold | 300
-- `derniere-classe-simple` | La dernière classe | Alphonse Daudet, retold | 380
-- `chanson-d-automne` | Chanson d'automne | Paul Verlaine | 50
+- `derniere-classe-simple` | La dernière classe | Alphonse Daudet, retold | 380 | goes with education
+- `chanson-d-automne` | Chanson d'automne | Paul Verlaine | 50 | goes with weather, emotions
 - `roses-de-saadi` | Les Roses de Saadi | Marceline Desbordes-Valmore | 80
-- `il-pleure` | Il pleure dans mon cœur | Paul Verlaine | 80
+- `il-pleure` | Il pleure dans mon cœur | Paul Verlaine | 80 | goes with weather, emotions
 - `l-etranger` | L'Étranger | Charles Baudelaire | 100
-- `cigale-fourmi` | La Cigale et la Fourmi | Jean de La Fontaine | 110
-- `demain-des-laube` | Demain, dès l'aube… | Victor Hugo | 110
-- `vingt-mille-lieues` | Vingt mille lieues sous les mers (le début) | Jules Verne | 120
-- `soir-d-hiver` | Soir d'hiver | Émile Nelligan | 130 | Québec
-- `corbeau-renard` | Le Corbeau et le Renard | Jean de La Fontaine | 130
-- `lion-rat` | Le Lion et le Rat | Jean de La Fontaine | 140
+- `cigale-fourmi` | La Cigale et la Fourmi | Jean de La Fontaine | 110 | goes with animals, weather
+- `demain-des-laube` | Demain, dès l'aube… | Victor Hugo | 110 | goes with travel, emotions
+- `vingt-mille-lieues` | Vingt mille lieues sous les mers (le début) | Jules Verne | 120 | goes with travel, animals
+- `soir-d-hiver` | Soir d'hiver | Émile Nelligan | 130 | Québec | goes with weather, emotions
+- `corbeau-renard` | Le Corbeau et le Renard | Jean de La Fontaine | 130 | goes with animals, food
+- `lion-rat` | Le Lion et le Rat | Jean de La Fontaine | 140 | goes with animals
 - `la-vie-profonde` | La Vie profonde | Anna de Noailles | 140 | goes with emotions
 - `hiver-blanc` | Hiver blanc | Fadette (Henriette Dessaulles) | 150 | Québec | goes with weather
 - `declaration-femme` | Déclaration des droits de la femme et de la citoyenne | Olympe de Gouges | 160 | France | goes with law, politics
 - `les-separes` | Les Séparés | Marceline Desbordes-Valmore | 180 | goes with emotions
 - `constitution-1958` | La Constitution de la Ve République | République française | 190 | France | goes with law, politics
-- `candide-jardin` | Il faut cultiver notre jardin | Voltaire | 200
-- `memoires-ane` | À mon petit maître | Comtesse de Ségur | 200 | goes with people
-- `loup-agneau` | Le Loup et l'Agneau | Jean de La Fontaine | 210
-- `charte-canadienne` | Charte canadienne des droits et libertés | Loi constitutionnelle de 1982 | 220 | Québec | goes with news
-- `chene-roseau` | Le Chêne et le Roseau | Jean de La Fontaine | 230
-- `lievre-tortue` | Le Lièvre et la Tortue | Jean de La Fontaine | 260
+- `candide-jardin` | Il faut cultiver notre jardin | Voltaire | 200 | goes with work
+- `memoires-ane` | À mon petit maître | Comtesse de Ségur | 200 | goes with animals, people
+- `loup-agneau` | Le Loup et l'Agneau | Jean de La Fontaine | 210 | goes with animals, law
+- `charte-canadienne` | Charte canadienne des droits et libertés | Loi constitutionnelle de 1982 | 220 | Québec | goes with law, politics
+- `chene-roseau` | Le Chêne et le Roseau | Jean de La Fontaine | 230 | goes with environment, weather
+- `lievre-tortue` | Le Lièvre et la Tortue | Jean de La Fontaine | 260 | goes with animals
 - `louise-michel-proces` | Je ne veux pas me défendre | Louise Michel | 260 | France | goes with politics, law
 - `declaration-1789` | Déclaration des droits de l'homme et du citoyen | Assemblée nationale constituante | 300 | France | goes with law, politics
 - `belle-bete-souper` | Le souper de la Belle et de la Bête | Jeanne-Marie Leprince de Beaumont | 320 | goes with emotions
 - `sous-la-pluie` | Sous la pluie | Alain | 360 | France | goes with emotions, weather
 - `universite-laval` | Quand l'université Laval en fera-t-elle autant ? | Robertine Barry (Françoise) | 380 | Québec | goes with education, politics
-- `chevre-de-monsieur-seguin` | La Chèvre de M. Seguin | Alphonse Daudet | 2080
+- `chevre-de-monsieur-seguin` | La Chèvre de M. Seguin | Alphonse Daudet | 2080 | goes with animals
 
 ### C1 texts
 
@@ -483,15 +495,15 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `dormeur-du-val` | Le Dormeur du val | Arthur Rimbaud | 120
 - `ma-boheme` | Ma Bohème | Arthur Rimbaud | 120
 - `roseau-pensant` | Le roseau pensant | Blaise Pascal | 120
-- `albatros` | L'Albatros | Charles Baudelaire | 130
+- `albatros` | L'Albatros | Charles Baudelaire | 130 | goes with animals, travel
 - `loi-1905` | La loi de séparation des Églises et de l'État | Parlement français | 130 | France | goes with law, politics
 - `enivrez-vous` | Enivrez-vous | Charles Baudelaire | 180
 - `contrat-social` | L'homme est né libre | Jean-Jacques Rousseau | 180 | goes with politics
 - `lettres-au-peuple` | Tu vas régner, ô peuple ! | George Sand | 210 | France | goes with politics
-- `maria-chapdelaine` | Maria Chapdelaine (le début) | Louis Hémon | 210 | Québec
+- `maria-chapdelaine` | Maria Chapdelaine (le début) | Louis Hémon | 210 | Québec | goes with people, weather
 - `renan-nation` | Qu'est-ce qu'une nation ? | Ernest Renan | 210 | France | goes with politics
 - `hugo-misere` | Détruire la misère | Victor Hugo | 220 | France | goes with politics, money
-- `germinal-ouverture` | Germinal (le début) | Émile Zola | 220
+- `germinal-ouverture` | Germinal (le début) | Émile Zola | 220 | goes with work, weather
 - `tyrannie-majorite` | La tyrannie de la majorité | Alexis de Tocqueville | 230 | France | goes with politics
 - `bergson-rire` | Le Rire | Henri Bergson | 230 | France | goes with emotions
 - `barbier-calomnie` | La calomnie | Beaumarchais | 260 | France
@@ -503,21 +515,21 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `un-coeur-simple` | Un cœur simple | Gustave Flaubert | 360
 - `priere-a-dieu` | Prière à Dieu | Voltaire | 360 | goes with politics
 - `j-accuse` | J'accuse…! | Émile Zola | 360 | France | goes with politics, law
-- `au-voleur` | Au voleur ! | Molière | 390
+- `au-voleur` | Au voleur ! | Molière | 390 | goes with money, law
 - `lingenu-lecture` | L'Ingénu (la lecture à la Bastille) | Voltaire | 400
 - `tirade-du-nez` | La tirade du nez | Edmond Rostand | 440
 - `union-ouvriere` | Jusqu'à présent, la femme n'a compté pour rien | Flora Tristan | 430 | France | goes with politics, work
 - `lettre-lauzun` | La chose la plus étonnante | Madame de Sévigné | 450 | France | goes with people
 - `angeline-montbrun` | Le métier de confidente | Laure Conan | 490 | Québec | goes with people
 - `conversations-emilie` | Jolie ou charmante ? | Louise d'Épinay | 570 | France | goes with people, education
-- `la-presse-parent` | La mission de la presse | Étienne Parent | 650 | Québec
-- `la-parure` | La Parure | Guy de Maupassant | 2860
+- `la-presse-parent` | La mission de la presse | Étienne Parent | 650 | Québec | goes with news, politics
+- `la-parure` | La Parure | Guy de Maupassant | 2860 | goes with money, emotions
 - `belle-aux-cheveux-d-or` | La Belle aux cheveux d'or | Madame d'Aulnoy | 5500 | France | goes with emotions
 
 ### C2 texts
 
 - `je-vis-je-meurs` | Je vis, je meurs | Louise Labé | 110 | France | goes with emotions
-- `combray` | Longtemps, je me suis couché de bonne heure | Marcel Proust | 120
+- `combray` | Longtemps, je me suis couché de bonne heure | Marcel Proust | 120 | goes with daily
 - `servitude-volontaire` | Discours de la servitude volontaire | Étienne de La Boétie | 170 | France | goes with politics
 - `origine-inegalite` | Ceci est à moi | Jean-Jacques Rousseau | 180 | goes with politics, money
 - `egalite-hommes-femmes` | Égalité des hommes et des femmes | Marie de Gournay | 210 | France | goes with politics, people
@@ -525,8 +537,8 @@ Each has its title, its author, and its number of words. Some name the topics th
 - `sido` | Sido revient de Paris | Colette | 340 | France | goes with people
 - `discours-methode` | Le bon sens | René Descartes | 340 | France
 - `morale-interet` | La morale fondée sur l'intérêt | Madame de Staël | 350 | France | goes with people, law
-- `la-grive` | La grive de Montboissier | François-René de Chateaubriand | 350
-- `la-madeleine` | La petite madeleine | Marcel Proust | 400
+- `la-grive` | La grive de Montboissier | François-René de Chateaubriand | 350 | goes with animals, environment
+- `la-madeleine` | La petite madeleine | Marcel Proust | 400 | goes with food
 - `esprit-de-conversation` | L'esprit de conversation | Madame de Staël | 400 | France | goes with people
-- `papineau-saint-laurent` | L'heure n'a pas sonné | Louis-Joseph Papineau | 470 | Québec
+- `papineau-saint-laurent` | L'heure n'a pas sonné | Louis-Joseph Papineau | 470 | Québec | goes with politics
 - `princesse-de-cleves` | Mademoiselle de Chartres | Madame de La Fayette | 780 | France | goes with people

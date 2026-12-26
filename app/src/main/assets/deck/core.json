@@ -1,6 +1,6 @@
 {
  "id": "core",
- "version": 46,
+ "version": 43,
  "name": "OuiLearn core",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -2620,6 +2620,9 @@
     "food idioms",
     "object idioms",
     "work and money"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -2897,6 +2900,9 @@
    "tags": [
     "object idioms",
     "talking and lies"
+   ],
+   "uses": [
+    "reproach"
    ]
   },
   {
@@ -10991,6 +10997,9 @@
    ],
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "good-news"
    ]
   },
   {
@@ -11881,6 +11890,9 @@
    "notes": "In Québec it can also be a warm \"of course!\": « Ben voyons, ça me fait plaisir ! »",
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "disagree"
    ]
   },
   {
@@ -11907,6 +11919,9 @@
    ],
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "disagree"
    ]
   },
   {
@@ -12478,6 +12493,9 @@
    "tags": [
     "coup de",
     "feelings"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -12755,6 +12773,9 @@
     "coup de",
     "feelings",
     "effort and trouble"
+   ],
+   "uses": [
+    "encourage"
    ]
   },
   {
@@ -13897,6 +13918,9 @@
     "food idioms",
     "feelings",
     "health and sleep"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -13938,6 +13962,9 @@
     "food idioms",
     "object idioms",
     "reactions"
+   ],
+   "uses": [
+    "opinion"
    ]
   },
   {
@@ -14006,6 +14033,9 @@
    "tags": [
     "food idioms",
     "reactions"
+   ],
+   "uses": [
+    "reproach"
    ]
   },
   {
@@ -14047,6 +14077,9 @@
    "tags": [
     "food idioms",
     "feelings"
+   ],
+   "uses": [
+    "reproach"
    ]
   },
   {
@@ -14207,6 +14240,9 @@
    "tags": [
     "food idioms",
     "talking and lies"
+   ],
+   "uses": [
+    "reproach"
    ]
   },
   {
@@ -14412,6 +14448,9 @@
    "tags": [
     "body idioms",
     "reactions"
+   ],
+   "uses": [
+    "disagree"
    ]
   },
   {
@@ -14624,6 +14663,9 @@
    "tags": [
     "body idioms",
     "feelings"
+   ],
+   "uses": [
+    "annoyance"
    ]
   },
   {
@@ -14643,6 +14685,9 @@
    "tags": [
     "body idioms",
     "feelings"
+   ],
+   "uses": [
+    "advise"
    ]
   },
   {
@@ -15023,6 +15068,9 @@
    "tags": [
     "weather and colour idioms",
     "feelings"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -15194,6 +15242,9 @@
    "tags": [
     "weather and colour idioms",
     "object idioms"
+   ],
+   "uses": [
+    "annoyance"
    ]
   },
   {
@@ -15346,6 +15397,9 @@
    ],
    "tags": [
     "feelings"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -15421,6 +15475,9 @@
    "tags": [
     "weather and colour idioms",
     "reactions"
+   ],
+   "uses": [
+    "annoyance"
    ]
   },
   {
@@ -15464,6 +15521,9 @@
    "tags": [
     "object idioms",
     "effort and trouble"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -15482,6 +15542,9 @@
    ],
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "sympathy"
    ]
   },
   {
@@ -15805,6 +15868,9 @@
    "tags": [
     "reactions",
     "adverb phrases"
+   ],
+   "uses": [
+    "agree"
    ]
   },
   {
@@ -18807,6 +18873,9 @@
    "notes": "French uses avoir, not être. The opposite is avoir tort: to be wrong.",
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "agree"
    ]
   },
   {
@@ -18945,6 +19014,9 @@
    "notes": "The same as il vaut mieux, said the other way round: mieux vaut partir tôt.",
    "tags": [
     "must and should"
+   ],
+   "uses": [
+    "advise"
    ]
   },
   {
@@ -19071,6 +19143,9 @@
     }
    ],
    "tags": [
+    "feelings"
+   ],
+   "uses": [
     "feelings"
    ]
   },
@@ -19212,6 +19287,9 @@
    "tags": [
     "feelings",
     "effort and trouble"
+   ],
+   "uses": [
+    "encourage"
    ]
   },
   {
@@ -19916,6 +19994,9 @@
    "notes": "Tu peux me rendre un service ? : can you do me a favour?",
    "tags": [
     "daily life"
+   ],
+   "uses": [
+    "thank"
    ]
   },
   {
@@ -19935,6 +20016,9 @@
    "tags": [
     "greetings",
     "time phrases"
+   ],
+   "uses": [
+    "goodbye"
    ]
   },
   {
@@ -19954,6 +20038,10 @@
    "notes": "Ça dépend de toi: it's up to you.",
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "opinion",
+    "hesitate"
    ]
   },
   {
@@ -19972,6 +20060,10 @@
    ],
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "agree",
+    "reassure"
    ]
   },
   {
@@ -20010,6 +20102,9 @@
    "notes": "In the negative: il n'a pas de chance.",
    "tags": [
     "everyday idioms"
+   ],
+   "uses": [
+    "good-news"
    ]
   },
   {
@@ -20106,6 +20201,9 @@
    ],
    "tags": [
     "feelings"
+   ],
+   "uses": [
+    "feelings"
    ]
   },
   {
@@ -20125,6 +20223,10 @@
    "notes": "Ça vaut le coup means the same and is a little more casual.",
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "opinion",
+    "encourage"
    ]
   },
   {
@@ -20143,6 +20245,9 @@
    ],
    "tags": [
     "effort and trouble"
+   ],
+   "uses": [
+    "promise"
    ]
   },
   {
@@ -20218,6 +20323,9 @@
    ],
    "tags": [
     "everyday idioms"
+   ],
+   "uses": [
+    "advise"
    ]
   },
   {
@@ -20278,6 +20386,9 @@
    "tags": [
     "feelings",
     "health and sleep"
+   ],
+   "uses": [
+    "annoyance"
    ]
   },
   {
@@ -22222,6 +22333,9 @@
    "tags": [
     "reactions",
     "adverb phrases"
+   ],
+   "uses": [
+    "disagree"
    ]
   },
   {
@@ -22596,6 +22710,9 @@
     "food idioms",
     "reactions",
     "effort and trouble"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -22616,6 +22733,9 @@
    ],
    "tags": [
     "food idioms",
+    "feelings"
+   ],
+   "uses": [
     "feelings"
    ]
   },
@@ -22874,6 +22994,9 @@
    ],
    "tags": [
     "body idioms"
+   ],
+   "uses": [
+    "disagree"
    ]
   },
   {
@@ -23131,6 +23254,9 @@
    "tags": [
     "body idioms",
     "talking and lies"
+   ],
+   "uses": [
+    "reproach"
    ]
   },
   {
@@ -23875,6 +24001,9 @@
     "clothes idioms",
     "reactions",
     "effort and trouble"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -23894,6 +24023,9 @@
    "tags": [
     "object idioms",
     "effort and trouble"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -24136,6 +24268,9 @@
    ],
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "surprise"
    ]
   },
   {
@@ -24652,6 +24787,9 @@
    "tags": [
     "weather and colour idioms",
     "effort and trouble"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -24820,6 +24958,9 @@
    "tags": [
     "body idioms",
     "feelings"
+   ],
+   "uses": [
+    "annoyance"
    ]
   },
   {
@@ -25277,6 +25418,9 @@
    "tags": [
     "weather and colour idioms",
     "work and money"
+   ],
+   "uses": [
+    "difficulty"
    ]
   },
   {
@@ -26402,6 +26546,9 @@
    "notes": "In Québec, bonne fête is the usual way to say happy birthday, though joyeux anniversaire is said too. In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères).",
    "tags": [
     "greetings"
+   ],
+   "uses": [
+    "good-news"
    ]
   },
   {
@@ -26429,6 +26576,9 @@
    "notes": "In France, bonne fête wishes someone a happy name day or a happy festival (bonne fête des mères).",
    "tags": [
     "greetings"
+   ],
+   "uses": [
+    "good-news"
    ]
   },
   {
@@ -26552,6 +26702,9 @@
    ],
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "good-news"
    ]
   },
   {
@@ -26571,6 +26724,9 @@
    ],
    "tags": [
     "reactions"
+   ],
+   "uses": [
+    "encourage"
    ]
   },
   {

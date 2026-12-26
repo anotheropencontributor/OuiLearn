@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 8,
  "lessons": [
   {
    "id": "a1-greetings",
@@ -15419,6 +15419,264 @@
    }
   },
   {
+   "id": "b1-proverbs",
+   "level": "B1",
+   "title": "Proverbs in conversation",
+   "title_fr": "Les proverbes dans la conversation",
+   "goal": "Recognise common proverbs, even half said, and use one at the right moment.",
+   "goal_fr": "Reconnaître les proverbes courants, même à moitié dits, et en placer un au bon moment.",
+   "tip": "French proverbs keep an old, short grammar. « Qui » on its own means the person who: « qui ne risque rien n'a rien » is 'whoever risks nothing has nothing'. « Mieux vaut A que B » means that A is better than B. Articles often disappear, as in « pas de nouvelles, bonnes nouvelles ». People also say only the first half when everyone knows the end, so learn both.",
+   "words": [
+    "mieux-vaut-tard-que-jamais",
+    "mieux-vaut-prevenir",
+    "qui-ne-risque-rien",
+    "pas-de-nouvelles-bonnes-nouvelles",
+    "petit-a-petit-l-oiseau",
+    "jamais-deux-sans-trois",
+    "tel-pere-tel-fils",
+    "vouloir-c-est-pouvoir",
+    "tout-est-bien-qui-finit-bien"
+   ],
+   "phrases": [
+    {
+     "fr": "Tu as fini ? Mieux vaut tard que jamais !",
+     "en": "You've finished? Better late than never!"
+    },
+    {
+     "fr": "Prends un parapluie : mieux vaut prévenir que guérir.",
+     "en": "Take an umbrella: better safe than sorry."
+    },
+    {
+     "fr": "Essaie quand même : qui ne risque rien n'a rien.",
+     "en": "Try anyway: nothing ventured, nothing gained."
+    },
+    {
+     "fr": "Il n'a pas appelé. Pas de nouvelles, bonnes nouvelles.",
+     "en": "He hasn't called. No news is good news."
+    },
+    {
+     "fr": "Deux pannes cette semaine ? Jamais deux sans trois !",
+     "en": "Two breakdowns this week? Things come in threes!"
+    },
+    {
+     "fr": "Il adore le foot, comme son père. Tel père, tel fils !",
+     "en": "He loves football, just like his dad. Like father, like son!"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Two halves",
+     "title_fr": "Deux moitiés",
+     "text": "Many proverbs set two short halves side by side: « vouloir, c'est pouvoir », « tel père, tel fils ». « Tel » agrees with its noun, so for a mother and daughter it's « telle mère, telle fille ». To bring a proverb into a sentence, add « comme on dit » (as they say).",
+     "examples": [
+      {
+       "fr": "Elle est devenue médecin, comme sa mère. Telle mère, telle fille !",
+       "en": "She became a doctor, like her mother. Like mother, like daughter!"
+      },
+      {
+       "fr": "Elle a réussi du premier coup. Vouloir, c'est pouvoir, comme on dit.",
+       "en": "She passed first time. Where there's a will, there's a way, as they say."
+      },
+      {
+       "fr": "On a eu très peur, mais tout est bien qui finit bien.",
+       "en": "We were really scared, but all's well that ends well."
+      }
+     ]
+    },
+    {
+     "title": "« Qui » for anyone",
+     "title_fr": "« Qui » tout seul",
+     "text": "Proverbs that begin with « qui » are about people in general. Outside proverbs, you'd say « celui qui » (the one who) or « ceux qui » (those who). Some proverbs put both verbs in the future: « qui vivra verra », literally whoever lives will see.",
+     "examples": [
+      {
+       "fr": "Est-ce que ça va marcher ? Qui vivra verra.",
+       "en": "Is it going to work? Time will tell."
+      },
+      {
+       "fr": "Ils sont tous les deux fous de jeux vidéo : qui se ressemble s'assemble.",
+       "en": "They're both mad about video games: birds of a feather flock together."
+      },
+      {
+       "fr": "Tu te moques de moi ? Rira bien qui rira le dernier !",
+       "en": "Are you making fun of me? He who laughs last laughs longest!"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Sofia",
+     "fr": "Alors, ton entretien, ça a donné quoi ?",
+     "en": "So, how did your interview go?"
+    },
+    {
+     "speaker": "Malo",
+     "fr": "Aucune idée. Ça fait une semaine, et rien.",
+     "en": "No idea. It's been a week, and nothing."
+    },
+    {
+     "speaker": "Sofia",
+     "fr": "Bon, pas de nouvelles…",
+     "en": "Well, no news…"
+    },
+    {
+     "speaker": "Malo",
+     "fr": "…bonnes nouvelles, je sais. Et si c'est non ?",
+     "en": "…is good news, I know. And what if it's a no?"
+    },
+    {
+     "speaker": "Sofia",
+     "fr": "Tu postuleras ailleurs. Qui ne risque rien n'a rien !",
+     "en": "You'll apply somewhere else. Nothing ventured, nothing gained!"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Mets ta ceinture : mieux vaut ___ que guérir.",
+     "en": "Put your seat belt on: better safe than sorry.",
+     "choices": [
+      "prévenir",
+      "soigner",
+      "attendre"
+     ],
+     "answer": "prévenir",
+     "why": "Literally, it's better to prevent than to cure. « Soigner » is to treat someone who is already ill, and « attendre » is to wait."
+    },
+    {
+     "type": "gap",
+     "fr": "___ ne risque rien n'a rien.",
+     "en": "Nothing ventured, nothing gained.",
+     "choices": [
+      "Qui",
+      "Que",
+      "Celui"
+     ],
+     "answer": "Qui",
+     "why": "In proverbs, « qui » alone means the person who. « Celui » would need « qui » after it, and « que » can't be the subject."
+    },
+    {
+     "type": "gap",
+     "fr": "Pas de nouvelles, ___ nouvelles.",
+     "en": "No news is good news.",
+     "choices": [
+      "bonnes",
+      "belles",
+      "grandes"
+     ],
+     "answer": "bonnes",
+     "why": "« Une bonne nouvelle » is good news. A proverb is fixed, so no other adjective will do."
+    },
+    {
+     "type": "gap",
+     "fr": "Petit à petit, l'oiseau fait son ___.",
+     "en": "Little by little, the bird builds its nest.",
+     "choices": [
+      "nid",
+      "lit",
+      "œuf"
+     ],
+     "answer": "nid",
+     "why": "« Un nid » is a nest, which a bird builds bit by bit. « Un lit » is a bed, and « un œuf » is an egg."
+    },
+    {
+     "type": "reply",
+     "line": "Je viens de rendre mon livre à la bibliothèque, avec un mois de retard.",
+     "line_en": "I've just taken my book back to the library, a month late.",
+     "choices": [
+      "Mieux vaut tard que jamais !",
+      "Jamais deux sans trois !",
+      "Tel père, tel fils !"
+     ],
+     "answer": "Mieux vaut tard que jamais !",
+     "en": "Better late than never!",
+     "why": "The book is late, but it's back. « Jamais deux sans trois » is for something that has already happened twice, and « tel père, tel fils » is for a family likeness."
+    },
+    {
+     "type": "reply",
+     "line": "J'ai raté mon bus et perdu mes clés. Quoi encore ?",
+     "line_en": "I've missed my bus and lost my keys. What next?",
+     "choices": [
+      "Jamais deux sans trois…",
+      "Tout est bien qui finit bien.",
+      "Pas de nouvelles, bonnes nouvelles."
+     ],
+     "answer": "Jamais deux sans trois…",
+     "en": "Things come in threes…",
+     "why": "Two things have gone wrong, so a third may follow. « Tout est bien qui finit bien » would mean that the trouble is over."
+    },
+    {
+     "type": "reply",
+     "line": "Je parle encore lentement, mais petit à petit…",
+     "line_en": "I still speak slowly, but little by little…",
+     "choices": [
+      "…l'oiseau fait son nid !",
+      "…les souris dansent !",
+      "…n'a rien !"
+     ],
+     "answer": "…l'oiseau fait son nid !",
+     "en": "…the bird builds its nest!",
+     "why": "This is the second half of « petit à petit, l'oiseau fait son nid ». « …les souris dansent » ends « quand le chat n'est pas là, les souris dansent » (when the cat's away, the mice will play), and « …n'a rien » ends « qui ne risque rien n'a rien »."
+    },
+    {
+     "type": "build",
+     "en": "Better late than never.",
+     "answer": "Mieux vaut tard que jamais.",
+     "extra": [
+      "toujours"
+     ],
+     "why": "The proverb opens with « mieux vaut », with no subject in front. « Toujours » (always) would say the opposite of « jamais »."
+    },
+    {
+     "type": "build",
+     "en": "All's well that ends well.",
+     "answer": "Tout est bien qui finit bien.",
+     "extra": [
+      "que"
+     ],
+     "why": "« Qui » is the subject of « finit ». « Que » can't be a subject."
+    },
+    {
+     "type": "translate",
+     "en": "Like father, like son.",
+     "answer": "Tel père, tel fils.",
+     "why": "« Tel » stands before each noun, with no article and no verb. For a mother and daughter, it's « telle mère, telle fille »."
+    },
+    {
+     "type": "translate",
+     "en": "Where there's a will, there's a way.",
+     "answer": "Vouloir, c'est pouvoir.",
+     "accept": [
+      "Quand on veut, on peut.",
+      "Qui veut peut."
+     ],
+     "why": "Literally, to want is to be able: two infinitives joined by « c'est ». « Quand on veut, on peut » says the same."
+    }
+   ],
+   "situations": [
+    "encourage"
+   ],
+   "families": [
+    "proverbs"
+   ],
+   "after": [
+    "b1-advice"
+   ],
+   "practice": {
+    "expressions": [
+     "mieux-vaut-tard-que-jamais",
+     "mieux-vaut-prevenir",
+     "qui-ne-risque-rien",
+     "pas-de-nouvelles-bonnes-nouvelles",
+     "petit-a-petit-l-oiseau",
+     "jamais-deux-sans-trois",
+     "tel-pere-tel-fils",
+     "vouloir-c-est-pouvoir",
+     "tout-est-bien-qui-finit-bien"
+    ]
+   }
+  },
+  {
    "id": "b1-pronoun-order",
    "level": "B1",
    "title": "Put two pronouns together",
@@ -16964,6 +17222,266 @@
    }
   },
   {
+   "id": "b2-mood-idioms",
+   "level": "B2",
+   "title": "Moods and feelings",
+   "title_fr": "Les humeurs et les émotions",
+   "goal": "Say how you feel with the right verb, and with the right strength.",
+   "goal_fr": "Dire ce qu'on ressent avec le bon verbe, et avec la bonne force.",
+   "tip": "Where English says how you are, French often says what you have: « j'ai le trac » (I'm nervous before going on), « j'ai le cafard » (I'm feeling down), « j'ai la gorge serrée » (I've got a lump in my throat). « Être » goes with a place or a limit: « être aux anges » (to be with the angels, over the moon), « être à bout » (to be at the end of your tether). Mind the strength too: « j'en ai marre » is a grumble, « je suis à bout » is a warning.",
+   "words": [
+    "avoir-le-moral",
+    "avoir-le-trac",
+    "la-gorge-serree",
+    "avoir-le-coeur-gros",
+    "etre-aux-anges",
+    "etre-a-bout",
+    "au-bout-du-rouleau",
+    "en-avoir-par-dessus-la-tete",
+    "peter-les-plombs",
+    "dormir-sur-ses-deux-oreilles"
+   ],
+   "phrases": [
+    {
+     "fr": "J'ai toujours le trac avant un examen.",
+     "en": "I always get the jitters before an exam."
+    },
+    {
+     "fr": "Elle est aux anges depuis la naissance de sa fille.",
+     "en": "She's been over the moon since her daughter was born."
+    },
+    {
+     "fr": "J'en ai par-dessus la tête de ces travaux.",
+     "en": "I'm fed up to the back teeth with this building work."
+    },
+    {
+     "fr": "Il a pété les plombs en pleine réunion.",
+     "en": "He lost it in the middle of a meeting."
+    },
+    {
+     "fr": "Elle n'a pas le moral en ce moment.",
+     "en": "She's not in good spirits at the moment."
+    },
+    {
+     "fr": "J'avais la gorge serrée en lui disant au revoir.",
+     "en": "I had a lump in my throat when I said goodbye to her."
+    }
+   ],
+   "sections": [
+    {
+     "title": "From a grumble to an explosion",
+     "title_fr": "Du simple agacement à l'explosion",
+     "text": "In rising order: « j'en ai marre » (I'm fed up), « j'en ai par-dessus la tête », « je suis à bout », and « il a pété les plombs » (he lost it, literally he blew the fuses). All but « être à bout » are familiar. In a formal setting, say « il s'est emporté » (he lost his temper).",
+     "examples": [
+      {
+       "fr": "J'en ai marre de cette pluie.",
+       "en": "I'm fed up with this rain."
+      },
+      {
+       "fr": "Les infirmières sont à bout.",
+       "en": "The nurses are at breaking point."
+      },
+      {
+       "fr": "Le directeur s'est emporté, puis il s'est excusé.",
+       "en": "The manager lost his temper, then he apologised."
+      }
+     ]
+    },
+    {
+     "title": "The same moods in Québec",
+     "title_fr": "Les mêmes humeurs au Québec",
+     "text": "Québec French also has pictures of its own, all familiar. « Être aux oiseaux » (to be with the birds) is « être aux anges », « être en beau fusil » is to be furious, and « avoir son voyage » is to have had enough. « Péter une coche » is to lose it, and « péter les plombs » is said there too.",
+     "examples": [
+      {
+       "fr": "Ma sœur est aux oiseaux : elle a eu le poste.",
+       "en": "My sister's over the moon: she got the job. (Québec)"
+      },
+      {
+       "fr": "Le voisin est en beau fusil contre la Ville.",
+       "en": "The neighbour is furious with the city. (Québec)"
+      },
+      {
+       "fr": "Là, j'ai mon voyage !",
+       "en": "That's it, I've had enough! (Québec)"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Léna",
+     "fr": "Ça va ? Tu n'es pas dans ton assiette.",
+     "en": "Are you OK? You're not quite yourself."
+    },
+    {
+     "speaker": "Samir",
+     "fr": "Je suis au bout du rouleau. Le bébé ne dort pas, et moi non plus.",
+     "en": "I'm at the end of my tether. The baby isn't sleeping, and neither am I."
+    },
+    {
+     "speaker": "Léna",
+     "fr": "Je peux le garder samedi, si tu veux.",
+     "en": "I can look after him on Saturday, if you like."
+    },
+    {
+     "speaker": "Samir",
+     "fr": "C'est vrai ? Tu me sauves la vie !",
+     "en": "Really? You're a lifesaver!"
+    },
+    {
+     "speaker": "Léna",
+     "fr": "Comme ça, tu dormiras sur tes deux oreilles.",
+     "en": "That way you'll sleep soundly."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Avant de monter sur scène, elle ___ toujours le trac.",
+     "en": "Before she goes on stage, she always gets stage fright.",
+     "choices": [
+      "a",
+      "est",
+      "fait"
+     ],
+     "answer": "a",
+     "why": "« Le trac » is something you have: « avoir le trac »."
+    },
+    {
+     "type": "gap",
+     "fr": "Ils ont gagné, ils ___ aux anges.",
+     "en": "They won, they're over the moon.",
+     "choices": [
+      "sont",
+      "ont",
+      "font"
+     ],
+     "answer": "sont",
+     "why": "« Aux anges » is where you are, so the verb is « être »."
+    },
+    {
+     "type": "gap",
+     "fr": "J'en ai ___ la tête de ces retards !",
+     "en": "I'm fed up to the back teeth with these delays!",
+     "choices": [
+      "par-dessus",
+      "au-dessus",
+      "dessous"
+     ],
+     "answer": "par-dessus",
+     "why": "The idiom is « en avoir par-dessus la tête »: you have had so much of it that it's over your head."
+    },
+    {
+     "type": "gap",
+     "fr": "Elle travaille sept jours sur sept, elle est au bout du ___.",
+     "en": "She works seven days a week, she's at the end of her tether.",
+     "choices": [
+      "rouleau",
+      "ruban",
+      "tapis"
+     ],
+     "answer": "rouleau",
+     "why": "« Un rouleau » is a roll: picture one with nothing left on it. The idiom is familiar."
+    },
+    {
+     "type": "gap",
+     "fr": "Tout est réglé, tu peux dormir sur tes deux ___.",
+     "en": "Everything's sorted, you can rest easy.",
+     "choices": [
+      "oreilles",
+      "yeux",
+      "épaules"
+     ],
+     "answer": "oreilles",
+     "why": "Nobody can lie on both ears at once, but « dormir sur ses deux oreilles » is to sleep with nothing to worry about."
+    },
+    {
+     "type": "reply",
+     "line": "Alors, tu chantes devant mille personnes ce soir ?",
+     "line_en": "So you're singing in front of a thousand people tonight?",
+     "choices": [
+      "Oui, et j'ai le trac !",
+      "Oui, et j'ai le cœur gros !",
+      "Oui, et j'ai le cafard !"
+     ],
+     "answer": "Oui, et j'ai le trac !",
+     "en": "Yes, and I've got stage fright!",
+     "why": "« Le trac » is the fear you feel before you perform or take an exam. « Avoir le cœur gros » is to be sad, and so is « avoir le cafard »."
+    },
+    {
+     "type": "reply",
+     "line": "Le voisin a encore mis sa musique à trois heures du matin.",
+     "line_en": "The neighbour had his music on again at three in the morning.",
+     "choices": [
+      "J'en ai par-dessus la tête !",
+      "Je suis aux anges !",
+      "Je dors sur mes deux oreilles !"
+     ],
+     "answer": "J'en ai par-dessus la tête !",
+     "en": "I'm fed up to the back teeth!",
+     "why": "« Encore » shows that it isn't the first time. « Être aux anges » is to be delighted, and nobody sleeps soundly through that."
+    },
+    {
+     "type": "build",
+     "en": "She had a heavy heart when she left.",
+     "answer": "Elle avait le cœur gros en partant.",
+     "extra": [
+      "était"
+     ],
+     "why": "A heavy heart is something you have, so the verb is « avoir », not « être »."
+    },
+    {
+     "type": "build",
+     "en": "He lost it.",
+     "answer": "Il a pété les plombs.",
+     "extra": [
+      "pieds"
+     ],
+     "why": "« Les plombs » are fuses, so he blew a fuse. « Les pieds » belong to other idioms, such as « casser les pieds à quelqu'un »."
+    },
+    {
+     "type": "translate",
+     "en": "She's over the moon.",
+     "answer": "Elle est aux anges.",
+     "accept": [
+      "Elle est au septième ciel.",
+      "Elle est folle de joie.",
+      "Elle est ravie.",
+      "Elle est aux oiseaux.",
+      "Elle est sur un petit nuage.",
+      "Elle est sur son petit nuage.",
+      "Elle nage dans le bonheur."
+     ],
+     "why": "« Aux anges » is where she is, so the verb is « être ». « Aux oiseaux » is the Québec way to say it."
+    }
+   ],
+   "situations": [
+    "feelings",
+    "sympathy",
+    "annoyance"
+   ],
+   "families": [
+    "feelings"
+   ],
+   "after": [
+    "b1-feelings"
+   ],
+   "practice": {
+    "expressions": [
+     "avoir-le-moral",
+     "avoir-le-trac",
+     "la-gorge-serree",
+     "avoir-le-coeur-gros",
+     "etre-aux-anges",
+     "etre-a-bout",
+     "au-bout-du-rouleau",
+     "en-avoir-par-dessus-la-tete",
+     "peter-les-plombs",
+     "dormir-sur-ses-deux-oreilles"
+    ]
+   }
+  },
+  {
    "id": "b2-reported",
    "level": "B2",
    "title": "Report what someone said",
@@ -17633,6 +18151,271 @@
    }
   },
   {
+   "id": "b2-work-money-idioms",
+   "level": "B2",
+   "title": "Work, study, and money idioms",
+   "title_fr": "Le travail, les études et l'argent",
+   "goal": "Say that you're busy, broke, or good at something, in words that suit the listener.",
+   "goal_fr": "Dire qu'on est débordé, fauché ou doué, avec des mots qui conviennent à la personne qui écoute.",
+   "tip": "Choose by who is listening. To a friend, « je suis fauché » (I'm broke) is fine. « On a du mal à joindre les deux bouts » (we struggle to make ends meet) and « on est dans le rouge » (we're in the red) work with anyone, while « on se serre la ceinture » (we're tightening our belts) is familiar. A bank writes « votre compte est à découvert » (your account is overdrawn). It's the same at work: a colleague may « se tourner les pouces » (twiddle his thumbs), but a report would say that he « n'a pas assez de travail ».",
+   "words": [
+    "joindre-les-deux-bouts",
+    "retrousser-ses-manches",
+    "se-tourner-les-pouces",
+    "se-serrer-la-ceinture",
+    "l-argent-par-les-fenetres",
+    "fauche-comme-les-bles",
+    "etre-dans-le-rouge",
+    "sur-le-bout-des-doigts",
+    "en-forgeant",
+    "poser-une-colle"
+   ],
+   "phrases": [
+    {
+     "fr": "Avec un seul salaire, on a du mal à joindre les deux bouts.",
+     "en": "With only one salary, we struggle to make ends meet."
+    },
+    {
+     "fr": "Il va falloir retrousser nos manches.",
+     "en": "We're going to have to roll up our sleeves."
+    },
+    {
+     "fr": "Pendant que je travaille, il se tourne les pouces.",
+     "en": "While I work, he twiddles his thumbs."
+    },
+    {
+     "fr": "Ce mois-ci, on doit se serrer la ceinture.",
+     "en": "This month, we have to tighten our belts."
+    },
+    {
+     "fr": "Arrête de jeter l'argent par les fenêtres !",
+     "en": "Stop throwing money down the drain!"
+    },
+    {
+     "fr": "Elle connaît son métier sur le bout des doigts.",
+     "en": "She knows her job inside out."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Too much work, three ways",
+     "title_fr": "Trop de travail, de trois façons",
+     "text": "« Je suis débordé » is neutral and works everywhere. Familiar French is more regional: « je suis sous l'eau » in France, « je suis dans le jus » or « j'ai de la broue dans le toupet » (foam in your forelock) in Québec. A formal email avoids pictures: « en raison d'une forte charge de travail ».",
+     "examples": [
+      {
+       "fr": "Je suis sous l'eau jusqu'à vendredi.",
+       "en": "I'm swamped until Friday. (France)"
+      },
+      {
+       "fr": "On est dans le jus, rappelle-moi demain.",
+       "en": "We're swamped, call me back tomorrow. (Québec)"
+      },
+      {
+       "fr": "En raison d'une forte charge de travail, nous vous répondrons lundi.",
+       "en": "Owing to a heavy workload, we will reply to you on Monday."
+      }
+     ]
+    },
+    {
+     "title": "Learning",
+     "title_fr": "Apprendre",
+     "text": "« C'est en forgeant qu'on devient forgeron » (by working at the forge, you become a blacksmith) encourages someone who's still learning. « Poser une colle à quelqu'un » (familiar) is to ask a question they can't answer. For what you know well, use « sur le bout des doigts » or « par cœur » (by heart).",
+     "examples": [
+      {
+       "fr": "Continue ! C'est en forgeant qu'on devient forgeron.",
+       "en": "Keep going! Practice makes perfect."
+      },
+      {
+       "fr": "Là, tu me poses une colle.",
+       "en": "You've got me there."
+      },
+      {
+       "fr": "Il connaît toutes les capitales par cœur.",
+       "en": "He knows all the capitals by heart."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Aude",
+     "fr": "Tu viens déjeuner ?",
+     "en": "Coming for lunch?"
+    },
+    {
+     "speaker": "Karim",
+     "fr": "Impossible, je suis débordé. J'ai trois dossiers à rendre ce soir.",
+     "en": "I can't, I'm snowed under. I've got three files to hand in tonight."
+    },
+    {
+     "speaker": "Aude",
+     "fr": "Et Paul, il ne peut pas t'aider ?",
+     "en": "Can't Paul help you?"
+    },
+    {
+     "speaker": "Karim",
+     "fr": "Paul ? Il se tourne les pouces depuis lundi !",
+     "en": "Paul? He's been twiddling his thumbs since Monday!"
+    },
+    {
+     "speaker": "Aude",
+     "fr": "Bon, je retrousse mes manches. Passe-moi un dossier.",
+     "en": "Right, I'll roll up my sleeves. Pass me a file."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Avec ce loyer, ils ont du mal à joindre les deux ___.",
+     "en": "With this rent, they struggle to make ends meet.",
+     "choices": [
+      "bouts",
+      "fins",
+      "mois"
+     ],
+     "answer": "bouts",
+     "why": "« Un bout » is an end, as of a piece of string. « Fin » is the end in time: « la fin du mois »."
+    },
+    {
+     "type": "gap",
+     "fr": "Allez, on retrousse ses ___ et on s'y met !",
+     "en": "Come on, let's roll up our sleeves and get to work!",
+     "choices": [
+      "manches",
+      "mains",
+      "poches"
+     ],
+     "answer": "manches",
+     "why": "« Une manche » is a sleeve, « une main » a hand, and « une poche » a pocket. You roll up your sleeves to get to work."
+    },
+    {
+     "type": "gap",
+     "fr": "On n'a plus d'argent : il faut se serrer la ___.",
+     "en": "We've run out of money: we have to tighten our belts.",
+     "choices": [
+      "ceinture",
+      "main",
+      "cravate"
+     ],
+     "answer": "ceinture",
+     "why": "« Se serrer la main » is to shake hands, which won't save much."
+    },
+    {
+     "type": "gap",
+     "fr": "L'actrice connaît son texte sur le bout des ___.",
+     "en": "The actress knows her lines inside out.",
+     "choices": [
+      "doigts",
+      "pieds",
+      "cheveux"
+     ],
+     "answer": "doigts",
+     "why": "You know something « sur le bout des doigts ». A word you can't quite remember is « sur le bout de la langue »."
+    },
+    {
+     "type": "gap",
+     "fr": "Après une semaine de vacances, il est ___ comme les blés.",
+     "en": "After a week's holiday, he's flat broke.",
+     "choices": [
+      "fauché",
+      "coupé",
+      "planté"
+     ],
+     "answer": "fauché",
+     "why": "« Fauché » means mown, as wheat is, and broke in familiar French."
+    },
+    {
+     "type": "reply",
+     "line": "Bonjour, ici le cabinet Martin. Auriez-vous un moment aujourd'hui ?",
+     "line_en": "Hello, this is Martin & Co. Would you have a moment today?",
+     "choices": [
+      "Je suis très pris aujourd'hui, mais je suis libre demain.",
+      "Je suis fauché aujourd'hui, mais demain, ça va.",
+      "Je me tourne les pouces, mais demain, ça va."
+     ],
+     "answer": "Je suis très pris aujourd'hui, mais je suis libre demain.",
+     "en": "I'm very busy today, but I'm free tomorrow.",
+     "why": "« Être pris » is to be busy, and it suits a client. « Fauché » is about money, and « se tourner les pouces » would say that you have nothing to do."
+    },
+    {
+     "type": "reply",
+     "line": "On va au restaurant ce soir ?",
+     "line_en": "Shall we eat out tonight?",
+     "choices": [
+      "Désolé, je suis fauché jusqu'à la fin du mois.",
+      "Désolé, je suis doué jusqu'à la fin du mois.",
+      "Désolé, je retrousse mes manches jusqu'à la fin du mois."
+     ],
+     "answer": "Désolé, je suis fauché jusqu'à la fin du mois.",
+     "en": "Sorry, I'm broke until the end of the month.",
+     "why": "You say no because you have no money. « Doué » means gifted, and you roll up your sleeves to work."
+    },
+    {
+     "type": "build",
+     "en": "Practice makes perfect.",
+     "answer": "C'est en forgeant qu'on devient forgeron.",
+     "extra": [
+      "forge"
+     ],
+     "why": "« En forgeant » is by working at the forge, and « c'est… que » stresses it. « Une forge » is the workshop itself."
+    },
+    {
+     "type": "build",
+     "en": "He throws money down the drain.",
+     "answer": "Il jette l'argent par les fenêtres.",
+     "extra": [
+      "portes"
+     ],
+     "why": "French throws money out of the windows, not the doors. Both nouns keep their article: « l'argent », « les fenêtres »."
+    },
+    {
+     "type": "translate",
+     "en": "I'm snowed under.",
+     "answer": "Je suis débordé.",
+     "accept": [
+      "Je suis débordée.",
+      "Je suis submergé.",
+      "Je suis submergée.",
+      "Je suis sous l'eau.",
+      "Je suis dans le jus.",
+      "J'ai du pain sur la planche.",
+      "Je croule sous le travail.",
+      "J'ai de la broue dans le toupet.",
+      "Je suis débordé de travail.",
+      "Je suis débordée de travail.",
+      "Je suis surchargé.",
+      "Je suis surchargée.",
+      "Je croule sous le boulot.",
+      "J'ai du travail par-dessus la tête."
+     ],
+     "why": "« Débordé » suits a friend and a client alike, and it agrees: a woman says « je suis débordée ». « Je suis sous l'eau » (France) and « je suis dans le jus » (Québec) are familiar."
+    }
+   ],
+   "situations": [
+    "difficulty"
+   ],
+   "families": [
+    "work and money"
+   ],
+   "after": [
+    "b1-interview"
+   ],
+   "practice": {
+    "expressions": [
+     "joindre-les-deux-bouts",
+     "retrousser-ses-manches",
+     "se-tourner-les-pouces",
+     "se-serrer-la-ceinture",
+     "l-argent-par-les-fenetres",
+     "fauche-comme-les-bles",
+     "etre-dans-le-rouge",
+     "sur-le-bout-des-doigts",
+     "en-forgeant",
+     "poser-une-colle"
+    ]
+   }
+  },
+  {
    "id": "b2-meetings",
    "level": "B2",
    "title": "Take part in a meeting",
@@ -18068,6 +18851,266 @@
      "il-me-semble",
      "il-se-peut-que",
      "il-parait-que"
+    ]
+   }
+  },
+  {
+   "id": "b2-love-quarrels",
+   "level": "B2",
+   "title": "Love, friends, and quarrels",
+   "title_fr": "L'amour, l'amitié et les disputes",
+   "goal": "Talk about falling in love, falling out, and making up, with the right preposition and pronoun.",
+   "goal_fr": "Parler de coups de foudre, de disputes et de réconciliations, avec la bonne préposition et le bon pronom.",
+   "tip": "Each of these verbs comes with a preposition, and the preposition decides the pronoun. After « de » and « avec », the person stays behind the verb: « je suis tombé amoureux d'elle », « je m'entends bien avec lui ». « En vouloir à » (to be angry with) takes an indirect pronoun in front: « je lui en veux ». The « en » belongs to the idiom, so it's always there.",
+   "words": [
+    "tomber-amoureux",
+    "coup-de-foudre",
+    "en-vouloir-a",
+    "passer-l-eponge",
+    "chien-et-chat",
+    "dire-du-mal-de",
+    "s-en-prendre-a",
+    "se-serrer-les-coudes",
+    "taper-dans-l-oeil",
+    "loin-des-yeux"
+   ],
+   "phrases": [
+    {
+     "fr": "Ils ont eu le coup de foudre.",
+     "en": "They fell in love at first sight."
+    },
+    {
+     "fr": "Elle est tombée amoureuse de son voisin.",
+     "en": "She fell in love with her neighbour."
+    },
+    {
+     "fr": "Je ne t'en veux pas.",
+     "en": "I don't hold it against you."
+    },
+    {
+     "fr": "On s'entend bien avec nos voisins.",
+     "en": "We get on well with our neighbours."
+    },
+    {
+     "fr": "Mes fils s'entendent comme chien et chat.",
+     "en": "My sons fight like cat and dog."
+    },
+    {
+     "fr": "Ne t'en prends pas à elle, ce n'est pas sa faute.",
+     "en": "Don't take it out on her, it's not her fault."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Attraction, in France and Québec",
+     "title_fr": "L'attirance, en France et au Québec",
+     "text": "« Taper dans l'œil à quelqu'un » (familiar) is to catch their eye. In Québec, « tomber en amour avec » is everyday French, though some people avoid it in careful writing. « Mon chum » is my boyfriend and « ma blonde » my girlfriend, whatever the colour of her hair, both familiar. In France, people say « mon copain » and « ma copine ». When distance cools things, both say « loin des yeux, loin du cœur ».",
+     "examples": [
+      {
+       "fr": "Je crois que ton frère lui a tapé dans l'œil.",
+       "en": "I think your brother has caught her eye."
+      },
+      {
+       "fr": "Je suis tombée en amour avec lui à l'université.",
+       "en": "I fell in love with him at university. (Québec)"
+      },
+      {
+       "fr": "Sa blonde travaille à Trois-Rivières.",
+       "en": "His girlfriend works in Trois-Rivières. (Québec)"
+      },
+      {
+       "fr": "Depuis son départ, il ne m'appelle plus. Loin des yeux, loin du cœur.",
+       "en": "Since he left, he's stopped calling me. Out of sight, out of mind."
+      }
+     ]
+    },
+    {
+     "title": "Taking sides and making up",
+     "title_fr": "Se disputer et se réconcilier",
+     "text": "« S'en prendre à » (to attack, to take it out on) looks like « en vouloir à », but its pronoun comes after: « il s'en est pris à moi ». Friends who help each other through a hard time « se serrent les coudes ». To make up is « se réconcilier ».",
+     "examples": [
+      {
+       "fr": "Il était en colère, et il s'en est pris à moi.",
+       "en": "He was angry, and he took it out on me."
+      },
+      {
+       "fr": "Dans la famille, on se serre les coudes.",
+       "en": "In our family, we stick together."
+      },
+      {
+       "fr": "Elles se sont réconciliées le lendemain.",
+       "en": "They made up the next day."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Zoé",
+     "fr": "Tu ne parles plus à Marc ?",
+     "en": "Aren't you talking to Marc any more?"
+    },
+    {
+     "speaker": "Adam",
+     "fr": "Non. Il a dit du mal de moi à tout le monde.",
+     "en": "No. He ran me down to everyone."
+    },
+    {
+     "speaker": "Zoé",
+     "fr": "Et tu lui en veux toujours ? Ça fait six mois !",
+     "en": "And you're still angry with him? It's been six months!"
+    },
+    {
+     "speaker": "Adam",
+     "fr": "Il ne s'est jamais excusé.",
+     "en": "He never apologised."
+    },
+    {
+     "speaker": "Zoé",
+     "fr": "Vous vous entendiez si bien. Appelle-le, et passe l'éponge.",
+     "en": "You used to get on so well. Call him, and let bygones be bygones."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Il est tombé amoureux ___ ma cousine.",
+     "en": "He fell in love with my cousin.",
+     "choices": [
+      "de",
+      "avec",
+      "à"
+     ],
+     "answer": "de",
+     "why": "You fall in love « de » someone. With « avec », Québec says « tomber en amour »: « il est tombé en amour avec ma cousine »."
+    },
+    {
+     "type": "gap",
+     "fr": "Tu as oublié mon anniversaire, mais je ne t'___ veux pas.",
+     "en": "You forgot my birthday, but I don't hold it against you.",
+     "choices": [
+      "en",
+      "y",
+      "a"
+     ],
+     "answer": "en",
+     "why": "The idiom is « en vouloir à quelqu'un ». Without « en », « vouloir » only means to want."
+    },
+    {
+     "type": "gap",
+     "fr": "Elle a menti à ses parents, et ils ___ en veulent encore.",
+     "en": "She lied to her parents, and they're still angry with her.",
+     "choices": [
+      "lui",
+      "la",
+      "leur"
+     ],
+     "answer": "lui",
+     "why": "The idiom is « en vouloir à quelqu'un », so « her » is the indirect « lui ». « Leur » would mean them."
+    },
+    {
+     "type": "gap",
+     "fr": "Je m'entends très bien ___ ma belle-mère.",
+     "en": "I get on very well with my mother-in-law.",
+     "choices": [
+      "avec",
+      "à",
+      "de"
+     ],
+     "answer": "avec",
+     "why": "« S'entendre avec quelqu'un » is to get on with them."
+    },
+    {
+     "type": "gap",
+     "fr": "Ils se sont disputés, puis ils ont passé l'___.",
+     "en": "They argued, then they let bygones be bygones.",
+     "choices": [
+      "éponge",
+      "assiette",
+      "orage"
+     ],
+     "answer": "éponge",
+     "why": "You wipe the slate clean with a sponge: « passer l'éponge »."
+    },
+    {
+     "type": "reply",
+     "line": "Tu es encore fâchée contre moi ?",
+     "line_en": "Are you still angry with me?",
+     "choices": [
+      "Non, je ne t'en veux plus.",
+      "Non, je ne te veux plus.",
+      "Non, je ne t'entends plus."
+     ],
+     "answer": "Non, je ne t'en veux plus.",
+     "en": "No, I'm not angry with you any more.",
+     "why": "The small « en » matters: « je ne te veux plus » means I don't want you any more. « Je ne t'entends plus » is I can't hear you any more."
+    },
+    {
+     "type": "reply",
+     "line": "Et toi, tu as rencontré ta femme comment ?",
+     "line_en": "And how did you meet your wife?",
+     "choices": [
+      "Dans un train. Ça a été le coup de foudre !",
+      "Dans un train. Ça a été le coup de barre !",
+      "Dans un train. Ça a été le coup de balai !"
+     ],
+     "answer": "Dans un train. Ça a été le coup de foudre !",
+     "en": "On a train. It was love at first sight!",
+     "why": "« Le coup de foudre » is literally a bolt of lightning. « Un coup de barre » is sudden tiredness, and « un coup de balai » a quick sweep of the floor."
+    },
+    {
+     "type": "build",
+     "en": "I don't hold it against him.",
+     "answer": "Je ne lui en veux pas.",
+     "extra": [
+      "y"
+     ],
+     "why": "The idiom is « en vouloir à quelqu'un »: « lui » for the person, then « en », then the verb. There's no « y » in it."
+    },
+    {
+     "type": "build",
+     "en": "They fight like cat and dog.",
+     "answer": "Ils s'entendent comme chien et chat.",
+     "extra": [
+      "avec"
+     ],
+     "why": "« S'entendre » is to get on, so the idiom is ironic: they get on like dog and cat. It has no article and no « avec »."
+    },
+    {
+     "type": "translate",
+     "en": "She fell in love with him.",
+     "answer": "Elle est tombée amoureuse de lui.",
+     "accept": [
+      "Elle est tombée en amour avec lui.",
+      "Elle a craqué pour lui.",
+      "Elle s'est éprise de lui."
+     ],
+     "why": "« Tombée » and « amoureuse » agree with « elle », and « de » keeps the person after the verb: « de lui ». With « en amour », which is Québec French, it's « avec lui »."
+    }
+   ],
+   "situations": [
+    "feelings",
+    "reproach",
+    "apologise"
+   ],
+   "families": [
+    "love and quarrels"
+   ],
+   "after": [
+    "b1-y-en"
+   ],
+   "practice": {
+    "expressions": [
+     "tomber-amoureux",
+     "coup-de-foudre",
+     "en-vouloir-a",
+     "passer-l-eponge",
+     "chien-et-chat",
+     "dire-du-mal-de",
+     "s-en-prendre-a",
+     "se-serrer-les-coudes",
+     "taper-dans-l-oeil",
+     "loin-des-yeux"
     ]
    }
   },
@@ -19196,6 +20239,265 @@
    }
   },
   {
+   "id": "b2-character-idioms",
+   "level": "B2",
+   "title": "Looks and character",
+   "title_fr": "Le physique et le caractère",
+   "goal": "Describe what someone is like, and know which idioms are compliments.",
+   "goal_fr": "Décrire quelqu'un, et savoir quelles expressions sont des compliments.",
+   "tip": "Where English uses an adjective, French often says what someone has, and where. « Avoir le cœur sur la main » (to be generous) and « avoir les pieds sur terre » (to be down-to-earth) are compliments. « Avoir la tête dans les nuages » (to have your head in the clouds) is a mild reproach, and « avoir la langue bien pendue » (to talk a lot, and easily) can be either. In these, only the verb changes: « j'ai », « elle a ». To ask what someone is like, say « il est comment ? ». « Comment va-t-il ? » asks about his health.",
+   "words": [
+    "avoir-le-coeur-sur-la-main",
+    "les-pieds-sur-terre",
+    "la-tete-sur-les-epaules",
+    "la-langue-bien-pendue",
+    "avoir-un-coeur-de-pierre",
+    "une-bonne-pate",
+    "tete-dans-les-nuages",
+    "haut-comme-trois-pommes",
+    "sur-son-trente-et-un",
+    "l-habit-ne-fait-pas-le-moine"
+   ],
+   "phrases": [
+    {
+     "fr": "Ma grand-mère a le cœur sur la main.",
+     "en": "My grandmother is very generous."
+    },
+    {
+     "fr": "Mon frère a toujours la tête dans les nuages.",
+     "en": "My brother always has his head in the clouds."
+    },
+    {
+     "fr": "Elle a les pieds sur terre.",
+     "en": "She's down-to-earth."
+    },
+    {
+     "fr": "Leur fils a la langue bien pendue.",
+     "en": "Their son has the gift of the gab."
+    },
+    {
+     "fr": "Notre voisin, c'est une bonne pâte.",
+     "en": "Our neighbour is a good sort."
+    },
+    {
+     "fr": "Au mariage, tout le monde était sur son trente-et-un.",
+     "en": "Everyone was dressed to the nines at the wedding."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Softening a criticism",
+     "title_fr": "Adoucir une critique",
+     "text": "French often says a fault by denying the opposite: « elle n'est pas très bavarde » for someone who hardly speaks. « Un peu » softens too: « il est un peu ours » (a bear) is a bit unsociable. « Un ours mal léché » (a badly licked bear) softens nothing: it's a real grouch.",
+     "examples": [
+      {
+       "fr": "Elle n'est pas très bavarde.",
+       "en": "She doesn't say much."
+      },
+      {
+       "fr": "Il est un peu ours, mais il gagne à être connu.",
+       "en": "He's a bit unsociable, but he grows on you."
+      },
+      {
+       "fr": "C'est un ours mal léché, mais c'est un excellent médecin.",
+       "en": "He's a real grouch, but he's an excellent doctor."
+      }
+     ]
+    },
+    {
+     "title": "Looks",
+     "title_fr": "L'apparence",
+     "text": "« Être sur son trente-et-un » and « être tiré à quatre épingles » are both about clothes. The first is for a special occasion, while the second can be someone's everyday style. The possessive changes: « je suis sur mon trente-et-un ». For a family likeness, say « c'est tout le portrait de sa mère ».",
+     "examples": [
+      {
+       "fr": "Même le dimanche, il est tiré à quatre épingles.",
+       "en": "Even on Sundays, he's immaculately dressed."
+      },
+      {
+       "fr": "Haute comme trois pommes, elle nageait déjà.",
+       "en": "She was knee-high to a grasshopper, and she could already swim."
+      },
+      {
+       "fr": "Cette petite, c'est tout le portrait de sa mère.",
+       "en": "That little girl is the spitting image of her mother."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Julie",
+     "fr": "Il est comment, ton nouveau coloc ?",
+     "en": "What's your new flatmate like?"
+    },
+    {
+     "speaker": "Théo",
+     "fr": "Adorable. Il a le cœur sur la main.",
+     "en": "Lovely. He's really generous."
+    },
+    {
+     "speaker": "Julie",
+     "fr": "Et pour le ménage ?",
+     "en": "And what about the housework?"
+    },
+    {
+     "speaker": "Théo",
+     "fr": "Ah, là, il a plutôt la tête dans les nuages.",
+     "en": "Ah, there he's more the type with his head in the clouds."
+    },
+    {
+     "speaker": "Julie",
+     "fr": "Personne n'est parfait !",
+     "en": "Nobody's perfect!"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Tu peux lui faire confiance, elle a la tête sur les ___.",
+     "en": "You can trust her, she's level-headed.",
+     "choices": [
+      "épaules",
+      "nuages",
+      "mains"
+     ],
+     "answer": "épaules",
+     "why": "« Avoir la tête sur les épaules » is to be sensible. With clouds, it's « dans les nuages », and it means the opposite."
+    },
+    {
+     "type": "gap",
+     "fr": "Il donnerait tout ce qu'il a : il a le cœur sur la ___.",
+     "en": "He'd give away everything he has: he's very generous.",
+     "choices": [
+      "main",
+      "manche",
+      "table"
+     ],
+     "answer": "main",
+     "why": "A heart on the hand is one that gives. The English heart on the sleeve is different: it means showing your feelings."
+    },
+    {
+     "type": "gap",
+     "fr": "Quand je l'ai connue, elle était haute comme trois ___.",
+     "en": "When I first knew her, she was knee-high to a grasshopper.",
+     "choices": [
+      "pommes",
+      "poires",
+      "pains"
+     ],
+     "answer": "pommes",
+     "why": "« Haut comme trois pommes » is said of a small child, and « haut » agrees: « haute »."
+    },
+    {
+     "type": "gap",
+     "fr": "Elle est ___, ta nouvelle prof ?",
+     "en": "What's your new teacher like?",
+     "choices": [
+      "comment",
+      "quoi",
+      "quelle"
+     ],
+     "answer": "comment",
+     "why": "« Elle est comment ? » asks for a description. « Quoi » asks about a thing, and « quelle » needs a noun."
+    },
+    {
+     "type": "gap",
+     "fr": "Il a l'air sévère, mais l'habit ne fait pas le ___.",
+     "en": "He looks strict, but you can't judge a book by its cover.",
+     "choices": [
+      "moine",
+      "roi",
+      "juge"
+     ],
+     "answer": "moine",
+     "why": "Literally, the habit doesn't make the monk."
+    },
+    {
+     "type": "reply",
+     "line": "Il est comment, ton patron ?",
+     "line_en": "What's your boss like?",
+     "choices": [
+      "C'est une bonne pâte.",
+      "Il va bien, merci.",
+      "C'est du gâteau."
+     ],
+     "answer": "C'est une bonne pâte.",
+     "en": "He's a good sort.",
+     "why": "« Il va bien » is about his health. « Une bonne pâte » is an easy-going person, while « c'est du gâteau » is said of something easy."
+    },
+    {
+     "type": "reply",
+     "line": "Votre fille n'arrête pas de parler !",
+     "line_en": "Your daughter never stops talking!",
+     "choices": [
+      "Oui, elle a la langue bien pendue.",
+      "Oui, elle a un cœur de pierre.",
+      "Oui, elle est sur son trente-et-un."
+     ],
+     "answer": "Oui, elle a la langue bien pendue.",
+     "en": "Yes, she's quite a talker.",
+     "why": "A tongue that hangs well is one that talks easily. « Un cœur de pierre » is no pity, and « sur son trente-et-un » is about clothes."
+    },
+    {
+     "type": "build",
+     "en": "My uncle is down-to-earth.",
+     "answer": "Mon oncle a les pieds sur terre.",
+     "extra": [
+      "la"
+     ],
+     "why": "In this idiom, « terre » has no article. « Sur la terre » would only mean on the ground."
+    },
+    {
+     "type": "build",
+     "en": "He has a heart of stone.",
+     "answer": "Il a un cœur de pierre.",
+     "extra": [
+      "est"
+     ],
+     "why": "The heart is something he has, so the verb is « avoir ». With « est », he would be the heart."
+    },
+    {
+     "type": "translate",
+     "en": "What's he like?",
+     "answer": "Il est comment ?",
+     "accept": [
+      "Comment est-il ?",
+      "Comment il est ?",
+      "Comment est-ce qu'il est ?",
+      "C'est quel genre de personne ?",
+      "C'est quel genre d'homme ?",
+      "Quel genre de personne est-il ?",
+      "Quel genre de personne est-ce ?",
+      "Quel genre d'homme est-ce ?"
+     ],
+     "why": "« Il est comment ? » asks for a description. « Comment va-t-il ? » would ask how he is."
+    }
+   ],
+   "situations": [
+    "opinion"
+   ],
+   "families": [
+    "looks and character"
+   ],
+   "after": [
+    "a2-describe-people"
+   ],
+   "practice": {
+    "expressions": [
+     "avoir-le-coeur-sur-la-main",
+     "les-pieds-sur-terre",
+     "la-tete-sur-les-epaules",
+     "la-langue-bien-pendue",
+     "avoir-un-coeur-de-pierre",
+     "une-bonne-pate",
+     "tete-dans-les-nuages",
+     "haut-comme-trois-pommes",
+     "sur-son-trente-et-un",
+     "l-habit-ne-fait-pas-le-moine"
+    ]
+   }
+  },
+  {
    "id": "b2-sound-native",
    "level": "B2",
    "title": "Sound like a native",
@@ -19462,6 +20764,279 @@
    }
   },
   {
+   "id": "b2-food-idioms",
+   "level": "B2",
+   "title": "Food and drink idioms",
+   "title_fr": "Les expressions avec la nourriture",
+   "goal": "Use food idioms about work, prices, and fuss, and keep the small words that never change.",
+   "goal_fr": "Employer les expressions de la table pour parler de travail, de prix et d'histoires inutiles, sans toucher aux petits mots.",
+   "tip": "In a food idiom, you can seldom swap the food for another, and the small word in front of it matters just as much. « C'est du gâteau » means it's easy, while « c'est un gâteau » is just a cake. « Ce n'est pas de la tarte » (it's no picnic) keeps « de la », because « de la » doesn't become « de » after « ce n'est pas ». What does change is the verb: « j'ai du pain sur la planche », « elle avait du pain sur la planche ». Most of these are familiar.",
+   "words": [
+    "pain-sur-la-planche",
+    "pas-de-la-tarte",
+    "en-faire-tout-un-plat",
+    "les-carottes-sont-cuites",
+    "mettre-son-grain-de-sel",
+    "occupe-toi-de-tes-oignons",
+    "la-cerise-sur-le-gateau",
+    "pour-une-bouchee-de-pain",
+    "se-vendre-comme-des-petits-pains",
+    "c-est-du-gateau"
+   ],
+   "phrases": [
+    {
+     "fr": "On a du pain sur la planche cette semaine.",
+     "en": "We've got a lot on our plate this week."
+    },
+    {
+     "fr": "Monter ce meuble, ce n'est pas de la tarte.",
+     "en": "Putting this piece of furniture together is no picnic."
+    },
+    {
+     "fr": "N'en fais pas tout un plat !",
+     "en": "Don't make a big fuss about it!"
+    },
+    {
+     "fr": "Il ne reste qu'une minute : les carottes sont cuites.",
+     "en": "There's only a minute left: it's all over."
+    },
+    {
+     "fr": "Il faut toujours qu'elle mette son grain de sel.",
+     "en": "She always has to stick her oar in."
+    },
+    {
+     "fr": "J'ai eu ce vélo pour une bouchée de pain.",
+     "en": "I got this bike for next to nothing."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Joining in, or interfering",
+     "title_fr": "Aider ou se mêler de tout",
+     "text": "« Mettre la main à la pâte » (to put your hand in the dough) is to do your share of the work, and it's praise. « Mettre son grain de sel » is to give an opinion nobody asked for, and it's a complaint, unless you say it about yourself with a smile. In speech, « ne » often drops out: « c'est pas tes oignons ».",
+     "examples": [
+      {
+       "fr": "Tout le monde a mis la main à la pâte, et en une heure c'était fini.",
+       "en": "Everyone mucked in, and it was done in an hour."
+      },
+      {
+       "fr": "Je peux mettre mon grain de sel ?",
+       "en": "Can I stick my oar in?"
+      },
+      {
+       "fr": "C'est pas tes oignons !",
+       "en": "It's none of your business!"
+      }
+     ]
+    },
+    {
+     "title": "Tempers and compromise",
+     "title_fr": "La colère et le compromis",
+     "text": "When « la moutarde me monte au nez » (the mustard is going up my nose), I'm starting to lose my temper. Someone who is « soupe au lait » flares up like milk boiling over. To make peace, you can « mettre de l'eau dans son vin » (water down your wine, so tone it down) or « couper la poire en deux » (meet halfway).",
+     "examples": [
+      {
+       "fr": "Arrête, la moutarde me monte au nez.",
+       "en": "Stop it, I'm starting to lose my temper."
+      },
+      {
+       "fr": "Mon frère est soupe au lait, mais il se calme vite.",
+       "en": "My brother is quick-tempered, but he soon calms down."
+      },
+      {
+       "fr": "Chacun a mis de l'eau dans son vin, et ils ont trouvé un accord.",
+       "en": "They each gave some ground, and they reached an agreement."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Nora",
+     "fr": "Alors, votre stand au marché de Noël ?",
+     "en": "So, how's your stall at the Christmas market?"
+    },
+    {
+     "speaker": "Éric",
+     "fr": "Nos confitures se vendent comme des petits pains.",
+     "en": "Our jams are selling like hot cakes."
+    },
+    {
+     "speaker": "Nora",
+     "fr": "Et ton frère, il t'aide ?",
+     "en": "And is your brother helping you?"
+    },
+    {
+     "speaker": "Éric",
+     "fr": "Il met surtout son grain de sel ! Et la cerise sur le gâteau : demain, il part en vacances.",
+     "en": "Mostly he sticks his oar in! And to top it all, he's off on holiday tomorrow."
+    },
+    {
+     "speaker": "Nora",
+     "fr": "Aïe. Tu vas avoir du pain sur la planche.",
+     "en": "Ouch. You're going to have a lot on your plate."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Trouver un appartement ici, ce n'est pas de la ___.",
+     "en": "Finding a flat here is no picnic.",
+     "choices": [
+      "tarte",
+      "soupe",
+      "salade"
+     ],
+     "answer": "tarte",
+     "why": "« Ce n'est pas de la tarte » means it's not easy."
+    },
+    {
+     "type": "gap",
+     "fr": "Ne t'inquiète pas, cet exercice, c'est ___ gâteau.",
+     "en": "Don't worry, this exercise is a piece of cake.",
+     "choices": [
+      "du",
+      "un",
+      "le"
+     ],
+     "answer": "du",
+     "why": "Only « du gâteau » means easy. « C'est un gâteau » would mean that the exercise is a cake."
+    },
+    {
+     "type": "gap",
+     "fr": "Occupe-toi de tes ___ !",
+     "en": "Mind your own business!",
+     "choices": [
+      "oignons",
+      "carottes",
+      "pommes"
+     ],
+     "answer": "oignons",
+     "why": "« Occupe-toi de tes oignons » is familiar and blunt. « Occupe-toi de tes affaires » says the same with no vegetables.",
+     "accept": [
+      "affaires"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Ils ont acheté leur maison pour une ___ de pain.",
+     "en": "They bought their house for next to nothing.",
+     "choices": [
+      "bouchée",
+      "tranche",
+      "baguette"
+     ],
+     "answer": "bouchée",
+     "why": "« Une bouchée » is a mouthful. « Une tranche de pain » is a slice of real bread."
+    },
+    {
+     "type": "gap",
+     "fr": "Pour un verre cassé, elle ___ a fait tout un plat.",
+     "en": "Over a broken glass, she made a big fuss.",
+     "choices": [
+      "en",
+      "y",
+      "le"
+     ],
+     "answer": "en",
+     "why": "The « en » of « en faire tout un plat » belongs to the idiom, and it stays before the verb « avoir » in the passé composé."
+    },
+    {
+     "type": "reply",
+     "line": "Il reste deux minutes, et on perd quatre à zéro.",
+     "line_en": "There are two minutes left, and we're losing four-nil.",
+     "choices": [
+      "Les carottes sont cuites.",
+      "C'est du gâteau.",
+      "C'est la cerise sur le gâteau."
+     ],
+     "answer": "Les carottes sont cuites.",
+     "en": "It's all over.",
+     "why": "There's no hope left. « C'est du gâteau » would say that it's easy, and « la cerise sur le gâteau » comes on top of everything else."
+    },
+    {
+     "type": "reply",
+     "line": "À ta place, je changerais de coiffure, de travail et de copain.",
+     "line_en": "If I were you, I'd change my hair, my job, and my boyfriend.",
+     "choices": [
+      "Occupe-toi de tes oignons !",
+      "Mets ton grain de sel !",
+      "Fais-en tout un plat !"
+     ],
+     "answer": "Occupe-toi de tes oignons !",
+     "en": "Mind your own business!",
+     "why": "You're telling someone to stop interfering. The other two would invite them to go on."
+    },
+    {
+     "type": "build",
+     "en": "You've got a lot of work ahead of you.",
+     "answer": "Vous avez du pain sur la planche.",
+     "extra": [
+      "table"
+     ],
+     "why": "The bread on the board stands for work waiting to be done. With « sur la table », it would only be bread."
+    },
+    {
+     "type": "build",
+     "en": "Their ice creams sell like hot cakes.",
+     "answer": "Leurs glaces se vendent comme des petits pains.",
+     "extra": [
+      "gros"
+     ],
+     "why": "« Un petit pain » is a bread roll, and rolls sell fast. « Se vendre » is to sell, said of the goods."
+    },
+    {
+     "type": "translate",
+     "en": "Don't make a big fuss about it!",
+     "answer": "N'en fais pas tout un plat !",
+     "accept": [
+      "N'en faites pas tout un plat !",
+      "N'en fais pas tout un fromage !",
+      "N'en faites pas tout un fromage !",
+      "N'en fais pas un fromage !",
+      "N'en faites pas un fromage !",
+      "N'en fais pas toute une histoire !",
+      "N'en faites pas toute une histoire !",
+      "N'en fais pas un drame !",
+      "N'en faites pas un drame !",
+      "N'en fais pas un plat !",
+      "N'en faites pas un plat !",
+      "N'en fais pas une histoire !",
+      "N'en faites pas une histoire !",
+      "N'en fais pas tout un drame !",
+      "N'en faites pas tout un drame !",
+      "N'en fais pas une montagne !",
+      "N'en faites pas une montagne !",
+      "N'en fais pas toute une affaire !",
+      "N'en faites pas toute une affaire !"
+     ],
+     "why": "« En » belongs to the idiom, and in a negative command it comes before the verb: « n'en fais pas ». « Un fromage » can take the place of « un plat »."
+    }
+   ],
+   "situations": [
+    "annoyance"
+   ],
+   "families": [
+    "food idioms"
+   ],
+   "after": [
+    "b1-y-en"
+   ],
+   "practice": {
+    "expressions": [
+     "pain-sur-la-planche",
+     "pas-de-la-tarte",
+     "en-faire-tout-un-plat",
+     "les-carottes-sont-cuites",
+     "mettre-son-grain-de-sel",
+     "occupe-toi-de-tes-oignons",
+     "la-cerise-sur-le-gateau",
+     "pour-une-bouchee-de-pain",
+     "se-vendre-comme-des-petits-pains",
+     "c-est-du-gateau"
+    ]
+   }
+  },
+  {
    "id": "c1-idioms",
    "level": "B2",
    "title": "Everyday idioms",
@@ -19682,6 +21257,280 @@
      "ne-pas-etre-sorti-de-l-auberge",
      "tourner-autour-du-pot",
      "raconter-des-salades"
+    ]
+   }
+  },
+  {
+   "id": "b2-body-idioms",
+   "level": "B2",
+   "title": "Body idioms",
+   "title_fr": "Les expressions avec le corps",
+   "goal": "Use everyday body idioms, and choose between « la tête » and « ma tête ».",
+   "goal_fr": "Employer les expressions courantes avec le corps, et choisir entre « la tête » et « ma tête ».",
+   "tip": "In French idioms, the head thinks, the heart feels, the hands help, and the tongue gives secrets away. Watch the small words. French usually says « la tête » or « les pieds », not « ma tête » or « mes pieds », and a pronoun before the verb says who is affected: « tu me casses les pieds » (you're getting on my nerves), « ça lui tient à cœur » (it matters a lot to him or her).",
+   "words": [
+    "casser-les-pieds",
+    "tenir-a-coeur",
+    "sauter-aux-yeux",
+    "baisser-les-bras",
+    "garder-la-tete-froide",
+    "courage-a-deux-mains",
+    "tenir-sa-langue",
+    "mon-petit-doigt",
+    "tire-par-les-cheveux",
+    "croiser-les-doigts"
+   ],
+   "phrases": [
+    {
+     "fr": "Arrête, tu me casses les pieds !",
+     "en": "Stop it, you're getting on my nerves!"
+    },
+    {
+     "fr": "Ce projet me tient à cœur.",
+     "en": "This project matters a lot to me."
+    },
+    {
+     "fr": "La différence saute aux yeux.",
+     "en": "The difference is blindingly obvious."
+    },
+    {
+     "fr": "Ne baisse pas les bras, tu y es presque.",
+     "en": "Don't give up, you're almost there."
+    },
+    {
+     "fr": "Il faut garder la tête froide.",
+     "en": "We need to keep a cool head."
+    },
+    {
+     "fr": "J'ai pris mon courage à deux mains et je l'ai appelée.",
+     "en": "I plucked up my courage and called her."
+    }
+   ],
+   "sections": [
+    {
+     "title": "« La tête » or « sa tête »?",
+     "title_fr": "« La tête » ou « sa tête » ?",
+     "text": "The article is the rule, above all after « avoir », « garder », « baisser », and « perdre »: « perdre la tête » (to go mad). A few idioms do keep the possessive: « tenir sa langue », « prendre son courage à deux mains », « prendre ses jambes à son cou » (to take to one's heels). There it changes with the person.",
+     "examples": [
+      {
+       "fr": "Tu as perdu la tête ? Il fait moins dix !",
+       "en": "Have you gone mad? It's minus ten!"
+      },
+      {
+       "fr": "Quand ils ont vu le chien, ils ont pris leurs jambes à leur cou.",
+       "en": "When they saw the dog, they took to their heels."
+      },
+      {
+       "fr": "J'aurais dû tenir ma langue.",
+       "en": "I should have held my tongue."
+      }
+     ]
+    },
+    {
+     "title": "Heart and eyes",
+     "title_fr": "Le cœur et les yeux",
+     "text": "The heart stands for feeling and willingness: « avoir le cœur gros » (to have a heavy heart), « de bon cœur » (gladly), « à contrecœur » (reluctantly). The eyes stand for attention: « avoir quelqu'un à l'œil » (to keep an eye on someone), « fermer les yeux sur » (to turn a blind eye to).",
+     "examples": [
+      {
+       "fr": "Elle avait le cœur gros en quittant ses amis.",
+       "en": "She had a heavy heart as she left her friends."
+      },
+      {
+       "fr": "Il m'a prêté sa voiture, mais à contrecœur.",
+       "en": "He lent me his car, but reluctantly."
+      },
+      {
+       "fr": "Le prof ferme les yeux sur les petits retards.",
+       "en": "The teacher turns a blind eye when people are a little late."
+      },
+      {
+       "fr": "Attention, je vous ai à l'œil !",
+       "en": "Watch out, I've got my eye on you!"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Camille",
+     "fr": "Mon petit doigt m'a dit que tu allais quitter la boîte.",
+     "en": "A little bird told me you're leaving the company."
+    },
+    {
+     "speaker": "Yanis",
+     "fr": "Chut ! Tu sais tenir ta langue ?",
+     "en": "Shh! Can you keep a secret?"
+    },
+    {
+     "speaker": "Camille",
+     "fr": "Bien sûr. Alors, c'est vrai ?",
+     "en": "Of course. So it's true?"
+    },
+    {
+     "speaker": "Yanis",
+     "fr": "Oui, j'ouvre un café avec ma sœur. C'est un projet qui nous tient à cœur.",
+     "en": "Yes, I'm opening a café with my sister. It's a project that means a lot to us."
+    },
+    {
+     "speaker": "Camille",
+     "fr": "Génial ! Je croise les doigts pour vous.",
+     "en": "Brilliant! I'll keep my fingers crossed for you."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Arrête de me casser les ___ avec tes histoires de voitures !",
+     "en": "Stop boring me stiff with your stories about cars!",
+     "choices": [
+      "pieds",
+      "mains",
+      "genoux"
+     ],
+     "answer": "pieds",
+     "why": "« Casser les pieds à quelqu'un » is to annoy or bore them. It's familiar."
+    },
+    {
+     "type": "gap",
+     "fr": "Cette maison ___ tient à cœur : son grand-père y est né.",
+     "en": "This house means a lot to him: his grandfather was born there.",
+     "choices": [
+      "lui",
+      "le",
+      "se"
+     ],
+     "answer": "lui",
+     "why": "The idiom is « tenir à cœur à quelqu'un », so the person is an indirect object: « lui »."
+    },
+    {
+     "type": "gap",
+     "fr": "Prends ton courage à deux ___ et dis-lui la vérité.",
+     "en": "Pluck up your courage and tell him the truth.",
+     "choices": [
+      "mains",
+      "bras",
+      "pieds"
+     ],
+     "answer": "mains",
+     "why": "The idiom is « prendre son courage à deux mains », as if courage were something you could hold."
+    },
+    {
+     "type": "gap",
+     "fr": "Il est tombé et il s'est cassé ___ jambe.",
+     "en": "He fell and broke his leg.",
+     "choices": [
+      "la",
+      "sa",
+      "à la"
+     ],
+     "answer": "la",
+     "why": "« Se » already says whose leg it is, so French uses the article: « il s'est cassé la jambe ».",
+     "accept": [
+      "une"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Son excuse est tirée par les ___.",
+     "en": "His excuse is far-fetched.",
+     "choices": [
+      "cheveux",
+      "oreilles",
+      "bras"
+     ],
+     "answer": "cheveux",
+     "why": "« Tiré par les cheveux » (pulled by the hair) is said of an idea or a story that isn't believable."
+    },
+    {
+     "type": "reply",
+     "line": "Comment tu sais que je vais me marier ?",
+     "line_en": "How do you know I'm getting married?",
+     "choices": [
+      "Mon petit doigt me l'a dit.",
+      "J'ai donné ma langue au chat.",
+      "J'ai gardé la tête froide."
+     ],
+     "answer": "Mon petit doigt me l'a dit.",
+     "en": "A little bird told me.",
+     "why": "You say it when you won't name your source. « Donner sa langue au chat » is to give up guessing, and « garder la tête froide » is to stay calm."
+    },
+    {
+     "type": "reply",
+     "line": "C'est trop dur, j'arrête.",
+     "line_en": "It's too hard, I'm giving up.",
+     "choices": [
+      "Ne baisse pas les bras, tu as presque fini.",
+      "Tiens ta langue, tu as presque fini.",
+      "Casse-toi la jambe, tu as presque fini."
+     ],
+     "answer": "Ne baisse pas les bras, tu as presque fini.",
+     "en": "Don't give up, you've almost finished.",
+     "why": "« Baisser les bras » is to give up. « Tenir sa langue » is to keep quiet, and « casse-toi la jambe » isn't an idiom in French: it really means break your leg."
+    },
+    {
+     "type": "build",
+     "en": "The difference is blindingly obvious.",
+     "answer": "La différence saute aux yeux.",
+     "extra": [
+      "pieds"
+     ],
+     "why": "What is obvious jumps out at your eyes: « sauter aux yeux ». « Les pieds » are for « casser les pieds à quelqu'un »."
+    },
+    {
+     "type": "build",
+     "en": "We need to keep a cool head.",
+     "answer": "Il faut garder la tête froide.",
+     "extra": [
+      "cœur"
+     ],
+     "why": "English keeps a cool head and French a cold one, with « la », not « notre ». « Le cœur » stands for feelings."
+    },
+    {
+     "type": "translate",
+     "en": "You're getting on my nerves.",
+     "answer": "Tu me casses les pieds.",
+     "accept": [
+      "Vous me cassez les pieds.",
+      "Tu m'énerves.",
+      "Vous m'énervez.",
+      "Tu m'agaces.",
+      "Vous m'agacez.",
+      "Tu me tapes sur les nerfs.",
+      "Vous me tapez sur les nerfs.",
+      "Tu m'embêtes.",
+      "Vous m'embêtez.",
+      "Tu m'achales.",
+      "Vous m'achalez.",
+      "Tu me tombes sur les nerfs.",
+      "Vous me tombez sur les nerfs.",
+      "Tu me portes sur les nerfs.",
+      "Vous me portez sur les nerfs."
+     ],
+     "why": "« Me » already says whose feet, so it's « les pieds », not « mes pieds ». The idiom is familiar, and « tu m'agaces » is neutral."
+    }
+   ],
+   "situations": [
+    "encourage",
+    "annoyance"
+   ],
+   "families": [
+    "body idioms"
+   ],
+   "after": [
+    "a2-object-pronouns"
+   ],
+   "practice": {
+    "expressions": [
+     "casser-les-pieds",
+     "tenir-a-coeur",
+     "sauter-aux-yeux",
+     "baisser-les-bras",
+     "garder-la-tete-froide",
+     "courage-a-deux-mains",
+     "tenir-sa-langue",
+     "mon-petit-doigt",
+     "tire-par-les-cheveux",
+     "croiser-les-doigts"
     ]
    }
   },
@@ -20118,6 +21967,271 @@
      "dans-le-but-de",
      "en-vue-de",
      "en-depit-de"
+    ]
+   }
+  },
+  {
+   "id": "b2-weather-colour-idioms",
+   "level": "B2",
+   "title": "Weather, nature, and colour idioms",
+   "title_fr": "La météo, la nature et les couleurs",
+   "goal": "Use colours, water, and fire to talk about moods, plans, and risks.",
+   "goal_fr": "Employer les couleurs, l'eau et le feu pour parler d'humeurs, de projets et de risques.",
+   "tip": "French and English don't always pick the same colour. In English you feel blue. In French you grind black: « broyer du noir ». White often means that something is missing: sleep in « une nuit blanche » (a sleepless night), limits in « carte blanche » (a free hand), a result in « faire chou blanc » (to draw a blank). « Rire jaune » (to laugh yellow) is to force a laugh, and « se mettre au vert » is to get away to the countryside.",
+   "words": [
+    "broyer-du-noir",
+    "nuit-blanche",
+    "voir-la-vie-en-rose",
+    "donner-carte-blanche",
+    "etre-dans-le-rouge",
+    "tomber-a-l-eau",
+    "il-n-y-a-pas-le-feu",
+    "huile-sur-le-feu",
+    "la-goutte-d-eau",
+    "rire-jaune"
+   ],
+   "phrases": [
+    {
+     "fr": "Elle a donné carte blanche à l'architecte.",
+     "en": "She gave the architect a free hand."
+    },
+    {
+     "fr": "Il a ri jaune en voyant la facture.",
+     "en": "He gave a forced laugh when he saw the bill."
+    },
+    {
+     "fr": "Notre projet est tombé à l'eau.",
+     "en": "Our plan fell through."
+    },
+    {
+     "fr": "Prends ton temps, il n'y a pas le feu.",
+     "en": "Take your time, there's no rush."
+    },
+    {
+     "fr": "N'en parle pas, tu vas jeter de l'huile sur le feu.",
+     "en": "Don't mention it, you'll add fuel to the fire."
+    },
+    {
+     "fr": "Ça, c'est la goutte d'eau qui fait déborder le vase !",
+     "en": "That's the last straw!"
+    }
+   ],
+   "sections": [
+    {
+     "title": "Water and fire",
+     "title_fr": "L'eau et le feu",
+     "text": "Water stands for size: « une goutte d'eau dans la mer » (a drop in the ocean) is too little to matter, and « ce n'est pas la mer à boire » says that a task isn't that hard. Fire is danger or hurry: « jouer avec le feu » is to take a risk, and « il n'y a pas le feu » means there's no rush.",
+     "examples": [
+      {
+       "fr": "Dix euros, c'est une goutte d'eau dans la mer.",
+       "en": "Ten euros is a drop in the ocean."
+      },
+      {
+       "fr": "Remplir ce formulaire, ce n'est pas la mer à boire.",
+       "en": "Filling in this form isn't that hard."
+      },
+      {
+       "fr": "Tu mens à ta patronne ? Tu joues avec le feu.",
+       "en": "You're lying to your boss? You're playing with fire."
+      }
+     ]
+    },
+    {
+     "title": "Rain and shine",
+     "title_fr": "La pluie et le beau temps",
+     "text": "« Parler de la pluie et du beau temps » is to make small talk, but « faire la pluie et le beau temps » is to call the shots. For real rain, « il pleut à verse » is neutral and « il pleut des cordes » familiar. In Québec and in parts of western France, people also say « il mouille » (familiar).",
+     "examples": [
+      {
+       "fr": "Dans cette équipe, c'est elle qui fait la pluie et le beau temps.",
+       "en": "In this team, she's the one who calls the shots."
+      },
+      {
+       "fr": "On a parlé de la pluie et du beau temps, rien de plus.",
+       "en": "We made small talk, nothing more."
+      },
+      {
+       "fr": "Courage ! Après la pluie, le beau temps.",
+       "en": "Chin up! Every cloud has a silver lining."
+      },
+      {
+       "fr": "Prends ton imperméable, il mouille.",
+       "en": "Take your raincoat, it's raining. (Québec)"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Inès",
+     "fr": "Tu as l'air épuisé. Tu as encore passé une nuit blanche ?",
+     "en": "You look exhausted. Did you have another sleepless night?"
+    },
+    {
+     "speaker": "Hugo",
+     "fr": "Oui. Mon voyage est tombé à l'eau, et je suis dans le rouge.",
+     "en": "Yes. My trip's fallen through, and I'm in the red."
+    },
+    {
+     "speaker": "Inès",
+     "fr": "Arrête de broyer du noir, et viens te mettre au vert avec nous ce week-end.",
+     "en": "Stop moping, and come away to the country with us this weekend."
+    },
+    {
+     "speaker": "Hugo",
+     "fr": "Il faut que je te réponde tout de suite ?",
+     "en": "Do I have to answer right away?"
+    },
+    {
+     "speaker": "Inès",
+     "fr": "Mais non, il n'y a pas le feu.",
+     "en": "Of course not, there's no rush."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Tout le monde se moquait de lui, alors il a ri ___.",
+     "en": "Everyone was making fun of him, so he gave a forced laugh.",
+     "choices": [
+      "jaune",
+      "vert",
+      "blanc"
+     ],
+     "answer": "jaune",
+     "why": "« Rire jaune » is to laugh when you don't feel like it."
+    },
+    {
+     "type": "gap",
+     "fr": "Depuis son divorce, il broie du ___.",
+     "en": "Since his divorce, he's been down in the dumps.",
+     "choices": [
+      "noir",
+      "bleu",
+      "gris"
+     ],
+     "answer": "noir",
+     "why": "English feels blue, French grinds black: « broyer du noir »."
+    },
+    {
+     "type": "gap",
+     "fr": "Choisis ce que tu veux, tu as carte ___.",
+     "en": "Choose whatever you like, you have a free hand.",
+     "choices": [
+      "blanche",
+      "libre",
+      "ouverte"
+     ],
+     "answer": "blanche",
+     "why": "« Avoir carte blanche » is to be free to decide. English borrowed it too."
+    },
+    {
+     "type": "gap",
+     "fr": "Il pleuvait trop, et le pique-nique est tombé à ___.",
+     "en": "It was raining too hard, and the picnic fell through.",
+     "choices": [
+      "l'eau",
+      "la pluie",
+      "la mer"
+     ],
+     "answer": "l'eau",
+     "why": "A plan that fails « tombe à l'eau », whatever the weather."
+    },
+    {
+     "type": "gap",
+     "fr": "On a cherché partout, mais on a fait chou ___.",
+     "en": "We looked everywhere, but we drew a blank.",
+     "choices": [
+      "blanc",
+      "vert",
+      "rouge"
+     ],
+     "answer": "blanc",
+     "why": "« Faire chou blanc » is to have no success. Green and red cabbages are only vegetables."
+    },
+    {
+     "type": "reply",
+     "line": "Vite, vite, on va être en retard !",
+     "line_en": "Quick, quick, we're going to be late!",
+     "choices": [
+      "Du calme, il n'y a pas le feu.",
+      "Du calme, tu ris jaune.",
+      "Du calme, c'est une nuit blanche."
+     ],
+     "answer": "Du calme, il n'y a pas le feu.",
+     "en": "Calm down, there's no rush.",
+     "why": "Nothing is on fire, so there's no hurry."
+    },
+    {
+     "type": "reply",
+     "line": "Ils se disputent encore. Je leur répète ce que Paul a dit d'eux ?",
+     "line_en": "They're arguing again. Shall I tell them what Paul said about them?",
+     "choices": [
+      "Non, ne jette pas d'huile sur le feu !",
+      "Non, ne fais pas chou blanc !",
+      "Non, ne vois pas la vie en rose !"
+     ],
+     "answer": "Non, ne jette pas d'huile sur le feu !",
+     "en": "No, don't add fuel to the fire!",
+     "why": "It would make the quarrel worse. « Faire chou blanc » is to fail, and « voir la vie en rose » is to see only the good side."
+    },
+    {
+     "type": "build",
+     "en": "He gave his team a free hand.",
+     "answer": "Il a donné carte blanche à son équipe.",
+     "accept": [
+      "Il a donné à son équipe carte blanche."
+     ],
+     "extra": [
+      "main"
+     ],
+     "why": "The idiom is « donner carte blanche à quelqu'un », with no article before « carte ». The hand is only in the English."
+    },
+    {
+     "type": "build",
+     "en": "She sees the world through rose-tinted glasses.",
+     "answer": "Elle voit la vie en rose.",
+     "extra": [
+      "lunettes"
+     ],
+     "why": "« En rose » is enough. The glasses are only in the English."
+    },
+    {
+     "type": "translate",
+     "en": "Our plan fell through.",
+     "answer": "Notre projet est tombé à l'eau.",
+     "accept": [
+      "Notre plan est tombé à l'eau.",
+      "Notre projet n'a pas abouti.",
+      "Notre plan n'a pas abouti.",
+      "Notre projet a échoué.",
+      "Notre plan a échoué.",
+      "Notre projet a capoté.",
+      "Notre plan a capoté."
+     ],
+     "why": "« Tomber » takes « être » in the passé composé. « Notre projet n'a pas abouti » is the formal way to say it."
+    }
+   ],
+   "situations": [
+    "encourage"
+   ],
+   "families": [
+    "weather and colour idioms"
+   ],
+   "after": [
+    "b1-coup"
+   ],
+   "practice": {
+    "expressions": [
+     "broyer-du-noir",
+     "nuit-blanche",
+     "voir-la-vie-en-rose",
+     "donner-carte-blanche",
+     "etre-dans-le-rouge",
+     "tomber-a-l-eau",
+     "il-n-y-a-pas-le-feu",
+     "huile-sur-le-feu",
+     "la-goutte-d-eau",
+     "rire-jaune"
     ]
    }
   },
@@ -23701,6 +25815,277 @@
    }
   },
   {
+   "id": "c1-adverb-phrases",
+   "level": "C1",
+   "title": "Say exactly how",
+   "title_fr": "Préciser la manière",
+   "goal": "Choose the phrase that says how something was done, when it was noticed, or how sure you are.",
+   "goal_fr": "Choisir la locution qui dit comment une chose s'est faite, quand on l'a remarquée ou à quel point on en est sûr.",
+   "tip": "A phrase such as « à contrecœur » often says more than an adverb. Compare « il a accepté » with « il a accepté du bout des lèvres »: he said yes, but only just. These phrases usually follow the verb, and the past participle in a compound tense: « elle a répondu au pied levé ». At the start of a sentence, they set the scene: « après coup, j'ai compris » (in hindsight, I understood).",
+   "words": [
+    "du-bout-des-levres",
+    "a-contrecoeur",
+    "au-pied-leve",
+    "lx-a-l-improviste-adv",
+    "tant-bien-que-mal",
+    "a-tort-et-a-travers",
+    "a-juste-titre",
+    "sur-le-coup",
+    "apres-coup",
+    "a-coup-sur",
+    "bon-gre-mal-gre",
+    "a-bon-escient"
+   ],
+   "phrases": [
+    {
+     "fr": "Il s'est excusé du bout des lèvres.",
+     "en": "He apologised half-heartedly."
+    },
+    {
+     "fr": "Elle a remplacé un collègue au pied levé.",
+     "en": "She stood in for a colleague at a moment's notice."
+    },
+    {
+     "fr": "Ils ont débarqué chez nous à l'improviste.",
+     "en": "They turned up at our place unexpectedly."
+    },
+    {
+     "fr": "Sur le coup, je n'ai rien dit.",
+     "en": "At the time, I said nothing."
+    },
+    {
+     "fr": "On a réparé le toit tant bien que mal.",
+     "en": "We repaired the roof as best we could."
+    },
+    {
+     "fr": "Elle s'inquiète, et à juste titre.",
+     "en": "She's worried, and rightly so."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Not wanting to, four ways",
+     "title_fr": "Quatre façons de ne pas vouloir",
+     "text": "« À contrecœur » is about how you feel. « Du bout des lèvres » is about how you say it, so it goes with « admettre », « s'excuser », or « féliciter ». « Bon gré mal gré » means that nobody has a choice. « À son corps défendant » is formal, and its possessive changes: « à mon corps défendant ».",
+     "examples": [
+      {
+       "fr": "Le ministre a admis du bout des lèvres que la réforme avait échoué.",
+       "en": "The minister grudgingly admitted that the reform had failed."
+      },
+      {
+       "fr": "Bon gré mal gré, il faudra s'adapter.",
+       "en": "Like it or not, we'll have to adapt."
+      },
+      {
+       "fr": "J'ai pris sa place, à mon corps défendant.",
+       "en": "I took his place, against my will."
+      }
+     ]
+    },
+    {
+     "title": "Then and later",
+     "title_fr": "Sur le moment et plus tard",
+     "text": "« Sur le coup » and « après coup » set a first reaction against a second thought. « Du jour au lendemain » (overnight) is a sudden change, « à la longue » (in the long run) a slow one, and « coup sur coup » is one thing right after another.",
+     "examples": [
+      {
+       "fr": "Après coup, je me suis dit que j'avais été dur avec lui.",
+       "en": "In hindsight, I thought I'd been hard on him."
+      },
+      {
+       "fr": "Du jour au lendemain, elle a tout quitté.",
+       "en": "She left everything overnight."
+      },
+      {
+       "fr": "À la longue, on s'habitue au bruit.",
+       "en": "Over time, you get used to the noise."
+      },
+      {
+       "fr": "Il a perdu deux matchs coup sur coup.",
+       "en": "He lost two matches in quick succession."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Solène",
+     "fr": "Alors, tu as accepté la présidence de l'association ?",
+     "en": "So you agreed to chair the association?"
+    },
+    {
+     "speaker": "Bastien",
+     "fr": "À contrecœur. Personne d'autre n'en voulait.",
+     "en": "Reluctantly. Nobody else wanted it."
+    },
+    {
+     "speaker": "Solène",
+     "fr": "Et ton discours d'hier ?",
+     "en": "And your speech yesterday?"
+    },
+    {
+     "speaker": "Bastien",
+     "fr": "On me l'a demandé au pied levé. Je m'en suis sorti tant bien que mal.",
+     "en": "I was asked at a moment's notice. I got through it as best I could."
+    },
+    {
+     "speaker": "Solène",
+     "fr": "Sur le coup, j'ai cru que tu avais tout préparé !",
+     "en": "At the time, I thought you'd prepared the whole thing!"
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Vexé, il a félicité son rival du bout des ___.",
+     "en": "Offended, he congratulated his rival half-heartedly.",
+     "choices": [
+      "lèvres",
+      "doigts",
+      "oreilles"
+     ],
+     "answer": "lèvres",
+     "why": "« Du bout des lèvres » is for words you barely want to say. « Du bout des doigts » is about touching something lightly."
+    },
+    {
+     "type": "gap",
+     "fr": "___ le coup, j'étais furieux ; aujourd'hui, j'en ris.",
+     "en": "At the time, I was furious; today I laugh about it.",
+     "choices": [
+      "Sur",
+      "Après",
+      "Avant"
+     ],
+     "answer": "Sur",
+     "why": "« Sur le coup » is at that very moment. « Après coup », with no article, is afterwards, once you've had time to think."
+    },
+    {
+     "type": "gap",
+     "fr": "Réservez : à Noël, ils seront ___ complets.",
+     "en": "Book ahead: at Christmas they're sure to be full.",
+     "choices": [
+      "à coup sûr",
+      "sans doute",
+      "en vain"
+     ],
+     "answer": "à coup sûr",
+     "why": "« À coup sûr » is certain. « Sans doute » only means probably today, and « en vain » is to no avail.",
+     "accept": [
+      "sûrement",
+      "certainement",
+      "sans aucun doute",
+      "assurément"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Il critique à tort et à ___, sans rien connaître au sujet.",
+     "en": "He criticises without thinking, and he knows nothing about the subject.",
+     "choices": [
+      "travers",
+      "raison",
+      "droite"
+     ],
+     "answer": "travers",
+     "why": "« À tort et à travers » is without thinking. « À tort ou à raison » (rightly or wrongly) is another phrase, with « ou »."
+    },
+    {
+     "type": "gap",
+     "fr": "C'est un outil puissant : utilisez-le à bon ___.",
+     "en": "It's a powerful tool: use it wisely.",
+     "choices": [
+      "escient",
+      "compte",
+      "port"
+     ],
+     "answer": "escient",
+     "why": "« À bon escient » is with good judgement. « À bon compte » is cheaply, and « arriver à bon port » is to arrive safely."
+    },
+    {
+     "type": "reply",
+     "line": "Comment s'est passé le déménagement ?",
+     "line_en": "How did the move go?",
+     "choices": [
+      "Tant bien que mal : le camion est tombé en panne.",
+      "À juste titre : le camion est tombé en panne.",
+      "À bon escient : le camion est tombé en panne."
+     ],
+     "answer": "Tant bien que mal : le camion est tombé en panne.",
+     "en": "We managed, just about: the lorry broke down.",
+     "why": "« Tant bien que mal » is with difficulty, but done. « À juste titre » is with good reason, and « à bon escient » with good judgement."
+    },
+    {
+     "type": "reply",
+     "line": "Il a fini par dire oui ?",
+     "line_en": "Did he say yes in the end?",
+     "choices": [
+      "Oui, mais à contrecœur.",
+      "Oui, mais de bon cœur.",
+      "Oui, mais à coup sûr."
+     ],
+     "answer": "Oui, mais à contrecœur.",
+     "en": "Yes, but reluctantly.",
+     "why": "After « mais », you expect a reservation. « De bon cœur » is gladly, and « à coup sûr » is for sure."
+    },
+    {
+     "type": "build",
+     "en": "She stood in for a colleague at a moment's notice.",
+     "answer": "Elle a remplacé un collègue au pied levé.",
+     "accept": [
+      "Elle a remplacé au pied levé un collègue."
+     ],
+     "extra": [
+      "main"
+     ],
+     "why": "« Au pied levé » is without time to prepare. « À main levée » is another phrase: by a show of hands, or freehand."
+    },
+    {
+     "type": "build",
+     "en": "They arrived unexpectedly.",
+     "answer": "Ils sont arrivés à l'improviste.",
+     "extra": [
+      "imprévu"
+     ],
+     "why": "« À l'improviste » is fixed. « Imprévu » is an adjective (« une visite imprévue ») or a noun, « un imprévu », something you didn't expect."
+    },
+    {
+     "type": "translate",
+     "en": "He accepted reluctantly.",
+     "answer": "Il a accepté à contrecœur.",
+     "accept": [
+      "Il a accepté à regret.",
+      "Il a accepté du bout des lèvres.",
+      "Il a accepté à son corps défendant.",
+      "Il a accepté de mauvaise grâce.",
+      "Il a accepté de mauvais gré.",
+      "Il a accepté à reculons.",
+      "Il a accepté malgré lui.",
+      "Il a accepté à contre-cœur.",
+      "Il a accepté avec réticence.",
+      "Il a accepté contre son gré."
+     ],
+     "why": "He said yes, but he didn't want to. « À regret » and « de mauvaise grâce » fit too, and « à son corps défendant » is more formal."
+    }
+   ],
+   "families": [
+    "adverb phrases"
+   ],
+   "practice": {
+    "expressions": [
+     "du-bout-des-levres",
+     "a-contrecoeur",
+     "au-pied-leve",
+     "tant-bien-que-mal",
+     "a-tort-et-a-travers",
+     "a-juste-titre",
+     "sur-le-coup",
+     "apres-coup",
+     "a-coup-sur",
+     "bon-gre-mal-gre",
+     "a-bon-escient"
+    ]
+   }
+  },
+  {
    "id": "c1-slang",
    "level": "C1",
    "title": "Understand slang and verlan",
@@ -23929,6 +26314,280 @@
    "practice": {
     "topics": [
      "slang"
+    ]
+   }
+  },
+  {
+   "id": "c1-number-idioms",
+   "level": "C1",
+   "title": "Numbers that don't count",
+   "title_fr": "Les nombres qui ne comptent pas",
+   "goal": "Recognise the numbers French uses for a little, a lot, and never.",
+   "goal_fr": "Reconnaître les nombres qui veulent dire « un peu », « beaucoup » ou « jamais ».",
+   "tip": "Some French numbers aren't meant to be counted. « Deux » can be very little: « à deux pas » is a stone's throw away. « Quatre » is effort or excess: « se mettre en quatre » (to bend over backwards), « manger comme quatre » (to eat like a horse). « Trente-six » is any large number, often with impatience. No month has a thirty-sixth, so « tous les trente-six du mois » (familiar) is almost never.",
+   "words": [
+    "se-mettre-en-quatre",
+    "par-quatre-chemins",
+    "couper-les-cheveux-en-quatre",
+    "deux-temps-trois-mouvements",
+    "ni-une-ni-deux",
+    "trente-six-chandelles",
+    "trente-six-du-mois",
+    "quatre-cents-coups",
+    "sept-fois-sa-langue",
+    "tire-a-quatre-epingles"
+   ],
+   "phrases": [
+    {
+     "fr": "Ils se sont mis en quatre pour nous aider.",
+     "en": "They bent over backwards to help us."
+    },
+    {
+     "fr": "Elle n'y est pas allée par quatre chemins.",
+     "en": "She got straight to the point."
+    },
+    {
+     "fr": "Il coupe toujours les cheveux en quatre.",
+     "en": "He's always splitting hairs."
+    },
+    {
+     "fr": "Je n'ai fait ni une ni deux : j'ai réservé les billets.",
+     "en": "I didn't think twice: I booked the tickets."
+    },
+    {
+     "fr": "On se voit tous les trente-six du mois.",
+     "en": "We see each other once in a blue moon."
+    },
+    {
+     "fr": "Il n'y a pas trente-six solutions.",
+     "en": "There aren't many options."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Fast and slow",
+     "title_fr": "Vite ou lentement",
+     "text": "« En deux temps, trois mouvements » (familiar) is in no time. « Ne faire ni une ni deux » is to act without hesitating. At the other end, « tourner sept fois sa langue dans sa bouche » is to think before you speak, and « couper les cheveux en quatre » is to think too much.",
+     "examples": [
+      {
+       "fr": "En deux temps, trois mouvements, la table était mise.",
+       "en": "The table was laid in no time."
+      },
+      {
+       "fr": "Elle n'a fait ni une ni deux : elle a appelé la police.",
+       "en": "She didn't think twice: she called the police."
+      },
+      {
+       "fr": "J'aurais dû tourner sept fois ma langue dans ma bouche.",
+       "en": "I should have thought before I spoke."
+      }
+     ]
+    },
+    {
+     "title": "Thirty-six, a hundred, a thousand",
+     "title_fr": "Trente-six, cent, mille",
+     "text": "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is immaculately dressed. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ».",
+     "examples": [
+      {
+       "fr": "Je ne peux pas faire trente-six choses à la fois !",
+       "en": "I can't do a hundred things at once!"
+      },
+      {
+       "fr": "Je te l'ai dit cent fois.",
+       "en": "I've told you a hundred times."
+      },
+      {
+       "fr": "Mille mercis pour ton aide.",
+       "en": "A thousand thanks for your help."
+      },
+      {
+       "fr": "Il arrive au bureau tiré à quatre épingles.",
+       "en": "He turns up at the office immaculately dressed."
+      },
+      {
+       "fr": "Elle s'est mise sur son trente-six pour le souper.",
+       "en": "She got dressed to the nines for dinner. (Québec)"
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Farid",
+     "fr": "Tu vois encore tes amis du lycée ?",
+     "en": "Do you still see your friends from school?"
+    },
+    {
+     "speaker": "Claire",
+     "fr": "Tous les trente-six du mois. On a pourtant fait les quatre cents coups ensemble !",
+     "en": "Once in a blue moon. And yet we got up to all sorts of mischief together!"
+    },
+    {
+     "speaker": "Farid",
+     "fr": "Alors, invite-les. Il n'y a pas trente-six solutions.",
+     "en": "Then invite them. There's only one way to do it."
+    },
+    {
+     "speaker": "Claire",
+     "fr": "Chez moi ? Je vais encore me mettre en quatre pour tout le monde.",
+     "en": "At my place? I'll end up bending over backwards for everyone again."
+    },
+    {
+     "speaker": "Farid",
+     "fr": "Mais non. À deux, ce sera prêt en deux temps, trois mouvements.",
+     "en": "No, you won't. With two of us, it'll be ready in no time."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Nos hôtes se sont mis en ___ pour nous faire plaisir.",
+     "en": "Our hosts bent over backwards to please us.",
+     "choices": [
+      "quatre",
+      "deux",
+      "cent"
+     ],
+     "answer": "quatre",
+     "why": "« Se mettre en quatre » is to go to great lengths. « Se plier en quatre » says the same."
+    },
+    {
+     "type": "gap",
+     "fr": "Tu peux y aller à pied, c'est à ___ pas d'ici.",
+     "en": "You can walk there, it's a stone's throw from here.",
+     "choices": [
+      "deux",
+      "trente-six",
+      "mille"
+     ],
+     "answer": "deux",
+     "why": "« À deux pas » means very near, not two steps away. The other two are large numbers.",
+     "accept": [
+      "quelques",
+      "trois",
+      "quatre"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "Je ne vais pas y aller par quatre ___ : c'est non.",
+     "en": "I'll get straight to the point: it's no.",
+     "choices": [
+      "chemins",
+      "rues",
+      "détours"
+     ],
+     "answer": "chemins",
+     "why": "The idiom is « ne pas y aller par quatre chemins », and it's always negative."
+    },
+    {
+     "type": "gap",
+     "fr": "On ne le voit presque jamais : il vient tous les ___ du mois.",
+     "en": "We hardly ever see him: he comes once in a blue moon.",
+     "choices": [
+      "trente-six",
+      "trente",
+      "trente et un"
+     ],
+     "answer": "trente-six",
+     "why": "There are real thirtieths and thirty-firsts. The thirty-sixth never comes."
+    },
+    {
+     "type": "gap",
+     "fr": "En se cognant la tête, il a vu trente-six ___.",
+     "en": "When he banged his head, he saw stars.",
+     "choices": [
+      "chandelles",
+      "bougies",
+      "lampes"
+     ],
+     "answer": "chandelles",
+     "why": "« Une bougie » is today's word for a candle, but the idiom keeps the older « chandelle »."
+    },
+    {
+     "type": "reply",
+     "line": "Attends, il faut encore comparer la couleur des boutons.",
+     "line_en": "Wait, we still need to compare the colour of the buttons.",
+     "choices": [
+      "Arrête de couper les cheveux en quatre !",
+      "Arrête de te mettre en quatre !",
+      "Arrête de faire les quatre cents coups !"
+     ],
+     "answer": "Arrête de couper les cheveux en quatre !",
+     "en": "Stop splitting hairs!",
+     "why": "The buttons are a detail. « Se mettre en quatre » is to go out of your way for someone, and « faire les quatre cents coups » to get up to mischief."
+    },
+    {
+     "type": "reply",
+     "line": "Il a vraiment démissionné le jour même ?",
+     "line_en": "Did he really resign the very same day?",
+     "choices": [
+      "Oui, il n'a fait ni une ni deux.",
+      "Oui, il a tourné sept fois sa langue dans sa bouche.",
+      "Oui, il a coupé les cheveux en quatre."
+     ],
+     "answer": "Oui, il n'a fait ni une ni deux.",
+     "en": "Yes, he didn't think twice.",
+     "why": "He acted at once. The other two are about people who take their time or look at every detail."
+    },
+    {
+     "type": "build",
+     "en": "She always gets straight to the point.",
+     "answer": "Elle n'y va jamais par quatre chemins.",
+     "extra": [
+      "en"
+     ],
+     "why": "The idiom is always negative, and here « jamais » takes the place of « pas ». The small word is « y », not « en »."
+    },
+    {
+     "type": "build",
+     "en": "You should think before you speak.",
+     "answer": "Il faut tourner sept fois sa langue dans sa bouche.",
+     "accept": [
+      "Il faut tourner sa langue sept fois dans sa bouche."
+     ],
+     "extra": [
+      "dix"
+     ],
+     "why": "It's always seven times. The possessive follows the person: « tourne sept fois ta langue dans ta bouche »."
+    },
+    {
+     "type": "translate",
+     "en": "They bent over backwards for us.",
+     "answer": "Ils se sont mis en quatre pour nous.",
+     "accept": [
+      "Elles se sont mises en quatre pour nous.",
+      "Ils se sont pliés en quatre pour nous.",
+      "Elles se sont pliées en quatre pour nous.",
+      "Ils se sont coupés en quatre pour nous.",
+      "Elles se sont coupées en quatre pour nous.",
+      "Ils ont fait des pieds et des mains pour nous.",
+      "Elles ont fait des pieds et des mains pour nous."
+     ],
+     "why": "« Se mettre » takes « être » in the passé composé, and the participle agrees: « elles se sont mises en quatre ». « Se plier en quatre » says the same."
+    }
+   ],
+   "situations": [
+    "annoyance"
+   ],
+   "families": [
+    "number idioms"
+   ],
+   "after": [
+    "b1-numbers"
+   ],
+   "practice": {
+    "expressions": [
+     "se-mettre-en-quatre",
+     "par-quatre-chemins",
+     "couper-les-cheveux-en-quatre",
+     "deux-temps-trois-mouvements",
+     "ni-une-ni-deux",
+     "trente-six-chandelles",
+     "trente-six-du-mois",
+     "quatre-cents-coups",
+     "sept-fois-sa-langue",
+     "tire-a-quatre-epingles"
     ]
    }
   },
@@ -24850,6 +27509,293 @@
    "practice": {
     "topics": [
      "news"
+    ]
+   }
+  },
+  {
+   "id": "c1-news-idioms",
+   "level": "C1",
+   "title": "Idioms in the news",
+   "title_fr": "Les expressions de l'actualité",
+   "goal": "Follow the battle images of French news, and hear when one takes sides.",
+   "goal_fr": "Comprendre les images guerrières de l'actualité, et repérer celles qui prennent parti.",
+   "tip": "French news often tells politics as a siege. Someone who speaks up in a debate « monte au créneau », as if climbing to the battlements. An outcry is « une levée de boucliers », a raising of shields, and harsh critics « tirent à boulets rouges », with red-hot cannonballs. These suit any register. « Retourner sa veste » (to change sides) is familiar, and it takes sides itself: it accuses someone of changing out of self-interest.",
+   "words": [
+    "tirer-a-boulets-rouges",
+    "les-pendules-a-l-heure",
+    "retourner-sa-veste",
+    "porter-le-chapeau",
+    "au-pied-du-mur",
+    "etre-sur-la-sellette",
+    "tirer-son-epingle-du-jeu",
+    "faire-table-rase",
+    "coup-d-epee-dans-l-eau"
+   ],
+   "phrases": [
+    {
+     "fr": "La ministre est montée au créneau pour défendre la réforme.",
+     "en": "The minister stepped up to defend the reform."
+    },
+    {
+     "fr": "Le projet a provoqué une levée de boucliers.",
+     "en": "The plan caused an outcry."
+    },
+    {
+     "fr": "L'opposition tire à boulets rouges sur le budget.",
+     "en": "The opposition is laying into the budget."
+    },
+    {
+     "fr": "Le maire a voulu remettre les pendules à l'heure.",
+     "en": "The mayor wanted to set the record straight."
+    },
+    {
+     "fr": "Le directeur est sur la sellette depuis l'accident.",
+     "en": "The director has been in the hot seat since the accident."
+    },
+    {
+     "fr": "On l'accuse d'avoir retourné sa veste.",
+     "en": "He's accused of having changed sides."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Winning and losing",
+     "title_fr": "S'en sortir ou non",
+     "text": "« Tirer son épingle du jeu » is to come out of a hard situation well. « Un coup d'épée dans l'eau » (a sword thrust in the water) is an effort that changes nothing. « Mettre quelqu'un au pied du mur » is to force them to act, and « faire table rase du passé » is to start again from scratch.",
+     "examples": [
+      {
+       "fr": "Malgré la crise, l'entreprise a su tirer son épingle du jeu.",
+       "en": "In spite of the crisis, the company has managed to do well."
+      },
+      {
+       "fr": "Cette loi n'a été qu'un coup d'épée dans l'eau.",
+       "en": "This law turned out to be a wasted effort."
+      },
+      {
+       "fr": "Les syndicats ont mis la direction au pied du mur.",
+       "en": "The unions forced management's hand."
+      },
+      {
+       "fr": "La nouvelle équipe veut faire table rase du passé.",
+       "en": "The new team wants to wipe the slate clean."
+      }
+     ]
+    },
+    {
+     "title": "Talking without saying anything",
+     "title_fr": "Parler pour ne rien dire",
+     "text": "« La langue de bois » (wooden language) is the careful, empty talk of someone who avoids the question. You can « manier » or « pratiquer » it. Its opposite is « parler sans détour » or, in formal French, « sans ambages ».",
+     "examples": [
+      {
+       "fr": "Il manie la langue de bois à merveille.",
+       "en": "He's a master of waffle."
+      },
+      {
+       "fr": "Pas de langue de bois, s'il vous plaît : oui ou non ?",
+       "en": "No waffle, please: yes or no?"
+      },
+      {
+       "fr": "Elle a répondu sans détour.",
+       "en": "She gave a straight answer."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Maud",
+     "fr": "Tu as suivi le bras de fer entre la mairie et les commerçants ?",
+     "en": "Have you been following the standoff between the council and the shopkeepers?"
+    },
+    {
+     "speaker": "Idriss",
+     "fr": "Oui. L'adjoint au maire est monté au créneau hier soir.",
+     "en": "Yes. The deputy mayor stepped in last night."
+    },
+    {
+     "speaker": "Maud",
+     "fr": "Il soutenait les commerçants en mars ! Il a retourné sa veste ?",
+     "en": "He was backing the shopkeepers in March! Has he changed sides?"
+    },
+    {
+     "speaker": "Idriss",
+     "fr": "Disons qu'il ne veut pas porter le chapeau.",
+     "en": "Let's say he doesn't want to take the blame."
+    },
+    {
+     "speaker": "Maud",
+     "fr": "Et dès qu'on lui pose la question, c'est la langue de bois.",
+     "en": "And the moment anyone asks him about it, you get waffle."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Le Premier ministre est monté au ___ pour défendre son budget.",
+     "en": "The Prime Minister stepped up to defend his budget.",
+     "choices": [
+      "créneau",
+      "château",
+      "sommet"
+     ],
+     "answer": "créneau",
+     "why": "« Le créneau » is the gap in a castle wall from which soldiers defended it."
+    },
+    {
+     "type": "gap",
+     "fr": "L'annonce a suscité une ___ de boucliers.",
+     "en": "The announcement caused an outcry.",
+     "choices": [
+      "levée",
+      "montée",
+      "vague"
+     ],
+     "answer": "levée",
+     "why": "« Une levée de boucliers » is the set phrase, from « lever », to raise."
+    },
+    {
+     "type": "gap",
+     "fr": "C'est l'assistant qui a porté le ___, pas le ministre.",
+     "en": "It was the assistant who took the blame, not the minister.",
+     "choices": [
+      "chapeau",
+      "bouclier",
+      "manteau"
+     ],
+     "answer": "chapeau",
+     "why": "« Porter le chapeau » (familiar) is to take the blame, often for someone else."
+    },
+    {
+     "type": "gap",
+     "fr": "Depuis le scandale, la directrice est sur la ___.",
+     "en": "Since the scandal, the director has been in the hot seat.",
+     "choices": [
+      "sellette",
+      "touche",
+      "chaise"
+     ],
+     "answer": "sellette",
+     "why": "« La sellette » was the low stool where the accused sat to be questioned. « Être sur la touche » is to be sidelined."
+    },
+    {
+     "type": "gap",
+     "fr": "Elle a tenu à remettre les ___ à l'heure.",
+     "en": "She was keen to set the record straight.",
+     "choices": [
+      "pendules",
+      "montres",
+      "minutes"
+     ],
+     "answer": "pendules",
+     "why": "« Une pendule » is a clock. You could set « les montres » right too, but only the clocks make the idiom."
+    },
+    {
+     "type": "reply",
+     "line": "Le ministre a-t-il répondu à la question ?",
+     "line_en": "Did the minister answer the question?",
+     "choices": [
+      "Non, c'était de la langue de bois.",
+      "Non, c'était une levée de boucliers.",
+      "Non, c'était un coup d'épée."
+     ],
+     "answer": "Non, c'était de la langue de bois.",
+     "en": "No, it was just waffle.",
+     "why": "« La langue de bois » is careful talk that says nothing. « Une levée de boucliers » comes from many people at once, and « un coup d'épée » is a sword thrust."
+    },
+    {
+     "type": "reply",
+     "line": "Tiens, il défendait le contraire le mois dernier.",
+     "line_en": "Funny, he was defending the opposite last month.",
+     "choices": [
+      "Il a retourné sa veste.",
+      "Il a tiré son épingle du jeu.",
+      "Il a remis les pendules à l'heure."
+     ],
+     "answer": "Il a retourné sa veste.",
+     "en": "He's changed sides.",
+     "why": "« Tirer son épingle du jeu » is to come out of a difficult situation well, and « remettre les pendules à l'heure » is to correct what was said."
+    },
+    {
+     "type": "build",
+     "en": "The opposition is laying into the budget.",
+     "answer": "L'opposition tire à boulets rouges sur le budget.",
+     "accept": [
+      "L'opposition tire sur le budget à boulets rouges."
+     ],
+     "extra": [
+      "balles"
+     ],
+     "why": "« Un boulet » is a cannonball. « Une balle » is a bullet, and nobody heats those until they glow."
+    },
+    {
+     "type": "build",
+     "en": "The government is being forced to act.",
+     "answer": "Le gouvernement est au pied du mur.",
+     "extra": [
+      "bas"
+     ],
+     "why": "At the foot of the wall, all you can do is act. « Être dos au mur » is a little different: there's no way to retreat."
+    },
+    {
+     "type": "translate",
+     "en": "The plan caused an outcry.",
+     "answer": "Le projet a provoqué une levée de boucliers.",
+     "accept": [
+      "Le projet a suscité une levée de boucliers.",
+      "Le projet a déclenché une levée de boucliers.",
+      "Le projet a entraîné une levée de boucliers.",
+      "Le projet a causé une levée de boucliers.",
+      "Le plan a provoqué une levée de boucliers.",
+      "Le plan a suscité une levée de boucliers.",
+      "Le plan a déclenché une levée de boucliers.",
+      "Le plan a entraîné une levée de boucliers.",
+      "Le plan a causé une levée de boucliers.",
+      "Le projet a provoqué un tollé.",
+      "Le projet a provoqué un tollé général.",
+      "Le projet a suscité un tollé.",
+      "Le projet a suscité un tollé général.",
+      "Le projet a déclenché un tollé.",
+      "Le projet a déclenché un tollé général.",
+      "Le projet a soulevé un tollé.",
+      "Le projet a soulevé un tollé général.",
+      "Le projet a causé un tollé.",
+      "Le projet a causé un tollé général.",
+      "Le plan a provoqué un tollé.",
+      "Le plan a provoqué un tollé général.",
+      "Le plan a suscité un tollé.",
+      "Le plan a suscité un tollé général.",
+      "Le plan a déclenché un tollé.",
+      "Le plan a déclenché un tollé général.",
+      "Le plan a soulevé un tollé.",
+      "Le plan a soulevé un tollé général.",
+      "Le plan a causé un tollé.",
+      "Le plan a causé un tollé général."
+     ],
+     "why": "Many people protest at once, like soldiers raising their shields together. « Un tollé » is a close synonym."
+    }
+   ],
+   "situations": [
+    "opinion"
+   ],
+   "families": [
+    "news and society",
+    "object idioms",
+    "clothes idioms"
+   ],
+   "after": [
+    "b2-news"
+   ],
+   "practice": {
+    "expressions": [
+     "tirer-a-boulets-rouges",
+     "les-pendules-a-l-heure",
+     "retourner-sa-veste",
+     "porter-le-chapeau",
+     "au-pied-du-mur",
+     "etre-sur-la-sellette",
+     "tirer-son-epingle-du-jeu",
+     "faire-table-rase",
+     "coup-d-epee-dans-l-eau"
     ]
    }
   },
@@ -26459,6 +29405,266 @@
     "irruption-eruption",
     "collision-collusion"
    ]
+  },
+  {
+   "id": "c2-one-phrase-words",
+   "level": "C2",
+   "title": "Words that live in one phrase",
+   "title_fr": "Les mots d'une seule expression",
+   "goal": "Recognise old words that survive in set phrases, and use those phrases in the right register.",
+   "goal_fr": "Reconnaître des mots anciens qui survivent dans des locutions, et employer celles-ci dans le bon registre.",
+   "tip": "Some words, or meanings of words, survive in a single phrase. In « avoir maille à partir », « maille » is an old coin of the lowest value and « partir » still means to share: nobody can split such a coin, so people quarrel. « Escient » lives on in « à bon escient », « ambages » in « sans ambages », « insu » in « à l'insu de ». You can't use these words elsewhere, so learn the whole phrase. Most belong to careful or written French.",
+   "words": [
+    "maille-a-partir",
+    "sans-ambages",
+    "a-bon-escient",
+    "a-l-insu-de",
+    "jeter-son-devolu-sur",
+    "faire-fi-de",
+    "faire-amende-honorable",
+    "de-guerre-lasse",
+    "avoir-voix-au-chapitre",
+    "de-charybde-en-scylla",
+    "tant-s-en-faut"
+   ],
+   "phrases": [
+    {
+     "fr": "Il a eu maille à partir avec le fisc.",
+     "en": "He had a run-in with the tax authorities."
+    },
+    {
+     "fr": "Elle nous a répondu sans ambages.",
+     "en": "She answered us plainly."
+    },
+    {
+     "fr": "Les stagiaires n'ont pas voix au chapitre.",
+     "en": "The interns have no say in the matter."
+    },
+    {
+     "fr": "De guerre lasse, il a fini par signer.",
+     "en": "Worn down at last, he ended up signing."
+    },
+    {
+     "fr": "Le journal a dû faire amende honorable.",
+     "en": "The newspaper had to apologise publicly."
+    },
+    {
+     "fr": "Ils ont jeté leur dévolu sur une ferme en ruine.",
+     "en": "They set their hearts on a ruined farm."
+    }
+   ],
+   "sections": [
+    {
+     "title": "Where they come from",
+     "title_fr": "D'où elles viennent",
+     "text": "The law and the Church left many of them. « L'amende honorable » was a public confession of a crime. « Le chapitre » is the assembly of monks or canons, where some had a voice and others hadn't. « Fi ! » was a cry of disgust, and « faire fi de » is to treat something as if it were worth nothing.",
+     "examples": [
+      {
+       "fr": "Faisant fi des conseils de son avocat, elle a tout avoué.",
+       "en": "Disregarding her lawyer's advice, she confessed to everything."
+      },
+      {
+       "fr": "Dans cette famille, les enfants ont voix au chapitre.",
+       "en": "In this family, the children have a say."
+      },
+      {
+       "fr": "Le producteur a jeté son dévolu sur un roman inconnu.",
+       "en": "The producer set his sights on an unknown novel."
+      }
+     ]
+    },
+    {
+     "title": "What still changes",
+     "title_fr": "Ce qui varie encore",
+     "text": "The old word is frozen, but the possessive around it isn't: « à mon insu », « à leur insu », « à son corps défendant » (against his or her will). « De guerre lasse » and « sans ambages » never change. « Tant s'en faut » (far from it) usually follows a negative.",
+     "examples": [
+      {
+       "fr": "On l'a filmé à son insu.",
+       "en": "He was filmed without his knowledge."
+      },
+      {
+       "fr": "Elles ont témoigné à leur corps défendant.",
+       "en": "They testified against their will."
+      },
+      {
+       "fr": "Il n'est pas naïf, tant s'en faut.",
+       "en": "He isn't naive, far from it."
+      }
+     ]
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "Hélène",
+     "fr": "Finalement, vous avez vendu la maison de famille ?",
+     "en": "So, did you sell the family house in the end?"
+    },
+    {
+     "speaker": "Antoine",
+     "fr": "Oui, de guerre lasse. Mon frère avait maille à partir avec tous les voisins.",
+     "en": "Yes, we gave in. My brother was at odds with all the neighbours."
+    },
+    {
+     "speaker": "Hélène",
+     "fr": "Et votre sœur, qu'en pense-t-elle ?",
+     "en": "And what does your sister think of it?"
+    },
+    {
+     "speaker": "Antoine",
+     "fr": "Elle nous en veut : nous avions choisi l'acheteur à son insu.",
+     "en": "She's angry with us: we'd chosen the buyer without her knowledge."
+    },
+    {
+     "speaker": "Hélène",
+     "fr": "Aïe. Il va falloir faire amende honorable.",
+     "en": "Ouch. You'll have to admit you were wrong."
+    }
+   ],
+   "exercises": [
+    {
+     "type": "gap",
+     "fr": "Dans sa jeunesse, il a eu ___ à partir avec la justice.",
+     "en": "In his youth, he had a run-in with the law.",
+     "choices": [
+      "maille",
+      "paille",
+      "médaille"
+     ],
+     "answer": "maille",
+     "why": "« Maille » here isn't a stitch but a coin of the Middle Ages, worth half a « denier »."
+    },
+    {
+     "type": "gap",
+     "fr": "Je vous le dis sans ___ : ce projet est mauvais.",
+     "en": "I'll tell you plainly: this is a bad plan.",
+     "choices": [
+      "ambages",
+      "bagages",
+      "ombrages"
+     ],
+     "answer": "ambages",
+     "why": "« Ambages », roundabout talk, is only used today in « sans ambages ».",
+     "accept": [
+      "détour",
+      "détours",
+      "fard",
+      "circonlocutions"
+     ]
+    },
+    {
+     "type": "gap",
+     "fr": "L'argent public doit être dépensé à bon ___.",
+     "en": "Public money must be spent wisely.",
+     "choices": [
+      "escient",
+      "conscient",
+      "patient"
+     ],
+     "answer": "escient",
+     "why": "« Escient » comes from the Latin verb for to know. It only appears in « à bon escient » and a few phrases like it."
+    },
+    {
+     "type": "gap",
+     "fr": "De guerre ___, il a accepté leur offre.",
+     "en": "Worn down at last, he accepted their offer.",
+     "choices": [
+      "lasse",
+      "las",
+      "basse"
+     ],
+     "answer": "lasse",
+     "why": "« Lasse » stays feminine even when a man gives in. The phrase never changes."
+    },
+    {
+     "type": "gap",
+     "fr": "Elle a jeté son ___ sur un petit appartement près du port.",
+     "en": "She set her heart on a small flat near the harbour.",
+     "choices": [
+      "dévolu",
+      "révolu",
+      "voulu"
+     ],
+     "answer": "dévolu",
+     "why": "« Jeter un dévolu » once meant claiming a Church post whose holder had no right to it. « Révolu » means over, past."
+    },
+    {
+     "type": "reply",
+     "line": "Pourquoi n'as-tu rien dit à la réunion ?",
+     "line_en": "Why didn't you say anything at the meeting?",
+     "choices": [
+      "Je n'y ai pas voix au chapitre.",
+      "Je n'y ai pas maille à partir.",
+      "Je n'y fais pas amende honorable."
+     ],
+     "answer": "Je n'y ai pas voix au chapitre.",
+     "en": "I have no say in it.",
+     "why": "« Avoir maille à partir avec quelqu'un » is to be at odds with them, and « faire amende honorable » is to admit that you were wrong."
+    },
+    {
+     "type": "reply",
+     "line": "Tu as quitté cet appartement humide pour un autre, encore pire ?",
+     "line_en": "You left that damp flat for another one that's even worse?",
+     "choices": [
+      "Oui, je suis tombé de Charybde en Scylla.",
+      "Oui, j'ai fait amende honorable.",
+      "Oui, j'y ai voix au chapitre."
+     ],
+     "answer": "Oui, je suis tombé de Charybde en Scylla.",
+     "en": "Yes, out of the frying pan into the fire.",
+     "why": "Charybdis and Scylla were two sea monsters: whoever escaped one met the other."
+    },
+    {
+     "type": "build",
+     "en": "He organised everything without his parents' knowledge.",
+     "answer": "Il a tout organisé à l'insu de ses parents.",
+     "extra": [
+      "inconnu"
+     ],
+     "why": "« Insu » holds the « su » of « savoir »: his parents didn't know. « Inconnu » is unknown, or a stranger."
+    },
+    {
+     "type": "build",
+     "en": "The minister brushes the criticism aside.",
+     "answer": "Le ministre fait fi des critiques.",
+     "extra": [
+      "fin"
+     ],
+     "why": "« Fi » is the old cry of disgust, and it takes no article. « Fin » is an end."
+    },
+    {
+     "type": "translate",
+     "en": "The interns have no say in the matter.",
+     "answer": "Les stagiaires n'ont pas voix au chapitre.",
+     "accept": [
+      "Les stagiaires n'ont pas leur mot à dire.",
+      "Les stagiaires n'ont pas leur mot à dire là-dessus.",
+      "Les stagiaires n'ont pas leur mot à dire à ce sujet.",
+      "Les stagiaires n'ont aucune voix au chapitre."
+     ],
+     "why": "« Voix » has no article: « avoir voix au chapitre ». « Ne pas avoir son mot à dire » is the everyday way to say it."
+    }
+   ],
+   "families": [
+    "formal phrases"
+   ],
+   "after": [
+    "c1-register"
+   ],
+   "practice": {
+    "expressions": [
+     "maille-a-partir",
+     "sans-ambages",
+     "a-bon-escient",
+     "a-l-insu-de",
+     "jeter-son-devolu-sur",
+     "faire-fi-de",
+     "faire-amende-honorable",
+     "de-guerre-lasse",
+     "avoir-voix-au-chapitre",
+     "de-charybde-en-scylla",
+     "tant-s-en-faut"
+    ]
+   }
   },
   {
    "id": "c2-older-french",

@@ -29,13 +29,13 @@ Only one direction of a word is studied per day, so one card doesn't give away t
 - A word isn't introduced if its other direction is already in the session, or was introduced or reviewed earlier that day.
 - When both directions are studied, new cards take turns: a word already met in the other direction, then a word not met yet. Neither waits behind a long list of the other. With one new card a day, each gets a day in turn.
 
-Two cards that name each other's word (`card` on a variant or synonym, such as *week-end* and *fin de semaine*) don't start on one day, nor does one start on a day the other was studied. The second goes behind the day's other new cards, so the day has as many new cards as before. A word the learner asked for keeps its place, unless they asked for both, as with the words of a lesson that teaches the pair. Easier words mixed into a session follow the same rule.
+Two cards that name each other's word (`card` on a variant or synonym, such as *week-end* and *fin de semaine*) don't start on one day, nor does one start on a day the other was studied. The second goes behind the day's other new cards, so the day has as many new cards as before. A word the learner asked for keeps its place, unless they asked for both, as with the words of a lesson that teaches the pair. Easier words mixed into a session follow the same rule, and give way to a word asked for.
 
 ### When there are fewer new cards
 
 - **Pause new cards while reviews are waiting** (`pauseNewWhenBehind`) is on by default. There are then no new cards on a day when more review words are due than the review limit leaves room for (`StudyRepository.observeBehind`), so a backlog shrinks instead of growing. Today's count follows the same rule and says why. A session started from the Topics screen, or with the button for new cards on Today, still gets its new cards. After a break they can wait longer ([After a break](#after-a-break)).
 - Only a card seen for the first time counts against the allowance. A word sorted as Not sure or I know it was never introduced, so its later reviews don't use up new cards.
-- If **Mix easier words into new cards** is on, up to `easierPerDay` of the day's places go to unsorted easier words. They come from the same pool as the sorting screen, in the same order. One answered Again gets a priority, so its card in the other direction follows (Undo takes that back too).
+- If **Mix easier words into new cards** is on, up to `easierPerDay` of the day's places go to unsorted easier words, and at least a third of the day is left for other words. They come from the same pool as the sorting screen, in the same order. One answered Again gets a priority, so its card in the other direction follows (Undo takes that back too).
 
 A session started from the Topics screen is limited to that topic's cards. It gets what is left of the daily allowance, and 10 new cards when that is less (`TOPIC_SESSION_NEW`).
 
@@ -59,6 +59,7 @@ Within that, **New card order** (`Settings.newCardOrder`) decides.
 - Words come by frequency rank. The first phrases and the numbers have a rank of their own, in the order [CONTENT.md](CONTENT.md) gives. Entries without a rank come in a fixed shuffled order taken from their row number, not alphabetically.
 - The mix counts the words and expressions the learner has already started at each level (`CardDao.startedByLevel`), so it carries on across sessions. A learner who is behind on expressions gets one at once and then the usual mix.
 - A learner at A1 who has started no words opens with eight cards of the core deck (`OPENING_PHRASES`), its first phrases and numbers in turn. They are lent from the mix, so the other words then come alone until it has caught up.
+- That learner's first words are those of `OPENING_WORDS`, about forty with people, food, and places among the verbs. After as many words the order is by frequency. Topics put first, or a routine without the frequency deck, leave these out.
 
 **Random within each level** (`Random`) shuffles each level's cards together.
 
@@ -83,7 +84,12 @@ A lesson's key phrases are cards too, and so are the right examples of each Comm
 - An update of the sentences deck adds only the sentences it brings to passed lessons, in the same transaction as the deck itself, so an update cut short leaves neither (`addNewLessonSentences`). One that was there before and isn't among the new cards was taken out with **Exclude it again**, or its lesson passed with the setting off, and stays out.
 - With the setting off, `CardDao.fresh` and `observeFreshCount` start no sentence cards (`sentences = false`). The queued ones keep their priority for when it's back on.
 
-Sentences take at most a third of the day's new cards (`StudyRepository.SENTENCE_SHARE`), so a day of lessons doesn't hold back new words for days. Queued sentences sort ahead of ordinary words in `CardDao.fresh`, whose result is limited. When the cards asked for may have filled it, `buildSession` reads the words again without sentences and puts the ones not yet in after the first rows.
+Sentences take at most a third of the day's new cards (`StudyRepository.SENTENCE_SHARE`), counting those started earlier in the day, so a day of lessons doesn't hold back new words for days. When no words are left, as with a level finished, sentences fill the day.
+
+- They are taken off the top and spread between the words, and the two directions take turns with what is left. Otherwise the sentences, which are cards not met yet, would use up the turns of the new words.
+- With one or two new cards a day, there is a sentence every few days. Listening cards make three directions, so a new word has its turn every third day too, and the sentence's day moves along so the two don't always meet.
+
+Queued sentences sort ahead of ordinary words in `CardDao.fresh`, whose result is limited. When the cards asked for may have filled it, `buildSession` reads the words again without sentences and puts the ones not yet in after the first rows.
 
 `AnswerChecker.checkSentence` checks a typed sentence word for word and ignores punctuation. It reads « 19h30 » and « 19:30 » as « 19 h 30 », and « 1000 » or « 1,000 » as « 1 000 ». The entry's `synonyms`, the lesson's other accepted translations and the other forms from `tools/sentence_*.tsv`, count in full. A typo makes the answer close, but only when its figures are the card's: « 9 h 30 » for « 8 h 30 » is wrong. The answer underlines the typed words that differ (`SentenceDiff`).
 
@@ -92,7 +98,7 @@ Sentences take at most a third of the day's new cards (`StudyRepository.SENTENCE
 A card in the direction `Direction.Listening` (`audio_fr` in backups) plays the French and asks for its meaning, or for the French itself when the learner answers by typing. The setting **Listening cards** (`listeningCards`, key `listening_cards`) is off by default, and the direction is in `Settings.studyDirections` only while it is on.
 
 - Turning it on calls `StudyRepository.addListeningCards`, which gives every entry one. The new card takes the flag and priority of the word's French to English card, except Not sure, which is about the word's first card. While the setting stays on, a deck update, a restore, or a new card of the learner's own adds them again. Turning it off keeps them, with their progress.
-- `CardDao.fresh` offers a word's listening card only once another of its cards was started on an earlier study day, by being introduced or sorted in Easier words, and has no flag. For a word sorted as Not sure, that means once it has settled. The easier words mixed into a session never include one.
+- `CardDao.fresh` offers a word's listening card only once another of its cards was started on an earlier study day, by being introduced or sorted in Easier words, and has no flag. For a word sorted as Not sure, that means once it has settled. Marking a word Not sure leaves a listening card nobody has heard yet as it is. The easier words mixed into a session never include one.
 - **Can't listen? Show the word** on the card shows the text for that one answer.
 - Some words sound like others. The list is in `homophones.json`, read through `AnswerWords.homophones` only when a session has listening cards. The card says so, with the word's part of speech, and the answer lists the others. In dictation, `AnswerChecker.checkHeard` counts one of them as heard right (`Verdict.SameSound`). A word spelled like another listed card, such as *avoir* the verb and the noun, gets the same line (`AnswerWords.spelledLikeAnother`).
 - The voice reads a card without its notation (`Punctuation.spoken`, used by `Speaker.speakable`). The checker takes an answer typed that way, so *ami, amie* and *parler à quelqu'un* are heard right for *ami / amie* and *parler à qqn*. Dictation asks for the article only when **Nouns with un or une** has it spoken.

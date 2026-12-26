@@ -25,7 +25,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### A word's page
 
 - Synonyms and opposites that have a card of their own open it when you tap them. **Back** goes one page at a time, and after several words a button takes you straight back to where you started. On a tablet or computer, the word you open stays beside the list.
-- The page shows the constructions and expressions that use the word, such as « avoir besoin de » on the page of « besoin ». An expression's page leads to its main words, its families, and the lessons that practise it.
+- The page shows the constructions, linking words, and expressions that use the word, such as « avoir besoin de » on the page of « besoin ». An expression's page leads to its main words, its families, and the lessons that practise it.
 - The page also leads to the word's topics and to any common mistake about it. From a verb, you can go on to practice on that verb, and from a grammar word to its grammar points.
 - The other words under **Easily mixed up** open their own page.
 - Synonyms, opposites, and examples now come before the sentences from lessons and texts, so you see them without scrolling.
@@ -39,33 +39,12 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The words you looked up lately are listed in Browse and in the search. They stay for one week. You can also keep them until you clear them, or not at all, and you can remove one word or all of them. The list stays on your device and is never in a backup.
 - The search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » at or near the top. They used to come after every card that held the English word.
 - You can search for a phrase as you say it, such as « casser les pieds à quelqu'un » or « ne jamais ». An expression you type in full comes before the words in it.
-- English plurals and other spellings find their word too: "wolves" finds « loup », and "check" finds « chèque ».
+- « Rendez vous », « week end », and « aujourdhui » find « rendez-vous », « week-end », and « aujourd'hui ». English plurals and other spellings find their word too: "wolves" finds « loup », and "check" finds « chèque ». So does a noun with "a" or "the" in front.
+- The name of a grammar point, such as « subjonctif », shows the point before the constructions named after it. "Proverbs" leads to the proverbs.
+- A card of your own that you make while the word list is open is found by its other forms at once.
 - The search finds topics by their name or by what is in them, such as "pharmacy".
 - A topic's page also has its lessons and reading texts, and many more texts have their topics. A topic under a reading text opens that page. It used to start a study session.
 - Lessons, common mistakes, and the end of a reading text lead to the grammar they show. In a situation, other ways to say something open their card.
-- A word's page leads to its topics, and a verb's to practice on that verb.
-- A word's page shows the constructions, linking words, and expressions that use it, such as « avoir besoin de » on the page of « besoin ». With many of them, the first few show and a button brings the rest. An expression's page leads to its main words.
-- Under **Easily mixed up**, the other words open their own page.
-- When there is a common mistake about a word, the word's page leads to it, and the mistake's page leads to its words. A grammar word's page leads to its grammar points and common mistakes too, and they lead back to it.
-
-### Browse and search
-
-- Expressions have a place of their own in Browse and in the search, with set phrases, constructions, and linking words to choose from.
-- Every expression belongs to one or more families, such as animals, the body, feelings, or work and money. In Browse, choose **Expressions** and then a family to see only its expressions, with the lessons that teach them.
-- Constructions have families too, by what they do, such as must and should, comparing, or if and although.
-- **Expressions and idioms** and **Constructions** can practise one family. Open it with **Practise** from the family in Browse, or pick a family under **Change**. If few are at your level, phrases from the nearest levels join in.
-- Once you've finished a lesson on expressions or constructions, it leads to their families in Browse.
-- The page of an expression, a construction, or a linking word leads to the lessons that practise it, their grammar, and its families.
-- The search finds small words by their meaning. "But", "with", and "because" show « mais », « avec », and « parce que » first or nearly so. They used to come after every card that held the English word.
-- « Rendez vous », « week end », and « aujourdhui » find « rendez-vous », « week-end », and « aujourd'hui ». An English noun is found with "a" or "the" in front, such as "a book".
-- The search for the name of a grammar point, such as « subjonctif », shows the point before the constructions named after it. "Proverbs" leads to the proverbs.
-- A card of your own that you make while the word list is open is found by its other forms at once, and a page left behind by a card you've deleted closes.
-- On the page of a level, **Clear all** stays on the level and keeps the most common words first.
-- You can search for a phrase as you say it, such as « casser les pieds à quelqu'un » or « ne jamais ». An expression you type in full comes before the words in it, even without its article, « se », or « à quelqu'un ».
-- The search also finds words by an English plural, such as "wolves", and by another spelling: "check", "practice", and "meter" find « chèque », « pratiquer », and « mètre ».
-- The search finds topics too, by their name or by what is in them, such as "pharmacy".
-- « En » and other small words that the search left out are listed again, and « ne… guère » is listed once.
-- The words you looked up lately are listed in Browse and in the search, so you can go back to them or add them to your cards. They stay for one week. You can keep them until you clear them, or not at all, and remove one word or all of them. The list stays on your device.
 - In **Progress**, the number of words you know and each level open the words they count.
 - « En » and other small words that the word list left out are back, and « ne… guère » is listed once.
 - The word list keeps room for its words on a phone held sideways and with very large text.
@@ -88,9 +67,15 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 ### Studying and practice
 
 - At the end of a study session, OuiLearn can suggest a text at your level that uses some of the words you've just studied.
-- An answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ».
+- An answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ». The English meaning of the opposite is wrong too, such as "normal" for « anormal ». It used to count as almost right.
 - When you mix up two words such as « poivre » and « poivron », the answer says what tells them apart. It now does so for 27 more groups of words.
 - Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
+- Sentences from lessons no longer take the place of new words. When many of them were waiting, a day could have hardly a word you hadn't met.
+- If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs.
+- With few new cards a day, or with **Light** chosen in setup, more of the new words are at your own level. Easier words could take every place.
+- Marking a word **Not sure** no longer brings its listening card before you have studied the word.
+- When more than a few cards are still to come back, a session offers a short break. It used to say that you were almost done.
+- A session left open until the next day offers the new day's cards.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer. If that topic is set to come first, its new words come before the others again.
 - **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
 - **Conjugation** also asks about verbs used only with « se », such as « se réfugier ». At A1 it starts with the present, the futur proche, and the passé récent. The passé composé joins at A2, with its lessons. The tenses you picked yourself stay.
@@ -118,12 +103,11 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### Cards from a list
 
-- In Browse, choose **Add a card**, then **Make cards from a list**. Paste the list, or open a text or CSV file. Each line has one word, with its English after an equals sign or a tab. On Android, you can also share a list to OuiLearn from another app.
+- In Browse, choose **Add a card**, then **Make cards from a list**. Paste the list, or open a text or CSV file. Each line has one word, with its English after an equals sign or a tab. On Android, you can also share a list or a CSV file to OuiLearn from another app.
 - You see the card each line gives before anything is added. If OuiLearn has a card for the word, you get that card. If not, the word becomes a card of your own.
 - OuiLearn asks you when several cards fit, when your English differs from the card, or when a word is close to one it knows. Lines it can't use are listed with the reason.
 - The words of a list come before other new words. A word you add from a lesson or a text still goes ahead of a long list.
 - The list is kept in **My notes**, where you can practise its words on their own. **Undo** takes the whole list back.
-- On Android, a list shared from another app, also as a CSV file, can become cards as well as a note.
 
 ### Explicit meanings
 
@@ -135,39 +119,6 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - More neutral meanings are on their cards and always show, such as « les règles » and « faire l'amour ».
 
 ### Backups and export
-### Studying and lessons
-
-- Ten more everyday texts to read, from beginner to intermediate (CEFR levels A1–B1), set in France and in Québec: a café menu, the way to a friend's home, a week at a sports centre, a note about a sick child, a late train, a flat to visit, a sweater to exchange, a job application, a notice about sorting rubbish, and a week without a phone.
-- Twelve new lessons are about expressions, one at B1, seven at B2, three at C1, and one at C2: proverbs, moods, work and money, love and quarrels, character, food, the body, weather and colours, saying how something was done, numbers, the news, and old words that live in one phrase. Each has a conversation and exercises, and leads to practice on its expressions.
-- A grammar point's page has **Practise this point**, a round of questions from its lessons and common mistakes. Your lesson scores stay as they are.
-- At the end of a study session, OuiLearn suggests a reading text at your level that uses some of the words you've just studied, when it has one you haven't read.
-- A typed answer is wrong when it is a word the card lists as its opposite, even one only a letter or two away, such as « décélérer » for « accélérer ».
-- A typed English answer that is the meaning of the opposite, such as "normal" for « anormal », is wrong. It used to count as almost right.
-- Sentences from lessons no longer take the place of new words. Before, a day with many of them waiting could have hardly a word you hadn't met.
-- If you start as a beginner, your first forty words include people, food, and places as well as the most common verbs.
-- With few new cards a day, or **Light** chosen in setup, more of the new words are at your own level. Easier words could take every one of them.
-- Marking a word **Not sure** no longer brings its listening card before you have studied the word.
-- When more than a few cards are still to come back, a session offers a short break. It used to say that you were almost done.
-- A session left open until the next day offers the new day's cards.
-- Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
-- British spelling covers many more words, such as "synchronise".
-- **Today** no longer promises more new cards than a session holds near the end of a level.
-- Topics hold about twice as many words and expressions, all from the word list. Your progress on them counts already, so a topic you had finished may have new words to offer. If it is set to come first, its new words come before the others again.
-- **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
-- **Conjugation** also asks about verbs used only with « se », such as « se réfugier » and « se bagarrer ».
-- **Linking words** has six more, such as « car », « concernant », and « auparavant ». Situations have about 70 more things to say.
-- Listening cards and dictation know about 40 more words that sound like another, such as « né » and « nez ».
-- When you mix up two words such as « poivre » and « poivron » or « rendre » and « retourner », the answer says what tells them apart, for 27 more groups of words.
-- A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
-- A clock that had been set ahead no longer holds words back.
-- **About OuiLearn** says which part of the content was written for OuiLearn, and links to [a page](docs/LICENSING.md) that shows which licence covers what and how to credit what you reuse. A file exported to Anki names its sources and licence too.
-- Some inaccuracies in the lessons, the grammar points, the common mistakes, and the reading texts are fixed. The phrase trainers no longer offer a wrong choice that would also fit.
-- The explanations in the lessons, the common mistakes, and the notes on the reading texts are clearer. More exercises explain their answer, and more right answers are accepted.
-- In lessons and **Common mistakes**, a filled gap no longer leaves a space after an apostrophe, as in « d'accord ».
-- Tapping a word opens the right card in more sentences, such as « dure » in « le film dure deux heures » and « seconde » in « une seconde chance ».
-- A tap also opens a construction in the feminine, in the plural, in other persons and tenses, or in a question, such as « elle est contente de », « il lui arrivait de », and « avez-vous l'intention de ». Ordinary words that only look like one keep their own card.
-
-### Backups
 
 - Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
 - **Reset OuiLearn** says that it deletes your texts and routines too, and leaves nothing you wrote in the app's files.
@@ -182,7 +133,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 - **Settings** says so when reminders are on but notifications are turned off for OuiLearn.
 - On Android, listening says why it stopped when a call or another app is using the sound.
-- On Android, a text file or a list saved as a CSV file can be shared to OuiLearn from another app. If a file is empty or can't be read, OuiLearn says so.
+- On Android, a text file can be shared to OuiLearn from another app. If a file is empty or can't be read, OuiLearn says so.
 - The **Look up** shortcut, and a word shared from another app, open the search also when Android had closed OuiLearn in the background. It used to open on the page it was on before.
 - The reminder leaves the notifications when you open OuiLearn.
 - With **Keep the screen on while studying**, looking up a word from another app no longer keeps the screen on for longer than it should.

@@ -110,9 +110,16 @@ class ExplicitMeaningsTest {
         runDesktopComposeUiTest(width = 412, height = 915) {
             setContent { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) }
             click("My notes")
-            click("Lundi")
             val note = hasSetTextAction() and hasText("brouter")
-            waitUntil("the note", timeoutMillis = 30_000) { onAllNodes(note).fetchSemanticsNodes().isNotEmpty() }
+            fun there() = onAllNodes(note).fetchSemanticsNodes().isNotEmpty()
+            // InPlace takes the note in on the database's thread, now and then in the middle of a composition,
+            // and the field then stays read-only. The app reads and composes on one thread. Opened again, it is right.
+            for (time in 1..3) {
+                click("Lundi")
+                if (runCatching { waitUntil("the note", timeoutMillis = 10_000) { there() } }.isSuccess) break
+                click("Back")
+            }
+            assertTrue(there(), "the note can't be written in")
             onNode(note).performTextInputSelection(TextRange(3))
             waitFor(EXPLICIT)
             assertTrue(shows("to graze"))

@@ -266,6 +266,13 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         return false
     }
 
+    /** What [phraseMeanings] finds: [whole] with the words in the brackets, and [shortened] without them. */
+    class PhraseMeanings(val whole: List<String>, val shortened: List<String>) {
+        internal companion object {
+            val None = PhraseMeanings(emptyList(), emptyList())
+        }
+    }
+
     companion object {
         /** The [rank] of a meaning the query is another form of: after what matches as it is typed, and before what only starts with the letters. */
         const val OTHER_FORM = 2
@@ -375,16 +382,21 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
         /**
          * The meanings with a bracket that [field] lists, as they are typed: "to do (someone) a favour" is "to do
-         * someone a favour", or without what the bracket holds, unless [whole], "to do a favour". The others are
-         * found in the search text as they are.
+         * someone a favour", or "to do a favour" without what the bracket holds. The others are found in the
+         * search text as they are.
          */
-        fun phraseMeanings(field: String, whole: Boolean): List<String> =
-            if ('(' !in field) {
-                emptyList()
-            } else {
-                normalize(field, strictAccents = true).split(BETWEEN_MEANINGS).filter { '(' in it }
-                    .mapNotNull { readings(it)[if (whole) 1 else 0].tidy()?.takeIf { reading -> ' ' in reading } }
+        fun phraseMeanings(field: String): PhraseMeanings {
+            if ('(' !in field) return PhraseMeanings.None
+            val whole = ArrayList<String>(2)
+            val shortened = ArrayList<String>(2)
+            for (meaning in normalize(field, strictAccents = true).split(BETWEEN_MEANINGS)) {
+                if ('(' !in meaning) continue
+                val (short, long) = readings(meaning).map { it.tidy()?.takeIf { reading -> ' ' in reading } }
+                long?.let(whole::add)
+                short?.let(shortened::add)
             }
+            return PhraseMeanings(whole, shortened)
+        }
 
         /** [text] without what its brackets hold, then with it. */
         private fun readings(text: String): List<String> =

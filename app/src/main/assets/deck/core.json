@@ -27651,6 +27651,33 @@
    ]
   },
   {
+   "id": "point-de-vue",
+   "type": "word",
+   "level": "B1",
+   "term": "point de vue",
+   "en": [
+    "point of view, opinion",
+    "viewpoint, view (a place to look from)"
+   ],
+   "gender": "m",
+   "pos": "nom",
+   "examples": [
+    {
+     "fr": "De mon point de vue, c'est une bonne idée.",
+     "en": "From my point of view, it's a good idea."
+    },
+    {
+     "fr": "Du haut de la tour, il y a un point de vue magnifique sur la ville.",
+     "en": "From the top of the tower, there's a magnificent view of the city."
+    }
+   ],
+   "notes": "« D'un point de vue pratique » means from a practical point of view. Plural: des points de vue.",
+   "accept": [
+    "perspective",
+    "standpoint"
+   ]
+  },
+  {
    "id": "heure-d-ete",
    "type": "word",
    "level": "A2",

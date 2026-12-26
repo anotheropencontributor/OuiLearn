@@ -3229,7 +3229,7 @@ lx-chancelier-noun	La chancelière prononcera un discours ce soir.	The chancello
 lx-chancellerie-noun	Un drapeau flotte au-dessus de la chancellerie.	A flag is flying over the chancellery.
 lx-chanceux-adj	Tu es vraiment chanceux !	You're really lucky!
 lx-chandelier-noun	Un chandelier éclairait la table.	A candlestick lit the table.
-lx-chandelle-noun	Nous avons dîné à la lueur d'une chandelle.	We had dinner by the light of a candle.
+lx-chandelle-noun	Nous avons mangé à la lueur d'une chandelle.	We ate by the light of a candle.
 lx-change-noun	un bureau de change	a currency exchange
 lx-change-noun	Je n'ai pas de change pour le parcomètre.	I haven't got any change for the parking meter.	qc
 lx-changeant-adj	Le temps est très changeant en avril.	The weather is very changeable in April.
@@ -8013,7 +8013,7 @@ lx-filmer-verb	Elle filme le spectacle avec son téléphone.	She's filming the s
 lx-filon-noun	Les mineurs ont découvert un filon d'argent.	The miners discovered a seam of silver.
 lx-filou-noun	Ce filou m'a rendu dix euros de moins.	That crook gave me ten euros too little in change.
 lx-filtrage-noun	Le filtrage de l'eau prend une heure.	The filtering of the water takes an hour.
-lx-filtration-noun	La filtration rend l'eau potable.	Filtration makes the water drinkable.
+lx-filtration-noun	Après filtration, l'eau du puits est potable.	After filtration, the water from the well is drinkable.
 lx-filtre-noun	N'oublie pas de changer le filtre de la piscine.	Don't forget to change the swimming pool filter.
 lx-filtrer-verb	Filtrez le café avant de le servir.	Filter the coffee before serving it.
 lx-fin-adj	Coupez les légumes en tranches fines.	Cut the vegetables into thin slices.
@@ -18479,7 +18479,8 @@ lx-terminus-noun	Tout le monde descend au terminus.	Everyone gets off at the ter
 lx-termite-noun	Les termites ont rongé les poutres.	Termites have eaten away the beams.
 lx-terne-adj	Ses cheveux étaient ternes et abîmés.	Her hair was dull and damaged.
 lx-ternir-verb	L'humidité a terni les couverts en argent.	The damp has tarnished the silver cutlery.
-lx-terrain-noun	un terrain de football	a football pitch
+lx-terrain-noun	Ils ont acheté un terrain pour construire une maison.	They've bought some land to build a house on.
+lx-terrain-noun	Le terrain de foot est derrière l'école.	The football pitch is behind the school.
 lx-terrasse-noun	Il fait beau, mangeons sur la terrasse.	It's a lovely day, let's eat on the terrace.
 lx-terrasser-verb	Le catcheur a terrassé son adversaire.	The wrestler floored his opponent.
 lx-terrassier-noun	Les terrassiers creusent la tranchée.	The navvies are digging the trench.
@@ -18608,7 +18609,7 @@ lx-tiramisu-noun	Elle a préparé un tiramisu pour dix personnes.	She made a tir
 lx-tirant-noun	Le navire a un tirant d'eau de cinq mètres.	The ship has a draught of five metres.
 lx-tire-au-flanc-noun	Ce tire-au-flanc disparaît dès qu'il faut ranger.	That skiver vanishes as soon as there's tidying up to do.
 lx-tire-bouchon-noun	Quelqu'un a vu le tire-bouchon ?	Has anyone seen the corkscrew?
-lx-tire-noun	Les enfants mangent de la tire sur la neige.	The children are eating maple taffy on the snow.
+lx-tire-noun	Les enfants mangent de la tire sur la neige.	The children are eating maple taffy on snow.
 lx-tirelire-noun	Il a cassé sa tirelire pour acheter un vélo.	He broke open his piggy bank to buy a bike.
 lx-tirer-verb	Tirez la porte.	Pull the door.
 lx-tiret-noun	Mets un tiret au début de la ligne.	Put a dash at the beginning of the line.

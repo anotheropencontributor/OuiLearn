@@ -2785,6 +2785,8 @@ mille-thousand	1 000
 mille-thousand	one thousand
 neuf-nine	9
 onze	11
+point-de-vue	perspective
+point-de-vue	standpoint
 qc-laveuse	washer
 qc-secheuse	dryer
 qc-secheuse	tumble drier
@@ -2800,6 +2802,70 @@ sept	7
 six	6
 soixante	60
 soixante-dix	70
+tp-agence-de-voyages	travel agent
+tp-aller-simple	single
+tp-aller-simple	one-way
+tp-aller-simple	one-way trip
+tp-auberge-de-jeunesse	hostel
+tp-boite-de-nuit	night club
+tp-boite-de-nuit	disco
+tp-ceinture-de-securite	safety belt
+tp-ceinture-de-securite	seatbelt
+tp-centre-commercial	mall
+tp-centre-d-achats	mall
+tp-chemin-de-fer	railway line
+tp-chiffre-d-affaires	sales
+tp-costume-de-bain	swimming costume
+tp-costume-de-bain	swim trunks
+tp-coucher-de-soleil	sundown
+tp-creme-solaire	suncream
+tp-creme-solaire	sunblock
+tp-date-de-naissance	birth date
+tp-date-limite	cut-off date
+tp-date-limite	final date
+tp-dessin-anime	animated film
+tp-eau-potable	potable water
+tp-eau-potable	drinkable water
+tp-ecole-maternelle	kindergarten
+tp-ecole-primaire	grade school
+tp-femme-de-menage	cleaning woman
+tp-feu-d-artifice	fireworks display
+tp-fruits-de-mer	shellfish
+tp-guichet-automatique	cashpoint
+tp-haricot-vert	string bean
+tp-haricot-vert	French bean
+tp-heures-supplementaires	overtime hours
+tp-heures-supplementaires	extra hours
+tp-homme-d-affaires	businessperson
+tp-langue-maternelle	native tongue
+tp-machine-a-laver	washer
+tp-maillot-de-bain	bathing suit
+tp-maillot-de-bain	swim trunks
+tp-mode-d-emploi	instruction manual
+tp-mode-d-emploi	user guide
+tp-mode-d-emploi	directions
+tp-mode-d-emploi	directions for use
+tp-office-de-tourisme	tourist information centre
+tp-office-de-tourisme	tourist information
+tp-office-de-tourisme	tourist information office
+tp-offre-d-emploi	job ad
+tp-offre-d-emploi	job advertisement
+tp-offre-d-emploi	job vacancy
+tp-offre-d-emploi	vacancy
+tp-personne-agee	old person
+tp-personne-agee	senior
+tp-personne-agee	senior citizen
+tp-piste-cyclable	bike lane
+tp-piste-cyclable	cycle track
+tp-piste-cyclable	bicycle path
+tp-piste-cyclable	cycling path
+tp-plat-du-jour	daily special
+tp-plat-du-jour	special of the day
+tp-plat-du-jour	today's dish
+tp-point-commun	something in common
+tp-sac-a-dos	knapsack
+tp-transport-en-commun	public transportation
+tp-transport-en-commun	mass transit
 tp-venere	fed up
 treize	13
 trente	30

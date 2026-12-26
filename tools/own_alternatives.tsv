@@ -212,6 +212,7 @@ lx-alleger-verb		alourdir
 lx-allegresse-noun	liesse	tristesse
 lx-alleguer-verb	invoquer | prétexter	
 lx-aller-noun		retour
+lx-aller-retour-noun		aller simple
 lx-allie-noun		adversaire
 lx-allocation-noun	prestation	
 lx-allocution-noun	discours	
@@ -836,7 +837,7 @@ lx-chef-noun	patron
 lx-cheminement-noun	progression	
 lx-cheminer-verb	marcher	
 lx-chenapan-noun	garnement | polisson	
-lx-cher-adj	coûteux	
+lx-cher-adj	coûteux	bon marché
 lx-chetif-adj		robuste
 lx-chevelu-adj		chauve
 lx-chiant-adj	ennuyeux	
@@ -1611,6 +1612,7 @@ lx-distinct-adj	différent	identique
 lx-distinctement-adv	nettement | clairement	indistinctement
 lx-distrait-adj		attentif
 lx-distrayant-adj	amusant	ennuyeux
+lx-distributeur-noun	guichet automatique	
 lx-divergence-noun	désaccord	convergence
 lx-diversifier-verb	varier	
 lx-diversite-noun	variété	
@@ -2762,6 +2764,7 @@ lx-inexperimente-adj		expérimenté
 lx-infaisable-adj	impossible	faisable
 lx-infamie-noun	déshonneur	gloire
 lx-infantile-adj	puéril	
+lx-infarctus-noun	crise cardiaque	
 lx-infect-adj		délicieux
 lx-infecter-verb		désinfecter
 lx-inferiorite-noun		supériorité
@@ -3763,6 +3766,7 @@ lx-premonition-noun	pressentiment
 lx-premonitoire-adj	prophétique	
 lx-prenant-adj	captivant	ennuyeux
 lx-preneur-noun	acheteur | acquéreur	
+lx-prenom-noun		nom de famille
 lx-preoccupant-adj	alarmant	rassurant
 lx-preoccupation-noun	souci	
 lx-preoccupe-adj	soucieux | inquiet	insouciant
@@ -4366,6 +4370,7 @@ lx-securite-noun		danger | insécurité
 lx-seducteur-adj	charmeur	
 lx-seducteur-noun	charmeur	
 lx-seduisant-adj	attirant	
+lx-seisme-noun	tremblement de terre	
 lx-semence-noun	graine	
 lx-semonce-noun	réprimande	compliment
 lx-sensationnel-adj	formidable	

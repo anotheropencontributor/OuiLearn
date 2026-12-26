@@ -1901,6 +1901,7 @@ SYNONYM_FIXES = {
     ("enivrer", "se souler"): {"term": "soûler"},
     ("automobile", "char"): {"term": "char", "register": "familier", "region": "qc"},
     ("mouffette", "bête-puante"): {"term": "bête puante", "region": "qc"},
+    ("chariot", "caddie"): {"term": "caddie", "region": "fr"},
     ("immonde", "dégueulasse"): {"term": "dégueulasse", "register": "populaire"},
     ("infect", "dégueulasse"): {"term": "dégueulasse", "register": "populaire"},
     ("gerber", "dégueuler"): {"term": "dégueuler", "register": "populaire"},

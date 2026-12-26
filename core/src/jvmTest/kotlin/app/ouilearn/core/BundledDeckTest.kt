@@ -457,7 +457,7 @@ class BundledDeckTest {
     fun namesAreTheOnlyNounsShownWithLeOrLa() {
         val names = all.filter { Articles.isName(it.term) && Articles.takesDefinite(it) && it.gender != null }.map { it.id }.toSet()
         assertEquals(
-            setOf("tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3"),
+            setOf("tp-assemblee-nationale", "tp-senat", "tp-chambre-des-communes", "tp-premier-ministre", "tp-49-3", "tp-moyen-age"),
             names,
             "A new noun starting with a capital or a number is shown with le, la or l'; add it here if it is a name",
         )
@@ -530,6 +530,7 @@ class BundledDeckTest {
                 "tp-chambre-des-communes" to "la Chambre des communes",
                 "tp-premier-ministre" to "le Premier ministre / la Première ministre",
                 "tp-49-3" to "le 49.3",
+                "tp-moyen-age" to "le Moyen Âge",
                 "tp-president-republique" to "le président de la République / la présidente de la République",
                 "tp-la-gauche" to "la gauche (politique)",
                 "tp-la-droite" to "la droite (politique)",

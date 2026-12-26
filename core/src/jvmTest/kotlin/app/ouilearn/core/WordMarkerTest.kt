@@ -912,7 +912,7 @@ class WordMarkerTest {
         assertEquals("lx-point-adv", id("Point du tout, Madame.", "point"))
         assertEquals("lx-point-adv", id("Je viens pour ne vous point ennuyer.", "point"))
         assertEquals("lx-point-noun", id("Passons au point suivant.", "point"))
-        assertEquals("lx-point-noun", id("Je comprends ton point de vue, à ce point.", "point", 1))
+        assertEquals("lx-point-noun", id("Je comprends ton point de vue, à ce point.", "point"))
         // « bien que » is « although » only where it starts a clause.
         assertTrue(marker.marks("Je sais bien que tu as raison.").none { it.word.id == "bien-que" })
         assertTrue(marker.marks("Il parle aussi bien que toi.").none { it.word.id == "bien-que" })
@@ -1388,12 +1388,48 @@ class WordMarkerTest {
         val deckDir = deckDir()
         val words = (listOf("core.json", "frequency.json") + if (topics) listOf("topics.json") else emptyList()).flatMap { name ->
             DeckParser.parse(File(deckDir, name).readText()).entries.map {
-                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All)
+                MarkWord(it.id, it.term, it.en.firstOrNull().orEmpty(), it.level, it.pos, regional = it.region != Region.All, feminine = it.feminine)
             }
         }
         val forms = WordForms.parse(File(deckDir, "forms.json").readText())
         val grammar = GrammarWords.markWords(GrammarWords.parse(File(deckDir, "grammar.json").readText()))
         return WordMarker(words, forms, grammar, exceptions)
+    }
+
+    @Test
+    fun aNounOfSeveralWordsOpensItsCardAndEachWordAloneItsOwn() {
+        val marker = bundledMarker(topics = true)
+        fun opened(text: String) = marker.marks(text).associate { text.substring(it.start, it.end) to it.word.id }
+
+        val together = mapOf(
+            "Il épluche des pommes de terre." to ("pommes de terre" to "tp-pomme-de-terre"),
+            "J'ai des maux de tête." to ("maux de tête" to "tp-mal-de-tete"),
+            "Les animaux de compagnie sont interdits." to ("animaux de compagnie" to "tp-animal-de-compagnie"),
+            "Il y a deux centres commerciaux." to ("centres commerciaux" to "tp-centre-commercial"),
+            "Ils vendent des appareils photo." to ("appareils photo" to "tp-appareil-photo"),
+            "Elle porte des boucles d'oreilles." to ("boucles d'oreilles" to "tp-boucle-d-oreille"),
+            "Ce sont des femmes d'affaires." to ("femmes d'affaires" to "tp-homme-d-affaires"),
+            "Il a une petite amie." to ("petite amie" to "tp-petit-ami"),
+            "Mes grands-parents arrivent." to ("grands-parents" to "tp-grands-parents"),
+        )
+        for ((text, expected) in together) assertEquals(expected.second, opened(text)[expected.first], text)
+
+        val apart = opened("Une pomme est tombée par terre, dans la salle, sur le sac et la machine.")
+        assertEquals("lx-pomme-noun", apart["pomme"])
+        assertEquals("lx-salle-noun", apart["salle"])
+        assertEquals("lx-sac-noun", apart["sac"])
+        assertEquals("lx-machine-noun", apart["machine"])
+        assertTrue(marker.tappable("Je l'ai vu quelque part.").any { it.word?.id == "grammar:quelque part" })
+    }
+
+    @Test
+    fun everySeveralWordNounOpensFromItsPluralInItsNote() {
+        val marker = bundledMarker(topics = true)
+        val plural = Regex("Plural: des ([^.,]+)[.,]")
+        val entries = DeckParser.parse(File(deckDir(), "topics.json").readText()).entries.filter { ' ' in it.term && it.pos == "nom" }
+        val noted = entries.mapNotNull { entry -> plural.find(entry.notes.orEmpty())?.let { entry to it.groupValues[1] } }
+        assertTrue(noted.size > 40)
+        for ((entry, form) in noted) assertEquals(entry.id, marker.marks("Voici des $form.").last().word.id, form)
     }
 
     @Test

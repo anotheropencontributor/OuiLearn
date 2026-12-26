@@ -97,7 +97,9 @@ class GenderTrainerTest {
     fun rulesHoldOnTheAskedNouns() {
         val variable = variableAdjectives()
         for (region in listOf(Region.France, Region.Quebec)) {
-            val byRule = entries.filter { !it.unlisted && GenderTrainer.asks(it, region, variable) }.mapNotNull { e ->
+            // A noun counts once, not again in each noun of several words it starts: la crème, la crème solaire.
+            val nouns = entries.filter { !it.unlisted && GenderTrainer.asks(it, region, variable) }.distinctBy { it.term.substringBefore(' ') to it.gender }
+            val byRule = nouns.mapNotNull { e ->
                 val g = if (e.gender == Gender.Masculine) m else f
                 GenderTrainer.hint(file, e.term, g)?.let { it.rule.ending to it.follows }
             }.groupBy({ it.first }, { it.second })

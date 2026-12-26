@@ -73,4 +73,15 @@ class AnkiExporterTest {
         assertEquals("", second[2])
         assertEquals("ouilearn word A1", second[3])
     }
+
+    /** The lines of a text pasted from Word, Pages, or a web page into the notes of a card. */
+    @Test
+    fun everyKindOfLineEndStaysInItsCard() {
+        for (end in listOf("\n", "\r\n", "\r", "\u000B", "\u000C", "\u0085", "\u2028", "\u2029")) {
+            val own = Entry("user-1", EntryType.Word, Level.A1, "chat", listOf("cat"), notes = "le mien${end}et le tien")
+            val text = AnkiExporter.export(listOf(own))
+            assertTrue("le mien et le tien" in notes(text).single(), text)
+            assertEquals(ListFile.Read("chat\tcat", leftOut = 1), ListFile.read(text.encodeToByteArray(), "words.txt"))
+        }
+    }
 }

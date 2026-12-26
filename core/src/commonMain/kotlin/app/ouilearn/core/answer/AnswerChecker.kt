@@ -63,6 +63,7 @@ class AnswerChecker(
         mixedUp: List<String> = emptyList(),
     ): AnswerResult {
         val typed = tidy(input)
+        withCapitalAccent(typed, entry)?.let { return slipped(checkFrench(it, entry, region, sameMeaning, mixedUp)) }
         val result = asWritten(typed, entry, region, sameMeaning, mixedUp)
         if (typed.isEmpty() || (result.verdict != Verdict.Wrong && result.verdict != Verdict.Close)) return result
         askedAnotherWay(typed, entry, region)?.let { return it }
@@ -78,6 +79,13 @@ class AnswerChecker(
         }
         return politely(typed, entry, region) ?: result
     }
+
+    /** « A demain » as « à demain », where the card or another way to say it starts so. Null where accents count strictly. */
+    private fun withCapitalAccent(typed: String, entry: Entry): String? =
+        if (strictAccents) null else withCapitalAccent(typed, listOf(entry.term) + (entry.variants + entry.synonyms).map { it.term })
+
+    private fun slipped(result: AnswerResult): AnswerResult =
+        if (result.verdict == Verdict.Correct) result.copy(verdict = Verdict.CorrectWithAccentSlip) else result
 
     /** [typed] against the words of the card and the others, in their own order: all that a dictation may be. */
     private fun asWritten(typed: String, entry: Entry, region: Region, sameMeaning: List<String> = emptyList(), mixedUp: List<String> = emptyList()): AnswerResult = when {
@@ -258,6 +266,7 @@ class AnswerChecker(
      * for « ça », isn't what was heard.
      */
     fun checkHeard(input: String, entry: Entry, region: Region, soundsLike: List<String>, ruledOut: List<String> = emptyList()): AnswerResult {
+        withCapitalAccent(tidy(input), entry)?.let { return slipped(checkHeard(it, entry, region, soundsLike, ruledOut)) }
         val result = asWritten(tidy(input), entry, region)
         if (result.verdict != Verdict.Close && result.verdict != Verdict.Wrong) return result
         val body = splitArticle(tidy(input)).second
@@ -483,6 +492,14 @@ class AnswerChecker(
             strictAccents || changesMeaning(typed, expected) -> Verdict.Wrong
             else -> Verdict.CorrectWithAccentSlip
         }
+
+        /**
+         * [typed] with « À » for the capital « A » it begins with, when one of [answers] begins with « À »;
+         * otherwise null. Many French people leave the accent off a capital, and the French keyboard of
+         * Windows has no key for it, so « A bientôt » misses only its accent. « a bientôt » is the verb.
+         */
+        fun withCapitalAccent(typed: String, answers: Collection<String>): String? =
+            if (typed.startsWith("A ") && answers.any { it.startsWith("À ") } && answers.none { it.startsWith("A ") }) "À" + typed.drop(1) else null
 
         /** True when a missing or extra accent turns one word into another, such as ou for où. */
         private fun changesMeaning(typed: String, expected: String): Boolean =

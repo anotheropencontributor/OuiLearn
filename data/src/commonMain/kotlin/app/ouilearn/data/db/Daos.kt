@@ -763,8 +763,9 @@ interface CardDao {
     @Query("SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.type = 'Sentence'")
     suspend fun introducedSentencesSince(since: Long, until: Long): Int
 
+    /** Words and expressions below a level. A lesson's sentence is no easier word, whatever its level. */
     @Query(
-        "SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.level < :below",
+        "SELECT COUNT(*) FROM cards c JOIN entries e ON e.id = c.entryId WHERE c.introducedAt >= :since AND c.introducedAt < :until AND e.level < :below AND e.type != 'Sentence'",
     )
     suspend fun introducedBelowSince(since: Long, until: Long, below: String): Int
 

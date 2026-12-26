@@ -977,4 +977,24 @@ class AnswerCheckerTest {
         assertEquals(Verdict.Correct, AnswerChecker(strictAccents = true).checkFrench("İl pleut.", il, Region.France).verdict)
         assertEquals(Verdict.Correct, AnswerChecker(strictAccents = true).checkFrench("ıl pleut", il, Region.France).verdict)
     }
+
+    @Test
+    fun aCapitalAWithoutItsAccentIsASlip() {
+        val soon = Entry(id = "s", type = EntryType.Sentence, level = Level.A1, term = "À bientôt !", en = listOf("See you soon!"))
+        assertEquals(Verdict.CorrectWithAccentSlip, checker.checkFrench("A bientôt !", soon, Region.France).verdict)
+        assertEquals(Verdict.CorrectWithAccentSlip, checker.checkFrench("A bientot", soon, Region.France).verdict)
+        assertEquals(Verdict.Correct, checker.checkFrench("À bientôt", soon, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("a bientôt", soon, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("A demain", soon, Region.France).verdict)
+        assertEquals(Verdict.Wrong, AnswerChecker(strictAccents = true).checkFrench("A bientôt !", soon, Region.France).verdict)
+        val card = Entry(id = "c", type = EntryType.Expression, level = Level.A1, term = "À demain !", en = listOf("See you tomorrow!"))
+        assertEquals(Verdict.CorrectWithAccentSlip, checker.checkFrench("A demain", card, Region.France).verdict)
+        assertEquals(Verdict.CorrectWithAccentSlip, checker.checkHeard("A demain", card, Region.France, soundsLike = emptyList()).verdict)
+        val question = Entry(id = "q", type = EntryType.Sentence, level = Level.A1, term = "À quelle heure est-ce que tu arrives ?", en = listOf("What time do you arrive?"))
+        assertEquals(Verdict.CorrectWithAccentSlip, checker.checkFrench("A quelle heure arrives-tu ?", question, Region.France).verdict)
+        assertEquals(Verdict.Wrong, checker.checkFrench("a quelle heure arrives-tu ?", question, Region.France).verdict)
+        // The accent goes on the first word alone, and only where the answer has it.
+        val has = Entry(id = "h", type = EntryType.Sentence, level = Level.A1, term = "Il a faim.", en = listOf("He's hungry."))
+        assertEquals(Verdict.Wrong, checker.checkFrench("Il à faim.", has, Region.France).verdict)
+    }
 }

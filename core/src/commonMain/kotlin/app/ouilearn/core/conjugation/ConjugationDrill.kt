@@ -299,7 +299,8 @@ class ConjugationDrill(
         /** Common verbs first is on by default for learners whose level is at most this one. */
         val COMMON_BY_DEFAULT_UP_TO = Level.B1
         private val SPACES = Regex("\\s+")
-        private val END_MARKS = Regex("[!?.]")
+        /** The marks at the end, and the brackets of "(that) I go", which the drill itself shows. */
+        private val LEFT_OUT = Regex("[!?.()]")
         private val SUBJUNCTIVE = setOf(
             VerbTense.Subjonctif, VerbTense.SubjonctifPasse, VerbTense.SubjonctifImparfait, VerbTense.SubjonctifPlusQueParfait,
         )
@@ -558,7 +559,7 @@ class ConjugationDrill(
          * herself", and "yourself" or "yourselves" for « vous ».
          */
         private fun englishReadings(text: String, question: ConjugationQuestion): Set<String> {
-            val words = AnswerChecker.normalize(text, accents = false).replace(END_MARKS, "").replace(SPACES, " ").trim()
+            val words = AnswerChecker.normalize(text, accents = false).replace(LEFT_OUT, "").replace(SPACES, " ").trim()
             val vous = if (question.tense == VerbTense.Imperatif) 2 else 4
             val same = if (question.person == vous) YOURSELVES else if (question.person == 2) THEMSELVES else emptyMap()
             return EnglishSpelling.spelledOut(words).mapTo(mutableSetOf()) { reading ->

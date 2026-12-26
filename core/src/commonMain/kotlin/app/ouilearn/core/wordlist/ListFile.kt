@@ -56,17 +56,23 @@ sealed interface ListFile {
         /** The list in [text], a table as Anki, Quizlet, or a spreadsheet saves one. */
         fun table(text: String): ListFile {
             val headers = HashMap<String, String>()
-            var rest = withLineEnds(text).trimStart('\uFEFF', '\n')
-            while (rest.startsWith('#') || rest.startsWith("sep=", ignoreCase = true)) {
-                val line = rest.substringBefore('\n')
+            val whole = withLineEnds(text).trimStart('\uFEFF', '\n')
+            var at = 0
+            // Worked out for the first line that needs it. Doing it again for each of thousands would take minutes.
+            var guess: Char? = null
+            while (whole.getOrNull(at) == '#' || whole.startsWith("sep=", at, ignoreCase = true)) {
+                val end = whole.indexOf('\n', at).let { if (it < 0) whole.length else it }
+                val line = whole.substring(at, end)
                 if (line.startsWith('#')) {
-                    if (isRow(line, headers["separator"]?.let(::separatorNamed) ?: separatorOf(rest))) break
+                    val row = canBeRow(line) && (headers["separator"]?.let(::separatorNamed) ?: guess ?: separatorOf(whole.substring(at)).also { guess = it }) in line
+                    if (row) break
                     if (':' in line) headers[line.drop(1).substringBefore(':').trim().lowercase()] = line.substringAfter(':')
                 } else {
                     headers["separator"] = line.drop(4).trim()
                 }
-                rest = rest.substringAfter('\n', "")
+                at = minOf(end + 1, whole.length)
             }
+            val rest = whole.substring(at)
             val separator = headers["separator"]?.let(::separatorNamed) ?: separatorOf(rest)
             val rows = rows(rest, separator).filter { row -> row.any { it.isNotBlank() } }
             if (rows.isEmpty()) return Empty
@@ -96,9 +102,9 @@ sealed interface ListFile {
             return if (out.isEmpty()) Empty else Read(out.joinToString("\n"), leftOut = (others.size - 2).coerceAtLeast(0))
         }
 
-        /** « #1,gare,station », or a word of the learner's own that starts with #, where Anki's headers and comments stand. */
-        private fun isRow(line: String, separator: Char): Boolean =
-            separator in line && !line.startsWith("# ") && HEADERS.none { line.startsWith(it, ignoreCase = true) }
+        /** Whether [line] may be « #1,gare,station », or a word of the learner's own that starts with #, where Anki's headers and comments stand. */
+        private fun canBeRow(line: String): Boolean =
+            line.length > 1 && !line.startsWith("# ") && HEADERS.none { line.startsWith(it, ignoreCase = true) }
 
         /** The columns called French and English, if there are both. */
         private fun columnsOf(names: List<String>, columns: List<Int>): Pair<Int, Int>? {

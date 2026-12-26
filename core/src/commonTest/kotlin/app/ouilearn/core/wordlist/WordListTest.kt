@@ -216,4 +216,14 @@ class WordListTest {
         for (typed in listOf("French\tEnglish\ngare\t", "French\tEnglish\tn", "gare\t\"stat", read.text)) assertFalse(ListFile.isTable(typed), typed)
         assertEquals(listOf(listOf("gare", "station")), sides("Mot;Traduction\ngare;station"))
     }
+
+    /** Working the separator out again for each of these lines took minutes. */
+    @Test
+    fun aListAfterThousandsOfCommentsIsReadAtOnce() {
+        for (comment in listOf("#", "# une note", "#note", "#a, b")) {
+            val text = (comment + "\n").repeat(30_000) + "chat;cat\n#jesuis;a hashtag\n".repeat(20_000)
+            assertEquals(40_000, assertIs<ListFile.Read>(ListFile.table(text)).text.lines().size, comment)
+        }
+        assertEquals(ListFile.Empty, ListFile.table("#\n".repeat(200_000)))
+    }
 }

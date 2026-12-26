@@ -481,6 +481,9 @@ class PhraseDrill(
             if (!question.typed) return if (input in question.right) PhraseResult.Correct else PhraseResult.Wrong
             if (input.isBlank()) return PhraseResult.Wrong
             val answer = AnswerChecker.tidy(input)
+            AnswerChecker.withCapitalAccent(answer, question.right + question.alsoRight)?.takeUnless { strictAccents }?.let { accented ->
+                return check(question, accented).let { if (it == PhraseResult.Correct) PhraseResult.AccentSlip else it }
+            }
             fun clean(s: String, accents: Boolean) = AnswerChecker.normalize(s, accents).trimEnd('\'').trim()
             fun forms(written: Set<String>, term: (String) -> String) = written.flatMap { listOfNotNull(it, unelided(it, term(it))) }
             val right = forms(question.right) { question.item.term }

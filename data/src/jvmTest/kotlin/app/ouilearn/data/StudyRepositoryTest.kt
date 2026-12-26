@@ -1341,4 +1341,40 @@ class StudyRepositoryTest {
         store.update { it.copy(pauseNewWhenBehind = true) }
         assertEquals(0, StatsRepository(db, store).today().first().newBeyond)
     }
+
+    /** The empty battery of a device that then starts in 2020. */
+    @Test
+    fun aWordLearnedWhileTheClockHadLostItsDateIsNoOldWord() = runBlocking {
+        val word = db.cards().forEntry("w1").first { it.direction == Direction.Recognition }
+        for (byDay in listOf(true, false)) {
+            val scheduler = repo.scheduler(settings.copy(studyDayIntervals = byDay))
+            fun learned(at: Long) = listOf(0L, 600_000L).fold(word.memory()) { memory, later -> scheduler.review(memory, Rating.Good, at + later, fuzz = false).memory }
+            val inOrder = scheduler.review(learned(noon - day - 600_000), Rating.Good, noon, fuzz = false).memory
+            val lost = scheduler.review(learned(noon - 2_250 * day), Rating.Good, noon, fuzz = false).memory
+            assertEquals(inOrder.stability, lost.stability, 0.05)
+        }
+    }
+
+    /** The sentences of an A2 lesson are no easier words, so they don't use up the places of these. */
+    @Test
+    fun easierWordsComeAsOftenInSeveralSittings() = runBlocking {
+        installFrequency(words("f", Level.B1, 60))
+        val sentences = (1..20).map {
+            Entry(id = "ls-$it", type = EntryType.Sentence, level = Level.A2, term = "Phrase $it.", en = listOf("Sentence $it."), tags = listOf("a2-time"), unlisted = true)
+        }
+        DeckInstaller(db).install(Deck(id = "sentences", version = 1, name = "Sentences", license = "CC BY-SA 4.0", entries = sentences))
+        repo.addLessonSentences(listOf("a2-time"))
+        val b1 = settings.copy(startLevel = Level.B1, levels = setOf(Level.B1), newPerDay = 9, mixEasierWords = true, easierPerDay = 5, easierFollowsPace = false)
+        val atOnce = repo.buildQueue(b1, now = noon).map { it.entryId }
+        assertEquals(5, atOnce.count { it.startsWith("w") })
+        val sat = ArrayList<String>()
+        repeat(9) {
+            // The sentences first, which is where the count went wrong.
+            val next = repo.buildQueue(b1, now = noon).filter { it.state == CardState.New }.maxBy { it.entryId.startsWith("ls-") }
+            sat += next.entryId
+            db.cards().upsert(next.copy(state = CardState.Review, introducedAt = noon, lastReview = noon, due = noon + 9 * day, reps = 1))
+        }
+        fun kinds(ids: List<String>) = ids.groupingBy { it.first() }.eachCount()
+        assertEquals(kinds(atOnce), kinds(sat))
+    }
 }

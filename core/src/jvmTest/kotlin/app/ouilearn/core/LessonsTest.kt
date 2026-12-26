@@ -271,6 +271,9 @@ class LessonsTest {
         assertEquals(DrillResult.AccentSlip, Lessons.check(e, "quel age avez-vous"))
         assertEquals(DrillResult.Wrong, Lessons.check(e, "quel age avez-vous", strictAccents = true))
         assertEquals(DrillResult.Wrong, Lessons.check(Exercise(ExerciseType.Translate, en = "See you tomorrow!", answer = "À demain !"), "a demain"))
+        // The French keyboard of Windows has no key for a capital À, and many people leave its accent off.
+        assertEquals(DrillResult.AccentSlip, Lessons.check(Exercise(ExerciseType.Translate, en = "See you tomorrow!", answer = "À demain !"), "A demain !"))
+        assertEquals(DrillResult.Wrong, Lessons.check(Exercise(ExerciseType.Translate, en = "See you tomorrow!", answer = "À demain !"), "A demain !", strictAccents = true))
         val where = Exercise(ExerciseType.Translate, en = "Where are the toilets?", answer = "Où sont les toilettes ?")
         assertEquals(DrillResult.Wrong, Lessons.check(where, "ou sont les toilettes"))
         val gap = Exercise(ExerciseType.Gap, en = "", answer = "là", fr = "Il était ___.", choices = listOf("là", "puis"))

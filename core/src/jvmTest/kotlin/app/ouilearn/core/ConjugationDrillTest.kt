@@ -217,6 +217,8 @@ class ConjugationDrillTest {
         val subj = question("parler", "to speak", VerbTense.Subjonctif, 4, inEnglish = true)
         assertEquals(ConjugationResult.Correct, check(subj, "that you speak"))
         assertEquals(ConjugationResult.Correct, check(subj, "you speak"))
+        // As the drill itself shows it.
+        assertEquals(ConjugationResult.Correct, check(subj, "(that) you speak"))
         val imp = question("parler", "to speak", VerbTense.Imperatif, 1, inEnglish = true)
         assertEquals(ConjugationResult.Correct, check(imp, "let's speak!"))
         assertEquals(ConjugationResult.Correct, check(imp, "let us speak"))

@@ -285,7 +285,7 @@ class AppData(
 
     /** Back to a fresh install; the platform then shows setup again. */
     override suspend fun resetEverything() = replacingData {
-        backups.reset()
+        routine.whileErasing { backups.reset() }
         forgetPlaces()
         conjugationSetup.clear()
         phraseSetup.clear()

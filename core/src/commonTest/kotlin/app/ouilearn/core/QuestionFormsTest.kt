@@ -551,7 +551,9 @@ class QuestionFormsTest {
         assertEquals(Verdict.CorrectWithAccentSlip, verdict("Combien ça coûte ?", "Combien est-ce que ca coute ?"))
         assertEquals(Verdict.CorrectWithAccentSlip, verdict("Où êtes-vous ?", "Vous etes où ?"))
         assertEquals(Verdict.Wrong, verdict("Où êtes-vous ?", "Vous êtes ou ?"))
-        assertEquals(Verdict.Wrong, verdict("À quelle heure a-t-il mangé ?", "A quelle heure est-ce qu'il a mangé ?"))
+        assertEquals(Verdict.Wrong, verdict("À quelle heure a-t-il mangé ?", "a quelle heure est-ce qu'il a mangé ?"))
+        // A capital often goes without its accent, and then it isn't the verb.
+        assertEquals(Verdict.CorrectWithAccentSlip, verdict("À quelle heure a-t-il mangé ?", "A quelle heure est-ce qu'il a mangé ?"))
         assertEquals(Verdict.Close, verdict("Tu fais quoi ?", "Que est-ce que tu fais ?"))
     }
 

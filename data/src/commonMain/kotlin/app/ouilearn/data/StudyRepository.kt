@@ -143,13 +143,23 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
     fun scheduler(settings: Settings): Fsrs {
         val retention = settings.desiredRetention.toDouble().coerceIn(0.7, 0.99)
         val day = StudyDay(settings.dayStartHour)
-        if (!settings.studyDayIntervals) return Fsrs(desiredRetention = retention, dueAfter = day::after)
         return Fsrs(
             desiredRetention = retention,
-            elapsedDays = { from, to -> (day.dayNumber(to) - day.dayNumber(from)).toDouble() },
+            elapsedDays = { from, to ->
+                when {
+                    // An answer from while the clock had lost its date is no older than the app. Taken for
+                    // years ago, a word just learned would look as if it had been remembered all that time.
+                    from < LookUps.CLOCK_LOST && to >= LookUps.CLOCK_LOST -> 1.0
+                    settings.studyDayIntervals -> (day.dayNumber(to) - day.dayNumber(from)).toDouble()
+                    else -> (to - from) / DAY_MILLIS
+                }
+            },
             dueAfter = day::after,
         )
     }
+
+    /** Whether any card was ever answered here. */
+    suspend fun hasReviews(): Boolean = db.reviews().countSince(0, Long.MAX_VALUE) > 0
 
     suspend fun buildQueue(
         settings: Settings,
@@ -990,6 +1000,7 @@ class StudyRepository(private val db: OuiDatabase, private val saver: Saver = Sa
         const val MISTAKE_TAG = "mistake:"
         private const val MAX_COUNTED_MS = 120_000L
         private const val QUERY_CHUNK = 500
+        private const val DAY_MILLIS = 86_400_000.0
 
         /** SQLite reads every row for a negative limit. */
         private const val NO_LIMIT = -1

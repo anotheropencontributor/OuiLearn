@@ -579,4 +579,14 @@ class PhraseDrillTest {
             assertEquals(PhraseResult.Correct, PhraseDrill.check(q, typed), "for « $typed »")
         }
     }
+
+    @Test
+    fun aTypedGapThatOpensTheSentenceTakesACapitalAWithoutItsAccent() {
+        val item = PhraseItem("avis", "à mon avis", listOf("in my opinion"), Level.A2)
+        val example = PhraseExample.at("À mon avis, tu as raison.", "In my opinion, you're right.", 0, 10)
+        val q = PhraseQuestion(item, PhraseExercise.Gap, example, emptyList(), setOf(example.missing))
+        assertEquals(PhraseResult.AccentSlip, PhraseDrill.check(q, "A mon avis"))
+        assertEquals(PhraseResult.Wrong, PhraseDrill.check(q, "a mon avis"))
+        assertEquals(PhraseResult.Wrong, PhraseDrill.check(q, "A mon avis", strictAccents = true))
+    }
 }

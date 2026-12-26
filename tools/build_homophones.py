@@ -72,6 +72,12 @@ SHARE = 0.1
 SAID = {
     "comics": "komiks",
     "truck": "tROk",
+    # Québec words, as they are said there: « party » isn't « parti », nor « caller » « caler », nor « cenne »
+    # « scène ». The capital A and the colon are no letters of Lexique's.
+    "party": "paRte",
+    "caller": "kAle",
+    "cenne": "sE:n",
+    "cennes": "sE:n",
     "designer": "dizajn9R",
     "gaieté": "gEte",
     "gaietés": "gEte",

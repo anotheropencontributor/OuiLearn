@@ -5,17 +5,12 @@ goodbye	a-demain	# à demain
 goodbye	tp-a-plus	# à plus / A+
 politeness	tp-cordialement	# cordialement
 thank	rendre-service	# rendre service (à qqn)
-help	coup-de-main	# donner un coup de main (à qqn)
-help	rendre-service	# rendre service (à qqn)
-help	a-quelle-heure	# à quelle heure ?
-order	tp-quelle-taille	# vous faites quelle taille ?
 order	tp-ca-fait-combien	# ça fait combien ?
 opinion	tasse-de-the	# ce n'est pas ma tasse de thé
 opinion	valoir-la-peine	# valoir la peine
 opinion	ca-depend	# ça dépend
 agree	avoir-raison	# avoir raison
 agree	bien-sur	# bien sûr
-agree	fr-c-est-carre	# c'est carré
 agree	tp-d-acc	# d'acc
 agree	tp-j-avoue	# j'avoue
 agree	pas-de-probleme	# pas de problème
@@ -24,7 +19,6 @@ disagree	mais-enfin	# mais enfin !
 disagree	mon-oeil	# mon œil !
 disagree	pas-du-tout	# pas du tout
 disagree	tire-par-les-cheveux	# tiré par les cheveux
-hesitate	a-la-limite	# à la limite
 hesitate	ca-depend	# ça dépend
 surprise	le-monde-a-l-envers	# c'est le monde à l'envers
 good-news	avoir-de-la-chance	# avoir de la chance

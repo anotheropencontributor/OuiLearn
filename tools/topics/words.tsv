@@ -151,7 +151,6 @@ people	lx-eduquer-verb	# éduquer
 people	lx-egoiste-adj	# égoïste
 people	lx-elever-verb	# élever
 people	lx-elegant-adj	# élégant
-people	coup-de-foudre	# avoir le coup de foudre (pour qqn / qqch)
 people	tel-pere-tel-fils	# tel père, tel fils
 people	lx-adoption-noun	# adoption
 people	lx-ambitieux-adj	# ambitieux
@@ -178,7 +177,7 @@ people	lx-vieillesse-noun	# vieillesse
 people	lx-egoisme-noun	# égoïsme
 people	lx-ressemblance-noun	# ressemblance
 people	lx-temperament-noun	# tempérament
-daily	lx-attendre-verb	# attendre
+people	chum	# chum
 daily	lx-dejeuner-verb	# déjeuner
 daily	lx-diner-verb	# dîner
 daily	breakfast	# petit-déjeuner
@@ -231,6 +230,7 @@ daily	lx-corvee-noun	# corvée
 daily	lx-dodo-noun	# dodo
 daily	se-coucher-avec-les-poules	# se coucher avec les poules
 daily	lx-recoucher-verb	# se recoucher
+daily	qc-etre-de-bonne-heure	# être de bonne heure
 dates	lx-demi-adj	# demi
 dates	lx-dernier-adj	# dernier
 dates	lx-fin-noun	# fin
@@ -293,6 +293,7 @@ dates	lx-equation-noun	# équation
 dates	lx-demi-douzaine-noun	# demi-douzaine
 dates	lx-hectare-noun	# hectare
 dates	lx-milligramme-noun	# milligramme
+dates	bonne-fete	# bonne fête !
 colours	lx-court-adj	# court
 colours	lx-bas-adj	# bas
 colours	lx-brillant-adj	# brillant
@@ -380,7 +381,6 @@ town	lx-lampadaire-noun	# lampadaire
 town	lx-mosquee-noun	# mosquée
 town	lx-palais-noun	# palais
 town	lx-panneau-noun	# panneau
-town	tp-peage	# péage
 town	lx-temple-noun	# temple
 town	lx-tunnel-noun	# tunnel
 town	lx-caserne-noun	# caserne
@@ -412,7 +412,6 @@ shopping	lx-carton-noun	# carton
 shopping	lx-choix-noun	# choix
 shopping	lx-courrier-noun	# courrier
 shopping	lx-emballer-verb	# emballer
-shopping	lx-essai-noun	# essai
 shopping	lx-marque-noun	# marque
 shopping	lx-paire-noun	# paire
 shopping	lx-portefeuille-noun	# portefeuille
@@ -429,7 +428,6 @@ shopping	lx-boucle-noun	# boucle
 shopping	lx-calecon-noun	# caleçon
 shopping	lx-catalogue-noun	# catalogue
 shopping	lx-chausson-noun	# chausson
-shopping	lx-coiffure-noun	# coiffure
 shopping	lx-collant-noun	# collant
 shopping	lx-consommateur-noun	# consommateur
 shopping	lx-coudre-verb	# coudre
@@ -456,7 +454,6 @@ shopping	lx-reclamation-noun	# réclamation
 shopping	lx-sacoche-noun	# sacoche
 shopping	lx-styliste-noun	# styliste
 shopping	lx-tablier-noun	# tablier
-shopping	lx-user-verb	# user
 shopping	lx-vitrine-noun	# vitrine
 shopping	lx-bon-noun	# bon
 shopping	lx-boutonner-verb	# boutonner
@@ -481,6 +478,8 @@ shopping	lx-lingerie-noun	# lingerie
 shopping	lx-peignoir-noun	# peignoir
 shopping	lx-semelle-noun	# semelle
 shopping	lx-veston-noun	# veston
+shopping	lx-moufle-noun	# moufle
+shopping	depanneur	# dépanneur
 weather	il-fait-chaud	# il fait chaud / il fait froid
 weather	lx-mouille-adj	# mouillé
 weather	coup-de-soleil	# un coup de soleil
@@ -502,7 +501,6 @@ weather	lx-souffler-verb	# souffler
 weather	lx-venteux-adj	# venteux
 weather	il-mouille	# il mouille
 weather	il-pleut-a-verse	# il pleut à verse
-weather	parler-de-la-pluie-et-du-beau-temps	# parler de la pluie et du beau temps
 weather	coup-de-vent	# un coup de vent
 weather	froid-de-canard	# un froid de canard
 weather	temps-de-chien	# un temps de chien
@@ -664,6 +662,7 @@ leisure	lx-instructeur-noun	# instructeur
 leisure	lx-luge-noun	# luge
 leisure	lx-trampoline-noun	# trampoline
 leisure	lx-echauffement-noun	# échauffement
+leisure	lacher-son-fou	# lâcher son fou
 work	lx-infirmier-noun	# infirmier
 work	lx-medecin-noun	# médecin
 work	lx-occupe-adj	# occupé
@@ -677,8 +676,6 @@ work	lx-chef-noun	# chef
 work	lx-coiffeur-noun	# coiffeur
 work	lx-conseiller-noun	# conseiller
 work	lx-cuisinier-noun	# cuisinier
-work	lx-departement-noun	# département
-work	lx-effort-noun	# effort
 work	lx-expert-noun	# expert
 work	lx-fabriquer-verb	# fabriquer
 work	lx-gardien-noun	# gardien
@@ -787,6 +784,7 @@ work	lx-partenariat-noun	# partenariat
 work	lx-remunerer-verb	# rémunérer
 work	lx-specialise-adj	# spécialisé
 work	lx-titulaire-noun	# titulaire
+work	de-la-broue-dans-le-toupet	# avoir de la broue dans le toupet
 health	lx-fatigue-adj	# fatigué
 health	lx-mal-noun	# mal
 health	lx-accident-noun	# accident
@@ -919,6 +917,7 @@ health	lx-thorax-noun	# thorax
 health	lx-tibia-noun	# tibia
 health	lx-varicelle-noun	# varicelle
 health	lx-vertebre-noun	# vertèbre
+health	tp-etre-brule	# être brûlé
 travel	lx-arriver-verb	# arriver
 travel	lx-partir-verb	# partir
 travel	lx-pays-noun	# pays
@@ -1006,6 +1005,8 @@ travel	lx-yacht-noun	# yacht
 travel	lx-camping-car-noun	# camping-car
 travel	lx-paquebot-noun	# paquebot
 travel	lx-retroviseur-noun	# rétroviseur
+travel	faire-du-pouce	# faire du pouce
+travel	lx-bagnole-noun	# bagnole
 food	lx-boire-verb	# boire
 food	lx-bouteille-noun	# bouteille
 food	lx-boite-noun	# boîte
@@ -1135,7 +1136,6 @@ food	lx-mets-noun	# mets
 food	lx-miette-noun	# miette
 food	lx-mijoter-verb	# mijoter
 food	lx-mug-noun	# mug
-food	lx-ouvre-boites-noun	# ouvre-boîtes
 food	lx-paille-noun	# paille
 food	lx-poivrer-verb	# poivrer
 food	lx-potable-adj	# potable
@@ -1154,6 +1154,8 @@ food	lx-trinquer-verb	# trinquer
 food	lx-vegetalien-adj	# végétalien
 food	lx-nutritif-adj	# nutritif
 food	lx-portion-noun	# portion
+food	lx-glace-noun	# glace
+food	qc-faire-l-epicerie	# faire l'épicerie
 housing	lx-bureau-noun	# bureau
 housing	lx-fermer-verb	# fermer
 housing	lx-laver-verb	# laver
@@ -1167,7 +1169,6 @@ housing	lx-construire-verb	# construire
 housing	lx-entree-noun	# entrée
 housing	lx-louer-verb	# louer
 housing	lx-piece-noun	# pièce
-housing	lx-pot-noun	# pot
 housing	lx-sale-adj	# sale
 housing	tache-stain	# tache
 housing	lx-vaisselle-noun	# vaisselle
@@ -1980,6 +1981,12 @@ emotions	lx-sangloter-verb	# sangloter
 emotions	lx-serenite-noun	# sérénité
 emotions	lx-tendresse-noun	# tendresse
 emotions	lx-enervement-noun	# énervement
+emotions	coup-de-foudre	# coup de foudre
+emotions	etre-tanne	# être tanné (de qqch)
+emotions	etre-en-beau-fusil	# être en (beau) fusil
+emotions	qc-chicaner	# chicaner
+emotions	avoir-le-motton	# avoir le motton
+emotions	capoter	# capoter
 education	lx-anglais-noun	# anglais
 education	lx-comprendre-verb	# comprendre
 education	lx-debutant-noun	# débutant
@@ -2317,7 +2324,6 @@ culture	lx-inspiration-noun	# inspiration
 culture	lx-lecteur-noun	# lecteur
 culture	lx-manga-noun	# manga
 culture	lx-pinceau-noun	# pinceau
-culture	lx-publicite-noun	# publicité
 culture	lx-ruine-noun	# ruine
 culture	lx-repetition-noun	# répétition
 culture	lx-science-fiction-noun	# science-fiction

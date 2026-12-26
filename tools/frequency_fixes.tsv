@@ -119,7 +119,7 @@ esprit	nom	mind; spirit; wit
 vérifier	verbe	to check, to verify
 verre	nom	glass
 sujet	nom	subject, topic
-état	nom	state, condition
+état	nom	state, condition; (l'État) the State, government
 lâcher	verbe	to let go (of); to drop; to release
 réussir	verbe	to succeed; to pass (an exam); to manage to
 assurer	verbe	to ensure, to guarantee; to assure; to insure; (informal) to be great at something
@@ -8000,7 +8000,7 @@ vent	nom	wind; (du vent) empty words, hot air
 rendez-vous	nom	appointment; date; meeting
 seconde	nom	second (of time); second class (on a train)
 occuper	verbe	to occupy, to take up; (s'occuper de) to take care of, to deal with; (s'occuper) to keep busy
-service	nom	service; favour; set (of dishes)
+service	nom	service; favour; department (of a company); set (of dishes)
 ressembler	verbe	to look like, to resemble; (se ressembler) to look alike, to be similar
 merveilleux	adjectif	marvellous, wonderful
 milieu	nom	middle, centre; environment, surroundings, setting; social circle, background
@@ -9657,7 +9657,7 @@ marchandise	nom	goods, merchandise
 enchanter	verbe	to delight; to enchant, to cast a spell on
 préserver	verbe	to protect, to preserve
 catastrophe	nom	disaster, catastrophe
-secondaire	adjectif	secondary, minor; (un rôle secondaire) supporting
+secondaire	adjectif	secondary, minor; (un rôle secondaire) supporting; (l'école secondaire) secondary
 barrière	nom	barrier, fence; gate
 adolescent	nom	teenager, adolescent
 dimension	nom	dimension, size, measurement; aspect
@@ -10431,3 +10431,7 @@ reboutonner	verbe	to button up again, to button up
 débouillir	verbe	to scour, to boil clean (textiles)
 presbytérien	adjectif	Presbyterian
 coteau	nom	hillside; small hill
+bloquer	verbe	to block (physically), to barricade, to obstruct; to jam, to wedge, to fix in place; to freeze (e.g. prices); to block (a number, a contact)
+tendre	adjectif	tender (soft, delicate); loving, affectionate
+surface	nom	surface; area
+hymne	nom	anthem; hymn

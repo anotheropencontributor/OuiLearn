@@ -59,7 +59,7 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  "guide", "mime", "médium",
                  # Usito and Wiktionnaire give both: « un jockey », « une jockey ».
                  "jockey", "coroner", "toubib", "proprio", "major", "souillon", "soprano",
-                 "designer", "souffre-douleur", "précurseur", "véto",
+                 "designer", "souffre-douleur", "précurseur", "véto", "trader", "pickpocket",
                  "dignitaire", "monarque",
                  # Usito: usually feminine in Québec, masculine in France.
                  "doudou",
@@ -69,6 +69,8 @@ EITHER_GENDER = {"pilote", "notaire", "bureaucrate", "toxicomane", "réserviste"
                  "fourbe",
                  # Said of a person of either sex: « un rabat-joie », « une rabat-joie ».
                  "rabat-joie", "casse-cou", "grippe-sou",
+                 # Wiktionnaire gives both: « un sitcom », « une sitcom ».
+                 "sitcom", "météorite", "baston",
                  # Usito gives both: « la semaine de relâche », and « le » or « la palabre ».
                  "relâche", "palabre",
                  # Two words of about the same weight on one card: « le physique » and « la physique ».
@@ -88,7 +90,7 @@ USUAL_GENDER = {"amour": "m", "clope": "f", "évêque": "m", "hymne": "m",
                 "prémices": "fpl", "vêpres": "fpl", "annales": "fpl", "arrhes": "fpl",
                 "dépens": "mpl", "pourparlers": "mpl", "beaux-parents": "mpl", "confins": "mpl", "gravats": "mpl",
                 # One gender in use, though Lexique or Wiktionary gives both or the other.
-                "graphique": "m", "pseudonyme": "m", "brownie": "m", "sitcom": "f", "récup": "f", "caniche": "m",
+                "graphique": "m", "pseudonyme": "m", "brownie": "m", "récup": "f", "caniche": "m",
                 "doberman": "m", "hybride": "m", "quinoa": "m", "synopsis": "m", "miso": "m", "typhoïde": "f",
                 "party": "m", "sévices": "mpl", "das": "m", "abdos": "mpl", "affres": "fpl",
                 "disco": "m",

@@ -231,7 +231,7 @@
   {"words": ["lx-nettoyer-verb", "lx-ranger-verb"],
    "text": "« Nettoyer » is to clean, to take the dirt away. « Ranger » is to tidy up, to put things in their place."},
   {"words": ["lx-rendre-verb", "lx-retourner-verb"],
-   "text": "« Rendre » is to give something back: « rendre un livre ». « Retourner » is to go back somewhere: « retourner à Paris »."},
+   "text": "« Rendre » is to give something back: « rendre un livre ». « Retourner » is to go back somewhere: « retourner à Paris ». With an object, it is to turn over or to send back: « retourner un colis »."},
   {"words": ["lx-faux-adj", "lx-mauvais-adj"],
    "text": "« Faux » is wrong because it isn't true: « c'est faux ». « Mauvais » is bad, or not the right one: « le mauvais numéro »."},
   {"words": ["lx-poivre-noun", "lx-poivron-noun"],
@@ -257,7 +257,7 @@
   {"words": ["lx-froid-adj", "lx-frais-adj"],
    "text": "« Froid » is cold. « Frais » is cool, often pleasantly so, or fresh."},
   {"words": ["lx-rire-verb", "lx-sourire-verb"],
-   "text": "« Rire » is to laugh out loud. « Sourire » is to smile."},
+   "text": "« Rire » is to laugh. « Sourire » is to smile."},
   {"words": ["lx-malade-adj", "lx-mal-noun"],
    "text": "« Être malade » is to be ill. « Avoir mal » is to hurt somewhere: « j'ai mal au dos »."},
   {"words": ["lx-jeu-noun", "lx-match-noun"],
@@ -273,7 +273,7 @@
   {"words": ["lx-tot-adv", "lx-bientot-adv"],
    "text": "« Tôt » is early. « Bientôt » is soon."},
   {"words": ["lx-pres-adv", "lx-presque-adv"],
-   "text": "« Près » is near, a place. « Presque » is almost."},
+   "text": "« Près » is near: « tout près d'ici ». « Presque » is almost: « presque fini »."},
   {"words": ["lx-dessus-adv", "lx-dessous-adv"],
    "text": "« Dessus » is on top, « dessous » is underneath. Listen for the u in « dessus » and the ou in « dessous »."}
  ]

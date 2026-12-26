@@ -83,7 +83,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Times such as 8:30 and numbers such as 1000 are accepted in typed answers.
 - British spelling covers many more words, such as "synchronise".
 - **Today** no longer promises more new cards than a session holds near the end of a level.
-- Topics hold about twice as many words and expressions, all from the word list. Your progress on them counts already, so a topic you had finished may have new words to offer.
+- Topics hold about twice as many words and expressions, all from the word list. Your progress on them counts already, so a topic you had finished may have new words to offer. If it is set to come first, its new words come before the others again.
 - **Le or la** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
 - **Conjugation** also asks about verbs used only with « se », such as « se réfugier » and « se bagarrer ».
 - **Linking words** has six more, such as « car », « concernant », and « auparavant ». Situations have about 70 more things to say.

@@ -1677,13 +1677,6 @@
      "fr": "somme exigée pour libérer quelqu’un"
     },
     {
-     "term": "baston",
-     "gender": "f",
-     "en": "scrap, fight (informal)",
-     "fr": "bagarre, en langage familier",
-     "level": "C1"
-    },
-    {
      "term": "cloison",
      "gender": "f",
      "en": "partition (wall)",
@@ -2886,8 +2879,8 @@
     "fr": "sport où l’on lance un ballon dans un panier"
    },
    "feminine": {
-    "en": "trainer, sneaker",
-    "fr": "chaussure de sport à semelle souple"
+    "en": "trainer, sneaker (France)",
+    "fr": "chaussure de sport à semelle souple (France)"
    }
   },
   {
@@ -2981,8 +2974,8 @@
   {
    "term": "crème",
    "masculine": {
-    "en": "white coffee",
-    "fr": "café avec du lait"
+    "en": "white coffee (France)",
+    "fr": "café avec du lait (France)"
    },
    "feminine": {
     "en": "cream",
@@ -3059,7 +3052,7 @@
    "term": "finale",
    "masculine": {
     "en": "finale (in music)",
-    "fr": "dernier morceau d’un opéra"
+    "fr": "dernière partie d’un opéra ou d’une symphonie"
    },
    "feminine": {
     "en": "final (in sport)",

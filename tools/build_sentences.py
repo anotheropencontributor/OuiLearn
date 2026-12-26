@@ -67,6 +67,9 @@ PHRASE_REGISTER = {"ls-b1-quebec-on-va-magasiner-samedi": None, "ls-b1-quebec-bo
                    "ls-b2-character-idioms-leur-fils-a-la-langue-bien": "familier",
                    "ls-b2-character-idioms-notre-voisin-c-est-une-bonne": "familier",
                    "ls-b2-work-money-idioms-pendant-que-je-travaille-il-se": "familier",
+                   "ls-c1-adverb-phrases-ils-ont-debarque-chez-nous-a": "familier",
+                   "ls-b2-work-money-idioms-ce-mois-ci-on-doit-se": "familier",
+                   "ls-c1-news-idioms-on-l-accuse-d-avoir-retourne": "familier",
                    "ls-c1-number-idioms-on-se-voit-tous-les-trente": "familier",
                    "ls-c1-news-idioms-le-maire-a-voulu-remettre-les": "familier"}
 

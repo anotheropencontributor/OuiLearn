@@ -604,7 +604,7 @@ FAMILIES = {
          "Il a trop fêté hier et ce matin, il a mal aux cheveux.", "He partied too much yesterday and this morning he has a hangover.",
          {"register": F, "synonyms": [{"term": "être en lendemain de veille", "register": F, "region": "qc"}]}),
         ("retourner-sa-veste", "expression", "C1", "retourner sa veste", "to change sides; to do a U-turn",
-         "Le député a retourné sa veste juste avant les élections.", "The MP changed sides just before the elections.", {}),
+         "Le député a retourné sa veste juste avant les élections.", "The MP changed sides just before the elections.", {"register": F}),
         ("porter-le-chapeau", "expression", "C1", "porter le chapeau", "to take the blame; to carry the can",
          "C'est toujours le stagiaire qui porte le chapeau.", "It's always the intern who takes the blame.", {"register": F}),
         ("tire-a-quatre-epingles", "expression", "C1", "tiré à quatre épingles", "immaculately dressed; dressed to the nines",

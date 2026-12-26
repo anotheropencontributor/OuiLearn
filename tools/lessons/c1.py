@@ -398,7 +398,7 @@ LESSONS = [
         ],
     ),
     lesson(
-        "c1-adverb-phrases", "Say exactly how", "Dire exactement comment",
+        "c1-adverb-phrases", "Say exactly how", "Préciser la manière",
         "Choose the phrase that says how something was done, when it was noticed, or how sure you are.",
         "Choisir la locution qui dit comment une chose s'est faite, quand on l'a remarquée ou à quel point on en est sûr.",
         "A phrase such as « à contrecœur » often says more than an adverb. Compare « il a accepté » with « il a accepté du bout des lèvres »: he said yes, but only just. These "
@@ -416,14 +416,14 @@ LESSONS = [
         ],
         [
             ("Solène", "Alors, tu as accepté la présidence de l'association ?", "So you agreed to chair the association?"),
-            ("Bastien", "À contrecœur. Personne d'autre n'en voulait.", "Reluctantly. Nobody else wanted to."),
+            ("Bastien", "À contrecœur. Personne d'autre n'en voulait.", "Reluctantly. Nobody else wanted it."),
             ("Solène", "Et ton discours d'hier ?", "And your speech yesterday?"),
             ("Bastien", "On me l'a demandé au pied levé. Je m'en suis sorti tant bien que mal.", "I was asked at a moment's notice. I got through it as best I could."),
             ("Solène", "Sur le coup, j'ai cru que tu avais tout préparé !", "At the time, I thought you'd prepared the whole thing!"),
         ],
         [
-            gap("Vexé, il a félicité son rival du bout des ___.", "Offended, he congratulated his rival half-heartedly.", ["lèvres", "dents", "oreilles"], "lèvres",
-                "« Du bout des lèvres » is for words you barely want to say."),
+            gap("Vexé, il a félicité son rival du bout des ___.", "Offended, he congratulated his rival half-heartedly.", ["lèvres", "doigts", "oreilles"], "lèvres",
+                "« Du bout des lèvres » is for words you barely want to say. « Du bout des doigts » is about touching something lightly."),
             gap("___ le coup, j'étais furieux ; aujourd'hui, j'en ris.", "At the time, I was furious; today I laugh about it.", ["Sur", "Après", "Avant"], "Sur",
                 "« Sur le coup » is at that very moment. « Après coup », with no article, is afterwards, once you've had time to think."),
             gap("Réservez : à Noël, ils seront ___ complets.", "Book ahead: at Christmas they're sure to be full.", ["à coup sûr", "sans doute", "en vain"], "à coup sûr",
@@ -441,11 +441,15 @@ LESSONS = [
                   ["Oui, mais à contrecœur.", "Oui, mais de bon cœur.", "Oui, mais à coup sûr."], "Oui, mais à contrecœur.",
                   "Yes, but reluctantly.", "After « mais », you expect a reservation. « De bon cœur » is gladly, and « à coup sûr » is for sure."),
             build("Elle a remplacé un collègue au pied levé.", "She stood in for a colleague at a moment's notice.", extra=["main"],
-                  accept=["Elle a remplacé au pied levé un collègue."]),
-            build("Ils sont arrivés à l'improviste.", "They arrived unexpectedly.", extra=["imprévu"]),
+                  accept=["Elle a remplacé au pied levé un collègue."],
+                  why="« Au pied levé » is without time to prepare. « À main levée » is another phrase: by a show of hands, or freehand."),
+            build("Ils sont arrivés à l'improviste.", "They arrived unexpectedly.", extra=["imprévu"],
+                  why="« À l'improviste » is fixed. « Imprévu » is an adjective: « une visite imprévue »."),
             translate("He accepted reluctantly.", "Il a accepté à contrecœur.",
                       accept=["Il a accepté à regret.", "Il a accepté du bout des lèvres.", "Il a accepté à son corps défendant.", "Il a accepté de mauvaise grâce.",
-                              "Il a accepté de mauvais gré.", "Il a accepté à reculons.", "Il a accepté malgré lui."]),
+                              "Il a accepté de mauvais gré.", "Il a accepté à reculons.", "Il a accepté malgré lui.",
+                              "Il a accepté à contre-cœur.", "Il a accepté avec réticence.", "Il a accepté contre son gré."],
+                      why="He said yes, but he didn't want to. « À regret » and « de mauvaise grâce » fit too, and « à son corps défendant » is more formal."),
         ],
         more=[
             section("Not wanting to, four ways", "Quatre façons de ne pas vouloir",
@@ -539,7 +543,7 @@ LESSONS = [
         "Reconnaître les nombres qui veulent dire « un peu », « beaucoup » ou « jamais ».",
         "Some French numbers aren't meant to be counted. « Deux » can be very little: « à deux pas » is a stone's throw away. « Quatre » is effort or excess: « se mettre en "
         "quatre » (to bend over backwards), « manger comme quatre » (to eat like a horse). « Trente-six » is any large number, often with impatience. No month has a "
-        "thirty-sixth, so « tous les trente-six du mois » is almost never.",
+        "thirty-sixth, so « tous les trente-six du mois » (familiar) is almost never.",
         "#se-mettre-en-quatre #par-quatre-chemins #couper-les-cheveux-en-quatre #deux-temps-trois-mouvements #ni-une-ni-deux #trente-six-chandelles "
         "#trente-six-du-mois #quatre-cents-coups #sept-fois-sa-langue #tire-a-quatre-epingles",
         [
@@ -564,7 +568,7 @@ LESSONS = [
                 "« À deux pas » means very near, not two steps away. The other two are large numbers.", accept=["quelques", "trois", "quatre"]),
             gap("Je ne vais pas y aller par quatre ___ : c'est non.", "I'll get straight to the point: it's no.", ["chemins", "rues", "détours"], "chemins",
                 "The idiom is « ne pas y aller par quatre chemins », and it's always negative."),
-            gap("Il est venu nous voir une fois, tous les ___ du mois, quoi.", "He came to see us once. Once in a blue moon, in other words.", ["trente-six", "trente", "trente et un"], "trente-six",
+            gap("On ne le voit presque jamais : il vient tous les ___ du mois.", "We hardly ever see him: he comes once in a blue moon.", ["trente-six", "trente", "trente et un"], "trente-six",
                 "There are real thirtieths and thirty-firsts. The thirty-sixth never comes."),
             gap("En se cognant la tête, il a vu trente-six ___.", "When he banged his head, he saw stars.", ["chandelles", "bougies", "lampes"], "chandelles",
                 "« Une bougie » is today's word for a candle, but the idiom keeps the older « chandelle »."),
@@ -574,12 +578,16 @@ LESSONS = [
             reply("Il a vraiment démissionné le jour même ?", "Did he really resign the very same day?",
                   ["Oui, il n'a fait ni une ni deux.", "Oui, il a tourné sept fois sa langue dans sa bouche.", "Oui, il a coupé les cheveux en quatre."], "Oui, il n'a fait ni une ni deux.",
                   "Yes, he didn't think twice.", "He acted at once. The other two are about people who take their time or look at every detail."),
-            build("Elle n'y va jamais par quatre chemins.", "She always gets straight to the point.", extra=["en"]),
+            build("Elle n'y va jamais par quatre chemins.", "She always gets straight to the point.", extra=["en"],
+                  why="The idiom is always negative, and here « jamais » takes the place of « pas ». The small word is « y », not « en »."),
             build("Il faut tourner sept fois sa langue dans sa bouche.", "You should think before you speak.", extra=["dix"],
-                  accept=["Il faut tourner sa langue sept fois dans sa bouche."]),
+                  accept=["Il faut tourner sa langue sept fois dans sa bouche."],
+                  why="It's always seven times. The possessive follows the person: « tourne sept fois ta langue dans ta bouche »."),
             translate("They bent over backwards for us.", "Ils se sont mis en quatre pour nous.",
                       accept=["Elles se sont mises en quatre pour nous.", "Ils se sont pliés en quatre pour nous.", "Elles se sont pliées en quatre pour nous.",
-                              "Ils se sont coupés en quatre pour nous.", "Elles se sont coupées en quatre pour nous."]),
+                              "Ils se sont coupés en quatre pour nous.", "Elles se sont coupées en quatre pour nous.",
+                              "Ils ont fait des pieds et des mains pour nous.", "Elles ont fait des pieds et des mains pour nous."],
+                      why="« Se mettre » takes « être » in the passé composé, and the participle agrees: « elles se sont mises en quatre ». « Se plier en quatre » says the same."),
         ],
         more=[
             section("Fast and slow", "Vite ou lentement",
@@ -591,12 +599,13 @@ LESSONS = [
                         ("J'aurais dû tourner sept fois ma langue dans ma bouche.", "I should have thought before I spoke."),
                     ]),
             section("Thirty-six, a hundred, a thousand", "Trente-six, cent, mille",
-                    "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. For very smart clothes, France says « être sur son trente-et-un » and "
-                    "Québec also says « être sur son trente-six ».",
+                    "« Trente-six » suits a complaint, while « cent » and « mille » exaggerate as they do in English. Clothes have their numbers too: « tiré à quatre épingles » is "
+                    "immaculately dressed. In your best clothes, you're « sur ton trente-et-un » in France, and in Québec also « sur ton trente-six ».",
                     [
                         ("Je ne peux pas faire trente-six choses à la fois !", "I can't do a hundred things at once!"),
                         ("Je te l'ai dit cent fois.", "I've told you a hundred times."),
                         ("Mille mercis pour ton aide.", "A thousand thanks for your help."),
+                        ("Il arrive au bureau tiré à quatre épingles.", "He turns up at the office immaculately dressed."),
                         ("Elle s'est mise sur son trente-six pour le souper.", "She got dressed to the nines for dinner. (Québec)"),
                     ]),
         ],
@@ -875,10 +884,10 @@ LESSONS = [
     lesson(
         "c1-news-idioms", "Idioms in the news", "Les expressions de l'actualité",
         "Follow the battle images of French news, and hear when one takes sides.",
-        "Suivre les images de bataille de l'actualité, et entendre celles qui prennent parti.",
+        "Comprendre les images guerrières de l'actualité, et repérer celles qui prennent parti.",
         "French news often tells politics as a siege. Someone who speaks up in a debate « monte au créneau », as if climbing to the battlements. An outcry is « une levée de "
-        "boucliers », a raising of shields, and harsh critics « tirent à boulets rouges », with red-hot cannonballs. These suit any register, but not all are "
-        "neutral: « retourner sa veste » (to change sides) accuses someone of doing it for their own good.",
+        "boucliers », a raising of shields, and harsh critics « tirent à boulets rouges », with red-hot cannonballs. These suit any register. « Retourner sa "
+        "veste » (to change sides) is familiar, and it takes sides itself: it accuses someone of changing out of self-interest.",
         "#tirer-a-boulets-rouges #les-pendules-a-l-heure #retourner-sa-veste #porter-le-chapeau #au-pied-du-mur #etre-sur-la-sellette #tirer-son-epingle-du-jeu "
         "#faire-table-rase #coup-d-epee-dans-l-eau",
         [
@@ -914,13 +923,22 @@ LESSONS = [
                   ["Il a retourné sa veste.", "Il a tiré son épingle du jeu.", "Il a remis les pendules à l'heure."], "Il a retourné sa veste.",
                   "He's changed sides.", "« Tirer son épingle du jeu » is to come out of a difficult situation well, and « remettre les pendules à l'heure » is to correct what was said."),
             build("L'opposition tire à boulets rouges sur le budget.", "The opposition is laying into the budget.", extra=["balles"],
-                  accept=["L'opposition tire sur le budget à boulets rouges."]),
-            build("Le gouvernement est au pied du mur.", "The government has its back to the wall.", extra=["dos"]),
+                  accept=["L'opposition tire sur le budget à boulets rouges."],
+                  why="« Un boulet » is a cannonball. « Une balle » is a bullet, and nobody heats those until they glow."),
+            build("Le gouvernement est au pied du mur.", "The government is being forced to act.", extra=["bas"],
+                  why="At the foot of the wall, all you can do is act. « Être dos au mur » is a little different: there's no way to retreat."),
             translate("The plan caused an outcry.", "Le projet a provoqué une levée de boucliers.",
                       accept=["Le projet a suscité une levée de boucliers.", "Le projet a déclenché une levée de boucliers.", "Le projet a entraîné une levée de boucliers.",
-                              "Le projet a provoqué un tollé.", "Le projet a suscité un tollé.", "Le projet a déclenché un tollé.", "Le projet a soulevé un tollé.",
-                              "Le plan a provoqué une levée de boucliers.", "Le plan a suscité une levée de boucliers.", "Le plan a provoqué un tollé.",
-                              "Le plan a suscité un tollé."]),
+                              "Le projet a causé une levée de boucliers.", "Le plan a provoqué une levée de boucliers.", "Le plan a suscité une levée de boucliers.",
+                              "Le plan a déclenché une levée de boucliers.", "Le plan a entraîné une levée de boucliers.", "Le plan a causé une levée de boucliers.",
+                              "Le projet a provoqué un tollé.", "Le projet a provoqué un tollé général.", "Le projet a suscité un tollé.",
+                              "Le projet a suscité un tollé général.", "Le projet a déclenché un tollé.", "Le projet a déclenché un tollé général.",
+                              "Le projet a soulevé un tollé.", "Le projet a soulevé un tollé général.", "Le projet a causé un tollé.",
+                              "Le projet a causé un tollé général.", "Le plan a provoqué un tollé.", "Le plan a provoqué un tollé général.",
+                              "Le plan a suscité un tollé.", "Le plan a suscité un tollé général.", "Le plan a déclenché un tollé.",
+                              "Le plan a déclenché un tollé général.", "Le plan a soulevé un tollé.", "Le plan a soulevé un tollé général.",
+                              "Le plan a causé un tollé.", "Le plan a causé un tollé général."],
+                      why="Many people protest at once, like soldiers raising their shields together. « Un tollé » is a close synonym."),
         ],
         more=[
             section("Winning and losing", "S'en sortir ou non",
@@ -932,7 +950,7 @@ LESSONS = [
                         ("Les syndicats ont mis la direction au pied du mur.", "The unions forced management's hand."),
                         ("La nouvelle équipe veut faire table rase du passé.", "The new team wants to wipe the slate clean."),
                     ]),
-            section("« La langue de bois »", "La langue de bois",
+            section("Talking without saying anything", "Parler pour ne rien dire",
                     "« La langue de bois » (wooden language) is the careful, empty talk of someone who avoids the question. You can « manier » or « pratiquer » it. Its opposite is « parler sans "
                     "détour » or, in formal French, « sans ambages ».",
                     [

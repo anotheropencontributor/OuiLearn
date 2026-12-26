@@ -245,19 +245,23 @@ LESSONS = [
             gap("J'en ai ___ la tête de ces retards !", "I'm fed up to the back teeth with these delays!", ["par-dessus", "au-dessus", "dessous"], "par-dessus",
                 "The idiom is « en avoir par-dessus la tête »: you have had so much of it that it's over your head."),
             gap("Elle travaille sept jours sur sept, elle est au bout du ___.", "She works seven days a week, she's at the end of her tether.", ["rouleau", "ruban", "tapis"], "rouleau",
-                "« Un rouleau » is a roll: there's nothing left on it. The idiom is familiar."),
+                "« Un rouleau » is a roll: picture one with nothing left on it. The idiom is familiar."),
             gap("Tout est réglé, tu peux dormir sur tes deux ___.", "Everything's sorted, you can rest easy.", ["oreilles", "yeux", "épaules"], "oreilles",
                 "Nobody can lie on both ears at once, but « dormir sur ses deux oreilles » is to sleep with nothing to worry about."),
             reply("Alors, tu chantes devant mille personnes ce soir ?", "So you're singing in front of a thousand people tonight?",
-                  ["Oui, et j'ai le trac !", "Oui, et j'ai le cœur gros !", "Oui, et je suis tranquille : j'ai le cafard !"], "Oui, et j'ai le trac !",
-                  "Yes, and I've got stage fright!", "« Le trac » is the fear before you perform. « Avoir le cœur gros » is to be sad, and so is « avoir le cafard »."),
+                  ["Oui, et j'ai le trac !", "Oui, et j'ai le cœur gros !", "Oui, et j'ai le cafard !"], "Oui, et j'ai le trac !",
+                  "Yes, and I've got stage fright!", "« Le trac » is the fear you feel before you perform or take an exam. « Avoir le cœur gros » is to be sad, and so is « avoir le cafard »."),
             reply("Le voisin a encore mis sa musique à trois heures du matin.", "The neighbour had his music on again at three in the morning.",
                   ["J'en ai par-dessus la tête !", "Je suis aux anges !", "Je dors sur mes deux oreilles !"], "J'en ai par-dessus la tête !",
                   "I'm fed up to the back teeth!", "« Encore » shows that it isn't the first time. « Être aux anges » is to be delighted, and nobody sleeps soundly through that."),
-            build("Elle avait le cœur gros en partant.", "She had a heavy heart when she left.", extra=["était"]),
-            build("Il a pété les plombs.", "He lost it.", extra=["pieds"]),
+            build("Elle avait le cœur gros en partant.", "She had a heavy heart when she left.", extra=["était"],
+                  why="A heavy heart is something you have, so the verb is « avoir », not « être »."),
+            build("Il a pété les plombs.", "He lost it.", extra=["pieds"],
+                  why="« Les plombs » are fuses, so he blew a fuse. « Les pieds » belong to other idioms, such as « casser les pieds à quelqu'un »."),
             translate("She's over the moon.", "Elle est aux anges.",
-                      accept=["Elle est au septième ciel.", "Elle est folle de joie.", "Elle est ravie.", "Elle est aux oiseaux."]),
+                      accept=["Elle est au septième ciel.", "Elle est folle de joie.", "Elle est ravie.", "Elle est aux oiseaux.",
+                              "Elle est sur un petit nuage.", "Elle est sur son petit nuage.", "Elle nage dans le bonheur."],
+                      why="« Aux anges » is where she is, so the verb is « être ». « Aux oiseaux » is the Québec way to say it."),
         ],
         more=[
             section("From a grumble to an explosion", "Du simple agacement à l'explosion",
@@ -269,8 +273,8 @@ LESSONS = [
                         ("Le directeur s'est emporté, puis il s'est excusé.", "The manager lost his temper, then he apologised."),
                     ]),
             section("The same moods in Québec", "Les mêmes humeurs au Québec",
-                    "Québec French has its own pictures, all familiar: « être aux oiseaux » (with the birds) for « être aux anges », « être en beau fusil » (to be "
-                    "furious), « péter une coche » for « péter les plombs », and « avoir son voyage » (to have had enough).",
+                    "Québec French also has pictures of its own, all familiar. « Être aux oiseaux » (to be with the birds) is « être aux anges », « être en beau fusil » is to be "
+                    "furious, and « avoir son voyage » is to have had enough. « Péter une coche » is to lose it, and « péter les plombs » is said there too.",
                     [
                         ("Ma sœur est aux oiseaux : elle a eu le poste.", "My sister's over the moon: she got the job. (Québec)"),
                         ("Le voisin est en beau fusil contre la Ville.", "The neighbour is furious with the city. (Québec)"),
@@ -481,10 +485,10 @@ LESSONS = [
     lesson(
         "b2-work-money-idioms", "Work, study, and money idioms", "Le travail, les études et l'argent",
         "Say that you're busy, broke, or good at something, in words that suit the listener.",
-        "Dire qu'on est débordé, fauché ou doué, avec des mots qui conviennent à celui qui écoute.",
-        "Choose by who is listening. To a friend, « je suis fauché » (I'm broke) is fine. « On a du mal à joindre les deux bouts » (we struggle to make ends meet) works with "
-        "anyone, and a bank writes « votre compte est à découvert » (your account is overdrawn). It's the same at work: a colleague may « se tourner les pouces » (twiddle "
-        "his thumbs), but a report would say that he « manque de travail ».",
+        "Dire qu'on est débordé, fauché ou doué, avec des mots qui conviennent à la personne qui écoute.",
+        "Choose by who is listening. To a friend, « je suis fauché » (I'm broke) is fine. « On a du mal à joindre les deux bouts » (we struggle to make ends meet) and « on est "
+        "dans le rouge » (we're in the red) work with anyone, while « on se serre la ceinture » (we're tightening our belts) is familiar. A bank writes « votre compte "
+        "est à découvert » (your account is overdrawn). It's the same at work: a colleague may « se tourner les pouces » (twiddle his thumbs), but a report would say that he « n'a pas assez de travail ».",
         "#joindre-les-deux-bouts #retrousser-ses-manches #se-tourner-les-pouces #se-serrer-la-ceinture #l-argent-par-les-fenetres #fauche-comme-les-bles "
         "#etre-dans-le-rouge #sur-le-bout-des-doigts #en-forgeant #poser-une-colle",
         [
@@ -506,7 +510,7 @@ LESSONS = [
             gap("Avec ce loyer, ils ont du mal à joindre les deux ___.", "With this rent, they struggle to make ends meet.", ["bouts", "fins", "mois"], "bouts",
                 "« Un bout » is an end, as of a piece of string. « Fin » is the end in time: « la fin du mois »."),
             gap("Allez, on retrousse ses ___ et on s'y met !", "Come on, let's roll up our sleeves and get to work!", ["manches", "mains", "poches"], "manches",
-                "« Une manche » is a sleeve. « La Manche », with a capital, is the Channel."),
+                "« Une manche » is a sleeve, « une main » a hand, and « une poche » a pocket. You roll up your sleeves to get to work."),
             gap("On n'a plus d'argent : il faut se serrer la ___.", "We've run out of money: we have to tighten our belts.", ["ceinture", "main", "cravate"], "ceinture",
                 "« Se serrer la main » is to shake hands, which won't save much."),
             gap("L'actrice connaît son texte sur le bout des ___.", "The actress knows her lines inside out.", ["doigts", "pieds", "cheveux"], "doigts",
@@ -521,11 +525,15 @@ LESSONS = [
                   ["Désolé, je suis fauché jusqu'à la fin du mois.", "Désolé, je suis doué jusqu'à la fin du mois.", "Désolé, je retrousse mes manches jusqu'à la fin du mois."],
                   "Désolé, je suis fauché jusqu'à la fin du mois.", "Sorry, I'm broke until the end of the month.",
                   "You say no because you have no money. « Doué » means gifted, and you roll up your sleeves to work."),
-            build("C'est en forgeant qu'on devient forgeron.", "Practice makes perfect.", extra=["forge"]),
-            build("Il jette l'argent par les fenêtres.", "He throws money down the drain.", extra=["portes"]),
+            build("C'est en forgeant qu'on devient forgeron.", "Practice makes perfect.", extra=["forge"],
+                  why="« En forgeant » is by working at the forge, and « c'est… que » stresses it. « Une forge » is the workshop itself."),
+            build("Il jette l'argent par les fenêtres.", "He throws money down the drain.", extra=["portes"],
+                  why="French throws money out of the windows, not the doors. Both nouns keep their article: « l'argent », « les fenêtres »."),
             translate("I'm snowed under.", "Je suis débordé.",
                       accept=["Je suis débordée.", "Je suis submergé.", "Je suis submergée.", "Je suis sous l'eau.", "Je suis dans le jus.", "J'ai du pain sur la planche.",
-                              "Je croule sous le travail.", "J'ai de la broue dans le toupet."]),
+                              "Je croule sous le travail.", "J'ai de la broue dans le toupet.",
+                              "Je suis débordé de travail.", "Je suis débordée de travail.", "Je suis surchargé.", "Je suis surchargée.", "Je croule sous le boulot.", "J'ai du travail par-dessus la tête."],
+                      why="« Débordé » suits a friend and a client alike, and it agrees: a woman says « je suis débordée ». « Je suis sous l'eau » (France) and « je suis dans le jus » (Québec) are familiar."),
         ],
         more=[
             section("Too much work, three ways", "Trop de travail, de trois façons",
@@ -538,7 +546,7 @@ LESSONS = [
                     ]),
             section("Learning", "Apprendre",
                     "« C'est en forgeant qu'on devient forgeron » (by working at the forge, you become a blacksmith) encourages someone who's still learning. « Poser une colle à "
-                    "quelqu'un » is to ask a question they can't answer. For what you know well, use « sur le bout des doigts » or « par cœur » (by heart).",
+                    "quelqu'un » (familiar) is to ask a question they can't answer. For what you know well, use « sur le bout des doigts » or « par cœur » (by heart).",
                     [
                         ("Continue ! C'est en forgeant qu'on devient forgeron.", "Keep going! Practice makes perfect."),
                         ("Là, tu me poses une colle.", "You've got me there."),
@@ -708,7 +716,7 @@ LESSONS = [
             gap("Tu as oublié mon anniversaire, mais je ne t'___ veux pas.", "You forgot my birthday, but I don't hold it against you.", ["en", "y", "a"], "en",
                 "The idiom is « en vouloir à quelqu'un ». Without « en », « vouloir » only means to want."),
             gap("Elle a menti à ses parents, et ils ___ en veulent encore.", "She lied to her parents, and they're still angry with her.", ["lui", "la", "leur"], "lui",
-                "You « en veux à » someone, so « her » is the indirect « lui ». « Leur » would mean them."),
+                "The idiom is « en vouloir à quelqu'un », so « her » is the indirect « lui ». « Leur » would mean them."),
             gap("Je m'entends très bien ___ ma belle-mère.", "I get on very well with my mother-in-law.", ["avec", "à", "de"], "avec",
                 "« S'entendre avec quelqu'un » is to get on with them."),
             gap("Ils se sont disputés, puis ils ont passé l'___.", "They argued, then they let bygones be bygones.", ["éponge", "assiette", "orage"], "éponge",
@@ -720,19 +728,24 @@ LESSONS = [
                   ["Dans un train. Ça a été le coup de foudre !", "Dans un train. Ça a été le coup de barre !", "Dans un train. Ça a été le coup de balai !"],
                   "Dans un train. Ça a été le coup de foudre !", "On a train. It was love at first sight!",
                   "« Le coup de foudre » is literally a bolt of lightning. « Un coup de barre » is sudden tiredness, and « un coup de balai » a quick sweep of the floor."),
-            build("Je ne lui en veux pas.", "I don't hold it against him.", extra=["y"]),
-            build("Ils s'entendent comme chien et chat.", "They fight like cat and dog.", extra=["avec"]),
+            build("Je ne lui en veux pas.", "I don't hold it against him.", extra=["y"],
+                  why="The idiom is « en vouloir à quelqu'un »: « lui » for the person, then « en », then the verb. There's no « y » in it."),
+            build("Ils s'entendent comme chien et chat.", "They fight like cat and dog.", extra=["avec"],
+                  why="« S'entendre » is to get on, so the idiom is ironic: they get on like dog and cat. It has no article and no « avec »."),
             translate("She fell in love with him.", "Elle est tombée amoureuse de lui.",
-                      accept=["Elle est tombée en amour avec lui.", "Elle a craqué pour lui.", "Elle s'est éprise de lui."]),
+                      accept=["Elle est tombée en amour avec lui.", "Elle a craqué pour lui.", "Elle s'est éprise de lui."],
+                      why="« Tombée » and « amoureuse » agree with « elle », and « de » keeps the person after the verb: « de lui ». With « en amour », which is Québec French, it's « avec lui »."),
         ],
         more=[
             section("Attraction, in France and Québec", "L'attirance, en France et au Québec",
-                    "« Taper dans l'œil à quelqu'un » (familiar) is to catch their eye. In Québec, « tomber en amour avec » is everyday French, « mon chum » is my "
-                    "boyfriend, and « ma blonde » my girlfriend, whatever the colour of her hair. In France, people say « mon copain » and « ma copine ».",
+                    "« Taper dans l'œil à quelqu'un » (familiar) is to catch their eye. In Québec, « tomber en amour avec » is everyday French, though some people avoid it in "
+                    "careful writing. « Mon chum » is my boyfriend and « ma blonde » my girlfriend, whatever the colour of her hair, both familiar. In France, people say « mon "
+                    "copain » and « ma copine ». When distance cools things, both say « loin des yeux, loin du cœur ».",
                     [
                         ("Je crois que ton frère lui a tapé dans l'œil.", "I think your brother has caught her eye."),
                         ("Je suis tombée en amour avec lui à l'université.", "I fell in love with him at university. (Québec)"),
                         ("Sa blonde travaille à Trois-Rivières.", "His girlfriend works in Trois-Rivières. (Québec)"),
+                        ("Depuis son départ, il ne m'appelle plus. Loin des yeux, loin du cœur.", "Since he left, he's stopped calling me. Out of sight, out of mind."),
                     ]),
             section("Taking sides and making up", "Se disputer et se réconcilier",
                     "« S'en prendre à » (to attack, to take it out on) looks like « en vouloir à », but its pronoun comes after: « il s'en est pris à moi ». Friends who help "
@@ -1081,9 +1094,10 @@ LESSONS = [
         "b2-character-idioms", "Looks and character", "Le physique et le caractère",
         "Describe what someone is like, and know which idioms are compliments.",
         "Décrire quelqu'un, et savoir quelles expressions sont des compliments.",
-        "Where English uses an adjective, French often says what someone has, and where: « avoir le cœur sur la main » is to be generous, « avoir les pieds sur "
-        "terre » is to be down-to-earth, « avoir la langue bien pendue » is to talk a lot. Only the verb changes from one person to the next. To ask what "
-        "someone is like, say « il est comment ? ». « Comment va-t-il ? » asks about his health.",
+        "Where English uses an adjective, French often says what someone has, and where. « Avoir le cœur sur la main » (to be generous) and « avoir les pieds sur terre » (to be "
+        "down-to-earth) are compliments. « Avoir la tête dans les nuages » (to have your head in the clouds) is a mild reproach, and « avoir la langue bien pendue » (to talk a "
+        "lot, and easily) can be either. In these, only the verb changes: « j'ai », « elle a ». To ask what someone is like, say « il est comment ? ». « Comment va-t-il ? » "
+        "asks about his health.",
         "#avoir-le-coeur-sur-la-main #les-pieds-sur-terre #la-tete-sur-les-epaules #la-langue-bien-pendue #avoir-un-coeur-de-pierre #une-bonne-pate "
         "#tete-dans-les-nuages #haut-comme-trois-pommes #sur-son-trente-et-un #l-habit-ne-fait-pas-le-moine",
         [
@@ -1113,20 +1127,24 @@ LESSONS = [
             gap("Il a l'air sévère, mais l'habit ne fait pas le ___.", "He looks strict, but you can't judge a book by its cover.", ["moine", "roi", "juge"], "moine",
                 "Literally, the habit doesn't make the monk."),
             reply("Il est comment, ton patron ?", "What's your boss like?",
-                  ["C'est une bonne pâte.", "Il va bien, merci.", "C'est de la bonne pâte."], "C'est une bonne pâte.",
-                  "He's a good sort.", "« Il va bien » is about his health. « Une bonne pâte » is an easy-going person, while « de la bonne pâte » is good dough."),
+                  ["C'est une bonne pâte.", "Il va bien, merci.", "C'est du gâteau."], "C'est une bonne pâte.",
+                  "He's a good sort.", "« Il va bien » is about his health. « Une bonne pâte » is an easy-going person, while « c'est du gâteau » is said of something easy."),
             reply("Votre fille n'arrête pas de parler !", "Your daughter never stops talking!",
                   ["Oui, elle a la langue bien pendue.", "Oui, elle a un cœur de pierre.", "Oui, elle est sur son trente-et-un."], "Oui, elle a la langue bien pendue.",
-                  "Yes, she has the gift of the gab.", "A tongue that hangs well is one that talks easily. « Un cœur de pierre » is no pity, and « sur son trente-et-un » is about clothes."),
-            build("Mon oncle a les pieds sur terre.", "My uncle is down-to-earth.", extra=["la"]),
-            build("Il a un cœur de pierre.", "He has a heart of stone.", extra=["marbre"]),
+                  "Yes, she's quite a talker.", "A tongue that hangs well is one that talks easily. « Un cœur de pierre » is no pity, and « sur son trente-et-un » is about clothes."),
+            build("Mon oncle a les pieds sur terre.", "My uncle is down-to-earth.", extra=["la"],
+                  why="In this idiom, « terre » has no article. « Sur la terre » would be on the planet."),
+            build("Il a un cœur de pierre.", "He has a heart of stone.", extra=["est"],
+                  why="The heart is something he has, so the verb is « avoir ». With « est », he would be the heart."),
             translate("What's he like?", "Il est comment ?",
-                      accept=["Comment est-il ?", "Comment il est ?", "Comment est-ce qu'il est ?", "C'est quel genre de personne ?", "C'est quel genre d'homme ?"]),
+                      accept=["Comment est-il ?", "Comment il est ?", "Comment est-ce qu'il est ?", "C'est quel genre de personne ?", "C'est quel genre d'homme ?",
+                              "Quel genre de personne est-il ?", "Quel genre de personne est-ce ?", "Quel genre d'homme est-ce ?"],
+                      why="« Il est comment ? » asks for a description. « Comment va-t-il ? » would ask how he is."),
         ],
         more=[
             section("Softening a criticism", "Adoucir une critique",
-                    "French often says a fault by denying the opposite: « elle n'est pas très bavarde » for someone who hardly speaks. « Un peu » softens as well. « Un ours mal léché » "
-                    "is a grumpy, unsociable person, and « un ours » alone can mean the same.",
+                    "French often says a fault by denying the opposite: « elle n'est pas très bavarde » for someone who hardly speaks. « Un peu » softens too: « il est un peu "
+                    "ours » (a bear) is a bit unsociable. « Un ours mal léché » (a badly licked bear) softens nothing: it's a real grouch.",
                     [
                         ("Elle n'est pas très bavarde.", "She doesn't say much."),
                         ("Il est un peu ours, mais il gagne à être connu.", "He's a bit unsociable, but he grows on you."),
@@ -1134,7 +1152,7 @@ LESSONS = [
                     ]),
             section("Looks", "L'apparence",
                     "« Être sur son trente-et-un » and « être tiré à quatre épingles » are both about clothes. The first is for a special occasion, while the second can be "
-                    "someone's everyday style. For a family likeness, say « c'est tout le portrait de sa mère ».",
+                    "someone's everyday style. The possessive changes: « je suis sur mon trente-et-un ». For a family likeness, say « c'est tout le portrait de sa mère ».",
                     [
                         ("Même le dimanche, il est tiré à quatre épingles.", "Even on Sundays, he's immaculately dressed."),
                         ("Haute comme trois pommes, elle nageait déjà.", "She was knee-high to a grasshopper, and she could already swim."),
@@ -1220,9 +1238,9 @@ LESSONS = [
         "b2-food-idioms", "Food and drink idioms", "Les expressions avec la nourriture",
         "Use food idioms about work, prices, and fuss, and keep the small words that never change.",
         "Employer les expressions de la table pour parler de travail, de prix et d'histoires inutiles, sans toucher aux petits mots.",
-        "In a food idiom, the food can't be swapped for another, and neither can the small word in front of it. « C'est du gâteau » means it's easy, while "
-        "« c'est un gâteau » is just a cake. « Ce n'est pas de la tarte » (it's no picnic) keeps « de la » even after « pas ». What does change is the verb: "
-        "« j'ai du pain sur la planche », « elle avait du pain sur la planche ». Most of these are familiar.",
+        "In a food idiom, you can seldom swap the food for another, and the small word in front of it matters just as much. « C'est du gâteau » means it's easy, while « c'est "
+        "un gâteau » is just a cake. « Ce n'est pas de la tarte » (it's no picnic) keeps « de la », because « de la » doesn't become « de » after « ce n'est pas ». What does "
+        "change is the verb: « j'ai du pain sur la planche », « elle avait du pain sur la planche ». Most of these are familiar.",
         "#pain-sur-la-planche #pas-de-la-tarte #en-faire-tout-un-plat #les-carottes-sont-cuites #mettre-son-grain-de-sel #occupe-toi-de-tes-oignons "
         "#la-cerise-sur-le-gateau #pour-une-bouchee-de-pain #se-vendre-comme-des-petits-pains #c-est-du-gateau",
         [
@@ -1257,17 +1275,22 @@ LESSONS = [
             reply("À ta place, je changerais de coiffure, de travail et de copain.", "If I were you, I'd change my hair, my job, and my boyfriend.",
                   ["Occupe-toi de tes oignons !", "Mets ton grain de sel !", "Fais-en tout un plat !"], "Occupe-toi de tes oignons !",
                   "Mind your own business!", "You're telling someone to stop interfering. The other two would invite them to go on."),
-            build("Vous avez du pain sur la planche.", "You've got a lot of work ahead of you.", extra=["table"]),
-            build("Leurs glaces se vendent comme des petits pains.", "Their ice creams sell like hot cakes.", extra=["gros"]),
+            build("Vous avez du pain sur la planche.", "You've got a lot of work ahead of you.", extra=["table"],
+                  why="The bread on the board stands for work waiting to be done. With « sur la table », it would only be bread."),
+            build("Leurs glaces se vendent comme des petits pains.", "Their ice creams sell like hot cakes.", extra=["gros"],
+                  why="« Un petit pain » is a bread roll, and rolls sell fast. « Se vendre » is to sell, said of the goods."),
             translate("Don't make a big fuss about it!", "N'en fais pas tout un plat !",
                       accept=["N'en faites pas tout un plat !", "N'en fais pas tout un fromage !", "N'en faites pas tout un fromage !", "N'en fais pas un fromage !",
                               "N'en faites pas un fromage !", "N'en fais pas toute une histoire !", "N'en faites pas toute une histoire !", "N'en fais pas un drame !",
-                              "N'en faites pas un drame !"]),
+                              "N'en faites pas un drame !",
+                              "N'en fais pas un plat !", "N'en faites pas un plat !", "N'en fais pas une histoire !", "N'en faites pas une histoire !",
+                              "N'en fais pas tout un drame !", "N'en faites pas tout un drame !", "N'en fais pas une montagne !", "N'en faites pas une montagne !", "N'en fais pas toute une affaire !", "N'en faites pas toute une affaire !"],
+                      why="« En » belongs to the idiom, and in a negative command it comes before the verb: « n'en fais pas ». « Un fromage » can take the place of « un plat »."),
         ],
         more=[
             section("Joining in, or interfering", "Aider ou se mêler de tout",
                     "« Mettre la main à la pâte » (to put your hand in the dough) is to do your share of the work, and it's praise. « Mettre son grain de sel » is to give "
-                    "an opinion nobody asked for, and it's a complaint, unless you say it about yourself with a smile.",
+                    "an opinion nobody asked for, and it's a complaint, unless you say it about yourself with a smile. In speech, « ne » often drops out: « c'est pas tes oignons ».",
                     [
                         ("Tout le monde a mis la main à la pâte, et en une heure c'était fini.", "Everyone mucked in, and it was done in an hour."),
                         ("Je peux mettre mon grain de sel ?", "Can I stick my oar in?"),
@@ -1377,7 +1400,7 @@ LESSONS = [
             gap("Arrête de me casser les ___ avec tes histoires de voitures !", "Stop boring me stiff with your stories about cars!", ["pieds", "mains", "genoux"], "pieds",
                 "« Casser les pieds à quelqu'un » is to annoy or bore them. It's familiar."),
             gap("Cette maison ___ tient à cœur : son grand-père y est né.", "This house means a lot to him: his grandfather was born there.", ["lui", "le", "se"], "lui",
-                "Something « tient à cœur à quelqu'un », so the person is an indirect object: « lui »."),
+                "The idiom is « tenir à cœur à quelqu'un », so the person is an indirect object: « lui »."),
             gap("Prends ton courage à deux ___ et dis-lui la vérité.", "Pluck up your courage and tell him the truth.", ["mains", "bras", "pieds"], "mains",
                 "The idiom is « prendre son courage à deux mains », as if courage were something you could hold."),
             gap("Il est tombé et il s'est cassé ___ jambe.", "He fell and broke his leg.", ["la", "sa", "à la"], "la",
@@ -1390,12 +1413,16 @@ LESSONS = [
             reply("C'est trop dur, j'arrête.", "It's too hard, I'm giving up.",
                   ["Ne baisse pas les bras, tu as presque fini.", "Tiens ta langue, tu as presque fini.", "Casse-toi la jambe, tu as presque fini."],
                   "Ne baisse pas les bras, tu as presque fini.", "Don't give up, you've almost finished.",
-                  "« Baisser les bras » is to give up. « Tenir sa langue » is to keep quiet, and the last one isn't an idiom in French: it really means break your leg."),
-            build("La différence saute aux yeux.", "The difference is blindingly obvious.", extra=["pieds"]),
-            build("Il faut garder la tête froide.", "We need to keep a cool head.", extra=["cœur"]),
+                  "« Baisser les bras » is to give up. « Tenir sa langue » is to keep quiet, and « casse-toi la jambe » isn't an idiom in French: it really means break your leg."),
+            build("La différence saute aux yeux.", "The difference is blindingly obvious.", extra=["pieds"],
+                  why="What is obvious jumps out at your eyes: « sauter aux yeux ». « Les pieds » are for « casser les pieds à quelqu'un »."),
+            build("Il faut garder la tête froide.", "We need to keep a cool head.", extra=["cœur"],
+                  why="English keeps a cool head and French a cold one, with « la », not « notre ». « Le cœur » stands for feelings."),
             translate("You're getting on my nerves.", "Tu me casses les pieds.",
                       accept=["Vous me cassez les pieds.", "Tu m'énerves.", "Vous m'énervez.", "Tu m'agaces.", "Vous m'agacez.", "Tu me tapes sur les nerfs.",
-                              "Vous me tapez sur les nerfs."]),
+                              "Vous me tapez sur les nerfs.",
+                              "Tu m'embêtes.", "Vous m'embêtez.", "Tu m'achales.", "Vous m'achalez.", "Tu me tombes sur les nerfs.", "Vous me tombez sur les nerfs.", "Tu me portes sur les nerfs.", "Vous me portez sur les nerfs."],
+                      why="« Me » already says whose feet, so it's « les pieds », not « mes pieds ». The idiom is familiar, and « tu m'agaces » is neutral."),
         ],
         more=[
             section("« La tête » or « sa tête »?", "« La tête » ou « sa tête » ?",
@@ -1580,7 +1607,7 @@ LESSONS = [
             ("Inès", "Mais non, il n'y a pas le feu.", "Of course not, there's no rush."),
         ],
         [
-            gap("La blague était sur lui, alors il a ri ___.", "The joke was about him, so he gave a forced laugh.", ["jaune", "vert", "blanc"], "jaune",
+            gap("Tout le monde se moquait de lui, alors il a ri ___.", "Everyone was making fun of him, so he gave a forced laugh.", ["jaune", "vert", "blanc"], "jaune",
                 "« Rire jaune » is to laugh when you don't feel like it."),
             gap("Depuis son divorce, il broie du ___.", "Since his divorce, he's been down in the dumps.", ["noir", "bleu", "gris"], "noir",
                 "English feels blue, French grinds black: « broyer du noir »."),
@@ -1596,9 +1623,13 @@ LESSONS = [
             reply("Ils se disputent encore. Je leur répète ce que Paul a dit d'eux ?", "They're arguing again. Shall I tell them what Paul said about them?",
                   ["Non, ne jette pas d'huile sur le feu !", "Non, ne fais pas chou blanc !", "Non, ne vois pas la vie en rose !"], "Non, ne jette pas d'huile sur le feu !",
                   "No, don't add fuel to the fire!", "It would make the quarrel worse. « Faire chou blanc » is to fail, and « voir la vie en rose » is to see only the good side."),
-            build("Il a donné carte blanche à son équipe.", "He gave his team a free hand.", extra=["main"], accept=["Il a donné à son équipe carte blanche."]),
-            build("Elle voit la vie en rose.", "She sees the world through rose-tinted glasses.", extra=["lunettes"]),
-            translate("Our plan fell through.", "Notre projet est tombé à l'eau.", accept=["Notre plan est tombé à l'eau.", "Notre projet n'a pas abouti."]),
+            build("Il a donné carte blanche à son équipe.", "He gave his team a free hand.", extra=["main"], accept=["Il a donné à son équipe carte blanche."],
+                  why="The idiom is « donner carte blanche à quelqu'un », with no article before « carte ». The hand is only in the English."),
+            build("Elle voit la vie en rose.", "She sees the world through rose-tinted glasses.", extra=["lunettes"],
+                  why="« En rose » is enough. The glasses are only in the English."),
+            translate("Our plan fell through.", "Notre projet est tombé à l'eau.", accept=["Notre plan est tombé à l'eau.", "Notre projet n'a pas abouti.",
+                              "Notre plan n'a pas abouti.", "Notre projet a échoué.", "Notre plan a échoué.", "Notre projet a capoté.", "Notre plan a capoté."],
+                      why="« Tomber » takes « être » in the passé composé. « Notre projet n'a pas abouti » is the formal way to say it."),
         ],
         more=[
             section("Water and fire", "L'eau et le feu",
@@ -1611,7 +1642,7 @@ LESSONS = [
                     ]),
             section("Rain and shine", "La pluie et le beau temps",
                     "« Parler de la pluie et du beau temps » is to make small talk, but « faire la pluie et le beau temps » is to call the shots. For real rain, "
-                    "« il pleut à verse » is neutral and « il pleut des cordes » familiar. In Québec, people also say « il mouille ».",
+                    "« il pleut à verse » is neutral and « il pleut des cordes » familiar. In Québec and in parts of western France, people also say « il mouille » (familiar).",
                     [
                         ("Dans cette équipe, c'est elle qui fait la pluie et le beau temps.", "In this team, she's the one who calls the shots."),
                         ("On a parlé de la pluie et du beau temps, rien de plus.", "We made small talk, nothing more."),

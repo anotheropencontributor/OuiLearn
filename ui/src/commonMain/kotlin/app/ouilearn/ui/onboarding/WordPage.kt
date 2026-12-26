@@ -28,7 +28,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -60,8 +59,8 @@ import app.ouilearn.ui.components.EntryMeaning
 import app.ouilearn.ui.components.ExampleQuote
 import app.ouilearn.ui.components.Headword
 import app.ouilearn.ui.components.KeyHandler
+import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.isPlainPress
 import app.ouilearn.ui.components.panelOutline
@@ -161,7 +160,7 @@ internal fun WordPage(first: FirstWord?, saving: Boolean, keys: Boolean, onSpeak
                     Spacer(Modifier.height(Spacing.xs))
                     Button(onClick = { revealed = true }, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                         Text(stringResource(Res.string.study_show_answer), textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
-                        ShortcutHint(stringResource(Res.string.key_space), Modifier.padding(start = Spacing.m), color = LocalContentColor.current.copy(alpha = 0.75f))
+                        KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = Spacing.m))
                     }
                 }
             }

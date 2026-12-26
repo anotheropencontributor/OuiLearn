@@ -53,8 +53,8 @@ import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -77,7 +77,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.boundsInRoot
@@ -109,6 +111,7 @@ import app.ouilearn.data.db.Flag
 import app.ouilearn.ui.components.EntryDetails
 import app.ouilearn.ui.components.FootOfPage
 import app.ouilearn.ui.components.Headword
+import app.ouilearn.ui.components.KeyHint
 import app.ouilearn.ui.components.TonalIconButton
 import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
@@ -118,7 +121,6 @@ import app.ouilearn.ui.components.LocalShowShortcuts
 import app.ouilearn.ui.components.RegionTag
 import app.ouilearn.ui.components.RegisterTag
 import app.ouilearn.ui.components.ScrollCueBox
-import app.ouilearn.ui.components.ShortcutHint
 import app.ouilearn.ui.components.PosTag
 import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.cornerOverview
@@ -370,11 +372,7 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
                 if (!state.revealed) {
                     Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
                         Text(stringResource(Res.string.study_show_answer))
-                        ShortcutHint(
-                            stringResource(Res.string.key_space),
-                            Modifier.padding(start = 12.dp),
-                            color = LocalContentColor.current.copy(alpha = 0.75f),
-                        )
+                        KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
                     }
                 } else {
                     RatingBar(state) { rating ->
@@ -649,10 +647,7 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
                         val colors = if (main) {
                             ButtonDefaults.buttonColors()
                         } else if (rating == Rating.Again) {
-                            ButtonDefaults.filledTonalButtonColors(
-                                containerColor = MaterialTheme.colorScheme.errorContainer,
-                                contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                            )
+                            ButtonDefaults.filledTonalButtonColors(containerColor = MaterialTheme.colorScheme.againContainer, contentColor = MaterialTheme.colorScheme.onErrorContainer)
                         } else {
                             ButtonDefaults.filledTonalButtonColors()
                         }
@@ -689,6 +684,12 @@ internal fun RatingBar(state: StudyUiState, onRate: (Rating) -> Unit) {
         }
     }
 }
+
+/** In the dark, the full red of an error would be the strongest thing on the page after every card, so it is mixed with the page's own grey. */
+internal val ColorScheme.againContainer: Color
+    get() = if (surface.luminance() > 0.5f) errorContainer else errorContainer.copy(alpha = AGAIN_IN_THE_DARK).compositeOver(surfaceContainerHigh)
+
+private const val AGAIN_IN_THE_DARK = 0.45f
 
 private val RATING_GAP = 8.dp
 

@@ -78,6 +78,7 @@ import app.ouilearn.ui.components.grouped
 import app.ouilearn.ui.components.headwordFor
 import app.ouilearn.ui.components.largeText
 import app.ouilearn.ui.components.lowWindow
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.ChoiceKeyHint
@@ -402,7 +403,7 @@ fun TriageScreen(onClose: () -> Unit, onPickWords: () -> Unit) {
                 pluralStringResource(Res.plurals.triage_progress, ui.sorted, grouped(ui.sorted), grouped(ui.counts[Sort.Familiar] ?: 0), grouped(ui.counts[Sort.Learn] ?: 0)),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp),
+                modifier = Modifier.pageFoot().padding(horizontal = 16.dp),
             )
             BoxWithConstraints(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = if (low) 8.dp else 12.dp)) {
                 val each = if (low && maxWidth >= FOUR_ACROSS * LocalDensity.current.fontScale) 4 else if (large && maxWidth < TWO_LARGE) 1 else 2

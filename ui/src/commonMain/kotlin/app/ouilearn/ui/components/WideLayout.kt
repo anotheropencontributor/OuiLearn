@@ -154,7 +154,7 @@ fun PageScaffold(
                 topBar()
             }
         },
-        bottomBar = { if (bottomBar != null) Box(Modifier.pageColumn()) { bottomBar() } },
+        bottomBar = { if (bottomBar != null) Box(Modifier.pageColumn().pageFoot()) { bottomBar() } },
         snackbarHost = { Box(Modifier.pageColumn()) { snackbarHost() } },
         floatingActionButton = floatingActionButton,
     ) { padding ->

@@ -24,6 +24,7 @@ import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,6 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -41,9 +44,12 @@ import app.ouilearn.core.notes.NoteLimits
 import app.ouilearn.core.notes.noteStart
 import app.ouilearn.core.wordlist.ListFile
 import app.ouilearn.core.wordlist.WordList
+import app.ouilearn.ui.components.LocalPageFoot
 import app.ouilearn.ui.components.LocalTabBarClearance
+import app.ouilearn.ui.components.PageFoot
 import app.ouilearn.ui.components.followsTabs
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.hasFoot
 import app.ouilearn.ui.platform.rememberFullDay
 import app.ouilearn.ui.platform.screenReaderOn
 import app.ouilearn.ui.res.Res
@@ -136,8 +142,9 @@ fun NoteTooLong() = Text(stringResource(Res.string.note_too_long, grouped(NoteLi
 @Composable
 fun NoteMessages(content: @Composable () -> Unit) {
     val open = LocalOpenNotes.current
-    Box(Modifier.fillMaxSize()) {
-        content()
+    val foot = remember { PageFoot() }
+    Box(Modifier.fillMaxSize().hasFoot(foot)) {
+        CompositionLocalProvider(LocalPageFoot provides foot, content = content)
         if (open == null) return@Box
         val message by open.message.collectAsStateWithLifecycle()
         val snackbar = remember { SnackbarHostState() }
@@ -158,9 +165,16 @@ fun NoteMessages(content: @Composable () -> Unit) {
                 open.said(now)
             }
         }
+        val above = with(LocalDensity.current) { foot.height.toDp() }
         SnackbarHost(
             snackbar,
-            Modifier.align(Alignment.BottomCenter).navigationBarsPadding().imePadding().padding(bottom = LocalTabBarClearance.current).followsTabs(),
+            Modifier.align(Alignment.BottomCenter).then(
+                if (above > 0.dp) {
+                    Modifier.padding(bottom = above)
+                } else {
+                    Modifier.navigationBarsPadding().imePadding().padding(bottom = LocalTabBarClearance.current).followsTabs()
+                },
+            ),
         )
     }
 }

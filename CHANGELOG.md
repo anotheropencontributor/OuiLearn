@@ -186,6 +186,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - After you restore a backup with reminders on a new iPhone or iPad, **Settings** has a button to allow notifications.
 - **Vibration** isn't offered on an iPad or a tablet that can't vibrate.
 - In **Lessons**, the words you build a sentence from stay where they are when you choose one.
+- A message at the foot of a page, such as the one with **Undo** after a note, comes in above **Show answer** and the grades instead of over them.
 - **Today** no longer starts under the clock on a phone held sideways.
 - On Android, listening says why it stopped when a call or another app is using the sound.
 - On Android, a text file can be shared to OuiLearn from another app. If a file is empty or can't be read, OuiLearn says so.

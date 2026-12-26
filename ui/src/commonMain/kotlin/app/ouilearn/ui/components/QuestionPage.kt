@@ -142,7 +142,7 @@ fun QuestionPage(
                     }
                 }
             }
-            if (answered) Box(Modifier.heightIn(max = most)) { feedback() }
+            if (answered) Box(Modifier.heightIn(max = most).pageFoot()) { feedback() }
         }
     }
 }

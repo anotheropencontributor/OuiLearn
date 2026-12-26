@@ -1,0 +1,99 @@
+/*
+ * Copyright (C) 2026 Adil Amarsi
+ * SPDX-License-Identifier: GPL-3.0-only
+ *
+ * This file is part of OuiLearn, free software under the GNU General Public License version 3,
+ * with no warranty (see LICENSE). Keep this notice in every copy (GPL section 7(b)).
+ *
+ * Text and data mining rights are reserved under Article 4(3) of EU Directive 2019/790, except as
+ * the GPL allows.
+ */
+
+package app.ouilearn.desktop
+
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import app.ouilearn.core.deck.Level
+import app.ouilearn.data.Settings
+import app.ouilearn.ui.Launch
+import app.ouilearn.ui.platform.AppServices
+import app.ouilearn.ui.platform.Speaker
+import app.ouilearn.ui.platform.SpeechEnd
+import kotlin.test.Test
+import kotlin.test.assertTrue
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+
+/** What is said at the foot of a page leaves the page's buttons in reach. */
+@OptIn(ExperimentalTestApi::class)
+class MessageOverButtonsTest {
+    /** A computer with no voice for French. */
+    private object Mute : Speaker {
+        override val speaking = MutableStateFlow<String?>(null)
+        override val unread = MutableSharedFlow<Unit>(replay = 1)
+
+        override fun say(text: String, settings: Settings) {
+            unread.tryEmit(Unit)
+        }
+
+        override suspend fun read(texts: List<String>, settings: Settings, onStart: (Int) -> Unit) = SpeechEnd.NoVoice
+
+        override fun stop() = Unit
+    }
+
+    @Test
+    fun aMissingVoiceIsSaidAboveShowAnswerAndTheRatings() = withDesktopApp { app ->
+        val mute = object : AppServices by app.container {
+            override val speaker = Mute
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { AppScreens(mute, launch = Launch.Study, onLaunchHandled = {}) }
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(hasText("Show answer") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+            Mute.say("chien", Settings())
+            val said = hasText("No French voice on this device")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+            val show = hasText("Show answer") and hasClickAction()
+            // The ratings say more to a screen reader than they show.
+            val good = hasContentDescription("Good", substring = true) and hasClickAction()
+            for (button in listOf(show, good)) {
+                waitUntil(timeoutMillis = 30_000) { onAllNodes(button).fetchSemanticsNodes().isNotEmpty() }
+                waitForIdle()
+                val edge = onNode(button).fetchSemanticsNode().boundsInRoot.top
+                val foot = onNode(said).fetchSemanticsNode().boundsInRoot.bottom
+                assertTrue(foot <= edge, "the buttons start at $edge and the message ends at $foot")
+                if (button === show) onNode(show).performClick()
+            }
+        }
+    }
+
+    @Test
+    fun itIsSaidAboveTheAnswersToAnEasierWord() = withDesktopApp({ pastSetup(it).copy(startLevel = Level.B1) }) { app ->
+        val mute = object : AppServices by app.container {
+            override val speaker = Mute
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { AppScreens(mute, launch = null, onLaunchHandled = {}) }
+            for (name in listOf("Settings", "What you study", "Easier words")) {
+                val way = (hasText(name) or hasContentDescription(name)) and hasClickAction()
+                waitUntil(name, 30_000) { onAllNodes(way).fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(way).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            }
+            val learn = hasText("Learn it", substring = true) and hasClickAction()
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(learn).fetchSemanticsNodes().isNotEmpty() }
+            Mute.say("chien", Settings())
+            val said = hasText("No French voice on this device")
+            waitUntil(timeoutMillis = 30_000) { onAllNodes(said).fetchSemanticsNodes().isNotEmpty() }
+            waitForIdle()
+            val edge = onNode(learn).fetchSemanticsNode().boundsInRoot.top
+            val foot = onNode(said).fetchSemanticsNode().boundsInRoot.bottom
+            assertTrue(foot <= edge, "the answers start at $edge and the message ends at $foot")
+        }
+    }
+}

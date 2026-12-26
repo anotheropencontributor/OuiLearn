@@ -134,6 +134,7 @@ import app.ouilearn.ui.components.Tag
 import app.ouilearn.ui.components.cornerOverview
 import app.ouilearn.ui.components.formatInterval
 import app.ouilearn.ui.components.isPlainPress
+import app.ouilearn.ui.components.pageFoot
 import app.ouilearn.ui.components.panelOutline
 import app.ouilearn.ui.components.pressShapes
 import app.ouilearn.ui.components.replacingAlpha
@@ -382,15 +383,17 @@ internal fun CardView(state: StudyUiState, vm: StudyViewModel, afloat: Boolean, 
 
         if (state.revealed || !state.asksTyping) {
             val buttons: @Composable () -> Unit = {
-                if (!state.revealed) {
-                    Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                        Text(stringResource(Res.string.study_show_answer))
-                        KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
-                    }
-                } else {
-                    RatingBar(state) { rating ->
-                        haptics.answer(rating != Rating.Again)
-                        vm.grade(rating)
+                Box(Modifier.pageFoot()) {
+                    if (!state.revealed) {
+                        Button(onClick = vm::reveal, shapes = pressShapes(), modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                            Text(stringResource(Res.string.study_show_answer))
+                            KeyHint(stringResource(Res.string.key_space), Modifier.padding(start = 12.dp))
+                        }
+                    } else {
+                        RatingBar(state) { rating ->
+                            haptics.answer(rating != Rating.Again)
+                            vm.grade(rating)
+                        }
                     }
                 }
             }

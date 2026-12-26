@@ -198,8 +198,8 @@ QUESTIONS = {
     ],
     "les-miserables-preface": [
         ("Quels sont les trois problèmes du siècle ?", "What are the three problems of the age?",
-         ["la dégradation de l'homme, la déchéance de la femme et l'atrophie de l'enfant", "la guerre, la maladie et la faim",
-          "les lois, les mœurs et la religion"],
+         ["la dégradation de l'homme, la déchéance de la femme et l'atrophie de l'enfant", "la violence de la guerre, la peur de la maladie et le prix du pain",
+          "la dureté des lois, la corruption des mœurs et le déclin de la religion"],
          "la dégradation de l'homme, la déchéance de la femme et l'atrophie de l'enfant",
          "Poverty degrades man, hunger ruins woman, and ignorance (« la nuit ») stunts the child."),
         ("Selon Hugo, quand ce livre sera-t-il inutile ?", "According to Hugo, when will this book be useless?",
@@ -289,7 +289,7 @@ QUESTIONS = {
     ],
     "zadig-destinee": [
         ("Selon l'ange, que faut-il penser du hasard ?", "According to the angel, what should we think of chance?",
-         ["Il n'existe pas.", "C'est la volonté des hommes.", "C'est une punition."], "Il n'existe pas.",
+         ["Il n'existe pas.", "Il gouverne le monde.", "Il dépend de la volonté des hommes."], "Il n'existe pas.",
          "« il n'y a point de hasard ; tout est épreuve, ou punition, ou récompense, ou prévoyance »"),
         ("Que fait Zadig à la fin ?", "What does Zadig do at the end?",
          ["Il se soumet à la Providence.", "Il continue de discuter avec l'ange.", "Il part retrouver le pêcheur."],

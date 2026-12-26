@@ -197,7 +197,7 @@ MORE_ORIGINALS = [
         lessons=["b2-concession", "c1-passe-simple"],
         questions=[
             ("Que ferait le chêne si le roseau poussait près de lui ?", "What would the oak do if the reed grew near him?",
-             ["Il le protégerait de l'orage.", "Il lui donnerait ses feuilles.", "Il lui cacherait le soleil."], "Il le protégerait de l'orage.",
+             ["Il le protégerait de l'orage.", "Il lui donnerait ses feuilles.", "Il lui prendrait son eau."], "Il le protégerait de l'orage.",
              "« Je vous défendrais de l'orage », if only the reed grew in the shelter of his leaves."),
             ("Pourquoi le roseau a-t-il moins peur du vent ?", "Why is the reed less afraid of the wind?",
              ["Il plie mais ne casse pas.", "Il pousse loin de l'eau.", "Le chêne le protège."], "Il plie mais ne casse pas.",

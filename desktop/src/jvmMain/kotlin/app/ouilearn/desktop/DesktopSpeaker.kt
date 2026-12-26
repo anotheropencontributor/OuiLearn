@@ -213,9 +213,14 @@ sealed class SpeechEngine {
             listOf(path, "--pipe-mode", "--wait", "--language", "fr", "--rate", (((rate - 1f) * 100).roundToInt().coerceIn(-100, 100)).toString())
 
         // It reads each line on its own, and among arguments a computer without a locale would lose the accents.
-        override fun input(text: String) = text.replace('\n', ' ') + "\n"
+        // A line of more than 16 KB would be cut anywhere, also inside a letter, so a very long text gets lines.
+        override fun input(text: String) = text.replace('\n', ' ').replace(LONG_LINE) { it.value.dropLast(1) + "\n" } + "\n"
 
         override fun stopCommand() = listOf(path, "--cancel")
+
+        private companion object {
+            val LONG_LINE = Regex("""[^\n]{4000}[^\n ]{0,1000} """)
+        }
     }
 
     /** eSpeak NG, robotic but available everywhere it is installed; it has no Canadian French voice. */

@@ -26,6 +26,11 @@ class SpeechEngineTest {
         assertTrue("-ence" !in command)
         // One line, since it reads each line on its own.
         assertEquals("Un texte de deux lignes.\n", engine.input("Un texte\nde deux lignes."))
+        // It cuts a line of more than 16 KB, so a very long text has shorter ones, between words.
+        val long = "été ".repeat(6_000).trim()
+        val lines = engine.input(long).trimEnd().lines()
+        assertTrue(lines.size > 1 && lines.all { it.toByteArray().size < 16_000 })
+        assertEquals(long, lines.joinToString(" "))
         assertEquals("50", command[command.indexOf("--rate") + 1])
         assertEquals("fr", command[command.indexOf("--language") + 1])
     }

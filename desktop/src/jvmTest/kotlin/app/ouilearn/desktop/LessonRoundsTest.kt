@@ -137,20 +137,50 @@ class LessonRoundsTest : RoundTests() {
                     assertTrue(shows("2 of 5"), "${texts()}")
                 }
             }
-            assertTrue(shows("2 out of 4") && shows("Right the first time"), "${texts()}")
+            val unfinished = "To finish the lesson, get four in five right in a whole round."
+            assertTrue(shows("2 out of 4") && shows("Right the first time\n$unfinished"), "${texts()}")
             assertFalse(texts().any { "point" in it }, "${texts()}")
             // What is still missed can be gone over once more, and after that the lesson goes on as its own round ended.
             press("Practise what you missed")
             waitForIdle()
             round(listOf(again[0], again[3]), missed = emptySet())
-            assertTrue(shows("2 out of 2") && shows("Every one right first time."), "${texts()}")
+            assertTrue(shows("2 out of 2") && shows("Every one right first time.\n$unfinished"), "${texts()}")
             assertTrue(shows("Practise again with new sentences") && shows("Read the lesson") && shows("Done"), "${texts()}")
             assertFalse(shows("Practise what you missed") || shows("Next for you"), "${texts()}")
             leaveAndComeBack(closed = true)
             waitUntil(timeoutMillis = 30_000) { shows("2 out of 2") }
             assertTrue(shows("Practise again with new sentences"), "${texts()}")
+            // The lesson's own rounds count again after it.
+            press("Practise again with new sentences")
+            waitForIdle()
             assertEquals(record, container.lessonProgress.records.value.getValue(lesson.id))
             assertEquals(activity, container.activityProgress.export())
+            while (!texts().any { " out of " in it }) {
+                val built = lesson.examples.map { Exercise(ExerciseType.Build, en = it.en, answer = it.fr) }
+                val on = texts().toSet()
+                val asked = (lesson.exercises + built).first { e -> if (e.isChoice) e.choices.all { plain(it) in on } else plain(e.en) in on }
+                answer(asked, right = true)
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            assertTrue(container.lessonProgress.records.value.getValue(lesson.id).let { it.runs == record.runs + 1 && it.passed })
+        }
+    }
+
+    @Test
+    fun aLessonWithEveryAnswerMissedIsNotDoneByGoingOverThemAll() {
+        val lesson = lesson(plainLesson)
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            practise(lesson, missed = lesson.exercises.indices.toSet())
+            assertTrue(shows("0 out of ${lesson.exercises.size}"), "${texts()}")
+            press("Practise what you missed")
+            waitForIdle()
+            round(lesson.exercises, missed = emptySet())
+            assertTrue(shows("${lesson.exercises.size} out of ${lesson.exercises.size}"), "${texts()}")
+            assertTrue(texts().any { it.endsWith("To finish the lesson, get four in five right in a whole round.") }, "${texts()}")
+            assertFalse(container.lessonProgress.records.value.getValue(lesson.id).passed)
+            assertEquals(1, container.lessonProgress.records.value.getValue(lesson.id).runs)
         }
     }
 
@@ -247,7 +277,9 @@ class LessonRoundsTest : RoundTests() {
             waitForIdle()
             round(lesson.exercises.take(1), missed = emptySet())
             waitUntil(timeoutMillis = 30_000) { shows("Next lesson") }
-            assertTrue(shows("1 out of 1") && shows("Start practising") && shows("Done"), "${texts()}")
+            // Two stars can still become three, so another round stands where the misses were.
+            assertTrue(shows("1 out of 1") && shows("Start practising") && shows("Another round"), "${texts()}")
+            assertFalse(shows("Practise what you missed") || texts().any { it.startsWith("To finish the lesson") }, "${texts()}")
         }
     }
 

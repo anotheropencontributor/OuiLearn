@@ -1764,6 +1764,7 @@
     <string name="lesson_build_clear">Recommencer</string>
     <string name="lesson_new_best">Nouveau record</string>
     <string name="lesson_not_done_yet">Il faut quatre bonnes réponses sur cinq pour terminer la leçon.</string>
+    <string name="lesson_not_done_whole">Pour terminer la leçon, il faut quatre bonnes réponses sur cinq dans une série complète.</string>
     <string name="lesson_next">Ensuite : %1$s</string>
     <string name="lesson_practise_step">S’entraîner : %1$s</string>
     <string name="lesson_practise_tense">S’entraîner : %1$s</string>

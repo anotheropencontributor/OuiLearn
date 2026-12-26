@@ -1734,6 +1734,7 @@
     <string name="lesson_build_clear">Start again</string>
     <string name="lesson_new_best">New best</string>
     <string name="lesson_not_done_yet">Get four in five right to finish the lesson.</string>
+    <string name="lesson_not_done_whole">To finish the lesson, get four in five right in a whole round.</string>
     <string name="lesson_next">Next: %1$s</string>
     <string name="lesson_practise_step">Practise: %1$s</string>
     <string name="lesson_practise_tense">Practise the %1$s</string>

@@ -194,6 +194,7 @@ import app.ouilearn.ui.res.lesson_kind
 import app.ouilearn.ui.res.lesson_more
 import app.ouilearn.ui.res.lesson_new_best
 import app.ouilearn.ui.res.lesson_next_short
+import app.ouilearn.ui.res.lesson_not_done_whole
 import app.ouilearn.ui.res.lesson_not_done_yet
 import app.ouilearn.ui.res.lesson_outline
 import app.ouilearn.ui.res.lesson_phrases
@@ -352,7 +353,7 @@ private fun LessonPage(
                 val info = infoItem(FeatureInfo.Lessons)
                 val finished = ui.stage == LessonStage.Finished
                 val offered = finished && offersLesson(ui)
-                val again = if (finished && !offered) MenuItem(stringResource(Res.string.phrase_another_round), "arrow.clockwise") { start(true) } else null
+                val again = if (finished && !offered && !offersThirdStar(ui)) MenuItem(stringResource(Res.string.phrase_another_round), "arrow.clockwise") { start(true) } else null
                 val read = if (finished && !offered) MenuItem(stringResource(Res.string.lesson_review), "book") { vm.review() } else null
                 RoundBar(
                     title,
@@ -736,6 +737,9 @@ private fun Example(line: LessonLine, onSpeak: (String) -> Unit, marks: WordMark
 private fun offersLesson(ui: LessonUi): Boolean =
     ui.result.stars < Lessons.DONE_STARS || ui.next == null && ui.lesson?.practice?.hasTrainer != true
 
+/** Whether nothing is left to go over in a lesson done without its third star, which another round can still earn. */
+private fun offersThirdStar(ui: LessonUi): Boolean = ui.round.missed.isEmpty() && ui.result.stars < 3
+
 /**
  * How the round went, the sentences missed with the reason for each, what joined the learner's cards,
  * where else the lesson leads, and what to do next. While the lesson isn't done, that is what was missed
@@ -772,6 +776,7 @@ private fun FinishedPage(
                 else -> Res.string.lesson_not_done_yet
             },
         ),
+        if (ui.whole != null && !passed && !ui.done) stringResource(Res.string.lesson_not_done_whole) else null,
         if (!rewards || score.points == 0) null else if (ui.newBest) points + " · " + stringResource(Res.string.lesson_new_best) else points,
     )
     Box(Modifier.fillMaxSize()) {
@@ -779,27 +784,26 @@ private fun FinishedPage(
             foot = {
                 val missed = stringResource(Res.string.phrase_practise_missed)
                 val done = stringResource(Res.string.action_done) to onDone
+                val again = stringResource(Res.string.phrase_another_round) to onAgain
                 val nextLesson = stringResource(Res.string.lesson_next_short) to onNext
                 val read = stringResource(Res.string.lesson_review) to onReview
+                val over = if (!perfect) missed to onMissed else if (offersThirdStar(ui)) again else null
                 when {
                     !passed || (step == null && next == null) -> if (perfect) {
                         EndButton(stringResource(Res.string.lesson_more), onAgain)
                         EndLinks(read, done)
                     } else {
                         EndButton(missed, onMissed)
-                        EndLinks(stringResource(Res.string.phrase_another_round) to onAgain, read)
+                        EndLinks(again, read)
                     }
                     step != null -> {
                         EndButton(stringResource(Res.string.conj_start)) { onOpenLink(step) }
-                        when {
-                            next == null -> if (perfect) EndLinks(done) else EndLinks(missed to onMissed, done)
-                            perfect -> EndLinks(nextLesson, done)
-                            else -> EndLinks(missed to onMissed, nextLesson)
-                        }
+                        // Three are too many for a phone, and the cross closes the page too.
+                        EndLinks(*listOfNotNull(over, nextLesson.takeIf { next != null }, done).take(2).toTypedArray())
                     }
                     else -> {
                         EndButton(stringResource(Res.string.lesson_start_next), onNext)
-                        if (perfect) EndLinks(done) else EndLinks(missed to onMissed, done)
+                        EndLinks(*listOfNotNull(over, done).toTypedArray())
                     }
                 }
             },

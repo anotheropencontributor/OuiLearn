@@ -33,10 +33,14 @@ import app.ouilearn.ui.res.reading_tap_hint
 import app.ouilearn.ui.res.reading_tap_hint_click
 import app.ouilearn.ui.res.reminder_times_hint
 import app.ouilearn.ui.res.reminder_times_hint_click
+import app.ouilearn.ui.res.settings_folder_general
+import app.ouilearn.ui.res.settings_folder_general_click
 import app.ouilearn.ui.res.settings_lesson_translations_help
 import app.ouilearn.ui.res.settings_lesson_translations_help_click
 import app.ouilearn.ui.res.settings_mark_words_summary
 import app.ouilearn.ui.res.settings_mark_words_summary_click
+import app.ouilearn.ui.res.settings_sounds_help
+import app.ouilearn.ui.res.settings_sounds_help_click
 import app.ouilearn.ui.res.share_tap_hint
 import app.ouilearn.ui.res.share_tap_hint_click
 import app.ouilearn.ui.res.stats_tap_day_hint
@@ -73,6 +77,8 @@ internal val clickWording: Map<StringResource, StringResource> by lazy {
         Res.string.note_word_hint to Res.string.note_word_hint_click,
         Res.string.reading_tap_hint to Res.string.reading_tap_hint_click,
         Res.string.listen_tap to Res.string.listen_tap_click,
+        Res.string.settings_folder_general to Res.string.settings_folder_general_click,
+        Res.string.settings_sounds_help to Res.string.settings_sounds_help_click,
         Res.string.listen_no_voice_help to Res.string.listen_no_voice_help_click,
     )
 }

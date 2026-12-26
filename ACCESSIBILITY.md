@@ -29,7 +29,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 - Reduced motion on a computer turns animations off too: **Animation effects** on Windows, **Reduce motion** on a Mac, and GNOME's own setting. OuiLearn looks when it starts and once a minute. It doesn't know the setting of other Linux desktops.
 - On a phone the tabs float at the bottom and slide away while you scroll down, and so do a long read's page controls on any screen. Turning off **Hide tabs while scrolling** (Settings, Appearance) keeps both in place. They never hide while TalkBack is on or a keyboard is attached.
 - **Confetti**, **Vibration**, and **Sound effects** can each be turned off. Sound effects also have their own volume.
-- Sideways swipes between tabs, out of a screen, and on to the next question can be turned off with **Swipe gestures**. Every swipe has a button that does the same.
+- Sideways swipes between tabs, out of a screen, and on to the next question can be turned off with **Swipe gestures**. Every swipe has a button that does the same. A mouse never swipes, so a computer has no such setting.
 - The practice tiles on Today can be moved without dragging. On a phone or tablet, the screen reader lists **Move earlier**, **Move later**, and **Take off Today** among a tile's actions, by the tile's name. With a keyboard, press **Edit**, then Enter on a tile for the same three. The tiles don't shake while animations are off.
 
 ### Screen readers

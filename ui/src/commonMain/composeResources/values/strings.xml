@@ -970,6 +970,7 @@
     <string name="voice_follow_region">Match my region (%1$s)</string>
     <string name="settings_speech_rate">Speed</string>
     <string name="settings_test_voice">Test the voice</string>
+    <string name="settings_test_voice_help">French voices come from the computer’s settings, or from eSpeak NG on Linux</string>
     <string name="settings_test_sound">Test sound</string>
     <string name="settings_tts_system">Text-to-speech engine</string>
     <string name="settings_tts_system_help">Install French voices or change engine in system settings</string>
@@ -2641,6 +2642,8 @@
     <string name="note_word_hint_click">Put the cursor on a word to see what it means</string>
     <string name="listen_tap_click">Click any paragraph to hear it from there</string>
     <string name="listen_no_voice_help_click">Add one in the computer’s settings, or install eSpeak NG on Linux, then come back. Everything else works without it.</string>
+    <string name="settings_folder_general_click">Language, your French, and reminders</string>
+    <string name="settings_sounds_help_click">Soft sounds for right answers, finished lessons, and your daily goal</string>
     <string name="settings_reminder_help_open">A notification, only while OuiLearn is open, and only if you haven’t met your goal and cards are waiting</string>
     <string name="settings_reminder_routine_open">A notification, only while OuiLearn is open, and only while something is left of your routine, or your goal isn’t met and cards are waiting</string>
     <string name="shortcuts_title">Keyboard shortcuts</string>

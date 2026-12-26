@@ -146,6 +146,7 @@ import app.ouilearn.ui.res.settings_swipe
 import app.ouilearn.ui.res.settings_swipe_help
 import app.ouilearn.ui.res.settings_test_sound
 import app.ouilearn.ui.res.settings_test_voice
+import app.ouilearn.ui.res.settings_test_voice_help
 import app.ouilearn.ui.res.settings_topic_practice_counts
 import app.ouilearn.ui.res.settings_topic_practice_counts_help
 import app.ouilearn.ui.res.settings_topics_summary
@@ -221,14 +222,14 @@ internal fun GeneralFolder(
         stringResource(Res.string.settings_strict_accents_search_help),
     )
     LookUpsKeptRow(s.lookUpsKept) { v -> vm.update { it.copy(lookUpsKept = v) } }
-    SwitchRow(
-        stringResource(Res.string.settings_swipe),
-        s.swipeGestures,
-        { v -> vm.update { it.copy(swipeGestures = v) } },
-        stringResource(Res.string.settings_swipe_help),
-    )
-    // A computer goes by its own power settings.
+    // A mouse doesn't swipe, and a computer goes by its own power settings.
     if (!pointsWithMouse()) {
+        SwitchRow(
+            stringResource(Res.string.settings_swipe),
+            s.swipeGestures,
+            { v -> vm.update { it.copy(swipeGestures = v) } },
+            stringResource(Res.string.settings_swipe_help),
+        )
         SwitchRow(
             stringResource(Res.string.settings_keep_screen_on),
             s.keepScreenOn,
@@ -543,9 +544,14 @@ internal fun PronunciationFolder(
     SliderRow(stringResource(Res.string.settings_speech_rate), s.speechRate, 0.5f..1.5f, 9, { oneDecimal(it.toDouble(), french) + "×" }) { v ->
         vm.update { it.copy(speechRate = (v * 10).roundToInt() / 10f) }
     }
-    ActionRow(stringResource(Res.string.settings_test_voice)) { vm.testVoice() }
-    ActionRow(stringResource(Res.string.settings_tts_system), stringResource(Res.string.settings_tts_system_help)) {
-        if (!system.openSpeechSettings()) vm.showMessage(SettingsMessage.VoiceUnavailable)
+    ActionRow(
+        stringResource(Res.string.settings_test_voice),
+        if (pointsWithMouse()) stringResource(Res.string.settings_test_voice_help) else null,
+    ) { vm.testVoice() }
+    if (system.hasSpeechSettings) {
+        ActionRow(stringResource(Res.string.settings_tts_system), stringResource(Res.string.settings_tts_system_help)) {
+            if (!system.openSpeechSettings()) vm.showMessage(SettingsMessage.VoiceUnavailable)
+        }
     }
     SwitchRow(
         stringResource(Res.string.settings_sounds),
@@ -554,7 +560,7 @@ internal fun PronunciationFolder(
             vm.update { it.copy(soundEffects = v) }
             if (v) vm.previewSound(s.soundVolume)
         },
-        stringResource(Res.string.settings_sounds_help),
+        stringResource(pointerWording(Res.string.settings_sounds_help)),
     )
     if (s.soundEffects) {
         SliderRow(stringResource(Res.string.settings_sound_volume), s.soundVolume, 0.1f..1f, 8, { percent(it.toDouble()) }) { v ->

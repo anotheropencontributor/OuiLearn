@@ -56,7 +56,7 @@ private val FLICK_SPEED = 500.dp // per second
 /**
  * Calls [onSwipe] after a sideways swipe, when the finger lifts. Anything inside that moves
  * sideways itself, such as a row of chips or a slider, keeps its own swipes, and a mostly
- * up-and-down movement is always left to scrolling. [accepts] says which swipes this level
+ * up-and-down movement is always left to scrolling. A mouse never swipes. [accepts] says which swipes this level
  * handles: an inner set of tabs takes swipes until its last tab and leaves the next one to the
  * screen around it. Nothing happens when swipe gestures are off in Settings, and TalkBack's own
  * gestures are never affected.
@@ -80,6 +80,8 @@ private suspend fun PointerInputScope.detectSideSwipe(rtl: Boolean, accepts: (Sw
     awaitEachGesture {
         // A button or a word underneath takes the touch first; it lets go once this becomes a swipe.
         val down = awaitFirstDown(requireUnconsumed = false)
+        // A mouse drags to select text. Windows' touchscreens reach the app as a mouse too.
+        if (down.type == PointerType.Mouse) return@awaitEachGesture
         // Leave the screen edges to Android's system back gesture so sideSwipe never fights it.
         if (down.position.x < edge || down.position.x > size.width - edge) return@awaitEachGesture
         val tracker = VelocityTracker()

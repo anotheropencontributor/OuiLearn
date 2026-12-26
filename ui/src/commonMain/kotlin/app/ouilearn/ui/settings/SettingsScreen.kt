@@ -111,6 +111,7 @@ import app.ouilearn.ui.components.Tip
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.grouped
+import app.ouilearn.ui.components.pointerWording
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.sideStep
 import app.ouilearn.ui.components.sideSwipe
@@ -544,7 +545,7 @@ fun SettingsScreen(
                         Column(Modifier.padding(horizontal = Spacing.l - PLACE_INSET)) {
                             SettingsFolder.entries.forEach { folder ->
                                 if (folder != SettingsFolder.entries.first()) PlaceDivider()
-                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(folder.summary), { openName = folder.name })
+                                PlaceRow(folder.icon, stringResource(folder.title), stringResource(pointerWording(folder.summary)), { openName = folder.name })
                                 if (folder == SettingsFolder.General) {
                                     PlaceDivider()
                                     PlaceRow(Icons.Outlined.EventRepeat, stringResource(Res.string.settings_routine), stringResource(Res.string.settings_routine_summary), onRoutine)

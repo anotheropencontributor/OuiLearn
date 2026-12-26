@@ -983,6 +983,7 @@
     <string name="voice_follow_region">Selon ma région (%1$s)</string>
     <string name="settings_speech_rate">Vitesse</string>
     <string name="settings_test_voice">Tester la voix</string>
+    <string name="settings_test_voice_help">Les voix françaises viennent des réglages de l’ordinateur, ou d’eSpeak NG sous Linux</string>
     <string name="settings_test_sound">Tester le son</string>
     <string name="settings_tts_system">Moteur de synthèse vocale</string>
     <string name="settings_tts_system_help">Installer des voix françaises ou changer de moteur dans les réglages du système</string>
@@ -2721,6 +2722,8 @@
     <string name="note_word_hint_click">Placez le curseur sur un mot pour voir ce qu’il veut dire</string>
     <string name="listen_tap_click">Cliquez sur un paragraphe pour écouter à partir de là</string>
     <string name="listen_no_voice_help_click">Ajoutez-en une dans les réglages de l’ordinateur, ou installez eSpeak NG sous Linux, puis revenez. Tout le reste fonctionne sans elle.</string>
+    <string name="settings_folder_general_click">Langue, votre français et rappels</string>
+    <string name="settings_sounds_help_click">Des sons doux pour les bonnes réponses, les leçons terminées et l’objectif du jour</string>
     <string name="settings_reminder_help_open">Une notification, seulement quand OuiLearn est ouvert, si l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="settings_reminder_routine_open">Une notification, seulement quand OuiLearn est ouvert, tant qu’il reste une étape de votre routine, ou que l’objectif n’est pas atteint et que des cartes attendent</string>
     <string name="shortcuts_title">Raccourcis clavier</string>

@@ -2459,6 +2459,9 @@
     <string name="routine_week_about">Week %1$d: %2$s</string>
     <string name="routine_week_from">From %1$s</string>
     <string name="routine_week_off">No steps, a week off</string>
+    <string name="routine_week_off_rest">No steps, a week off. Its days are rest days, and your routine streak carries on.</string>
+    <string name="routine_week_off_now">This is a week off</string>
+    <string name="routine_week_off_streak">This is a week off, and your routine streak carries on.</string>
     <string name="routine_this_week">This week</string>
     <string name="routine_use_week">Use week %1$d</string>
     <string name="routine_week_used">Week %1$d is in use.</string>

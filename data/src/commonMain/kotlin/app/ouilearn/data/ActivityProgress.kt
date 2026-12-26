@@ -18,6 +18,7 @@ import app.ouilearn.core.progress.ProgressMerge
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.WeeksOff
 import app.ouilearn.core.text.VerbTense
 import app.ouilearn.data.db.ActivityCountEntity
 import app.ouilearn.data.db.GoalDayEntity
@@ -249,10 +250,18 @@ class ActivityProgress(
      * day of it. Changing the routine to one that rests today makes no rest day at once, or trying it
      * and changing back would save a missed day. The next check sees which routine the day ended with.
      *
+     * The days of the [weeksOff] of its course are rest days too, whichever week is in use. Those on which
+     * the routine was done all the same keep counting.
+     *
      * This can wait for a restore to end, and then finds the days of the backup. So nothing is recorded
      * unless the routine still [holds] for them, which is asked with the last restore ([State.restored]).
      */
-    suspend fun catchUpRestDays(today: Long, routine: Routine, holds: suspend (restored: Long) -> Boolean = { true }) = writer.exclusive {
+    suspend fun catchUpRestDays(
+        today: Long,
+        routine: Routine,
+        weeksOff: WeeksOff = WeeksOff(),
+        holds: suspend (restored: Long) -> Boolean = { true },
+    ) = writer.exclusive {
         val saved = read()
         if (!holds(saved.restored)) return@exclusive
         val after = saved.restChecked.takeIf { it != Long.MIN_VALUE }
@@ -260,8 +269,8 @@ class ActivityProgress(
         if (after == today - 1 || after == today) return@exclusive
         // Before the first day done, the clock is wrong. Going by it would look at the whole history again.
         if ((saved.routineDays.minOrNull() ?: today) > today) return@exclusive
-        fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day))
         fun next(s: State): State {
+            fun rests(day: Long) = !routine.isRoutineDay(Routine.isoDayOf(day)) || (day in weeksOff && day !in s.routineDays)
             var rest = s.restDays + when {
                 // The card shows up to six days before today.
                 after == null -> (minOf(s.routineDays.minOrNull() ?: today, today - 6).coerceAtLeast(today - MOST_REST_DAYS) until today).filter(::rests)

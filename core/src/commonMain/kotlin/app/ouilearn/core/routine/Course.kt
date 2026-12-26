@@ -46,6 +46,10 @@ data class Course(
     /** The week that has started by [today], when it comes after the one [inUse] and has steps. */
     fun started(today: Long, inUse: Int): CourseWeek? = weekAt(today)?.takeIf { it in after(inUse) }
 
+    /** The weeks off that have a date. One without can't be told from the calendar, and the learner goes past it. */
+    val weeksOff: WeeksOff
+        get() = WeeksOff(weeks.filter { it.start != null && it.items.isEmpty() && weekAt(it.start) == it }.associate { it.start!! to it.number })
+
     fun week(number: Int): CourseWeek? = weeks.firstOrNull { it.number == number }
 
     /** This with [week] in the place of the one with its number. */
@@ -63,6 +67,16 @@ data class Course(
     companion object {
         const val MAX_WEEKS = 40
     }
+}
+
+/** The weeks off of a [Course], each number by the epoch day the week starts on. */
+data class WeeksOff(private val starts: Map<Long, Int> = emptyMap()) {
+    private fun at(day: Long): Int? = starts.entries.firstOrNull { day - it.key in 0..6 }?.value
+
+    operator fun contains(day: Long): Boolean = at(day) != null
+
+    /** Whether [day] asks for nothing of a learner who uses the week [inUse]. Whoever went on to a later one before its time has begun again. */
+    fun rests(day: Long, inUse: Int?): Boolean = inUse != null && at(day).let { it != null && inUse <= it }
 }
 
 /**

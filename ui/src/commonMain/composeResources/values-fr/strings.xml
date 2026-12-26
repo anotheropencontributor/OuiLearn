@@ -2533,6 +2533,9 @@
     <string name="routine_week_about">Semaine %1$d\u00a0: %2$s</string>
     <string name="routine_week_from">À partir du %1$s</string>
     <string name="routine_week_off">Aucune étape, semaine de pause</string>
+    <string name="routine_week_off_rest">Aucune étape, semaine de pause. Ses jours sont des jours de repos, et votre série de routine continue.</string>
+    <string name="routine_week_off_now">C’est une semaine de pause</string>
+    <string name="routine_week_off_streak">C’est une semaine de pause, et votre série de routine continue.</string>
     <string name="routine_this_week">Cette semaine</string>
     <string name="routine_use_week">Utiliser la semaine %1$d</string>
     <string name="routine_week_used">Vous utilisez la semaine %1$d.</string>

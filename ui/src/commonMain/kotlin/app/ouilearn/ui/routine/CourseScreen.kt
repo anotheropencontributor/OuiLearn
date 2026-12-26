@@ -102,6 +102,7 @@ import app.ouilearn.ui.res.routine_use_week
 import app.ouilearn.ui.res.routine_week
 import app.ouilearn.ui.res.routine_week_changes
 import app.ouilearn.ui.res.routine_week_off
+import app.ouilearn.ui.res.routine_week_off_rest
 import app.ouilearn.ui.res.routine_week_share
 import app.ouilearn.ui.res.routine_week_subject
 import app.ouilearn.ui.res.routine_week_subject_field
@@ -197,7 +198,7 @@ private fun CoursePages(id: String, onBack: () -> Unit, open: CourseLinks, namin
                                 weekStart(week)?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
                             }
                         }
-                        WeekSteps(weekVm, shown = step, onStep = { if (beside) key = it.key else open.step(week.number, it) }, onAdd = { adding = true })
+                        WeekSteps(weekVm, dated = week.start != null, shown = step, onStep = { if (beside) key = it.key else open.step(week.number, it) }, onAdd = { adding = true })
                         Column(Modifier.padding(top = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) { UseWeek(kept, week, s, courses.orEmpty(), vm, Modifier) }
                         Quiet(stringResource(Res.string.routine_week_changes), Modifier.padding(top = Spacing.m))
                     }
@@ -291,7 +292,7 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
                     Text(week.about?.let { fr(it) } ?: name ?: stringResource(Res.string.routine_week, number), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                     val under = listOfNotNull(name.takeIf { week.about != null }, weekStart(week)).joinToString(" · ")
                     if (under.isNotEmpty()) Quiet(under, Modifier.padding(top = Spacing.xs))
-                    WeekSteps(routineViewModel(WeekOf(id, number)), shown = null, onStep = { open.step(number, it) }, onAdd = { open.add(number) })
+                    WeekSteps(routineViewModel(WeekOf(id, number)), dated = week.start != null, shown = null, onStep = { open.step(number, it) }, onAdd = { open.add(number) })
                     ScrolledNote(stringResource(Res.string.routine_week_changes))
                 }
             }
@@ -303,15 +304,15 @@ private fun WeekPage(id: String, number: Int, onBack: () -> Unit, open: CourseLi
     }
 }
 
-/** The steps of the week that [vm] is about, and **Add a step**. */
+/** The steps of the week that [vm] is about, and **Add a step**. Only a week off that is [dated] is known to the streak. */
 @Composable
-private fun WeekSteps(vm: RoutineViewModel, shown: RoutineStep?, onStep: (RoutineStep) -> Unit, onAdd: () -> Unit) {
+private fun WeekSteps(vm: RoutineViewModel, dated: Boolean, shown: RoutineStep?, onStep: (RoutineStep) -> Unit, onAdd: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val done by vm.done.collectAsStateWithLifecycle()
     val routine = settings?.routine ?: return
     val names = rememberNamed(routine) ?: return
     val finished = done ?: return
-    if (routine.items.isEmpty()) Quiet(stringResource(Res.string.routine_week_off), Modifier.padding(top = Spacing.l))
+    if (routine.items.isEmpty()) Quiet(stringResource(if (dated) Res.string.routine_week_off_rest else Res.string.routine_week_off), Modifier.padding(top = Spacing.l))
     Column(Modifier.bleed(PLACE_INSET).padding(top = Spacing.m)) {
         routine.items.forEachIndexed { i, item ->
             if (i > 0) PlaceDivider()

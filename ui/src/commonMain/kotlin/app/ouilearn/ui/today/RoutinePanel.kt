@@ -77,6 +77,7 @@ import app.ouilearn.ui.res.routine_run
 import app.ouilearn.ui.res.routine_steps_done
 import app.ouilearn.ui.res.routine_steps_progress
 import app.ouilearn.ui.res.routine_title
+import app.ouilearn.ui.res.routine_week_off_now
 import app.ouilearn.ui.res.routine_week_started
 import app.ouilearn.ui.res.today_add
 import app.ouilearn.ui.res.today_count_of
@@ -107,6 +108,9 @@ internal sealed interface RoutineState {
     /** A day without steps, though maybe with [cards]. The [next] step comes on the day [on], from 1 for Monday. */
     data class NoSteps(val cards: Boolean, val next: RoutineStep?, val on: Int?) : RoutineState
 
+    /** A day of a week off, which asks for nothing. */
+    data object WeekOff : RoutineState
+
     /** Every lesson and text it named is done, and it asks for nothing else but cards. */
     data object Finished : RoutineState
 }
@@ -121,6 +125,7 @@ internal fun routineState(today: RoutineToday): RoutineState? {
     val routine = today.routine
     val status = today.status
     if (!routine.enabled) return null
+    if (today.isWeekOff()) return RoutineState.WeekOff
     if (routine.coveredByStudy) return RoutineState.OnlyCards(routine.items.flatMapTo(HashSet()) { routine.daysOf(it) })
     val own = routine.items.filterNot { it.kind.linked }
     if (own.all { it.kind.named } && status.namedDone) return RoutineState.Finished
@@ -137,6 +142,7 @@ internal fun nextStep(today: RoutineToday): Pair<RoutineStep, Int>? {
     val left = today.routine.items.filterNot { it.kind.linked || (it.step in today.done && !it.again) }
     return (1..7).firstNotNullOfOrNull { ahead ->
         val day = (today.isoDay - 1 + ahead) % 7 + 1
+        if (today.isWeekOff(today.today + ahead)) return@firstNotNullOfOrNull null
         left.firstOrNull {
             when {
                 it.waits(today.today) -> it.from == today.today + ahead
@@ -191,6 +197,7 @@ internal fun RoutinePanel(routine: Routine, state: RoutineState, listed: Boolean
             stringResource(if (state.cards) Res.string.routine_cards_today else Res.string.routine_nothing_today),
             if (state.next != null && state.on != null) stringResource(Res.string.routine_next_on, stepName(state.next, titles).title, dayName(DayOfWeek(state.on), DayNameStyle.Full)) else null,
         ).joinToString(" · ")
+        RoutineState.WeekOff -> stringResource(Res.string.routine_week_off_now)
         RoutineState.Finished -> stringResource(Res.string.routine_finished)
     }
     val done = state is RoutineState.StepsDone || state is RoutineState.Finished

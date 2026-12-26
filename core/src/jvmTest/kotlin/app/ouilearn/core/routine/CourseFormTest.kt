@@ -22,6 +22,7 @@ import java.time.LocalDate
 import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
@@ -605,6 +606,20 @@ class CourseFormTest {
         assertNull(started(14, inUse = 2))
         assertNull(started(14, inUse = 4), "one chosen early")
         assertNull(Course("B", listOf(CourseWeek(1, items = step), CourseWeek(2, items = step))).started(monday, 1))
+    }
+
+    @Test
+    fun aWeekOffIsKnownByItsDateUpToTheWeekInUse() {
+        val step = listOf(RoutineItem(RoutineKind.Reviews))
+        val weeks = listOf(1, 2, 3, 4).map { CourseWeek(it, monday + 7 * it, items = if (it == 3) emptyList() else step) }
+        val off = Course("A", weeks).weeksOff
+        assertEquals((21L..27L).toList(), (0L..60L).filter { monday + it in off })
+        // Also for the week itself, when it was changed into one off while it was in use.
+        assertEquals(listOf(false, true, true, true, false), listOf(null, 1, 2, 3, 4).map { off.rests(monday + 21, it) })
+        assertFalse(off.rests(monday + 28, 1))
+        assertEquals(WeeksOff(), Course("B", weeks.map { it.copy(start = null) }).weeksOff)
+        // A later message can move a week onto the date of one that stays. The first of them is that week's.
+        assertEquals(WeeksOff(), Course("C", listOf(weeks[1], weeks[2].copy(start = weeks[1].start))).weeksOff)
     }
 
     @Test

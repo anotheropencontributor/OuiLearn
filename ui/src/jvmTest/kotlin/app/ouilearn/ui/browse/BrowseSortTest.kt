@@ -136,7 +136,7 @@ class BrowseSortTest {
             Entry(id = "f1", type = EntryType.Word, level = Level.C1, term = "trobuyer", en = listOf("to buy"), pos = "verbe"),
             Entry(id = "f2", type = EntryType.Word, level = Level.A1, term = "tropiler", en = listOf("to take", "to buy"), pos = "verbe"),
             Entry(id = "f3", type = EntryType.Word, level = Level.A1, term = "troboute", en = listOf("boughten bread")),
-            Entry(id = "lx-aimer-verb", type = EntryType.Word, level = Level.A1, term = "aimer", en = listOf("to love, to like"), pos = "verbe"),
+            Entry(id = "lx-soif-noun", type = EntryType.Word, level = Level.A1, term = "soif", en = listOf("thirst"), pos = "nom"),
             Entry(id = "f4", type = EntryType.Word, level = Level.A1, term = "tromour", en = listOf("love")),
             Entry(id = "f5", type = EntryType.Sentence, level = Level.A1, term = "Tu trozailles ?", en = listOf("What’s your trozail?")),
             Entry(id = "f6", type = EntryType.Word, level = Level.A1, term = "trovoir", en = listOf("to own", "to be (a certain age)"), pos = "verbe"),
@@ -216,13 +216,13 @@ class BrowseSortTest {
         assertEquals("amtrozi", shownTerms { it == "amtrozi" || it == "trovoir" }.first())
     }
 
-    /** « Je t'aime » is no card of its own: the page of « aimer » has it, and its row says so. */
+    /** « J'ai soif » is no card of its own: the page of « soif » has it, and its row says so. */
     @Test
     fun aWholeSayingFindsTheSentence() = browse {
-        query("I love you")
+        query("I'm thirsty")
         val first = items().first() as BrowseItem.Entry
-        assertEquals("aimer" to "je t'aime", first.browseRow.row.term to first.browseRow.said)
-        query("love")
+        assertEquals("soif" to "j'ai soif", first.browseRow.row.term to first.browseRow.said)
+        query("thirst")
         assertTrue(items().all { (it as? BrowseItem.Entry)?.browseRow?.said == null })
         // A sentence of a lesson is listed only for the whole of it, in these words or others.
         query("what is your trozail")

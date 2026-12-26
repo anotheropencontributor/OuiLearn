@@ -267,7 +267,7 @@ class SearchViewModel(
                 is BrowseItem.Entry -> {
                     val row = item.browseRow.row
                     val written = entries[row.id]?.let { Articles.withArticle(it) }
-                    // « je t'aime » for "I love you", with the word whose page it is on beside its meaning.
+                    // « j'ai soif » for "I'm thirsty", with the word whose page it is on beside its meaning.
                     item.browseRow.said?.let { return WordHit(row.id, it, null, item.browseRow.gloss, row.regional(), of = row.term) }
                     WordHit(row.id, written ?: row.term, Gender.entries.firstOrNull { it.name == row.gender }, item.browseRow.gloss, row.regional())
                 }

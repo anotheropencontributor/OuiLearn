@@ -13,7 +13,7 @@ package app.ouilearn.core.english
 
 /** Whole sentences in English, for a search: "what is your name" for a card that has "What's your name?". */
 object EnglishSayings {
-    /** What is said in French, « je t'aime », and the [card] whose page has it. */
+    /** What is said in French, « j'ai soif », and the [card] whose page has it. */
     data class Said(val french: String, val card: String)
 
     /** The sayings whose French is no card of its own, but an example on the card of its main word. */
@@ -85,30 +85,30 @@ object EnglishSayings {
         "i do not mind" to "i do not care",
         "to be afraid of" to "i am afraid|i am scared|i am frightened",
         "to look forward" to "i am excited",
+        "thank you very much" to "thanks very much|many thanks",
+        "where are the toilets" to "where is the toilet|where is the restroom|where is the washroom|where is the loo",
+        "what day is it" to "what day is it today",
+        "can you help me" to "could you help me|can you help me please|help me please",
+        "i have to go" to "i must go|i need to go|i have to leave|i must be going",
+        "have fun" to "have a good time",
+        "sorry i am late" to "i am sorry i am late|sorry for being late",
+        "are you ok" to "are you okay|are you all right|are you alright",
+        "i will be right back" to "be right back|i will be back in a minute",
+        "i am joking" to "just kidding|i am just kidding|i am just joking|only joking",
+        "it is my treat" to "my treat|this is on me",
+        "you too" to "same to you",
     ).flatMap { (card, others) -> others.split('|').map { it to card } }.toMap()
 
     /** By what is typed in English, opened. A test checks that the page of the card has the French. */
     internal val SAID: Map<String, Said> = listOf(
-        Said("je t'aime", "lx-aimer-verb") to "i love you",
-        Said("merci beaucoup", "merci") to "thank you very much|thanks very much|thanks a lot|many thanks",
-        Said("quel âge as-tu ?", "lx-age-noun") to "how old are you",
-        Said("où sont les toilettes ?", "lx-toilette-noun") to
-            "where is the toilet|where are the toilets|where is the bathroom|where is the restroom|where is the washroom|where is the loo",
-        Said("il fait quel temps ?", "lx-temps-noun") to "what is the weather like|how is the weather",
-        Said("quel jour sommes-nous ?", "lx-jour-noun") to "what day is it",
         Said("je n'ai plus faim", "lx-rassasie-adj") to "i am full",
         Said("j'ai soif", "lx-soif-noun") to "i am thirsty",
         Said("je m'ennuie", "lx-ennuyer-verb") to "i am bored",
-        Said("je m'en fiche", "lx-ficher-verb") to "i do not care",
         Said("j'ai besoin d'aide", "lx-aide-noun") to "i need help",
         Said("il pleut", "lx-pleuvoir-verb") to "it is raining",
         Said("il neige", "lx-neiger-verb") to "it is snowing",
-        Said("non, merci", "lx-non-adv") to "no thank you|no thanks",
-        Said("tais-toi !", "lx-taire-verb") to "be quiet|shut up",
         Said("attends-moi !", "lx-attendre-verb") to "wait for me",
-        Said("asseyez-vous !", "lx-asseoir-verb") to "sit down",
         Said("ne bouge pas !", "lx-bouger-verb") to "do not move",
         Said("laisse-moi tranquille", "laisser-tranquille") to "leave me alone",
-        Said("appelez la police !", "lx-police-noun") to "call the police",
     ).flatMap { (said, typed) -> typed.split('|').map { it to said } }.toMap()
 }

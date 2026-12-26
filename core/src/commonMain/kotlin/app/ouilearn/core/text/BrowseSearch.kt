@@ -57,7 +57,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     /** A whole sentence as a card may have it in other words, "what's your name" for "what is your name". */
     private val sayings = if (!shortEnglish) emptyList() else EnglishSayings.wordings(full).flatMap(::inEnglish)
 
-    /** What was typed is said in French with this, on the page of another word: "I love you", « je t'aime ». */
+    /** What was typed is said in French with this, on the page of another word: "I'm thirsty", « j'ai soif ». */
     val said: EnglishSayings.Said? = if (shortEnglish) EnglishSayings.said(full) else null
 
     /** An English noun typed with its article, "the cat", without it: found only as a whole meaning, since « a pris » is French. */

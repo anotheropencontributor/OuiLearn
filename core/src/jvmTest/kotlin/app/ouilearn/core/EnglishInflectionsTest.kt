@@ -95,8 +95,8 @@ class EnglishInflectionsTest {
         assertEquals("attends-moi !", BrowseSearch("Wait for me, please").said?.french)
         assertTrue("no thank you" in EnglishSayings.wordings("no, thank you"))
         assertEquals(1, BrowseSearch("can you repeat that, please?").rank("vous pouvez repeter ? | could you repeat that, please"))
-        assertEquals("je t'aime", BrowseSearch("I love you").said?.french)
-        assertNull(BrowseSearch("I love").said)
+        assertEquals("j'ai soif", BrowseSearch("I'm thirsty").said?.french)
+        assertNull(BrowseSearch("thirsty").said)
         assertEquals("victoria's day off", EnglishSayings.opened("victoria's day off"))
     }
 

@@ -67,10 +67,24 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - **Linking words** has nine more, such as « car » and « auparavant ». Situations have about 130 more things to say.
 - Listening cards and dictation know nearly 40 more words that sound like another, such as « né » and « nez ».
 - The phrase trainers no longer offer a wrong choice that would also fit.
+- The phrase trainers say how many questions a round has, and offer a round of one kind of question only when there are enough of them.
+- **Practise again** in a lesson has at least three pieces to put in order, and none that is only punctuation.
+- **Le or la?** remembers that you added an ending's rule to your cards.
+- **Keep the screen on while studying** also works in lessons, trainers, situations, common mistakes, and sorting.
+- A card of your own no longer has the button to report a problem, which would have made its text public.
 - **Today** no longer promises more new cards than a session holds near the end of a level.
 - A lesson's sentence that you took out of your new cards stays out when an update brings new sentences.
 - If your device's clock was ahead for a while, the words you answered then no longer wait for that date before they are asked the other way round.
 - British spelling covers many more words, such as "synchronise".
+
+### Reading and listening
+
+- When you close the listening controls before the end, the text is no longer marked as read by itself.
+- The button beside a paragraph reads all of it, with what stands in brackets.
+- A French voice you add while OuiLearn is open on a computer works at once.
+- A long text you read again keeps your place.
+- In your own texts, an empty line between two paragraphs no longer changes which English belongs to which French. A long run of spaces no longer slows the page down.
+- While you write a note on a small phone, more of the note stays in view above the keyboard.
 
 ### Cards from a list
 
@@ -91,10 +105,13 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### Backups and export
 
+- Several devices can save their automatic backups into one folder, such as a synced one. Each keeps its own seven. They used to replace each other's.
+- **Reset OuiLearn** says that it deletes your texts and routines too, and leaves nothing you wrote in the app's files.
+- On a device with too little room for the words, OuiLearn says so when it first starts. It could open with only part of them.
 - If a restore is interrupted, OuiLearn now also brings back the backup's settings the next time it opens.
 - Backups and restores say what went wrong on a device that is out of space.
 - A backup with a password is harder to break into: guessing each password takes about twice as long. Older backups open as before, and older versions open the new ones.
-- In the Anki export, a card says how casual or formal it is and has its topics as tags. The file names its sources and licence.
+- In the Anki export, a card says how casual or formal it is and has its topics as tags. The file names its sources and licence. Anki no longer skips a card of your own that starts with #.
 - **About OuiLearn** says which part of the content was written for OuiLearn. It links to [a page](docs/LICENSING.md) that shows which licence covers what and how to credit what you reuse.
 
 ### On phones and tablets
@@ -105,6 +122,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 
 ### On a computer
 
+- On Linux with a French keyboard, the number keys grade a card, pick an answer, and open a page with Ctrl. Ctrl and / opens the list of shortcuts on a Canadian French keyboard too, and Ctrl and + makes the text bigger on every keyboard.
+- OuiLearn asks before it closes when a card, a text, or a list you were writing isn't saved.
+- On Linux, the window to pick a file opens over OuiLearn.
 - In a large window, **Today** shows expressions at your level on your first day, and more of your first words on the days after. Before you have any words, Browse shows **My notes** beside the other ways to look something up.
 - OuiLearn follows the reduced motion setting of Windows, macOS, and GNOME.
 - A maximised window opens on the screen it was moved to.

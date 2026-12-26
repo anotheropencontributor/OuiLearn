@@ -360,7 +360,8 @@ internal fun DataFolder(
         val lost by produceState(false, s.autoBackupFolder) { value = container.backupFolderLost() }
         ActionRow(
             stringResource(Res.string.auto_backup_folder),
-            folderLabel(s.autoBackupFolder) + "\n" + (if (lost) stringResource(Res.string.backup_folder_lost) + "\n" else "") + if (s.lastAutoBackup > 0) {
+            // iOS has no name for a folder it is still looking up, or can't find any more.
+            folderLabel(s.autoBackupFolder).let { if (it.isEmpty()) "" else it + "\n" } + (if (lost) stringResource(Res.string.backup_folder_lost) + "\n" else "") + if (s.lastAutoBackup > 0) {
                 stringResource(Res.string.auto_backup_last, dateTimeLabel(s.lastAutoBackup)) +
                     // A daily backup that has stopped, often because the folder went away, is said plainly.
                     AutoBackupSchedule.daysLate(s.lastAutoBackup).let { late ->

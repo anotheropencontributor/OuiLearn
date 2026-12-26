@@ -76,6 +76,7 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - Marking a word **Not sure** no longer brings its listening card before you have studied the word.
 - When more than a few cards are still to come back, a session offers a short break. It used to say that you were almost done.
 - A session left open until the next day offers the new day's cards.
+- A study session starts faster, most of all when you've chosen topics to come first.
 - Topics hold about twice as many words and expressions, all from the word list. What you already know of them counts, but a topic you had finished may have new words to offer. If that topic is set to come first, its new words come before the others again.
 - **Le or la?** asks 27 more nouns, such as « le sous-entendu », and 14 more words that change meaning with their gender, such as « le poêle » and « la poêle ».
 - **Conjugation** also asks about verbs used only with « se », such as « se réfugier ». At A1 it starts with the present, the futur proche, and the passé récent. The passé composé joins at A2, with its lessons. The tenses you picked yourself stay.

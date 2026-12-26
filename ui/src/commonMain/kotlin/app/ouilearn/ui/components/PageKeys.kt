@@ -31,8 +31,10 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -42,10 +44,15 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+
+/** The longest a system waits before a held key repeats, and a little more. */
+private val LONGEST_REPEAT = 1200.milliseconds
 
 /** Where Page Up, Page Down, Home and End take a page. */
 enum class PageMove { Down, Up, Top, End }
@@ -160,8 +167,26 @@ class PageKeys {
     internal var presses = 0
         private set
 
+    /**
+     * Whether the last key is Enter or Space, still held down. The press that checks an answer must not
+     * go on to the next question as well. A release can be missed, when the window loses the keyboard,
+     * so a press after a pause is a new one.
+     */
+    internal var repeats = false
+        private set
+    private var held: Key? = null
+    private var heldAt = TimeSource.Monotonic.markNow()
+
     /** Notes each key before anything uses it. */
     val watch: Modifier = Modifier.onPreviewKeyEvent { event ->
+        if (event.key == Key.Enter || event.key == Key.NumPadEnter || event.key == Key.Spacebar) {
+            val down = event.type == KeyEventType.KeyDown
+            repeats = down && event.key == held && heldAt.elapsedNow() < LONGEST_REPEAT
+            held = event.key.takeIf { down }
+            heldAt = TimeSource.Monotonic.markNow()
+        } else {
+            repeats = false
+        }
         if (event.type == KeyEventType.KeyDown) {
             byKeys = true
             presses++

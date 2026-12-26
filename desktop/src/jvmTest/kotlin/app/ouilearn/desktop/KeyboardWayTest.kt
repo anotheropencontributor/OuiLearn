@@ -96,6 +96,26 @@ class KeyboardWayTest {
         waitUntil("the word's page", timeoutMillis = 30_000) { focused().isNotEmpty() && "une maison" !in focused() }
     }
 
+    @Test
+    fun holdingEnterChecksAnAnswerAndStaysOnIt() = inApp {
+        waitFor("Conjugation")
+        click("Conjugation")
+        click("Start")
+        // A beginner chooses a form until they ask to type.
+        waitFor("Type the answers instead")
+        click("Type the answers instead")
+        waitFor("Check")
+        onNode(hasSetTextAction()).performTextInput("je")
+        onAllNodes(isRoot()).onFirst().performKeyInput {
+            keyDown(Key.Enter)
+            advanceEventTime(3_000)
+            keyUp(Key.Enter)
+        }
+        waitFor("Not quite")
+        press(Key.Enter)
+        waitFor("Check")
+    }
+
     private fun inApp(launch: Launch? = null, test: DesktopComposeUiTest.() -> Unit) = withDesktopApp({ pastSetup(it).copy(firstDays = false) }, EnglishChoice.UK) { app ->
         runDesktopComposeUiTest(width = 1440, height = 900) {
             setContent {

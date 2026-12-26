@@ -519,7 +519,7 @@ fun OuiLearnNavHost(onboarded: Boolean, hapticsOn: Boolean, launch: Launch? = nu
                 .then(pageKeys.watch)
                 .then(commandKeys)
                 .then(pageKeys.modifier)
-                .onKeyEvent { pageKeys.dispatch(it) }
+                .onKeyEvent { pageKeys.repeats || pageKeys.dispatch(it) }
                 .onFocusChanged {
                     rootHasFocus = it.hasFocus
                     pageKeys.idle = it.isFocused

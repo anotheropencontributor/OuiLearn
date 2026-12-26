@@ -318,6 +318,45 @@ class LinkedPagesTest {
         }
     }
 
+    /** Keys and a second tap while the other word slides in, and keys on its page, grade nothing. Back is the same card. */
+    @Test
+    fun nothingPressedOnTheOtherWordsPageGradesTheCard() {
+        for (width in listOf(360, 1440)) withDesktopApp({ pastSetup(it).copy(firstDays = false, animations = true) }) { app ->
+            runBlocking { app.container.study.prioritise("lx-difficile-adj") }
+            fun answered() = runBlocking { app.container.study.cards("lx-difficile-adj") }.sumOf { it.reps }
+            runDesktopComposeUiTest(width = width, height = 800) {
+                fun press(key: Key) = onRoot().performKeyInput { pressKey(key) }
+                setContent { Screens(app, launch = Launch.Study, onLaunchHandled = {}) }
+                waitFor("difficile")
+                waitForIdle()
+                press(Key.Spacebar)
+                waitFor(GRADE)
+                val other = hasText("facile") and hasClickAction()
+                waitUntil("the opposite opens", timeoutMillis = 30_000) { onAllNodes(other).fetchSemanticsNodes().isNotEmpty() }
+                onAllNodes(other).onFirst().performScrollTo()
+                mainClock.autoAdvance = false
+                onAllNodes(other).onFirst().performTouchInput { click() }
+                // The other word slides in, with the card still beside it.
+                waitUntil("both pages", timeoutMillis = 30_000) { mainClock.advanceTimeByFrame(); shows(meaning(2)) && shows(GRADE) }
+                press(Key.Three)
+                onAllNodes(other).onFirst().performTouchInput { click() }
+                mainClock.advanceTimeByFrame()
+                press(Key.Enter)
+                mainClock.autoAdvance = true
+                waitFor(meaning(2))
+                waitForIdle()
+                listOf(Key.One, Key.Two, Key.Three, Key.Four, Key.Enter, Key.Spacebar).forEach(::press)
+                waitForIdle()
+                assertEquals(0, answered())
+                click("Back")
+                waitFor(GRADE)
+                assertTrue(shows("difficile"))
+                press(Key.Three)
+                waitUntil("the answer is saved", timeoutMillis = 30_000) { answered() == 1 }
+            }
+        }
+    }
+
     private fun DesktopComposeUiTest.command(key: Key) {
         onRoot().performKeyInput { withKeyDown(if (commandIsMeta()) Key.MetaLeft else Key.CtrlLeft) { pressKey(key) } }
         waitForIdle()

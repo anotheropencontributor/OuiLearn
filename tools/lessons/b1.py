@@ -3,11 +3,13 @@ from model import lesson, section, gap, reply, build, translate
 LESSONS = [
     lesson(
         "b1-story", "Tell a story", "Raconter une histoire",
-        "Combine the imparfait and the passé composé in a story.",
-        "Combiner l'imparfait et le passé composé dans un récit.",
-        "In a story, the imparfait sets the scene (what was going on) and the passé composé moves the action forward (what happened). "
-        "« Je dormais quand le téléphone a sonné »: I was sleeping (background) when the phone rang (event). « Pendant que » usually goes with "
-        "the imparfait, « tout à coup » and « soudain » with the passé composé.",
+        "Set the scene with the imparfait, then say what happened with the passé composé.",
+        "Planter le décor à l'imparfait, puis raconter les faits au passé composé.",
+        "The imparfait sets the scene: how things were and what was going on. The passé composé says what happened next: « je "
+        "dormais quand le téléphone a sonné » (I was sleeping when the phone rang). The English past doesn't always show the "
+        "difference. In 'it was midnight' or 'I was twenty', 'was' describes the scene, so French says « il était minuit », "
+        "« j'avais vingt ans ». « Pendant que » usually goes with the imparfait, « tout à coup » and « soudain » with the passé "
+        "composé.",
         "soudain arriver voir rencontrer moment histoire sonner pleuvoir cuisiner éteindre",
         [
             ("Je dormais quand le téléphone a sonné.", "I was asleep when the phone rang."),
@@ -22,29 +24,37 @@ LESSONS = [
             ("Rémi", "Non, raconte !", "No, tell me!"),
             ("Élise", "J'attendais le bus sous la pluie et il m'a proposé son parapluie.", "I was waiting for the bus in the rain and he offered me his umbrella."),
             ("Rémi", "C'est trop mignon !", "That's so sweet!"),
+            ("Élise", "Oui, sauf que son parapluie était cassé. On est arrivés trempés tous les deux !", "Yes, except that his umbrella was broken. We both arrived soaked!"),
+            ("Rémi", "Et tu as quand même voulu le revoir ?", "And you still wanted to see him again?"),
         ],
         [
             gap("Je ___ la télé quand tu as appelé.", "I was watching TV when you called.", ["regardais", "ai regardé", "regarde"], "regardais",
-                "The ongoing action in the background takes the imparfait."),
+                "'Was watching' is what was going on when the call came, so it's the imparfait."),
             gap("Il faisait nuit quand nous ___.", "It was dark when we arrived.", ["sommes arrivés", "arrivions", "arrivons"], "sommes arrivés",
-                "The event that happens takes the passé composé."),
-            gap("___ que je lisais, le chat dormait.", "While I was reading, the cat was sleeping.", ["Pendant", "Quand soudain", "Tout à coup"], "Pendant",
-                "« Pendant que » introduces something ongoing, here in the imparfait."),
+                "The dark is the scene, and arriving is what happened, so it's the passé composé. « Arrivions » would mean we were "
+                "just arriving."),
+            gap("___ que je lisais, le chat dormait.", "While I was reading, the cat was sleeping.", ["Pendant", "Avant", "Depuis"], "Pendant",
+                "« Pendant que » is while. « Avant que » is before, and « depuis que » is since.",
+                accept=["Tandis", "Alors"]),
             gap("Soudain, quelqu'un ___ à la porte.", "Suddenly someone knocked at the door.", ["a frappé", "frappait", "frappera"], "a frappé",
                 "« Soudain » introduces an event: passé composé."),
             reply("Qu'est-ce qui s'est passé ?", "What happened?",
                   ["Je marchais et je suis tombé.", "Je marche et je tombe.", "Je marchais et je tombais."], "Je marchais et je suis tombé.",
-                  "I was walking and I fell.", "Background in the imparfait, the event in the passé composé."),
-            build("Je dormais quand le téléphone a sonné.", "I was asleep when the phone rang.", extra=["sonnait"]),
-            build("Tout à coup, la lumière s'est éteinte.", "Suddenly the light went out.", extra=["éteignait"]),
+                  "I was walking and I fell.", "Walking is the scene, so the imparfait. Falling is what happened, so the passé composé. « Je tombais » would mean it was still going on, or kept happening."),
+            build("Je dormais quand le téléphone a sonné.", "I was asleep when the phone rang.", extra=["sonnait"],
+                  why="Being asleep is the scene, so « je dormais ». The ringing is what happened: « a sonné », not « sonnait »."),
+            build("Tout à coup, la lumière s'est éteinte.", "Suddenly the light went out.", extra=["éteignait"],
+                  why="The light went out at one moment, so it's the passé composé. « S'éteindre » is reflexive and takes être: « s'est éteinte »."),
             translate("I met my wife when I was twenty.", "J'ai rencontré ma femme quand j'avais vingt ans.",
                       accept=["J'ai rencontré ma femme quand j'avais 20 ans.", "J'ai rencontré ma femme à vingt ans.",
-                              "J'ai rencontré ma femme à 20 ans."]),
+                              "J'ai rencontré ma femme à 20 ans."],
+                  why="Meeting is the event (« j'ai rencontré ») and your age is the scene (« j'avais »). « À vingt ans » says the same thing."),
         ],
         more=[
             section("Linking a story", "Enchaîner un récit",
-                    "Stories need glue: « au début » (at first), « ensuite », « à ce moment-là » (at that point), « finalement » (in the end), "
-                    "« du coup » (so, as a result, casual).",
+                    "These words tell your listener where you are in the story: « au début » (at first), « ensuite » (then), « à ce "
+                    "moment-là » (at that point), « finalement » (in the end), and in casual speech « du coup » (so, as a result). "
+                    "« Finalement » isn't the relieved 'finally!' of someone who has waited for ages: that's « enfin ! ».",
                     [
                         ("Au début, je ne comprenais rien.", "At first I didn't understand anything."),
                         ("À ce moment-là, j'ai compris.", "At that point I understood."),
@@ -52,7 +62,7 @@ LESSONS = [
                         ("Il n'y avait plus de train, du coup j'ai pris un taxi.", "There were no more trains, so I took a taxi."),
                     ]),
             section("Reacting to a story", "Réagir à une histoire",
-                    "Listeners keep a story going with short reactions.",
+                    "Short questions and exclamations show that you're following and want to hear more.",
                     [
                         ("Et alors ?", "And then what? (With a shrug, it means 'so what?')"),
                         ("Raconte !", "Tell me!"),
@@ -65,9 +75,11 @@ LESSONS = [
         "b1-opinion", "Give your opinion", "Donner son avis",
         "Say what you think and ask others for their view.",
         "Dire ce qu'on pense et demander l'avis des autres.",
-        "« Je pense que », « je trouve que » and « je crois que » are followed by the indicative. In the negative or in a question with inversion, they often take "
-        "the subjunctive: « je ne pense pas que ce soit vrai ». « À mon avis » and « pour moi » need no « que » at all. "
-        "« Je trouve que » is for an opinion based on experience: « je trouve que ce film est long ».",
+        "« Je pense que », « je crois que », and « je trouve que » all give an opinion. English often drops 'that', but French "
+        "always keeps « que »: « je pense que tu as raison » (I think you're right). « Je trouve que » is for something you know "
+        "from experience: « je trouve que ce film est long ». All three take the indicative. In the negative, or in a question with "
+        "inversion, they often take the subjunctive instead: « je ne pense pas que ce soit vrai ». « À mon avis » and « pour moi » "
+        "need no « que » at all.",
         "penser trouver croire avis opinion vrai",
         [
             ("À mon avis, c'est une bonne idée.", "In my opinion, it's a good idea."),
@@ -81,23 +93,26 @@ LESSONS = [
             ("Lucie", "Qu'est-ce que tu penses du nouveau maire ?", "What do you think of the new mayor?"),
             ("Ahmed", "Je trouve qu'il a de bonnes idées.", "I think he has some good ideas."),
             ("Lucie", "Tu crois qu'il va tenir ses promesses ?", "Do you think he'll keep his promises?"),
-            ("Ahmed", "Ça, je ne sais pas. On verra.", "That I don't know. We'll see."),
+            ("Ahmed", "Ça, je ne sais pas. Il a promis de réparer ma rue, et j'attends toujours !", "That I don't know. He promised to repair my street, and I'm still waiting!"),
         ],
         [
             gap("À mon ___, il a tort.", "In my opinion, he's wrong.", ["avis", "opinion", "pensée"], "avis",
-                "The fixed phrase is « à mon avis »."),
+                "The fixed phrase is « à mon avis ». « Opinion » exists in French too, but not in this phrase."),
             gap("Qu'est-ce que tu ___ penses ?", "What do you think about it?", ["en", "y", "le"], "en",
-                "« Penser de » something becomes « en penser »."),
+                "You think something « de » a thing, and « de » + a thing becomes « en »."),
             gap("Je ne pense pas qu'il ___ raison.", "I don't think he's right.", ["ait", "aies", "avoir"], "ait",
                 "A negative « penser que » usually takes the subjunctive: qu'il ait. In conversation you'll also hear « qu'il a »."),
             reply("Tu aimes ce quartier ?", "Do you like this neighbourhood?",
-                  ["Oui, je le trouve très agréable.", "Oui, je le pense.", "Oui, à mon avis de lui."], "Oui, je le trouve très agréable.",
-                  "Yes, I find it very pleasant.", "« Trouver » + adjective gives an opinion from experience."),
-            build("Je trouve que ce film est trop long.", "I think this film is too long.", extra=["soit"]),
-            build("Qu'est-ce que tu en penses ?", "What do you think about it?", extra=["de"]),
+                  ["Oui, je le trouve très agréable.", "Oui, je trouve très agréable.", "Oui, je lui trouve très agréable."], "Oui, je le trouve très agréable.",
+                  "Yes, I find it very pleasant.", "You find something pleasant, so the something has to be there: « je trouve ce quartier agréable », « je le trouve agréable ». « Trouver » takes a direct object, so « lui » doesn't fit."),
+            build("Je trouve que ce film est trop long.", "I think this film is too long.", extra=["soit"],
+                  why="« Je trouve que » takes the indicative: « ce film est ». « Soit » is the subjunctive, which can follow « je ne trouve pas que »."),
+            build("Qu'est-ce que tu en penses ?", "What do you think about it?", extra=["de"],
+                  why="« En » stands for the thing you think about, and it goes before the verb. With « en » there, « de » isn't needed."),
             translate("I think you're right.", "Je pense que tu as raison.",
                       accept=["Je crois que tu as raison.", "Je pense que vous avez raison.", "Je trouve que tu as raison.",
-                              "Je crois que vous avez raison.", "Je trouve que vous avez raison."]),
+                              "Je crois que vous avez raison.", "Je trouve que vous avez raison."],
+                  why="Being right takes « avoir »: « tu as raison ». Keep « que », even though English can leave out 'that'."),
         ],
         more=[
             section("Strong and weak opinions", "Avis forts et nuancés",
@@ -108,8 +123,9 @@ LESSONS = [
                         ("J'ai l'impression qu'il est fatigué.", "I get the feeling he's tired."),
                         ("Ce n'est pas mon avis.", "I don't agree. (That's not my view.)"),
                     ]),
-            section("Asking around", "Demander l'avis",
-                    "Asking for someone's view is polite and keeps a conversation going.",
+            section("Asking around", "Demander l'avis des autres",
+                    "« Tu es d'accord ? » asks for a yes or a no. « Quel est ton avis ? » leaves room for more. « Tu le trouves "
+                    "comment ? » asks what someone thinks of a person or a thing, not where they found it.",
                     [
                         ("Tu es d'accord ?", "Do you agree?"),
                         ("Quel est votre avis sur la question ?", "What's your view on the matter?"),
@@ -120,9 +136,10 @@ LESSONS = [
     lesson(
         "b1-agree", "Agree and disagree", "Être d'accord ou non",
         "Agree, disagree and partly agree without sounding rude.",
-        "Être d'accord, ne pas l'être, ou l'être en partie, sans brusquer.",
-        "« D'accord » is used with « être »: « je suis d'accord avec toi ». A flat « non » can sound blunt; French speakers soften disagreement "
-        "with « oui, mais… », « pas tout à fait » or « je ne suis pas sûr ». « Tu as raison » / « tu as tort » use « avoir ».",
+        "Dire qu'on est d'accord, en partie d'accord ou pas du tout, sans vexer personne.",
+        "English says 'I agree', with a verb. In French you are « d'accord »: « je suis d'accord avec toi ». Being right or wrong "
+        "takes « avoir »: « tu as raison », « tu as tort ». A flat « non » can sound blunt, so people often soften it: « oui, "
+        "mais… », « pas tout à fait », or « je ne suis pas sûr ».",
         "accord raison tort vrai exactement",
         [
             ("Je suis tout à fait d'accord avec toi.", "I completely agree with you."),
@@ -134,9 +151,9 @@ LESSONS = [
         ],
         [
             ("Jade", "Le télétravail, c'est l'avenir.", "Working from home is the future."),
-            ("Victor", "Je suis d'accord, mais pas pour tous les métiers.", "I agree, but not for every job."),
+            ("Victor", "Je suis d'accord, mais pas pour tous les métiers. Mon boulanger ne peut pas faire le pain dans son salon !", "I agree, but not for every job. My baker can't make the bread in his living room!"),
             ("Jade", "Évidemment. Mais pour les bureaux, si.", "Obviously. But for office jobs, yes."),
-            ("Victor", "Là, tu marques un point.", "There you have a point."),
+            ("Victor", "Là, tu marques un point.", "You've got a point there."),
         ],
         [
             gap("Je suis ___ accord avec vous.", "I agree with you.", ["d'", "en", "à"], "d'",
@@ -148,9 +165,12 @@ LESSONS = [
             reply("Les enfants passent trop de temps devant les écrans.", "Children spend too much time on screens.",
                   ["C'est vrai, mais ça dépend des familles.", "Oui, j'ai d'accord.", "Non, je suis tort."], "C'est vrai, mais ça dépend des familles.",
                   "True, but it depends on the family.", "The other two misuse « avoir » and « être »."),
-            build("Je suis tout à fait d'accord avec toi.", "I completely agree with you.", extra=["ai"]),
-            build("Oui, mais d'un autre côté…", "Yes, but on the other hand…", extra=["main"]),
-            translate("I don't agree.", "Je ne suis pas d'accord.", accept=["Je suis pas d'accord."]),
+            build("Je suis tout à fait d'accord avec toi.", "I completely agree with you.", extra=["ai"],
+                  why="You are in agreement in French, so it's « je suis d'accord », never « j'ai d'accord »."),
+            build("Oui, mais d'un autre côté…", "Yes, but on the other hand…", extra=["main"],
+                  why="'On the other hand' is « d'un autre côté », from another side. No hand is involved: « main » doesn't belong here."),
+            translate("I don't agree.", "Je ne suis pas d'accord.", accept=["Je suis pas d'accord."],
+                  why="« Ne… pas » goes around « suis ». In speech the « ne » is often dropped: « je suis pas d'accord »."),
             reply("Tu n'aimes pas le jazz ?", "Don't you like jazz?",
                   ["Si, j'adore ça !", "Oui, j'adore ça !", "Non, j'adore ça !"], "Si, j'adore ça !",
                   "Yes, I love it!", "To contradict a negative question, French answers « si », not « oui »."),
@@ -163,8 +183,9 @@ LESSONS = [
                         ("Ce n'est pas possible. — Mais si !", "'It's not possible.' 'Yes, it is!'"),
                         ("Il ne vient pas ? — Si, il arrive.", "'Isn't he coming?' 'Yes, he's on his way.'"),
                     ]),
-            section("Softening", "Adoucir",
-                    "Phrases to disagree without confrontation.",
+            section("Softening a disagreement", "Nuancer un désaccord",
+                    "Show that you've understood before you disagree: « je vois ce que tu veux dire, mais… ». After « je ne suis "
+                    "pas sûr que », use the subjunctive.",
                     [
                         ("Je vois ce que tu veux dire, mais…", "I see what you mean, but…"),
                         ("Je ne suis pas sûr que ce soit la meilleure solution.", "I'm not sure it's the best solution."),
@@ -177,9 +198,10 @@ LESSONS = [
         "b2-cause", "Cause and consequence", "Cause et conséquence",
         "Explain why things happen and what follows.",
         "Expliquer pourquoi les choses arrivent et ce qui en découle.",
-        "« Parce que » answers « pourquoi ? ». « Puisque » gives a cause the listener already knows. « Comme » starts a sentence with the cause: "
-        "« Comme il pleuvait, on est restés ». « Grâce à » is for a good cause, « à cause de » for a bad one. For consequences: « donc », « alors », "
-        "« c'est pourquoi », « si bien que » and, very commonly in speech, « du coup ».",
+        "Before a whole sentence, because is « parce que ». Before a noun, it's « à cause de » for a bad or neutral cause, and "
+        "« grâce à » for a good one: « à cause de la pluie », « grâce à toi ». « Puisque » (since) gives a cause the listener "
+        "already knows. « Comme » (as) puts the cause first: « comme il pleuvait, on est restés ». For the result, use « donc », "
+        "« alors », « c'est pourquoi », « si bien que », or, very often in speech, « du coup ».",
         "cause raison #du-coup conséquence résultat",
         [
             ("Comme il pleuvait, on est restés à la maison.", "As it was raining, we stayed at home."),
@@ -199,17 +221,22 @@ LESSONS = [
             gap("___ il faisait beau, nous avons mangé dehors.", "As the weather was nice, we ate outside.", ["Comme", "Pourtant", "Car"], "Comme",
                 "At the start of a sentence, « comme » is the usual way to give the cause first. « Car » only adds a cause after the main idea, and « pourtant » means yet, which is no cause."),
             gap("J'ai réussi ___ tes conseils.", "I passed thanks to your advice.", ["grâce à", "à cause de", "parce que"], "grâce à",
-                "A good cause takes « grâce à »."),
+                "Good advice helped, so it's « grâce à ». « Parce que » needs a whole sentence after it, not a noun."),
             gap("Le match est annulé ___ la pluie.", "The match is cancelled because of the rain.", ["à cause de", "grâce à", "parce que"], "à cause de",
-                "A bad cause before a noun: « à cause de »."),
+                "« La pluie » is a noun, and an unwelcome cause, so it's « à cause de ». « Parce que » would need a verb: « parce "
+                "qu'il pleut »."),
             gap("___ tu sais tout, réponds !", "Since you know everything, answer!", ["Puisque", "Grâce à", "Du coup"], "Puisque",
-                "« Puisque » presents a cause as obvious."),
+                "« Puisque » gives a cause that both people know. « Grâce à » goes before a noun, and « du coup » brings in a "
+                "result."),
             reply("Pourquoi tu es en retard ?", "Why are you late?",
-                  ["Parce que j'ai raté le bus.", "Du coup, le bus.", "Grâce au bus."], "Parce que j'ai raté le bus.",
-                  "Because I missed the bus.", "« Pourquoi ? » is answered with « parce que »."),
-            build("Grâce à toi, j'ai eu le poste.", "Thanks to you, I got the job.", extra=["cause"]),
-            build("Le magasin était fermé, du coup je suis rentré.", "The shop was closed, so I went home.", extra=["coût"]),
-            translate("The flight is cancelled because of the snow.", "Le vol est annulé à cause de la neige.", accept=["Le vol a été annulé à cause de la neige.", "Le vol est annulé en raison de la neige.", "Le vol a été annulé en raison de la neige."]),
+                  ["Parce que j'ai raté le bus.", "Du coup, j'ai raté le bus.", "Grâce au bus."], "Parce que j'ai raté le bus.",
+                  "Because I missed the bus.", "« Pourquoi ? » is answered with « parce que ». « Du coup » would make the missed bus a result, and « grâce au bus » would mean the bus helped."),
+            build("Grâce à toi, j'ai eu le poste.", "Thanks to you, I got the job.", extra=["cause"],
+                  why="Getting the job is good news, so « grâce à ». « À cause de toi » would blame the person."),
+            build("Le magasin était fermé, du coup je suis rentré.", "The shop was closed, so I went home.", extra=["coût"],
+                  why="« Du coup » is so, as a result. « Coût » sounds the same but means cost."),
+            translate("The flight is cancelled because of the snow.", "Le vol est annulé à cause de la neige.", accept=["Le vol a été annulé à cause de la neige.", "Le vol est annulé en raison de la neige.", "Le vol a été annulé en raison de la neige."],
+                  why="Snow is an unwelcome cause, so « à cause de », before a noun. « En raison de » is the formal way to say it."),
         ],
         more=[
             section("Formal cause and consequence", "Cause et conséquence à l'écrit",
@@ -232,11 +259,11 @@ LESSONS = [
     ),
     lesson(
         "b1-advice", "Give advice", "Donner des conseils",
-        "Suggest what someone should do with the conditional.",
-        "Suggérer ce que quelqu'un devrait faire avec le conditionnel.",
-        "The conditional softens advice: « tu devrais » (you should), « vous pourriez » (you could), « à ta place, je… » (if I were you, I'd…). "
-        "Its endings are those of the imparfait added to the future stem: je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed "
-        "by the subjunctive.",
+        "Use the conditional to suggest what someone should do.",
+        "Employer le conditionnel pour donner des conseils.",
+        "« Tu dois » means you must. To give advice, soften it with the conditional: « tu devrais » (you should), « vous pourriez » "
+        "(you could), « à ta place, je… » (if I were you, I'd…). Its endings are those of the imparfait added to the future stem: "
+        "je devrais, tu pourrais, il faudrait. « Il faudrait que » is followed by the subjunctive.",
         "conseil devoir pouvoir falloir essayer conseiller",
         [
             ("Tu devrais te reposer.", "You should rest."),
@@ -248,24 +275,27 @@ LESSONS = [
         ],
         [
             ("Manon", "Je dors très mal en ce moment.", "I'm sleeping really badly at the moment."),
-            ("Karim", "Tu devrais arrêter le café après midi.", "You should stop drinking coffee after midday."),
-            ("Manon", "Tu crois ?", "You think so?"),
-            ("Karim", "Oui. Et à ta place, je laisserais mon téléphone dans le salon.", "Yes. And if I were you, I'd leave my phone in the living room."),
+            ("Karim", "Tu devrais arrêter le café l'après-midi.", "You should stop drinking coffee in the afternoon."),
+            ("Manon", "Mais c'est tout ce qui me tient debout !", "But it's all that keeps me going!"),
+            ("Karim", "Justement. Et à ta place, je laisserais mon téléphone dans le salon.", "Exactly. And if I were you, I'd leave my phone in the living room."),
         ],
         [
             gap("Tu ___ manger plus de légumes.", "You should eat more vegetables.", ["devrais", "dois", "devras"], "devrais",
-                "The conditional « devrais » turns an order into advice."),
+                "« Devrais » is should. « Dois » is must, and « devras » is will have to."),
             gap("À ta ___, j'accepterais.", "If I were you, I'd accept.", ["place", "position", "avis"], "place",
                 "« À ta place » means in your place, if I were you."),
             gap("Il faudrait que vous ___ plus tôt.", "You ought to leave earlier.", ["partiez", "partez", "partirez"], "partiez",
                 "« Il faudrait que » takes the subjunctive."),
             reply("Je n'arrive pas à me concentrer.", "I can't concentrate.",
-                  ["Tu devrais faire une pause.", "Tu as dû faire une pause.", "Tu dois faisais une pause."], "Tu devrais faire une pause.",
-                  "You should take a break.", "Advice takes the conditional « tu devrais »."),
-            build("À ta place, je dirais la vérité.", "If I were you, I'd tell the truth.", extra=["dis"]),
-            build("Je te conseille de réserver à l'avance.", "I'd advise you to book in advance.", extra=["à"]),
+                  ["Tu devrais faire une pause.", "Tu as dû faire une pause.", "Tu devrais fais une pause."], "Tu devrais faire une pause.",
+                  "You should take a break.", "« Tu devrais » gives advice, and an infinitive follows it: « faire ». « Tu as dû faire une pause » is you must have taken a break."),
+            build("À ta place, je dirais la vérité.", "If I were you, I'd tell the truth.", extra=["dis"],
+                  why="« À ta place » is if I were you, and the conditional follows: « je dirais ». « Dis » is the present."),
+            build("Je te conseille de réserver à l'avance.", "I'd advise you to book in advance.", extra=["à"],
+                  why="« Conseiller à quelqu'un de faire quelque chose »: « te » is the person, and « de » goes before the infinitive."),
             translate("You should rest.", "Tu devrais te reposer.",
-                      accept=["Vous devriez vous reposer.", "Il faudrait que tu te reposes.", "Il faudrait que vous vous reposiez."]),
+                      accept=["Vous devriez vous reposer.", "Il faudrait que tu te reposes.", "Il faudrait que vous vous reposiez."],
+                  why="« Tu devrais » + the infinitive. To rest is « se reposer », and the pronoun matches the person: « te reposer », « vous reposer »."),
         ],
         more=[
             section("Warnings", "Mettre en garde",
@@ -288,7 +318,7 @@ LESSONS = [
     lesson(
         "b1-complain", "Make a complaint", "Faire une réclamation",
         "Explain a problem firmly and politely and ask for a solution.",
-        "Expliquer un problème avec fermeté et politesse et demander une solution.",
+        "Expliquer un problème poliment mais fermement, et demander une solution.",
         "A good complaint has three parts: what's wrong, what you expected, and what you'd like now. The conditional keeps it polite: "
         "« je voudrais », « pourriez-vous ». « Rembourser » (to refund), « échanger » (to exchange) and « un avoir » (a credit note) are the "
         "words you'll need.",
@@ -298,7 +328,7 @@ LESSONS = [
             ("Il y a un problème avec ma commande.", "There's a problem with my order."),
             ("Je voudrais être remboursé.", "I'd like a refund."),
             ("Pourriez-vous l'échanger ?", "Could you exchange it?"),
-            ("Ce n'est pas ce que j'avais commandé.", "That's not what I'd ordered."),
+            ("Ce n'est pas ce que j'avais commandé.", "That's not what I ordered."),
             ("Je voudrais parler au responsable.", "I'd like to speak to the manager."),
         ],
         [
@@ -314,14 +344,18 @@ LESSONS = [
                 accept=["fonctionne"]),
             gap("Je voudrais être ___.", "I'd like a refund.", ["remboursé", "rembourser", "remboursement"], "remboursé",
                 "« Être remboursé » is the passive: to be refunded."),
-            gap("___-vous me l'échanger ?", "Could you exchange it for me?", ["Pourriez", "Pouvez-vous", "Pouviez"], "Pourriez",
-                "The conditional « pourriez-vous » is the polite way to ask. « Pouvez-vous » would repeat « vous », and « pouviez » is the past."),
+            gap("___-vous me l'échanger ?", "Could you exchange it for me?", ["Pourriez", "Pourrais", "Pouviez"], "Pourriez",
+                "The conditional « pourriez-vous » is the polite way to ask. « Pourrais » goes with « je » or « tu », and « pouviez » is the past.",
+                accept=["Pouvez"]),
             reply("Qu'est-ce qui ne va pas ?", "What's the problem?",
                   ["L'écran est cassé.", "Je vais bien.", "Je suis d'accord."], "L'écran est cassé.",
-                  "The screen is broken.", "You describe the problem."),
-            build("Il y a un problème avec ma commande.", "There's a problem with my order.", extra=["de"]),
-            build("Je voudrais parler au responsable.", "I'd like to speak to the manager.", extra=["à le"]),
-            translate("That's not what I ordered.", "Ce n'est pas ce que j'ai commandé.", accept=["Ce n'est pas ce que j'avais commandé.", "C'est pas ce que j'ai commandé."]),
+                  "The screen is broken.", "You're asked what's wrong with the thing you bought, so you describe the problem. « Je vais bien » is about your own health."),
+            build("Il y a un problème avec ma commande.", "There's a problem with my order.", extra=["de"],
+                  why="A problem « avec » something, as in English. « Un problème de » would name the kind of problem: « un problème de réseau »."),
+            build("Je voudrais parler au responsable.", "I'd like to speak to the manager.", extra=["à le"],
+                  why="You speak « à » someone, and à + le becomes « au »: « au responsable »."),
+            translate("That's not what I ordered.", "Ce n'est pas ce que j'ai commandé.", accept=["Ce n'est pas ce que j'avais commandé.", "C'est pas ce que j'ai commandé."],
+                  why="« Ce que » is what, in the middle of a sentence. « J'avais commandé » works too, since the order came before the delivery."),
         ],
         more=[
             section("Writing a complaint", "Écrire une réclamation",
@@ -329,7 +363,7 @@ LESSONS = [
                     [
                         ("Je me permets de vous contacter au sujet de ma commande.", "I am writing to you about my order."),
                         ("Le colis est arrivé endommagé.", "The parcel arrived damaged."),
-                        ("Je vous serais reconnaissant de me rembourser.", "I would be grateful if you would refund me."),
+                        ("Je vous serais reconnaissant de me rembourser.", "I would be grateful if you could refund me."),
                         ("Dans l'attente de votre réponse…", "I look forward to your reply…"),
                     ]),
             section("Staying calm but firm", "Rester calme mais ferme",
@@ -345,9 +379,9 @@ LESSONS = [
         "b1-interview", "Job interview", "L'entretien d'embauche",
         "Present your experience and strengths in an interview.",
         "Présenter son parcours et ses points forts en entretien.",
-        "In an interview, use « vous » throughout and the passé composé for your experience: « j'ai travaillé trois ans chez… ». "
-        "« Depuis » + present is for a job you still have: « je travaille ici depuis deux ans ». A CV is « un CV » and a cover letter "
-        "« une lettre de motivation ».",
+        "In an interview, use « vous » throughout. For a job that's over, use the passé composé: « j'ai travaillé trois ans "
+        "chez… ». For a job you still have, English says 'I've worked', but French uses the present with « depuis »: « je travaille "
+        "ici depuis deux ans ». A CV is « un CV », and a cover letter is « une lettre de motivation ».",
         "travail poste expérience entreprise équipe salaire agence",
         [
             ("J'ai travaillé trois ans dans une agence de voyages.", "I worked for three years in a travel agency."),
@@ -362,21 +396,27 @@ LESSONS = [
             ("Candidat", "J'ai fait des études de commerce, puis j'ai travaillé cinq ans dans la vente.", "I studied business, then worked in sales for five years."),
             ("Recruteuse", "Et pourquoi notre entreprise ?", "And why our company?"),
             ("Candidat", "Parce que vos valeurs me correspondent et que je cherche de nouveaux défis.", "Because your values match mine and I'm looking for new challenges."),
+            ("Recruteuse", "Et votre plus grand défaut ?", "And your biggest fault?"),
+            ("Candidat", "Je suis très impatient. D'ailleurs, quand est-ce que j'aurai votre réponse ?", "I'm very impatient. By the way, when will I have your answer?"),
         ],
         [
             gap("Je travaille ici ___ trois ans.", "I've worked here for three years.", ["depuis", "pendant", "il y a"], "depuis",
                 "For something still going on, « depuis » + present."),
             gap("J'ai travaillé ___ deux ans à Londres.", "I worked in London for two years.", ["pendant", "depuis", "dans"], "pendant",
-                "For a finished period, « pendant » + passé composé (or nothing: « j'ai travaillé deux ans »)."),
+                "For a finished period, « pendant » + passé composé (or nothing: « j'ai travaillé deux ans »).",
+                accept=["durant"]),
             gap("Je suis très à l'___ avec l'informatique.", "I'm very comfortable with computers.", ["aise", "aisé", "facile"], "aise",
                 "« Être à l'aise avec » means to be comfortable with."),
             reply("Quels sont vos points faibles ?", "What are your weaknesses?",
                   ["Je suis parfois trop perfectionniste.", "Je suis très fort.", "Je n'en ai aucune idée."], "Je suis parfois trop perfectionniste.",
                   "I'm sometimes too much of a perfectionist.", "You're asked for a weakness, so you name one. « Je suis très fort » is a strength, and « je n'en ai aucune idée » (I have no idea) dodges the question."),
-            build("J'aime travailler en équipe.", "I like working in a team.", extra=["dans"]),
-            build("Pourquoi voulez-vous ce poste ?", "Why do you want this job?", extra=["la"]),
+            build("J'aime travailler en équipe.", "I like working in a team.", extra=["dans"],
+                  why="« En équipe » is a set phrase with no article. « Dans » would need one: « dans une équipe »."),
+            build("Pourquoi voulez-vous ce poste ?", "Why do you want this job?", extra=["la"],
+                  why="In the sense of a job, « poste » is masculine: « ce poste », « un poste ». « La poste » is the post office."),
             translate("What are your strengths?", "Quels sont vos points forts ?", accept=["Quelles sont vos forces ?", "Quels sont vos atouts ?",
-                              "Quels sont tes points forts ?", "Quelles sont tes forces ?", "Quels sont tes atouts ?"]),
+                              "Quels sont tes points forts ?", "Quelles sont tes forces ?", "Quels sont tes atouts ?"],
+                  why="« Quels » agrees with « points », which is masculine plural. « Vos forces » is feminine, so it takes « quelles »."),
         ],
         more=[
             section("Your skills", "Vos compétences",
@@ -388,7 +428,8 @@ LESSONS = [
                         ("Je sais travailler sous pression.", "I can work under pressure."),
                     ]),
             section("Asking questions at the end", "Poser des questions à la fin",
-                    "Asking good questions shows interest.",
+                    "Have a question or two ready. Formal questions put the verb first (« quelles sont les prochaines étapes ? ») "
+                    "or add a pronoun after it (« le poste est-il en télétravail ? »).",
                     [
                         ("Comment se passe une journée type ?", "What does a typical day look like?"),
                         ("Quelles sont les prochaines étapes ?", "What are the next steps?"),
@@ -415,8 +456,8 @@ LESSONS = [
         [
             ("Zoé", "J'ai eu mon diplôme !", "I got my degree!"),
             ("Sam", "Bravo ! Je suis tellement content pour toi !", "Well done! I'm so happy for you!"),
-            ("Zoé", "Merci. Mes parents sont fiers, je crois.", "Thanks. My parents are proud, I think."),
-            ("Sam", "Évidemment ! Ça mérite une fête.", "Of course! That calls for a party."),
+            ("Zoé", "Merci ! Ma mère est si fière qu'elle a appelé toute la famille.", "Thanks! My mum's so proud that she's called the whole family."),
+            ("Sam", "Je la comprends ! Et je suis ravi que tu aies enfin le temps de sortir. On fête ça ?", "I can see why! And I'm delighted you finally have time to go out. Shall we celebrate?"),
         ],
         [
             gap("Je suis content que tu ___ venir.", "I'm glad you can come.", ["puisses", "peux", "pourras"], "puisses",
@@ -428,16 +469,20 @@ LESSONS = [
             reply("J'ai trouvé un nouveau travail !", "I've found a new job!",
                   ["Félicitations ! Je suis ravi pour toi.", "Je suis désolé.", "Ça m'énerve."], "Félicitations ! Je suis ravi pour toi.",
                   "Congratulations! I'm delighted for you.", "Good news calls for congratulations."),
-            build("Je suis fier de toi.", "I'm proud of you.", extra=["que"]),
-            build("Je suis ravi que tu sois là.", "I'm delighted you're here.", extra=["es"]),
+            build("Je suis fier de toi.", "I'm proud of you.", extra=["que"],
+                  why="You're proud « de » someone. « Que » would start a new part of the sentence: « je suis fier que tu sois là »."),
+            build("Je suis ravi que tu sois là.", "I'm delighted you're here.", extra=["es"],
+                  why="A feeling about someone else takes « que » + subjunctive: « que tu sois ». « Es » is the indicative."),
             translate("I'm happy to see you.", "Je suis content de te voir.",
                       accept=["Je suis contente de te voir.", "Je suis heureux de te voir.", "Je suis heureuse de te voir.",
                               "Je suis content de vous voir.", "Je suis contente de vous voir.", "Je suis heureux de vous voir.",
-                              "Je suis heureuse de vous voir."]),
+                              "Je suis heureuse de vous voir."],
+                  why="You're happy and you're the one seeing, so it's « de » + infinitive. « Te » goes before « voir ». A woman says « contente »."),
         ],
         more=[
             section("Sympathy", "La compassion",
-                    "When something bad happens, French keeps it simple and sincere.",
+                    "When something bad happens, a few plain words are enough. « Désolé » is for sorry in both senses, an apology "
+                    "and sympathy. « Pour toi » makes it clear that you mean sympathy.",
                     [
                         ("Je suis vraiment désolé pour toi.", "I'm really sorry for you."),
                         ("Ça doit être dur.", "That must be hard."),
@@ -445,7 +490,9 @@ LESSONS = [
                         ("Je pense bien à toi.", "I'm thinking of you."),
                     ]),
             section("Everyday emotion verbs", "Les verbes d'émotion courants",
-                    "Many feelings are verbs with « ça » as the subject: ça m'énerve, ça me fait plaisir, ça m'inquiète.",
+                    "Many feelings are verbs with « ça » as the subject: « ça m'énerve », « ça me fait plaisir », « ça "
+                    "m'inquiète ». To make someone sad or happy, use « rendre » with the adjective, not « faire »: « ça me rend "
+                    "triste ».",
                     [
                         ("Ça me fait plaisir.", "That makes me happy."),
                         ("Ça m'inquiète un peu.", "It worries me a bit."),
@@ -490,10 +537,13 @@ LESSONS = [
             reply("On a gagné la finale !", "We won the final!",
                   ["Trop bien !", "Quel dommage !", "Je suis désolé."], "Trop bien !",
                   "Brilliant!", "Good news: an enthusiastic reaction."),
-            build("Ça ne m'étonne pas.", "That doesn't surprise me.", extra=["surprend"]),
-            build("Oh mince, je suis désolé.", "Oh dear, I'm sorry.", extra=["triste"]),
+            build("Ça ne m'étonne pas.", "That doesn't surprise me.", extra=["surprend"],
+                  why="« Étonner » is to surprise. « Surprendre » is right too, but before it « me » keeps its e: « ça ne me surprend pas »."),
+            build("Oh mince, je suis désolé.", "Oh dear, I'm sorry.", extra=["triste"],
+                  why="« Je suis désolé » is I'm sorry. « Je suis triste » only says that you're sad."),
             translate("Are you joking?", "Tu plaisantes ?",
-                      accept=["Tu rigoles ?", "Vous plaisantez ?", "Tu blagues ?", "Vous rigolez ?", "Vous blaguez ?", "C'est une blague ?"]),
+                      accept=["Tu rigoles ?", "Vous plaisantez ?", "Tu blagues ?", "Vous rigolez ?", "Vous blaguez ?", "C'est une blague ?"],
+                  why="« Plaisanter » is to joke. « Rigoler » is more casual, and « blaguer » is casual too."),
         ],
         more=[
             section("Breaking news", "Annoncer une nouvelle",
@@ -534,7 +584,7 @@ LESSONS = [
             ("Alice", "Si tu pouvais vivre n'importe où, tu choisirais quoi ?", "If you could live anywhere, what would you choose?"),
             ("Omar", "Je vivrais à Lisbonne. Et toi ?", "I'd live in Lisbon. And you?"),
             ("Alice", "Moi, si je parlais japonais, j'irais à Kyoto.", "If I spoke Japanese, I'd go to Kyoto."),
-            ("Omar", "Alors commence les cours !", "Then start taking lessons!"),
+            ("Omar", "Alors, qu'est-ce que tu attends ? Inscris-toi à un cours !", "So what are you waiting for? Sign up for a course!"),
         ],
         [
             gap("Si j'___ le temps, je viendrais.", "If I had time, I'd come.", ["avais", "aurais", "ai"], "avais",
@@ -546,10 +596,13 @@ LESSONS = [
             reply("Qu'est-ce que tu ferais avec un million ?", "What would you do with a million?",
                   ["Je ferais le tour du monde.", "Je fais le tour du monde.", "J'ai fait le tour du monde."], "Je ferais le tour du monde.",
                   "I'd travel round the world.", "An imaginary situation takes the conditional."),
-            build("Si j'étais riche, j'achèterais une maison au bord de la mer.", "If I were rich, I'd buy a house by the sea.", extra=["serais"]),
-            build("Si seulement il faisait plus chaud !", "If only it were warmer!", extra=["ferait"]),
+            build("Si j'étais riche, j'achèterais une maison au bord de la mer.", "If I were rich, I'd buy a house by the sea.", extra=["serais"],
+                  why="After « si », the imparfait: « j'étais ». The conditional goes in the other half: « j'achèterais »."),
+            build("Si seulement il faisait plus chaud !", "If only it were warmer!", extra=["ferait"],
+                  why="« Si seulement » takes the imparfait for a wish about now: « il faisait ». « Ferait » is the conditional, which never follows this « si »."),
             translate("If I had time, I'd learn the piano.", "Si j'avais le temps, j'apprendrais le piano.", accept=["Si j'avais du temps, j'apprendrais le piano.",
-                              "Si j'avais le temps, j'apprendrais à jouer du piano.", "Si j'avais du temps, j'apprendrais à jouer du piano."]),
+                              "Si j'avais le temps, j'apprendrais à jouer du piano.", "Si j'avais du temps, j'apprendrais à jouer du piano."],
+                  why="« Si j'avais » (imparfait), then « j'apprendrais » (conditional). English 'I had' and 'I'd learn' work the same way."),
         ],
         more=[
             section("Likely or imaginary?", "Probable ou imaginaire ?",
@@ -558,7 +611,7 @@ LESSONS = [
                     [
                         ("S'il fait beau demain, on ira à la plage.", "If it's nice tomorrow, we'll go to the beach."),
                         ("S'il faisait beau, on irait à la plage.", "If it were nice, we'd go to the beach."),
-                        ("Si tu m'appelles, je réponds.", "If you call me, I answer."),
+                        ("Si tu m'appelles, je réponds.", "If you call me, I'll answer."),
                         ("Si tu m'appelais plus souvent, je serais contente.", "If you called me more often, I'd be happy."),
                     ]),
             section("Polite requests", "Les demandes polies",
@@ -582,9 +635,9 @@ LESSONS = [
         "b1-y-en", "Use y and en", "Employer y et en",
         "Avoid repeating yourself with the pronouns y and en.",
         "Éviter les répétitions avec les pronoms y et en.",
-        "« Y » replaces a place or something introduced by « à »: « Tu vas à Paris ? — Oui, j'y vais. » « En » replaces something introduced "
-        "by « de », including quantities: « Tu as des enfants ? — Oui, j'en ai deux. » Both go before the verb, and they are everywhere "
-        "in spoken French.",
+        "« Y » replaces a place, or a thing introduced by « à »: « Tu vas à Paris ? — Oui, j'y vais. » « En » replaces something "
+        "introduced by « de », and any quantity: « Tu as des enfants ? — Oui, j'en ai deux. » English often leaves these words out "
+        "('Yes, I'm going', 'I have two'), but French can't. Both go before the verb.",
         "aller penser parler besoin beaucoup",
         [
             ("Tu vas au marché ? — Oui, j'y vais.", "'Are you going to the market?' 'Yes, I'm going (there).'"),
@@ -604,18 +657,21 @@ LESSONS = [
             gap("Tu vas à la piscine ? — Oui, j'___ vais.", "'Are you going to the pool?' 'Yes, I'm going.'", ["y", "en", "le"], "y",
                 "« À la piscine » is a place: « y »."),
             gap("Tu as des frères ? — Oui, j'___ ai un.", "'Do you have brothers?' 'Yes, I have one.'", ["en", "y", "les"], "en",
-                "With a number, the noun is replaced by « en »."),
+                "English stops at 'I have one', but French needs « en » in place of the noun: « j'en ai un »."),
             gap("Tu as besoin de la voiture ? — Non, je n'___ ai pas besoin.", "'Do you need the car?' 'No, I don't need it.'", ["en", "y", "la"], "en",
                 "« Avoir besoin de » takes « en »."),
             gap("Tu penses à ton examen ? — Oui, j'___ pense tout le temps.", "'Are you thinking about your exam?' 'Yes, I think about it all the time.'", ["y", "en", "lui"], "y",
-                "« Penser à » something takes « y »."),
+                "« Penser à » + a thing takes « y ». For a person, say « je pense à lui » or « je pense à elle »."),
             reply("Tu veux encore de la salade ?", "Would you like more salad?",
                   ["Oui, j'en veux bien un peu.", "Oui, j'y veux.", "Oui, je la veux un peu."], "Oui, j'en veux bien un peu.",
-                  "Yes, I'd like a bit.", "« De la salade » is a quantity, so « en »."),
-            build("On en parle demain ?", "Shall we talk about it tomorrow?", extra=["y"]),
-            build("Je vais en acheter.", "I'll go and buy some.", extra=["y"]),
+                  "Yes, I'd like a bit.", "« De la salade » is a quantity, so « en ». « Je la veux » would mean one particular salad, all of it."),
+            build("On en parle demain ?", "Shall we talk about it tomorrow?", extra=["y"],
+                  why="« Parler de » something, so « en ». « Y » would be for « à » something."),
+            build("Je vais en acheter.", "I'll go and buy some.", extra=["y"],
+                  why="« En » stands for some, as in some bread, and it goes right before the infinitive: « en acheter »."),
             translate("I often think about it.", "J'y pense souvent.", accept=["Je pense souvent à ça.",
-                              "Je pense souvent à cela."]),
+                              "Je pense souvent à cela."],
+                  why="« Penser à » a thing becomes « y », before the verb: « j'y pense ». « Souvent » goes after the verb, not before it as in English."),
         ],
         more=[
             section("Fixed expressions", "Les expressions figées",
@@ -640,9 +696,10 @@ LESSONS = [
         "b1-quebec", "Chat with Quebecers", "Jaser avec des Québécois",
         "Understand and use common Québec everyday expressions.",
         "Comprendre et employer des expressions courantes du Québec.",
-        "Québec French shares most of its grammar with France but has its own everyday words and a more relaxed use of « tu ». « Jaser » is to chat, "
-        "« magasiner » to go shopping, « une blonde » a girlfriend and « un chum » a boyfriend or a mate. « C'est plate » means it's boring or "
-        "a drag, and « pantoute » means not at all. Questions often add « -tu »: « Tu viens-tu ? »",
+        "Québec French shares most of its grammar with France but has its own everyday words and a more relaxed use of « tu ». "
+        "« Jaser » is to chat, « magasiner » to go shopping, « une blonde » a girlfriend, and « un chum » a boyfriend or a mate. "
+        "« C'est plate » means it's boring or a drag, and « pantoute » means not at all. In casual speech a yes or no question "
+        "often adds « -tu » after the verb. It doesn't mean you: « Tu viens-tu ? », « Ça marche-tu ? »",
         "jaser magasiner chum blonde char souper:verbe #c-est-plate fâcher",
         [
             ("On va magasiner samedi ?", "Shall we go shopping on Saturday?"),
@@ -660,7 +717,8 @@ LESSONS = [
         ],
         [
             gap("Ce film-là, c'est ___, je m'endors.", "That film is boring, I'm falling asleep.", ["plate", "plat", "plein"], "plate",
-                "In Québec, « c'est plate » means it's boring."),
+                "In Québec, « c'est plate » means it's boring. It keeps its e even for a masculine word such as « film ». « Plat » "
+                "is flat."),
             gap("Je vais ___ au centre d'achats.", "I'm going shopping at the shopping centre.", ["magasiner", "shopper", "magasin"], "magasiner",
                 "« Magasiner » is the Québec verb for going shopping."),
             gap("On se voit en fin de ___ ?", "Shall we meet up at the weekend?", ["semaine", "week-end", "journée"], "semaine",
@@ -670,14 +728,16 @@ LESSONS = [
                   "Yes, it was really good!", "« Pantoute » means not at all, and « plate » means boring, so they contradict the yes."),
             build("Mon chum vient souper ce soir.", "My boyfriend is coming for dinner tonight.", extra=["dîner"],
                   why="In Québec, « souper » is the evening meal; « dîner » is lunch."),
-            build("Bonne fin de semaine !", "Have a good weekend!", extra=["week-end"]),
+            build("Bonne fin de semaine !", "Have a good weekend!", extra=["week-end"],
+                  why="Québec says « bonne fin de semaine », where France says « bon week-end »."),
             translate("I'm not angry at all.", "Je suis pas fâché pantoute.", accept=[
                 "Je ne suis pas fâché pantoute.", "Je ne suis pas fâché du tout.", "Je suis pas fâché du tout.",
                 "Je ne suis pas du tout fâché.", "Je suis pas du tout fâché.",
                 "Je suis pas fâchée pantoute.", "Je ne suis pas fâchée pantoute.",
                 "Je ne suis pas fâchée du tout.", "Je suis pas fâchée du tout.",
                 "Je ne suis pas du tout fâchée.", "Je suis pas du tout fâchée.",
-            ]),
+            ],
+                  why="« Pantoute » is not at all in casual Québec French, and it goes at the end. « Pas du tout » is right everywhere."),
         ],
         more=[
             section("Meals and time", "Les repas et le temps",
@@ -724,19 +784,23 @@ LESSONS = [
         ],
         [
             gap("Vous trouverez ___ mon CV.", "Please find my CV attached.", ["ci-joint", "en dessous", "attaché"], "ci-joint",
-                "« Ci-joint » is the fixed term for attached."),
-            gap("Je vous écris au ___ de votre annonce.", "I'm writing about your advert.", ["sujet", "propos", "regard"], "sujet",
-                "« Au sujet de » means about, regarding."),
+                "In an email, attached is « ci-joint ». « Attaché » is tied or fastened, and « en dessous » is underneath.",
+                accept=["en pièce jointe"]),
+            gap("Je vous écris au ___ de votre annonce.", "I'm writing about your advert.", ["sujet", "propos", "nom"], "sujet",
+                "« Au sujet de » means about. « À propos de » means the same, but with « à », and « au nom de » is on behalf of."),
             gap("Je reste à votre ___ pour toute question.", "I remain at your disposal for any questions.", ["disposition", "disponibilité", "attention"], "disposition",
                 "« Je reste à votre disposition » is the set phrase. « À votre écoute » is said too.",
                 accept=["écoute"]),
             reply("Merci pour votre réponse rapide.", "Thank you for your quick reply.",
                   ["Je vous en prie.", "De rien, mec.", "Bisous."], "Je vous en prie.",
                   "You're welcome.", "In a formal email, « je vous en prie » is the polite answer to a thank-you."),
-            build("Je vous écris au sujet de ma candidature.", "I'm writing to you about my application.", extra=["sur"]),
+            build("Je vous écris au sujet de ma candidature.", "I'm writing to you about my application.", extra=["sur"],
+                  why="« Au sujet de » is about, for the reason you're writing. « Écrire sur » is to write on a subject, as in an essay."),
             build("Vous trouverez ci-joint mon CV.", "Please find my CV attached.", extra=["attaché"],
-                accept=["Vous trouverez mon CV ci-joint."]),
-            translate("Kind regards,", "Cordialement,", accept=["Bien cordialement,", "Cordialement"]),
+                accept=["Vous trouverez mon CV ci-joint."],
+                  why="« Ci-joint » is the word for attached in a letter or an email. Before the noun, as here, it doesn't change."),
+            translate("Kind regards,", "Cordialement,", accept=["Bien cordialement,", "Cordialement"],
+                  why="« Cordialement » suits almost any work email. « Bien cordialement » is a little warmer."),
         ],
         more=[
             section("Making requests in writing", "Formuler une demande par écrit",
@@ -798,15 +862,18 @@ LESSONS = [
                   ["Oui, un petit coup de pouce, ce n'est pas de refus.", "Oui, un coup de théâtre.", "Oui, sur un coup de tête."],
                   "Oui, un petit coup de pouce, ce n'est pas de refus.", "Yes, a little help wouldn't go amiss.",
                   "« Un coup de pouce » is a small push, a bit of help."),
-            build("Tout d'un coup, la lumière s'est éteinte.", "All of a sudden, the light went out.", extra=["coups"]),
+            build("Tout d'un coup, la lumière s'est éteinte.", "All of a sudden, the light went out.", extra=["coups"],
+                  why="« Tout d'un coup » is all of a sudden, always in the singular."),
             build("Je te passe un coup de fil demain.", "I'll give you a call tomorrow.", extra=["main"],
-                accept=["Je te passe demain un coup de fil."]),
+                accept=["Je te passe demain un coup de fil."],
+                  why="« Passer un coup de fil » is to phone. « Un coup de main » is help, and you « donner » it."),
             translate("Can you give me a hand?", "Tu peux me donner un coup de main ?",
                 accept=["Peux-tu me donner un coup de main ?", "Vous pouvez me donner un coup de main ?", "Pouvez-vous me donner un coup de main ?",
-                              "Est-ce que tu peux me donner un coup de main ?", "Est-ce que vous pouvez me donner un coup de main ?"]),
+                              "Est-ce que tu peux me donner un coup de main ?", "Est-ce que vous pouvez me donner un coup de main ?"],
+                  why="Help is « un coup de main », and its verb is « donner ». « Me » goes before « donner », not before « pouvoir »."),
         ],
         more=[
-            section("Coup as a quick go", "Un coup, c'est un petit moment",
+            section("Coup as a quick go", "« Un coup », une action rapide",
                     "With a verb, « un coup » often means doing something once, quickly: « boire un coup » (to have a drink), "
                     "« donner un coup de balai » (to give the floor a quick sweep), « tenter le coup » (to give it a go).",
                     [
@@ -859,8 +926,10 @@ LESSONS = [
                   ["Elle n'est pas arrivée avec mon vol.", "Je voudrais un aller simple.", "Le train part du quai 4."],
                   "Elle n'est pas arrivée avec mon vol.", "It didn't arrive on my flight.",
                   "The question is about the suitcase, so you say what happened to it. The other two are about buying a ticket and finding a train."),
-            build("Est-ce que je peux changer mon billet ?", "Can I change my ticket?", extra=["tourner"]),
-            build("Le train a une heure de retard.", "The train is an hour late.", extra=["est"]),
+            build("Est-ce que je peux changer mon billet ?", "Can I change my ticket?", extra=["tourner"],
+                  why="« Changer » a ticket, as in English. « Tourner » is to turn."),
+            build("Le train a une heure de retard.", "The train is an hour late.", extra=["est"],
+                  why="In French a train « has » a delay: « le train a une heure de retard ». With « est », you'd say « le train est en retard »."),
             translate("I'd like a refund.", "Je voudrais être remboursé.",
                       accept=["Je voudrais être remboursée.", "Je voudrais un remboursement.", "J'aimerais être remboursé.",
                               "J'aimerais être remboursée.", "J'aimerais un remboursement.", "Je voudrais me faire rembourser.",
@@ -920,8 +989,10 @@ LESSONS = [
                   ["En recommandé, s'il vous plaît.", "Au guichet 3.", "Avec ma carte."], "En recommandé, s'il vous plaît.",
                   "By registered post, please.",
                   "The question is how to send it, so you choose a service. The other two say where to go and how you'll pay."),
-            build("Je voudrais envoyer ce colis au Canada.", "I'd like to send this parcel to Canada.", extra=["en"]),
-            build("Il faut prendre rendez-vous en ligne.", "You have to make an appointment online.", extra=["faire"]),
+            build("Je voudrais envoyer ce colis au Canada.", "I'd like to send this parcel to Canada.", extra=["en"],
+                  why="« Canada » is masculine, so to Canada is « au Canada ». « En » is for feminine countries: « en France »."),
+            build("Il faut prendre rendez-vous en ligne.", "You have to make an appointment online.", extra=["faire"],
+                  why="You « prendre » an appointment. « Faire rendez-vous » isn't said."),
             translate("I'd like to make an appointment.", "Je voudrais prendre rendez-vous.",
                       accept=["J'aimerais prendre rendez-vous.", "Je voudrais prendre un rendez-vous.", "J'aimerais prendre un rendez-vous."],
                       why="You « prendre rendez-vous », usually without « un »."),
@@ -983,8 +1054,10 @@ LESSONS = [
                   ["Oui, je l'ai lu en deux jours !", "Il s'agit de mon frère.", "Oui, ça se passe."], "Oui, je l'ai lu en deux jours !",
                   "Yes, I read it in two days!",
                   "Reading a book in two days says you couldn't put it down. The other two don't make sense as an answer."),
-            build("Ça raconte l'histoire d'une femme.", "It tells the story of a woman.", extra=["de"]),
-            build("Je te le conseille.", "I recommend it to you.", extra=["moi"]),
+            build("Ça raconte l'histoire d'une femme.", "It tells the story of a woman.", extra=["de"],
+                  why="You tell « l'histoire de » someone, and « de » becomes « d' » before « une ». « Raconter » takes no « de » of its own."),
+            build("Je te le conseille.", "I recommend it to you.", extra=["moi"],
+                  why="« Conseiller quelque chose à quelqu'un »: « te » is the person and « le » the film or the book, in that order. « Moi » can't go before the verb."),
             translate("What's it about?", "Ça parle de quoi ?",
                       accept=["De quoi ça parle ?", "Ça raconte quoi ?", "De quoi parle-t-il ?", "De quoi parle-t-elle ?",
                               "De quoi il s'agit ?", "Il s'agit de quoi ?", "De quoi est-ce que ça parle ?", "De quoi s'agit-il ?"],
@@ -992,8 +1065,8 @@ LESSONS = [
         ],
         more=[
             section("Strong opinions", "Des avis tranchés",
-                    "« Un chef-d'œuvre » is a masterpiece and « un navet » (a turnip) a very bad film. « Ça m'a ennuyé » is it bored me, "
-                    "and « je n'ai pas accroché » is I couldn't get into it.",
+                    "« Un chef-d'œuvre » is a masterpiece, and « un navet » (a turnip) is a very bad film. If something bored you, "
+                    "say « ça m'a ennuyé ». If you couldn't get into it, say « je n'ai pas accroché ».",
                     [
                         ("C'est un chef-d'œuvre, je l'ai vu trois fois.", "It's a masterpiece, I've seen it three times."),
                         ("Franchement, c'est un navet.", "Honestly, it's a terrible film.", "Casual."),
@@ -1049,7 +1122,8 @@ LESSONS = [
                   ["Une centaine, à peu près.", "Une cent, à peu près.", "Le centième."], "Une centaine, à peu près.",
                   "About a hundred, roughly.",
                   "« Une centaine » is a rough hundred. « Cent » on its own is exactly a hundred, so « une cent » can't mean about a hundred, and « le centième » is the hundredth."),
-            build("Des milliers de personnes ont manifesté.", "Thousands of people demonstrated.", extra=["mille"]),
+            build("Des milliers de personnes ont manifesté.", "Thousands of people demonstrated.", extra=["mille"],
+                  why="« Un millier » is a noun, about a thousand, and it takes « de »: « des milliers de ». « Mille » is the exact number and never takes « des »."),
             translate("Prices went up by 5%.", "Les prix ont augmenté de cinq pour cent.",
                 accept=["Les prix ont augmenté de 5 %.", "Les prix ont augmenté de 5 pour cent.",
                               "Les prix ont monté de cinq pour cent.", "Les prix ont monté de 5 %."],

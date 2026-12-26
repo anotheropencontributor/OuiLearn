@@ -28,6 +28,8 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -173,6 +175,7 @@ class AppData(
         // The cards are split by the region in the settings, so a restore that still misses its own comes first.
         if (finishRestore()) settingsCameLate()
         tried("copy progress to the cards that were split") { if (settings.isRestoring()) finishRestoreLater() else splitter.run() }
+        tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
         deckReady.value = true
         try {
             deck.own.refreshSearchTexts()
@@ -213,6 +216,8 @@ class AppData(
             val added = tried("add the sentences of passed lessons") { addPassedLessonSentences() }
             // A backup made before the days the goal was met were kept has them worked out from its reviews.
             tried("work out the days the daily goal was met") { routine.catchUpDays() }
+            // The learner's own cards are the backup's now.
+            tried("take deleted cards off the words looked up") { forgetGoneLookUps() }
             moved && split && added
         }
     }
@@ -250,6 +255,14 @@ class AppData(
         triageHistory.clear()
         lastActivity.clear()
         readingPositions.clear()
+    }
+
+    /** A looked-up word whose card is gone can't be shown, so it couldn't be removed or cleared either. */
+    private suspend fun forgetGoneLookUps() {
+        val cards = lookUps.current.filterNotNull().first().filter { it.kind == LookedUpKind.Card }
+        val there = cards.map { it.word }.chunked(DeckRepository.QUERY_CHUNK).flatMapTo(HashSet()) { database.entries().presentAmong(it) }
+        val gone = cards.filter { it.word !in there }
+        if (gone.isNotEmpty()) lookUps.remove(gone).join()
     }
 
     /** Runs a step that may fail, and says whether it worked. */

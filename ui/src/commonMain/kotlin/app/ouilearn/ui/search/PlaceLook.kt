@@ -48,8 +48,8 @@ import app.ouilearn.ui.EditRoute
 import app.ouilearn.ui.GenderRoute
 import app.ouilearn.ui.GrammarRoute
 import app.ouilearn.ui.ListenRoute
-import app.ouilearn.ui.MistakesRoute
 import app.ouilearn.ui.LookedUpRoute
+import app.ouilearn.ui.MistakesRoute
 import app.ouilearn.ui.NotesRoute
 import app.ouilearn.ui.PhraseRoute
 import app.ouilearn.ui.PractiseRoute
@@ -83,9 +83,9 @@ import app.ouilearn.ui.res.grammar_title
 import app.ouilearn.ui.res.list_make_line
 import app.ouilearn.ui.res.list_title
 import app.ouilearn.ui.res.listen_to_text
-import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.looked_up_line
 import app.ouilearn.ui.res.looked_up_title
+import app.ouilearn.ui.res.mistakes_title
 import app.ouilearn.ui.res.nav_progress
 import app.ouilearn.ui.res.nav_settings
 import app.ouilearn.ui.res.nav_today

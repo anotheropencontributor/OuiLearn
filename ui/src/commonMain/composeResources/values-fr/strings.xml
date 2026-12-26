@@ -1622,7 +1622,7 @@
     <string name="looked_up_keep_none">Ne pas les garder</string>
     <string name="looked_up_keep_week">Pendant une semaine</string>
     <string name="looked_up_keep_always">Jusqu’à ce que je vide la liste</string>
-    <string name="looked_up_keep_help">Les mots que vous ouvrez depuis une recherche, depuis Parcourir ou dans un texte figurent dans une liste, dans Parcourir et dans la recherche. Elle reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas les garder, la liste est supprimée. Si vous choisissez une semaine, les mots plus anciens le sont.</string>
+    <string name="looked_up_keep_help">Les mots que vous ouvrez, par exemple depuis une recherche, depuis Parcourir ou dans un texte, figurent dans une liste, dans Parcourir et dans la recherche. Elle reste sur cet appareil et n’est jamais dans une sauvegarde. Si vous choisissez de ne pas les garder, la liste est supprimée. Si vous choisissez une semaine, les mots plus anciens sont supprimés.</string>
     <string name="search_pick">Choisissez un résultat pour le voir ici.</string>
     <string name="search_none">Aucun résultat pour « %1$s »</string>
     <string name="search_none_help">Vérifiez l’orthographe, ou essayez le mot en anglais ou en français.</string>

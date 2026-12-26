@@ -359,7 +359,8 @@ The words whose page or sheet was opened lately are listed on a page of their ow
 - `LookUps` takes out old words at every start, change, and choice, and each minute the app is open. A word dated in the future, or before the app existed, gets the current time, so its week starts then. While the clock itself has lost the date, nothing goes.
 - Each word can be added to the cards or removed, and the bin clears the list. Removing and clearing both offer **Undo** and ask nothing first.
 - A word that only a text's glossary explains has no page, so it opens its sheet. Once it is a card of the learner's own, both are one line.
-- Explicit meanings never show in the list, whatever the setting for them says.
+- Explicit meanings never show in the list, whatever the setting for them says. An unlisted word, such as a swear word, is on the list's own page, but the search shows it among the latest five only once it is one of the learner's cards.
+- Deleting a card of the learner's own takes it off the list, and **Undo** puts both back. `AppData` drops words whose card is gone in any other way, at each start and after a restore.
 - On a large window, a learner without words yet has no way to it among the tiles of Browse, which fill whole rows. The search leads to it.
 - `LookUpsTest` covers the times and the clock, and `LookedUpWordsTest` the pages.
 

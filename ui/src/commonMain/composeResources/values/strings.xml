@@ -1600,7 +1600,7 @@
     <string name="looked_up_keep_none">Don’t keep them</string>
     <string name="looked_up_keep_week">For one week</string>
     <string name="looked_up_keep_always">Until I clear them</string>
-    <string name="looked_up_keep_help">Words you open from a search, from Browse, or in a text are listed in Browse and in the search. The list stays on this device and is never in a backup. If you choose not to keep them, the list is deleted. If you choose one week, older words are.</string>
+    <string name="looked_up_keep_help">Words you open, for example from a search, from Browse, or in a text, are listed in Browse and in the search. The list stays on this device and is never in a backup. If you choose not to keep them, the list is deleted. If you choose one week, words older than that are deleted.</string>
     <string name="search_pick">Pick a result to see it here.</string>
     <string name="search_none">Nothing found for “%1$s”</string>
     <string name="search_none_help">Check the spelling, or try the word in English or French.</string>

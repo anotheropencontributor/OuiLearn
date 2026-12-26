@@ -53,6 +53,8 @@ data class LookedUpRow(
     val gender: Gender? = null,
     val region: Region? = null,
     val added: Boolean = false,
+    /** An unlisted word, such as a swear word, that isn't among the learner's cards: it shows only on the list's own page. */
+    val outOfSight: Boolean = false,
     /** The card it opens, or null for a grammar word and for a word only a text explains. */
     val cardId: String? = null,
     val grammar: MarkWord? = null,
@@ -100,6 +102,7 @@ class LookedUpViewModel(private val data: AppServices) : ViewModel() {
                     entry.gender,
                     entry.region.takeIf { it != Region.All },
                     added = entry.id in queue,
+                    outOfSight = entry.unlisted && entry.id !in queue,
                     cardId = entry.id,
                 )
             }

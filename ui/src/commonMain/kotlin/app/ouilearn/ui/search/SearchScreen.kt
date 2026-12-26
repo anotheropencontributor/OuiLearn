@@ -141,6 +141,7 @@ import app.ouilearn.ui.lookedup.LookedUpViewModel
 import app.ouilearn.ui.notes.NoteLine
 import app.ouilearn.ui.notes.noteLines
 import app.ouilearn.ui.res.Res
+import app.ouilearn.ui.res.browse_pick_word
 import app.ouilearn.ui.res.action_back
 import app.ouilearn.ui.res.browse_home_search
 import app.ouilearn.ui.res.browse_loading
@@ -337,10 +338,12 @@ fun SearchScreen(
             onAllWords = onAllWords,
             onAdd = onAdd,
         ) {
-            if (latest.isNotEmpty()) {
+            // Anyone who opens the search sees these, so an unlisted word waits on the list's own page.
+            val inSight = latest.filterNot { it.outOfSight }
+            if (inSight.isNotEmpty()) {
                 LatestLookUps(
                     lookedUp,
-                    latest,
+                    inSight,
                     open.takeIf { beside },
                     onWord = { row ->
                         val name = row.inPane
@@ -367,7 +370,12 @@ fun SearchScreen(
     // Nothing stands beside a search that has nothing to pick from. Before one, a word looked up lately can be open.
     val found = if (query.isBlank()) open != null && latest.any { it.inPane == open } else ui?.isEmpty == false
     val page: @Composable () -> Unit = {
-        ListBesidePage(open.takeIf { found }, beside, if (found) stringResource(Res.string.search_pick) else "") { results(it) }
+        val nothing = when {
+            found -> stringResource(Res.string.search_pick)
+            query.isBlank() && latest.any { !it.outOfSight } -> stringResource(Res.string.browse_pick_word)
+            else -> ""
+        }
+        ListBesidePage(open.takeIf { found }, beside, nothing) { results(it) }
         LookedUpSheet(lookedUp, onOpenLookedUp, onAdd)
     }
     if (start.inBar != null) {

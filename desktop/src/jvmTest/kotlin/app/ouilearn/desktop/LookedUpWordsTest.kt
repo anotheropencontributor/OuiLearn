@@ -11,7 +11,9 @@
 
 package app.ouilearn.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.DesktopComposeUiTest
@@ -22,16 +24,23 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.test.v2.runDesktopComposeUiTest
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import app.ouilearn.core.deck.Entry
+import app.ouilearn.core.deck.EntryType
+import app.ouilearn.core.deck.Level
 import app.ouilearn.data.LookUpsKept
 import app.ouilearn.data.LookedUp
 import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.Settings
+import app.ouilearn.ui.AppLanguage
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -202,6 +211,64 @@ class LookedUpWordsTest {
         }
     }
 
+    @Test
+    fun aSwearWordShowsOnTheListsOwnPageAndNotInTheSearch() = withDesktopApp(settings) { app ->
+        runBlocking {
+            app.container.lookUps.record(LookedUp(LookedUpKind.Card, "lx-chien-noun")).join()
+            app.container.lookUps.record(LookedUp(LookedUpKind.Card, "lx-merde-noun")).join()
+        }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.Find, onLaunchHandled = {}) }
+            waitFor("un chien / une chienne")
+            assertFalse(shows("merde"))
+            click("All looked-up words")
+            waitFor("merde")
+            click("Back")
+            waitFor("un chien / une chienne")
+            runBlocking { app.container.study.prioritise("lx-merde-noun") }
+            waitFor("merde")
+        }
+    }
+
+    @Test
+    fun aDeletedCardLeavesTheListAndUndoPutsItBack() = withDesktopApp(settings) { app ->
+        val id = runBlocking { app.container.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "bidouille", en = listOf("tinkering"))) }
+        runBlocking { app.container.lookUps.record(LookedUp(LookedUpKind.Card, id)).join() }
+        runDesktopComposeUiTest(width = 412, height = 915) {
+            setContent { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) }
+            click(TITLE)
+            click("bidouille")
+            waitFor("tinkering")
+            click("Delete")
+            waitFor("Delete this card?")
+            click("Delete")
+            waitFor("Words you open from a search")
+            assertEquals(emptyList(), words(app))
+            // The offer goes along to the page before.
+            click("Back")
+            waitFor("My notes")
+            waitUntil("no way to an empty list", timeoutMillis = 30_000) { !shows(TITLE) }
+            click("Undo")
+            waitFor(TITLE)
+            assertEquals(listOf(id), words(app))
+        }
+    }
+
+    @Test
+    fun wordsStayWholeInLargeTextOnASmallPhone() = withDesktopApp(settings) { app ->
+        app.languages.setLanguage(AppLanguage.QuebecFrench)
+        val long = listOf("lx-developpement-noun", "lx-malheureusement-adv")
+        runBlocking { long.forEach { app.container.lookUps.record(LookedUp(LookedUpKind.Card, it)).join() } }
+        runDesktopComposeUiTest(width = 320, height = 2400) {
+            setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = 2f)) { Screens(app, launch = Launch.Find, onLaunchHandled = {}) } }
+            waitFor("malheureusement")
+            assertWhole("un développement", "malheureusement")
+            click("Tous les mots consultés")
+            waitFor("Garder les mots")
+            assertWhole("un développement", "malheureusement")
+        }
+    }
+
     private fun words(app: DesktopApp) = app.container.lookUps.current.value.orEmpty().map { it.word }
 
     private fun DesktopComposeUiTest.listed(app: DesktopApp, vararg ids: String) =
@@ -223,6 +290,14 @@ class LookedUpWordsTest {
         runOnIdle { action.action() }
         waitForIdle()
         return action.label
+    }
+
+    /** No line of [texts] ends inside a word. */
+    private fun DesktopComposeUiTest.assertWhole(vararg texts: String) = texts.forEach { text ->
+        val results = mutableListOf<TextLayoutResult>()
+        onNodeWithText(text, useUnmergedTree = true).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { val _ = it(results) }
+        val ends = results.single().let { result -> (0 until result.lineCount - 1).map(result::getLineEnd) }
+        assertTrue(ends.none { text[it - 1].isLetter() && text[it].isLetter() }, "$text breaks at $ends")
     }
 
     private fun DesktopComposeUiTest.top(name: String) = onAllNodes(hasContentDescription(name)).fetchSemanticsNodes().first().positionInRoot.y

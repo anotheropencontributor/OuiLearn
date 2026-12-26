@@ -70,6 +70,8 @@ import app.ouilearn.core.text.FrenchConjugator
 import app.ouilearn.core.text.ParticipleWords
 import app.ouilearn.data.ContentRepository
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.LookUps
+import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.NoteChange
 import app.ouilearn.data.NotePage
 import app.ouilearn.data.Settings
@@ -190,6 +192,7 @@ class EntryViewModel(
     private val settingsRepo: SettingsRepository,
     private val speaker: Speaker,
     private val study: StudyRepository,
+    private val lookUps: LookUps,
     private val id: String,
 ) : ViewModel() {
     val state: StateFlow<EntryUi?> = combine(
@@ -322,11 +325,16 @@ class EntryViewModel(
         }
     }
 
-    /** Deletes the learner's own card, and tells [then] how to bring it back with its note. */
+    /** Deletes the learner's own card, and tells [then] how to bring it back with its note and its line among the words looked up. */
     fun delete(then: (undo: suspend () -> Unit) -> Unit) = viewModelScope.launch {
         deleted = true
         val card = deck.own.delete(id)
-        then { deck.own.undelete(card) }
+        val lookedUp = lookUps.current.value.orEmpty().filter { it.kind == LookedUpKind.Card && it.word == id }
+        lookUps.remove(lookedUp)
+        then {
+            deck.own.undelete(card)
+            lookUps.putBack(lookedUp)
+        }
     }
 
     fun speak(text: String) = viewModelScope.launch {
@@ -376,7 +384,7 @@ private fun EntryPage(
     inPane: Boolean,
     barBack: (() -> Unit)?,
 ) {
-    val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, id) }
+    val vm = appViewModel(key = id) { EntryViewModel(it.content, it.deck, it.deckReady, it.scope, it.settings, it.speaker, it.study, it.lookUps, id) }
     val ui by vm.state.collectAsStateWithLifecycle()
     val places by vm.places.collectAsStateWithLifecycle()
     val verbHomographs by vm.verbHomographs.collectAsStateWithLifecycle()

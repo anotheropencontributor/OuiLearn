@@ -53,6 +53,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.ouilearn.data.LookUpsKept
 import app.ouilearn.data.StudyDay
@@ -68,6 +69,7 @@ import app.ouilearn.ui.components.LocalTabBarClearance
 import app.ouilearn.ui.components.PLACE_INSET
 import app.ouilearn.ui.components.PageScaffold
 import app.ouilearn.ui.components.Tip
+import app.ouilearn.ui.components.WholeWords
 import app.ouilearn.ui.components.WordSheetHost
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.appViewModel
@@ -75,6 +77,7 @@ import app.ouilearn.ui.components.en
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.genderLabel
 import app.ouilearn.ui.components.largeText
+import app.ouilearn.ui.components.linesToSize
 import app.ouilearn.ui.components.regionLabel
 import app.ouilearn.ui.components.tabPageBottom
 import app.ouilearn.ui.mistakes.BackBar
@@ -235,7 +238,8 @@ private fun LookedUpWord(row: LookedUpRow, vm: LookedUpViewModel, open: Boolean,
                 .padding(horizontal = PLACE_INSET, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
         ) {
-            Text(term, style = ExampleStyle.copy(fontFamily = LocalCardFont.current))
+            // Two buttons leave little room for a long word in large text on a small phone.
+            Text(term, style = ExampleStyle.copy(fontFamily = LocalCardFont.current).linesToSize(), autoSize = WholeWords(min = 10.sp, max = ExampleStyle.fontSize))
             Text(
                 listOfNotNull(row.gender?.let { genderLabel(it) }, row.region?.let { regionLabel(it) }, en(row.meaning)).joinToString(" · "),
                 style = MaterialTheme.typography.bodySmall,

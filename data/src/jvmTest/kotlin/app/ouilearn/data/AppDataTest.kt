@@ -214,20 +214,40 @@ class AppDataTest {
     @Test
     fun theWordsLookedUpAreInNoBackupAndARestoreLeavesThem() = runBlocking {
         data.start().join()
-        data.lookUps.record(LookedUp(LookedUpKind.Card, "lx-maison-nom")).join()
+        data.lookUps.record(LookedUp(LookedUpKind.Card, "lx-maison-noun")).join()
         val backup = File(folder, "backup.ouilearn")
         data.settings.update { it.copy(compressBackups = false) }
         data.backups.export(backup.path, null)
         assertFalse("look_ups_kept" in backup.readText())
-        assertFalse("lx-maison-nom" in backup.readText())
+        assertFalse("lx-maison-noun" in backup.readText())
 
         data.restore(backup.path, null)
-        assertEquals(listOf("lx-maison-nom"), data.lookUps.current.value?.map { it.word })
+        assertEquals(listOf("lx-maison-noun"), data.lookUps.current.value?.map { it.word })
 
         // Someone who keeps no list here gets none from a backup made before they chose so.
         data.settings.update { it.copy(lookUpsKept = LookUpsKept.None) }
         data.restore(backup.path, null)
         assertEquals(LookUpsKept.None, data.settings.current().lookUpsKept)
+    }
+
+    @Test
+    fun aLookedUpWordWhoseCardIsGoneLeavesTheList() = runBlocking {
+        fun words() = data.lookUps.current.value?.map { it.word }
+        data.lookUps.record(LookedUp(LookedUpKind.Card, "custom-gone")).join()
+        data.lookUps.record(LookedUp(LookedUpKind.Grammar, "de")).join()
+        data.lookUps.record(LookedUp(LookedUpKind.Card, "lx-maison-noun")).join()
+        data.start().join()
+        assertEquals(listOf("lx-maison-noun", "de"), words())
+
+        // A card of the learner's own that the backup doesn't have.
+        val backup = File(folder, "backup.ouilearn").path
+        data.backups.export(backup, null)
+        val own = data.deck.own.save(Entry(id = "", type = EntryType.Word, level = Level.A1, term = "truc", en = listOf("thing")))
+        data.lookUps.record(LookedUp(LookedUpKind.Card, own)).join()
+        assertEquals(listOf(own, "lx-maison-noun", "de"), words())
+        data.restore(backup, null)
+        assertEquals(listOf("lx-maison-noun", "de"), words())
+        assertEquals(emptyList<String>(), errors)
     }
 
     @Test

@@ -49,7 +49,7 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 
 The bundled entries and topic links are not learner data and are never backed up as such. They are rebuilt from the decks in the APK. The sorting history only lets the learner undo their last 50 sorts on this phone, so a restore clears it. Places in texts are only a bookmark on this device, so a restore or a reset clears them too. Device-only settings stay out of backup files: the installed deck versions, the automatic backup toggle, the automatic backup folder, the time of the last automatic backup, and how long looked-up words are kept.
 
-The list of looked-up words is about this device and is no progress, so a restore leaves it alone. So does its setting: a backup from before the learner chose to keep no list would otherwise start one again. A reset clears both.
+The list of looked-up words is about this device and is no progress, so a restore leaves it alone. Only a word whose card is gone leaves the list, after a restore and at each start. A restore leaves its setting alone too: a backup from before the learner chose to keep no list would otherwise start one again. A reset clears both.
 
 Cards that are new, unflagged, and without a priority are left out of backups, since that is how every card starts.
 

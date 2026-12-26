@@ -332,7 +332,7 @@ class AnswerChecker(
      * the [opposites] is wrong, however near it is.
      */
     fun checkEnglish(input: String, entry: Entry, opposites: List<Entry> = emptyList()): AnswerResult =
-        EnglishAnswers.check(input, entry, isEnglishWord, opposites)
+        EnglishAnswers.check(start(input), entry, isEnglishWord, opposites)
 
     private class Match(val verdict: Verdict, val article: String?)
 
@@ -396,6 +396,7 @@ class AnswerChecker(
 
         /** How much longer than twice the card's question another order of it may be: room for « est-ce que » and a few spaces. */
         private const val EST_CE_QUE = 20
+        private const val LONGEST_ANSWER = 1_000
         /** The tag of the proverbs family in tools/idioms/data.py. */
         const val PROVERBS = "proverbs"
 
@@ -441,7 +442,7 @@ class AnswerChecker(
         private val NAMED_WITH_MEANING = Regex("[(;,] ?([^():;,]+?) ?: ")
         private val SE = Regex("^(?:se |s')")
         private val LINK = Regex(" (?:de|à)$")
-        private val TRAILING_PUNCT = Regex("[.!?,;:…]+$")
+        private const val TRAILING_PUNCT = ".!?,;:…"
         private val INNER_PUNCT = Regex("[,;:!?«»\"“”]")
         private val BRACKET = Regex("[()]")
         internal val MULTI_SPACE = Regex("\\s+")
@@ -459,10 +460,17 @@ class AnswerChecker(
         }
 
         /**
-         * An answer as typed, trimmed, with each character written one way ([plainCharacters]). « l' école »
-         * is « l'école » typed with a space after the apostrophe, as some keyboards add one.
+         * As much of a typed answer as is read, several times the longest right one. For each `(?<=\p{L})`
+         * an iPhone goes through all the text before it, which took minutes for a pasted page.
          */
-        fun tidy(input: String): String = plainCharacters(input).trim().replace(SPACE_AFTER_APOSTROPHE, "'")
+        private fun start(input: String): String = input.trimStart().take(LONGEST_ANSWER)
+
+        /**
+         * An answer as typed, trimmed, with each character written one way ([plainCharacters]). « l' école »
+         * is « l'école » typed with a space after the apostrophe, as some keyboards add one. Of a page
+         * pasted by mistake only the start is read.
+         */
+        fun tidy(input: String): String = plainCharacters(start(input)).trim().replace(SPACE_AFTER_APOSTROPHE, "'")
 
         /** Words that only an accent tells apart from another word, so dropping it is a real mistake. */
         private val ACCENT_PAIRS = setOf(
@@ -510,12 +518,12 @@ class AnswerChecker(
             // thousands of them pass through here when a search starts.
             if (isNormal(text)) return text
             // Trim first, so a final stop followed by a space ("To fall in love. ") is still ignored.
-            var s = plainCharacters(text).lowercase().trim().replace(TRAILING_PUNCT, "")
+            var s = plainCharacters(text).lowercase().trim().trimEnd { it in TRAILING_PUNCT }
             if (!accents) {
                 s = foldAccents(s)
                 s = s.replace("œ", "oe").replace("æ", "ae")
             }
-            return s.replace(MULTI_SPACE, " ").trim()
+            return (if ("  " in s) s.replace(MULTI_SPACE, " ") else s).trim()
         }
 
         /** Lower-case ASCII letters, digits, hyphens and apostrophes, with single spaces between words: nothing [normalize] would change. */

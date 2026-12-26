@@ -37,8 +37,8 @@ import app.ouilearn.data.LookedUp
 import app.ouilearn.data.LookedUpKind
 import app.ouilearn.data.WordPlace
 import app.ouilearn.ui.Launch
-import app.ouilearn.ui.UnsavedPages
 import app.ouilearn.ui.platform.LocalOpenDialog
+import java.io.File
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -92,10 +92,8 @@ class WordListPagesTest {
             click("Add 7 cards")
             waitFor("List added")
             assertEquals(mapOf("salle d’embarquement" to Gender.Feminine, "tapis volant" to Gender.Masculine, "zorglub" to Gender.Feminine), app.own.associate { it.term to it.gender })
-            // It opens as the note that keeps it, under a name of its own. The name is read from the data: InPlace now
-            // and then takes the note in while the page is composed, and its field stays empty (see openNote).
-            waitFor { !shows("Cards from a list") }
-            assertEquals("Word list", app.notes.single().title)
+            // It opens as the note that keeps it, under a name of its own.
+            waitFor("Word list")
             assertEquals(LIST.trim(), app.notes.single().text)
             // Two of its words looked up from there: a new card, which goes with the list, and one that stays.
             val zorglub = app.own.single { it.term == "zorglub" }.id
@@ -121,8 +119,9 @@ class WordListPagesTest {
             waitFor("This list has 501 lines. The most is 500, so add it in parts.")
             assertFalse(shows("Add 3 cards"))
             click("Close")
-            waitFor("What you wrote on this page has not been saved.")
+            waitFor("Draft kept")
             click("Discard")
+            waitFor("Draft discarded")
             waitFor("Add a card")
             assertTrue(app.notes.isEmpty())
         }
@@ -162,24 +161,25 @@ class WordListPagesTest {
         }
     }
 
-    /** Closing the app asks about a list also while another tab shows. */
+    /** A list that waits in another tab is kept as a draft too, and the page there has it. */
     @Test
-    fun aListLeftInAnotherTabIsStillUnsaved() = withApp { app ->
+    fun aListLeftInAnotherTabIsKept() = withApp { app ->
         runDesktopComposeUiTest(width = 1400, height = 1000) {
             setContent { Screens(app, launch = null, onLaunchHandled = {}) }
             openList()
-            assertFalse(UnsavedPages.any)
             paste("la gare = station")
-            waitFor { UnsavedPages.any }
-            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Four) } }
+            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Four) } }
             waitFor { !shows("Cards from a list") }
-            assertTrue(UnsavedPages.any)
-            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(Key.CtrlLeft) { pressKey(Key.Three) } }
+            assertFalse(shows("Draft kept"))
+            assertTrue(app.container.forms.saveNow())
+            assertTrue("la gare = station" in File(app.folder, "form_drafts.json").readText())
+            onAllNodes(isRoot()).onFirst().performKeyInput { withKeyDown(commandKey) { pressKey(Key.Three) } }
             waitFor("Cards from a list")
+            assertFalse(shows("Not saved yet"))
             click("Close")
             click("Discard")
             waitFor("Add a card")
-            waitFor { !UnsavedPages.any }
+            waitFor { app.container.forms.saveNow() && "la gare" !in File(app.folder, "form_drafts.json").readText() }
         }
     }
 

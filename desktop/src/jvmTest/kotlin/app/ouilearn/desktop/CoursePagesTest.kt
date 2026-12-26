@@ -35,6 +35,7 @@ import app.ouilearn.core.routine.CourseWeek
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineItem
 import app.ouilearn.core.routine.RoutineKind
+import app.ouilearn.core.srs.Rating
 import app.ouilearn.ui.EnglishChoice
 import app.ouilearn.ui.Launch
 import kotlin.test.Test
@@ -343,6 +344,38 @@ class CoursePagesTest {
             assertEquals(2, app.settings.routine.week)
             click("Undo")
             waitFor { app.courses.size == 1 }
+        }
+    }
+
+    @Test
+    fun aWeekOffRestsOnEveryPageAndKeepsTheStreak() = withApp { app ->
+        val today = runBlocking { app.container.routine.now()!!.today }
+        val monday = today - Routine.isoDayOf(today) + 1
+        val week = CourseWeek(1, monday - 7, "Before", listOf(RoutineItem(RoutineKind.LeOuLa, 5, days = Routine.ALL_DAYS)))
+        val course = Course("French 102", listOf(week, CourseWeek(2, monday, "Holidays"), week.copy(number = 3, start = monday + 7)))
+        runBlocking {
+            // Progress has the routine once something was studied.
+            val settings = app.container.settings.current()
+            app.container.study.let { it.grade(it.buildQueue(settings).first(), Rating.Good, settings, 1_000) }
+            val progress = app.container.activityProgress
+            // As a restore does: the app itself would judge the week by the routine from before, and end the streak.
+            app.container.routine.beforeRestore()
+            progress.replace(progress.export().copy(routineDays = (monday - 7 until monday).toList(), restDays = emptyList(), restDaysThrough = monday - 2))
+            progress.load()
+            app.container.routines.use(week.toUse(course.name, app.container.courses.keep(course).id))
+            app.container.routine.catchUpDays()
+        }
+        runDesktopComposeUiTest(width = 412, height = 1600) {
+            setContent { Screens(app, launch = null, onLaunchHandled = {}) }
+            waitFor("This is a week off")
+            click("Progress")
+            waitFor("7 days in a row")
+            waitFor("This is a week off, and your routine streak carries on.")
+            click("Settings")
+            click("Routine")
+            click("Week 1: Before")
+            click("Week 2: Holidays")
+            waitFor("No steps, a week off. Its days are rest days, and your routine streak carries on.")
         }
     }
 

@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "groups": [
   {
    "id": "tenses",
@@ -1318,7 +1318,8 @@
     "complément du verbe"
    ],
    "lessons": [
-    "a2-verbs-a-de"
+    "a2-verbs-a-de",
+    "c1-verb-prepositions"
    ],
    "also": [
     "b1-y-en"
@@ -1493,7 +1494,8 @@
    "also": [
     "a2-went",
     "a2-object-pronouns",
-    "b1-pronoun-order"
+    "b1-pronoun-order",
+    "c2-hard-agreement"
    ],
    "mistakes": [
     "accord-cod",
@@ -1518,6 +1520,54 @@
      "id": "la-parure",
      "quote": "cette rivière de diamants que tu m'as prêtée",
      "paragraph": 118
+    }
+   ]
+  },
+  {
+   "id": "accord-verbe",
+   "group": "verbs",
+   "level": "C2",
+   "name": "accord du verbe avec le sujet",
+   "name_en": "subject-verb agreement",
+   "hint": "la plupart sont, plus d'un a: singular or plural",
+   "search": [
+    "accord du verbe",
+    "verb agreement",
+    "la plupart",
+    "plus d'un",
+    "ni ni",
+    "une foule de",
+    "majorité",
+    "nom collectif",
+    "collective nouns",
+    "c'est ou ce sont",
+    "most of",
+    "sujet",
+    "subject",
+    "règle d'accord"
+   ],
+   "lessons": [
+    "c2-hard-agreement"
+   ],
+   "mistakes": [
+    "tout-le-monde",
+    "moi-qui-ai"
+   ],
+   "texts": [
+    {
+     "id": "premier-juillet",
+     "quote": "la plupart des baux se terminent le 30 juin",
+     "paragraph": 0
+    },
+    {
+     "id": "nuit-en-souffleuse",
+     "quote": "tout le monde est en pyjama",
+     "paragraph": 2
+    },
+    {
+     "id": "remarques-patriotiques",
+     "quote": "ce sont les vieillards",
+     "paragraph": 1
     }
    ]
   },
@@ -1758,6 +1808,54 @@
    ]
   },
   {
+   "id": "absence-article",
+   "group": "nouns",
+   "level": "C2",
+   "name": "absence d'article",
+   "name_en": "no article",
+   "hint": "avec plaisir, sans bruit, par jour",
+   "search": [
+    "nom sans article",
+    "omission de l'article",
+    "article zéro",
+    "zero article",
+    "absence de déterminant",
+    "without an article",
+    "apposition",
+    "avec sans article",
+    "avec + nom",
+    "sans + nom",
+    "par + nom",
+    "en + nom"
+   ],
+   "lessons": [
+    "c2-no-article"
+   ],
+   "also": [
+    "c2-press"
+   ],
+   "mistakes": [
+    "job-no-article"
+   ],
+   "texts": [
+    {
+     "id": "perroquet-madame-gagnon",
+     "quote": "Avec plaisir !",
+     "paragraph": 7
+    },
+    {
+     "id": "belle-aux-cheveux-d-or",
+     "quote": "sans pompe et sans bruit",
+     "paragraph": 10
+    },
+    {
+     "id": "mare-au-diable",
+     "quote": "avec une profonde mélancolie",
+     "paragraph": 0
+    }
+   ]
+  },
+  {
    "id": "adjectifs",
    "group": "nouns",
    "level": "A1",
@@ -1781,7 +1879,8 @@
     "masculine"
    ],
    "lessons": [
-    "a1-adjectives"
+    "a1-adjectives",
+    "c1-adjective-place"
    ],
    "also": [
     "a1-introduce",
@@ -2772,7 +2871,8 @@
    ],
    "also": [
     "b1-plus-que-parfait",
-    "b1-indirect-questions"
+    "b1-indirect-questions",
+    "c2-free-indirect"
    ],
    "mistakes": [
     "pretendre"
@@ -2792,6 +2892,40 @@
      "id": "micromegas-simple",
      "quote": "un petit homme en bonnet de docteur a déclaré que tout l'univers avait été créé uniquement pour l'homme",
      "paragraph": 4
+    }
+   ]
+  },
+  {
+   "id": "style-indirect-libre",
+   "group": "sentences",
+   "level": "C2",
+   "name": "style indirect libre",
+   "name_en": "free indirect speech",
+   "hint": "a character's thoughts inside the story",
+   "search": [
+    "discours indirect libre",
+    "free indirect style",
+    "free indirect discourse",
+    "pensées d'un personnage",
+    "narration",
+    "narrateur",
+    "Flaubert",
+    "futur historique",
+    "imparfait narratif",
+    "discours rapporté"
+   ],
+   "lessons": [
+    "c2-free-indirect"
+   ],
+   "tenses": [
+    "Imparfait",
+    "Conditionnel"
+   ],
+   "texts": [
+    {
+     "id": "la-parure",
+     "quote": "Mme Loisel se sentit émue. Allait-elle lui parler ? Oui, certes.",
+     "paragraph": 107
     }
    ]
   },
@@ -3188,7 +3322,11 @@
     "relations logiques"
    ],
    "lessons": [
-    "b2-cause"
+    "b2-cause",
+    "c1-cause-shades"
+   ],
+   "also": [
+    "c1-connectors"
    ],
    "texts": [
     {
@@ -3255,6 +3393,62 @@
      "id": "la-parure",
      "quote": "Or, un soir, son mari rentra, l'air glorieux",
      "paragraph": 6
+    }
+   ]
+  },
+  {
+   "id": "subordonnees-temps",
+   "group": "linking",
+   "level": "C1",
+   "name": "subordonnées de temps",
+   "name_en": "time clauses",
+   "hint": "before, after, until, as long as",
+   "search": [
+    "expression du temps",
+    "avant que",
+    "après que",
+    "jusqu'à ce que",
+    "en attendant que",
+    "tant que",
+    "à mesure que",
+    "dès que",
+    "d'ici à ce que",
+    "sitôt",
+    "when",
+    "while",
+    "as soon as",
+    "subordonnée temporelle",
+    "complément de temps"
+   ],
+   "lessons": [
+    "c1-time-clauses"
+   ],
+   "also": [
+    "b2-futur-anterieur"
+   ],
+   "mistakes": [
+    "avant-de",
+    "apres-que",
+    "quand-futur"
+   ],
+   "tenses": [
+    "Subjonctif"
+   ],
+   "texts": [
+    {
+     "id": "derniere-classe-simple",
+     "quote": "tant qu'il tient bien sa langue",
+     "paragraph": 4
+    },
+    {
+     "id": "hugo-misere",
+     "quote": "tant que le possible n'est pas fait, le devoir n'est pas rempli",
+     "paragraph": 2
+    },
+    {
+     "id": "esprit-des-lois",
+     "quote": "il va jusqu'à ce qu'il trouve des limites",
+     "paragraph": 0
     }
    ]
   },

@@ -11,10 +11,13 @@
 
 package app.ouilearn.data
 
+import app.ouilearn.core.notes.NoteKind
+import app.ouilearn.core.routine.CourseForm
 import app.ouilearn.core.routine.Routine
 import app.ouilearn.core.routine.RoutineKind
 import app.ouilearn.core.routine.RoutineStatus
 import app.ouilearn.core.routine.RoutineStep
+import app.ouilearn.core.routine.WeeksOff
 import app.ouilearn.core.routine.routineStreak
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.CancellationException
@@ -22,6 +25,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -36,6 +40,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.LocalDate
@@ -61,6 +66,8 @@ data class RoutineToday(
     /** The lessons and texts the routine names that are done, today or before. */
     val done: Set<RoutineStep> = emptySet(),
     val restDays: RestDays = RestDays(),
+    /** The weeks off of the course that the routine is a week of. */
+    val weeksOff: WeeksOff = WeeksOff(),
     /** When [today] began, which a trip to another time zone moves. */
     val start: Long = 0,
     /** When the next day begins. */
@@ -77,7 +84,11 @@ data class RoutineToday(
     fun followsGoal(goalStreak: Int): Boolean = routine.onlyFlashcards && (1..7).all { routine.isRoutineDay(it) } && streak <= goalStreak
 
     /** Whether the routine asks for something on [day], or did when it was that day. */
-    fun isRoutineDay(day: Long): Boolean = if (day < today) !restDays.isRest(day, routine) else routine.isRoutineDay(Routine.isoDayOf(day))
+    fun isRoutineDay(day: Long): Boolean =
+        if (day < today) !restDays.isRest(day, routine) else !isWeekOff(day) && routine.isRoutineDay(Routine.isoDayOf(day))
+
+    /** Whether [day], today or later, is in a week off. */
+    fun isWeekOff(day: Long = today): Boolean = weeksOff.rests(day, routine.week)
 }
 
 /**
@@ -103,8 +114,30 @@ class RoutineTracker(
     /** A study day whose routine has just been finished. */
     val completed: SharedFlow<Long> = _completed.asSharedFlow()
 
-    val today: StateFlow<RoutineToday?> = settings.counted.flatMapLatest { s ->
-        if (!s.onboarded) flowOf(null).also { inUse = null } else studyDays(s.dayStartHour, clock, looks).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+    /** A routine, and the weeks off of its course. */
+    private data class InUse(val routine: Routine, val weeksOff: WeeksOff)
+
+    /**
+     * The routine as it was when the days were last looked at. A computer that slept over the weekend
+     * notices the new day only after a moment, and a routine changed before that says nothing about the
+     * days gone by. Null when nothing is known of them, as after a restore. It stands above [today],
+     * which begins at once.
+     */
+    private val inUse = MutableStateFlow<InUse?>(null)
+
+    /**
+     * Whether a restore is going on. Its cards come in before its settings, and until those are here the
+     * routine and the goal are the ones from before it, which say nothing about its days.
+     */
+    private val restoring = MutableStateFlow(false)
+
+    val today: StateFlow<RoutineToday?> = restoring.flatMapLatest { if (it) flowOf(null) else settings.counted }.flatMapLatest { s ->
+        when {
+            // What was there before the restore stays until the backup's settings are read.
+            s == null -> emptyFlow()
+            !s.onboarded -> flowOf(null).also { inUse.value = null }
+            else -> studyDays(s.dayStartHour, clock, looks).onEach { (day, _) -> tryCatchUp(day, s) }.flatMapLatest { (day, start) -> standing(s, day, start) }
+        }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
     /**
@@ -132,10 +165,10 @@ class RoutineTracker(
         return combine(
             combine(db.reviews().observeCountSince(start, end), db.cards().observeIntroducedSince(start, end), fresh, ::Cards),
             activity.daily,
-            combine(activity.routineDays, activity.restDays, ::Pair),
+            combine(activity.routineDays, activity.restDays, weeksOff(s.routine).onEach { off -> inUse.update { if (it?.routine == s.routine) it.copy(weeksOff = off) else it } }, ::Triple),
             namedDone(s.routine),
             topicWords(s.routine, start, end),
-        ) { cards, daily, (doneDays, rest), done, topics ->
+        ) { cards, daily, (doneDays, rest, off), done, topics ->
             val newLeft = minOf(cards.introduced.toLong() + cards.fresh.left, maxOf(cards.introduced, cards.fresh.perDay).toLong()).toInt()
             val routine = s.routine.withLinked(s.dailyGoal, s.newPerDay, newLeft)
             val iso = Routine.isoDayOf(day)
@@ -144,11 +177,13 @@ class RoutineTracker(
             counts[RoutineStep(RoutineKind.NewWords)] = cards.introduced
             for ((step, words) in topics) counts[step] = (counts[step] ?: 0) + words
             RoutineToday(
-                routine, routine.status(counts, iso, done, day), day, iso, doneDays, routineStreak(doneDays, day) { rest.isRest(it, routine) },
+                routine, routine.status(counts, iso, done, day, off = off.rests(day, routine.week)), day, iso, doneDays,
+                routineStreak(doneDays, day) { rest.isRest(it, routine) || (it > rest.checked && it !in doneDays && it in off) },
                 reviewed = cards.reviewed,
                 goal = s.dailyGoal.coerceAtLeast(1),
                 done = done,
                 restDays = rest,
+                weeksOff = off,
                 start = start,
                 end = end,
             )
@@ -159,6 +194,14 @@ class RoutineTracker(
 
     /** The new cards a day has, and how many are [left] to start, counted up to a day's usual number. */
     private data class Fresh(val perDay: Int, val left: Int)
+
+    /** The weeks off of the course that [routine] is a week of. None once the course is deleted. */
+    private fun weeksOff(routine: Routine): Flow<WeeksOff> {
+        val course = routine.course ?: return flowOf(WeeksOff())
+        return db.freeNotes().observe(course).distinctUntilChanged()
+            .map { row -> if (row?.kind == NoteKind.Course.name) CourseForm.ofSaved(row.title, row.text).weeksOff else WeeksOff() }
+            .distinctUntilChanged()
+    }
 
     /** The lessons and texts [routine] names that are done, whenever that was. */
     private fun namedDone(routine: Routine): Flow<Set<RoutineStep>> {
@@ -198,14 +241,6 @@ class RoutineTracker(
     /** The day this run recorded as met. One recorded before stays, and a restore forgets it. */
     @Volatile
     private var metAt: Met? = null
-
-    /**
-     * The routine as it was when the days were last looked at. A computer that slept over the weekend
-     * notices the new day only after a moment, and a routine changed before that says nothing about the
-     * days gone by. Null when nothing is known of them, as after a restore.
-     */
-    @Volatile
-    private var inUse: Routine? = null
 
     /** What [today] last said, to tell a routine that was just finished from one that was just changed. */
     private var last: RoutineToday? = null
@@ -270,13 +305,22 @@ class RoutineTracker(
     }
 
     /**
-     * Call this before a restore. Its reviews can come in after its days, and fewer of them than today's
-     * goal was met with here would look like undone ones and take today off again. Nor do its days go
-     * by the routine that was in use here.
+     * Call this before a restore, and [afterRestore] once it has ended or failed. Its reviews can come in
+     * after its days, and fewer of them than today's goal was met with here would look like undone ones and
+     * take today off again. Nor do its days go by the routine that was in use here.
      */
     fun beforeRestore() {
+        restoring.value = true
+        forget()
+    }
+
+    fun afterRestore() {
+        restoring.value = false
+    }
+
+    private fun forget() {
         metAt = null
-        inUse = null
+        inUse.value = null
     }
 
     /**
@@ -284,17 +328,19 @@ class RoutineTracker(
      * the first day of a streak nobody has begun.
      */
     suspend fun whileErasing(erase: suspend () -> Unit) = recording.withLock {
-        beforeRestore()
+        forget()
         erase()
     }
 
     /**
      * Records the days before today on which the daily goal was met, and the routine's rest days,
      * that the app hasn't recorded yet: the whole history the first time, then the days it wasn't
-     * running at their end. A restore calls it too, for a backup whose days have to be worked out.
+     * running at their end. A restore calls it too, once its settings are in, for a backup whose days have
+     * to be worked out.
      */
     suspend fun catchUpDays() {
-        beforeRestore()
+        forget()
+        afterRestore()
         val s = settings.current()
         if (s.onboarded) catchUpDays(StudyDay(s.dayStartHour).dayNumber(clock()), s)
     }
@@ -310,11 +356,17 @@ class RoutineTracker(
     }
 
     private suspend fun catchUpDays(today: Long, s: Settings) {
-        activity.catchUpRestDays(today, inUse ?: s.routine)
-        inUse = s.routine
+        val holds: suspend (Long) -> Boolean = { restored -> !restoring.value && !settings.waitsFor(restored) }
+        val now = InUse(s.routine, weeksOff(s.routine).first())
+        // The same routine goes by its course as it is now, also when a change to that has only just been made.
+        val then = inUse.value?.takeIf { it.routine != s.routine } ?: now
+        var held = false
+        activity.catchUpRestDays(today, then.routine, then.weeksOff) { restored -> holds(restored).also { held = it } }
+        if (!held) return
+        inUse.value = now
         val day = StudyDay(s.dayStartHour)
         val goal = s.dailyGoal.coerceAtLeast(1)
-        activity.catchUpGoalDays(today) { after ->
+        activity.catchUpGoalDays(today, holds) { after ->
             val since = if (after == null) 0L else day.startOf(LocalDate.fromEpochDays(after + 1))
             day.byDay(db.reviews().quarterHoursSince(since)).filterValues { it.count >= goal }.keys
         }

@@ -39,7 +39,7 @@ from Tue | lesson | a2-weekend | Tell what you did
 - `course` gives the course a name, up to 40 characters. Keep the same name in every version, since the app goes by it when a week changes.
 - `week` starts a week: its number, the date it starts, and what it is about, up to 40 characters. The date is the Monday, as year-month-day. Leave the date out of every week if the class doesn't follow a calendar: `week 1 | Daily life`.
 - The lines under a week are its steps, one on each line, 12 at most. A week lasts until the next one starts.
-- A week with no steps is a week off.
+- A week with no steps is a week off. Write its line all the same, with its date if the other weeks have one: `week 7 | 2027-02-22 | Reading week`. The app goes by that date to count its days as rest days, so students who take the week off keep their streak.
 - Every line has its parts in this order, with `|` between them: when, what, which one, how much.
 
 ### When
@@ -72,7 +72,7 @@ A lesson or a text that was in an earlier week counts as done. To ask for it aga
 - Keep it small: flashcards every day, one or two things that come back, and one or two lessons and texts in all, never more. If a week of the outline has more in it, choose what matters most and name the rest after the block. Students have homework as well.
 - Put a lesson on the day of the class that teaches it, or the day after. Put a text a day or two later.
 - Bring a tense back in the weeks after it is taught, with fewer days.
-- Give an exam week fewer steps, and nothing new. Leave a holiday without steps.
+- Give an exam week fewer steps, and nothing new. Leave a holiday without steps, but keep the line of its week.
 - Texts have their number of words beside them. At A1 and A2, stay under 200.
 - If the outline follows a book, go by the grammar and themes of each unit. OuiLearn has nothing tied to a book.
 - Some texts are from Québec or about France, and are marked. Prefer those of the place the course is about.
@@ -122,11 +122,12 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - A1 | faire de, jouer à, jouer de | sports, games, and instruments | also: playing sports, playing an instrument, loisirs, hobbies, jouer au, jouer du, faire du | lesson a1-free-time
 - A2 | verbes pronominaux (reflexive verbs) | se lever, s'habiller: to do it to oneself | also: verbe pronominal, verbes réfléchis, pronominal verbs, se laver, pronoms réfléchis, reflexive pronouns, réflexif | lesson a2-routine | conjugation Present, PasseCompose
 - A2 | savoir ou connaître (savoir or connaître) | to know a fact or a skill, to know a person or a place | also: savoir vs connaître, savoir et connaître, savoir + infinitif, how to, savoir ou pouvoir, je sais que | lesson a2-savoir-connaitre
-- A2 | verbes suivis de à ou de (verbs with à or de) | commencer à, essayer de + infinitive | also: verbes à préposition, verbs with prepositions, prepositions, infinitif, oublier de, demander à quelqu'un de, trying to, verbe + infinitif, complément du verbe | lesson a2-verbs-a-de
+- A2 | verbes suivis de à ou de (verbs with à or de) | commencer à, essayer de + infinitive | also: verbes à préposition, verbs with prepositions, prepositions, infinitif, oublier de, demander à quelqu'un de, trying to, verbe + infinitif, complément du verbe | lesson a2-verbs-a-de, c1-verb-prepositions
 - A2 | il faut et devoir (must and have to) | what you must do, and don't have to do | also: obligation, interdiction, necessity, nécessité, être obligé de, must not | lesson a2-obligation
 - B1 | voix passive (passive voice) | it was made, it was done by | also: passif, forme passive, tournure passive, phrase passive, se faire | lesson b2-passive
 - B2 | faire + infinitif (faire + infinitive) | to have something done, to make someone do it | also: faire faire, faire causatif, causative faire, tournure factitive, factitif, se faire, laisser + infinitif, having something done | lesson b2-faire-faire
 - B2 | accord du participe passé (past participle agreement) | when to add -e or -s: les photos que j'ai prises | also: accord avec avoir, accord avec le COD, agreement with avoir | lesson b2-agreement | conjugation PasseCompose, PlusQueParfait
+- C2 | accord du verbe avec le sujet (subject-verb agreement) | la plupart sont, plus d'un a: singular or plural | also: ni ni, une foule de, majorité, nom collectif, collective nouns, c'est ou ce sont, most of, règle d'accord | lesson c2-hard-agreement
 
 ### Articles, adjectives, and nouns
 
@@ -135,7 +136,8 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - A1 | nombres (numbers) | counting, prices, fractions, and first, second, third | also: chiffres, nombres cardinaux, nombres ordinaux, cardinal numbers, ordinal numbers, déterminants numéraux, adjectifs numéraux, compter, percentages, pourcentages | lesson a1-counting, a1-numbers, b1-numbers
 - A1 | articles contractés (contracted articles) | au, aux, du, des | also: contractions, déterminants contractés, à + le, de + le, au aux du des | lesson a1-au-du
 - A1 | expressions de quantité (quantities with de) | beaucoup de, un kilo de | also: quantity, adverbes de quantité, un peu de, trop de, how much, how many, partitif, déterminants quantitatifs | lesson a1-market
-- A1 | adjectifs (adjectives) | how they agree and where they go | also: accord des adjectifs, place des adjectifs, adjective agreement, adjective position, adjectifs qualificatifs, féminin, feminine, pluriel, plural, colours, couleurs, bel nouvel vieil, masculin, masculine | lesson a1-adjectives
+- C2 | absence d'article (no article) | avec plaisir, sans bruit, par jour | also: nom sans article, omission de l'article, article zéro, zero article, absence de déterminant, without an article, apposition, avec sans article, avec + nom, sans + nom, par + nom, en + nom | lesson c2-no-article
+- A1 | adjectifs (adjectives) | how they agree and where they go | also: accord des adjectifs, place des adjectifs, adjective agreement, adjective position, adjectifs qualificatifs, féminin, feminine, pluriel, plural, colours, couleurs, bel nouvel vieil, masculin, masculine | lesson a1-adjectives, c1-adjective-place
 - A2 | adverbes (adverbs) | well, badly, slowly: how they're made and where they go | also: adverbes en -ment, adverbes de manière, adverbs of manner, -ly, bien, mal, vite, lentement, place de l'adverbe, adverb position, bon ou bien, très ou beaucoup, formation des adverbes | lesson a2-adverbs
 - B1 | adjectifs et pronoms indéfinis (some, several, each, none) | quelques, plusieurs, chaque, chacun, aucun | also: déterminants indéfinis, indefinite pronouns, indefinite adjectives, indefinites, quelqu'un, quelque chose de, certains, ni ni, neither nor, every, somebody, something | lesson b1-indefinites
 - A1 | adjectifs possessifs (possessive adjectives) | my, your, his, her | also: déterminants possessifs, possessives, mon ma mes, son sa ses, notre nos, leur leurs, possession, à moi | lesson a2-possessives
@@ -164,6 +166,7 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 - A2 | négation (negation) | not, never, nothing, nobody, no longer | also: ne pas, ne jamais, ne rien, ne personne, ne plus, ne que, restriction, negative sentences, phrase négative, only, pas de, négatif | lesson a2-negation
 - B1 | interrogation indirecte (indirect questions) | I wonder if, I don't know what | also: questions indirectes, discours indirect, asking politely, demander si, je voudrais savoir, ce que, ce qui | lesson b1-indirect-questions
 - B1 | discours indirect (reported speech) | he said that: il a dit que | also: discours rapporté, indirect speech, style indirect, concordance des temps, sequence of tenses, reporting verbs, verbes introducteurs, direct speech, discours direct | lesson b2-reported, c1-reporting-verbs | conjugation Imparfait, PlusQueParfait, Conditionnel
+- C2 | style indirect libre (free indirect speech) | a character's thoughts inside the story | also: discours indirect libre, free indirect style, free indirect discourse, pensées d'un personnage, narration, narrateur, Flaubert, futur historique, imparfait narratif, discours rapporté | lesson c2-free-indirect | conjugation Imparfait, Conditionnel
 - B2 | mise en relief (adding emphasis) | it's you who, what I like is | also: emphase, cleft sentences, phrase emphatique, phrase clivée, dislocation, c'est qui, c'est que, ce qui c'est, mise en évidence | lesson c1-emphasis
 - B2 | particule interrogative -tu (Québec questions with -tu) | tu viens-tu: are you coming, in casual speech | also: tu interrogatif, c'est-tu, Quebec French, français québécois, spoken Québec French | lesson b2-quebec-speech
 - C2 | inversion du sujet (subject after the verb) | peut-être viendra-t-il: perhaps he will come | also: stylistic inversion, inversion complexe, sans doute, à peine, ainsi, word order | lesson c2-inversion
@@ -179,8 +182,9 @@ Look here first for a point of grammar in the outline. Each line has the point, 
 
 ### Linking ideas
 
-- B1 | cause et conséquence (cause and result) | because, so, that's why | also: expression de la cause, expression de la conséquence, parce que, puisque, comme, car, grâce à, à cause de, donc, therefore, relations logiques | lesson b2-cause
+- B1 | cause et conséquence (cause and result) | because, so, that's why | also: expression de la cause, expression de la conséquence, parce que, puisque, comme, car, grâce à, à cause de, donc, therefore, relations logiques | lesson b2-cause, c1-cause-shades
 - B2 | connecteurs logiques (linking words) | first, however, therefore, indeed | also: connectors, linking phrases, mots de liaison, marqueurs de relation, organisateurs textuels, articulateurs, en effet, d'ailleurs, cependant, argument, conjunctions, conjonctions | lesson b2-debate, c1-connectors
+- C1 | subordonnées de temps (time clauses) | before, after, until, as long as | also: expression du temps, avant que, après que, jusqu'à ce que, en attendant que, tant que, à mesure que, dès que, d'ici à ce que, sitôt, when, while, as soon as, subordonnée temporelle, complément de temps | lesson c1-time-clauses | conjugation Subjonctif
 - B2 | expression du but (purpose) | in order to, so that: pour, afin de | also: pour + infinitif, pour que, afin que, de peur que, complément de but | lesson b2-purpose | conjugation Subjonctif
 - B2 | concession (although and even if) | bien que, même si, malgré, quand même | also: opposition, expression de la concession, despite, in spite of, even though, avoir beau, quoique, quand bien même | lesson b2-concession, c2-nuance | conjugation Subjonctif
 
@@ -379,16 +383,23 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c1-subjunctive` | Subtle uses of the subjonctif | Use the subjonctif (subjunctive) after superlatives, concessive pronouns, and relative clauses.
 - `b2-character-idioms` | Looks and character | Describe what someone is like, and know which idioms are compliments.
 - `c1-persuade` | Persuade | Win people over with formal persuasive language.
+- `c1-cause-shades` | Shades of cause | Say why, and show what you think of the reason.
 - `c1-essay` | Write an argued essay | Set out a question, argue both sides, and reach a nuanced conclusion in formal French.
 - `c1-reporting-verbs` | Report what people say, precisely | Choose the reporting verb that shows what you think of a claim: affirmer, prétendre, soutenir, nier, reconnaître.
+- `c1-synthesis` | Write a synthesis of two texts | Bring two texts together in one neutral summary, as the DALF C1 exam asks.
 - `c1-slang` | Understand slang and verlan | Follow conversations full of slang, verlan, and youth language.
+- `c1-adjective-place` | Adjectives that change meaning | Put an adjective before or after the noun, depending on what you mean.
 - `c1-participles` | Participle clauses | Write compact sentences with participles: ayant fini, une fois arrivée, le repas terminé.
 - `c1-presentation` | Give a presentation | Structure a talk and guide the audience through it.
 - `c1-number-idioms` | Numbers that don't count | Recognise the numbers French uses for a little, a lot, and never.
+- `c1-verb-prepositions` | One verb, two prepositions | Choose between à and de when the choice changes the verb's meaning.
 - `c1-feedback` | Give tactful criticism | Give critical feedback without offending.
+- `c1-collocations` | Words that go together | Pick the verb or the adverb a French reader expects.
 - `c1-adverb-phrases` | Say exactly how | Choose the phrase that says how something was done, when it was noticed, or how sure you are.
+- `c1-time-clauses` | Before, after, and as long as | Link two events in time, with the right mood.
 - `c1-official-language` | Read official letters | Understand and answer letters from administrations, landlords, and companies.
 - `b2-weather-colour-idioms` | Weather, nature, and colour idioms | Use colours, water, and fire to talk about moods, plans, and risks.
+- `c1-english-words` | English words in French | Know which English words are used in France, which in Québec, and which aren't really English.
 - `c1-irony` | Irony and understatement | Recognise what people mean when they don't say it.
 - `c1-news-idioms` | Idioms in the news | Follow the battle images of French news, and hear when one takes sides.
 
@@ -397,11 +408,15 @@ Each has its title and what it teaches. A lesson can hold more than its line say
 - `c2-nuance` | Argue with nuance | Concede, qualify, and conclude like a careful writer: force est de constater, il n'en demeure pas moins, quand bien même.
 - `c2-inversion` | Stylistic inversion | Put the subject after the verb where careful French expects it: after peut-être, sans doute, à peine, and aussi, after a quotation, and in relative clauses.
 - `c2-press` | Read the press | Decode headlines, the names that stand for institutions, and the ways the press avoids repeating itself.
+- `c2-hard-agreement` | Difficult agreements | Make the verb agree when grammar and meaning pull in different directions.
 - `c2-precise-words` | Choose the precise word | Tell apart words that look alike, and avoid saying the same thing twice.
 - `c2-literary-ne` | Ne on its own | Use ne without pas where careful French allows it, and recognise the ne that negates nothing.
 - `c2-figures` | Use figures of speech | Recognise and use euphemism, hyperbole, litotes, and oxymoron.
+- `c2-speech` | Give a speech | Open, pace, and end a speech for a wedding, a prize, or a farewell.
 - `c2-famous-lines` | Catch famous lines | Recognise the quotations French speakers drop into conversation and headlines, and the twists they give them.
+- `c2-no-article` | When French drops the article | Leave the article out, and hear what changes when it's there.
 - `c2-one-phrase-words` | Words that live in one phrase | Recognise old words that survive in set phrases, and use those phrases in the right register.
+- `c2-free-indirect` | Free indirect speech | Hear a character's thoughts inside the narration, and read the tenses historians and novelists play with.
 - `c2-older-french` | Read older French | Read texts from the 16th to the 18th century: old spellings, old words, and old negations.
 - `c2-literary-subjunctive` | The literary subjonctif | Understand the subjonctif imparfait (imperfect subjunctive) and plus-que-parfait on their own: eût-il su, fût-ce, dût-il, qui l'eût cru.
 - `c2-legal` | Read a contract and the law | Understand the set phrases of contracts, terms and conditions, and legal texts.

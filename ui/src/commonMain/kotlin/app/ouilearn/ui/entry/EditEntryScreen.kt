@@ -44,7 +44,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -78,11 +80,14 @@ import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
 import app.ouilearn.core.deck.Register
 import app.ouilearn.core.deck.TypedNoun
-import app.ouilearn.ui.AskBeforeLeaving
+import app.ouilearn.data.FormKind
+import app.ouilearn.ui.DraftBar
+import app.ouilearn.ui.FormKeeper
+import app.ouilearn.ui.HeldKeeper
+import app.ouilearn.ui.Written
 import app.ouilearn.ui.components.BarButton
 import app.ouilearn.ui.components.BarTitle
 import app.ouilearn.ui.components.ChoiceChip
-import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.FoldRow
 import app.ouilearn.ui.components.FrenchAccentBar
 import app.ouilearn.ui.components.LevelChips
@@ -99,6 +104,7 @@ import app.ouilearn.ui.components.TrainerColumnsWidth
 import app.ouilearn.ui.components.TwoColumnsMaxWidth
 import app.ouilearn.ui.components.Unfold
 import app.ouilearn.ui.components.appContainer
+import app.ouilearn.ui.components.appViewModel
 import app.ouilearn.ui.components.fr
 import app.ouilearn.ui.components.insertAccent
 import app.ouilearn.ui.components.keepsScrollArrowOff
@@ -110,12 +116,10 @@ import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.components.typeLabel
 import app.ouilearn.ui.platform.pointsWithMouse
 import app.ouilearn.ui.reading.Foot
+import app.ouilearn.ui.rememberKeeping
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_cancel
-import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_save
-import app.ouilearn.ui.res.edit_discard_body
-import app.ouilearn.ui.res.edit_discard_title
 import app.ouilearn.ui.res.edit_english
 import app.ouilearn.ui.res.edit_english_help
 import app.ouilearn.ui.res.edit_example_alone
@@ -139,9 +143,8 @@ import app.ouilearn.ui.res.gender_masculine
 import app.ouilearn.ui.res.list_make
 import app.ouilearn.ui.res.list_make_line
 import app.ouilearn.ui.theme.Spacing
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -150,7 +153,7 @@ import org.jetbrains.compose.resources.stringResource
  * are all a card needs, and a noun its gender. The rest is under **More details**, which is open from
  * the start on a card that has some, and with [forSentence], for a card that lacks an example. A wide
  * window shows it beside them instead, with nothing to open. [onList] goes to the page for a whole list
- * instead, and is offered until something is written here.
+ * instead, and is offered until something is written here, or beside a draft, which waits.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -177,12 +180,35 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
     var notes by rememberSaveable { mutableStateOf("") }
     var original by rememberSaveable { mutableStateOf<String?>(null) }
     var baseline by rememberSaveable { mutableStateOf("") }
-    var confirmDiscard by rememberSaveable { mutableStateOf(false) }
     var details by rememberSaveable { mutableStateOf(forSentence) }
+    var draftId by rememberSaveable { mutableStateOf<String?>(null) }
+    val keeper = appViewModel(key = "card-$id") { HeldKeeper(FormKeeper(it.forms, FormKind.Card, id, initialTerm, draftId)) }.keeper
+    // Counts what is put in the fields other than by typing, for those that keep a cursor.
+    var filled by remember { mutableIntStateOf(0) }
 
-    fun snapshot() = listOf(
-        term, english, type.name, gender?.name.orEmpty(), plural.toString(), level.name, register.name, usedIn.name, exampleFr, exampleEn, notes,
-    ).joinToString("\u0000")
+    fun fields() = mapOf(
+        TERM to term, ENGLISH to english, TYPE to type.name, GENDER to gender?.name.orEmpty(), PLURAL to plural.toString(), LEVEL to level.name,
+        REGISTER to register.name, REGION to usedIn.name, EXAMPLE to exampleFr, EXAMPLE_ENGLISH to exampleEn, NOTES to notes,
+    )
+
+    fun fill(fields: Map<String, String>) {
+        fun <T : Enum<T>> named(entries: List<T>, field: String): T? = entries.firstOrNull { it.name == fields[field] }
+        term = fields[TERM].orEmpty()
+        english = fields[ENGLISH].orEmpty()
+        type = named(EntryType.entries, TYPE) ?: EntryType.Word
+        gender = named(Gender.entries, GENDER)
+        genderRead = gender != null && TypedNoun.read(term).gender == gender
+        plural = fields[PLURAL].toBoolean()
+        level = named(Level.entries, LEVEL) ?: level
+        register = named(Register.entries, REGISTER) ?: Register.Neutral
+        usedIn = named(Region.entries, REGION) ?: Region.All
+        exampleFr = fields[EXAMPLE].orEmpty()
+        exampleEn = fields[EXAMPLE_ENGLISH].orEmpty()
+        notes = fields[NOTES].orEmpty()
+        details = details || type.category != EntryType.Word || register != Register.Neutral || usedIn != Region.All ||
+            exampleFr.isNotEmpty() || exampleEn.isNotEmpty() || notes.isNotEmpty()
+        filled++
+    }
 
     fun typeTerm(typed: String) {
         val before = TypedNoun.read(term)
@@ -200,6 +226,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         }
     }
 
+    val saved = remember(baseline) { if (baseline.isEmpty()) emptyMap() else Json.decodeFromString<Map<String, String>>(baseline) }
     LaunchedEffect(id) {
         if (!loaded) {
             if (id != null) {
@@ -229,23 +256,33 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 // A word looked up from another app and not found arrives here already filled in.
                 typeTerm(initialTerm.orEmpty())
             }
-            baseline = snapshot()
+            baseline = Json.encodeToString(fields())
+            keeper.begin(fields().takeIf { original != null })?.let(::fill)
             loaded = true
+        } else {
+            // A page that waited in its tab while the system closed the app. Its draft may have been gone on with elsewhere since.
+            keeper.begin(saved.takeIf { original != null })?.takeIf { it != fields() }?.let(::fill)
         }
     }
 
-    val dirty = loaded && snapshot() != baseline
+    val dirty = loaded && fields() != saved
     val meanings = meaningsIn(english)
     val valid = term.isNotBlank() && meanings.isNotEmpty()
     // A second tap while the first save is still running would add the same new card twice.
     var saving by remember { mutableStateOf(false) }
+    val leave = rememberKeeping(keeper, ::fill, loaded) {
+        // On a new card, a level or a label alone is nothing to lose.
+        fields().takeIf { now -> if (original != null) now != saved else WRITTEN.any { now[it].orEmpty() != saved[it].orEmpty() } }
+            ?.let { Written(term.trim().ifEmpty { english.trim() }, it, saved.takeIf { original != null }) }
+    }
+    SideEffect { draftId = keeper.id }
     val handleClose: () -> Unit = {
-        if (dirty) confirmDiscard = true else onDone(null)
+        leave()
+        onDone(null)
     }
     val lifecycleState by androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val resumed = lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)
-    app.ouilearn.ui.platform.BackHandler(enabled = dirty && resumed) { confirmDiscard = true }
-    AskBeforeLeaving(dirty, inFront = resumed) { confirmDiscard = true }
+    app.ouilearn.ui.platform.BackHandler(enabled = dirty && resumed, onBack = handleClose)
 
     val frenchHint = KeyboardOptions(
         autoCorrectEnabled = false,
@@ -280,7 +317,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 }
                 // A new card goes to the front of the learner's next session, also when the
                 // page closes while it is being saved.
-                val savedId = withContext(NonCancellable) {
+                val savedId = keeper.saving {
                     container.deck.own.save(entry).also { if (original == null) container.study.prioritise(it) }
                 }
                 // Still saving as far as the button goes: a tap while the page slides away would add the card again.
@@ -323,8 +360,8 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
         },
     ) { padding ->
         if (!loaded) return@PageScaffold
-        var termField by remember { mutableStateOf(TextFieldValue(term, TextRange(term.length))) }
-        var exampleField by remember { mutableStateOf(TextFieldValue(exampleFr, TextRange(exampleFr.length))) }
+        var termField by remember(filled) { mutableStateOf(TextFieldValue(term, TextRange(term.length))) }
+        var exampleField by remember(filled) { mutableStateOf(TextFieldValue(exampleFr, TextRange(exampleFr.length))) }
         val frenchFocus = remember { FocusRequester() }
         val englishFocus = remember { FocusRequester() }
         val exampleFocus = remember { FocusRequester() }
@@ -339,7 +376,9 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 forSentence -> exampleFocus
                 id != null -> return@LaunchedEffect
                 term.isBlank() -> frenchFocus
-                else -> englishFocus
+                english.isBlank() -> englishFocus
+                // A draft can have both.
+                else -> return@LaunchedEffect
             }
             val _ = runCatching { first.requestFocus() }
         }
@@ -351,6 +390,7 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 if (!columns && (exampleFr.isNotBlank() || exampleEn.isNotBlank() || notes.isNotBlank())) details = true
             }
             val needed: @Composable ColumnScope.() -> Unit = {
+                DraftBar(keeper) { fill(saved) }
                 FrenchField(termField, Res.string.edit_french, frenchHint, Modifier.focusRequester(frenchFocus).focusProperties { next = englishFocus }, onNext = { englishFocus.requestFocus() }) {
                     termField = it
                     typeTerm(it.text)
@@ -384,8 +424,11 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
                 }
             }
             val list: @Composable () -> Unit = {
-                if (onList != null && id == null && !dirty) {
-                    PageRow(Icons.Outlined.Checklist, stringResource(Res.string.list_make), onList, detail = stringResource(Res.string.list_make_line))
+                if (onList != null && id == null && (!dirty || keeper.shown != null)) {
+                    PageRow(Icons.Outlined.Checklist, stringResource(Res.string.list_make), {
+                        leave()
+                        onList()
+                    }, detail = stringResource(Res.string.list_make_line))
                 }
             }
             val more: @Composable ColumnScope.() -> Unit = {
@@ -459,22 +502,23 @@ fun EditEntryScreen(id: String?, initialTerm: String? = null, forSentence: Boole
             }
         }
     }
-
-    if (confirmDiscard) {
-        ConfirmDialog(
-            title = stringResource(Res.string.edit_discard_title),
-            text = stringResource(Res.string.edit_discard_body),
-            confirm = stringResource(Res.string.action_discard),
-            cancel = stringResource(Res.string.action_cancel),
-            onConfirm = {
-                confirmDiscard = false
-                onDone(null)
-            },
-            onCancel = { confirmDiscard = false },
-            destructive = true,
-        )
-    }
 }
+
+// The names of the fields in a draft. They are stored.
+private const val TERM = "term"
+private const val ENGLISH = "english"
+private const val TYPE = "type"
+private const val GENDER = "gender"
+private const val PLURAL = "plural"
+private const val LEVEL = "level"
+private const val REGISTER = "register"
+private const val REGION = "region"
+private const val EXAMPLE = "example"
+private const val EXAMPLE_ENGLISH = "exampleEnglish"
+private const val NOTES = "notes"
+
+/** Those that are written, not picked. */
+private val WRITTEN = listOf(TERM, ENGLISH, EXAMPLE, EXAMPLE_ENGLISH, NOTES)
 
 /** Two parts of a form, side by side in [columns] or one under the other. */
 @Composable

@@ -37,8 +37,7 @@ import app.ouilearn.data.NotePage
 import app.ouilearn.ui.components.AppLink
 import app.ouilearn.ui.components.CentredColumn
 import app.ouilearn.ui.components.ComeInWith
-import app.ouilearn.ui.components.EndButton
-import app.ouilearn.ui.components.EndLinks
+import app.ouilearn.ui.components.EndChoices
 import app.ouilearn.ui.components.EndPage
 import app.ouilearn.ui.components.EndScore
 import app.ouilearn.ui.components.EndSound
@@ -52,6 +51,7 @@ import app.ouilearn.ui.components.RuleLink
 import app.ouilearn.ui.components.appContainer
 import app.ouilearn.ui.components.practiceStep
 import app.ouilearn.ui.components.rememberRound
+import app.ouilearn.ui.components.rememberRounds
 import app.ouilearn.ui.entry.reportItem
 import app.ouilearn.ui.feedback.CardProblem
 import app.ouilearn.ui.frenchUi
@@ -62,7 +62,6 @@ import app.ouilearn.ui.mistakes.GIVEN
 import app.ouilearn.ui.mistakes.missedSentence
 import app.ouilearn.ui.platform.Sound
 import app.ouilearn.ui.res.Res
-import app.ouilearn.ui.res.action_done
 import app.ouilearn.ui.res.grammar_practise_all
 import app.ouilearn.ui.res.mistake_rule
 import app.ouilearn.ui.res.phrase_another_round
@@ -96,13 +95,16 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
         value = point?.let { of -> practiceOn(of, container.content.lessons().lessons.filter { it.id in of.lessons }) }
     }
     QuietAfterwards()
-    var round by rememberSaveable { mutableIntStateOf(0) }
-    val seed by rememberSaveable(round) { mutableIntStateOf(Random.nextInt()) }
+    val rounds = rememberRounds()
+    val seed by rememberSaveable(rounds.number) { mutableIntStateOf(Random.nextInt()) }
     // The questions of the rounds before this one, on a line each.
     var asked by rememberSaveable { mutableStateOf("") }
-    val questions = remember(all, seed) { PointPractice.round(all, asked.lines().toSet(), Random(seed)) }
-    val held = if (questions.isEmpty()) null else rememberRound(round, questions.size, Round.AT_THE_END)
-    var given by rememberSaveable(round, stateSaver = GIVEN) { mutableStateOf(emptyMap<Int, String?>()) }
+    val questions = remember(all, rounds.number, seed) {
+        if (rounds.ofMissed) all.associateBy { it.key }.let { byKey -> rounds.only.mapNotNull(byKey::get) }
+        else PointPractice.round(all, asked.lines().toSet(), Random(seed))
+    }
+    val held = if (questions.isEmpty()) null else rememberRound(rounds.number, questions.size, Round.AT_THE_END)
+    var given by rememberSaveable(rounds.number, stateSaver = GIVEN) { mutableStateOf(emptyMap<Int, String?>()) }
     val speak: (String) -> Unit = { text -> settings?.let { container.speaker.speak(text, it) } }
 
     ComeInWith(ready = questions.isNotEmpty())
@@ -140,26 +142,21 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                         is PointQuestion.OfLesson -> missedSentence(question.exercise, given[missed], putRight, NotePage(NoteLinkKind.Lesson, question.lesson.id)) { onOpenLesson(question.lesson.id) }
                     }
                 }
-                val sofar = (asked.lines() + questions.map { it.key }).filter { it.isNotEmpty() }
+                val sofar = (asked.lines() + questions.map { it.key }).filter { it.isNotEmpty() }.distinct()
                 val more = remember(all, sofar) { PointPractice.round(all, sofar.toSet(), Random(seed)).isNotEmpty() }
                 // The point's trainer goes on where its questions end.
                 val step = practice?.let { practiceStep(it) }
-                EndPage(
-                    foot = {
-                        if (more) {
-                            EndButton(stringResource(Res.string.phrase_another_round)) {
-                                asked = sofar.joinToString("\n")
-                                round++
-                            }
-                            EndLinks(stringResource(Res.string.action_done) to onBack)
-                        } else if (step != null) {
-                            EndButton(step.label) { onOpenLink(step) }
-                            EndLinks(stringResource(Res.string.action_done) to onBack)
-                        } else {
-                            EndButton(stringResource(Res.string.action_done), onBack)
-                        }
-                    },
-                ) {
+                val startNext = { start: () -> Unit ->
+                    asked = sofar.joinToString("\n")
+                    start()
+                }
+                val onward = when {
+                    more -> stringResource(Res.string.phrase_another_round) to { startNext(rounds::again) }
+                    step != null -> step.label to { onOpenLink(step) }
+                    else -> null
+                }
+                val again = { startNext { rounds.practise(turns.missed.map { questions[it].key }) } }
+                EndPage(foot = { EndChoices(again.takeIf { missed.isNotEmpty() }, onward, onBack) }) {
                     EndScore(turns.right, turns.size, stringResource(if (missed.isEmpty()) Res.string.phrase_results_all_right else Res.string.round_first_try))
                     if (!more) {
                         Text(
@@ -174,7 +171,7 @@ fun PointPracticeScreen(id: String, onBack: () -> Unit, onOpenMistake: (String) 
                 return@CentredColumn
             }
             val index = turns.index
-            val key = "$seed-$round-$index"
+            val key = "$seed-${rounds.number}-$index"
             val answered: (Boolean, String?) -> Unit = { correct, answer ->
                 if (!correct && !turns.isRepeat) given = given + (at to answer)
                 turns = turns.answer(correct)

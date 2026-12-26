@@ -754,8 +754,14 @@
     <string name="edit_example_alone">Add the French sentence too. Without it, this translation isn’t saved.</string>
     <string name="edit_notes">Notes</string>
     <string name="edit_discard_title">Discard changes?</string>
-    <string name="edit_discard_body">Your edits to this card have not been saved.</string>
     <string name="action_discard">Discard</string>
+    <string name="draft_title">Not saved yet</string>
+    <string name="draft_line">Draft · %1$s</string>
+    <string name="draft_changed_line">Draft · %1$s. What is saved has changed since.</string>
+    <string name="draft_show">Show</string>
+    <string name="draft_kept">Draft kept</string>
+    <string name="draft_discarded">Draft discarded</string>
+    <string name="draft_waiting">You were writing this, and it isn’t saved yet.</string>
 
     <string name="stats_streak">Goal streak</string>
     <string name="stats_best_streak">Best goal streak</string>
@@ -1734,6 +1740,7 @@
     <string name="lesson_build_clear">Start again</string>
     <string name="lesson_new_best">New best</string>
     <string name="lesson_not_done_yet">Get four in five right to finish the lesson.</string>
+    <string name="lesson_not_done_whole">To finish the lesson, get four in five right in a whole round.</string>
     <string name="lesson_next">Next: %1$s</string>
     <string name="lesson_practise_step">Practise: %1$s</string>
     <string name="lesson_practise_tense">Practise the %1$s</string>
@@ -1944,7 +1951,6 @@
     <string name="own_deleted">Text deleted</string>
     <string name="own_unchecked">OuiLearn hasn’t checked the French in this text.</string>
     <string name="own_source">You added this text. OuiLearn hasn’t checked its French.</string>
-    <string name="own_discard">What you wrote on this page has not been saved.</string>
     <string name="own_same_title">You already have a text with this title.</string>
     <string name="own_replace">Replace the old one</string>
     <string name="own_replaced">Old text replaced</string>
@@ -2458,6 +2464,9 @@
     <string name="routine_week_about">Week %1$d: %2$s</string>
     <string name="routine_week_from">From %1$s</string>
     <string name="routine_week_off">No steps, a week off</string>
+    <string name="routine_week_off_rest">No steps, a week off. Its days are rest days, and your routine streak carries on.</string>
+    <string name="routine_week_off_now">This is a week off</string>
+    <string name="routine_week_off_streak">This is a week off, and your routine streak carries on.</string>
     <string name="routine_this_week">This week</string>
     <string name="routine_use_week">Use week %1$d</string>
     <string name="routine_week_used">Week %1$d is in use.</string>
@@ -2625,7 +2634,7 @@
     <string name="desktop_minimize">Minimise</string>
     <string name="desktop_zoom">Zoom</string>
     <string name="desktop_quit">Quit OuiLearn</string>
-    <string name="desktop_unsaved">A card, a text, or a list you were writing has not been saved. It will be lost if OuiLearn closes now.</string>
+    <string name="desktop_unsaved">OuiLearn couldn’t keep a draft of the card, text, list, or routine you were writing. It will be lost if OuiLearn closes now.</string>
     <string name="desktop_text_bigger">Bigger text</string>
     <string name="desktop_text_smaller">Smaller text</string>
     <string name="desktop_text_default">Default text size</string>

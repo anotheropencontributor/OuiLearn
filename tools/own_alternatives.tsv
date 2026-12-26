@@ -169,6 +169,7 @@ lx-aggraver-verb		améliorer
 lx-agile-adj	leste	maladroit
 lx-agilite-noun	souplesse	maladresse
 lx-agonisant-adj	mourant | moribond	
+lx-agrafe-noun	broche	
 lx-agrafer-verb		dégrafer
 lx-agrandir-verb		réduire
 lx-agrandissement-noun	extension	
@@ -471,6 +472,7 @@ lx-auparavant-adv	avant
 lx-aurore-noun		crépuscule
 lx-austere-adj	sévère | rigoureux	
 lx-autobus-noun	bus	
+lx-autocollant-noun	collant	
 lx-automatique-adj		manuel
 lx-automatiquement-adv		manuellement
 lx-automatise-adj		manuel
@@ -581,6 +583,7 @@ lx-batard-adj	illégitime	légitime
 lx-batifoler-verb	folâtrer	
 lx-batir-verb	construire	démolir | détruire
 lx-batisseur-noun	constructeur	
+lx-batte-noun	bâton	
 lx-battre-verb	vaincre	
 lx-bavard-adj		silencieux | taciturne
 lx-bavarder-verb	papoter	
@@ -610,6 +613,7 @@ lx-berge-noun	rive
 lx-besogne-noun	travail	
 lx-bestial-adj		humain
 lx-betement-adv	stupidement	intelligemment
+lx-betterave-noun	bette	
 lx-bevue-noun	gaffe | maladresse	
 lx-biaiser-verb	tergiverser	
 lx-bichonner-verb	dorloter	
@@ -734,15 +738,17 @@ lx-bute-adj	têtu | obstiné
 lx-buteur-noun	marqueur	
 lx-butte-noun	monticule	
 lx-cabale-noun	complot	
+lx-cabillaud-noun	morue	
 lx-caboche-noun	tronche	
 lx-cabot-noun	chien	
 lx-cabriolet-noun	décapotable	
 lx-cacahouete-noun	arachide | cacahuète	
 lx-cacahuete-noun	arachide | cacahouète	
+lx-cache-cache-noun	cachette	
 lx-cacher-verb	dissimuler	montrer
 lx-cachot-noun	geôle	
 lx-cadaverique-adj	blafard | blême	
-lx-caddie-noun	caddy	
+lx-caddie-noun	caddy | panier	
 lx-caddy-noun	chariot | caddie	
 lx-cadenasser-verb		déverrouiller
 lx-cadence-noun	rythme	
@@ -774,9 +780,11 @@ lx-came-noun	drogue
 lx-camelote-noun	pacotille	
 lx-camion-noun	truck	
 lx-camionnette-noun	fourgonnette	
+lx-camisole-noun	débardeur	
 lx-camoufler-verb	dissimuler	
 lx-campagnard-adj	champêtre	citadin
 lx-campagne-noun		ville
+lx-camping-car-noun	motorisé	
 lx-canaille-noun	crapule	
 lx-canalisation-noun	conduite | tuyau	
 lx-canape-noun	divan | sofa	
@@ -796,6 +804,7 @@ lx-capture-noun		libération
 lx-capuche-noun	capuchon	
 lx-capuchon-noun	capuche	
 lx-caractere-noun	personnalité | tempérament	
+lx-caravane-noun	roulotte	
 lx-carboniser-verb	calciner	
 lx-carceral-adj	pénitentiaire	
 lx-cardigan-noun	gilet	
@@ -807,6 +816,7 @@ lx-carriole-noun	charrette
 lx-carrousel-noun	manège	
 lx-cas-noun	situation	
 lx-casher-adj	kascher	
+lx-casier-noun	case	
 lx-casquer-verb	raquer	
 lx-cassant-adj	fragile	souple
 lx-cassation-noun	annulation	
@@ -818,6 +828,7 @@ lx-cataclysmique-adj	catastrophique
 lx-cataloguer-verb	répertorier	
 lx-catapulter-verb	propulser	
 lx-catastrophique-adj	désastreux	
+lx-catch-noun	lutte	
 lx-categoriser-verb	classer	
 lx-cauchemar-noun		rêve
 lx-cause-noun		effet
@@ -838,6 +849,7 @@ lx-centre-noun	milieu
 lx-centre-ville-noun		banlieue
 lx-cependant-adv	toutefois | pourtant	
 lx-cercle-noun	rond	
+lx-cerf-noun	chevreuil	
 lx-certain-adj	sûr	incertain | douteux
 lx-cessation-noun	arrêt	
 lx-cesser-verb	arrêter	continuer
@@ -877,6 +889,7 @@ lx-charmeur-adj	séducteur
 lx-charmeur-noun	séducteur	
 lx-charnel-adj	physique	spirituel
 lx-charpente-noun	ossature	
+lx-chasse-neige-noun	charrue	
 lx-chatier-verb	punir	récompenser
 lx-chatiment-noun		récompense
 lx-chaud-adj		froid
@@ -920,15 +933,18 @@ lx-cime-noun	sommet	base
 lx-cine-noun	cinéma	
 lx-cineaste-noun	réalisateur	
 lx-cinglant-adj	acerbe | mordant	bienveillant
+lx-cintre-noun	support	
 lx-circulaire-adj	rond	
 lx-circulation-noun	trafic	
 lx-citadelle-noun	forteresse	
 lx-citadin-adj		rural | campagnard
 lx-citerne-noun	réservoir	
+lx-citronnade-noun	limonade	
 lx-civil-adj		militaire
 lx-civilise-adj		barbare
 lx-civilite-noun	courtoisie | politesse	impolitesse
 lx-clair-adj		sombre
+lx-clairiere-noun	éclaircie	
 lx-clairvoyance-noun	lucidité | perspicacité	aveuglement
 lx-clairvoyant-adj	lucide | perspicace	aveugle
 lx-clameur-noun	vacarme	silence
@@ -1174,6 +1190,7 @@ lx-coruscant-adj	scintillant	terne
 lx-cosmonaute-noun	astronaute	
 lx-cosmos-noun	univers	
 lx-cosse-noun	gousse	
+lx-costume-noun	habit	
 lx-coucher-noun		lever
 lx-couille-noun	testicule	
 lx-couillon-noun	idiot | imbécile	
@@ -1193,6 +1210,7 @@ lx-courant-adj	fréquent	rare
 lx-courante-noun	diarrhée	
 lx-courber-verb	plier	redresser
 lx-courbette-noun	révérence	
+lx-courgette-noun	zucchini	
 lx-courroucer-verb		apaiser
 lx-courroux-noun	colère	
 lx-courser-verb	poursuivre	
@@ -1221,6 +1239,7 @@ lx-creance-noun		dette
 lx-creancier-noun		débiteur
 lx-creatif-adj	inventif	
 lx-creation-noun		destruction
+lx-creche-noun	garderie | centre de la petite enfance	
 lx-crediter-verb		débiter
 lx-credule-adj	naïf	méfiant
 lx-credulite-noun	naïveté	méfiance
@@ -1239,6 +1258,7 @@ lx-crisper-verb	contracter	décontracter
 lx-crissement-noun	grincement	
 lx-crisser-verb	grincer	
 lx-cristallin-adj	limpide	trouble
+lx-croche-pied-noun	jambette	
 lx-crochu-adj		droit
 lx-croisee-noun	croisement	
 lx-croitre-verb	augmenter	diminuer
@@ -1281,6 +1301,7 @@ lx-davantage-adv	plus	moins
 lx-deambuler-verb	flâner	
 lx-debacle-noun	déroute	
 lx-deballage-noun		emballage
+lx-deballer-verb	développer	
 lx-debarquer-verb	décharger	embarquer
 lx-debarrasser-verb		encombrer
 lx-debecter-verb	écœurer	
@@ -1687,7 +1708,7 @@ lx-dispersion-noun		concentration
 lx-disponible-adj	libre	indisponible
 lx-dispos-adj		fatigué
 lx-disproportionne-adj		proportionné
-lx-dispute-noun	querelle	
+lx-dispute-noun	querelle | chicane	
 lx-disqualifier-verb		qualifier
 lx-disseminer-verb	disperser | éparpiller	rassembler
 lx-dissension-noun	désaccord	entente
@@ -1702,7 +1723,7 @@ lx-distancer-verb	devancer
 lx-distant-adj		proche
 lx-distinct-adj	différent	identique
 lx-distinctement-adv	nettement | clairement	indistinctement
-lx-distrait-adj		attentif
+lx-distrait-adj	lunatique	attentif
 lx-distrayant-adj	amusant	ennuyeux
 lx-distributeur-noun	guichet automatique	
 lx-divergence-noun	désaccord	convergence
@@ -1731,6 +1752,7 @@ lx-dompteur-noun	dresseur
 lx-don-noun	talent	
 lx-donner-verb	offrir	recevoir
 lx-donneur-noun		receveur
+lx-donut-noun	beigne	
 lx-dormant-adj	stagnant	courant
 lx-dorsal-adj		ventral
 lx-doucement-adv		fort
@@ -2273,12 +2295,14 @@ lx-femmelette-noun	mauviette
 lx-ferme-adj		mou
 lx-ferocement-adv	sauvagement	doucement
 lx-ferocite-noun	sauvagerie	douceur
+lx-ferry-noun	traversier	
 lx-fertile-adj	fécond	
 lx-fertilite-noun	fécondité	stérilité
 lx-feru-adj	passionné	
 lx-fervent-adj	ardent	tiède
 lx-ferveur-noun	ardeur	indifférence
 lx-fetard-noun	noceur	
+lx-fete-noun	party	
 lx-feter-verb	célébrer	
 lx-fetiche-noun	talisman	
 lx-feuilleter-verb	parcourir	
@@ -2377,6 +2401,7 @@ lx-fourbe-adj	sournois	franc
 lx-fourberie-noun	ruse | duplicité	franchise
 lx-fourbi-noun	bazar	
 lx-fourbu-adj	épuisé	
+lx-fourgonnette-noun	monospace	
 lx-fourguer-verb	refiler	
 lx-fourmiller-verb	grouiller	
 lx-fourni-adj	épais | dense	
@@ -2479,6 +2504,7 @@ lx-garant-noun	caution
 lx-garcon-noun		fille
 lx-garconnet-noun		fillette
 lx-garder-verb	conserver	jeter
+lx-garderie-noun	crèche	
 lx-gardiennage-noun	surveillance	
 lx-garer-verb	stationner	
 lx-garnement-noun	galopin	
@@ -2528,7 +2554,9 @@ lx-global-adj	total	partiel
 lx-glorifier-verb	célébrer	
 lx-glu-noun	colle	
 lx-gluant-adj	visqueux	
+lx-godasse-noun	chaussure	
 lx-gogo-noun	pigeon	
+lx-gomme-noun	efface	
 lx-gommer-verb	effacer	
 lx-gond-noun	charnière	
 lx-gonflement-noun	enflure	
@@ -2579,6 +2607,7 @@ lx-gresiller-verb	crépiter
 lx-gribouillage-noun	gribouillis	
 lx-gribouillis-noun	gribouillage	
 lx-griffure-noun	égratignure	
+lx-grillon-noun	criquet	
 lx-grimer-verb	maquiller | farder	
 lx-grincheux-adj	grognon	
 lx-griser-verb	enivrer	dégriser
@@ -2596,6 +2625,7 @@ lx-grotesque-adj	ridicule
 lx-grotte-noun	caverne	
 lx-groupement-noun	groupe | association	
 lx-grouper-verb	regrouper	disperser
+lx-gruau-noun	porridge	
 lx-gruger-verb	arnaquer | rouler	
 lx-guerison-noun	rétablissement	
 lx-guerrier-adj		pacifique
@@ -2675,6 +2705,7 @@ lx-honorer-verb		déshonorer
 lx-honte-noun		fierté
 lx-honteusement-adv		fièrement
 lx-honteux-adj		fier
+lx-horaire-noun	emploi du temps	
 lx-horizontalement-adv		verticalement
 lx-horrible-adj	affreux	
 lx-horriblement-adv	affreusement	
@@ -2706,6 +2737,7 @@ lx-hypertension-noun		hypotension
 lx-hypnotisme-noun	hypnose	
 lx-hypocrisie-noun		sincérité | franchise
 lx-hypotension-noun		hypertension
+lx-hypotheque-noun	prêt immobilier	
 lx-ici-adv		là
 lx-ideal-adj	parfait	
 lx-idealisme-noun		réalisme
@@ -3122,7 +3154,7 @@ lx-kidnapping-noun	enlèvement | rapt
 lx-kiki-noun	cou	
 lx-kilo-noun	kilogramme	
 lx-kilogramme-noun	kilo	
-lx-kine-noun	kinésithérapeute	
+lx-kine-noun	kinésithérapeute | physiothérapeute	
 lx-la-adv		ici
 lx-labo-noun	laboratoire	
 lx-laboratoire-noun	labo	
@@ -3142,6 +3174,7 @@ lx-lamentation-noun	plainte
 lx-lamenter-verb	gémir	
 lx-lancee-noun	élan	
 lx-lancer-verb		attraper
+lx-landau-noun	carrosse	
 lx-laniere-noun	courroie	
 lx-laquais-noun	valet	
 lx-large-adj		étroit
@@ -3223,7 +3256,7 @@ lx-lumineux-adj		sombre
 lx-luminosite-noun	clarté	
 lx-lunch-noun	buffet	
 lx-lustrer-verb	cirer | astiquer	ternir
-lx-lutte-noun	combat	
+lx-lutte-noun	combat | catch	
 lx-luxer-verb	déboîter	
 lx-luxueux-adj		modeste
 lx-luxure-noun		chasteté
@@ -3320,7 +3353,9 @@ lx-masculin-adj		féminin
 lx-masculinite-noun	virilité	féminité
 lx-masquer-verb	cacher	
 lx-massacre-noun	tuerie	
+lx-master-noun	maîtrise	
 lx-mastiquer-verb	mâcher	
+lx-match-noun	joute	
 lx-matelot-noun	marin	
 lx-materialiser-verb	concrétiser	
 lx-materiel-noun	équipement	
@@ -3357,6 +3392,7 @@ lx-megaphone-noun	porte-voix
 lx-melancolie-noun		gaieté
 lx-melancolique-adj	triste	joyeux | gai
 lx-melanger-verb	mêler	séparer
+lx-melangeur-noun	mixeur	
 lx-melodieux-adj	harmonieux	discordant
 lx-melodramatique-adj	théâtral	
 lx-meme-noun	mamie | grand-mère	pépé
@@ -3401,6 +3437,7 @@ lx-mie-noun		croûte
 lx-mile-noun	mille	
 lx-milieu-noun	centre	
 lx-militaire-adj		civil
+lx-mille-noun	mile	
 lx-millenium-noun	millénaire	
 lx-mimique-noun	grimace	
 lx-mince-adj		gros | épais
@@ -3429,7 +3466,7 @@ lx-miteux-adj	minable	luxueux
 lx-mitonner-verb	mijoter	
 lx-mix-noun	mélange	
 lx-mixer-noun	mixeur	
-lx-mixeur-noun	mixer	
+lx-mixeur-noun	mixer | mélangeur	
 lx-mobile-adj		fixe
 lx-mobiliser-verb		démobiliser
 lx-mobilite-noun		immobilité
@@ -3460,6 +3497,7 @@ lx-mondial-adj		local
 lx-monitoring-noun	surveillance	
 lx-monogame-adj		polygame
 lx-monogamie-noun		polygamie
+lx-monospace-noun	fourgonnette	
 lx-monotone-adj		varié
 lx-monotonie-noun		variété
 lx-monsieur-noun		madame
@@ -3484,16 +3522,19 @@ lx-mort-noun	décès	vie | naissance
 lx-mortel-adj	fatal	immortel
 lx-mortifier-verb	humilier	
 lx-mortuaire-adj	funéraire	
+lx-morue-noun	cabillaud	
 lx-motivant-adj	stimulant	
 lx-motiver-verb		décourager
 lx-moto-noun	motocyclette	
 lx-motocyclette-noun	moto	
+lx-motorise-adj	camping-car	
 lx-mou-adj		dur | ferme
 lx-moucharder-verb	dénoncer	
 lx-mouflet-noun	gosse | môme	
 lx-moufter-verb	broncher	
 lx-mouille-adj	trempé	sec
 lx-mouiller-verb		sécher
+lx-mouise-noun	pétrin	
 lx-moulant-adj	serré	ample
 lx-moumoute-noun	perruque	
 lx-mourir-verb	décéder	naître | vivre
@@ -3548,6 +3589,7 @@ lx-negligeable-adj	insignifiant	considérable
 lx-negligemment-adv		soigneusement
 lx-negligent-adj		soigneux
 lx-neigeux-adj	enneigé	
+lx-nem-noun	rouleau impérial	
 lx-nenette-noun	nana	mec
 lx-nepotisme-noun	favoritisme	
 lx-nerveusement-adv		calmement
@@ -3555,6 +3597,7 @@ lx-net-adj		flou
 lx-nettement-adv	clairement	vaguement
 lx-nettoyant-noun	détergent	
 lx-nettoyer-verb		salir
+lx-nettoyeur-noun	pressing	
 lx-neuf-adj		usé | vieux
 lx-neuneu-adj	bête	
 lx-nevrotique-adj	névrosé	
@@ -3662,7 +3705,7 @@ lx-omega-noun		alpha
 lx-omettre-verb	oublier	
 lx-omission-noun	oubli	
 lx-omnipotent-adj	tout-puissant	impuissant
-lx-oncle-noun	tonton	
+lx-oncle-noun	tonton | mononcle	
 lx-oncologue-noun	cancérologue	
 lx-onctueux-adj	crémeux	
 lx-onereux-adj	coûteux | cher	
@@ -3684,6 +3727,7 @@ lx-ordi-noun	ordinateur
 lx-ordinaire-adj		extraordinaire
 lx-ordonne-adj		désordonné
 lx-ordre-noun		désordre
+lx-ordure-noun	vidanges	
 lx-ordurier-adj	grossier	
 lx-orgueilleux-adj	hautain	humble | modeste
 lx-oriental-adj		occidental
@@ -3713,6 +3757,7 @@ lx-pacifier-verb	apaiser
 lx-pacifique-adj		violent
 lx-pacifiquement-adv	paisiblement	violemment
 lx-paf-adj	ivre	sobre
+lx-pagaie-noun	aviron	
 lx-pagaille-noun		ordre
 lx-paie-noun	salaire | paye	
 lx-paien-adj		chrétien
@@ -3722,6 +3767,7 @@ lx-paitre-verb	brouter
 lx-paix-noun		guerre
 lx-pal-noun	pieu	
 lx-palefrenier-noun	lad	
+lx-palet-noun	rondelle	
 lx-palir-verb		rougir
 lx-palissade-noun	clôture	
 lx-palpable-adj	perceptible	
@@ -3778,6 +3824,7 @@ lx-paternite-noun		maternité
 lx-pathologie-noun	maladie	
 lx-patiemment-adv		impatiemment
 lx-patienter-verb	attendre	
+lx-patinoire-noun	aréna	
 lx-patir-verb		bénéficier
 lx-patron-noun	chef	employé
 lx-patronage-noun	parrainage	
@@ -3792,6 +3839,7 @@ lx-pedagogique-adj	éducatif
 lx-peinturlurer-verb	barbouiller	
 lx-pelage-noun	poil	
 lx-peler-verb	éplucher	
+lx-peluche-noun	toutou	
 lx-pelvis-noun	bassin	
 lx-penaliser-verb	désavantager	avantager
 lx-penchant-noun	inclination	aversion
@@ -3864,6 +3912,7 @@ lx-physique-adj		mental
 lx-physiquement-adv		mentalement
 lx-picorer-verb	becqueter	
 lx-piedestal-noun	socle	
+lx-pierre-noun	roche	
 lx-piete-noun	dévotion	
 lx-pietre-adj	médiocre	excellent
 lx-pieux-adj	dévot	impie
@@ -3885,6 +3934,7 @@ lx-pitrerie-noun	singerie
 lx-pittoresque-adj		banal
 lx-pivot-noun	axe	
 lx-pivoter-verb	tourner	
+lx-placard-noun	garde-robe	
 lx-placarder-verb	afficher	
 lx-placer-verb	mettre	
 lx-plafond-noun		sol | plancher
@@ -3903,6 +3953,7 @@ lx-planification-noun		improvisation
 lx-planquer-verb	cacher	
 lx-plantureux-adj	copieux | abondant	frugal
 lx-plate-bande-noun	parterre	
+lx-plateau-noun	cabaret	
 lx-platitude-noun		originalité
 lx-platonique-adj		charnel
 lx-plausible-adj	crédible	invraisemblable
@@ -3921,6 +3972,7 @@ lx-poesie-noun		prose
 lx-pogne-noun	paluche	
 lx-poignant-adj	émouvant | déchirant	
 lx-pointilleux-adj	tatillon	
+lx-poivron-noun	piment	
 lx-poli-adj		impoli
 lx-policer-verb	raffiner	
 lx-polisson-adj	espiègle | coquin	sage
@@ -3937,6 +3989,7 @@ lx-pop-corn-noun	popcorn
 lx-popcorn-noun	pop-corn	
 lx-popotin-noun	derrière	
 lx-poreux-adj		étanche
+lx-porridge-noun	gruau	
 lx-portable-adj	portatif	
 lx-porte-voix-noun	mégaphone	
 lx-poseur-adj	prétentieux	
@@ -3959,6 +4012,7 @@ lx-poupon-noun	bébé
 lx-poursuivant-noun		fugitif
 lx-pourvoyeur-noun	fournisseur	
 lx-pousser-verb		tirer
+lx-poussette-noun	carrosse	
 lx-pragmatique-adj	réaliste	
 lx-pragmatisme-noun	réalisme	idéalisme
 lx-prairie-noun	pré	
@@ -4008,6 +4062,7 @@ lx-presentation-noun	exposé
 lx-preservation-noun	protection	destruction
 lx-presomptueux-adj		modeste
 lx-pressant-adj	urgent	
+lx-pressing-noun	nettoyeur	
 lx-prestance-noun	allure	
 lx-prestation-noun	allocation	
 lx-presto-adv	vite	lentement
@@ -4058,7 +4113,7 @@ lx-professionnalisme-noun		amateurisme
 lx-professionnel-adj		amateur
 lx-profit-noun	bénéfice	perte
 lx-profitable-adj	bénéfique	
-lx-profond-adj		superficiel
+lx-profond-adj	creux	superficiel
 lx-profusion-noun	abondance	pénurie
 lx-progeniture-noun	descendance	
 lx-programmateur-noun	minuteur	
@@ -4137,6 +4192,7 @@ lx-purete-noun		impureté
 lx-purification-noun		pollution
 lx-purifier-verb		polluer
 lx-putrefier-verb	pourrir | décomposer	
+lx-puzzle-noun	casse-tête	
 lx-qualite-noun		défaut
 lx-quantifier-verb	chiffrer	
 lx-quelquefois-adv	parfois	
@@ -4232,6 +4288,7 @@ lx-rayer-verb	barrer
 lx-rayonnant-adj	radieux	
 lx-rayure-noun	éraflure	
 lx-raz-de-maree-noun	tsunami	
+lx-rea-noun	réanimation	
 lx-reactiver-verb		désactiver
 lx-readaptation-noun	rééducation	
 lx-reajuster-verb	rajuster	
@@ -4302,6 +4359,7 @@ lx-redemarrage-noun		arrêt
 lx-redescendre-verb		remonter
 lx-rediger-verb	écrire	
 lx-redite-noun	répétition	
+lx-redoubler-verb	doubler	
 lx-redouter-verb	craindre	
 lx-reducteur-adj	simpliste	nuancé
 lx-reduction-noun	diminution	augmentation
@@ -4537,8 +4595,10 @@ lx-rive-noun	berge
 lx-rixe-noun	bagarre	
 lx-robuste-adj	solide	fragile
 lx-roc-noun	rocher	
+lx-rocking-chair-noun	chaise berçante | fauteuil à bascule	
 lx-rogue-adj	arrogant	
 lx-roi-noun	monarque	reine
+lx-roller-noun	patin à roues alignées	
 lx-rompu-adj	épuisé	
 lx-ronchon-adj	bougon	
 lx-ronchonner-verb	râler	
@@ -4595,6 +4655,7 @@ lx-sanctifier-verb		profaner
 lx-sanction-noun	punition	récompense
 lx-sanctionner-verb		récompenser
 lx-sangle-noun	courroie	
+lx-sans-abri-noun	itinérant	
 lx-sante-noun		maladie
 lx-saoul-adj		sobre
 lx-saouler-verb	soûler	
@@ -4642,6 +4703,7 @@ lx-seisme-noun	tremblement de terre
 lx-sembler-verb	paraître	
 lx-semence-noun	graine	
 lx-semer-verb		récolter
+lx-semestre-noun	session	
 lx-semonce-noun	réprimande	compliment
 lx-sensationnel-adj	formidable	
 lx-senseur-noun	capteur	
@@ -4660,6 +4722,7 @@ lx-sereinement-adv	calmement	nerveusement
 lx-serenite-noun	tranquillité	
 lx-serier-verb	classer	
 lx-serieux-adj	grave	
+lx-serpilliere-noun	vadrouille	
 lx-serre-adj		ample | large
 lx-serre-tete-noun	bandeau	
 lx-serrer-verb		desserrer
@@ -4694,6 +4757,7 @@ lx-singularite-noun	originalité	banalité
 lx-singulierement-adv	particulièrement	
 lx-sinueux-adj		droit
 lx-skate-noun	skateboard	
+lx-slip-noun	bobettes	
 lx-snober-verb	dédaigner	
 lx-soap-noun	feuilleton	
 lx-sobre-adj		ivre | saoul
@@ -4803,6 +4867,7 @@ lx-stressant-adj		relaxant | reposant
 lx-stresser-verb		détendre
 lx-strict-adj	sévère	
 lx-strident-adj	perçant | aigu	grave
+lx-strike-noun	abat	
 lx-strip-noun	strip-tease	
 lx-structurer-verb	organiser	
 lx-studieux-adj		paresseux
@@ -4831,6 +4896,7 @@ lx-successif-adj	consécutif	simultané
 lx-succession-noun	suite	
 lx-succinct-adj	concis	
 lx-succulent-adj	délicieux | savoureux	
+lx-sucon-noun	sucette	
 lx-sucre-adj		salé | amer
 lx-sucrerie-noun	friandise	
 lx-sud-coreen-adj		nord-coréen
@@ -4894,6 +4960,8 @@ lx-suspendre-verb	accrocher	décrocher
 lx-suspicion-noun		confiance
 lx-suturer-verb	recoudre	
 lx-suzerain-noun	seigneur	
+lx-sweat-noun	coton ouaté	
+lx-sweat-shirt-noun	coton ouaté	
 lx-symboliser-verb	représenter	
 lx-symetrique-adj		asymétrique
 lx-sympathique-adj	gentil	antipathique
@@ -4910,12 +4978,15 @@ lx-tacticien-noun	stratège
 lx-taffe-noun	bouffée	
 lx-talent-noun	don	
 lx-talentueux-adj	doué	
+lx-talkie-noun	walkie-talkie	
 lx-talkie-walkie-noun	walkie-talkie	
 lx-talonner-verb		devancer
 lx-tambouille-noun	bouffe	
 lx-tambouriner-verb	marteler	
 lx-tangible-adj	concret	intangible
 lx-taniere-noun	repaire	
+lx-tante-noun	matante	
+lx-tantine-noun	matante	
 lx-tapage-noun	vacarme	silence
 lx-tapageur-adj	bruyant	discret
 lx-tapin-noun	boulot | turbin	
@@ -4929,6 +5000,7 @@ lx-tarif-noun	prix
 lx-tarir-verb	assécher	
 lx-tartarin-noun	vantard	
 lx-tas-noun	amas | monceau	
+lx-tata-noun	tante | matante	
 lx-tater-verb	palper	
 lx-taulier-noun	patron	
 lx-tavernier-noun	aubergiste	
@@ -4937,7 +5009,9 @@ lx-teenager-noun	adolescent
 lx-teigne-noun	mite	
 lx-teigneux-adj	hargneux	
 lx-teinter-verb	colorer	
+lx-teinturier-noun	nettoyeur	
 lx-tele-noun	télévision	
+lx-telecommande-noun	manette	
 lx-temeraire-adj	imprudent	prudent
 lx-temerite-noun	imprudence	prudence
 lx-temperament-noun	caractère	
@@ -4976,6 +5050,7 @@ lx-thailandais-adj	thaï
 lx-theoricien-noun		praticien
 lx-theorie-noun		pratique
 lx-timbrer-verb	affranchir	
+lx-timide-adj	gêné	
 lx-timidement-adv		hardiment
 lx-timore-adj	craintif | timide	audacieux
 lx-tire-au-flanc-noun		bosseur
@@ -4983,6 +5058,7 @@ lx-tirer-verb		pousser
 lx-tissu-noun	étoffe	
 lx-titanesque-adj	colossal | gigantesque	minuscule
 lx-tituber-verb	chanceler	
+lx-toboggan-noun	glissade	
 lx-tolerable-adj	supportable	
 lx-tolerance-noun		intolérance
 lx-tolerant-adj		intolérant
@@ -4990,6 +5066,7 @@ lx-tolerer-verb	supporter
 lx-tombeur-noun	séducteur	
 lx-tome-noun	volume	
 lx-tonique-adj	vivifiant	
+lx-tonton-noun	mononcle	
 lx-tonus-noun	énergie | dynamisme	
 lx-toquer-verb	frapper	
 lx-tordu-adj		droit
@@ -5155,13 +5232,14 @@ lx-verbal-adj	oral	écrit
 lx-verbalement-adv	oralement	
 lx-verdoyant-adj		aride
 lx-vereux-adj	louche | malhonnête	honnête
+lx-verge-noun	yard	
 lx-veridique-adj	vrai	mensonger
 lx-veritable-adj	vrai	faux
 lx-verite-noun		mensonge
 lx-verole-noun	syphilis	
 lx-verrat-noun		truie
 lx-verrouillage-noun		déverrouillage
-lx-verrouiller-verb		déverrouiller
+lx-verrouiller-verb	barrer	déverrouiller
 lx-versant-noun	pente	
 lx-versatile-adj	changeant | inconstant	constant
 lx-vertical-adj		horizontal
@@ -5170,6 +5248,7 @@ lx-vertu-noun		vice
 lx-verve-noun	éloquence	
 lx-vestibule-noun	entrée	
 lx-veston-noun	veste	
+lx-vetement-noun	linge	
 lx-vetir-verb		dévêtir
 lx-vetu-adj	habillé	nu
 lx-vetuste-adj	délabré	neuf
@@ -5180,6 +5259,7 @@ lx-vice-noun		vertu
 lx-vidange-noun		remplissage
 lx-vidanger-verb	vider	remplir
 lx-vide-adj		plein
+lx-vide-grenier-noun	vente de garage	
 lx-vider-verb		remplir
 lx-vie-noun		mort
 lx-vieillir-verb		rajeunir
@@ -5225,6 +5305,7 @@ lx-volte-face-noun	revirement
 lx-voltiger-verb	voleter	
 lx-volumineux-adj	encombrant	
 lx-voluptueux-adj	sensuel	
+lx-vomir-verb	renvoyer	
 lx-vorace-adj	glouton	
 lx-vortex-noun	tourbillon	
 lx-vouer-verb	consacrer	
@@ -5241,6 +5322,7 @@ lx-vulgarite-noun		raffinement
 lx-vulnerabilite-noun	fragilité	
 lx-yang-noun		yin
 lx-yaourt-noun	yogourt	
+lx-yard-noun	verge	
 lx-yogourt-noun	yaourt	
 lx-zele-noun		négligence
 lx-zig-noun	type | gars	

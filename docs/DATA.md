@@ -42,7 +42,7 @@ The tests that enforce this are listed at the end of the page.
 | Practice counts behind the points and stars: passages read; right answers in Le or la, Conjugation, and the three phrase trainers (from 1.0.0-rc.17); and finished rounds of Common mistakes and Situations. Also when each passage was read (`doneAt`, from 2.0.0) | `activity_counts`, `readings_done` tables | `activity` | Yes, from 1.0.0-rc.11 |
 | Today's counts for the routine, and the study days on which the whole routine was done | `activity_counts`, `readings_today`, `routine_days` tables | `activity.routineDays` (the days only) | Yes, from 1.0.0-rc.12 |
 | The study days on which the daily goal was met, for the streak, and the last day they are complete for (`goal_checked`) | `goal_days`, `activity_counts` tables | `activity.goalDays`, `activity.goalDaysThrough` (from 1.0.1) | Yes, from 1.0.1 |
-| The study days on which the routine asked for nothing, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
+| The study days on which the routine asked for nothing, from 2.1.0 also those of a week off, and the last day they are complete for (`rest_checked`) | `rest_days`, `activity_counts` tables | `activity.restDays`, `activity.restDaysThrough` (from 2.0.0) | Yes, from 2.0.0 |
 | Whether progress has been copied to the cards that were split in 2.0.0 (`cards_split`) | `activity_counts` table | `activity.cardsSplit` (from 2.0.0) | Yes, from 2.0.0 |
 | Whether the words asked for before 2.1.0 come before those of a list (`asks_raised`) | `activity_counts` table | `activity.asksRaised` (from 2.1.0) | Yes, from 2.1.0 |
 | When the last restore began (`restored`, from 2.1.0), which tells the next start whether a restore that was cut short had replaced the cards | `activity_counts` table | No | No |
@@ -56,6 +56,7 @@ The tests that enforce this are listed at the end of the page.
 | The date and time of the last reminder it dealt with (`last`, from 2.1.0) | `reminders.xml` (SharedPreferences) | No | No |
 | Whether Android has asked to allow notifications (`asked`, from 2.1.0) | `notifications.xml` (SharedPreferences) | No | No |
 | The words looked up lately, the last one first (`words`, from 2.1.0: a JSON list, each with its `kind`, `Card`, `Grammar`, or `Glossary`, its `word`, a card's id or the term, a glossary word's `gloss`, and `at`, when it was opened, in milliseconds). How long they stay is the setting `look_ups_kept` (`None`, `Week`, or `UntilCleared`) | `looked_up.xml` (SharedPreferences) | No | No |
+| What is written on a page and not saved yet, from 2.1.0 (`drafts`: a JSON list of up to 20, each with its `id`, its `kind`, `Card`, `Text`, `List`, or `Routine`, `of`, the ID of the card or text it changes, `given`, what the page opened with, its `name`, the page's `fields`, `base`, those of the saved card or text it grew from, `changedAt`, in milliseconds, and `left`, whether the learner left the page) | `form_drafts.xml` (SharedPreferences) | No | No |
 | Interface language | Android's own setting from Android 13, `app_language.xml` before | No | No |
 
 ### Earlier versions of the database
@@ -73,6 +74,7 @@ Up to 1.0.0-rc.11, the lesson scores, missed genders, and practice counts were k
 - The sorting history, which only lets the learner undo their last 50 sorts on this device. A restore clears it.
 - Places in texts, a bookmark on this device. A restore or a reset clears them.
 - The list of looked-up words, which is about this device and is no progress. A restore leaves it alone, except that a word whose card is gone leaves the list, then and at each start. A restore leaves its setting alone too. Otherwise a backup made before the learner turned the list off would turn it on again. A reset clears both.
+- The drafts of cards, texts, lists, and routines ([below](#drafts)). The learner hasn't saved them yet, and on another device they would turn up beside what was saved since. A restore leaves them alone, since the page they were written on is still there. A reset clears them.
 - Settings about the device: the installed deck versions, the automatic backup toggle, its folder, the tag in its file names, the time of the last automatic backup, and how long looked-up words are kept.
 
 ### Android's device backup
@@ -163,7 +165,7 @@ A beta adds `-beta` to the folder's name, also when `ouilearn.data` points it el
 | --- | --- |
 | The database, with the same tables and migrations as on Android | `ouilearn.db` |
 | Settings | `settings.preferences_pb`, the same DataStore file as on Android |
-| Sorting history, the lesson opened last with what was picked on Today instead and how many words of each text a beginner knows (from 2.1.0), the choices in Conjugation, Le or la, and the phrase trainers, places in texts, what was shared before setup, what has been said once, and the words looked up | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `told.json`, `looked_up.json`, with the same keys as the Android preferences files |
+| Sorting history, the lesson opened last with what was picked on Today instead and how many words of each text a beginner knows (from 2.1.0), the choices in Conjugation, Le or la, and the phrase trainers, places in texts, what was shared before setup, what has been said once, the words looked up, and the drafts (from 2.1.0) | `triage.json`, `last_activity.json`, `conjugation_practice.json`, `gender_practice.json`, `phrase_practice.json`, `reading_positions.json`, `waiting_texts.json`, `told.json`, `looked_up.json`, `form_drafts.json`, with the same keys as the Android preferences files |
 | Interface language (`tag`, empty for the system's), English spelling (`english`) and whether it has been set up (`set_up`) | `app_language.json` |
 | Window size and place (`window_x`, `window_y`, `window_width`, `window_height`, `window_maximized`), the tray icon (`tray`, on when unset), whether closing the window keeps the app in the tray (`close_to_tray`) and whether the tray notice has been shown (`told_about_tray`) | `desktop.json` |
 | Microsoft Store copy only: whether the one-time offer of daily backups was answered (`answered`); a reset removes it | `backup_offer.json` |
@@ -177,7 +179,7 @@ Backups are the same files on both, so a backup from a phone restores on a compu
 
 ## iPhone and iPad
 
-The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/Application Support/OuiLearn` inside the app, a folder that is included in the device's iCloud and computer backups. It holds `ouilearn.db`, `settings.preferences_pb`, and the small `.json` files, with the names and keys the desktop uses. `looked_up.json` is in a folder of its own there, `device`, which is marked to be left out of the device's backups (`deviceFolder`). Backups are the same files as everywhere else.
+The iPhone and iPad app (see [IOS.md](IOS.md)) keeps the same data in `Library/Application Support/OuiLearn` inside the app, a folder that is included in the device's iCloud and computer backups. It holds `ouilearn.db`, `settings.preferences_pb`, and the small `.json` files, with the names and keys the desktop uses. `looked_up.json` and `form_drafts.json` are in a folder of their own there, `device`, which is marked to be left out of the device's backups (`deviceFolder`). Backups are the same files as everywhere else.
 
 | What | Where |
 | --- | --- |
@@ -271,6 +273,17 @@ The copy and its mark (`cards_split`) are saved in one transaction, so a stop ha
 
 The ID of a kept sentence or verb is made from its page and the French (`keptNoteId`). It is the same on every device, so keeping one twice makes one note.
 
+### Drafts
+
+A card, a text, a list, or a routine's message is saved with a button, so until then it is a draft (`FormDrafts`). It is in a small file and not in the database, where a half-written card would be among the learner's cards.
+
+- The first change is written at once and the next ones after 0.3 seconds. They are also written when the app goes to the background and when it closes.
+- A page opened again goes on with its draft: the one for the same card or text, for the same word or message it opens with, or else the newest. A draft is on one page at a time. A page that the system closed and makes again takes its own draft or none.
+- A draft of a card or text that was saved with other changes since doesn't fill the page. The page shows what is saved, and offers the draft.
+- While its card, text, or list is being saved, which on a full disk waits for room, the draft stays in the file and nothing offers it, or the same card could be added twice (`FormDrafts.saving`). It goes once that is done, even if the page has closed by then. If the app closes first, Today offers it at the next start.
+- It also goes when it is thrown away, and with a reset. One the learner left goes at the next start if its card or text was deleted. The oldest makes room for a 21st, first of those the learner left.
+- `FormDrafts.saveNow` says whether they could be written (`KeyValueStore.isStored`), which the desktop asks before it closes. What couldn't be written, on a full disk say, is tried again every 15 seconds. On Android this file is written with `commit`, since `apply` doesn't tell (`AndroidKeyValueStore.waits`).
+
 ### Two texts of one note
 
 A backup can hold another text of a note than the device it is restored on, and either can be the newer one. `NoteMerge` (core) decides, by the time each text was written (`updatedAt`) and the times of the earlier texts it grew from (`versions`):
@@ -331,7 +344,7 @@ The ID of the note (`note-…`) is also what marks the text as read, keeps the p
 
 ### Restoring, and taking only the notes
 
-The settings are in another file than the cards, so a restore puts the backup's settings beside the learner's first (`restoring`), then replaces the cards in one transaction that also stores the time the restore began (`restored`), and then takes the settings.
+The settings are in another file than the cards, so a restore puts the backup's settings beside the learner's first (`restoring`), then replaces the cards in one transaction that also stores the time the restore began (`restored`), and then takes the settings. Until those are in, the routine and the daily goal are still the ones from before the restore, so `RoutineTracker` records nothing for the backup's days.
 
 If the app is closed in between, the next start compares the two times before any page reads the settings (`SettingsRepository.finishRestore`). When they are the same, the cards are in and the settings are taken. Otherwise the cards never changed, and the settings stay too. If there is no room for the settings then, the app tries again until there is, and what the learner changes meanwhile is saved after them. A device with no room for the restore keeps everything as it was, and the message says so (`RestoreNotSavedException`).
 
@@ -470,7 +483,7 @@ The **activity** object has these fields:
 - `mistakeDrills` and `situationDrills`: finished rounds
 - `goalDays`, from 1.0.1: the study days (epoch days) on which the daily goal was met
 - `goalDaysThrough`, from 1.0.1: the last day that the `goalDays` list is complete for
-- `restDays`, from 2.0.0: the study days (epoch days) on which the routine asked for nothing
+- `restDays`, from 2.0.0: the study days (epoch days) on which the routine asked for nothing, from 2.1.0 also those of a week off
 - `restDaysThrough`, from 2.0.0: the last day that the `restDays` list is complete for
 - `readingDates`, from 2.0.0: when each passage in `readingsDone` was marked read, where that is known
 - `cardsSplit`, from 2.0.0: true once progress has been copied to the cards that were split by region. A backup without it is from before the split, so the copy runs after the restore.
@@ -521,6 +534,10 @@ The mechanics are in [ARCHITECTURE.md](ARCHITECTURE.md#database-room): bump the 
 | `PausedCardsTest` (data) | Today asks once about started cards that an update paused, never about those the learner paused, and keeping them leaves their schedule as it was |
 | `ProgressMergeTest`, `IdChangesTest` (core) | The merge rules and reading `ids.json` |
 | `NoteMergeTest` (core) | Every row of the table for notes, and three devices that write and restore in any order: none loses a text, and none has one twice |
+| `FormDraftsTest` (data) | A draft is there after the app was killed, each page finds its own, nothing is left of what was saved or thrown away, one that is being saved isn't offered, also when its page is left right after Save, and a reset takes them all |
+| `DraftsTest` (desktop) | The app closes over a card, a text, a list, and a routine, and starts again on the same files. A card that was saved otherwise since isn't overwritten |
+| `DraftAgainTest` (Android) | A card, a checked list, and a text from another app are as they were after Android closed the app in the background, and an empty page leaves other drafts alone. A card that waited in its tab has what was written last, and Undo works on a page that was turned |
+| `AndroidKeyValueStoreTest` (Android) | The file of the drafts says when it couldn't be written, and is written once it can be |
 | `NoteDraftsTest` (data) | What is typed while a save fails, or just before the note closes, is saved, and two editors of one note agree |
 | `MyNotesTest` (desktop) | A note written beside a lesson, on a word, or just before the app closes is there again, and Undo brings back one that was emptied |
 | `NotesTest` (data) | Free notes and notes on words are saved, deleted, and put back, and the notes of a backup are taken and taken back |

@@ -17,6 +17,7 @@ import app.ouilearn.core.deck.EntryType
 import app.ouilearn.core.deck.PhraseFamily
 import app.ouilearn.core.text.BrowseSearch
 import app.ouilearn.data.DeckRepository.Companion.CUSTOM_PREFIX
+import app.ouilearn.data.db.EntryRow
 import app.ouilearn.data.db.OuiDatabase
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -28,11 +29,18 @@ import kotlinx.serialization.json.Json
 class SearchTexts internal constructor(private val db: OuiDatabase, kept: KeptLists) {
     private val accentedTexts = kept.list<AccentedSearchTexts>()
     private val explicitMeanings = kept.list<Map<String, ExplicitMeanings>>()
+    private val cardPhrases = kept.list<CardPhrases>()
 
     /** The explicit meanings of the words that have some, by id, for searches with **Show explicit meanings** on. */
     suspend fun explicit(): Map<String, ExplicitMeanings> = explicitMeanings.get {
         db.entries().withExplicit().associate { it.id to ExplicitMeanings(DeckParser.decodeEntry(it.json).explicit) }
     }
+
+    /**
+     * The phrases of [rows], every entry as Browse has it. Kept while their texts stay the same, so opening the
+     * search again or answering a card doesn't read them all once more.
+     */
+    suspend fun phrases(rows: List<EntryRow>): CardPhrases = cardPhrases.get(CardPhrases.fingerprint(rows)) { CardPhrases(rows) }
 
     /**
      * Every entry's search text with its accents, by id, for Browse with **Strict accents in search**

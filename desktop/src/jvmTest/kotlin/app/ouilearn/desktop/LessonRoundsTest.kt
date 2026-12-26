@@ -52,12 +52,16 @@ class LessonRoundsTest : RoundTests() {
         onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText(start))
         press(start)
         waitForIdle()
-        val order = lesson.exercises.indices + missed.sorted()
+        round(lesson.exercises, missed, onAnswered)
+    }
+
+    private fun DesktopComposeUiTest.round(exercises: List<Exercise>, missed: Set<Int>, onAnswered: (place: Int) -> Unit = {}) {
+        val order = exercises.indices + missed.sorted()
         order.forEachIndexed { place, at ->
-            assertTrue(shows("${place + 1} of ${lesson.exercises.size + missed.count { it < place }}"), "question ${place + 1}: ${texts()}")
-            answer(lesson.exercises[at], right = place >= lesson.exercises.size || at !in missed)
+            assertTrue(shows("${place + 1} of ${exercises.size + missed.count { it < place }}"), "question ${place + 1}: ${texts()}")
+            answer(exercises[at], right = place >= exercises.size || at !in missed)
             waitForIdle()
-            assertTrue(shows("Next"), "${lesson.exercises[at]}: ${texts()}")
+            assertTrue(shows("Next"), "${exercises[at]}: ${texts()}")
             onAnswered(place)
             press("Next")
             waitForIdle()
@@ -104,15 +108,79 @@ class LessonRoundsTest : RoundTests() {
             assertEquals(1, texts().count { it == "You asked for the answer" })
             assertEquals(3, texts().count { it.startsWith("You answered: ") })
             assertEquals(4, texts().count { it == "Right when it came back" })
-            assertTrue(shows("Practise again with new sentences"))
+            assertTrue(shows("Practise what you missed"))
+            assertTrue(shows("Another round"))
             assertTrue(shows("Read the lesson"))
-            assertTrue(shows("Done"))
             assertFalse(shows("Next for you"))
             assertEquals(right, container.lessonProgress.records.value.getValue(lesson.id).best.correct)
             // The end page is still there after the system closed the app.
             leaveAndComeBack(closed = true)
-            waitUntil(timeoutMillis = 30_000) { shows("Practise again with new sentences") }
+            waitUntil(timeoutMillis = 30_000) { shows("Practise what you missed") }
             assertEquals(1, texts().count { it == "You asked for the answer" })
+        }
+    }
+
+    @Test
+    fun goingOverWhatWasMissedLeavesTheLessonAsItWas() {
+        val lesson = lesson(plainLesson)
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            practise(lesson, missed = setOf(1, 2, 4, 5))
+            val record = container.lessonProgress.records.value.getValue(lesson.id)
+            val activity = container.activityProgress.export()
+            press("Practise what you missed")
+            waitForIdle()
+            val again = listOf(1, 2, 4, 5).map(lesson.exercises::get)
+            round(again, missed = setOf(0, 3)) { place ->
+                if (place == 1) {
+                    leaveAndComeBack(closed = true)
+                    waitUntil(timeoutMillis = 30_000) { shows("Next") }
+                    assertTrue(shows("2 of 5"), "${texts()}")
+                }
+            }
+            val unfinished = "To finish the lesson, get four in five right in a whole round."
+            assertTrue(shows("2 out of 4") && shows("Right the first time\n$unfinished"), "${texts()}")
+            assertFalse(texts().any { "point" in it }, "${texts()}")
+            // What is still missed can be gone over once more, and after that the lesson goes on as its own round ended.
+            press("Practise what you missed")
+            waitForIdle()
+            round(listOf(again[0], again[3]), missed = emptySet())
+            assertTrue(shows("2 out of 2") && shows("Every one right first time.\n$unfinished"), "${texts()}")
+            assertTrue(shows("Practise again with new sentences") && shows("Read the lesson") && shows("Done"), "${texts()}")
+            assertFalse(shows("Practise what you missed") || shows("Next for you"), "${texts()}")
+            leaveAndComeBack(closed = true)
+            waitUntil(timeoutMillis = 30_000) { shows("2 out of 2") }
+            assertTrue(shows("Practise again with new sentences"), "${texts()}")
+            // The lesson's own rounds count again after it.
+            press("Practise again with new sentences")
+            waitForIdle()
+            assertEquals(record, container.lessonProgress.records.value.getValue(lesson.id))
+            assertEquals(activity, container.activityProgress.export())
+            while (!texts().any { " out of " in it }) {
+                val built = lesson.examples.map { Exercise(ExerciseType.Build, en = it.en, answer = it.fr) }
+                val on = texts().toSet()
+                val asked = (lesson.exercises + built).first { e -> if (e.isChoice) e.choices.all { plain(it) in on } else plain(e.en) in on }
+                answer(asked, right = true)
+                waitForIdle()
+                press("Next")
+                waitForIdle()
+            }
+            assertTrue(container.lessonProgress.records.value.getValue(lesson.id).let { it.runs == record.runs + 1 && it.passed })
+        }
+    }
+
+    @Test
+    fun aLessonWithEveryAnswerMissedIsNotDoneByGoingOverThemAll() {
+        val lesson = lesson(plainLesson)
+        play({ LessonScreen(lesson.id, onBack = {}, onOpenLesson = {}) }) {
+            practise(lesson, missed = lesson.exercises.indices.toSet())
+            assertTrue(shows("0 out of ${lesson.exercises.size}"), "${texts()}")
+            press("Practise what you missed")
+            waitForIdle()
+            round(lesson.exercises, missed = emptySet())
+            assertTrue(shows("${lesson.exercises.size} out of ${lesson.exercises.size}"), "${texts()}")
+            assertTrue(texts().any { it.endsWith("To finish the lesson, get four in five right in a whole round.") }, "${texts()}")
+            assertFalse(container.lessonProgress.records.value.getValue(lesson.id).passed)
+            assertEquals(1, container.lessonProgress.records.value.getValue(lesson.id).runs)
         }
     }
 
@@ -186,7 +254,7 @@ class LessonRoundsTest : RoundTests() {
             assertTrue(shows("One to look at again"))
             waitUntil(timeoutMillis = 30_000) { shows("Start the next lesson") }
             assertTrue(shows("Next for you"))
-            assertTrue(shows("Another round"))
+            assertTrue(shows("Practise what you missed"))
             assertTrue(shows("Done"))
             waitUntil(timeoutMillis = 30_000) { texts().any { it.endsWith("sentences join your cards") } }
             press("Start the next lesson")
@@ -203,8 +271,15 @@ class LessonRoundsTest : RoundTests() {
             waitUntil(timeoutMillis = 30_000) { shows("Next lesson") }
             assertTrue(shows("Start practising"))
             assertTrue(shows("Practise the passé composé"), "${texts()}")
-            assertTrue(shows("Another round"))
+            assertTrue(shows("Practise what you missed"))
             assertFalse(shows("Start the next lesson"))
+            press("Practise what you missed")
+            waitForIdle()
+            round(lesson.exercises.take(1), missed = emptySet())
+            waitUntil(timeoutMillis = 30_000) { shows("Next lesson") }
+            // Two stars can still become three, so another round stands where the misses were.
+            assertTrue(shows("1 out of 1") && shows("Start practising") && shows("Another round"), "${texts()}")
+            assertFalse(shows("Practise what you missed") || texts().any { it.startsWith("To finish the lesson") }, "${texts()}")
         }
     }
 

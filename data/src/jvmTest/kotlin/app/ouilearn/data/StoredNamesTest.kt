@@ -25,8 +25,8 @@ import org.junit.Test
 class StoredNamesTest {
     @Test
     fun preferenceStores() = assertEquals(
-        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts", "told", "looked_up"),
-        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS, AppData.TOLD, AppData.LOOKED_UP),
+        listOf("triage", "conjugation_practice", "phrase_practice", "last_activity", "reading_positions", "gender_practice", "waiting_texts", "told", "looked_up", "form_drafts"),
+        listOf(AppData.TRIAGE, AppData.CONJUGATION, AppData.PHRASES, AppData.LAST_ACTIVITY, AppData.READING_POSITIONS, AppData.GENDER, AppData.WAITING_TEXTS, AppData.TOLD, AppData.LOOKED_UP, AppData.FORM_DRAFTS),
     )
 
     @Test
@@ -47,6 +47,16 @@ class StoredNamesTest {
         assertEquals(
             """[{"kind":"Card","word":"chat","at":1},{"kind":"Glossary","word":"point","gloss":"not at all","at":2}]""",
             Json.encodeToString(listOf(LookedUp(LookedUpKind.Card, "chat", at = 1), LookedUp(LookedUpKind.Glossary, "point", "not at all", 2))),
+        )
+    }
+
+    @Test
+    fun drafts() {
+        assertEquals("drafts", FormDrafts.KEY)
+        assertEquals(listOf("Card", "Text", "List", "Routine"), FormKind.entries.map { it.name })
+        assertEquals(
+            """{"id":"1","kind":"Card","of":"custom:1","given":"chat","name":"chat","fields":{"term":"chat"},"base":{"term":"chats"},"changedAt":2,"left":true}""",
+            Json.encodeToString(FormDraft("1", FormKind.Card, "custom:1", "chat", "chat", mapOf("term" to "chat"), mapOf("term" to "chats"), 2, left = true)),
         )
     }
 

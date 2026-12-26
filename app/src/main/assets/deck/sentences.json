@@ -1,6 +1,6 @@
 {
  "id": "sentences",
- "version": 22,
+ "version": 23,
  "name": "OuiLearn sentences from lessons and Common mistakes",
  "license": "CC BY-SA 4.0",
  "entries": [
@@ -12567,6 +12567,115 @@
    "unlisted": true
   },
   {
+   "id": "ls-c1-cause-shades-il-est-parti-tot-sous-pretexte",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il est parti tôt sous prétexte qu'il avait mal à la tête.",
+   "en": [
+    "He left early, using a headache as an excuse."
+   ],
+   "synonyms": [
+    {
+     "term": "Il est parti tôt sous prétexte d'avoir mal à la tête."
+    }
+   ],
+   "notes": "« Parce que » would simply give the reason. « Sous prétexte que » says you don't quite believe it.",
+   "tags": [
+    "c1-cause-shades"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-cause-shades-a-force-de-repeter-elle-connait",
+   "type": "sentence",
+   "level": "C1",
+   "term": "À force de répéter, elle connaît son texte par cœur.",
+   "en": [
+    "She has rehearsed so much that she knows her lines by heart."
+   ],
+   "synonyms": [
+    {
+     "term": "À force de répéter, elle sait son texte par cœur."
+    }
+   ],
+   "tags": [
+    "c1-cause-shades"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-cause-shades-ce-n-est-pas-que-ce",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Ce n'est pas que ce soit difficile, mais c'est long.",
+   "en": [
+    "It's not that it's difficult, but it takes a long time."
+   ],
+   "tags": [
+    "c1-cause-shades"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-cause-shades-c-est-d-autant-plus-surprenant",
+   "type": "sentence",
+   "level": "C1",
+   "term": "C'est d'autant plus surprenant qu'il n'avait rien dit.",
+   "en": [
+    "It's all the more surprising because he hadn't said anything."
+   ],
+   "tags": [
+    "c1-cause-shades"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-cause-shades-il-a-ete-condamne-pour-avoir",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il a été condamné pour avoir volé un tableau.",
+   "en": [
+    "He was convicted of stealing a painting."
+   ],
+   "synonyms": [
+    {
+     "term": "Il a été condamné pour le vol d'un tableau."
+    },
+    {
+     "term": "Il a été reconnu coupable d'avoir volé un tableau."
+    }
+   ],
+   "tags": [
+    "c1-cause-shades"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-cause-shades-faute-d-avoir-reserve-nous-avons",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Faute d'avoir réservé, nous avons mangé debout.",
+   "en": [
+    "As we hadn't booked, we ate standing up."
+   ],
+   "synonyms": [
+    {
+     "term": "Comme nous n'avions pas réservé, nous avons mangé debout."
+    },
+    {
+     "term": "Comme on n'avait pas réservé, on a mangé debout."
+    },
+    {
+     "term": "N'ayant pas réservé, nous avons mangé debout."
+    }
+   ],
+   "notes": "« Faute de » says that something was missing or wasn't done.",
+   "tags": [
+    "c1-cause-shades"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-c1-essay-on-peut-se-demander-dans-quelle",
    "type": "sentence",
    "level": "C1",
@@ -12733,6 +12842,126 @@
    "unlisted": true
   },
   {
+   "id": "ls-c1-synthesis-les-deux-documents-abordent-la-question",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Les deux documents abordent la question du télétravail.",
+   "en": [
+    "Both documents deal with the question of remote work."
+   ],
+   "synonyms": [
+    {
+     "term": "Les deux documents traitent de la question du télétravail."
+    }
+   ],
+   "tags": [
+    "c1-synthesis"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-synthesis-selon-le-premier-article-la-mesure",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Selon le premier article, la mesure est un succès.",
+   "en": [
+    "According to the first article, the measure is a success."
+   ],
+   "synonyms": [
+    {
+     "term": "D'après le premier article, la mesure est un succès."
+    }
+   ],
+   "tags": [
+    "c1-synthesis"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-synthesis-le-second-texte-est-plus-nuance",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Le second texte est plus nuancé.",
+   "en": [
+    "The second text takes a more balanced view."
+   ],
+   "synonyms": [
+    {
+     "term": "Le deuxième texte est plus nuancé."
+    }
+   ],
+   "notes": "« Second » is usual when there are only two.",
+   "tags": [
+    "c1-synthesis"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-synthesis-les-deux-auteurs-s-accordent-sur",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Les deux auteurs s'accordent sur un point.",
+   "en": [
+    "The two authors agree on one point."
+   ],
+   "synonyms": [
+    {
+     "term": "Les deux auteurs sont d'accord sur un point."
+    },
+    {
+     "term": "Les deux auteurs s'entendent sur un point."
+    },
+    {
+     "term": "Les deux auteurs se rejoignent sur un point."
+    },
+    {
+     "term": "Les deux auteurs tombent d'accord sur un point."
+    },
+    {
+     "term": "Les deux auteures s'accordent sur un point."
+    },
+    {
+     "term": "Les deux autrices s'accordent sur un point."
+    },
+    {
+     "term": "Les deux auteures sont d'accord sur un point."
+    },
+    {
+     "term": "Les deux autrices sont d'accord sur un point."
+    }
+   ],
+   "tags": [
+    "c1-synthesis"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-synthesis-leurs-avis-divergent-sur-les-causes",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Leurs avis divergent sur les causes.",
+   "en": [
+    "Their views differ on the causes."
+   ],
+   "tags": [
+    "c1-synthesis"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-synthesis-l-un-insiste-sur-le-cout",
+   "type": "sentence",
+   "level": "C1",
+   "term": "L'un insiste sur le coût, l'autre sur les bénéfices.",
+   "en": [
+    "One stresses the cost, the other the benefits."
+   ],
+   "tags": [
+    "c1-synthesis"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-c1-slang-c-est-ouf",
    "type": "sentence",
    "level": "C1",
@@ -12851,6 +13080,136 @@
    "notes": "Casual, all ages.",
    "tags": [
     "c1-slang"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adjective-place-c-est-un-ancien-hopital-transforme",
+   "type": "sentence",
+   "level": "C1",
+   "term": "C'est un ancien hôpital transformé en hôtel.",
+   "en": [
+    "It's a former hospital that has been turned into a hotel."
+   ],
+   "synonyms": [
+    {
+     "term": "C'est un ancien hôpital reconverti en hôtel."
+    }
+   ],
+   "tags": [
+    "c1-adjective-place"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adjective-place-elle-a-enfin-sa-propre-chambre",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Elle a enfin sa propre chambre.",
+   "en": [
+    "She finally has her own room."
+   ],
+   "tags": [
+    "c1-adjective-place"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adjective-place-le-pauvre-homme-a-tout-perdu",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Le pauvre homme a tout perdu.",
+   "en": [
+    "The poor man has lost everything."
+   ],
+   "notes": "You feel sorry for him. « Un homme pauvre » has little money.",
+   "tags": [
+    "c1-adjective-place"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adjective-place-nous-avons-de-bons-amis-a",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Nous avons de bons amis à Québec.",
+   "en": [
+    "We have good friends in Quebec City."
+   ],
+   "synonyms": [
+    {
+     "term": "Nous avons de bonnes amies à Québec."
+    }
+   ],
+   "tags": [
+    "c1-adjective-place"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adjective-place-c-est-une-simple-formalite",
+   "type": "sentence",
+   "level": "C1",
+   "term": "C'est une simple formalité.",
+   "en": [
+    "It's just a formality."
+   ],
+   "synonyms": [
+    {
+     "term": "Ce n'est qu'une formalité."
+    },
+    {
+     "term": "C'est juste une formalité."
+    }
+   ],
+   "notes": "« Une formalité simple » would be an easy one.",
+   "tags": [
+    "c1-adjective-place"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-adjective-place-un-seul-temoin-a-parle",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Un seul témoin a parlé.",
+   "en": [
+    "Only one witness spoke."
+   ],
+   "synonyms": [
+    {
+     "term": "Un témoin seulement a parlé."
+    },
+    {
+     "term": "Seul un témoin a parlé."
+    },
+    {
+     "term": "Il n'y a qu'un témoin qui a parlé."
+    },
+    {
+     "term": "Il n'y a qu'un témoin qui ait parlé."
+    },
+    {
+     "term": "Un seul témoin s'est exprimé."
+    },
+    {
+     "term": "Il n'y a qu'un seul témoin qui a parlé."
+    },
+    {
+     "term": "Il n'y a qu'un seul témoin qui ait parlé."
+    },
+    {
+     "term": "Un seul témoin a pris la parole."
+    },
+    {
+     "term": "Seulement un témoin a parlé."
+    },
+    {
+     "term": "Un seul témoin parla."
+    }
+   ],
+   "tags": [
+    "c1-adjective-place"
    ],
    "unlisted": true
   },
@@ -13119,6 +13478,155 @@
    "unlisted": true
   },
   {
+   "id": "ls-c1-verb-prepositions-je-tiens-beaucoup-a-cette-vieille",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Je tiens beaucoup à cette vieille montre.",
+   "en": [
+    "I'm very attached to this old watch."
+   ],
+   "synonyms": [
+    {
+     "term": "Je suis très attaché à cette vieille montre."
+    },
+    {
+     "term": "Je suis très attachée à cette vieille montre."
+    }
+   ],
+   "tags": [
+    "c1-verb-prepositions"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-verb-prepositions-elle-tient-de-sa-grand-mere",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Elle tient de sa grand-mère.",
+   "en": [
+    "She takes after her grandmother."
+   ],
+   "tags": [
+    "c1-verb-prepositions"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-verb-prepositions-on-ne-manque-de-rien-ici",
+   "type": "sentence",
+   "level": "C1",
+   "term": "On ne manque de rien ici.",
+   "en": [
+    "We have everything we need here."
+   ],
+   "synonyms": [
+    {
+     "term": "On ne manque ici de rien."
+    },
+    {
+     "term": "Nous ne manquons de rien ici."
+    },
+    {
+     "term": "Ici, on ne manque de rien."
+    },
+    {
+     "term": "Nous avons tout ce qu'il nous faut ici."
+    },
+    {
+     "term": "On a tout ce qu'il nous faut ici."
+    }
+   ],
+   "tags": [
+    "c1-verb-prepositions"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-verb-prepositions-il-a-manque-a-sa-parole",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il a manqué à sa parole.",
+   "en": [
+    "He broke his word."
+   ],
+   "synonyms": [
+    {
+     "term": "Il n'a pas tenu parole."
+    },
+    {
+     "term": "Il n'a pas tenu sa parole."
+    }
+   ],
+   "tags": [
+    "c1-verb-prepositions"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-verb-prepositions-cette-chaise-me-sert-de-table",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Cette chaise me sert de table de nuit.",
+   "en": [
+    "I use this chair as a bedside table."
+   ],
+   "tags": [
+    "c1-verb-prepositions"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-verb-prepositions-a-quoi-sert-ce-bouton",
+   "type": "sentence",
+   "level": "C1",
+   "term": "À quoi sert ce bouton ?",
+   "en": [
+    "What's this button for?"
+   ],
+   "synonyms": [
+    {
+     "term": "Ce bouton sert à quoi ?"
+    },
+    {
+     "term": "À quoi ce bouton sert-il ?"
+    },
+    {
+     "term": "À quoi est-ce que ce bouton sert ?"
+    },
+    {
+     "term": "À quoi est-ce que sert ce bouton ?"
+    },
+    {
+     "term": "Il sert à quoi, ce bouton ?"
+    },
+    {
+     "term": "Ça sert à quoi, ce bouton ?"
+    },
+    {
+     "term": "À quoi ça sert, ce bouton ?"
+    },
+    {
+     "term": "À quoi il sert, ce bouton ?"
+    },
+    {
+     "term": "Ce bouton, il sert à quoi ?"
+    },
+    {
+     "term": "Ce bouton, ça sert à quoi ?"
+    },
+    {
+     "term": "C'est pour quoi, ce bouton ?"
+    },
+    {
+     "term": "Ce bouton, c'est pour quoi ?"
+    }
+   ],
+   "tags": [
+    "c1-verb-prepositions"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-c1-feedback-votre-rapport-est-tres-complet-je",
    "type": "sentence",
    "level": "C1",
@@ -13221,6 +13729,158 @@
    ],
    "tags": [
     "c1-feedback"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-collocations-nous-avons-commis-une-erreur",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Nous avons commis une erreur.",
+   "en": [
+    "We made a mistake."
+   ],
+   "synonyms": [
+    {
+     "term": "Nous avons fait une erreur."
+    },
+    {
+     "term": "On a fait une erreur."
+    },
+    {
+     "term": "On a commis une erreur."
+    },
+    {
+     "term": "Nous avons fait une faute."
+    },
+    {
+     "term": "On a fait une faute."
+    },
+    {
+     "term": "Nous avons commis une faute."
+    },
+    {
+     "term": "On a commis une faute."
+    },
+    {
+     "term": "On s'est trompés."
+    },
+    {
+     "term": "On s'est trompé."
+    },
+    {
+     "term": "On s'est trompées."
+    },
+    {
+     "term": "Nous nous sommes trompés."
+    },
+    {
+     "term": "Nous nous sommes trompées."
+    },
+    {
+     "term": "Nous avons fait erreur."
+    },
+    {
+     "term": "On a fait erreur."
+    }
+   ],
+   "tags": [
+    "c1-collocations"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-collocations-il-est-temps-de-dresser-un",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il est temps de dresser un bilan.",
+   "en": [
+    "It's time to take stock."
+   ],
+   "synonyms": [
+    {
+     "term": "Il est temps de dresser le bilan."
+    },
+    {
+     "term": "Il est temps de faire un bilan."
+    },
+    {
+     "term": "Il est temps de faire le bilan."
+    },
+    {
+     "term": "Il est temps de faire le point."
+    }
+   ],
+   "tags": [
+    "c1-collocations"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-collocations-son-discours-a-suscite-de-vives",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Son discours a suscité de vives réactions.",
+   "en": [
+    "His speech provoked strong reactions."
+   ],
+   "synonyms": [
+    {
+     "term": "Son discours a provoqué de vives réactions."
+    }
+   ],
+   "tags": [
+    "c1-collocations"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-collocations-elle-a-releve-le-defi",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Elle a relevé le défi.",
+   "en": [
+    "She rose to the challenge."
+   ],
+   "tags": [
+    "c1-collocations"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-collocations-il-reste-des-lacunes-a-combler",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il reste des lacunes à combler.",
+   "en": [
+    "There are still gaps to fill."
+   ],
+   "tags": [
+    "c1-collocations"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-collocations-deux-passagers-sont-grievement-blesses",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Deux passagers sont grièvement blessés.",
+   "en": [
+    "Two passengers are seriously injured."
+   ],
+   "synonyms": [
+    {
+     "term": "Deux passagères sont grièvement blessées."
+    },
+    {
+     "term": "Deux passagers sont gravement blessés."
+    },
+    {
+     "term": "Deux passagères sont gravement blessées."
+    }
+   ],
+   "tags": [
+    "c1-collocations"
    ],
    "unlisted": true
   },
@@ -13333,6 +13993,139 @@
    ],
    "tags": [
     "c1-adverb-phrases"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-time-clauses-rentrons-avant-qu-il-ne-pleuve",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Rentrons avant qu'il ne pleuve.",
+   "en": [
+    "Let's go home before it rains."
+   ],
+   "synonyms": [
+    {
+     "term": "Rentrons avant qu'il pleuve."
+    }
+   ],
+   "notes": "This « ne » isn't negative, and you can leave it out.",
+   "tags": [
+    "c1-time-clauses"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-time-clauses-j-ai-attendu-jusqu-a-ce",
+   "type": "sentence",
+   "level": "C1",
+   "term": "J'ai attendu jusqu'à ce qu'elle réponde.",
+   "en": [
+    "I waited until she answered."
+   ],
+   "synonyms": [
+    {
+     "term": "J'ai attendu qu'elle réponde."
+    },
+    {
+     "term": "J'ai attendu jusqu'à ce qu'elle ait répondu."
+    },
+    {
+     "term": "J'ai attendu qu'elle ait répondu."
+    },
+    {
+     "term": "J'ai patienté jusqu'à ce qu'elle réponde."
+    },
+    {
+     "term": "J'ai attendu jusqu'au moment où elle a répondu."
+    },
+    {
+     "term": "J'attendis qu'elle réponde."
+    },
+    {
+     "term": "J'attendis jusqu'à ce qu'elle réponde."
+    }
+   ],
+   "tags": [
+    "c1-time-clauses"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-time-clauses-tant-que-tu-seras-la-tout",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Tant que tu seras là, tout ira bien.",
+   "en": [
+    "As long as you're here, all will be well."
+   ],
+   "synonyms": [
+    {
+     "term": "Tant que vous serez là, tout ira bien."
+    }
+   ],
+   "tags": [
+    "c1-time-clauses"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-time-clauses-a-mesure-que-le-temps-passe",
+   "type": "sentence",
+   "level": "C1",
+   "term": "À mesure que le temps passe, l'espoir diminue.",
+   "en": [
+    "As time goes by, hope fades."
+   ],
+   "synonyms": [
+    {
+     "term": "Au fur et à mesure que le temps passe, l'espoir diminue."
+    }
+   ],
+   "tags": [
+    "c1-time-clauses"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-time-clauses-d-ici-a-ce-qu-il",
+   "type": "sentence",
+   "level": "C1",
+   "term": "D'ici à ce qu'il réponde, on aura trouvé une solution.",
+   "en": [
+    "By the time he answers, we'll have found a solution."
+   ],
+   "synonyms": [
+    {
+     "term": "D'ici à ce qu'il réponde, nous aurons trouvé une solution."
+    }
+   ],
+   "tags": [
+    "c1-time-clauses"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-time-clauses-sitot-arrives-ils-se-sont-mis",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Sitôt arrivés, ils se sont mis au travail.",
+   "en": [
+    "As soon as they arrived, they set to work."
+   ],
+   "synonyms": [
+    {
+     "term": "Sitôt arrivées, elles se sont mises au travail."
+    },
+    {
+     "term": "Dès leur arrivée, ils se sont mis au travail."
+    },
+    {
+     "term": "Dès qu'ils sont arrivés, ils se sont mis au travail."
+    }
+   ],
+   "tags": [
+    "c1-time-clauses"
    ],
    "unlisted": true
   },
@@ -13536,6 +14329,134 @@
    ],
    "tags": [
     "b2-weather-colour-idioms"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-english-words-il-portait-un-smoking-et-un",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Il portait un smoking et un nœud papillon.",
+   "en": [
+    "He was wearing a dinner jacket and a bow tie."
+   ],
+   "notes": "« Un smoking » is a tuxedo. In English, the word means something else.",
+   "tags": [
+    "c1-english-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-english-words-elle-s-est-fait-faire-un",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Elle s'est fait faire un brushing.",
+   "en": [
+    "She had a blow-dry."
+   ],
+   "tags": [
+    "c1-english-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-english-words-la-reunion-de-lundi-est-annulee",
+   "type": "sentence",
+   "level": "C1",
+   "term": "La réunion de lundi est annulée.",
+   "en": [
+    "Monday's meeting has been cancelled."
+   ],
+   "synonyms": [
+    {
+     "term": "La réunion de lundi a été annulée."
+    },
+    {
+     "term": "On a annulé la réunion de lundi."
+    },
+    {
+     "term": "Ils ont annulé la réunion de lundi."
+    },
+    {
+     "term": "La réunion de lundi vient d'être annulée."
+    },
+    {
+     "term": "La rencontre de lundi a été annulée."
+    },
+    {
+     "term": "La rencontre de lundi est annulée."
+    },
+    {
+     "term": "La réunion du lundi a été annulée."
+    },
+    {
+     "term": "La réunion du lundi est annulée."
+    }
+   ],
+   "tags": [
+    "c1-english-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-english-words-nous-mettrons-l-accent-sur-la",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Nous mettrons l'accent sur la qualité.",
+   "en": [
+    "We'll put the emphasis on quality."
+   ],
+   "synonyms": [
+    {
+     "term": "On mettra l'accent sur la qualité."
+    }
+   ],
+   "tags": [
+    "c1-english-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-english-words-le-bogue-a-ete-corrige-hier",
+   "type": "sentence",
+   "level": "C1",
+   "term": "Le bogue a été corrigé hier.",
+   "en": [
+    "The bug was fixed yesterday."
+   ],
+   "synonyms": [
+    {
+     "term": "Le bug a été corrigé hier."
+    }
+   ],
+   "notes": "« Un bug » is common in France. « Un bogue » is the recommended form in both France and Québec.",
+   "tags": [
+    "c1-english-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c1-english-words-j-ai-rate-une-belle-occasion",
+   "type": "sentence",
+   "level": "C1",
+   "term": "J'ai raté une belle occasion.",
+   "en": [
+    "I missed a great opportunity."
+   ],
+   "synonyms": [
+    {
+     "term": "J'ai manqué une belle occasion."
+    },
+    {
+     "term": "J'ai raté une belle opportunité."
+    },
+    {
+     "term": "J'ai manqué une belle opportunité."
+    }
+   ],
+   "notes": "« Opportunité » is common in this sense, but it's sometimes criticised as English.",
+   "tags": [
+    "c1-english-words"
    ],
    "unlisted": true
   },
@@ -14063,6 +14984,125 @@
    "unlisted": true
   },
   {
+   "id": "ls-c2-hard-agreement-la-plupart-des-invites-sont-deja",
+   "type": "sentence",
+   "level": "C2",
+   "term": "La plupart des invités sont déjà partis.",
+   "en": [
+    "Most of the guests have already left."
+   ],
+   "synonyms": [
+    {
+     "term": "La plupart des invités sont partis déjà."
+    },
+    {
+     "term": "La plupart des invitées sont déjà parties."
+    },
+    {
+     "term": "La plupart des convives sont déjà partis."
+    },
+    {
+     "term": "La majorité des invités sont déjà partis."
+    },
+    {
+     "term": "La majorité des invités est déjà partie."
+    },
+    {
+     "term": "La plupart des invités s'en sont déjà allés."
+    }
+   ],
+   "tags": [
+    "c2-hard-agreement"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-hard-agreement-plus-d-un-lecteur-s-y",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Plus d'un lecteur s'y est trompé.",
+   "en": [
+    "More than one reader has been caught out."
+   ],
+   "synonyms": [
+    {
+     "term": "Plus d'une lectrice s'y est trompée."
+    }
+   ],
+   "tags": [
+    "c2-hard-agreement"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-hard-agreement-moins-de-deux-heures-ont-suffi",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Moins de deux heures ont suffi.",
+   "en": [
+    "Less than two hours was enough."
+   ],
+   "tags": [
+    "c2-hard-agreement"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-hard-agreement-ni-le-froid-ni-la-pluie",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Ni le froid ni la pluie ne les arrêtent.",
+   "en": [
+    "Neither the cold nor the rain stops them."
+   ],
+   "synonyms": [
+    {
+     "term": "Ni la pluie ni le froid ne les arrêtent."
+    }
+   ],
+   "tags": [
+    "c2-hard-agreement"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-hard-agreement-c-est-une-des-lettres-qui",
+   "type": "sentence",
+   "level": "C2",
+   "term": "C'est une des lettres qui ont disparu.",
+   "en": [
+    "It's one of the letters that went missing."
+   ],
+   "synonyms": [
+    {
+     "term": "C'est l'une des lettres qui ont disparu."
+    }
+   ],
+   "notes": "Several letters went missing, so the verb is plural.",
+   "tags": [
+    "c2-hard-agreement"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-hard-agreement-elles-se-sont-succede-a-la",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Elles se sont succédé à la tête de l'entreprise.",
+   "en": [
+    "They ran the company one after the other."
+   ],
+   "synonyms": [
+    {
+     "term": "Ils se sont succédé à la tête de l'entreprise."
+    }
+   ],
+   "tags": [
+    "c2-hard-agreement"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-c2-precise-words-la-conjoncture-economique-est-difficile",
    "type": "sentence",
    "level": "C2",
@@ -14349,6 +15389,105 @@
    "unlisted": true
   },
   {
+   "id": "ls-c2-speech-mesdames-messieurs-je-vous-remercie-d",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Mesdames, Messieurs, je vous remercie d'être venus si nombreux.",
+   "en": [
+    "Ladies and gentlemen, thank you all for coming in such numbers."
+   ],
+   "tags": [
+    "c2-speech"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-speech-j-ai-l-honneur-d-ouvrir",
+   "type": "sentence",
+   "level": "C2",
+   "term": "J'ai l'honneur d'ouvrir cette cérémonie.",
+   "en": [
+    "It is my honour to open this ceremony."
+   ],
+   "tags": [
+    "c2-speech"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-speech-je-tiens-a-saluer-le-travail",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Je tiens à saluer le travail de toute l'équipe.",
+   "en": [
+    "I would like to pay tribute to the work of the whole team."
+   ],
+   "tags": [
+    "c2-speech"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-speech-ayons-une-pensee-pour-ceux-qui",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Ayons une pensée pour ceux qui nous ont quittés.",
+   "en": [
+    "Let us remember those who are no longer with us."
+   ],
+   "synonyms": [
+    {
+     "term": "Ayons une pensée pour ceux qui nous ont quittées."
+    }
+   ],
+   "tags": [
+    "c2-speech"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-speech-qui-aurait-cru-que-nous-serions",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Qui aurait cru que nous serions ici ce soir ?",
+   "en": [
+    "Who would have thought we'd be here tonight?"
+   ],
+   "synonyms": [
+    {
+     "term": "Qui aurait cru que nous serions ce soir ici ?"
+    },
+    {
+     "term": "Qui aurait cru qu'on serait ici ce soir ?"
+    },
+    {
+     "term": "Qui aurait pensé que nous serions ici ce soir ?"
+    }
+   ],
+   "tags": [
+    "c2-speech"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-speech-levons-nos-verres-a-votre-avenir",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Levons nos verres à votre avenir !",
+   "en": [
+    "Let's raise our glasses to your future!"
+   ],
+   "synonyms": [
+    {
+     "term": "Levons nos verres à ton avenir !"
+    }
+   ],
+   "tags": [
+    "c2-speech"
+   ],
+   "unlisted": true
+  },
+  {
    "id": "ls-c2-famous-lines-paris-vaut-bien-une-messe",
    "type": "sentence",
    "level": "C2",
@@ -14437,6 +15576,134 @@
    "notes": "Québec's motto, found on its licence plates.",
    "tags": [
     "c2-famous-lines"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-no-article-il-a-repondu-avec-patience-a",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Il a répondu avec patience à toutes nos questions.",
+   "en": [
+    "He patiently answered all our questions."
+   ],
+   "synonyms": [
+    {
+     "term": "Il a répondu à toutes nos questions avec patience."
+    }
+   ],
+   "tags": [
+    "c2-no-article"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-no-article-elle-a-ecoute-avec-une-patience",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Elle a écouté avec une patience infinie.",
+   "en": [
+    "She listened with endless patience."
+   ],
+   "tags": [
+    "c2-no-article"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-no-article-ils-sont-partis-sans-bruit",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Ils sont partis sans bruit.",
+   "en": [
+    "They left without a sound."
+   ],
+   "synonyms": [
+    {
+     "term": "Ils sont partis sans faire de bruit."
+    },
+    {
+     "term": "Elles sont parties sans bruit."
+    },
+    {
+     "term": "Elles sont parties sans faire de bruit."
+    },
+    {
+     "term": "Ils sont partis sans un bruit."
+    },
+    {
+     "term": "Elles sont parties sans un bruit."
+    },
+    {
+     "term": "Ils sont partis en silence."
+    },
+    {
+     "term": "Elles sont parties en silence."
+    },
+    {
+     "term": "Ils partirent sans bruit."
+    },
+    {
+     "term": "Elles partirent sans bruit."
+    }
+   ],
+   "tags": [
+    "c2-no-article"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-no-article-elle-s-entraine-trois-fois-par",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Elle s'entraîne trois fois par semaine.",
+   "en": [
+    "She trains three times a week."
+   ],
+   "tags": [
+    "c2-no-article"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-no-article-quebec-capitale-de-la-province-a",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Québec, capitale de la province, a été fondée en 1608.",
+   "en": [
+    "Quebec City, the capital of the province, was founded in 1608."
+   ],
+   "synonyms": [
+    {
+     "term": "Québec, la capitale de la province, a été fondée en 1608."
+    },
+    {
+     "term": "La ville de Québec, capitale de la province, a été fondée en 1608."
+    },
+    {
+     "term": "Québec, capitale de la province, a été fondé en 1608."
+    }
+   ],
+   "tags": [
+    "c2-no-article"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-no-article-il-a-pris-conge-sans-dire",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Il a pris congé sans dire un mot.",
+   "en": [
+    "He took his leave without a word."
+   ],
+   "synonyms": [
+    {
+     "term": "Il a pris congé sans un mot."
+    }
+   ],
+   "tags": [
+    "c2-no-article"
    ],
    "unlisted": true
   },
@@ -14535,6 +15802,115 @@
    "register": "soutenu",
    "tags": [
     "c2-one-phrase-words"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-free-indirect-elle-relut-la-lettre-qu-allait",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Elle relut la lettre. Qu'allait-elle répondre ?",
+   "en": [
+    "She read the letter again. What was she going to answer?"
+   ],
+   "synonyms": [
+    {
+     "term": "Elle a relu la lettre. Qu'allait-elle répondre ?"
+    }
+   ],
+   "tags": [
+    "c2-free-indirect"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-free-indirect-il-soupira-decidement-rien-ne-marchait",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Il soupira. Décidément, rien ne marchait aujourd'hui !",
+   "en": [
+    "He sighed. Nothing was going right today, was it!"
+   ],
+   "tags": [
+    "c2-free-indirect"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-free-indirect-elle-hesita-demain-il-serait-trop",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Elle hésita : demain, il serait trop tard.",
+   "en": [
+    "She hesitated. Tomorrow would be too late."
+   ],
+   "tags": [
+    "c2-free-indirect"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-free-indirect-ne-en-1802-victor-hugo-mourra",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Né en 1802, Victor Hugo mourra en 1885.",
+   "en": [
+    "Born in 1802, Victor Hugo died in 1885."
+   ],
+   "synonyms": [
+    {
+     "term": "Né en 1802, Victor Hugo est mort en 1885."
+    },
+    {
+     "term": "Né en 1802, Victor Hugo mourut en 1885."
+    },
+    {
+     "term": "Né en 1802, Victor Hugo meurt en 1885."
+    }
+   ],
+   "notes": "A « futur historique »: the historian looks ahead from 1802.",
+   "tags": [
+    "c2-free-indirect"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-free-indirect-dix-ans-plus-tard-elle-deviendra",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Dix ans plus tard, elle deviendra ministre.",
+   "en": [
+    "Ten years later, she would become a minister."
+   ],
+   "synonyms": [
+    {
+     "term": "Dix ans plus tard, elle deviendrait ministre."
+    }
+   ],
+   "tags": [
+    "c2-free-indirect"
+   ],
+   "unlisted": true
+  },
+  {
+   "id": "ls-c2-free-indirect-le-lendemain-il-quittait-la-ville",
+   "type": "sentence",
+   "level": "C2",
+   "term": "Le lendemain, il quittait la ville pour toujours.",
+   "en": [
+    "The next day, he left the town for ever."
+   ],
+   "synonyms": [
+    {
+     "term": "Le lendemain, il quitta la ville pour toujours."
+    },
+    {
+     "term": "Le lendemain, il a quitté la ville pour toujours."
+    }
+   ],
+   "notes": "An « imparfait narratif »: one finished event, told as if you were watching it.",
+   "tags": [
+    "c2-free-indirect"
    ],
    "unlisted": true
   },

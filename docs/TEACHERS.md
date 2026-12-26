@@ -29,8 +29,8 @@ OuiLearn is a free app for English speakers learning French, from beginner to ad
 | Page | What is there |
 | --- | --- |
 | Today | The cards to review, the student's routine, and practice |
-| Learn | 140+ short lessons, 150+ texts to read, and practice for verbs, genders, listening, and expressions |
-| Browse | The dictionary, 25 topics, and more than 70 points of grammar |
+| Learn | 150+ short lessons, 150+ texts to read, and practice for verbs, genders, listening, and expressions |
+| Browse | The dictionary, 25 topics, and more than 80 points of grammar |
 | Progress | Words known, days studied, and finished lessons and texts |
 | Settings | The language of the app, the French to learn, reminders, and accessibility |
 
@@ -151,7 +151,8 @@ Open the routine and choose **Share this routine** at the top. The message has y
 | The class falls behind | Tell students which week to use. Nothing changes until they choose it |
 | A student joins late | Send the same message |
 | A student has two courses | They use the routine of one, and add the most important steps of the other to it. One routine is in use at a time |
-| There is a holiday | Leave the week without steps. Students keep the routine they have, and a day of it they miss ends their days in a row |
+| There is a holiday | Leave the week without steps, and give it its date. One line is enough for a holiday of several weeks, which lasts until the date of the next line. Its days are rest days: they neither break nor add to the days in a row that a student has done the routine, and reminders of the routine stay quiet. This needs OuiLearn 2.1.0 or later |
+| A week turns out to be off after it has begun | Take its steps out and share the week again. It counts as off from the day a student pastes it, and a day missed before that stays missed |
 | You teach the course again next year | Ask for the same routines with new dates |
 
 A routine stays a suggestion. A student's level, daily goal, and new cards a day don't change, and their earlier routine is kept. Lessons and texts they have already done are marked as done. Each student sees the steps in the language of their own app.

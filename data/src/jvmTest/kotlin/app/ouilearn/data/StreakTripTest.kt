@@ -202,6 +202,7 @@ class StreakTripTest {
         app.beforeRestore()
         progress.replacing { progress.activity.replace(BackupActivity(goalDays = listOf(today), goalDaysThrough = today - 1)) }
         db.reviews().delete(last)
+        app.afterRestore()
         app.sees { it.reviewed == 1 }
         assertTrue(met)
     }

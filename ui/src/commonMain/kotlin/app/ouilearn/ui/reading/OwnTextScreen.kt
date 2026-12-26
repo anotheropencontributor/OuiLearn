@@ -47,6 +47,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -77,6 +78,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import androidx.lifecycle.viewModelScope
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.deck.Region
+import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.reading.OwnText
 import app.ouilearn.core.reading.OwnTextForm
 import app.ouilearn.core.reading.ReadingLibrary
@@ -85,9 +87,11 @@ import app.ouilearn.core.reading.SharedText
 import app.ouilearn.core.routine.RoutineCode
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.data.DataServices
-import app.ouilearn.ui.AskBeforeLeaving
+import app.ouilearn.data.FormKind
+import app.ouilearn.ui.DraftBar
+import app.ouilearn.ui.FormKeeper
+import app.ouilearn.ui.Written
 import app.ouilearn.ui.components.BarTitle
-import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.ErrorButtons
 import app.ouilearn.ui.components.LazyScrollCueBox
 import app.ouilearn.ui.components.LevelChips
@@ -116,20 +120,17 @@ import app.ouilearn.ui.components.tabLeavesField
 import app.ouilearn.ui.notes.LocalOpenNotes
 import app.ouilearn.ui.platform.BackHandler
 import app.ouilearn.ui.platform.hasHardwareKeyboard
+import app.ouilearn.ui.rememberKeeping
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.action_back
-import app.ouilearn.ui.res.action_cancel
 import app.ouilearn.ui.res.action_close
-import app.ouilearn.ui.res.action_discard
 import app.ouilearn.ui.res.action_save
-import app.ouilearn.ui.res.edit_discard_title
 import app.ouilearn.ui.res.errors_copy_text
 import app.ouilearn.ui.res.errors_count
 import app.ouilearn.ui.res.errors_rest
 import app.ouilearn.ui.res.own_add
 import app.ouilearn.ui.res.own_add_button
 import app.ouilearn.ui.res.own_change
-import app.ouilearn.ui.res.own_discard
 import app.ouilearn.ui.res.own_field
 import app.ouilearn.ui.res.own_field_english
 import app.ouilearn.ui.res.own_field_help
@@ -157,9 +158,7 @@ import app.ouilearn.ui.routine.Quiet
 import app.ouilearn.ui.theme.LocalCardFont
 import app.ouilearn.ui.theme.Spacing
 import kotlin.math.roundToInt
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -168,7 +167,8 @@ import org.jetbrains.compose.resources.stringResource
  * [received] message. It outlives a window that is turned or resized, which a saved state as long as
  * a text can be wouldn't.
  */
-class OwnTextViewModel(private val data: DataServices, private val id: String?, received: String?) : ViewModel() {
+class OwnTextViewModel(private val data: DataServices, private val id: String?, received: String?, draft: String? = null) : ViewModel() {
+    val keeper = FormKeeper(data.forms, FormKind.Text, id, received, draft)
     var field by mutableStateOf(received.orEmpty())
         private set
     var title by mutableStateOf("")
@@ -187,6 +187,7 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
         private set
     var ready by mutableStateOf(id == null)
         private set
+    private var read = id == null
     private var saving = false
 
     /** The message that the fields were filled from last. */
@@ -226,22 +227,48 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
 
     val changed: Boolean by derivedStateOf { if (id == null) field.isNotBlank() || title.isNotBlank() else ready && text != before }
 
+    /** What is written, for a draft; null while there is nothing to lose. */
+    val unsaved: Written? get() = if (!changed) null else Written(plainLine(title).ifEmpty { titleFound }.ifEmpty { noteFirstLine(this.field) }, fields(), base)
+
+    /** The fields of the text as it was before. A long one isn't written out again for each letter. */
+    private val base by derivedStateOf { before?.let(::fieldsOf) }
+
+    private fun fields() = mapOf(FIELD to field, TITLE to title, TITLE_ENGLISH to titleEn, FROM to from, LEVEL to level?.name.orEmpty())
+
+    private fun fieldsOf(text: OwnText) = mapOf(
+        FIELD to OwnTextForm.toField(text), TITLE to text.title, TITLE_ENGLISH to text.titleEn.orEmpty(), FROM to text.from.orEmpty(), LEVEL to text.level?.name.orEmpty(),
+    )
+
+    /** Puts the fields of a draft on the page. */
+    fun fillIn(fields: Map<String, String>) {
+        field = fields[FIELD].orEmpty()
+        title = fields[TITLE].orEmpty()
+        titleEn = fields[TITLE_ENGLISH].orEmpty()
+        from = fields[FROM].orEmpty()
+        level = Level.entries.firstOrNull { it.name == fields[LEVEL] }
+        shown = false
+        leftOut = false
+        filled = (message as? SharedText.Read)?.text
+    }
+
+    /** The page without its draft: empty, or with the text as it is saved. */
+    fun reset() = fillIn(before?.let(::fieldsOf).orEmpty())
+
     init {
         fill()
-        if (id != null) {
-            viewModelScope.launch {
-                val old = data.texts.get(id)?.own
-                if (old != null && !ready) {
-                    field = OwnTextForm.toField(old)
-                    title = old.title
-                    titleEn = old.titleEn.orEmpty()
-                    from = old.from.orEmpty()
-                    level = old.level
-                }
-                before = old
-                ready = true
-            }
-        }
+        if (id == null) keeper.begin()?.let(::fillIn)
+    }
+
+    /** Reads the text that is changed, once. */
+    suspend fun open() {
+        if (id == null || read) return
+        val old = data.texts.get(id)?.own
+        if (old != null && !ready) fillIn(fieldsOf(old))
+        before = old
+        // A page the system closed may have its fields back already, from less than the draft holds.
+        keeper.begin(old?.let(::fieldsOf))?.let(::fillIn)
+        ready = true
+        read = true
     }
 
     fun write(text: String) {
@@ -282,8 +309,7 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
         viewModelScope.launch {
             try {
                 // It is saved whole also when the page closes meanwhile.
-                val saved = withContext(NonCancellable) { if (old == null) data.texts.add(text) else data.texts.change(old, text, was) }
-                then(saved)
+                then(keeper.saving { if (old == null) data.texts.add(text) else data.texts.change(old, text, was) })
             } catch (e: Throwable) {
                 saving = false
                 throw e
@@ -295,8 +321,14 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
     internal fun kept(): List<String> = if (field.length > SAVED) emptyList() else listOf(field, title, titleEn, from, level?.name.orEmpty(), shown.toString(), leftOut.toString())
 
     internal fun restore(kept: List<String>) {
+        if (kept.size < 7) return
+        // The draft has what was written, and not which of the two pages showed.
+        if (keeper.again) {
+            shown = kept[5].toBoolean()
+            leftOut = kept[6].toBoolean()
+        }
         // The window was only turned, and all of it is still here.
-        if (kept.size < 7 || field.isNotEmpty()) return
+        if (field.isNotEmpty()) return
         field = kept[0]
         title = kept[1]
         titleEn = kept[2]
@@ -306,10 +338,17 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
         leftOut = kept[6].toBoolean()
         filled = (message as? SharedText.Read)?.text
         ready = true
-        if (id != null) viewModelScope.launch { before = data.texts.get(id)?.own }
     }
 
+    override fun onCleared() = keeper.close()
+
     private companion object {
+        // The names of the fields in a draft. They are stored.
+        const val FIELD = "text"
+        const val TITLE = "title"
+        const val TITLE_ENGLISH = "titleEnglish"
+        const val FROM = "from"
+        const val LEVEL = "level"
         const val SAVED = 20_000
 
         /** More than any message with one text has. Longer ones would only be slow to say so. */
@@ -325,37 +364,32 @@ class OwnTextViewModel(private val data: DataServices, private val id: String?, 
 @Composable
 fun OwnTextScreen(id: String?, received: Boolean, onClose: () -> Unit, onDone: (String) -> Unit, onRoutine: (String) -> Unit) {
     val open = LocalOpenNotes.current
-    val vm = appViewModel(key = "own-text-$id") { OwnTextViewModel(it, id, if (received) open?.takeReceived() else null) }
+    var draft by rememberSaveable { mutableStateOf<String?>(null) }
+    val vm = appViewModel(key = "own-text-$id") { OwnTextViewModel(it, id, if (received) open?.takeReceived() else null, draft) }
+    // Read here, since another draft can take the place of this one while the page is open.
+    val draftNow = vm.keeper.id
+    SideEffect { draft = draftNow }
     rememberSaveable(saver = Saver<Unit, List<String>>(save = { vm.kept() }, restore = { vm.restore(it) })) { }
-    var discard by rememberSaveable { mutableStateOf(false) }
     val resumed = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
+    LaunchedEffect(vm) { vm.open() }
     val result = vm.shown && vm.message != null
     // A message opened from another app can be opened from there again.
-    val asks = vm.changed && !(received && result)
+    val keeps = vm.changed && !(received && result)
+    val leave = rememberKeeping(vm.keeper, vm::fillIn, vm.ready) { vm.unsaved?.takeUnless { received && vm.shown && vm.message != null } }
     val close = {
-        when {
-            result && !received -> vm.shown = false
-            asks -> discard = true
-            else -> onClose()
+        if (result && !received) {
+            vm.shown = false
+        } else {
+            leave()
+            onClose()
         }
     }
-    BackHandler(enabled = resumed && (asks || (result && !received)), onBack = close)
-    AskBeforeLeaving(asks, inFront = resumed) { discard = true }
-    if (result) PageColumn(ReadableWidth) { ReceivedPage(vm, close, onDone) } else FormPage(vm, id, close, onDone, onRoutine)
-    if (discard) {
-        ConfirmDialog(
-            title = stringResource(Res.string.edit_discard_title),
-            text = stringResource(Res.string.own_discard),
-            confirm = stringResource(Res.string.action_discard),
-            cancel = stringResource(Res.string.action_cancel),
-            onConfirm = {
-                discard = false
-                onClose()
-            },
-            onCancel = { discard = false },
-            destructive = true,
-        )
+    BackHandler(enabled = resumed && (keeps || (result && !received)), onBack = close)
+    val toRoutine = { message: String ->
+        vm.keeper.done()
+        onRoutine(message)
     }
+    if (result) PageColumn(ReadableWidth) { ReceivedPage(vm, close, onDone) } else FormPage(vm, id, close, onDone, toRoutine)
 }
 
 /** The bar of a page that is closed rather than left. On its second step, [back] goes to the first. */
@@ -390,7 +424,10 @@ private fun FormPage(vm: OwnTextViewModel, id: String?, onClose: () -> Unit, onD
                         if (id == null) Quiet(stringResource(Res.string.own_stays), align = TextAlign.Center)
                     },
                     beside = { Beside(vm, id, onDone, onRoutine, Modifier.padding(bottom = Spacing.l).fillMaxSize()) },
-                ) { Fields(vm, lines = if (columns) WIDE_LINES else NARROW_LINES) }
+                ) {
+                    DraftBar(vm.keeper, reset = vm::reset)
+                    Fields(vm, lines = if (columns) WIDE_LINES else NARROW_LINES)
+                }
             }
         }
     }
@@ -691,7 +728,10 @@ private fun AddButtons(vm: OwnTextViewModel, text: OwnText, panel: Boolean, onDo
             onClick = {
                 when {
                     old == null -> vm.save(text, then = onDone)
-                    same -> onDone(old.id)
+                    same -> {
+                        vm.keeper.done()
+                        onDone(old.id)
+                    }
                     else -> vm.save(text, old.id, old.own) { id ->
                         // One that was changed meanwhile is still there, beside this one.
                         if (id == old.id) open?.say(Res.string.own_replaced) { old.own?.let { texts.change(id, it, text) } }

@@ -390,8 +390,10 @@ internal object QuestionForms {
         private fun uninverted(words: List<String>): List<String>? {
             val at = words.indexOfFirst(::isInverted)
             if (at < 0) return words
-            val (written, t, pronoun) = INVERTED.matchEntire(words[at])!!.destructured
-            if (typed && (t.isNotEmpty() != (written.last() in "aeé" && pronoun in THIRD) || (pronoun == "je" && !QuestionWords.takesJe(written)))) return null
+            val (stem, pronoun) = INVERTED.matchEntire(words[at])!!.destructured
+            val spoken = stem.length > 2 && stem.endsWith("-t")
+            val written = if (spoken) stem.dropLast(2) else stem
+            if (typed && (spoken != (written.last() in "aeé" && pronoun in THIRD) || (pronoun == "je" && !QuestionWords.takesJe(written)))) return null
             if (typed && !QuestionWords.agrees(written, pronoun)) return null
             val verb = if (written == "puis") "peux" else written
             val rest = words.drop(at + 1)
@@ -447,13 +449,15 @@ internal object QuestionForms {
         }
     }
 
-    private val CLAUSE = Regex("([^,.;:!?—]+)([^\\p{L}\\p{N}«]*)")
+    /** The marks end where a word or a « follows. An iPhone passes over the « in `[^\p{L}\p{N}«]`, and a repeated group would go one call deeper there for each mark. */
+    private val CLAUSE = Regex("([^,.;:!?—]+)([\\s\\S]*?)(?=[\\p{L}\\p{N}«]|\\z)")
     private val GAP = Regex("…|\\.{3}")
     private val MARKS = Regex("[,.;:!?…—«»\"]")
     private val POLITE = setOf("s'il vous plaît", "s'il vous plait", "s'il te plaît", "s'il te plait", "merci")
     private val TAGS = setOf("n'est-ce pas", "hein", "non", "pas vrai", "d'accord", "ok", "c'est ça")
     private val PIECE = Regex("[^'-]+")
-    private val INVERTED = Regex("(.+?)(-t)?-(je|tu|il|elle|on|nous|vous|ils|elles|ce)")
+    /** The « -t » of « a-t-il » has no group of its own: an iPhone gives it for « as-tu » too, where the group was tried and given up. */
+    private val INVERTED = Regex("(.+)-(je|tu|il|elle|on|nous|vous|ils|elles|ce)")
     private val THIRD = setOf("il", "elle", "on")
     private val YOU_AND_I = setOf("je", "tu", "on", "nous", "vous")
     private val WHAT = listOf("quoi")

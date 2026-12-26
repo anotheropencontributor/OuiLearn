@@ -14,11 +14,45 @@ package app.ouilearn.ui.components
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import app.ouilearn.core.practice.Round
+
+/** The rounds played one after another on a page that keeps them on the screen. */
+@Stable
+internal class Rounds(number: Int = 0, only: List<String> = emptyList()) {
+    /** Goes up with each round, so a new one starts with nothing of the last. */
+    var number by mutableIntStateOf(number)
+        private set
+
+    /** The keys of the questions to ask, in a round of what the one before got wrong. Empty in a whole round. */
+    var only by mutableStateOf(only)
+        private set
+
+    val ofMissed: Boolean get() = only.isNotEmpty()
+
+    fun again() {
+        only = emptyList()
+        number++
+    }
+
+    /** A round of the questions [missed], by keys that find them again when Android has closed the app. */
+    fun practise(missed: List<String>) {
+        only = missed
+        number++
+    }
+}
+
+@Composable
+internal fun rememberRounds(): Rounds = rememberSaveable(
+    saver = listSaver<Rounds, String>(save = { listOf(it.number.toString()) + it.only }, restore = { Rounds(it.first().toInt(), it.drop(1)) }),
+) { Rounds() }
 
 /**
  * A [Round] of [size] questions that survives a rotation, for a trainer that keeps its round on the

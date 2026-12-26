@@ -35,6 +35,8 @@ class FileKeyValueStore internal constructor(private val path: String, private v
 
     /** Whether changes go to the file, or are only kept until the app closes. */
     private var writes = true
+    private var written = true
+    override val isStored: Boolean get() = locked(this) { written }
 
     init {
         locked(this) {
@@ -90,11 +92,13 @@ class FileKeyValueStore internal constructor(private val path: String, private v
             }
         }
         editor.change()
+        written = false
         if (!writes) return@locked
         // A write that fails (a full disk, a file another program holds) must not stop the screen
         // that asked for it. The values stay in memory, and the next edit writes them all.
         try {
             writeTextFile(path, JsonObject(values).toString())
+            written = true
         } catch (_: Exception) {
         }
     }

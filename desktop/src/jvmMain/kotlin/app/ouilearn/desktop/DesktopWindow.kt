@@ -67,7 +67,6 @@ import app.ouilearn.data.KeyValueStore
 import app.ouilearn.data.Settings
 import app.ouilearn.ui.Launch
 import app.ouilearn.ui.LocalWindowTitle
-import app.ouilearn.ui.UnsavedPages
 import app.ouilearn.ui.components.AppShortcuts
 import app.ouilearn.ui.components.ConfirmDialog
 import app.ouilearn.ui.components.Shortcut
@@ -209,12 +208,12 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
         }
     }
 
-    // Whether the learner is asked about what they were writing before the app closes.
+    // Whether the learner is asked about what they were writing before the app closes, when no draft of it could be kept.
     var asksToClose by remember { mutableStateOf(false) }
     val quitKey = remember { QuitKey() }
 
     fun quit() {
-        if (UnsavedPages.any) {
+        if (!app.container.forms.saveNow()) {
             show()
             asksToClose = true
         } else {
@@ -260,7 +259,7 @@ fun ApplicationScope.OuiLearnWindow(app: DesktopApp) {
             // cancelQuit would call off the log-out, restart or shutdown that asked for it. Quit in the
             // menu and in the Dock can't be told from those.
             desktop.setQuitHandler { _, response ->
-                if (quitKey.asked() && UnsavedPages.any) {
+                if (quitKey.asked() && !app.container.forms.saveNow()) {
                     response.cancelQuit()
                     quit()
                 } else {
@@ -405,7 +404,7 @@ private fun AtFullScale(content: @Composable () -> Unit) {
     if (rest == 1f) content() else CompositionLocalProvider(LocalDensity provides Density(density.density * rest, density.fontScale), content = content)
 }
 
-/** Asks before the app closes with something on a page that isn't saved, as the page itself does before it is left. */
+/** Asks before the app closes with something on a page that isn't saved, and whose draft couldn't be kept either, on a full disk say. */
 @Composable
 internal fun CloseQuestion(onClose: () -> Unit, onCancel: () -> Unit) = ConfirmDialog(
     title = stringResource(Res.string.edit_discard_title),

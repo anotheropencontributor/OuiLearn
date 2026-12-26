@@ -23,6 +23,7 @@ import app.ouilearn.core.deck.Entry
 import app.ouilearn.core.deck.Gender
 import app.ouilearn.core.deck.Level
 import app.ouilearn.core.notes.NoteLimits
+import app.ouilearn.core.notes.noteFirstLine
 import app.ouilearn.core.text.WordMarker
 import app.ouilearn.core.text.plainLine
 import app.ouilearn.core.wordlist.ListFile
@@ -33,8 +34,11 @@ import app.ouilearn.core.wordlist.WordList
 import app.ouilearn.data.AddedList
 import app.ouilearn.data.DataServices
 import app.ouilearn.data.DeckRepository
+import app.ouilearn.data.FormKind
 import app.ouilearn.data.Settings
 import app.ouilearn.data.WordPlace
+import app.ouilearn.ui.FormKeeper
+import app.ouilearn.ui.Written
 import app.ouilearn.ui.res.Res
 import app.ouilearn.ui.res.list_file_empty
 import app.ouilearn.ui.res.list_file_failed
@@ -43,12 +47,12 @@ import app.ouilearn.ui.res.list_file_large
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
-import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
 import org.jetbrains.compose.resources.StringResource
 
 /** A list compared with the cards: the [items] of [list], and where the cards they found are for the learner. */
@@ -60,7 +64,8 @@ class ListCheck(val text: String, val list: WordList, val englishFirst: Boolean,
 data class ListAnswer(val pick: String? = null, val english: String = "", val gender: Gender? = null, val ticked: Boolean? = null)
 
 /** What the page for a list holds. It outlives a window that is turned or resized. */
-class WordListViewModel(private val data: DataServices, received: String?) : ViewModel() {
+class WordListViewModel(private val data: DataServices, received: String?, draft: String? = null) : ViewModel() {
+    val keeper = FormKeeper(data.forms, FormKind.List, given = received, id = draft)
     var typed by mutableStateOf("")
         private set
     var name by mutableStateOf("")
@@ -97,8 +102,26 @@ class WordListViewModel(private val data: DataServices, received: String?) : Vie
 
     val changed: Boolean get() = typed.isNotBlank()
 
+    /** The list with the answers, for a draft; null while there is no list. */
+    val unsaved: Written? get() = if (!changed) null else Written(plainLine(name).ifEmpty { noteFirstLine(typed) }, mapOf(LIST to typed, NAME to name, TURNED to turned.toString(), COLUMNS to columns.toString(), ANSWERS to Json.encodeToString(answered())))
+
+    private fun answered(): List<String> =
+        answers.flatMap { (key, a) -> listOf(key, a.pick.orEmpty(), a.english, a.gender?.name.orEmpty(), a.ticked?.toString().orEmpty()) }
+
+    private fun answerAgain(answered: List<String>) = answered.chunked(5).filter { it.size == 5 }.forEach { (key, pick, english, gender, ticked) ->
+        answers[key] = ListAnswer(pick.ifEmpty { null }, english, Gender.entries.firstOrNull { it.name == gender }, ticked.toBooleanStrictOrNull())
+    }
+
+    /** Puts the fields of a draft on the page, or empties it. */
+    fun fillIn(fields: Map<String, String>) {
+        putBack(listOf(fields[LIST].orEmpty(), fields[NAME].orEmpty(), "false", fields[TURNED].orEmpty(), fields[COLUMNS].orEmpty()))
+        answers.clear()
+        fields[ANSWERS]?.let { saved -> runCatching { Json.decodeFromString<List<String>>(saved) }.getOrNull()?.let(::answerAgain) }
+    }
+
     init {
         received?.let { write(it) }
+        keeper.begin()?.let(::fillIn)
         viewModelScope.launch {
             data.deckReady.first { it }
             snapshotFlow { typed to turned }.collectLatest { (text, turned) ->
@@ -224,7 +247,9 @@ class WordListViewModel(private val data: DataServices, received: String?) : Vie
         viewModelScope.launch {
             try {
                 // It is saved whole also when the page closes meanwhile.
-                then(withContext(NonCancellable) { data.deck.lists.add(plainLine(name).ifEmpty { title }, check.text.trim(), cards(check).all) })
+                val called = plainLine(name).ifEmpty { title }
+                val cards = cards(check).all
+                then(keeper.saving { data.deck.lists.add(called, check.text.trim(), cards) })
             } catch (e: Throwable) {
                 saving = false
                 throw e
@@ -236,18 +261,21 @@ class WordListViewModel(private val data: DataServices, received: String?) : Vie
     internal fun kept(): List<String> {
         if (tooLong) return emptyList()
         val list = listOf(typed, name, shown.toString(), turned.toString(), columns.toString())
-        val answered = answers.flatMap { (key, a) -> listOf(key, a.pick.orEmpty(), a.english, a.gender?.name.orEmpty(), a.ticked?.toString().orEmpty()) }
+        val answered = answered()
         return if ((list + answered).sumOf { it.length } > SAVED) list else list + answered
     }
 
     internal fun restore(kept: List<String>) {
+        if (kept.size < 5) return
+        // The draft has the list and the answers, and not which of the two pages showed.
+        if (keeper.again) shown = kept[2].toBoolean()
         // The window was only turned, and all of it is still here.
-        if (kept.size < 5 || typed.isNotEmpty()) return
+        if (typed.isNotEmpty()) return
         putBack(kept)
-        kept.drop(5).chunked(5).filter { it.size == 5 }.forEach { (key, pick, english, gender, ticked) ->
-            answers[key] = ListAnswer(pick.ifEmpty { null }, english, Gender.entries.firstOrNull { it.name == gender }, ticked.toBooleanStrictOrNull())
-        }
+        answerAgain(kept.drop(5))
     }
+
+    override fun onCleared() = keeper.close()
 
     private fun putBack(kept: List<String>) {
         typed = kept[0]
@@ -265,6 +293,13 @@ class WordListViewModel(private val data: DataServices, received: String?) : Vie
         /** The [ListAnswer.pick] of a word that is to give no card. */
         const val OUT = "out"
         private val NONE = ListAnswer()
+
+        // The names of the fields in a draft. They are stored.
+        private const val LIST = "list"
+        private const val NAME = "name"
+        private const val TURNED = "turned"
+        private const val COLUMNS = "columns"
+        private const val ANSWERS = "answers"
         private const val PAUSE = 300L
         private const val SAVED = 50_000
 

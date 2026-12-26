@@ -56,6 +56,9 @@ TENSES = {
     "b2-purpose": ["Subjonctif"],
     "c1-passe-simple": ["PasseSimple"],
     "c1-subjunctive": ["Subjonctif"],
+    "c1-time-clauses": ["Subjonctif", "FuturAnterieur"],
+    "c2-hard-agreement": ["PasseCompose"],
+    "c2-free-indirect": ["Imparfait", "Conditionnel", "FuturSimple"],
 }
 
 GENDER = ["a1-articles", "a1-adjectives", "a1-au-du", "a1-ce-cette", "a2-possessives", "c1-possessive-pronouns"]
@@ -162,6 +165,11 @@ PHRASES = {
     "c2-one-phrase-words": ["avoir maille à partir (avec qqn)", "sans ambages", "à bon escient", "à l'insu de", "jeter son dévolu sur (qqn / qqch)",
                             "faire fi de", "faire amende honorable", "de guerre lasse", "avoir voix au chapitre", "tomber de Charybde en Scylla",
                             "tant s'en faut"],
+    "c1-cause-shades": ["sous prétexte que + indicatif", "à force de + infinitif / nom", "non que + subjonctif", "d'autant plus que",
+                        "faute de + nom / infinitif"],
+    "c1-verb-prepositions": ["tenir à + infinitif / nom", "tenir à ce que + subjonctif", "manquer de + nom", "manquer (à qqn)",
+                             "ne pas manquer de + infinitif", "servir de", "servir à + infinitif", "se passer de"],
+    "c1-time-clauses": ["d'ici à ce que + subjonctif", "tant que", "à mesure que", "une fois que", "en attendant"],
 }
 
 TOPICS = {
@@ -214,6 +222,8 @@ TOPICS = {
     "c2-figures": ["culture"],
     "c2-famous-lines": ["culture"],
     "c2-older-french": ["culture"],
+    "c1-synthesis": ["news"],
+    "c1-english-words": ["texting", "shopping"],
 }
 
 TEACHES = {

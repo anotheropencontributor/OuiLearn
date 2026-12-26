@@ -43,7 +43,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     private val bares = if (bare == full) emptyList() else spellings(bare, strictAccents)
 
     /** The query as a word British English spells another way, "check" as "cheque", which only counts in a meaning. « Tiré » isn't "tire". */
-    private val otherReading = EnglishSpelling.otherReading(accented).takeIf { it != accented }
+    private val otherReading = if (accented.length > LONGEST_NAME) null else EnglishSpelling.otherReading(accented).takeIf { it != accented }
 
     /** A word with an accent isn't English. */
     private val maybeEnglish = accented == full || !strictAccents && accented.none { it > 'z' }
@@ -61,7 +61,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
     val said: EnglishSayings.Said? = if (shortEnglish) EnglishSayings.said(full) else null
 
     /** An English noun typed with its article, "the cat", without it: found only as a whole meaning, since « a pris » is French. */
-    private val nouns = if (!maybeEnglish) emptyList() else {
+    private val nouns = if (!maybeEnglish || full.length > LONGEST_NAME) emptyList() else {
         val noun = ENGLISH_ARTICLE.replaceFirst(full, "")
         if (noun == full) emptyList() else (inEnglish(noun) + EnglishSpelling.otherReading(noun) + singulars(noun)).distinct()
     }
@@ -266,6 +266,13 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         return false
     }
 
+    /** What [phraseMeanings] finds: [whole] with the words in the brackets, and [shortened] without them. */
+    class PhraseMeanings(val whole: List<String>, val shortened: List<String>) {
+        internal companion object {
+            val None = PhraseMeanings(emptyList(), emptyList())
+        }
+    }
+
     companion object {
         /** The [rank] of a meaning the query is another form of: after what matches as it is typed, and before what only starts with the letters. */
         const val OTHER_FORM = 2
@@ -375,16 +382,21 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
 
         /**
          * The meanings with a bracket that [field] lists, as they are typed: "to do (someone) a favour" is "to do
-         * someone a favour", or without what the bracket holds, unless [whole], "to do a favour". The others are
-         * found in the search text as they are.
+         * someone a favour", or "to do a favour" without what the bracket holds. The others are found in the
+         * search text as they are.
          */
-        fun phraseMeanings(field: String, whole: Boolean): List<String> =
-            if ('(' !in field) {
-                emptyList()
-            } else {
-                normalize(field, strictAccents = true).split(BETWEEN_MEANINGS).filter { '(' in it }
-                    .mapNotNull { readings(it)[if (whole) 1 else 0].tidy()?.takeIf { reading -> ' ' in reading } }
+        fun phraseMeanings(field: String): PhraseMeanings {
+            if ('(' !in field) return PhraseMeanings.None
+            val whole = ArrayList<String>(2)
+            val shortened = ArrayList<String>(2)
+            for (meaning in normalize(field, strictAccents = true).split(BETWEEN_MEANINGS)) {
+                if ('(' !in meaning) continue
+                val (short, long) = readings(meaning).map { it.tidy()?.takeIf { reading -> ' ' in reading } }
+                long?.let(whole::add)
+                short?.let(shortened::add)
             }
+            return PhraseMeanings(whole, shortened)
+        }
 
         /** [text] without what its brackets hold, then with it. */
         private fun readings(text: String): List<String> =
@@ -401,7 +413,7 @@ class BrowseSearch(query: String, private val strictAccents: Boolean = false) {
         }
 
         /** « l' école » and « aujourd' hui » as some keyboards type them, with a space after the apostrophe. */
-        private fun elided(query: String): String = if ("' " in query) query.replace(SPACE_AFTER_ELISION, "$1'") else query
+        private fun elided(query: String): String = if ("' " in query && query.length <= LONGEST_NAME) query.replace(SPACE_AFTER_ELISION, "$1'") else query
 
         private val SPACE_AFTER_ELISION = Regex("(?<!\\p{L})(c|d|j|l|m|n|s|t|qu|jusqu|lorsqu|puisqu|quoiqu|presqu|quelqu|aujourd)' +(?=\\p{L})")
         private val ARTICLE = Regex("^(?:le|la|les|un|une|des) +|^l'")

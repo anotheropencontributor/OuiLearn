@@ -32,6 +32,9 @@ interface DataServices {
     /** The notes open in an editor, saved as they are typed. */
     val drafts: NoteDrafts
 
+    /** What was written on a page and not saved yet: a card, a text, a list of words, or a routine's message. */
+    val forms: FormDrafts
+
     /** The texts the learner added to Reading. */
     val texts: OwnTexts
 

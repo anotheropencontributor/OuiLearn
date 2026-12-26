@@ -109,7 +109,7 @@ object ReminderSchedule {
         val routine = settings.routine
         if (routine.enabled) {
             val status = routine.withLinked(settings.dailyGoal, settings.newPerDay, newLeft = if (progress.newNoneLeft) 0 else newLater)
-                .status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty(), slot.day)
+                .status(emptyMap(), Routine.isoDayOf(slot.day), today?.done.orEmpty(), slot.day, off = today?.isWeekOff(slot.day) == true)
             if (quiet(status, routine)) return null
             if (!status.finished && status.reminds) return routineLeft(status)
         }
@@ -125,7 +125,7 @@ object ReminderSchedule {
     fun cardsLater(settings: Settings, progress: TodayProgress, dueThen: Due): Int =
         if (dueThen.onBreak) dueThen.offered(settings.dailyGoal, WidgetDays.freshLater(settings, progress)).cards else dueThen.count
 
-    /** On a rest day nothing is left, so nothing is said if the learner asked for that. */
+    /** On a rest day, as in a week off, nothing is left, so nothing is said if the learner asked for that. */
     private fun quiet(status: RoutineStatus, routine: Routine) = !status.reminds && routine.remindOnRoutineDaysOnly
 
     private fun routineLeft(status: RoutineStatus): Says? = status.remaining.takeIf { it.isNotEmpty() }?.let { Says.RoutineLeft(it) }

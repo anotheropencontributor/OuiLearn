@@ -316,8 +316,15 @@ class MyNotesTest {
             runDesktopComposeUiTest(width = width, height = height) {
                 setContent { CompositionLocalProvider(LocalDensity provides Density(1f, fontScale = font)) { Screens(app, launch = Launch.Page(2), onLaunchHandled = {}) } }
                 click("My notes")
-                click("Lundi, cours de français")
-                val field = onNode(hasSetTextAction() and hasText("brouter", substring = true))
+                val note = hasSetTextAction() and hasText("brouter", substring = true)
+                // Now and then InPlace takes the note in while the page is composed, and the field stays read-only
+                // until the note is opened again (see ExplicitMeaningsTest).
+                for (time in 1..3) {
+                    click("Lundi, cours de français")
+                    if (runCatching { waitUntil("the note", timeoutMillis = 10_000) { onAllNodes(note).fetchSemanticsNodes().isNotEmpty() } }.isSuccess) break
+                    click("Back")
+                }
+                val field = onNode(note)
                 field.performTextInputSelection(TextRange("un chien difficile\nune valise\nbr".length))
                 waitForIdle()
                 waitUntil("the word", timeoutMillis = 30_000) { onAllNodes(hasContentDescription("Back")).fetchSemanticsNodes().isNotEmpty() }

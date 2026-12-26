@@ -479,7 +479,7 @@ Android's own backup and device-to-device transfer also include the database, se
 
 The backup is the one form of progress every platform shares, so its format only grows. New fields come with a default and older versions skip them, and a backup from any version must restore in every later one. [DATA.md](DATA.md) has the format and the rules.
 
-A damaged database is moved aside, never deleted, and only when the learner has chosen to go on without it. Someone may be able to save something from it, and a file that can't be read today may be readable tomorrow, on a drive that was badly connected for example. So the app doesn't start afresh by itself: a new, empty app would look as if everything were gone, and its daily backups would push out the good ones. The page says what happened and leads to a backup.
+A damaged database is moved aside, never deleted, and only when the learner has chosen to go on without it. Someone may be able to save something from it, and a file that can't be read today may be readable tomorrow, on a drive that was badly connected for example. So the app doesn't start afresh by itself: a new, empty app would look as if everything were gone. The page says what happened and leads to a backup.
 
 ### Updates and progress
 

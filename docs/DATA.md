@@ -109,7 +109,7 @@ A failure of any other kind is a fault in the app. It isn't kept, and it shows a
 
 Opening the database needs some free space: about 32 KB for the file SQLite shares its log through, and about 200 KB when an update has to change the tables. The update from a version before 1.1.0 needs about 20 MB, because it copies the table of the words.
 
-`AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openData` tells a full device and a [damaged database](#when-the-database-is-damaged) from any other failure. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
+`AppData` opens and reads it as it is made. When that fails, it closes the database again and throws, and `openData` tells a full device and a [damaged database](#when-the-database-is-damaged) from any other failure. On computers, a page also says when the data folder can't be used or a newer version has changed the database. Any other failure still stops the app. SQLite reports a full disk as such only while the first of those files fits. Below that it reports an input or output error, and when an update runs out of room halfway, the failed rollback after it. Both count as a full device when less than 10 MB is free.
 
 `DeviceFullPage` then takes the place of the app. An update that couldn't finish has changed nothing, so the page can say that nothing is lost. It tries again when the learner presses **Try again** and each time they come back to it. The same files then open, and the start goes on as usual, with the word, link, or shortcut the app was opened for. The 20 MB the page asks for (`SPACE_NEEDED_MB`) also leaves room for an update of the decks, which takes up to about 16 MB while it runs.
 
@@ -121,7 +121,7 @@ A first start writes all the decks, which takes about 34 MB. With less than 40 M
 
 ### When the database is damaged
 
-A failing disk or a copy that was cut short can leave `ouilearn.db` in a state SQLite can't read. It then reports a damaged file or one that is no database (codes 11 and 26, `isDamaged`). A file that is locked, can't be opened, or has no room to work in is never taken for a damaged one, since the same file may work again a moment later. SQLite waits up to three seconds for a file that another program holds, such as one that makes backups.
+A failing disk or a copy that was cut short can leave `ouilearn.db` in a state SQLite can't read. It then reports a damaged file or one that is no database (codes 11 and 26, `isDamaged`). A file that is locked, can't be opened, or has no room to work in is never taken for a damaged one, since the same file may work again a moment later. On the desktop and iOS, SQLite waits up to three seconds for a file that another program holds, such as one that makes backups.
 
 `DamagedPage` takes the place of the app and says that nothing has been deleted. It names the folder of the automatic backups, if there is one, and offers three ways on:
 

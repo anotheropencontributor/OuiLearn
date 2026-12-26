@@ -77,7 +77,7 @@ Space, Enter, and the numbers in a study session or an exercise reach a page thr
 
 ### Reminders
 
-iOS never runs an app at a chosen time, so the app can't look at the day when a reminder is due, as Android's does. Instead, `IosReminders` hands iOS the reminders of the next 14 days as local notifications, each with its text already written. Today's reminders say what is left now, and none is set once the day's study is done. A later day's reminder has that day's whole routine, or the cards due by then, as if nothing had been done yet, with no new words in the routine while they wait after a break (`ReminderSchedule` in `data`, with the rules Android's reminder follows).
+iOS never runs an app at a chosen time, so the app can't look at the day when a reminder is due, as Android's does. Instead, `IosReminders` hands iOS the reminders of the next 14 days as local notifications, each with its text already written. It hands over 60 at most, since iOS keeps 64 for an app, so with five a day they reach 12 days ahead. Today's reminders say what is left now, and none is set once the day's study is done. A later day's reminder has that day's whole routine, or the cards due by then, or the daily goal when only new cards wait, as if nothing had been done yet, with no new words in the routine while they wait after a break (`ReminderSchedule` in `data`, with the rules Android's reminder follows).
 
 The reminders are written again when the app starts, comes back to the front, or is left, and when its settings or language change. So what a reminder says is right as of the last time the app was open. A learner who stays away for two weeks stops getting them, and Settings says so under the switch. A reminder due while the app is open isn't shown.
 

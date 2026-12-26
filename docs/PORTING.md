@@ -27,7 +27,7 @@ The iOS targets are only set up with `-Pouilearn.ios=true`. Without it, no Kotli
 | Database | Android's own SQLite | Room's bundled SQLite driver | Room's bundled SQLite driver |
 | Small preferences | Preference files (`AndroidKeyValueStore`) | JSON files (`FileKeyValueStore`) | JSON files (`FileKeyValueStore`) |
 | Speech | The system's speech engine | A separate process: Speech Dispatcher or eSpeak NG, `say`, or `System.Speech` | `AVSpeechSynthesizer` |
-| Reminders | WorkManager | Notifications while the app is open | Local notifications for the coming two weeks |
+| Reminders | WorkManager, with an alarm for the next one | Notifications while the app is open | Local notifications for the coming two weeks |
 | Also | The widget, launcher shortcuts, and text from other apps | Right-click menus, scrollbars, and text that can be selected | The Today widget, the actions under the icon, and the Shortcuts actions |
 
 Android's own backup and the packed copy it can take of a large database are in `app` too ([DATA.md](DATA.md#where-it-is-stored)).

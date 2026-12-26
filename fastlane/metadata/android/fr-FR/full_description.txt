@@ -1,6 +1,6 @@
 <p>OuiLearn enseigne le français aux anglophones, de débutant à avancé (niveaux A1 à C2 du CECRL). Les traductions et les explications sont en anglais. À utiliser seul ou en complément d’un cours.</p>
 
-<p>Chaque mot appris devient une carte. Elle revient au moment où vous risquez de l’oublier, puis de plus en plus rarement si vous vous en souvenez (répétition espacée, avec le même algorithme FSRS qu’Anki). Chaque jour, vous voyez combien de cartes vous attendent, le temps à prévoir, et une leçon, un texte ou un exercice pour la suite. Après une semaine d’absence, vous reprenez avec une journée de cartes, pas avec toute la pile.</p>
+<p>Chaque mot appris devient une carte. Elle revient au moment où vous risquez de l’oublier, puis de plus en plus rarement si vous vous en souvenez (répétition espacée, avec le même algorithme FSRS qu’Anki). Chaque jour, vous voyez combien de cartes vous attendent, le temps à prévoir, et une leçon, un texte ou un exercice pour la suite. Après une semaine d’absence ou plus, vous reprenez avec les cartes d’une journée, pas avec toute la pile.</p>
 
 <p><b>Mots et expressions</b></p>
 <ul>
@@ -22,7 +22,7 @@
 
 <p><b>Pour un cours, ou à votre façon</b></p>
 <ul>
-<li>Collez la liste de vocabulaire du cours et faites-en des cartes. Vous voyez les cartes avant de les ajouter</li>
+<li>Collez la liste de vocabulaire du cours et faites-en des cartes. Vous les voyez avant de les ajouter</li>
 <li>Ajoutez vos propres textes (chanson, message…) pour les écouter et en chercher les mots</li>
 <li>Prenez des notes à côté d’une leçon, d’un texte ou d’un mot</li>
 <li>Composez une routine : conjugaison le lundi, lecture le jeudi, repos le dimanche. Elle peut changer chaque semaine et se partager. Un plan de deux semaines aide à débuter</li>
@@ -30,8 +30,8 @@
 
 <p><b>Au quotidien</b></p>
 <ul>
-<li>Du français vers l’anglais, l’inverse, ou les deux. Retournez la carte, ou tapez la réponse pour vérifier aussi le genre et les accents. Cartes d’écoute en option</li>
-<li>Voyez combien de mots vous connaissez à chaque niveau, et revoyez ceux qui vous échappent</li>
+<li>Du français vers l’anglais, l’inverse ou les deux. Retournez la carte ou tapez la réponse pour vérifier aussi le genre et les accents. Cartes d’écoute en option</li>
+<li>Voyez combien de mots vous connaissez à chaque niveau et revoyez ceux qui vous échappent</li>
 <li>Rappels, série de jours, widget, thèmes sombres et affichage large sur tablette</li>
 </ul>
 

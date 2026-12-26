@@ -14,9 +14,15 @@ package app.ouilearn
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.drawable.ColorDrawable
+import android.media.AudioManager
+import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.Settings as AndroidSettings
+import android.view.View
+import android.view.ViewTreeObserver
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -28,6 +34,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -39,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import app.ouilearn.data.Settings
 import app.ouilearn.data.SettingsRepository
+import app.ouilearn.data.ThemeMode
 import app.ouilearn.data.settingsStore
 import app.ouilearn.reminders.Reminders
 import app.ouilearn.ui.AppLanguage
@@ -84,6 +92,8 @@ class OuiLearnActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Android 8 would change the ringer, and the voice can't be turned up before it speaks.
+        volumeControlStream = AudioManager.STREAM_MUSIC
         // After a rotation the request was already handled, unless it was still waiting for room, and
         // reopening from Recents repeats the intent that first opened the app; only a fresh start
         // carries a new request.
@@ -100,6 +110,7 @@ class OuiLearnActivity : ComponentActivity() {
             paintWindow(colorScheme(it, dark, this).background)
             colourBars(dark)
         }
+        if (app.opened.value?.settingsState?.value == null) waitForSettings()
         setContent {
             val opened by app.opened.collectAsStateWithLifecycle()
             val container = opened
@@ -108,6 +119,31 @@ class OuiLearnActivity : ComponentActivity() {
     }
 
     private val app get() = application as OuiLearnApp
+
+    /** Leaves the starting window up for the moment the settings take to read, where an empty page would show. */
+    private fun waitForSettings() {
+        val content = findViewById<View>(android.R.id.content)
+        val latest = SystemClock.uptimeMillis() + LONGEST_WAIT_MS
+        content.viewTreeObserver.addOnPreDrawListener(object : ViewTreeObserver.OnPreDrawListener {
+            override fun onPreDraw(): Boolean {
+                if (app.opened.value?.settingsState?.value == null && SystemClock.uptimeMillis() < latest) return false
+                content.viewTreeObserver.removeOnPreDrawListener(this)
+                return true
+            }
+        })
+    }
+
+    /** The window Android shows at the next start, before the app can read its settings, has the page's own light or dark. */
+    private fun keepStartWindow(theme: ThemeMode) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+        splashScreen.setSplashScreenTheme(
+            when (theme) {
+                ThemeMode.System -> Resources.ID_NULL
+                ThemeMode.Light -> R.style.Theme_OuiLearn_StartLight
+                ThemeMode.Dark -> R.style.Theme_OuiLearn_StartDark
+            },
+        )
+    }
 
     private fun spellingChanged() {
         app.opened.value?.deck?.spellingChanged()
@@ -124,6 +160,7 @@ class OuiLearnActivity : ComponentActivity() {
                 paintWindow(background)
                 colourBars(dark)
             }
+            LaunchedEffect(s.theme) { keepStartWindow(s.theme) }
             CompositionLocalProvider(LocalRegion provides s.region, LocalAppServices provides container, LocalOpenedBackup provides app.openedBackup) {
                 // Screens fade through this while they change, so it must be the theme's colour.
                 Box(Modifier.fillMaxSize().background(background)) {
@@ -279,6 +316,7 @@ class OuiLearnActivity : ComponentActivity() {
     private companion object {
         /** Whether the request the activity was opened with still waits for the learner's data, or for the file in it. */
         const val WAITING = "waiting_for_room"
+        const val LONGEST_WAIT_MS = 1_500L
 
         /** The place of Settings among the tabs. */
         const val SETTINGS_TAB = 4

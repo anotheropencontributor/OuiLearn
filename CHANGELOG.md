@@ -195,6 +195,9 @@ If you're updating from 1.2.0 or earlier, read [the notes on 2.0.0](https://gith
 - The reminder leaves the notifications when you open OuiLearn, and at the end of the day. It no longer comes while you have OuiLearn open.
 - Without a French voice on your device, a word is no longer read aloud as if it were English. OuiLearn says once that a voice is missing, and on Android a button opens the settings for voices.
 - On Android, music is lowered while a word is read aloud.
+- **App text size** makes titles grow as much as the rest on Android 14 and newer. They could stay as they were, or grow far more with the phone's largest text.
+- On Android, the first moment after you open OuiLearn is light or dark as chosen in **Settings**, no empty page shows before Today, and turning animations off in the phone's settings counts at once.
+- A shortcut such as **Study** on the Android home screen has the shape of the other icons, and OuiLearn no longer offers itself when you share a routine from it.
 - On an iPhone or iPad, **Make it my own card** opens the card for a word you tapped in a text. It could stay closed, and then no session opened until you started OuiLearn again.
 - On an iPhone or iPad, music no longer jumps up and down between two words read aloud, reminders of past days leave Notification Centre when you open OuiLearn, and an action under the app's icon also works once iOS has closed the app in the background.
 - **Easier words** shows its word on a phone held sideways, with the four answers in one row. On some phones it closed the app. A study session keeps more of its height for the card there.

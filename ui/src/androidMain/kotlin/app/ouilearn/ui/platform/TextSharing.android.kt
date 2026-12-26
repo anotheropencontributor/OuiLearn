@@ -12,6 +12,7 @@
 package app.ouilearn.ui.platform
 
 import android.content.ActivityNotFoundException
+import android.content.ComponentName
 import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -23,8 +24,10 @@ actual fun rememberShareText(): ShareText? {
     return remember(context) {
         { text ->
             val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            val ours = context.packageManager.queryIntentActivities(Intent(send).setPackage(context.packageName), 0)
+                .map { ComponentName(it.activityInfo.packageName, it.activityInfo.name) }
             try {
-                context.startActivity(Intent.createChooser(send, null))
+                context.startActivity(Intent.createChooser(send, null).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, ours.toTypedArray()))
                 true
             } catch (_: ActivityNotFoundException) {
                 false

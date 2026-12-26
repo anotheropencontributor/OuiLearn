@@ -26,6 +26,7 @@ OuiLearn is meant to work with a screen reader, large text, higher contrast, and
 ### Motion, vibration, and sound
 
 - **Animations** (Settings, Motion and vibration) turns motion off, and **Animation speed** slows it down or speeds it up. Both apply to the app's own motion and to Material's switches, sheets, and tab indicator.
+- **Remove animations** in Android's accessibility settings turns them off too, at once.
 - Reduced motion on a computer turns animations off too: **Animation effects** on Windows, **Reduce motion** on a Mac, and GNOME's own setting. OuiLearn looks when it starts, when its window comes to the front, and every ten minutes. It doesn't know the setting of other Linux desktops.
 - On a phone the tabs float at the bottom and slide away while you scroll down, and so do a long read's page controls on any screen. Turning off **Hide tabs while scrolling** (Settings, Appearance) keeps both in place. They never hide while TalkBack is on or a keyboard is attached.
 - **Confetti**, **Vibration**, and **Sound effects** can each be turned off. Sound effects also have their own volume.

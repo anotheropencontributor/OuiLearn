@@ -12,7 +12,7 @@ The interface sounds in `app/src/main/res/raw/` (`sound_correct`, `sound_done`, 
 
 ## Icons
 
-The launcher shortcut icons in `app/src/main/res/drawable/ic_shortcut_*.xml` draw glyphs from Google's Material Icons (Apache License 2.0, the same set the app uses) on the app's own coloured disc. The interface's icons come from the same set: those in `material-icons-core` from that library, and the others it uses copied unchanged, with their licence notice, into `ui/src/materialIcons` by `tools/copy_icons.py`.
+The launcher shortcut icons in `app/src/main/res/drawable/ic_shortcut_*.xml` draw glyphs from Google's Material Icons (Apache License 2.0, the same set the app uses) on the app's own colour. The interface's icons come from the same set: those in `material-icons-core` from that library, and the others it uses copied unchanged, with their licence notice, into `ui/src/materialIcons` by `tools/copy_icons.py`.
 
 ## Fonts
 
